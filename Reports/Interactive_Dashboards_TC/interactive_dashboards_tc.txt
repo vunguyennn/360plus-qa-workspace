@@ -1,0 +1,196 @@
+@META Out=F:\Claude\Test Cases\Interactive_Dashboards_Automation_Test_Cases.xlsx
+@META Prefix=INTERACTIVE-DASHBOARDS-AUTO
+@META Title=Interactive Dashboards (Dashboards > Interactive Dashboard, V5.0) - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 160260 PLUS-4884 (V5.0 direction of the Sep 2 story comment). Sources: tasks 161466, 161467, 161468, 161469, 161470, 161471, 161472, 161473, 161474, 161475, 161476, 161477, 161478, 161599, 161600, 161672, 161682, 161683, 162431, 163040, 163041, 163175, 163177, 163178, 163179, 163182, 163273 and their historical bugs (ADO digest rules B002/B003/B004/B033/B047/B048/B050/B051/B052-DASH, GPT_Work PLUS-4884 knowledge). Removed/deferred from V5.0 and NOT tested as scope: Device Status, Alert State, Device Type, KPI Summary, per-widget Fixed/Follow/Local Override, Camera Scope, Live time option, Filters panel/Reset. IDs follow the data file order; new cases are appended at the end.
+@META Legend=Compatibility matrix used by the expected results: Scope -> Device Tracker, History, Collects, Camera Stream, Command & Control, Controller; Time -> History, Collects, Alerts; Collect Type -> Collects; Locations -> History. Header order: View, Scope, Time, Locations, Collect Type (unsupported controls omitted).
+@META Legend=Do not assert internal event names, payloads, batching or refresh intervals (not specified). Exact widget min/default/max sizes are not documented here: cases say "within the supported bounds" (OQ-01).
+@META Legend=Active bug excluded for the exact scenario: 163180 (Edit Mode layout does not recover after switching breakpoints). All other bugs cited are Closed in the 2026-10-29 ADO digest; re-check states before running. Commands in Command & Control: never execute a real device command outside a controlled test device.
+@PRE L=Sign in as Workspace Admin Test in the QA workspace~Open Dashboards from the main menu and wait for the list to load
+@PRE N={L}~Click New Dashboard (+)~On Details enter Name AI_QA_TEST_ID_<run ID> and click Next~On Layout select Interactive Dashboard and click Next~Keep Access defaults and click Create
+@PRE E={L}~Open AI_QA_TEST_ID_Base (all seven widget types, own test devices in Scope) and click Edit
+@PRE O={L}~Open AI_QA_TEST_ID_Base in view mode and wait for every widget to finish loading
+@PRE C={E}~Add the widget named in Test Data from the widget picker
+@TD Workspace Admin Test (ntranhoang.vu@gmail.com)|Author and default viewer|The user signs in; never type passwords
+@TD AI_QA_TEST_ID_Base|Interactive dashboard with one widget of each type: Device Tracker, History, Collects, Camera Stream, Command & Control, Controller, Alerts|Create once; reuse; do not edit other users' dashboards
+@TD AI_QA_TEST_ID_Empty|Interactive dashboard without widgets|Empty-state and availability cases
+@TD Own devices|Smartphone Test, Smartwatch Test, Tracker Test with recent locations; Camera Test (IP camera); one command-capable test device|Scope selections; no commands on real devices
+@TD Collects|At least one Video, one Audio and one Image collect on own devices inside Last 24 Hours|Collect Type and Time cases
+@TD Projects/Subsites|AI_QA_TEST project (Team > Project) and a Site > Subsite with own devices|Scope hierarchy and assignment
+@TD Restricted users|Viewer role, custom role without Dashboard Edit/Delete, user without Command permission, user without camera access|Provided by the user; never change roles of other users
+@TD Legacy dashboard|Existing 12 Column Grid / Custom Grid dashboard (own)|Legacy isolation
+@OQ OQ-01|Layout|Exact min, default and max widget sizes per type and per layout width?|161467, 163175
+@OQ OQ-02|Time|Refresh cadence of rolling ranges (History throttling; 30/60 s proposals not final)?|161472, story comment Sep 4
+@OQ OQ-03|Time|Maximum Custom range length and the message when exceeded?|161472
+@OQ OQ-04|Scope|ANSWERED by 161471: default is no Team/Project/Device selected unless a Saved View, dashboard state or Project launch context defines Scope; no selection is distinct from all devices.|161471
+@OQ OQ-05|Locations|Default Locations value when the control appears?|162431
+@OQ OQ-06|Saved Views|Naming rules, duplicates, limit per dashboard, rename/delete and default view behavior?|161478
+@OQ OQ-07|Responsive|Expected behavior below the supported authoring width (viewing single column? editing unavailable message?) after the 163182 review?|163182, 163175
+@OQ OQ-08|Widgets|Maximum number of widgets per dashboard?|161467
+@OQ OQ-09|Collects|Collects with no Scope device: exact prompt text?|161477
+@OQ OQ-10|Command & Control|Empty state text when Scope has no command-capable devices?|161600
+@OQ OQ-11|Assignment|Can Project-level users edit an assigned global dashboard? Which roles see Edit/Delete?|161683, 163208, 163209
+@OQ OQ-12|Time|Today and Yesterday: workspace time zone or user time zone (QA workspace EST, user UTC+7)?|161472, Time_Handling_Notes
+#SHEET Create & List
+Critical|Functional|Verify New Dashboard keeps the Details, Layout, Access steps and offers Interactive Dashboard|-|{L}~Click New Dashboard (+)~Go to Layout|Steps Details, Layout, Access~Layout offers Interactive Dashboard (instead of 12 Column Grid) together with Full Screen Map, Split Screen Map and Custom Grid|161466, B004-DASH-01|Yes|
+Critical|Functional|Verify creating an Interactive Dashboard opens the editor with no widgets|New dashboard|{N}|The editor opens~The canvas has no widgets~The empty state explains how to add the first widget|161466, B047-EMPTY-01|Yes|
+High|Validation|Verify Name is required on Details|Name blank|{L}~Click New Dashboard (+)~Leave Name blank|Next is disabled~Required validation is shown|161466|Yes|
+High|UI|Verify the Layout step uses one background for Interactive and Non-Interactive sections|Light theme|{L}~Click New Dashboard (+)~Next to Layout~Compare the two section backgrounds|Both sections use the same background color|163266|Partial|Measured check (CS-004)
+Critical|Functional|Verify the new dashboard appears in the dashboard list and opens|New dashboard saved with one widget|{N}~Add a Device Tracker widget~Save~Return to Dashboards|The dashboard is listed with its name~Opening it shows the saved widget|161466, 161862|Yes|
+Critical|Functional|Verify existing dashboards do not become interactive|Legacy dashboard|{L}~Open the legacy dashboard|No Interactive controls (Scope, Time, Locations, Collect Type) are added~Legacy behavior is unchanged|Story 160260 direction, 161470|Yes|
+High|Functional|Verify an existing legacy dashboard does not gain shared controls when compatible widgets exist|Legacy dashboard with a History widget|{L}~Open it|No shared header controls appear|161470|Yes|
+High|Functional|Verify deleting an own Interactive Dashboard|AI_QA_TEST_ID_Del1|{L}~Delete the dashboard from the list~Confirm|The dashboard is removed from the list and Recent Dashboards|161466|Yes|Own fixtures only
+High|Functional|Verify an Interactive Dashboard appears once in Home > Recent Dashboards and opens|Recently opened dashboard|{O}~Open Home~Click the dashboard in Recent Dashboards|It is listed once~It opens correctly|163259|Yes|
+Medium|Functional|Verify Favorite on an Interactive Dashboard|AI_QA_TEST_ID_Base|{O}~Toggle Favorite~Open Favorites|The dashboard is added and removed like other favorites|161467|Yes|
+#SHEET Editor & Layout
+Critical|Functional|Verify the widget picker lists the seven supported types with icon, name and Add|-|{E}~Open Add Widget|Device Tracker, History, Collects, Camera Stream, Command & Control, Controller, Alerts are listed~Each has an icon, name and Add action~Removed types are not listed|161468, B004-DASH-03|Yes|
+Medium|UI|Verify picker typography and spacing above 1280 px|Viewport 1440 px, zoom 100%|{E}~Open the picker~Measure|Roboto Regular 14/20 px~Rows 40 px, padding 12/8 px, gap 8 px, row gap 4 px~Icons 16x16 px|163177, B047-PICK-01|Partial|Measured check (CS-004)
+Critical|Functional|Verify adding each widget type to the canvas|Each type once|{E}~Add each type|Each widget is placed on the 12-column canvas~The canvas grows vertically|161467|Yes|
+High|Functional|Verify the same widget type can be added more than once|Two History widgets|{C}~Add a second History|Both widgets exist and are configurable independently|161467, B004-DASH-02|Yes|
+Critical|Functional|Verify Auto Fit places and sizes widgets without manual resize handles|Auto Fit selected|{E}~Select Auto Fit~Add widgets|Widgets are placed and sized automatically~No resize handles are shown|161467|Yes|
+Critical|Functional|Verify Resize Manually allows moving and resizing within supported bounds|Resize Manually selected|{E}~Select Resize Manually~Move and resize a widget|The widget moves and resizes~Size stays within the supported minimum and maximum|161467|Yes|OQ-01
+High|Functional|Verify Auto Fit and Resize Manually are mutually exclusive|-|{E}~Switch between the two modes|Only one mode is active at a time|B004-DASH-02|Yes|
+High|Functional|Verify New Row Layout applies only to new rows|Existing rows; New Row Layout 3 columns|{E}~Change New Row Layout~Add a widget|Only the new row uses the selected layout~Existing rows keep positions and sizes|161467, 163178|Yes|
+High|UI|Verify the new-row drop area shows targets for the selected layout|New Row Layout 1, 2, 3, 4|{E}~Change New Row Layout to each value~Inspect the drop area|The drop area sits 16 px below the last row~It shows 1/2/3/4 targets matching the selection~Existing rows unchanged|163178, B048-CANVAS-01|Partial|Measured check
+High|Functional|Verify a new Auto Fit row adds widgets to the next available position|Row with free columns|{E}~Add widgets into a row being built|Each widget takes the next available position~Removing one leaves its position free without expanding the others|163179, B002-DASH-05|Yes|
+High|Functional|Verify removing a widget from a completed Auto Fit row|Row with three widgets|{E}~Remove the middle widget|The row is recalculated~Survivors may expand within bounds without increasing row height~Later rows move below with normal spacing|163179, B002-DASH-06|Yes|
+High|Functional|Verify removing the last widget of an Auto Fit row deletes the row|Row with one widget|{E}~Remove it~Preview~Save and reopen|The empty row is deleted~Later rows move up intact~Edit, Preview and reopened view match|163179, B002-DASH-07|Yes|
+Medium|Functional|Verify keyboard removal moves focus in the documented order|Several widgets|{E}~Remove a widget with the keyboard|A short status is announced~Focus moves to the next widget action in the row, else previous, else first of the next row, else Add Widget|163179, B002-DASH-08|Partial|Accessibility check
+Critical|Functional|Verify widget overflow actions in edit mode|Any widget|{E}~Open the widget overflow menu|Customize Toolbar, Widget Settings, Duplicate Widget and Remove Widget are offered|161467|Yes|
+High|Functional|Verify Duplicate keeps type, size, settings and pinned toolbar actions|Configured History widget|{E}~Duplicate the widget~Change the copy's settings|The copy has the same type, size, settings and toolbar~Changing the copy does not change the original|161467, B004-DASH-02|Yes|
+High|Functional|Verify Widget Settings shows type settings and an optional custom name|History widget|{E}~Open Widget Settings~Set a custom name~Save Changes|Type-applicable settings are shown~The default name is the type name~Save Changes keeps values and returns to the editor|161468, B004-DASH-03|Yes|
+High|Functional|Verify optional widget settings do not block editing|Widget without optional settings|{C}~Close Widget Settings without changes~Continue editing|Editing continues~The widget stays on the canvas|161468|Yes|
+Critical|Functional|Verify Preview hides editing controls and keeps runtime controls|Dashboard with widgets|{E}~Click Preview|Picker, resize handles, settings and edit overflow are hidden~Applicable shared controls and widget runtime actions remain|161467|Yes|
+Critical|Functional|Verify Save persists layout, widgets and settings|Edited dashboard|{E}~Move, resize and rename widgets~Save~Reopen|Positions, sizes, names and settings are restored exactly|161467|Yes|
+High|Functional|Verify Cancel or leaving the editor discards unsaved changes|Unsaved changes|{E}~Add a widget~Cancel|The added widget is not saved|161467|Yes|Unsaved-changes prompt not documented
+Medium|UI|Verify the empty canvas has no persistent dotted drop slots and shows feedback only while dragging|Empty dashboard|Open AI_QA_TEST_ID_Empty in Edit~Drag a widget over the canvas~Drop it|No dotted slots at rest~Destination feedback only during the drag|163273, B047-EMPTY-01|Partial|
+High|UI|Verify Dark Mode styling of the editor and widget picker|Dark theme|{E}~Switch to Dark theme~Open the picker|Layout, picker and widget chrome are readable and styled correctly|163261|Partial|Restore theme
+Medium|Functional|Verify widget availability follows the supported layout width|Viewports 1280, 1440, 1600 px|{E}~Change the viewport~Open the picker|Widgets offered match the supported width rules|163175|Partial|OQ-01
+#SHEET Header Controls
+Critical|Functional|Verify the header shows only controls supported by present widgets|AI_QA_TEST_ID_Base|{O}~Read the header|View, Scope, Time, Locations and Collect Type appear in this order~Only controls needed by present widgets are shown|161470, 161469|Yes|
+Critical|Functional|Verify no shared controls appear on an empty dashboard|AI_QA_TEST_ID_Empty|Open AI_QA_TEST_ID_Empty|No Scope, Time, Locations or Collect Type control|161470|Yes|
+High|Functional|Verify adding the first Collects widget shows Collect Type|Empty dashboard|Open AI_QA_TEST_ID_Empty in Edit~Add Collects|Scope, Time and Collect Type appear|161470, 161473|Yes|
+High|Functional|Verify a Device Tracker alone shows Scope only|Dashboard with only Device Tracker|{N}~Add Device Tracker~Preview|Scope is shown~Time, Locations and Collect Type are not shown|161474, B004-DASH-05|Yes|
+High|Functional|Verify an Alerts widget alone shows Time only|Dashboard with only Alerts|{N}~Add Alerts~Preview|Time is shown~Scope, Locations and Collect Type are not shown|161474, 161672|Yes|
+High|Functional|Verify a History widget shows Scope, Time and Locations|Dashboard with only History|{N}~Add History~Preview|Scope, Time and Locations are shown~Collect Type is not shown|161474, 162431|Yes|
+High|Functional|Verify control order does not depend on widget insertion order|Add History, then Collects|{N}~Add History~Add Collects|Order stays View, Scope, Time, Locations, Collect Type|163201, 161470|Yes|
+High|Functional|Verify removing the last compatible widget hides its control|Dashboard with one Collects|{E}~Remove the Collects widget|Collect Type disappears~Other controls remain if still supported|161470, 161473|Yes|
+High|Functional|Verify moving, resizing or renaming a widget does not change control availability|AI_QA_TEST_ID_Base|{E}~Move, resize and rename widgets|The same controls remain|161469|Yes|
+High|Functional|Verify duplicating a widget keeps control availability and selections|Selections applied|{E}~Duplicate a History widget|Controls and current selections stay~The copy uses the current selections|161469|Yes|
+#SHEET Scope
+Critical|Functional|Verify Scope shows the accessible hierarchy and search|Workspace with Teams/Projects and Sites/Subsites|{O}~Open Scope~Search a device and a project|One searchable hierarchical control~Paths follow the workspace (Site > Subsite or Team > Project > Devices) and labels~Only accessible entities are listed|161471|Yes|
+Critical|Functional|Verify a Scope selection updates every compatible widget|Select Smartphone Test only|{O}~Select one device in Scope|Device Tracker, History, Collects, Camera Stream, Command & Control and Controller use only that device~Alerts is unaffected|161474, B004-DASH-05|Yes|
+High|Functional|Verify selecting a Project includes its devices|AI_QA_TEST project|{O}~Select the project in Scope|Widgets show devices of the project only|161471|Yes|
+High|Functional|Verify the Scope summary represents the current selection|Several devices selected|{O}~Select three devices|The Scope summary shows the selection (count or names) correctly|161471|Yes|
+High|Functional|Verify clearing Scope|All selections cleared|{O}~Clear the Scope selection|Widgets follow the approved empty-selection rule (Collects prompts to select devices)|161471, 161477|Partial|OQ-04
+High|Functional|Verify a newly added compatible widget uses the current Scope|Scope = Smartphone Test|{E}~Select a Scope~Add a History widget|The new widget shows only Smartphone Test|161470|Yes|
+High|Functional|Verify Scope respects permissions|User with access to one project only|Sign in as the restricted user~Open the dashboard~Open Scope|Only permitted entities are listed~Widgets never show other devices|161471, B003-DASH-01|Yes|
+High|Functional|Verify Scope state survives removing one of several compatible widgets|Two compatible widgets|{E}~Select Scope~Remove one widget|The Scope selection is kept for the remaining widget|161470|Yes|
+Medium|Search|Verify Scope search with partial, case-different and no-match text|Search values|{O}~Search each value in Scope|Matching entities are shown~No match shows an empty result|161471|Yes|
+#SHEET Time
+Critical|Functional|Verify Time options, order and default|History widget present|{O}~Open Time|Options: Last 30 Minutes, Last 1 Hour, Last 4 Hours, Last 12 Hours, Last 24 Hours, Today, Yesterday, Last 7 Days, Custom~Default Last 30 Minutes~No Live option|161472, B002-DASH-01|Yes|
+Critical|Functional|Verify changing Time updates History, Collects and Alerts only|Last 24 Hours|{O}~Select Last 24 Hours|History, Collects and Alerts reload for the range~Device Tracker and Controller still show current positions|161472, 161475|Yes|
+High|Validation|Verify Custom requires Start and End|Custom without End|{O}~Select Custom~Fill only Start|Apply is not possible until both are set|161472, B002-DASH-02|Yes|
+High|Validation|Verify Custom Start must be earlier than End|Start after End|{O}~Select Custom~Set Start later than End|The range is rejected with a message|161472|Yes|
+High|Validation|Verify Custom cannot be in the future|End in the future|{O}~Select Custom~Set End after now|The range is rejected|161472|Yes|
+High|Functional|Verify a valid Custom range applies only after confirmation|Valid Start and End|{O}~Select Custom~Set a valid range~Confirm|Widgets update only after confirmation~The header shows the range in the workspace format|161472|Yes|
+High|Functional|Verify relative ranges roll forward automatically|Last 30 Minutes; a new location or collect arrives|{O}~Keep the dashboard open~Generate new data on a test device|New data within the range appears without manual refresh|161472, B002-DASH-03|Partial|OQ-02: do not assert an interval
+High|Functional|Verify Today and Yesterday boundaries|Data near midnight|{O}~Select Today, then Yesterday|Boundaries follow the approved time zone|161472|Partial|OQ-12
+High|Functional|Verify a new Time-compatible widget inherits the current Time|Time Last 4 Hours|{E}~Select Last 4 Hours~Add Collects|The new Collects widget uses Last 4 Hours|161472|Yes|
+Medium|Boundary|Verify a very long Custom range|Custom 1 year|{O}~Select Custom for 1 year~Confirm|The range is accepted or limited with a message|161472|Partial|OQ-03
+#SHEET Collect Type
+Critical|Functional|Verify Collect Type options, order and default|Collects widget present|{O}~Open Collect Type|Single select: All collects, Video, Audio, Image (not "Photo")~Default All collects~No Clear/Reset|161473, B004-DASH-06|Yes|
+Critical|Functional|Verify selecting Video updates every Collects widget only|Two Collects widgets, History|{O}~Select Video|Both Collects widgets show only video collects~History is unchanged|161473|Yes|
+High|Functional|Verify Audio and Image selections|Own audio and image collects|{O}~Select Audio, then Image|Only collects of the selected type are shown each time|161473|Yes|
+High|Functional|Verify a new Collects widget uses the current Collect Type|Collect Type = Image|{E}~Select Image~Add Collects|The new widget shows only images|161473|Yes|
+High|Functional|Verify removing every Collects widget removes the control and its session choice|Collect Type = Video|{E}~Remove all Collects widgets~Add a Collects widget again|Collect Type disappears, then returns with the approved value|161473, 163216|Yes|163216 Closed: expected per 161473 (default, unless edit-session retention applies) - confirm
+High|Functional|Verify Collect Type combines with Scope and Time|Scope device, Last 24 Hours, Video|{O}~Apply all three|Collects shows only videos of the device in the range|161469, 161477|Yes|
+#SHEET Locations
+Critical|Functional|Verify Locations values|History widget present|{O}~Open Locations|Values 1, 2, 3, 5, 10, 20, 30, All|162431, B004-DASH-07|Yes|OQ-05 for default
+High|Functional|Verify Locations caps the most recent records per device|Locations 3; devices with more than 3 points|{O}~Select Locations 3|History shows at most the 3 most recent records per device within Scope and Time|162431|Yes|
+High|Functional|Verify fewer records than the cap shows all available|Device with 2 points; Locations 5|{O}~Select Locations 5|Both records are shown|162431|Yes|
+High|Functional|Verify Locations All stays bounded by Time and paging|Locations All|{O}~Select All|Records are limited by Time and loading/paging rules|162431|Yes|
+High|Functional|Verify the History map shows only devices in the search results after changing Locations|Search applied in History|{O}~Search a device in History~Change Locations|The map shows only matching devices|163036|Yes|
+#SHEET Widgets
+Critical|Functional|Verify Device Tracker shows current positions of Scope devices and ignores Time|Scope with two devices|{O}~Change Scope~Change Time|Device Tracker shows latest-known positions of the Scope devices~Time changes do not affect it|161475|Yes|
+High|Functional|Verify Device Tracker content loads for a custom role|Custom role user|Sign in as the custom role user~Open the dashboard|Device Tracker and Collects show content (not blank)|163227|Yes|
+Critical|Functional|Verify History List, Map and Split share one filtered dataset|Scope, Time, Locations applied|{O}~Switch History between List, Map and Split|All views show the same records~Split never shows "No Results Found" while List has data|161476, B004-DASH-08, 163099|Yes|
+High|Functional|Verify shared Scope and Time replace History device and date controls|History widget|{O}~Inspect the History toolbar|No separate device select or date range in the widget~Remaining History filters only narrow results|161476|Yes|
+High|Functional|Verify History columns are available in List and Split|History widget|{O}~Open Columns in List and Split|Columns can be shown/hidden in both views|161476|Yes|
+Critical|Functional|Verify Collects shows collects of Scope devices within Time and Collect Type|Scope device with collects|{O}~Apply Scope, Time and Collect Type|Only matching collects are shown~New matching collects appear automatically|161477|Yes|
+High|Functional|Verify Collects with no device in Scope prompts to select devices|Scope cleared|{O}~Clear Scope|Collects shows no records and a prompt to select devices~Time alone does not show all devices|161477|Yes|OQ-09
+Critical|Functional|Verify Camera Stream shows accessible cameras of Scope in one widget with horizontal scrolling|Two cameras in Scope|{O}~Select both cameras|Both streams are in the same widget with horizontal navigation|161599|Yes|
+High|UI|Verify Camera Stream empty state for empty Scope or non-camera devices|Scope empty; Scope smartphone only|{O}~Apply each Scope|Blue crosshair icon, heading "No camera selected", text "Choose from the Scope dropdown above" (exact text, no periods)|163041, B050-CAMERA-01|Yes|
+High|UI|Verify restricted cameras show a centered Access Denied|User without access to one camera|Sign in as the restricted user~Open the dashboard with that camera in Scope|"Access Denied" is centered in the panel in light and dark mode~Permitted streams still play|163040, B047-CAM-01|Yes|
+Critical|Functional|Verify Command & Control shows only scoped devices with at least one available command for the viewer|Command-capable and non-command devices|{O}~Select both in Scope|Only devices with available commands are shown~Devices without commands are hidden|161600, B004-DASH-09, 163249|Yes|Never run commands on real devices
+Critical|Permission|Verify Command & Control hides devices for a user without Command permission|User without Command permission|Sign in as that user~Open the dashboard|No command panels or command actions are shown|161600, 163252|Yes|
+High|Functional|Verify Command & Control keeps its selected view after save|C&C view changed|{E}~Change the C&C view~Save~Reopen|The selected view is restored|163251|Yes|
+High|Functional|Verify multiple command devices stay in one horizontally navigable widget|Two command devices|{O}~Select both|Both panels are in one widget with horizontal navigation and device names|161600|Yes|
+Critical|Functional|Verify Controller map and device cards follow Scope|Scope two devices|{O}~Change Scope|The Controller map and lower device cards show only Scope devices~Existing map and card interactions work|161682, B004-DASH-10|Yes|
+High|Functional|Verify each Controller widget keeps its display mode after reload|Two Controller widgets in different modes|{E}~Set different display modes~Save~Reload|Each widget restores its own display mode|163207|Yes|
+High|Functional|Verify Controller toolbar settings and map layers persist|Customized toolbar and layers|{E}~Customize Toolbar and map layers~Save~Reopen|Settings are restored|161682|Yes|
+Critical|Functional|Verify Alerts widget shows permitted informational and action alerts filtered by Time only|Alerts in the last 24 hours|{O}~Change Time~Change Scope|Alerts follow Time~Scope does not change Alerts|161672, B002-DASH-04|Yes|
+High|UI|Verify Alerts Info/Action tabs do not overlap the date range and loading shows in Light Mode|Light theme|{O}~Change Time~Inspect the Alerts header|Tabs and range do not overlap~A loading indicator is shown while reloading|162985, 163245|Partial|
+#SHEET Saved Views
+Critical|Functional|Verify saving a view stores Scope, Time and Collect Type|Selections applied|{O}~Save the current view with a name|A Saved View is created~No new dashboard is created|161478, 161863|Yes|
+Critical|Functional|Verify opening a Saved View restores its selections|Saved View|{O}~Change selections~Open the Saved View|Scope, Time and Collect Type return to the saved values|161478|Yes|
+High|Functional|Verify relative Time stays relative in a Saved View|Saved with Last 1 Hour|Save a view with Last 1 Hour~Open it later|Time shows Last 1 Hour relative to now|161478, B002-DASH-03|Yes|
+High|Functional|Verify Custom Time is fixed in a Saved View|Saved with Custom range|Save a view with a Custom range~Open it later|The same fixed start and end are applied|161478|Yes|
+High|Functional|Verify a Saved View opened inside a Project respects its context and permissions|Assigned dashboard opened in a Project|Open the dashboard inside the Project~Open a Saved View|Scope and data stay within the Project and the user's permissions|161683, B003-DASH-01|Yes|
+Medium|Functional|Verify Saved View management|Two saved views|{O}~Rename, delete and switch views|Behavior follows the approved rule|161478|Partial|OQ-06
+#SHEET Assignment & Permissions
+Critical|Functional|Verify Access & Project Assignment lists available Teams and Projects|Edit dashboard Access|{E}~Open Access/Assigned Access|Available Teams and Projects are listed|161683, 163262|Yes|
+Critical|Functional|Verify saving All Projects in Assigned Access succeeds|All Projects|{E}~Select All Projects~Save|Save succeeds without a 400 error|163265|Yes|
+High|Functional|Verify an assigned dashboard opens inside a Project with Project-scoped data|Dashboard assigned to AI_QA_TEST project|Open the project's Dashboards~Open the dashboard|Scope and widgets show only that project's data|161683, B003-DASH-01|Yes|
+High|Functional|Verify adding or removing assigned users follows Subsite/Project access|Assignment change|{E}~Change the assignment~Check user access|Users gain or lose the dashboard according to their Subsite/Project access|163005|Yes|
+Critical|Permission|Verify a viewer cannot see Edit or Delete on global Interactive Dashboards|Viewer role|Sign in as the viewer~Open Dashboards list|Edit and Delete are not shown|163209|Yes|
+Critical|Permission|Verify a custom role without Delete permission cannot delete global dashboards|Custom role without Delete|Sign in as that role~Open the list and the dashboard|Delete is not available anywhere|163226, 163208|Yes|
+High|Permission|Verify editing an assigned dashboard as a custom role without Delete permission works|Custom role with Edit, without Delete|Sign in as that role~Edit the assigned dashboard|The editor opens (no redirect to User Details, no error)|163267|Yes|
+High|Permission|Verify restricted users never see actions they lack|User without Command or Edit permission|Sign in~Open the dashboard|No edit, delete or command actions beyond permissions|161683|Yes|
+#SHEET Resilience & Responsive
+Critical|Functional|Verify widgets load independently with their own loading, empty and error states|One widget with no data|{O}~Apply a selection that empties one widget|The empty widget shows its own empty state~Other widgets keep their results|161469, B004-DASH-04|Yes|
+High|Functional|Verify the latest selection wins during concurrent loads|Fast consecutive Scope/Time changes|{O}~Change Time twice quickly~Change Scope while loading|Final results match the last selections~Older responses never overwrite newer ones|161469, B004-DASH-04|Partial|
+High|Functional|Verify a failing widget does not block others|One widget forced to error (for example no access)|{O}~Open the dashboard|The failing widget shows its error~Others load normally|161469|Partial|
+High|Functional|Verify all active controls apply together|Scope, Time, Locations, Collect Type set|{O}~Change one control|Other control values remain applied|161469|Yes|
+High|Functional|Verify many devices do not cause visible flicker in History|Scope with many devices sending locations|{O}~Watch History for a few minutes|No full reload on every location event; display stays stable|161476, story comment|Partial|Observation only; do not assert an interval
+Medium|Functional|Verify viewing below the supported authoring width|Viewports 1280, 1024, 768 px|{O}~Resize the window|Behavior follows the approved responsive rule~Saved desktop layout is not changed|163182, B033-RESP-01|Partial|OQ-07
+Medium|Functional|Verify editing below the supported authoring width explains that editing is unavailable|Editor at 1024 px|{E}~Resize below the authoring width~Resize back|A message explains editing is unavailable~Expanding restores editing without losing unsaved work|163182, B033-RESP-02|Partial|163180 Active: skip the breakpoint-recovery scenario
+Medium|UI|Verify Dark Mode readability of all widgets in view mode|Dark theme|{O}~Switch to Dark theme|Headers, controls and widget content are readable|163261|Partial|Restore theme
+// ---------- appended 2026-10-29 after reading tasks 161471, 161478, 161683 (IDs 115+) ----------
+#SHEET Scope
+Critical|Functional|Verify Scope defaults to no Team, Project or Device selected|Dashboard opened from main Dashboards, no Saved View|{O}~Read the Scope control|No Team, Project or Device is selected|161471|Yes|
+Critical|Functional|Verify "no device selected" is distinct from "all accessible devices"|Team and Project selected, no device|{O}~Select a Team and Project without devices~Then select All accessible devices|With no device, device-based widgets show their empty/prompt state~With All, widgets show every accessible device of the project|161471|Yes|
+High|Functional|Verify only one Team and one Project within it can be selected|Two Teams|{O}~Select a Team~Try to select a second Team~Select a Project|One Team and one applicable Project at a time|161471|Yes|
+High|Functional|Verify changing the Team clears dependent Project and Device selections|Team A with Project and devices selected|{O}~Change to Team B|Project and Device selections are cleared|161471|Yes|
+High|Functional|Verify All accessible devices ({count}) counts only accessible devices|Restricted user|Sign in as a user with partial device access~Open Scope|The count equals the devices the user can access in the selected Project|161471|Yes|
+High|Functional|Verify Select All and Clear in Scope update all compatible widgets|Several widgets|{O}~Click Select All, then Clear|Every compatible widget updates each time|161471|Yes|
+High|Functional|Verify each widget uses only selected devices it supports|Scope: camera + smartphone|{O}~Select both|Camera Stream shows the camera only~Device Tracker and History show both where supported~Command & Control shows only command-capable devices|161471, 161474|Yes|
+High|Functional|Verify Scope is shown in the title zone in edit, preview and view|Compatible widget present|{E}~Check Scope in edit~Preview~Save and view|Scope is displayed in all three modes|161471|Yes|
+Critical|Functional|Verify Scope is constrained to the Project when opened inside an assigned Project|Dashboard assigned to AI_QA_TEST project|Open the dashboard from the project~Open Scope|Scope is fixed to that Project~No device outside it can be selected|161471, 161683|Yes|
+#SHEET Saved Views
+Critical|Functional|Verify Saved Views are listed and selected from the View control|Two saved views|{O}~Open View|Saved Views are listed~Selecting one applies it|161478|Yes|
+High|Functional|Verify a Saved View restores widget-specific state|History in Map view with custom columns; map layers|{O}~Set History view mode, columns and map layers~Save a view~Change them~Apply the view|View mode, visible columns and map layers are restored|161478|Yes|
+High|Functional|Verify applying a Saved View does not change layout or widget configuration|Saved view|{O}~Apply a Saved View~Open Edit|Layout, widget sizes and settings are unchanged|161478|Yes|
+High|Functional|Verify the dashboard can be used without any Saved View|Dashboard without views|{O}~Change controls without saving a view|The dashboard works normally~No view is required|161478|Yes|
+High|Functional|Verify the user can keep changing controls after applying a view|Saved view applied|{O}~Apply a view~Change Time|The change applies~The Saved View itself is not modified until saved again|161478|Yes|
+Critical|Permission|Verify Saved Views on a Personal dashboard are available only to the creator|Personal dashboard with a view|Sign in as another user~Try to open the dashboard and its views|The other user cannot access the dashboard or its views|161478, 161683|Yes|
+High|Permission|Verify Saved Views on Assigned or Global dashboards are available to authorized users|Global dashboard with a view|Sign in as an authorized viewer~Open the dashboard and View|The saved view is listed and can be applied|161478|Yes|
+High|Functional|Verify a Saved View drops values the viewer cannot access|View saved with devices the viewer cannot access|Sign in as the restricted viewer~Apply the view|Inaccessible values are ignored or constrained~Only permitted data is shown|161478|Yes|
+High|Functional|Verify a Saved View with a removed widget or control is applied safely|View saved before removing the Collects widget|Remove the Collects widget and save~Apply the old view|The view applies without error~Collect Type is ignored|161478|Yes|
+High|Functional|Verify an editor can delete a Saved View after confirmation|User with Edit (Assigned) permission|{O}~Open View~Delete a Saved View~Confirm|The view is removed after confirmation~The dashboard is not deleted|161478|Yes|
+High|Permission|Verify a user without edit permission cannot delete Saved Views|Viewer role|Sign in as the viewer~Open View|Delete is not offered|161478|Yes|
+Medium|Functional|Verify deleting a Saved View can be cancelled|Saved view|{O}~Start Delete~Cancel|The view remains|161478|Yes|
+#SHEET Assignment & Permissions
+Critical|Functional|Verify Personal availability limits the dashboard to the creator|Personal dashboard|Create a Personal dashboard~Sign in as another user|The other user does not see it|161683|Yes|
+Critical|Functional|Verify Assigned availability to selected Subsites and Projects|Assigned to one Project and one Subsite|Assign the dashboard~Open it in each context and in an unassigned project|Available in the assigned Subsite and Project only|161683|Yes|
+High|Functional|Verify Global availability from the main Dashboards experience|Global dashboard|Sign in as a user permitted for Global dashboards~Open Dashboards|The Global dashboard is listed and opens|161683|Yes|
+High|Functional|Verify one definition is reused across assignments|Assigned to two projects|Edit the layout once~Open it in both projects|Both contexts show the same layout and widgets (no copies)|161683|Yes|
+High|Functional|Verify assignment parent checkboxes, All Subsites and All Projects behave like the existing pattern|Site > Subsite and Team > Project trees|{E}~Use parent checkboxes, All Subsites and All Projects~Save|Selections behave like the existing assignment pattern and are saved|161683|Yes|
+High|Functional|Verify an editor can change assignments without recreating the dashboard|Edit (Assigned) permission|{E}~Add and remove assignments~Save~Cancel another change|Assignments update~Cancel keeps the previous assignment~The definition is unchanged|161683|Yes|
+#SHEET Widgets
+High|Functional|Verify History search, pagination and export inside the widget|History with many records|{O}~Search in History~Page through~Export|Search, paging and export work on the shared filtered dataset|161476|Partial|Export format per existing History
+High|Functional|Verify Camera Stream multi-camera presentation within one widget|Three cameras|{O}~Select three cameras~Scroll horizontally|All three streams are reachable in one widget|161599|Yes|
+High|Functional|Verify Collects widget opens a collect and keeps updating|New collect arrives during view|{O}~Open a collect~Close it~Generate a new collect|The collect opens~New matching collects appear automatically|161477|Partial|
+Medium|Functional|Verify Controller map controls and display attributes via toolbar|Controller widget|{O}~Use map controls and display attributes from the toolbar|Controls work and stay after save/reopen|161682|Yes|
+#SHEET Create & List
+High|Functional|Verify creating Interactive Dashboards with Personal, Assigned and Global availability|Three new dashboards|{L}~Create one dashboard for each availability on the Access step|Each is created with the chosen availability|161683, 161466|Yes|
+Medium|Boundary|Verify dashboard name with Unicode, special characters and maximum length|Thong bao; CJK; <b>x</b>; 300 characters|{L}~Create dashboards with each name|Unicode saved exactly~Markup shown as text~Length limit enforced with a message or full value saved|Boundary_Negative_Data|Partial|

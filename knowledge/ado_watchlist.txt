@@ -1,0 +1,52 @@
+# Bug IDs duoc theo doi trong Changelog moi lan dong bo (mot ID moi dong, # la ghi chu)
+163229   # audit: response submissions (Closed Verified 28/10)
+163326   # Broadcast: status Active after follow-up on Completed
+163389   # audit: Create Record Additional Information (Closed)
+163466   # audit: Email response Username
+163467   # audit: SMS response Username
+163468   # audit: Questionnaire comment [Question] - [Answer] - [Comment]
+163501   # audit: Edit Category/Priority text (Closed 2026-10-30)
+163230   # audit: Edit real field
+163231   # audit: Make a Copy two Create rows
+162344   # count mismatch Completed under filter (Closed, reproduced on 920)
+163340   # Make a Copy channels
+163341   # list refresh after Make a Copy
+163355   # recipient checkbox
+163339   # Activity/Sent date - inaccessible (TF401232) since 2026-10-30; F-5 still fails, see Pending_QA_Items PQ-01
+163174   # Excel export header
+# --- added 2026-10-30 from the 8 new test case suites (PROJECTS-TABS..REST-API-R50) ---
+# Resolved: retest when the build has the fix
+162298   # PTT Channels: project/subsite channel (Resolved) - PTT-AUTO
+162299   # PTT Channels: project/subsite channel (Resolved) - PTT-AUTO
+162302   # PTT Channels: unable to delete (Resolved) - PTT-AUTO
+162352   # PTT Users & Channels favorites (Resolved) - PTT-AUTO
+163164   # REST API Recipient List error message for active (Resolved) - REST-API-R50-AUTO
+# Active/New: scenario excluded (SKIPPED_ACTIVE_BUG); re-enable the case when Closed
+163530   # Share Live Link device indicator colour (Active) - SHELL-UI-AUTO
+162345   # Invite User PTT "tied to another" message (Active) - PTT-AUTO
+153920   # Map 2D Edit mode RF location icon freezes (New) - MAP-AUTO
+153877   # 3D map delete RF location flicker (New) - MAP-AUTO
+153921   # Map 2D label not connected to marker (New) - MAP-AUTO
+152799   # User Default Map Controls Share Live Link missing (New) - MAP-AUTO
+152771   # Map 3D breadcrumb popup (New) - MAP-AUTO
+151996   # Map 3D save bookmark auto move (New) - MAP-AUTO
+152991   # Rule alert content title (New) - MAP-AUTO
+151864   # Map 3D collect stream display (New) - MAP-AUTO
+152681   # Map 3D device colour tail/breadcrumb (New) - MAP-AUTO
+152002   # Map 3D overlay hidden at height (New) - MAP-AUTO
+152758   # Map 3D context menu differs from 2D (New) - MAP-AUTO
+153007   # Control Panel tree filter resets to bookmark default (New) - MAP-AUTO
+151993   # Map 3D SOS circle zoom (New) - MAP-AUTO
+152787   # Manage map element map buttons (New) - MAP-AUTO
+152140   # Map 3D annotation cancel (New) - MAP-AUTO
+152073   # Cesium overlay issue (New) - MAP-AUTO
+152087   # Map 3D annotation mode slow (New) - MAP-AUTO
+152875   # Map 3D device popup buttons (New) - MAP-AUTO
+152598   # Cesium collects popup (New) - MAP-AUTO
+151759   # Map 3D edit polygon geofence (New) - MAP-AUTO
+151861   # Map 3D Radar US / Wind (New) - MAP-AUTO
+152993   # Share device rule PDF (New) - MAP-AUTO
+152775   # Map 3D last location bubble (New) - MAP-AUTO
+152019   # Map 3D heading (New) - MAP-AUTO
+151914   # Map 3D route/polygon last point (New) - MAP-AUTO
+163543   # filed 2026-10-30: Recipients 'User or AD Group' search never returns with an apostrophe (New, Found In 5.0.0.1019, parent 161037)

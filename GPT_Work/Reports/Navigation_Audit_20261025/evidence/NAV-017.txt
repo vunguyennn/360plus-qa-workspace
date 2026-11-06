@@ -1,0 +1,118 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/targets
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (collapsed) Manage, Secondary Actions: Expand
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				39 heading Project Plural Singu, Value: 2
+				41 button Close Project Plural Singu
+							46 button Overview
+							47 button Controller
+							48 button Devices
+							49 button Map Elements
+							50 button Alerts
+							52 button Collects
+							53 button Files
+							54 button Notes
+							56 button Warrants
+							57 button Target Plural
+							59 button Dashboards
+							60 button Reports
+							62 button Details
+							63 button Rules
+							64 button Members Plural
+							65 button Offline Maps
+					180 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					181 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					182 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					183 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/details
+					184 button Export Project Singular Feg Data
+					185 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					233 button Filter
+						886 text field (settable) mat-input-30
+						887 pop up button (collapsed) Secondary Actions: Expand
+						888 button
+										899 button Target Singular
+										902 button Created
+										905 button Status
+										908 button Size
+										911 button Color
+										914 button Registration / Plate
+										917 button Distinguishing Features
+										920 button Make
+										923 button Model
+										926 button Alias(es)
+										929 button Date of Birth
+										932 button Mobile Number
+										935 button Gender
+										938 button Race / Ethnicity
+										941 button Build
+										944 button Hair Color
+										947 button Eye Color
+										950 button Complexion
+										953 button Height
+										956 button Weight
+										959 button ID Type
+										962 button ID Number
+										965 button Issuing Authority
+										968 button License / Doc #
+										971 button Year
+										974 button Issuing Region / State
+										977 button Target 1
+										980 button GUIID customfield - edited
+										983 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											999 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1014 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1029 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1044 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1063 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1082 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1101 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1118 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1133 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1146 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1163 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1176 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1189 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1202 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1215 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1228 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1241 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1254 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1267 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1280 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1293 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1306 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1319 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1336 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1353 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							1356 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-26, Secondary Actions: Expand
+						1360 button (disabled) First page
+						1361 button (disabled) Previous page
+						1362 button Next page
+						1363 button Last page
+The focused UI element is 57 button Target Plural

@@ -1,0 +1,217 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/devices".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/devices
+	1 container
+		2 container
+			3 image Logo
+			4 container
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			583 text 22:12:37 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			16 button Collects
+			17 button Vu CP00 Tablet A7
+			18 container
+				19 button Home
+				20 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					21 text Project Plural Singu
+				22 button (collapsed) Alert Center, Secondary Actions: Expand
+				23 button Collects
+				24 button Dashboards
+				25 button Map
+				26 button (collapsed) Reports, Secondary Actions: Expand
+				27 button (collapsed) Manage, Secondary Actions: Expand
+			28 container
+				29 heading Project Plural Singu, Value: 2
+					30 text Project Plural Singu
+				31 button Close Project Plural Singu
+				32 container
+					33 container scrollable content
+						34 container
+							35 text GENERAL
+							36 button Overview
+							37 button Controller
+							38 button Devices
+								58 text Devices
+							39 button Map Elements
+							40 button Alerts
+							41 text EVIDENCE
+							42 button Collects
+							43 button Files
+							44 button Notes
+							45 button Warrants
+							46 button Target Plural
+							47 text ANALYTICS
+							48 button Dashboards
+							49 button Reports
+							50 text SETTINGS
+							51 button Details
+							53 button Rules
+							54 button Members Plural
+							55 button Offline Maps
+				56 container
+					59 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					60 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					61 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					62 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/devices
+					63 button Export Project Singular Feg Data
+					64 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					115 button Filter
+					66 container
+						116 text 1
+						117 text All Devices
+						118 text 0
+						119 text Cameras
+						120 text 0
+						121 text Emitters
+						122 text 0
+						123 text Receivers
+						124 text 0
+						125 text Smartphones
+						126 text 0
+						127 text Smartwatches
+						128 text 1
+						129 text Trackers
+						67 text field (settable) <redacted>
+						68 heading 2
+						547 button Clear Search
+						130 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						131 container scrollable content
+							132 table cdk-drop-list-5
+								133 row
+									134 cell
+										135 container
+											136 checkbox (settable, integer) Description: Bulk Select, Value: 0, ID: mat-mdc-checkbox-90-input
+											137 text Bulk Select
+									138 cell
+										139 button Device Name
+											140 text Device Name
+									141 cell
+										142 button Device Type
+											143 text Device Type
+									144 cell
+										145 button Status
+											146 text Status
+									147 cell
+										148 button Fixed Asset ID
+											149 text Fixed Asset ID
+									150 cell
+										151 button Target Singular
+											152 text Target Singular
+									153 cell
+										154 button Device Template
+											155 text Device Template
+									156 cell
+										157 button Home Screen
+											158 text Home Screen
+									159 cell
+										160 text App Name
+									161 cell
+										162 button Site Custom/Team Singular
+											163 text Site Custom/Team Singular
+									164 cell
+										165 button Subsite Singular/Project Singular Feg
+											166 text Subsite Singular/Project Singular Feg
+									167 cell
+										168 text Model/Type
+									169 cell
+										170 button Frequency
+											171 text Frequency
+									172 cell
+										173 button Transmit Power
+											174 text Transmit Power
+									175 cell
+										176 button Antenna Type
+											177 text Antenna Type
+									178 cell
+										179 button Polarization
+											180 text Polarization
+									181 cell
+										182 button Tags
+											183 text Tags
+									184 cell
+										185 button Manufacturer
+											186 text Manufacturer
+									187 cell
+										188 button Device Model
+											189 text Device Model
+									190 cell
+										191 button OS Version
+											192 text OS Version
+									193 cell
+										194 button Serial
+											195 text Serial
+									196 cell
+										197 text Battery
+									198 cell
+										199 button Phone
+											200 text Phone
+									201 cell
+										202 button Carrier
+											203 text Carrier
+									204 cell
+										205 button Invite Code
+											206 text Invite Code
+									207 cell
+										208 button Version Number
+											209 text Version Number
+									210 cell
+										211 button Locations
+											212 text Locations
+									213 cell
+										214 button Created
+											215 text Created
+									216 cell
+										217 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+								548 row
+									549 cell
+										550 container
+											551 checkbox (settable, integer) Description: Device 108348, Value: 0, ID: mat-mdc-checkbox-138-input
+											552 text Device Select
+									553 cell
+										554 image Icon
+									555 cell
+										556 text MetOcean ST826H
+									557 cell
+										558 text Trackers
+									559 cell
+										560 text Active
+									561 cell
+										562 text System Template
+									563 cell
+										564 text 00 Vu Team 02/03/23
+									565 cell
+										566 text 00 Vu Project 06/25/2024
+									567 cell
+										568 text MetOcean ST826H
+									569 cell
+										570 text 123123123
+									571 cell
+										572 text +1123456789123
+									573 cell
+										574 text 2026-08-03
+									575 cell
+										576 pop up button (expanded) Description: Quick Actions, Secondary Actions: Collapse
+						538 text Items per page:
+						112 container
+							113 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-16, Secondary Actions: Expand
+								539 container
+									540 text 10
+						541 text 1 - 1 of 1
+						542 button (disabled) First page
+						543 button (disabled) Previous page
+						544 button (disabled) Next page
+						545 button (disabled) Last page
+		578 menu mat-menu-panel-126
+			579 Share Live Link
+				580 text Share Live Link
+			581 (collapsed) Description: Reports, Secondary Actions: Expand
+				582 text Reports
+
+The focused UI element is 579 Share Live Link

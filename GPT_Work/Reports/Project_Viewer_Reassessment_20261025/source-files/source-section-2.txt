@@ -1,0 +1,34 @@
+   - heading "2. Những phát hiện quan trọng cần xử lý trước" [level=2]
+    - paragraph: P0 — Current Approved Requirements chưa được liên kết đầy đủ
+    - paragraph:
+      - code: KNOWLEDGE_GAPS.md
+      - text: "ghi nhận GAP-002: chưa có AC hiện hành và build mapping đầy đủ cho Workspace checklist 4.7, Portal checklist 4.2 và các User Guide snapshot. Đây là rủi ro lớn nhất khi AI trả lời Expected Result hoặc đánh giá bug."
+    - paragraph: P0 — Không phải mọi source reference đều hiện diện trong Project
+    - paragraph:
+      - text: Nhiều tài liệu trỏ đến
+      - code: references/guides/...
+      - text: và
+      - code: coverage/A-xx...
+      - text: ", nhưng danh sách 40 file hiện được gắn vào Project không bao gồm đầy đủ các tài liệu tại những đường dẫn đó. Validation đã kiểm tra thành công bộ file cục bộ lúc đóng gói, không chứng minh tất cả source có thể truy xuất trực tiếp trong ChatGPT Project."
+    - paragraph: P1 — Navigation đã được cải thiện đáng kể nhưng curriculum chưa đồng bộ
+    - paragraph:
+      - code: QA_NAVIGATION_GUIDE.md.txt
+      - text: cập nhật ngày 25/10/2026 ghi nhận 97 navigation checks Pass và 47 deep entries Not Tested trên build 5.0.0.942. Trong khi đó một số tài liệu cũ vẫn đánh dấu các route là chưa xác minh.
+    - paragraph: Nên ưu tiên nguồn mới cho navigation tương ứng, nhưng 97 Pass không có nghĩa các workflow nghiệp vụ đã Pass.
+    - paragraph: P1 — Knowledge đầy đủ về coverage lịch sử nhưng chưa đủ Test Data và Permission Matrix
+    - paragraph: GAP-007, GAP-008, GAP-012 và GAP-015 liên quan Role/Permission, Device capability, approved test fixtures và export schema.
+    - paragraph:
+      - text: "Nguồn:"
+      - code: KNOWLEDGE_GAPS.md
+      - text: ","
+      - code: VALIDATION_REPORT.md
+      - text: ","
+      - code: README.md
+      - text: và bản cập nhật
+      - code: QA_NAVIGATION_GUIDE.md.txt
+      - text: .
+      - button "KNOWLEDGE_GAPS.md":
+        - generic: KNOWLEDGE_GAPS.md
+      - button "QA_NAVIGATION_GUIDE.md.txt":
+        - generic: QA_NAVIGATION_GUIDE.md.txt
+    - 

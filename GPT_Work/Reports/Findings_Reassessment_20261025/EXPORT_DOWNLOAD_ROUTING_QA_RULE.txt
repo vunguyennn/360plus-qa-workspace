@@ -1,0 +1,30 @@
+360 Plus QA - Export routing preflight (2026-10-25)
+
+Before testing export, read Settings > Customize > Exports & Downloads >
+"Hash & Password Protect files on export and download". Record current value,
+build, screen, format, filters, role/context and expected output location.
+
+ON: user-confirmed product behavior routes the protected export ZIP to user
+Activity > Download available. Check Activity and retrieve the artifact there;
+absence of an immediate .csv in Downloads alone is not an export failure.
+Do not assume that a ZIP notification proves its contents/schema/password/hash.
+
+OFF: in the observed Project 15655 Notes CSV flow on build 5.0.0.942,
+Export > CSV downloaded Notes (1).csv directly. Verify the actual new file,
+timestamp, size, encoding, headers, row count and filtered data before Pass.
+Native browser download-event timeout alone is not proof of application failure.
+
+Evidence: CHK-010 observes switch OFF and prior Notes.zip Activity entry;
+historical ON and the routing explanation are supplied by the user. CHK-011
+independently verifies the OFF CSV artifact (334 bytes, UTF-16 LE, no BOM,
+6 columns, 1 data row). This is observed scope, not an approved universal schema.
+
+Never change export encryption/protection just to simplify a test. A change to
+security protection requires explicit authorization at action time; in this run
+the user turned it OFF. Do not access credentials or invent ZIP passwords.
+Record Blocked only for a concrete missing dependency; investigate routing
+before filing a bug. Separate historical Blocked attempts from current retest.
+
+Future loading: read this note for any CSV/Excel/JSON/export/download test,
+then load the feature-specific approved schema and evidence. Settings can vary
+by environment; do not assume the previous OFF state is still applicable.

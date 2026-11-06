@@ -1,0 +1,34 @@
+# Tong hop nhung gi Claude da hoc tu F:\360Plus_QA_Knowledge (2026-10-29)
+
+Do tin cay: doc cau truc, Master Index, report thuc thi, cac module Broadcast/Security, bug audit; thong ke tu script. Khong test lai bang UI (ngoai nhung muc ghi "da test").
+
+## 1. Kho nay la gi
+Tri thuc trich tu ADO bang agent (Codex), 55 batch tu 28 den 29/10/2026 (dong bo moi ngay). 1344 dossier luc 17:12 (118 Story, 438 Task, 783 Bug, 5 Feature; luc doc dau la 881 o batch 036, kho tang them moi ngay), 444 rule ID duy nhat (Master Index ghi 466, cach dem khac), 90 workflow trong digest, 382 gap. Moi rule co ID, dieu kien, ket qua mong doi, han che, nguon ADO. "Not documented" = nguon khong noi; "Needs clarification" = nguon mau thuan. Cho den nay kho khong chua ket qua test UI.
+
+## 2. Nhung dieu cu the ve Broadcast / Reach (da doi chieu voi session)
+- Reach can CA license moi truong (Portal > Global Settings > Licensing) VA workspace add-on bat (161508, 161507). License het han: an Broadcast Events (162963); su kien da len lich van co the gui sau khi het han la bug da bao (163398).
+- List: tim theo Title, trang thai Draft/Scheduled/Active/Completed/Canceled, mac dinh Today + All; Title/Category/Priority/Channels phan anh ban cap nhat da gui moi nhat; Sent Date va Sent By la cua hoat dong gan nhat; cot Need Help rong (khong phai 0) voi Questionnaire (161039).
+- Tao event: bat buoc Title, Message, Category, Priority; Subtitle va 1 PDF tuy chon; tat ca kenh tat thi "Enable at least one delivery channel." va khoa Next/Back (161040, 161448 xac nhan). Template ghi de gia tri (161040). Template Questionnaire/Standard/None, cau hoi Short text/Single/Multi, required, display rule (161010/161244). Xung dot nguon: Subtitle bat buoc o template nhung tuy chon o event.
+- Activity API: User token tra Alerts va Broadcast Events, Device token chi Broadcast Events (161866); route/schema/phan quyen chua co hop dong.
+- 162344 (dem Completed o header khac so dong khi loc) Closed nhung o build 920 van tai hien (kho ghi nhan); da comment vao bug goc.
+- Live Link, phan giai nguoi nhan dong luc luc gui, trung lap theo tung phuong thuc, "latest response" la nhung quy tac nguon neu ra.
+
+## 3. Audit log Broadcast (phat hien quan trong nhat)
+- Ngay 28/10 team tao 163466 (Username "mobile" thay vi email), 163467 (SMS: so dien thoai; copy tu 163466), 163468 (Questionnaire: Additional Information phai la `[Question] - [Answer] - [Comment]`), 163501 (Edit: Category/Priority phai la chu, khong phai categoryId/priorityId; Resolved). Cung cum: 163229 (response audit), 163389 (Create thieu title), 163230 (Edit thieu truong that), 163231 (Make a Copy 2 Create), 163198, 163042, 163200: da Closed (Verified) theo ADO ngay 28/10.
+- Y nghia: phan "Username = mobile" va "comment thieu" toi tung thay tren build 942 trung voi 163466/163467/163468; bug 163388 toi tao khong con truy cap duoc (ADO tra 404) con 163389 da Closed (Verified). Bai hoc: tim trung phai chay LAI ngay truoc khi tao va sau nua (state doi nhanh); xem CS-016.
+- Spec ve Username: email -> email tra loi, SMS -> so tra loi. Cac truong anonymous actor/session/format khac "chua dac ta" (Batch 034). Nghia la Session ID "N/A - Email link submission" tu file mau cua user la nguon USER-PROVIDED, chua co trong ADO.
+
+## 4. Mau loi lap lai (758 ban ghi, dem theo tu khoa, trung lap)
+tren 758 ban ghi o lan doc dau (nay 783): Dashboard/widget 186, Map/device/collect 122, Broadcast/Reach 74, Date/time/timezone 55, Filter/dem/badge 53, Template 58, Export/header 63, Icon/label/tooltip 51, Activity/push/SMS/email 36, Permissions 32, Responsive 23, Audit 22, List khong refresh 19, i18n 7. Chi tiet va cach quet: `knowledge\Defect_Patterns.md`.
+
+## 5. Dieu toi se lam khac tu gio
+1. Truoc khi ket luan "loi", tra rule trong `Rules_08` va gap trong `Gaps_Index.md` (grep ID/keyword).
+2. Truoc khi tao bug: tim trung ngay luc tao (ADO + Bugs_Index) va kiem lai state cac bug cung cum (audit: 163466/7/8, 163501).
+3. Dung lich su bug de chon vung regression (Risk_Based_Regression_Broadcast.md), khong chi test theo story.
+4. Coi kho la tham khao, khong dung lam bang chung PASS/FAIL; cite ADO ID.
+5. Khi phat hien build/state doi: doc lai ADO truoc khi viet bao cao.
+
+## Update log
+- 2026-10-29: tao digest tu batch 055; them co che dong bo tang dan (kb_sync.ps1, Changelog, watchlist, skill qa-kb-review). Phat hien: nguon tang tu batch 036 len 055 trong luc doc; audit bugs 163466/7/8, 163501 ton tai; 163229 va 163389 Closed; 163388 khong truy cap duoc (CS-016). Bo sung doc rule tu markdown de khong bo sot khi batch moi chi ghi md.
+- 2026-11-03 (batch 134, delta): totals rules 703 (+108), bug records 2239 (+443), gaps 735 (+67), dossiers 3225. Watchlist: all Broadcast/audit/export items Closed (163229, 163326, 163389, 163466-8, 163501, 163230, 163231, 162344, 163340, 163341, 163355, 163174) except 163339 New (re-read live; was TF401232 on 10-30). State changes outside Broadcast: 163499, 163502, 163521, 163522 Closed; 163523 (Operational Log creator column) Active -> Resolved: retest when the build has it. New Active bugs seen: 163534, 163537, 163538 (dashboard), 163540, 163563-5, 163576, 163578.
+  Changed by us: ado_watchlist.txt (163543 was glued to the previous line and not tracked), Broadcast_Event_UI_Notes (163229/163326 now Closed per digest, retest), Open_BA_Questions BA-49. No live ADO read this time (browser tools were not available): live re-read of the watchlist is still due.

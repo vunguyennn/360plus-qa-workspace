@@ -1,0 +1,110 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/details".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/details
+	1 container
+		2 container
+			3 image Logo
+			4 container
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			63 text 22:28:12 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			16 button Collects
+			17 button Vu CP00 Tablet A7
+			18 container
+				19 button Home
+				20 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					21 text Project Plural Singu
+				22 button (collapsed) Alert Center, Secondary Actions: Expand
+				23 button Collects
+				24 button Dashboards
+				25 button Map
+				26 button (collapsed) Reports, Secondary Actions: Expand
+				27 button (collapsed) Manage, Secondary Actions: Expand
+			28 container
+				29 heading Project Plural Singu, Value: 2
+					30 text Project Plural Singu
+				31 button Close Project Plural Singu
+				32 container
+					33 container scrollable content
+						34 container
+							35 text GENERAL
+							36 button Overview
+							37 button Controller
+							38 button Devices
+							39 button Map Elements
+							40 button Alerts
+							41 text EVIDENCE
+							42 button Collects
+							43 button Files
+							44 button Notes
+							45 button Warrants
+							46 button Target Plural
+							47 text ANALYTICS
+							48 button Dashboards
+							49 button Reports
+							50 text SETTINGS
+							51 button Details
+								52 text Details
+							53 button Rules
+							54 button Members Plural
+							55 button Offline Maps
+				56 container
+					57 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					58 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					59 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					60 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard
+					61 button Export Project Singular Feg Data
+					62 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					64 container
+						65 container
+							66 text Team Singular Name
+							67 text field (disabled) Team Singular Name, Value: 00 Vu Team 02/03/23, ID: mat-input-10
+						68 container
+							69 text Project Singular Feg Name
+							70 text field (settable) Project Singular Feg Name, Value: 00 Vu Project 06/25/2024, ID: mat-input-11
+						71 container
+							72 text Project Singular Feg Description
+							73 text entry area (settable) Project Singular Feg Description, Value: Description !@#$%^&*(), ID: mat-input-12
+						74 container
+							75 text Project Singular Feg Number
+							76 text field (settable) Project Singular Feg Number, Value: 123123, ID: mat-input-17
+						77 container
+							78 text Field Office
+							79 text field (settable) Field Office, Value: FieldOffice*, ID: mat-input-18
+						80 container
+							81 text Project Singular Feg Status
+							82 combo box (collapsed) Project Singular Feg Status, Value: Active, ID: mat-select-8, Secondary Actions: Expand
+								83 container
+									84 text Active
+						85 container
+							86 text Project Singular Feg Password
+							87 text field (disabled) Project Singular Feg Password, Value: <redacted>
+						88 button Description: Show/Hide password, Help: Show password
+						89 container
+							90 text Start Date
+							91 text field (settable) Start Date, Value: 2026-09-01, ID: mat-input-14
+							92 pop up button (collapsed) Description: Open calendar, Secondary Actions: Expand
+						93 container
+							94 text End Date
+							95 text field (settable) End Date, ID: mat-input-15
+							96 pop up button (collapsed) Description: Open calendar, Secondary Actions: Expand
+						97 container
+							98 text Avatar Initials
+							99 text field (settable) Avatar Initials, Value: //, ID: mat-input-16
+						100 text //
+						101 button Update Avatar
+						102 container mat-mdc-slide-toggle-0
+							103 switch Description: Save Photo Collects for 60 Days, Value: 1, ID: mat-mdc-slide-toggle-0-button
+							104 text Save Photo Collects for 60 Days
+						105 container mat-mdc-slide-toggle-1
+							106 switch Description: Save Stream and Record Collects for 60 Days, Value: 1, ID: mat-mdc-slide-toggle-1-button
+							107 text Save Stream and Record Collects for 60 Days
+
+The focused UI element is 51 button Details

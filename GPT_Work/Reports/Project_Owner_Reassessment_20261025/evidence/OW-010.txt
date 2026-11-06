@@ -1,0 +1,70 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/notes".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/notes
+	2 container
+		3 container Edit Note, ID: mat-mdc-dialog-0
+			4 container
+				5 heading Edit Note, Value: 2, ID: mat-mdc-dialog-title-0
+					6 text Edit Note
+				7 container
+					8 text Note Template
+					9 combo box (disabled, collapsed) Note Template, Value: Note 123, ID: mat-select-1, Secondary Actions: Expand
+						10 container
+							11 text Note 123
+				12 container
+					13 text Title
+					14 text field (settable) Title, Value: AI_QA_TEST_ROLE_OWNER_20261025_2247_EDITED, ID: mat-input-1
+				15 container kmi-richtext-0
+					16 container
+						17 button
+							18 image
+						19 button
+							20 image
+						21 button
+							22 image
+						23 button
+							24 image
+					25 container
+						26 button
+							27 image
+						28 button
+							29 image
+					30 container
+						31 button
+							32 image
+						33 button
+							34 image
+					35 container
+						36 button
+							37 image
+						38 button
+							39 image
+					40 container
+						41 button (collapsed) Normal, Secondary Actions: Expand
+							69 text Normal
+							43 image
+					44 container
+						45 button (collapsed) Secondary Actions: Expand
+							46 image
+						47 button (collapsed) Secondary Actions: Expand
+							48 image
+					49 container
+						50 button (collapsed) Secondary Actions: Expand
+							70 image
+					52 container
+						53 button
+							54 image
+					55 container
+						56 button (collapsed) Secondary Actions: Expand
+						57 button (collapsed) Secondary Actions: Expand
+					58 container
+						59 button
+							60 image
+						61 button
+							62 image
+					63 container
+						64 container AI_QA_TEST_ Owner fixture v2. Synthetic Note for role regression. No notifications.
+							71 text AI_QA_TEST_ Owner fixture v2. Synthetic Note for role regression. No notifications.
+				67 button Cancel
+				68 button Save
+
+The focused UI element is 14 text field (settable) Title, Value: AI_QA_TEST_ROLE_OWNER_20261025_2247_EDITED, ID: mat-input-1

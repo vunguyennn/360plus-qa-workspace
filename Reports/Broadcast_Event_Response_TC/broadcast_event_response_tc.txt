@@ -1,0 +1,48 @@
+@META Out=F:\Claude\Test Cases\Broadcast_Event_Response_Automation_Test_Cases.xlsx
+@META Prefix=BROADCAST-RESPONSE-AUTO
+@META Title=360 Reach > SMS & Email Link > Event Response webpage - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 161698 PLUS-5818 from task 161699 (Event Response webpage, read from ADO), mockup 161700, bug 163033 and the response-page bugs of story 161037 (162401, 162532, 162566, 162641, 162733, 162839, 163254), plus QA runs on builds 871-942 (CS-007, CS-013). The page opens from the SMS or Email link without authentication (Live Link style).
+@META Legend=Send safety: every case uses ONE event sent only to vunguyen@appvity.com (email) after Review shows Total 1; SMS cases need an approved non-VoIP number (CS-007) and are BLOCKED otherwise. Never forward links; links carry personal tokens (do not paste them in notes or tickets).
+@META Legend=Open the link by clicking the email button (it opens a new tab); opening the URL by script showed a blank page (CS-007).
+@PRE SEND=Sign in as Workspace Admin Test~Create a Broadcast Event AI_QA_TEST_RESP_<run ID> with the stated Response Mode, Email only, recipient vunguyen@appvity.com~Check Review Total 1 and Send Now
+@PRE O=Open Outlook for vunguyen@appvity.com~Open the email of the event~Click Respond to Broadcast (opens a new tab)
+@PRE R={SEND}~{O}
+@TD Approved recipient|vunguyen@appvity.com (email)|Only recipient; Outlook signed in by the user
+@TD Approved SMS number|Non-VoIP number in Account fixtures (if any)|SMS cases BLOCKED without it
+@TD Templates|Questionnaire template with conditional and required questions (for example "Vu - Question Easy - PDF")|Remove template recipients before sending (CS-011)
+@TD PDF|Small PDF with an ASCII name and one with special characters|163190, 163244
+@OQ OQ-01|Resubmission|Can the recipient change the response by reopening the same link (latest response wins) and is the previous answer prefilled?|161699, 161205
+@OQ OQ-02|Links|Which link (original or latest) shows which content after follow-ups, cancel and complete? Observed: original link does not show the follow-up (CS-007).|161699, CS-007
+@OQ OQ-03|Expiry|Does the link expire (time or state)?|161699
+@OQ OQ-04|Confirmation|Exact confirmation text and whether the form stays editable after submit?|162641
+#SHEET Page Content
+Critical|Functional|Verify the page opens from the email link without sign-in|Standard Response event|{R}|The response page opens without authentication~Title "Respond to Broadcast"|161698, 161699|Partial|One send
+Critical|UI|Verify the page shows the latest Title, Subtitle, Message, Category and Priority|Event content|{R}|Values match the latest event content~Category shows its icon and color|161699|Partial|One send
+High|UI|Verify the title for an event without a response|Response Mode None|{SEND}~{O}|Title "Broadcast Event"~No response controls~No Additional Comment field|161699, 162839|Partial|One send
+High|Functional|Verify Additional Info and the PDF link only when a PDF is attached|Events with and without PDF|{R}~Open the PDF link|Additional Info and PDF appear only with a PDF~The PDF opens with the same file name|161699, 163244, 162586|Partial|One send per variant
+High|UI|Verify the page on a mobile browser from the SMS link|SMS recipient|Send to the approved SMS number~Open the SMS link on the phone|Content is not squeezed~Controls are usable|162566|Partial|BLOCKED without an approved SMS number
+Medium|UI|Verify the page in a narrow desktop window|Viewport 400 px|{R}~Resize to 400 px|Layout stays readable without horizontal scroll|162566|Partial|
+#SHEET Standard Response
+Critical|UI|Verify "Select a Response" with Acknowledge Message and Need Help|Standard Response|{R}|Acknowledge Message (success check, "I have received and understand this message.")~Need Help (warn exclamation, "I need assistance or have a safety concern.")~No default selection|161699|Partial|One send
+Critical|Validation|Verify Submit Response is disabled until a response is selected|-|{R}|Submit is disabled~Selecting a response enables it|161699|Partial|One send
+Critical|Functional|Verify submitting Acknowledge with an optional comment|Comment "AI_QA_TEST ok"|{R}~Select Acknowledge Message~Enter the comment~Submit|"Response submitted successfully" is shown~Details show Acknowledged with the time and comment|161699, 161204|Partial|One send
+High|Functional|Verify submitting Need Help|-|{R}~Select Need Help~Submit|Details show Need Help~Need Help counts update|161699|Partial|One send
+High|Validation|Verify the comment is optional and accepts special characters|Comment with accents, quotes, emoji, 500 characters|{R}~Submit with each comment|The comment is saved exactly~Long text follows the approved limit|161699, Boundary_Negative_Data|Partial|
+High|UI|Verify the submit button and confirmation do not break the layout|-|{R}~Submit|The button and the confirmation message stay aligned|162641|Partial|OQ-04
+High|Functional|Verify responding again replaces the previous response|Acknowledge, then Need Help from the same link|{R}~Submit Acknowledge~Reopen the link~Submit Need Help|Details show only the latest response with its time|161205|Partial|OQ-01
+#SHEET Questionnaire
+Critical|UI|Verify "Complete Questionnaire" shows the questions with types, options and required chips|Questionnaire event|{R}|Each question shows its text, answer type and options~Required questions show a red "Required" chip|161699|Partial|One send
+Critical|Functional|Verify the required chip turns into a green "✓ Required" after a valid answer|Required question|{R}~Answer the required question|The chip shows "✓ Required" in green with the checkmark|161699, 163254|Partial|
+Critical|Validation|Verify Submit is enabled only when all required questions are answered|Two required questions|{R}~Answer one, then both|Submit stays disabled until both are answered|161699, CS-013|Partial|
+Critical|Functional|Verify conditional questions show and hide by the previous answer|Q2 shown when Q1 = Yes|{R}~Answer Q1 Yes, then No|Q2 appears for Yes and hides for No|161699, CS-013|Partial|
+High|Functional|Verify Short text, Single select and Multi-select answers are submitted|One question of each type|{R}~Answer all~Submit|Details show each answer in its column (multi-select comma-separated)|161699, 161204|Partial|
+High|UI|Verify the page scrolls with four or more questions|Six questions|{R}~Scroll to the last question|All questions are reachable~Submit is reachable|162532|Partial|
+High|Functional|Verify a follow-up of a Questionnaire event can be answered|Follow-up sent to the approved recipient|Send a follow-up~Open its link~Answer and submit|The response is saved on the event|162733|Partial|One extra send
+#SHEET Lifecycle & Links
+Critical|Functional|Verify a follow-up link shows the updated content and title|Follow-up with a new message|Send a follow-up~Open the follow-up link|Title "Updated Broadcast"~The latest message is shown|161699, CS-007|Partial|One extra send
+Critical|Functional|Verify the page after the event is Completed|Completed without follow-up|Complete the event~Open the original link|Title "Completed Broadcast"~No response controls~A response cannot be submitted|161699, 162401, 163033|Partial|
+Critical|Functional|Verify the page after the event is Canceled|Canceled without follow-up|Cancel the event~Open the original link|Title "Canceled Broadcast"~No response controls|161699, 162401, 163033|Partial|
+High|Functional|Verify the original link after a follow-up|Follow-up sent|Open the original link after the follow-up|Content follows the approved rule|161699, CS-007|Partial|OQ-02
+High|Security|Verify the link does not expose other recipients or event administration|Response page|{R}~Inspect the page and navigation|No other recipients, no menu, no admin actions|161698|Partial|Do not share the link
+Medium|Functional|Verify an altered link token is rejected|Token changed by one character|Open the link with a changed token (in a private window)|An error page is shown~No event content is displayed|161698|Partial|Never paste real tokens into notes
+Medium|Functional|Verify link expiry|Old link|Open a link from an old event|Behavior per the approved rule|161699|Partial|OQ-03

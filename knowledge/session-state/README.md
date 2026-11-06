@@ -1,0 +1,15 @@
+﻿# Session Checkpoints (long QA tasks)
+
+Purpose: survive context compaction / restarts without repeating work. File per task: `session-state\<TASK>_<yyyy-mm-dd>.md` (copy `_template.md`).
+
+## When to write (milestones only)
+requirements read · bug review/exclusion matrix done · each test group done · synthetic data created/deleted · bug filed/updated · report generated · blocker found. NOT after every click.
+
+## What to store (no secrets, no screenshots, no credentials/tokens/response links)
+Story/Task, QA URL, build, requirement sources reviewed, bug IDs + state + time read, completed TC IDs with status, remaining TC IDs, blockers, synthetic data IDs, report/evidence paths, next action, tab roles (not tab IDs — they expire).
+
+## Resume procedure
+1. Read the newest checkpoint for the task.
+2. Re-verify only volatile items: Chrome connectivity (tabs_context), bug states if older than ~1 day or before filing, build (Avatar > About), that synthetic records still exist.
+3. If something differs, update the checkpoint and adjust; then continue at "Next action". Do not re-run completed TCs.
+4. When the task ends, mark the checkpoint DONE (keep as history; do not bulk-read old checkpoints).

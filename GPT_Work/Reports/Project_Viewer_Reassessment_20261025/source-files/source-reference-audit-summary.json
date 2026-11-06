@@ -1,0 +1,12 @@
+{
+  "sampled_documents": 6,
+  "current_source_names": 40,
+  "link_occurrences": 204,
+  "status_counts": {
+    "Exact root source name present": 83,
+    "Basename present; original path not proven": 30,
+    "No matching source name among current 40": 91
+  },
+  "unique_targets": 96,
+  "method": "Markdown inline link name comparison against 40 source names; no claim that absent names are globally inaccessible."
+}

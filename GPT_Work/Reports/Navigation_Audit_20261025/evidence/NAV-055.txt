@@ -1,0 +1,59 @@
+1 AXWebArea Alerts | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/alerts-center/action-alerts
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (expanded) Alert Center, Secondary Actions: Collapse
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (collapsed) Manage, Secondary Actions: Expand
+				39 button (collapsed) Settings, Secondary Actions: Expand
+				41 heading Alert Center, Value: 2
+				43 button Close Alert Center
+							47 button Broadcast Events
+							49 button Insights & KPIs
+							50 button Info Alerts
+							51 button Action Alerts
+					53 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					54 link Description: Alert Center, Value: qaweb360plus.360awareqa.com/aware/alerts-center
+					55 link Description: Action Alerts, Value: qaweb360plus.360awareqa.com/aware/alerts-center/action-alerts
+					148 button Previous
+					106 heading Oct, Value: 4
+					108 heading 4
+					149 button Next
+					111 radio button Description: Month, Value: 1, ID: mat-button-toggle-7-button
+					113 radio button Description: Quarter, Value: 0, ID: mat-button-toggle-8-button
+					115 radio button Description: Year, Value: 0, ID: mat-button-toggle-9-button
+					66 radio button Description: All, Value: 0, ID: mat-button-toggle-3-button
+					123 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+					69 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					120 button Filter
+						135 text field (settable) mat-input-22
+										199 button Boundary Shape
+										208 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+							139 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-41, Secondary Actions: Expand
+						143 button (disabled) First page
+						144 button (disabled) Previous page
+						145 button Next page
+						146 button Last page
+The focused UI element is 51 button Action Alerts

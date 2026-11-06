@@ -1,0 +1,89 @@
+1 AXWebArea Map | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/map
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (collapsed) Manage, Secondary Actions: Expand
+				39 button (collapsed) Settings, Secondary Actions: Expand
+						70 button Marker Icon
+						72 button Marker Icon
+						74 button Marker Icon
+						76 button Marker Icon
+						78 button Marker Icon
+						80 button Marker Icon
+						82 button Marker Icon
+						84 button Marker Icon
+						86 button Marker Icon
+						88 button Marker Icon
+						90 button Marker Icon
+						92 button Marker Icon
+						94 button Marker Icon
+						96 button Marker Icon
+						98 button Marker Icon
+						100 button Marker Icon
+						102 button Marker Icon
+						104 button Marker Icon
+						106 button Marker Icon
+						108 button Marker Icon
+						110 button Marker Icon
+						112 button Marker
+						113 button Marker
+						114 button Marker
+						115 button Marker
+						116 button Marker
+						117 button Marker
+						118 button Marker
+						119 button Marker
+						120 button Marker
+						121 button Marker
+						122 button Marker
+						123 button Marker
+						124 button Marker
+						125 button Marker
+						126 button Marker
+						127 button Marker
+						128 button Marker
+						129 button Marker
+						131 link Description: Fullscreen, Value: qaweb360plus.360awareqa.com/#
+						132 link Annotate
+						133 link Description: Create device location(s), Value: qaweb360plus.360awareqa.com/#
+							135 link Description: Create a route, Value: qaweb360plus.360awareqa.com/#
+							136 link Description: Create a polygon geofence, Value: qaweb360plus.360awareqa.com/#
+							137 link Description: Create a rectangular geofence, Value: qaweb360plus.360awareqa.com/#
+							138 link Description: Create a circular geofence, Value: qaweb360plus.360awareqa.com/#
+							139 link Description: Create a point of interest, Value: qaweb360plus.360awareqa.com/#
+							140 link Description: Edit mode, Value: qaweb360plus.360awareqa.com/#
+							141 link Description: Delete mode, Value: qaweb360plus.360awareqa.com/#
+						142 link Description: Import KML, Value: qaweb360plus.360awareqa.com/#
+						143 link Description: Playback Mode, Value: qaweb360plus.360awareqa.com/#
+						144 link Description: Share Live Link, Value: qaweb360plus.360awareqa.com/#
+				43 text field (settable) se-search-input-control
+				44 button Zoom in
+				45 button Zoom out
+				147 button User Location
+				47 pop up button (collapsed) Description: Layers, Secondary Actions: Expand
+				48 button Tilt the view to 3D
+The focused UI element is 36 button Map

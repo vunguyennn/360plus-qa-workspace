@@ -1,0 +1,2 @@
+﻿logical_reference,actual_attached_source_snapshot,status,next_action
+QA_NAVIGATION_GUIDE.md,QA_NAVIGATION_GUIDE.md.txt,Name confirmed in previous audit; not rechecked live this run,Update logical index alias after opening correct source; do not delete sources automatically

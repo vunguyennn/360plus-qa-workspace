@@ -1,0 +1,16 @@
+﻿resource_action,viewer_observed,editor_observed,interpretation_limits,viewer_case_ids,editor_case_ids
+Account/build/scope,4931 / Viewer / 16681 / 942,4931 / Editor / 16681 / 942,"Sequential matched-context comparison; role changed by user, not agent","PV-001,002,021","ED-001,002,017"
+Project list and create/delete,Only 16681; no New/Edit/Delete Project,Same sampled list/menu restrictions,Editor does not imply Project administration,"PV-003,004",ED-003
+Notes row Vu123,Export only,Edit + Export; no New/Delete observed,Matched record action difference,PV-006,ED-004
+Vu123 Title/content/Save,Title/Save disabled; visible editor false,Title/Save enabled after load; editor true,UI editability verified; Save mutation not executed,PV-007,ED-005
+Vu123 Note Template,Disabled,Disabled,No blanket claim that every Editor field is editable,PV-007,ED-005
+Project Details fields,Metadata/dates/avatar/retention disabled,Enabled except Team Name/password,Read/edit control delta; no persistence tested,PV-008,ED-006
+Project Members,Role disabled; no Add; own menu empty,Same sampled restrictions,Content Editor is not membership admin,PV-009,ED-007
+Rule Check-in,Selection/Quick Actions disabled,Enabled; Activate menu item,Did not activate rule; no New Rule observed,PV-010,ED-008
+Tracker 108348 row,Share Live Link / Reports,Adds Tags / Deactivate / Config Templates,No device mutation executed,PV-011,ED-009
+Tracker 108348 Command,"Queue only, no composer",Choose Command Type; IP/SMS options,Matched device delta; enqueue/ACK not tested,PV-012,ED-010
+Tracker 108348 Config,Get Settings / Send All Settings enabled,Adds Save As Template; Get/Send enabled,Viewer UI discrepancy remains open; no command sent,PV-013,ED-011
+Unassigned Project 15655,Redirect own profile,Redirect own profile after load,"Sampled route containment, no HTTP/API claim",PV-014,ED-012
+Unassigned device 107326,Redirect own profile,Redirect own profile after load,No device data rendered at stable state,PV-015,ED-013
+Workspace Customize,Redirect Manage Devices,Redirect Manage Devices,Current export Hash setting not readable by either role here,PV-016,ED-014
+Synthetic Notes in Project 16681,AI_QA_TEST_ returns 0,AI_QA_TEST_ returns 0; no New Note,Safe Notes mutation fixture missing; do not edit old Vu123,PV-017,"ED-015,016"

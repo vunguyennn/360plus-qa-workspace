@@ -1,0 +1,101 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/warrants
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (collapsed) Manage, Secondary Actions: Expand
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				39 heading Project Plural Singu, Value: 2
+				41 button Close Project Plural Singu
+							46 button Overview
+							47 button Controller
+							48 button Devices
+							49 button Map Elements
+							50 button Alerts
+							52 button Collects
+							53 button Files
+							54 button Notes
+							56 button Warrants
+							57 button Target Plural
+							59 button Dashboards
+							60 button Reports
+							62 button Details
+							63 button Rules
+							64 button Members Plural
+							65 button Offline Maps
+					180 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					181 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					182 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					183 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/details
+					184 button Export Project Singular Feg Data
+					185 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					233 button Filter
+						235 text field (settable) mat-input-29
+						236 pop up button (collapsed) Secondary Actions: Expand
+						237 button
+										246 button Warrant Name
+										249 button Target Singular
+										252 button Devices
+										255 button Warrant Number
+										258 button Issuing Judge
+										261 button Case Officer
+										264 button Start Date
+										267 button End Date
+										270 button Reminders
+										273 button Recipients
+										276 button Deactivate Device(s) on Expiry
+										279 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											309 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											330 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											353 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											378 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											399 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											422 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											445 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											468 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											493 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											520 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											543 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											566 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											593 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											616 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											639 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											662 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											683 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											706 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											729 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											752 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											775 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											802 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											825 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											848 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											871 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							874 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-25, Secondary Actions: Expand
+						878 button (disabled) First page
+						879 button (disabled) Previous page
+						880 button Next page
+						881 button Last page
+The focused UI element is 56 button Warrants

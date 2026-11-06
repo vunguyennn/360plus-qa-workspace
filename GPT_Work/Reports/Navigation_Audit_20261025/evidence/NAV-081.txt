@@ -1,0 +1,80 @@
+1 AXWebArea Dashboard | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/dashboards-list
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (collapsed) Manage, Secondary Actions: Expand
+				39 button (collapsed) Settings, Secondary Actions: Expand
+				43 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+				44 link Description: Dashboards, Value: qaweb360plus.360awareqa.com/aware/dashboards-list
+				45 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+				46 button Filter
+					48 text field (settable) mat-input-77
+					49 heading 2
+					50 button New Dashboard
+									89 button Name
+									92 button Description
+									95 button Layout
+									98 button Access
+									101 button Tags
+									104 button Created
+									107 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+										121 button Tags
+										125 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										138 button Tags
+										142 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										155 button Tags
+										159 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										172 button Tags
+										176 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										189 button Tags
+										193 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										206 button Tags
+										210 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										223 button Tags
+										227 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										240 button Tags
+										244 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										257 button Tags
+										261 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										276 button Tags
+										280 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										292 button +2 more
+										294 button Tags
+										298 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										310 button +4 more
+										312 button Tags
+										316 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										329 button Tags
+										333 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										346 button Tags
+										350 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+						71 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-83, Secondary Actions: Expand
+					366 button (disabled) First page
+					367 button (disabled) Previous page
+					368 button Next page
+					369 button Last page
+The focused UI element is 35 button Dashboards

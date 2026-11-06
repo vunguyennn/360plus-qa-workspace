@@ -1,0 +1,57 @@
+@META Out=F:\Claude\Test Cases\Rules_Note_Submitted_Automation_Test_Cases.xlsx
+@META Prefix=RULES-NOTE-SUBMITTED-AUTO
+@META Title=Spaces > Projects > [Project] > Rules > Trigger > Note Submitted - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 161200 read from ADO: tasks 161201 (Projects) and 161211 (Projects/Subsites) and 46 linked bugs (all closed on 2026-10-29). Scope decided by the closed bugs: Note Submitted exists for Project rules only; it is removed from Subsite rules (161834), SRA workspace (161835, 161991) and Workspace RF (162041). Related: Operational Log creation must not trigger it (163359).
+@META Legend=Trigger list order: Check-in, Collect, Note Submitted (with "New" status), Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS. Note Templates is an optional multi-select (placeholder "Select Note Templates"); no template = any new Note in the Project. One Note Submitted rule per Project. Alert defaults: Title and Subtitle "[EVENT] Alert", Message "[EVENT] alert has been triggered from [ASSET]."
+@META Legend=Notifications: Alert Forward, Assign Alert and Add Task emails go only to vunguyen@appvity.com; never configure real recipients or C2 commands on real devices. Delete test rules and notes after the run.
+@PRE R=Sign in as Workspace Admin Test~Open Spaces > Projects > AI_QA_TEST project > Rules~Click New Rule
+@PRE T={R}~Enter Rule Name AI_QA_TEST_NS_<run ID>~Select the Note Submitted trigger
+@PRE N=Open Spaces > Projects > AI_QA_TEST project > Notes~Click New Note > Standard
+@PRE A=Open Alert Center > Info Alerts (or Action Alerts for an action rule)~Search the rule name
+@TD AI_QA_TEST project|Own project with Notes and Rules|No other Note Submitted rule may exist (one per project)
+@TD Note Templates|AI_QA_TEST_TPL_A and AI_QA_TEST_TPL_B|Create in Settings > Templates
+@TD Approved recipient|vunguyen@appvity.com|Only recipient for forwards, assignment and task emails
+@TD Custom role|Role with Notes > View unchecked; role with Notes view and Alerts permissions|Restore afterwards
+@OQ OQ-01|Trigger|Bug 162413: "should not trigger when No Template is selected for the submitted Note" vs task 161201: no template in the rule = any new Note. Does a rule with no template fire for a note without a template?|161201, 162413
+@OQ OQ-02|Scope|Task 161211 lists Projects/Subsites, closed bugs removed the trigger from Subsites. Confirm Subsites are out of scope.|161211, 161834
+@OQ OQ-03|Edit|Does editing an existing Note (not new) trigger the rule?|161201
+@OQ OQ-04|Template deleted|What happens to a rule whose selected Note Template is deleted?|161201
+#SHEET Rule Configuration
+Critical|Functional|Verify Note Submitted appears after Collect with the New status|-|{R}~Read the Trigger Type options|Order: Check-in, Collect, Note Submitted, Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS~Note Submitted shows the "New" status|161201, 161826|Yes|
+Critical|Functional|Verify Note Templates is the first optional multi-select in Trigger Details|-|{T}|Label "Note Templates"~Placeholder "Select Note Templates"~Not required~Lists available templates|161201, 161891, 161932|Yes|
+Critical|Functional|Verify selected Note Templates are saved and shown again|Two templates|{T}~Select both templates~Save~Reopen the rule|Both templates are selected after reopening|161846, 162237|Yes|
+High|Functional|Verify a newly created Note Template appears without reload|New template created in another tab|{T}~Create a template elsewhere~Open Note Templates again|The new template is listed|162052|Yes|
+Critical|Functional|Verify only one Note Submitted rule per Project|Existing Note Submitted rule|{R}~Inspect Note Submitted|The option is greyed out for a new rule~Editing the existing rule keeps it available|161877, 161954|Yes|
+Critical|Functional|Verify the Alert step defaults and editing|-|{T}~Next to Alert|Title "[EVENT] Alert", Subtitle "[EVENT] Alert", Message "[EVENT] alert has been triggered from [ASSET]."~All three are editable|161201|Yes|
+High|Functional|Verify Action, Advanced (optional) and Ignore Duplicates are available|-|{T}~Go through the steps|Action, Advanced (optional) and Ignore Duplicates are shown like other triggers|161960|Yes|
+High|Functional|Verify the Rules list shows the action columns for the Note Submitted rule|Saved rule|Open the Rules list|Action columns are displayed for the rule|162087|Yes|
+#SHEET Scope by Workspace
+Critical|Functional|Verify Note Submitted is not offered in Subsite rules|AI_QA_TEST subsite|Open Spaces > Subsites > [Subsite] > Rules > New Rule|Note Submitted is not in the trigger list|161834|Yes|OQ-02
+High|Functional|Verify Note Submitted is not offered in the SRA workspace|SRA workspace|Open Projects and Subsites > Rules > New Rule in SRA|Note Submitted is not offered|161835, 161991|Partial|Needs SRA workspace
+High|Functional|Verify Note Submitted is hidden in Workspace RF|Workspace RF|Open Create Rule in Workspace RF|Note Submitted is hidden|162041|Partial|Needs RF workspace
+#SHEET Triggering
+Critical|Functional|Verify a rule without templates fires for any new Note|Rule with no template|{N}~Save a note without a template~{A}|One alert for the rule is created|161201|Yes|OQ-01
+Critical|Functional|Verify a rule with templates fires only for notes using them|Rule with AI_QA_TEST_TPL_A|{N}~Save a note with TPL_A, then one with TPL_B, then one without template~{A}|Only the TPL_A note creates an alert|161201, 162413|Yes|
+High|Functional|Verify creating an Operational Log does not trigger the rule|Rule active|Create an Operational Log in the project~{A}|No Note Submitted alert|163359|Yes|
+High|Functional|Verify notes in other projects do not trigger the rule|Second project|Save a note in another project~{A}|No alert from this rule|161201|Yes|
+High|Functional|Verify Ignore Duplicates works|Ignore Duplicates on|Save two notes quickly~{A}|Duplicates are ignored per the setting|162117|Yes|
+Medium|Functional|Verify editing an existing note|Existing note|Edit and save the note~{A}|Behavior per the approved rule|161201|Partial|OQ-03
+#SHEET Alerts & Display
+Critical|Functional|Verify Note Submitted alerts appear in Alert Center Info or Action Alerts|Triggered rule|{A}|The alert is listed with the rule name|161888|Yes|
+High|Filter|Verify the Note Submitted header filter and its count in Info Alerts|Several alerts|Open Alert Center > Info Alerts~Click the Note Submitted header filter|The filter exists~Its count equals the listed alerts|161886, 162428|Yes|
+High|Filter|Verify Rule Name, Rule Title and Rule Subtitle filters return Note Submitted alerts|Triggered rule|Open the Alerts filter panel~Filter by the rule name, title and subtitle|Each filter shows the Note Submitted alerts|162045, 162245, 162429|Yes|
+High|UI|Verify the Note icon everywhere the alert appears|Triggered rule|Check Activity panel, Project Overview, Home > Recent Alerts and the Assign activity|The Note icon is shown in each place (no blank or wrong icon)|161827, 162042, 162047, 162475|Yes|
+High|Functional|Verify alert details show Collect, Battery and Attachments|Note with an attachment|Open the alert details|Collect and Battery fields shown~Attachments field with a working link and upload|162046, 162387, 162388, 162438|Yes|
+High|Functional|Verify the Time token in alert details|[TIME] token in the message|Use the token~Trigger~Open the details|The time is correct (time zone and format)|162156|Yes|
+High|Functional|Verify Insights Alerts include Note Submitted alerts|Triggered alerts|Open Project Overview > Insights > Alerts|Line and pie charts include Note Submitted alerts|162180|Yes|
+High|Functional|Verify flash and repeat audio continue until an Action Alert is assigned|Action rule with flash and audio|Trigger~Refresh the page~Assign the alert|Flash and audio continue after refresh~They stop only after assignment|162065|Partial|
+#SHEET Actions & Notifications
+High|Functional|Verify Alert Forward sends to the configured approved recipient|Forward to vunguyen@appvity.com|Configure Alert Forward~Trigger|The forward email arrives|162089|Partial|One email to the approved recipient
+High|Functional|Verify the Assign Alert email content and the Open 360 Plus button|Assign to the approved user|Assign the alert~Open the email~Click Open 360 Plus|The email shows the correct alert information~The button opens the alert|162098, 162099|Partial|
+High|Functional|Verify the Add Task email content|Task assigned to the approved user|Add a task from the alert~Open the email|The email shows the correct information|162408|Partial|
+Medium|Functional|Verify a configured C2 action runs on a test device|Controlled test device|Configure a C2 action~Trigger|The action runs on the test device only|162095|Partial|Never on real devices
+#SHEET Permissions
+Critical|Permission|Verify Note Submitted is hidden when Notes > View is unchecked|Custom role without Notes view|Sign in~{R}|Note Submitted is not offered in Create or Edit Rule|162057|Yes|
+High|Permission|Verify the rule is hidden from the list without Notes > View|Same role|Sign in~Open Rules|The Note Submitted rule is not listed|162106|Yes|
+High|Permission|Verify a custom role with permission sees Note Submitted Action Alerts|Role with alert permissions|Sign in~Open Action Alerts|The alert is visible|161999|Yes|
+High|Permission|Verify the Activity item opens the alert details according to permissions|Custom role|Sign in~Open the Activity item|It opens the alert details (no Access Denied for permitted users)|162476|Yes|

@@ -1,0 +1,16 @@
+﻿resource_action,viewer_observed,editor_observed,owner_observed,limits,evidence_ids
+Baseline,4931 / Viewer / 16681 / 942,4931 / Editor / 16681 / 942,4931 / Owner / 16681 / 942,Sequential roles changed by user; not simultaneous or expiry/revocation test,"PV-001,002,021; ED-001,002,017; OW-001,002,019"
+Project list / New / Delete Project,One assigned; no New/Delete,Same sampled list restriction,Same sampled list; row Export only,Project Owner is not Workspace/Team Admin,"PV-003,004; ED-003; OW-003"
+Same legacy Note Vu123 actions,Export,Edit / Export,Edit / Export / Delete,Same record comparison; Delete not executed,PV-006; ED-004; OW-015
+New Standard Note,New Note not shown,New Note not shown,New Note Standard/Operational Log offered; Standard created,Owner creation verified; other role creation not executed,PV-006; ED-004; OW-004..006
+Edit Title/body/Save UI,Vu123 disabled/read-only,Vu123 enabled after load,Run-owned fixture editable and saved,Owner edit uses new fixture; do not call all fields fully matched,PV-007; ED-005; OW-008..010
+Note Template control,Disabled in Edit Vu123,Disabled in Edit Vu123,Enabled in New; disabled in Edit own fixture,"Lifecycle/state matters, not proof of role-only restriction","PV-007; ED-005; OW-005,008,010"
+Standard Note Save/persistence,Not executed,Blocked on fixture in old run,Create + update + reload/reopen exact title/body verified,Does not retroactively Pass Editor/Viewer; new fixture now retained,"ED-016; OW-006,008..010"
+Direct member administration,No Add; role disabled; empty menu,Same sampled restrictions,"Add Users, role enabled, Remove User offered",No grant/remove executed; inherited rows still restricted,PV-009; ED-007; OW-011
+Same Check-in Rule,Selection/actions disabled,Activate,Activate / Alert Forward / Delete,No activation/forward/delete; Owner unlabeled toolbar not mapped,PV-010; ED-008; OW-012
+Same tracker 108348 Command,Queue only,Composer + IP/SMS type list,Composer observed; queue 0 of 0,"No command, enqueue, ACK or physical state verified",PV-012; ED-010; OW-013
+Same tracker Config,Get/Send Settings enabled,Adds Save As Template,Get / Save As Template / Send All Settings,Viewer UI discrepancy remains open; no action executed,PV-013; ED-011; OW-014
+Unassigned Project 15655 Notes,Redirect own profile,Redirect own profile,Redirect own profile,Sampled UI route containment only,PV-014; ED-012; OW-016
+Unassigned Device 107326,Redirect own profile,Redirect own profile,Redirect own profile,Not exhaustive API/IDOR authorization test,PV-015; ED-013; OW-017
+Workspace Customize,Redirect Manage Devices,Redirect Manage Devices,Redirect Manage Devices,Cannot verify current Hash setting; no export this run,PV-016; ED-014; OW-018
+AI_QA_TEST_ Notes fixture,0 at prior search,0 at prior search,One run-owned Standard Note now created and retained,Later-role visibility/editability must be retested under actual role,"PV-017; ED-015,016; OW-004..010,019"

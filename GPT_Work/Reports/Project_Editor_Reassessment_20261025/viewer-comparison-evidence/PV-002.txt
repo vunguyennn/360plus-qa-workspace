@@ -1,0 +1,16 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/users/user/4931/security".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/users/user/4931/security
+	1 container
+		2 container 360° Plus, ID: mat-mdc-dialog-0
+			3 container
+				4 heading 360° Plus, Value: 2, ID: mat-mdc-dialog-title-0
+					5 text 360° Plus
+				6 heading Powered by the 360° Aware® platform., Value: 4
+					7 text Powered by the  360° Aware
+					8 text ®
+					9 text  platform .
+				10 text Version  5.0.0.942
+				11 link Description: © 2013, 2017-2026 Knowmadics, Inc. All rights reserved., Value: knowmadics.com/
+				12 button Close
+
+The focused UI element is 2 container 360° Plus, ID: mat-mdc-dialog-0

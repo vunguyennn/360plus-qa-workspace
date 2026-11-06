@@ -1,0 +1,77 @@
+1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/templates/device-forwarding
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (collapsed) Manage, Secondary Actions: Expand
+				77 button (expanded) Settings, Secondary Actions: Collapse
+				83 heading Settings, Value: 2
+				85 button Close Settings
+							112 button General
+							113 button Customize
+							114 button Security Policies
+							115 button Templates
+							117 button Tags
+							118 button 3rd Party Integrations
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Workspace Settings, Value: qaweb360plus.360awareqa.com/aware/workspace-settings
+					108 link Description: Templates, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/templates
+					215 link Description: Device Forward, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/templates/device-forwarding
+					216 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					217 button Filter
+						219 text field (settable)
+						220 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						221 button New Config Template
+										230 button Name
+										233 button Description
+										236 button Delivery Method
+										239 button Default
+										242 button Email
+										245 button Format
+										248 button Frequency
+										251 button Zip Payload
+										254 button Zip Password
+										257 button Server
+										260 button Port
+										263 button Maintain Connection
+										266 button Encryption
+										269 button Encryption Key
+										272 button URL
+										275 button Username
+										278 button Password
+										281 button Created
+										284 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											291 pop up button (collapsed) Secondary Actions: Expand
+											297 pop up button (collapsed) Secondary Actions: Expand
+											303 pop up button (collapsed) Secondary Actions: Expand
+											309 pop up button (collapsed) Secondary Actions: Expand
+											315 pop up button (collapsed) Secondary Actions: Expand
+							318 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-22, Secondary Actions: Expand
+						322 button (disabled) First page
+						323 button (disabled) Previous page
+						324 button Next page
+						325 button Last page
+The focused UI element is 1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/templates/device-forwarding

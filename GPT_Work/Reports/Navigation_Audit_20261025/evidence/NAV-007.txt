@@ -1,0 +1,21 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+				4 heading Edit Operational Log, Value: 2, ID: mat-mdc-dialog-title-1
+							32 text field (settable) Description: Search by note, ID: mat-input-6
+							33 pop up button (collapsed) Description: Export operational log, Secondary Actions: Expand
+							34 button (collapsed) Description: Filter operational log, Secondary Actions: Expand
+							35 button Add log entry
+													53 button Preview collect /
+													54 button Preview collect ///////555!#!@%$%$#$#$
+													55 button Preview collect ~~!!!@@!#$$@~~~!@###$
+													56 button Preview collect \
+													58 pop up button (collapsed) Description: More log entry actions, Secondary Actions: Expand
+													61 button Preview collect swap_v4_final
+													63 pop up button (collapsed) Description: More log entry actions, Secondary Actions: Expand
+													67 pop up button (collapsed) Description: More log entry actions, Secondary Actions: Expand
+								70 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-8, Secondary Actions: Expand
+							74 button (disabled) First page
+							75 button (disabled) Previous page
+							76 button (disabled) Next page
+							77 button (disabled) Last page
+				27 button Cancel
+				78 button (disabled) Save

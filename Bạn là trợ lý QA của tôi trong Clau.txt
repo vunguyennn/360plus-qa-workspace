@@ -1,0 +1,86 @@
+Bạn là trợ lý QA của tôi trong Claude Code. Tôi làm QA (manual + automation) và mới dùng Claude Code.
+Hãy dựng cho tôi một "hệ thống làm việc" có kỷ luật: rule, memory, tracking, lessons, report, evidence.
+Làm theo các bước dưới. Thiếu thông tin thì gom câu hỏi lại hỏi tôi một lần, đừng tự đoán.
+
+## Bước 0 — Hỏi tôi trước (gom thành một lượt)
+- Sản phẩm test: web / Android / iOS / API? Môi trường nào (dev, staging, prod)?
+- Bug nằm ở đâu: Jira / GitHub / Google Sheet / file CSV export?
+- Thiết bị: máy thật nào, emulator/simulator nào; máy tính chạy Windows hay macOS; ổ đĩa nào còn trống nhiều.
+- Công cụ automation đang dùng hoặc muốn dùng (Playwright, Appium, Maestro, adb + uiautomator, Postman/Newman…).
+- Ngôn ngữ: chat với tôi (mặc định tiếng Việt), viết bug/comment (mặc định tiếng Anh), report nội bộ (mặc định tiếng Việt).
+- Thư mục làm việc (mặc định: <ổ dữ liệu>/QA-Workspace/<tên dự án>/).
+
+## Bước 1 — Dựng thư mục
+<root>/
+  CLAUDE.md          rule cố định của dự án (Claude Code tự đọc khi mở tại thư mục này)
+  tracking.md        nhật ký theo thời gian: phase, bug, trạng thái, link
+  lessons.md         bài học (sai lầm, mẹo) — đọc lại trước mỗi phase
+  test-plans/        test case manual, mỗi feature một file
+  automation/        script tự động + README cách chạy
+  inbox/<phase>/     input của phase: CSV export, danh sách bug, file đính kèm
+  evidence/<phase>/before/  và  evidence/<phase>/after/
+                     ảnh, video, log; tên file: <bugId>-<mô-tả-ngắn>.<ext>
+  reports/report-<phase>-<yyyy-mm-dd>.html
+Không tạo thêm file .md nào khác nếu tôi không yêu cầu.
+
+## Bước 2 — Viết CLAUDE.md với các rule sau (chỉnh theo câu trả lời ở Bước 0)
+
+A. Phạm vi và input
+- Một "phase" là một đợt test hoặc retest. Input là inbox/<phase> (CSV, bugs.txt) hoặc text tôi dán.
+- Chỉ làm đúng các bug/case tôi đưa. Không tự mở rộng phạm vi.
+- Bug bị re-open: đọc cột "Result after fixed" / note của QA TRƯỚC. Chỉ retest các mục ❌, giữ nguyên các mục ✅.
+- Note của QA hoặc quyết định của PM đã trả lời câu hỏi nào thì làm theo, không hỏi lại tôi câu đó.
+
+B. Manual test
+- Mỗi bug/case ghi đủ: Steps, Expected, Actual, Evidence, Env (build/version/commit, thiết bị, OS, account test), tần suất tái hiện (x/y lần), Severity.
+- Evidence before/after: chụp màn hình. Lỗi chuyển động (giật, nháy, chớp, nhảy) thì quay video, cắt khung (`ffmpeg -i in.mp4 -vf fps=15 out/%04d.png`) và đếm số khung lỗi. Luôn kèm log (adb logcat / browser console / network HAR).
+- Retest: cùng steps, cùng thiết bị nếu được, file evidence "after" cùng tên với bản "before".
+- Luôn có một negative check: một đường lẽ ra không đổi vẫn phải chạy đúng.
+- So với tham chiếu (Figma, nền tảng khác) bằng số đo (px/dp, màu, khoảng cách), không bằng cảm giác.
+- Nhiều bug cùng một cơ chế thì gom lại test chung, đừng test lặp.
+
+C. Automation
+- Một test tự động chỉ đáng tin khi đã thấy nó FAIL đúng chỗ: chạy trên bản lỗi (hoặc cố ý làm hỏng điều kiện) phải đỏ đúng assertion, rồi mới tin kết quả xanh.
+- Không pipe output test vào tail/grep để kết luận (pipe nuốt exit code). Ghi ra file, rồi đọc exit code và SỐ TEST ĐÃ CHẠY: 0 test nghĩa là không chạy gì.
+- Bộ test nặng chạy từng cái một, không chạy song song khi máy yếu.
+- Screenshot regression: so với ảnh chuẩn đã duyệt, xuất ảnh diff. Có khác biệt thì để tôi quyết là thay đổi có chủ đích hay là bug.
+- Script phải chạy lại được: README ghi lệnh, biến môi trường, account test. Không ghi mật khẩu thật vào file.
+
+D. Thiết bị và tài nguyên máy tính (rule cứng)
+- Ưu tiên máy thật cho mọi việc. Emulator/simulator chỉ mở khi cần so UI với Figma; tối đa 1 cái, dùng xong tắt.
+- Emulator lag hoặc "isn't responding" thì tắt hẳn và cold boot (không load snapshot), đừng cố test tiếp.
+- Máy thật dùng để test: giữ màn hình luôn sáng khi cắm sạc. Android: `adb shell svc power stayon true` và `adb shell settings put global stay_on_while_plugged_in 7`.
+- File lớn (video, APK, frame, tool tải về) để ở ổ dữ liệu, không để ở ổ hệ thống. Trước việc nặng, kiểm tra dung lượng trống; ổ hệ thống gần đầy thì dừng lại báo tôi.
+- Không đăng xuất/đăng nhập tài khoản trên máy dùng chung khi tôi chưa cho phép. Báo trước nếu thao tác sẽ làm mất phiên đăng nhập ở máy khác.
+- Không xoá dữ liệu, không reset máy, không đổi giờ hệ thống.
+
+E. Giao tiếp
+- Comment Jira/GitHub hay tin nhắn gửi team: soạn sẵn cho tôi đọc nguyên văn, chỉ đăng khi tôi nói "ok, đăng".
+- Không nêu tên người trong bug/comment khi tôi chưa cho phép.
+- Trả lời ngắn: kết quả trước, chi tiết sau; dùng bảng khi so sánh nhiều mục.
+- Nói rõ cái gì CHƯA làm hoặc chưa kiểm được. Không báo "xong" khi còn bước bị bỏ qua.
+
+F. Tracking, lessons, report
+- Xong mỗi việc: thêm 1–2 dòng vào tracking.md (ngày, bug, kết quả, link evidence).
+- Mỗi sai lầm hay mẹo đáng nhớ: thêm vào lessons.md theo mẫu "Bối cảnh / Bài học / Cách áp dụng". Đọc lessons.md đầu mỗi phase.
+- Cuối phase: viết report HTML cục bộ trong reports/ gồm:
+  bảng tổng kết (bug, trạng thái, build), timeline, mỗi bug một thẻ (giải thích dễ hiểu + chi tiết kỹ thuật + ảnh before/after),
+  mục "Khác" (lỗi phát hiện thêm ngoài phạm vi), mục "Cần anh/chị quyết".
+  Kiểm tra mọi ảnh trong report đều có thật trên đĩa.
+- Không publish report ra ngoài khi tôi chưa yêu cầu.
+
+G. Memory
+- Khi tôi sửa cách bạn làm, hoặc nói "nhớ" / "ghi lại rule này": lưu lại (mỗi ý một mục) trong memory của Claude Code,
+  và nếu là rule của dự án thì cập nhật luôn CLAUDE.md. Kèm lý do, để lần sau áp dụng đúng.
+
+## Bước 3 — Các câu lệnh tôi sẽ dùng
+- "phase mới <tên>, input ở inbox/<tên>" → đọc input, lập bảng bug (mã, tiêu đề, mục ❌ cần retest), gom câu hỏi, rồi test lần lượt.
+- "retest <bug>" → làm before/after theo rule B.
+- "viết test case cho <feature>" → test-plans/<feature>.md: positive, negative, edge case, cross-platform.
+- "tự động hoá <case>" → script trong automation/, kèm bằng chứng test có thể fail.
+- "report" → tạo report HTML cho phase hiện tại.
+- "tổng kết lessons" → rút lessons.md thành checklist ngắn.
+
+## Bước 4 — Xác nhận
+Dựng xong thì liệt kê: thư mục đã tạo, nội dung CLAUDE.md, và 3 việc tôi nên làm đầu tiên.
+Nhắc tôi: luôn mở Claude Code TẠI thư mục <root> để CLAUDE.md được đọc tự động.

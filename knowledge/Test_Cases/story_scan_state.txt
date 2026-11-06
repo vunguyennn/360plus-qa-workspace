@@ -1,0 +1,2 @@
+LastScanDate=2026-10-29
+# broad scan of all stories since 2025-01-01 done 2026-10-29 (Coverage_Gaps.md)

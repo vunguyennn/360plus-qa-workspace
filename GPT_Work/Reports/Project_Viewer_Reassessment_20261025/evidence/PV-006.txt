@@ -1,0 +1,131 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/notes".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/notes
+	1 container
+		2 container
+			3 image Logo
+			4 container
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			362 text 22:10:05 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			16 button Collects
+			17 button Vu CP00 Tablet A7
+			18 container
+				20 button Home
+				21 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					114 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (collapsed) Manage, Secondary Actions: Expand
+			29 container
+				30 heading Project Plural Singu, Value: 2
+					115 text Project Plural Singu
+				31 button Close Project Plural Singu
+				32 container
+					116 container scrollable content
+						117 container
+							118 text GENERAL
+							119 button Overview
+							121 button Controller
+							122 button Devices
+							123 button Map Elements
+							124 button Alerts
+							125 text EVIDENCE
+							126 button Collects
+							127 button Files
+							128 button Notes
+								140 text Notes
+							129 button Warrants
+							130 button Target Plural
+							131 text ANALYTICS
+							132 button Dashboards
+							133 button Reports
+							134 text SETTINGS
+							135 button Details
+							136 button Rules
+							137 button Members Plural
+							138 button Offline Maps
+				50 container
+					51 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					52 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					53 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					54 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard
+					55 button Export Project Singular Feg Data
+					56 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					141 button Filter
+					142 container
+						143 text field (settable) Value: Vu123, ID: mat-input-8
+						338 button
+						144 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						145 container scrollable content
+							146 table cdk-drop-list-2
+								147 row
+									148 cell
+										149 container
+											150 checkbox (settable, integer) Description: Bulk Select, Value: 0, ID: mat-mdc-checkbox-24-input
+											151 text Bulk Select
+									152 cell
+										153 button Title
+											154 text Title
+									155 cell
+										156 button Type
+											157 text Type
+									158 cell
+										159 button Note
+											160 text Note
+									161 cell
+										162 button Created by
+											163 text Created by
+									164 cell
+										165 button Created
+											166 text Created
+									167 cell
+										168 button Last Update
+											169 text Last Update
+									170 cell
+										171 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+								339 row
+									340 cell
+										341 container
+											342 checkbox (settable, integer) Description: Note Select, Value: 0, ID: mat-mdc-checkbox-42-input
+											343 text Note Select
+									344 cell
+										345 text Vu123
+									346 cell
+										347 text Standard
+									348 cell
+										349 text Vu Nguyen Testing' User 23
+									350 cell
+										351 text 2026-09-14
+									352 cell
+										353 pop up button (expanded) Description: Quick Actions, Secondary Actions: Collapse
+						327 text Items per page:
+						328 container
+							329 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-7, Secondary Actions: Expand
+								330 container
+									331 text 10
+						332 text 1 - 1 of 1
+						333 button (disabled) First page
+						334 button (disabled) Previous page
+						335 button (disabled) Next page
+						336 button (disabled) Last page
+		354 menu mat-menu-panel-61
+			355 (expanded) Export, Secondary Actions: Collapse
+				356 text Export
+		357 menu mat-menu-panel-62
+			358 PDF
+				359 text PDF
+			360 Word
+				361 text Word
+
+The focused UI element is 355 (expanded) Export, Secondary Actions: Collapse

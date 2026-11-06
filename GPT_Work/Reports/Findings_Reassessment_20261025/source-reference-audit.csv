@@ -1,0 +1,205 @@
+﻿source,line,target,status
+QA_ASSESSMENT_PLAN.md,11,10_Source_Precedence_and_QA_Loading.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,19,02_Security_and_Spaces.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,27,08_Devices_and_Integrations.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,35,02_Security_and_Spaces.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,43,04_Interactive_Dashboards.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,51,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,59,03_Settings_DateTime_and_Dependencies.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,67,01_Navigation_and_Common_UI.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,75,04_Interactive_Dashboards.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,83,KNOWLEDGE_GAPS.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,91,08_Devices_and_Integrations.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,99,09_Reach_Broadcast.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,107,11_Portal_Administration.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,115,KNOWLEDGE_GAPS.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,123,01_Navigation_and_Common_UI.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,123,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,133,01_Navigation_and_Common_UI.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,133,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,143,01_Navigation_and_Common_UI.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,143,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,153,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,153,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,163,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,163,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,173,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,173,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,183,09_Reach_Broadcast.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,183,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,193,09_Reach_Broadcast.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,193,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,203,09_Reach_Broadcast.md,Exact root source name present
+QA_ASSESSMENT_PLAN.md,203,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,13,01_Navigation_and_Common_UI.md,Exact root source name present
+QA_LEARNING_PATH.md,13,references/markdown/01_Navigation_and_Common_UI.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,13,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,29,02_Security_and_Spaces.md,Exact root source name present
+QA_LEARNING_PATH.md,29,references/markdown/02_Security_and_Spaces.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,29,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,45,08_Devices_and_Integrations.md,Exact root source name present
+QA_LEARNING_PATH.md,45,references/markdown/08_Devices_and_Integrations.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,45,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,61,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+QA_LEARNING_PATH.md,61,references/markdown/05_Map_Collects_and_LiveLinks.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,61,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,79,03_Settings_DateTime_and_Dependencies.md,Exact root source name present
+QA_LEARNING_PATH.md,79,references/markdown/03_Settings_DateTime_and_Dependencies.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,79,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,95,04_Interactive_Dashboards.md,Exact root source name present
+QA_LEARNING_PATH.md,95,references/markdown/04_Interactive_Dashboards.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,95,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,111,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+QA_LEARNING_PATH.md,111,references/markdown/05_Map_Collects_and_LiveLinks.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,111,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,127,06_Alerts_and_Rules.md,Exact root source name present
+QA_LEARNING_PATH.md,127,references/markdown/06_Alerts_and_Rules.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,127,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,145,09_Reach_Broadcast.md,Exact root source name present
+QA_LEARNING_PATH.md,145,references/markdown/09_Reach_Broadcast.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,145,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,161,07_Reports_Exports_and_Audit.md,Exact root source name present
+QA_LEARNING_PATH.md,161,references/markdown/07_Reports_Exports_and_Audit.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,161,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,177,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+QA_LEARNING_PATH.md,177,references/markdown/05_Map_Collects_and_LiveLinks.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,177,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_LEARNING_PATH.md,193,08_Devices_and_Integrations.md,Exact root source name present
+QA_LEARNING_PATH.md,193,references/markdown/08_Devices_and_Integrations.md,Basename present; original path not proven
+QA_LEARNING_PATH.md,193,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+QA_NAVIGATION_GUIDE.md.txt,1781,references/guides/redesign-navigation-menu.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1781,references/markdown/01_Navigation_and_Common_UI.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1783,references/guides/redesign-security-model-and-roles.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1783,references/markdown/02_Security_and_Spaces.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1785,references/guides/redesign-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1785,references/markdown/03_Settings_DateTime_and_Dependencies.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1787,references/guides/redesign-dashboards.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1787,references/markdown/04_Interactive_Dashboards.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1789,references/guides/redesign-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1789,references/markdown/05_Map_Collects_and_LiveLinks.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1791,references/guides/redesign-collects.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1791,references/markdown/05_Map_Collects_and_LiveLinks.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1793,references/guides/redesign-navigation-menu.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1793,references/markdown/05_Map_Collects_and_LiveLinks.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1795,references/guides/redesign-rules.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1795,references/markdown/06_Alerts_and_Rules.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1797,references/guides/redesign-alert-center.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1797,references/markdown/06_Alerts_and_Rules.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1799,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1799,references/markdown/07_Reports_Exports_and_Audit.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1801,references/guides/redesign-manage-devices.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1801,references/markdown/08_Devices_and_Integrations.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1803,references/guides/360reach.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1803,references/markdown/09_Reach_Broadcast.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1805,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1807,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1809,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1811,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1813,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1815,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1817,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1819,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1821,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1823,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1825,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1827,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1829,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1831,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1833,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1835,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1837,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1839,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1841,references/guides/redesign-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1843,references/guides/redesign-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1845,references/guides/redesign-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1847,references/guides/redesign-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1849,references/guides/redesign-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1851,references/guides/redesign-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1853,references/guides/redesign-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1855,references/guides/redesign-navigation-menu.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1857,references/guides/redesign-navigation-menu.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1859,references/guides/redesign-navigation-menu.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1861,references/guides/redesign-navigation-menu.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1863,references/guides/redesign-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1865,references/guides/redesign-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1867,references/guides/360reach.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1869,references/guides/360reach.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1877,coverage/A-01-users.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1879,coverage/A-02-playback.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1881,coverage/A-03-teams.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1883,coverage/A-04-devices.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1885,coverage/A-05-subsites.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1887,coverage/A-06-project.md,Basename present; original path not proven
+QA_NAVIGATION_GUIDE.md.txt,1889,coverage/A-07-sites.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1891,coverage/A-08-alert-center.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1893,coverage/A-09-tracker.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1895,coverage/A-10-activity.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1897,coverage/A-11-dashboard.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1899,coverage/A-12-rules.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1901,coverage/A-13-main-collects.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1903,coverage/A-14-security.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1905,coverage/A-15-share-live-link.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1907,coverage/A-16-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1909,coverage/A-17-live-link-on-grid.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1911,coverage/A-18-collect-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1913,coverage/A-19-reports-analytics.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1915,coverage/A-20-3d-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1917,coverage/A-21-map.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1919,coverage/A-22-protect.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1921,coverage/A-23-kml-network-link.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1923,coverage/A-24-switch-workspace.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1925,coverage/A-25-fema-ipaws.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1927,coverage/A-26-map-elements.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1929,coverage/A-27-chat.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1931,coverage/A-28-popups-change.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1933,coverage/A-29-product-configuration.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1935,coverage/A-30-command-app-name.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1937,coverage/A-31-alerts-and-notifications-list.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1939,coverage/A-32-numeric-info-badge.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1941,coverage/A-33-sign-in-page.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1943,coverage/A-34-home-screen.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1945,coverage/A-35-smart-search.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1947,coverage/A-36-favorite.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1949,coverage/A-37-task-lists.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1951,coverage/A-38-resources.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1953,coverage/P-01-overview.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1955,coverage/P-02-workspaces.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1957,coverage/P-03-portal-users.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1959,coverage/P-04-integrations-global-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1961,coverage/P-05-mapping-providers-g-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1963,coverage/P-06-security-g-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1965,coverage/P-07-trackers-g-settings.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1967,coverage/P-08-services.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1969,coverage/P-09-audit-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1971,coverage/P-10-reports.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1973,coverage/P-11-rules.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1975,coverage/P-12-security.md,No matching source name among current 40
+QA_NAVIGATION_GUIDE.md.txt,1977,coverage/P-13-system-notifications.md,No matching source name among current 40
+README.md,7,10_Source_Precedence_and_QA_Loading.md,Exact root source name present
+README.md,7,KNOWLEDGE_GAPS.md,Exact root source name present
+README.md,8,FEATURE_KNOWLEDGE_MAP.md,Exact root source name present
+README.md,16,01_Navigation_and_Common_UI.md,Exact root source name present
+README.md,17,02_Security_and_Spaces.md,Exact root source name present
+README.md,18,03_Settings_DateTime_and_Dependencies.md,Exact root source name present
+README.md,19,04_Interactive_Dashboards.md,Exact root source name present
+README.md,20,05_Map_Collects_and_LiveLinks.md,Exact root source name present
+README.md,21,06_Alerts_and_Rules.md,Exact root source name present
+README.md,22,07_Reports_Exports_and_Audit.md,Exact root source name present
+README.md,23,08_Devices_and_Integrations.md,Exact root source name present
+README.md,24,09_Reach_Broadcast.md,Exact root source name present
+README.md,25,10_Source_Precedence_and_QA_Loading.md,Exact root source name present
+README.md,26,11_Portal_Administration.md,Exact root source name present
+README.md,27,12_Additional_Checklist_Coverage.md,Exact root source name present
+README.md,28,FEATURE_KNOWLEDGE_MAP.md,Exact root source name present
+README.md,29,BUSINESS_RULE_REGISTRY.md,Exact root source name present
+README.md,30,QA_NAVIGATION_GUIDE.md,No matching source name among current 40
+README.md,31,QA_LEARNING_PATH.md,Exact root source name present
+README.md,32,QA_ASSESSMENT_PLAN.md,Exact root source name present
+README.md,33,KNOWLEDGE_INVENTORY.md,Exact root source name present
+README.md,34,KNOWLEDGE_AUDIT_REPORT.md,Exact root source name present
+README.md,35,KNOWLEDGE_GAPS.md,Exact root source name present
+README.md,36,EXCEL_COVERAGE_CATALOG.md,Exact root source name present
+README.md,37,SOURCE_CATALOG.md,Exact root source name present
+README.md,38,DEVICE_REFERENCE_LINKS.md,Exact root source name present
+README.md,39,CHANGELOG.md,Exact root source name present
+README.md,40,VALIDATION_REPORT.md,Exact root source name present

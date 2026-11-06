@@ -1,0 +1,12 @@
+MỤC 2 - BẢN ĐỀ XUẤT SAU PROJECT OWNER RUN
+25/10/2026; chưa áp vào cloud source
+
+P0 - Approved Requirements vẫn cần mapping hiện hành. Ba Project roles đã có bằng chứng cùng user/Project/build và matched legacy Note/Rule/tracker. Owner Standard Note create/update/persistence đã chạy, nhưng không suy ra mọi CRUD hoặc approved permissions. Ưu tiên xác nhận per-action AC và Viewer Config Get/Send exception.
+
+P0 - Source retrieval/alias vẫn mở. Prior reference audit 204 links và tên guide .md/.md.txt cần source index/fallback có locator được mở lại trong Project. Owner UI testing không thay cho document retrieval validation; offline package PASS không chứng minh source accessibility hiện tại.
+
+P1 - Curriculum có thể nâng bằng case study Viewer-Editor-Owner và fixture thực. Phải phân biệt content editing, Project membership administration, Workspace settings và scope; thêm template New/Edit và actual payload/reload lessons. Các nhánh chưa thực thi vẫn giữ Not Tested.
+
+P1 - Permission/fixture coverage cải thiện một phần: 19 Owner checkpoints và 15 comparison rows; một Standard Note synthetic thật đã được giữ cho role regression. Owner persistence Pass không retroactively Pass Editor hoặc Viewer. Delete/grants/rule/device execution, Portal roles, export contracts, current approved matrix và ACK vẫn mở; Viewer Config UI discrepancy chưa được đóng.
+
+Đoạn này là bản đề xuất để maintainer review và cập nhật Knowledge audit report. Chưa sửa ChatGPT conversation/Sources, CLAUDE.md, .claude hoặc shared knowledge. Knowledge mới, manifest và pointer được lưu trong GPT_Work.

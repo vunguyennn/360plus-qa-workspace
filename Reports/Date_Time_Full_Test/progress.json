@@ -1,0 +1,20 @@
+﻿{
+    "restored":  true,
+    "modesTested":  [
+                        "12-hour",
+                        "24-hour"
+                    ],
+    "total":  85,
+    "restoreVerified":  true,
+    "original":  {
+                     "dateFormat":  "DD-MM-YYYY",
+                     "timeZone":  "UTC-11",
+                     "timeFormat":  "12-hour",
+                     "dst":  true
+                 },
+    "counts":  {
+                   "NOT TESTED":  46,
+                   "PASS":  32,
+                   "BLOCKED":  7
+               }
+}

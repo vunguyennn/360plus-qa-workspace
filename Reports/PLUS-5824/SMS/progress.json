@@ -1,0 +1,21 @@
+﻿{
+    "remaining":  [
+                      "TC03",
+                      "TC05",
+                      "TC09",
+                      "TC20"
+                  ],
+    "codeMatch":  true,
+    "counts":  {
+                   "NOT TESTED":  2,
+                   "PASS":  15,
+                   "N/A":  1,
+                   "BLOCKED":  2
+               },
+    "smsReceived":  2,
+    "devices":  [
+                    "AI_QA_TEST_INVITE_EMAIL_01 (reused)",
+                    "AI_QA_TEST_SMS_01"
+                ],
+    "task":  "PLUS-5824 SMS"
+}

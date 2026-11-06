@@ -1,0 +1,137 @@
+﻿{
+    "xlsxName":  "PLUS_6000_Resolved_Retest_2.xlsx",
+    "mdName":  "PLUS_6000_Resolved_Retest_2.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Story",
+                                        "162320 PLUS-6000 R5.0 Projects \u003e [Project] \u003e Notes \u003e Operational Log"
+                                    ],
+                                    [
+                                        "Build",
+                                        "5.0.0.895 (Avatar \u003e About)"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://qaweb360plus.360awareqa.com/ Project Plural Singu 15655"
+                                    ],
+                                    [
+                                        "Account",
+                                        "ntranhoang.vu@gmail.com"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-21 16:43"
+                                    ],
+                                    [
+                                        "Resolved bugs retested",
+                                        "5"
+                                    ],
+                                    [
+                                        "PASS",
+                                        "4"
+                                    ],
+                                    [
+                                        "FAIL",
+                                        "1 (163105 reactivated)"
+                                    ],
+                                    [
+                                        "Test data",
+                                        "Note AI_QA_TEST_RETEST6000_DELETE (kept, 1 entry)"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Retest",
+                       "rows":  [
+                                    [
+                                        "Bug ID",
+                                        "Title",
+                                        "State before",
+                                        "Verdict",
+                                        "Result / Notes",
+                                        "Evidence",
+                                        "ADO action"
+                                    ],
+                                    [
+                                        "163105",
+                                        "Operational Log: Collect names cannot be clicked individually",
+                                        "Resolved",
+                                        "FAIL",
+                                        "Collect Name cell is plain text \"1 +2\": no link/button/pointer; clicking 1 or +2 opens nothing; no tooltip with other names",
+                                        "Evidence\\163105_Build895_collect_name_not_clickable.png",
+                                        "Set Active (reason Not fixed) + comment with build 5.0.0.895 and inline evidence; verified after reload"
+                                    ],
+                                    [
+                                        "163106",
+                                        "Operational Log: columns and Collect details clipped",
+                                        "Resolved",
+                                        "PASS",
+                                        "Header now \"Date \u0026 Time Created\"; at 1707x748 all 6 columns fit (no horizontal overflow), long note ellipsized, Collect Type fully visible, Collect Name condensed as \"1 +2\". Viewport differs from original 1536x674",
+                                        "",
+                                        "None"
+                                    ],
+                                    [
+                                        "163219",
+                                        "Create/Edit: no confirmation when deleting a log entry",
+                                        "Resolved",
+                                        "PASS",
+                                        "Confirm dialog \"Delete selected operational log ...\" shown in both New and Edit modes",
+                                        "Evidence\\163219_Build895_delete_confirmation_shown.jpg",
+                                        "None"
+                                    ],
+                                    [
+                                        "163222",
+                                        "Create/Edit: paginator not updated after delete",
+                                        "Resolved",
+                                        "PASS",
+                                        "3 entries -\u003e delete -\u003e \"1 - 2 of 2\" (New mode); 2 -\u003e delete -\u003e \"1 - 1 of 1\" (Edit mode)",
+                                        "Evidence\\163222_Build895_paginator_1-2_of_2.jpg",
+                                        "None"
+                                    ],
+                                    [
+                                        "163232",
+                                        "Spaces-only Title gives generic save error",
+                                        "Resolved",
+                                        "PASS",
+                                        "Spaces-only Title: Next disabled, cannot proceed; no explicit inline text error shown (field highlighted only)",
+                                        "Evidence\\163232_Build895_spaces_title_Next_disabled.png",
+                                        "None"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Excluded",
+                       "rows":  [
+                                    [
+                                        "Bug ID",
+                                        "State",
+                                        "Reason"
+                                    ],
+                                    [
+                                        "163109",
+                                        "Active",
+                                        "Excluded: Active bug (timestamps vs UTC-5). Observed again: default 04:39 vs saved 03:39, not retested"
+                                    ],
+                                    [
+                                        "163220",
+                                        "Active",
+                                        "Excluded"
+                                    ],
+                                    [
+                                        "163250",
+                                        "Active",
+                                        "Excluded"
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\PLUS_6000_Resolved_Retest_2",
+    "markdown":  "# PLUS-6000 Resolved bug retest (build 5.0.0.895)\n4 PASS (163106, 163219, 163222, 163232), 1 FAIL (163105 -\u003e Active with comment + evidence).\nExcluded Active: 163109, 163220, 163250."
+}

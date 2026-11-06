@@ -1,0 +1,67 @@
+1 AXWebArea Reports | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/reports-and-analytics/rf-survey-report
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (expanded) Reports, Secondary Actions: Collapse
+				38 button (collapsed) Manage, Secondary Actions: Expand
+				39 button (collapsed) Settings, Secondary Actions: Expand
+					56 heading Reports & Analytics, Value: 2
+					58 button Close Reports & Analytics
+							61 button Report Subscriptions
+							63 button Common Stops
+							64 button History
+							65 button Location Based Services
+							66 button Stops
+							68 button Alerts
+							69 button Events
+							71 button Chat
+							72 button Collects Detail
+							73 button Collects Summary
+							74 button Logs
+							75 button RF Survey
+							77 button Device Forward
+							78 button Live Links
+							80 button All Events
+							81 button Access Control
+							82 button Login
+							83 button Record Management
+							85 button Sharing & Downloads
+					86 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					87 link Description: Reports & Analytics, Value: qaweb360plus.360awareqa.com/aware/reports-and-analytics
+					88 link Description: RF Survey, Value: qaweb360plus.360awareqa.com/aware/reports-and-analytics/rf-survey-report
+					90 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					609 button 2 filters applied
+						611 text field (settable) mat-input-75
+								623 button Legend
+									629 button
+								630 link leafletjs.com/
+											696 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+								700 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-64, Secondary Actions: Expand
+							704 button (disabled) First page
+							705 button (disabled) Previous page
+							706 button (disabled) Next page
+							707 button (disabled) Last page
+The focused UI element is 75 button RF Survey

@@ -1,0 +1,107 @@
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/devices
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (expanded) Manage, Secondary Actions: Collapse
+				77 button (collapsed) Settings, Secondary Actions: Expand
+				83 heading Manage, Value: 2
+				85 button Close Manage
+							90 button Devices
+							93 button KML Network Links
+							94 button Live Links
+							95 button Map Elements
+							97 button FEMA IPAWS
+							99 button Users
+							101 button Sites qaweb360plus
+							102 button Subsites Plural
+							103 button Teams Flural
+							104 button Project Plural Singu
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/devices
+					108 link Description: Devices, Value: qaweb360plus.360awareqa.com/aware/manage/devices
+					109 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					110 button Filter
+						126 text field (settable)
+						127 heading 2
+						128 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						213 pop up button (collapsed) Description: New Device, Secondary Actions: Expand
+										220 button Device Name
+										223 button Device Type
+										226 button Status
+										229 button Fixed Asset ID
+										232 button Target Singular
+										235 button Device Template
+										238 button Home Screen
+										243 button Site Custom/Team Singular
+										246 button Subsite Singular/Project Singular Feg
+										251 button Frequency
+										254 button Transmit Power
+										257 button Antenna Type
+										260 button Polarization
+										263 button Tags
+										266 button Manufacturer
+										269 button Device Model
+										272 button OS Version
+										275 button Serial
+										280 button Phone
+										283 button Carrier
+										286 button Invite Code
+										289 button Version Number
+										292 button Locations
+										295 button Created
+										298 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											320 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											347 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											392 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											427 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											454 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											497 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											540 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											569 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											598 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											641 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											674 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											709 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											761 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											798 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											833 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											865 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											894 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											939 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											972 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											999 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1026 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1053 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1092 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1131 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1170 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							200 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-5, Secondary Actions: Expand
+						204 button (disabled) First page
+						205 button (disabled) Previous page
+						206 button Next page
+						207 button Last page
+The focused UI element is 19 button Devices

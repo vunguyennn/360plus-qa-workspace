@@ -1,0 +1,29 @@
+﻿{
+    "restoration":  "SUCCEEDED (Description empty verified after reload)",
+    "counts":  {
+                   "NOT TESTED":  1,
+                   "PASS":  9,
+                   "FAIL":  1,
+                   "BLOCKED":  1
+               },
+    "blocked":  [
+                    "TC10"
+                ],
+    "completed":  [
+                      "TC01",
+                      "TC02",
+                      "TC03",
+                      "TC04",
+                      "TC05",
+                      "TC06",
+                      "TC07",
+                      "TC08",
+                      "TC09",
+                      "TC12"
+                  ],
+    "role":  "Technical 7",
+    "notTested":  [
+                      "TC11"
+                  ],
+    "task":  "PLUS-6065"
+}

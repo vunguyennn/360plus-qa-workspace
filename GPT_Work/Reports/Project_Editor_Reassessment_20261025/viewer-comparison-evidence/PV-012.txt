@@ -1,0 +1,97 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/devices/device/108348/command?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/devices/device/108348/command?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices
+	1 container
+		2 container
+			3 image Logo
+			4 container
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			72 text 22:13:14 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			16 button Collects
+			17 button Vu CP00 Tablet A7
+			18 container
+				19 button Home
+				20 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					21 text Project Plural Singu
+				22 button (collapsed) Alert Center, Secondary Actions: Expand
+				23 button Collects
+				24 button Dashboards
+				25 button Map
+				26 button (collapsed) Reports, Secondary Actions: Expand
+				27 button (collapsed) Manage, Secondary Actions: Expand
+			28 container
+				29 heading Project Plural Singu, Value: 2
+					30 text Project Plural Singu
+				31 button Close Project Plural Singu
+				32 container
+					33 container scrollable content
+						34 container
+							35 text GENERAL
+							36 button Overview
+							37 button Controller
+							38 button Devices
+								58 text Devices
+							39 button Map Elements
+							40 button Alerts
+							41 text EVIDENCE
+							42 button Collects
+							43 button Files
+							44 button Notes
+							45 button Warrants
+							46 button Target Plural
+							47 text ANALYTICS
+							48 button Dashboards
+							49 button Reports
+							50 text SETTINGS
+							51 button Details
+							53 button Rules
+							54 button Members Plural
+							55 button Offline Maps
+				60 container
+					61 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					73 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					74 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					75 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/devices
+					76 link Description: MetOcean ST826H, Value: qaweb360plus.360awareqa.com/aware/devices/device/108348/command?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices
+					63 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					64 container
+						65 tab group
+							66 container
+								67 tab (selectable, settable, boolean) Overview, ID: mat-tab-link-10, Value: 0
+Overview
+								68 tab (selected, settable, boolean) Command, ID: mat-tab-link-11, Value: 1
+Command
+								69 tab (selectable, settable, boolean) Config, ID: mat-tab-link-12, Value: 0
+Config
+								70 tab (selectable, settable, boolean) Log, ID: mat-tab-link-13, Value: 0
+Log
+								71 tab (selectable, settable, boolean) Setup, ID: mat-tab-link-14, Value: 0
+Setup
+						77 container Description: Command, ID: mat-tab-nav-panel-4
+							78 container
+								79 button (expanded) Command Queue, ID: mat-expansion-panel-header-8, Secondary Actions: Collapse
+								80 container Command Queue, ID: cdk-accordion-child-8
+									81 container
+										82 pop up button (disabled, collapsed) Description: Export, Secondary Actions: Expand
+										83 heading No command queue, Value: 3
+											84 text No command queue
+										85 text Items per page:
+										86 container
+											87 combo box (collapsed) Items per page:, Value: 25, ID: mat-select-18, Secondary Actions: Expand
+												88 container
+													89 text 25
+										90 text 0 of 0
+										91 button (disabled) First page
+										92 button (disabled) Previous page
+										93 button (disabled) Next page
+										94 button (disabled) Last page
+
+The focused UI element is 0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/devices/device/108348/command?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices

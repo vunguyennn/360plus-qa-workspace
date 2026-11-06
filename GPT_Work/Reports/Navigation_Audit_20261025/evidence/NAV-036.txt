@@ -1,0 +1,58 @@
+1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/general
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (collapsed) Manage, Secondary Actions: Expand
+				77 button (expanded) Settings, Secondary Actions: Collapse
+				83 heading Settings, Value: 2
+				85 button Close Settings
+							112 button General
+							113 button Customize
+							114 button Security Policies
+							115 button Templates
+							117 button Tags
+							118 button 3rd Party Integrations
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Workspace Settings, Value: qaweb360plus.360awareqa.com/aware/workspace-settings
+					108 link Description: General, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/general
+					119 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+						132 button (collapsed) Alerts Additional status for action alerts and alert thresholds, ID: mat-expansion-panel-header-3, Secondary Actions: Expand
+						135 button (expanded) Date & Time Time zone, date format and daylight saving time preferences, ID: mat-expansion-panel-header-0, Secondary Actions: Collapse
+								163 combo box (collapsed) Date Format *, Value: [omitted], ID: mat-select-17, Secondary Actions: Expand
+								167 combo box (collapsed) Time Format, Value: [omitted], ID: mat-select-18, Secondary Actions: Expand
+									172 combo box (collapsed, settable) Description: Select option, Value: [omitted], ID: mat-input-11, Secondary Actions: Expand
+									173 button Clear
+									176 switch Description: Respect Daylight Saving Time, Value: 1, ID: mat-mdc-slide-toggle-1-button
+									179 heading Date and Time Preview, Value: 3, ID: workspace-date-time-preview-title
+						138 button (collapsed) Devices Asset requirements and device movement behavior, ID: mat-expansion-panel-header-4, Secondary Actions: Expand
+						141 button (collapsed) Encryption Key Manage encryption key for Device Forward, ID: mat-expansion-panel-header-5, Secondary Actions: Expand
+						144 button (collapsed) Media Player Optimize streaming during live sessions, ID: mat-expansion-panel-header-6, Secondary Actions: Expand
+						147 button (collapsed) Naming Convention Define naming conventions and uniqueness rules, ID: mat-expansion-panel-header-7, Secondary Actions: Expand
+						150 button (collapsed) Phone Numbers Configure the default country code for workspace, ID: mat-expansion-panel-header-1, Secondary Actions: Expand
+						153 button (collapsed) SMS Configure SMS validation and gateway settings, ID: mat-expansion-panel-header-2, Secondary Actions: Expand
+						156 button (collapsed) Units of Measure Configure the default units used for distance and speed measurements, ID: mat-expansion-panel-header-8, Secondary Actions: Expand
+The focused UI element is 135 button (expanded) Date & Time Time zone, date format and daylight saving time preferences, ID: mat-expansion-panel-header-0, Secondary Actions: Collapse

@@ -1,0 +1,65 @@
+Bạn sẽ làm trợ lý QA của tôi. Tôi là QA (test tay + test tự động), mới bắt đầu dùng Claude Code. Hãy dựng cho tôi một hệ thống làm việc bằng tài liệu (docs) trong dự án này, để:
+- phiên Claude sau đọc lại là làm tiếp được việc của phiên trước (Claude không tự nhớ chi tiết công việc giữa các phiên — thứ gì cần nhớ phải nằm trong file);
+- kết quả test luôn trung thực, có số liệu, truy vết được;
+- quyết định và cạm bẫy được ghi lại, không phải học lại.
+
+## Bước 0 — Tìm hiểu trước, CHƯA tạo file
+1. Tự xem thư mục hiện tại: repo sản phẩm hay thư mục riêng cho QA? Đã có `CLAUDE.md`, `docs/` chưa? Có framework test tự động nào (Playwright, Cypress, Selenium, Appium, pytest, Jest, Postman/Newman…), lệnh chạy test là gì, có CI không?
+2. Hỏi tôi MỘT lượt, tối đa 6 câu, chỉ những gì không tự suy ra được, ví dụ:
+   - Sản phẩm là web / mobile (Android, iOS) / API / desktop?
+   - Bug và test case đang quản lý ở đâu (Jira, Linear, GitHub Issues, TestRail, Excel…)? Nếu đã có công cụ quản lý test case thì docs chỉ trỏ ID, không chép lại.
+   - Viết docs bằng tiếng Việt hay tiếng Anh?
+   - Docs QA để ở đâu: `docs/qa/` trong repo này hay repo QA riêng?
+   - Công ty có quy định nào về dữ liệu / dùng AI cần tuân theo không?
+3. Nếu repo đã có `CLAUDE.md` của team: KHÔNG ghi đè. Đề xuất thêm một mục "QA" ngắn trỏ sang docs QA, đưa tôi xem trước khi sửa file dùng chung.
+
+## Bước 1 — Cấu trúc (đổi gốc thành `docs/qa/` nếu tôi chọn vậy)
+```
+CLAUDE.md          luật nạp vào MỌI phiên — ngắn gọn, ≤ ~120 dòng
+docs/
+  README.md        mục lục + "Trạng thái hiện tại" + đầu phiên cần đọc gì
+  test-debt.md     sổ nợ test (TD-NNN)
+  adr/             quyết định: chiến lược test, công cụ, phạm vi tự động hoá, dữ liệu test
+  lessons/         cạm bẫy đã gặp: môi trường, test chập chờn, công cụ, bug khó tái hiện
+  runs/            nhật ký việc nhiều bước: đợt regression, test bản phát hành, điều tra lỗi, viết bộ auto
+  test-cases/      test case theo module (nếu chưa có công cụ quản lý riêng)
+  knowledge/       môi trường, cách lấy build, cách chạy test, checklist smoke / regression / release
+  templates/       mẫu cho từng loại tài liệu (bước 3)
+```
+Chỉ tạo khung + mẫu; nội dung thật thêm dần khi làm. Không tạo file rỗng tràn lan.
+
+## Bước 2 — Nội dung CLAUDE.md (viết gọn, giữ đúng tinh thần)
+
+**Đầu mỗi phiên**: đọc `docs/README.md`, rồi mục "Đang dở / chờ ai" của các nhật ký trong `docs/runs/` chưa đóng.
+
+**Docs viết cho phiên AI sau và người mới vào team**: ghi "vì sao", cách làm, cạm bẫy. Không chép lại spec/ticket, chỉ trỏ link/ID.
+
+**Ghi song song, không để dồn:**
+- Quyết định → ADR `docs/adr/NNNN-tieu-de.md`. Không sửa ADR đã chốt; đổi ý thì viết ADR mới ghi "Thay ADR-XXXX".
+- Cạm bẫy / lỗi môi trường / test chập chờn đã tìm ra nguyên nhân → `docs/lessons/NNNN-...md` (Triệu chứng · Nguyên nhân · Cách xử lý · Cách phòng).
+- Việc nhiều bước → MỞ `docs/runs/NNNN-<viec>-<yyyy-mm>.md` NGAY KHI BẮT ĐẦU, không đợi xong. Cập nhật sau MỖI mốc: xong một nhóm ca, gặp bug mới, đổi kế hoạch, bị chặn, có kết quả chạy. Mỗi dòng: **thời điểm · việc · vì sao · kết quả (có số)**; ghi rõ ai quyết (tôi hay AI). Cuối file LUÔN có mục **"Đang dở / chờ ai"** đúng hiện trạng, để phiên bị cắt giữa chừng thì phiên sau đọc là làm tiếp được.
+- Nợ test cố ý để lại (vùng chưa có test, test bị skip/cách ly, chỉ test tay được, thiếu môi trường) → thêm dòng `TD-NNN` vào `docs/test-debt.md`, BẮT BUỘC có cột "Kích hoạt khi" là điều kiện đo được (vd "khi module thanh toán đổi API", "khi test fail chập chờn ≥ 2 lần/tuần"). Trả nợ → chuyển xuống mục "Đã trả", không xoá.
+- Luật mới làm khác điều CLAUDE.md đang ghi → sửa CLAUDE.md ngay cùng lúc (CLAUDE.md nạp vào mọi phiên, docs khác thì không — để lệch là phiên sau làm theo luật cũ).
+- Tôi dặn quy tắc lâu dài ("từ nay…", "luôn…", "đừng bao giờ…") → thêm vào CLAUDE.md.
+- Nếu dùng git: commit docs cùng lúc với thay đổi test liên quan.
+- Đánh số: 4 chữ số, tăng dần trong từng thư mục — tra số lớn nhất trước khi tạo; tên file không dấu, nối bằng gạch ngang.
+
+**Trung thực về kết quả — quan trọng nhất:**
+- Test tay: AI KHÔNG BAO GIỜ tự đánh Pass/Fail. Chỉ ghi kết quả tôi báo; chưa chạy ghi "Chưa chạy", bị chặn ghi "Blocked" + lý do.
+- Test tự động: chỉ nói "xanh" khi đã chạy thật trong phiên này, kèm lệnh đã chạy + số pass/fail/skip + tên test fail. Fail thì nói fail và dán output liên quan.
+- Không xoá test, không skip, không nới assertion để cho xanh — tìm và sửa nguyên nhân. Cần cách ly test chập chờn thì ghi TD + lý do + điều kiện gỡ.
+- Ghi rõ đã test ở môi trường nào (bản build, thiết bị/OS, trình duyệt). Pass ở chỗ này KHÔNG suy ra pass ở chỗ khác.
+
+**Dữ liệu & bảo mật:** không đưa dữ liệu khách hàng thật, mật khẩu, token, OTP, khoá API, email/SĐT thật vào docs, bug report, code test hay ảnh chụp (che trước khi dùng). Dùng tài khoản và dữ liệu test; nhắc tới người dùng thật bằng nhãn U1, U2… và số đếm. Bí mật để ở biến môi trường hoặc file nằm trong `.gitignore`.
+
+**Test tay — quy ước:**
+- Test case: ID ổn định `TC-<MODULE>-NNN`; một ca = một hành vi; có tiền điều kiện + dữ liệu test; bước đánh số; kết quả mong đợi kiểm được (không viết "hoạt động bình thường"); ưu tiên P1–P3; trạng thái tự động hoá: Manual / Auto / Ứng viên auto.
+- Bug report theo mẫu: môi trường đầy đủ, bước tái hiện tối giản, mong đợi vs thực tế, tần suất (x/y lần), mức độ, bằng chứng. Tôi đưa lên tracker; nhật ký ghi lại ID tracker.
+- Exploratory: mỗi phiên có charter + timebox; ghi ghi chú, bug, câu hỏi mở.
+- Săn kỹ lỗi "im lặng": bấm mà không có phản hồi; báo thành công nhưng dữ liệu không lưu / không đồng bộ; mất mạng giữa chừng; bấm lặp nhanh; dữ liệu rỗng / rất dài / ký tự đặc biệt / emoji; đổi ngôn ngữ, múi giờ, giờ hệ thống; bấm Back giữa thao tác.
+
+**Test tự động — quy ước:**
+- Tự động hoá ca hồi quy lặp lại, ổn định, giá trị cao; ca UX / khám phá giữ test tay.
+- Mỗi test tự động gắn ID test case (trong tên hoặc tag) để truy vết hai chiều; file test case ghi đường dẫn test tương ứng.
+- Test độc lập và xác định: tự tạo/dọn dữ liệu, không phụ thuộc thứ tự chạy, không sleep cứng (chờ theo điều kiện), selector ổn định (test-id / accessibility id), mock dịch vụ ngoài khi đó không phải thứ đang test.
+- Thêm/đổi ca thì viết/cập nhật test cùng lúc; không làm gãy test cũ; chạy test liên quan + cả bộ trước khi commit/PR. Test chập chờn: tìm nguyên nhân, ghi lesson.

@@ -1,0 +1,167 @@
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/users
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (expanded) Manage, Secondary Actions: Collapse
+				77 button (collapsed) Settings, Secondary Actions: Expand
+				83 heading Manage, Value: 2
+				85 button Close Manage
+							90 button Devices
+							93 button KML Network Links
+							94 button Live Links
+							95 button Map Elements
+							97 button FEMA IPAWS
+							99 button Users
+							101 button Sites qaweb360plus
+							102 button Subsites Plural
+							103 button Teams Flural
+							104 button Project Plural Singu
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					108 link Description: Users, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					109 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					110 button Filter
+						216 text field (settable)
+						217 heading 2
+							219 pop up button (collapsed) Description: Import/Export, Secondary Actions: Expand
+							220 button Invite User
+										257 button Name
+										260 button Username
+										263 button Email
+										266 button Tags
+										269 button Title
+										272 button Mobile
+										275 button Phone
+										280 button Last Session
+										283 button Created
+										286 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											308 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											334 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											359 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											382 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											403 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											426 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											452 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											475 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											500 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											521 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											542 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											567 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											588 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											609 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											630 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											653 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											674 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											695 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											716 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											737 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											758 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											781 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											806 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											831 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											852 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											873 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											896 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											917 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											938 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											959 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											980 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1001 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1026 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1047 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1070 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1089 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1110 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1133 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1158 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1181 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1206 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1231 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1252 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1275 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1296 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1317 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1338 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1359 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1382 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1405 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1426 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1447 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1468 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1491 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1514 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1533 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1556 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1577 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1598 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1623 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1644 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1665 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1688 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1709 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1730 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1757 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1776 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1799 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1826 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1847 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1868 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1889 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1910 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1931 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1952 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1975 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1998 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2019 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2040 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2063 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2086 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2109 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2134 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2155 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2176 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2195 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2216 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2237 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2258 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2279 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2300 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2321 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2342 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2363 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2384 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2405 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2426 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2447 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2468 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2489 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							247 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-9, Secondary Actions: Expand
+						2494 button (disabled) First page
+						2495 button (disabled) Previous page
+						2496 button Next page
+						2497 button Last page
+The focused UI element is 99 button Users

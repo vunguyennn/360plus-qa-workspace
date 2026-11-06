@@ -1,0 +1,84 @@
+1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/security-roles
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (collapsed) Manage, Secondary Actions: Expand
+				77 button (expanded) Settings, Secondary Actions: Collapse
+				83 heading Settings, Value: 2
+				85 button Close Settings
+							112 button General
+							113 button Customize
+							114 button Security Policies
+							115 button Templates
+							117 button Tags
+							118 button 3rd Party Integrations
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Workspace Settings, Value: qaweb360plus.360awareqa.com/aware/workspace-settings
+					108 link Description: Security Policies, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/security-policies
+					213 link Description: Security Roles, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/security-roles
+					210 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+						214 text field (settable) mat-input-12
+						215 pop up button (collapsed) Description: New Security Role, Secondary Actions: Expand
+							217 heading Site Custom Security Roles, Value: 4
+								220 button (collapsed) Site Custom Admin Enabled, ID: mat-expansion-panel-header-14, Secondary Actions: Expand
+									222 button Enabled
+								223 button (collapsed) Site Custom Viewer Enabled, ID: mat-expansion-panel-header-15, Secondary Actions: Expand
+									225 button Enabled
+								226 button (collapsed) Vu Action Alert - Resolved - Alert Center Enabled, ID: mat-expansion-panel-header-41, Secondary Actions: Expand
+									228 button Enabled
+								229 button (collapsed) Vu Action Alert - Review - Alert Center Enabled, ID: mat-expansion-panel-header-42, Secondary Actions: Expand
+									231 button Enabled
+								232 button (collapsed) Vu Action Alert - Assigned - Alert Center Enabled, ID: mat-expansion-panel-header-43, Secondary Actions: Expand
+									234 button Enabled
+								235 button (collapsed) Vu Action Alert - Unassigned - Alert Center Enabled, ID: mat-expansion-panel-header-44, Secondary Actions: Expand
+									237 button Enabled
+								238 button (collapsed) Vu Action Alert - Assigned Enabled, ID: mat-expansion-panel-header-45, Secondary Actions: Expand
+									240 button Enabled
+								241 button (collapsed) Vu Action Alert - Unassigned Enabled, ID: mat-expansion-panel-header-46, Secondary Actions: Expand
+									243 button Enabled
+								244 button (collapsed) Vu Action Alert - Review Enabled, ID: mat-expansion-panel-header-47, Secondary Actions: Expand
+									246 button Enabled
+								247 button (collapsed) Vu Action Alert - Resolved Enabled, ID: mat-expansion-panel-header-48, Secondary Actions: Expand
+									249 button Enabled
+								250 button (collapsed) Vu Site Custom Role Enabled, ID: mat-expansion-panel-header-49, Secondary Actions: Expand
+									252 button Enabled
+								253 button (collapsed) Vu Site Test 155. v916 Enabled, ID: mat-expansion-panel-header-50, Secondary Actions: Expand
+									255 button Enabled
+								256 button (collapsed) Bi Site Custom 0812 Enabled, ID: mat-expansion-panel-header-51, Secondary Actions: Expand
+									258 button Enabled
+								259 button (collapsed) Vu Site test Create Subsite Enabled, ID: mat-expansion-panel-header-52, Secondary Actions: Expand
+									261 button Enabled
+								262 button (collapsed) KV Site Check Chat Enabled, ID: mat-expansion-panel-header-53, Secondary Actions: Expand
+									264 button Enabled
+								265 button (collapsed) Sin testing Enabled, ID: mat-expansion-panel-header-54, Secondary Actions: Expand
+									267 button Enabled
+								268 button (collapsed) Duc Test Site 1 Enabled, ID: mat-expansion-panel-header-55, Secondary Actions: Expand
+									270 button Enabled
+							271 heading Subsite Singular Security Roles, Value: 4
+							273 heading Team Singular Security Roles, Value: 4
+							275 heading Project Singular Feg Security Roles, Value: 4
+The focused UI element is 1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/security-roles

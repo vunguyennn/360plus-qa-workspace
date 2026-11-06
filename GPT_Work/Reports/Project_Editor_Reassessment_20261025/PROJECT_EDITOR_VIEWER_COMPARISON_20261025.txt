@@ -1,0 +1,48 @@
+360 Plus - Project Editor / Viewer comparison, 2026-10-25
+Observed environment: qaweb360plus.360awareqa.com, build 5.0.0.942.
+Same user 4931 / same Project 16681 / same Team 00 Vu Team 02/03/23:
+previous run 1 Standard Project Viewer assignment, current run 1 Standard
+Project Editor assignment, verified at start and end. User changed role;
+agent did not. This is a sequential role comparison, not simultaneous sessions.
+
+Source reference: F:\Claude\knowledge\360Plus_User_Guide\2026-10-23\02_Security_and_Spaces.md.
+Generic guide describes Editor editing content and device commands within scope.
+It does not supply the full current per-action CRUD AC matrix.
+
+Matched UI deltas:
+- Same Standard Note Vu123: Viewer Export only, disabled Title/Save, visible
+  editor contenteditable=false. Editor Edit+Export, enabled Title/Save after
+  load and contenteditable=true. Template remains disabled in both roles.
+  No New Note/Delete Note observed under Editor. No old Note was changed.
+- Project Details metadata/date/status/avatar/retention enabled under Editor;
+  Team Name/password remain disabled. No settings or metadata changed.
+- Members: role disabled, no Add Users, own-row action menu empty in both.
+- Check-in Rule: Viewer actions disabled; Editor Activate offered. Not executed.
+- Same tracker 108348: Editor row adds Tags/Deactivate/Config Templates;
+  Command composer/IP/SMS types present; Viewer queue only. No command sent.
+- Config: Editor has Save As Template plus Get Settings/Send All Settings.
+  Viewer previously exposes Get/Send too: CAND-PV-01 remains unresolved.
+  Never infer server command permission or ACK from enabled menu alone.
+
+Project 15655 Notes and device 107326 direct URLs redirect to own profile;
+Workspace Customize redirects Manage Devices for Editor, as for Viewer.
+Scope samples do not prove complete API/IDOR enforcement.
+
+Loading rule: initial skeletons/disabled Save/0 of 0 may change after load.
+Verify stable role, context, values and control states before reporting.
+Browser control timeout is not an application failure; verify actual final UI.
+
+Test data: AI_QA_TEST_ Notes search in Project 16681 returns zero. No New Note
+entry was observed for Editor, so controlled Notes write/persistence is Blocked
+on approved synthetic fixture setup. Do not edit historical Vu123 to obtain a Pass.
+Proposed fixture AI_QA_TEST_ROLE_EDIT_20261025 was NOT created. A setup owner
+must approve edits, reset and cleanup. Editor is not universal CRUD permission.
+
+Exports: neither role could inspect Workspace Customize in these runs. Read
+EXPORT_DOWNLOAD_ROUTING_QA_RULE.txt, obtain current authorized admin setting
+evidence, and verify real artifacts; do not assume prior Hash OFF persists.
+
+Current run: 17 checkpoints (16 Pass, 1 Blocked), no new app Fail confirmed;
+UI observations only, no write/send/deactivate/activate/export. Prior Viewer
+UI Fail is retained separately and not closed or counted as a new Editor Fail.
+Report: F:\Claude\GPT_Work\Reports\Project_Editor_Reassessment_20261025.

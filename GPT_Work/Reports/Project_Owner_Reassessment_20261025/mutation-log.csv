@@ -1,0 +1,3 @@
+﻿operation,project_id,record_type,title_before,title_after,evidence,retention
+Create,16681,Standard Note,,AI_QA_TEST_ROLE_OWNER_20261025_2247,"OW-005,006",Kept for controlled role retest
+Update title/body,16681,Standard Note,AI_QA_TEST_ROLE_OWNER_20261025_2247,AI_QA_TEST_ROLE_OWNER_20261025_2247_EDITED,"OW-008,009,010",Retained with exact final body in fixture manifest

@@ -1,0 +1,52 @@
+@META Out=F:\Claude\Test Cases\Alert_Center_Info_Action_Alerts_Automation_Test_Cases.xlsx
+@META Prefix=ALERT-CENTER-AUTO
+@META Title=Alert Center > Info Alerts and Action Alerts - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 from 10 ADO user stories with their tasks and bug titles (all bugs Closed): 154180 assign shortcuts, 153084 Repeat Audio Notification, 153081 Flash While Unassigned, 157634 role-based Full Name, 153703 comments on Resolved alerts, 154043 Latitude/Longitude/MGRS columns, 156506 SOS cancellation, 154633 (Active) additional Review status, 159717 additional columns, filters and export, 158170 place name in Address.
+@META Legend=Alerts are produced by rules on own AI_QA_TEST projects with an own test device (SOS, geofence, check-in). Rule recipients: only the approved QA recipient; no SMS/email to others. Restore Settings > General > Alerts and role changes after the run.
+@META Legend=Applicability differs by workspace type (Plus, Track, Collect, Protect, UTP, RF, AFP); repeat Critical cases in other types when available.
+@PRE A=Sign in as Workspace Admin Test~Open Alert Center > Action Alerts
+@PRE I=Sign in as Workspace Admin Test~Open Alert Center > Info Alerts
+@PRE R=Sign in as Workspace Admin Test~Open Spaces > Projects > AI_QA_TEST project > Rules~New Rule
+@TD Project and device|AI_QA_TEST project with an own smartphone (SOS) and a geofence rule|Own data
+@TD Rules|AI_QA_TEST_ALERT_SOS (action alert, Audio Notification, Flash While Unassigned, Repeat Audio), AI_QA_TEST_ALERT_GEO (info alert)|Disable afterwards
+@TD Roles|Custom device role with Full Name View No; project role with Action Alert view up to Assigned|Restore after the run
+@TD Settings|Settings > General > Alerts: additional status (label "Review")|Restore Off
+@OQ OQ-01|Review status|Story 154633 is still Active: which parts are final (role-based header filters, routing after transition)?|154633, 155021
+@OQ OQ-02|Flash|Does the screen flash run for every open tab/user who can see the alert?|153083, 153450
+@OQ OQ-03|Export audit|Exact Additional Information text for alert list export (date range and filters format)?|159720
+#SHEET Rules Alert Options
+Critical|Functional|Verify Audio Notification is in step 3 Alert|-|{R}~Go to step 3 Alert|"Audio Notification" single-select is in step 3 for action and info alerts (no Play Sound in step 2 Trigger)|153622, 153550|Yes|
+Critical|Validation|Verify Repeat Audio Notification needs an Audio Notification|Action alert rule|{R}~Step 3: turn on Repeat Audio Notification without Audio Notification~Save|Error "An Audio Notification must be selected"~Save blocked|153622, 153464|Yes|
+High|Functional|Verify Flash While Unassigned and Repeat Audio are only for action alerts|Info alert rule|{R}~Choose Info Alert in step 3|The two options are not offered for info alerts|153082, 153143, 153148|Yes|
+High|Functional|Verify options are kept when editing a rule|Saved rule|Edit the rule~Reopen step 3|Flash While Unassigned and Repeat Audio values are kept and still work after edit|153146, 153159|Yes|
+#SHEET Unassigned Indicators
+Critical|Functional|Verify the flashing red banner and screen flash for unassigned action alerts|Rule with Flash While Unassigned|Trigger the rule~Leave the alert unassigned|After 10 s the screen switches dark/light every 1 s~A red banner flashes every 0.5 s at the top~Both stop when the alert is assigned|153083, 153468|Partial|OQ-02
+Critical|Functional|Verify repeated audio for unassigned action alerts|Rule with Repeat Audio Notification|Trigger the rule~Leave it unassigned|The alert sound repeats every 10 s until assigned|153086, 153315|Partial|Audio check manual
+Critical|Functional|Verify the banner shortcut for one and for many unassigned alerts|One, then two flashing alerts|Click the banner shortcut each time|One alert: opens its Action Alert Details~Several: opens the Action Alerts list~Per workspace|154181, 155068|Partial|
+High|Functional|Verify alerts assigned at creation do not flash|Rule with Assign User|Trigger the rule|No flash or repeat audio for an alert that is created assigned|153312, 153417|Partial|
+#SHEET Action Alert Details
+Critical|Functional|Verify Assign to Me and Assign to User buttons|Unassigned action alert|{A}~Open the alert|Old Assign Alert button removed~"Assign to Me" red, above Device Info~"Assign to User" red, between it and Device Info~Each assigns and sets status Assigned~Snackbar shown once|154182, 155069, 155156|Yes|
+High|Functional|Verify comments on Resolved alerts|Resolved action alert|{A}~Open a Resolved alert~Add a comment|Comment can be added and is listed with user and time|153704|Yes|
+Critical|Functional|Verify SOS cancellation display|SOS alert then SOS cancelled from the device|{A}~Open the SOS alert|Blue "Cancelled" badge after status~"Cancellation Message:" + text above Resolution Message~Shown for SOS, SOS Duress, SOS Cancelled, SOS Fall Detection~Long text wraps~Updates without reload (also shared devices)|156507, 156590, 156912, 156921, 156955|Partial|Test device
+High|Functional|Verify cancellation not shown when SOS is not cancelled|New SOS before previous cancelled|Trigger two SOS~Cancel only the second|Only the cancelled alert shows the badge~Info alert view follows the same rule|156886, 156895, 156644|Partial|
+Critical|Permission|Verify Full Name in Device Info follows the role|Device with Full Name; roles with View Yes and No|Open an alert detail as each role|Yes: Device Info row 2 "Full Name: [value]"~No: hidden, never "null"|157636, 157929, 158374|Yes|
+High|Permission|Verify Full Name control in Security Roles|Custom device role|Open Settings > Security Roles > Devices > Custom > Fields|Row "Full Name" alphabetical~View Yes/No~Predefined roles Yes disabled, custom Yes enabled~Saves|157638, 158667, 157946|Yes|Restore role
+High|Functional|Verify Full Name in Person Details respects the role and syncs|Role without Full Name|Edit Person Details~Open the device popup on Map|Field hidden without permission~Editing does not clear Full Name~Popup shows the latest value|157637, 158407, 158129, 158491|Yes|
+#SHEET Review Status
+Critical|Functional|Verify the Alerts settings panel|-|Open Settings > General > Alerts|Panel "Alerts" alphabetical~Switch "Add an additional status for action alerts" default Off~Status Label* only when On~Save works when turned off again|154634, 154813|Yes|Restore Off
+Critical|Functional|Verify the additional status in the list|Status "Review" enabled|{A}|Amber chip "Review"~Quick filter between Assigned and Resolved~"All" toggling works|154636, 154846, 154848|Yes|
+Critical|Functional|Verify moving an alert to Review and Resolve from the toolbar|Assigned alert|{A}~Open the alert~Click Ready for Review~Enter comment~Then Resolve|Add Comment always in toolbar~Ready for [status] needs a comment~Resolve in toolbar~Status chip and buttons correct after each step|154637, 154834, 154836, 154837|Yes|
+Critical|Permission|Verify role-based status visibility|Project role with view up to Assigned|Open Security Roles > project role > Action Alert~Select Assigned~Sign in as that user|Selecting a status selects all before it~User sees only allowed statuses and header filters~Can still move to Review and is routed back to the list|154635, 155021, 154845|Partial|OQ-01
+High|Functional|Verify Review status in other places|Alert in Review|Open Home Recent Alerts, Smart Search, Project Action Alerts, Project Overview widget|Status chip and filters show the additional status~Hidden when the setting is off|154838, 154839, 154840, 154849|Yes|
+#SHEET List Columns & Filters
+High|Functional|Verify Latitude, Longitude and MGRS columns|Alerts with location|{A}~Repeat in Info Alerts and Project alerts|Columns after Address, checked by default~6 decimals~MGRS value~Present in Project alert lists|154150, 154044, 154082, 154083|Yes|
+High|Functional|Verify Address shows place name and address|Alert at a named place|{A}|"[Place Name] - [Physical Address]" when a place exists~Address only otherwise|158171|Yes|
+Critical|Functional|Verify the additional columns and defaults|-|{A}~Open column selection|Message, Day, Recipient Names, Recipient Emails, Recipient Mobile Numbers, Boundary Shape, Boundary Coordinates, Boundary Radius hidden by default in the defined places~Alert Status can be hidden|159718, 159721, 159889|Yes|
+High|Functional|Verify additional column values|Geofence alert to two recipients|{A}~Show the new columns|Day as Sun..Sat~Recipients show two values then +X with full list on hover~Boundary Shape Bounding Box/Circle/Polygon~Coordinates first two sets + X, circle center~Message complete|159718, 159896, 159897, 159894, 159934|Yes|
+High|Functional|Verify hardware boundary coordinates per model|Hardware geofence on KeyW, SH-100, Geonautics T6|Trigger hardware boundary alerts|Coordinates follow the model rule (KeyW 3-10 points, SH-100 3-5 or bounding box, circle center + radius, T6 3-48, others bounding box)|160140, 160141|Partial|BLOCKED without devices
+Critical|Filter|Verify Filter panel with Device and Rule selects|Several devices and rules|{A}~Click Filter~Select two devices then a rule~Repeat in Info Alerts|Filter after More Actions opens a collapsed right panel~Device and Rule multi-select with search, ellipsis and tooltip for long names~List, total count and results update~Values not reset unexpectedly|159719, 159722, 159852, 159854, 159924, 159931, 159936|Yes|
+High|Search|Verify search on Device and Rule Title|-|{A}~Search a device name, then a rule title|Results match~Placeholder lists the searchable fields~Total count matches|159719, 159856, 159916, 159921|Yes|
+#SHEET Export
+Critical|Functional|Verify exporting Action and Info alert lists|Filtered list|{A}~Click Export (before More Actions)~Choose CSV, then Excel~Repeat in Info Alerts|Files contain the current filtered list with visible columns~No Status column in Info Alerts export|159720, 159723, 159898, 159899, 159930|Yes|
+High|Functional|Verify the export audit record|After export|Open Reports > Audit Logs > All Events|Event Name Export~Description "Log entry for each time a user exports a report to a file."~Entity Type "Action Alert List" / "Info Alert List"~Entity Name workspace name~Additional Information date range and filters|159720, 159723|Yes|OQ-03
+High|Permission|Verify Export is hidden for users without permission|Role without export rights|Sign in~Open alert lists in Alert Center and Project|Export icon hidden|159919, 159920|Yes|

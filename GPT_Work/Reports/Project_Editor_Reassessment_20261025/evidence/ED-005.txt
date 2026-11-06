@@ -1,0 +1,71 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/notes".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/notes
+	1 container
+		2 container Edit Note, ID: mat-mdc-dialog-1
+			3 container
+				4 heading Edit Note, Value: 2, ID: mat-mdc-dialog-title-1
+					5 text Edit Note
+				63 container
+					64 text Note Template
+					65 combo box (disabled, collapsed) Note Template, Value: No Template Selected, ID: mat-select-6, Secondary Actions: Expand
+						66 container
+							67 text No Template Selected
+				6 container
+					7 text Title
+					8 text field (settable) Title, Value: Vu123, ID: mat-input-2
+				9 container kmi-richtext-0
+					10 container
+						11 button
+							12 image
+						13 button
+							14 image
+						15 button
+							16 image
+						17 button
+							18 image
+					19 container
+						20 button
+							21 image
+						22 button
+							23 image
+					24 container
+						25 button
+							26 image
+						27 button
+							28 image
+					29 container
+						30 button
+							31 image
+						32 button
+							33 image
+					34 container
+						35 button (collapsed) Normal, Secondary Actions: Expand
+							68 text Normal
+							37 image
+					38 container
+						39 button (collapsed) Secondary Actions: Expand
+							40 image
+						41 button (collapsed) Secondary Actions: Expand
+							42 image
+					43 container
+						44 button (collapsed) Secondary Actions: Expand
+							45 image
+					46 container
+						47 button
+							48 image
+					49 container
+						50 button (collapsed) Secondary Actions: Expand
+						51 button (collapsed) Secondary Actions: Expand
+					52 container
+						53 button
+							54 image
+						55 button
+							56 image
+					57 container
+						58 container 
+
+							69 text Insert text here ...
+				61 button Cancel
+				62 button Save
+
+The focused UI element is 8 text field (settable) Title, Value: Vu123, ID: mat-input-2

@@ -1,0 +1,26 @@
+@META Out=F:\Claude\Test Cases\REST_API_R5.0_Automation_Test_Cases.xlsx
+@META Prefix=REST-API-R50-AUTO
+@META Title=360 Plus R5.0 REST API - Test Cases (API level, not UI)
+@META Summary=Prepared by Claude (QA) on 2026-10-30 from ADO story 162049 (Active) "360 Plus R5.0 REST API Tasks", its tasks (endpoint specs are in attached files not exported) and 6 bug titles: 162926, 162930, 162931, 162932 Export Templates, 163084 Note Submitted rule, 163164 (Resolved) Recipient List error message - retest.
+@META Legend=API tests use a test API key from Portal > Global Settings > API Keys created for QA; never store the key in reports. They complement, not replace, UI verification. Use only AI_QA_TEST_ records.
+@META Legend=Exact endpoint names and payloads come from the task attachments: download them into Requirements\Samples before the run and fill the Test Data column.
+@PRE API=Get a QA API key from Dev~Use the REST API base URL of the QA server~Send requests with the key header
+@TD API key|QA test key with access to the AI_QA_TEST workspace|Secret
+@TD Records|AI_QA_TEST templates, recipient list, broadcast event, rule, dashboard|Delete after the run
+@OQ OQ-01|Specs|Endpoint list and payloads are attachments on tasks 162821, 162822, 162823, 163063: who provides them?|162049
+#SHEET Export Templates
+Critical|API|Verify SE.CreateTemplate rejects invalid input|Invalid entity, missing fields|POST create template with invalid values|4xx with clear message, not 200|162930|Yes|
+Critical|API|Verify duplicate template names are rejected|Existing template name|POST create with same name|4xx duplicate error|162926|Yes|
+High|API|Verify SE.EditTemplate validation|Unsupported entity, invalid dataColumns|PATCH edit with each invalid value|4xx; template unchanged|162931, 162932|Yes|
+High|API|Verify create, edit, get, delete happy path|Valid payload|Create~Get~Edit~Delete|2xx at each step; values persisted; matches UI Settings > Templates > Export Templates|162196|Yes|
+#SHEET Settings & Broadcast
+Critical|API|Verify Recipient List validation message for active|active not Boolean|Create/edit recipient list with active = "yes"|4xx with correct message about Boolean active|162821, 163164|Yes|Retest Resolved 163164
+High|API|Verify Recipient List CRUD|Valid payload|Create, get, edit, delete recipient list|2xx; matches UI Settings > Customize > Recipient List|162821|Yes|
+High|API|Verify Broadcast templates endpoints|Valid payload|Create, get, edit, delete broadcast template|2xx; matches UI Settings > Templates > Broadcast|162822|Yes|
+High|API|Verify Broadcast Event endpoints without sending|Draft event to approved QA recipient only|Create draft, get, list recipients|Draft created, not sent; recipients endpoint returns rows|162823, 162918|Yes|No send without approval
+#SHEET Rules & Dashboards
+Critical|API|Verify Note Submitted rule rejects unsupported alertType|Invalid alertType|Create rule via API|4xx; rule not created|162921, 163084|Yes|
+High|API|Verify Note Submitted rule happy path|Valid payload|Create rule~Get~Delete|2xx; rule visible in Project Rules UI|162921|Yes|
+High|API|Verify assignable access groups for dashboards|Dashboard|GET SE.GetAssignableAccessGroups|Returns groups the user can assign; matches UI Access tab|163063|Yes|
+Medium|API|Verify other R5.0 BE endpoints|-|Call endpoints of tasks 162208, 162210, 162204, 162212, 162919, 163239 with valid and invalid payloads|2xx for valid, 4xx for invalid, no 500|162049|Yes|OQ-01
+Medium|Security|Verify API key scope and missing key|No key, wrong workspace key|Call any endpoint|401/403; no data from other workspaces|162049|Yes|

@@ -1,0 +1,20 @@
+1 AXWebArea Alerts | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/alerts-center/broadcast-events/list
+				5 heading Create Broadcast Event, Value: 2, ID: mat-mdc-dialog-title-0
+							15 heading Content, Value: 3
+								19 combo box (collapsed) Broadcast Template, Value: [omitted], ID: mat-select-29, Secondary Actions: Expand
+								24 text field (settable) Title, Value: [omitted], ID: mat-input-16
+								25 pop up button (collapsed) Description: Insert token, Secondary Actions: Expand
+								28 text field (settable) Subtitle, Value: [omitted], ID: mat-input-17
+								29 pop up button (collapsed) Description: Insert token, Secondary Actions: Expand
+								33 pop up button (collapsed) Description: Insert token, Secondary Actions: Expand
+							34 button Upload PDF
+								37 combo box (collapsed) Category, ID: mat-select-30, Secondary Actions: Expand
+								40 combo box (collapsed) Priority, ID: mat-select-31, Secondary Actions: Expand
+							41 heading Delivery, Value: 3
+								46 switch Value: 1, ID: mat-mdc-slide-toggle-2-button
+								49 switch Value: 1, ID: mat-mdc-slide-toggle-3-button
+								52 switch Value: 1, ID: mat-mdc-slide-toggle-4-button
+								55 combo box (collapsed) Response Mode, Value: [omitted], ID: mat-select-32, Secondary Actions: Expand
+						58 button Save as Draft
+						59 button Cancel
+						60 button (disabled) Next

@@ -1,0 +1,52 @@
+1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/customize
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (collapsed) Manage, Secondary Actions: Expand
+				77 button (expanded) Settings, Secondary Actions: Collapse
+				83 heading Settings, Value: 2
+				85 button Close Settings
+							112 button General
+							113 button Customize
+							114 button Security Policies
+							115 button Templates
+							117 button Tags
+							118 button 3rd Party Integrations
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Workspace Settings, Value: qaweb360plus.360awareqa.com/aware/workspace-settings
+					108 link Description: Customize, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/customize
+					119 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+						185 link Description: App Invitation Configure a default app for new devices and customize device invite messages, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/app-invitation
+						186 link Description: Documents Manage resource documents, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/customize-documents
+						187 link Description: Email Customize email content, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/customize-emails
+						188 button (collapsed) Exports & Downloads Protect exported files with a password, ID: mat-expansion-panel-header-9, Secondary Actions: Expand
+						191 link Description: Forms Manage custom fields for Person Details and Target Details, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/customize-forms
+						192 link Description: Map Markers Configure how map markers are displayed, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/smart-map-markers
+						193 link Description: Recipient Lists Manage reusable groups of recipients for Events and other workflows, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/customize-recipient-lists
+						194 link Description: Reports Customize export file headers and filter reports by warrant effective dates, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/customize-reports
+						195 link Description: User Defaults Configure default values for new users, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/customize-user-defaults
+The focused UI element is 113 button Customize

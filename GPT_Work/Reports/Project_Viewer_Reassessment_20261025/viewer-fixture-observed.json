@@ -1,0 +1,32 @@
+{
+  "environment": "qaweb360plus.360awareqa.com",
+  "build": "5.0.0.942",
+  "user_id": 4931,
+  "login_session": "provided by user; no credentials read",
+  "role": "Project Singular Feg Viewer",
+  "role_type": "Standard",
+  "role_assignments_observed": 1,
+  "project_id": 16681,
+  "project_name": "00 Vu Project 06/25/2024",
+  "team": "00 Vu Team 02/03/23",
+  "timezone_display": "UTC+7 ICT",
+  "approved_matrix_revision": null,
+  "safe_read_fixtures": [
+    {
+      "type": "Standard Note",
+      "name": "Vu123",
+      "synthetic_prefix": false,
+      "mutation_allowed": false
+    },
+    {
+      "type": "Tracker",
+      "id": 108348,
+      "name": "MetOcean ST826H",
+      "commands_sent": false
+    }
+  ],
+  "synthetic_note_prefix_search": "AI_QA_TEST_ => 0 results in Project 16681",
+  "excluded_project_sample": 15655,
+  "excluded_device_sample": 107326,
+  "owner_reset_recipient_consent": "Not established; no send or mutation performed"
+}

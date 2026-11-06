@@ -1,0 +1,35 @@
+@META Out=F:\Claude\Test Cases\Audit_Logs_View_Page_Automation_Test_Cases.xlsx
+@META Prefix=AUDIT-VIEW-PAGE-AUTO
+@META Title=Audit Logs > View Page auditing - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 160224 (BA Matt Booth) read from ADO: tasks 160225/160902 View Page Auditing, 160226/160903 View Page events on reports, 160227/160904 Portal > Workspaces > [Workspace] > Configuration > Reports, and 24 bugs (all closed). Audit record: Username; Event Name "View Page"; Event Description "Log entry for each time a workspace admin or user views a page." (no brackets); Entity Type "Page"; Entity Name = last breadcrumb segment; Additional Information = full URL including path and query; IP; Session ID; Date/Time. Exactly one record per page visit.
+@META Legend=The Portal setting "Audit Page Views for" (None, Workspace Admins Only, All Users; default None) decides who is audited. Changing it needs Portal access and must be restored to the original value after the run.
+@PRE P=Sign in to the Portal as a Portal Administrator~Open Workspaces > QA workspace > Configuration~Expand Reports
+@PRE A=Sign in to 360 Plus as Workspace Admin Test~Open Reports > Audit Logs > All Events~Filter Event Name View Page and search the user
+@PRE V=Sign in to 360 Plus as the test user~Visit the page stated in Test Data once
+@TD Portal administrator|Access to the Portal of the QA environment|Provided by the user; restore Audit Page Views afterwards
+@TD Users|Workspace Admin Test and a non-admin test user|Expected rows depend on the Portal setting
+@TD Workspaces|Plus QA workspace; Track, Protect, Collect, AFP, SRA workspaces if available|161223
+@OQ OQ-01|Scope|Which pages are excluded from View Page auditing (for example dialogs, popups, tabs inside a page)?|160225
+@OQ OQ-02|Refresh|Is a browser refresh a new page visit (one more record)?|161072
+@OQ OQ-03|Retention|Retention period and export of View Page records?|160226
+#SHEET Portal Setting
+Critical|Functional|Verify the Reports panel and the Audit Page Views for drop-down in the Portal|Portal|{P}|Reports panel is in alphabetical order with the other configuration panels~"Audit Page Views for" is single select with None, Workspace Admins Only, All Users~Default None|160227, 161065|Yes|
+Critical|Functional|Verify None creates no View Page records|Setting None|{P}~Set None and save~{V}~{A}|No View Page record for the visit|160225|Partial|Restore setting
+Critical|Functional|Verify Workspace Admins Only audits admins and not other users|Setting Workspace Admins Only|{P}~Set Workspace Admins Only~Visit a page as admin and as non-admin~{A}|A record exists for the admin~No record for the non-admin|160225|Partial|Restore setting
+Critical|Functional|Verify All Users audits every user|Setting All Users|{P}~Set All Users~Visit a page as admin and as non-admin~{A}|Both visits have one record each|160225|Partial|Restore setting
+Medium|UI|Verify the Reports panel is translated (French/Arabic)|Portal language French and Arabic|Switch the Portal language~{P}|Reports and Audit Page Views for are translated|161229|Partial|
+#SHEET Record Content
+Critical|Functional|Verify the fields of a View Page record|Visit Manage > Devices|{V}~{A}|Event Name View Page~Event Description "Log entry for each time a workspace admin or user views a page." without brackets~Entity Type Page~Entity Name "Devices" (last breadcrumb segment)~Additional Information is the full URL~IP, Session ID and Date/Time filled|160225, 161220, 161232|Yes|
+High|Functional|Verify Additional Information keeps the full URL with query string|Page with query parameters|Visit a page whose URL has parameters~{A}|The full URL with path, query string and parameters is stored|161583|Yes|
+High|Functional|Verify Entity Name for nested Settings pages|Settings > Templates > Device Forward|Visit the page~{A}|Entity Name "Device Forward" (last breadcrumb segment)|161605|Yes|
+Critical|Functional|Verify View Page records appear in All Events and Record Management with the filters|Records exist|Open All Events and Record Management~Open Event Name and Entity Types filters|"View Page" is in Event Name~"Page" is in Entity Types~Records are listed in both reports|160226|Yes|
+#SHEET Coverage by Page
+Critical|Functional|Verify exactly one record per visit on main menu pages|Home, Map, Manage, Reports, Dashboards|Visit each main menu page once~{A}|One record per visit~Home is recorded|161227, 161232, 161693|Yes|
+High|Functional|Verify Project Detail tabs are recorded once each|Project Details > Alerts, Devices, Dashboards|Visit each tab~{A}|One record per tab visit with the right Entity Name|161590, 161721, 161722|Yes|
+High|Functional|Verify Subsite Details is recorded once|Subsite Details|Visit a Subsite Details page~{A}|One record|161586|Yes|
+High|Functional|Verify Settings pages and their detail pages are recorded once|Settings > Customize pages and other Settings pages|Visit each Settings page and a detail page~{A}|Each visit creates one record with the right Entity Name and URL~Newly added Settings pages are included|161592, 161593, 161595, 161603|Yes|
+High|Functional|Verify Device Forward and Playback do not create duplicates|Device Forward page; Map Playback|Visit each~{A}|One record per visit|161576, 161696|Yes|
+High|Functional|Verify Help pages are recorded once|Help > Resources, User Manual, Mobile User Manual, Release Notes, copied resource link|Open each|One record per page, including the copied resource link|161226, 161228, 161652|Yes|
+High|Functional|Verify opening a shared Live Link is recorded|Live Link of an own device|Open the Live Link URL|A View Page record with the Live Link full URL|161783|Partial|Never share real locations
+High|Functional|Verify refreshing All Events does not create extra View Home or duplicate records|All Events page|Open All Events~Refresh the browser~{A}|No unexpected View Home record~No duplicate View All Events records|161072|Yes|OQ-02
+High|Functional|Verify View Page auditing in non-Plus workspaces|Track, Protect, Collect, AFP, SRA|Repeat a page visit in each workspace type|Records are created in every supported workspace type|161223|Partial|Needs those workspaces

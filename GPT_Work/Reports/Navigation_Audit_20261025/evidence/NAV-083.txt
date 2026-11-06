@@ -1,0 +1,204 @@
+1 AXWebArea Dashboard | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (collapsed) Manage, Secondary Actions: Expand
+				39 button (collapsed) Settings, Secondary Actions: Expand
+				44 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+				45 link Description: Dashboards, Value: qaweb360plus.360awareqa.com/aware/dashboards-list
+				51 link Description: Vu Interactive, Value: qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+				52 button Customize
+				46 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					48 pop up button (collapsed) Description: Select a saved view, Secondary Actions: Expand
+							156 pop up button (expanded) Description: Select scope, Secondary Actions: Collapse
+								158 text field (settable) Search Sites qaweb360plus, Subsites Plural, Teams Flural, Project Plural Singu, devices
+											162 button Toggle team
+											167 button Toggle team
+											172 button Toggle team
+											177 button Toggle team
+											182 button Toggle team
+											187 button Toggle team
+											192 button Toggle team
+											197 button Toggle team
+													203 button Toggle project
+													287 button Toggle project
+													323 button Toggle project
+													371 checkbox Description: Queclink GL200 test battery, Value: 1
+													372 text Queclink GL200 test battery
+													613 button Toggle project
+													621 button Toggle project
+													631 button Toggle project
+													639 button Toggle project
+													647 button Toggle project
+													679 button Toggle project
+													687 button Toggle project
+													695 button Toggle project
+													703 button Toggle project
+													717 button Toggle project
+													725 button Toggle project
+													733 button Toggle project
+													743 button Toggle project
+													751 button Toggle project
+													759 button Toggle project
+													769 button Toggle project
+													777 button Toggle project
+													785 button Toggle project
+													793 button Toggle project
+													801 button Toggle project
+													809 button Toggle project
+													827 button Toggle project
+													835 button Toggle project
+													845 button Toggle project
+													855 button Toggle project
+													863 button Toggle project
+													871 button Toggle project
+													879 button Toggle project
+													887 button Toggle project
+													895 button Toggle project
+													903 button Toggle project
+													911 button Toggle project
+													919 button Toggle project
+													927 button Toggle project
+													935 button Toggle project
+													943 button Toggle project
+													951 button Toggle project
+													959 button Toggle project
+													983 button Toggle project
+													991 button Toggle project
+													999 button Toggle project
+													1007 button Toggle project
+													1015 button Toggle project
+													1031 button Toggle project
+													1039 button Toggle project
+													1047 button Toggle project
+													1055 button Toggle project
+													1063 button Toggle project
+													1073 button Toggle project
+											1081 button Toggle team
+											1086 button Toggle team
+											1091 button Toggle team
+											1096 button Toggle team
+											1101 button Toggle team
+											1106 button Toggle team
+											1111 button Toggle team
+											1116 button Toggle team
+											1121 button Toggle team
+											1126 button Toggle team
+											1131 button Toggle team
+											1136 button Toggle team
+											1141 button Toggle team
+											1146 button Toggle team
+											1151 button Toggle team
+											1156 button Toggle team
+											1161 button Toggle team
+											1166 button Toggle team
+											1171 button Toggle team
+											1176 button Toggle team
+											1181 button Toggle team
+											1186 button Toggle team
+											1191 button Toggle team
+											1196 button Toggle team
+											1201 button Toggle team
+											1206 button Toggle team
+											1211 button Toggle team
+											1216 button Toggle team
+											1221 button Toggle team
+											1226 button Toggle team
+											1231 button Toggle team
+											1236 button Toggle team
+											1241 button Toggle team
+											1246 button Toggle team
+											1251 button Toggle team
+											1256 button Toggle team
+											1261 button Toggle team
+											1266 button Toggle team
+											1271 button Toggle team
+											1276 button Toggle team
+											1281 button Toggle team
+											1286 button Toggle team
+											1291 button Toggle team
+											1296 button Toggle team
+											1301 button Toggle team
+											1306 button Toggle team
+											1311 button Toggle team
+											1316 button Toggle team
+											1321 button Toggle team
+											1326 button Toggle team
+											1331 button Toggle team
+											1336 button Toggle team
+											1341 button Toggle team
+											1346 button Toggle team
+											1351 button Toggle team
+											1356 button Toggle team
+											1361 button Toggle team
+											1366 button Toggle team
+											1371 button Toggle team
+											1376 button Toggle team
+											1381 button Toggle team
+											1386 button Toggle team
+											1391 button Toggle team
+											1396 button Toggle team
+											1401 button Toggle team
+											1406 button Toggle team
+											1411 button Toggle team
+											1416 button Toggle team
+											1421 button Toggle team
+											1426 button Toggle team
+											1431 button Toggle team
+											1436 button Toggle team
+								1440 button Clear
+								1441 button Apply
+						54 pop up button (collapsed) Description: Time context filter, Secondary Actions: Expand
+						55 pop up button (collapsed) Description: Collects type filter, Secondary Actions: Expand
+						58 heading Alerts, Value: 3
+						61 button Info
+						62 button Actions
+						63 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						64 pop up button (collapsed) Description: Filter, Secondary Actions: Expand
+						65 button Open Full Screen
+									69 heading Civil Emerency Warning Alert, Value: 4
+									73 heading Avalanche Warning Alert, Value: 4
+									77 heading Civil Emerency Warning Alert, Value: 4
+									81 heading SOS Cancelled Alert, Value: 4
+									85 heading Fire Warning Alert, Value: 4
+									89 heading Civil Emergency Message Alert, Value: 4
+									93 heading Civil Emergency Message Alert, Value: 4
+									97 heading Civil Emergency Message Alert, Value: 4
+									101 heading Civil Emergency Message Alert, Value: 4
+									105 heading Civil Emergency Message Alert, Value: 4
+									109 heading Civil Emergency Message Alert, Value: 4
+									113 heading Civil Emergency Message Alert, Value: 4
+									117 heading Civil Emergency Message Alert, Value: 4
+									121 heading Civil Emergency Message Alert, Value: 4
+									125 heading Civil Emergency Message Alert, Value: 4
+									129 heading Civil Emergency Message Alert, Value: 4
+									133 heading Civil Emergency Message Alert, Value: 4
+									137 heading Civil Emergency Message Alert, Value: 4
+									141 heading Civil Emergency Message Alert, Value: 4
+									145 heading Civil Emergency Message Alert, Value: 4
+							151 heading No collects, Value: 3
+The focused UI element is 156 pop up button (expanded) Description: Select scope, Secondary Actions: Collapse

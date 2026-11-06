@@ -1,0 +1,120 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/devices/device/108348/config?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/devices/device/108348/config?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices
+	2 container
+		3 container
+			4 image Logo
+			5 container
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			89 text 22:52:51 (UTC+7.00) ICT
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			14 text VN
+			15 button 00 Vu Team 02/03/23
+			16 button 111
+			17 button Collects
+			18 button Vu CP00 Tablet A7
+			19 container
+				20 button Home
+				21 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					22 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (collapsed) Manage, Secondary Actions: Expand
+			29 container
+				30 heading Project Plural Singu, Value: 2
+					31 text Project Plural Singu
+				32 button Close Project Plural Singu
+				33 container
+					34 container scrollable content
+						35 container
+							36 text GENERAL
+							37 button Overview
+							38 button Controller
+							39 button Devices
+								40 text Devices
+							41 button Map Elements
+							42 button Alerts
+							43 text EVIDENCE
+							44 button Collects
+							45 button Files
+							46 button Notes
+							47 button Warrants
+							48 button Target Plural
+							49 text ANALYTICS
+							50 button Dashboards
+							51 button Reports
+							52 text SETTINGS
+							53 button Details
+							54 button Rules
+							55 button Members Plural
+							56 button Offline Maps
+				57 container
+					58 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					77 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					78 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					79 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/devices
+					90 link Description: MetOcean ST826H, Value: qaweb360plus.360awareqa.com/aware/devices/device/108348/config?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices
+					63 pop up button (collapsed) Description: Download, Secondary Actions: Expand
+					64 button
+					65 pop up button (collapsed) Description: Start Live Tracking, Secondary Actions: Expand
+					66 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					80 container
+						81 tab group
+							82 container
+								83 tab (selectable, settable, boolean) Overview, ID: mat-tab-link-10, Value: 0
+Overview
+								84 tab (selectable, settable, boolean) Command, ID: mat-tab-link-11, Value: 0
+Command
+								85 tab (selected, settable, boolean) Config, ID: mat-tab-link-12, Value: 1
+Config
+								86 tab (selectable, settable, boolean) Log, ID: mat-tab-link-13, Value: 0
+Log
+								87 tab (selectable, settable, boolean) Setup, ID: mat-tab-link-14, Value: 0
+Setup
+						88 container Description: Config, ID: mat-tab-nav-panel-2
+							91 container
+								92 text Choose a Template
+								93 combo box (collapsed) Choose a Template, ID: mat-select-3, Secondary Actions: Expand
+								94 pop up button (expanded) Description: Quick Actions, Secondary Actions: Collapse
+								95 button Expand All
+								96 button Collapse All
+								97 text General
+								98 text GPS Settings
+								99 text System
+								100 text Whitelist
+								101 text Notifications
+								102 text Device Auto Download
+								103 text Server Auto Download
+								104 text Boundary 1
+								105 text Boundary 2
+								106 text Boundary 3
+								107 text Boundary 4
+								108 text Boundary 5
+								109 text Boundary 6
+								110 text Boundary 7
+								111 text Boundary 8
+								112 text Boundary 9
+								113 text Boundary 10
+								114 text Boundary 11
+								115 text Boundary 12
+								116 text Boundary 13
+								117 text Boundary 14
+								118 text Boundary 15
+								119 text Speed Range
+								120 text Timed Alerts
+		121 menu mat-menu-panel-31
+			122 Get Settings
+				123 text Get Settings
+			124 Save As Template
+				125 text Save As Template
+			126 Send All Settings
+				127 text Send All Settings
+
+The focused UI element is 122 Get Settings

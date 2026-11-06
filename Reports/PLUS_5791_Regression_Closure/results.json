@@ -1,0 +1,196 @@
+﻿{
+    "xlsxName":  "PLUS_5791_Regression_Closure.xlsx",
+    "mdName":  "PLUS_5791_Regression_Closure.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Task",
+                                        "161680 PLUS-5791 Favorites \u003e Rename (state Resolved); parent story 160619 Active"
+                                    ],
+                                    [
+                                        "Build",
+                                        "5.0.0.895 (Avatar \u003e About)"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://qaweb360plus.360awareqa.com/"
+                                    ],
+                                    [
+                                        "Account",
+                                        "ntranhoang.vu@gmail.com"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-21 20:46"
+                                    ],
+                                    [
+                                        "PASS",
+                                        "8"
+                                    ],
+                                    [
+                                        "FAIL",
+                                        "1 (TC-08, ESC / Closed bug 163224)"
+                                    ],
+                                    [
+                                        "NEEDS CLARIFICATION",
+                                        "2"
+                                    ],
+                                    [
+                                        "NOT APPLICABLE",
+                                        "1"
+                                    ],
+                                    [
+                                        "Closure recommendation",
+                                        "NOT READY"
+                                    ],
+                                    [
+                                        "Reasons",
+                                        "1) Closed bug 163224 symptom still reproduces in default-focus use; 2) Active bug 163256 still open; 3) in-place vs modal needs BA confirmation"
+                                    ],
+                                    [
+                                        "ADO changes",
+                                        "None"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Test Cases",
+                       "rows":  [
+                                    [
+                                        "TC ID",
+                                        "Scenario",
+                                        "Status",
+                                        "Result / Notes",
+                                        "Evidence"
+                                    ],
+                                    [
+                                        "TC-01",
+                                        "Right-click a favorite shows a Rename item with edit icon",
+                                        "PASS",
+                                        "Single \"Rename\" item with pencil icon",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-02",
+                                        "Rename opens dialog titled with current label, input focused, Save disabled when empty",
+                                        "PASS",
+                                        "Title Rename \"Customize\"; input focused; Save disabled",
+                                        "Evidence\\163228_Build895_rename_dialog_buttons_aligned.png"
+                                    ],
+                                    [
+                                        "TC-03",
+                                        "Spaces-only input keeps Save disabled",
+                                        "PASS",
+                                        "Save disabled",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-04",
+                                        "Enter commits; label updates without page reload (163113)",
+                                        "PASS",
+                                        "Page JS marker survived; bar shows new name immediately",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-05",
+                                        "New name persists after reload; favorite order re-sorts",
+                                        "PASS",
+                                        "Persisted after reload. Observation: bar re-sorts alphabetically (renamed item moved to first position)",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-06",
+                                        "Leading/trailing spaces trimmed, special characters kept",
+                                        "PASS",
+                                        "\"  AI_QA_TEST_RN_2 \u003c\u0026\u003e cafe  \" saved and shown without surrounding spaces",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-07",
+                                        "Bug 163228: Cancel/Save aligned to right edge of dialog content",
+                                        "PASS",
+                                        "Dialog 603-1103, New Name field 627-1079, Save 1015-1079: Save right edge equals field right edge (previously 48 px vs 24 px inset)",
+                                        "Evidence\\163228_Build895_rename_dialog_buttons_aligned.png"
+                                    ],
+                                    [
+                                        "TC-08",
+                                        "Bug 163224 (Closed): ESC closes the Rename dialog",
+                                        "FAIL",
+                                        "With default focus (input focused right after opening) ESC does NOT close the dialog (3 attempts). ESC closes it only after the dialog container itself is focused (click on title). Real users press ESC straight after opening, so the Closed bug still reproduces",
+                                        "Evidence\\163224_Build895_ESC_dialog_stays_open.jpg"
+                                    ],
+                                    [
+                                        "TC-09",
+                                        "Bug 163112 (Closed, Not a bug): New Name field prepopulated",
+                                        "NOT APPLICABLE",
+                                        "Field is empty by design per Closed state/comment \"Not a bug\"; current label is in the dialog title",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-10",
+                                        "Active bug 163256: Smart Search Show Favorites shows renamed label",
+                                        "NEEDS CLARIFICATION",
+                                        "Renamed label shown correctly in Smart Search on 5.0.0.895 (symptom not reproduced) but bug is still Active; confirm with dev whether it was fixed and should be Resolved",
+                                        "Evidence\\163256_Build895_smart_search_shows_renamed_label.jpg"
+                                    ],
+                                    [
+                                        "TC-11",
+                                        "Rename is in-place (task text) vs modal dialog (Figma)",
+                                        "NEEDS CLARIFICATION",
+                                        "Implementation is a modal \"New Name\" dialog; task says edit label in place; Figma not accessible. Confirm with BA/design",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-12",
+                                        "Cleanup: favorite name restored",
+                                        "PASS",
+                                        "Restored to \"Customize\"; bar order back to original",
+                                        ""
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Bugs",
+                       "rows":  [
+                                    [
+                                        "Bug ID",
+                                        "State",
+                                        "Decision"
+                                    ],
+                                    [
+                                        "163228",
+                                        "Resolved",
+                                        "Retested: PASS (TC-07)"
+                                    ],
+                                    [
+                                        "163224",
+                                        "Closed",
+                                        "Regression check: FAIL (TC-08)"
+                                    ],
+                                    [
+                                        "163112",
+                                        "Closed (Not a bug)",
+                                        "Not applicable"
+                                    ],
+                                    [
+                                        "163113",
+                                        "Closed",
+                                        "Regression: PASS (TC-04)"
+                                    ],
+                                    [
+                                        "163256",
+                                        "Active",
+                                        "Blocker until resolved/closed; symptom not reproduced (TC-10); not filed/changed"
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\PLUS_5791_Regression_Closure",
+    "markdown":  "# Task 161680 PLUS-5791 closure check (build 5.0.0.895)\nRecommendation: NOT READY.\n163228 verified fixed. 163224 (Closed) ESC still fails with default focus. 163256 still Active (symptom not reproduced). In-place vs modal pending BA."
+}

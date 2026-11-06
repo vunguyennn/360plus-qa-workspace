@@ -1,0 +1,202 @@
+﻿{
+    "xlsxName":  "Broadcast_Manager_Permission_Regression.xlsx",
+    "mdName":  "Broadcast_Manager_Permission_Regression.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Scope",
+                                        "Broadcast flow regression as a user listed in Broadcast Event Management (Vu Nguyen@appvity.com); equal access to workspace admin?"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://qaweb360plus.360awareqa.com/ ; Outlook for delivery check"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-21 21:45"
+                                    ],
+                                    [
+                                        "Result",
+                                        "Every broadcast function tested works for this user: create, draft, edit, copy, history, delete, send now, follow-up, complete, cancel, scheduled send; sees and manages other users events"
+                                    ],
+                                    [
+                                        "Counts",
+                                        "PASS 18 | NEEDS CLARIFICATION 3 | NOT TESTED 2"
+                                    ],
+                                    [
+                                        "Not covered",
+                                        "Settings \u003e Broadcast Event Management and other admin-only areas; side-by-side with an admin session; SMS/push channels"
+                                    ],
+                                    [
+                                        "Notifications sent",
+                                        "4 emails to the QA user own mailbox (event, follow-up, scheduled; copy REG_CANCEL sent but not delivered)"
+                                    ],
+                                    [
+                                        "Side effects",
+                                        "Some Activity notifications marked read by mistaken clicks (badge 13 to 1). Test data left: AI_QA_TEST_BCMGR_REG_1 (Completed), _REG_CANCEL (Canceled), _REG_SCHED (Active), plus earlier drafts 2029 and 2032"
+                                    ],
+                                    [
+                                        "ADO changes",
+                                        "None"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Cases",
+                       "rows":  [
+                                    [
+                                        "TC ID",
+                                        "Scenario",
+                                        "Status",
+                                        "Result / Notes"
+                                    ],
+                                    [
+                                        "TC-01",
+                                        "Alert Center \u003e Broadcast Events list loads; status cards and list of all events (incl. events sent by other users)",
+                                        "PASS",
+                                        "All 23-25 events visible incl. events sent by Vu Nguyen Testing User 23 and the admin account"
+                                    ],
+                                    [
+                                        "TC-02",
+                                        "Create Broadcast Event wizard (Details, Recipients, Review, Send or Schedule); template list, delivery toggles, response mode, category/priority",
+                                        "PASS",
+                                        "Wizard identical to the one used with the admin account; ~80 broadcast templates selectable"
+                                    ],
+                                    [
+                                        "TC-03",
+                                        "Save as Draft (new event)",
+                                        "PASS",
+                                        "Draft created, counts updated"
+                                    ],
+                                    [
+                                        "TC-04",
+                                        "Edit draft (Title) and Save as Draft",
+                                        "PASS",
+                                        "Title saved"
+                                    ],
+                                    [
+                                        "TC-05",
+                                        "Make a Copy of a draft",
+                                        "PASS",
+                                        "Copy created with same content"
+                                    ],
+                                    [
+                                        "TC-06",
+                                        "History for an event",
+                                        "PASS",
+                                        "Event History opens, shows Draft Saved row"
+                                    ],
+                                    [
+                                        "TC-07",
+                                        "Delete own draft with confirmation",
+                                        "PASS",
+                                        "Confirm dialog names the event; count decreased"
+                                    ],
+                                    [
+                                        "TC-08",
+                                        "Recipients step: User/AD Group, Security Role, Smartphone, Mobile Number, Email, include all workspace users/smartphones, predefined lists",
+                                        "PASS",
+                                        "All recipient selectors present. Added only the QA user own email"
+                                    ],
+                                    [
+                                        "TC-09",
+                                        "Review step counts",
+                                        "PASS",
+                                        "Total 1, Push 0, Email 1, SMS 0, reach 100% - matches the chosen recipient"
+                                    ],
+                                    [
+                                        "TC-10",
+                                        "Send or Schedule step options",
+                                        "PASS",
+                                        "Send Now and Schedule for Later (date, time, time zone) available; Send Broadcast Now button enabled. NOT executed"
+                                    ],
+                                    [
+                                        "TC-11",
+                                        "Active event sent by another user: quick actions",
+                                        "PASS",
+                                        "Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up all offered for an event not sent by this user"
+                                    ],
+                                    [
+                                        "TC-12",
+                                        "View Details of another user event",
+                                        "PASS",
+                                        "Recipient stats, per-recipient response, comments, location; Complete Broadcast / Send Follow-Up / Cancel Broadcast buttons present"
+                                    ],
+                                    [
+                                        "TC-13",
+                                        "Insights \u0026 KPIs, Info Alerts, Action Alerts pages",
+                                        "PASS",
+                                        "All pages open (no data for Oct 2026)"
+                                    ],
+                                    [
+                                        "TC-15",
+                                        "Settings \u003e Broadcast Event Management and workspace admin only areas",
+                                        "NOT TESTED",
+                                        "Not visible to this user and cannot be checked by Claude (you confirmed admin only); no Settings entry in the left menu"
+                                    ],
+                                    [
+                                        "TC-16",
+                                        "Side-by-side comparison with a workspace admin session",
+                                        "NOT TESTED",
+                                        "No admin session available; comparison is against admin behaviour seen earlier today"
+                                    ],
+                                    [
+                                        "OBS-1",
+                                        "Create wizard: Title typed before choosing Category became \"Operational Alert\" after Category was selected",
+                                        "NEEDS CLARIFICATION",
+                                        "Title reverted to the category template text; the same Title edit saved correctly on Edit. Check whether the admin account behaves the same"
+                                    ],
+                                    [
+                                        "OBS-2",
+                                        "Title search: counts include Draft events but the table lists only Active ones",
+                                        "NEEDS CLARIFICATION",
+                                        "Search BCMGR and AI_QA_TEST showed Draft 2/5 in the cards while the table showed No results or only the Active row. Check as admin"
+                                    ],
+                                    [
+                                        "TC-14a",
+                                        "Send Now from a draft to 1 approved recipient (QA user own email)",
+                                        "PASS",
+                                        "Event 2052 Active, 1 of 1; email AI_QA_TEST_BCMGR_REG_1 received in Outlook 10:30 AM (= 21:30 ICT)"
+                                    ],
+                                    [
+                                        "TC-14b",
+                                        "Send Follow-Up to all original recipients",
+                                        "PASS",
+                                        "History shows Draft Saved, Event Sent, Follow-Up Sent; follow-up email received 10:31 AM"
+                                    ],
+                                    [
+                                        "TC-14c",
+                                        "Complete Broadcast with No Follow-up",
+                                        "PASS",
+                                        "Status Completed (Completed count +1); no extra email"
+                                    ],
+                                    [
+                                        "TC-14d",
+                                        "Cancel Broadcast with No Follow-up",
+                                        "PASS",
+                                        "Event (copy) went from Active to Canceled; Canceled count +1"
+                                    ],
+                                    [
+                                        "TC-14e",
+                                        "Schedule for Later (21/10/2026 21:43 ICT) then automatic send",
+                                        "PASS",
+                                        "Status Scheduled right after saving; became Active at the scheduled time; email received 10:43 AM EST (= 21:43 ICT)"
+                                    ],
+                                    [
+                                        "OBS-3",
+                                        "Make a Copy of a Completed event: delivery channels and response mode",
+                                        "NEEDS CLARIFICATION",
+                                        "Copy had Response Mode None and no delivery channels (Delivery Channels shows a dash, all toggles off in the Cancel dialog) although the original had Push/Email/SMS and Standard Response. The copy showed Review Email=1 and was sent, but no email arrived in Outlook for it (REG_CANCEL). Confirm vs admin and vs earlier lesson CS-006 (Make a Copy loses data)"
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\Broadcast_Manager_Permission_Regression",
+    "markdown":  "# Broadcast manager permission regression\nAll broadcast functions work for a Broadcast Event Management user, including real send, follow-up, complete, cancel and scheduled send (emails verified in Outlook). Observations: Make a Copy loses delivery channels/response mode; create-wizard title reset; title search lists no drafts."
+}

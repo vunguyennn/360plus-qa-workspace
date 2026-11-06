@@ -1,0 +1,112 @@
+1 AXWebArea Home | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/home
+				44 text field (settable) search-text
+				45 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (collapsed) Manage, Secondary Actions: Expand
+				39 button (collapsed) Settings, Secondary Actions: Expand
+				48 heading Home, Value: 3
+				50 button Customize Dashboard
+					53 pop up button (collapsed) Description: Filter, Secondary Actions: Expand
+						171 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365936/1006720
+						172 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365874/1006720
+						173 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365841/1006720
+						174 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365777/1006720
+						175 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365745/1006720
+						176 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365683/1006720
+						177 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365651/1006720
+						178 link Description: Civil Emergency Message Alert   • Oct 8 A Severe Security event has been issued., Value: qaweb360plus.360awareqa.com/aware/alerts/37365589/1006720
+					56 heading What’s New in 360° Plus, Value: 2
+					59 button New Features Video
+					60 button User Manual
+					61 button Release Notes
+					64 pop up button (collapsed) Description: Show/Hide Options, Secondary Actions: Expand
+						96 link Description: Vu Interactive Dashboards > interactive-dashboard More Actions, Value: qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+						97 link Description: Dashboards Dashboards More Actions, Value: qaweb360plus.360awareqa.com/aware/dashboards-list
+						98 link Description: Map Map More Actions, Value: qaweb360plus.360awareqa.com/aware/map
+						99 link Description: Collects Collects More Actions, Value: qaweb360plus.360awareqa.com/aware/collects
+						100 link Description: Sharing & Downloads Audit Logs > Sharing and Downloads More Actions, Value: qaweb360plus.360awareqa.com/aware/reports-and-analytics/sharing-and-downloads
+						101 link Description: Login Audit Logs > Login More Actions, Value: qaweb360plus.360awareqa.com/aware/reports-and-analytics/login
+						102 link Description: Access Control Audit Logs > Access Control More Actions, Value: qaweb360plus.360awareqa.com/aware/reports-and-analytics/access-control
+						103 link Description: All Events Audit Logs > All Events More Actions, Value: qaweb360plus.360awareqa.com/aware/reports-and-analytics/all-events
+					106 button New Project
+						179 link Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/dashboard, Description: Avatar 00 Vu Web Plus Project 02/03/23 & (Project Number 1234) Active in 00 Vu Team 02/03/23 More Actions
+						180 link Description: VP 00 Vu Project Test File Preview (File Preview) Active in 00 Vu Team 02/03/23 More Actions, Value: qaweb360plus.360awareqa.com/aware/projects/project/16166/dashboard
+						181 link Description: // 00 Vu Project 06/25/2024 (123123) Active in 00 Vu Team 02/03/23 More Actions, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard
+						182 link Description: 0P 00 Bi Project 3D (10000) Active in 00 Bi Team More Actions, Value: qaweb360plus.360awareqa.com/aware/projects/project/17076/dashboard
+						183 link Description: 11 ^_^ $#% (1) Active in 00 Bi Team More Actions, Value: qaweb360plus.360awareqa.com/aware/projects/project/17240/dashboard
+						184 link Description: =D SV Project 1 (FFF) Active in SV Team More Actions, Value: qaweb360plus.360awareqa.com/aware/projects/project/16610/dashboard
+						185 link Description: 5. SV Project 5.0 (SV Project 5.0 Number) Active in SV Team More Actions, Value: qaweb360plus.360awareqa.com/aware/projects/project/17948/dashboard
+						186 link Description: S4 SV Project 4.7 (123) Active in SV Team More Actions, Value: qaweb360plus.360awareqa.com/aware/projects/project/17740/dashboard
+					189 pop up button (collapsed) Description: Filter, Secondary Actions: Expand
+						191 link Value: qaweb360plus.360awareqa.com/aware/alerts/36608673/903867, Description: Enter Geofence Action Alert   • Jul 9 ?? Incident Notification An event has been detected. Event: Enter Geofence Asset: Vu CP00 iPhone 16 Pro: 100 Point Polygon Geofence Date & Time: Jul 10, 2026 03:35:46 Location: - Address: 54/23 Ð. B?ch Ð?ng, Phu?ng 2, Tân Bình, H? Chí Minh 736464, Vietnam - Latitude: 10.81415211918462 - Longitude: 106.671522432433 Telemetry: - Altitude: - Speed: - Heading: [HEADING] - GPS Accuracy: [ACCURACY] This is an automated notification generated by the system.
+						192 link Value: qaweb360plus.360awareqa.com/aware/alerts/28377122/544898, Description: Enter Geofence Action Alert   • Nov 25 Enter Geofence action alert has been triggered from Android Plus check invisible: Geofence Appvity.
+						193 link Value: qaweb360plus.360awareqa.com/aware/alerts/28377115/544888, Description: Within Geofence Action Alert   • Nov 25 Within Geofence action alert has been triggered from IOS Plus check invisible: Geofence Appvity.
+					114 pop up button (collapsed) Description: Filter, Secondary Actions: Expand
+						116 link Description: SV Test task 3.1 SV - WPA role • SV Task List 3 - a Task - assign, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37501974/1037946
+						117 link Description: SV Test task 3.1 SV - WPA role • SV Task List 3 - a Task - assign, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37501971/1037946
+						118 link Description: SV Test task 3.1 SV - WPA role • SV Task List 3 - a Task - assign, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37501963/1037946
+						119 link Description: SV Test task 3.1 SV - WPA role • SV Task List 3 - a Task - assign, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37501815/1037873
+						120 link Description: SV Test task 3.1 SV - WPA role • SV Task List 3 - a Task - assign, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37499868/1037873
+						121 link Description: SV Test task 3.1 SV - WPA role • SV Task List 3 - a Task - assign, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37496971/1037873
+						122 link Description: Assign Task to Andy Vu Task, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37388200/890711
+						123 link Description: Call User Vu Task, Value: qaweb360plus.360awareqa.com/aware/alerts/task-list/37388200/890711
+					126 button New Chat
+						128 link VN Vu Nguyen@appvity.com You: Hi
+							130 heading Vu Nguyen@appvity.com, Value: 3
+						133 link SV Subsite 2.1 SV Subsite 2.1 SV: New chat
+							135 heading SV Subsite 2.1, Value: 3
+						138 link Na new project Na new project SV: Hello user
+							140 heading Na new project, Value: 3
+						143 link SV Subsite 1.1 SV Subsite 1.1 SV: Hello 123
+							145 heading SV Subsite 1.1, Value: 3
+					150 pop up button (collapsed) Description: New Device, Secondary Actions: Expand
+						194 link Description: Icon Receiver 222 in 00 Vu Project Test File Preview More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/receiver/1674/overview
+						195 link Description: Icon Emitter 1123 in KV Project DEMO More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/emitter/1726/overview
+						196 link Description: Icon Tampa Emitter 2 in 00 Vu Project 06/25/2024 More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/emitter/1758/overview
+						197 link Description: Icon Camera RTMP Stream VMSCamera   in 00 Vu Project 06/25/2024 More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/camera/17569/overview
+						198 link Description: Icon SV IP Camera 5.0.2 VMSCamera   in SV Project 5.0 More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/camera/17893/overview
+						199 link Description: Icon Tim's Kansas Cam via Genetec Genetec   More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/genetec/122/overview
+						200 link Description: Icon Thu CP00 360 watch Apple Watch   in Thu Project 1a More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/device/106929/overview
+						201 link Description: Icon MetOcean ST826H MetOcean ST826H   in 00 Vu Project 06/25/2024 More Actions, Value: qaweb360plus.360awareqa.com/aware/devices/device/108348/overview
+					154 pop up button (collapsed) Description: Filter, Secondary Actions: Expand
+					155 heading 6, Value: 4
+						160 link Description: Collect Thumbnail Live in 00 Vu Web Plus Project 02/03/23 & Video Can L?c, Hà Tinh, VNM More Actions, Value: qaweb360plus.360awareqa.com/aware/collect-view/15655/283030?returnUrl=%2Faware%2Fcollects&target=maincollects&typeDeviceCode=-1&mediaType=VideoStream&accessGroupType=Project
+						161 link Description: Collect Thumbnail Live in ^_^ $#% Video n/a More Actions, Value: qaweb360plus.360awareqa.com/aware/collect-view/17240/282207?returnUrl=%2Faware%2Fcollects&target=maincollects&typeDeviceCode=-1&mediaType=VideoStream&accessGroupType=Project
+						162 link Description: Collect Thumbnail Live in 00 Bi Project 3D Video n/a More Actions, Value: qaweb360plus.360awareqa.com/aware/collect-view/17076/280575?returnUrl=%2Faware%2Fcollects&target=maincollects&typeDeviceCode=-1&mediaType=VideoStream&accessGroupType=Project
+						163 link Description: Collect Thumbnail Live in 00 Bi Project 3D Video n/a More Actions, Value: qaweb360plus.360awareqa.com/aware/collect-view/17076/280574?returnUrl=%2Faware%2Fcollects&target=maincollects&typeDeviceCode=-1&mediaType=VideoStream&accessGroupType=Project
+						164 link Description: Collect Thumbnail Live in 00 Bi Project 3D Video n/a More Actions, Value: qaweb360plus.360awareqa.com/aware/collect-view/17076/280572?returnUrl=%2Faware%2Fcollects&target=maincollects&typeDeviceCode=-1&mediaType=VideoStream&accessGroupType=Project
+						165 link Description: Live mai cp14 in Mai_Project Audio n/a More Actions, Value: qaweb360plus.360awareqa.com/aware/collect-view/83153/211799?returnUrl=%2Faware%2Fcollects&target=maincollects&typeDeviceCode=1&mediaType=AudioStream
+					168 button New Dashboard
+						202 link Description: Vu Interactive Assigned (00 Vu Web Plus Project 02/03/23 &) More Actions, Value: qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+						203 link Description: Viewer Role Assigned (00 Vu Web Plus Project 02/03/23 &) More Actions, Value: qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5729/interactive-dashboard
+						204 link Description: Interactive Dashboard - Assigned All Assigned (^_^ $#% + 391 more) More Actions, Value: qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5420/interactive-dashboard
+						205 link Description: Tuonglai - Fullmap Assigned (00 Vu Subsite 12/06/2023) More Actions, Value: …
+						206 link Description: SV 3 Assigned (00 Vu Project Test File Preview) More Actions, Value: …
+						207 link Description: Non Interactive Dashboard - Custom screen - Assigned Assigned (SV Project 5.0) More Actions, Value: …
+						208 link Description: Na 179 Personal More Actions, Value: …
+						209 link Description: Dashboard 4 Personal More Actions, Value: …
+The focused UI element is 1 AXWebArea Home | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/home

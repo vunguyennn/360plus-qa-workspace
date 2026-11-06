@@ -1,0 +1,44 @@
+@META Out=F:\Claude\Test Cases\Map_Annotate_Pen_Enhanced_Automation_Test_Cases.xlsx
+@META Prefix=PEN-ANNOTATE-AUTO
+@META Title=Map > Annotate > Pen > Enhanced Features - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 161868 PLUS-5830 (BA Matt Booth) read from ADO: task 161869 (line colors brown and bright yellow; line styles Dash Dot, Dotted, Inner Cordon, Outer Cordon; Thickness slider 1-20 px default 4 replacing Thin/Thick; Transparency slider 0-100 default 0; Figma links), mockup 161876 and bugs 162569, 162570, 162572, 162577, 162582, 162592, 162596, 162815, 162838 (all closed at 2026-10-29).
+@META Legend=Pen toolbar order: existing Dashes (tooltip changed from Dotted Line to Dashes), then Dash Dot, Dotted, Inner Cordon, Outer Cordon; Thickness below the line styles; colors below Thickness; Transparency after colors. Patterns: Dash Dot = dash, dot; Dotted = dots; Inner Cordon = dash-and-dot cordon pattern per Figma; Outer Cordon = dash, triangle.
+@META Legend=Draw only on own test projects or the main map test area and delete annotations afterwards. Visual pattern checks need a measured or zoomed screenshot compared with Figma (CS-004), otherwise NOT TESTED.
+@PRE M=Sign in as Workspace Admin Test~Open Main Menu > Map and wait for the map~Open Annotations and select Pen
+@PRE P=Sign in as Workspace Admin Test~Open Spaces > Projects > AI_QA_TEST project > Controller~Open Annotations and select Pen
+@TD Main map test area|Area without real operational annotations|Delete test drawings
+@TD AI_QA_TEST project|Project Controller with and without Map Elements|162838 newly created project case
+@TD Figma|Links in task 161869 (node 2-839, 2090-488)|Reference for patterns and focus state
+@OQ OQ-01|Inner Cordon|Task text says Inner Cordon draws "Dash, Dot, Dash, Dot" like Dash Dot; bugs say it must match Figma. Confirm the exact Inner Cordon pattern.|161869, 162577
+@OQ OQ-02|Transparency|Does 100 mean fully transparent (invisible line) or the most transparent allowed value?|161869
+@OQ OQ-03|Existing drawings|Do drawings made with Thin/Thick before the change keep their width?|161869
+@OQ OQ-04|Mobile|Are the new styles, colors, thickness and transparency shown in the mobile apps?|161868
+#SHEET Toolbar
+Critical|UI|Verify the Pen toolbar lists the line styles in order with tooltips|-|{M}|Order: Dashes, Dash Dot, Dotted, Inner Cordon, Outer Cordon~Tooltips: Dashes (renamed from Dotted Line), Dash Dot, Dotted, Inner Cordon, Outer Cordon|161869|Yes|
+Critical|UI|Verify Thin and Thick buttons are replaced by the Thickness slider|-|{M}|No Thin or Thick buttons~A Thickness slider is shown below the line styles with tooltip "Thickness"|161869|Yes|
+Critical|Functional|Verify Thickness range and default|-|{M}~Read the slider~Move to both ends|Range 1 px to 20 px~Default 4 px|161869|Yes|
+Critical|Functional|Verify the new colors brown and bright yellow are offered|-|{M}~Open the colors|Brown and bright yellow are available with the existing colors|161869|Yes|
+Critical|Functional|Verify Transparency range and default|-|{M}~Read the slider|Range 0 to 100~Default 0~Tooltip "Transparency"~Placed after the colors|161869|Yes|OQ-02
+High|UI|Verify the selected line style shows the focus state from Figma|Dash Dot selected|{M}~Select each style|The selected style shows the highlighted background per Figma|162592|Partial|Measured check
+High|UI|Verify the line style previews are visible in Dark Mode|Dark theme|{M}~Switch to Dark theme|Every line style preview is visible|162569|Partial|Restore theme
+High|Functional|Verify Annotation Mode opens in a newly created project without Map Elements|New project without Map Elements|Create AI_QA_TEST project~Open Controller > Annotations|Annotation Mode opens|162838|Yes|
+#SHEET Drawing
+Critical|Functional|Verify drawing a Dash Dot line|Dash Dot, 4 px|{M}~Select Dash Dot~Draw a line|The line is a series of dash, dot, dash, dot matching Figma|161869, 162572|Partial|Zoomed comparison with Figma
+Critical|Functional|Verify drawing a Dotted line|Dotted|{M}~Select Dotted~Draw|The line is a series of evenly spaced small round dots per Figma|161869, 162572|Partial|
+Critical|Functional|Verify drawing an Inner Cordon line|Inner Cordon|{M}~Select Inner Cordon~Draw|The pattern, spacing and proportions match Figma|161869, 162577|Partial|OQ-01
+Critical|Functional|Verify drawing an Outer Cordon line|Outer Cordon|{M}~Select Outer Cordon~Draw|The line is a series of dash, triangle matching Figma|161869|Partial|
+High|Functional|Verify Dashes still draws as before|Dashes|{M}~Select Dashes~Draw|The dashed line is unchanged from the previous Dotted Line style|161869|Partial|
+High|Functional|Verify Thickness changes the drawn width|1, 4, 20 px|{M}~Draw a line at each width|Each line uses the selected width~Thin/Thick behavior is replaced|161869|Partial|Measured width
+High|Functional|Verify brown and bright yellow lines|Both colors|{M}~Draw a line in each color|Lines use brown and bright yellow|161869|Yes|
+High|Functional|Verify Transparency changes the drawn line|0, 50, 66, 100|{M}~Draw lines with each value|Higher values make the line more transparent|161869, 162815|Partial|OQ-02
+High|Functional|Verify combining style, thickness, color and transparency|Outer Cordon, 12 px, brown, 40|{M}~Set all four~Draw|The line shows all four settings together|161869|Partial|
+High|Functional|Verify changing color then dragging keeps the drawn lines|Draw, change color, drag the map|{M}~Draw a line~Change the color~Drag the map|Previously drawn lines stay visible|162815|Yes|
+#SHEET Save & Display
+Critical|Functional|Verify saved Pen annotations stay visible|Drawing with a new style|{M}~Draw~Save~Reload the map|The drawing remains visible after saving and reload|162570|Yes|
+Critical|Functional|Verify the saved annotation keeps style, thickness, color and transparency|Inner Cordon, 8 px, bright yellow, 66|{M}~Draw~Save~Reload|All four settings are preserved (transparency 66)|162582, 161869|Partial|
+High|Functional|Verify Map Elements > Annotation Details preview keeps the new line styles|Saved annotation|Open Manage > Map Elements~Open the annotation details|The preview shows the same style, pattern, color, thickness and transparency|162596|Partial|
+High|Functional|Verify the enhanced Pen on the Project Controller map|AI_QA_TEST project|{P}~Draw with each new style~Save|Same behavior as the main map|161869|Yes|
+Medium|Functional|Verify editing a saved drawing's style settings|Saved drawing|{M}~Select the drawing~Change thickness and transparency~Save|The changes are saved|161869|Partial|Edit support for saved drawings to confirm
+Medium|Functional|Verify older Thin/Thick drawings still display|Drawing made before the change|{M}~Open a map with an older drawing|It displays with its original width|161869|Partial|OQ-03
+Medium|Functional|Verify another user sees the same drawing|Second user|Draw and save as user A~Open the map as user B|User B sees the same style, color, thickness and transparency|161869|Partial|
+Medium|UI|Verify patterns at different map zoom levels|Zoom in and out|{M}~Draw~Zoom the map|Patterns stay recognizable and aligned to the line|161869|Partial|

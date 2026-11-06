@@ -1,0 +1,92 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/devices
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				219 button Home
+				220 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				222 button (collapsed) Alert Center, Secondary Actions: Expand
+				223 button Collects
+				224 button Dashboards
+				225 button Map
+				226 button (collapsed) Reports, Secondary Actions: Expand
+				227 button (collapsed) Manage, Secondary Actions: Expand
+				228 button (collapsed) Settings, Secondary Actions: Expand
+				230 heading Project Plural Singu, Value: [omitted]
+				232 button Close Project Plural Singu
+							237 button Overview
+							238 button Controller
+							239 button Devices
+							240 button Map Elements
+							241 button Alerts
+							243 button Collects
+							244 button Files
+							245 button Notes
+							247 button Warrants
+							248 button Target Plural
+							250 button Dashboards
+							251 button Reports
+							253 button Details
+							254 button Rules
+							255 button Members Plural
+							256 button Offline Maps
+					260 link Description: Home, Value: [omitted]
+					261 link Description: Spaces, Value: [omitted]
+					262 link Description: Project Plural Singu, Value: [omitted]
+					263 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: [omitted]
+					264 button Export Project Singular Feg Data
+					265 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					266 button Filter
+						282 text field (settable) <redacted>
+						283 heading 2
+						284 button Clear Search
+						285 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						286 pop up button (collapsed) Description: New Device, Secondary Actions: Expand
+										295 button Device Name
+										298 button Device Type
+										301 button Status
+										304 button Fixed Asset ID
+										307 button Target Singular
+										310 button Device Template
+										313 button Home Screen
+										318 button Site Custom/Team Singular
+										321 button Subsite Singular/Project Singular Feg
+										326 button Frequency
+										329 button Transmit Power
+										332 button Antenna Type
+										335 button Polarization
+										338 button Tags
+										341 button Manufacturer
+										344 button Device Model
+										347 button OS Version
+										350 button Serial
+										355 button Phone
+										358 button Carrier
+										361 button Invite Code
+										364 button Version Number
+										367 button Locations
+										370 button Created
+										373 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+										408 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							411 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-31, Secondary Actions: Expand
+						415 button (disabled) First page
+						416 button (disabled) Previous page
+						417 button (disabled) Next page
+						418 button (disabled) Last page
+The focused UI element is 282 text field (settable) <redacted>

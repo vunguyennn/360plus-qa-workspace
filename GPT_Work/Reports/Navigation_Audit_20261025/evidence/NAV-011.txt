@@ -1,0 +1,95 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/map-elements
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (collapsed) Manage, Secondary Actions: Expand
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				39 heading Project Plural Singu, Value: 2
+				41 button Close Project Plural Singu
+							46 button Overview
+							47 button Controller
+							48 button Devices
+							49 button Map Elements
+							50 button Alerts
+							52 button Collects
+							53 button Files
+							54 button Notes
+							56 button Warrants
+							57 button Target Plural
+							59 button Dashboards
+							60 button Reports
+							62 button Details
+							63 button Rules
+							64 button Members Plural
+							65 button Offline Maps
+					69 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					70 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					71 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					98 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/map-elements
+					72 button Export Project Singular Feg Data
+					73 pop up button (collapsed) Secondary Actions: Expand
+					74 button Filter
+						76 text field (settable)
+						77 heading 2
+						78 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						79 pop up button (collapsed) Description: New Map Element, Secondary Actions: Expand
+										108 button Map Element Name
+										111 button Tags
+										114 button Map Element Type
+										119 button Created
+										122 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											140 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											157 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											174 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											194 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											211 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											228 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											245 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											262 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											279 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											296 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											313 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											330 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											347 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											364 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											381 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											398 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											415 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											432 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											449 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											466 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											483 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											500 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											517 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											534 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											551 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							96 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-13, Secondary Actions: Expand
+						556 button (disabled) First page
+						557 button (disabled) Previous page
+						558 button Next page
+						559 button Last page
+The focused UI element is 49 button Map Elements

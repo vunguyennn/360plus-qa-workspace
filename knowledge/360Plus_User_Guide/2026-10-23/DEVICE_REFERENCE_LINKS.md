@@ -1,0 +1,88 @@
+# Device reference links not independently opened
+
+84 links discovered in the guide. The individual pages below were not opened or reviewed in this task; consult only the relevant device model before testing.
+
+- [Argos ATT-200](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Argos.html) — Not independently reviewed
+- [Aventech](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Aventech.html) — Not independently reviewed
+- [BlackLine Dart](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/BlackLine.html) — Not independently reviewed
+- [Blue Sky](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/SkyRouter.html) — Not independently reviewed
+- [CASESAgent](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/CASESAgent.html) — Not independently reviewed
+- [CradlePoint IBR1100](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/CradlePoint.html) — Not independently reviewed
+- [Cursor on Target](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/CursorOnTarget2.html) — Not independently reviewed
+- [Digital Matter Yabby 3 4g](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Yabby34g.html) — Not independently reviewed
+- [Falcom Fox-In](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/FALCOMFOXIN.html) — Not independently reviewed
+- [GeoJSON](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/JSON.html) — Not independently reviewed
+- [Geonautics L2G](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/L2G.html) — Not independently reviewed
+- [Geonautics T4+](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/T4.html) — Not independently reviewed
+- [Geonautics T6](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/T6.html) — Not independently reviewed
+- [Globalstar SPOT](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Spot.html) — Not independently reviewed
+- [HiddenTec](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/HiddenTec.html) — Not independently reviewed
+- [Honeywell](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/TAM242.html) — Not independently reviewed
+- [Honeywell SkyConnect](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/SKY2.html) — Not independently reviewed
+- [IBH Gecko](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Gecko.html) — Not independently reviewed
+- [Innova PR400/450](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/PR400.html) — Not independently reviewed
+- [Innova PR500/510](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/PR500.html) — Not independently reviewed
+- [Iridium Extreme](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Extreme.html) — Not independently reviewed
+- [Iridium PTT](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Iridium%20PTT.html) — Not independently reviewed
+- [ITT GGV-2 TCP](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/GGV2TCP.html) — Not independently reviewed
+- [KeyW - Corsair](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/KeyWCorsair.html) — Not independently reviewed
+- [KeyW - Lightning](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/KeyWLightning.html) — Not independently reviewed
+- [KeyW - Marauder 2](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/KeyWMarauder2.html) — Not independently reviewed
+- [KeyW - Spitfire 2](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/KeyWSpitfire2.html) — Not independently reviewed
+- [KeyW - Storm](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/KeyWStorm.html) — Not independently reviewed
+- [KeyW - Thunderbolt](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/KeyWThunderbolt.html) — Not independently reviewed
+- [Landguard B30](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B30.html) — Not independently reviewed
+- [Landguard B301](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B301.html) — Not independently reviewed
+- [Landguard B34 Kinéis](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B34.html) — Not independently reviewed
+- [Landguard B341 Kinéis](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B341.html) — Not independently reviewed
+- [Landguard B40](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B40.html) — Not independently reviewed
+- [Landguard B41](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B41.html) — Not independently reviewed
+- [Landguard B42](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B42.html) — Not independently reviewed
+- [Landguard B421](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B421.html) — Not independently reviewed
+- [Landguard B422](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B422.html) — Not independently reviewed
+- [Landguard B441](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B441.html) — Not independently reviewed
+- [Landguard B60 RF](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B60.html) — Not independently reviewed
+- [Landguard B601 RF](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B601.html) — Not independently reviewed
+- [Landguard B62 RF](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B62.html) — Not independently reviewed
+- [Landguard B621 RF](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B621.html) — Not independently reviewed
+- [Landguard B71 Commander Unit](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B71CU.html) — Not independently reviewed
+- [Landguard B71R Commander Unit](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B71rCU.html) — Not independently reviewed
+- [Landguard B801 Tri-Bearer](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/B801.html) — Not independently reviewed
+- [LBS](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/JSILBS.html) — Not independently reviewed
+- [Meitrack TC68](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Meitrack.html) — Not independently reviewed
+- [MetOcean ST825H](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/825H.html) — Not independently reviewed
+- [MetOcean ST826H](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/826H.html) — Not independently reviewed
+- [MetOcean TG-300](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/MetOceanTG300.html) — Not independently reviewed
+- [MetOcean TG-302](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/MetOceanTG302.html) — Not independently reviewed
+- [Micron Prime AT Plus](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/PrimeATPlus.html) — Not independently reviewed
+- [Micron Prime ATC](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/PrimeATC.html) — Not independently reviewed
+- [Micron Prime Bolt 4G](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/PrimeBolt4G.html) — Not independently reviewed
+- [Micron Prime One](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/PrimeOne.html) — Not independently reviewed
+- [Micron Prime PT (VL2000)](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/PrimePT.html) — Not independently reviewed
+- [Mobile Innovations](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/MPA.html) — Not independently reviewed
+- [Motorola IMW Radio](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/MotorolaIMW.html) — Not independently reviewed
+- [MQTT Device](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/MQTTDevice.html) — Not independently reviewed
+- [MQTT Server Connection](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/MQTTServer.html) — Not independently reviewed
+- [NAL 9602LP](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/NAL9602LP.html) — Not independently reviewed
+- [NAL 9602LPDISA](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/NAL9602LPDISA.html) — Not independently reviewed
+- [NAL Shout Nano](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/NanoShout.html) — Not independently reviewed
+- [NAL Shout Nano GSM](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/NanoShoutGSM.html) — Not independently reviewed
+- [NAL Shout ts](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/ShoutTS.html) — Not independently reviewed
+- [Panther 4](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Panther4.html) — Not independently reviewed
+- [Queclink GL200](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/GL200.html) — Not independently reviewed
+- [Queclink GL300](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/GL300.html) — Not independently reviewed
+- [Queclink GT300](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/GT300.html) — Not independently reviewed
+- [Queclink GT301](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/GT301.html) — Not independently reviewed
+- [Queclink GV500](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/GV500.html) — Not independently reviewed
+- [Queclink GV65/Plus](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/GV65.html) — Not independently reviewed
+- [RF-V8](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/RFV8.html) — Not independently reviewed
+- [Sendum GT300](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/SendumGT300.html) — Not independently reviewed
+- [Sendum PT300](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/SendumPT300.html) — Not independently reviewed
+- [Sendum PT300D](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/SendumPT300D.html) — Not independently reviewed
+- [SpiderTracks](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/SpiderTracks.html) — Not independently reviewed
+- [SurveillanceTrack](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/SurveillanceTrack.html) — Not independently reviewed
+- [TactiTrack 20](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/TactiTrack20.html) — Not independently reviewed
+- [TR3100](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/TR3100.html) — Not independently reviewed
+- [Track24](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Track24.html) — Not independently reviewed
+- [TrakShield](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Citadel.html) — Not independently reviewed
+- [Xeos Onyx](https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/deviceHelp/Onyx.html) — Not independently reviewed

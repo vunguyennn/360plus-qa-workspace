@@ -1,0 +1,12 @@
+MỤC 2 - BẢN ĐỀ XUẤT SAU PROJECT EDITOR RUN
+25/10/2026 | chưa sửa cloud source
+
+P0 - Current Approved Requirements vẫn thiếu mapping hiện hành: build 942 được xác minh ở Admin/Viewer/Editor runs, nhưng quyền phải đối chiếu từng action. Same user/Project/record cho thấy Editor có Note Edit, metadata controls, Rule Activate và command composer; không có bằng chứng mọi CRUD được cấp. Cần phê duyệt AC/build mapping và quyền Viewer Config Get/Send Settings.
+
+P0 - Source retrieval/alias vẫn mở: live UI role testing không sửa vấn đề references thiếu locator trong Project. Prior sample 204 links và tên guide .md/.md.txt cần reconciled source index, mở đúng đoạn nguồn và fallback. Không dùng offline package PASS làm bằng chứng mọi reference hiện truy xuất được.
+
+P1 - Curriculum nên nâng thành role-aware navigation: sử dụng cặp Viewer/Editor trên cùng Vu123 và tracker 108348, phân biệt Read/Edit/command entry với write success; Template disabled và loading Save state là các ví dụ thực tế. Các workflow chưa chạy vẫn giữ Not Tested/Blocked.
+
+P1 - Permission/fixture coverage đã có đối chứng nhưng chưa hoàn chỉnh: 17 Editor checkpoints (16 Pass, 1 fixture Blocked) và 15 comparison rows bổ sung vào Viewer baseline. Safe Notes Save/persistence chưa chạy do fixture trong scope thiếu; Portal roles, approved lifecycle, export contracts, model/firmware/ACK chưa được đóng. Viewer Config UI discrepancy vẫn mở, không có command được gửi hoặc server bug được xác nhận.
+
+Đây là bản đề xuất kèm evidence để Knowledge maintainer review và đưa vào report/curriculum. Chưa sửa hội thoại, cloud Sources, CLAUDE.md, .claude hoặc shared knowledge. Knowledge và pointer mới được lưu trong GPT_Work để các run sau nạp theo role.

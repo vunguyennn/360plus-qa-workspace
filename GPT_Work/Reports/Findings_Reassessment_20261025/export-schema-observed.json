@@ -1,0 +1,27 @@
+{
+  "file": "Notes_hash_OFF.csv",
+  "bytes": 334,
+  "sha256": "b5792800defb66aa0a46c881b99624977b8d2dcb287466d7d3568d3f6f5e8080",
+  "encoding": "UTF-16 LE",
+  "bom": "5400",
+  "headers": [
+    "Title",
+    "Type",
+    "Note",
+    "Created by",
+    "Created",
+    "Last Update"
+  ],
+  "data_rows": 1,
+  "rows": [
+    [
+      "AI_QA_TEST_REG6000_LOG",
+      "Operational Log",
+      "ABC 123 ",
+      "Vu Nguyen Testing' User 23",
+      " 2026-10-20 ",
+      " 2026-10-21 02:45"
+    ]
+  ],
+  "scope": "Project 15655 Notes; search AI_QA_TEST_REG6000_LOG; Hash OFF; CSV only"
+}

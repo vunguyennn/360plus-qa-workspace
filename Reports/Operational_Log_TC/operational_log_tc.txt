@@ -1,0 +1,74 @@
+@META Out=F:\Claude\Test Cases\Operational_Log_Automation_Test_Cases.xlsx
+@META Prefix=OPERATIONAL-LOG-AUTO
+@META Title=Projects > [Project] > Notes > Operational Log - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 162320 PLUS-6000 from tasks 162321/162434 (Notes List), 162322/162435 (Operational Log Create/Edit), 162661/162664 (User Alias) and 61 historical bugs (knowledge\Operational_Log_162320 snapshot; states re-checked in the 2026-10-29 ADO digest). Timeline view is out of scope (removed). IDs follow the data file order.
+@META Legend=Open bugs excluded for the exact scenario: 163307 (export of unsaved entries, New) and 163321 (revisions after editing, New); 163304, 163343 and 163365 were Active on 2026-10-23 and are not in the digest: re-check before running.
+@META Legend=Use only own AI_QA_TEST_ project notes and collects; restore any Alias or Date & Time setting changed during the run.
+@PRE L=Sign in as Workspace Admin Test~Open Spaces > Projects > AI_QA_TEST project > Notes and wait for the list
+@PRE NO={L}~Click New Note > Operational Log
+@PRE E={L}~Open AI_QA_TEST_OL_Base (Operational Log with three entries, one with two collects)
+@PRE G={E}~Open the Log tab
+@PRE NE={G}~Click New Log Entry
+@TD AI_QA_TEST project|Project with Notes, collects of every type (image, video, audio, file, VideoStream, AudioStream)|Own project only
+@TD AI_QA_TEST_OL_Base|Operational Log with 3 entries by 2 creators, one entry with 2 collects, one without media|Create once; reuse
+@TD Users|Workspace Admin Test with Alias "AI_QA Alias"; second user without Alias|Restore Alias afterwards
+@TD Note Template|Template containing tokens|For 163275
+@OQ OQ-01|Revisions|Which entry fields create a revision (Note, Date and Time, collects, media description)?|162322
+@OQ OQ-02|Permissions|Who can edit or delete entries created by another user?|162322 (multiple users may add, edit and delete)
+@OQ OQ-03|Export|Exact column list and order of Excel and CSV exports for entries and revisions?|162322
+@OQ OQ-04|Delete|Is a deleted entry kept in revisions or audit?|162322
+#SHEET Notes List
+Critical|Functional|Verify New Note offers Standard and Operational Log|-|{L}~Open New Note|Standard and Operational Log are listed with their icons|162321, 163285|Yes|
+Critical|UI|Verify the Notes list shows Type after Title and Last Update with date and time|Standard and Operational Log notes|{L}~Read the columns|Type is right of Title~Last Update shows date and time of the latest edit|162321, 163104|Yes|
+High|Functional|Verify Last Update changes after editing a note|AI_QA_TEST_OL_Base|{E}~Edit and save~Return to the list|Last Update shows the new date and time|163104|Yes|
+High|Functional|Verify Show/Hide Columns offers Full Name, Title, Username, Email, Mobile and Phone|-|{L}~Open Show/Hide Columns|All user-record columns are offered and work|163070, 163167|Yes|
+Medium|Functional|Verify Last Update in the Excel export follows Date & Time settings|Date format DD/MM/YYYY|{L}~Change the date format~Export Excel~Restore|Last Update uses the configured format|163283|Yes|Restore setting
+High|Functional|Verify Export Project Data includes all Notes list columns|Project export|Run Export Project Data for AI_QA_TEST project|The Notes export contains the Notes list columns|163336|Partial|
+#SHEET Create & Info
+Critical|UI|Verify the dialog title and tabs for a new Operational Log|-|{NO}|Title reads New Operational Log~Info and Log tabs are shown|162322|Yes|
+Critical|Validation|Verify Title is required and whitespace-only is rejected with a clear message|Title blank, "   "|{NO}~Try to save with each value|Save is blocked~A specific validation message is shown (not a generic save error)|162322, 163232|Yes|
+Critical|Functional|Verify creating an Operational Log with Title, content, Note Template and Warrant|Template with tokens; Warrant optional|{NO}~Fill Info~Select the template~Save|The log is created~Template tokens do not block saving|162322, 163275|Yes|
+High|Functional|Verify Warrant is optional|No Warrant|{NO}~Fill Title only~Save|The log saves without Warrant|162322|Yes|
+High|Functional|Verify editing Info and an entry in the same save keeps both changes|Existing log|{E}~Change Info content~Edit an entry~Save once~Reopen|Both the Info change and the entry change are saved|163284|Yes|
+High|UI|Verify Creator and Date/Time fields on Info match the design|Existing log|{E}~Inspect Creator and Date/Time on Info|Fields and labels match the Figma design|163274|Partial|Measured check
+High|Functional|Verify creating an Operational Log does not trigger a Note Submitted rule alert|Rule "Note Submitted" active on the project|{NO}~Create and save a log|No Note Submitted alert is generated|163359|Yes|Use own rule; delete afterwards
+#SHEET Log Entries
+Critical|Functional|Verify New Log Entry defaults Date and Time to now|-|{NE}|Date and Time shows the current date and time in the configured time zone|162322, 163069, 163109|Yes|
+Critical|Functional|Verify creating an entry with Note text|Note text|{NE}~Enter a note~Save the entry and the log|The entry is listed with the note~Creator and Date and Time Created are set automatically|162322|Yes|
+High|Functional|Verify the Note rich text editor shows hover and highlight correctly|Long note|{NE}~Type and select text|No black dot on hover~Selected text is highlighted|163281|Yes|
+Critical|Functional|Verify adding existing collects to an entry|Two collects|{NE}~Add from Collects~Select two collects~Save|Both collects are linked to the entry|162322|Yes|
+High|Functional|Verify Add from Collects lists newly uploaded collects and only project devices|New collect uploaded|{NE}~Add from Collects~Open the device filter|New collects appear~Device filter shows only devices of the project~Filters apply|163276, 163282, 163278|Yes|
+High|UI|Verify collect thumbnails in Add from Collects|Image and video collects|{NE}~Add from Collects|Thumbnails are not black~Sizes are consistent~The selection checkmark matches the design|163250, 163288, 163287|Partial|
+High|Functional|Verify uploading new media with a description|Image file|{NE}~Upload an image~Enter a media description~Save~Reopen|The media and its description are saved|162322, 163329|Yes|
+High|Functional|Verify a custom collect display name is kept after saving|Custom name|{NE}~Rename the collect display name~Save~Reopen|The custom name is shown (not the internal file name)|163129|Yes|
+High|Functional|Verify the selected collects table has no stray characters|Entry with collects|{G}~Edit the entry|No unexpected "." characters in the collects table|163344|Yes|
+Critical|Functional|Verify editing an entry creates a new revision and keeps the original|Existing entry|{G}~Edit the entry note~Save~Open Revisions|The latest revision is shown~The original version is kept|162322|Yes|163321 New: skip "previous versions not displayed"
+Critical|Functional|Verify deleting an entry asks for confirmation and updates the paginator|Own entry|{G}~Delete the entry~Confirm|A confirmation is shown~The entry is removed~The paginator count updates|163219, 163222|Yes|
+High|Functional|Verify several users can add, edit and delete entries in the same log|Second user|Sign in as the second user~Add and edit an entry in AI_QA_TEST_OL_Base|Both users' entries are kept with their creators|162322|Partial|OQ-02
+High|Functional|Verify entry timestamps respect the configured time zone|Time zone UTC-5|Set the account time zone~{NE}~Save~Restore|Timestamps use the configured time zone|163109|Yes|Restore setting
+#SHEET Table & Collects
+Critical|UI|Verify the Log table columns|AI_QA_TEST_OL_Base|{G}~Read the headers|Date and Time Created, Note, Creator, Collect Name, Collect Type~No "Actions" header~Only Table view (no Timeline)|162320, 163081, 163316|Yes|
+Critical|Functional|Verify one row per entry with all collect names comma-separated and each clickable|Entry with two collects|{G}~Read the row~Click each collect name|One row~Full names separated by commas (no "+N")~Each name opens its collect|162320, 163105, 163306, 163320|Yes|
+High|Functional|Verify Collect Type lists every type in the same order including repeats|Entry with two images and a video|{G}~Read Collect Type|Types follow the collect order (Image, Image, Video), not grouped|162322|Yes|
+High|UI|Verify empty collect cells show an em dash|Entry without collects|{G}|Collect Name and Collect Type show an em dash|163107|Yes|
+High|UI|Verify columns and collect details are not clipped and long notes can be read on hover|Long note and names|{G}~Hover the truncated note~Scroll the tooltip|Columns are not clipped~Hover shows the full note and the tooltip scrolls|163106, 163296|Yes|
+High|UI|Verify the header and footer stay fixed while the entry list scrolls|Many entries|{G}~Scroll the list|Header and footer stay; only the list scrolls|163337|Partial|
+#SHEET Creator & Alias
+Critical|Functional|Verify Creator shows the Alias when the user has one|User with Alias|Set an Alias for Workspace Admin Test~{NE}~Save|Creator shows the Alias (not the real name) in entries and revisions|162320, 162661|Yes|Restore Alias
+High|Functional|Verify Creator shows the real name when there is no Alias|User without Alias|Sign in as the second user~Add an entry|Creator shows the real name|162320|Yes|
+High|UI|Verify the entry and revision dialogs use the "Creator" column with the Alias|User with Alias|{G}~Open an entry and Revisions|Column header is "Creator" and shows the Alias|163343|Yes|Re-check state of 163343
+Medium|UI|Verify the Creator filter in Dark Mode|Dark theme|{G}~Open Filter > Creator in Dark Mode|Styling is correct and readable|163304|Partial|Re-check state of 163304
+#SHEET Search & Filters
+Critical|Search|Verify keyword search on Note|Keyword from one entry|{G}~Search the keyword|Only entries whose Note contains it are listed|162322|Yes|
+High|Filter|Verify the Creator filter lists entry creators|Two creators|{G}~Open Filter > Creator|Both creators are available and filter correctly|163074|Yes|
+High|Filter|Verify date and date range filters|Entries on different dates|{G}~Filter by one date, then a range~Click the date input|Only entries in the period are listed~The picker opens from the input|163073, 163327|Yes|
+High|Filter|Verify Has Media filter including without media and stream types|Entries with audio, VideoStream, AudioStream and none|{G}~Apply each media option|Each option lists only matching entries~Without media is available~Audio does not include entries without media|163080, 163108, 163317|Yes|
+High|Filter|Verify filter Clear buttons and applied count|Several filters|{G}~Apply filters~Use Clear and Clear All|Clear buttons exist~The applied count is shown and uses the accent color|163277, 163323, ui-filter-chips|Yes|
+Low|UI|Verify the search field has no blue focus border|-|{G}~Click Search|No blue focus border per fix|163322|Yes|
+#SHEET Revisions & Export
+Critical|Functional|Verify Revisions show the latest by default with creator and time of each revision|Entry edited twice|{G}~Open Revisions~Select each revision|The latest is shown first~Each revision shows its creator, time, note and media description~Fields are read-only|162322, 163071, 163168, 163310|Yes|
+High|UI|Verify the Revisions dialog layout after many edits|Entry edited five times|{G}~Open Revisions|The list is fully displayed~Spacing between note and collects is correct|163334, 163314|Partial|
+Critical|Functional|Verify Excel and CSV export of entries|Log with collects|{G}~Export Excel~Export CSV|Both formats download~Each entry keeps every Collect Name and Type pair in order~No truncation|162322, 163110, 163111|Yes|tools\Compare-ExcelExport.ps1
+High|Functional|Verify revisions are exported only while revisions are displayed|Revisions shown, then hidden|{G}~Export with and without revisions displayed|Revisions are included only when displayed~Revision Date & Time is correct|162322, 163331|Yes|
+High|Functional|Verify Download All Collects includes audio and video|Entries with audio and video|{G}~Download All Collects|All linked and attached collects are included, including audio and video|163333|Yes|
+Medium|Functional|Verify export availability while creating a new log|New log not saved|{NO}~Look for Export|Behavior per the approved rule|163307|Partial|163307 New: skip until fixed

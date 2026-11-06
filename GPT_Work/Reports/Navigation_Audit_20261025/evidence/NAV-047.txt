@@ -1,0 +1,58 @@
+1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/templates/file-templates
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (collapsed) Manage, Secondary Actions: Expand
+				77 button (expanded) Settings, Secondary Actions: Collapse
+				83 heading Settings, Value: 2
+				85 button Close Settings
+							112 button General
+							113 button Customize
+							114 button Security Policies
+							115 button Templates
+							117 button Tags
+							118 button 3rd Party Integrations
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Workspace Settings, Value: qaweb360plus.360awareqa.com/aware/workspace-settings
+					108 link Description: Templates, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/templates
+					215 link Description: File Templates, Value: qaweb360plus.360awareqa.com/aware/workspace-settings/templates/file-templates
+					216 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					217 button Filter
+						219 text field (settable)
+						220 button New File Template
+										229 button Name
+										232 button Description
+										235 button Tags
+										238 button Availability
+										241 button Created
+										244 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+							247 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-24, Secondary Actions: Expand
+						251 button (disabled) First page
+						252 button (disabled) Previous page
+						253 button (disabled) Next page
+						254 button (disabled) Last page
+The focused UI element is 1 AXWebArea Settings | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/workspace-settings/templates/file-templates

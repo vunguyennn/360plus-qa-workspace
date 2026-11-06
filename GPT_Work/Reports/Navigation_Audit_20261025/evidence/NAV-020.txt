@@ -1,0 +1,91 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/reports/history-report
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (collapsed) Manage, Secondary Actions: Expand
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				39 heading Project Plural Singu, Value: 2
+				41 button Close Project Plural Singu
+							46 button Overview
+							47 button Controller
+							48 button Devices
+							49 button Map Elements
+							50 button Alerts
+							52 button Collects
+							53 button Files
+							54 button Notes
+							56 button Warrants
+							57 button Target Plural
+							59 button Dashboards
+							60 button Reports
+							62 button Details
+							63 button Rules
+							64 button Members Plural
+							65 button Offline Maps
+					180 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					181 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					182 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					183 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/details
+					184 button Export Project Singular Feg Data
+					185 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					1666 button 1 filter applied
+								1670 tab (selected, settable, boolean) History, ID: mat-tab-link-6, Value: 1
+								1671 tab (selectable, settable, boolean) RF Survey, ID: mat-tab-link-7, Value: 0
+								1672 tab (selectable, settable, boolean) Stops, ID: mat-tab-link-8, Value: 0
+								1673 tab (selectable, settable, boolean) Common Stops, ID: mat-tab-link-9, Value: 0
+								1674 tab (selectable, settable, boolean) Events, ID: mat-tab-link-10, Value: 0
+								1675 tab (selectable, settable, boolean) Alerts, ID: mat-tab-link-11, Value: 0
+								1676 tab (selectable, settable, boolean) Log, ID: mat-tab-link-12, Value: 0
+								1677 tab (selectable, settable, boolean) Location Based Services, ID: mat-tab-link-13, Value: 0
+								1678 tab (selectable, settable, boolean) Live Links, ID: mat-tab-link-14, Value: 0
+								1679 tab (selectable, settable, boolean) Collects Detail, ID: mat-tab-link-15, Value: 0
+								1680 tab (selectable, settable, boolean) Collects Summary, ID: mat-tab-link-16, Value: 0
+								1681 tab (selectable, settable, boolean) Chat, ID: mat-tab-link-17, Value: 0
+								1682 tab (selectable, settable, boolean) Device Forward, ID: mat-tab-link-18, Value: 0
+								1685 text field (settable) mat-input-31
+									1687 radio button List, Value: 1, ID: mat-button-toggle-6-button
+									1689 radio button Map, Value: 0, ID: mat-button-toggle-7-button
+									1691 radio button Split, Value: 0, ID: mat-button-toggle-8-button
+								1693 button Load Addresses
+								1694 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+												1723 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+													1731 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1754 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1777 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1800 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1823 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1846 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1869 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1892 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1915 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+													1938 link Description: 10.814083, 106.671376, Value: google.com/maps/place?key=AIzaSyCSSdAaV2251Pw4q-T4NgxwRxyz1h71syU&q=10.814083,106.671376&zoom=12
+									1957 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-33, Secondary Actions: Expand
+								1961 button (disabled) First page
+								1962 button (disabled) Previous page
+								1963 button Next page
+								1964 button Last page
+The focused UI element is 60 button Reports

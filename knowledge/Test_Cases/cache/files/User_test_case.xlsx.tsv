@@ -1,0 +1,127 @@
+TC-USR-001	TC_USR.md	Spec: create-user.spec.ts		automated spec	should open the invite user form when the + button is clicked			Verify - should open the invite user form when the + button is clicked.	
+TC-USR-002	TC_USR.md	Spec: create-user.spec.ts		automated spec	should show validation error when required fields are empty			Verify - should show validation error when required fields are empty.	
+TC-USR-003	TC_USR.md	Spec: create-user.spec.ts		automated spec	Team Admin role: should create a user when valid local user details are provided			Verify - Team Admin role: should create a user when valid local user details are provided.	
+TC-USR-004	TC_USR.md	Spec: create-user.spec.ts		automated spec	Team Viewer role: should create a user when valid local user details are provided			Verify - Team Viewer role: should create a user when valid local user details are provided.	
+TC-USR-005	TC_USR.md	Spec: create-user.spec.ts		automated spec	Site Admin role: should create a user when valid local user details are provided			Verify - Site Admin role: should create a user when valid local user details are provided.	
+TC-USR-006	TC_USR.md	Spec: create-user.spec.ts		automated spec	Site Viewer role: should create a user when valid local user details are provided			Verify - Site Viewer role: should create a user when valid local user details are provided.	
+TC-USR-007	TC_USR.md	Spec: create-user.spec.ts		automated spec	Subsite Owner role: should create a user when valid local user details are provided			Verify - Subsite Owner role: should create a user when valid local user details are provided.	
+TC-USR-008	TC_USR.md	Spec: create-user.spec.ts		automated spec	Subsite Editor role: should create a user when valid local user details are provided			Verify - Subsite Editor role: should create a user when valid local user details are provided.	
+TC-USR-009	TC_USR.md	Spec: create-user.spec.ts		automated spec	Subsite Viewer role: should create a user when valid local user details are provided			Verify - Subsite Viewer role: should create a user when valid local user details are provided.	
+TC-USR-010	TC_USR.md	Spec: create-user.spec.ts		automated spec	Project Owner role: should create a user when valid local user details are provided			Verify - Project Owner role: should create a user when valid local user details are provided.	
+TC-USR-011	TC_USR.md	Spec: create-user.spec.ts		automated spec	Project Editor role: should create a user when valid local user details are provided			Verify - Project Editor role: should create a user when valid local user details are provided.	
+TC-USR-012	TC_USR.md	Spec: create-user.spec.ts		automated spec	Project Viewer role: should create a user when valid local user details are provided			Verify - Project Viewer role: should create a user when valid local user details are provided.	
+TC-USR-013	TC_USR.md	Spec: create-user.spec.ts		automated spec	Custom role role: should create a user when valid local user details are provided			Verify - Custom role role: should create a user when valid local user details are provided.	
+TC-USR-014	TC_USR.md	Spec: create-user.spec.ts		automated spec	should keep New User dialog open when Save and Create Another is clicked			Verify - should keep New User dialog open when Save and Create Another is clicked.	
+TC-USR-015	TC_USR.md	Spec: create-user.spec.ts		automated spec	should create an AD user when an available AD account is selected			Verify - should create an AD user when an available AD account is selected.	
+TC-USR-016	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should open the edit user form pre-filled with existing data when a user row is clicked			Verify - should open the edit user form pre-filled with existing data when a user row is clicked.	
+TC-USR-017	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should discard profile changes when Cancel is clicked			Verify - should discard profile changes when Cancel is clicked.	
+TC-USR-018	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should save profile changes when Save is clicked			Verify - should save profile changes when Save is clicked.	
+TC-USR-019	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should upload avatar when choose avatar is clicked			Verify - should upload avatar when choose avatar is clicked.	
+TC-USR-020	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should clear avatar when remove avatar is clicked			Verify - should clear avatar when remove avatar is clicked.	
+TC-USR-021	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should discard theme changes when Cancel is clicked			Verify - should discard theme changes when Cancel is clicked.	
+TC-USR-022	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should save theme changes when Save is clicked			Verify - should save theme changes when Save is clicked.	
+TC-USR-023	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should discard date time changes when Cancel is clicked			Verify - should discard date time changes when Cancel is clicked.	
+TC-USR-024	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should save date time changes when Save is clicked			Verify - should save date time changes when Save is clicked.	
+TC-USR-025	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should discard filter changes when Cancel is clicked			Verify - should discard filter changes when Cancel is clicked.	
+TC-USR-026	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should save filter changes when Save is clicked			Verify - should save filter changes when Save is clicked.	
+TC-USR-027	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should discard language changes when Cancel is clicked			Verify - should discard language changes when Cancel is clicked.	
+TC-USR-028	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should save language changes when Save is clicked			Verify - should save language changes when Save is clicked.	
+TC-USR-029	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should discard notification changes when Cancel is clicked			Verify - should discard notification changes when Cancel is clicked.	
+TC-USR-030	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should save notification changes when Save is clicked			Verify - should save notification changes when Save is clicked.	
+TC-USR-031	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should discard startup page changes when Cancel is clicked			Verify - should discard startup page changes when Cancel is clicked.	
+TC-USR-032	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should save startup page changes when Save is clicked			Verify - should save startup page changes when Save is clicked.	
+TC-USR-033	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should assign a project owner role when role is selected in Security tab			Verify - should assign a project owner role when role is selected in Security tab.	
+TC-USR-034	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should assign a site admin role when role is selected in Security tab			Verify - should assign a site admin role when role is selected in Security tab.	
+TC-USR-035	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should assign a team admin role when role is selected in Security tab			Verify - should assign a team admin role when role is selected in Security tab.	
+TC-USR-036	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should assign a subsite owner role when role is selected in Security tab			Verify - should assign a subsite owner role when role is selected in Security tab.	
+TC-USR-037	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should assign a custom role when role is selected in Security tab			Verify - should assign a custom role when role is selected in Security tab.	
+TC-USR-038	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Assign multiple roles from Security user			Verify - Assign multiple roles from Security user.	
+TC-USR-039	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should display the security role list with at least one item on page load			Verify - should display the security role list with at least one item on page load.	
+TC-USR-040	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should display empty state when no record in the list is shown			Verify - should display empty state when no record in the list is shown.	
+TC-USR-041	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should show correct column headers: Name, Username, Email, Tags, Title, Mobile			Verify - should show correct column headers: Name, Username, Email, Tags, Title, Mobile.	
+TC-USR-042	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Check select paging of Security tab			Verify - Check select paging of Security tab.	
+TC-USR-043	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Check change paging of Security tab			Verify - Check change paging of Security tab.	
+TC-USR-044	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Search by role name from Security tab			Verify - Search by role name from Security tab.	
+TC-USR-045	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Search by role type from Security tab			Verify - Search by role type from Security tab.	
+TC-USR-046	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Search by team/site name from Security tab			Verify - Search by team/site name from Security tab.	
+TC-USR-047	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Search by operation/subsite name from Security tab			Verify - Search by operation/subsite name from Security tab.	
+TC-USR-048	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Search by level name from Security tab			Verify - Search by level name from Security tab.	
+TC-USR-049	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should sort ascending/descending for adSecurityGroupName column			Verify - should sort ascending/descending for adSecurityGroupName column.	
+TC-USR-050	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should sort ascending/descending for securityGroupName column			Verify - should sort ascending/descending for securityGroupName column.	
+TC-USR-051	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should sort ascending/descending for roleTypeExt column			Verify - should sort ascending/descending for roleTypeExt column.	
+TC-USR-052	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should sort ascending/descending for teamSiteName column			Verify - should sort ascending/descending for teamSiteName column.	
+TC-USR-053	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should sort ascending/descending for projectSubsiteName column			Verify - should sort ascending/descending for projectSubsiteName column.	
+TC-USR-054	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should sort ascending/descending for level column			Verify - should sort ascending/descending for level column.	
+TC-USR-055	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should sort ascending/descending for created column			Verify - should sort ascending/descending for created column.	
+TC-USR-056	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should show toolbar action when a single checkbox is clicked			Verify - should show toolbar action when a single checkbox is clicked.	
+TC-USR-057	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should select all rows and show toolbar action when select-all checkbox is clicked			Verify - should select all rows and show toolbar action when select-all checkbox is clicked.	
+TC-USR-058	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should show correct selected count in toolbar			Verify - should show correct selected count in toolbar.	
+TC-USR-059	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should clear all row selections when select all is toggled off			Verify - should clear all row selections when select all is toggled off.	
+TC-USR-060	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should show column match with column on list			Verify - should show column match with column on list.	
+TC-USR-061	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should toggle column visibility via column visibility button			Verify - should toggle column visibility via column visibility button.	
+TC-USR-062	TC_USR.md	Spec: edit-user.spec.ts		automated spec	should remove a single role in Security tab from toolbar action			Verify - should remove a single role in Security tab from toolbar action.	
+TC-USR-063	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Remove role from Security tab by more action			Verify - Remove role from Security tab by more action.	
+TC-USR-064	TC_USR.md	Spec: edit-user.spec.ts		automated spec	Remove multiple roles from Security user			Verify - Remove multiple roles from Security user.	
+TC-USR-065	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should successfully export user to CSV			Verify - should successfully export user to CSV.	
+TC-USR-066	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should successfully export user to Excel			Verify - should successfully export user to Excel.	
+TC-USR-067	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should successfully export user to JSON			Verify - should successfully export user to JSON.	
+TC-USR-068	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should show both import options in import menu			Verify - should show both import options in import menu.	
+TC-USR-069	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should import user when Import option is clicked			Verify - should import user when Import option is clicked.	
+TC-USR-070	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should download template file when Download_File option is clicked			Verify - should download template file when Download_File option is clicked.	
+TC-USR-071	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should return correct data when combining search and filter			Verify - should return correct data when combining search and filter.	
+TC-USR-072	TC_USR.md	Spec: import-export-user.spec.ts		automated spec	should combine filter + search + sort name + hide column and export CSV correctly			Verify - should combine filter + search + sort name + hide column and export CSV correctly.	
+TC-USR-073	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should display the user list with at least one item on page load			Verify - should display the user list with at least one item on page load.	
+TC-USR-074	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct column headers: Name, Username, Email, Tags, Title, Mobile			Verify - should show correct column headers: Name, Username, Email, Tags, Title, Mobile.	
+TC-USR-075	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should filter the list when searching by name			Verify - should filter the list when searching by name.	
+TC-USR-076	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show empty state when no results match the search term			Verify - should show empty state when no results match the search term.	
+TC-USR-077	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should restore the full list when search input is cleared			Verify - should restore the full list when search input is cleared.	
+TC-USR-078	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should open the filter panel when Filter button is clicked			Verify - should open the filter panel when Filter button is clicked.	
+TC-USR-079	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should filter data when status: Inactive are selected			Verify - should filter data when status: Inactive are selected.	
+TC-USR-080	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should filter data when status: Locked are selected			Verify - should filter data when status: Locked are selected.	
+TC-USR-081	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should filter data when combine filter: Date range, status are selected			Verify - should filter data when combine filter: Date range, status are selected.	
+TC-USR-082	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should navigate to the next page when next button is clicked			Verify - should navigate to the next page when next button is clicked.	
+TC-USR-083	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct number of items: 5 when items-per-page is change to 5			Verify - should show correct number of items: 5 when items-per-page is change to 5.	
+TC-USR-084	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct number of items: 10 when items-per-page is change to 10			Verify - should show correct number of items: 10 when items-per-page is change to 10.	
+TC-USR-085	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct number of items: 25 when items-per-page is change to 25			Verify - should show correct number of items: 25 when items-per-page is change to 25.	
+TC-USR-086	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct number of items: 50 when items-per-page is change to 50			Verify - should show correct number of items: 50 when items-per-page is change to 50.	
+TC-USR-087	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct number of items: 100 when items-per-page is change to 100			Verify - should show correct number of items: 100 when items-per-page is change to 100.	
+TC-USR-088	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct number of items: 250 when items-per-page is change to 250			Verify - should show correct number of items: 250 when items-per-page is change to 250.	
+TC-USR-089	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should reorder columns			Verify - should reorder columns.	
+TC-USR-090	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for name column			Verify - should sort ascending/descending for name column.	
+TC-USR-091	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for username column			Verify - should sort ascending/descending for username column.	
+TC-USR-092	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for tagName column			Verify - should sort ascending/descending for tagName column.	
+TC-USR-093	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for emailAddress column			Verify - should sort ascending/descending for emailAddress column.	
+TC-USR-094	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for title column			Verify - should sort ascending/descending for title column.	
+TC-USR-095	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for phoneNumber column			Verify - should sort ascending/descending for phoneNumber column.	
+TC-USR-096	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for secondPhoneNumber column			Verify - should sort ascending/descending for secondPhoneNumber column.	
+TC-USR-097	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for lastLogin column			Verify - should sort ascending/descending for lastLogin column.	
+TC-USR-098	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should sort ascending/descending for created column			Verify - should sort ascending/descending for created column.	
+TC-USR-099	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show column match with column on list			Verify - should show column match with column on list.	
+TC-USR-100	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should toggle column visibility via column visibility button			Verify - should toggle column visibility via column visibility button.	
+TC-USR-101	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show toolbar action when a single checkbox is clicked			Verify - should show toolbar action when a single checkbox is clicked.	
+TC-USR-102	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should select all rows and show toolbar action when select-all checkbox is clicked			Verify - should select all rows and show toolbar action when select-all checkbox is clicked.	
+TC-USR-103	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should show correct selected count in toolbar			Verify - should show correct selected count in toolbar.	
+TC-USR-104	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should clear all row selections when select all is toggled off			Verify - should clear all row selections when select all is toggled off.	
+TC-USR-105	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should navigate to user page when a manage map element is clicked			Verify - should navigate to user page when a manage map element is clicked.	
+TC-USR-106	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should navigate to user detail page when a user row is clicked and return back			Verify - should navigate to user detail page when a user row is clicked and return back.	
+TC-USR-107	TC_USR.md	Spec: manage-table-user.spec.ts		automated spec	should navigate to manage user list when breadcrumb is clicked			Verify - should navigate to manage user list when breadcrumb is clicked.	
+TC-USR-108	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should show row actions (Resend Invite / Reset Password / Deactivate / Activate / Delete)			Verify - should show row actions (Resend Invite / Reset Password / Deactivate / Activate / Delete).	
+TC-USR-109	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should resend invite when quick action Resend Invite is used			Verify - should resend invite when quick action Resend Invite is used.	
+TC-USR-110	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should reset password when quick action Reset Password is used			Verify - should reset password when quick action Reset Password is used.	
+TC-USR-111	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should add tag when quick action add tag is used			Verify - should add tag when quick action add tag is used.	
+TC-USR-112	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should remove tag when quick action remove tag is used			Verify - should remove tag when quick action remove tag is used.	
+TC-USR-113	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should deactivate user when quick action Deactivate is used			Verify - should deactivate user when quick action Deactivate is used.	
+TC-USR-114	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should activate user when quick action Activate is used			Verify - should activate user when quick action Activate is used.	
+TC-USR-115	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should delete chat messages when quick action Delete Chat Messages is used			Verify - should delete chat messages when quick action Delete Chat Messages is used.	
+TC-USR-116	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should show a confirmation dialog when Delete is clicked			Verify - should show a confirmation dialog when Delete is clicked.	
+TC-USR-117	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should delete user when quick action Delete is confirmed			Verify - should delete user when quick action Delete is confirmed.	
+TC-USR-118	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should resend invite when toolbar Resend Invite action is used			Verify - should resend invite when toolbar Resend Invite action is used.	
+TC-USR-119	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should reset password when toolbar Reset Password action is used			Verify - should reset password when toolbar Reset Password action is used.	
+TC-USR-120	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should add tag when toolbar Add Tag action is used			Verify - should add tag when toolbar Add Tag action is used.	
+TC-USR-121	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should remove tag when toolbar Remove Tag action is used			Verify - should remove tag when toolbar Remove Tag action is used.	
+TC-USR-122	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should deactivate user when toolbar Deactivate action is used			Verify - should deactivate user when toolbar Deactivate action is used.	
+TC-USR-123	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should activate user when toolbar Activate action is used			Verify - should activate user when toolbar Activate action is used.	
+TC-USR-124	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should delete chat messages when toolbar Delete Chat Messages action is used			Verify - should delete chat messages when toolbar Delete Chat Messages action is used.	
+TC-USR-125	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	should delete user when toolbar Delete action is confirmed			Verify - should delete user when toolbar Delete action is confirmed.	
+TC-USR-126	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	Resend invite multiple users			Verify - Resend invite multiple users.	
+TC-USR-127	TC_USR.md	Spec: more-quick-actions-users.spec.ts		automated spec	Delete chat multiples user			Verify - Delete chat multiples user.	

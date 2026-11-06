@@ -1,0 +1,125 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/dashboard
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				65 button Home
+				66 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				68 button (collapsed) Alert Center, Secondary Actions: Expand
+				69 button Collects
+				70 button Dashboards
+				71 button Map
+				72 button (collapsed) Reports, Secondary Actions: Expand
+				73 button (collapsed) Manage, Secondary Actions: Expand
+				74 button (collapsed) Settings, Secondary Actions: Expand
+				75 heading Project Plural Singu, Value: 2
+				77 button Close Project Plural Singu
+							82 button Overview
+							84 button Controller
+							85 button Devices
+							86 button Map Elements
+							87 button Alerts
+							89 button Collects
+							90 button Files
+							91 button Notes
+							92 button Warrants
+							93 button Target Plural
+							95 button Dashboards
+							96 button Reports
+							98 button Details
+							99 button Rules
+							100 button Members Plural
+							101 button Offline Maps
+					102 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					103 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					104 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					105 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/dashboard
+					106 button Export Project Singular Feg Data
+					107 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							110 heading Info Alerts, Value: 3
+							112 button (disabled) Search
+									115 heading No info alerts, Value: 3
+							119 heading Action Alerts, Value: 3
+							121 button Search
+												127 heading Motion Stop Action Alert · Oct 12 at 21:43, Value: 3
+												131 heading Motion Start Action Alert · Oct 12 at 21:43, Value: 3
+												135 heading Motion Stop Action Alert · Oct 12 at 21:43, Value: 3
+												139 heading Motion Start Action Alert · Oct 12 at 21:42, Value: 3
+												143 heading Motion Stop Action Alert · Oct 12 at 21:42, Value: 3
+												147 heading Motion Start Action Alert · Oct 12 at 21:42, Value: 3
+												151 heading Motion Stop Action Alert · Oct 12 at 21:42, Value: 3
+												155 heading Motion Start Action Alert · Oct 12 at 21:42, Value: 3
+												159 heading Motion Stop Action Alert · Oct 12 at 21:42, Value: 3
+												163 heading Motion Start Action Alert · Oct 12 at 21:42, Value: 3
+							167 heading Files, Value: 3
+							169 button Upload File
+							170 button Search
+										174 heading W01_Project_Export, Value: 3
+										177 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										179 heading test_Audio_M4A, Value: 3
+										182 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										184 heading ics form 214, activity log (v3.1), Value: 3
+										187 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										189 heading 123456789_Project Number 1234_Project Number 1234-BR_2026_07_15T17_35_02, Value: 3
+										192 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										194 heading Log_123456789_Project Number 1234_Project Number 1234-BR_2026_07_15T17_35_02.TXT, Value: 3
+										197 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										199 heading 123456789_Project Number 1234_Project Number 1234-BR_2026_07_15T17_31_19, Value: 3
+										202 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										204 heading Log_123456789_Project Number 1234_Project Number 1234-BR_2026_07_15T17_31_19.TXT, Value: 3
+										207 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										209 heading 123456789_Project Number 1234_Project Number 1234-BR_2026_07_15T17_26_44, Value: 3
+										212 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										214 heading Log_123456789_Project Number 1234_Project Number 1234-BR_2026_07_15T17_26_44.TXT, Value: 3
+										217 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+										219 heading 3
+						220 heading Live Map, Value: 3
+									287 button Marker Icon
+									289 button Marker Icon
+									291 button Marker Icon
+									293 button 2
+									295 button 8
+									297 button 2
+									299 button 4
+									301 button 5
+									303 button 9
+									305 button 3
+									307 button 132
+									309 button 64
+									311 button Marker
+									312 button Marker
+									313 button Marker
+									314 button 17
+									316 button 27
+									319 link Description: Share Live Link, Value: qaweb360plus.360awareqa.com/#
+										323 link Description:  Leaflet, Help: A JavaScript library for interactive maps, Value: leafletjs.com/
+										325 link Description: Esri, Value: esri.com/
+							327 text field (settable) se-search-input-control
+							328 button Zoom in
+							329 button Zoom out
+							330 pop up button (collapsed) Description: Layers, Secondary Actions: Expand
+							331 button Tilt the view to 3D
+							364 heading Insights, Value: 3
+							366 heading Alerts, Value: 3
+								369 radio button line, Value: 1, ID: mat-button-toggle-0-button
+								371 radio button pie, Value: 0, ID: mat-button-toggle-1-button
+								374 radio button 3 Months, Value: 1, ID: mat-button-toggle-2-button
+								376 radio button 12 Months, Value: 0, ID: mat-button-toggle-3-button
+							378 heading No insights, Value: 3
+The focused UI element is 0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/dashboard

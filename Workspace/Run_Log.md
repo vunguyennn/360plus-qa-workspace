@@ -1,0 +1,14 @@
+# Run log (one line per task; lets us measure whether token optimization works)
+
+Fill at the end of each task. Counts come from the transcript; write `?` if unknown (never estimate silently).
+
+| Date | Task | Skill used | Tool calls | Screenshots | Retries / dead ends | Result | Note |
+|---|---|---|---|---|---|---|---|
+| 2026-10-26 | Retest 163340, 163341, 163355 | qa-resolved-bug-retest | ? | ? | ADO read: 4 tries (filter, wrong tab) | 3 PASS | build 942 |
+| 2026-10-26 | Retest 163229 (real send) | qa-broadcast-e2e | ? | ? | 0 | PASS then format mismatch (CS-010) | Created event 2319 |
+| 2026-10-29 | Questionnaire + template + PDF | qa-broadcast-e2e | ? | ? | template recipients 22 (CS-011) | PASS | event 2320 |
+| 2026-10-29 | File bugs 163388, 163389 | qa-azure-bug-filing | ? | ? | file_upload path 2 tries, wrong tab 1 | filed and verified | CS-014 |
+
+Target next runs: Broadcast send+respond+verify in under 12 calls using `scripts\browser-snippets.md`; ADO read of N bugs in 1 call; screenshots only at proof points.
+| 2026-11-03 | HANDOFF section 6 step 1: BC-RESP-01 and BC-LIFE-01 | qa-broadcast-e2e; qa-chrome-troubleshooting | ? | ? | Fixed Outlook host/readiness, search race, Safe Links click and geolocation prompt | 2 PASS | build 1043; event 2391 Completed without follow-up; BC-LIFE-02 not run; live ADO unavailable; F:\360Plus_Playwright\logs\BC_RESP_LIFE_20261103\result.json |
+| 2026-11-03 | Write BC-FOLLOWUP-01, BC-LIFE-03, BC-LIFE-04; no sends authorized | qa-broadcast-e2e | ? | 0 | Fixed SPA ID wait and read-only Response Mode in no-send preview | 5 guard PASS + 1 preview PASS; 3 sending cases SKIPPED | Event 2391 unchanged Completed; .env send gate 0; logs/followup-code-validation.json and followup-preview-validation.json |

@@ -1,0 +1,59 @@
+@META Out=F:\Claude\Test Cases\Reports_Analytics_Automation_Test_Cases.xlsx
+@META Prefix=REPORTS-ANALYTICS-AUTO
+@META Title=Reports & Analytics (Chat, Device Forwards, Geospatial Split View, Stops Map Selection, History Shapes, Breadcrumbs, Previous X Days) - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-30 from 7 ADO user stories with tasks and bug titles (all bugs Closed): 155930 Chat report, 157777 Device Forwards report, 158156 Geospatial Aware Reports (Split View, Search This Area), 158386 Stops/Common Stops map selection, 156750 History Report shape rendering, 158439 Individual breadcrumbs without hindering performance, 152547 Previous X Days includes today.
+@META Legend=Filter chips follow knowledge\UI_Filter_Chips.md: date-range preset groups are single select; groups with more than 2 chips are multi select. Every selection updates list, counts and map immediately.
+@META Legend=Use own AI_QA_TEST devices, chats and forwards. Device forwards send data only to an approved QA mailbox or test endpoint. Remove forwards after the run.
+@PRE RA=Sign in as Workspace Admin Test~Open Reports & Analytics
+@PRE PR=Sign in as Workspace Admin Test~Open Spaces > Projects > AI_QA_TEST project > Reports
+@PRE SV=Sign in as Workspace Admin Test~Open Reports & Analytics > History~Run for an own device with data~Open the Split View tab
+@TD Chats|Chats sent by user A to user B, to project A and to a subsite, one with reactions and emoji, one older than 30 days|Own data
+@TD Users|Standard user A (member of project A), user B, Workspace Admin, custom roles with Chat and Device Forward report Off|Restore roles
+@TD Forwards|Own device with Email, Remote Server and Web Service forwards (max 5)|Approved QA mailbox / test endpoint only
+@TD Location data|Own device with more than 10,000 history points, shapes and stops|Device testing workspace if available
+@OQ OQ-01|Chat Date|Is the Date column UTC or user time zone in grid and export?|155931, 156247
+@OQ OQ-02|Device Forward Password|Should the Password column for Web Service forwards be masked in grid and export?|157778
+@OQ OQ-03|Breadcrumb performance|What load time is acceptable for 10K points (task 160001 measured 4 min 50 s before the change)?|160001, 158440
+#SHEET Chat Report
+Critical|Functional|Verify Chat report access points|-|{RA}~Open Chat; then {PR} > Chat|Chat alphabetical in Reports & Analytics~In Project reports right of Collects Summary~Project access point shows only threads including that project~Refresh keeps the page|155931, 156067|Yes|
+Critical|Functional|Verify Chat report columns|Chats exist|{RA}~Open Chat|Columns Date, Conversation ID, Sender (user, not device), Projects (blank if none), Recipients (all project/subsite members), Message, Reactions (type and users)~Default sort Date, other columns sortable~Date column in Show/Hide|155931, 156209, 156231, 156069, 156258, 156283, 156173, 156164, 156246|Yes|OQ-01
+Critical|Permission|Verify security trimming|User A, user B, Workspace Admin|Run as each user|Standard user sees chats sent, received and to their projects only~Admin sees all workspace chats~Subsite chats included|155931, 156241, 156284|Yes|
+High|Filter|Verify Date Range and Has Reactions filters|Old and new chats|{RA}~Chat~Select Today, Yesterday, Previous 30 Days, Date Range~Has Reactions Yes/No|Date chips single select, default Previous 30 Days~Date Range shows start-end fields~Old chats found by date range~Has Reactions All/Yes/No filters~Correct empty state|155931, 156207, 156198|Yes|
+High|Search|Verify keyword search|Names with apostrophe|Search by Conversation ID, Project, Sender, Recipients|Results match~Apostrophe works|155931, 156167|Yes|
+High|Functional|Verify export and favorite|-|Export CSV, Excel, JSON, XML~Favorite the report|All formats download~Date has time~Emoji readable in CSV~Favorite icon in Recently Visited|155931, 156163, 156247, 156197|Yes|
+Critical|Permission|Verify Chat report security role|Custom roles Site/Subsite/Team/Project|Open Settings > Security Roles > Chat Report~Set role Disabled, then column restriction~Sign in as role user~Refresh|Default All, Disabled per table~Report hidden when disabled~Restricted columns hidden~Refresh keeps list~Startup Page URL accepted~SRA row correct|155932, 156189, 156211, 156275, 156201, 156169, 156230|Yes|
+High|Functional|Verify grid count matches endpoint|28+ chats|{RA}~Chat|Grid count equals total~Paging shows all|156170|Yes|
+#SHEET Device Forwards Report
+Critical|Functional|Verify Device Forward report and access points|Device with three forwards|{RA}~Open Device Forward; then {PR}|Title "Device Forward"~One row per forward (up to 5 per device)~Only devices with forwards~Project report shows project devices including shared forwards|157778, 158267, 158474|Yes|
+Critical|Functional|Verify columns per delivery method|Email, Remote Server, Web Service forwards|{RA}~Device Forward|Device icon and Device Name frozen~Common columns filled for all~Email only for Email~Server, Port, Maintain Connection, Encryption for Remote Server~URL, Username, Password for Web Service~Values match the Device Forward dialog~Column names Site/Team, Subsite/Project|157778, 158135, 158152, 158139, 158134, 158273, 158368, 158266|Yes|OQ-02
+High|Filter|Verify Delivery Method filter|Three methods|Filter Email, Remote Server, Web Service; Clear Filters|Three chips multi select~Data filtered~Clear Filters resets chips|157778, 158131, 158388|Yes|
+High|Functional|Verify search, sort, export|-|Search by device name~Sort Encryption~Export CSV, Excel, JSON, XML|Placeholder "Search by device name"~Sorting correct~XML has no server error~No extra columns in export~Column menu closes|157778, 158396, 158132, 158397, 158478, 158265|Yes|
+Critical|Permission|Verify Device Forward security role defaults|Default and custom roles|Open Settings > Security Roles > Report - Device Forwards|Default roles All~New custom roles All, existing custom roles None~Field-level control~Report hidden without access~Export icon kept for allowed role|157779, 158371, 158394, 158276, 158399, 158393|Yes|
+#SHEET Geospatial Split View
+Critical|Functional|Verify the Split View tab|Report data|{SV}|Split View tab after Map tab~Map top, list below~Map and list show the same results~Existing Map and List tabs unchanged~No redundant scroll|158596, 158927|Yes|
+Critical|Functional|Verify Search This Area|Split View open|{SV}~Check button on load~Pan or zoom~Click Search This Area|Button top-center, disabled until extent changes~Click filters list to visible area~Chip "Filtered by map area (X results) x" appears below button~Count matches list|158597, 158157, 159438, 158710|Yes|
+High|Functional|Verify map filter with other filters and removal|Map filter active|Change a non-map filter~Click x on chip~Pan again|Viewport preserved and both filters apply~x removes geo filter only~Button enabled again after new pan|158157, 159579|Yes|
+High|Functional|Verify paging and no-result states|Map filter active|Go to next page~Search an empty area|Next page shows filtered data~"Filtered by map area (0 results)" and no premature "No Results Found" while loading~Layout not broken|158828, 158829, 158981, 159547, 159586, 158929|Yes|
+Critical|Functional|Verify Split View in each report|History, Stops, Common Stops, Alerts, Events, LBS, Collects|Open each report in Reports & Analytics and in Project reports|Split View and Search This Area work in each~Events gets Split View directly~Collects Split View with Grid, List, Map~Collects Detail per final decision (Split View removed)~LBS filter no 400 error|158156, 158791, 159081, 159079, 159470, 158984, 159413|Yes|
+High|Functional|Verify initial map fit for breadcrumbs and tails|Breadcrumbs/Tails on|Open Split View or Map|Initial zoom includes all breadcrumbs/tails|159137|Yes|
+Medium|UI|Verify Collects Split View layout and dark mode|Dark mode|Open Collects Split View~Click Search This Area|Headers and paginator sticky~Button width stable~No tooltip layout shift~Filter count works|158923, 158979, 159076, 158771, 159673, 159467|Yes|Measured check
+#SHEET Stops Map Selection
+Critical|Functional|Verify stop checkboxes in Split View|Stops data|{RA}~Stops~Split View|Checkbox column left of Device Name~Header tooltip "Bulk Select", row tooltip "Show on Map"~All selected by default (also after filter)~Map shows only selected stops|158387, 159531, 158985|Yes|
+High|Functional|Verify selection with paging and Search This Area|Stops on several pages|Uncheck rows~Next page~Search This Area|Select-all state correct~Pagination count correct~Search This Area does not auto-select others~Breadcrumbs hidden for unselected|158987, 159447, 159521, 158948, 159077, 159285|Yes|
+High|Functional|Verify selection persists|Some stops unchecked|Leave the report and return|Selection kept like other filter persistence|159136, 159416|Yes|
+High|Functional|Verify Common Stops selection|Common stops data|Repeat in Common Stops|Same behaviour~Breadcrumbs shown~Check all works~Clear button after search|158387, 159201, 159299, 159451|Yes|
+Medium|Negative|Verify Collects Split View has no row checkboxes|-|Open Collects Split View|No stop checkboxes|159507|Yes|
+#SHEET History Shapes
+Critical|Functional|Verify Recent Shapes (per device)|Device with shapes|{RA}~History~Open filters|Single select below Max Speed: None, 1, 2, 3, 4, 5, 10, 15, 20, 25; default 1~Map shows that many shapes per device|156751, 156049|Yes|
+High|Functional|Verify shapes for several devices and the 250 cap|Many devices|Run History for several devices with many shapes|Shapes shown for all selected devices~At most 250 shapes on map~Shapes do not move~Arc shapes handled|156752, 156428, 156429, 157291, 157079|Yes|
+High|Functional|Verify map checkbox labels and Shapes toggle|-|Open History map|Labels Breadcrumbs, Heatmap, Tails (no "Toggle")~"Shapes" checkbox default checked hides all shapes when unchecked~"Cluster Shapes" removed|157191, 157383, 157382|Yes|
+Medium|Functional|Verify single-minute time entry|-|History filters > Time~Type minute values|Minute fields accept typed single minutes|156754|Yes|
+Medium|Functional|Verify shapes in Project History and Playback|-|{PR} > History~Open Playback|Same shape behaviour~No console error|157027, 157028, 156470, 157144|Yes|
+#SHEET Breadcrumbs
+Critical|Performance|Verify individual breadcrumbs with a large data set|Device with 10K+ points|{RA}~History~Only Breadcrumbs on~Measure load time|Each breadcrumb shown individually (no clustering)~Load time within agreed limit~Map usable|158440, 160001|Partial|OQ-03 measure
+Critical|Functional|Verify breadcrumb toggle and popup|History map|Uncheck and check Breadcrumbs~Left-click a breadcrumb|Toggle hides/shows~Popup shows detail as before|158440, 158528, 158526|Yes|
+High|Functional|Verify breadcrumbs on all impacted maps|-|Open Map in History, LBS, Stops, Common Stops, Alerts in Reports & Analytics and Projects|Individual breadcrumbs everywhere~Shown on first open~Above heatmap~No duplicates or data from another report~Correct order|158440, 158541, 158546, 158862, 158860, 158549|Yes|
+Medium|Performance|Verify render speed parity|Same device|Compare History with Stops, Common Stops, RF Survey, Project Events|No report is much slower than History|160029, 160033, 160064|Partial|Measure
+#SHEET Previous X Days
+Critical|Filter|Verify Previous X Days includes today|Records created today|Open each: Collects Detail, Collects Summary, Audit Logs All Events, Access Control, Login, Record Management, Sharing and Downloads~Select Previous X Days|Today's records are included in every place|152548|Yes|
+High|Filter|Verify date preset groups are single select|-|Open the same pages|Date preset chips single select~List, counts update immediately|152548|Yes|UI_Filter_Chips rule

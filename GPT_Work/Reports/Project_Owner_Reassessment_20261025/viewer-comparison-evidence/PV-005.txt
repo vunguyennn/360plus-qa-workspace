@@ -1,0 +1,324 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard
+	1 container
+		2 container
+			3 image Logo
+			4 container
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			113 text 22:09:33 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			16 button Collects
+			17 button Vu CP00 Tablet A7
+			18 container
+				20 button Home
+				21 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					114 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (collapsed) Manage, Secondary Actions: Expand
+			29 container
+				30 heading Project Plural Singu, Value: 2
+					115 text Project Plural Singu
+				31 button Close Project Plural Singu
+				32 container
+					116 container scrollable content
+						117 container
+							118 text GENERAL
+							119 button Overview
+								120 text Overview
+							121 button Controller
+							122 button Devices
+							123 button Map Elements
+							124 button Alerts
+							125 text EVIDENCE
+							126 button Collects
+							127 button Files
+							128 button Notes
+							129 button Warrants
+							130 button Target Plural
+							131 text ANALYTICS
+							132 button Dashboards
+							133 button Reports
+							134 text SETTINGS
+							135 button Details
+							136 button Rules
+							137 button Members Plural
+							138 button Offline Maps
+				50 container
+					51 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					52 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					53 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					54 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard
+					55 button Export Project Singular Feg Data
+					56 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					57 container
+						58 container
+							59 heading Info Alerts, Value: 3
+								60 text Info Alerts
+							61 button (disabled) Search
+							62 container
+								63 container scrollable content
+									139 heading No info alerts, Value: 3
+										140 text No info alerts
+									141 text Info alerts you are a recipient of will appear here.
+						72 container
+							73 heading Action Alerts, Value: 3
+								74 text Action Alerts
+							75 button (disabled) Search
+							76 container
+								77 container scrollable content
+									142 heading No action alerts, Value: 3
+										143 text No action alerts
+									144 text Action alerts you are a recipient of will appear here.
+						78 container
+							79 heading Files, Value: 3
+								80 text Files
+							81 button Search
+							145 container
+								146 container scrollable content
+									147 container
+										148 heading FieldOffice__123123_123123-BR_2026_10_22T11_27_49.zip, Value: 3
+											149 text FieldOffice__123123_123123-BR_2026_10_22T11_27_49.zip
+										150 text ZIP | 5.84 MB | 2026-10-22 11:28
+										151 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									152 container
+										153 heading Log_FieldOffice__123123_123123-BR_2026_10_22T11_27_49.TXT, Value: 3
+											154 text Log_FieldOffice__123123_123123-BR_2026_10_22T11_27_49.TXT
+										155 text TXT | < 1KB | 2026-10-22 11:28
+										156 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									157 container
+										158 heading FieldOffice__123123_123123-BR_2026_10_22T11_22_01.zip, Value: 3
+											159 text FieldOffice__123123_123123-BR_2026_10_22T11_22_01.zip
+										160 text ZIP | 39.62 MB | 2026-10-22 11:24
+										161 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									162 container
+										163 heading Log_FieldOffice__123123_123123-BR_2026_10_22T11_22_01.TXT, Value: 3
+											164 text Log_FieldOffice__123123_123123-BR_2026_10_22T11_22_01.TXT
+										165 text TXT | < 1KB | 2026-10-22 11:24
+										166 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									167 container
+										168 heading FieldOffice__123123_123123-BR_2026_10_22T11_15_29.zip, Value: 3
+											169 text FieldOffice__123123_123123-BR_2026_10_22T11_15_29.zip
+										170 text ZIP | 32.94 MB | 2026-10-22 11:19
+										171 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									172 container
+										173 heading FieldOffice__123123_123123-BR_2026_10_22T11_14_36.zip, Value: 3
+											174 text FieldOffice__123123_123123-BR_2026_10_22T11_14_36.zip
+										175 text ZIP | 10.11 MB | 2026-10-22 11:17
+										176 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									177 container
+										178 heading Log_FieldOffice__123123_123123-BR_2026_10_22T11_15_29.TXT, Value: 3
+											179 text Log_FieldOffice__123123_123123-BR_2026_10_22T11_15_29.TXT
+										180 text TXT | < 1KB | 2026-10-22 11:17
+										181 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									182 container
+										183 heading Log_FieldOffice__123123_123123-BR_2026_10_22T11_14_36.TXT, Value: 3
+											184 text Log_FieldOffice__123123_123123-BR_2026_10_22T11_14_36.TXT
+										185 text TXT | < 1KB | 2026-10-22 11:15
+										186 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									187 container
+										188 heading FieldOffice__123123_123123-BR_2026_10_22T11_11_15.zip, Value: 3
+											189 text FieldOffice__123123_123123-BR_2026_10_22T11_11_15.zip
+										190 text ZIP | 42.27 MB | 2026-10-22 11:13
+										191 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									192 container
+										193 heading 3
+						88 heading Live Map, Value: 3
+							89 text Live Map
+						90 container
+							194 container 409f44e8-5100-4170-8c8a-f6740a2bbcec
+								195 container
+									196 container Map
+									197 image
+									198 image
+									199 image
+									200 image
+									201 image
+									202 image
+									203 image
+									204 image
+									205 image
+									206 image
+									207 image
+									208 image
+									209 image
+									210 image
+									211 image
+									212 image
+									213 button Marker Icon
+										214 image Marker Icon
+									215 button Marker Icon
+										216 image Marker Icon
+									217 button Marker Icon
+										218 image Marker Icon
+									219 button Marker Icon
+										220 image Marker Icon
+									221 button Marker Icon
+										222 image Marker Icon
+									223 button Marker Icon
+										224 image Marker Icon
+									225 button Marker Icon
+										226 image Marker Icon
+									227 button Marker Icon
+										228 image Marker Icon
+									229 button Marker Icon
+										230 image Marker Icon
+									231 button Marker Icon Marker Icon
+									232 button Marker Icon
+										233 image Marker Icon
+									234 button Marker
+									235 button Marker
+									236 button Marker
+									237 button Marker
+									238 button Marker Icon
+										239 image Marker Icon
+									240 button Marker Icon
+										241 image Marker Icon
+									242 button Marker Icon
+										243 image Marker Icon
+									244 button Marker
+									245 button Marker
+									246 button Marker
+									247 button Marker
+									248 button Marker
+									249 button Marker
+									250 button Marker Icon
+										251 image Marker Icon
+									252 button Marker Icon
+										253 image Marker Icon
+									254 button Marker
+									255 button 1
+										256 text 1
+									257 button Marker
+									258 button Marker
+									259 button Marker Icon
+										260 image Marker Icon
+									261 button 2
+										262 text 2
+									263 button Marker
+									264 button Marker Icon
+										265 image Marker Icon
+									266 button 3
+										267 text 3
+									268 button 3
+										269 text 3
+									270 button Marker
+									271 button Marker
+									272 button Marker Icon
+										273 image Marker Icon
+									274 button Marker
+									275 button 3
+										276 text 3
+									277 button 7
+									278 button 2
+									279 button 8
+									280 button 2
+									281 button 2
+									282 button 25
+									283 button 13
+								284 container
+									285 link Description: Share Live Link, Value: qaweb360plus.360awareqa.com/#
+									286 container
+										287 text 3000 km 2000 mi
+							91 text field (settable) se-search-input-control
+							92 button Zoom in
+							93 button Zoom out
+							94 pop up button (collapsed) Description: Layers, Secondary Actions: Expand
+							95 button Tilt the view to 3D
+						96 text Collects
+						288 content list
+							289 container
+								290 container
+									291 image thumbnail
+									292 text 2026-10-22 11:27
+								293 container
+									294 image thumbnail
+									295 text 2026-10-22 11:23
+								296 container
+									297 image thumbnail
+									298 text 2026-10-22 11:22
+								299 container
+									300 image thumbnail
+									301 text 2026-10-22 11:16
+								302 text 2026-10-22 11:15
+								303 text 2026-10-22 11:14
+								304 text 2026-10-22 11:13
+								305 text 2026-10-22 11:11
+								306 text 2026-10-22 11:09
+								307 text 2026-10-22 11:09
+								308 text 2026-10-22 11:09
+								309 text 2026-10-13 10:24
+								310 text 2026-09-25 11:35
+						98 container
+							99 heading Insights, Value: 3
+								100 text Insights
+							101 heading Alerts, Value: 3
+								102 text Alerts
+							103 Chart Type
+								104 radio button line, Value: 1, ID: mat-button-toggle-0-button
+									105 text line
+								106 radio button pie, Value: 0, ID: mat-button-toggle-1-button
+									107 text pie
+							108 Timeframe
+								109 radio button 3 Months, Value: 1, ID: mat-button-toggle-2-button
+									110 text 3 Months
+								111 radio button 12 Months, Value: 0, ID: mat-button-toggle-3-button
+									112 text 12 Months
+							311 container
+								312 image
+									313 container Jul 26
+										314 text Jul 26
+									315 container Aug 02
+										316 text Aug 02
+									317 container Aug 09
+										318 text Aug 09
+									319 container Aug 16
+										320 text Aug 16
+									321 container Aug 23
+										322 text Aug 23
+									323 container Aug 30
+										324 text Aug 30
+									325 container Sep 06
+										326 text Sep 06
+									327 container Sep 13
+										328 text Sep 13
+									329 container Sep 20
+										330 text Sep 20
+									331 container Sep 27
+										332 text Sep 27
+									333 container Oct 04
+										334 text Oct 04
+									335 container Oct 11
+										336 text Oct 11
+									337 container Oct 18
+										338 text Oct 18
+									339 container 0
+										340 text 0
+									341 container 2
+										342 text 2
+									343 container 4
+										344 text 4
+									345 container 6
+										346 text 6
+									347 container 8
+										348 text 8
+									349 image
+								350 text Legend
+								351 content list
+									352 container
+										353 text Check-in
+									354 container
+										355 text Note Submitted
+
+The focused UI element is 0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard

@@ -1,0 +1,164 @@
+- img "Logo"
+- textbox "Search or run a command..."
+- button "Ctrl K":
+  - generic: Ctrl K
+- generic: 22:13:38 (UTC+7.00) ICT
+- button "Fullscreen":
+- button "Help":
+- button "Notification":
+  - generic: "3"
+- button "Chat":
+  - generic: "3"
+- button "Chatbot":
+- generic: VN
+- button "00 Vu Team 02/03/23":
+  - generic: 00 Vu Team 02/03/23
+- button "111":
+  - generic: "111"
+- button "Collects":
+  - generic: Collects
+- button "Vu CP00 Tablet A7":
+  - generic: Vu CP00 Tablet A7
+- button "Home":
+  - generic: Home
+- button "Project Plural Singu" [expanded]:
+  - generic: Project Plural Singu
+- button "Alert Center":
+  - generic: Alert Center
+- button "Collects":
+  - generic: Collects
+- button "Dashboards":
+  - generic: Dashboards
+- button "Map":
+  - generic: Map
+- button "Reports":
+  - generic: Reports
+- button "Manage":
+  - generic: Manage
+- heading "Project Plural Singu" [level=2]
+- button "Close Project Plural Singu":
+- region "scrollable content":
+  - generic: General
+  - button "Overview":
+    - generic: Overview
+  - button "Controller":
+    - generic: Controller
+  - button "Devices":
+    - generic: Devices
+  - button "Map Elements":
+    - generic: Map Elements
+  - button "Alerts":
+    - generic: Alerts
+  - generic: Evidence
+  - button "Collects":
+    - generic: Collects
+  - button "Files":
+    - generic: Files
+  - button "Notes":
+    - generic: Notes
+  - button "Warrants":
+    - generic: Warrants
+  - button "Target Plural":
+    - generic: Target Plural
+  - generic: Analytics
+  - button "Dashboards":
+    - generic: Dashboards
+  - button "Reports":
+    - generic: Reports
+  - generic: Settings
+  - button "Details":
+    - generic: Details
+  - button "Rules":
+    - generic: Rules
+  - button "Members Plural":
+    - generic: Members Plural
+  - button "Offline Maps":
+    - generic: Offline Maps
+- main:
+  - link "Home":
+    - /url: /aware/home
+  - link "Spaces":
+    - /url: /aware/manage/projects
+    - generic: Spaces
+  - link "Project Plural Singu":
+    - /url: /aware/manage/projects
+    - generic: Project Plural Singu
+  - link "00 Vu Project 06/25/2024":
+    - /url: /aware/projects/project/16681/devices
+    - generic: 00 Vu Project 06/25/2024
+  - link "MetOcean ST826H":
+    - /url: /aware/devices/device/108348/config?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices
+    - generic: MetOcean ST826H
+  - separator
+  - button "Quick Actions":
+  - tablist:
+    - tab "Overview":
+      - generic: Overview
+    - tab "Command":
+      - generic: Command
+    - tab "Config" [selected]:
+      - generic: Config
+    - tab "Log":
+      - generic: Log
+    - tab "Setup":
+      - generic: Setup
+  - separator
+  - tabpanel "Config":
+    - button "Quick Actions" [expanded]:
+    - button "Expand All":
+      - generic: Expand All
+    - button "Collapse All":
+      - generic: Collapse All
+    - generic: General
+    - separator
+    - generic: GPS Settings
+    - separator
+    - generic: System
+    - separator
+    - generic: Whitelist
+    - separator
+    - generic: Notifications
+    - separator
+    - generic: Device Auto Download
+    - separator
+    - generic: Server Auto Download
+    - separator
+    - generic: Boundary 1
+    - separator
+    - generic: Boundary 2
+    - separator
+    - generic: Boundary 3
+    - separator
+    - generic: Boundary 4
+    - separator
+    - generic: Boundary 5
+    - separator
+    - generic: Boundary 6
+    - separator
+    - generic: Boundary 7
+    - separator
+    - generic: Boundary 8
+    - separator
+    - generic: Boundary 9
+    - separator
+    - generic: Boundary 10
+    - separator
+    - generic: Boundary 11
+    - separator
+    - generic: Boundary 12
+    - separator
+    - generic: Boundary 13
+    - separator
+    - generic: Boundary 14
+    - separator
+    - generic: Boundary 15
+    - separator
+    - generic: Speed Range
+    - separator
+    - generic: Timed Alerts
+    - separator
+- menu:
+  - menuitem "Get Settings" [active]:
+    - generic: Get Settings
+  - menuitem "Send All Settings":
+    - generic: Send All Settings

@@ -1,0 +1,254 @@
+﻿{
+    "xlsxName":  "StreetView_Map_Report.xlsx",
+    "mdName":  "StreetView_Map_Summary.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Task",
+                                        "Street View on 360 Plus Map (Portal toggle On then Off)"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://qaweb360plus.360awareqa.com/ (QA)"
+                                    ],
+                                    [
+                                        "Account",
+                                        "ntranhoang.vu@gmail.com"
+                                    ],
+                                    [
+                                        "Build",
+                                        "5.0.0.892 (Avatar \u003e About)"
+                                    ],
+                                    [
+                                        "Browser",
+                                        "Chrome 155"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-21 16:06"
+                                    ],
+                                    [
+                                        "PASS",
+                                        "12"
+                                    ],
+                                    [
+                                        "FAIL",
+                                        "2"
+                                    ],
+                                    [
+                                        "NEEDS CLARIFICATION",
+                                        "3"
+                                    ],
+                                    [
+                                        "NOT TESTED",
+                                        "5"
+                                    ],
+                                    [
+                                        "New defects",
+                                        "0 filed (awaiting your decision)"
+                                    ],
+                                    [
+                                        "Note",
+                                        "Portal toggle state was set by the user (Off, then re-login); not independently verified by Claude"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Detailed Test Cases",
+                       "rows":  [
+                                    [
+                                        "TC ID",
+                                        "Scenario",
+                                        "Area",
+                                        "Status",
+                                        "Result / Notes",
+                                        "Evidence"
+                                    ],
+                                    [
+                                        "TC-01",
+                                        "Map: Street View control shown when Portal toggle is On",
+                                        "Map controls",
+                                        "PASS",
+                                        "Button aria-label \"Street View\" (30x30) with tooltip, above 3D",
+                                        "Evidence\\TC02_Map_StreetView_dialog_open.jpg"
+                                    ],
+                                    [
+                                        "TC-02",
+                                        "Map: drag Street View icon onto a street opens Street View dialog",
+                                        "Map",
+                                        "PASS",
+                                        "Dialog with Google panorama, arrows, compass, zoom, fullscreen, Close",
+                                        "Evidence\\TC02_Map_StreetView_dialog_open.jpg"
+                                    ],
+                                    [
+                                        "TC-03",
+                                        "Map: Close button closes the Street View dialog",
+                                        "Map",
+                                        "PASS",
+                                        "Dialog closed, map usable",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-04",
+                                        "Dashboards \u003e Full Screen Map: Street View control opens dialog",
+                                        "Dashboard Full Screen Map",
+                                        "PASS",
+                                        "Times Square: panorama 17 E 49th St, New York",
+                                        "Evidence\\TC04_Dashboard_FullMap_StreetView_dialog.jpg"
+                                    ],
+                                    [
+                                        "TC-05",
+                                        "Map: single click on Street View control (no drag)",
+                                        "Map",
+                                        "NEEDS CLARIFICATION",
+                                        "Click alone shows tooltip only; drag works. Confirm expected interaction",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-06",
+                                        "Map Control Panel \u003e Filter \u003e Devices \u003e Smartphones shows devices on map",
+                                        "Map Control Panel",
+                                        "PASS",
+                                        "Control Panel opened from bottom-right control; Smartphones ticked, device markers appeared",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-07",
+                                        "Map device popup (Vivo Plus sd) has Street View icon",
+                                        "Map device popup",
+                                        "PASS",
+                                        "4th icon in popup, tooltip \"Street View\"",
+                                        "Evidence\\TC08_Device_popup_StreetView_not_available_Greenland.jpg"
+                                    ],
+                                    [
+                                        "TC-08",
+                                        "Device popup Street View where no imagery exists (Greenland)",
+                                        "Map device popup",
+                                        "PASS",
+                                        "Floating panel titled with device name shows \"Street View not available.\" (graceful)",
+                                        "Evidence\\TC08_Device_popup_StreetView_not_available_Greenland.jpg"
+                                    ],
+                                    [
+                                        "TC-09",
+                                        "Device popup Street View with coverage (Vu Track 12/17/2024, New York)",
+                                        "Map device popup",
+                                        "PASS",
+                                        "Floating panel with Google panorama, fullscreen button, close X",
+                                        "Evidence\\TC09_Device_popup_StreetView_panel_NYC.jpg"
+                                    ],
+                                    [
+                                        "TC-10",
+                                        "Device named \"Vu CP00 Tablet A7\" specifically",
+                                        "Map device popup",
+                                        "NOT TESTED",
+                                        "Device exists (Active, Smartphones type) but its marker was not located; all-Smartphones filter used instead as you allowed. Panel search in Control Panel returned no visible match",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-11",
+                                        "Collects \u003e Map: collect popup has Street View icon and opens dialog",
+                                        "Collects Map popup",
+                                        "PASS",
+                                        "SV IP Camera 5.0.1 (Tokyo): icon opens panorama dialog",
+                                        "Evidence\\TC11_Collects_Map_popup_StreetView.jpg"
+                                    ],
+                                    [
+                                        "TC-12",
+                                        "Collects \u003e Split: collect popup Street View opens dialog",
+                                        "Collects Split popup",
+                                        "PASS",
+                                        "Same popup/dialog as TC-11",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-13",
+                                        "Collects Map/Split: Street View control among map buttons",
+                                        "Collects Map/Split",
+                                        "NEEDS CLARIFICATION",
+                                        "Only zoom +/- on the map; Street View only via popup. Confirm expected",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-14",
+                                        "Map right-click context menu contains Street View item",
+                                        "Map",
+                                        "NEEDS CLARIFICATION",
+                                        "No Street View entry in context menu (Chat, Create Map Element, Bookmark, Emitter/Receiver, Playback, Share Live Link)",
+                                        "Evidence\\TC14_Map_context_menu_no_StreetView.jpg"
+                                    ],
+                                    [
+                                        "TC-15",
+                                        "Dashboard Full Screen Map: Control Panel filter + device popup Street View",
+                                        "Dashboard Full Screen Map",
+                                        "NOT TESTED",
+                                        "Smartphones ticked but 0 device markers shown for this dashboard scope (00 Vu Site); no popup to test",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-16",
+                                        "Interactive dashboards (Vu Interactive, SV Check layout): Street View in map widget",
+                                        "Dashboards",
+                                        "NOT TESTED",
+                                        "No map widget in the two dashboards opened",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-17",
+                                        "Map element popups, Alert Center, Share Live Link views",
+                                        "Map/Alerts",
+                                        "NOT TESTED",
+                                        "Not reached",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-18a",
+                                        "Toggle Off: Map page Street View control is hidden",
+                                        "Map controls",
+                                        "FAIL",
+                                        "Control still shown above 3D after Portal Off + re-login; dragging it opens a working Google panorama (same Huy Ly view as with toggle On)",
+                                        "Evidence\\TC18a_Off_Map_control_still_visible.jpg; Evidence\\TC18a_Off_Map_control_still_works.jpg"
+                                    ],
+                                    [
+                                        "TC-18b",
+                                        "Toggle Off: Dashboard Full Screen Map Street View control is hidden",
+                                        "Dashboard Full Screen Map",
+                                        "FAIL",
+                                        "Control still shown; opens working panorama (18 W 48th St, New York)",
+                                        "Evidence\\TC18b_Off_Dashboard_control_still_works.jpg"
+                                    ],
+                                    [
+                                        "TC-18c",
+                                        "Toggle Off: Map device popup has no Street View icon",
+                                        "Map device popup",
+                                        "PASS",
+                                        "Vu Track 12/17/2024 popup shows only link, lock, locate, playback, more",
+                                        "Evidence\\TC18c_Off_Device_popup_no_StreetView.jpg"
+                                    ],
+                                    [
+                                        "TC-18d",
+                                        "Toggle Off: Collects \u003e Map collect popup has no Street View icon",
+                                        "Collects Map popup",
+                                        "PASS",
+                                        "SV IP Camera 5.0.1 popup shows link, playback, focus, open only",
+                                        "Evidence\\TC18d_Off_Collects_popup_no_StreetView.jpg"
+                                    ],
+                                    [
+                                        "TC-18e",
+                                        "Toggle Off: Collects \u003e Split popup has no Street View icon",
+                                        "Collects Split popup",
+                                        "NOT TESTED",
+                                        "Not re-checked after Off",
+                                        ""
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\StreetView_Map_Toggle_On",
+    "markdown":  "# Street View - 360 Plus Map (Toggle On and Off)\nBuild 5.0.0.892 | PASS 12 | FAIL 2 | NEEDS CLARIFICATION 3 | NOT TESTED 5\nToggle Off: Map page and Dashboard Full Screen Map still show a working Street View control (FAIL); device and collect popups hide it (PASS).\nDetails: StreetView_Map_Report.html"
+}

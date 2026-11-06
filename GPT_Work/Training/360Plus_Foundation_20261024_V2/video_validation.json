@@ -1,0 +1,18 @@
+{
+  "full_decode": "Pass",
+  "scenes": 21,
+  "chapter_count": 21,
+  "seconds": 733.2300000000002,
+  "resolution": "1920x1080",
+  "fps": 12,
+  "audio": "AAC; vi-VN-HoaiMyNeural and en-US-JennyNeural female synthesized voices",
+  "volume": [
+    "mean_volume: -19.2 dB",
+    "max_volume: -1.5 dB"
+  ],
+  "subtitle_track": "Vietnamese and English mov_text; per speech-segment timing, within-segment sentences approximate",
+  "delivered_video": "C:\\Users\\appvityuser\\.codex\\.chatgpt-projects\\g-p-692fc18d28a0819199610dfd45ee34fe\\outputs\\360plus-foundation-20261024-v2\\360Plus_Foundation_Newbie_QA_VI_Subtitled.mp4",
+  "bytes": 33126677,
+  "audio_normalization": "loudnorm I=-18 LUFS, TP=-1.5 dBTP, LRA=11; final file decoded successfully",
+  "visual_review": "21 decoded chapter frames inspected on contact sheet; intro and Device chapter inspected full size"
+}

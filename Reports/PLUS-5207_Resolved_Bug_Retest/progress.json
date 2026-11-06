@@ -1,0 +1,39 @@
+﻿{
+    "pendingRetest":  {
+                          "syntheticEvent":  "AI_QA_TEST_BE_01 (id 749)",
+                          "counts":  {
+                                         "PASS":  2,
+                                         "FAIL":  2
+                                     },
+                          "results":  {
+                                          "status":  "l",
+                                          "id":  "F",
+                                          "previous":  "l"
+                                      }
+                      },
+    "story":  161037,
+    "previous":  {
+                     "results":  {
+                                     "id":  "B",
+                                     "status":  "s"
+                                 },
+                     "discovered":  173,
+                     "counts":  {
+                                    "PASS":  6,
+                                    "BLOCKED":  4
+                                },
+                     "story":  161037,
+                     "resolved":  [
+                                      "163034",
+                                      "163052",
+                                      "163054",
+                                      "163055",
+                                      "163056",
+                                      "163057",
+                                      "163058",
+                                      "163059",
+                                      "163060",
+                                      "163118"
+                                  ]
+                 }
+}

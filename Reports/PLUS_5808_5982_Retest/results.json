@@ -1,0 +1,114 @@
+﻿{
+    "xlsxName":  "PLUS_5808_5982_Retest.xlsx",
+    "mdName":  "PLUS_5808_5982_Retest.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Tickets",
+                                        "161688 PLUS-5808 Playback Settings (RCMP); 162251 PLUS-5982 LBS Playback inconsistent (RCMP)"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://devicetesting.360awareqa.com/ (user-specified test site) device 120537 LBS-354246; qaweb used for one Playback Settings check"
+                                    ],
+                                    [
+                                        "Build",
+                                        "qaweb 5.0.0.895; devicetesting build not read"
+                                    ],
+                                    [
+                                        "Browser",
+                                        "Chrome 155"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-21 21:02"
+                                    ],
+                                    [
+                                        "Verdict 161688",
+                                        "Issue NOT reproduced"
+                                    ],
+                                    [
+                                        "Verdict 162251",
+                                        "Issue NOT reproduced"
+                                    ],
+                                    [
+                                        "ADO changes",
+                                        "None"
+                                    ],
+                                    [
+                                        "Side effects",
+                                        "Playback Settings changed during test (To date, Tail Length 5 Mins, Show Map Elements/Include Alerts toggles); From/To restored to 09/22 23:00 - 09/23 22:00; Tail Length and checkboxes left as modified"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Checks",
+                       "rows":  [
+                                    [
+                                        "Ticket",
+                                        "Check",
+                                        "Status",
+                                        "Result / Notes",
+                                        "Evidence"
+                                    ],
+                                    [
+                                        "161688",
+                                        "Playback Settings opened: Save button state",
+                                        "NOT REPRODUCED",
+                                        "Save enabled on open (devicetesting, Custom Timeframe) and on qaweb",
+                                        "Evidence\\161688_Playback_Settings_Save_enabled_on_open.jpg"
+                                    ],
+                                    [
+                                        "161688",
+                                        "Change non-time fields (checkbox Show Map Elements, Tail Length 5 Mins): Save state",
+                                        "NOT REPRODUCED",
+                                        "Save stays enabled after each change",
+                                        ""
+                                    ],
+                                    [
+                                        "161688",
+                                        "Customer path: Custom timeframe, To = today with future time (2026/10/21 22:00), Save, reopen, change Include Alerts",
+                                        "NOT REPRODUCED",
+                                        "After reopen the values persisted and Save was enabled; toggling Include Alerts kept Save enabled (disabled=false, no aria-disabled)",
+                                        "Evidence\\161688_Save_enabled_after_Include_Alerts_toggle.png"
+                                    ],
+                                    [
+                                        "161688",
+                                        "Large Devices selection (dev hypothesis: Save disabled while endpoints process)",
+                                        "NOT TESTED",
+                                        "Only 1 device (LBS-354246) available in this test site",
+                                        ""
+                                    ],
+                                    [
+                                        "162251",
+                                        "LBS shape in playback, sampled at 11 timestamps across 2026/09/22 23:00 - 09/23 22:00 (map zoomed out)",
+                                        "NOT REPRODUCED",
+                                        "Shape (LBS polygon and coverage circle) displayed at every sampled time; continuous play 16x 22:20-00:32 also stable",
+                                        "Evidence\\162251_LBS_shape_displayed_in_playback.jpg"
+                                    ],
+                                    [
+                                        "162251",
+                                        "Repeat consistency: same timestamp seeked twice, and Quit/re-enter Playback twice",
+                                        "NOT REPRODUCED",
+                                        "Same timestamp rendered identically twice; shape displayed on every re-entry",
+                                        ""
+                                    ],
+                                    [
+                                        "162251",
+                                        "Customer videos / exact customer playback range and zoom",
+                                        "NOT TESTED",
+                                        "Videos not accessed; only the simulator data on devicetesting device 120537 was used",
+                                        ""
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\PLUS_5808_5982_Retest",
+    "markdown":  "# PLUS-5808 / PLUS-5982 retest\nNeither issue reproduced on devicetesting (device 120537). 161688: Save always enabled incl. customer path. 162251: LBS shape displayed at all 11 sampled times and across re-entry."
+}

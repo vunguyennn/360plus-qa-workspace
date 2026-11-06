@@ -1,0 +1,45 @@
+360 Plus - Project Viewer permission observations (2026-10-25)
+Scope: local Chrome, qaweb360plus.360awareqa.com, build 5.0.0.942.
+Verified at start/end: user 4931 has exactly one Standard Project Viewer
+assignment for Project 16681, Team 00 Vu Team 02/03/23.
+User identifies prior session as Workspace Admin. Prior admin observations
+are not a cross-role baseline or proof that every module supports CRUD.
+
+Source: F:\Claude\knowledge\360Plus_User_Guide\2026-10-23\02_Security_and_Spaces.md.
+Guide default Viewer: read in granted scope, no data-changing actions.
+Current approved role/action AC mapping is still missing.
+
+Observed: Project list contains only assigned Project; Notes creation action
+absent, Standard Note Title/Template/Save disabled and visible editor read-only.
+Project Details fields disabled; Rules selections/actions disabled.
+Members direct-row action shell may be enabled but its menu can be empty;
+inspect real menu items and role control state, not only icon presence.
+Dialog named Edit Note can be read-only. Do not infer Edit permission from title.
+Command tab may show queue only without a command composer.
+
+Investigate PV-013: tracker 108348 Config Quick Actions exposes Get Settings
+and Send All Settings enabled after reload for this Viewer. Neither action
+was executed. UI exposure differs from generic Viewer guide; backend denial,
+enqueue, ACK and approved exceptions are Unknown. Do not claim privilege
+escalation, file a duplicate ticket or send commands based only on this note.
+
+Outside-scope samples: Project 15655 Notes and device 107326 direct routes
+redirect to own profile. Workspace Customize redirects to Manage Devices.
+No claim of exhaustive backend/IDOR enforcement coverage.
+
+Devices search: record category + keyword + filters. All Devices counter and
+current category table can differ; choose intended category and use an in-scope
+positive control before treating empty search as permissions or an application bug.
+
+QA data is role scoped: existing AI_QA_TEST_ Notes in Project 15655 are not
+usable for Viewer Project 16681; prefix search in assigned Project returned zero.
+Do not change membership to make fixtures accessible. Request approved fixture
+preparation by its owner; Viewer run only reads old Note/device fixtures.
+
+Exports: Viewer cannot inspect Workspace Customize here. Do not treat prior
+admin Hash OFF as current verified setting. Follow EXPORT_DOWNLOAD_ROUTING_QA_RULE.txt;
+obtain current authorized admin setting evidence without granting new privileges.
+
+Evidence/report: F:\Claude\GPT_Work\Reports\Project_Viewer_Reassessment_20261025.
+20 Pass observation checkpoints, 1 narrow UI Fail requiring current AC clarification.
+No mutations, role changes, commands, notifications or export in this run.

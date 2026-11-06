@@ -1,0 +1,95 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/devices/device/107326/overview?returnUrl=%2Faware%2Fprojects%2Fproject%2F15655%2Fdevices
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				219 button Home
+				220 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				222 button (collapsed) Alert Center, Secondary Actions: Expand
+				223 button Collects
+				224 button Dashboards
+				225 button Map
+				226 button (collapsed) Reports, Secondary Actions: Expand
+				227 button (collapsed) Manage, Secondary Actions: Expand
+				228 button (collapsed) Settings, Secondary Actions: Expand
+				230 heading Project Plural Singu, Value: [omitted]
+				232 button Close Project Plural Singu
+							237 button Overview
+							238 button Controller
+							239 button Devices
+							240 button Map Elements
+							241 button Alerts
+							243 button Collects
+							244 button Files
+							245 button Notes
+							247 button Warrants
+							248 button Target Plural
+							250 button Dashboards
+							251 button Reports
+							253 button Details
+							254 button Rules
+							255 button Members Plural
+							256 button Offline Maps
+					262 link Description: Home, Value: [omitted]
+					263 link Description: Spaces, Value: [omitted]
+					264 link Description: Project, Value: [omitted]
+					265 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: [omitted]
+					266 link Description: bi test 1, Value: [omitted]
+					267 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+						269 tab group
+								271 tab (selected, settable, boolean) Overview, ID: mat-tab-link-3, Value: [omitted]
+								272 tab (selectable, settable, boolean) Command, ID: mat-tab-link-4, Value: [omitted]
+								273 tab (selectable, settable, boolean) Config, ID: mat-tab-link-5, Value: [omitted]
+								274 tab (selectable, settable, boolean) Log, ID: mat-tab-link-6, Value: [omitted]
+								275 tab (selectable, settable, boolean) Collects, ID: mat-tab-link-7, Value: [omitted]
+								276 tab (selectable, settable, boolean) Files, ID: mat-tab-link-8, Value: [omitted]
+								279 heading 3
+								280 heading 4
+								286 pop up button (collapsed) Description: Actions Menu, Secondary Actions: Expand
+								288 button (expanded) Device Map Go Invisible, ID: mat-expansion-panel-header-3, Secondary Actions: Collapse
+									290 button Go Invisible
+									291 button
+													301 button Zoom in
+													302 button (disabled) Zoom out
+												303 link Description: Fullscreen, Value: [omitted]
+												304 link Layers
+												305 link Share Live Link
+												306 link Description: Playback Mode, Value: [omitted]
+													310 link Description:  Leaflet, Help: A JavaScript library for interactive maps, Value: [omitted]
+													357 link Description: Esri, Value: [omitted]
+										314 button 3D, ID: mapToggle2D3DBtn
+								316 button (expanded) Latest Collects, ID: mat-expansion-panel-header-5, Secondary Actions: Collapse
+									318 heading No collects, Value: [omitted]
+								320 button (expanded) Device Details, ID: mat-expansion-panel-header-4, Secondary Actions: Collapse
+										362 text field (settable) Device Name, Value: [omitted], ID: mat-input-10
+												366 combo box (collapsed) Target Singular, Value: [omitted], ID: mat-select-36, Secondary Actions: Expand
+											371 combo box (collapsed) Device Mobile Number, Value: [omitted], ID: mat-select-35, Secondary Actions: Expand
+											374 text field (settable) Phone number
+										378 text field (settable) Email
+										380 text field (settable) IMEI, ID: mat-input-12
+										382 text field (settable) Carrier, ID: mat-input-13
+										384 text field (disabled) App Name, Value: [omitted], ID: mat-input-14
+										386 text field (disabled) Model, Value: [omitted], ID: mat-input-15
+										388 text field (disabled) Serial, Value: [omitted], ID: mat-input-16
+										390 text field (settable) Fixed Asset ID, Value: [omitted], ID: mat-input-17
+												394 combo box (collapsed) Marker Color, Value: [omitted], ID: mat-select-33, Secondary Actions: Expand
+												401 combo box (collapsed) Marker Icon, Value: [omitted], ID: mat-select-34, Secondary Actions: Expand
+								353 button (collapsed) Person Details, ID: mat-expansion-panel-header-6, Secondary Actions: Expand
+								354 button (collapsed) SMS Commands, ID: mat-expansion-panel-header-7, Secondary Actions: Expand
+The focused UI element is 320 button (expanded) Device Details, ID: mat-expansion-panel-header-4, Secondary Actions: Collapse

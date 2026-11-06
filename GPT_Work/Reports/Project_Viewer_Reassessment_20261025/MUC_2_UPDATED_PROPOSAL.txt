@@ -1,0 +1,12 @@
+MỤC 2 - NHỮNG PHÁT HIỆN QUAN TRỌNG CẦN XỬ LÝ TRƯỚC
+Proposed update, 25/10/2026; evidence-based, chưa sửa cloud report.
+
+P0 - Approved Requirements vẫn thiếu mapping: current build xác nhận 5.0.0.942, nhưng role/action AC chưa đủ. Cần ưu tiên xác nhận quyền Config Get/Send All Settings của Standard Project Viewer trước khi AI đưa expected result hoặc kết luận bug.
+
+P0 - Source retrieval còn gap: prior sample 204 references đã chỉ ra tên/path chưa khớp, gồm QA_NAVIGATION_GUIDE.md so với source .md.txt. Cần sửa index/alias và mở lại source locator; offline validation không chứng minh retrieval trong Project. Viewer app testing không giải quyết gap này.
+
+P1 - Navigation cần role-aware curriculum: có evidence mới cho user 4931/Project 16681. Admin navigation và Viewer navigation khác nhau. Label Edit Note/Command/Quick Actions không đủ chứng minh quyền thao tác. Curriculum nên gắn PV case IDs và giữ untested workflow/server enforcement riêng.
+
+P1 - Permission/fixture coverage đã cải thiện nhưng chưa hoàn chỉnh: 1 Standard Project Viewer assignment được xác minh đầu/cuối; sampled Notes/Details/Rules restrictions và out-of-scope redirects phù hợp reference. Một UI permission discrepancy ở tracker Config được tái hiện, chưa thực thi command. Fixtures AI_QA_TEST_ của Project cũ không có trong scope Viewer; cần fixture manifest đã phê duyệt. Portal role matrix, device ACK, export contracts vẫn mở.
+
+Phần này là bản đề xuất đã sẵn để người duy trì review và đưa vào Knowledge audit report. Không tự sửa hội thoại, cloud Sources, CLAUDE.md, .claude hoặc shared knowledge trong lần này. Ghi nhớ được lưu trong GPT_Work knowledge và trỏ từ index/instructions.

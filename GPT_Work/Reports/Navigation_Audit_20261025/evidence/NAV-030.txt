@@ -1,0 +1,84 @@
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/sites
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (expanded) Manage, Secondary Actions: Collapse
+				77 button (collapsed) Settings, Secondary Actions: Expand
+				83 heading Manage, Value: 2
+				85 button Close Manage
+							90 button Devices
+							93 button KML Network Links
+							94 button Live Links
+							95 button Map Elements
+							97 button FEMA IPAWS
+							99 button Users
+							101 button Sites qaweb360plus
+							102 button Subsites Plural
+							103 button Teams Flural
+							104 button Project Plural Singu
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/sites
+					108 link Description: Sites qaweb360plus, Value: qaweb360plus.360awareqa.com/aware/manage/sites
+					109 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					110 button Filter
+						2502 text field (settable)
+						2503 heading 2
+						2504 button New Site
+										2515 button Site Custom Name
+										2518 button Created
+										2521 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											2535 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2548 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2561 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2574 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2587 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2600 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2613 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2626 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2639 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2652 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2665 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2678 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2691 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2704 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2717 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2730 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2743 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2756 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2769 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2782 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2795 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2808 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2821 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2834 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2847 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							2850 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-10, Secondary Actions: Expand
+						2854 button (disabled) First page
+						2855 button (disabled) Previous page
+						2856 button Next page
+						2857 button Last page
+The focused UI element is 101 button Sites qaweb360plus

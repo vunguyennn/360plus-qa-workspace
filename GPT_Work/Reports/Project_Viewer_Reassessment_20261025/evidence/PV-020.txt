@@ -1,0 +1,91 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/manage/devices".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/devices
+	2 container
+		3 container
+			4 image Logo
+			5 container
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			194 text 22:16:50 (UTC+7.00) ICT
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			14 text VN
+			15 button 00 Vu Team 02/03/23
+			16 button 111
+			17 button Collects
+			18 button Vu CP00 Tablet A7
+			19 container
+				20 button Home
+				21 button Project Plural Singu
+					22 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (expanded) Manage, Secondary Actions: Collapse
+					29 text Manage
+			30 container
+				31 heading Manage, Value: 2
+					32 text Manage
+				33 button Close Manage
+				34 container
+					35 container scrollable content
+						36 container
+							37 text DEVICES & RESOURCES
+							38 button Devices
+								39 text Devices
+							40 text MAP & SHARING
+							41 button KML Network Links
+							42 button Live Links
+							43 button Map Elements
+							44 text INTEGRATIONS
+							45 button FEMA IPAWS
+							46 text SPACES
+							47 button Project Plural Singu
+				48 container
+					49 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					50 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/devices
+					51 link Description: Devices, Value: qaweb360plus.360awareqa.com/aware/manage/devices
+					52 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					53 button Filter
+					54 container
+						55 text 0
+						56 text All Devices
+						57 text 0
+						58 text Cameras
+						59 text 0
+						60 text Emitters
+						61 text 0
+						62 text Receivers
+						63 text 0
+						64 text Smartphones
+						65 text 0
+						66 text Smartwatches
+						67 text 0
+						68 text Trackers
+						69 text field (settable) <redacted>
+						70 heading 2
+						71 button Clear Search
+						72 pop up button (disabled, collapsed) Description: Export, Secondary Actions: Expand
+						73 container scrollable content
+							195 container
+								196 heading No results found, Value: 3
+									197 text No results found
+								198 text Try adjusting your search or filter options to find what you're looking for.
+								199 button Clear Filters
+						184 text Items per page:
+						185 container
+							186 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-0, Secondary Actions: Expand
+								187 container
+									188 text 10
+						189 text 0 of 0
+						190 button (disabled) First page
+						191 button (disabled) Previous page
+						192 button (disabled) Next page
+						193 button (disabled) Last page
+
+The focused UI element is 69 text field (settable) <redacted>

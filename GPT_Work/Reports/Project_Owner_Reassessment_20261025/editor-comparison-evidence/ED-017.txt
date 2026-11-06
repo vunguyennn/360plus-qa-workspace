@@ -1,0 +1,128 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/users/user/4931/security".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/users/user/4931/security
+	2 container
+		3 container
+			4 image Logo
+			5 container
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			123 text 22:39:18 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			20 button Collects
+			16 button Vu CP00 Tablet A7
+			17 container
+				18 button Home
+				21 button Project Plural Singu
+					22 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (expanded) Manage, Secondary Actions: Collapse
+					29 text Manage
+			30 container
+				31 heading Manage, Value: 2
+					32 text Manage
+				33 button Close Manage
+				34 container
+					35 container scrollable content
+						36 container
+							37 text DEVICES & RESOURCES
+							38 button Devices
+							39 text MAP & SHARING
+							40 button KML Network Links
+							41 button Live Links
+							42 button Map Elements
+							43 text INTEGRATIONS
+							44 button FEMA IPAWS
+							45 text SPACES
+							46 button Project Plural Singu
+				47 container
+					48 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					49 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					50 link Description: Users, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					51 link Description: Vu Nguyen@appvity.com, Value: qaweb360plus.360awareqa.com/aware/users/user/4931/security
+					52 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					53 tab group
+						54 container
+							55 tab (selectable, settable, boolean) Profile, ID: mat-tab-link-0, Value: 0
+Profile
+							56 tab (selectable, settable, boolean) Preferences, ID: mat-tab-link-1, Value: 0
+Preferences
+							57 tab (selected, settable, boolean) Security, ID: mat-tab-link-2, Value: 1
+Security
+					58 container Description: Security, ID: mat-tab-nav-panel-0
+						59 text field (settable) mat-input-0
+						60 container
+							61 container scrollable content
+								62 table cdk-drop-list-0
+									63 row
+										64 cell
+											65 container
+												66 checkbox (disabled, settable, integer) Description: Bulk Select, Value: 0, ID: mat-mdc-checkbox-0-input
+												67 text Bulk Select
+										68 cell
+											69 button AD Group
+												70 text AD Group
+										71 cell
+											72 button Role
+												73 text Role
+										74 cell
+											75 button Role Type
+												76 text Role Type
+										77 cell
+											78 button Team Singular/Site Custom
+												79 text Team Singular/Site Custom
+										80 cell
+											81 button Project Singular Feg/Subsite Singular
+												82 text Project Singular Feg/Subsite Singular
+										83 cell
+											84 button Level
+												85 text Level
+										86 cell
+											87 button Date Added
+												88 text Date Added
+										89 cell
+											90 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+									91 row
+										92 cell
+											93 container
+												94 checkbox (disabled, settable, integer) Description: Role Select, Value: 0, ID: mat-mdc-checkbox-9-input
+												95 text Role Select
+										96 cell
+											97 combo box (disabled, collapsed) Project Singular Feg Editor, ID: mat-select-1, Secondary Actions: Expand
+												98 container
+													99 text Project Singular Feg Editor
+										100 cell
+											101 text Standard
+										102 cell
+											103 text 00 Vu Team 02/03/23
+										104 cell
+											105 text 00 Vu Project 06/25/2024
+										106 cell
+											107 text Project Singular Feg
+										108 cell
+											109 text 2026-10-25
+										110 cell
+											111 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+						112 container
+							113 text Items per page:
+							114 container
+								115 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-0, Secondary Actions: Expand
+									116 container
+										117 text 10
+							118 text 1 - 1 of 1
+							119 button (disabled) First page
+							120 button (disabled) Previous page
+							121 button (disabled) Next page
+							122 button (disabled) Last page
+
+The focused UI element is 59 text field (settable) mat-input-0

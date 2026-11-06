@@ -1,0 +1,73 @@
+Browser tab: 1291898283, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/manage/kml-network-links".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/kml-network-links
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (expanded) Manage, Secondary Actions: Collapse
+				77 button (collapsed) Settings, Secondary Actions: Expand
+				83 heading Manage, Value: 2
+				85 button Close Manage
+							90 button Devices
+							93 button KML Network Links
+							94 button Live Links
+							95 button Map Elements
+							97 button FEMA IPAWS
+							99 button Users
+							101 button Sites qaweb360plus
+							102 button Subsites Plural
+							103 button Teams Flural
+							104 button Project Plural Singu
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/kml-network-links
+					108 link Description: KML Network Links, Value: qaweb360plus.360awareqa.com/aware/manage/kml-network-links
+					109 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					110 button Filter
+						1175 text field (settable)
+						1176 button New KML Network Link
+										1185 button Name
+										1188 button Description
+										1191 button Expiry
+										1194 button Password Required
+										1197 button Created
+										1200 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											1214 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1227 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1240 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1253 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1266 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1279 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1292 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1305 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1318 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1331 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1344 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							1347 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-6, Secondary Actions: Expand
+						1351 button (disabled) First page
+						1352 button (disabled) Previous page
+						1353 button (disabled) Next page
+						1354 button (disabled) Last page
+The focused UI element is 93 button KML Network Links

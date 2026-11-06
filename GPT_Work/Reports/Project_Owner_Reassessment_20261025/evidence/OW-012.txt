@@ -1,0 +1,327 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/rules".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/rules
+	2 container
+		3 container
+			4 image Logo
+			5 container
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			364 text 22:52:19 (UTC+7.00) ICT
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			14 text VN
+			15 button 00 Vu Team 02/03/23
+			16 button 111
+			17 button Collects
+			18 button Vu CP00 Tablet A7
+			19 container
+				20 button Home
+				21 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					22 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (collapsed) Manage, Secondary Actions: Expand
+			29 container
+				30 heading Project Plural Singu, Value: 2
+					31 text Project Plural Singu
+				32 button Close Project Plural Singu
+				33 container
+					34 container scrollable content
+						35 container
+							36 text GENERAL
+							37 button Overview
+							38 button Controller
+							39 button Devices
+							40 button Map Elements
+							41 button Alerts
+							42 text EVIDENCE
+							43 button Collects
+							44 button Files
+							45 button Notes
+							46 button Warrants
+							47 button Target Plural
+							48 text ANALYTICS
+							49 button Dashboards
+							50 button Reports
+							51 text SETTINGS
+							52 button Details
+							53 button Rules
+								65 text Rules
+							54 button Members Plural
+							56 button Offline Maps
+				57 container
+					58 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					59 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					60 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					107 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/rules
+					62 button Export Project Singular Feg Data
+					63 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					66 container
+						67 text field (settable) mat-input-3
+						68 button
+						108 container scrollable content
+							109 table cdk-drop-list-2
+								110 row
+									111 cell
+										112 container
+											113 checkbox (settable, integer) Description: Bulk Select, Value: 0, ID: mat-mdc-checkbox-39-input
+											114 text Bulk Select
+									115 cell
+										116 button Rule Name
+											117 text Rule Name
+									118 cell
+										119 button Status
+											120 text Status
+									121 cell
+										122 button Trigger
+											123 text Trigger
+									124 cell
+										125 button Device Type
+											126 text Device Type
+									127 cell
+										128 button Device Model
+											129 text Device Model
+									130 cell
+										131 button Devices
+											132 text Devices
+									133 cell
+										134 button Conditions
+											135 text Conditions
+									136 cell
+										137 button Geofences/POI/Route
+											138 text Geofences/POI/Route
+									139 cell
+										140 button Action Trigger
+											141 text Action Trigger
+									142 cell
+										143 button Action C2 Command
+											144 text Action C2 Command
+									145 cell
+										146 button Action Devices
+											147 text Action Devices
+									148 cell
+										149 button Description
+											150 text Description
+									151 cell
+										152 button Alert Forward
+											153 text Alert Forward
+									154 cell
+										155 button Created
+											156 text Created
+									157 cell
+										158 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+								159 container
+									160 row
+										161 cell
+											162 container
+												163 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-55-input
+												164 text Rule Select
+										165 cell
+											166 text Note Submitted
+										167 cell
+											168 text Active
+										169 cell
+											170 text Note Submitted
+										171 cell
+											172 text 2026-09-08
+										173 cell
+											174 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									175 row
+										176 cell
+											177 container
+												178 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-56-input
+												179 text Rule Select
+										180 cell
+											181 text Camera
+										182 cell
+											183 text Active
+										184 cell
+											185 text Device Specific
+										186 cell
+											187 text Camera
+										188 cell
+											189 text VMS
+										190 cell
+											191 text All devices in 00 Vu Project 06/25/2024
+										192 cell
+											193 text Recording Start, Recording Stop
+										194 cell
+											195 text 2026-08-07
+										196 cell
+											197 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									198 row
+										199 cell
+											200 container
+												201 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-57-input
+												202 text Rule Select
+										203 cell
+											204 text test
+										205 cell
+											206 text Inactive
+										207 cell
+											208 text SOS
+										209 cell
+											210 text SOS Fall Detection
+										211 cell
+											212 text 2026-01-12
+										213 cell
+											214 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									215 row
+										216 cell
+											217 container
+												218 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-58-input
+												219 text Rule Select
+										220 cell
+											221 text SOS
+										222 cell
+											223 text Active
+										224 cell
+											225 text SOS
+										226 cell
+											227 text Smartphone, Smartwatch
+										228 cell
+											229 text iPhone 16 Pro, iPhone17,1, moto g stylus - 2025, Pixel 2 XL, Pixel 3a, SM-G981U1, SM-S931B, SM-T220
+										230 cell
+											231 text All devices in 00 Vu Project 06/25/2024
+										232 cell
+											233 text SOS, SOS Cancelled, SOS Duress
+										234 cell
+											235 text 2025-12-01
+										236 cell
+											237 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									238 row
+										239 cell
+											240 container
+												241 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-59-input
+												242 text Rule Select
+										243 cell
+											244 text FEMA
+										245 cell
+											246 text Inactive
+										247 cell
+											248 text FEMA IPAWS
+										249 cell
+											250 text 2025-11-03
+										251 cell
+											252 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									253 row
+										254 cell
+											255 container
+												256 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-60-input
+												257 text Rule Select
+										258 cell
+											259 text POI
+										260 cell
+											261 text Inactive
+										262 cell
+											263 text Proximity
+										264 cell
+											265 text Smartphone, Smartwatch, Tracker
+										266 cell
+											267 text 7TG Neon Net, Innova PR500/510, iPhone 16 Pro, iPhone17,1, Landguard B441, LBS, MetOcean ST826H, moto g stylus - 2025, Pixel 2 XL, Pixel 3a, SM-G981U1, SM-S931B, SM-T220, UTP TI
+										268 cell
+											269 text All devices in 00 Vu Project 06/25/2024
+										270 cell
+											271 text Enter Proximity, Exit Proximity, Within Proximity
+										272 cell
+											273 text POI-030
+										274 cell
+											275 text 2025-10-13
+										276 cell
+											277 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									278 row
+										279 cell
+											280 container
+												281 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-61-input
+												282 text Rule Select
+										283 cell
+											284 text vin geo
+										285 cell
+											286 text Inactive
+										287 cell
+											288 text Geofence
+										289 cell
+											290 text Smartphone, Smartwatch, Tracker
+										291 cell
+											292 text 7TG Neon Net, Innova PR500/510, iPhone 16 Pro, iPhone17,1, Landguard B441, LBS, MetOcean ST826H, moto g stylus - 2025, Pixel 2 XL, Pixel 3a, SM-G981U1, SM-S931B, SM-T220, UTP TI
+										293 cell
+											294 text All devices in 00 Vu Project 06/25/2024
+										295 cell
+											296 text Enter Geofence, Exit Geofence, Within Geofence
+										297 cell
+											298 text 100 Point Polygon Geofence, Geo-020, Geo-021, Geo-022, Geofence 10-10, Geofence 10-11, Geofence Import 1, Geofence Import 2
+										299 cell
+											300 text 2025-10-13
+										301 cell
+											302 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									303 row
+										304 cell
+											305 container
+												306 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-62-input
+												307 text Rule Select
+										308 cell
+											309 text Collect
+										310 cell
+											311 text Inactive
+										312 cell
+											313 text Collect
+										314 cell
+											315 text Smartphone
+										316 cell
+											317 text iPhone 16 Pro, iPhone17,1, moto g stylus - 2025, Pixel 2 XL, Pixel 3a, SM-G981U1, SM-S931B, SM-T220
+										318 cell
+											319 text All devices in 00 Vu Project 06/25/2024
+										320 cell
+											321 text Audio Started (Record Only), Audio Started (Stream and Record), Audio Started (Stream Only), Audio Stopped, Photo Taken, Video Started (Record Only), Video Started (Stream and Record), Video Started (Stream Only), Video Stopped
+										322 cell
+											323 text 2025-10-11
+										324 cell
+											325 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									326 row
+										327 cell
+											328 container
+												329 checkbox (settable, integer) Description: Rule Select, Value: 0, ID: mat-mdc-checkbox-63-input
+												330 text Rule Select
+										331 cell
+											332 text Check-in
+										333 cell
+											334 text Inactive
+										335 cell
+											336 text Check-in
+										337 cell
+											338 text Smartphone, Smartwatch
+										339 cell
+											340 text iPhone 16 Pro, moto g stylus - 2025, Pixel 2 XL, Pixel 3a, SM-G981U1, SM-S931B, SM-T220
+										341 cell
+											342 text All devices in 00 Vu Project 06/25/2024
+										343 cell
+											344 text Check-in
+										345 cell
+											346 text 2025-10-09
+										347 cell
+											348 pop up button (expanded) Description: Quick Actions, Secondary Actions: Collapse
+						349 text Items per page:
+						104 container
+							105 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-6, Secondary Actions: Expand
+								350 container
+									351 text 10
+						352 text 1 - 9 of 9
+						353 button (disabled) First page
+						354 button (disabled) Previous page
+						355 button (disabled) Next page
+						356 button (disabled) Last page
+		357 menu mat-menu-panel-52
+			358 Activate
+				359 text Activate
+			360 Alert Forward
+				361 text Alert Forward
+			362 Delete
+				363 text Delete
+
+The focused UI element is 358 Activate

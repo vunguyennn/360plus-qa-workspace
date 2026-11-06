@@ -1,0 +1,66 @@
+@META Out=F:\Claude\Test Cases\Archive_Device_Log_Automation_Test_Cases.xlsx
+@META Prefix=ARCHIVE-DEVICE-LOG-AUTO
+@META Title=Manage > Devices > [Device] > Log > Archive Device Log Records - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 160252 PLUS-5011 (BA Logan Herrera; Plus, Track, Protect, Collect, AFP) read from ADO: tasks 160253/160905 Security Roles > Archive Records, 160254/160906 Archive Records dialog, 160255/160907 Audit Trails > Record Management, 160256 mockup, 160257/160908 Device Log Archive (with Acceptance Criteria), and 45 bugs (all closed on 2026-10-29). IDs follow the data file order.
+@META Legend=Archive is a state change Active -> Archived, not a deletion; original content is preserved. Only users with Archive Records permission see the Status column, Quick Actions, Status filter, archived entries and restore. Toasts: "Device log archived." / "Device log restored." / "[#] device log entries archived." / "[#] device log entries restored.", about 4-5 s, with Undo.
+@META Legend=Archive only log entries of own test devices; restore them at the end of the run. Never change predefined roles; use a dedicated custom role and restore its settings.
+@PRE L=Sign in as Workspace Admin Test (Archive Records = All)~Open Manage > Devices > Smartphone Test (own test device) > Log and wait for the grid
+@PRE U=Sign in as a user whose custom role has Archive Records = None~Open Manage > Devices > Smartphone Test > Log
+@PRE SR=Sign in as Workspace Admin Test~Open Settings > Security Policies > Security Roles~Open the custom role AI_QA_TEST_ROLE_Archive
+@TD Smartphone Test|Own test device with at least 30 log entries (several directions and types)|Archive only these entries; restore at the end
+@TD AI_QA_TEST_ROLE_Archive|Custom role used to switch Archive Records between None, Custom and All|Restore the role after the run
+@TD Users|Workspace Admin Test (predefined role: All); user with the custom role|Provided by the user
+@TD Mobile app|Smartphone with the 360 app signed in as the custom-role user|Mobile cases only
+@OQ OQ-01|Export|What exactly is the "sanitized" export versus the "internal" export (which menu, which users)?|160257
+@OQ OQ-02|Export|Bug 161607 says the export format should revert to the previous SRA format: which columns and order?|161607
+@OQ OQ-03|Undo|After Undo, is there no audit row at all, or one row with the final state?|160255, 161810
+@OQ OQ-04|Reports|Which Reports and Analytics > Logs views must exclude archived entries for users without permission?|160257 AC
+@OQ OQ-05|Permission|When does Devices / Archive switch automatically to All (all record types Yes)?|161639
+#SHEET Security Role Permission
+Critical|Permission|Verify the Archive column in Security Roles|Custom role|{SR}|An Archive column appears between Actions and Delete|160253|Yes|
+Critical|Permission|Verify predefined roles have Devices / Archive = All and cannot be changed|Predefined roles|Sign in as Workspace Admin Test~Open each predefined role|Devices / Archive shows All~The control is disabled~Device Log Entries is Yes|160253, 161539|Yes|
+Critical|Permission|Verify a new custom role defaults to None|New role AI_QA_TEST_ROLE_<run ID>|Create a custom role~Read Devices / Archive|Value None~Device Log Entries is No~The control is enabled|160253, 161559|Yes|Delete the role afterwards
+Critical|Functional|Verify selecting Custom opens the Archive Records dialog with Device Log Entries|AI_QA_TEST_ROLE_Archive|{SR}~Set Devices / Archive to Custom|The Archive Records dialog opens with border and readable content~Device Log Entries is a supported record type|160254, 161627|Yes|
+Critical|Functional|Verify the Device Log Entries permission is saved|Custom = Yes|{SR}~Set Custom~Set Device Log Entries Yes~Save~Reopen|The setting is kept|162096|Yes|
+High|Functional|Verify Save and Cancel hide after the role is updated|Changed role|{SR}~Change Archive~Save|Save and Cancel buttons are no longer shown after saving|161976|Yes|
+High|Functional|Verify Archive shows All when every record type is allowed|Custom with all types Yes|{SR}~Set every type to Yes|Behavior per the approved rule (expected: All)|161639|Partial|OQ-05
+#SHEET Device Log Grid
+Critical|UI|Verify the Status column and Quick Actions for a user with permission|Workspace Admin Test|{L}|Status column shows Active or Archived~A Quick Actions column is shown~Columns are in the approved order~No Show/Hide Columns button|160257, 161728, 161803|Yes|
+Critical|Permission|Verify a user without permission sees no Status column, Quick Actions or archived entries|Custom role None|{U}|No Status column~No Quick Actions~No Status filter~Archived entries are not listed|160257 AC|Yes|
+Critical|Functional|Verify archived entries are hidden by default|Some archived entries|{L}|The Status filter defaults to Active~Archived entries are not shown until the filter includes Archived|160257 AC, 161923|Yes|
+High|Functional|Verify the Status filter offers Active and Archived below Direction and is single select|-|{L}~Open Filter|Status is below Direction~Selecting one chip replaces the other (2 chips = single select)|160257, 161778, ui-filter-chips|Yes|
+Critical|Filter|Verify Active and Archived filters list only matching entries|Mixed entries|{L}~Select Active, then Archived|Active shows only active entries~Archived shows only archived entries|161532, 161933|Yes|
+High|Filter|Verify clearing the Status filter shows both Active and Archived|Mixed entries|{L}~Clear the Status filter|Active and Archived entries are listed together|160257 AC|Yes|
+High|Search|Verify archived entries are searchable only when the filter includes Archived|Archived entry text|{L}~Search its text with Active, then with Archived or no Status filter|Found only when the filter includes Archived|160257 AC|Yes|
+High|Filter|Verify the Status filter counts in the total filter count with Clear All|Status and Date Range|{L}~Apply Status and a date range|Total count includes Status~Clear All resets every filter~Count spacing is consistent|161939, 161974, 161631|Yes|
+Medium|UI|Verify paging text, empty state and grid height|Filter with no results|{L}~Apply a filter with no results|No "0 of 0" in items per page~The empty state is centered~The grid fills the height|161524, 161717, 161643|Yes|
+Medium|UI|Verify tooltips of Bulk Select and row checkboxes and the search background|-|{L}~Hover the checkboxes~Inspect the search bar in Light theme|Tooltips are shown~Search background is transparent white|161633, 161608|Yes|
+#SHEET Archive & Restore
+Critical|Functional|Verify archiving one entry from Quick Actions|One active entry|{L}~Open its Quick Actions > Archive|The entry becomes Archived~Toast "Device log archived." with the Archive icon and Undo|160257, 161531|Yes|Restore afterwards
+Critical|Functional|Verify restoring one entry from Quick Actions|One archived entry|{L}~Filter Archived~Quick Actions > Restore|The entry becomes Active~Toast "Device log restored." with the Restore icon and Undo|160257, 161531|Yes|
+High|Functional|Verify Quick Actions show Archive only for active and Restore only for archived entries|Both states|{L}~Open Quick Actions on each|Active: Archive only~Archived: Restore only|160257|Yes|
+Critical|Functional|Verify bulk archive with the confirmation dialog|Three active entries selected|{L}~Select three entries~Click Archive selected records~Confirm|Dialog "Confirm archive" lists "3 active log entries will be archived"~After confirming, one summary toast "3 device log entries archived."|160257, 161969|Yes|
+Critical|Functional|Verify bulk restore with the confirmation dialog|Two archived entries selected|{L}~Filter Archived~Select two~Restore selected records~Confirm|Dialog "Confirm restore" lists the count~One toast "2 device log entries restored."|160257, 161527|Yes|
+High|Functional|Verify the dialog for a mixed selection|Two active and one archived selected|{L}~Clear Status~Select the three~Archive selected records|Dialog states 2 will be archived and 1 is already archived and will not be affected~The toast counts only the 2 changed|160257, 161922|Yes|
+High|Functional|Verify toolbar actions, order and tooltips|Selection|{L}~Select entries~Hover the toolbar actions|Archive selected records first (tooltip "Archive selected entries"), Restore selected records second (tooltip "Restore selected entries")|160257, 161525, 161526|Yes|
+High|Functional|Verify Cancel in the confirmation dialog changes nothing|Selection|{L}~Archive selected records~Cancel|No entry changes~No toast|160257|Yes|
+Critical|Functional|Verify Undo from the toast reverses the action|Archived entry via toast|{L}~Archive an entry~Click Undo within the toast time|The entry returns to Active~Undo on a bulk toast reverts only the entries that were changed|160257|Yes|
+High|Functional|Verify the toast disappears after about 4-5 seconds|Archive one entry|{L}~Archive~Wait|The toast closes after about 4-5 s without blocking the page|160257|Partial|Timing check
+High|Functional|Verify selection is cleared after an action and the action succeeds without errors|Bulk action|{L}~Bulk archive|Checkboxes are cleared after the action~No error 400|161648, 161957|Yes|
+High|Functional|Verify the archive state is a status change and content is preserved|Archived entry|{L}~Archive an entry~Restore it~Compare the content|The restored entry has exactly the original content|160257|Yes|
+#SHEET New Incoming Logs
+High|Functional|Verify a new incoming log shows Active immediately|Device sends a new log|{L}~Generate a log on the device|The new row shows Active without a refresh~It can be archived and restored|161705, 161921|Partial|Needs activity on the test device
+High|Functional|Verify new incoming logs can be bulk selected and do not clear the current selection|Entries selected|{L}~Select entries~Generate a new log|The existing selection stays~The new log can be selected|161709, 161920|Partial|
+High|Functional|Verify new logs appear while a Date Range filter is active|Date range including today|{L}~Apply a date range~Generate a new log|The new log appears when it is inside the range|161975|Partial|
+#SHEET Export, Reports & Audit
+Critical|Functional|Verify the export without Archive permission excludes archived entries and the Status column|Custom role None|{U}~Export CSV and Excel|Only active entries are exported~No Status column|160257 AC, 161604|Yes|OQ-01
+Critical|Functional|Verify the export with permission includes archived entries when the filter includes Archived|Workspace Admin Test|{L}~Filter Archived or clear Status~Export|Archived entries are included with their Status|160257 AC|Yes|
+High|Functional|Verify export columns and date filter handling|Export after clearing the date range|{L}~Apply and then clear a date range~Export Excel|Created contains date and time~The export uses the current (cleared) range|161929, 161934|Yes|OQ-02 for column format
+High|Permission|Verify Reports and Analytics Logs exclude archived entries for users without permission|Custom role None|Sign in as that user~Open Reports > Logs for Smartphone Test|Archived entries are not shown|160257 AC|Partial|OQ-04
+Critical|Functional|Verify Archive and Restore create Record Management audit rows|Archive then restore one entry|Archive and restore an entry~Open Reports > Audit Logs > Record Management|Rows for the archive and the restore with correct information|160255, 161782|Yes|
+High|Functional|Verify Undo is reflected as the final committed state in the audit|Archive then Undo|Archive an entry~Click Undo~Open Record Management|Audit reflects the final state (no misleading archive row)|160255, 161810|Partial|OQ-03
+High|Permission|Verify a user with Device Archive permission can view and manage archived logs|Custom role Custom with Device Log Entries Yes|Sign in as that user~Open the device Log|Status column, filter, Quick Actions and restore are available|161980|Yes|
+#SHEET Mobile
+Medium|Functional|Verify the mobile selection count text|Mobile app|Open the device log on mobile~Select entries|The selection count text is correct|162110|Partial|Mobile build needed
+Medium|Functional|Verify the mobile snackbar shows the archive confirmation with Restore|Mobile app|Archive an entry on mobile|The snackbar confirms the archive and offers Restore|162128|Partial|
+Medium|Functional|Verify Restore from the mobile snackbar works|Mobile app|Archive~Tap Restore in the snackbar|The entry is restored without error 400|162130|Partial|

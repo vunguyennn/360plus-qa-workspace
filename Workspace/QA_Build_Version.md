@@ -1,0 +1,26 @@
+# QA Build Version Log — https://qaweb360plus.360awareqa.com/
+
+Source: 360 Plus > Avatar (top right) > About > "Version x.x.x.x".
+The QA build updates frequently: re-read it on the day of testing and right before filing any Azure DevOps bug ("Found In" field), then add a row here.
+
+| Checked (ICT) | Version | Checked by | Used for |
+|---|---|---|---|
+| 2026-10-21 10:20 | 5.0.0.875 | Claude (Avatar > About) | PLUS-5791 Favorites > Rename TC-26 bug draft |
+| 2026-10-21 10:31 | 5.0.0.875 | Claude (Avatar > About) | Re-check before filing 163228-163232 |
+| 2026-10-21 15:38 | 5.0.0.892 | Claude (Avatar > About) | Street View (Portal toggle On) 360 Plus Map test |
+| 2026-10-21 16:41 | 5.0.0.895 | Claude (Avatar > About) | PLUS-6000 Resolved bug retest (163105, 163106, 163219, 163222, 163232) |
+| 2026-10-21 16:56 | 5.0.0.895 | Claude (Avatar > About) | PLUS-5552 (story 161047) Resolved bug retest |
+| 2026-10-21 20:46 | 5.0.0.895 | Claude (Avatar > About) | Task 161680 PLUS-5791 regression + closure check |
+| 2026-10-22 10:03 | 5.0.0.900 | Claude (Avatar > About) | Task 162828 and bug 163258 Street View Off retest |
+| 2026-10-22 22:52 | 5.0.0.907 | Claude (Avatar > About) | Bug 163174 PLUS-6200 Excel export Include Header retest |
+| 2026-10-22 04:11 (QA clock EST) | 5.0.0.920 | Claude (Avatar > About) | Broadcast Event full regression (build changed from 5.0.0.907 earlier the same session) |
+| 2026-10-22 05:08 (QA clock EST) | 5.0.0.920 | Claude (Avatar > About) | Filing Broadcast Event bugs from the full regression |
+| 2026-10-26 22:07 (QA clock EST) | 5.0.0.942 | Claude (Avatar > About) | Retest Resolved bugs 163340, 163341, 163355 |
+| 2026-10-26 05:30 (QA clock EST) | 5.0.0.951 | Claude (Avatar > About) | Before filing audit-log format bugs (build changed from 5.0.0.942 earlier the same session) |
+| 2026-10-30 (QA clock EST) | 5.0.0.1016 | Claude (Avatar > About) | Full regression of story 161037 Broadcast Events |
+| 2026-10-30 (QA clock EST, ~4:25) | 5.0.0.1019 | Claude (Avatar > About) | Build changed during story 161037 regression (started on 5.0.0.1016); remaining flows run on 1019
+| 2026-10-30 (QA clock EST, ~4:30) | 5.0.0.1019 | Claude (Avatar > About) | Re-check before filing the apostrophe user-search bug (story 161037)
+| 2026-10-30 (QA clock EST, ~4:58) | 5.0.0.1019 | Claude (Avatar > About, earlier in the hour) | Task 162331 route create/edit acceptance
+| 2026-11-03 21:35 ICT | 5.0.0.1043 | Codex (Avatar > About, authorized Playwright UI) | BC-RESP-01 and BC-LIFE-01; existing event 2391 |
+| 2026-11-03 ICT | 5.0.0.1043 | Codex (Avatar > About, no-send follow-up preview) | Follow-up/lifecycle automation authoring and Cancel-only preview |
+| 2026-11-03 (QA clock PST, ~07:40) | 5.0.0.1043 | Playwright read-build (Avatar > About) | Broadcast validation/read-only automation (no send) |

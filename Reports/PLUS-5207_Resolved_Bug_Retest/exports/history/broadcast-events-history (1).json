@@ -1,0 +1,17 @@
+[
+  {
+    "Activity": "Event Sent",
+    "Title": "Emergency Alert",
+    "Status": "Active",
+    "Category": "Emergency",
+    "Priority": "Critical",
+    "Recipients": "1 of 1",
+    "Response Rate": "0%",
+    "Need Help": "0",
+    "Delivery Channels": "Push Notification, Email, SMS",
+    "Response Mode": "Standard Response",
+    "Activity Date": "19-10-2026 09:22 AM",
+    "Performed By": "Vu Nguyen Testing' User 23",
+    "Reason": ""
+  }
+]

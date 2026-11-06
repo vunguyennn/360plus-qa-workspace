@@ -1,0 +1,64 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/projects
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button Project Plural Singu
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (expanded) Manage, Secondary Actions: Collapse
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				41 heading Manage, Value: 2
+				43 button Close Manage
+							48 button Devices
+							50 button KML Network Links
+							51 button Live Links
+							52 button Map Elements
+							54 button FEMA IPAWS
+							56 button Users
+							58 button Sites qaweb360plus
+							59 button Subsites Plural
+							60 button Teams Flural
+							61 button Project Plural Singu
+					64 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					65 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					66 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					67 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					68 button Filter
+						70 text field (settable) 00 Vu Web Plus Project
+						71 button
+						72 button New Project Singular Feg
+										80 button Project Singular Feg Name
+										82 button Start Date
+										84 button Status
+										86 button Team Singular Name
+										88 button End Date
+										90 button Created
+										92 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+										131 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							95 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-0, Secondary Actions: Expand
+						99 button (disabled) First page
+						100 button (disabled) Previous page
+						101 button (disabled) Next page
+						102 button (disabled) Last page
+The focused UI element is 36 button (expanded) Manage, Secondary Actions: Collapse

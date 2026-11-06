@@ -1,0 +1,7 @@
+- [UI layout check by measurement](ui-layout-check-by-measurement.md) — measure dialog/button alignment vs content edges and a sibling dialog; never imply UI/UX coverage from DOM state
+- [ADO bug reporting rules](ado-bug-reporting-rules.md) — every bug: full QA URL, test account, build, browser, inline uploaded screenshots, post-save verify
+- [QA build version source](qa-build-version-source.md) — build for "Found In" = Avatar > About; re-read each run and log in F:\Claude\Workspace\QA_Build_Version.md
+- [User style: Vietnamese, result first](user-style-vietnamese-result-first.md) — reply in Vietnamese, short, counts and paths
+- [QA decisions 2026-10](qa-decisions-2026-10.md) — build-drift choice, new bugs after failed fix, approved recipient, .claude edits allowed
+- [QA knowledge map](qa-knowledge-map.md) — where tools, ledgers, samples and the ADO knowledge folder live
+- [Preflight trigger](preflight-trigger.md) — "chay preflight" runs preflight.ps1 + kb review; no scheduler or hook (option A)

@@ -1,0 +1,68 @@
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/subsites
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (expanded) Manage, Secondary Actions: Collapse
+				77 button (collapsed) Settings, Secondary Actions: Expand
+				83 heading Manage, Value: 2
+				85 button Close Manage
+							90 button Devices
+							93 button KML Network Links
+							94 button Live Links
+							95 button Map Elements
+							97 button FEMA IPAWS
+							99 button Users
+							101 button Sites qaweb360plus
+							102 button Subsites Plural
+							103 button Teams Flural
+							104 button Project Plural Singu
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/subsites
+					108 link Description: Subsites Plural, Value: qaweb360plus.360awareqa.com/aware/manage/subsites
+					109 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					110 button Filter
+						2862 text field (settable) mat-input-9
+						2863 button New Subsite
+										2874 button Subsite Singular Name
+										2877 button Site Custom Name
+										2880 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											2894 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2907 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2920 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2933 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2946 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2959 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2972 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2985 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											2998 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											3011 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							3014 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-11, Secondary Actions: Expand
+						3018 button (disabled) First page
+						3019 button (disabled) Previous page
+						3020 button Next page
+						3021 button Last page
+The focused UI element is 102 button Subsites Plural

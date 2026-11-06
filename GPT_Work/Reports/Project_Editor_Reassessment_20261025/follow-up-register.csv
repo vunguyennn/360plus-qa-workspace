@@ -1,0 +1,9 @@
+﻿id,finding,scope,status,proposed_owner,closure
+NEXT-E01,F1,Current role/action AC,Not Tested,Product/BA + release owner (Proposed),"Approve per-action mapping for Notes create/edit/delete, metadata, Rule Activate, device/config on build 942."
+NEXT-E02,F2,Source retrieval and alias reconciliation,Not Tested,Knowledge maintainer (Proposed),Reopen referenced target/section in Project; reconcile .md logical name to .md.txt source; prior link audit is dated evidence.
+NEXT-E03,F3,Review role-aware lesson/rubric,Not Tested,QA mentor (Proposed),Review Viewer/Editor crosswalk and quiz; do not auto-pass students or replace assessment threshold.
+NEXT-E04,F4,Notes write persistence,Blocked,Fixture owner (Proposed),Provide approved synthetic Standard Note in Project 16681 and explicit allowed edits/reset/cleanup; no New Note observed under Editor.
+NEXT-E05,F4,CAND-PV-01 Viewer Config server enforcement,Not Tested,QA + device owner (Proposed),Clarify AC exception then separately authorize safe Get/Send Settings testing; no commands sent in either run.
+NEXT-E06,F4,Full role/Portal matrix,Not Tested,QA lead (Proposed),Owner/Admin/custom/Team/Site and Portal System Admin/System Viewer remain untested.
+NEXT-E07,F4,Device model/firmware/ACK contract,Not Tested,Device owner (Proposed),"Command options only prove UI exposure; physical capability, queue transitions and ACK still unverified."
+NEXT-E08,F4,Editor export and schema,Not Tested,QA + environment owner (Proposed),Obtain current authorized Hash setting evidence; test approved formats/header/hidden-column scope on permitted fixture.

@@ -1,0 +1,10 @@
+# Credentials and fixtures - never commit
+Account/
+Backup/
+*.env
+*.pem
+*.key
+
+# Office temp files
+~$*
+Thumbs.db

@@ -1,0 +1,9 @@
+﻿id,finding,scope,status,proposed_owner,closure
+NEXT-O01,F1,Approve current role/action AC,Not Tested,Product/BA + release owner (Proposed),"Confirm role-specific Notes create/edit/delete, Template lifecycle, membership/Rule actions and Viewer Config exception on build 942."
+NEXT-O02,F2,Repair source locators/alias,Not Tested,Knowledge maintainer (Proposed),Reopen Project source sections; reconcile .md versus .md.txt; prior 204-link sample is dated baseline only.
+NEXT-O03,F3,Review lesson crosswalk and rubric,Not Tested,QA mentor (Proposed),Approve proposed role-aware lesson changes; no automatic student progress/threshold change.
+NEXT-O04,F4,Editor Save on retained synthetic fixture,Not Tested,QA (Proposed),"With user-provided Editor session, verify same scope then edit controlled title/body, Save/reopen. ED-016 historical Blocked stays unchanged."
+NEXT-O05,F4,Viewer read-only on retained fixture,Not Tested,QA (Proposed),"With Viewer session, verify visibility, disabled controls and absent mutation actions; avoid editing old record."
+NEXT-O06,F4,"Delete, member grant/removal, Rule activation",Not Tested,QA + fixture/security owner (Proposed),Only UI entry points observed; destructive/security/device side effects require their own approved scope and safe fixture.
+NEXT-O07,F4,CAND-PV-01 and device ACK,Not Tested,QA + device owner (Proposed),Current AC and safe device authorization first; no command sent in any role run.
+NEXT-O08,F4,Portal roles / remaining modules / export schema,Not Tested,QA lead (Proposed),"Portal System Admin/System Viewer, custom roles, Owner Details/device row comparison, current Hash and other formats/screens remain untested."

@@ -1,0 +1,75 @@
+@META Out=F:\Claude\Test Cases\Shell_Help_Search_Dashboards_Misc_Automation_Test_Cases.xlsx
+@META Prefix=SHELL-UI-AUTO
+@META Title=Shell and misc UI (Help Resources, What's New, Pin Favorites, Smart Search, Request Account, Password Reset, Dashboards, Chat, Main Menu, Google Routes/Places) - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-30 from 15 ADO user stories with tasks and bug titles: 158333 Help Resources, 151891/155490/157115 What's New (superseded by the generic widget 157631), 155923 Pin Favorites, 155787 Smart Search on main toolbar, 152956 Request Account, 152556 Password Reset, 160429 (Active, design not decided) Paginated lists without exact counts, 157857 Dashboard header access filters, 158593 Device Tracker quick actions, 154045 Chat stop messages to archived devices, 151409 Main Menu Projects, 163391 (Active) Replace legacy Google Directions/Places APIs. Bug 163530 (Active) is excluded: Share Live Link device indicator colour.
+@META Legend=Passwords: the tester (human) types test passwords for own AI_QA_TEST users only; Claude never types passwords or copies them from Account\. Create Account emails go only to the approved QA mailbox.
+@META Legend=Portal settings (Hide Help and Release Notes, Create Account, Restrict Email Domain) need Portal access; restore them after the run. What's New versions 4.5 and 4.6 texts are replaced by the generic widget from 4.7: only the generic widget is tested.
+@PRE H=Sign in as Workspace Admin Test~Open Workspace Settings > Documents > Resources
+@PRE HM=Sign in as a normal user~Open the Help menu > Resources
+@PRE D=Sign in as Workspace Admin Test~Open Dashboards
+@PRE U=Sign in as Workspace Admin Test~Open Manage > Users
+@PRE MAP=Sign in as Workspace Admin Test~Open Map
+@TD Resource files|pdf, docx, xlsx, jpg, png, mp4, wav, psd, zip; one EICAR test file for the virus check; one file above Max Upload Size|Delete after the run
+@TD Users|AI_QA_TEST_USER_PWD (own test user) for Password Reset|Delete or deactivate after the run
+@TD Dashboard|AI_QA_TEST_DASH personal and one assigned dashboard with a Device Tracker widget (smartphone, smartwatch, tracker)|Own data
+@TD Google|Workspace using a Google Cloud project with Routes API and Places API (New) enabled|Ask admin which keys are used
+@OQ OQ-01|Pagination|Story 160429 is Active and the UX pattern is not chosen: which lists and which pattern (Next/Previous without total, "1-10 of many", lazy count)?|160429
+@OQ OQ-02|Google APIs|Which screens use place search/autocomplete in Plus web (map search, address fields, map element routes)? Logistics destination search is out of scope for Plus|163391, 163392
+@OQ OQ-03|Request Account|Which default settings must a self-registered user inherit (basemap, time format, language)?|153202, 153217
+#SHEET Help Resources
+Critical|Functional|Verify the Resources panel in Workspace Settings|Two uploaded documents|{H}|Expansion panel "Resources" alphabetical~Columns: select, Document Name, Description, Type, Size, Date Added, Uploaded By, quick actions~Default sort Document Name ascending~Every column sortable (Uploaded By without error)~"No Files" state centered when empty|158334, 159049, 158763|Yes|
+Critical|Functional|Verify Upload Document|pdf file|{H}~Click Upload~Enter Document Name and Description~Upload|Dialog like Files upload without Location~Document Name required~Row added with correct Type, Size, Uploaded By|158335|Yes|
+High|Validation|Verify allowed types, size limit and virus scan|zip, psd, rar, oversize file, EICAR file|{H}~Upload each|Allowed list (jpg..3g2) accepted~RAR per final list~Oversize rejected per Portal Max Upload Size~Malware blocked with correct message~No access denied error for valid upload|158335, 158939, 159440, 159428|Yes|
+Critical|Functional|Verify toolbar actions by selection|One then two rows selected|{H}~Select rows|None selected: Upload~One: Copy Link, Download, Open, Delete~Many: Download only~Delete asks for confirmation|158334, 158767, 159088|Yes|
+High|Functional|Verify open, preview and download|pdf, jpg, wav, psd|{H}~Click a row~Use Open and Download|Row opens browser preview~Unsupported types do not break UI~Downloaded file name and type correct (hashing flow works)~Download all gives correct type|158334, 159464, 159466, 159104, 159071, 159448, 159149|Yes|
+High|Search|Verify search on Resources|Several documents|{H}~Search by name, description, uploader~Clear|Results match~Placeholder "Search by document name, description, or uploaded by"~Clear icon only when filtered|158334, 158542|Yes|
+Critical|Functional|Verify Help > Resources for end users|Documents uploaded|{HM}|Same list without Upload and Delete~Copy Link and Download actions~Search and sort work~Column show/hide Cancel keeps columns~No extra page scrollbar|158336, 158768, 159091|Yes|
+High|Security|Verify resource links require sign-in|Copied link|Copy Link~Open it in a private window (signed out)|Sign-in required; document not served anonymously~Signed-in link shows image preview|158337, 159170|Yes|
+High|Functional|Verify Hide Help and Release Notes hides Resources|Portal Demo setting On|Sign in to the workspace|Help menu and Resources hidden|158336|Partial|Portal access; restore Off
+Medium|Functional|Verify Recently Visited includes Resources|-|Open Help > Resources~Go Home|Recently Visited shows Resources|159082|Yes|
+#SHEET What's New
+Critical|Functional|Verify the generic What's New widget in Plus and AFP|Plus workspace|Open Home|Title "What's New in [Product Name]"~Subtitle "Explore the newest features and access the latest product information"~Three bold bullets: New Features Video, User Guide, Release Notes with their descriptions~Buttons New Features Video, User Guide, Release Notes left to right|157632, 157931|Yes|
+High|Functional|Verify the widget in Track, Collect, Protect|Each workspace|Open Home|Two bullets User Guide and Release Notes~No New Features Video|157632, 157936|Yes|
+High|Functional|Verify the widget in SRA|SRA workspace|Open Home|User Guide and Release Notes bullets and buttons present~Release Notes URL valid|157633, 158126, 157235|Yes|
+High|Functional|Verify the button targets|-|Click each button|New Features Video opens the YouTube playlist~User Guide and Release Notes open in a new tab|157632|Yes|
+High|Functional|Verify Hide Help and Release Notes|Portal Demo setting On|Open Home|User Guide and Release Notes hidden|157632|Partial|Portal access
+#SHEET Pin Favorites
+Critical|Functional|Verify pin and unpin favorites|Three favorites|Open Main Menu > Favorites~Click the pin icon left of the chevron|Icon Keep/"Pin to Toolbar", then Keep Off/"Unpin from Toolbar"~Favorites appear as icon + text under the main toolbar~Unpin removes the row|155924|Yes|
+High|Functional|Verify overflow and truncation|Many favorites with long names|Pin favorites~Resize window|Long names truncated with "..."~"X more..." menu when space runs out~Selected item in X more highlighted~No extra scrollbar|155983, 156119, 156127, 156133|Yes|
+High|Functional|Verify pinned row updates with favorites|Pinned|Unfavorite an item; remove the last favorite|Pinned row updates without reload~Removing the last favorite unpins|156110, 156059|Yes|
+Medium|Functional|Verify pin in SRA, translation and panels|SRA, French/Arabic|Pin favorites; open Activity, Chat, Chatbot|Pin available in SRA~Items translated, icons right~Bottom of side panels not hidden|156113, 156130, 156156, 156115|Yes|
+#SHEET Smart Search
+Critical|Functional|Verify Smart Search on the main toolbar|-|Click the search field in the toolbar|Opens in place (Jira-like), no gray background~Width 840 px on desktop~Shows "Ctrl + K" initially, "ESC" when open|155788, 155998, 155958, 156015|Yes|Measure width
+High|Functional|Verify keyboard and close behaviour|-|Press Ctrl + K~Press ESC~Open again and click outside~Select a result~Click View All Hotkeys|Ctrl + K focuses search~ESC, outside click, selection and View All Hotkeys close it|155959, 156137, 156062, 156138, 156041|Yes|
+High|Functional|Verify no results state|Unknown keyword|Search~Click "Clear your search and try again"|Clears immediately~Buttons on no-results screen behave per spec|156168, 156012|Yes|
+Medium|Responsive|Verify tablet and mobile layout|Tablet and phone widths|Resize and open search|Wider on tablet~No "Ctrl K" on mobile~Long project names do not hide the keyword~SRA position correct|156046, 156020, 155961, 156136|Yes|Full-scale check
+#SHEET Request Account
+Critical|Functional|Verify the Create Account Portal configuration|Portal access|Open Portal > Workspaces > [Workspace] > Configuration > Create Account|Switch Create Account default Off~Restrict Email Domain only when On~Add Domain chips only when Restrict On|152957|Partial|Portal; restore
+Critical|Functional|Verify the sign-in page link and form|Create Account On|Sign out~Click "Need an account? Create one!"|Create Account page like SRA without Field Office and Title~Translated and RTL for Arabic|152958, 153175, 153176|Yes|
+High|Validation|Verify domain, email and phone validation|Restrict domain On|Enter unsupported domain, invalid email, invalid phone|Helper text for unsupported domain~Invalid email and phone show messages (no 401)|152958, 153181, 153177|Yes|
+Critical|Functional|Verify request sent and invite|Valid approved QA email|Submit the form|"Request Sent" dialog~Invite email delivered to the approved QA mailbox~New user inherits workspace defaults and sign-in language|152958, 153202, 153217, 153331|Partial|OQ-03; approved mailbox only
+#SHEET Password Reset
+Critical|Functional|Verify Reset Password entry points|AI_QA_TEST_USER_PWD|{U}~Select the user~Open quick actions|Toolbar icon right of Resend Invite (one user selected)~Quick action below Resend Invite~Opens Reset Password dialog|152557|Yes|
+Critical|Validation|Verify the Reset Password dialog|-|Open dialog~Tester types New and Confirm passwords (different, then matching)|New Password * and Confirm Password * masked~"Passwords do not match." when different, no early error~Reset Password disabled until they match~Labels not red by default~Close does not save|152558, 153341, 153319, 153266, 153232|Partial|Tester types test password
+High|Functional|Verify change at next logon and expiry text|-|Tick "User must change password at next logon."|Text "The temporary password will expire in 48 hours." below the checkbox~Default unchecked|152558|Yes|
+Critical|Functional|Verify the New Password page after reset|Reset with change at next logon|Tester signs in as the test user with the temporary password|New Password page shown~After change the site loads (no infinite loading)~Labels correct|152560, 153239, 153264|Partial|Human sign-in
+High|Functional|Verify expired temporary password|Temporary password older than 48 h|Tester signs in|"Password has expired. Ask your administrator to reset it."|152559|Partial|Needs 48 h wait
+Medium|Permission|Verify who can reset passwords|Settings > User Management > Who can manage user accounts|Sign in as an allowed and a non-allowed user|Reset Password only for allowed users|153263|Yes|
+#SHEET Dashboards
+Critical|Filter|Verify header access filters|Personal and assigned dashboards|{D}|Three info widgets All (was Total), Personal, Assigned~Single select, one active~List and counts update~No access filter in slide-out panel|157858, 157911, 158119, 158120|Yes|
+High|Filter|Verify counts after search, edit and clear|-|{D}~Search, clear, edit a dashboard, clear all filters, F5|Counts correct after each step~Search value not restored after clear + F5~Actions keep working|158127, 158263, 158124, 158259, 158257|Yes|
+Critical|Functional|Verify Device Tracker widget quick actions for smartphones|Widget with a smartphone|Open the dashboard~Open device quick actions|Same actions as Manage > Devices for the user's role: Move Device, Share Device, Device Forward, Share Live Link, Tags, Deactivate/Activate, Config Templates, Reports (History, Stops, Events, Alerts, Logs, LBS, Live Links), More Options (Archive, Merge, Delete Metadata, Delete, Restore, Permanently Delete, Send New Invite Code, Send App Update)|158594, 159111, 159112|Yes|
+High|Functional|Verify actions for smartwatch and tracker|Widget with both|Open quick actions|Tracker has no Send New Invite Code or Send App Update~Config Templates only for compatible devices|158594, 159691|Yes|
+High|Permission|Verify role-based actions|Viewer, WPA and custom roles|Open the widget as each role|More Options hidden when not allowed~Merge only for Workspace Admin~Move Device per permission~Unshare hidden when not applicable|159602, 159628, 159640, 159643, 159648, 159625|Yes|
+High|Functional|Verify the widget updates after actions|Own device|Rename, delete, permanently delete, restore, move a device from the widget|Widget refreshes name and list~Correct delete dialog~No stale actions|159606, 159623, 159632, 159645, 159689, 159605|Yes|Own device only
+#SHEET Chat & Main Menu
+Critical|Functional|Verify messages are not delivered to the real device of an archived device|Chat with an archived device whose real device is active|Send a chat message|Message saved in chat~Not delivered to the active real device|154046|Partial|Needs own phone
+High|Functional|Verify Projects in the Main Menu|Customize Projects plural renamed|Open the main menu|[Projects] item alphabetical in the operational section~Label follows plural name~Opens Projects|151410|Yes|Restore name
+High|Functional|Verify pagination pattern without exact totals|-|Open large lists and reports|Behaviour follows the chosen UX pattern; first page loads without waiting for total|160429|No|NEEDS CLARIFICATION OQ-01
+#SHEET Google Routes & Places
+Critical|Functional|Verify route calculation on the web map|Workspace on a new Google Cloud project (Routes API)|{MAP}~Get directions between two points|Route drawn~No LegacyApiNotActivated error in console~Google attribution shown|163391, 163392|Yes|Active story
+Critical|Functional|Verify route map element creation|-|Open Manage > Map Elements~New Route along roads~Save|Road-following route calculated and saved|163391, 163392|Yes|
+High|Functional|Verify place search and autocomplete|-|Search a place name in map search and in an address field|Autocomplete suggestions and results~Place details (name, address, location) correct|163391|Yes|OQ-02
+High|Functional|Verify place names in reverse geocoding|Alert at a named place|Open an alert address|"[Place Name] - [Address]" still resolves|163391|Yes|
+High|Functional|Verify routes on shared and live maps|Share Live Link, Live All-in-Map|Open a live link and the live map~Show a route|Routes work on all maps (except Active bug 163530 indicator colour)|163391|Yes|SKIPPED_ACTIVE_BUG 163530 colour
+Medium|Regression|Verify existing installation keeps working|Workspace on an old project with legacy APIs|Repeat route and place checks|Works with both APIs enabled during transition|163391|Partial|Admin info

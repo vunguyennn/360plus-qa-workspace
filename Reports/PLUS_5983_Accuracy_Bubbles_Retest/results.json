@@ -1,0 +1,106 @@
+﻿{
+    "xlsxName":  "PLUS_5983_Accuracy_Bubbles_Retest.xlsx",
+    "mdName":  "PLUS_5983_Accuracy_Bubbles_Retest.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Ticket",
+                                        "162252 PLUS-5983 Playback \u003e Accuracy bubbles shown overlapping as playback progresses (state Resolved by Anh Pham 2026-10-20)"
+                                    ],
+                                    [
+                                        "Expected (product guidance in ticket)",
+                                        "One accuracy circle per device for the current fix, updating as playback progresses or timeline is scrubbed; no historical circles building up"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://qaweb360plus.360awareqa.com/ (playback-mode with deviceID 108968) per your instruction; build 5.0.0.895 read earlier today"
+                                    ],
+                                    [
+                                        "Devices",
+                                        "SV TCL CP00 5.0, Vu CP00 Tablet A7"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-21 21:17"
+                                    ],
+                                    [
+                                        "Verdict",
+                                        "Issue not reproduced: one circle per device"
+                                    ],
+                                    [
+                                        "ADO changes",
+                                        "None"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Cases",
+                       "rows":  [
+                                    [
+                                        "Case",
+                                        "Devices",
+                                        "Method",
+                                        "Status",
+                                        "Result / Notes",
+                                        "Evidence"
+                                    ],
+                                    [
+                                        "TC-01",
+                                        "SV TCL CP00 5.0 (single)",
+                                        "Playback 2026-10-05 21:56 to 10-16 04:15, Accuracy on, Tail All, 4x play ~30 s",
+                                        "PASS",
+                                        "One accuracy circle around the current position; no circles left behind along the red trail",
+                                        "Evidence\\single_device_SV_TCL_CP00_5.0_one_accuracy_circle.png"
+                                    ],
+                                    [
+                                        "TC-02",
+                                        "SV TCL CP00 5.0 (single)",
+                                        "Scrub to 5 timestamps (10-07 00:46, 10-08 22:58, 10-11 06:14, 10-13 20:19 and others)",
+                                        "PASS",
+                                        "Exactly one circle at each scrubbed fix; stationary periods show one circle that does not darken",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-03",
+                                        "SV TCL CP00 5.0 + Vu CP00 Tablet A7",
+                                        "Playback 2026-08-18 22:24 to 10-16 04:15, play 8x ~30 s covering 08-18 to 10-05",
+                                        "PASS",
+                                        "Each device shows its own single marker and circle; no accumulation while playing",
+                                        "Evidence\\two_devices_one_circle_per_device.png"
+                                    ],
+                                    [
+                                        "TC-04",
+                                        "SV TCL CP00 5.0 + Vu CP00 Tablet A7",
+                                        "Scrub to 08-23, 09-11, 10-05, 10-13",
+                                        "PASS",
+                                        "One circle per device at every scrubbed time",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-05",
+                                        "Ticket original screenshots / stationary device on devicetesting 120537",
+                                        "Not run in this pass",
+                                        "NOT TESTED",
+                                        "Ticket images (beginning vs several overlapping bubbles) were not viewed; the earlier devicetesting attempt was stopped before accuracy circles could be inspected",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-06",
+                                        "Fine pixel comparison of circle opacity over time",
+                                        "Visual only",
+                                        "LIMITATION",
+                                        "Circles are canvas-drawn so counts could not be read from the DOM; verdict is from screenshots at about 15 timestamps",
+                                        ""
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\PLUS_5983_Accuracy_Bubbles_Retest",
+    "markdown":  "# PLUS-5983 accuracy bubbles retest\nNot reproduced on qaweb 5.0.0.895: one accuracy circle per device while playing and scrubbing, single device (SV TCL CP00 5.0) and two devices (+ Vu CP00 Tablet A7). Visual verification only."
+}

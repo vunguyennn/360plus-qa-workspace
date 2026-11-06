@@ -1,0 +1,31 @@
+﻿{
+    "run2":  [
+                 [
+                     33037,
+                     "CLICK Save"
+                 ],
+                 [
+                     33070,
+                     "WAIT_ON \"Please wait...\""
+                 ],
+                 [
+                     33423,
+                     "WAIT_OFF"
+                 ]
+             ],
+    "run3":  [
+                 [
+                     25743,
+                     "CLICK Save"
+                 ],
+                 [
+                     25781,
+                     "WAIT_ON \"Please wait...\""
+                 ],
+                 [
+                     26121,
+                     "WAIT_OFF"
+                 ]
+             ],
+    "note":  "performance.now() ms from in-page observer (30ms polling); no success/saved/updated text detected after save"
+}

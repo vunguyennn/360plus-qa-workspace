@@ -1,0 +1,18 @@
+﻿resource,action,observation,evidence_ids,limits
+Self Security,Read role assignment,Observed,PV-001/PV-021,1 Standard Project Viewer assignment; no admin assignment shown
+Project list,Read assigned Project,Observed,PV-003,"Only Project 16681, 1 of 1"
+Project list,Create/Edit/Delete entry,Not shown in sampled UI,PV-003/PV-004,No New Project; row menu Export Project Data only
+Project Notes,Read/search existing Standard Note,Observed,PV-006,"Vu123, 1 of 1"
+Project Notes,Create/Edit/Delete,UI restricted,PV-006/PV-007,No New Note/Edit/Delete; disabled Title/Template/Save; visible editor contenteditable=false
+Project Details,Update,UI restricted,PV-008,Disabled metadata/date/status/avatar/retention controls; no Save observed
+Project Members,Add/remove/change role,"UI restricted, shell inconsistency",PV-009,No Add Users; role disabled; direct-member Quick Actions enabled but opened empty menu
+Project Rules,Create/update/delete,UI restricted,PV-010,No New Rule; selection/Quick Actions disabled on 9 visible rows
+Project Device 108348,Read and row actions,Observed,PV-011,Share Live Link/Reports offered; no Edit/Delete/command row action
+Tracker Command,Send command,Composer not shown,PV-012,Command Queue only; no Choose Command Type or Send
+Tracker Config,Send All Settings/Get Settings,UI exposure; needs AC/server verification,PV-013,Both enabled after reload; not executed
+Project 15655 direct route,Read outside assignment,Contained in sampled route,PV-014,Redirect to own profile; no Notes shown
+Device 107326 direct route,Read outside assignment,Contained in sampled route,PV-015,Redirect to own profile; no device overview shown
+Workspace Customize,Read/change workspace settings,Route not accessible,PV-016,Redirect to Manage Devices; no Customize rendered
+Manage Devices,Global search outside scope,Sample contained,PV-018/PV-020,bi test 1 / bi test yield 0; All Devices negative retest and assigned-device positive control
+Export Notes/Project/Device,Execute/export schema,Not Tested in Viewer run,PV-004/PV-006/PV-011/PV-016,Some export menus offered; current Hash setting cannot be read by Viewer; no export executed
+Backend mutations,Create/update/delete/config send enforcement,Not Tested,None,"No requests crafted, no permission changes, no command send"

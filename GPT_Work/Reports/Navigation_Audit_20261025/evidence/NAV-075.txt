@@ -1,0 +1,40 @@
+1 AXWebArea Collects | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/collects
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (collapsed) Manage, Secondary Actions: Expand
+				39 button (collapsed) Settings, Secondary Actions: Expand
+				1538 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+				1539 link Description: Collects, Value: qaweb360plus.360awareqa.com/aware/collects
+				1540 radio button Description: Grid, Value: 1, ID: mat-button-toggle-17-button
+				1542 radio button Description: List, Value: 0, ID: mat-button-toggle-18-button
+				1544 radio button Description: Map, Value: 0, ID: mat-button-toggle-19-button
+				1546 radio button Description: Split, Value: 0, ID: mat-button-toggle-20-button
+				1548 button Search
+				1549 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+				1550 button Filter
+The focused UI element is 34 button Collects

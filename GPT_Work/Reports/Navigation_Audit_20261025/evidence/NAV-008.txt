@@ -1,0 +1,91 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/rules
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (collapsed) Manage, Secondary Actions: Expand
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				39 heading Project Plural Singu, Value: 2
+				41 button Close Project Plural Singu
+							46 button Overview
+							47 button Controller
+							48 button Devices
+							49 button Map Elements
+							50 button Alerts
+							52 button Collects
+							53 button Files
+							54 button Notes
+							56 button Warrants
+							57 button Target Plural
+							59 button Dashboards
+							60 button Reports
+							62 button Details
+							63 button Rules
+							64 button Members Plural
+							65 button Offline Maps
+					67 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					68 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					69 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					70 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+					71 button Export Project Singular Feg Data
+					72 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+						296 text field (settable) mat-input-7
+						297 button
+										306 button Rule Name
+										309 button Status
+										312 button Alert Forward
+										315 button Created
+										318 button Trigger
+										321 button Device Type
+										324 button Device Model
+										327 button Devices
+										330 button Conditions
+										333 button Geofences/POI/Route
+										336 button Action Trigger
+										339 button Action C2 Command
+										342 button Action Devices
+										345 button Description
+										348 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											364 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											387 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											410 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											427 text 7TG Neon Net, 7TG Rapid Enhanced, 7TG Rapid2, Apple Watch, Argos ATT-200, Aventech, CPH1825, CradlePoint IBR1100, Digital Matter Yabby 3 4g, Falcom Fox-In, GeoJSON, HiddenTec, Honeywell, Innova PR400/450, Innova PR500/510, iPhone 16 Pro, iPhone 7, Iridium PTT, ITT GGV-2 TCP, Landguard A302E, Landguard B30, Landguard B301, Landguard B42, Landguard B421, Landguard B422, Landguard B60 RF, Landguard B601 RF, Landguard B62 RF, Landguard B621 RF, Landguard B71 Commander Unit, Landguard B71R Commander Unit, Landguard B801 Tri-Bearer, LBS, MetOcean ST825H, Pixel 2 XL, Pixel 3, Queclink GL200, Queclink GL300, RF-V8, SH-100, SM-A125U, SM-C710F, SM-G981U1, UTP Barnacle, UTP Cobra, UTP LBS, UTP Limpet, UTP Taipan, UTP TI
+											437 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											460 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											485 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											508 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											527 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											544 text 7TG Neon Net, 7TG Rapid Enhanced, 7TG Rapid2, Apple Watch, Argos ATT-200, Aventech, CPH1825, CradlePoint IBR1100, Digital Matter Yabby 3 4g, Falcom Fox-In, GeoJSON, HiddenTec, Honeywell, Innova PR400/450, Innova PR500/510, iPhone 16 Pro, iPhone 7, Iridium PTT, ITT GGV-2 TCP, Landguard A302E, Landguard B30, Landguard B301, Landguard B42, Landguard B421, Landguard B422, Landguard B60 RF, Landguard B601 RF, Landguard B62 RF, Landguard B621 RF, Landguard B71 Commander Unit, Landguard B71R Commander Unit, Landguard B801 Tri-Bearer, LBS, MetOcean ST825H, Pixel 2 XL, Pixel 3, Queclink GL200, Queclink GL300, RF-V8, SH-100, SM-A125U, SM-C710F, SM-G981U1, UTP Barnacle, UTP Cobra, UTP LBS, UTP Limpet, UTP Taipan, UTP TI
+											552 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											569 text 7TG Neon Net, 7TG Rapid Enhanced, 7TG Rapid2, Apple Watch, Argos ATT-200, Aventech, CPH1825, CradlePoint IBR1100, Digital Matter Yabby 3 4g, Falcom Fox-In, GeoJSON, HiddenTec, Honeywell, Innova PR400/450, Innova PR500/510, iPhone 16 Pro, iPhone 7, Iridium PTT, ITT GGV-2 TCP, Landguard A302E, Landguard B30, Landguard B301, Landguard B42, Landguard B421, Landguard B422, Landguard B60 RF, Landguard B601 RF, Landguard B62 RF, Landguard B621 RF, Landguard B71 Commander Unit, Landguard B71R Commander Unit, Landguard B801 Tri-Bearer, LBS, MetOcean ST825H, Pixel 2 XL, Pixel 3, Queclink GL200, Queclink GL300, RF-V8, SH-100, SM-A125U, SM-C710F, SM-G981U1, UTP Barnacle, UTP Cobra, UTP LBS, UTP Limpet, UTP Taipan, UTP TI
+											577 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											602 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							605 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-9, Secondary Actions: Expand
+						609 button (disabled) First page
+						610 button (disabled) Previous page
+						611 button (disabled) Next page
+						612 button (disabled) Last page
+The focused UI element is 63 button Rules

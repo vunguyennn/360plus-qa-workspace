@@ -1,0 +1,193 @@
+﻿{
+    "feature":  "OperationalLog",
+    "updated":  "2026-10-19 (retest)",
+    "counts":  {
+                   "total":  34,
+                   "PASS":  25,
+                   "FAIL":  3,
+                   "BLOCKED":  5,
+                   "NOT TESTED":  1
+               },
+    "completed":  [
+                      "NL-01",
+                      "NL-02",
+                      "NL-03",
+                      "NL-04",
+                      "NL-05",
+                      "NL-06",
+                      "NL-07",
+                      "OL-01",
+                      "OL-02",
+                      "OL-04",
+                      "OL-05",
+                      "OL-06",
+                      "OL-07",
+                      "OL-08",
+                      "OL-09",
+                      "OL-10",
+                      "OL-11",
+                      "OL-12",
+                      "OL-14",
+                      "TB-01",
+                      "TB-02",
+                      "TB-03",
+                      "TB-04",
+                      "SF-01",
+                      "SF-02",
+                      "SF-03",
+                      "SF-04",
+                      "EX-01"
+                  ],
+    "blocked":  [
+                    "OL-03",
+                    "OL-13",
+                    "EX-02",
+                    "AL-01",
+                    "AL-02"
+                ],
+    "remaining":  [
+                      "SF-05"
+                  ],
+    "testData":  [
+                     "AI_QA_TEST_Operational_Log_02 (entry AI_QA_TEST_Revision_02, Collects AI_QA_TEST_Collect_01/02 from F:\\Claude\\QA_TestData)",
+                     "Deleted: AI_QA_TEST_Entry_Delete_01"
+                 ],
+    "results":  [
+                    {
+                        "id":  "NL-01",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "NL-02",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "NL-03",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "NL-04",
+                        "status":  "FAIL"
+                    },
+                    {
+                        "id":  "NL-05",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "NL-06",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "NL-07",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-01",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-02",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-03",
+                        "status":  "BLOCKED"
+                    },
+                    {
+                        "id":  "OL-04",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-05",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-06",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-07",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-08",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-09",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-10",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-11",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-12",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "OL-13",
+                        "status":  "BLOCKED"
+                    },
+                    {
+                        "id":  "OL-14",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "TB-01",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "TB-02",
+                        "status":  "FAIL"
+                    },
+                    {
+                        "id":  "TB-03",
+                        "status":  "FAIL"
+                    },
+                    {
+                        "id":  "TB-04",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "SF-01",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "SF-02",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "SF-03",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "SF-04",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "EX-01",
+                        "status":  "PASS"
+                    },
+                    {
+                        "id":  "EX-02",
+                        "status":  "BLOCKED"
+                    },
+                    {
+                        "id":  "AL-01",
+                        "status":  "BLOCKED"
+                    },
+                    {
+                        "id":  "AL-02",
+                        "status":  "BLOCKED"
+                    },
+                    {
+                        "id":  "SF-05",
+                        "status":  "NOT TESTED"
+                    }
+                ]
+}

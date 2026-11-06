@@ -1,0 +1,73 @@
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				33 button Collects
+				34 button Dashboards
+				35 button Map
+				36 button (collapsed) Reports, Secondary Actions: Expand
+				37 button (collapsed) Manage, Secondary Actions: Expand
+				38 button (collapsed) Settings, Secondary Actions: Expand
+				40 heading Project Plural Singu, Value: [omitted]
+				42 button Close Project Plural Singu
+							47 button Overview
+							48 button Controller
+							49 button Devices
+							50 button Map Elements
+							51 button Alerts
+							53 button Collects
+							54 button Files
+							55 button Notes
+							57 button Warrants
+							58 button Target Plural
+							60 button Dashboards
+							61 button Reports
+							63 button Details
+							64 button Rules
+							65 button Members Plural
+							66 button Offline Maps
+					68 link Description: Home, Value: [omitted]
+					69 link Description: Spaces, Value: [omitted]
+					70 link Description: Project Plural Singu, Value: [omitted]
+					71 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: [omitted]
+					72 button Export Project Singular Feg Data
+					73 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					74 button Filter
+						76 text field (settable) Value: AI_QA_TEST_REG6000_LOG, ID: mat-input-0
+						294 button
+						77 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						78 pop up button (collapsed) Description: New Note, Secondary Actions: Expand
+										87 button Title
+										90 button Type
+										93 button Note
+										96 button Created by
+										99 button Created
+										102 button Last Update
+										105 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+										313 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							285 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-0, Secondary Actions: Expand
+						289 button (disabled) First page
+						290 button (disabled) Previous page
+						291 button (disabled) Next page
+						292 button (disabled) Last page
+The focused UI element is 77 pop up button (collapsed) Description: Export, Secondary Actions: Expand

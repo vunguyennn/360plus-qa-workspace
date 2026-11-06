@@ -1,0 +1,96 @@
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/users/user/2747/security
+				44 text field (settable) search-text
+				45 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (expanded) Manage, Secondary Actions: Collapse
+				39 button (collapsed) Settings, Secondary Actions: Expand
+				53 heading Manage, Value: 2
+				55 button Close Manage
+							60 button Devices
+							62 button KML Network Links
+							63 button Live Links
+							64 button Map Elements
+							66 button FEMA IPAWS
+							68 button Users
+							71 button Sites qaweb360plus
+							72 button Subsites Plural
+							73 button Teams Flural
+							74 button Project Plural Singu
+					76 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					77 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					78 link Description: Users, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					119 link Description: Vu Nguyen Testing' User 23, Value: qaweb360plus.360awareqa.com/aware/users/user/2747/security
+					80 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+							83 tab (selectable, settable, boolean) Profile, ID: mat-tab-link-13, Value: 0
+							84 tab (selectable, settable, boolean) Preferences, ID: mat-tab-link-14, Value: 0
+							85 tab (selected, settable, boolean) Security, Value: 1, ID: mat-tab-link-15
+							121 text field (settable) mat-input-86
+							122 button Add Role(s) to User
+											132 button AD Group
+											135 button Role
+											138 button Role Type
+											141 button Team Singular/Site Custom
+											144 button Project Singular Feg/Subsite Singular
+											147 button Level
+											150 button Date Added
+											153 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+												161 combo box (collapsed) Vu Project - Broadcast Event, ID: mat-select-87, Secondary Actions: Expand
+												175 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												182 combo box (collapsed) Subsite Singular Owner, ID: mat-select-88, Secondary Actions: Expand
+												196 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												203 combo box (collapsed) Vu Check Broadcast Event, ID: mat-select-89, Secondary Actions: Expand
+												217 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												224 combo box (collapsed) Project Singular Feg Owner, ID: mat-select-90, Secondary Actions: Expand
+												238 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												245 combo box (collapsed) Subsite Singular Owner, ID: mat-select-91, Secondary Actions: Expand
+												259 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												266 combo box (collapsed) Subsite Singular Owner, ID: mat-select-92, Secondary Actions: Expand
+												280 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												287 combo box (collapsed) Subsite Singular Owner, ID: mat-select-93, Secondary Actions: Expand
+												301 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												308 combo box (collapsed) Subsite Singular Owner, ID: mat-select-94, Secondary Actions: Expand
+												322 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												329 combo box (collapsed) Subsite Singular Owner, ID: mat-select-95, Secondary Actions: Expand
+												343 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												350 combo box (collapsed) Subsite Singular Owner, ID: mat-select-96, Secondary Actions: Expand
+												364 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												371 combo box (collapsed) Subsite Singular Owner, ID: mat-select-97, Secondary Actions: Expand
+												385 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												392 combo box (collapsed) Subsite Singular Owner, ID: mat-select-98, Secondary Actions: Expand
+												406 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												413 combo box (collapsed) Subsite Singular Owner, ID: mat-select-99, Secondary Actions: Expand
+												427 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												434 combo box (collapsed) Subsite Singular Owner, ID: mat-select-100, Secondary Actions: Expand
+												448 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+												455 combo box (collapsed) Subsite Singular Owner, ID: mat-select-101, Secondary Actions: Expand
+												469 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+								473 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-86, Secondary Actions: Expand
+							477 button (disabled) First page
+							478 button (disabled) Previous page
+							479 button Next page
+							480 button Last page
+The focused UI element is 85 tab (selected, settable, boolean) Security, Value: 1, ID: mat-tab-link-15

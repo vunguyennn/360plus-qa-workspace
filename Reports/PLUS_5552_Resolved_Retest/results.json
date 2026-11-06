@@ -1,0 +1,131 @@
+﻿{
+    "xlsxName":  "PLUS_5552_Resolved_Retest.xlsx",
+    "mdName":  "PLUS_5552_Resolved_Retest.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Story",
+                                        "161047 PLUS-5552 R5.0 \u003e 360 Reach \u003e Audit Logs \u003e Record Management \u003e Broadcast Events"
+                                    ],
+                                    [
+                                        "Build",
+                                        "5.0.0.895 (Avatar \u003e About)"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://qaweb360plus.360awareqa.com/"
+                                    ],
+                                    [
+                                        "Account",
+                                        "ntranhoang.vu@gmail.com"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-21 16:56"
+                                    ],
+                                    [
+                                        "Resolved bugs retested",
+                                        "4"
+                                    ],
+                                    [
+                                        "PASS",
+                                        "4 (163198 and 163231 with notes)"
+                                    ],
+                                    [
+                                        "FAIL",
+                                        "0"
+                                    ],
+                                    [
+                                        "ADO changes",
+                                        "None (per your request)"
+                                    ],
+                                    [
+                                        "Notifications sent",
+                                        "None (drafts only)"
+                                    ],
+                                    [
+                                        "Test data",
+                                        "Draft events 2029 AI_QA_TEST_AUDIT_RETEST895_A_V2 and 2032 AI_QA_TEST_AUDIT_RETEST895_COPY (left in place)"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Retest",
+                       "rows":  [
+                                    [
+                                        "Bug ID",
+                                        "Title",
+                                        "State before",
+                                        "Verdict",
+                                        "Result / Notes",
+                                        "Evidence"
+                                    ],
+                                    [
+                                        "163198",
+                                        "Broadcast Event filter missing from Event Name and Entity Types",
+                                        "Resolved",
+                                        "PASS (Entity Types) / NEEDS CLARIFICATION (Event Name)",
+                                        "Entity Types now lists Broadcast Event and Broadcast Template; selecting Broadcast Event filters to 930 records. Event Name lists 49 action names (Create Record, Edit Record, ...) and has no broadcast-specific item - it is an action list, confirm with BA whether a Broadcast entry is expected there",
+                                        "Evidence\\163198_Build895_EntityTypes_BroadcastEvent_filter.jpg"
+                                    ],
+                                    [
+                                        "163200",
+                                        "Saving a draft again generates random changes to the Name field",
+                                        "Resolved",
+                                        "PASS",
+                                        "Draft 2029 re-saved with no edits: audit shows only \"scheduleDateTime\" changed; no random Name change. Observation: scheduleDateTime is logged as changed on every unchanged re-save (noise)",
+                                        "Evidence\\163200_Build895_unchanged_resave_audit.png"
+                                    ],
+                                    [
+                                        "163230",
+                                        "Edit Record audit does not record actual changed fields (Title, Subtitle, Category)",
+                                        "Resolved",
+                                        "PASS",
+                                        "Edit of 2029: audit lists title and subtitle old \u003e new values; after setting Category/Priority audit lists categoryId and priorityId. Observation: Category/Priority shown as raw IDs (1146/1151), not names",
+                                        "Evidence\\163230_Build895_title_subtitle_audit.png; Evidence\\163230_Build895_category_priority_audit.png"
+                                    ],
+                                    [
+                                        "163231",
+                                        "Make a Copy creates two Create Record audit entries",
+                                        "Resolved",
+                                        "PASS (draft path only)",
+                                        "Make a Copy of 2029 saved as draft (new event 2032): exactly one Create Record row (plus one Edit Record from my rename). Send of the copy was NOT executed (no notifications sent), so the original save-and-send path is not covered",
+                                        "Evidence\\163231_Build895_make_a_copy_single_create.png"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Excluded",
+                       "rows":  [
+                                    [
+                                        "Bug ID",
+                                        "State",
+                                        "Reason"
+                                    ],
+                                    [
+                                        "163229",
+                                        "Active",
+                                        "Excluded: Active bug (Broadcast Event Response submissions not recorded in audit); response submission not tested"
+                                    ],
+                                    [
+                                        "162810",
+                                        "Closed",
+                                        "Not retested"
+                                    ],
+                                    [
+                                        "163042",
+                                        "Closed",
+                                        "Not retested"
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\PLUS_5552_Resolved_Retest",
+    "markdown":  "# PLUS-5552 Resolved bug retest (build 5.0.0.895)\nAll 4 Resolved bugs PASS (163198 Event Name half needs BA confirmation; 163231 send path not executed). No ADO changes, no notifications."
+}

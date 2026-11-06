@@ -1,0 +1,9 @@
+﻿id,finding,check,status,proposed_owner,closure
+NEXT-01,F1,Approved AC/build baseline,Not Tested,Product/BA + release owner (proposed),Map role matrix and Config commands to approved AC revision for 5.0.0.942.
+NEXT-02,F2,Source retrieval repair,Not Tested,Knowledge maintainer (proposed),Use prior 204-link sample and exact-name alias; reopen actual target/section inside Project. No cloud source edits in this run.
+NEXT-03,F3,Curriculum review,Not Tested,QA mentor (proposed),"Attach role-specific case IDs to lessons; reviewer approves revised lesson/quiz, do not mark student completion."
+NEXT-04,F4,Server config permission enforcement,Not Tested,QA + device owner (proposed),"First clarify approved Get/Send Settings permission; then use isolated disposable fixture, inspect confirmation/server denial under explicit authorized command task."
+NEXT-05,F4,Full role matrix and Portal roles,Not Tested,QA lead (proposed),Owner/Editor/Team/Site/custom/Portal accounts and cross-account checks beyond sampled Viewer are missing.
+NEXT-06,F4,Viewer export contracts,Not Tested,QA lead + environment owner (proposed),Confirm current Hash setting from authorized admin evidence without granting Viewer new access; test approved export scope/schema on synthetic fixture.
+NEXT-07,F4,Viewer fixture preparation,Not Tested,Fixture owner (proposed),"Provide approved AI_QA_TEST_ records within Project 16681, role-safe scenarios and cleanup ownership. Viewer does not create them."
+NEXT-08,F4,Device firmware and ACK,Not Tested,Device owner (proposed),Model/firmware and command ACK contract remain missing; UI tabs do not validate physical-applied state.

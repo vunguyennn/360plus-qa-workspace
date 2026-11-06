@@ -1,0 +1,387 @@
+1
+00:00:00,000 --> 00:00:00,617
+Chào bạn.
+
+2
+00:00:00,617 --> 00:00:06,309
+Video này giúp kiểm thử viên mới hiểu kiến thức nền tảng của ba trăm sáu mươi Plus.
+
+3
+00:00:06,309 --> 00:00:12,961
+Chúng ta đi từ mô hình dữ liệu đến các màn hình thật, rồi thực hành cách quan sát và ghi kết quả.
+
+4
+00:00:12,961 --> 00:00:19,270
+Foundation ở đây là kiến thức nền để kiểm thử, không phải tên một mô đun riêng của sản phẩm.
+
+5
+00:00:20,270 --> 00:00:27,013
+Bạn có thể hình dung sản phẩm là một không gian làm việc để quản lý thiết bị và dữ liệu vận hành.
+
+6
+00:00:27,013 --> 00:00:29,516
+Thiết bị cung cấp vị trí hoặc media.
+
+7
+00:00:29,516 --> 00:00:35,842
+Người dùng xem dữ liệu trên bản đồ, xem bằng chứng, theo dõi cảnh báo và phân tích báo cáo.
+
+8
+00:00:35,842 --> 00:00:41,890
+Các phần này kết nối với nhau, vì vậy kiểm thử không chỉ là kiểm tra từng nút riêng lẻ.
+
+9
+00:00:42,890 --> 00:00:45,904
+Workspace là phạm vi làm việc của tổ chức.
+
+10
+00:00:45,904 --> 00:00:50,999
+Bên trong có thể dùng hai nhánh: Site và Subsite, hoặc Team và Project.
+
+11
+00:00:50,999 --> 00:00:56,955
+Một Project tập hợp thiết bị, bằng chứng, ghi chú, quy tắc và thành viên liên quan.
+
+12
+00:00:56,955 --> 00:01:04,920
+Đừng nhầm quyền thao tác với phạm vi dữ liệu: bạn cần cả quyền phù hợp và quyền truy cập đúng nơi chứa dữ liệu.
+
+13
+00:01:05,920 --> 00:01:10,066
+Bước đầu tiên của kiểm thử là xác nhận đúng môi trường.
+
+14
+00:01:10,066 --> 00:01:12,780
+Mở avatar và About để đọc phiên bản.
+
+15
+00:01:12,780 --> 00:01:19,188
+Ghi lại địa chỉ môi trường, tài khoản kiểm thử, vai trò, workspace và ngày thực hiện.
+
+16
+00:01:19,188 --> 00:01:24,314
+Nếu số liệu hoặc thời gian khác kỳ vọng, hãy kiểm tra múi giờ trước.
+
+17
+00:01:24,314 --> 00:01:28,460
+Kết quả của một build không tự đại diện cho build khác.
+
+18
+00:01:29,460 --> 00:01:34,338
+Home là điểm bắt đầu để xem thông tin gần đây và đi tới các chức năng.
+
+19
+00:01:34,338 --> 00:01:37,126
+Sidebar bên trái chuyển giữa các mô đun.
+
+20
+00:01:37,126 --> 00:01:40,750
+Thanh phía trên chứa tìm kiếm và các thao tác chung.
+
+21
+00:01:40,750 --> 00:01:47,231
+Khi điều hướng, luôn đọc breadcrumb để biết mình đang ở workspace hay đang trong một Project.
+
+22
+00:01:47,231 --> 00:01:51,900
+Recent chỉ là dữ liệu gần đây, không phải toàn bộ dữ liệu hệ thống.
+
+23
+00:01:52,900 --> 00:01:57,785
+Trong Manage, bạn có thể tìm thiết bị, người dùng và các Spaces.
+
+24
+00:01:57,785 --> 00:02:02,060
+Tên Team và Project có thể được tùy biến theo workspace.
+
+25
+00:02:02,060 --> 00:02:06,488
+Vì thế, khi test theo tài liệu, đừng chỉ so sánh nhãn chữ.
+
+26
+00:02:06,488 --> 00:02:10,991
+Hãy đối chiếu vị trí menu, breadcrumb và chức năng thực tế.
+
+27
+00:02:10,991 --> 00:02:17,480
+Trên màn hình này, danh sách Project đã tải và có thông tin trạng thái cùng Team cha.
+
+28
+00:02:18,480 --> 00:02:21,297
+Đây là một kiểm tra tìm kiếm thực tế.
+
+29
+00:02:21,297 --> 00:02:28,301
+Tôi lấy một phần tên Project có sẵn, nhập vào ô tìm kiếm và nhận được đúng một dòng phù hợp.
+
+30
+00:02:28,301 --> 00:02:31,042
+Paginator cũng hiển thị một kết quả.
+
+31
+00:02:31,042 --> 00:02:33,022
+Sau đó tôi mở tên Project.
+
+32
+00:02:33,022 --> 00:02:40,940
+Khi viết test case, hãy ghi keyword, dữ liệu mong đợi và số kết quả thực tế để người khác tái hiện được.
+
+33
+00:02:41,940 --> 00:02:45,531
+Bên trong Project, dữ liệu được chia theo mục đích.
+
+34
+00:02:45,531 --> 00:02:47,644
+Devices quản lý nguồn dữ liệu.
+
+35
+00:02:47,644 --> 00:02:51,235
+Collects, Files và Notes chứa thông tin bằng chứng.
+
+36
+00:02:51,235 --> 00:02:56,447
+Rules định nghĩa điều kiện cảnh báo, còn Members liên quan quyền truy cập.
+
+37
+00:02:56,447 --> 00:03:05,390
+Newbie nên kiểm tra cả dữ liệu trong Project và điểm vào cấp workspace, vì cùng tên mô đun có thể đang ở hai phạm vi khác nhau.
+
+38
+00:03:06,390 --> 00:03:12,067
+Device là nguồn cung cấp vị trí, ảnh, âm thanh hoặc video, tùy khả năng từng loại.
+
+39
+00:03:12,067 --> 00:03:15,806
+Camera, smartphone và tracker không có cùng chức năng.
+
+40
+00:03:15,806 --> 00:03:19,475
+Hãy phân biệt trạng thái Active, Archived và Deleted.
+
+41
+00:03:19,475 --> 00:03:29,930
+Trong danh sách hiện tại có một nhóm loại thiết bị đang được chọn, nên đừng so tổng mọi thiết bị với số dòng của riêng nhóm đó rồi kết luận số đếm sai.
+
+42
+00:03:30,930 --> 00:03:34,931
+Tôi tiếp tục tìm theo tên một thiết bị có sẵn trong Project.
+
+43
+00:03:34,931 --> 00:03:40,867
+Kết quả trả về một smartphone, đồng thời card và paginator phản ánh tập kết quả hiện tại.
+
+44
+00:03:40,867 --> 00:03:44,401
+Đây là bằng chứng cho thao tác tìm kiếm đã thực hiện.
+
+45
+00:03:44,401 --> 00:03:51,670
+Nó không chứng minh việc gửi lệnh hoặc cấu hình thiết bị hoạt động, vì những phần đó cần các test case riêng.
+
+46
+00:03:52,670 --> 00:03:57,594
+Collect là media được thu thập, chẳng hạn ảnh, âm thanh hoặc video.
+
+47
+00:03:57,594 --> 00:04:02,591
+Tôi đã chuyển màn hình từ Grid sang List để dễ đối chiếu các trường.
+
+48
+00:04:02,591 --> 00:04:07,441
+Newbie nên so loại media, kích thước, thời lượng và thời điểm tạo.
+
+49
+00:04:07,441 --> 00:04:11,410
+Một thumbnail xuất hiện chưa có nghĩa phát được media.
+
+50
+00:04:11,410 --> 00:04:16,260
+Playback và download phải được xác minh bằng những thao tác riêng.
+
+51
+00:04:17,260 --> 00:04:21,140
+Trong lần kiểm tra này, tôi mở bộ lọc và chọn Video.
+
+52
+00:04:21,140 --> 00:04:26,960
+Sau khi dữ liệu tải xong, danh sách có hai dòng và cả hai đều mang loại Video.
+
+53
+00:04:26,960 --> 00:04:34,422
+Đây là cách đối chiếu bộ lọc đúng: nhìn cả điều kiện đang áp dụng, nội dung từng dòng và số kết quả.
+
+54
+00:04:34,422 --> 00:04:37,780
+Đừng chỉ thấy chip đổi màu rồi đánh dấu Pass.
+
+55
+00:04:38,780 --> 00:04:41,082
+Map kết nối dữ liệu với vị trí.
+
+56
+00:04:41,082 --> 00:04:44,646
+Layers cho biết bản đồ nền và lớp phủ đang dùng.
+
+57
+00:04:44,646 --> 00:04:49,250
+Trong lần mở này, nền bản đồ ban đầu trống rồi tải lên sau đó.
+
+58
+00:04:49,250 --> 00:04:54,968
+Điều đó nhắc chúng ta phải chờ trạng thái tải ổn định trước khi kết luận lỗi.
+
+59
+00:04:54,968 --> 00:05:02,320
+Kiểm tra tải Map không đồng nghĩa đã kiểm tra mọi marker, tọa độ, lớp phủ hoặc độ chính xác vị trí.
+
+60
+00:05:03,320 --> 00:05:06,786
+Dashboard gom nhiều thông tin vào một màn hình.
+
+61
+00:05:06,786 --> 00:05:11,432
+Trong danh sách thực tế, bạn thấy Personal, Assigned và Global.
+
+62
+00:05:11,432 --> 00:05:16,668
+Layout mô tả cách trình bày; Access mô tả ai hoặc nơi nào sử dụng được.
+
+63
+00:05:16,668 --> 00:05:21,757
+Một dashboard được chia sẻ không tự cấp thêm quyền truy cập thiết bị.
+
+64
+00:05:21,757 --> 00:05:26,550
+Khi test, hãy luôn xét cả quyền của người xem và phạm vi dữ liệu.
+
+65
+00:05:27,550 --> 00:05:33,866
+Interactive Dashboard có các điều khiển dùng chung, ví dụ Scope, Time và Collect Type.
+
+66
+00:05:33,866 --> 00:05:37,464
+Không phải widget nào cũng hỗ trợ mọi điều khiển.
+
+67
+00:05:37,464 --> 00:05:43,706
+Theo guide, Alerts phản ứng với Time, còn Collects kết hợp Scope, Time và loại media.
+
+68
+00:05:43,706 --> 00:05:46,350
+Ở màn hình này, Collects đang trống.
+
+69
+00:05:46,350 --> 00:05:53,400
+Tôi chưa đối chiếu tập dữ liệu đủ để kết luận bug; cần kiểm tra lựa chọn và dữ liệu nguồn trước.
+
+70
+00:05:54,400 --> 00:05:57,860
+Reports hỗ trợ xem lịch sử và phân tích dữ liệu.
+
+71
+00:05:57,860 --> 00:06:02,617
+Audit giúp trả lời ai đã thực hiện thao tác nào với đối tượng nào.
+
+72
+00:06:02,617 --> 00:06:06,869
+Màn hình hiện tại là Record Management và có dữ liệu audit.
+
+73
+00:06:06,869 --> 00:06:10,401
+Tôi chỉ kiểm tra điều hướng và việc màn hình tải.
+
+74
+00:06:10,401 --> 00:06:16,960
+Chưa kiểm tra nội dung file export, vì tải được trang không phải bằng chứng file xuất đúng.
+
+75
+00:06:17,960 --> 00:06:20,813
+Alert Center chứa các luồng khác nhau.
+
+76
+00:06:20,813 --> 00:06:23,140
+Info Alerts cung cấp thông tin.
+
+77
+00:06:23,140 --> 00:06:26,894
+Action Alerts cần người nhận trách nhiệm và xử lý.
+
+78
+00:06:26,894 --> 00:06:32,450
+Broadcast Events thuộc phần Reach, còn phụ thuộc license và quyền quản lý.
+
+79
+00:06:32,450 --> 00:06:35,228
+Màn hình Today đang không có kết quả.
+
+80
+00:06:35,228 --> 00:06:42,060
+Điều này không tự có nghĩa hệ thống mất dữ liệu; phải xem khoảng thời gian và bộ lọc trước.
+
+81
+00:06:43,060 --> 00:06:46,568
+Settings chứa các cấu hình và template dùng chung.
+
+82
+00:06:46,568 --> 00:06:55,829
+Một kết quả tưởng là lỗi có thể đến từ cấu hình workspace, như định dạng thời gian, chính sách số điện thoại hoặc template mặc định.
+
+83
+00:06:55,829 --> 00:06:59,828
+Vì vậy, trước khi báo bug, hãy ghi rõ cấu hình liên quan.
+
+84
+00:06:59,828 --> 00:07:04,880
+Trong video này, tôi chỉ mở các màn hình cấu hình, không thay đổi chúng.
+
+85
+00:07:05,880 --> 00:07:09,177
+Security Roles quy định người dùng được làm gì.
+
+86
+00:07:09,177 --> 00:07:13,948
+Membership và quyền trong Space quyết định dữ liệu họ được truy cập.
+
+87
+00:07:13,948 --> 00:07:16,473
+Đây là hai chiều kiểm thử khác nhau.
+
+88
+00:07:16,473 --> 00:07:23,208
+Việc nhìn thấy trang Security Policies bằng một tài khoản không chứng minh mọi vai trò đều đúng.
+
+89
+00:07:23,208 --> 00:07:28,820
+Muốn kiểm chứng quyền, cần các tài khoản có vai trò và dữ liệu chuẩn bị rõ ràng.
+
+90
+00:07:29,820 --> 00:07:35,044
+Một test case tốt cần bước thực hiện, dữ liệu đầu vào và kết quả mong đợi.
+
+91
+00:07:35,044 --> 00:07:38,432
+Sau khi chạy, ghi kết quả thực tế và bằng chứng.
+
+92
+00:07:38,432 --> 00:07:46,126
+Dùng Pass khi đã đối chiếu đúng; Fail khi có sai lệch; Blocked khi thiếu điều kiện; Not Tested khi chưa chạy.
+
+93
+00:07:46,126 --> 00:07:51,350
+Luôn kiểm tra bug đã có và requirement hiện hành trước khi tạo ticket mới.
+
+94
+00:07:52,350 --> 00:08:00,436
+Bây giờ hãy thử lặp lại ba bài tập: xác nhận build, tìm một Project và thiết bị của nó, rồi kiểm tra bộ lọc Collects.
+
+95
+00:08:00,436 --> 00:08:03,200
+Tự ghi expected và actual cho từng bước.
+
+96
+00:08:03,200 --> 00:08:11,217
+Video này là buổi làm quen nền tảng qua các kiểm tra nhỏ, không phải chứng nhận toàn bộ hệ thống đã được regression.
+
+97
+00:08:11,217 --> 00:08:16,400
+Khi bạn hiểu dữ liệu đi từ đâu tới đâu, việc viết test case sẽ rõ ràng hơn.

@@ -1,0 +1,14 @@
+{
+  "pdf_pages": 10,
+  "pdf_visual_review": "All 10 final raster pages inspected; no clipping or spill page.",
+  "html_browser_review": "Opened local report in Chrome; header/layout reviewed; 47 Not Tested filter, exact ID search to 1 result, evidence image loaded at 2370x1167, registry reset to 144 cases.",
+  "case_count": 144,
+  "status_counts": {
+    "Pass": 97,
+    "Not Tested": 47
+  },
+  "evidence_images_verified": 97,
+  "CSV_JSON_reconciliation": "Pass",
+  "source_review_boundary": "Original conversation report body unavailable; report does not claim to have edited it. Current ADO AC and bug states not reviewed.",
+  "word": "Not delivered: no local LibreOffice render executable and no connected document session. PDF and HTML are the verified report formats."
+}

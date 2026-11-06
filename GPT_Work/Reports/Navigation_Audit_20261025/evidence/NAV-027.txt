@@ -1,0 +1,87 @@
+Browser tab: 1291898283, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/manage/live-links".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/live-links
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				69 button Home
+				70 button Project Plural Singu
+				71 button (collapsed) Alert Center, Secondary Actions: Expand
+				72 button Collects
+				73 button Dashboards
+				74 button Map
+				75 button (collapsed) Reports, Secondary Actions: Expand
+				76 button (expanded) Manage, Secondary Actions: Collapse
+				77 button (collapsed) Settings, Secondary Actions: Expand
+				83 heading Manage, Value: 2
+				85 button Close Manage
+							90 button Devices
+							93 button KML Network Links
+							94 button Live Links
+							95 button Map Elements
+							97 button FEMA IPAWS
+							99 button Users
+							101 button Sites qaweb360plus
+							102 button Subsites Plural
+							103 button Teams Flural
+							104 button Project Plural Singu
+					106 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					107 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/live-links
+					108 link Description: Live Links, Value: qaweb360plus.360awareqa.com/aware/manage/live-links
+					109 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					110 button Filter
+						1359 text field (settable) mat-input-6
+										1368 button Live Links Name
+										1371 button Recipients
+										1374 button Date Expiry
+										1377 button Type
+										1380 button Created
+										1383 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											1401 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1418 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1433 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1448 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1463 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1470 link Description: Thu CP00 S25. - Live Link, Value: qaweb360plus.360awareqa.com/live/live-collect-map?k=MnlqswuCMKKJbB3VuTOq3g&includeMap=True&mediaType=VIDEO&from=CasesWin
+											1478 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1495 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1512 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1529 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1546 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1561 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1576 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1591 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1606 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1621 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1638 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1653 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1668 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1683 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1700 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1715 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1730 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1745 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1760 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											1777 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							1780 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-7, Secondary Actions: Expand
+						1784 button (disabled) First page
+						1785 button (disabled) Previous page
+						1786 button Next page
+						1787 button Last page
+The focused UI element is 94 button Live Links

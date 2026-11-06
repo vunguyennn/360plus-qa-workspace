@@ -1,0 +1,32 @@
+@META Out=F:\Claude\Test Cases\Audit_Logs_Broadcast_Events_Automation_Test_Cases.xlsx
+@META Prefix=AUDIT-BROADCAST-AUTO
+@META Title=Audit Logs > Record Management > Broadcast Events - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for story 161047 PLUS-5553 read from ADO: tasks 161048/161250 (Resolved) and 12 bugs (11 Closed, 163501 Resolved), the user's example workbook (knowledge\Audit_Log_Format.md) and the build 942 observations. Audit events: Broadcast Event Create, Edit, Permanently Delete; Broadcast Event Response Create. Columns: Username, Event Name, Event Description, Entity Type, Entity Name (Broadcast unique ID), Additional Information, IP Address, Session ID, Date/Time.
+@META Legend=Expected formats (example workbook + bugs): Create = event title in Additional Information; Edit = "Field(s) Changed: [Field]: [Previous] => [New]" with readable names and values (163501); Response by email = Username is the email, by SMS = the phone number, Additional Information "[Response] - [Comment]"; Questionnaire "[Question] - [Answer] - [Comment]"; Session ID for link submissions "N/A - Email link submission" / "N/A - SMS link submission" / "N/A - Push submission" (example workbook only, BA-15).
+@META Legend=Send safety: responses use one event sent to vunguyen@appvity.com only. SMS and push rows are BLOCKED without approved routes (CS-007).
+@PRE AUD=Sign in as Workspace Admin Test~Open Reports > Audit Logs > Record Management~Search the event id and select Entity Types Broadcast Event and Broadcast Event Response
+@PRE EV=Sign in as Workspace Admin Test~Open Alert Center > Broadcast Events
+@TD Approved recipient|vunguyen@appvity.com|Email responses only
+@TD Own events|AI_QA_TEST_AUDIT_<run ID> Draft, sent Standard, sent Questionnaire|Delete only own drafts
+@TD Example workbook|knowledge\Audit_Log_Format.md (original file not stored, Requirements\Samples\README.md)|Formats
+@OQ OQ-01|Session ID|Is the "N/A - ... submission" Session ID text required (example workbook only)?|BA-15
+@OQ OQ-02|Wording|"Acknowledge Message" (example) or "Acknowledged Message" (build)?|BA-05
+@OQ OQ-03|Lifecycle|Should Complete, Cancel, Follow-Up and Make a Copy have their own Event Names or be Edit/Create?|161048
+#SHEET Filters & Columns
+Critical|UI|Verify Record Management columns|Records exist|{AUD}|Username, Event Name, Event Description, Entity Type, Entity Name, Additional Information, IP Address, Session ID, Date/Time|161048|Yes|
+Critical|Filter|Verify Broadcast Event and Broadcast Event Response in Event Name and Entity Types filters|-|{AUD}~Open both filters|Both entity types are listed~Filters return the matching rows|161048, 163198, 162810|Yes|
+High|UI|Verify Entity Type names|Records exist|{AUD}|Entity Type shows "Broadcast Event" and "Broadcast Event Response"|162810|Yes|
+#SHEET Broadcast Event Records
+Critical|Functional|Verify creating an event writes one Create Record row with the title|New Draft|{EV}~Create and save a Draft~{AUD}|Exactly one Create Record~Entity Name is the event id~Additional Information is the event title|161048, 163389|Yes|
+High|Functional|Verify saving the same Draft again keeps the event id and no fake name change|Existing Draft|{EV}~Open the Draft~Save as Draft without changes~{AUD}|The id is unchanged~No Edit row with a random Name change|163042, 163200|Yes|
+Critical|Functional|Verify editing records the actually changed fields with readable values|Change Title, Category, Priority|{EV}~Edit the Draft and save~{AUD}|One Edit Record "Field(s) Changed:" lists Title, Category and Priority with old => new readable text (not ids)|163230, 163501|Yes|
+High|Functional|Verify Make a Copy writes exactly one Create row|Copy of a Completed event|{EV}~Make a Copy~{AUD}|Exactly one Create Record for the copy|163231|Yes|
+Critical|Functional|Verify permanent delete writes a Delete Record Permanent row|Own Draft|{EV}~Delete the Draft~{AUD}|One "Delete Record Permanent" row with the event title|161048|Yes|
+High|Functional|Verify Complete, Cancel and Follow-Up audit behavior|Active event|Complete or cancel an own event~{AUD}|Rows follow the approved rule|161048|Partial|OQ-03
+#SHEET Response Records
+Critical|Functional|Verify an email response writes a Broadcast Event Response row with the email as Username|Standard event to the approved email|Respond Acknowledge with comment from the email link~{AUD}|One Create Record row~Username is vunguyen@appvity.com (not "mobile")~Additional Information "[Response] - [Comment]"|161048, 163229, 163466|Partial|One send
+High|Functional|Verify a response without a comment|Acknowledge without comment|Respond~{AUD}|Additional Information shows the response without an empty comment part|161048|Partial|OQ-02
+Critical|Functional|Verify a Questionnaire response records answers and comment|Questionnaire with comment|Respond with answers and a comment~{AUD}|Additional Information "[Question] - [Answer] - [Comment]" for the answers and the comment|163468|Partial|One send
+High|Functional|Verify an SMS response uses the phone number as Username|Approved SMS number|Respond from the SMS link~{AUD}|Username is the phone number|163467|Partial|BLOCKED without an approved SMS number
+High|Functional|Verify Session ID for link submissions|Email response|{AUD}|Session ID follows the approved rule (example: "N/A - Email link submission")|Audit_Log_Format.md|Partial|OQ-01
+High|Functional|Verify a push response from the mobile app|Mobile user recipient|Respond from the app~{AUD}|Username is the user email~Session ID per rule|Audit_Log_Format.md|Partial|BLOCKED without a mobile recipient

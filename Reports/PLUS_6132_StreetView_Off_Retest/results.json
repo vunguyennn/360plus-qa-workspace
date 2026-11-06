@@ -1,0 +1,149 @@
+﻿{
+    "xlsxName":  "PLUS_6132_StreetView_Off_Retest.xlsx",
+    "mdName":  "PLUS_6132_StreetView_Off_Retest.md",
+    "sheets":  [
+                   {
+                       "name":  "Summary",
+                       "rows":  [
+                                    [
+                                        "Field",
+                                        "Value"
+                                    ],
+                                    [
+                                        "Items",
+                                        "Task 162828 PLUS-6132 (Resolved) and Bug 163258 (Resolved 2026-10-22 by Phong Dang)"
+                                    ],
+                                    [
+                                        "Requirement",
+                                        "360 Plus Map hides Street View when the Portal toggle is Off (task comments)"
+                                    ],
+                                    [
+                                        "Build",
+                                        "5.0.0.900 (Avatar \u003e About)"
+                                    ],
+                                    [
+                                        "Environment",
+                                        "https://qaweb360plus.360awareqa.com/"
+                                    ],
+                                    [
+                                        "Executed",
+                                        "2026-10-22 10:11"
+                                    ],
+                                    [
+                                        "Result",
+                                        "Bug 163258 verified fixed. Off: hidden on all 5 surfaces. On: shown and working on all 5 surfaces"
+                                    ],
+                                    [
+                                        "Counts",
+                                        "PASS 11 | NOT TESTED 1"
+                                    ],
+                                    [
+                                        "Not covered",
+                                        "Portal-side rules of task 162828 (out of scope)"
+                                    ],
+                                    [
+                                        "ADO changes",
+                                        "None"
+                                    ]
+                                ]
+                   },
+                   {
+                       "name":  "Cases",
+                       "rows":  [
+                                    [
+                                        "TC ID",
+                                        "Scenario",
+                                        "Status",
+                                        "Result / Notes",
+                                        "Evidence"
+                                    ],
+                                    [
+                                        "TC-01",
+                                        "Toggle Off, bug 163258: Map page Street View icon hidden",
+                                        "PASS",
+                                        "No Street View button above 3D",
+                                        "Evidence\\Map_page_no_StreetView_control.jpg"
+                                    ],
+                                    [
+                                        "TC-02",
+                                        "Toggle Off: Dashboard Full Screen Map control hidden",
+                                        "PASS",
+                                        "No Street View button (checked twice)",
+                                        "Evidence\\Dashboard_FullMap_no_StreetView_control.jpg"
+                                    ],
+                                    [
+                                        "TC-03",
+                                        "Toggle Off: Map device popup has no Street View icon",
+                                        "PASS",
+                                        "Only link, lock, locate, playback, more",
+                                        "Evidence\\Map_device_popup_no_StreetView_icon.jpg"
+                                    ],
+                                    [
+                                        "TC-04",
+                                        "Toggle Off: Collects \u003e Map popup has no Street View icon",
+                                        "PASS",
+                                        "Only link, playback, focus, open",
+                                        "Evidence\\Collects_Map_popup_no_StreetView_icon.jpg"
+                                    ],
+                                    [
+                                        "TC-05",
+                                        "Toggle Off: Collects \u003e Split popup has no Street View icon",
+                                        "PASS",
+                                        "Same as TC-04",
+                                        "Evidence\\Collects_Split_popup_no_StreetView_icon.jpg"
+                                    ],
+                                    [
+                                        "TC-06",
+                                        "Toggle On: Map page icon shown and drag opens Google panorama dialog",
+                                        "PASS",
+                                        "Icon back above 3D; dialog shows Google panorama (HCMC)",
+                                        "Evidence\\On_Map_StreetView_dialog_works.jpg"
+                                    ],
+                                    [
+                                        "TC-07",
+                                        "Toggle On: Dashboard Full Screen Map icon shown and works",
+                                        "PASS",
+                                        "Times Square panorama (17 E 49th St); basemap back to Google",
+                                        "Evidence\\On_Dashboard_FullMap_StreetView_works.jpg"
+                                    ],
+                                    [
+                                        "TC-08",
+                                        "Toggle On: Map device popup icon shown and opens floating panel",
+                                        "PASS",
+                                        "Vu Track 12/17/2024: panorama panel",
+                                        "Evidence\\On_Device_popup_StreetView_works.jpg"
+                                    ],
+                                    [
+                                        "TC-09",
+                                        "Toggle On: Collects \u003e Map popup icon shown and opens dialog",
+                                        "PASS",
+                                        "SV IP Camera 5.0.1 (Tokyo) panorama dialog",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-10",
+                                        "Toggle On: Collects \u003e Split popup icon shown and opens dialog",
+                                        "PASS",
+                                        "Same as TC-09",
+                                        ""
+                                    ],
+                                    [
+                                        "TC-11",
+                                        "Task 162828 Portal rules (enable with Google active, disabled and Off when provider inactive, no API key blocks enabling)",
+                                        "NOT TESTED",
+                                        "Portal is out of scope; toggle state as set by you, not verified by Claude",
+                                        ""
+                                    ],
+                                    [
+                                        "OBS-1",
+                                        "Dashboard Full Screen Map basemap: Google when On, Esri when Off",
+                                        "PASS",
+                                        "Resolved the earlier question: the dashboard basemap follows the same Portal setting; Collects map stays Google in both states. Confirm this coupling is intended",
+                                        ""
+                                    ]
+                                ]
+                   }
+               ],
+    "outDir":  "F:\\Claude\\Reports\\PLUS_6132_StreetView_Off_Retest",
+    "markdown":  "# PLUS-6132 / bug 163258 Street View Off and On retest (build 5.0.0.900)\nOff: hidden on Map, Dashboard map, device popup, Collects Map/Split. On: shown and working on the same five. Portal rules not tested."
+}

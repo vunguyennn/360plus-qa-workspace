@@ -1,0 +1,45 @@
+360 Plus - Project Owner observations and three-role comparison, 2026-10-25
+Environment qaweb360plus.360awareqa.com, build 5.0.0.942.
+Same user 4931, Project 16681, Team 00 Vu Team 02/03/23, sequential
+Viewer -> Editor -> Owner sessions prepared by user. Current Owner start/end:
+exactly one Standard Project Owner assignment. Agent did not change role.
+
+Matched legacy Note Vu123 row actions: Viewer Export; Editor Edit/Export;
+Owner Edit/Export/Delete. No legacy Note mutated and Delete not executed.
+Owner New Note offers Standard and Operational Log; only Standard created.
+Owner member UI: Add Users, direct-row role control, Remove User. No grant or
+remove executed. Inherited member rows remain restricted in sampled first page.
+Same Check-in Rule: Viewer actions disabled; Editor Activate; Owner Activate,
+Alert Forward, Delete. No Rule change or forwarding executed.
+Same tracker 108348: Owner/Editor command composer; Viewer queue only.
+Config Owner/Editor Get Settings, Save As Template, Send All Settings;
+Viewer Get/Send enabled remains CAND-PV-01 pending current AC/server check.
+No device command, settings action, grant/remove, rule action or notification sent.
+
+Owner is not Workspace Admin: Project list no New/Delete Project in sampled UI;
+Project 15655 Notes/device 107326 direct routes redirect to own profile;
+Workspace Customize redirects Manage Devices. Sample route containment is not
+complete API authorization evidence, and current Hash setting is unreadable here.
+
+Controlled fixture created and retained:
+Project: 16681; type: Standard Note; creator: user 4931; template: Note 123.
+Exact final title: AI_QA_TEST_ROLE_OWNER_20261025_2247_EDITED
+Exact final body: AI_QA_TEST_ Owner fixture v2. Synthetic Note for role regression. No notifications.
+One create + one title/body update, verified via list, full reload, search and reopen.
+No record ID was exposed/recorded. Search by exact title and verify context.
+Fixture retained for next authorized role regression; deletion not executed.
+Editor Save/persistence and Viewer read-only on this NEW fixture are Not Tested.
+Old ED-016 stays historical Blocked; Owner success does not Pass other roles.
+
+Template lifecycle lesson: Owner could select template in New Note, but Template
+was disabled in Edit of its own new fixture. Disabled Template in prior Editor
+run cannot alone be attributed to role; state/lifecycle/current AC must be checked.
+Initial rich-text entry differed from intended payload and included template text.
+Cause unverified; final payload was normalized via UI, exact-match checked before
+Save and after reload. Do not label that initial interaction as a product defect
+or claim intended-body fidelity for the first create attempt.
+
+19 Owner checkpoints Pass within declared scope; no full CRUD or security suite
+claim. Delete/backend enforcement, role revocation/cache propagation, Portal roles,
+firmware/ACK, exports and current approved per-action AC remain unresolved.
+Report: F:\Claude\GPT_Work\Reports\Project_Owner_Reassessment_20261025.

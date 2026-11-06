@@ -1,0 +1,7 @@
+# ADO digest - rules: 06_Reports_and_Exports
+
+Machine-extracted from ADO requirements and historical reports (not tested, not current implementation). Closed/Resolved does not prove a fix. Use as reference; the written requirement and live ADO state win. Format: `ID (ADO source) Condition -> Expected [Restrictions]`. Open the dossier: `knowledge\tools\kb_lookup.ps1 <ADO id>`.
+
+- **B135-EVENTS-DEFAULTS** (ADO 163562) Authorized Events report request -> Use generic report tools, All Devices, no date/time ranges and day-of-week Any defaults; accept one event type or All Events. UTC is a display preference rather than an extra row filter. Schema includes Device Name, Date, Location, Day, Event, Record Number, Metadata and Address.
+- **B135-STOPS-DEFAULTS** (ADO 163560) Authenticated caller requests Stops using generic report tools -> Use All Devices, no date/time range, Duration From 5 minutes, Speed Below 2, Stop for 1 minute and Speed Above 2 in workspace units. When All Devices is off require one or more devices; zero devices returns the schema error. Respect workspace 12/24-hour time format; N/A motion is device-dependent.
+- **B135-STOPS-LIFECYCLE** (ADO 163560) Stops report lifecycle and output -> List/schema/run/check-status/retrieve/discard follow generic History lifecycle. Schema documents Device Name, Location, Arrival, Departure, Duration, Address, Stop ID, Model, Target ID, Stop Settings and ID. Missing date/time ranges cover all dates/times.

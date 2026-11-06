@@ -1,0 +1,92 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/users/user/4931/overview".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/users/user/4931/overview
+	1 container
+		2 container
+			3 image Logo
+			4 container
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			7 text 22:35:48 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			16 button Collects
+			17 button Vu CP00 Tablet A7
+			18 container
+				19 button Home
+				20 button Project Plural Singu
+					21 text Project Plural Singu
+				22 button (collapsed) Alert Center, Secondary Actions: Expand
+				23 button Collects
+				24 button Dashboards
+				25 button Map
+				26 button (collapsed) Reports, Secondary Actions: Expand
+				27 button (expanded) Manage, Secondary Actions: Collapse
+					28 text Manage
+			29 container
+				30 heading Manage, Value: 2
+					31 text Manage
+				32 button Close Manage
+				33 container
+					34 container scrollable content
+						35 container
+							36 text DEVICES & RESOURCES
+							37 button Devices
+							38 text MAP & SHARING
+							39 button KML Network Links
+							40 button Live Links
+							41 button Map Elements
+							42 text INTEGRATIONS
+							43 button FEMA IPAWS
+							44 text SPACES
+							45 button Project Plural Singu
+				46 container
+					47 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					48 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					49 link Description: Users, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					50 link Description: Vu Nguyen@appvity.com, Value: qaweb360plus.360awareqa.com/aware/users/user/4931/overview
+					51 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					52 tab group
+						53 container
+							54 tab (selected, settable, boolean) Profile, ID: mat-tab-link-0, Value: 1
+Profile
+							55 tab (selectable, settable, boolean) Preferences, ID: mat-tab-link-1, Value: 0
+Preferences
+							56 tab (selectable, settable, boolean) Security, ID: mat-tab-link-2, Value: 0
+Security
+					57 container Description: Profile, ID: mat-tab-nav-panel-1
+						58 container
+							59 text VN Update Avatar | Change Password
+							60 text Full Name
+							61 text field (settable) Full Name, Value: Vu Nguyen@appvity.com, ID: mat-input-0
+							62 text Title
+							63 text field (settable) Title, ID: mat-input-1
+							64 text Username
+							65 text field (disabled) Username, Value: vunguyen@appvity.com, ID: mat-input-2
+							66 text Email
+							67 text field (disabled) Email, Value: <redacted>
+							68 text Mobile
+							69 container phone-number-0
+								70 combo box (collapsed) Mobile, Value: +1, ID: mat-select-1, Secondary Actions: Expand
+									71 container
+										72 text +1
+								73 text field (settable) Description: Phone number, Value: <redacted>
+							74 container mat-mdc-hint-6
+								75 text Select country code and enter mobile number.
+							76 text Phone
+							77 container phone-number-1
+								78 combo box (collapsed) Phone, Value: +1, ID: mat-select-2, Secondary Actions: Expand
+									79 container
+										80 text +1
+								81 text field (settable) Description: Phone number, Value: <redacted>
+							82 container mat-mdc-hint-8
+								83 text Select country code and enter phone number.
+							84 text Alias
+							85 text field (settable) Alias, ID: mat-input-6
+
+The focused UI element is 0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/users/user/4931/overview

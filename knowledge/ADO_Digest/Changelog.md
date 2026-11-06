@@ -1,0 +1,411 @@
+# ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
+
+## 2026-11-03 14:23 - sync batch 136 (delta) (UNREVIEWED)
+
+Totals: rules 448 (-255), bug records 2250 (+11), gaps 737 (+2), dossiers 3245.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 : not in digest
+- 162299 : not in digest
+- 162302 : not in digest
+- 162352 : not in digest
+- 163164 : Resolved - historical reported defect — Boolean active validation message.
+- 163530 : not in digest
+- 162345 : not in digest
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+- 163543 : not in digest
+
+New/updated dossiers (26): 163408, 163410, 163416, 163420, 163517, 163532, 163534, 163535, 163538, 163553, 163557, 163560, 163562, 163563, 163569, 163571, 163572, 163573, 163575, 163576, 163580, 163585, 163586, 163587, 163588, 163589
+
+Bug state changes (6):
+- 163517 : Active ->  - 
+- 163534 : Active ->  - 
+- 163538 : Active ->  - 
+- 163563 : Active ->  - 
+- 163572 : New ->  - 
+- 163576 : Active ->  - 
+
+New bug records (11):
+- 163535 |  | 
+- 163557 |  | 
+- 163569 |  | 
+- 163571 |  | 
+- 163573 |  | 
+- 163575 |  | 
+- 163585 |  | 
+- 163586 |  | 
+- 163587 |  | 
+- 163588 |  | 
+- 163589 |  | 
+
+New rules (6):
+- B135-EVENTS-DEFAULTS (ADO 163562 Authorized Events report request -> Use generic report tools, All Devices, no date/time ranges and day-of-week Any defaults; accept one event type or All Events. UTC is a display preference rat...
+- B135-NET10-LIB (ADO 163408 Phase-1 .NET 10 shared-library migration (also ADO 163410 and 163420) -> Retarget net8.0 to net10.0, restore/build existing configurations, resolve incompatible packages, run relevant unit test...
+- B135-NET10-SERVER (ADO 163416 SilverEyeV3.Messenging .NET 10 server migration -> Publish/start on .NET 10; run relevant tests and verify startup, endpoints, auth, configuration, logs, SignalR connections/notifications/recon...
+- B135-STOPS-DEFAULTS (ADO 163560 Authenticated caller requests Stops using generic report tools -> Use All Devices, no date/time range, Duration From 5 minutes, Speed Below 2, Stop for 1 minute and Speed Above 2 in workspace u...
+- B135-STOPS-LIFECYCLE (ADO 163560 Stops report lifecycle and output -> List/schema/run/check-status/retrieve/discard follow generic History lifecycle. Schema documents Device Name, Location, Arrival, Departure, Duration, Addres...
+- B136-ROUTE-TRANSPARENCY (ADO 163589 Create or edit a route and set Transparency to 100%. -> The route should be completely hidden on the map.
+
+New gaps (2):
+- B135-GAP-1 | Needs clarification | ADO 163562 acceptance requires two or more devices with All Devices off; its comment reports the web UI accepts one and asks for approval to follow UI behavior. No approval is reco...
+- B135-GAP-2 | Needs clarification | ADO 163576 title/steps name EdgeVis/Milestone while actual/expected text names Genetec. Comment reports recurrence on build 5.0.0.1039. Device scope and deployed resolution remain ...
+
+## 2026-11-03 09:05 - sync batch 134 (delta) (reviewed)
+
+Totals: rules 703 (+108), bug records 2239 (+443), gaps 735 (+67), dossiers 3225.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 : not in digest
+- 162299 : not in digest
+- 162302 : not in digest
+- 162352 : not in digest
+- 163164 : Resolved - historical reported defect — Boolean active validation message.
+- 163530 : not in digest
+- 162345 : not in digest
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+
+New/updated dossiers (742): 10089, 10096, 10107, 10119, 10121, 10374, 10375, 10714, 10715, 10748, 10750, 10756, 10860, 11045, 11194, 11196, 11408, 11426, 11435, 11437, 11441, 11537, 11646, 11696, 11734, 11735, 11736, 11737, 11738, 11742, 11743, 11744, 11753, 11755, 11763, 11764, 11766, 11767, 11769, 11770, 11771, 11772, 11777, 11779, 11780, 11817, 12191, 12395, 12399, 12506, 13228, 13322, 14339, 14351, 14903, 15445, 15448, 15956, 16071, 161006
+
+Bug state changes (5):
+- 163499 : Resolved -> Closed - historical reported defect — Create/Edit Dashboard > Multiple “+ Drop Widget” Placeholders Are ...
+- 163502 : Resolved -> Closed - historical reported defect — Active missing Alert attachment uploader.
+- 163521 : Active -> Closed - historical reported defect — Interactive Dashboard > Control & Command Widget > Take Photo, Aud...
+- 163522 : Active -> Closed - historical reported defect — Interactive Dashboard > Shared Device Is Missing from the Map and ...
+- 163523 : Active -> Resolved - historical reported defect — Operational Log > New Log Entry > Creator Column Does Not Display ...
+
+New bug records (443):
+- 10089 | Closed | historical reported defect.
+- 10096 | Closed | historical reported defect.
+- 10107 | Closed | historical reported defect.
+- 10119 | Resolved | historical reported defect.
+- 10121 | Closed | historical reported defect.
+- 10374 | Closed | historical reported defect.
+- 10375 | Closed | historical reported defect.
+- 10714 | Closed | historical reported defect.
+- 10715 | Closed | historical reported defect.
+- 10756 | Closed | historical reported defect.
+- 10860 | Closed | historical reported defect.
+- 11045 | Closed | historical reported defect.
+- 11537 | Closed | historical reported defect.
+- 11646 | Closed | historical reported defect.
+- 12191 | Closed | historical reported defect.
+- 13228 | Closed | historical reported defect.
+- 13322 | Closed | historical reported defect.
+- 15956 | Closed | historical reported defect.
+- 16159 | Closed | historical reported defect.
+- 163534 | Active | historical reported defect — Dashboard List > Tags column> Long tag names are not truncated wit...
+- 163537 | Active | historical reported defect — Dashboard > Controller Widget > Split View Does Not Reduce the c2 ...
+- 163538 | Active | historical reported defect — Dashboard > Controller Widget > Split View Displays Incorrect Stre...
+- 163540 | Active | reported camera defect.
+- 163541 | Closed | reported camera defect.
+- 163563 | Active | current reported defect.
+- 163564 | Active | current reported defect.
+- 163565 | Active | current reported defect.
+- 163572 | New | current reported defect.
+- 163576 | Active | current reported defect.
+- 163578 | Active | current reported defect.
+- 16431 | Closed | historical reported defect.
+- 16489 | Closed | historical reported defect.
+- 17259 | Closed | historical reported defect.
+- 17314 | Closed | historical reported defect.
+- 17392 | New | historical reported defect.
+- 18261 | Closed | historical reported defect.
+- 18263 | Closed | historical reported defect.
+- 18264 | Closed | historical follow-up; excluded from additional active defect regression.
+- 18767 | Closed | historical reported defect.
+- 18979 | Closed | historical reported defect.
+
+New rules (108):
+- B104-DASH-01 (ADO 65880 Historical Dashboard widget name -> Rename Map - Device Tracker widget to Device Tracker.
+- B106-DASH-01 (ADO 62281 User returns to documented Dashboard screen -> Remember Control Panel Open/Closed state so it is in the state the user left.
+- B106-DASH-02 (ADO 62277 User returns to documented Dashboard screen -> Remember List View Open/Closed state so it is in the state the user left.
+- B106-DASH-03 (ADO 63855 Legacy Dashboards Main Content Area in light mode -> Use #FFFFFF background.
+- B106-DASH-04 (ADO 63855 Legacy Dashboards sidenav and info sidebar in dark mode -> Use #303030 background.
+- B107-DASH-01 (ADO 62872 Legacy New Dashboard dialog Step 3 Access help -> Use Material help icon, light icon #78849E and dark rgba(255,255,255,0.6); display help text on hover using referenced popover component.
+- B107-DASH-02 (ADO 62872 Legacy New Dashboard Step 3 Access action buttons -> Back-Save spacing matches Step 2 Back-Next spacing; Save uses Material theme primary blue.
+- B107-DASH-03 (ADO 62870 Legacy Dashboard sidebar search placeholder -> Use Search instead of Search Dashboards.
+- B107-DASH-04 (ADO 62873 Legacy secondary-toolbar tooltip and Edit Mode label -> Use Edit Mode instead of Edit Widgets for both tooltip and active-mode label.
+- B107-DASH-05 (ADO 61984 Legacy left Dashboard navigation drawer -> Open beside secondary toolbar rather than underneath. Use referenced Map Control Panel search-box styling and shared navigation active/inactive states,...
+- B107-DASH-06 (ADO 61986 Legacy secondary-toolbar Edit Widgets icon -> Use Material customize_dashboard icon.
+- B107-DASH-07 (ADO 61987 Legacy Dashboard delete Please Confirm dialog -> Use the shared small 500px dialog requested by the task.
+- B108-AVI-01 (ADO 60006 Aviation Transport Dashboard organization -> Provide five sections: Stat Widgets, Aircraft KPIs, Flight KPIs, Passenger KPIs and Cargo KPIs; latter four have KPI Pickers.
+- B108-AVI-02 (ADO 60006 Applicable Aviation KPI chart visualization -> Use icon-button chart switcher for applicable alternate visualizations; PAX Miles line versus advanced pie is the source example.
+- B108-AVI-03 (ADO 60006 Aviation Dashboard date filtering -> Date filter updates entire Dashboard/all widgets, with displayed or exported data using selected reporting timeframe.
+- B108-AVI-04 (ADO 60006 Export Aviation widget KPI data versus corresponding Report -> Keep exported widget data consistent with corresponding Reports; reports may contain detail beyond chart display, including both Pa...
+- B108-AVI-05 (ADO 61235 Aviation chart-section icon tooltips -> Use Aircraft KPIs for Section 2, Flight KPIs for Section 3, Passenger KPIs for Section 4 and Cargo KPIs for Section 5.
+- B108-AVI-06 (ADO 61236 Aviation Cargo KPIs section icon -> Use Material backpack icon instead of Flight KPIs icon.
+- B108-AVI-07 (ADO 60950 Aviation Dashboard percentage display across widgets -> Show whole percentages with no digits after decimal and no decimal point.
+- B108-UOM-01 (ADO 60827 Documented Map Device Popup Card Speed in Dashboard Protect context -> Display mph for imperial and km/h for metric based on settings.
+- B109-UOM-01 (ADO 60646 Protect widget distance display based on imperial/metric settings -> Use ft for feet or m for meters in Table Accuracy and Map Device Popup Card Altitude and Accuracy.
+- B111-SRA-01 (ADO 51623 Historical customer-specific SRA build update scope -> Remove Dashboards, Maps and CP01 Pro enhancements from the SRA build as requested for the next large November update.
+- B112-MAP-01 (ADO 45979 Main Map/Dashboard cameras without location -> Omit cameras without location from filter tree control and Map List View.
+- B113-MAP-01 (ADO 39273 Historical Dashboard Maps map-level Live Link for 360aware.io and SRA -> Offer map-level live-link sharing and show all devices/map elements displayed on that map, rather than only one device.
+- B113-UI-01 (ADO 39157 Legacy Dashboard toolbar Create/Edit control -> Remove existing menu, use New Dashboard tooltip and open new-dashboard dialog with one click.
+- B113-UI-02 (ADO 39345 Legacy new Dashboard dialog title -> Use New Dashboard as dialog title.
+- B113-UI-03 (ADO 39158 Legacy Dashboard widget edit entry -> Use widgets material icon and Edit Widgets tooltip/label; do not automatically open Info Panel when editing widgets. Main Map view remains bookmark-controll...
+- B113-UI-04 (ADO 39159 Legacy Dashboard toolbar more menu tooltip -> Use More Actions tooltip.
+- B113-UI-05 (ADO 39163 Legacy Dashboard widget menu -> Use Actions Menu tooltip and overlapTrigger true so menu opens on top of trigger icon.
+- B113-UI-06 (ADO 39239 Legacy Dashboard toolbar More Actions menu placement -> Set overlapTrigger true on More Actions MatMenu.
+- B113-UI-07 (ADO 39160 Legacy Dashboard Main Map fullscreen icon -> Remove fullscreen-button shadow.
+- B113-UI-08 (ADO 39236 Legacy Dashboard delete dialog -> Use Please Confirm title, Cancel and Delete button labels, and no tooltips on those text buttons.
+- B113-UI-09 (ADO 39161 Legacy Device Tracker widget in Edit Widget mode -> Include Edit Devices menu item with edit material icon; open dialog to add/remove displayed devices.
+- B114-BM-01 (ADO 38022 Legacy Main Map default bookmarks across two Dashboards -> Honor each Dashboard own default bookmark after selecting a different default in the other Dashboard.
+- B114-CP01-01 (ADO 39134 Historical CP01-context Dashboard Protect action availability -> Remove Take Photo option as explicitly confirmed in source comments.
+- B114-UI-01 (ADO 39156 Legacy Dashboard menu icon button -> Use menu material icon instead of dashboard icon.
+- B114-UI-02 (ADO 39164 Legacy Dashboard deletion confirmation content/actions -> Use Delete this dashboard? message and Cancel/Delete actions with documented warn-color/flat-style presentation.
+- B116-BOOKMARK-01 (ADO 33927 Historical personal/assigned Dashboard and Main Map bookmarks -> Bookmarks are specific to each Dashboard, both personal and assigned; Main Map bookmarks are not shared to other maps.
+- B116-GT-01 (ADO 36292 Historical Ground Transport Trips Today legend and area chart -> Match Trips status colors: Unassigned Amber, Scheduled Orange, In Progress Blue, Completed Green.
+- B116-PANEL-01 (ADO 37224 Historical Dashboard Main Map controls -> Provide the Main Map control panel in Dashboards.
+
+New gaps (67):
+- B104-GAP-01 | Needs clarification | Ask ATLAS numbered-title/revision refresh leaves all previous access/MVP provisioning, report lifecycle and resource/pagination unknowns unchanged. Descriptions/comments are identi...
+- B104-GAP-02 | Needs clarification | Resolved command-button/shared-device/Creator bugs have no new requirement/comment or deployed-fix evidence. Active tag overflow needs current width/ellipsis/tooltip accessibility ...
+- B104-GAP-03 | Needs clarification | Device Tracker rename is scoped legacy naming. User-editable label versus device identity and widget shell versus deleted-device presence need distinct current behavior mapping. | ...
+- B104-GAP-04 | Needs clarification | Edited Dashboard/default navigation and section-only Open in new reports need current landing/persistence/saved-state policy. | 65175,65171,65056
+- B104-GAP-05 | Needs clarification | Activity/Chat resize, delayed Esri map failure, first-use empty Dashboard and duplicated map terms have only historical fixed/version observations, no current visual/runtime eviden...
+- B104-GAP-06 | Needs clarification | Expanded keyword inventory is not proven full-product scope. 163339 prior source freshness and 141480 candidate remain unknown due null metadata; metadata-only 161800 stays exclude...
+- B105-GAP-01 | Needs clarification | Resolved canvas tasks leave unfinished-row completion trigger and prior layout/focus issues as source-scoped uncertainty; closed placeholder/shared-device statuses add no current t...
+- B105-GAP-02 | Needs clarification | ONVIF nested XML/JSON extension compatibility, parser ownership/backward compatibility and Option 2 consistency risk remain unresolved. Option 1 error reporting is not payload comp...
+- B105-GAP-03 | Needs clarification | RTMP/RTMPS/IP recorded-video thumbnails across Latest Collects/list/Map require accepted current fixtures; no media generation/endpoint schema verified. | 163495
+- B105-GAP-04 | Needs clarification | Active Split View per-device stream-button state and C2 resize require separate stream identity and approved geometry/state contracts. | 163538,163537
+- B105-GAP-05 | Needs clarification | Legacy basemap duplicates/labels, phone/layout/routing/Cancel/tooltip/lock-on/dialog colors and Collect navigation need current version support. Removed empty Task and empty launch...
+- B105-GAP-06 | Needs clarification | Closed attachment-upload bug does not settle current fix deployment or role-specific View/Upload acceptance. | 163502
+- B106-GAP-01 | Needs clarification | Remembered Control Panel/List View state needs exact screen identity, persistence lifetime, bookmark precedence and multi-tab/device behavior. Edit/Save and cross-screen reports ar...
+- B106-GAP-02 | Needs clarification | Scoped light Main Content/dark sidebar colors are explicit; current token mapping, Add Widget search background, Clear tooltip and drawer geometry need accepted current design. | 6...
+- B106-GAP-03 | Needs clarification | Vector-tile titles and attachment-only Misc Changes lack detailed provider/style/geometry acceptance. Vector suggestion for initial missing tiles is not deployed verification. | 64...
+- B106-GAP-04 | Needs clarification | Geofence edit, gray/no-location/default map, tree/console and tails/accuracy need current provider/role/location/bookmark oracles. | 64477,64640,64050,62557,62564,64271,63337,63321
+- B106-GAP-05 | Needs clarification | Site Viewer assigned-Dashboard edit/delete and Site Admin menu visibility need effective role/module/current API mapping; Facility row-removal rule stays separate. | 63598,63185
+- B106-GAP-06 | Needs clarification | Aviation initial date-load and GT All Rides/graph-popup naming need current version/oracle; no calendar/cohort behavior invented. | 63492,63553
+- B107-GAP-01 | Needs clarification | Step 3 Help popover text/accessibility/touch and dialog numeric spacing/primary-blue value require current acceptance; 500px small dialog lacks full dimensional/responsive policy. ...
+- B107-GAP-02 | Needs clarification | Right Info drawer title repeats Left drawer body. Search/active-state references, legacy labels/icon and hover geometry need current source/version mapping. | 61984,61985,61986,628...
+- B107-GAP-03 | Needs clarification | 62869 repeats existing theme intent; no new rule. Aviation API/export role list is incomplete without attachments/current schema. | 62869,61339
+- B107-GAP-04 | Needs clarification | Protect connection loss/waiting/autoplay/stop status/quality and audio thumbnail layout need separate current session, media and browser fixtures. | 62255,61851,62228,62221,62227
+- B107-GAP-05 | Needs clarification | Night fix/25-minute Missed report fixture conflicts with broader title wording; status color, expanded-device scroll and popup units need current scoped oracles. | 61789,61774,6247...
+- B107-GAP-06 | Needs clarification | Archived camera eligibility and multi-traveler Bulk routing need current permission/state/version mapping. No camera or traveler actions executed. | 63142,62478
+- B108-GAP-01 | Needs clarification | Aviation attached KPI matrix, chart eligibility, full schemas and Available Seats undefined-TL/77-kilo expression remain incomplete; no new formula invented. | 60006
+
+## 2026-10-30 11:58 - sync batch 103 (delta) (reviewed)
+
+Totals: rules 595 (+151), bug records 1796 (+1013), gaps 668 (+286), dossiers 2520.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed CHANGED from Resolved - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+
+New/updated dossiers (1198): 102170, 102176, 102826, 103192, 104843, 104845, 104982, 105010, 105052, 105442, 107105, 107106, 109437, 110473, 112854, 113007, 115072, 115083, 115569, 115588, 115589, 115596, 115597, 115714, 115716, 115725, 115744, 116362, 116812, 128890, 129789, 129802, 129856, 130270, 130271, 130272, 130273, 130275, 130278, 130816, 130846, 130847, 130913, 131008, 131009, 131011, 131035, 131206, 131260, 131262, 131268, 131269, 131378, 132311, 132471, 132517, 132520, 132546, 132554, 132555
+
+Bug state changes (6):
+- 163342 : Resolved -> Closed - historical reported defect — User recipient Share Live Link.
+- 163485 : Resolved -> Closed - historical reported defect — Device Share Live Link action.
+- 163499 : Active -> Resolved - historical reported defect — Create/Edit Dashboard > Multiple “+ Drop Widget” Placeholders Are ...
+- 163501 : Resolved -> Closed - historical reported defect — Audit Category/Priority labels.
+- 163509 : Active -> New - historical reported defect — Expired Reach response page loading.
+- 163516 : Active -> Resolved - historical reported defect — Interactive Dashboard > Saved View > Newly created devices are not...
+
+New bug records (1013):
+- 102170 | Closed | historical reported defect — Project >Dashboard > Insights Alerts show wrong data .
+- 102176 | Closed | historical reported defect — Project > Dashboard > Insights Alerts > Not count data of FEMA Dev...
+- 102826 | Closed | historical reported defect — [QA 2] Project Dashboard count data not match with data in project...
+- 103192 | Closed | historical reported defect — Personnel on Board > Dashboard> POB trends > Show wrong date range...
+- 104843 | Closed | historical reported defect — Project > Dashboard > Info alert/ Action alert >SOS cancel and SOS...
+- 104845 | Closed | historical reported defect — Project > Dashboard > Info alert/ Action alert > when new rule ale...
+- 104982 | Closed | historical reported defect — Create/ Edit Dashboard > Add Protect widget > Should chang 'Dynami...
+- 105010 | Closed | historical reported defect — Dashboard > Fullcreen map > Display Attributes/ Layer break UI.
+- 105442 | Closed | historical reported defect — SOS Fall detection alert not save in Alert Center, Project > Alert...
+- 107105 | New | historical reported defect — Dashboard have Protect Widget > Edit bookmark: Can't show dashboar...
+- 107106 | Closed | historical reported defect — Create assigned dashboard > edit mode > add protect widget: still ...
+- 109437 | Closed | historical reported defect — Project > Dashboard > Collect Widget > Quick action: Delete Collec...
+- 110473 | Closed | historical reported defect — Project > Dashboard: Collect Widget > Hover on Collect > Should hi...
+- 112854 | Closed | historical reported defect — Project > Dashboard > Collect widget : Quick Action > Shouldn't di...
+- 113007 | Closed | historical reported defect — Project : Dashboard/ Main Dashboard > Collect Widget > Missing but...
+- 115072 | Closed | historical reported defect — Ground transport> Dashboard>Ride per Driver and Expat vs Driver ch...
+- 115083 | Closed | historical reported defect — Ground transport> Dashboard> Top 10 Drop-off chart show wrong Drop...
+- 115569 | Closed | historical reported defect — POB grid, POB Dashboard> Missing POB with record type RRF.
+- 115588 | Closed | historical reported defect — Dashboard>POB trend> Missing data and show wrong value.
+- 115589 | Closed | historical reported defect — Share other devices workspace > Login role project owner > Dashboa...
+- 115596 | Closed | historical reported defect — Ground transport > Dashboard> Top 10 Drop-off chart> Export is tim...
+- 115597 | Closed | historical reported defect — Ground transport> Dashboard> Missing Ride in Stat Widget Personal.
+- 115714 | Closed | historical reported defect — Ground Transport> Dashboard> Top 10 Drop-off> Missing drop-off.
+- 115716 | Closed | historical reported defect — Ground transport> Dashboard> Show all data when export filter Dest...
+- 115725 | Closed | historical reported defect — Project > Dashboard > Collect widget > Collect detail: Should show...
+- 115744 | Closed | historical reported defect — Role AC > Ground Transport > Ride > Should remove Endpoint of Dash...
+- 116362 | Closed | historical reported defect — KMI-12347 Project > Dashboard > Collects > Collect tile Audio issu...
+- 116812 | Closed | historical reported defect — Project > Dashboard > Collect: Click play video 1 after back, clic...
+- 128890 | Closed | historical reported defect — Project > Dashboard: Live map > Should hide main map context menu.
+- 129789 | New | historical reported defect — Map/ Dashboard > Filter device after clear > Widget protect not re...
+- 129802 | Closed | superseded/non-defect report, excluded active defect regression — Project > Dashboard > Collect...
+- 129856 | Closed | historical reported defect — Team/ Project > Members tab > Add role > Should hide Dashboard and...
+- 130846 | Closed | historical reported defect — KMI-13127 POB Dashboard > POB Today > Doesn't Match POB.
+- 130847 | Closed | historical reported defect — Should hide Dashboard in Requests and Approvals when logged in TC ...
+- 130913 | Closed | historical reported defect — Dashboard > Device tracker > Popup device > Start live tracking is...
+- 131008 | Closed | historical reported defect — Project > Dashboard > Live Map > Map is gray .
+- 131009 | Closed | historical reported defect — Main Map, Dashboard, Project > controller > Open map > Show error ...
+- 131011 | Closed | historical reported defect — Data in Dashboard > Row 2 don't match the export file .
+- 131035 | Closed | historical reported defect — Dashboard > Device Tracker Widget > Popup > Click start live track...
+- 131206 | Closed | historical reported defect — Dashboard: Should not show User Location .
+
+New rules (151):
+- B059-ACTION-01 (ADO 158594 Device Tracker quick actions fordocumented Smartphone,Smartwatch andTracker types -> Expose same applicable actions asManage>Devices QuickActions. Catalog includesMove,Share,DeviceForward,Share...
+- B061-ACCESS-01 (ADO 157917 Add Dashboard initiated insideProject/Subsite -> Limit Access onnewdashboard toProject/Subsite whereAddDashboard action initiated.157849 comment11696785 confirms currentselectedProject/Subsite ...
+- B061-NAV-01 (ADO 157849 Project assigned Dashboard table -> Project left menu hasDashboards withDashboard icon,alphabetical placement,opening Project Assigned Dashboard table. ReuseMainDashboards table behavior except...
+- B061-NAV-02 (ADO 157850 Subsite assigned Dashboard table -> Subsite topmenubar hasDashboards afterRules,opening Subsite Assigned Dashboard table. ReuseMainDashboards table behavior except nofilters andnosummary blocks...
+- B062-HEADER-01 (ADO 157857 R4.7 Plus/AFP Dashboard access filtering -> All,Personal andAssigned dashboardaccess filters available directly inheader so user neednot openfilterslideout toselect accesscategory.
+- B063-HEADER-01 (ADO 157858 R4.7 header Access InfoWidgets selection -> Only oneAccess category selected atatime amongdocumentedAll/Personal/Assigned. Rename oldTotal labeltoAll. Access filtering no longerneeds slideoutAc...
+- B066-DASH-01 (ADO 152555 A shared device is used in the legacy Dashboard C2 widget. -> Support applicable action buttons, left-click device menu and frame top-right Quick Action menu for shared devices as for non-share...
+- B067-CAMP-01 (ADO 148749 Camp Management dashboard contains the POB-today-derived widget. -> Use title Camp Trend and always filter the widget for Accommodations with that type filter hidden.
+- B067-CAMP-02 (ADO 148749 Camp Trend accommodation data is displayed. -> Trim displayed accommodation data to accommodations the user can access.
+- B067-CAMP-03 (ADO 148749 User needs the data behind the Camp Trend chart. -> Provide export of the underlying chart data.
+- B067-CAMP-04 (ADO 151371 Filtering Camp Management dashboard by Destinations and/or Accommodations. -> Apply filters to Arrivals,Departures,No Shows,Go Shows,Camp Trends,Camp Today and Capacity Ceilings Today.
+- B067-CAMP-05 (ADO 151371 Destination/Accommodation selector choices are loaded. -> Security-trim Destinations to the user; restrict Accommodation choices by selected Destinations. With no Destination selected,make all ...
+- B067-PANTHER-01 (ADO 77989 Historical Panther Operations Dashboard Module on Web,360 Plus and360 Panther. -> Display a hardcoded dashboard for Panthers assigned to that dashboard.
+- B069-GT-01 (ADO 149472 Selecting a Ground Transport Dashboard destination. -> Use a single-select list of active destinations configured in Settings > Ground Transport that the user can access.
+- B069-GT-02 (ADO 149472 Dispatch user loads Ground Transport Dashboard destinations. -> Trim destination choices to destinations selected when that user was created.
+- B069-TRENDS-01 (ADO 149974 Running Camp Trends or POB Trends with24Months option. -> Support a24-month view with12months running into the future.
+- B069-TRENDS-02 (ADO 149974 Trend range tabs expose the new24Months option. -> Place24 Months tab to the right of12 Months.
+- B070-CAMP-01 (ADO 148750 Camp Management Dashboard summary widgets. -> Show the POB-derived summary widgets using only accommodations the user can access.
+- B070-CAMP-02 (ADO 148751 Camp Management Capacity Ceilings Today widgets. -> Provide the POB-derived Capacity Ceilings Today widgets trimmed to authorized accommodations.
+- B070-CAMP-03 (ADO 148751 User exports Capacity Ceilings Today chart data. -> Allow export of the data behind the chart within authorized accommodation data.
+- B070-CAMP-04 (ADO 148753 Camp Management daily POB-derived widget. -> Use title Camp Today;always filter for Accommodations with that type filter hidden,and security-trim accommodations to the user.
+- B070-CONTROLLER-01 (ADO 141630 Project Controller map on Plus,Track,Protect,Collect orAFP in the documented historical scope. -> Support navigation between Full Screen and Split Screen views.
+- B071-LAYOUT-01 (ADO 143817 Documented legacy Dashboard detail layout transition. -> Remove Dashboards drawer,Info Sidebar drawer andold Dashboard toolbar;put Dashboard name in breadcrumbs andCustomize icon innew secondar...
+- B071-LAYOUT-02 (ADO 143817 Legacy Dashboard More Actions menu. -> Remove Delete andadd Favorite/Unfavorite.
+- B071-LAYOUT-03 (ADO 143817 Legacy Dashboard Edit Mode badge andbodylayout. -> Use Toolbar Status Badge forEdit Mode;use Default Body Content forFullScreen/SplitScreen andFullWidth Body Content forCustomGrid.
+- B071-RECENT-01 (ADO 145859 Documented legacy Dashboard recent-visit integration. -> Represent Dashboard tracking via POST odata/SERecentlyVisitedTrackings using entityType dashboard andentityId ofvisited Dashboard.
+- B071-RECENT-02 (ADO 145859 Loading documented recent Dashboard collection. -> Use GET odata/SERecentlyVisitedTrackings/SE.GetRecentDashboards with example headers X-Sev2-Skip:0 andX-Sev2-Top:8.
+- B075-API-01 (ADO 143983 StaticDashboardTagcatalogintegrationexamples. -> Use SETags queries filteredtagType eq dashboard andorderbynameasc;showPOST/PATCHfields name,active,order,tagType dashboard,DELETE SETags(id),and...
+- B075-API-02 (ADO 143983 StaticDashboardTagassignmentintegrationexamples. -> GetEntityTag usesentityType dashboard andentityCode0;SE.AddEntityTag examplecontains addEntityTagPara withidsEntityAndCode,idsTag,entityType ...
+- B075-API-03 (ADO 143983 Documented Dashboard list/count/export integrationexamples. -> List with SEDashBoards/SE.GetDashboards andcountswithSE.GetDashboardsCount;ExportDashBoard exampleselects name,description,layout,...
+- B075-RECENT-01 (ADO 145568 Home Recent Dashboards widget inapplicabledocumentedproduct. -> Display8recentDashboardson gtLg and4on ltXl;no scrolling;order mostrecenttoleastrecentvisit andsecurity-trimbyuserroles.
+- B075-RECENT-02 (ADO 145568 Recent Dashboard item rendering andactivation. -> ShowDashboardicon,name,Access PersonalorAssigned(ProjectSubsiteName);itemclicknavigatesDashboardpage.
+- B075-RECENT-03 (ADO 145568 Recent Dashboard New/actioncontrols. -> New Dashboard opensNewDashboarddialog;QuickActionsincludeFavorite/Unfavorite andOpeninNewTab.
+- B075-TABLE-01 (ADO 143815 Historical Dashboard master view. -> Use Full Width body with Data Table and Info Widgets Total,Personal,Assigned;columns Name,Description,Layout,Access,Tags,Created.
+- B075-TABLE-02 (ADO 143815 Dashboard master-view keyword search. -> Search by name,project,subsite or tags within authorizedDashboard data.
+- B075-TABLE-03 (ADO 143815 Legacy Dashboard master-view filters. -> Created usesdate-range picker;Layout usesmulti-selectchips Full Screen Map,Split Screen Map,Custom Grid;Access usessingle-select Assigned orPersonal.
+- B075-TABLE-04 (ADO 143815 Authorized Dashboard master-view row/bulk actions. -> Row Edit opensName/Descriptiondialog;Tags adds/removesTags;Delete requires single-itemconfirmation. BulkTags onlyitemswithmatchingTags;bulk...
+- B075-TAGS-01 (ADO 143816 Tag dialogs onDevices,MapElements,Users,Dashboards. -> Replace autocompletewithremovablechips withmulti-selectchips foradding/removingTags.
+- B075-TAGS-02 (ADO 143818 Settings > Tags navigation andcatalog. -> Place Dashboard Tags above Device Tags andprovideUIforcreating/managingDashboardTags analogousotherTagcatalogs.
+- B076-FILES-01 (ADO 137802 Historical Project Dashboard Files Widget request oncheckedWeb,AFP,Plus,Track,Protect surfaces. -> Provide convenientaccess tofilesfromtheDashboardview.
+
+New gaps (286):
+- B056-GAP-01 | Needs clarification | 162322 newcomment12704233 links163523 Creator names beforeoverallNote save. Onlylink/title available here;Bug description,state,acceptance andcomments notexpanded within25-itemlimi...
+- B056-GAP-02 | Needs clarification | 162762 requires selectable Project withno devices toshowProject-level Collects.163063 no-device assignable hierarchy concernsCreate permissions,not data queries. Clarify Project-le...
+- B056-GAP-03 | Needs clarification | 162784 selected-widget filterbar wording conflicts withshared-control availability basedonall compatiblewidgets. Matrix agreeswith161474;do nothideScope needed byC&C whenAlerts sel...
+- B056-GAP-04 | Needs clarification | 162738 broadMain search,162786 SearchDevice and162818 device-only no-results inProject/Subsite,plus162790 Access placeholder Search aredistinct surfaces. Exact current hierarchy,pa...
+- B056-GAP-05 | Needs clarification | 162741 Global count/filter cannotreliably classifyambiguous legacyGlobal/Personal data described in162832.162700 DuplicateWidget persistence/placement and162714 Saveexit flow need ...
+- B056-GAP-06 | Needs clarification | 162744 runtimeblankspace versusauthoring163178 newrow16px area,162718 conditionalempty-scrollbar and162803 extraCamera panel remain separate fromlayoutalgorithms andcap limits.1626...
+- B057-GAP-01 | Needs clarification | B056-GAP-01 dependency expansion completed:163523 Active concernsSelected Collects Creator metadata/search beforeoverallNote save,notLog entry Creator/Alias. Actual privacy/permiss...
+- B057-GAP-02 | Needs clarification | 162736 configuredentity terminology inAccess placeholder conflicts with162790 plainSearch request. Main Scope hierarchy162738 andProject/Subsite SearchDevice162786 remainother surf...
+- B057-GAP-03 | Needs clarification | 162711 Project-only creationassignmentchoices and162199 Project-only editassignmentchoices mustbe reconciled with161683 shareddefinition/multiassignment requirements anddistinctlau...
+- B057-GAP-04 | Needs clarification | 162699 Clearselections stillneedsdraft/committed/application lifecycle against162961 disableemptyApply and163041 emptycamera states.162759 deviceapplication and162707 Site/Subsite ...
+- B057-GAP-05 | Needs clarification | 162732 edit-only menu wording shouldnot suppresslegitimate runtimefullscreen/controls.162705 savedname present inEdit only isrendering symptom,distinct from162965 lost customname. ...
+- B057-GAP-06 | Needs clarification | 162674 Dashboard,162680 CustomTime,162703 Access and162710 assignmenttooltip overflow concern differentcontainers. No pixelmaximumheight/scrollstrategy isdocumented. Theme/hover/se...
+- B058-GAP-01 | Needs clarification | 160744/160747/160761 legacycustom-grid C2 Milestone Record/photo/timer expectations do not extend V5 Camera Stream capture scope. Camera capability,command permissions,provider ava...
+- B058-GAP-02 | Needs clarification | 161274 interrupted-live tag/message differs from163029 stopped-stream cleanup.160786 black VideoCollect preview and160977 nestedManageDevice routing are legacy surfaces;exact live/...
+- B058-GAP-03 | Needs clarification | 160879 Controller-only bookmarks,160757 clipped bookmark/tree sections and161261 newly shared device auto-check require namespace/selection policy bysurface. Legacy Tree isnot equi...
+- B058-GAP-04 | Needs clarification | 161721 ViewPage event report includeswarrants source URL mismatch. Exact audit eventidentity/dedup/session behavior andreload processing unverified.161620/161632 breadcrumbs and158...
+- B058-GAP-05 | Needs clarification | 161213 RTMP/RTMPS transient IP fields and161212 unnecessary horizontal scroll aretype/rendering issues,not evidence ofsecret disclosure ornewcamera schema.160816 Person image butto...
+- B058-GAP-06 | Needs clarification | 162464 empty creation sharedcontrols corroborate owners;162459 Assigned skeleton and162461 DELETE400 lackverified currentruntime/rootcause.162669 picker design,162671 edit-only rem...
+- B059-GAP-01 | Needs clarification | 158594 DeviceTracker actioncatalog isexplicitly conditional onpermission,status andcompatibility.159765 shared-device report callsReports/ShareLiveLink permission-independent;confi...
+- B059-GAP-02 | Needs clarification | 160390 saysMilestone C2 Record mustbehidden;160744 saysRecord ismissing. Noauthoritative version/capability resolution.160406 four-item panel includingLiveCamera and160408 No recor...
+- B059-GAP-03 | Needs clarification | 159645 permanentdelete staleactions,159689 softdeletedRestore and159691 inactiveConfigTemplates needstate/action matrix.160416 legacyView-onlyCreate prohibition doesnot override163...
+- B059-GAP-04 | Needs clarification | Protect160173 stopbutton,160175 commands afterreload,159883 thumbnail and160268 StreetView flicker lackspecificstream state/event/latency contracts.160750 source mixes400/404 BadRe...
+- B059-GAP-05 | Needs clarification | 160044 trailing-space search expectation doesnotdefineUnicode matching/namingtrim;PR15338 notinspected.160521 FrenchSave clipping lacksdesign dimensions.159871 headerstate/data con...
+- B059-GAP-06 | Needs clarification | 160211 TravelRequest PDF destination omitschart-below detail;noPDF template,artifact,fieldmapping orpage-break behavior inspected. Do notreuseasDashboard Alert orOperationalLog exp...
+- B060-GAP-01 | Needs clarification | 159606 comment12030546 supersedes automatic widget-title rename expectation:storedtitle initialized atdevice selection requiresmanualedit.159623 transient updatedname thenoldname a...
+
+## 2026-10-29 17:18 - sync batch 55 (baseline) (reviewed)
+
+Totals: rules 444 (0), bug records 783 (0), gaps 382 (0), dossiers 1344.
+Baseline entry: no delta computed.
+

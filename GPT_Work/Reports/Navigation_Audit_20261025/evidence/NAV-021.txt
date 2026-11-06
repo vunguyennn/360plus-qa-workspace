@@ -1,0 +1,68 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/controller
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (collapsed) Manage, Secondary Actions: Expand
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				39 heading Project Plural Singu, Value: 2
+				41 button Close Project Plural Singu
+							46 button Overview
+							47 button Controller
+							48 button Devices
+							49 button Map Elements
+							50 button Alerts
+							52 button Collects
+							53 button Files
+							54 button Notes
+							56 button Warrants
+							57 button Target Plural
+							59 button Dashboards
+							60 button Reports
+							62 button Details
+							63 button Rules
+							64 button Members Plural
+							65 button Offline Maps
+					180 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					181 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					182 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					188 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/controller
+					189 radio button Fullscreen, Value: 1, ID: mat-button-toggle-9-button
+					191 radio button Split Screen, Value: 0, ID: mat-button-toggle-10-button
+					184 button Export Project Singular Feg Data
+					185 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									199 link Description: Create device location(s), Value: qaweb360plus.360awareqa.com/#
+									200 link Description: Fullscreen, Value: qaweb360plus.360awareqa.com/#
+									201 link Description: Playback Mode, Value: qaweb360plus.360awareqa.com/#
+									202 link Description: Share Live Link, Value: qaweb360plus.360awareqa.com/#
+										206 link Description:  Leaflet, Help: A JavaScript library for interactive maps, Value: leafletjs.com/
+										208 link Description: Esri, Value: esri.com/
+							210 text field (settable) se-search-input-control
+							211 button Zoom in
+							212 button Zoom out
+							213 pop up button (collapsed) Description: Layers, Secondary Actions: Expand
+							214 button Tilt the view to 3D
+The focused UI element is 60 button Reports

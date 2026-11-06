@@ -1,0 +1,36 @@
+{
+  "status": "Observed baseline plus Proposed fixture; not an approved matrix",
+  "environment": "qaweb360plus.360awareqa.com",
+  "build": "5.0.0.942",
+  "user_id": 4931,
+  "role": "Standard Project Singular Feg Editor",
+  "assignment_count": 1,
+  "team": "00 Vu Team 02/03/23",
+  "project_id": 16681,
+  "timezone_display": "ICT UTC+7",
+  "comparison": "same user/project/build sequential Viewer -> Editor; role change user-controlled",
+  "read_fixtures": [
+    {
+      "note": "Vu123",
+      "write_authorized": false
+    },
+    {
+      "tracker_id": 108348,
+      "commands_sent": false
+    }
+  ],
+  "safe_notes_mutation_fixture": null,
+  "prefix_search": "AI_QA_TEST_ -> 0 results",
+  "proposed_fixture": {
+    "name": "AI_QA_TEST_ROLE_EDIT_20261025",
+    "project_id": 16681,
+    "type": "Standard Note",
+    "created": false,
+    "owner_approval": null,
+    "suggested_setup_owner": "Project Owner/Admin with approved create permission",
+    "purpose": "Edit title/content, save/reopen, restore or approved cleanup",
+    "delete_policy": "Must be established before cleanup; no permanent deletion assumed"
+  },
+  "mutations_executed": 0,
+  "cleanup": "No created records; no cleanup needed in this run"
+}

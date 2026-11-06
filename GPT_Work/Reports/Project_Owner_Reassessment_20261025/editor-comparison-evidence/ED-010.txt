@@ -1,0 +1,157 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/devices/device/108348/command?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/devices/device/108348/command?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices
+	2 container
+		3 container
+			4 image Logo
+			5 container
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			153 text 22:32:02 (UTC+7.00) ICT
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			14 text VN
+			15 button 00 Vu Team 02/03/23
+			16 button 111
+			17 button Collects
+			18 button Vu CP00 Tablet A7
+			19 container
+				20 button Home
+				21 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					22 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (collapsed) Manage, Secondary Actions: Expand
+			29 container
+				30 heading Project Plural Singu, Value: 2
+					31 text Project Plural Singu
+				32 button Close Project Plural Singu
+				33 container
+					34 container scrollable content
+						35 container
+							36 text GENERAL
+							37 button Overview
+							38 button Controller
+							39 button Devices
+								40 text Devices
+							41 button Map Elements
+							42 button Alerts
+							43 text EVIDENCE
+							44 button Collects
+							45 button Files
+							46 button Notes
+							47 button Warrants
+							48 button Target Plural
+							49 text ANALYTICS
+							50 button Dashboards
+							51 button Reports
+							52 text SETTINGS
+							53 button Details
+							54 button Rules
+							55 button Members Plural
+							56 button Offline Maps
+				57 container
+					58 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					59 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					60 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					61 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/devices
+					62 link Description: MetOcean ST826H, Value: qaweb360plus.360awareqa.com/aware/devices/device/108348/command?returnUrl=%2Faware%2Fprojects%2Fproject%2F16681%2Fdevices
+					63 pop up button (collapsed) Description: Download, Secondary Actions: Expand
+					64 button
+					65 pop up button (collapsed) Description: Start Live Tracking, Secondary Actions: Expand
+					66 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					67 container
+						68 tab group
+							69 container
+								70 tab (selectable, settable, boolean) Overview, ID: mat-tab-link-5, Value: 0
+Overview
+								71 tab (selected, settable, boolean) Command, ID: mat-tab-link-6, Value: 1
+Command
+								72 tab (selectable, settable, boolean) Config, ID: mat-tab-link-7, Value: 0
+Config
+								73 tab (selectable, settable, boolean) Log, ID: mat-tab-link-8, Value: 0
+Log
+								74 tab (selectable, settable, boolean) Setup, ID: mat-tab-link-9, Value: 0
+Setup
+						75 container Description: Command, ID: mat-tab-nav-panel-1
+							76 container
+								77 button (expanded) Command, ID: mat-expansion-panel-header-5, Secondary Actions: Collapse
+								78 container Command, ID: cdk-accordion-child-5
+									79 container
+										80 text Step 1: Choose Command Type
+										81 container kmi-multi-select-0
+											101 combo box (expanded, settable) Description: Step 1: Choose Command Type, ID: mat-input-0, Secondary Actions: Collapse
+											83 container Step 1: Choose Command Type
+							84 container
+								85 button (expanded) Command Queue, ID: mat-expansion-panel-header-6, Secondary Actions: Collapse
+								86 container Command Queue, ID: cdk-accordion-child-6
+									87 container
+										89 pop up button (disabled, collapsed) Description: Export, Secondary Actions: Expand
+										102 heading No command queue, Value: 3
+											103 text No command queue
+										90 text Items per page:
+										91 container
+											92 combo box (collapsed) Items per page:, Value: 25, ID: mat-select-2, Secondary Actions: Expand
+												93 container
+													94 text 25
+										95 text 0 of 0
+										96 button (disabled) First page
+										97 button (disabled) Previous page
+										98 button (disabled) Next page
+										99 button (disabled) Last page
+		104 list mat-autocomplete-0
+			105 Value: Cancel Download (IP), ID: mat-option-14
+				106 text Cancel Download (IP)
+			107 Value: Clear Error Codes (IP), ID: mat-option-15
+				108 text Clear Error Codes (IP)
+			109 Value: Connect to Server (SMS), ID: mat-option-16
+				110 text Connect to Server (SMS)
+			111 Value: Disconnect from Server (IP), ID: mat-option-17
+				112 text Disconnect from Server (IP)
+			113 Value: Download Records (IP), ID: mat-option-18
+				114 text Download Records (IP)
+			115 Value: Erase Records (IP), ID: mat-option-19
+				116 text Erase Records (IP)
+			117 Value: Get Battery Level (SMS), ID: mat-option-20
+				118 text Get Battery Level (SMS)
+			119 Value: Get Cell Info (SMS), ID: mat-option-21
+				120 text Get Cell Info (SMS)
+			121 Value: Get Configuration (IP), ID: mat-option-22
+				122 text Get Configuration (IP)
+			123 Value: Get Current Position (SMS), ID: mat-option-23
+				124 text Get Current Position (SMS)
+			125 Value: Get Diagnostics (IP), ID: mat-option-24
+				126 text Get Diagnostics (IP)
+			127 Value: Get Diagnostics (SMS), ID: mat-option-25
+				128 text Get Diagnostics (SMS)
+			129 Value: Get Error Codes (SMS), ID: mat-option-26
+				130 text Get Error Codes (SMS)
+			131 Value: Get Last Known Position (IP), ID: mat-option-27
+				132 text Get Last Known Position (IP)
+			133 Value: Get Last Known Position (SMS), ID: mat-option-28
+				134 text Get Last Known Position (SMS)
+			135 Value: Get Switch State (SMS), ID: mat-option-29
+				136 text Get Switch State (SMS)
+			137 Value: Open/Close Switch (SMS), ID: mat-option-30
+				138 text Open/Close Switch (SMS)
+			139 Value: Reset unit (SMS), ID: mat-option-31
+				140 text Reset unit (SMS)
+			141 Value: Send Configuration (IP), ID: mat-option-32
+				142 text Send Configuration (IP)
+			143 Value: Start Live Tracking (IP), ID: mat-option-33
+				144 text Start Live Tracking (IP)
+			145 Value: Start SMS Live Tracking, ID: mat-option-34
+				146 text Start SMS Live Tracking
+			147 Value: Stop Live Tracking (IP), ID: mat-option-35
+				148 text Stop Live Tracking (IP)
+			149 Value: Stop SMS Live Tracking, ID: mat-option-36
+				150 text Stop SMS Live Tracking
+			151 Value: Toggle Switch State (IP), ID: mat-option-37
+				152 text Toggle Switch State (IP)
+
+The focused UI element is 101 combo box (expanded, settable) Description: Step 1: Choose Command Type, ID: mat-input-0, Secondary Actions: Collapse

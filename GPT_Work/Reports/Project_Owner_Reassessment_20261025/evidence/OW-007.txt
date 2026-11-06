@@ -1,0 +1,133 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/notes".
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/notes
+	1 container
+		2 container
+			3 image Logo
+			4 container
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			131 text 22:49:33 (UTC+7.00) ICT
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			13 text VN
+			14 button 00 Vu Team 02/03/23
+			15 button 111
+			16 button Collects
+			17 button Vu CP00 Tablet A7
+			18 container
+				19 button Home
+				20 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					21 text Project Plural Singu
+				22 button (collapsed) Alert Center, Secondary Actions: Expand
+				23 button Collects
+				24 button Dashboards
+				25 button Map
+				26 button (collapsed) Reports, Secondary Actions: Expand
+				27 button (collapsed) Manage, Secondary Actions: Expand
+			28 container
+				29 heading Project Plural Singu, Value: 2
+					30 text Project Plural Singu
+				31 button Close Project Plural Singu
+				32 container
+					33 container scrollable content
+						34 container
+							35 text GENERAL
+							36 button Overview
+							37 button Controller
+							38 button Devices
+							39 button Map Elements
+							40 button Alerts
+							41 text EVIDENCE
+							42 button Collects
+							43 button Files
+							44 button Notes
+								45 text Notes
+							46 button Warrants
+							47 button Target Plural
+							48 text ANALYTICS
+							49 button Dashboards
+							50 button Reports
+							51 text SETTINGS
+							52 button Details
+							53 button Rules
+							54 button Members Plural
+							55 button Offline Maps
+				56 container
+					57 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					58 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					59 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					60 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/dashboard
+					61 button Export Project Singular Feg Data
+					62 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					63 button Filter
+					64 container
+						65 text field (settable) Value: AI_QA_TEST_ROLE_OWNER_20261025_2247, ID: mat-input-1
+						66 button
+						67 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						68 pop up button (collapsed) Description: New Note, Secondary Actions: Expand
+						69 container scrollable content
+							70 table cdk-drop-list-3
+								71 row
+									72 cell
+										73 container
+											74 checkbox (settable, integer) Description: Bulk Select, Value: 0, ID: mat-mdc-checkbox-42-input
+											75 text Bulk Select
+									76 cell
+										77 button Title
+											78 text Title
+									79 cell
+										80 button Type
+											81 text Type
+									82 cell
+										83 button Note
+											84 text Note
+									85 cell
+										86 button Created by
+											87 text Created by
+									88 cell
+										89 button Created
+											90 text Created
+									91 cell
+										92 button Last Update
+											93 text Last Update
+									94 cell
+										95 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+								96 row
+									97 cell
+										98 container
+											99 checkbox (settable, integer) Description: Note Select, Value: 0, ID: mat-mdc-checkbox-50-input
+											100 text Note Select
+									101 cell
+										102 text AI_QA_TEST_ROLE_OWNER_20261025_2247
+									103 cell
+										104 text Standard
+									105 cell
+										106 text EST_ Owner permission fixture. Created for role comparison; synthetic content v1. Do not send notifications.ABC 123
+									107 cell
+										108 text Vu Nguyen@appvity.com
+									109 cell
+										110 text 2026-10-25
+									111 cell
+										112 pop up button (expanded) Description: Quick Actions, Secondary Actions: Collapse
+						113 text Items per page:
+						114 container
+							115 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-5, Secondary Actions: Expand
+								116 container
+									117 text 10
+						118 text 1 - 1 of 1
+						119 button (disabled) First page
+						120 button (disabled) Previous page
+						121 button (disabled) Next page
+						122 button (disabled) Last page
+		124 menu mat-menu-panel-62
+			125 Edit
+				126 text Edit
+			127 (collapsed) Export, Secondary Actions: Expand
+				128 text Export
+			129 Delete
+				130 text Delete
+
+The focused UI element is 125 Edit

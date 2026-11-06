@@ -1,0 +1,722 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/manage/devices".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/manage/devices
+	2 container
+		3 container
+			4 image Logo
+			5 container
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			8 text 22:15:14 (UTC+7.00) ICT
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			14 text VN
+			15 button 00 Vu Team 02/03/23
+			16 button 111
+			17 button Collects
+			18 button Vu CP00 Tablet A7
+			19 container
+				20 button Home
+				21 button Project Plural Singu
+					22 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (expanded) Manage, Secondary Actions: Collapse
+					29 text Manage
+			30 container
+				31 heading Manage, Value: 2
+					32 text Manage
+				33 button Close Manage
+				34 container
+					35 container scrollable content
+						36 container
+							37 text DEVICES & RESOURCES
+							38 button Devices
+								39 text Devices
+							40 text MAP & SHARING
+							41 button KML Network Links
+							42 button Live Links
+							43 button Map Elements
+							44 text INTEGRATIONS
+							45 button FEMA IPAWS
+							46 text SPACES
+							47 button Project Plural Singu
+				48 container
+					49 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					50 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/devices
+					51 link Description: Devices, Value: qaweb360plus.360awareqa.com/aware/manage/devices
+					52 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+					53 button Filter
+					54 container
+						55 text 93
+						56 text All Devices
+						57 text 8
+						58 text Cameras
+						59 text 2
+						60 text Emitters
+						61 text 0
+						62 text Receivers
+						63 text 74
+						64 text Smartphones
+						65 text 2
+						66 text Smartwatches
+						67 text 7
+						68 text Trackers
+						69 text field (settable)
+						70 heading 2
+						71 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						72 container scrollable content
+							73 table cdk-drop-list-0
+								74 row
+									75 cell
+										76 container
+											77 checkbox (settable, integer) Description: Bulk Select, Value: 0, ID: mat-mdc-checkbox-40-input
+											78 text Bulk Select
+									79 cell
+										80 button Device Name
+											81 text Device Name
+									82 cell
+										83 button Device Type
+											84 text Device Type
+									85 cell
+										86 button Status
+											87 text Status
+									88 cell
+										89 button Fixed Asset ID
+											90 text Fixed Asset ID
+									91 cell
+										92 button Target Singular
+											93 text Target Singular
+									94 cell
+										95 button Device Template
+											96 text Device Template
+									97 cell
+										98 button Home Screen
+											99 text Home Screen
+									100 cell
+										101 text App Name
+									102 cell
+										103 button Site Custom/Team Singular
+											104 text Site Custom/Team Singular
+									105 cell
+										106 button Subsite Singular/Project Singular Feg
+											107 text Subsite Singular/Project Singular Feg
+									108 cell
+										109 text Model/Type
+									110 cell
+										111 button Frequency
+											112 text Frequency
+									113 cell
+										114 button Transmit Power
+											115 text Transmit Power
+									116 cell
+										117 button Antenna Type
+											118 text Antenna Type
+									119 cell
+										120 button Polarization
+											121 text Polarization
+									122 cell
+										123 button Tags
+											124 text Tags
+									125 cell
+										126 button Manufacturer
+											127 text Manufacturer
+									128 cell
+										129 button Device Model
+											130 text Device Model
+									131 cell
+										132 button OS Version
+											133 text OS Version
+									134 cell
+										135 button Serial
+											136 text Serial
+									137 cell
+										138 text Battery
+									139 cell
+										140 button Phone
+											141 text Phone
+									142 cell
+										143 button Carrier
+											144 text Carrier
+									145 cell
+										146 button Invite Code
+											147 text Invite Code
+									148 cell
+										149 button Version Number
+											150 text Version Number
+									151 cell
+										152 button Reported Ago
+											153 text Reported Ago
+									154 cell
+										155 button Last Report
+											156 text Last Report
+									157 cell
+										158 button Email
+											159 text Email
+									160 cell
+										161 button IMEI
+											162 text IMEI
+									163 cell
+										164 text Project Singular Feg Number
+									165 cell
+										166 button Location
+											167 text Location
+									168 cell
+										169 text Address
+									170 cell
+										171 text Accuracy
+									172 cell
+										173 button SOS Status
+											174 text SOS Status
+									175 cell
+										176 button Locations
+											177 text Locations
+									178 cell
+										179 button Created
+											180 text Created
+									181 cell
+										182 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+								183 container
+									184 row
+										185 cell
+											186 container
+												187 checkbox (settable, integer) Description: Device 121594, Value: 0, ID: mat-mdc-checkbox-78-input
+												188 text Device Select
+										189 cell
+											190 image Icon
+										191 cell
+											192 text Vu CP00 iPhone 16 Pro
+										193 cell
+											194 text Smartphones
+										195 cell
+											196 text Active
+										197 cell
+											198 text 3232
+										199 cell
+											200 text None
+										201 cell
+											202 text None
+										203 cell
+											204 text 360º Plus
+										205 cell
+											206 text 00 Vu Team 02/03/23
+										207 cell
+											208 text 00 Vu Project 06/25/2024
+										209 cell
+											210 text Smartphone
+										211 cell
+											212 text Apple
+										213 cell
+											214 text iPhone 16 Pro
+										215 cell
+											216 text 26.3.1
+										217 cell
+											218 text 14650-172CC6EB72D963A5C267E598DD66005D
+										219 cell
+											220 image Battery Primary
+										221 cell
+											222 text QVBU186
+										223 cell
+											224 text 5.0.17 (iOS)
+										225 cell
+											226 text 3d 4h
+										227 cell
+											228 text 2026-10-22 - 17:49:23
+										229 cell
+											230 text 123123
+										231 cell
+											232 text 10.814109, 106.671514
+										233 cell
+											234 text 54/23 Bạch Đằng, Tân Sơn Hòa, Hồ Chí Minh 736464, Vietnam
+										235 cell
+											236 text 6.5616800 ft
+										237 cell
+											238 text Normal
+										239 cell
+											240 text 2026-10-20
+										241 cell
+											242 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									243 row
+										244 cell
+											245 container
+												246 checkbox (settable, integer) Description: Device 121319, Value: 0, ID: mat-mdc-checkbox-79-input
+												247 text Device Select
+										248 cell
+											249 image Icon
+										250 cell
+											251 text Vu CP00 iPhone 16 Pro 3 - Archived 10/20/2026
+										252 cell
+											253 text Smartphones
+										254 cell
+											255 text Archived
+										256 cell
+											257 text 33
+										258 cell
+											259 text None
+										260 cell
+											261 text None
+										262 cell
+											263 text 360º Plus
+										264 cell
+											265 text 00 Vu Team 02/03/23
+										266 cell
+											267 text 00 Vu Project 06/25/2024
+										268 cell
+											269 text Smartphone
+										270 cell
+											271 text Apple
+										272 cell
+											273 text iPhone 16 Pro
+										274 cell
+											275 text 26.3.1
+										276 cell
+											277 text 14650-172CC6EB72D963A5C267E598DD66005D
+										278 cell
+											279 image Battery Primary
+										280 cell
+											281 text 5.0.10 (iOS)
+										282 cell
+											283 text 7d 20h
+										284 cell
+											285 text 2026-10-18 - 02:14:43
+										286 cell
+											287 text 123123
+										288 cell
+											289 text 10.814109, 106.671514
+										290 cell
+											291 text 54/23 Bạch Đằng, Tân Sơn Hòa, Hồ Chí Minh 736464, Vietnam
+										292 cell
+											293 text 6.5944884 ft
+										294 cell
+											295 text Normal
+										296 cell
+											297 text 2026-10-14
+										298 cell
+											299 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									300 row
+										301 cell
+											302 container
+												303 checkbox (settable, integer) Description: Device 121312, Value: 0, ID: mat-mdc-checkbox-80-input
+												304 text Device Select
+										305 cell
+											306 image Icon
+										307 cell
+											308 text Vu CP00 iPhone 16 Pro 2 - Archived 10/14/2026
+										309 cell
+											310 text Smartphones
+										311 cell
+											312 text Archived
+										313 cell
+											314 text 3333
+										315 cell
+											316 text System Template
+										317 cell
+											318 text None
+										319 cell
+											320 text 360º Plus
+										321 cell
+											322 text 00 Vu Team 02/03/23
+										323 cell
+											324 text 00 Vu Project 06/25/2024
+										325 cell
+											326 text Smartphone
+										327 cell
+											328 text Apple
+										329 cell
+											330 text iPhone 16 Pro
+										331 cell
+											332 text 26.3.1
+										333 cell
+											334 text 14650-172CC6EB72D963A5C267E598DD66005D
+										335 cell
+											336 image Battery Primary
+										337 cell
+											338 text 4.7.157 (iOS)
+										339 cell
+											340 text 12d 11h
+										341 cell
+											342 text 2026-10-13 - 10:23:50
+										343 cell
+											344 text 123123
+										345 cell
+											346 text 10.814109, 106.671514
+										347 cell
+											348 text 54/23 Bạch Đằng, Tân Sơn Hòa, Hồ Chí Minh 736464, Vietnam
+										349 cell
+											350 text 27.1325468 ft
+										351 cell
+											352 text Normal
+										353 cell
+											354 text 2026-10-13
+										355 cell
+											356 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									357 row
+										358 cell
+											359 container
+												360 checkbox (settable, integer) Description: Device 121278, Value: 0, ID: mat-mdc-checkbox-81-input
+												361 text Device Select
+										362 cell
+											363 image Icon
+										364 cell
+											365 text Target 5_222
+										366 cell
+											367 text Smartphones
+										368 cell
+											369 text Active
+										370 cell
+											371 text 222
+										372 cell
+											373 text Target 5
+										374 cell
+											375 text System Template
+										376 cell
+											377 text None
+										378 cell
+											379 text 360° Plus Mobile
+										380 cell
+											381 text 00 Vu Team 02/03/23
+										382 cell
+											383 text 00 Vu Project 06/25/2024
+										384 cell
+											385 text Smartphone
+										386 cell
+											387 text bb95017c5b72463fbb7d23f899fe95b3
+										388 cell
+											389 text QIBM886
+										390 cell
+											391 text 123123
+										392 cell
+											393 text ft
+										394 cell
+											395 text Normal
+										396 cell
+											397 text 2026-10-06
+										398 cell
+											399 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									400 row
+										401 cell
+											402 container
+												403 checkbox (settable, integer) Description: Device 121287, Value: 0, ID: mat-mdc-checkbox-82-input
+												404 text Device Select
+										405 cell
+											406 image Icon
+										407 cell
+											408 text Vu CP00 iPhone 16 Pro - Archived 07-10-2026
+										409 cell
+											410 text Smartphones
+										411 cell
+											412 text Archived
+										413 cell
+											414 text 1232
+										415 cell
+											416 text System Template
+										417 cell
+											418 text None
+										419 cell
+											420 text 360º Plus
+										421 cell
+											422 text 00 Vu Team 02/03/23
+										423 cell
+											424 text 00 Vu Project 06/25/2024
+										425 cell
+											426 text Smartphone
+										427 cell
+											428 text Apple
+										429 cell
+											430 text iPhone 16 Pro
+										431 cell
+											432 text 26.3.1
+										433 cell
+											434 text 14650-172CC6EB72D963A5C267E598DD66005D
+										435 cell
+											436 image Battery Primary
+										437 cell
+											438 text 5.0.5 (iOS)
+										439 cell
+											440 text 18d 11h
+										441 cell
+											442 text 2026-10-07 - 10:38:44
+										443 cell
+											444 text 123123
+										445 cell
+											446 text 10.814081, 106.671228
+										447 cell
+											448 text 54/20/16B Hẻm 54 Bạch Đằng, Phường 2, Tân Sơn Hòa, Hồ Chí Minh, 72108, VNM
+										449 cell
+											450 text 66.1089260 ft
+										451 cell
+											452 text Normal
+										453 cell
+											454 text 2026-09-29
+										455 cell
+											456 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									457 row
+										458 cell
+											459 container
+												460 checkbox (settable, integer) Description: Device 121052, Value: 0, ID: mat-mdc-checkbox-83-input
+												461 text Device Select
+										462 cell
+											463 image Icon
+										464 cell
+											465 text Vu Funslot S25
+										466 cell
+											467 text Smartphones
+										468 cell
+											469 text Active
+										470 cell
+											471 text 12122
+										472 cell
+											473 text System Template
+										474 cell
+											475 text Funslot
+										476 cell
+											477 text 00 Vu Team 02/03/23
+										478 cell
+											479 text 00 Vu Project 06/25/2024
+										480 cell
+											481 text Smartphone
+										482 cell
+											483 text Samsung
+										484 cell
+											485 text SM-S931B
+										486 cell
+											487 text 16
+										488 cell
+											489 text 1465019c4050dab6a1a3ef5aca90a51e8cbd1131fe10a
+										490 cell
+											491 image Battery Primary
+										492 cell
+											493 text QDWP781
+										494 cell
+											495 text 4.7.2 (Android)
+										496 cell
+											497 text 23d 10h
+										498 cell
+											499 text 2026-10-02 - 11:49:24
+										500 cell
+											501 text 123123
+										502 cell
+											503 text 10.812509, 106.676925
+										504 cell
+											505 text Đường Hoàng Minh Giám, Phường 3, Hạnh Thông, Hồ Chí Minh, 71409, VNM
+										506 cell
+											507 text 15.7808404 ft
+										508 cell
+											509 text Normal
+										510 cell
+											511 text 2026-09-25
+										512 cell
+											513 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									514 row
+										515 cell
+											516 container
+												517 checkbox (settable, integer) Description: Device 120214, Value: 0, ID: mat-mdc-checkbox-84-input
+												518 text Device Select
+										519 cell
+											520 image Icon
+										521 cell
+											522 text Vu CP00 iPhone 16 Pro 4 - Archived 09/25/2026
+										523 cell
+											524 text Smartphones
+										525 cell
+											526 text Archived
+										527 cell
+											528 text 123
+										529 cell
+											530 text System Template
+										531 cell
+											532 text None
+										533 cell
+											534 text 360º Plus
+										535 cell
+											536 text 00 Vu Team 02/03/23
+										537 cell
+											538 text 00 Vu Project 06/25/2024
+										539 cell
+											540 text Smartphone
+										541 cell
+											542 text Apple
+										543 cell
+											544 text iPhone 16 Pro
+										545 cell
+											546 text 26.3.1
+										547 cell
+											548 text 14650-172CC6EB72D963A5C267E598DD66005D
+										549 cell
+											550 image Battery Primary
+										551 cell
+											552 text 4.7.146 (iOS)
+										553 cell
+											554 text 40d 6h
+										555 cell
+											556 text 2026-09-15 - 15:25:23
+										557 cell
+											558 text 123123
+										559 cell
+											560 text 10.814162, 106.671498
+										561 cell
+											562 text 54/23 Bạch Đằng, Tân Sơn Hòa, Hồ Chí Minh 736464, Vietnam
+										563 cell
+											564 text 6.5616800 ft
+										565 cell
+											566 text Normal
+										567 cell
+											568 text 2026-09-14
+										569 cell
+											570 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									571 row
+										572 cell
+											573 container
+												574 checkbox (settable, integer) Description: Device 108942, Value: 0, ID: mat-mdc-checkbox-85-input
+												575 text Device Select
+										576 cell
+											577 image Icon
+										578 cell
+											579 text Vu CP00
+										580 cell
+											581 text Smartphones
+										582 cell
+											583 text Active
+										584 cell
+											585 text System Template
+										586 cell
+											587 text None
+										588 cell
+											589 text 360° Plus Mobile
+										590 cell
+											591 text 00 Vu Team 02/03/23
+										592 cell
+											593 text 00 Vu Project 06/25/2024
+										594 cell
+											595 text Smartphone
+										596 cell
+											597 text 94f84c065bb44c38b2a761f5a0bbc875
+										598 cell
+											599 text QFDN792
+										600 cell
+											601 text 123123
+										602 cell
+											603 text ft
+										604 cell
+											605 text Normal
+										606 cell
+											607 text 2026-08-26
+										608 cell
+											609 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									610 row
+										611 cell
+											612 container
+												613 checkbox (settable, integer) Description: Device 108856, Value: 0, ID: mat-mdc-checkbox-86-input
+												614 text Device Select
+										615 cell
+											616 image Icon
+										617 cell
+											618 text Vu CP00 Tablet A7
+										619 cell
+											620 text Smartphones
+										621 cell
+											622 text Active
+										623 cell
+											624 text System Template
+										625 cell
+											626 text None
+										627 cell
+											628 text 360° Plus
+										629 cell
+											630 text 00 Vu Team 02/03/23
+										631 cell
+											632 text 00 Vu Project 06/25/2024
+										633 cell
+											634 text Smartphone
+										635 cell
+											636 text Samsung
+										637 cell
+											638 text SM-T220
+										639 cell
+											640 text 14
+										641 cell
+											642 text 146504175a23b6104b99a19e27133fe15da572e870b72
+										643 cell
+											644 image Battery Primary
+										645 cell
+											646 text QYVV761
+										647 cell
+											648 text 4.7.108 (Android)
+										649 cell
+											650 text 65d 7h
+										651 cell
+											652 text 2026-08-21 - 14:32:41
+										653 cell
+											654 text 123123
+										655 cell
+											656 text 10.814183, 106.671569
+										657 cell
+											658 text 48 Đường Bạch Đằng, Phường 2, Tân Sơn Hòa, Hồ Chí Minh, 72108, VNM
+										659 cell
+											660 text 44.8818912 ft
+										661 cell
+											662 text Normal
+										663 cell
+											664 text 2026-08-19
+										665 cell
+											666 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+									667 row
+										668 cell
+											669 container
+												670 checkbox (settable, integer) Description: Device 108668, Value: 0, ID: mat-mdc-checkbox-87-input
+												671 text Device Select
+										672 cell
+											673 image Icon
+										674 cell
+											675 text Add Tree 3
+										676 cell
+											677 text Smartphones
+										678 cell
+											679 text Active
+										680 cell
+											681 text System Template
+										682 cell
+											683 text None
+										684 cell
+											685 text 360° Plus Mobile
+										686 cell
+											687 text 00 Vu Team 02/03/23
+										688 cell
+											689 text 00 Vu Project 06/25/2024
+										690 cell
+											691 text Smartphone
+										692 cell
+											693 text 6f0afc57ddc848de86616d4a1fa03ed1
+										694 cell
+											695 text +1123456789321
+										696 cell
+											697 text QJBC889
+										698 cell
+											699 text ntranhoang.vu@gmail.com
+										700 cell
+											701 text 123123
+										702 cell
+											703 text ft
+										704 cell
+											705 text Normal
+										706 cell
+											707 text 2026-08-12
+										708 cell
+											709 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+						710 text Items per page:
+						711 container
+							712 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-0, Secondary Actions: Expand
+								713 container
+									714 text 10
+						715 text 1 - 10 of 74
+						716 button (disabled) First page
+						717 button (disabled) Previous page
+						718 button Next page
+						719 button Last page
+
+The focused UI element is 69 text field (settable)

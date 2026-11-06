@@ -1,0 +1,232 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/members/users
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				28 button Home
+				29 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				31 button (collapsed) Alert Center, Secondary Actions: Expand
+				32 button Collects
+				33 button Dashboards
+				34 button Map
+				35 button (collapsed) Reports, Secondary Actions: Expand
+				36 button (collapsed) Manage, Secondary Actions: Expand
+				37 button (collapsed) Settings, Secondary Actions: Expand
+				39 heading Project Plural Singu, Value: 2
+				41 button Close Project Plural Singu
+							46 button Overview
+							47 button Controller
+							48 button Devices
+							49 button Map Elements
+							50 button Alerts
+							52 button Collects
+							53 button Files
+							54 button Notes
+							56 button Warrants
+							57 button Target Plural
+							59 button Dashboards
+							60 button Reports
+							62 button Details
+							63 button Rules
+							64 button Members Plural
+							65 button Offline Maps
+					67 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					68 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					69 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					70 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+					71 button Export Project Singular Feg Data
+					72 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+								80 tab (selected, settable, boolean) Users, ID: mat-tab-link-0, Value: 1
+								81 tab (selectable, settable, boolean) AD Groups, ID: mat-tab-link-1, Value: 0
+								83 text field (settable) mat-input-8
+								84 button Add Users
+												94 button Name
+												97 button AD Group
+												100 button Team Singular
+												103 button Project Singular Feg
+												106 button Level
+												109 button Role
+												112 button Role Type
+												115 button Date Added
+												118 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+													140 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													159 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													180 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													201 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													222 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													243 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													258 combo box (collapsed) ID: mat-select-11, Secondary Actions: Expand
+													264 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+													283 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													302 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													321 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													340 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													359 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													378 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													397 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													416 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													435 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													454 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													473 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													492 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													511 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													530 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													549 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													568 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													587 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													606 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													621 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													636 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													651 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													666 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													681 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													696 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													711 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													726 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													741 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													756 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													771 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													786 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													801 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													816 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													831 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													846 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													861 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													876 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													891 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													906 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													921 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													936 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													951 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													966 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													981 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													996 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1011 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1026 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1041 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1056 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1071 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1086 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1101 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1116 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1131 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1146 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1161 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1176 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1191 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1206 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1221 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1236 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1251 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1266 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1281 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1296 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1311 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1326 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1341 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1356 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1371 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1386 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1401 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1416 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1431 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1446 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1461 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1476 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1491 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1506 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1521 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1536 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1551 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1566 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1581 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1596 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1611 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1626 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1641 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1656 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1671 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1686 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1701 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1716 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1731 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1746 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1761 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1776 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1791 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1806 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1821 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1836 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1851 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1866 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1881 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1896 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1911 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1926 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1941 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1956 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1971 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													1986 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2001 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2016 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2031 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2046 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2061 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2076 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2091 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2106 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2121 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2136 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2151 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2166 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2181 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2196 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2211 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2226 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2241 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2256 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2271 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2286 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2301 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2316 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2331 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2346 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2361 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2376 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2391 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2406 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2421 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2436 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2451 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2466 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2481 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2496 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2511 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2526 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2541 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2556 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2571 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2586 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+													2601 pop up button (disabled, collapsed) Description: Quick Actions, Secondary Actions: Expand
+									2605 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-10, Secondary Actions: Expand
+								2609 button (disabled) First page
+								2610 button (disabled) Previous page
+								2611 button (disabled) Next page
+								2612 button (disabled) Last page
+The focused UI element is 64 button Members Plural

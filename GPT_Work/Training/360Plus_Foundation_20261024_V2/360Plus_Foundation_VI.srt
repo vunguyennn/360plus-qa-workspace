@@ -1,0 +1,967 @@
+1
+00:00:00,000 --> 00:00:01,578
+Chào bạn nha.
+
+2
+00:00:01,578 --> 00:00:04,248
+Mình cùng làm quen với
+
+3
+00:00:04,348 --> 00:00:06,534
+Three sixty Plus.
+
+4
+00:00:06,534 --> 00:00:09,364
+Foundation for new QA.
+
+5
+00:00:09,464 --> 00:00:13,835
+Đây là kiến thức nền giúp bạn hiểu sản phẩm trước khi viết bài kiểm thử.
+
+6
+00:00:13,835 --> 00:00:20,877
+Trong video, những thuật ngữ trên giao diện được đọc bằng tiếng Anh, rồi giải thích bằng tiếng Việt cho dễ theo dõi.
+
+7
+00:00:20,877 --> 00:00:28,040
+Mình dùng ảnh màn hình từ lần thao tác trước, nên đây là video minh họa có lời dẫn, không phải quay màn hình liên tục.
+
+8
+00:00:29,170 --> 00:00:32,290
+Trước tiên, nhớ nhóm từ này nha.
+
+9
+00:00:32,390 --> 00:00:33,923
+Device.
+
+10
+00:00:33,923 --> 00:00:35,894
+Location.
+
+11
+00:00:35,894 --> 00:00:37,208
+Media.
+
+12
+00:00:37,208 --> 00:00:39,398
+Workspace.
+
+13
+00:00:39,498 --> 00:00:44,281
+Nguồn dữ liệu có thể cung cấp vị trí, hình ảnh, âm thanh hoặc đoạn phim.
+
+14
+00:00:44,281 --> 00:00:49,794
+Không gian làm việc của tổ chức gom dữ liệu và chức năng vận hành vào cùng một nơi.
+
+15
+00:00:49,794 --> 00:00:57,234
+Khi kiểm thử, mình cần lần theo dữ liệu từ nguồn đến màn hình hiển thị, rồi đối chiếu với yêu cầu của chức năng.
+
+16
+00:00:58,340 --> 00:01:01,268
+Mình đọc các cấp dữ liệu trước nha.
+
+17
+00:01:01,368 --> 00:01:02,803
+Workspace.
+
+18
+00:01:02,803 --> 00:01:05,241
+Site and Subsite.
+
+19
+00:01:05,241 --> 00:01:07,680
+Team and Project.
+
+20
+00:01:07,780 --> 00:01:11,089
+Đây là các phạm vi giúp tổ chức dữ liệu.
+
+21
+00:01:11,089 --> 00:01:14,812
+Bên trong một dự án, mình sẽ gặp các mục sau.
+
+22
+00:01:14,912 --> 00:01:16,739
+Devices.
+
+23
+00:01:16,739 --> 00:01:18,794
+Collects.
+
+24
+00:01:18,794 --> 00:01:20,163
+Notes.
+
+25
+00:01:20,163 --> 00:01:21,533
+Rules.
+
+26
+00:01:21,533 --> 00:01:23,360
+Members.
+
+27
+00:01:23,460 --> 00:01:29,844
+Bạn cứ hiểu lần lượt là nguồn dữ liệu, bằng chứng thu thập, ghi chú, quy tắc và thành viên.
+
+28
+00:01:29,844 --> 00:01:34,404
+Quyền thao tác và phạm vi dữ liệu là hai điều cần kiểm tra riêng.
+
+29
+00:01:35,510 --> 00:01:38,702
+Trước khi chạy bài kiểm thử, mở
+
+30
+00:01:38,802 --> 00:01:40,674
+About.
+
+31
+00:01:40,774 --> 00:01:43,516
+Đây là nơi mình xem phiên bản ứng dụng.
+
+32
+00:01:43,516 --> 00:01:49,633
+Trong ảnh của lần chạy trước, phiên bản là năm chấm không chấm không chấm chín bốn hai.
+
+33
+00:01:49,633 --> 00:01:51,742
+Ghi lại các thông tin sau nha.
+
+34
+00:01:51,842 --> 00:01:53,931
+Environment.
+
+35
+00:01:53,931 --> 00:01:54,976
+Build.
+
+36
+00:01:54,976 --> 00:01:57,240
+Account role.
+
+37
+00:01:57,240 --> 00:01:58,981
+Workspace.
+
+38
+00:01:58,981 --> 00:02:00,722
+Time zone.
+
+39
+00:02:00,822 --> 00:02:06,226
+Tức là môi trường, phiên bản, vai trò tài khoản, phạm vi làm việc và múi giờ.
+
+40
+00:02:06,226 --> 00:02:10,998
+Có thông tin này thì người khác mới đối chiếu kết quả của mình được.
+
+41
+00:02:12,100 --> 00:02:13,972
+Bắt đầu ở
+
+42
+00:02:14,072 --> 00:02:15,053
+Home.
+
+43
+00:02:15,053 --> 00:02:17,210
+Navigation.
+
+44
+00:02:17,210 --> 00:02:18,779
+Sidebar.
+
+45
+00:02:18,779 --> 00:02:20,936
+Breadcrumb.
+
+46
+00:02:21,036 --> 00:02:23,978
+Trang đầu giúp mình xem thông tin gần đây.
+
+47
+00:02:23,978 --> 00:02:29,932
+Thanh bên dùng để chuyển chức năng, còn đường dẫn phía trên cho biết mình đang ở đâu.
+
+48
+00:02:29,932 --> 00:02:33,784
+Bạn nhớ nhìn phạm vi hiện tại trước khi so dữ liệu nha.
+
+49
+00:02:33,784 --> 00:02:36,516
+Hai mục sau chỉ mô tả một phần dữ liệu.
+
+50
+00:02:36,616 --> 00:02:38,181
+Recent.
+
+51
+00:02:38,181 --> 00:02:40,192
+Snapshot.
+
+52
+00:02:40,292 --> 00:02:45,356
+Vì vậy, đừng lấy thông tin ở trang đầu làm tổng số của toàn hệ thống.
+
+53
+00:02:46,460 --> 00:02:48,428
+Mình mở nhóm
+
+54
+00:02:48,528 --> 00:02:50,298
+Manage.
+
+55
+00:02:50,298 --> 00:02:52,321
+Devices.
+
+56
+00:02:52,321 --> 00:02:53,838
+Users.
+
+57
+00:02:53,838 --> 00:02:55,608
+Spaces.
+
+58
+00:02:55,708 --> 00:03:01,059
+Đây là các điểm vào để quản lý nguồn dữ liệu, người dùng và phạm vi tổ chức.
+
+59
+00:03:01,059 --> 00:03:05,284
+Ở không gian làm việc này, tên hai cấp sau đã được tùy biến.
+
+60
+00:03:05,384 --> 00:03:06,630
+Team.
+
+61
+00:03:06,630 --> 00:03:08,624
+Project.
+
+62
+00:03:08,724 --> 00:03:13,976
+Khi đọc tài liệu, bạn nên đối chiếu cả vị trí menu và nội dung màn hình.
+
+63
+00:03:13,976 --> 00:03:18,060
+Chỉ nhìn nhãn chữ thì có thể hiểu nhầm chức năng đó nha.
+
+64
+00:03:19,160 --> 00:03:21,248
+Giờ tới thao tác
+
+65
+00:03:21,348 --> 00:03:23,532
+Search Project.
+
+66
+00:03:23,632 --> 00:03:28,359
+Ở lần chạy trước, mình nhập một phần tên dự án có sẵn.
+
+67
+00:03:28,359 --> 00:03:31,773
+Danh sách trả về đúng một dòng phù hợp.
+
+68
+00:03:31,773 --> 00:03:32,824
+Nhớ xem thêm
+
+69
+00:03:32,924 --> 00:03:34,796
+Paginator.
+
+70
+00:03:34,896 --> 00:03:38,973
+Đây là phần phân trang, cũng đang thể hiện một kết quả.
+
+71
+00:03:38,973 --> 00:03:45,053
+Khi ghi bài kiểm thử, bạn nhớ lưu chuỗi đã nhập, dòng mong đợi và số dòng thực tế.
+
+72
+00:03:45,053 --> 00:03:49,056
+Sau đó mở kết quả để xác nhận mình vào đúng dự án nha.
+
+73
+00:03:50,160 --> 00:03:53,376
+Bên trong dự án có các nhóm mục sau.
+
+74
+00:03:53,476 --> 00:03:55,078
+General.
+
+75
+00:03:55,078 --> 00:03:56,881
+Evidence.
+
+76
+00:03:56,881 --> 00:03:58,684
+Settings.
+
+77
+00:03:58,784 --> 00:04:03,574
+Bạn có thể hiểu là thông tin chung, bằng chứng và cấu hình.
+
+78
+00:04:03,574 --> 00:04:05,360
+Các mục quan trọng gồm
+
+79
+00:04:05,460 --> 00:04:07,349
+Devices.
+
+80
+00:04:07,349 --> 00:04:09,474
+Collects.
+
+81
+00:04:09,474 --> 00:04:10,890
+Files.
+
+82
+00:04:10,890 --> 00:04:12,307
+Notes.
+
+83
+00:04:12,307 --> 00:04:13,723
+Rules.
+
+84
+00:04:13,723 --> 00:04:15,612
+Members.
+
+85
+00:04:15,712 --> 00:04:18,124
+Hãy đọc tên mục và đường dẫn cùng lúc.
+
+86
+00:04:18,124 --> 00:04:25,552
+Một chức năng ở cấp tổ chức và chức năng cùng tên bên trong dự án có thể đang hiển thị hai phạm vi dữ liệu khác nhau.
+
+87
+00:04:26,660 --> 00:04:29,636
+Từ chuyên ngành mình dùng ở đây là
+
+88
+00:04:29,736 --> 00:04:31,608
+Device.
+
+89
+00:04:31,708 --> 00:04:36,867
+Đó là nguồn cung cấp dữ liệu, tùy khả năng của từng loại.
+
+90
+00:04:36,867 --> 00:04:38,044
+Các ví dụ gồm
+
+91
+00:04:38,144 --> 00:04:39,452
+Camera.
+
+92
+00:04:39,452 --> 00:04:41,507
+Smartphone.
+
+93
+00:04:41,507 --> 00:04:43,562
+Smartwatch.
+
+94
+00:04:43,562 --> 00:04:45,056
+Tracker.
+
+95
+00:04:45,156 --> 00:04:49,108
+Đừng mặc định mọi loại đều hỗ trợ cùng một thao tác.
+
+96
+00:04:49,108 --> 00:04:51,540
+Cũng cần phân biệt ba trạng thái
+
+97
+00:04:51,640 --> 00:04:53,082
+Active.
+
+98
+00:04:53,082 --> 00:04:54,936
+Archived.
+
+99
+00:04:54,936 --> 00:04:56,584
+Deleted.
+
+100
+00:04:56,684 --> 00:05:02,252
+Khi đối chiếu số đếm, nhớ xem loại và điều kiện lọc đang áp dụng trên danh sách nha.
+
+101
+00:05:03,350 --> 00:05:05,222
+Mình thử
+
+102
+00:05:05,322 --> 00:05:07,482
+Search Device.
+
+103
+00:05:07,582 --> 00:05:12,766
+Ở lần thao tác trước, tìm theo một phần tên đã trả về một kết quả thuộc loại
+
+104
+00:05:12,866 --> 00:05:14,810
+Smartphone.
+
+105
+00:05:14,910 --> 00:05:19,470
+Số trên thẻ và phần phân trang khớp với tập kết quả lúc đó.
+
+106
+00:05:19,470 --> 00:05:22,021
+Phạm vi vừa kiểm tra là tìm kiếm.
+
+107
+00:05:22,021 --> 00:05:25,422
+Các thao tác sau vẫn cần bài kiểm thử riêng.
+
+108
+00:05:25,522 --> 00:05:27,229
+Send command.
+
+109
+00:05:27,229 --> 00:05:29,986
+Device configuration.
+
+110
+00:05:30,086 --> 00:05:33,926
+Tức là gửi lệnh và thay đổi cấu hình nguồn dữ liệu.
+
+111
+00:05:35,030 --> 00:05:36,902
+Tiếp theo là
+
+112
+00:05:37,002 --> 00:05:38,589
+Collect.
+
+113
+00:05:38,589 --> 00:05:39,779
+Media.
+
+114
+00:05:39,779 --> 00:05:41,762
+Grid view.
+
+115
+00:05:41,762 --> 00:05:43,746
+List view.
+
+116
+00:05:43,846 --> 00:05:48,218
+Bằng chứng được thu thập có thể là ảnh, âm thanh hoặc đoạn phim.
+
+117
+00:05:48,218 --> 00:05:52,726
+Mình đã chuyển từ dạng lưới sang danh sách để dễ đối chiếu các cột
+
+118
+00:05:52,826 --> 00:05:54,098
+Type.
+
+119
+00:05:54,098 --> 00:05:55,370
+Size.
+
+120
+00:05:55,370 --> 00:05:57,151
+Length.
+
+121
+00:05:57,151 --> 00:05:59,186
+Created.
+
+122
+00:05:59,286 --> 00:06:04,098
+Bạn cần xem loại dữ liệu, kích thước, thời lượng và thời điểm tạo.
+
+123
+00:06:04,098 --> 00:06:07,817
+Có hình thu nhỏ chưa chứng minh nội dung phát được.
+
+124
+00:06:07,817 --> 00:06:10,806
+Hai thao tác này phải kiểm tra riêng nha.
+
+125
+00:06:10,906 --> 00:06:12,622
+Playback.
+
+126
+00:06:12,622 --> 00:06:14,338
+Download.
+
+127
+00:06:15,450 --> 00:06:17,322
+Giờ mở
+
+128
+00:06:17,422 --> 00:06:18,850
+Filter.
+
+129
+00:06:18,850 --> 00:06:21,502
+Collect Type.
+
+130
+00:06:21,502 --> 00:06:22,726
+Video.
+
+131
+00:06:22,826 --> 00:06:26,375
+Trong lần chạy trước, mình chọn loại đoạn phim.
+
+132
+00:06:26,375 --> 00:06:31,886
+Sau khi tải xong, danh sách có hai dòng và cả hai đều đúng loại vừa chọn.
+
+133
+00:06:31,886 --> 00:06:38,455
+Nhớ đối chiếu đủ ba phần nha: điều kiện đang áp dụng, nội dung từng dòng và số kết quả.
+
+134
+00:06:38,455 --> 00:06:40,418
+Nhãn điều kiện được gọi là
+
+135
+00:06:40,518 --> 00:06:42,510
+Filter chip.
+
+136
+00:06:42,610 --> 00:06:46,786
+Chỉ thấy nhãn thay đổi thì chưa đủ kết luận bài kiểm thử đạt.
+
+137
+00:06:47,890 --> 00:06:50,890
+Ở màn hình bản đồ, mình gặp
+
+138
+00:06:50,990 --> 00:06:51,933
+Map.
+
+139
+00:06:51,933 --> 00:06:53,583
+Layers.
+
+140
+00:06:53,583 --> 00:06:55,469
+Basemap.
+
+141
+00:06:55,469 --> 00:06:57,590
+Overlays.
+
+142
+00:06:57,690 --> 00:07:03,282
+Đó là bản đồ, danh sách lớp, nền bản đồ và các lớp dữ liệu phủ lên trên.
+
+143
+00:07:03,282 --> 00:07:06,778
+Lần trước, nền ban đầu trống rồi mới tải lên.
+
+144
+00:07:06,778 --> 00:07:10,894
+Bạn nên chờ trạng thái ổn định trước khi ghi lỗi nha.
+
+145
+00:07:10,894 --> 00:07:14,778
+Việc mở được bản đồ chưa xác nhận độ chính xác của
+
+146
+00:07:14,878 --> 00:07:16,178
+Marker.
+
+147
+00:07:16,178 --> 00:07:18,406
+Coordinates.
+
+148
+00:07:18,506 --> 00:07:21,120
+Tức là điểm đánh dấu và tọa độ.
+
+149
+00:07:21,120 --> 00:07:24,914
+Những phần đó cần dữ liệu chuẩn để đối chiếu.
+
+150
+00:07:26,010 --> 00:07:28,890
+Màn hình tổng hợp được gọi là
+
+151
+00:07:28,990 --> 00:07:30,862
+Dashboard.
+
+152
+00:07:30,962 --> 00:07:33,698
+Danh sách trong ảnh có các nhóm
+
+153
+00:07:33,798 --> 00:07:35,578
+Personal.
+
+154
+00:07:35,578 --> 00:07:37,358
+Assigned.
+
+155
+00:07:37,358 --> 00:07:38,742
+Global.
+
+156
+00:07:38,842 --> 00:07:42,154
+Khi kiểm thử, phân biệt hai khái niệm
+
+157
+00:07:42,254 --> 00:07:43,982
+Layout.
+
+158
+00:07:43,982 --> 00:07:45,710
+Access.
+
+159
+00:07:45,810 --> 00:07:49,020
+Một bên là cách bố trí, một bên là quyền sử dụng.
+
+160
+00:07:49,020 --> 00:07:56,029
+Việc chia sẻ màn hình tổng hợp không tự chứng minh người xem có quyền truy cập mọi nguồn dữ liệu bên trong.
+
+161
+00:07:56,029 --> 00:08:00,090
+Mình vẫn phải đối chiếu quyền và phạm vi của tài khoản đó nha.
+
+162
+00:08:01,190 --> 00:08:03,062
+Đây là
+
+163
+00:08:03,162 --> 00:08:05,610
+Interactive Dashboard.
+
+164
+00:08:05,710 --> 00:08:08,686
+Phía trên có các điều khiển dùng chung
+
+165
+00:08:08,786 --> 00:08:10,028
+Scope.
+
+166
+00:08:10,028 --> 00:08:11,063
+Time.
+
+167
+00:08:11,063 --> 00:08:13,754
+Collect Type.
+
+168
+00:08:13,854 --> 00:08:16,734
+Từng khối nội dung được gọi là
+
+169
+00:08:16,834 --> 00:08:18,706
+Widget.
+
+170
+00:08:18,806 --> 00:08:27,766
+Theo tài liệu đã dùng cho video trước, cảnh báo chịu tác động của thời gian; bằng chứng thu thập kết hợp phạm vi, thời gian và loại dữ liệu.
+
+171
+00:08:27,766 --> 00:08:32,374
+Một khối đang trống thì mình kiểm tra lựa chọn cùng dữ liệu nguồn trước.
+
+172
+00:08:32,374 --> 00:08:36,278
+Đừng vội kết luận lỗi khi chưa có dữ liệu mong đợi để so nha.
+
+173
+00:08:37,380 --> 00:08:41,052
+Phần báo cáo và dấu vết thao tác có các từ
+
+174
+00:08:41,152 --> 00:08:42,532
+Reports.
+
+175
+00:08:42,532 --> 00:08:43,567
+Audit.
+
+176
+00:08:43,567 --> 00:08:46,672
+Record Management.
+
+177
+00:08:46,772 --> 00:08:50,409
+Báo cáo hỗ trợ xem lịch sử và phân tích dữ liệu.
+
+178
+00:08:50,409 --> 00:08:55,106
+Dấu vết thao tác giúp xác định ai đã làm gì với đối tượng nào.
+
+179
+00:08:55,106 --> 00:09:00,106
+Lần chạy trước chỉ xác nhận điều hướng và màn hình có tải dữ liệu.
+
+180
+00:09:00,106 --> 00:09:00,788
+Chức năng
+
+181
+00:09:00,888 --> 00:09:02,760
+Export.
+
+182
+00:09:02,860 --> 00:09:07,409
+nghĩa là xuất dữ liệu, vẫn cần bài kiểm thử nội dung tệp riêng.
+
+183
+00:09:07,409 --> 00:09:11,092
+Mở được trang chưa đủ chứng minh tệp xuất đúng nha.
+
+184
+00:09:12,210 --> 00:09:15,186
+Ở trung tâm cảnh báo, mình gặp
+
+185
+00:09:15,286 --> 00:09:17,197
+Alert Center.
+
+186
+00:09:17,197 --> 00:09:18,961
+Info Alerts.
+
+187
+00:09:18,961 --> 00:09:21,019
+Action Alerts.
+
+188
+00:09:21,019 --> 00:09:23,518
+Broadcast Events.
+
+189
+00:09:23,618 --> 00:09:31,056
+Các nhóm này có mục đích khác nhau: cung cấp thông tin, yêu cầu xử lý, hoặc truyền thông báo đến người nhận.
+
+190
+00:09:31,056 --> 00:09:33,122
+Khả năng sử dụng còn phụ thuộc
+
+191
+00:09:33,222 --> 00:09:34,728
+License.
+
+192
+00:09:34,728 --> 00:09:36,798
+Permission.
+
+193
+00:09:36,898 --> 00:09:40,083
+Tức là giấy phép chức năng và quyền truy cập.
+
+194
+00:09:40,083 --> 00:09:43,056
+Ảnh đang chọn hôm nay và không có kết quả.
+
+195
+00:09:43,056 --> 00:09:49,426
+Mình cần xem thời gian, điều kiện lọc và dữ liệu nguồn trước khi kết luận mất dữ liệu nha.
+
+196
+00:09:50,540 --> 00:09:52,652
+Phần cấu hình gồm
+
+197
+00:09:52,752 --> 00:09:54,526
+Settings.
+
+198
+00:09:54,526 --> 00:09:56,498
+Templates.
+
+199
+00:09:56,498 --> 00:09:58,272
+Policies.
+
+200
+00:09:58,372 --> 00:10:01,834
+Đây là cấu hình, mẫu dùng lại và chính sách.
+
+201
+00:10:01,834 --> 00:10:05,374
+Chúng có thể ảnh hưởng kết quả của chức năng.
+
+202
+00:10:05,374 --> 00:10:10,802
+Khi thấy khác với dự đoán, bạn kiểm tra cấu hình liên quan trước nha.
+
+203
+00:10:10,802 --> 00:10:13,084
+Lúc viết bài kiểm thử, ghi rõ
+
+204
+00:10:13,184 --> 00:10:15,488
+Expected Result.
+
+205
+00:10:15,588 --> 00:10:20,366
+Đó là kết quả mong đợi dựa trên yêu cầu và cấu hình đang áp dụng.
+
+206
+00:10:20,366 --> 00:10:24,996
+Ở lần chạy trước, mình chỉ mở màn hình, chưa thay đổi cấu hình.
+
+207
+00:10:26,120 --> 00:10:29,120
+Về phân quyền, nhớ hai từ
+
+208
+00:10:29,220 --> 00:10:31,546
+Security Roles.
+
+209
+00:10:31,546 --> 00:10:33,252
+Membership.
+
+210
+00:10:33,352 --> 00:10:37,354
+Vai trò bảo mật quy định người dùng được thực hiện thao tác gì.
+
+211
+00:10:37,354 --> 00:10:42,818
+Tư cách thành viên và quyền trong phạm vi dữ liệu ảnh hưởng những gì họ truy cập được.
+
+212
+00:10:42,818 --> 00:10:45,359
+Đây là hai chiều kiểm tra khác nhau nha.
+
+213
+00:10:45,359 --> 00:10:50,378
+Nhìn thấy một trang bằng một tài khoản chưa chứng minh tất cả vai trò đều đúng.
+
+214
+00:10:50,378 --> 00:10:54,952
+Mình cần nhiều tài khoản được chuẩn bị rõ quyền và dữ liệu để đối chiếu.
+
+215
+00:10:56,050 --> 00:10:59,050
+Khi ghi kết quả, dùng các mục
+
+216
+00:10:59,150 --> 00:11:00,781
+Test Case.
+
+217
+00:11:00,781 --> 00:11:03,391
+Expected Result.
+
+218
+00:11:03,391 --> 00:11:05,674
+Actual Result.
+
+219
+00:11:05,674 --> 00:11:07,142
+Evidence.
+
+220
+00:11:07,242 --> 00:11:14,476
+Bạn cần bước thực hiện, dữ liệu đầu vào, kết quả mong đợi, kết quả thực tế và bằng chứng.
+
+221
+00:11:14,476 --> 00:11:15,858
+Bốn trạng thái là
+
+222
+00:11:15,958 --> 00:11:17,100
+Pass.
+
+223
+00:11:17,100 --> 00:11:18,242
+Fail.
+
+224
+00:11:18,242 --> 00:11:20,069
+Blocked.
+
+225
+00:11:20,069 --> 00:11:22,582
+Not Tested.
+
+226
+00:11:22,682 --> 00:11:27,383
+Lần lượt là đạt, có sai lệch, bị chặn bởi điều kiện và chưa chạy.
+
+227
+00:11:27,383 --> 00:11:33,242
+Trước khi tạo lỗi mới, nhớ kiểm tra yêu cầu hiện hành và danh sách lỗi đã có nha.
+
+228
+00:11:34,380 --> 00:11:38,712
+Mình kết thúc bằng ba bài tập nhỏ nha.
+
+229
+00:11:38,712 --> 00:11:38,940
+Mở
+
+230
+00:11:39,040 --> 00:11:40,912
+About.
+
+231
+00:11:41,012 --> 00:11:44,054
+rồi ghi phiên bản và môi trường.
+
+232
+00:11:44,054 --> 00:11:45,860
+Tiếp theo thực hiện
+
+233
+00:11:45,960 --> 00:11:48,145
+Search Project.
+
+234
+00:11:48,145 --> 00:11:50,184
+Search Device.
+
+235
+00:11:50,284 --> 00:11:52,204
+Cuối cùng mở
+
+236
+00:11:52,304 --> 00:11:54,098
+Collects.
+
+237
+00:11:54,098 --> 00:11:56,092
+List view.
+
+238
+00:11:56,092 --> 00:11:57,488
+Filter.
+
+239
+00:11:57,588 --> 00:12:00,467
+và đối chiếu kết quả với dữ liệu nguồn.
+
+240
+00:12:00,467 --> 00:12:02,608
+Ghi bằng chứng cho từng bước.
+
+241
+00:12:02,608 --> 00:12:09,696
+Video này giúp bạn làm quen kiến thức nền, chưa chứng nhận toàn bộ hệ thống đã kiểm thử hồi quy.
+
+242
+00:12:09,696 --> 00:12:12,132
+Chúc bạn thực hành thuận lợi nha.

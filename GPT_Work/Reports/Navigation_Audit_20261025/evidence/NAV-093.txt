@@ -1,0 +1,58 @@
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/users/user/2747/preferences
+				44 text field (settable) search-text
+				45 button Ctrl K, ID: smartsearch-esc-button
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			15 button Action Alerts
+			16 button Administrative Alert
+			17 button Broadcast Events
+			18 button Customize
+			19 button Devices
+			20 button Emergency Alert Questionaire
+			21 button Event History
+			22 button Event History
+			23 button File Templates
+			24 button Map
+			25 button Security Policies
+			26 button Tags
+			27 button Template 123
+				29 button Home
+				30 button Project Plural Singu
+				32 button (collapsed) Alert Center, Secondary Actions: Expand
+				34 button Collects
+				35 button Dashboards
+				36 button Map
+				37 button (collapsed) Reports, Secondary Actions: Expand
+				38 button (expanded) Manage, Secondary Actions: Collapse
+				39 button (collapsed) Settings, Secondary Actions: Expand
+				53 heading Manage, Value: 2
+				55 button Close Manage
+							60 button Devices
+							62 button KML Network Links
+							63 button Live Links
+							64 button Map Elements
+							66 button FEMA IPAWS
+							68 button Users
+							71 button Sites qaweb360plus
+							72 button Subsites Plural
+							73 button Teams Flural
+							74 button Project Plural Singu
+					76 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					77 link Description: Manage, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					78 link Description: Users, Value: qaweb360plus.360awareqa.com/aware/manage/users
+					484 link Description: Vu Nguyen Testing' User 23, Value: qaweb360plus.360awareqa.com/aware/users/user/2747/preferences
+					80 pop up button (collapsed) Description: More Actions, Secondary Actions: Expand
+							83 tab (selectable, settable, boolean) Profile, ID: mat-tab-link-13, Value: 0
+							84 tab (selected, settable, boolean) Preferences, ID: mat-tab-link-14, Value: 1
+							85 tab (selectable, settable, boolean) Security, ID: mat-tab-link-15, Value: 0
+							486 button (collapsed) Appearance, ID: mat-expansion-panel-header-174, Secondary Actions: Expand
+							502 button (collapsed) Date & Time, ID: mat-expansion-panel-header-175, Secondary Actions: Expand
+							503 button (expanded) Filters, ID: mat-expansion-panel-header-176, Secondary Actions: Collapse
+									510 switch Description: Remember Filters, Value: 1, ID: mat-mdc-slide-toggle-8-button
+							504 button (collapsed) Language & Region, ID: mat-expansion-panel-header-177, Secondary Actions: Expand
+							505 button (collapsed) Notifications, ID: mat-expansion-panel-header-179, Secondary Actions: Expand
+							506 button (collapsed) Startup Page, ID: mat-expansion-panel-header-178, Secondary Actions: Expand
+The focused UI element is 503 button (expanded) Filters, ID: mat-expansion-panel-header-176, Secondary Actions: Collapse

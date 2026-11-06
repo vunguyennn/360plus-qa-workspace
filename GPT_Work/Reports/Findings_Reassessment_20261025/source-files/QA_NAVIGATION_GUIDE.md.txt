@@ -1,0 +1,1978 @@
+# QA Navigation Guide
+
+Cập nhật ngày 25/10/2026 Asia/Saigon cho 360 Plus QA Academy. Navigation snapshot được thực thi ngày 24/10 và tiếp tục ngày 25/10 trên build 5.0.0.942: **97 checks Pass** và **47 deep entries Not Tested**.
+
+Phần verified navigation bên dưới cung cấp click paths, actual URLs, context và kết quả quan sát. Phần Historical source inventory giữ nội dung guide trước đợt xác minh này. Các trạng thái GUIDE_SNAPSHOT_ROUTE và NAVIGATION_NOT_CONFIRMED trong phần historical là trạng thái của inventory cũ; khi tra navigation, đối chiếu case có ngày mới hơn cho đúng feature/context. Không dùng UI observations để ghi đè current approved requirements hoặc suy ra toàn bộ business workflow đã Pass.
+
+## Purpose And Source Boundary
+
+Guide này phục vụ onboarding và tìm đúng màn hình trước khi test. Dữ liệu lấy từ navigation audit thực thi trên Chrome local ngày 24/10, tiếp tục ngày 25/10/2026. Có 97 checks Pass và 47 deep-entry checks Not Tested; không phải full product regression hoặc tổng navigation của sản phẩm.
+
+Build 5.0.0.942 được đọc từ About ở cả hai ngày. Không dùng snapshot này làm bằng chứng cho build tương lai. Current ADO acceptance criteria và current bug states chưa được review trong lượt navigation.
+
+Confirmed UI = đường đi và arrival đã được quan sát trong đúng context. Confirmed document = rule có nguồn User Guide, chưa đồng nghĩa được kiểm thử. Proposed = bài tập/chuẩn đào tạo đề xuất. Unknown = thiếu source hoặc chưa xác minh. Không có nội dung đủ nguồn để gắn Deprecated.
+
+## Environment And Context
+
+QA base URL: https://qaweb360plus.360awareqa.com/
+
+Browser: local Chrome, profile Your Chrome.
+
+Project fixture: ID 15655, 00 Vu Web Plus Project 02/03/23 &.
+
+Account trong audit: Vu Nguyen Testing' User 23, ID 2747. Role Vu Check Broadcast Event được thấy trong Project 15655; account có nhiều role theo scope. Không suy ra Workspace Admin hoặc quyền của user khác.
+
+Workspace name: Unknown. Sites qaweb360plus là nhãn menu, không đủ chứng minh tên Workspace. Switcher không công bố current selection rõ trong snapshot; không switch để đoán.
+
+Workspace timezone UTC-11; personal toolbar timezone UTC-05 Eastern. Remember Filters checked. Đây là state của phiên, không phải default được chứng minh cho mọi account.
+
+## How To Verify Arrival
+
+Mỗi bước phải đối chiếu actual URL, heading/breadcrumb hoặc selected tab/view, context Workspace/Project và controls đặc trưng. Click thành công chưa đủ. Chờ loading kết thúc trước khi diễn giải empty states.
+
+Pass: đã thực hiện và xác minh arrival theo tiêu chí navigation. Fail: sai lệch tái hiện được với expected có nguồn. Blocked: dependency đã xác minh. Not Tested: chưa chạy. Không dùng navigation Pass để chứng nhận dataset, permissions, CRUD, delivery hoặc export.
+
+Manage, Settings và Reports có thể mở destination vừa dùng trong phiên. Project/Device search cũ đã được giữ ở lượt audit. Kiểm tra keyword, filter và view state trước khi diễn giải số đếm.
+
+## Confirmed Primary Navigation
+
+Project sidebar: 16/16 destinations đã mở. General: Overview, Controller, Devices, Map Elements, Alerts. Evidence: Collects, Files, Notes, Warrants, Target Plural. Analytics: Dashboards, Reports. Settings: Details, Rules, Members Plural, Offline Maps.
+
+Manage: 10/10 destinations đã mở: Devices, KML Network Links, Live Links, Map Elements, FEMA IPAWS, Users, Sites qaweb360plus, Subsites Plural, Teams Flural, Project Plural Singu.
+
+Settings: 6/6 main destinations đã mở: General, Customize, Security Policies, Templates, Tags, 3rd Party Integrations. Không đồng nghĩa mọi child đã mở.
+
+Templates: 8/8 families đã mở: Broadcasts, Device Configs, Device Forward, Export Templates, File Templates, Home Screen, Notes, Task Lists. Breadcrumb Templates quay lại landing.
+
+Alert Center: 4/4 destinations đã mở: Broadcast Events, Insights & KPIs, Info Alerts, Action Alerts.
+
+Workspace Reports: 19/19 destinations đã mở: Report Subscriptions; Common Stops, History, Location Based Services, Stops; Alerts, Events; Chat, Collects Detail, Collects Summary, Logs, RF Survey; Device Forward, Live Links; All Events, Access Control, Login, Record Management, Sharing & Downloads.
+
+Workspace Collects: Grid, List, Map và Split đã được chọn. Map từng disabled lúc loading, sau đó enabled; đã chờ batch loading indicator biến mất. Split có Search This Area, chưa apply geographic filter.
+
+Project Reports: 1/13 tabs được kiểm tra riêng, là History. 12 tabs còn lại vẫn Not Tested dù report tương ứng cấp Workspace đã mở.
+
+## Important Flows
+
+Operational Log: Manage -> Project Plural Singu -> Project 15655 -> Notes -> row AI_QA_TEST_REG6000_LOG -> Edit Operational Log -> Log. Info/Log chuyển được; 3 entries trong fixture. Đóng bằng Cancel; không thay field/Save. Navigation này chưa chứng nhận entry/revision/export business rules.
+
+Project Reports: Project -> Reports -> History. Browser Back quay về Controller; Forward về History; reload giữ Project/context. Breadcrumb Spaces về Manage Projects.
+
+Workspace History: Reports -> History có URL /aware/reports-and-analytics/history-in-report. Project History có /aware/projects/project/15655/reports/history-report. Không hoán đổi hai context.
+
+Recipient Lists: Settings -> Customize -> Recipient Lists.
+
+Broadcast Templates: Settings -> Templates -> Broadcasts.
+
+Broadcast create entry: Alert Center -> Broadcast Events -> New Broadcast Event -> Details. Wizard có Recipients, Review, Send or Schedule. Lượt này không đi các bước gửi, không Save as Draft và không Send; Cancel đã dùng để thoát.
+
+Interactive Dashboard: Dashboards -> Vu Interactive (5666). Mở Scope picker và Saved Views được, không Apply Scope hoặc tạo view. Time/Collects Type child chưa mở để test riêng. State cũ của fixture: Scope 231 devices, Time 2026-10-01 đến 22, Saved View Default; không dùng làm default requirement.
+
+Help: toolbar Help -> User Manual mở tab mới -> Navigation Menu. Help URLs là documentation, không phải app routes.
+
+Smart Search: Ctrl K button -> Go Home đã về Home. Không chạy create/command shortcuts.
+
+Account: Avatar -> Profile mở user detail trong Manage; có Profile, Preferences, Security tabs. Preferences -> Filters kiểm tra Remember Filters; Preferences -> Date & Time kiểm tra toolbar clock.
+
+## Observations And Unresolved Items
+
+Confirmed: menu Sharing & Downloads mở breadcrumb Sharing and Downloads. Exact text của menu và breadcrumb khác nhau; không tự coi là lỗi.
+
+Confirmed document: guide mô tả available destinations phụ thuộc product, permissions và workspace configuration. Một account không chứng minh visibility cho mọi role.
+
+Confirmed UI: một số reports có No filters selected trước khi chọn đầu vào; không đủ kết luận navigation lỗi.
+
+Unknown: sau chuyển một số mục Project, Project breadcrumb link giữ route sibling trước đó trong khi actual URL/content đã đúng. Reload History làm link khớp. Chưa có current AC/repro kiểm soát để khẳng định bug.
+
+Unknown: lần click Home cuối phiên cũ sau đóng Switch Workspaces chưa đổi route; chưa xác định overlay/interaction cause. Phiên tiếp tục 25/10 click Home thành công. Không ghi confirmed product defect.
+
+Unknown: current Workspace name, đầy đủ effective permissions, AC compliance và business regression.
+
+## Proposed Beginner Lesson And Pass Gate
+
+Objectives: xác nhận environment/build; phân biệt Workspace/Project; dùng nhãn UI hiện tại; kiểm tra arrival; ghi expected/actual/status/evidence.
+
+Exercises: (1) About; (2) Manage -> Projects -> Project 15655; (3) Devices -> Notes -> Operational Log -> Log -> Cancel; (4) Project Reports -> History -> Back/Forward/reload; (5) Workspace Collects bốn views; (6) Workspace Reports -> History và Sharing & Downloads; (7) nộp 5 case có đủ bước/expected/actual/status/evidence.
+
+Proposed Pass gate: đi đúng context, nộp đủ 5 case, không nhầm Help URL và App URL, không Pass bước chưa chạy, không thay record/role hoặc gửi thông báo trong bài navigation. Quiz đúng >=4/5. Không đạt điều kiện bắt buộc thì học lại phần tương ứng.
+
+Quiz: toolbar UTC-05 có quyết định workspace timezone? Không. Manage Devices có cùng context Project Devices? Không. No filters selected đủ chứng minh bug? Không. Arrival cần URL và UI/context đúng? Có. Mở Broadcast wizard chứng minh Send thành công? Chưa.
+
+Intermediate/Advanced cần current AC, fixtures, expected datasets và các lượt test riêng cho permissions/data isolation, filter correctness, commands, media, export, integrations và delivery. Chưa có certification cho các nội dung này từ navigation audit.
+
+## Full Confirmed Case Register
+
+### NAV-001 · Confirmed UI · Environment
+
+Steps: Avatar → About
+
+Expected navigation: About hiển thị version ứng dụng.
+
+Observed: About mở đúng modal; Version 5.0.0.942.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates
+
+Executed: 24/10/2026 22:58:08 UTC+7
+
+Evidence reference: NAV-001.png trong bộ report local.
+
+### NAV-002 · Confirmed UI · Home
+
+Steps: Sidebar → Home
+
+Expected navigation: Home mở; sidebar và vùng Recent/Snapshot hiển thị.
+
+Observed: Home mở /aware/home; có Recent, Snapshot và sidebar. Không xác minh count dữ liệu.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/home
+
+Executed: 24/10/2026 22:58:31 UTC+7
+
+Evidence reference: NAV-002.png trong bộ report local.
+
+### NAV-003 · Confirmed UI · Manage / Spaces
+
+Steps: Home → Manage → Project Plural Singu (landing đang nhớ search cũ)
+
+Expected navigation: Đến danh sách Project; hiển thị breadcrumb và row có thể mở.
+
+Observed: Manage mở Projects; search cũ được giữ; 1 row Project 15655 và paginator 1–1 of 1.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/projects
+
+Executed: 24/10/2026 22:59:06 UTC+7
+
+Evidence reference: NAV-003.png trong bộ report local.
+
+### NAV-004 · Confirmed UI · Project
+
+Steps: Manage → Projects → click tên 00 Vu Web Plus Project 02/03/23 &
+
+Expected navigation: Mở Project overview trong đúng context.
+
+Observed: Mở Project 15655; breadcrumb giữ đúng tên; sidebar General/Evidence/Analytics/Settings.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/dashboard
+
+Executed: 24/10/2026 22:59:34 UTC+7
+
+Evidence reference: NAV-004.png trong bộ report local.
+
+### NAV-005 · Confirmed UI · Project / Devices
+
+Steps: Project 15655 → General → Devices
+
+Expected navigation: Project Devices mở trong Project 15655, có list/filter/search.
+
+Observed: Đúng URL Project 15655/devices; có All Devices, search cũ và 1 smartphone trong kết quả.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/devices
+
+Executed: 24/10/2026 23:00:03 UTC+7
+
+Evidence reference: NAV-005.png trong bộ report local.
+
+### NAV-006 · Confirmed UI · Project / Notes
+
+Steps: Project 15655 → Evidence → Notes
+
+Expected navigation: Notes list mở trong Project, có Type phân biệt Standard/Operational Log.
+
+Observed: Notes mở; 77 records; thấy cả Standard và Operational Log; có Search/New Note/Filter.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+
+Executed: 24/10/2026 23:00:27 UTC+7
+
+Evidence reference: NAV-006.png trong bộ report local.
+
+### NAV-007 · Confirmed UI · Operational Log
+
+Steps: Project → Notes → AI_QA_TEST_REG6000_LOG → Log tab
+
+Expected navigation: Mở đúng Operational Log; Info/Log có thể điều hướng.
+
+Observed: Row click mở Edit Operational Log; chuyển Log thành công; 3 entries, Search/Filter/Export/Add entry. Không thay đổi field hoặc Save.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+
+Executed: 24/10/2026 23:00:43 UTC+7
+
+Evidence reference: NAV-007.png trong bộ report local.
+
+### NAV-008 · Confirmed UI · Project / Rules
+
+Steps: Project → Settings → Rules
+
+Expected navigation: Rules list mở trong Project 15655; không kích hoạt rule.
+
+Observed: Rules table mở, có Rule Name/Trigger/Conditions và Search by rule name. Breadcrumb Project vẫn trỏ /notes: cần kiểm chứng route riêng.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/rules
+
+Executed: 24/10/2026 23:01:24 UTC+7
+
+Evidence reference: NAV-008.png trong bộ report local.
+
+### NAV-009 · Confirmed UI · Project / Members
+
+Steps: Project → Settings → Members Plural
+
+Expected navigation: Mở Members trong context Project, thấy tab/list quản lý membership.
+
+Observed: Mở Members; tablist, Search by name, Add Users và paginator. Không thay đổi membership.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/members/users
+
+Executed: 24/10/2026 23:01:40 UTC+7
+
+Evidence reference: NAV-009.png trong bộ report local.
+
+### NAV-010 · Confirmed UI · Project / Files
+
+Steps: Project → Evidence → Files
+
+Expected navigation: Files list mở trong Project.
+
+Observed: Files mở; Search by files name or tag, Create from Template và Upload File hiển thị.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/files
+
+Executed: 24/10/2026 23:01:52 UTC+7
+
+Evidence reference: NAV-010.png trong bộ report local.
+
+### NAV-011 · Confirmed UI · Project / Map Elements
+
+Steps: Project → General → Map Elements
+
+Expected navigation: Map Elements list mở trong Project.
+
+Observed: Map Elements mở; Search/Filter/New Map Element và table Map Element Name/Type.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/map-elements
+
+Executed: 24/10/2026 23:01:59 UTC+7
+
+Evidence reference: NAV-011.png trong bộ report local.
+
+### NAV-012 · Confirmed UI · Project / Alerts
+
+Steps: Project → Alerts → Info Alerts → Action Alerts tab
+
+Expected navigation: Hai tab điều hướng trong Project context.
+
+Observed: Đã mở Info Alerts và chuyển Action Alerts; tab Action Alerts được chọn trong Project 15655.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/alerts/action-alerts
+
+Executed: 24/10/2026 23:02:13 UTC+7
+
+Evidence reference: NAV-012.png trong bộ report local.
+
+### NAV-013 · Confirmed UI · Project / Dashboards
+
+Steps: Project → Analytics → Dashboards
+
+Expected navigation: Dashboard list thuộc Project mở được.
+
+Observed: Project dashboards mở với cột Name/Layout/Access và Search/New Dashboard.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/dashboards
+
+Executed: 24/10/2026 23:02:29 UTC+7
+
+Evidence reference: NAV-013.png trong bộ report local.
+
+### NAV-014 · Confirmed UI · Project / Collects
+
+Steps: Project → Evidence → Collects
+
+Expected navigation: Collects view mở trong Project, có view/filter controls.
+
+Observed: Collects mở ở Project 15655 với List View, Search, Filter, Upload. Không phát media.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/collects
+
+Executed: 24/10/2026 23:02:37 UTC+7
+
+Evidence reference: NAV-014.png trong bộ report local.
+
+### NAV-015 · Confirmed UI · Project / Details
+
+Steps: Project → Settings → Details
+
+Expected navigation: Project detail form mở mà không thay cấu hình.
+
+Observed: Details hiển thị Project Name/Status/Start Date; không sửa field, không reveal password.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/details
+
+Executed: 24/10/2026 23:02:51 UTC+7
+
+Evidence reference: NAV-015.png trong bộ report local.
+
+### NAV-016 · Confirmed UI · Project / Warrants
+
+Steps: Project → Evidence → Warrants
+
+Expected navigation: Warrants list mở đúng Project.
+
+Observed: Warrants list mở; Search by warrant name và cột Warrant Number/Issuing Judge.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/warrants
+
+Executed: 24/10/2026 23:03:26 UTC+7
+
+Evidence reference: NAV-016.png trong bộ report local.
+
+### NAV-017 · Confirmed UI · Project / Targets
+
+Steps: Project → Evidence → Target Plural
+
+Expected navigation: Targets list mở trong Project.
+
+Observed: Targets mở; search theo target/make/model; paginator có trạng thái. Chưa kiểm tra CRUD.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/targets
+
+Executed: 24/10/2026 23:03:34 UTC+7
+
+Evidence reference: NAV-017.png trong bộ report local.
+
+### NAV-018 · Confirmed UI · Project / Offline Maps
+
+Steps: Project → Settings → Offline Maps
+
+Expected navigation: Offline Maps list mở trong Project.
+
+Observed: Offline Maps mở; Search by offline map name, New Offline Map, cột Min/Max Zoom/Map Style.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/offline-maps
+
+Executed: 24/10/2026 23:03:39 UTC+7
+
+Evidence reference: NAV-018.png trong bộ report local.
+
+### NAV-019 · Confirmed UI · Project / Controller
+
+Steps: Project → General → Controller
+
+Expected navigation: Controller mở đúng context; không gửi command.
+
+Observed: Controller mở Map với Fullscreen/Split Screen, Layers và Playback Mode. Không dùng command hoặc Create device location.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/controller
+
+Executed: 24/10/2026 23:03:55 UTC+7
+
+Evidence reference: NAV-019.png trong bộ report local.
+
+### NAV-020 · Confirmed UI · Project / Reports
+
+Steps: Project → Analytics → Reports
+
+Expected navigation: Mở report family trong Project; thấy các tab report.
+
+Observed: Mở History report trong Project 15655; có 13 tab gồm History, Log, Collects Detail/Summary, Live Links và Device Forward.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/reports/history-report
+
+Executed: 24/10/2026 23:04:14 UTC+7
+
+Evidence reference: NAV-020.png trong bộ report local.
+
+### NAV-021 · Confirmed UI · History / Back
+
+Steps: Project Reports → browser Back
+
+Expected navigation: Quay về Controller đã mở trước đó, giữ Project 15655.
+
+Observed: Back về Project 15655/controller; Controller Map và Fullscreen/Split Screen hiển thị.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/controller
+
+Executed: 24/10/2026 23:04:29 UTC+7
+
+Evidence reference: NAV-021.png trong bộ report local.
+
+### NAV-022 · Confirmed UI · History / Forward
+
+Steps: Controller → browser Forward
+
+Expected navigation: Quay lại đúng Project History report.
+
+Observed: Forward về Project 15655/reports/history-report; tab History selected.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/reports/history-report
+
+Executed: 24/10/2026 23:04:49 UTC+7
+
+Evidence reference: NAV-022.png trong bộ report local.
+
+### NAV-023 · Confirmed UI · Route / Reload
+
+Steps: Project History report → reload tab
+
+Expected navigation: Giữ Project 15655 và tab History sau reload; không rơi về Home.
+
+Observed: Reload giữ đúng URL, Project breadcrumb và History selected.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/projects/project/15655/reports/history-report
+
+Executed: 24/10/2026 23:05:04 UTC+7
+
+Evidence reference: NAV-023.png trong bộ report local.
+
+### NAV-024 · Confirmed UI · Breadcrumb / Spaces
+
+Steps: Project report → breadcrumb Spaces
+
+Expected navigation: Về Manage Projects; không tiếp tục hiển thị dữ liệu Project detail.
+
+Observed: Spaces về /aware/manage/projects; danh sách Project và search cũ vẫn có.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/projects
+
+Executed: 24/10/2026 23:05:13 UTC+7
+
+Evidence reference: NAV-024.png trong bộ report local.
+
+### NAV-025 · Confirmed UI · Manage / Devices
+
+Steps: Manage → Devices
+
+Expected navigation: Workspace Devices list mở; tách khỏi Project Devices.
+
+Observed: Mở /aware/manage/devices với breadcrumb Manage → Devices, Search và New Device.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/devices
+
+Executed: 24/10/2026 23:05:25 UTC+7
+
+Evidence reference: NAV-025.png trong bộ report local.
+
+### NAV-026 · Confirmed UI · Manage / KML Network Links
+
+Steps: Manage → KML Network Links
+
+Expected navigation: KML link list mở.
+
+Observed: KML list mở, có Search by name or description và New KML Network Link.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/kml-network-links
+
+Executed: 24/10/2026 23:05:32 UTC+7
+
+Evidence reference: NAV-026.png trong bộ report local.
+
+### NAV-027 · Confirmed UI · Manage / Live Links
+
+Steps: Manage → Live Links
+
+Expected navigation: Danh sách Live Links mở; không tạo hoặc gửi link.
+
+Observed: Live Links list có Name/Recipients/Expiry/Type, Search; không gửi link.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/live-links
+
+Executed: 24/10/2026 23:05:38 UTC+7
+
+Evidence reference: NAV-027.png trong bộ report local.
+
+### NAV-028 · Confirmed UI · Manage / Map Elements
+
+Steps: Manage → Map Elements
+
+Expected navigation: Workspace Map Elements list mở.
+
+Observed: Workspace Map Elements mở với cột Access và New Map Element; URL khác Project Map Elements.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/map-elements
+
+Executed: 24/10/2026 23:05:44 UTC+7
+
+Evidence reference: NAV-028.png trong bộ report local.
+
+### NAV-029 · Confirmed UI · Manage / Users
+
+Steps: Manage → Users
+
+Expected navigation: Users list mở; không mời user hoặc đổi quyền.
+
+Observed: Users list mở với Search, Import/Export, Invite User; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/users
+
+Executed: 24/10/2026 23:05:56 UTC+7
+
+Evidence reference: NAV-029.png trong bộ report local.
+
+### NAV-030 · Confirmed UI · Manage / Sites
+
+Steps: Manage → Sites qaweb360plus
+
+Expected navigation: Sites list mở theo nhãn tùy biến.
+
+Observed: Sites list mở; Search by Site Custom name và New Site. Nhãn Sites qaweb360plus là nhãn của mục, chưa xác nhận tên workspace.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/sites
+
+Executed: 24/10/2026 23:06:18 UTC+7
+
+Evidence reference: NAV-030.png trong bộ report local.
+
+### NAV-031 · Confirmed UI · Manage / Subsites
+
+Steps: Manage → Subsites Plural
+
+Expected navigation: Subsites list mở, có liên hệ Site cha.
+
+Observed: Subsites list mở với Subsite Singular Name và Site Custom Name; URL /manage/subsites.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/subsites
+
+Executed: 24/10/2026 23:06:48 UTC+7
+
+Evidence reference: NAV-031.png trong bộ report local.
+
+### NAV-032 · Confirmed UI · Manage / Teams
+
+Steps: Manage → Teams Flural
+
+Expected navigation: Teams list mở theo nhãn tùy biến.
+
+Observed: Teams mở /manage/teams, Search by team singular name và cột Team Singular Name.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/teams
+
+Executed: 24/10/2026 23:06:53 UTC+7
+
+Evidence reference: NAV-032.png trong bộ report local.
+
+### NAV-033 · Confirmed UI · Manage / FEMA IPAWS
+
+Steps: Manage → FEMA IPAWS
+
+Expected navigation: Mở internal incident list, không gửi alert hoặc test integration.
+
+Observed: FEMA IPAWS mở /manage/incident-reports, có Identifier/Sender/Sent và search. Không thực hiện action.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/manage/incident-reports
+
+Executed: 24/10/2026 23:07:08 UTC+7
+
+Evidence reference: NAV-033.png trong bộ report local.
+
+### NAV-034 · Confirmed UI · Settings / Templates
+
+Steps: Sidebar → Settings (last visited Templates)
+
+Expected navigation: Settings mở nhóm menu và Templates landing.
+
+Observed: Settings mở Templates landing; 6 mục Settings và 8 template-family links hiển thị. Đây là remembered landing của phiên.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates
+
+Executed: 24/10/2026 23:07:55 UTC+7
+
+Evidence reference: NAV-034.png trong bộ report local.
+
+### NAV-035 · Confirmed UI · Settings / General
+
+Steps: Settings → General
+
+Expected navigation: General landing mở với nhóm cấu hình.
+
+Observed: General landing có Alerts, Date & Time, Devices, Media Player, Naming Convention, Phone Numbers, SMS, Units of Measure và Encryption Key. Không mở Encryption Key.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/general
+
+Executed: 24/10/2026 23:08:28 UTC+7
+
+Evidence reference: NAV-035.png trong bộ report local.
+
+### NAV-036 · Confirmed UI · Settings / Date and Time
+
+Steps: Settings → General → Date & Time accordion
+
+Expected navigation: Panel mở với Date Format, Time Format, Default Time Zone, DST và preview.
+
+Observed: Panel mở; workspace YYYY-MM-DD, 24-hour, UTC−11 và DST on. Toolbar EST UTC−5 là preference khác; không thay đổi setting.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/general
+
+Executed: 24/10/2026 23:08:39 UTC+7
+
+Evidence reference: NAV-036.png trong bộ report local.
+
+### NAV-037 · Confirmed UI · Settings / Customize
+
+Steps: Settings → Customize
+
+Expected navigation: Customize landing mở với các destination links.
+
+Observed: Customize mở; có Recipient Lists, Forms, Map Markers, Reports, User Defaults và các mục khác.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/customize
+
+Executed: 24/10/2026 23:08:54 UTC+7
+
+Evidence reference: NAV-037.png trong bộ report local.
+
+### NAV-038 · Confirmed UI · Settings / Recipient Lists
+
+Steps: Settings → Customize → Recipient Lists
+
+Expected navigation: Recipient Lists list mở; không tạo list hoặc gửi.
+
+Observed: Recipient Lists mở; Search by name, New Recipient List và cột Status. Không chỉnh recipients.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/customize-recipient-lists
+
+Executed: 24/10/2026 23:09:00 UTC+7
+
+Evidence reference: NAV-038.png trong bộ report local.
+
+### NAV-039 · Confirmed UI · Settings / Security Policies
+
+Steps: Settings → Security Policies
+
+Expected navigation: Security Policies landing mở với Security Roles và Access Control.
+
+Observed: Landing hiển thị Access Control, Data Retention, Live Links, Security Roles, User Management.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/security-policies
+
+Executed: 24/10/2026 23:09:06 UTC+7
+
+Evidence reference: NAV-039.png trong bộ report local.
+
+### NAV-040 · Confirmed UI · Settings / Security Roles
+
+Steps: Settings → Security Policies → Security Roles
+
+Expected navigation: Roles list mở với các scope roles; không chỉnh role.
+
+Observed: Security Roles mở, có các nhóm Subsite/Team/Project Security Roles và role items. Chưa xác minh role thực tế của account hiện tại.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/security-roles
+
+Executed: 24/10/2026 23:09:23 UTC+7
+
+Evidence reference: NAV-040.png trong bộ report local.
+
+### NAV-041 · Confirmed UI · Settings / Tags
+
+Steps: Settings → Tags
+
+Expected navigation: Tags landing mở với các tag families.
+
+Observed: Tags landing mở, có Dashboard/Device/File/Map Element/User Tags. Các child lists chưa mở.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/tags
+
+Executed: 24/10/2026 23:09:30 UTC+7
+
+Evidence reference: NAV-041.png trong bộ report local.
+
+### NAV-042 · Confirmed UI · Settings / Integrations
+
+Steps: Settings → 3rd Party Integrations
+
+Expected navigation: Integrations landing mở; không test connection hoặc đọc secret.
+
+Observed: Landing có Landguard Radio Groups, HiddenTec, VMS Providers, Push-to-Talk. Không mở credential/config panels.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/3rd-party-integrations
+
+Executed: 24/10/2026 23:09:42 UTC+7
+
+Evidence reference: NAV-042.png trong bộ report local.
+
+### NAV-043 · Confirmed UI · Templates / Broadcasts
+
+Steps: Settings → Templates → Broadcasts
+
+Expected navigation: Mở đúng Broadcasts template list và breadcrumb.
+
+Observed: Broadcasts template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/broadcasts
+
+Executed: 24/10/2026 23:10:07 UTC+7
+
+Evidence reference: NAV-043.png trong bộ report local.
+
+### NAV-044 · Confirmed UI · Templates / Device Configs
+
+Steps: Settings → Templates → Device Configs
+
+Expected navigation: Mở đúng Device Configs template list và breadcrumb.
+
+Observed: Device Configs template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/device-configs
+
+Executed: 24/10/2026 23:10:17 UTC+7
+
+Evidence reference: NAV-044.png trong bộ report local.
+
+### NAV-045 · Confirmed UI · Templates / Device Forward
+
+Steps: Settings → Templates → Device Forward
+
+Expected navigation: Mở đúng Device Forward template list và breadcrumb.
+
+Observed: Device Forward template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/device-forwarding
+
+Executed: 24/10/2026 23:10:22 UTC+7
+
+Evidence reference: NAV-045.png trong bộ report local.
+
+### NAV-046 · Confirmed UI · Templates / Export Templates
+
+Steps: Settings → Templates → Export Templates
+
+Expected navigation: Mở đúng Export Templates template list và breadcrumb.
+
+Observed: Export Templates template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/export-templates
+
+Executed: 24/10/2026 23:10:26 UTC+7
+
+Evidence reference: NAV-046.png trong bộ report local.
+
+### NAV-047 · Confirmed UI · Templates / File Templates
+
+Steps: Settings → Templates → File Templates
+
+Expected navigation: Mở đúng File Templates template list và breadcrumb.
+
+Observed: File Templates template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/file-templates
+
+Executed: 24/10/2026 23:10:38 UTC+7
+
+Evidence reference: NAV-047.png trong bộ report local.
+
+### NAV-048 · Confirmed UI · Templates / Home Screen
+
+Steps: Settings → Templates → Home Screen
+
+Expected navigation: Mở đúng Home Screen template list và breadcrumb.
+
+Observed: Home Screen template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/home-screen
+
+Executed: 24/10/2026 23:10:40 UTC+7
+
+Evidence reference: NAV-048.png trong bộ report local.
+
+### NAV-049 · Confirmed UI · Templates / Notes
+
+Steps: Settings → Templates → Notes
+
+Expected navigation: Mở đúng Notes template list và breadcrumb.
+
+Observed: Notes template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/notes
+
+Executed: 24/10/2026 23:10:44 UTC+7
+
+Evidence reference: NAV-049.png trong bộ report local.
+
+### NAV-050 · Confirmed UI · Templates / Task Lists
+
+Steps: Settings → Templates → Task Lists
+
+Expected navigation: Mở đúng Task Lists template list và breadcrumb.
+
+Observed: Task Lists template list mở; đúng URL và breadcrumb; chỉ navigation.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/task-lists
+
+Executed: 24/10/2026 23:10:48 UTC+7
+
+Evidence reference: NAV-050.png trong bộ report local.
+
+### NAV-051 · Confirmed UI · Alert Center / Broadcast Events
+
+Steps: Sidebar → Alert Center → Broadcast Events landing
+
+Expected navigation: Alert Center menu mở; Broadcast list mở cho account hiện tại.
+
+Observed: Mở Broadcast Events/list; thấy 4 mục con, status counters, Search by title, New Broadcast Event. Không xác minh event count.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/alerts-center/broadcast-events/list
+
+Executed: 24/10/2026 23:11:08 UTC+7
+
+Evidence reference: NAV-051.png trong bộ report local.
+
+### NAV-052 · Confirmed UI · Broadcast / Create entry
+
+Steps: Alert Center → Broadcast Events → New Broadcast Event
+
+Expected navigation: Create wizard mở; Cancel thoát; không Save/Send.
+
+Observed: Create modal mở với Details/Recipients/Review/Send or Schedule; Details selected và Next disabled theo dữ liệu hiện tại. Không đi các bước gửi.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/alerts-center/broadcast-events/list
+
+Executed: 24/10/2026 23:11:14 UTC+7
+
+Evidence reference: NAV-052.png trong bộ report local.
+
+### NAV-053 · Confirmed UI · Alert Center / Insights
+
+Steps: Alert Center → Insights & KPIs
+
+Expected navigation: Insights dashboard mở với range và charts.
+
+Observed: Insights mở; Month/Quarter/Year/All và Info/Action charts hiển thị. Không đối chiếu số liệu KPI.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/alerts-center/insights-and-kpis
+
+Executed: 24/10/2026 23:11:26 UTC+7
+
+Evidence reference: NAV-053.png trong bộ report local.
+
+### NAV-054 · Confirmed UI · Alert Center / Info Alerts
+
+Steps: Alert Center → Info Alerts
+
+Expected navigation: Workspace Info Alerts list mở, không còn Project context.
+
+Observed: Mở /alerts-center/info-alerts; có Search/Filter và list; breadcrumb Alert Center.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/alerts-center/info-alerts
+
+Executed: 24/10/2026 23:11:32 UTC+7
+
+Evidence reference: NAV-054.png trong bộ report local.
+
+### NAV-055 · Confirmed UI · Alert Center / Action Alerts
+
+Steps: Alert Center → Action Alerts
+
+Expected navigation: Workspace Action Alerts list mở.
+
+Observed: Mở /alerts-center/action-alerts với Search/Filter và list. Không Assign/Resolve để tránh thông báo.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/alerts-center/action-alerts
+
+Executed: 24/10/2026 23:11:41 UTC+7
+
+Evidence reference: NAV-055.png trong bộ report local.
+
+### NAV-056 · Confirmed UI · Workspace Reports / Record Management
+
+Steps: Sidebar → Reports (remembered landing Record Management)
+
+Expected navigation: Workspace Reports menu mở, arrival là report phù hợp với remembered state.
+
+Observed: Reports & Analytics mở Record Management của Audit Logs; menu có 19 report destinations. Không mặc định đây là landing cho mọi account.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/record-management
+
+Executed: 24/10/2026 23:12:07 UTC+7
+
+Evidence reference: NAV-056.png trong bộ report local.
+
+### NAV-057 · Confirmed UI · Workspace Reports / Report Subscriptions
+
+Steps: Sidebar → Reports → Report Subscriptions
+
+Expected navigation: Mở đúng Report Subscriptions report; có breadcrumb và nội dung report/filter.
+
+Observed: Report Subscriptions mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/report-subscriptions
+
+Executed: 24/10/2026 23:12:11 UTC+7
+
+Evidence reference: NAV-057.png trong bộ report local.
+
+### NAV-058 · Confirmed UI · Workspace Reports / Common Stops
+
+Steps: Sidebar → Reports → Common Stops
+
+Expected navigation: Mở đúng Common Stops report; có breadcrumb và nội dung report/filter.
+
+Observed: Common Stops mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/common-stops-report
+
+Executed: 24/10/2026 23:12:13 UTC+7
+
+Evidence reference: NAV-058.png trong bộ report local.
+
+### NAV-059 · Confirmed UI · Workspace Reports / History
+
+Steps: Sidebar → Reports → History
+
+Expected navigation: Mở đúng History report; có breadcrumb và nội dung report/filter.
+
+Observed: History mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/history-in-report
+
+Executed: 24/10/2026 23:12:20 UTC+7
+
+Evidence reference: NAV-059.png trong bộ report local.
+
+### NAV-060 · Confirmed UI · Workspace Reports / Location Based Services
+
+Steps: Sidebar → Reports → Location Based Services
+
+Expected navigation: Mở đúng Location Based Services report; có breadcrumb và nội dung report/filter.
+
+Observed: Location Based Services mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/location-based-services
+
+Executed: 24/10/2026 23:12:22 UTC+7
+
+Evidence reference: NAV-060.png trong bộ report local.
+
+### NAV-061 · Confirmed UI · Workspace Reports / Stops
+
+Steps: Sidebar → Reports → Stops
+
+Expected navigation: Mở đúng Stops report; có breadcrumb và nội dung report/filter.
+
+Observed: Stops mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/stops-report
+
+Executed: 24/10/2026 23:12:24 UTC+7
+
+Evidence reference: NAV-061.png trong bộ report local.
+
+### NAV-062 · Confirmed UI · Workspace Reports / Alerts
+
+Steps: Sidebar → Reports → Alerts
+
+Expected navigation: Mở đúng Alerts report; có breadcrumb và nội dung report/filter.
+
+Observed: Alerts mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/alerts-report
+
+Executed: 24/10/2026 23:12:26 UTC+7
+
+Evidence reference: NAV-062.png trong bộ report local.
+
+### NAV-063 · Confirmed UI · Workspace Reports / Events
+
+Steps: Sidebar → Reports → Events
+
+Expected navigation: Mở đúng Events report; có breadcrumb và nội dung report/filter.
+
+Observed: Events mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/events-report
+
+Executed: 24/10/2026 23:12:33 UTC+7
+
+Evidence reference: NAV-063.png trong bộ report local.
+
+### NAV-064 · Confirmed UI · Workspace Reports / Chat
+
+Steps: Sidebar → Reports → Chat
+
+Expected navigation: Mở đúng Chat report; có breadcrumb và nội dung report/filter.
+
+Observed: Chat mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/chat-report
+
+Executed: 24/10/2026 23:12:36 UTC+7
+
+Evidence reference: NAV-064.png trong bộ report local.
+
+### NAV-065 · Confirmed UI · Workspace Reports / Collects Detail
+
+Steps: Sidebar → Reports → Collects Detail
+
+Expected navigation: Mở đúng Collects Detail report; có breadcrumb và nội dung report/filter.
+
+Observed: Collects Detail mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/collects-detail
+
+Executed: 24/10/2026 23:12:39 UTC+7
+
+Evidence reference: NAV-065.png trong bộ report local.
+
+### NAV-066 · Confirmed UI · Workspace Reports / Collects Summary
+
+Steps: Sidebar → Reports → Collects Summary
+
+Expected navigation: Mở đúng Collects Summary report; có breadcrumb và nội dung report/filter.
+
+Observed: Collects Summary mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/collects-summary
+
+Executed: 24/10/2026 23:12:42 UTC+7
+
+Evidence reference: NAV-066.png trong bộ report local.
+
+### NAV-067 · Confirmed UI · Workspace Reports / Logs
+
+Steps: Sidebar → Reports → Logs
+
+Expected navigation: Mở đúng Logs report; có breadcrumb và nội dung report/filter.
+
+Observed: Logs mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/log-report
+
+Executed: 24/10/2026 23:12:49 UTC+7
+
+Evidence reference: NAV-067.png trong bộ report local.
+
+### NAV-068 · Confirmed UI · Workspace Reports / RF Survey
+
+Steps: Sidebar → Reports → RF Survey
+
+Expected navigation: Mở đúng RF Survey report; có breadcrumb và nội dung report/filter.
+
+Observed: RF Survey mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/rf-survey-report
+
+Executed: 24/10/2026 23:12:55 UTC+7
+
+Evidence reference: NAV-068.png trong bộ report local.
+
+### NAV-069 · Confirmed UI · Workspace Reports / Device Forward
+
+Steps: Sidebar → Reports → Device Forward
+
+Expected navigation: Mở đúng Device Forward report; có breadcrumb và nội dung report/filter.
+
+Observed: Device Forward mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/device-forwards
+
+Executed: 24/10/2026 23:12:59 UTC+7
+
+Evidence reference: NAV-069.png trong bộ report local.
+
+### NAV-070 · Confirmed UI · Workspace Reports / Live Links
+
+Steps: Sidebar → Reports → Live Links
+
+Expected navigation: Mở đúng Live Links report; có breadcrumb và nội dung report/filter.
+
+Observed: Live Links mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/live-links
+
+Executed: 24/10/2026 23:13:02 UTC+7
+
+Evidence reference: NAV-070.png trong bộ report local.
+
+### NAV-071 · Confirmed UI · Workspace Reports / All Events
+
+Steps: Sidebar → Reports → All Events
+
+Expected navigation: Mở đúng All Events report; có breadcrumb và nội dung report/filter.
+
+Observed: All Events mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/all-events
+
+Executed: 24/10/2026 23:13:12 UTC+7
+
+Evidence reference: NAV-071.png trong bộ report local.
+
+### NAV-072 · Confirmed UI · Workspace Reports / Access Control
+
+Steps: Sidebar → Reports → Access Control
+
+Expected navigation: Mở đúng Access Control report; có breadcrumb và nội dung report/filter.
+
+Observed: Access Control mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/access-control
+
+Executed: 24/10/2026 23:13:15 UTC+7
+
+Evidence reference: NAV-072.png trong bộ report local.
+
+### NAV-073 · Confirmed UI · Workspace Reports / Login
+
+Steps: Sidebar → Reports → Login
+
+Expected navigation: Mở đúng Login report; có breadcrumb và nội dung report/filter.
+
+Observed: Login mở; breadcrumb và URL khớp; chỉ kiểm tra navigation, chưa kiểm chứng dataset/export.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/login
+
+Executed: 24/10/2026 23:13:18 UTC+7
+
+Evidence reference: NAV-073.png trong bộ report local.
+
+### NAV-074 · Confirmed UI · Workspace Reports / Sharing and Downloads
+
+Steps: Reports → Sharing & Downloads
+
+Expected navigation: Sharing audit report mở đúng; đối chiếu alias ở breadcrumb.
+
+Observed: Mở /sharing-and-downloads; breadcrumb là Sharing and Downloads (and), menu dùng &. Selector exact theo menu không dùng được cho breadcrumb; đã xác minh trang thực tế.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/reports-and-analytics/sharing-and-downloads
+
+Executed: 24/10/2026 23:13:37 UTC+7
+
+Evidence reference: NAV-074.png trong bộ report local.
+
+### NAV-075 · Confirmed UI · Collects / Grid
+
+Steps: Sidebar → Collects
+
+Expected navigation: Workspace Collects mở; view Grid và controls hiển thị.
+
+Observed: Collects mở /aware/collects; Grid selected, có Search/Filter. Không xác minh playback hoặc dataset.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/collects
+
+Executed: 24/10/2026 23:13:52 UTC+7
+
+Evidence reference: NAV-075.png trong bộ report local.
+
+### NAV-076 · Confirmed UI · Collects / List
+
+Steps: Collects → List radio
+
+Expected navigation: List selected và table Collects hiển thị.
+
+Observed: List selected; có cột Device Name/Type/Size/Length/Created và paginator.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/collects
+
+Executed: 24/10/2026 23:14:00 UTC+7
+
+Evidence reference: NAV-076.png trong bộ report local.
+
+### NAV-077 · Confirmed UI · Collects / Map
+
+Steps: Collects → chờ Map enabled sau load → Map radio → chờ batch loading kết thúc
+
+Expected navigation: Map selected; map và marker controls hiển thị sau loading.
+
+Observed: Map selected; Collects markers và Zoom hiển thị; loading batch indicator đã biến mất. Map từng disabled lúc khởi tạo, không phải blocked.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/collects
+
+Executed: 24/10/2026 23:14:19 UTC+7
+
+Evidence reference: NAV-077.png trong bộ report local.
+
+### NAV-078 · Confirmed UI · Collects / Split
+
+Steps: Collects → Split radio
+
+Expected navigation: Split selected, list và map cùng màn hình; có Search This Area.
+
+Observed: Split selected; table và map controls mở; Search This Area xuất hiện. Chưa pan/zoom hoặc apply geographic filter.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/collects
+
+Executed: 24/10/2026 23:14:30 UTC+7
+
+Evidence reference: NAV-078.png trong bộ report local.
+
+### NAV-079 · Confirmed UI · Workspace Map
+
+Steps: Sidebar → Map
+
+Expected navigation: Workspace Map mở với controls điều hướng bản đồ.
+
+Observed: Mở /aware/map; Search by address or lat/lon, Zoom, Measure Distances and Areas, Layers và 3D control.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/map
+
+Executed: 24/10/2026 23:14:40 UTC+7
+
+Evidence reference: NAV-079.png trong bộ report local.
+
+### NAV-080 · Confirmed UI · Workspace Map / Layers
+
+Steps: Workspace Map → Layers
+
+Expected navigation: Layers panel mở với Basemap/Overlays.
+
+Observed: Layers mở, Basemap OpenStreetMap Standard, Overlays và Transparency 50 hiển thị; không thay setting.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/map
+
+Executed: 24/10/2026 23:14:48 UTC+7
+
+Evidence reference: NAV-080.png trong bộ report local.
+
+### NAV-081 · Confirmed UI · Workspace Dashboards
+
+Steps: Sidebar → Dashboards
+
+Expected navigation: Workspace dashboard list mở; có Name/Layout/Access.
+
+Observed: Danh sách có Personal, Global và Assigned tới Project/Subsite; Vu Interactive (5666) hiện trong list.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/dashboards-list
+
+Executed: 24/10/2026 23:15:12 UTC+7
+
+Evidence reference: NAV-081.png trong bộ report local.
+
+### NAV-082 · Confirmed UI · Interactive Dashboard
+
+Steps: Workspace Dashboards → row Vu Interactive (5666)
+
+Expected navigation: Interactive Dashboard mở đúng record; shared toolbar và widgets hiển thị.
+
+Observed: Vu Interactive mở; Scope/Time/Collects Type và Saved View Default. Scope/time đang có state cũ (231 devices; 2026-10-01→22); Alerts có dữ liệu. Không coi state này là mặc định cho mọi account.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+
+Executed: 24/10/2026 23:15:33 UTC+7
+
+Evidence reference: NAV-082.png trong bộ report local.
+
+### NAV-083 · Confirmed UI · Interactive Dashboard / Scope entry
+
+Steps: Vu Interactive → Scope
+
+Expected navigation: Scope picker mở với hierarchy/search và Apply/Clear.
+
+Observed: Scope tree mở; có checkboxes, Clear và Apply; 231 devices selected từ state cũ. Không đổi selection hoặc Apply.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+
+Executed: 24/10/2026 23:15:43 UTC+7
+
+Evidence reference: NAV-083.png trong bộ report local.
+
+### NAV-084 · Confirmed UI · Interactive Dashboard / Saved Views entry
+
+Steps: Vu Interactive → View
+
+Expected navigation: Saved views popup mở, hiển thị view hiện hành.
+
+Observed: Saved views dialog mở; Default pressed và Save disabled khi chưa nhập view mới. Không tạo, đổi hoặc xóa view.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+
+Executed: 24/10/2026 23:15:54 UTC+7
+
+Evidence reference: NAV-084.png trong bộ report local.
+
+### NAV-085 · Confirmed UI · Smart Search entry
+
+Steps: Toolbar → Ctrl K button
+
+Expected navigation: Smart Search mở với filters, quick actions và site navigation.
+
+Observed: Search dropdown mở, có Search Devices/Projects, Go Home, site navigation, help và commands. Không chạy command tạo dữ liệu.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/dashboards/dashboard/5666/interactive-dashboard
+
+Executed: 24/10/2026 23:16:11 UTC+7
+
+Evidence reference: NAV-085.png trong bộ report local.
+
+### NAV-086 · Confirmed UI · Smart Search / Go Home
+
+Steps: Smart Search → Go Home
+
+Expected navigation: Đi về Home và đóng dropdown.
+
+Observed: Go Home mở /aware/home; dropdown không còn.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/home
+
+Executed: 24/10/2026 23:16:23 UTC+7
+
+Evidence reference: NAV-086.png trong bộ report local.
+
+### NAV-087 · Confirmed UI · Help menu
+
+Steps: Toolbar → Help
+
+Expected navigation: Help menu mở với user documentation.
+
+Observed: Help menu mở: User Manual, Mobile User Manual, Release Notes và Resources.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/home
+
+Executed: 24/10/2026 23:16:31 UTC+7
+
+Evidence reference: NAV-087.png trong bộ report local.
+
+### NAV-088 · Confirmed UI · Help / User Manual
+
+Steps: Help → User Manual
+
+Expected navigation: User Manual mở trang 360 Plus Help ở tab mới.
+
+Observed: Tab mới mở Help Center index của cùng QA domain; có Browse help by topic và Navigation Menu link.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/home
+
+Executed: 24/10/2026 23:16:51 UTC+7
+
+Evidence reference: NAV-088.png trong bộ report local.
+
+### NAV-089 · Confirmed UI · Help / Navigation Menu
+
+Steps: Help Center → Navigation Menu
+
+Expected navigation: Mở chapter Navigation Menu của User Guide.
+
+Observed: Chapter mở; đã đối chiếu sidebar destinations, Manage/Reports/Settings groups, Remember Filters và toolbar/workspace clock independence.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/home
+
+Executed: 24/10/2026 23:17:15 UTC+7
+
+Evidence reference: NAV-089.png trong bộ report local.
+
+### NAV-090 · Confirmed UI · Account / Profile
+
+Steps: Avatar → Profile
+
+Expected navigation: Mở Profile của account hiện tại, có Profile/Preferences/Security tabs.
+
+Observed: Mở user 2747 Vu Nguyen Testing' User 23; tab Profile selected. Không đổi thông tin hoặc password.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/users/user/2747/overview
+
+Executed: 24/10/2026 23:17:40 UTC+7
+
+Evidence reference: NAV-090.png trong bộ report local.
+
+### NAV-091 · Confirmed UI · Account / Security
+
+Steps: Avatar → Profile → Security tab
+
+Expected navigation: Security tab mở danh sách roles của account hiện tại.
+
+Observed: Security selected; 152 assignments (chỉ trang đầu đã xem). Role Vu Check Broadcast Event áp dụng Project 00 Vu Web Plus Project 02/03/23 &; role Vu Project - Broadcast Event thuộc Project khác. Không suy ra Workspace Admin.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/users/user/2747/security
+
+Executed: 24/10/2026 23:18:06 UTC+7
+
+Evidence reference: NAV-091.png trong bộ report local.
+
+### NAV-092 · Confirmed UI · Account / Preferences
+
+Steps: Avatar → Profile → Preferences tab
+
+Expected navigation: Preferences tab mở với các nhóm preference.
+
+Observed: Preferences selected; có Date & Time, Filters và Startup Page. Không thay preference.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/users/user/2747/preferences
+
+Executed: 24/10/2026 23:18:21 UTC+7
+
+Evidence reference: NAV-092.png trong bộ report local.
+
+### NAV-093 · Confirmed UI · Account / Remember Filters
+
+Steps: Preferences → Filters accordion
+
+Expected navigation: Hiển thị Remember Filters state mà không đổi.
+
+Observed: Remember Filters checked. Giải thích có cơ sở cho việc các screen giữ filter; search persistence đã quan sát riêng ở Projects/Devices.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/users/user/2747/preferences
+
+Executed: 24/10/2026 23:18:33 UTC+7
+
+Evidence reference: NAV-093.png trong bộ report local.
+
+### NAV-094 · Confirmed UI · Account / Date and Time
+
+Steps: Preferences → Date & Time accordion
+
+Expected navigation: Hiển thị toolbar clock settings tách với workspace settings.
+
+Observed: Toolbar preference: Eastern Time UTC−05, automatic time zone/DST off; 24-hour, UTC offset và seconds on. Khác Workspace UTC−11 ở NAV-036, không thay đổi giá trị.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/users/user/2747/preferences
+
+Executed: 24/10/2026 23:18:47 UTC+7
+
+Evidence reference: NAV-094.png trong bộ report local.
+
+### NAV-095 · Confirmed UI · Account / Switch Workspaces entry
+
+Steps: Avatar → Switch Workspaces → chỉ mở danh sách
+
+Expected navigation: Workspace switcher mở; không chuyển workspace.
+
+Observed: Menu mở với các workspace được cấp; snapshot không công bố current/selected workspace rõ ràng. Tên workspace hiện hành vẫn Unknown; không chọn mục nào.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/users/user/2747/preferences
+
+Executed: 24/10/2026 23:19:05 UTC+7
+
+Evidence reference: NAV-095.png trong bộ report local.
+
+### NAV-096 · Confirmed UI · Account / Return Home
+
+Steps: Tiếp tục 25/10/2026: từ Preferences → Sidebar Home, khi không còn overlay.
+
+Expected navigation: Thoát Preferences, mở Home đúng QA domain.
+
+Observed: Home mở /aware/home; heading Home xuất hiện. Lần click cuối phiên trước không đổi route, chưa xác định nguyên nhân; lần kiểm tra tiếp tục thành công.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/home
+
+Executed: 25/10/2026 12:07:52 UTC+7
+
+Evidence reference: NAV-096.png trong bộ report local.
+
+### NAV-097 · Confirmed UI · Environment / Continuation build
+
+Steps: 25/10/2026: Avatar → About.
+
+Expected navigation: Xác định build sau khi tiếp tục browser session.
+
+Observed: About xác nhận Version 5.0.0.942, trùng build của 95 case ngày 24/10. Không suy ra không có server-side changes.
+
+Actual URL: https://qaweb360plus.360awareqa.com/aware/home
+
+Executed: 25/10/2026 12:08:09 UTC+7
+
+Evidence reference: NAV-097.png trong bộ report local.
+
+## Deep Entry Register Not Tested
+
+Các entry dưới đây chỉ được inventory từ landing/sidebar. Không dùng ảnh landing làm bằng chứng đã mở child.
+
+### NAV-NT-001 · Not Tested · Settings / General / Alerts
+
+Planned path: Settings → General → Alerts
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-002 · Not Tested · Settings / General / Devices
+
+Planned path: Settings → General → Devices
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-003 · Not Tested · Settings / General / Encryption Key
+
+Planned path: Settings → General → Encryption Key
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-004 · Not Tested · Settings / General / Media Player
+
+Planned path: Settings → General → Media Player
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-005 · Not Tested · Settings / General / Naming Convention
+
+Planned path: Settings → General → Naming Convention
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-006 · Not Tested · Settings / General / Phone Numbers
+
+Planned path: Settings → General → Phone Numbers
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-007 · Not Tested · Settings / General / SMS
+
+Planned path: Settings → General → SMS
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-008 · Not Tested · Settings / General / Units of Measure
+
+Planned path: Settings → General → Units of Measure
+
+Inventory evidence: NAV-035. Chưa thực thi case riêng.
+
+### NAV-NT-009 · Not Tested · Settings / Customize / App Invitation
+
+Planned path: Settings → Customize → App Invitation
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-010 · Not Tested · Settings / Customize / Documents
+
+Planned path: Settings → Customize → Documents
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-011 · Not Tested · Settings / Customize / Email
+
+Planned path: Settings → Customize → Email
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-012 · Not Tested · Settings / Customize / Exports & Downloads
+
+Planned path: Settings → Customize → Exports & Downloads
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-013 · Not Tested · Settings / Customize / Forms
+
+Planned path: Settings → Customize → Forms
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-014 · Not Tested · Settings / Customize / Map Markers
+
+Planned path: Settings → Customize → Map Markers
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-015 · Not Tested · Settings / Customize / Reports
+
+Planned path: Settings → Customize → Reports
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-016 · Not Tested · Settings / Customize / User Defaults
+
+Planned path: Settings → Customize → User Defaults
+
+Inventory evidence: NAV-037. Chưa thực thi case riêng.
+
+### NAV-NT-017 · Not Tested · Settings / Security Policies / Access Control
+
+Planned path: Settings → Security Policies → Access Control
+
+Inventory evidence: NAV-039. Chưa thực thi case riêng.
+
+### NAV-NT-018 · Not Tested · Settings / Security Policies / Data Retention
+
+Planned path: Settings → Security Policies → Data Retention
+
+Inventory evidence: NAV-039. Chưa thực thi case riêng.
+
+### NAV-NT-019 · Not Tested · Settings / Security Policies / Live Links
+
+Planned path: Settings → Security Policies → Live Links
+
+Inventory evidence: NAV-039. Chưa thực thi case riêng.
+
+### NAV-NT-020 · Not Tested · Settings / Security Policies / User Management
+
+Planned path: Settings → Security Policies → User Management
+
+Inventory evidence: NAV-039. Chưa thực thi case riêng.
+
+### NAV-NT-021 · Not Tested · Settings / Tags / Dashboard Tags
+
+Planned path: Settings → Tags → Dashboard Tags
+
+Inventory evidence: NAV-041. Chưa thực thi case riêng.
+
+### NAV-NT-022 · Not Tested · Settings / Tags / Device Tags
+
+Planned path: Settings → Tags → Device Tags
+
+Inventory evidence: NAV-041. Chưa thực thi case riêng.
+
+### NAV-NT-023 · Not Tested · Settings / Tags / File Tags
+
+Planned path: Settings → Tags → File Tags
+
+Inventory evidence: NAV-041. Chưa thực thi case riêng.
+
+### NAV-NT-024 · Not Tested · Settings / Tags / Map Element Tags
+
+Planned path: Settings → Tags → Map Element Tags
+
+Inventory evidence: NAV-041. Chưa thực thi case riêng.
+
+### NAV-NT-025 · Not Tested · Settings / Tags / User Tags
+
+Planned path: Settings → Tags → User Tags
+
+Inventory evidence: NAV-041. Chưa thực thi case riêng.
+
+### NAV-NT-026 · Not Tested · Settings / Integrations / Landguard Radio Groups
+
+Planned path: Settings → Integrations → Landguard Radio Groups
+
+Inventory evidence: NAV-042. Chưa thực thi case riêng.
+
+### NAV-NT-027 · Not Tested · Settings / Integrations / HiddenTec
+
+Planned path: Settings → Integrations → HiddenTec
+
+Inventory evidence: NAV-042. Chưa thực thi case riêng.
+
+### NAV-NT-028 · Not Tested · Settings / Integrations / VMS Providers
+
+Planned path: Settings → Integrations → VMS Providers
+
+Inventory evidence: NAV-042. Chưa thực thi case riêng.
+
+### NAV-NT-029 · Not Tested · Settings / Integrations / Push-to-Talk
+
+Planned path: Settings → Integrations → Push-to-Talk
+
+Inventory evidence: NAV-042. Chưa thực thi case riêng.
+
+### NAV-NT-030 · Not Tested · Project / Reports tabs / RF Survey
+
+Planned path: Project → Reports tabs → RF Survey
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-031 · Not Tested · Project / Reports tabs / Stops
+
+Planned path: Project → Reports tabs → Stops
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-032 · Not Tested · Project / Reports tabs / Common Stops
+
+Planned path: Project → Reports tabs → Common Stops
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-033 · Not Tested · Project / Reports tabs / Events
+
+Planned path: Project → Reports tabs → Events
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-034 · Not Tested · Project / Reports tabs / Alerts
+
+Planned path: Project → Reports tabs → Alerts
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-035 · Not Tested · Project / Reports tabs / Log
+
+Planned path: Project → Reports tabs → Log
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-036 · Not Tested · Project / Reports tabs / Location Based Services
+
+Planned path: Project → Reports tabs → Location Based Services
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-037 · Not Tested · Project / Reports tabs / Live Links
+
+Planned path: Project → Reports tabs → Live Links
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-038 · Not Tested · Project / Reports tabs / Collects Detail
+
+Planned path: Project → Reports tabs → Collects Detail
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-039 · Not Tested · Project / Reports tabs / Collects Summary
+
+Planned path: Project → Reports tabs → Collects Summary
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-040 · Not Tested · Project / Reports tabs / Chat
+
+Planned path: Project → Reports tabs → Chat
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-041 · Not Tested · Project / Reports tabs / Device Forward
+
+Planned path: Project → Reports tabs → Device Forward
+
+Inventory evidence: NAV-020. Chưa thực thi case riêng.
+
+### NAV-NT-042 · Not Tested · Interactive Dashboard / controls / Time
+
+Planned path: Interactive Dashboard → controls → Time
+
+Inventory evidence: NAV-082. Chưa thực thi case riêng.
+
+### NAV-NT-043 · Not Tested · Interactive Dashboard / controls / Collects Type
+
+Planned path: Interactive Dashboard → controls → Collects Type
+
+Inventory evidence: NAV-082. Chưa thực thi case riêng.
+
+### NAV-NT-044 · Not Tested · Account / Preferences / Appearance
+
+Planned path: Account → Preferences → Appearance
+
+Inventory evidence: NAV-092. Chưa thực thi case riêng.
+
+### NAV-NT-045 · Not Tested · Account / Preferences / Language & Region
+
+Planned path: Account → Preferences → Language & Region
+
+Inventory evidence: NAV-092. Chưa thực thi case riêng.
+
+### NAV-NT-046 · Not Tested · Account / Preferences / Notifications
+
+Planned path: Account → Preferences → Notifications
+
+Inventory evidence: NAV-092. Chưa thực thi case riêng.
+
+### NAV-NT-047 · Not Tested · Account / Preferences / Startup Page
+
+Planned path: Account → Preferences → Startup Page
+
+Inventory evidence: NAV-092. Chưa thực thi case riêng.
+
+## Source And Evidence Register
+
+Report PDF: 360Plus_Navigation_Audit_Report.pdf, 10 trang; source navigation audit 24-25/10/2026.
+
+Local archive: F:\Claude\GPT_Work\Reports\Navigation_Audit_20261025\360Plus_Navigation_Audit_20261025.zip
+
+Local full HTML: F:\Claude\GPT_Work\Reports\Navigation_Audit_20261025\360Plus_Navigation_Audit_Report.html
+
+Các đường dẫn local là references, không có nghĩa file/evidence đó đã upload vào project cloud. Guide này không chứa screenshot hoặc credential.
+
+Live navigation documentation đã mở: https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/redesign-navigation-menu.html
+
+Reference guide đã text extract: F:\Claude\Guides\360Plus_ClaudeCode_Navigation_Guide.docx (21/10/2026). Đây là source/topic index, không phải bằng chứng click paths đã test.
+
+Shared snapshots đã đọc: README và 01_Navigation_and_Common_UI đến 10_Source_Precedence_and_QA_Loading dưới F:\Claude\knowledge\360Plus_User_Guide\2026-10-23.
+
+Related conversation: Knowledge audit report, 6adcc539-c8a8-83ec-b065-73ed751ba852. Bản cập nhật này bổ sung verified navigation; không chỉnh sửa các câu trả lời đã có trong conversation.
+
+Không gắn Deprecated cho nội dung chỉ vì thiếu navigation hoặc tài liệu chưa đầy đủ. Khi sources conflict, ưu tiên current applicable requirements và giữ unresolved item Unknown.
+
+## Historical source inventory 24 October 2026
+
+Nội dung inventory trước đợt live navigation được giữ dưới đây để bảo toàn references, module mapping và coverage chưa xác minh. Các placeholder route cũ không phải kết luận cập nhật cho những case đã được xác minh ở phần trên. Portal, alternate flows và role combinations chưa có live case vẫn cần kiểm tra riêng.
+
+Route ghi rõ bên dưới giữ nguyên terminology của nguồn; chưa kiểm tra UI live. Cần build/role/context trước khi áp dụng. Cùng tên feature ở Portal và Workspace không tự có cùng route/quyền.
+
+
+
+| Feature | Starting location | Path | Required access | Controls | Alternate entry | Related features | Source | Route status |
+
+|---|---|---|---|---|---|---|---|---|
+
+| Navigation và Common UI | Workspace | Account Menu > Profile > Preferences | Không suy ra quyền thao tác từ việc nhìn thấy sidebar. Workspace và role thực tế phải được xác nhận. | Sidebar; Smart Search; Search; Filter; Quick Actions; Show/Hide Columns; Secondary Toolbar | Chưa xác nhận route đầy đủ cho alternate entry point | Settings quyết định format workspace; Security quyết định tập dữ liệu được xem. | [Guide capture](references/guides/redesign-navigation-menu.md); 01_Navigation_and_Common_UI.md, L1; [snapshot](references/markdown/01_Navigation_and_Common_UI.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Security Roles, Users và Spaces | Workspace | Settings > Security Policies > Security Roles | Custom role có thể khác default role. Không đồng nhất System Admin của Portal với Workspace Admin. | Security Roles; Site; Subsite; Team; Project; membership; custom roles | Chưa xác nhận route đầy đủ cho alternate entry point | Security × Project/Subsite × Dashboard scope × Devices. | [Guide capture](references/guides/redesign-security-model-and-roles.md); 02_Security_and_Spaces.md, L1; [snapshot](references/markdown/02_Security_and_Spaces.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Settings, Date & Time và dependencies | Workspace | Settings > General > Date & Time | Cần quyền Settings tương ứng; nguồn không cung cấp ma trận đầy đủ cho mọi custom role. | Date Format; Time Format; Default Time Zone; Respect Daylight Saving Time; Preview; Save | Chưa xác nhận route đầy đủ cho alternate entry point | Settings × Reports/Exports; Settings × Devices; Portal SMS inheritance × Workspace SMS. | [Guide capture](references/guides/redesign-settings.md); 03_Settings_DateTime_and_Dependencies.md, L1; [snapshot](references/markdown/03_Settings_DateTime_and_Dependencies.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Interactive Dashboards và Saved Views | Workspace | Dashboards > [Dashboard Name]; tạo mới: Dashboards > New Dashboard > Edit Mode | Availability không mở rộng quyền dữ liệu hoặc command; Assigned bị giới hạn bởi Project/Subsite và quyền edit tương ứng. | Scope; Time; Locations; Collect Type; Device Tracker; History; Collects; Camera Stream; Alerts; Saved Views | Chưa xác nhận route đầy đủ cho alternate entry point | Security × Scope × History/Collects; Settings timezone × Time. | [Guide capture](references/guides/redesign-dashboards.md); 04_Interactive_Dashboards.md, L1; [snapshot](references/markdown/04_Interactive_Dashboards.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Map và Map Elements | Workspace | Sidebar Menu > Map | Quyền dữ liệu và license/provider phải được xác nhận trước khi kết luận thiếu layer là bug. | Basemap; overlays; device markers; map element popup; geofence; POI; route | Chưa xác nhận route đầy đủ cho alternate entry point | Devices × History × Map; Portal Mapping Providers × basemap. | [Guide capture](references/guides/redesign-map.md); 05_Map_Collects_and_LiveLinks.md, L1; [snapshot](references/markdown/05_Map_Collects_and_LiveLinks.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Collects, viewer và Downloads | Workspace | NAVIGATION_NOT_CONFIRMED: cần xác nhận entry point Collects chính và Collects trong Project. | Các action viewer và download phụ thuộc quyền; nguồn chưa có toàn bộ permission matrix. | Grid; List; Map; Split; Date Range; Device Select; Collect Type; keyword; Search This Area; Info; Note | Chưa xác nhận route đầy đủ cho alternate entry point | Devices × Collects × Live Links; Settings Export & Download × Activity. | [Guide capture](references/guides/redesign-collects.md); 05_Map_Collects_and_LiveLinks.md, L1; [snapshot](references/markdown/05_Map_Collects_and_LiveLinks.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Live Links | Workspace | Manage > Live Links | Không coi việc có knowledge là quyền gửi link; cần recipient/channel được duyệt. | Share Live Link; Recipients; Permissions; four-digit PIN; expiry; Preview; Share | Chưa xác nhận route đầy đủ cho alternate entry point | Collects/provider × streaming; Workspace policies × recipient access. | [Guide capture](references/guides/redesign-navigation-menu.md); 05_Map_Collects_and_LiveLinks.md, L1; [snapshot](references/markdown/05_Map_Collects_and_LiveLinks.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Rules và Trigger | Workspace | Manage > Subsites hoặc Manage > Projects; chọn đúng Subsite/Project và Rules theo context | C2 phải phù hợp device type/model, quyền và context. | Details; Trigger; Conditions; Alert; Recipients; Ignore Duplicates; Trigger Device | Chưa xác nhận route đầy đủ cho alternate entry point | Rules × Alerts × Reports; Actions × physical devices; Operational Log chưa được xác nhận từ guide. | [Guide capture](references/guides/redesign-rules.md); 06_Alerts_and_Rules.md, L1; [snapshot](references/markdown/06_Alerts_and_Rules.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Alert Center và Action Alert | Workspace | Alert Center > Action Alerts; Alert Center > Info Alerts | Có restriction riêng theo role trong checklist; không mặc định mọi account thấy Resolved. | Info Alerts; Action Alerts; Unassigned; Assigned; Resolved; Assign; resolution message; Insights and KPIs | Chưa xác nhận route đầy đủ cho alternate entry point | Rule context × alert; alert event location khác current device location. | [Guide capture](references/guides/redesign-alert-center.md); 06_Alerts_and_Rules.md, L1; [snapshot](references/markdown/06_Alerts_and_Rules.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports, Export và Audit | Workspace | Reports > History; Reports > Report Subscriptions; các report khác theo source capture | Report/Project context ảnh hưởng tập dữ liệu; cần permission matrix hiện hành. | Context/device/time/filter; report list/map; Export; Report Subscriptions; Start Time; Duration; Deliver Time; Last Run Result | Chưa xác nhận route đầy đủ cho alternate entry point | Settings × report display/export; Audit actor/action/time × business history. | [Guide capture](references/guides/redesign-reports.md); 07_Reports_Exports_and_Audit.md, L1; [snapshot](references/markdown/07_Reports_Exports_and_Audit.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Devices, Tracker và Integrations | Workspace | Manage > Devices | Quyền command, model capability và provider cần xác nhận riêng. | Device detail; model/type; configuration; commands; Device Types; Tracker Setup and Info | Chưa xác nhận route đầy đủ cho alternate entry point | Settings × device validation; Device × Map/History/Collects; Integration × provider. | [Guide capture](references/guides/redesign-manage-devices.md); 08_Devices_and_Integrations.md, L1; [snapshot](references/markdown/08_Devices_and_Integrations.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| 360 Reach và Broadcast Events | Workspace | Alert Center > Broadcast Events | Workspace Admin hoặc user được Broadcast Event Management chỉ định theo guide. | Recipient Lists; Broadcast Templates; Review; Save Draft; Send; Schedule; Follow-Up; Complete; Cancel; Response modes | Chưa xác nhận route đầy đủ cho alternate entry point | Recipient Lists × dynamic membership × scheduled send; Settings templates × Review. | [Guide capture](references/guides/360reach.md); 09_Reach_Broadcast(3).md, L1; [snapshot](references/markdown/09_Reach_Broadcast.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Common Stops | Workspace | Reports > Common Stops | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Common Stops”; [capture L124](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > History | Workspace | Reports > History | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > History”; [capture L206](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > LBS | Workspace | Reports > LBS | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > LBS”; [capture L318](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Stops | Workspace | Reports > Stops | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Stops”; [capture L380](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Alerts | Workspace | Reports > Alerts | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Alerts”; [capture L463](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Events | Workspace | Reports > Events | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Events”; [capture L529](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Chat | Workspace | Reports > Chat | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Chat”; [capture L589](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Collects Detail | Workspace | Reports > Collects Detail | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Collects Detail”; [capture L631](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Collects Summary | Workspace | Reports > Collects Summary | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Collects Summary”; [capture L679](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Logs | Workspace | Reports > Logs | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Logs”; [capture L726](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > RF Survey | Workspace | Reports > RF Survey | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > RF Survey”; [capture L766](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Device Forward | Workspace | Reports > Device Forward | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Device Forward”; [capture L823](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Live Links | Workspace | Reports > Live Links | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Live Links”; [capture L880](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > All Events | Workspace | Reports > All Events | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > All Events”; [capture L919](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Access Control | Workspace | Reports > Access Control | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Access Control”; [capture L933](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Login | Workspace | Reports > Login | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Login”; [capture L947](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Record Management | Workspace | Reports > Record Management | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Record Management”; [capture L961](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Reports > Sharing & Downloads | Workspace | Reports > Sharing & Downloads | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Reports > Sharing & Downloads”; [capture L993](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Projects > Reports > Device Forward | Workspace | Projects > Reports > Device Forward | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-reports.json / text, cụm “Projects > Reports > Device Forward”; [capture L825](references/guides/redesign-reports.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Map > Layers > Basemap | Workspace | Map > Layers > Basemap | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-map.json / text, cụm “Map > Layers > Basemap”; [capture L33](references/guides/redesign-map.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Map > Layers > Overlays | Workspace | Map > Layers > Overlays | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-map.json / text, cụm “Map > Layers > Overlays”; [capture L41](references/guides/redesign-map.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Map > Control Panel > Attributes & Controls | Workspace | Map > Control Panel > Attributes & Controls | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-map.json / text, cụm “Map > Control Panel > Attributes & Controls”; [capture L116](references/guides/redesign-map.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Map > Map Element Toolbar > Annotate | Workspace | Map > Map Element Toolbar > Annotate | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-map.json / text, cụm “Map > Map Element Toolbar > Annotate”; [capture L283](references/guides/redesign-map.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Map > Playback Mode | Workspace | Map > Playback Mode | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-map.json / text, cụm “Map > Playback Mode”; [capture L498](references/guides/redesign-map.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Map > Control Panel > Bookmarks | Workspace | Map > Control Panel > Bookmarks | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-map.json / text, cụm “Map > Control Panel > Bookmarks”; [capture L551](references/guides/redesign-map.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Account Menu > Profile > Security | Workspace | Account Menu > Profile > Security | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-navigation-menu.json / text, cụm “Account Menu > Profile > Security”; [capture L196](references/guides/redesign-navigation-menu.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Account Menu > Switch Workspaces | Workspace | Account Menu > Switch Workspaces | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-navigation-menu.json / text, cụm “Account Menu > Switch Workspaces”; [capture L215](references/guides/redesign-navigation-menu.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Account Menu > About | Workspace | Account Menu > About | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-navigation-menu.json / text, cụm “Account Menu > About”; [capture L223](references/guides/redesign-navigation-menu.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Account Menu > Hotkeys | Workspace | Account Menu > Hotkeys | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-navigation-menu.json / text, cụm “Account Menu > Hotkeys”; [capture L207](references/guides/redesign-navigation-menu.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Settings > General > Devices | Workspace | Settings > General > Devices | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-settings.json / text, cụm “Settings > General > Devices”; [capture L65](references/guides/redesign-settings.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Settings > General > Alerts | Workspace | Settings > General > Alerts | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | redesign-settings.json / text, cụm “Settings > General > Alerts”; [capture L26](references/guides/redesign-settings.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Settings > Templates > Broadcasts | Workspace | Settings > Templates > Broadcasts | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | 360reach.json / text, cụm “Settings > Templates > Broadcasts”; [capture L140](references/guides/360reach.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| System Admin Portal > Workspaces > [Workspace] > Configuration > Workspace Add-ons | Portal | System Admin Portal > Workspaces > [Workspace] > Configuration > Workspace Add-ons | Chỉ áp quyền ghi trong guide/AC; chưa có full custom-role matrix | Xem capture theo route | NAVIGATION_NOT_CONFIRMED | Context theo route | 360reach.json / text, cụm “System Admin Portal > Workspaces > [Workspace] > Configuration > Workspace Add-ons”; [capture L39](references/guides/360reach.md) | GUIDE_SNAPSHOT_ROUTE |
+
+| Tools > Services | System Admin Portal | Tools > Services | System Admin xem/restart; System Viewer chỉ xem theo checklist | Xem sheet evidence | NAVIGATION_NOT_CONFIRMED | Portal settings/services | Check list portal 4.2(4).xlsx / Services!B2, D2:D3 | HISTORICAL_ROUTE_ONLY |
+
+| Tools > System Notifications | System Admin Portal | Tools > System Notifications | System Admin quản lý; System Viewer chỉ xem theo checklist | Xem sheet evidence | NAVIGATION_NOT_CONFIRMED | Portal settings/services | Check list portal 4.2(4).xlsx / System Notifications!D3 | HISTORICAL_ROUTE_ONLY |
+
+| Tools > Rules | System Admin Portal | Tools > Rules | Restriction chưa rõ do Rules!D2 ghi System Notifications | Xem sheet evidence | NAVIGATION_NOT_CONFIRMED | Portal settings/services | Check list portal 4.2(4).xlsx / Rules!B2 | HISTORICAL_ROUTE_ONLY |
+
+| Users | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 02_Security_and_Spaces.md | [coverage/A-01-users.md](coverage/A-01-users.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Playback | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-02-playback.md](coverage/A-02-playback.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Teams | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 02_Security_and_Spaces.md | [coverage/A-03-teams.md](coverage/A-03-teams.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Devices | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 08_Devices_and_Integrations.md | [coverage/A-04-devices.md](coverage/A-04-devices.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Subsites | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 02_Security_and_Spaces.md | [coverage/A-05-subsites.md](coverage/A-05-subsites.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Project | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 02_Security_and_Spaces.md | [coverage/A-06-project.md](coverage/A-06-project.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Sites | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 02_Security_and_Spaces.md | [coverage/A-07-sites.md](coverage/A-07-sites.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Alert Center | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 06_Alerts_and_Rules.md | [coverage/A-08-alert-center.md](coverage/A-08-alert-center.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Tracker | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 08_Devices_and_Integrations.md | [coverage/A-09-tracker.md](coverage/A-09-tracker.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Activity | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-10-activity.md](coverage/A-10-activity.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Dashboard | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 04_Interactive_Dashboards.md | [coverage/A-11-dashboard.md](coverage/A-11-dashboard.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Rules | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 06_Alerts_and_Rules.md | [coverage/A-12-rules.md](coverage/A-12-rules.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Main Collects | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-13-main-collects.md](coverage/A-13-main-collects.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Security | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 02_Security_and_Spaces.md | [coverage/A-14-security.md](coverage/A-14-security.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Share live link | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-15-share-live-link.md](coverage/A-15-share-live-link.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Settings | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 03_Settings_DateTime_and_Dependencies.md | [coverage/A-16-settings.md](coverage/A-16-settings.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Live link on Grid | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-17-live-link-on-grid.md](coverage/A-17-live-link-on-grid.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Collect Reports | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 07_Reports_Exports_and_Audit.md | [coverage/A-18-collect-reports.md](coverage/A-18-collect-reports.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Reports & Analytics | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 07_Reports_Exports_and_Audit.md | [coverage/A-19-reports-analytics.md](coverage/A-19-reports-analytics.md) | NAVIGATION_NOT_CONFIRMED |
+
+| 3D Map | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-20-3d-map.md](coverage/A-20-3d-map.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Map | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-21-map.md](coverage/A-21-map.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Protect | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 12_Additional_Checklist_Coverage.md | [coverage/A-22-protect.md](coverage/A-22-protect.md) | NAVIGATION_NOT_CONFIRMED |
+
+| KML Network link | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-23-kml-network-link.md](coverage/A-23-kml-network-link.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Switch Workspace | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-24-switch-workspace.md](coverage/A-24-switch-workspace.md) | NAVIGATION_NOT_CONFIRMED |
+
+| FEMA IPAWS | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 06_Alerts_and_Rules.md | [coverage/A-25-fema-ipaws.md](coverage/A-25-fema-ipaws.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Map Elements | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-26-map-elements.md](coverage/A-26-map-elements.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Chat | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 12_Additional_Checklist_Coverage.md | [coverage/A-27-chat.md](coverage/A-27-chat.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Popups Change | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 05_Map_Collects_and_LiveLinks.md | [coverage/A-28-popups-change.md](coverage/A-28-popups-change.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Product Configuration | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 08_Devices_and_Integrations.md | [coverage/A-29-product-configuration.md](coverage/A-29-product-configuration.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Command App Name | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 08_Devices_and_Integrations.md | [coverage/A-30-command-app-name.md](coverage/A-30-command-app-name.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Alerts and Notifications List | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 06_Alerts_and_Rules.md | [coverage/A-31-alerts-and-notifications-list.md](coverage/A-31-alerts-and-notifications-list.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Numeric Info Badge | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-32-numeric-info-badge.md](coverage/A-32-numeric-info-badge.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Sign-in Page | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-33-sign-in-page.md](coverage/A-33-sign-in-page.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Home Screen | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-34-home-screen.md](coverage/A-34-home-screen.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Smart Search  | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-35-smart-search.md](coverage/A-35-smart-search.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Favorite | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-36-favorite.md](coverage/A-36-favorite.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Task Lists | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 12_Additional_Checklist_Coverage.md | [coverage/A-37-task-lists.md](coverage/A-37-task-lists.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Resources | Workspace | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 01_Navigation_and_Common_UI.md | [coverage/A-38-resources.md](coverage/A-38-resources.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Overview | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-01-overview.md](coverage/P-01-overview.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Workspaces | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-02-workspaces.md](coverage/P-02-workspaces.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Portal Users | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-03-portal-users.md](coverage/P-03-portal-users.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Integrations - Global Settings | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-04-integrations-global-settings.md](coverage/P-04-integrations-global-settings.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Mapping Providers - G.Settings | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-05-mapping-providers-g-settings.md](coverage/P-05-mapping-providers-g-settings.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Security - G.Settings | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-06-security-g-settings.md](coverage/P-06-security-g-settings.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Trackers - G.Settings | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-07-trackers-g-settings.md](coverage/P-07-trackers-g-settings.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Services | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-08-services.md](coverage/P-08-services.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Audit Reports | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-09-audit-reports.md](coverage/P-09-audit-reports.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Reports | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-10-reports.md](coverage/P-10-reports.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Rules | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-11-rules.md](coverage/P-11-rules.md) | NAVIGATION_NOT_CONFIRMED |
+
+| Security | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-12-security.md](coverage/P-12-security.md) | NAVIGATION_NOT_CONFIRMED |
+
+| System Notifications | Portal | NAVIGATION_NOT_CONFIRMED: tên sheet không chứng minh route | Chỉ dùng role được ghi từng row | Area/Test/Expected tại full evidence | NAVIGATION_NOT_CONFIRMED | 11_Portal_Administration.md | [coverage/P-13-system-notifications.md](coverage/P-13-system-notifications.md) | NAVIGATION_NOT_CONFIRMED |
+

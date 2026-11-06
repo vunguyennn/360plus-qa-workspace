@@ -1,0 +1,98 @@
+[
+  [
+    "S01",
+    "User Guide Navigation Menu đang mở",
+    "https://qaweb360plus.360awareqa.com/idsrv/helpcenter/360plus/User%20Guides/site/redesign-navigation-menu.html",
+    "Đọc phần destinations, menu groups, Preferences và Common User Actions ngày 24/10; NAV-089."
+  ],
+  [
+    "S02",
+    "Navigation guide cũ",
+    "F:/Claude/Guides/360Plus_ClaudeCode_Navigation_Guide.docx",
+    "Đã text extract. Tài liệu 21/10 tự xác định là directory/redirect index; không phải verified app click map."
+  ],
+  [
+    "S03",
+    "README.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/README.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S04",
+    "01_Navigation_and_Common_UI.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S05",
+    "02_Security_and_Spaces.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/02_Security_and_Spaces.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S06",
+    "03_Settings_DateTime_and_Dependencies.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S07",
+    "04_Interactive_Dashboards.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S08",
+    "05_Map_Collects_and_LiveLinks.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/05_Map_Collects_and_LiveLinks.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S09",
+    "06_Alerts_and_Rules.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/06_Alerts_and_Rules.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S10",
+    "07_Reports_Exports_and_Audit.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/07_Reports_Exports_and_Audit.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S11",
+    "08_Devices_and_Integrations.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/08_Devices_and_Integrations.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S12",
+    "09_Reach_Broadcast.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/09_Reach_Broadcast.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S13",
+    "10_Source_Precedence_and_QA_Loading.md",
+    "F:/Claude/knowledge/360Plus_User_Guide/2026-10-23/10_Source_Precedence_and_QA_Loading.md",
+    "Đã đọc; snapshot 23/10/2026. Tham chiếu kiến thức, không phải current AC hay bằng chứng test."
+  ],
+  [
+    "S14",
+    "GPT Work instructions",
+    "F:/Claude/GPT_Work/GPT_WORK_INSTRUCTIONS.md",
+    "Đã đọc để xác định scope, evidence và isolation."
+  ],
+  [
+    "S15",
+    "GPT Work index",
+    "F:/Claude/GPT_Work/GPT_WORK_KNOWLEDGE_INDEX.md",
+    "Đã đọc để chọn nguồn theo feature."
+  ],
+  [
+    "S16",
+    "Knowledge audit report conversation",
+    "chatgpt-conversation://6adcc539-c8a8-83ec-b065-73ed751ba852",
+    "Đã truy cập qua read_thread; chỉ nhận được câu hỏi và content references, không nhận được nội dung report/lesson plan gốc. Ảnh người dùng là nguồn cho mục coverage cần cải thiện."
+  ]
+]

@@ -1,0 +1,22 @@
+@META Out=F:\Claude\Test Cases\Route_Enhancements_Automation_Test_Cases.xlsx
+@META Prefix=ROUTE-ENH-AUTO
+@META Title=Manage > Map Elements > Route Enhancements - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-30 from ADO user story 162329 (Active) with tasks 162331 (Active) Create/Edit Routes and 162332 (Resolved) mockup. No bugs linked yet. Depends on Google Routes/Places (story 163391, see SHELL-UI-AUTO).
+@META Legend=Story is Active: confirm with BA which parts are on the current build before marking FAIL. Use own AI_QA_TEST routes only and delete them after the run.
+@PRE R=Sign in as Workspace Admin Test~Open Manage > Map Elements~New Route
+@TD Addresses|Two to four street addresses in the QA map area|-
+@TD Routes|AI_QA_TEST_ROUTE_STREET, AI_QA_TEST_ROUTE_MANUAL|Delete after the run
+@OQ OQ-01|Scope|Which items of task 162331 are on the current build (line styles, colours, sliders)?|162331
+@OQ OQ-02|Edit mode|Can a street-based route be switched to manual drawing after it is generated?|162331
+#SHEET Creation Method
+Critical|Functional|Verify the route creation method choice|-|{R}|Options "Follow streets" and "Draw manually"~Map and fields change per method|162331|Yes|OQ-01
+Critical|Functional|Verify a street route from addresses|Two addresses|{R}~Follow streets~Search start address, then destination|Address search with suggestions~Route generated along streets~Preview on map before save|162331|Yes|
+High|Functional|Verify a street route by clicking the map|-|{R}~Follow streets~Click start and destination on the map|Points taken from the map~Route follows streets|162331|Yes|
+Critical|Functional|Verify several destinations|Four points|Add destinations~Reorder, edit and delete a destination|Ordered destination list~Route regenerated in the new order~Edit and delete update the route|162331|Yes|
+Critical|Functional|Verify manual drawing|-|{R}~Draw manually~Click points~Move and delete a point|Straight segments between clicked points~Points can be added, moved, deleted|162331|Yes|
+High|Functional|Verify customizing a generated path|Street route|Drag the generated path|Path can be adjusted before save|162331|Yes|OQ-02
+#SHEET Style & Save
+Critical|Functional|Verify line styles|Route preview|Choose each line style|Straight/Solid, Dash, Dash Dot, Dotted, Arrows (repeated), Cordon Inner, Cordon Outer render correctly|162331|Yes|Visual check full-scale
+High|Functional|Verify colours, line weight and transparency|-|Pick bright yellow and brown~Move weight and transparency sliders|New colours available~Weight and transparency change the preview live|162331|Yes|
+Critical|Functional|Verify save and edit of the route element|Route styled|Save~Reopen the route|Saved as editable route map element~Method, points, destinations, style restored~Shown on Map and Controller|162331|Yes|
+High|Regression|Verify existing routes still open|Route created before the change|Open and edit an old route|Old route displays and edits without errors|162331|Yes|

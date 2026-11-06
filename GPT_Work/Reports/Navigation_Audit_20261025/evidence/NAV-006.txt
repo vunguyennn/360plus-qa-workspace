@@ -1,0 +1,81 @@
+0 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+				5 text field (settable) search-text
+				6 button Ctrl K, ID: smartsearch-esc-button
+			8 button Fullscreen
+			9 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			10 button Notification
+			11 button Chat
+			12 button Chatbot
+			14 button Action Alerts
+			15 button Administrative Alert
+			16 button Broadcast Events
+			17 button Customize
+			18 button Devices
+			19 button Emergency Alert Questionaire
+			20 button Event History
+			21 button Event History
+			22 button File Templates
+			23 button Map
+			24 button Security Policies
+			25 button Tags
+			26 button Template 123
+				65 button Home
+				66 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+				68 button (collapsed) Alert Center, Secondary Actions: Expand
+				69 button Collects
+				70 button Dashboards
+				71 button Map
+				72 button (collapsed) Reports, Secondary Actions: Expand
+				73 button (collapsed) Manage, Secondary Actions: Expand
+				74 button (collapsed) Settings, Secondary Actions: Expand
+				75 heading Project Plural Singu, Value: 2
+				77 button Close Project Plural Singu
+							82 button Overview
+							84 button Controller
+							85 button Devices
+							86 button Map Elements
+							87 button Alerts
+							89 button Collects
+							90 button Files
+							91 button Notes
+							92 button Warrants
+							93 button Target Plural
+							95 button Dashboards
+							96 button Reports
+							98 button Details
+							99 button Rules
+							100 button Members Plural
+							101 button Offline Maps
+					268 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					269 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					270 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					271 link Description: 00 Vu Web Plus Project 02/03/23 &, Value: qaweb360plus.360awareqa.com/aware/projects/project/15655/notes
+					272 button Export Project Singular Feg Data
+					273 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					274 button Filter
+						276 text field (settable) mat-input-1
+						277 pop up button (collapsed) Description: Export, Secondary Actions: Expand
+						278 pop up button (collapsed) Description: New Note, Secondary Actions: Expand
+										287 button Title
+										290 button Type
+										293 button Note
+										296 button Created by
+										299 button Created
+										302 button Last Update
+										305 pop up button (collapsed) Description: Show/Hide Columns, Secondary Actions: Expand
+											325 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											344 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											363 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											382 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											401 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											418 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											435 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											450 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											467 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+											482 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+							485 combo box (collapsed) Items per page:, Value: [omitted], ID: mat-select-4, Secondary Actions: Expand
+						489 button (disabled) First page
+						490 button (disabled) Previous page
+						491 button Next page
+						492 button Last page
+The focused UI element is 91 button Notes

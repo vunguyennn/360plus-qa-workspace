@@ -1,0 +1,38 @@
+﻿{
+    "unfinished":  [
+                       "TC06",
+                       "TC11",
+                       "TC14",
+                       "TC17",
+                       "TC18",
+                       "TC19",
+                       "TC20",
+                       "TC21",
+                       "TC22",
+                       "TC23",
+                       "TC24",
+                       "TC28",
+                       "TC30",
+                       "TC31",
+                       "TC32",
+                       "TC33",
+                       "TC36",
+                       "TC37",
+                       "TC38"
+                   ],
+    "devices":  [
+                    {
+                        "invitations":  2,
+                        "recipient":  "v***@appvity.com",
+                        "name":  "AI_QA_TEST_INVITE_EMAIL_01",
+                        "emailCodeMatch":  true
+                    }
+                ],
+    "task":  "PLUS-5824",
+    "counts":  {
+                   "NOT TESTED":  12,
+                   "PASS":  16,
+                   "N/A":  3,
+                   "BLOCKED":  7
+               }
+}

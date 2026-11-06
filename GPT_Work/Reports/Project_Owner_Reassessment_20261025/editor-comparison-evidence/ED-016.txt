@@ -1,0 +1,87 @@
+Browser tab: 1291898618, Title: "Manage | 360° Plus", URL: "https://qaweb360plus.360awareqa.com/aware/projects/project/16681/notes".
+1 AXWebArea Manage | 360° Plus, URL: qaweb360plus.360awareqa.com/aware/projects/project/16681/notes
+	2 container
+		3 container
+			4 image Logo
+			5 container
+				6 text field (settable) search-text
+				7 button Ctrl K, ID: smartsearch-esc-button
+			268 text 22:38:10 (UTC+7.00) ICT
+			9 button Fullscreen
+			10 pop up button (collapsed) Description: Help, Secondary Actions: Expand
+			11 button Notification
+			12 button Chat
+			13 button Chatbot
+			14 text VN
+			15 button 00 Vu Team 02/03/23
+			16 button 111
+			17 button Collects
+			18 button Vu CP00 Tablet A7
+			19 container
+				20 button Home
+				21 button (expanded) Project Plural Singu, Secondary Actions: Collapse
+					22 text Project Plural Singu
+				23 button (collapsed) Alert Center, Secondary Actions: Expand
+				24 button Collects
+				25 button Dashboards
+				26 button Map
+				27 button (collapsed) Reports, Secondary Actions: Expand
+				28 button (collapsed) Manage, Secondary Actions: Expand
+			29 container
+				30 heading Project Plural Singu, Value: 2
+					31 text Project Plural Singu
+				32 button Close Project Plural Singu
+				33 container
+					34 container scrollable content
+						35 container
+							36 text GENERAL
+							37 button Overview
+							38 button Controller
+							39 button Devices
+							40 button Map Elements
+							41 button Alerts
+							42 text EVIDENCE
+							43 button Collects
+							44 button Files
+							45 button Notes
+								46 text Notes
+							47 button Warrants
+							48 button Target Plural
+							49 text ANALYTICS
+							50 button Dashboards
+							51 button Reports
+							52 text SETTINGS
+							53 button Details
+							54 button Rules
+							55 button Members Plural
+							56 button Offline Maps
+				57 container
+					58 link Description: Home, Value: qaweb360plus.360awareqa.com/aware/home
+					59 link Description: Spaces, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					60 link Description: Project Plural Singu, Value: qaweb360plus.360awareqa.com/aware/manage/projects
+					61 link Description: 00 Vu Project 06/25/2024, Value: qaweb360plus.360awareqa.com/aware/projects/project/16681/notes
+					62 button Export Project Singular Feg Data
+					63 pop up button (collapsed) Description: Quick Actions, Secondary Actions: Expand
+					64 button Filter
+					65 container
+						66 text field (settable) Value: AI_QA_TEST_, ID: mat-input-0
+						261 button
+						67 pop up button (disabled, collapsed) Description: Export, Secondary Actions: Expand
+						68 container scrollable content
+							262 container
+								263 heading No results found, Value: 3
+									266 text No results found
+								267 text Try adjusting your search or filter options to find what you're looking for..
+								264 button Clear Filters
+						250 text Items per page:
+						251 container
+							252 combo box (collapsed) Items per page:, Value: 10, ID: mat-select-0, Secondary Actions: Expand
+								253 container
+									254 text 10
+						255 text 0 of 0
+						256 button (disabled) First page
+						257 button (disabled) Previous page
+						258 button (disabled) Next page
+						259 button (disabled) Last page
+
+The focused UI element is 66 text field (settable) Value: AI_QA_TEST_, ID: mat-input-0

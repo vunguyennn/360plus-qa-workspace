@@ -1,0 +1,32 @@
+@META Out=F:\Claude\Test Cases\Reach_Portal_Licensing_Automation_Test_Cases.xlsx
+@META Prefix=REACH-PORTAL-AUTO
+@META Title=360 Reach > Portal (Licensing, Workspace Add-ons) - Test Cases
+@META Summary=Prepared by Claude (QA) on 2026-10-29 for stories 161006 (Licensing), 161004 (Workspace Add-ons) and 161045 (Reach Overview, no tasks) read from ADO: tasks 161007 (Active), 161507, 161508/161855, 161005/161049 and 11 bugs (163509 Active). Reach works only when BOTH a valid environment license (Portal > Global Settings > Licensing) and the workspace add-on switch are on.
+@META Legend=License keys are secrets: never paste them in notes, tickets or reports. Changing licensing or add-ons affects every tester in the shared QA environment: run only with explicit approval, in a dedicated environment or workspace, and restore the original state.
+@META Legend=Active bug excluded for the exact scenario: 163509 (response webpage stuck on loading after license expiry).
+@PRE LIC=Sign in to the Portal as a Portal Administrator~Open Global Settings > Licensing
+@PRE ADD=Sign in to the Portal as a Portal Administrator~Open Workspaces > test workspace > Configuration > Workspace Add-ons
+@PRE WS=Sign in to 360 Plus in the test workspace as Workspace Admin Test
+@TD Portal administrator|Portal access for the QA environment|Provided by the user
+@TD License keys|Valid, expired and invalid 360 Reach keys from License Manager|Secrets: handled by the user; never logged
+@TD Test workspace|Dedicated workspace for license and add-on toggling|Do not toggle the shared QA workspace without approval
+@OQ OQ-01|Masking|How must the license key be masked in the UI and in audit records?|162953, 162979
+@OQ OQ-02|Grace|Is there a grace period after expiry? What happens to Active events?|161507
+@OQ OQ-03|Overview|Story 161045 (Reach Overview) has no tasks: is there any UI to test?|161045
+#SHEET Licensing
+Critical|Functional|Verify 360 Reach is listed in Licensing and its key can be edited|Valid key|{LIC}~Find 360 Reach~Edit and save the key|360 Reach is listed as an add-on~The key saves|161007|Partial|Approval required
+High|Functional|Verify the saved key equals the entered key (or the documented transform)|Valid key|{LIC}~Save a key~Reopen Edit|The displayed key matches the saved value|162954|Partial|Never log the key
+High|Functional|Verify the expiration date matches the key|Key expiring 10/18/2026|{LIC}~Save the key~Read Expiration|The date equals the encoded expiry with correct time zone handling|163095|Partial|
+High|UI|Verify the Status shows an Expired chip for an expired license|Expired key|{LIC}~Save an expired key|Status shows "Expired" like other licenses|163396|Partial|
+High|Functional|Verify license changes create Portal audit records with previous and new values|Key change|{LIC}~Change the key~Open Portal Audit Reports > Record Management|One record with previous and new (masked) values, not "None" and not the raw input|163044, 162953, 162979|Partial|OQ-01
+High|Functional|Verify one key per environment|Second environment|Generate keys in License Manager for two environments|Each environment validates only its own key|161507|Partial|License Manager access
+#SHEET Workspace Add-on
+Critical|Functional|Verify the 360 Reach switch in Workspace Add-ons|Plus workspace|{ADD}|Switch "360 Reach", default Off, alphabetical with other switches|161005|Partial|
+High|Functional|Verify the switch exists for every supported workspace type|Plus, AFP, Track, Protect, Collect|Open Add-ons for each type|360 Reach is shown under Workspace Add-ons (including Collect)|161005, 161927|Partial|
+#SHEET Enforcement
+Critical|Functional|Verify valid license + workspace enabled makes Reach available|Valid key, switch On|{WS}|Alert Center > Broadcast Events and Settings > Templates > Broadcasts are available|161508|Partial|
+Critical|Functional|Verify valid license + workspace disabled makes Reach unavailable|Valid key, switch Off|{WS}|Broadcast Events and Broadcast templates are hidden~Direct URLs are denied|161508, 162557|Partial|
+Critical|Functional|Verify missing, invalid or expired license makes Reach unavailable even when enabled|Expired key, switch On|{WS}|Broadcast Events are hidden in Alert Center and Settings > Templates|161508, 162963|Partial|
+High|Functional|Verify scheduled events are not sent after the license expires|Event scheduled after the expiry|Schedule an event to the approved email~Let the license expire before the time|The event is not sent|163398|Partial|One approved recipient
+High|Functional|Verify Activity hides Broadcast items after expiry|Activity with Broadcast items|Let the license expire~Open Activity|Broadcast items are hidden~No ACCESS error is shown|163433|Partial|
+High|Functional|Verify the response webpage handles an expired license|Link of an event sent before expiry|Open the link after expiry|A clear message instead of endless loading|163509|Partial|163509 Active: skip until fixed
