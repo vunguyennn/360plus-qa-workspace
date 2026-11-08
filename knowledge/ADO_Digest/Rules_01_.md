@@ -1,0 +1,12 @@
+# ADO digest - rules: 01_
+
+Machine-extracted from ADO requirements and historical reports (not tested, not current implementation). Closed/Resolved does not prove a fix. Use as reference; the written requirement and live ADO state win. Format: `ID (ADO source) Condition -> Expected [Restrictions]`. Open the dossier: `knowledge\tools\kb_lookup.ps1 <ADO id>`.
+
+- **B158-162195** (ADO 162195) [French] Note Dialog > Text editor toolbar breaks UI due to translated text wrapping -> French Note and Note Template editor toolbars must accommodate Sans empattement without wrapping or misalignment.
+- **B159-162160** (ADO 162160) KVD-1415 Favorites > Reorder Favorites -> Users can drag and drop Favorites to change display order and prioritize frequently used items. Comments contain estimates only, not implementation or QA proof; persistence and cross-session behavior are unspecified.
+- **B159-162167** (ADO 162167) Project List > Project Name and Team Name column labels do not follow settings -> Project Name and Team Name column labels must follow configured settings after reload and column show/hide changes; exact settings precedence is not specified.
+- **B159-162168** (ADO 162168) [French] Project list > Assign to Team dialog > Search placeholder is not translated -> French Project List Assign to Team search placeholder must be localized.
+- **B159-162175** (ADO 162175) [French] Project > Overview > File section > PDF Form status is not translated in More Actions menu -> French Project Overview PDF Form More Actions statuses Submitted and Draft must be localized.
+- **B161-162075** (ADO 162075) PLUS-5893 Toronto Police>Project Filter Persists -> Customer reported Active/Inactive Project filter not persisting on 4.7.1.7291 in Chrome/Edge. Team documents Remember Filters implemented only for Manage Devices, Reports and Project Alerts; Project screen persistence was reclassified as a future enhancement. Do not claim Project Status persistence ...
+- **B161-162080** (ADO 162080) PLUS-5847 Contextual submenu causes toolbar actions to extend outside the viewport -> With contextual submenu open, keep toolbar actions accessible at 600px for Common Stops/History/LBS/Stops/Alerts and Alert Center Filter, and Filter at 640px for History/Stops/Alerts. Reflow or accessible More must prevent clipping and preserve keyboard access. Comment requires navigation overlay, a...
+- **B161-162081** (ADO 162081) PLUS-5901 Manage > Projects > Project Menu: Change “Evidences” to “Evidence” -> Project Evidence menu label must be Evidence rather than Evidences.

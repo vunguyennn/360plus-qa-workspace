@@ -3,3 +3,78 @@
 Machine-extracted from ADO requirements and historical reports (not tested, not current implementation). Closed/Resolved does not prove a fix. Use as reference; the written requirement and live ADO state win. Format: `ID (ADO source) Condition -> Expected [Restrictions]`. Open the dossier: `knowledge\tools\kb_lookup.ps1 <ADO id>`.
 
 - **B136-ROUTE-TRANSPARENCY** (ADO 163589) Create or edit a route and set Transparency to 100%. -> The route should be completely hidden on the map.
+- **B137-ROUTE-CANCEL** (ADO 163568) A user draws a route then cancels/closes Create Route. -> Remove the unsaved route drawings from the map.
+- **B137-ROUTE-COLOR** (ADO 163566) User changes Line Color in an existing route Overview > Edit Line Styles. -> Reflect the route line color on the map immediately before Save.
+- **B138-COLLECT-CLUSTER** (ADO 163513) A Collect cluster on the map is expanded. -> Individual Collect markers retain corresponding thumbnails consistent with the cluster thumbnails.
+- **B140-LIVE-LINK-DESCRIPTION** (ADO 163641) A user sends a live link. -> Allow a description containing token fields such as workspace and device name to explain the link to recipients.
+- **B140-SHAPE-TRANSPARENCY** (ADO 163687) A surveillance user views TI or LBS shapes on the Map. -> Provide a percentage-based transparency slider so overlapping shapes and underlying map tiles remain usable.
+- **B141-DEVICE-MARKER-DEFAULT** (ADO 163432) A workspace administrator configures defaults for new devices. -> Allow an overall default marker icon/color and rows specifying defaults by supported device type or type plus model, so new devices receive workspace-specific markers.
+- **B142-163368** (ADO 163368) Annotations or another tree filter is toggled in fullscreen/split Map. -> Update selection and trigger applicable API requests, leaving the filter enabled and responsive after processing.
+- **B143-163236** (ADO 163236) A live stream starts while Collects Split Screen is open. -> Add the stream to List View automatically through SignalR without page refresh.
+- **B143-163258** (ADO 163258) Street View is disabled in Portal settings. -> Hide the Street View icon on 360 Map.
+- **B143-163308** (ADO 163308) A mobile live video stream ends in Project Collects. -> Update correct video thumbnails automatically without a page refresh.
+- **B143-163313** (ADO 163313) Collect Details is loading. -> Display the appropriate loading state without a black page background.
+- **B144-163138** (ADO 163138) ANZCTC icon is selected in Sticky Note Marker Icon. -> Hide or disable Marker Color to preserve predefined icon colors; keep other icon sets’ existing customization.
+- **B144-163150** (ADO 163150) KML Network Link Create/Edit uses a 12-hour workspace setting. -> Use 1–12 with AM/PM for Expiry Hour, following workspace format.
+- **B144-163154** (ADO 163154) Device loses connectivity during a live stream in Main Collects. -> Retain interrupted stream panel and show the same connectivity warning as Project Collects; do not drop live/interrupted items when completed items coexist.
+- **B144-163157** (ADO 163157) Sticky Note icon is selected from ANZCTC, including a name duplicated in Surveillance. -> Retain ANZCTC predefined colors and original icon-set identity on save/reopen; Marker Color must not override them. Treat identical names in different icon sets as distinct; Surveillance retains configured color behavior.
+- **B144-163183** (ADO 163183) Live Stream Live Link is opened in mobile/tablet standalone PWA. -> Offer Refresh across all workspaces, with a 24px white icon centered in a 40px dark circular button aligned with Live badge. Latest comments restrict the button to PWA, and explain Try refreshing the page guidance is required for iPhone/Safari while Chrome automatically reloads.
+- **B144-163203** (ADO 163203) Manage Map Elements is searched with trailing spaces. -> Ignore or trim trailing spaces and keep Total, Geofences, Routes, Points of Interest, Overlays and Annotations counts consistent with filtered results.
+- **B144-163212** (ADO 163212) New KML Network Link Expiry Hour is used with 24-hour workspace format. -> Display hours 00–23, preserving selected/stored time and existing 12-hour behavior.
+- **B145-163135** (ADO 163135) Stronghold Stamp tooltips are shown. -> Use full consistent names Stronghold 1, Stronghold 2, etc. instead of mixed SH abbreviations.
+- **B145-163136** (ADO 163136) ANZCTC selectors contain duplicate White Side, NORTH or COMD POST icons. -> Show only one instance of each of those three icons in Stamp and Sticky Note selectors, per clarification.
+- **B145-163137** (ADO 163137) Sticky Note icon-set category back arrow is shown in LTR mode. -> Use left-facing chevron for category back navigation; comment reports corresponding reversed behavior for RTL.
+- **B146-162927** (ADO 162927) Project Controller Control Panel Filters is expanded. -> Show Collects, Devices and Map Elements filter items with corresponding checkboxes.
+- **B146-162955** (ADO 162955) Stamp/Sticky Note Surveillance and ANZCTC panels are populated. -> Preserve existing Surveillance icons and show complete supported ANZCTC symbols from reference; comment flags GPM/GPE order, missing FAP-M and SIERRA/green-side rendering.
+- **B146-163009** (ADO 163009) Display Attributes > Map Controls > Map Elements is enabled. -> Show the Map Elements toolbar on Controller Map.
+- **B147-162815** (ADO 162815) Pen annotation transparency/color changes and line drawing completes. -> Make transparency control opacity consistently and retain drawn lines after color changes and completed drag.
+- **B147-162838** (ADO 162838) New Project contains no Map Elements. -> Allow Annotation Mode to open regardless.
+- **B147-162900** (ADO 162900) Custom Timeframe playback From and To are empty. -> Show From Date is required. and To Date is required. rather than object serialization.
+- **B147-162901** (ADO 162901) Main Collects All Collect is rendered. -> Display correct title and unbroken layout.
+- **B148-162683** (ADO 162683) Map elements are filtered by all or type. -> Provide header filters rather than slide-out filtering for this story.
+- **B148-162684** (ADO 162684) User leaves and returns to map bookmark workflow. -> Retain unsaved bookmark changes so user can resume.
+- **B148-162698** (ADO 162698) Collect List/Split is reloaded after nondefault page size. -> Reset page-size selector and actual displayed rows consistently to default 10, per ticket expectation.
+- **B148-162735** (ADO 162735) Items per Page changes in Collects Split. -> Keep total item count unchanged while changing number shown per page.
+- **B148-162779** (ADO 162779) Project Start/End Date are set and Collects viewed. -> Show only Collects within Project date range.
+- **B148-162782** (ADO 162782) Device Collects List View shows pagination totals. -> Display correct total number of collects rather than only page-sized count.
+- **B149-162572** (ADO 162572) Dash Dot/Dotted/Inner Cordon line is rendered. -> Use small round evenly spaced dots between longer dash segments rather than elongated capsules.
+- **B149-162575** (ADO 162575) Device Collect Type filter is selected. -> Display only records matching selected Type.
+- **B149-162577** (ADO 162577) Inner Cordon Pen line is drawn. -> Match approved dash-and-dot pattern, spacing and proportions.
+- **B149-162582** (ADO 162582) Pen drawing with transparency such as 66 is saved. -> Preserve selected transparency after save instead of fully opaque output.
+- **B149-162592** (ADO 162592) Pen line style is selected. -> Show approved highlighted background/focus state so current selection is clear.
+- **B149-162593** (ADO 162593) Multiple Device Collect Type selections are reduced after scrolling. -> Update to all records matching remaining selected types without missing valid data or false empty state.
+- **B149-162596** (ADO 162596) Pen annotation is saved as Map Element and its details preview opened. -> Preserve line style/pattern, color, thickness and transparency rather than reverting to solid defaults.
+- **B149-162597** (ADO 162597) Video/Image filter is applied to Main Collect Split. -> Show each collect record once without duplicates.
+- **B149-162598** (ADO 162598) Shared mobile Audio/Video stream Live Link Map is viewed. -> Render correct device icon without broken/distorted image.
+- **B149-162600** (ADO 162600) Main Collect Map data is still loading during stream stop. -> Show No Results Found only after loading completes with empty results, not during loading.
+- **B149-162601** (ADO 162601) Main Collect stream appears in Split View. -> Render correct stream thumbnail without broken image.
+- **B149-162630** (ADO 162630) Map List View shows quick actions for device with valid phone number. -> Offer Chat icon consistently with other device quick actions.
+- **B149-162632** (ADO 162632) Device map popup shows status icon and elapsed time. -> Use consistent spacing between icon and time matching other device displays.
+- **B149-162644** (ADO 162644) Device Collects has no data. -> Center No collects icon/text vertically and horizontally in available content.
+- **B150-162521** (ADO 162521) Recipient opens emailed shared Audio/Video Live Link. -> Open link and display shared stream successfully.
+- **B150-162526** (ADO 162526) Map Element Detail/Edit form is displayed. -> Keep Save and Cancel fully visible/clickable without Access section covering them.
+- **B150-162543** (ADO 162543) Device Collects is empty. -> Center No collects icon/message horizontally and vertically in available content.
+- **B150-162546** (ADO 162546) Collects Created Date filter is applied in Project/Device Detail. -> Return only collects within selected Created date/range.
+- **B150-162550** (ADO 162550) User switches from sorted Main Collect List to Grid. -> Use Grid default newest Created order independent of List sorting.
+- **B150-162569** (ADO 162569) Pen line-style options appear in Dark Mode. -> Provide clearly visible previews with adequate contrast.
+- **B150-162570** (ADO 162570) Pen annotations are saved on Map. -> Keep saved drawings visible after Save.
+- **B151-162499** (ADO 162499) Main Collect Map has available data and no filters. -> Display available collects without false No Results Found message.
+- **B151-162502** (ADO 162502) Selected collect Download is clicked in Split Quick Actions. -> Download selected file successfully.
+- **B151-162506** (ADO 162506) Main Collect List sortable column is clicked. -> Sort data correctly ascending/descending.
+- **B151-162508** (ADO 162508) Image/Video collect is downloaded. -> Use correct filename corresponding to collect information and file type.
+- **B151-162509** (ADO 162509) Camera photo/video is captured and Late Collect reopened. -> Retain valid thumbnails rather than turning all black.
+- **B151-162513** (ADO 162513) Live Map receives new device location. -> Move marker to newest coordinates consistently with latest-location display, focus and breadcrumbs.
+- **B151-162517** (ADO 162517) Collect popup View is selected in Main Collect Map/Split. -> Open Audio/Video/Image content successfully without 404.
+- **B152-162433** (ADO 162433) Route is created or edited. -> Offer Follow streets or Draw manually, address/map selection, ordered destinations with reorder/edit/delete, generated street routing and manual point editing. Preview/save editable route; support specified line styles including repeated arrows, inner/outer cordons, bright yellow/brown, weight and t...
+- **B153-162386** (ADO 162386) Main Map Bookmarks/Tree Filter sections expand. -> Load and display available data/options rather than empty panel.
+- **B154-162332** (ADO 162332) Route line styles are defined. -> Exclude Free Form from Line Styles per BA clarification; distinguish drawing method from style. Mockup approval is historical.
+- **B154-162346** (ADO 162346) Main Collect Note search returns no matches. -> Show No Results Found instead of blank result area.
+- **B155-162289** (ADO 162289) Main Collect Map or Split opens first time. -> Load valid map rather than gray uninitialized surface.
+- **B155-162291** (ADO 162291) Main Collect Split renders Map and List. -> Show corresponding consistent collect data in both views.
+- **B155-162292** (ADO 162292) Search Area filter is applied in Main Collect Split. -> Show map-area filter tooltip with actual result count and provide Clear action.
+- **B155-162294** (ADO 162294) Main Collect applied filter is cleared. -> Show correct unfiltered data and remove stale No Results Found/Clear state.
+- **B155-162295** (ADO 162295) Main Collect map marker is clicked after Date Range filter. -> Open matching Collect popup.
+- **B155-162297** (ADO 162297) Video collect belongs to shared device in recipient workspace. -> Display corresponding thumbnail in Main Collect, including old collects flagged in comment.
+- **B155-162303** (ADO 162303) Project mobile video stream completes. -> Show corresponding thumbnails in Main Collects, Project Collects and Home Recent Collect.
+- **B156-162252** (ADO 162252) Playback Accuracy is enabled and advances or scrubs. -> Maintain one current-fix accuracy circle per device and update it rather than accumulating historical overlapping circles.
+- **B156-162259** (ADO 162259) User views report maps such as History. -> Allow adding map elements to report maps for frequently visited locations.
