@@ -282,7 +282,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 159519 | Closed | historical reported defect — PDF Continue action. | 
 159611 | Closed | historical reported defect — PDF Form deletion confirmation. | 
 159612 | Closed | superseded/non-defect report, excluded active defect regression — Superseded Submitted editing ... | 
-163474 | Active | historical reported defect — MCP access configuration gap. | 
+163474 |  |  | 
 156635 | Closed | historical reported defect — Rule malware attachment persists. | 
 156662 | Closed | historical reported defect — Large File upload stops. | 
 156615 | Closed | historical reported defect — Processing File absent from list. | 
@@ -2727,3 +2727,34 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162070 |  |  | 
 162068 |  |  | 
 162066 |  |  | 
+162065 |  |  | 
+162064 |  |  | 
+162063 |  |  | 
+162062 |  |  | 
+162061 |  |  | 
+162059 |  |  | 
+162058 |  |  | 
+162057 |  |  | 
+162056 |  |  | 
+162055 |  |  | 
+162054 |  |  | 
+162053 |  |  | 
+162052 |  |  | 
+162051 |  |  | 
+162050 |  |  | 
+162048 |  |  | 
+162047 |  |  | 
+162046 |  |  | 
+162045 |  |  | 
+162043 |  |  | 
+162042 |  |  | 
+162041 |  |  | 
+162040 |  |  | 
+162036 |  |  | 
+163678 |  |  | 
+163675 |  |  | 
+163672 |  |  | 
+163669 |  |  | 
+163657 |  |  | 
+163652 |  |  | 
+163649 |  |  | 

@@ -1,5 +1,131 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
+## 2026-11-08 17:04 - sync batch 163 (delta) (reviewed)
+
+Totals: rules 571 (+24), bug records 2755 (+31), gaps 823 (+6), dossiers 3895.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 : Resolved - historical reported defect — Boolean active validation message.
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+- 163543 :  - 
+
+New/updated dossiers (50): 160090, 160828, 161016, 161989, 162011, 162036, 162040, 162041, 162042, 162043, 162045, 162046, 162047, 162048, 162049, 162050, 162051, 162052, 162053, 162054, 162055, 162056, 162057, 162058, 162059, 162061, 162062, 162063, 162064, 162065, 163379, 163380, 163381, 163382, 163383, 163384, 163448, 163449, 163450, 163474, 163529, 163531, 163649, 163652, 163657, 163669, 163672, 163674, 163675, 163678
+
+Bug state changes (1):
+- 163474 : Active ->  - 
+
+New bug records (31):
+- 162036 |  | 
+- 162040 |  | 
+- 162041 |  | 
+- 162042 |  | 
+- 162043 |  | 
+- 162045 |  | 
+- 162046 |  | 
+- 162047 |  | 
+- 162048 |  | 
+- 162050 |  | 
+- 162051 |  | 
+- 162052 |  | 
+- 162053 |  | 
+- 162054 |  | 
+- 162055 |  | 
+- 162056 |  | 
+- 162057 |  | 
+- 162058 |  | 
+- 162059 |  | 
+- 162061 |  | 
+- 162062 |  | 
+- 162063 |  | 
+- 162064 |  | 
+- 162065 |  | 
+- 163649 |  | 
+- 163652 |  | 
+- 163657 |  | 
+- 163669 |  | 
+- 163672 |  | 
+- 163675 |  | 
+- 163678 |  | 
+
+New rules (24):
+- B162-162036 (ADO 162036 Project > Export Project Data > Reports > Reports requiring Device selection should allow navigation to Previe... -> For reports requiring at least one device (example Alerts) with No device fi...
+- B162-162040 (ADO 162040 Device > Log > CSV export has incorrect date format and malformed content depending on how the file is opened -> Device Log CSV Created date must follow configured workspace Date Format and use...
+- B162-162041 (ADO 162041 [Workspace RF → Create Rule] Note Submit option should be hidden -> Hide Note Submit option in Create Rule for Workspace RF. This workspace-type gate is separate from custom-role Note View gati...
+- B162-162042 (ADO 162042 [Project → Overview] Alert Note Submit displays an incorrect icon -> Project Overview Info/Action Note Submit alerts must show the icon corresponding to the alert type.
+- B162-162043 (ADO 162043 Projects > Project detail > Export project data > Devices > Exported file Devices Count Does Not Match UI -> Project Data exported Devices count must match actual project device membership, avo...
+- B162-162045 (ADO 162045 [Alert Center/ Project Alert → Info/Action Alert] Rule Name and Rule Subtitle filters do not display Note Subm... -> Info/Action Alerts Rule Name and Rule Subtitle filter options must include c...
+- B162-162046 (ADO 162046 [Alert Center → Note Submit Rule Alert] Alert Collect and Battery fields are missing -> Alert Center Note Submit alert details must display Alert Collect and Battery fields. Source does not def...
+- B162-162047 (ADO 162047 [Home → Recent Alert] Note Submit rule alert displays a blank icon -> Home Recent Alert Note Submit entries must show the correct alert icon rather than blank.
+- B162-162048 (ADO 162048 Manage User > Unable to delete user after selecting user – Error 405 -> Manage Users selected-user Delete must complete successfully under applicable authorization without HTTP 405. Source does...
+- B162-162050 (ADO 162050 Export Project Data > Reports > Multi-device report files are not organized by Device ID -> For multi-device report exports, each selected device must have a Device-ID subfolder with that devic...
+- B162-162051 (ADO 162051 Projects > Project detail > Devices/Map Elements > Export project data button does not open dialog on Devices ... -> Project Details Export Project Data action must open the dialog from both De...
+- B162-162052 (ADO 162052 Create Rule Note Submit > Newly created template is not automatically selected when Select Template is set to ... -> Note Submit Select Template Check All must automatically include newly creat...
+- B162-162053 (ADO 162053 Projects > Projects Detail > Export Project Data > Export allows unsupported format -> Original unsupported-format expectation was red banner and hidden Export, but the comment explicitly docum...
+- B162-162054 (ADO 162054 Team Details > Members > Newly added user is not displayed in Members list -> Successfully added Team users must immediately appear in Members with the assigned role rather than No users.
+- B162-162055 (ADO 162055 Export Project Data > Preview > Targets and Members section names do not use Settings > Customize labels -> Export Project Data must consistently use Settings Customize labels for Targets and M...
+- B162-162056 (ADO 162056 Export Project Data > Reports > Chat, Alerts, and Device Forward with no exportable data are missing from the ... -> Preview no-exportable-data warning must dynamically list every selected repo...
+- B162-162057 (ADO 162057 [Custom Role] Note column View permission is unchecked, but Create/Edit Rule still displays Note Submit -> Hide Note Submit in both Create and Edit Rule when custom-role Note View permission is...
+- B162-162058 (ADO 162058 Portal > Workspaces > [Workspace] > Configuration > Demo > Enable Push-to-Talk > Network request returns 400 e... -> Where Portal Workspace Configuration Demo exposes supported Push-to-Talk ena...
+- B162-162059 (ADO 162059 FEMA IPAWS > Export > Sent date does not follow configured Date Format and applied Date Range is missing from ... -> FEMA IPAWS Excel export must include applied Date Range in its header and fo...
+- B162-162061 (ADO 162061 [Dark Mode → Create/Edit Note] Normal and Sans Serif font styles are broken -> Create/Edit Note Normal and Sans Serif font styles must render correctly and consistently in Dark Mode.
+- B162-162062 (ADO 162062 [Dark Mode → Action Alert Detail] Icons are missing their colors -> Action Alert Detail Add Comment, Ready for Review Alert and Resolve Alert icons should retain appropriate visible colors in D...
+- B162-162063 (ADO 162063 Workspace Settings > 3rd Party Integrations > Push-to-Talk > Users > Add PTT User > Missing duplicate account ... -> Original ticket requests The selected Push-to-Talk User Account is already t...
+- B162-162064 (ADO 162064 Workspace Settings > 3rd Party Integrations > Push-to-Talk > Users > Add PTT User > Missing subscription limit... -> At exhausted PTT user subscriptions, Add PTT User must display: There are no...
+- B162-162065 (ADO 162065 [Create Rule → Note Submit] Flash and Repeat Audio Notification stop after page refresh while Action Alert rem... -> Note Submit Action Alert Flash While Unassigned and Repeat Audio must contin...
+
+New gaps (6):
+- B162-GAP-1 |  | - Source: ADO 162063. Duplicate-account validation request is contradicted by Not a bug comment despite Fixed and verified reason. Keep disputed status and avoid treating the reque...
+- B162-GAP-2 |  | - Source: ADO 162053. Comment supersedes original banner/hidden-Export expectation with available Export and omitted unsupported output. Confirm actual per-section format matrix se...
+- B162-GAP-3 |  | - Source: ADO 162036 and 162182. No device filter for device-required reports should reach Preview with blocking Error banner. This does not resolve earlier empty-specific-device N...
+- B162-GAP-4 |  | - Source: ADO 162058 and 162070. Portal Demo PTT enablement without HTTP 400 applies where supported; SRA Demo option removal is a separate workspace constraint. Exact type support...
+- B162-GAP-5 |  | - Source: ADO 162049, 162040 and 162046. Umbrella API task supplies no endpoint/test coverage; CSV source omits exact encoding/delimiter contract and viewer conversion diagnosis; a...
+- X-GAP-163 |  | ADO 163384 leaves Q8/Q9/Q12 open and records unauthorized-device, NotScan, infected, Track and side-by-side UI parity checks as not run. ADO 163652 awaits mobile app build 5.031 ve...
+
 ## 2026-11-08 16:12 - sync batch 161 (delta) (reviewed)
 
 Totals: rules 547 (+99), bug records 2724 (+474), gaps 817 (+80), dossiers 3859.

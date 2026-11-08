@@ -1,5 +1,9 @@
 # ADO digest - documented workflows (names only, not executed)
 
+## 
+- Ask ATLAS collect discovery and retrieval (ADO )
+- Operational Log live update (ADO )
+
 ## 01_Navigation_and_Common_UI.md
 - Open authorizedrecentDashboard (ADO 145568)
 - Browse Resource documents (ADO 158336)
