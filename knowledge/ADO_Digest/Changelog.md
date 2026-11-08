@@ -1,5 +1,176 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
+## 2026-11-08 21:26 - sync batch 170 (delta) (UNREVIEWED)
+
+Totals: rules 602 (+31), bug records 2822 (+67), gaps 830 (+7), dossiers 3975.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  CHANGED from Resolved - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+
+New/updated dossiers (149): 158091, 158151, 158627, 158785, 159096, 159347, 159785, 159971, 159975, 160114, 160260, 160411, 160504, 160619, 160733, 160817, 160876, 161006, 161037, 161047, 161090, 161114, 161358, 161510, 161682, 161688, 161704, 161878, 162186, 162308, 162320, 162329, 162331, 162672, 162673, 162821, 162852, 162999, 163061, 163164, 163178, 163179, 163180, 163253, 163289, 163291, 163307, 163315, 163321, 163390, 163423, 163424, 163425, 163426, 163427, 163428, 163429, 163447, 163459, 163477
+
+Bug state changes (17):
+- 158151 : New ->  - 
+- 161090 : New ->  - 
+- 161114 : New ->  - 
+- 161704 : New ->  - 
+- 162186 : New ->  - 
+- 162308 : New ->  - 
+- 162999 : New ->  - 
+- 163061 : Resolved ->  - 
+- 163164 : Resolved ->  - 
+- 163180 : Active ->  - 
+- 163253 : Resolved ->  - 
+- 163307 : New ->  - 
+- 163315 : New ->  - 
+- 163321 : New ->  - 
+- 163390 : New ->  - 
+- 163423 : Active ->  - 
+- 163509 : New ->  - 
+
+New bug records (67):
+- 158091 |  | 
+- 158627 |  | 
+- 158785 |  | 
+- 159096 |  | 
+- 159785 |  | 
+- 159971 |  | 
+- 160114 |  | 
+- 160411 |  | 
+- 160504 |  | 
+- 160817 |  | 
+- 160876 |  | 
+- 161358 |  | 
+- 163594 |  | 
+- 163595 |  | 
+- 163598 |  | 
+- 163599 |  | 
+- 163601 |  | 
+- 163604 |  | 
+- 163605 |  | 
+- 163609 |  | 
+- 163610 |  | 
+- 163611 |  | 
+- 163612 |  | 
+- 163614 |  | 
+- 163615 |  | 
+- 163616 |  | 
+- 163617 |  | 
+- 163618 |  | 
+- 163619 |  | 
+- 163620 |  | 
+- 163621 |  | 
+- 163622 |  | 
+- 163623 |  | 
+- 163624 |  | 
+- 163625 |  | 
+- 163626 |  | 
+- 163627 |  | 
+- 163628 |  | 
+- 163629 |  | 
+- 163630 |  | 
+
+New rules (285):
+- B005-ATLAS-01 (ADO 163379 Organization/Project/Subsite Collect list through MCP -> Return manifest and opaque resourceKey using existing screen scope/filters/headers, isHidden=0, paging/order, date range and collectType...
+- B005-ATLAS-02 (ADO 163384 Device Collects facet -> Use entity_get(device, facet collects) with target IDs, isHidden=0, paging/search/UTC range/types; do not send subsite/project/status. Return metadata and opaque resour...
+- B005-ATLAS-03 (ADO 163385 Accepted media contract from 5 October 2026 -> resource_get(key,representation) returns authorized representation. Image at/under 64 KiB inline; original file returns ticket+transferUrl without...
+- B005-ATLAS-04 (ADO 163382 Map-linked files/resources -> Structured map geometry/metadata may be returned; linked binary content uses opaque key and call-time user/workspace/permission checks; no storage path/unrestricte...
+- B005-DEVICE-01 (ADO 158680 Milestone camera Collects -> Documented task requests Share Live Link, Add Note, Download/Export and Delete with EdgeVis-aligned UI.
+- B005-DEVICE-02 (ADO 160462 Milestone recording Collects -> Support start/stop Collect recording using Genetec-aligned approach.
+- B005-DEVICE-03 (ADO 163291 Automatic Collects on Calls web/device-template configuration -> Features single-select offers device-available media collect types plus None; default None. Device templates may set the option....
+- B005-DEVICE-04 (ADO 161109 SRA Smartwatch Collects configuration -> 161108 requests Config Features Collects for Plus Smartwatch enrolled in SRA like Plus workspace. 161109 discussion references version gating and a repo...
+- B005-KAI-01 (ADO 158608 Build chatbot device-help knowledge -> Proposal exports command/config field-level help snapshot per release/environment, scoped to public and environment-private device models; exported files ...
+- B006-AUDIT-01 (ADO 163123 Security Role save auditing proposal -> Record affected role/setting/previous/new values/modifying user/time; one event per role save. Access Control report summary plus View Details table of e...
+- B006-SCALE-01 (ADO 162358 Evaluate large Project export safeguards -> Task requests review of explicit device-filter choice, content counts/approx size where feasible, large-export warning, splitting/limits and duplicat...
+- B006-SCALE-02 (ADO 162358 Engineering-reported backend safeguards (comment12589085) -> Comment reports atomic single-job claim, recovery, Start/Processing → Completed/Error, protect active export folders from expiry, bl...
+- B007-SCOPE-01 (ADO 162679 SRA hashing enhancement scope -> Discovery story explicitly changed from live-upload integrity hashing to implementing existing Plus-style export/download hash/password protection in SRA.
+- B009-DEVICE-01 (ADO 158177 Tracker queue records -> Queued waiting send; Awaiting Ack sent awaiting response; Processed response or none required; Timeout queue limit automatically cancelled; Cancelled by user; Failed er...
+- B009-DEVICE-02 (ADO 158177 Tracker queue live refresh per technical comment -> Poll every3 seconds while Command tab active; stop on exit/destroy. ETag after successful response;200 update rows/token,304 keep rows withou...
+- B009-DEVICE-03 (ADO 159346 Tracker Command tab layout -> Command panel full width, Command Queue below full width. Wrap Command text; User Name last visible column and included in export.
+- B009-DEVICE-04 (ADO 162604 Archived/inactive/deleted device -> Command tab and Command Queue export accessible; prevent new command submission.
+- B009-DEVICE-05 (ADO 161285 SRA smartphone device/config template -> Hide Cancel SOS and Emergency Contacts, Map, PIN Codes, SOS, Home whole sections; hide Features Activity/Chat/Files/Home/Sign In. Hidden configs disable...
+- B009-DEVICE-06 (ADO 158332 PR500/PR510 schedule -> Configure modem per hour/day and apply selected hour, next N hours, same hour all days, whole day/week; display last successfully applied. No Data Con setting or Network...
+- B009-DEVICE-07 (ADO 158613 PR400/450 schedule presentation -> Display UTC Time On by default,12-hour AM/PM UTC/local labels; grid includes short modem text plus A/U/G network abbreviation. Include Vox Off (after15min no ...
+- B009-DEVICE-08 (ADO 160807 Scheduler help/warnings -> Correct warning text: The device will not be accessible during the selected timeframe. PR500 legend help also appears on Apply Settings radio hover. Additional No Con...
+- B009-DEVICE-09 (ADO 160809 Command/Config help tooltip -> Preserve CRLF/LF/CR line-break semantics and intentional blank lines from stored description through API/UI; wrap long lines within existing width; single-line un...
+- B009-DEVICE-10 (ADO 158055 Smartphone/Smartwatch SOS countdown -> Web and app4.7+ only; first setting in SOS, then remaining settings alphabetical. Single-select No Delay,3 Seconds,5 Seconds,10 Seconds; zero supported. C...
+- B009-DEVICE-11 (ADO 157626 Device Notes feature -> Notes switch enables/disables device feature; device-template configurable, alphabetical Features placement; mobile user must sign in to see Notes.
+- B009-NOTE-01 (ADO 162321 Create or edit Project Note -> New Note action with no selected rows offers Standard or Operational Log. Dialog titles New Note/Edit Note/New Operational Log/Edit Operational Log follow type an...
+- B009-NOTE-02 (ADO 162322 Operational Log overall information -> Info tab reuses Standard Note title/content, template fields/validation, optional Warrant workflow and read-only available creator/dates. Template/Warrant...
+- B009-NOTE-03 (ADO 162322 Add entry and revisions -> Entry has Date & Time default now, large Note, existing Collect or uploaded media, media description, automatic creator/created timestamp. Revision creates a new vers...
+- B009-NOTE-04 (ADO 162322 Operational Log table/search/filter -> Table only; columns Created Date & Time, Note, Creator, Collect Name/Type. Keyword search Note; filters Creator, date/range, has-media; hover truncated No...
+- B009-NOTE-05 (ADO 162322 Multiple Collects in entry -> One table row per entry; full comma-separated Collect names and corresponding types in matching order, repeated types retained; every name selectable and opens Col...
+- B009-NOTE-06 (ADO 160056 Workspace admin defines Note Template custom fields -> Define label/type, optional help/default/placeholder, required flag, display order, editable/read-only, selection options, calculation and...
+- B010-DEVICE-01 (ADO 158614 PR500/510 schedule UI -> Display UTC Time defaults On; UTC/local12-hour AM/PM labels; modem states Modem On, Data On, No Con, Record Off, Modem Off, Off appear as short text in colored grid cel...
+- B010-DEVICE-02 (ADO 160849 French scheduler translation -> Translate legend except parenthetical state codes, Display UTC Time, table headers including day abbreviations, dialog descriptions except state codes, Apply Set...
+- B010-DEVICE-03 (ADO 159423 Command tab across devices -> Command panel first and full width; Command Queue full width below; Command text wraps to show full name/description.
+- B010-DEVICE-04 (ADO 158019 Device Command help -> Restore contextual command help from static database fields, analogous to Config help.
+- B010-DEVICE-05 (ADO 155647 Persist Collects Location -> Store selected project/subsite as device config and push on mobile sign-in; preserve accessible non-home selection across sessions and device home moves. Web read-o...
+- B010-DEVICE-06 (ADO 155647 Selected Collect destination becomes unavailable -> Permission loss/deleted/inactive selected destination resets to home; restoring permission does not automatically restore old selection. Earl...
+- B010-DEVICE-07 (ADO 156027 Smartphone rotate map config -> Rotate Map to Travel Direction switch aligns map with active device own direction or locked-on device direction; device-template configurable and alphabetically ...
+- B010-DEVICE-08 (ADO 156472 Activity feature switch -> Enable shows Activity navigation icon/mobile messages; disable hides icon. Device-template configurable; alphabetical Features placement with help Display activity me...
+- B010-DEVICE-09 (ADO 157621 Help feature switch -> Enable/disable device Help; device-template configurable; alphabetically within Features.
+- B010-NOTE-01 (ADO 159133 Project Notes list description search -> User can search Notes list by description to find a Note.
+
+New gaps (7):
+- X-GAP-164 |  | ADO 163543 explicitly says the apostrophe-search expectation needs BA confirmation. ADO 161704 (Create Task List view-page audit) and ADO 162308 (large export missing from Activity...
+- X-GAP-165 |  | ADO 158151 retains PTZ command-success logs without camera response and a historical R5.0 deferral; ADO 159785 describes a known SignalR annotation reload issue for future improvem...
+- X-GAP-166 |  | ADO 163666 says release videos are unpublished; distinguish content readiness from a player defect. ADO 163684 reports RCMP startup routing on historical on-premises versions witho...
+- X-GAP-167 |  | ADO 163291 reports Web testing but later asks whether Fun Slots side-loaded CP02 5.0.2 was used. Mobile compatibility remains unproven. Widget stories ADO 163424-163429 are develop...
+- X-GAP-168 |  | ADO163553 and ADO163514 have no detailed behavior/proof in fetched fields. French route translation examples are suggestions; confirm approved terminology and dynamic custom labels...
+- X-GAP-169 |  | Legacy ADO21338 was created in2019 and contains ambiguous Access Tab wording. Rules from it are legacy and must not be treated as current R5.0 requirements. | 
+- X-GAP-170 |  | ADO163615 requires feature visibility for unregistered devices consistent with template and supported application capability. Confirm supported Fun Slots R5.0+ gating; do not gener...
+
 ## 2026-11-08 17:04 - sync batch 163 (delta) (reviewed)
 
 Totals: rules 571 (+24), bug records 2755 (+31), gaps 823 (+6), dossiers 3895.

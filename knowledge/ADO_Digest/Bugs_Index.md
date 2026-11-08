@@ -10,7 +10,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163394 | Closed | Saved View confirmation wording | Personal dashboard deletion confirmation describes it as shared.
 163396 | Closed | Expired status display regression | Status column blank for expired Reach add-on.
 163398 | Closed | Scheduled send entitlement regression | Events scheduled before expiry reportedly send after Reach expires.
-163423 | Active | Active ONVIF edit/save regression | Existing camera PTZ JSON cannot be parsed; edit/save null reference and blank frontend popup.
+163423 |  |  | 
 163433 | Closed | Expired-license Activity regression | Activity keeps Respond to Broadcast items; opening keeps loading while API returns ACCESS_DENIED.
 163458 | Closed | historical Scope/Tracker regression | Reporting tracker visible alone becomes No results found when All accessible devices selected.
 163372 |  | historical reported Auto Fit row-footprint defect; prior ADO state Active (Batch 002 snapshot, ... | 
@@ -46,15 +46,15 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162776 | Closed | historical reported defect — Custom Range missing End Date. | 
 162805 | Closed | historical reported defect — Template Custom End Date not required. | 
 162307 | Closed | historical reported defect — Project export relative periods use time-of-day. | 
-162308 | New | reported issue; diagnosis unresolved — Large export Activity delay — diagnosis unresolved. | 
+162308 |  |  | 
 163349 | Closed | historical reported defect — Genetec Overview Collects absent. | 
 163387 | Closed | historical reported defect — Inactive Genetec remains in Scope. | 
 163494 | Resolved | historical reported defect — Stopped recording still marked Live. | 
 163495 | Active | historical reported defect — Recorded video thumbnail absent. | 
-158151 | New | historical reported defect — EdgeVis PTZ/zoom/input defects. | 
-161090 | New | historical reported defect — RTMP stream interruption. | 
-161114 | New | historical reported defect — Recording interval versus live delay. | 
-163061 | Resolved | historical reported defect — Stalled body blocks camera coordination. | 
+158151 |  |  | 
+161090 |  |  | 
+161114 |  |  | 
+163061 |  |  | 
 163100 | Closed | historical reported defect — Mixed tracker/camera Scope hides Collects. | 
 163217 | Closed | historical reported defect — Permitted restricted camera missing from Scope. | 
 156921 | Closed | historical reported defect — Shared-device SOS cancellation requires reload. | 
@@ -64,13 +64,13 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 161003 | Closed | historical reported defect — Nonactive device schedule remains visible. | 
 161390 | Closed | historical reported defect — iPad/iPhone scheduler warnings clipped. | 
 160911 | Closed | historical reported defect — French day abbreviations inconsistent. | 
-163321 | New | historical reported defect — Original entry versions missing. | 
+163321 |  |  | 
 163329 | Closed | historical reported defect — Revision media description missing. | 
 163333 | Closed | historical reported defect — Download All missing stream media. | 
 163336 | Closed | historical reported defect — Project Notes Excel omits list fields. | 
 163455 | Closed | historical reported defect — Whitespace-only Note title saved. | 
 163070 | Closed | retired requirement report, not active defect regression — User-record columns request retired. | 
-163307 | New | historical reported defect — Unsaved Operational Log export policy conflict. | 
+163307 |  |  | 
 163306 | Closed | historical reported defect — Collect Name +N truncation. | 
 163110 | Closed | historical reported defect — CSV missing corresponding Collect types. | 
 163111 | Closed | historical reported defect — Excel absent from Log export. | 
@@ -105,7 +105,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163323 | Closed | historical reported defect — Applied filter ignores workspace accent. | 
 163327 | Closed | historical reported defect — Date range only opens through icon. | 
 163344 | Closed | historical reported defect — Dots and extra column in selected Collects. | 
-162186 | New | historical reported defect — Chat permission options unselectable. | 
+162186 |  |  | 
 162656 | Closed | historical reported defect — Existing Project Actions defaults All. | 
 163208 | Closed | historical reported defect — Dashboard Delete shown without edit/delete rights. | 
 163434 | Closed | historical reported defect — C2 mode/type visibility wrong. | 
@@ -159,7 +159,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 157445 | New | historical reported defect — Task Activity color not updated; New report. | 
 158255 | Closed | historical reported defect — Rule-generated task Activity color stale. | 
 161095 | Closed | superseded/non-defect report, excluded active defect regression — Unsupported assignment replac... | 
-161704 | New | historical reported defect — CreateTaskList ViewPage audit gap; New report. | 
+161704 |  |  | 
 160368 | Closed | historical reported defect — Camera VMS task reassign/reload denial. | 
 157053 | Closed | historical reported defect — Shared device duplicate task list across projects. | 
 157056 | Closed | historical reported defect — Shared device cross-project task merge. | 
@@ -241,7 +241,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 160458 | Closed | historical reported defect — Overview versus Files PDF Form permissions. | 
 159670 | Closed | superseded/non-defect report, excluded active defect regression — Required-field metadata non-d... | 
 160130 | Closed | historical reported defect — Submitted PDF Form required fields. | 
-163253 | Resolved | historical reported defect — Office Resource download fallback. | 
+163253 |  |  | 
 159171 | Closed | historical reported defect — Resource direct URL role bypass. | 
 159516 | Closed | historical reported defect — PDF Form Quick Actions. | 
 163197 | Closed | historical reported defect — Resource View 404. | 
@@ -313,11 +313,11 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163490 | Closed | historical reported defect — Mobile widget order. | 
 163500 | Closed | historical reported defect — Mobile viewing-message contrast. | 
 163503 | Resolved | historical reported defect — Consistent disabled-authoring explanation. | 
-163180 | Active | historical reported defect — Breakpoint recovery. | 
+163180 |  |  | 
 163497 | Closed | historical reported defect — C2 smartphone actions permission. | 
 163361 | Closed | historical reported defect — C2 widget permission. | 
-162999 | New | superseded/non-defect report, excluded active defect regression — Superseded template inactive-... | 
-163509 | New | historical reported defect — Expired Reach response page loading. | 
+162999 |  |  | 
+163509 |  |  | 
 163229 | Closed | historical reported defect — Broadcast response audit missing. | 
 163501 | Closed | historical reported defect — Audit Category/Priority labels. | 
 163461 | Closed | historical reported defect — Edit scheduled Broadcast. | 
@@ -394,7 +394,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162774 | Closed | historical reported defect — Sent Date export time. | 
 162585 | Closed | historical reported defect — Broadcast PDF hashing. | 
 162944 | Closed | historical reported defect — Recipient List selection fields. | 
-163164 | Resolved | historical reported defect — Boolean active validation message. | 
+163164 |  |  | 
 162359 | Closed | historical reported defect — Recipient List all-smartphone label. | 
 162269 | Closed | historical reported defect — Recipient List duplicate-name helper. | 
 162273 | Closed | historical reported defect — Recipient List Export action. | 
@@ -611,7 +611,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163266 | Closed | historical reported defect — Create Dashboard – Step 2 (Layout): Background Color Is Inconsiste... | 
 163305 | Closed | historical reported defect — Interactive dashboard > Command & Control Widget > Changing the Sm... | 
 163311 | Closed | historical reported defect — Interactive Dashboard > Command & Control Widget > Camera image fa... | 
-163315 | New | historical reported defect — Dashboard List > Assigned Interactive Dashboards Unexpectedly Chan... | 
+163315 |  |  | 
 163324 | Closed | superseded/non-defect report, excluded active defect regression — [Dashboard] User with Viewer ... | 
 163328 | Closed | historical reported defect — Dashboard > Control & Command > Last Location Displays Incorrect S... | 
 163332 | Closed | historical reported defect — Interactive Dashboard > Control & Command Widget Flashes Devices W... | 
@@ -638,7 +638,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163357 | Closed | historical reported defect — Create/Edit Interactive Dashboard > Collect Widget Is Available Wi... | 
 163360 | Closed | historical reported defect — Interactive dashboard >Command & Control > Camera live preview bre... | 
 163363 | Resolved | historical reported defect — Map / Controller / Dashboard > Stop Tracking Icon Displays Incorre... | 
-163390 | New | historical reported defect — [Note] Interactive Dashboard > Device Tracker Quick Actions Do Not... | 
+163390 |  |  | 
 163520 | Active | historical reported defect — Dashboard > Resize Desktop Window > Authoring Restriction Message ... | 
 162781 | Closed | historical reported defect — [Edit Dashboard → All Widgets → Customize Toolbar] Added actions a... | 
 162956 | Closed | historical reported defect — [Dashboard → Collect Widget] Collect Data Is Not Displayed While t... | 
@@ -2758,3 +2758,70 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163657 |  |  | 
 163652 |  |  | 
 163649 |  |  | 
+163633 |  |  | 
+163619 |  |  | 
+161358 |  |  | 
+160876 |  |  | 
+160817 |  |  | 
+160504 |  |  | 
+160411 |  |  | 
+160114 |  |  | 
+159971 |  |  | 
+159785 |  |  | 
+159096 |  |  | 
+158785 |  |  | 
+158627 |  |  | 
+158091 |  |  | 
+163666 |  |  | 
+163665 |  |  | 
+163671 |  |  | 
+163670 |  |  | 
+163659 |  |  | 
+163655 |  |  | 
+163648 |  |  | 
+163642 |  |  | 
+163626 |  |  | 
+163618 |  |  | 
+163611 |  |  | 
+163610 |  |  | 
+163599 |  |  | 
+163598 |  |  | 
+163673 |  |  | 
+163654 |  |  | 
+163595 |  |  | 
+163668 |  |  | 
+163667 |  |  | 
+163658 |  |  | 
+163656 |  |  | 
+163646 |  |  | 
+163645 |  |  | 
+163640 |  |  | 
+163635 |  |  | 
+163634 |  |  | 
+163605 |  |  | 
+163632 |  |  | 
+163651 |  |  | 
+163653 |  |  | 
+163643 |  |  | 
+163623 |  |  | 
+163629 |  |  | 
+163620 |  |  | 
+163617 |  |  | 
+163616 |  |  | 
+163630 |  |  | 
+163644 |  |  | 
+163650 |  |  | 
+163622 |  |  | 
+163628 |  |  | 
+163594 |  |  | 
+163627 |  |  | 
+163647 |  |  | 
+163624 |  |  | 
+163625 |  |  | 
+163612 |  |  | 
+163621 |  |  | 
+163609 |  |  | 
+163614 |  |  | 
+163601 |  |  | 
+163604 |  |  | 
+163615 |  |  | 

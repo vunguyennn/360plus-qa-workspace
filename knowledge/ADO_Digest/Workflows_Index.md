@@ -1,8 +1,22 @@
 # ADO digest - documented workflows (names only, not executed)
 
 ## 
-- Ask ATLAS collect discovery and retrieval (ADO )
+- Broadcast recipient search and expired-license response (ADO )
+- Playback Settings disputed reproduction (ADO )
+- AD group removal and Sync Now (ADO )
+- Live-link continuity and device popups (ADO )
+- Broadcast live-link device identity parity (ADO )
+- Collect project scope and map visibility (ADO )
+- KAI indexing (ADO )
+- Smartphone log export with hashing (ADO )
+- Route create/edit regression (ADO )
+- Collect stream lifecycle regression (ADO )
 - Operational Log live update (ADO )
+- Broadcast recipients and translated response (ADO )
+- Ask ATLAS collect discovery and retrieval (ADO )
+- Auto Fit saved-row completion (ADO )
+- Dashboard layout and persisted controls regression (ADO )
+- Stops chronology regression (ADO )
 
 ## 01_Navigation_and_Common_UI.md
 - Open authorizedrecentDashboard (ADO 145568)

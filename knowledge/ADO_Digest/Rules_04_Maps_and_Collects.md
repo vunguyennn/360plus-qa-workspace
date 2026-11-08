@@ -78,3 +78,6 @@ Machine-extracted from ADO requirements and historical reports (not tested, not 
 - **B155-162303** (ADO 162303) Project mobile video stream completes. -> Show corresponding thumbnails in Main Collects, Project Collects and Home Recent Collect.
 - **B156-162252** (ADO 162252) Playback Accuracy is enabled and advances or scrubs. -> Maintain one current-fix accuracy circle per device and update it rather than accumulating historical overlapping circles.
 - **B156-162259** (ADO 162259) User views report maps such as History. -> Allow adding map elements to report maps for frequently visited locations.
+- **MAP-01** (ADO 162672) Ranging requested -> Both Commander Unit and Remote Device must support ranging. Source lists B71R CU and B801 Tri-Bearer [REDACTED], with B631R/B63R integration in R5.0. Support one-shot or repeated ranging from one CU; group ranging is out of R5.0 scope.
+- **MAP-02** (ADO 162673) Start Ranging from device details box -> Display received ranging data from that point forward as circles centered on commander, radius equal to returned distance.
+- **MAP-03** (ADO 162673) Reset or Stop Ranging -> Reset removes displayed data then adds new incoming data; Stop removes displayed data and does not add new data.

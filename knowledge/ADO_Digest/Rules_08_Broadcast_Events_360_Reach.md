@@ -7,3 +7,4 @@ Machine-extracted from ADO requirements and historical reports (not tested, not 
 - **B145-163118** (ADO 163118) Operator composes a follow-up for an active Broadcast Event originally sent with Response Mode None. -> Allow changing Response Mode to Standard Response; preserve Questionnaire follow-up restrictions and non-editable-event restrictions.
 - **B150-162559** (ADO 162559) Activity Questionnaire renders required questions. -> Keep Required badges compact and consistently sized/aligned without excessive wrapping or distortion.
 - **B153-162380** (ADO 162380) Create Broadcast Recipients includes all workspace smartphones. -> Disable individual Smartphone selection while Include all workspace smartphones is checked.
+- **REACH-01** (ADO 161037) Broadcast Event use -> Documented purpose: create/send/monitor/manage events using Recipient Lists and configurable Questionnaires.
