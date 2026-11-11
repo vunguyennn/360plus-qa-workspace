@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+    <Document>
+      <name>Map Elements</name>
+      <Style id="red">     <LineStyle>   <color>7d0000ff</color>      <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d0000ff</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon>  <color>ff0000ff</color>   </IconStyle>   </Style>        
+ <Style id="blue">     <LineStyle>   <color>7dff0000</color>      <width>4</width>      </LineStyle>      <PolyStyle>        <color>4dff0000</color>      </PolyStyle> <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ffff0000</color>   </IconStyle>   </Style>        
+ <Style id="green">     <LineStyle>   <color>7d008000</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d008000</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff008000</color>   </IconStyle>  </Style>        
+ <Style id="pink">     <LineStyle>   <color>7dcbc0ff</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4dcbc0ff</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ffcbc0ff</color>   </IconStyle>  </Style>        
+ <Style id="magenta">     <LineStyle>   <color>7dff00ff</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4dff00ff</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ffff00ff</color>   </IconStyle>  </Style>        
+ <Style id="purple">     <LineStyle>   <color>7d800080</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d800080</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff800080</color>   </IconStyle>  </Style>        
+ <Style id="indigo">     <LineStyle>   <color>7d82004b</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d82004b</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff82004b</color>   </IconStyle>  </Style>        
+ <Style id="teal">     <LineStyle>   <color>7d808000</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d808000</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff808000</color>   </IconStyle>  </Style>        
+ <Style id="lime">     <LineStyle>   <color>7d00ff00</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d00ff00</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff00ff00</color>   </IconStyle>  </Style>        
+ <Style id="yellow">     <LineStyle>   <color>7d00ffff</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d00ffff</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff00ffff</color>   </IconStyle>  </Style>        
+ <Style id="amber">     <LineStyle>   <color>7d00bfff</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d00bfff</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff00bfff</color>   </IconStyle>  </Style>        
+ <Style id="orange">     <LineStyle>   <color>7d00a5ff</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d00a5ff</color>      </PolyStyle> <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff00a5ff</color>   </IconStyle>   </Style>        
+ <Style id="white">     <LineStyle>   <color>7dffffff</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4dffffff</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ffffffff</color>   </IconStyle>  </Style>        
+ <Style id="lightgrey">     <LineStyle>   <color>7dd3d3d3</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4dd3d3d3</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ffd3d3d3</color>   </IconStyle>  </Style>        
+ <Style id="darkgrey">     <LineStyle>   <color>7da9a9a9</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4da9a9a9</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ffa9a9a9</color>   </IconStyle>  </Style>        
+ <Style id="black">     <LineStyle>   <color>7d000000</color>     <width>4</width>      </LineStyle>      <PolyStyle>        <color>4d000000</color>      </PolyStyle>  <IconStyle> <Icon> <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href> </Icon> <color>ff000000</color>   </IconStyle>  </Style>        
+ 
+<Placemark>
+    <name>AI_QA_TEST_ROUTE_EXP_1110_IMP</name>
+    <description></description>
+    <styleUrl>#blue</styleUrl><ExtendedData xmlns="http://www.opengis.net/kml/2.2"><Data name="lineOpacity"><value>0.5</value></Data><Data name="lineStyle"><value>outer_cordon</value></Data><Data name="lineWidth"><value>20</value></Data><Data name="method"><value>Draw Manually</value></Data><Data name="metaData"><value></value></Data><Data name="destinations"><value>[{"order":1,"placeName":"","address":"138 E Flagler St, Miami, FL, 33131, USA","latitude":25.773865,"longitude":-80.191162,"directions":""},{"order":2,"placeName":"","address":"333 Biscayne Blvd Way, Miami, FL, 33131, USA","latitude":25.771438,"longitude":-80.188123,"directions":"25.773865,-80.191162|25.774240000000002,-80.19119|25.77429,-80.18901000000001|25.771700000000003,-80.18892000000001|25.77173,-80.18867|25.77174,-80.18813|25.771438,-80.188123"},{"order":3,"placeName":"","address":"400 SE 2nd Ave, Miami, FL, 33131, USA","latitude":25.770809,"longitude":-80.190924,"directions":"25.771438,-80.188123|25.77174,-80.18813|25.77176,-80.18752|25.771800000000002,-80.18738|25.771860000000004,-80.18731000000001|25.772440000000003,-80.18738|25.772550000000003,-80.18743|25.772640000000003,-80.18759|25.772660000000002,-80.18762000000001|25.772650000000002,-80.18820000000001|25.772660000000002,-80.18847000000001|25.772610000000004,-80.19009000000001|25.772620000000003,-80.19019|25.77138,-80.19015|25.77127,-80.19033|25.771440000000002,-80.19053000000001|25.771330000000003,-80.19063000000001|25.771230000000003,-80.19064|25.7711,-80.19053000000001|25.770809,-80.190924"}]</value></Data></ExtendedData>    <LineString>
+        <coordinates>
+        -80.191162,25.773865
+-80.19119,25.774240000000002
+-80.18901000000001,25.77429
+-80.18892000000001,25.771700000000003
+-80.18867,25.77173
+-80.18813,25.77174
+-80.188123,25.771438
+-80.18813,25.77174
+-80.18752,25.77176
+-80.18738,25.771800000000002
+-80.18731000000001,25.771860000000004
+-80.18738,25.772440000000003
+-80.18743,25.772550000000003
+-80.18759,25.772640000000003
+-80.18762000000001,25.772660000000002
+-80.18820000000001,25.772650000000002
+-80.18847000000001,25.772660000000002
+-80.19009000000001,25.772610000000004
+-80.19019,25.772620000000003
+-80.19015,25.77138
+-80.19033,25.77127
+-80.19053000000001,25.771440000000002
+-80.19063000000001,25.771330000000003
+-80.19064,25.771230000000003
+-80.19053000000001,25.7711
+-80.190924,25.770809
+        </coordinates>
+    </LineString>
+</Placemark>
+</Document>
+</kml>
