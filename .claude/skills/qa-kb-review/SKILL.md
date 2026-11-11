@@ -7,7 +7,7 @@ description: Review daily updates of the ADO knowledge folder F:\360Plus_QA_Know
 
 Flow (token-cheap: never read the whole source folder):
 1. **Detect/sync** - `knowledge\tools\preflight.ps1` runs `kb_sync.ps1 -Check`; if the source changed it rebuilds `knowledge\ADO_Digest\` and prepends an entry to `ADO_Digest\Changelog.md` marked `(UNREVIEWED)`. Manual: `kb_sync.ps1` (or `-Force`).
-2. **Read only the newest UNREVIEWED entry** (first 40 lines of `Changelog.md`): totals, watchlist states (`knowledge\ado_watchlist.txt`), bug state changes, new bugs/rules/gaps, new dossiers. Older entries only if several are UNREVIEWED.
+2. **Read only the newest UNREVIEWED entry** (first 40 lines of `Changelog.md`). Start with **Affected notes**: these are our `knowledge\*.md` files that cite an ID whose source changed. Re-check only those files, not the whole knowledge folder. Then read the watchlist (only changed items are listed), bug state and text changes, new bugs/rules/gaps, and dossiers whose content changed. Dossier changes are hash-confirmed (`ADO_Digest\.dossier_hash.json`), so a rewrite with no content change is not listed. Entries marked `(auto-reviewed: no content delta)` need nothing. Read older entries only if several are UNREVIEWED.
 3. **Triage**
    - Watchlist bug changed state, or new bug in a module we test: re-read the live ADO item (one `workitemsbatch`, `references\ado-rest-snippets.md` of qa-azure-bug-filing); update `Coverage_Matrix_*`, `Open_BA_Questions.md`, `Decisions.md` if it answers a question.
    - New/changed rules in the module of the current task: open the one line with `kb_lookup.ps1 <id>` (dossier) and compare to `Audit_Log_Format.md` / Broadcast notes; fix our notes.

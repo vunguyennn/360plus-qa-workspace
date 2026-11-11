@@ -191,7 +191,9 @@ if (-not $changed.Count -and -not $removed.Count) { "Test Cases: khong doi ($($f
 if ($baseline) { $addIds = @() }
 function Lst($a, $n) { if ($a.Count -gt $n) { (($a | Select-Object -First $n) -join ', ') + " ... (+$($a.Count - $n))" } else { $a -join ', ' } }
 $e = New-Object Text.StringBuilder
-[void]$e.AppendLine("## $(Get-Date -Format 'yyyy-MM-dd HH:mm') - $(if($baseline){'baseline'}else{'delta'}) (UNREVIEWED)")
+# file doi (mtime/size) nhung khong co case nao them/sua/xoa -> khong bat agent duyet
+$tcMark = if ($baseline -or $addIds.Count -or $chgIds.Count -or $delIds.Count -or $removed.Count) { '(UNREVIEWED)' } else { '(auto-reviewed: no case delta)' }
+[void]$e.AppendLine("## $(Get-Date -Format 'yyyy-MM-dd HH:mm') - $(if($baseline){'baseline'}else{'delta'}) $tcMark")
 [void]$e.AppendLine('')
 [void]$e.AppendLine("Files: added $($added.Count) [$($added -join ', ')], edited $($edited.Count) [$($edited -join ', ')], removed $($removed.Count) [$($removed -join ', ')]. Total cases $($newRows.Count).")
 if (-not $baseline) {

@@ -12,6 +12,7 @@ $tool = 'F:\Claude\knowledge\tools'
 $stateFile = "$dig\.sync_state.json"
 $log = "$dig\Changelog.md"
 $watchFile = 'F:\Claude\knowledge\ado_watchlist.txt'
+$ws = 'F:\Claude'
 $utf8 = New-Object Text.UTF8Encoding($false)
 function Say($m) { if (-not $Quiet) { Write-Output $m } }
 
@@ -53,7 +54,7 @@ function Read-Digest([string]$dir) {
     }
   }
   $p = Join-Path $dir 'Bugs_Index.md'
-  if (Test-Path $p) { foreach ($l in [IO.File]::ReadAllLines($p, [Text.Encoding]::UTF8)) { $m = [regex]::Match($l, '^(\d+) \| ([^|]*) \| ([^|]*) \| (.*)$'); if ($m.Success) { $d.bugs[$m.Groups[1].Value] = @{ state = $m.Groups[2].Value.Trim(); cls = $m.Groups[3].Value.Trim() } } } }
+  if (Test-Path $p) { foreach ($l in [IO.File]::ReadAllLines($p, [Text.Encoding]::UTF8)) { $m = [regex]::Match($l, '^(\d+) \| ([^|]*) \| ([^|]*) \| (.*)$'); if ($m.Success) { $d.bugs[$m.Groups[1].Value] = @{ state = $m.Groups[2].Value.Trim(); cls = $m.Groups[3].Value.Trim(); txt = $m.Groups[4].Value.Trim() } } } }
   $p = Join-Path $dir 'Gaps_Index.md'
   if (Test-Path $p) { foreach ($l in [IO.File]::ReadAllLines($p, [Text.Encoding]::UTF8)) { $m = [regex]::Match($l, '^(\S*GAP-\d+) \| ([^|]*) \| (.*)$'); if ($m.Success) { $d.gaps[$m.Groups[1].Value] = @{ status = $m.Groups[2].Value.Trim(); txt = $m.Groups[3].Value } } } }
   return $d
@@ -69,12 +70,35 @@ $newRules = @($new.rules.Keys | Where-Object { -not $old.rules.ContainsKey($_) }
 $chgRules = @($new.rules.Keys | Where-Object { $old.rules.ContainsKey($_) -and $old.rules[$_] -ne $new.rules[$_] } | Sort-Object)
 $newBugs = @($new.bugs.Keys | Where-Object { -not $old.bugs.ContainsKey($_) } | Sort-Object)
 $chgBugs = @($new.bugs.Keys | Where-Object { $old.bugs.ContainsKey($_) -and $old.bugs[$_].state -ne $new.bugs[$_].state } | Sort-Object)
+# noi dung dong bug doi (class/title) ma state giu nguyen: so ca dong, khong chi state
+$txtBugs = @($new.bugs.Keys | Where-Object { $old.bugs.ContainsKey($_) -and $old.bugs[$_].state -eq $new.bugs[$_].state -and ($old.bugs[$_].cls -ne $new.bugs[$_].cls -or $old.bugs[$_].txt -ne $new.bugs[$_].txt) } | Sort-Object)
 $newGaps = @($new.gaps.Keys | Where-Object { -not $old.gaps.ContainsKey($_) } | Sort-Object)
 $chgGaps = @($new.gaps.Keys | Where-Object { $old.gaps.ContainsKey($_) -and $old.gaps[$_].status -ne $new.gaps[$_].status } | Sort-Object)
 $newDossiers = @()
 if ($prev -and $prev.syncTimeUtc) {
   $t0 = [datetime]::Parse($prev.syncTimeUtc).ToUniversalTime()
-  $newDossiers = @(Get-ChildItem $AdoP.Sources -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTimeUtc -gt $t0 } | ForEach-Object { $_.BaseName } | Sort-Object)
+  $touched = @(Get-ChildItem $AdoP.Sources -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTimeUtc -gt $t0 })
+  # mtime chi la bo loc; hash xac nhan noi dung that su doi (Codex hay ghi lai file khong doi noi dung)
+  $hashFile = "$dig\.dossier_hash.json"; $hs = @{}
+  if (Test-Path $hashFile) { (Get-Content $hashFile -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $hs[$_.Name] = $_.Value } }
+  $md5 = [Security.Cryptography.MD5]::Create()
+  foreach ($f in $touched) {
+    $h = [BitConverter]::ToString($md5.ComputeHash([IO.File]::ReadAllBytes($f.FullName))).Replace('-', '').Substring(0, 16)
+    if ($hs[$f.BaseName] -ne $h) { $newDossiers += $f.BaseName; $hs[$f.BaseName] = $h }
+  }
+  $newDossiers = @($newDossiers | Sort-Object)
+  $touchedOnly = $touched.Count - $newDossiers.Count
+}
+# ---- ghi chu cua minh bi anh huong: ID doi trong nguon ma knowledge\*.md co nhac toi (nguon -> ghi chu) ----
+$hitIds = @(@($chgBugs) + @($txtBugs) + @($chgGaps) + @($newDossiers) + @($chgRules) + @($chgRules | ForEach-Object { ($new.rules[$_] -split ' ')[0] }) | Where-Object { $_ } | Select-Object -Unique)
+$affected = @()
+if ($hitIds.Count) {
+  $rx = '(?<![\w-])(' + (($hitIds | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')(?![\w-])'
+  $notes = Get-ChildItem "$ws\knowledge" -Recurse -File -Filter *.md | Where-Object { $_.FullName -notmatch '\\(ADO_Digest|session-state|cache)\\' }
+  $affected = @($notes | ForEach-Object {
+    $ids = @(Select-String -Path $_.FullName -Pattern $rx -AllMatches -Encoding UTF8 | ForEach-Object { $_.Matches.Value } | Select-Object -Unique)
+    if ($ids.Count) { "- $($_.FullName.Substring($ws.Length + 11)) : $(($ids | Select-Object -First 12) -join ', ')$(if($ids.Count -gt 12){" (+$($ids.Count-12))"})" }
+  })
 }
 $watch = @()
 if (Test-Path $watchFile) { $watch = @(Get-Content $watchFile | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ -match '^\d+$' }) }
@@ -84,25 +108,33 @@ $sb = New-Object Text.StringBuilder
 $nowL = Get-Date -Format 'yyyy-MM-dd HH:mm'
 $baseline = (-not $prev)
 $label = if ($baseline) { 'baseline' } else { 'delta' }
-[void]$sb.AppendLine("## $nowL - sync batch $lastBatch ($label) (UNREVIEWED)")
+$delta = $newBugs.Count + $chgBugs.Count + $txtBugs.Count + $newRules.Count + $chgRules.Count + $newGaps.Count + $chgGaps.Count + $newDossiers.Count
+$mark = if ($baseline -or $delta) { '(UNREVIEWED)' } else { '(auto-reviewed: no content delta)' }
+[void]$sb.AppendLine("## $nowL - sync batch $lastBatch ($label) $mark")
 [void]$sb.AppendLine('')
-[void]$sb.AppendLine("Totals: rules $($new.rules.Count) ($(($new.rules.Count - $old.rules.Count).ToString('+0;-0;0'))), bug records $($new.bugs.Count) ($(($new.bugs.Count - $old.bugs.Count).ToString('+0;-0;0'))), gaps $($new.gaps.Count) ($(($new.gaps.Count - $old.gaps.Count).ToString('+0;-0;0'))), dossiers $srcCount.")
+[void]$sb.AppendLine("Totals:rules $($new.rules.Count) ($(($new.rules.Count - $old.rules.Count).ToString('+0;-0;0'))), bug records $($new.bugs.Count) ($(($new.bugs.Count - $old.bugs.Count).ToString('+0;-0;0'))), gaps $($new.gaps.Count) ($(($new.gaps.Count - $old.gaps.Count).ToString('+0;-0;0'))), dossiers $srcCount.")
 if ($baseline) { [void]$sb.AppendLine('Baseline entry: no delta computed.') }
 else {
-  $wl = @($watch | Where-Object { ($chgBugs -contains $_) -or ($newBugs -contains $_) })
+  # doc phan nay truoc: chi nhung ghi chu nay can xem lai
+  [void]$sb.AppendLine('')
+  if ($affected.Count) { [void]$sb.AppendLine("Affected notes ($($affected.Count)) - our knowledge files citing a changed ID; review only these:"); foreach ($a in (Cap $affected 15)) { [void]$sb.AppendLine($a) } }
+  else { [void]$sb.AppendLine('Affected notes: none (no changed ID is cited in knowledge\*.md).') }
   if ($watch.Count) {
-    [void]$sb.AppendLine('')
-    [void]$sb.AppendLine('Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:')
-    foreach ($w in $watch) { if ($new.bugs.ContainsKey($w)) { $ch = if ($chgBugs -contains $w) { " CHANGED from $($old.bugs[$w].state)" } else { '' }; [void]$sb.AppendLine("- $w : $($new.bugs[$w].state)$ch - $($new.bugs[$w].cls)") } else { [void]$sb.AppendLine("- $w : not in digest") } }
+    # chi in muc doi; muc khong doi gop 1 dong
+    $wm = @($watch | Where-Object { -not $new.bugs.ContainsKey($_) -or -not $new.bugs[$_].state })
+    $wc = @($watch | Where-Object { $wm -notcontains $_ -and (($chgBugs -contains $_) -or ($txtBugs -contains $_) -or ($newBugs -contains $_)) })
+    [void]$sb.AppendLine("Watchlist: $($watch.Count) items, $($wc.Count) changed$(if($wm.Count){", $($wm.Count) not in digest: $($wm -join ', ')"}).")
+    foreach ($w in $wc) { $ch = if ($chgBugs -contains $w) { " CHANGED from $($old.bugs[$w].state)" } elseif ($newBugs -contains $w) { ' NEW' } else { ' text changed' }; [void]$sb.AppendLine("- $w : $($new.bugs[$w].state)$ch - $($new.bugs[$w].cls)") }
   }
-  if ($newDossiers.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("New/updated dossiers ($($newDossiers.Count)): " + ((Cap $newDossiers 60) -join ', ')) }
+  if ($newDossiers.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("Dossiers with changed content ($($newDossiers.Count); $touchedOnly more rewritten without change): " + ((Cap $newDossiers 60) -join ', ')) }
+  if ($txtBugs.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("Bug text/class changes, same state ($($txtBugs.Count)): " + ((Cap $txtBugs 40) -join ', ')) }
   if ($chgBugs.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("Bug state changes ($($chgBugs.Count)):"); foreach ($i in (Cap $chgBugs 40)) { [void]$sb.AppendLine("- $i : $($old.bugs[$i].state) -> $($new.bugs[$i].state) - $($new.bugs[$i].cls)") } }
   if ($newBugs.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("New bug records ($($newBugs.Count)):"); foreach ($i in (Cap $newBugs 40)) { [void]$sb.AppendLine("- $i | $($new.bugs[$i].state) | $($new.bugs[$i].cls)") } }
   if ($newRules.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("New rules ($($newRules.Count)):"); foreach ($i in (Cap $newRules 40)) { $t = $new.rules[$i]; if ($t.Length -gt 200) { $t = $t.Substring(0, 200) + '...' }; [void]$sb.AppendLine("- $i (ADO $t") } }
   if ($chgRules.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("Changed rules ($($chgRules.Count)): " + ((Cap $chgRules 40) -join ', ')) }
   if ($newGaps.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("New gaps ($($newGaps.Count)):"); foreach ($i in (Cap $newGaps 25)) { $t = $new.gaps[$i].txt; if ($t.Length -gt 180) { $t = $t.Substring(0, 180) + '...' }; [void]$sb.AppendLine("- $i | $($new.gaps[$i].status) | $t") } }
   if ($chgGaps.Count) { [void]$sb.AppendLine(''); [void]$sb.AppendLine("Gap status changes ($($chgGaps.Count)): " + ((Cap $chgGaps 40) -join ', ')) }
-  if (-not ($newDossiers.Count + $chgBugs.Count + $newBugs.Count + $newRules.Count + $chgRules.Count + $newGaps.Count + $chgGaps.Count)) { [void]$sb.AppendLine('No content delta (source timestamps changed only).') }
+  if (-not $delta) { [void]$sb.AppendLine('No content delta (source timestamps changed only).') }
 }
 [void]$sb.AppendLine('')
 $head = '# ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.' + "`r`n`r`n"
@@ -110,6 +142,8 @@ $oldLog = ''
 if (Test-Path $log) { $oldLog = [IO.File]::ReadAllText($log, [Text.Encoding]::UTF8); $oldLog = $oldLog -replace '^# ADO digest changelog[^\r\n]*\r?\n\r?\n', '' }
 [IO.File]::WriteAllText($log, $head + $sb.ToString() + $oldLog, $utf8)
 
-$state = [ordered]@{ fingerprint = $fp; batch = $lastBatch; sources = $srcCount; syncTime = $nowL; syncTimeUtc = (Get-Date).ToUniversalTime().ToString('o'); reviewed = $false; rules = $new.rules.Count; bugs = $new.bugs.Count; gaps = $new.gaps.Count }
+# moc chi doi khi run xong tron ven (hash + state ghi cuoi cung)
+if ($hashFile) { [IO.File]::WriteAllText($hashFile, ($hs | ConvertTo-Json -Compress), $utf8) }
+$state = [ordered]@{ fingerprint = $fp; batch = $lastBatch; sources = $srcCount; syncTime = $nowL; syncTimeUtc = (Get-Date).ToUniversalTime().ToString('o'); reviewed = $(if ($delta -or $baseline) { $false } elseif ($prev) { [bool]$prev.reviewed } else { $true }); rules = $new.rules.Count; bugs = $new.bugs.Count; gaps = $new.gaps.Count }
 [IO.File]::WriteAllText($stateFile, ($state | ConvertTo-Json), $utf8)
 Say "Dong bo xong (batch $lastBatch). Moi: rules +$($newRules.Count) (doi $($chgRules.Count)), bug +$($newBugs.Count) (doi state $($chgBugs.Count)), gaps +$($newGaps.Count), dossier moi $($newDossiers.Count). Xem ADO_Digest\Changelog.md"
