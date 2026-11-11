@@ -1,5 +1,14 @@
 # Test_Cases changelog (newest first)
 
+## 2026-11-10 17:08 - delta (UNREVIEWED)
+
+Files: added 0 [], edited 2 [Broadcast_Events_Automation_Test_Cases.xlsx, Broadcast_Event_Response_Automation_Test_Cases.xlsx], removed 0 []. Total cases 5625.
+Cases added (0): 
+Cases changed (0): 
+Cases removed (0): 
+Read only these: `tc_lookup.ps1 <IDs> -Part name` (list) or `-Part exp` (expected). Then update Observations/Open_BA_Questions if a tester note or expected result changed; run `build_tc_digest.ps1 -MarkReviewed`.
+Duplicate IDs: 88 dong trung trong file map element test case.xlsx (6 ID: TC-ME-114, TC-ME-116, TC-ME-117, TC-ME-118, TC-ME-147, TC-ME-152)
+
 ## 2026-10-30 14:50 - delta (reviewed)
 
 Files: added 8 [Map_Cesium_Bookmarks_RF_Playback_Automation_Test_Cases.xlsx, Portal_Global_Settings_Workspaces_Reports_Automation_Test_Cases.xlsx, Projects_Warrants_Files_Notes_Rules_Targets_Automation_Test_Cases.xlsx, Push_To_Talk_Zello_Automation_Test_Cases.xlsx, Reports_Analytics_Automation_Test_Cases.xlsx, REST_API_R5.0_Automation_Test_Cases.xlsx, Route_Enhancements_Automation_Test_Cases.xlsx, Shell_Help_Search_Dashboards_Misc_Automation_Test_Cases.xlsx], edited 0 [], removed 0 []. Total cases 5625.

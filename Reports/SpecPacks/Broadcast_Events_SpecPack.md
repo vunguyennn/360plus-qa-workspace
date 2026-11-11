@@ -1,0 +1,244 @@
+# Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
+
+| Field | Value |
+|---|---|
+| Owner | Claude (draft for QA review) |
+| Reviewer | Vu Nguyen |
+| Date | 2026-11-09, updated 2026-11-10 (build 5.0.0.1105, Draft-only scan, no send) |
+| Approved recipient | Vu Nguyen (QA owner); nonsecret label only, address kept in the workspace Account fixtures; at most ONE send card per flow, check Total Selected = 1 first |
+| Build (Avatar > About) | 5.0.0.1104 for the resumed scan (read 2026-11-09 after the BE build); the first part of the scan (B3-B7, U20-U35 defaults) was on 5.0.0.1100. Both logged in Workspace\QA_Build_Version.md |
+| Environment | https://qaweb360plus.360awareqa.com/ |
+| Account / role used | Vu Nguyen Testing' User 23 (QA workspace); role not verified |
+| Related ADO items | Story 161037 (PLUS-5207); tasks 161039, 161040, 161134, 161135, 161136, 161203, 161205, 161602, 161752, 162077; bugs listed in section 7 |
+| Status | DRAFT v4 (needs review; see the "Update 2026-11-10 (a)(b)(c), build 1105" sections at the end). Rows tagged [UI 1100]/[UI 1104] were observed this session; rows tagged [UI old] were not re-verified |
+
+**Tags:** `[UI 1100]` / `[UI 1104]` observed in this session on build 5.0.0.1100 / 5.0.0.1104 · `[UI old]` observed in an earlier session (build in note), not re-verified · `[REQ nnn]` from ADO requirement/comment · `[GUESS]` assumption, needs BA.
+Sources used: knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Knowledge.md (task text, snapshot 2026-10-23), knowledge\Broadcast_Event_UI_Notes.md (builds 920-1019), Coverage_Matrix_Broadcast.md, ADO digest Rules_08, Pending_QA_Items PQ-07.
+
+---
+
+## 1. Requirement baseline
+| ID | Statement | Source | Tag |
+|---|---|---|---|
+| R1 | Menu path Main Menu > Alert Center > Broadcast Events (1st submenu); visible only in a workspace with 360 Reach enabled | 161039 | REQ |
+| R2 | List shows the LATEST update of each event; row click opens Edit for Draft/Scheduled, Details for Active/Completed/Canceled | 161039, 161135 | REQ |
+| R3 | Toolbar range: Day/Week/Month/Year/All with < > steppers; default Today; Export (CSV, Excel, JSON); "..." menu (Favorite/Unfavorite, Rate Range); Filter drawer | 161039 | REQ |
+| R4 | Header filters: All Broadcast, Draft, Scheduled, Active, Completed, Canceled with counts; default All; selecting a status clears All and statuses add up; icons/colors: Draft purple edit_note, Scheduled blue schedule, Active green play_circle, Completed green check_circle, Canceled red cancel | 161039 | REQ |
+| R5 | Columns: Title, Status, Category, Priority, Recipients (e.g. "17 of 125" for subset follow-up), Delivery Channels, Response Mode, Responded, Need Help, Sent Date, Sent By, Quick Actions. Values after sending reflect the most recent original/follow-up/final update. Sent Date = most recent activity (creation, schedule, send, follow-up, complete, cancel) | 161039, 163060 | REQ |
+| R6 | Category values: Emergency, Urgent Advisory, Operational, Administrative, Test / Drill. Priority values: Critical, High, Normal, Low. Filter drawer: Category and Priority multi-select chips, default All | 161039 | REQ |
+| R7 | Keyword search by Title only | 161039 | REQ |
+| R8 | Wizard steps: Details, [Questionnaire only when Response Mode = Questionnaire], Recipients, Review, Send or Schedule. Dialog title Create Broadcast Event / Edit Broadcast Event | 161040 | REQ |
+| R9 | Details: Template (active templates; selecting one overrides all fields), Title* , Subtitle, Message* with tokens [Workspace Name], [Category], [Priority], optional one PDF (Upload PDF disabled once uploaded; chip with remove), Category*, Priority* (default from Category: Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low; user can override) | 161040 | REQ |
+| R10 | Delivery: switches Activity & Push, Email, SMS default all On; Response Mode None / Standard Response / Questionnaire default Standard Response | 161040 | REQ |
+| R11 | When all channels are off show "Enable at least one delivery channel." below "Send alerts via"; disable Next and Back and block step-tab navigation; Cancel stays available | 161040 | REQ |
+| R12 | Recipients: search User/AD Group, Security Role (members at creation time), Mobile Number, Email Address, Recipient List, Include all workspace users, Include all workspace smartphones; table (Name, Type, Contact/Identifier, Count, Quick Actions), "Selected recipients (X)", Remove Selected. While "Include all workspace smartphones" is checked, individual Smartphone selection is disabled | 161040, 161752, 162380 | REQ |
+| R13 | Review: Event Details (Template, Title, Subtitle, Message, Category, Priority, Response Required/Due, Attachment); Recipients & Delivery Channels (Total Selected, Push, Email, SMS counts, enabled channels only); Estimated Reach % = recipients with at least one usable channel / total selected, green at 100% else amber, with "[X] recipients will not receive this broadcast" and View Recipients | 161040 | REQ |
+| R14 | Send or Schedule: Send Now (default) or Schedule for Later with Date*, Time*, Time Zone* (all zones supported by 360, same as Account > Preferences). Buttons: Save as Draft, Cancel, Back, Next, Send Broadcast Now / Schedule Broadcast | 161040 | REQ |
+| R15 | Quick Actions by status: Edit (Draft, Scheduled); Make a Copy (any; creates a Draft); View Details (Active, Completed, Canceled); History (any); Complete (Active); Cancel (Scheduled, Active); Send Follow-Up (Active, Completed); Delete (Draft, Scheduled) | 161134 | REQ |
+| R16 | Follow-Up / Cancel / Complete dialog: title per action; reason required (Follow-up / Cancel / Complete Reason*); Send Follow-up (default) vs No Follow-up radios only for Cancel/Complete; Recipients select: All original (n), No Response (n), Need Help (n), Acknowledged (n); template, title, subtitle, message, PDF, category, priority, channels default to the last sent version; Response Mode disabled for a follow-up of a Questionnaire event; button Send Now or Cancel Broadcast | 161136 | REQ |
+| R17 | Send/Follow-up updates the ORIGINAL Activity item (no new item); new push/SMS/email are created and the push points to the updated Activity item | 161136, 161205 | REQ |
+| R18 | Follow-up on an event sent with Response Mode None may change Response Mode to Standard Response; Questionnaire follow-up keeps the original mode | 163118 | REQ |
+| R19 | History: newest first; entries Draft Saved, Event Scheduled, Event Sent, Follow-Up Sent, Event Completed, Event Canceled; Complete/Cancel with follow-up = one combined entry; reason stored with the entry; routine edits create no entry | 161602 | REQ |
+| R20 | Delivery processing de-duplicates per channel and resolves dynamic sources at send time (including at the scheduled time) | 161203 | REQ |
+| R21 | Review counts per selected user: Email +1; SMS +1 only if the profile has a phone number; Push counts per mobile-app login (one user can show many; not a defect) | owner rule 2026-10-30 | REQ (owner) |
+
+## 2. UI inventory (build 1100)
+### 2.1 List page `/aware/alerts-center/broadcast-events/list`
+| ID | Control | Type | data-testid | State seen | Tag |
+|---|---|---|---|---|---|
+| U1 | Breadcrumb Home > Alert Center > Broadcast Events | breadcrumb | breadcrumbs-item-0/1 | | UI 1100 |
+| U2 | Range selector Today / Week / Month / All with < > | toggle group | (not captured) | default Today; Today gave 0 events and the empty state | UI 1100 |
+| U3 | Export | button | alerts-center-toolbar-broadcast-export-button | | UI 1100 |
+| U4 | "..." More actions | button | (not captured) | | UI 1100 |
+| U5 | Filter | button | alerts-center-toolbar-filter-button | opens drawer | UI 1100 |
+| U6 | Header cards All Broadcast, Draft, Scheduled, Active, Completed, Canceled (count + icon) | cards | (not captured) | All Broadcast selected by default; counts 0 on Today | UI 1100 |
+| U7 | Search by title | text | (not captured) | placeholder "Search by title" | UI 1100 |
+| U8 | New Broadcast Event "+" | button | broadcast-list-new-button | pink round button, top right of the table | UI 1100 |
+| U9 | Show/Hide Columns | button | menu-columns-open-button | | UI 1100 |
+| U10 | Table columns: Broadcast Title, Status, Category, Priority, Recipients, Delivery Channels, Response Mode, Responded, Need Help, Sent Date, Sent By (+ actions column) | table | cells: broadcast-event-title-cell, -status-cell, -category-cell, -priority-cell, -recipients-cell, -deliveryChannels-cell, -responseMode-cell, -totalResponded-cell, -totalNeedHelp-cell, -sentDate-cell, -sentBy-cell, broadcast-events-actions-cell | column header says "Broadcast Title" (R5 says Title) | UI 1100 |
+| U11 | Row actions menu | button | broadcast-events-row-actions-button | menu content not opened on 1100 | UI 1100 |
+| U12 | Delivery channel icons | icons | broadcast-event-delivery-channel-email-icon / -activity-push-icon / -sms-icon | | UI 1100 |
+| U13 | Paginator, "Items per page" (value 250) | paginator | src-app-main-aware-web-broadcast-events-paginator | All range showed 250 rows on the first page | UI 1100 |
+| U14 | Filter drawer: Category and Priority chip groups | drawer | broadcast-events-filter-drawer, broadcast-events-category-filter-chip-listbox, broadcast-events-priority-filter-chip-listbox | chips not opened on 1100 | UI 1100 |
+| U15 | Empty state "No results found" + "Clear Filters" | state | (not captured) | seen with Today range | UI 1100 |
+| U16 | Favorite bookmarks of the toolbar (e.g. "Broadcast Events", "Event History") | buttons | bookmark-toolbar-list-item-* | per user | UI 1100 |
+
+### 2.2 Create dialog `mat-dialog-container` (prefix of every id below: settings-broadcast-event-dialog-)
+| ID | Control | data-testid (suffix) | Default seen on 1100 | Tag |
+|---|---|---|---|---|
+| U20 | Stepper (4 steps: Details, Recipients, Review, Send or Schedule) | stepper | later steps greyed and not clickable at start | UI 1100 |
+| U21 | Broadcast Template select | details-broadcast-template-select | "No Template Selected" (R9 says default template if available: [GUESS] none configured) | UI 1100 |
+| U22 | Title* | details-title-input (+ details-title-token-button "Insert token") | "[category] Alert", required | UI 1100 |
+| U23 | Subtitle* | details-subtitle-input (+ token button) | "[category] Alert"; label shows * although R9 says optional (conflict, see Q3) | UI 1100 |
+| U24 | Message* | details-message-textarea (+ token button) | "Attention: This is a [priority] [category] notification from [Workspace Name]. Please review ... [Workspace Name]" | UI 1100 |
+| U25 | Upload PDF | details-upload-pdf-button | enabled | UI 1100 |
+| U26 | Category* | details-category-select | empty; options Emergency, Urgent Advisory, Operational, Administrative, Test / Drill | UI 1100 |
+| U27 | Priority* | details-priority-select | empty until Category chosen | UI 1100 |
+| U28 | Push, Email, SMS switches | details-push-toggle, details-email-toggle, details-sms-toggle | all On | UI 1100 |
+| U29 | Response Mode | details-response-mode-select | Standard Response | UI 1100 |
+| U30 | Save as Draft / Cancel / Next | schedule-save-draft-button (shared id), details-cancel-button, details-next-button | Next disabled until Category and Priority set; Cancel enabled | UI 1100 |
+| U31 | Recipients step: fields User or AD Group, Security Role, Smartphone, Mobile Number (+1 prefix), Email Address, checkboxes Include all workspace users / Include all workspace smartphones, Recipient List (predefined lists) | recipients-include-all-checkbox, recipients-include-all-smartphones-checkbox, security-role-search-input, smartphone-search-input, template-recipients-search-input (prefix settings-broadcast-event-); the Email and Mobile inputs have no data-testid | Selected card shows "No selected recipients"; Next disabled until a recipient exists; the dialog subtitle text also contains "Editable create" | UI 1104 |
+| U32 | Selected recipients table: Name, Type, Contact / Identifier, Count, paginator (10 per page) | recipients-selected-card, recipients-state-empty | One email row: Type "Email Address", Count 1 | UI 1104 |
+| U33 | Recipients buttons Cancel, Back, Next, Save as Draft | recipients-cancel-button, recipients-back-button, recipients-next-button | | UI 1104 |
+| U34 | Review: Total Selected, Mobile App (Push), Email, SMS, Estimated Reach %, message "All N recipients will receive this broadcast"; Cancel, Back, Next | review-total-selected, review-mobile-push, review-email, review-sms, review-estimated-reach, review-reach-complete-message, review-cancel/back/next-button | One email recipient: Total 1, Push 0, Email 1, SMS 0, Estimated Reach 100% | UI 1104 |
+| U35 | Send or Schedule: radios Send Now (default) and Schedule for Later; Date*, Time* (AM/PM toggle), Time Zone* (clearable); note "The broadcast will be delivered at the scheduled time in the selected time zone."; buttons Save as Draft, Cancel, Back, send button | schedule-send-now-radio, schedule-later-radio, schedule-date-time-control, schedule-time-zone-select, schedule-cancel-button, schedule-back-button, send-button | Send Now: button "Send Broadcast Now"; Schedule for Later: button "Schedule Broadcast" disabled until Date and Time are filled; Time Zone defaulted to "(UTC-07:00) Mountain Time (US & Canada)" | UI 1104 |
+| U36 | Questionnaire step (Add Question, table Order/Question/Answer Type/Required/Display Rule/Quick Actions) | not scanned | | UI old (b920-1019) |
+| U37 | Complete / Cancel / Send Follow-Up dialog. Fields: Reason textarea, Send Follow-up / No Follow-up radios (Complete and Cancel only), Recipients select, Template, Title, Subtitle, Message (token buttons), Upload PDF, Category, Priority, channel switches, Response Mode, Cancel, submit | (id prefix not recorded; ids end with) reason-textarea, follow-up-mode-radio-group, send-follow-up-radio, no-follow-up-radio, recipient-group-select, details-*-input/select/toggle, cancel-button, submit-button | Complete dialog: submit "Complete Broadcast" disabled until the reason is typed; Send Follow-up preselected; title prefilled with the latest title; Category/Priority prefilled; Response Mode None. Send Follow-Up dialog: no radios, submit "Send Now" disabled at start | UI 1104 |
+| U38 | Details page `/broadcast-events/<id>/list` (Active event): toolbar buttons Complete Broadcast, Send Follow-Up, Cancel Broadcast, quick-actions button; search; show/hide columns; table columns Bulk Select, Avatar, Name, Response, Response Time, Additional Comments, Location, Address, Reported Ago, Mobile, Email | broadcast-recipients-toolbar-complete-event-button, -send-update-button, -cancel-event-button, main-secondary-toolbar-quick-actions-button, broadcast-recipients-search-input, broadcast-recipients-check-all-items-checkbox, broadcast-recipients-select-row-checkbox, broadcast-recipient-avatar-cell | Questionnaire answer columns not checked | UI 1104 |
+| U39 | History page `/<id>/history`: search, show/hide columns, filter drawer, paginator; columns Activity, Broadcast Title, Status, Category, Priority, Recipients, Response Rate, Need Help, Delivery Channels, Response Mode, Activity Date, Performed By, Reason | broadcast-history-search-input, broadcast-history-delivery-channels-icons, broadcast-history-paginator, broadcast-history-filter-drawer | Activity Date format "2026-11-08 1:00 PM" (no UTC offset shown) | UI 1104 |
+| U40 | Response page `/broadcast-event-response` (opened from the email button) | not scanned | | UI old |
+
+## 3. Behavior
+| ID | Action | Precondition | Result | Req | Tag |
+|---|---|---|---|---|---|
+| B1 | Open the list | Reach enabled | Default range Today; header counts and rows follow the range; empty state when none | R1, R3 | UI 1100 |
+| B2 | Choose range All | | List loads (about 10-25 s on 430 events in build 920); 250 rows per page by default | R3 | UI 1100 (rows) / UI old (timing) |
+| B3 | Click "+" | | Create dialog opens at Details; first click can only show a tooltip (build 951) | R8 | UI 1100 (dialog opens) |
+| B4 | Open Create, leave defaults | | Template none; Title/Subtitle "[category] Alert"; default message; all channels On; Standard Response; Next disabled | R9, R10 | UI 1100 |
+| B5 | Choose Category | | Priority fills: Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low; Next becomes enabled | R9 | UI 1100 (all five checked) |
+| B6 | Turn all three channels off | Category and Priority set | NO "Enable at least one delivery channel." text and Next stays ENABLED. Expected R11. Mismatch known as PQ-07 (not filed) | R11 | UI 1100 (also 1043) |
+| B7 | Click Cancel in the dialog | | Dialog closes, nothing saved | R14 | UI 1100 |
+| B8 | Escape while a question-row menu is open | | Whole Create wizard closes with nothing saved | - | UI old (1016) |
+| B9 | Recipients: type an email + Enter | | Row added; Review shows Total 1, Email 1 | R12, R21 | UI old |
+| B10 | Recipients: template that carries its own recipients | | Review total rises (22 on a 1-recipient test); remove extra rows and re-read Review before any send | R12 | UI old (CS-011) |
+| B11 | Recipient search containing an apostrophe | | Never returns (bug 163543, New) | R12 | UI old (1019) |
+| B12 | Add mobile +15202762353 (VoIP) | | First Enter shows warning "Invalid mobile number, type is VoIP."; second Enter adds the row | R12 | UI old |
+| B13 | Schedule for Later with a past time | | Accepted and sent at once (do not use) | R14 | UI old |
+| B14 | Make a Copy | any status | Draft created immediately (even if the dialog is cancelled); channels and Response Mode kept (163340 fixed); Draft shows without reload (163341 fixed); task text says opens Info step, bug 162353 says Details | R15 | UI old (1016) |
+| B15 | Quick actions per status | | Draft: Edit, Make a Copy, History, Delete. Scheduled adds Cancel. Active: Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up. Completed: Make a Copy, View Details, History, Send Follow-Up. Canceled: Make a Copy, View Details, History | R15 | UI old (920) |
+| B16 | Complete / Cancel dialog | Active | Defaults to Send Follow-up, Recipients "All original recipients (N)", channels prefilled from the original, title prefilled with the latest title; "No Follow-up" hides the form and shows "No follow-up message will be broadcasted to recipients." | R16 | UI old (1016-1019) |
+| B17 | Send Follow-Up on a Completed event | | Opens with all channels off and Response Mode None | R16 | UI old |
+| B18 | Complete without follow-up | Active | Status Completed but History Activity Date and list Sent Date keep the old send time (bug 163339, state New in digest) | R5, R19 | UI old (1016-1019) |
+| B19 | Complete/Cancel with follow-up | | ONE History row "Event Completed"/"Event Canceled"; standalone follow-up = "Follow-Up Sent" | R19 | UI old |
+| B20 | Activity panel after follow-up | user recipient | One item per event, updated ("Updated Broadcast - <title>"); email/SMS-only recipients get no Activity item | R17 | UI old |
+| B21 | History "Event Sent" row | | Shows the CURRENT Response Rate / Need Help instead of the values at activity time (B003-HIST-03) | R19 | UI old |
+| B22 | Response page via email link | Active event | Responding works; location columns show "-" when the browser gave no location; a user with several devices shows "Multiple" | - | UI old |
+| B23 | Questionnaire: Display Rule | needs a select-type question | Only after a select-type question; conditional question shows/hides live on the response page; moving a question above its rule source and removing a used question are blocked; Single Selection without options blocked ("Invalid Answers"); Edit Save disabled until a change | - | UI old |
+| B24 | Sorting | | Server collation (blank titles first), Priority alphabetical, Delivery Channels not sortable (162591) | R5 | UI old (known behavior) |
+| B25 | Export | | Month export header ends 22:59 (same as Action Alerts); see knowledge\Excel_Export_Header.md | R3 | UI old |
+| B26 | Range Month (Nov 2026) | | Header counts All 75, Draft 19, Scheduled 4, Active 41, Completed 9, Canceled 2 (sum of statuses 75, equals All) and the paginator showed 1-75 of 75 | R3, R4 | UI 1104 |
+| B27 | Open Filter drawer | | Panel lists Category chips (Emergency, Urgent Advisory, Operational, Administrative, Test / Drill) and Priority chips (Critical, High, Normal, Low); both groups multi-select (5 and 4 chips), consistent with the chip rule | R6 | UI 1104 |
+| B28 | Select chip Emergency (range Today, 2 Operational drafts) | | List and header cards go to 0 at once; empty state "No results found"; panel title "Filters (1)", "Clear All", group "Category (1) Clear", toolbar "1 filter applied" | R6 | UI 1104 |
+| B29 | Add chip Operational | | Both chips stay selected (multi); the 2 drafts reappear; "2 filters applied" | R6 | UI 1104 |
+| B30 | Clear All | | Filters cleared and list restored | R6 | UI 1104 |
+| B31 | Row actions menu per status | | Draft: Edit, Make a Copy, History, Delete. Scheduled: Edit, Make a Copy, History, Cancel, Delete. Active: Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up. Completed: Make a Copy, View Details, History, Send Follow-Up. Canceled: Make a Copy, View Details, History. All equal to R15 | R15 | UI 1104 (supersedes B15) |
+| B32 | Recipients step with no recipient | | Next disabled; adding an email row (Enter) enables Next and clears the field | R12 | UI 1104 |
+| B33 | Review with one email recipient | | Total 1, Push 0, Email 1, SMS 0, Estimated Reach 100%, "All 1 recipients will receive this broadcast" | R13, R21 | UI 1104 |
+| B34 | Schedule for Later chosen | | Date*, Time*, Time Zone* appear; Time Zone preset "(UTC-07:00) Mountain Time (US & Canada)"; "Schedule Broadcast" disabled until date and time are set | R14 | UI 1104 |
+| B35 | Cancel in the dialog after data was entered | | Dialog closes at once without a confirmation; nothing was saved or sent | R14 | UI 1104 |
+| B36 | Complete dialog (Active event) | | Send Follow-up preselected, Recipients "All original recipients (1)", Reason empty, submit "Complete Broadcast" disabled; choosing No Follow-up hides the form and shows "No follow-up message will be broadcasted to recipients." (submit still disabled until a reason) | R16 | UI 1104 |
+| B37 | Send Follow-Up dialog (Active event) | | Title "Send Follow-Up", no Send/No Follow-up radios, Recipients options: All original recipients (1), No Response (1), Need Help (0), Acknowledged (0); Response Mode None; submit "Send Now" disabled | R16 | UI 1104 |
+| B38 | View Details (Active) | | Opens `/broadcast-events/<id>/list` with toolbar Complete Broadcast, Send Follow-Up, Cancel Broadcast and the recipients table (columns in U38) | R2 | UI 1104 |
+| B39 | History page of one event | | Rows (newest first): "Event Sent / Active", "Event Canceled / Canceled", "Event Scheduled / Scheduled" with Activity Date 2026-11-08 1:00 PM, 1:00 PM and 12:00 PM. The Details toolbar of the same event still offered Complete/Cancel (Active). Needs a check with the event owner: an "Event Canceled" row above "Event Scheduled" while the event is Active | R19 | UI 1104 (observation, not a verdict) |
+| B40 | Category chosen in Create on 1104 | | Operational gave priority Normal and Next became enabled (same as 1100) | R9 | UI 1104 |
+
+## 4. Business logic and rules
+| ID | Rule | Roles | Limits / format | Source | Tag |
+|---|---|---|---|---|---|
+| L1 | Lifecycle: Draft (not sent) -> Scheduled (queued) -> Active (collecting responses) -> Completed or Canceled | operator | Complete only from Active; Cancel from Scheduled/Active | 161039, 161134 | REQ |
+| L2 | Estimated Reach counts each recipient once and only if a usable channel exists | | % formula in R13 | 161040 | REQ |
+| L3 | Latest response per recipient is the current response; statistics update in real time while Active | | | 161136, 161205 | REQ |
+| L4 | Security-role recipients are resolved at creation time per 161040 but dynamic sources are resolved at send time per 161203 | | conflict, see Q2 | 161040, 161203 | REQ (conflict) |
+| L5 | Review count rules (R21) | | Push may exceed 1 per user | owner | REQ (owner) |
+| L6 | Title/Category/Priority/Recipients/Channels in the list always show the latest sent update | | | 161039 | REQ |
+| L7 | History entries per R19; routine edits create none | | | 161602 | REQ |
+| L8 | Audit logs: Reports > Audit Logs > Record Management, search by event id; response rows include response type and text (B137-AUDIT-RESPONSE, ADO 163551); format reference knowledge\Audit_Log_Format.md | | | digest | REQ (machine extracted) |
+| L9 | Workspace without 360 Reach: Broadcast Events hidden | | | 161039, 162557 | REQ |
+
+## 5. UX / layout
+Nothing measured on build 1100. Visual notes only (screenshots, not measurements): the stat cards show the status icon at the right of each count; the Create dialog uses a two-card layout (Content left, Delivery right) with the footer buttons Save as Draft, Cancel, Next at the bottom right. Layout claims stay NOT TESTED until measured. Known bug history: Dark Mode Activity visibility (162581, 162912), Favorite icon/text (162349, 162763), History Draft label colour (162446).
+
+## 6. Open questions (for BA)
+| ID | Question | Affects | Answer |
+|---|---|---|---|
+| Q1 | All channels off: is the helper "Enable at least one delivery channel." plus a disabled Next still required (161040, confirmed 161448)? The build shows neither (PQ-07) | R11, B6 | |
+| Q2 | Security Role/AD group members: resolved when the event is created or when it is sent (also at the scheduled time)? 161040 and 161203 differ | L4, B20 | |
+| Q3 | Subtitle: optional (161040 table, Learned_Summary) or required (label "Subtitle*" on the build, template says required)? | U23 | |
+| Q4 | Make a Copy: open at Info step (161134) or Details step (162353); Info tab was removed (162350) | B14 | |
+| Q5 | Default template ("Default: Default template, if available"): which template, if any, should preselect? | U21 | |
+| Q6 | List column title: "Title" (R5) vs "Broadcast Title" (build; History fix 162355 renamed it) | U10 | |
+| Q7 | Complete without follow-up: confirm the Sent Date / History Activity Date must show the completion time (bug 163339 reproduces on 1016-1019) | B18 | |
+| Q8 | Time zone shown in Sent Date, History and Schedule for Later: user preference, workspace or project zone? (see knowledge\UTC_Offset_Display_Locations.md) | B2, B25 | |
+| Q9 | Schedule for Later presets "(UTC-07:00) Mountain Time (US & Canada)" while the toolbar clock showed "(UTC-6.00) MST" at the same time. Which source presets the Time Zone field, and is the toolbar label correct? | B34 | |
+| Q10 | History order: should "Event Canceled" appear above "Event Scheduled" for an event whose list status is Active (event 2595)? Confirm with the event owner and the History rules | B39 | |
+| Q11 | Header cards and range buttons have no data-testid (list page); can dev add them for automation? | U2, U6 | |
+
+## 7. Known bugs / exclusions (states from the ADO digest; re-read live ADO before use)
+| ADO ID | State (source date) | Scenario |
+|---|---|---|
+| 163339 | New (digest 2026-11-03; the file returned a permission error on 2026-10-30) | Complete/Cancel without follow-up does not update History Activity Date or list Sent Date |
+| 163543 | New (filed 2026-10-30) | Recipient search with apostrophe never returns |
+| 163539 | Active (2026-10-30) | Share Live Link, user with multiple locations |
+| 163542 | Active (2026-10-30) | Recipients Location shows more than 6 decimals |
+| 162999 | Active (2026-10-30) | Template recipients list shows inactive users/smartphones |
+| 163509 | Active (2026-10-30) | Response page loads forever after the Reach license expires |
+| 163229, 163326 | digest says Closed (2026-11-03) | re-test before relying (Closed is not proof of a fix) |
+| 163678, 163657 | Active (digest batch 163) | Event History export fails; Activity > Respond to Broadcast detail stuck loading |
+| PQ-07 | candidate, not filed | All channels off: no helper text, Next enabled (B6) |
+
+## 8. Coverage checklist
+Status: [x] observed on 1100, [~] observed on an older build, [ ] not covered.
+- List: display [x], default range [x], empty state [x], range All [x], range Month and header counts [x], sort [~], search [~], status header filters [ ] (counts seen, card click not tested), Category/Priority chip filter [x] (Category tested; Priority chips not clicked), export [~], show/hide columns [ ], pagination [~], role/permission [ ], Reach-off workspace [~].
+- Create: Details defaults [x], Category-to-Priority [x], channels off [x on 1100], Template override [ ], tokens [ ], PDF upload [~], Response Mode None/Standard/Questionnaire [~], Recipients email [x], other recipient types [ ], Include all [ ], Review counts/Estimated Reach [x for 1 email], Send Now [~ (button seen, not used)], Schedule for Later fields [x], Save as Draft [~], Cancel [x].
+- Quick Actions menu per status [x], Complete and Send Follow-Up dialogs open state [x] (no submit), Details page layout [x], History page columns [x]; Cancel Broadcast dialog, Activity panel, Response page, Audit log, Dark Mode, time zone display: [~] or [ ] (see section 3).
+- Not covered at all: SMS delivery (VoIP blocked), push on a real device, questionnaire PDF download, Multi-select questions authoring.
+
+## 9. Test case candidates (not yet written; will be generated after review)
+Suggested groups for the team (IDs placeholders): BC-LST (list, filters, range, export), BC-CRT (create/validation), BC-REC (recipients, Review counts), BC-SCH (send/schedule), BC-QA (quick actions per status), BC-FUP (follow-up/complete/cancel), BC-HST (history), BC-RSP (response page/questionnaire), BC-AUD (audit log). Existing libraries to reuse and not duplicate: knowledge\Test_Case_Library_Broadcast.md, knowledge\Test_Cases\TC_BROADCAST-EVENTS-AUTO.md (e.g. BROADCAST-EVENTS-AUTO-069 all channels off).
+
+## Session note
+Scan done in two parts on 2026-11-09: build 5.0.0.1100 (list, Create Details), then, after the BE build, 5.0.0.1104 (Filter drawer, row menus, Recipients/Review/Schedule steps, Complete and Send Follow-Up dialogs, Details page, History page). Read-only: no event was created, saved, sent, completed, canceled or deleted; every dialog was closed with Cancel; one email address was typed in the Recipients step of an unsaved Create dialog and discarded; no setting was changed.
+Not re-run on 1104: B6 (all channels off, no helper text, Next enabled) was observed on 1100 only. Not covered: Questionnaire step, template selection, PDF upload, tokens, Include all checkboxes, search by title, Show/Hide Columns, Export, Make a Copy / Edit / Delete, Cancel Broadcast dialog, Day/Week/Year ranges, response page, Activity panel, audit log, dark mode, roles, layout measurements.
+
+## Update 2026-11-10 (build 5.0.0.1105; read-only except Draft records; nothing was sent or scheduled)
+Rows below are [UI 1105] and supersede [UI old] / [UI 1100] / [UI 1104] rows on the same topic.
+
+### List
+- Breadcrumb "Alert Center > Broadcast Events" (not "Home > ..."); route /aware/alerts-center/broadcast-events/list; product name in tab titles is "360° Plus 2".
+- Range selector has 4 options: Today (default), Week, Month, All (no "Day" and no "Year"); "<" and ">" steppers around "Today". R3 lists Day/Week/Month/Year/All (Q23 answered: build differs from the requirement text).
+- Header cards All Broadcast, Draft, Scheduled, Active, Completed, Canceled with counts. Export button (alerts-center-toolbar-broadcast-export-button) menu: CSV (…-export-csv), Excel (…-export-xlsx), JSON (…-export-json). Filter button (alerts-center-toolbar-filter-button) opens broadcast-events-filter-drawer with category/priority chip groups.
+- Page "More Actions" menu: "Unfavorite" (page already favorited) and "Date Range" (Q21 answered: the item is "Date Range", not "Rate Range").
+- Columns on the list: Broadcast Title, Status, Category, Priority, Recipients, Delivery Channels (icons), Response Mode, Responded, Need Help, Sent Date, Sent By, Quick Actions; list test ids broadcast-event-<column>-cell, broadcast-events-row-actions-button, broadcast-list-new-button; Q6 answered: header is "Broadcast Title" (not "Title").
+- Draft row menu: Edit, Make a Copy, History, Delete.
+
+### Create wizard (dialog "Create Broadcast Event", 4 steps: Details, Recipients, Review, Send or Schedule)
+- Details defaults: Template "No Template Selected"; Title prefilled with the literal "[category] Alert"; Subtitle prefilled with "[category] Alert"; Message prefilled with 'Attention:\n\nThis is a [priority] [category] notification from [Workspace Name].\n\nPlease review this information and follow any provided instructions.\n\nAdditional updates will be provided as information becomes available.\n\n[Workspace Name]'; Category and Priority empty; Response Mode "Standard Response"; Activity & Push, Email, SMS all On. Next disabled until Category is chosen (Q22 answered: the title default is the literal "[category] Alert", tokens are not substituted).
+- Required fields (aria required): Title, Subtitle, Message, Category, Priority; Template and Response Mode optional (Q3 answered: Subtitle is required on 1105).
+- Category options: Emergency, Urgent Advisory, Operational, Administrative, Test / Drill. Category sets Priority: Emergency = Critical, Urgent Advisory = High, Operational = Normal, Administrative = Low, Test / Drill = Low (R9 confirmed).
+- All three channels Off: no helper text "Enable at least one delivery channel." appears, Next stays enabled, Cancel and Save as Draft enabled (Q1: R11 not met on 1105; PQ-07 reproduced, not filed).
+- Recipients step: group "Add recipients" with User or AD Group, Security Role, Smartphone, Mobile Number (+1), Email Address, Recipient List, checkboxes "Include all workspace users" and "Include all workspace smartphones"; table Name, Type, Contact / Identifier, Count; empty state; footer Save as Draft, Cancel, Back, Next. Typing an email + Enter adds one row (Type "Email Address", Count 1).
+- Review step: "Please review the details below before sending or scheduling this broadcast."; Event Details lists Title, Subtitle, Message, Category, Priority, Response Mode (Template and Attachment not listed when none is selected); Recipients & Delivery Channels: Total Selected 1, Mobile App (Push) 0, Email 1, SMS 0, Estimated Reach 100%, "All 1 recipients will receive this broadcast" (Q24 answered: no "Response Required/Due" label on 1105; the field is "Response Mode").
+- Send or Schedule: "Choose when you want this broadcast to be delivered."; radios Send Now (default, "Send this broadcast immediately to all recipients.") and Schedule for Later ("Choose a date and time to send this broadcast."); Schedule fields Date* (placeholder YYYY-MM-DD, calendar), Time* (placeholder 01:00 with AM toggle), Time Zone* preset "(UTC-06:00) Mountain Time (Alberta)" with clear X; note "The broadcast will be delivered at the scheduled time in the selected time zone."; buttons Save as Draft, Cancel, Back, "Send Broadcast Now" (Send Now) or "Schedule Broadcast" (disabled until Date and Time). Q9: the preset is "(UTC-06:00) Mountain Time (Alberta)", same offset as the toolbar clock (UTC-6.00); the 1104 note "(UTC-07:00) Mountain Time (US & Canada)" is not reproduced.
+- Save as Draft: from the Send Now option it saved one Draft with the entered Title, Category, Priority and 1 recipient; Delivery Channels icons show Push, Email, SMS. Candidate defect (not filed): with "Schedule for Later" selected and Date/Time empty, clicking Save as Draft twice left the dialog open and created TWO Draft records with empty Title, 0 recipients and no Category.
+- Make a Copy: opens the dialog titled "Edit Broadcast Event" on the Details step with the copied Title unchanged, all step tabs enabled; the copy is created as a Draft immediately (list +1) even after Cancel (Q4 answered: Details step; B14 reconfirmed).
+- History of a Draft (/aware/alerts-center/broadcast-events/<id>/history): columns Activity, Broadcast Title, Status, Category, Priority, Recipients, Response Rate, Need Help, Delivery Channels, Response Mode, Activity Date, Performed By, Reason; one row "Draft Saved", Activity Date "2026-11-09 9:53 PM" (QA clock MST), Performed By "Vu Nguyen Testing' User 23", Reason "—".
+
+### Not scanned on 1105 (still [UI old]/[UI 1104])
+Questionnaire step (needs Response Mode Questionnaire), Active/Scheduled/Completed/Canceled event dialogs (Complete, Cancel, Send Follow-Up), Details page of an Active event, sorting, Week/Month/All counts, response page and audit log. No Active, Scheduled, Completed or Canceled event existed in the Today range during the scan.
+
+### Test data cleanup
+The four Draft records created in this scan (AI_QA_TEST_BE_SPEC_1110 event 2622, its copy, and two Drafts with empty titles) were DELETED on 2026-11-10 after the user approved (row Quick Actions > Delete > confirm dialog "Delete selected broadcast event <id>?"); the list is back to the two older drafts AI_QA_TEST_EVG_20261107_131917_EDIT and AI_QA_TEST_EVQ_20261107_132300, which were not touched.
+
+## Update 2026-11-10 (b), build 5.0.0.1105: Month range and Active-event dialogs (read-only, nothing submitted)
+- Range Month shows label "Nov 2026" between the steppers; header counts 75 = Draft 19 + Scheduled 4 + Active 41 + Completed 9 + Canceled 2 (sum equals All Broadcast); the Active card filters the list to 41 rows; Recipients column shows "1 of 1" and "4 of 7" style values.
+- Active row menu (testids): Make a Copy (broadcast-events-row-copy-button), View Details (-view-details-button), History (-view-history-button), Complete (-active-button), Cancel (-cancel-button), Send Follow-Up (-follow-up-button). Matches R15.
+- Complete dialog "Complete Broadcast": label "Complete Reason" (textarea broadcast-event-action-dialog-reason-textarea), radios "Send Follow-up" (default) and "No Follow-up", Recipients select (broadcast-event-action-dialog-recipient-group-select) = "All original recipients (1)", follow-up fields inherit the latest sent Title, Subtitle, Message (e.g. "AI_QA_TEST_EVG_20261107_131917_EDIT"), Template "Select a Template", Upload PDF, Category Operational, Priority Critical, Delivery switches Activity & Push Notification / Email / SMS, Response Mode None; buttons Cancel and "Complete Broadcast" (disabled until a reason is entered). With "No Follow-up": text "No follow-up message will be broadcasted to recipients." and the message fields are hidden.
+- Cancel dialog "Cancel Broadcast": same layout with label "Cancel Reason", "Send Follow-up" default, "No Follow-up" shows the same text; buttons Cancel and "Cancel Broadcast" (disabled until a reason).
+- Send Follow-Up dialog "Send Follow-Up": label "Follow-up Reason", NO follow-up radios, Recipients options "All original recipients (1)", "No Response (1)", "Need Help (0)", "Acknowledged (0)", same inherited fields; buttons Cancel and "Send Now" (disabled until a reason). R16 confirmed. All three dialogs were closed with Cancel.
+- Still not scanned on 1105: View Details page (session expired when opening it), History of an Active event, Questionnaire step, sorting, Scheduled/Completed/Canceled row menus, response page, audit log. These stay [UI old]/[UI 1104].
+
+## Update 2026-11-10 (c), build 5.0.0.1105: remaining scan (read-only; no record created, nothing submitted)
+- Session expired once during the scan; the user signed in again. After re-login the toolbar clock reads "(UTC-7.00) PST" (earlier "(UTC-6.00) MST"); the Schedule for Later preset was observed as "(UTC-06:00) Mountain Time (Alberta)" before the change, so Q9 needs a re-check of the preset against the new clock before any time zone case is written.
+- Row menus per status (R15 confirmed, testids broadcast-events-row-*-button):
+  - Draft: Edit, Make a Copy, History, Delete.
+  - Scheduled: Edit, Make a Copy, History, Cancel, Delete.
+  - Active: Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up.
+  - Completed: Make a Copy, View Details, History, Send Follow-Up.
+  - Canceled: Make a Copy, View Details, History.
+- Month range lists 75 events: Draft 19, Scheduled 4, Active 41, Completed 9, Canceled 2 (row statuses match the cards). Row click on an Active row opens /aware/alerts-center/broadcast-events/<id>/list (R2 confirmed).
+- Details page of an Active event (/broadcast-events/<id>/list): table columns Bulk Select, Avatar, Name, Response, Response Time, Additional Comments, Location, Address, Reported Ago, Mobile, Email; toolbar Search, Filter, Complete Broadcast (broadcast-recipients-toolbar-complete-event-button), Send Follow-Up (…-send-update-button), Cancel Broadcast (…-cancel-event-button), Show/Hide Columns (menu-columns-open-button). U38 confirmed.
+- History of event 2595 (/broadcast-events/2595/history), newest first: "Event Sent" (Status Active, 2026-11-08 12:00 PM), "Event Canceled" (Status Canceled, 2026-11-08 12:00 PM, Reason "AI_QA_TEST EVG cancel scheduled without follow-up"), "Event Scheduled" (Status Scheduled, 2026-11-08 11:00 AM); Performed By "Vu Nguyen Testing' User 23". The list status of this event is Active, so a Canceled entry sits between Scheduled and Sent: Q10 still open.
+- Questionnaire step: choosing Response Mode "Questionnaire" (options None, Standard Response, Questionnaire) turns the wizard into 5 steps (Details, Questionnaire, Recipients, Review, Send or Schedule). Questionnaire empty state "No questions / Get started by adding the first question." with "Add question" (…-questionnaire-empty-add-button, …-questionnaire-add-fab-button); Next disabled; Save as Draft, Cancel, Back. "New Question" dialog: Question, Helper Text ("Additional guidance to help answer the question."), Answer Type (Short Text, Single Selection, Multi-Select), Required, Display Rule; buttons Cancel and "Add Question" (disabled until the question text is filled). Closing with Cancel leaves no record.
+- Sorting: list headers are sortable; clicking Broadcast Title twice toggled the order (ascending then descending). Priority and Status could not be judged because the Today range holds only 2 Draft rows with identical values.
+- Audit logs: Reports & Analytics > Audit Logs > Record Management (/aware/reports-and-analytics/record-management; breadcrumb "Audit Logs > Record Management"). Columns Username, Event Name, Event Description, Entity Type, Entity Name, Additional Information, IP Address, Session ID, Date/Time; search placeholder "Search by username, event name, event description, entity type, entity name, additional information, IP address, or session ID". Searching "2595" returns Create Record and Edit Record rows with Entity Type "Broadcast Event", Entity Name = the event id/title (e.g. "2595", "AI_QA_TEST_EVG_20261107_131917"), Additional Information "Field(s) Changed: scheduleDateTime: 11/8/2026 6:00:00 PM => 11/8/2026 7:00:00 PM, title: ..." for edits. The "response type / response text" rows of L8 were not seen in this search.
+- Not scanned: the response page /broadcast-event-response (needs a response link delivered to a recipient; no send is allowed in this scan), delivery effects in the Activity panel, Export file content.
