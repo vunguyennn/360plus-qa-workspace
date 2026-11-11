@@ -1,0 +1,70 @@
+{
+  "outDir": "F:\\Claude\\Reports\\PLUS_6351_PWA_Rebrand_163662",
+  "xlsxName": "PLUS_6351_PWA_Rebrand_163662_Report.xlsx",
+  "mdName": "PLUS_6351_PWA_Rebrand_163662_Summary.md",
+  "sheets": [
+    {"name": "Summary", "rows": [
+      ["Field", "Value"],
+      ["Task", "163662 / PLUS-6351 Winnipeg PD > Web Application re-brand name (state Resolved, parent 161510)"],
+      ["Recommendation", "INCONCLUSIVE for closure: Chrome criteria all PASS; Edge install and refresh of an already-installed app are NOT TESTED. READY if the user confirms those two (or accepts them as out of scope)"],
+      ["Requirement source", "ADO comments by Tim Do (12h before test) and Logan Herrera: installed app name = Configuration > Branding > Product Name; installed app icon = Configuration > Branding > Custom Favicon. Task has no separate AC; Description lists Chrome and Edge"],
+      ["QA URL", "https://qaweb360plus.360awareqa.com/ (workspace Vu Workspace AFP 123 at https://vuafp.360awareqa.com/, Portal https://portal.360awareqa.com/)"],
+      ["Account", "ntranhoang.vu@gmail.com (Vu Nguyen Testing' User 23)"],
+      ["Build", "5.0.0.1115 (Avatar > About, 2026-11-10); dev commits cited in task: 5.0.0.1080 and 5.0.0.1089"],
+      ["Browser", "Google Chrome (local, Windows 11)"],
+      ["Total test cases", "12"],
+      ["PASS", "8"],
+      ["FAIL", "0"],
+      ["NEEDS CLARIFICATION", "2"],
+      ["NOT TESTED", "2"],
+      ["Related active bugs", "None found (ADO keyword query on PWA/manifest/brand/favicon/install/logo, Id > 162000: only closed 162244, 162313, 163656, unrelated)"],
+      ["Note", "Dev comments say manifest name comes from Workspace Overview Name; build 1115 uses Product Name, which matches the final decision"],
+      ["Executed by", "TC-01..TC-07 and TC-12 by Claude in the UI; TC-08 and TC-09 by the user (screenshots supplied)"]
+    ]},
+    {"name": "Detailed Test Cases", "rows": [
+      ["TC ID", "Scenario", "Expected", "Actual", "Status", "Evidence"],
+      ["TC-01", "Installed-app name source (baseline)", "manifest name and short_name = Product Name", "Product Name 360° Plus; Overview Name Vu Workspace AFP 123; manifest name and short_name = 360° Plus", "PASS", ""],
+      ["TC-02", "Installed-app icon source", "Icons come from Custom Favicon, not Splash Screen Logo", "512 icon pixel distance to favicon 0.4, to splash 99.7", "PASS", ""],
+      ["TC-03", "Manifest icon sizes", "192 and 512, any and maskable", "192/512 any, 192/512 maskable, plus 128 any entry", "PASS", ""],
+      ["TC-04", "Change Product Name to AI_QA_TEST_PWA_163662", "Manifest name, short_name and tab title follow; Overview Name unchanged", "All three showed the new value after reload; Overview Name unchanged; value restored to 360° Plus", "PASS", ""],
+      ["TC-05", "Change Favicon to an orange 128x128 test PNG", "All manifest icons switch to the new favicon", "Portal SetLogo 200; all 5 icons average colour changed to the test image after reload; tab favicon changed; original restored afterwards", "PASS", ""],
+      ["TC-06", "Product Name or Customer Name blank", "Not specified in requirements", "Server rejects blank values (HTTP 400), so no blank fallback exists to test", "NEEDS CLARIFICATION", ""],
+      ["TC-07", "Installability", "Chrome offers install", "beforeinstallprompt fired, service worker active, not already installed", "PASS", ""],
+      ["TC-08", "Chrome Install app dialog (executed by user)", "Name 360° Plus and the favicon icon", "Dialog shows 360° Plus, orange QA icon, vuafp.360awareqa.com", "PASS", "Evidence\\TC-08_install_dialog_user.png"],
+      ["TC-09", "Windows desktop shortcut (executed by user)", "Same name and icon, not 360 Plus Web with the default 360 icon", "Shortcut named 360° Plus with the orange QA icon", "PASS", "Evidence\\TC-09_desktop_shortcut_user.png"],
+      ["TC-10", "Already-installed app picks up a later rebrand (customer scenario)", "Installed app updates name and icon", "Not run: needs a pre-rebrand install and a Chrome manifest refresh cycle", "NOT TESTED", ""],
+      ["TC-11", "Microsoft Edge install (listed in task Description)", "Same name and icon as Chrome", "Not run: Edge not driven in this session", "NOT TESTED", ""],
+      ["TC-12", "Icon quality", "Not specified in requirements", "Favicon minimum is 64x64 and the test favicon is 128x128, but 512 icons are upscaled from it so they look soft; no requirement on icon sharpness", "NEEDS CLARIFICATION", ""]
+    ]},
+    {"name": "Existing Bugs", "rows": [
+      ["Bug", "State", "Title", "Relevance"],
+      ["162244", "Closed", "CP00 iOS R.50 cannot be opened after installation on iOS 27", "Unrelated"],
+      ["162313", "Closed", "PLUS-6012 Export Project Data manifest.json", "Unrelated"],
+      ["163656", "Closed", "SRA Workspace Wowza Logo in recorded video", "Unrelated"]
+    ]},
+    {"name": "New Defects", "rows": [
+      ["ID", "Title", "Status"],
+      ["", "None filed (no failure found; filing was not requested)", ""]
+    ]},
+    {"name": "Coverage", "rows": [
+      ["Area", "Covered", "Status"],
+      ["Chrome desktop install, name and icon", "TC-01 to TC-05, TC-07 to TC-09", "PASS"],
+      ["Edge install", "TC-11", "NOT TESTED"],
+      ["Existing install refresh", "TC-10", "NOT TESTED"],
+      ["Mobile and Apple touch icon", "apple-touch-icon link points to the favicon (read only), no device test", "NOT TESTED"]
+    ]},
+    {"name": "Blocked", "rows": [
+      ["Item", "Reason"],
+      ["TC-10", "Needs an installed app from before the rebrand"],
+      ["TC-11", "Edge session not used"]
+    ]},
+    {"name": "Test Data", "rows": [
+      ["Data", "Change", "Cleanup status"],
+      ["Product Name of workspace 14956", "Set to AI_QA_TEST_PWA_163662", "Restored to 360° Plus and verified in Portal and manifest"],
+      ["Favicon of workspace 14956", "Replaced with orange QA test PNG", "Restored from backup F:\\Claude\\Workspace\\AI_QA_TEST_orig_favicon_backup.png and verified in manifest"],
+      ["Customer Name", "Blank save attempted, rejected by server", "Unchanged (Your company)"],
+      ["Installed PWA on the tester PC", "Installed by the user for TC-08 and TC-09", "Still installed with the orange QA icon; uninstall it in chrome://apps if not needed"]
+    ]}
+  ],
+  "markdown": "# Task 163662 / PLUS-6351 - PWA re-brand name acceptance\n\n**Recommendation:** INCONCLUSIVE for closure. All Chrome criteria PASS; Edge install and refresh of an already-installed app are NOT TESTED. READY once the user confirms those two or accepts them as out of scope.\n\n- Build: 5.0.0.1115 (Avatar > About, 2026-11-10)\n- Workspace: Vu Workspace AFP 123 (https://vuafp.360awareqa.com/), Portal https://portal.360awareqa.com/\n- Account: ntranhoang.vu@gmail.com, browser Chrome on Windows 11\n- Requirement: Tim Do and Logan Herrera comments - installed app name = Configuration > Branding > Product Name; icon = Custom Favicon\n- Related active bugs: none found\n\n## Results (12 cases)\nPASS 8, FAIL 0, NEEDS CLARIFICATION 2, NOT TESTED 2\n\n| TC | Scenario | Status |\n|---|---|---|\n| TC-01 | Manifest name = Product Name | PASS |\n| TC-02 | Icon from Favicon, not Splash | PASS |\n| TC-03 | 192/512 any and maskable | PASS |\n| TC-04 | Change Product Name updates manifest and title | PASS |\n| TC-05 | Change Favicon updates all icons | PASS |\n| TC-06 | Blank name (server returns 400) | NEEDS CLARIFICATION |\n| TC-07 | Installable | PASS |\n| TC-08 | Install dialog shows 360° Plus and test icon (user) | PASS |\n| TC-09 | Desktop shortcut name and icon (user) | PASS |\n| TC-10 | Installed app refreshes after rebrand | NOT TESTED |\n| TC-11 | Edge install | NOT TESTED |\n| TC-12 | Icon sharpness (128 favicon upscaled to 512) | NEEDS CLARIFICATION |\n\n## Test data\nProduct Name and Favicon were changed and restored (verified). The PWA installed by the user is still on the PC.\n"
+}
