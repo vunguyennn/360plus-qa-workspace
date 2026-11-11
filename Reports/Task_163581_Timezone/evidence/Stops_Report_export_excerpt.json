@@ -1,0 +1,19 @@
+[
+  {
+    "Device Name": "a50_cp00_de",
+    "Location": "10.813596, 106.672742",
+    "Arrival": "2025-02-19 12:59:43 AM (UTC-6.00) Alberta Standard Time",
+    "Departure": "2025-02-19 01:10:42 AM (UTC-6.00) Alberta Standard Time",
+    "Duration": "10m 59s",
+    "Address": "RM7F+F29, Phường 9, Phú Nhuận, Hồ Chí Minh, Vietna",
+    "Stop ID": "12",
+    "Model": "CASESAgent",
+    "Target ID": "103367",
+    "Stop Settings": "speed below 2 kn for 5 min then above 2 kn",
+    "ID": "1"
+  },
+  {
+    "Device Name": "a50_cp00_de",
+    "Location": "10.814000, 106.673208",
+    "Arrival": "2025-02-19 12:51:28 AM (UTC-6.00) Alberta Standard Time",
+    "Departure": "2025-02-19 12:
