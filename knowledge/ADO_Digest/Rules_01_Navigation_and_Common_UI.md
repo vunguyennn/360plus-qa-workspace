@@ -1,4 +1,4 @@
-# ADO digest - rules: 01_Navigation_and_Common_UI.md
+# ADO digest - rules: 01_Navigation_and_Common_UI
 
 Machine-extracted from ADO requirements and historical reports (not tested, not current implementation). Closed/Resolved does not prove a fix. Use as reference; the written requirement and live ADO state win. Format: `ID (ADO source) Condition -> Expected [Restrictions]`. Open the dossier: `knowledge\tools\kb_lookup.ps1 <ADO id>`.
 
@@ -34,6 +34,75 @@ Machine-extracted from ADO requirements and historical reports (not tested, not 
 - **B130-TZ-LABEL-01** (ADO 11738) Historical displayed datetime timezone indication -> Show which timezone is used with displayed dates/times.
 - **B131-CHIP-01** (ADO 17930) Historical recipient chip creation -> Create chips consistently on Enter and Comma; if a single phone/email is entered, Next validates and creates its chip as well.
 - **B131-VALIDATE-01** (ADO 17930) Historical device creation and Live Link/Rule recipient phone/email input -> Validate mobile numbers and email format; accept spaces, parentheses and dashes in phone input and + for country-code chips. Invalid chips use warn styling and an error below input.
+- **B140-NOTE-IDENTITY** (ADO 160610) A surveillance user views Sticky Note properties. -> Display the user's alias when available instead of creator information; ticket also requests a configurable identifier such as device name or covert ID.
+- **B141-163409** (ADO 163409) An Operational Log entry has a user-selected time different from system creation time. -> Label the list column “Date & Time” and show the user-selected timestamp. Retain system Created/Edited timestamps in Revisions without substituting them for the user-selected value.
+- **B141-163412** (ADO 163412) A log entry Revisions dialog is opened. -> Remove the extra “Date & Time Created” field, retaining “Date & Time” and “Creator” as designed.
+- **B141-163415** (ADO 163415) Only From Date is selected in the Operational Log Date Range filter. -> Show Clear; return log entries from From Date onward with no To Date. Clear resets the range and restores the unfiltered list.
+- **B141-163437** (ADO 163437) Operational Log entries with user-selected timestamps are edited and exported. -> Export separate Revision Created and Revision Date Time columns for every revision. Revision Created is the system revision timestamp; Revision Date Time is the user-selected timestamp for that revision.
+- **B141-163439** (ADO 163439) A Note Template is selected for a new Operational Log. -> Show and require Warrant only if the template contains a Warrant token; prevent Next without a selected warrant when required. Hide Warrant otherwise, matching Standard Note.
+- **B141-163441** (ADO 163441) The filter panel is open in the Operational Log tab. -> Align the log list and pagination with the table bottom without the extra black gap.
+- **B141-163442** (ADO 163442) Operational Log has no entries. -> Label the empty-state action “New Log Entry”.
+- **B141-163443** (ADO 163443) Operational Log Filter button is displayed. -> Show the filter icon without the “Filter” text.
+- **B141-163444** (ADO 163444) Operational Log export icon is hovered. -> Display tooltip “Export / Download”.
+- **B142-163322** (ADO 163322) Search by note is focused in Operational Log. -> Remove the blue focus border to match the approved design.
+- **B142-163334** (ADO 163334) Multiple revisions such as twelve versions appear in a log entry Revisions dialog. -> Keep layout stable and every revision accessible through independent scrolling within the Versions list.
+- **B142-163337** (ADO 163337) Operational Log list is scrolled in Edit mode. -> Fix the header including Search, Filter, Add and column headers; fix footer pagination and Cancel/Save; scroll only log entry rows.
+- **B142-163343** (ADO 163343) Selected Collects table appears in New/Edit Log Entry or Revisions. -> Label the column Creator, showing Alias Name when present and User Name otherwise.
+- **B143-163228** (ADO 163228) Favorite Rename dialog is rendered. -> Align Cancel and Save with the right edge of dialog content and New Name field, using the same 24px inset instead of double inset.
+- **B143-163250** (ADO 163250) A saved Operational Log entry with Add from Collects is reopened. -> Show the Collect thumbnail correctly rather than a black image.
+- **B143-163256** (ADO 163256) A Favorite is renamed and shown through Smart Search Show Favorites. -> Display its updated name consistently across Favorites and Smart Search.
+- **B143-163274** (ADO 163274) Info tab of an existing Operational Log is edited. -> Show Creator, Date & Time Created and Date & Time Updated as separate read-only fields with floating labels.
+- **B143-163277** (ADO 163277) Creator, Date Range or Media Type filters are applied to Operational Log. -> Show dynamic applied-filter count, per-section Clear actions and Clear All, with independent resets.
+- **B143-163284** (ADO 163284) Info content and a log entry are edited in the same Operational Log save. -> Persist both the Info change and entry revision after the overall Save and reopening.
+- **B143-163304** (ADO 163304) Operational Log Creator filter is viewed in Dark Mode. -> Use readable text and consistent dark backgrounds; comment also reports text font size too small.
+- **B143-163310** (ADO 163310) A log entry revision is viewed. -> Hide rich-text editing toolbar and display Note content read-only.
+- **B143-163314** (ADO 163314) A revision contains a Note and Collects. -> Provide clear vertical spacing between the read-only Note and Collect list.
+- **B143-163316** (ADO 163316) Operational Log entry actions are displayed. -> Remove Actions header text while retaining each entry’s ellipsis action menu.
+- **B144-163189** (ADO 163189) Time fields and Report Time filters accept user input. -> In 12-hour mode allow 1–12 plus AM/PM; reject hours above 12 and prevent saving until corrected. In 24-hour mode allow 00–23 without AM/PM. Per later comment, Report Hour/Minute controls accept dropdown values only, preventing arbitrary invalid input.
+- **B144-163195** (ADO 163195) Resources Date Added is displayed with workspace 24-hour setting. -> Use configured workspace time format rather than forced AM/PM.
+- **B144-163224** (ADO 163224) Favorites Rename dialog is open and ESC is pressed. -> Close the Rename dialog.
+- **B145-163069** (ADO 163069) New Log Entry dialog opens. -> Default Date & Time to current date and time.
+- **B145-163071** (ADO 163071) A saved Operational Log revision is selected. -> Display saved Date & Time, Creator, Note and Media Description so original/subsequent revisions can be reviewed.
+- **B145-163073** (ADO 163073) Operational Log Filter panel is opened. -> Provide specific-date or date-range filtering controls.
+- **B145-163074** (ADO 163074) Operational Log entry Creator filter is opened. -> Offer available entry creators and filter entries by the selected creator.
+- **B145-163080** (ADO 163080) Operational Log Has Media Audio filter is selected. -> Exclude entries lacking Audio media.
+- **B145-163113** (ADO 163113) Favorite rename is submitted through button or Enter. -> Save and display the submitted label while preserving favorite identity/destination; persist label across navigation and refresh.
+- **B145-163129** (ADO 163129) A custom display name is assigned to an attached Collect and Operational Log is saved/reopened. -> Retain the user-entered Collect display name instead of replacing it with internal filename.
+- **B146-162938** (ADO 162938) User selects Help from an application screen. -> Open existing guide topic mapped to current screen; fall back to main guide page when unmapped. Navigate only on Help selection, without following subsequent screen changes automatically.
+- **B146-162942** (ADO 162942) Create/Edit Note heading is displayed. -> Provide appropriate top spacing consistent with layout.
+- **B146-162987** (ADO 162987) Individual user enables Use a 24-hour clock under Preferences Date & Time. -> Update the Date and Time preview to match that user preference; this is separate from new workspace format scope.
+- **B146-163000** (ADO 163000) Workspace default time zone and DST setting are changed. -> Preview current date/time accurately for selected zone and DST setting.
+- **B147-162843** (ADO 162843) SRA Smart Search opens with Ctrl+K. -> Use layout, spacing and styling consistent with other workspaces, including Recently Visited and filters.
+- **B147-162859** (ADO 162859) Workspace Admin selects required Time Format in Date & Time settings. -> Save 12-hour or 24-hour with existing workspaces defaulting to 12-hour. Emphasize preview combining date/time format, timezone and DST and update on selection. Keep personal toolbar-clock preference independent; presentation changes do not alter timestamps or timezone/DST.
+- **B147-162860** (ADO 162860) Workspace Time Format is applied outside Reports & Analytics. -> Use configured hour convention for identified workspace displays/inputs, preserving precision, relative-date wording and underlying values/timezone/DST. Exclude personal toolbar/user preview, raw/original values, dates-only, durations, uploaded-document content, fixed filenames/IDs and structured FE...
+- **B147-162894** (ADO 162894) User time-zone DST option is active. -> Apply appropriate daylight offset to toolbar and Collect/Report/Alert timestamps; source example UTC-5 becomes UTC-4 during DST.
+- **B148-162728** (ADO 162728) A new Standard Note is saved. -> Persist and list note in current project; explain failed save with an error rather than silently closing without saved note.
+- **B148-162730** (ADO 162730) Project B is opened from Favorites after Project A. -> Make B the active context and retain it across Overview/Controller/Devices/Alerts/Collects navigation.
+- **B149-162574** (ADO 162574) Note Create/Edit Add Collect selection dialog opens. -> Render actual collect thumbnails so users can identify selections.
+- **B149-162602** (ADO 162602) Favorited item is shown in Recently Visited More Actions. -> Provide working Unfavorite action to remove from Favorites.
+- **B149-162639** (ADO 162639) Share Live Link or Settings Template Preview/Filter content fits its container. -> Show vertical scrollbar only when content exceeds available height.
+- **B150-162541** (ADO 162541) SRA user accesses Smart Search in v5.0. -> Display Smart Search in Primary Toolbar consistent with other workspaces, per BA confirmation.
+- **B151-162507** (ADO 162507) Project/Subsite list under selected Team/Site is searched. -> Search Project/Subsite name only, removing redundant parent name condition and updating placeholder accordingly.
+- **B152-162414** (ADO 162414) New Home Screen or Device Forward template duplicates existing name. -> Show duplicate-name validation and prevent creation with same name.
+- **B152-162416** (ADO 162416) Copied text is pasted into Create Note content. -> Insert copied text once without duplication.
+- **B152-162426** (ADO 162426) Left navigation Report item is rendered. -> Use icon matching approved Report design/specification.
+- **B152-162434** (ADO 162434) Note creation/editing and Notes list are shown. -> Provide Standard/Operational Log choices, type-specific dialog titles, Type column to right of title, and Last Update timestamp.
+- **B152-162435** (ADO 162435) Operational Log Info and entries are created/edited. -> Use Standard Note Info fields/validation, read-only metadata and overall template/warrant scope. Entries default current Date & Time, auto Creator and created timestamp; alias-only when specified, otherwise actual name. Support immutable revisions/latest-default/history and simultaneous user add/rev...
+- **B152-162439** (ADO 162439) Filter panel is opened on small viewport. -> Keep usable scrollable content within height without extra blank bottom frame.
+- **B152-162456** (ADO 162456) Favorited page More Actions Unfavorite is clicked. -> Remove it from Favorites and update status.
+- **B152-OPLOG-COLLECT-PAIRS** (ADO 162435) An Operational Log entry/revision has multiple attached or linked Collects. -> Use one table row per entry with all full selectable Collect names in comma-separated order and matching types in same order, repeating types for separate Collects. No truncated names, +N more, grouped counts or omissions; show em dash in both columns when empty. Excel/CSV retain complete ordered pa...
+- **B153-162406** (ADO 162406) Sites/Teams Show/Hide Columns is opened with customized singular name. -> Match configured singular Name label shown in table header instead of generic Name.
+- **B153-162410** (ADO 162410) Workspace tag list search includes leading/trailing spaces. -> Trim/handle spaces and avoid continuous endpoint calls and reloading.
+- **B154-162323** (ADO 162323) Operational Log mockup structure is used. -> Separate Info existing fields from Log entries and reuse Standard Note Collect-selection approach per comments.
+- **B154-162335** (ADO 162335) Page is already favorited. -> Show Unfavorite action and prevent repeated duplicate favorites.
+- **B154-162336** (ADO 162336) Favorites exist and page reloads. -> Keep Favorites dropdown accessible without adding another Favorite.
+- **B154-162342** (ADO 162342) Existing Export/Note/Home Screen template name is edited with outer whitespace. -> Trim/ignore outer whitespace and exclude same record from duplicate validation.
+- **B154-162351** (ADO 162351) A favorited Template page is selected. -> Highlight active selected page instead of first favorited template.
+- **B154-162354** (ADO 162354) List search contains percent or other special characters. -> Handle/reject gracefully without unhandled URIError; clearing/replacing input restores normal search requests without refresh.
+- **B155-162305** (ADO 162305) List search includes # or ampersand. -> Encode/handle special characters correctly without server error and return matching records across shared list logic.
+- **B156-162246** (ADO 162246) New unread download notifications exist. -> Show accurate unread/new badge on bell consistent with available Activity notifications.
+- **B157-162207** (ADO 162207) French submenu close control is hovered. -> Translate close tooltip across affected submenus.
+- **B157-162220** (ADO 162220) French Home/Smart Search Recently Visited/Favorites show navigation. -> Translate new navigation labels consistently with corresponding menu.
 - **B164-ADO-160411** (ADO 160411) [DEMO] Project Viewer role > Project > Controller > Opening another Action Alert redirects to User Overview -> The selected Action Alert should open successfully, and the user should remain in the Project Controller without being redirected to the User Overview page.
 - **B164-ADO-160876** (ADO 160876) 360 Plus > Mobile User Manual > UI appears shrunk -> The UI should be displayed at the correct scale with properly sized content and layout.
 - **B165-ADO-158785** (ADO 158785) [Sometimes] Chat panel sometimes does not navigate to device user's chat thread from Map -> The chat panel should automatically navigate to/open the correct chat thread associated with the logged-in device user.
@@ -43,3 +112,10 @@ Machine-extracted from ADO requirements and historical reports (not tested, not 
 - **B168-ADO-163635** (ADO 163635) [French] Settings > Templates > Breadcrumb Tooltips > Several Tooltip Labels Are Not Translated into French -> All breadcrumb tooltips should be translated into French when French is selected. Home Screen → Écran d'accueil Device Forward → Transfert de périphérique Broadcasts → Diffusions File Templates → Modèles de fichiers
 - **B168-ADO-163645** (ADO 163645) [French] Settings > General > Encryption Key > "Device Forward" Is Not Translated into French -> The description should be fully translated into French and use consistent terminology with other sections. Current: Gérer la clé de chiffrement pour Device Forward Expected: Gérer la clé de chiffrement pour le transfert de périphériques
 - **B169-ADO-163518** (ADO 163518) Project > Control > Playback Mode > UI Breaks When Opening the Submenu -> The UI should remain properly displayed when the submenu is opened.
+- **B172-DATE-FORMATS** (ADO 161479) Workspace Admin date format selection -> Support additional workspace date formats consistently in displays and input across Plus, Track, Protect, Collect, AFP and SRA.
+- **B172-FAVORITE-RENAME** (ADO 161680) Right-click an existing Favorite -> Offer Rename action and edit favorite label in place.
+- **B173-DATE-FORMATS** (ADO 161480) Workspace Date Format -> Retain MM/DD/YYYY,DD/MM/YYYY,YYYY/MM/DD; add MM-DD-YYYY,DD-MM-YYYY,YYYY-MM-DD; preserve existing defaults/selections after upgrade. Include SRA per later scope decision.
+- **B229-ADO-163662** (ADO 163662) Winnipeg PD on-premises web application after the customer re-brand. -> The web application shows the customer's new name and logos. [Restr: Support task, Resolved; customer-specific; see QA report PLUS_6351.]
+- **B229-ADO-163742** (ADO 163742) Projects > [Project] > Notes > Operational Logs > New Log dialog. -> The Save and Create Another button style matches the approved design. [Restr: Bug is Closed; design reference not included in this rule.]
+- **B231-ADO-163700** (ADO 163700) Help > Release Notes > December 2026 - v5.0 - Web enhancements list. -> The list includes the Favorites Rename enhancement delivered by task 161680 (PLUS-5791). [Restr: Bug is Active; expected result inferred from the comparison in the steps (no explicit Expected Result line).]
+- **TIME-01** (ADO 162852) Workspace Admin changes workspace time format -> Supported 12/24-hour format governs applicable workspace displays, identified time-entry controls, Reports & Analytics and supported exports. It is independent of the individual toolbar-clock preference; changing one does not change the other.

@@ -48,7 +48,8 @@ foreach ($mf in Get-ChildItem $AdoP.Knowledge -Filter '0*.md' -File | Where-Obje
   }
   & $flushRule
 }
-$byMod = $rules.Values | Group-Object { $_.module }
+# normalise: jsonl rules carry "04_X", markdown fallback carries "04_X.md"; both must land in one group (else the later group overwrites the file)
+$byMod = $rules.Values | Group-Object { ([string]$_.module) -replace '\.md$', '' }
 $modNames = @{}
 foreach ($g in $byMod) {
   $mod = $g.Name; if (-not $mod) { $mod = 'unknown' }

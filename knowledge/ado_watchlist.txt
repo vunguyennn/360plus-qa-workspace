@@ -53,3 +53,6 @@
 163678   # Event History > Unable to Export Data (Active, seen 2026-11-08 batch 163) - BROADCAST
 163657   # Activity Panel > Respond to Broadcast Detail stuck loading (Active, seen 2026-11-08 batch 163) - BROADCAST
 163474   # Ask ATLAS MCP: only Workspace Admin can connect (Active) - ASK-ATLAS
+163697
+163757
+163739

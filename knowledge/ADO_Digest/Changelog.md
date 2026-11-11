@@ -1,6 +1,720 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
-## 2026-11-08 21:26 - sync batch 170 (delta) (UNREVIEWED)
+## 2026-11-11 09:25 - sync batch 329 (delta) (reviewed)
+
+Totals: rules 1515 (0), bug records 10533 (+873), gaps 838 (0), dossiers 14236.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : New - historical reported defect — Maps and Collects.
+- 153877 : New - historical reported defect — Maps and Collects.
+- 153921 : New - historical reported defect — Maps and Collects.
+- 152799 : New - historical reported defect — Maps and Collects.
+- 152771 : New - historical reported defect — Maps and Collects.
+- 151996 : New - historical reported defect — Maps and Collects.
+- 152991 : New - historical reported defect — Alerts and Rules.
+- 151864 : New - historical reported defect — Maps and Collects.
+- 152681 : New - historical reported defect — Maps and Collects.
+- 152002 : New - historical reported defect — Maps and Collects.
+- 152758 : New - historical reported defect — Maps and Collects.
+- 153007 : New - historical reported defect — Maps and Collects.
+- 151993 : New - historical reported defect — Maps and Collects.
+- 152787 : New - historical reported defect — Maps and Collects.
+- 152140 : New - historical reported defect — Maps and Collects.
+- 152073 : New - historical reported defect — Maps and Collects.
+- 152087 : New - historical reported defect — Maps and Collects.
+- 152875 : New - historical reported defect — Maps and Collects.
+- 152598 : New - historical reported defect — Maps and Collects.
+- 151759 : New - historical reported defect — Maps and Collects.
+- 151861 : New - historical reported defect — Maps and Collects.
+- 152993 : New - historical reported defect — Alerts and Rules.
+- 152775 : New - historical reported defect — Maps and Collects.
+- 152019 : New - historical reported defect — Maps and Collects.
+- 151914 : New - historical reported defect — Maps and Collects.
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+- 163697 : Active - historical reported defect — Reports and Exports.
+- 163757 : New - historical reported defect — Reports and Exports.
+- 163739 : Active - historical reported defect — Maps and Collects.
+
+New/updated dossiers (1000): 129812, 132621, 133965, 137242, 142095, 142798, 143071, 143093, 143097, 143151, 143174, 143175, 143176, 143220, 143221, 143226, 143227, 143228, 143241, 143258, 143274, 143286, 143313, 143318, 143601, 143628, 143629, 143637, 143644, 143652, 143658, 143708, 143710, 143712, 143724, 143741, 143743, 143774, 143778, 143874, 143880, 143881, 144115, 144336, 144371, 144443, 144452, 144463, 144503, 144540, 144553, 144560, 144571, 144586, 144666, 144728, 144805, 144806, 144870, 144902
+
+New bug records (873):
+- 129812 | New | historical reported defect — Other Features (legacy).
+- 132621 | New | historical reported defect — Maps and Collects (legacy).
+- 133965 | New | historical reported defect — Maps and Collects (legacy).
+- 137242 | New | historical reported defect — Maps and Collects (legacy).
+- 142095 | Closed | historical reported defect — Reports and Exports (legacy).
+- 143601 | Closed | historical reported defect — Maps and Collects (legacy).
+- 143637 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 143708 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 143710 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 143712 | Closed | historical reported defect — Maps and Collects (legacy).
+- 143724 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 143741 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 143743 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 143774 | Closed | historical reported defect — Maps and Collects (legacy).
+- 143778 | Closed | historical reported defect — Other Features (legacy).
+- 144115 | Closed | historical reported defect — Other Features (legacy).
+- 144336 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 144463 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 144503 | Closed | historical reported defect — Other Features (legacy).
+- 144540 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 144553 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 144571 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 144586 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 144666 | Closed | historical reported defect — Maps and Collects (legacy).
+- 144728 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 144870 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 144902 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 144952 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 144960 | Closed | historical reported defect — Maps and Collects (legacy).
+- 145106 | Closed | historical reported defect — Maps and Collects (legacy).
+- 145136 | Closed | historical reported defect — Other Features (legacy).
+- 145205 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 145235 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 145260 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 145333 | Closed | historical reported defect — Maps and Collects (legacy).
+- 145457 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 145458 | Closed | historical reported defect — Maps and Collects (legacy).
+- 145461 | Closed | historical reported defect — Maps and Collects (legacy).
+- 145480 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 145599 | Closed | historical reported defect — Maps and Collects (legacy).
+
+## 2026-11-10 22:45 - sync batch 319 (delta) (reviewed)
+
+Totals: rules 1515 (0), bug records 9660 (+838), gaps 838 (0), dossiers 13236.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : New - historical reported defect — Maps and Collects.
+- 153877 : New - historical reported defect — Maps and Collects.
+- 153921 : New - historical reported defect — Maps and Collects.
+- 152799 : New - historical reported defect — Maps and Collects.
+- 152771 : New - historical reported defect — Maps and Collects.
+- 151996 : New - historical reported defect — Maps and Collects.
+- 152991 : New - historical reported defect — Alerts and Rules.
+- 151864 : New - historical reported defect — Maps and Collects.
+- 152681 : New - historical reported defect — Maps and Collects.
+- 152002 : New - historical reported defect — Maps and Collects.
+- 152758 : New - historical reported defect — Maps and Collects.
+- 153007 : New - historical reported defect — Maps and Collects.
+- 151993 : New - historical reported defect — Maps and Collects.
+- 152787 : New - historical reported defect — Maps and Collects.
+- 152140 : New - historical reported defect — Maps and Collects.
+- 152073 : New - historical reported defect — Maps and Collects.
+- 152087 : New - historical reported defect — Maps and Collects.
+- 152875 : New - historical reported defect — Maps and Collects.
+- 152598 : New - historical reported defect — Maps and Collects.
+- 151759 : New - historical reported defect — Maps and Collects.
+- 151861 : New - historical reported defect — Maps and Collects.
+- 152993 : New - historical reported defect — Alerts and Rules.
+- 152775 : New - historical reported defect — Maps and Collects.
+- 152019 : New - historical reported defect — Maps and Collects.
+- 151914 : New - historical reported defect — Maps and Collects.
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+- 163697 : Active - historical reported defect — Reports and Exports.
+- 163757 : New - historical reported defect — Reports and Exports.
+- 163739 : Active - historical reported defect — Maps and Collects.
+
+New/updated dossiers (1000): 130132, 132885, 134399, 137202, 137256, 137311, 137320, 137804, 137883, 137954, 138068, 138550, 139117, 139488, 139647, 139707, 139710, 139858, 139874, 140239, 140362, 140372, 140878, 141048, 141127, 141195, 141207, 141568, 141625, 141721, 141723, 141838, 142122, 142360, 142381, 142409, 142412, 142487, 142525, 142526, 142527, 142528, 142529, 142534, 142535, 142542, 142567, 142584, 142591, 142653, 142707, 142710, 142744, 142891, 142928, 143082, 143392, 143556, 143765, 143795
+
+New bug records (838):
+- 134399 | Resolved | historical reported defect — Maps and Collects (legacy).
+- 140239 | Closed | historical reported defect — Maps and Collects (legacy).
+- 140878 | Closed | historical reported defect — Maps and Collects (legacy).
+- 141048 | Closed | historical reported defect — Maps and Collects (legacy).
+- 141127 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 142360 | Closed | historical reported defect — Security Roles and Permissions (legacy).
+- 142381 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 142409 | Closed | historical reported defect — Reports and Exports (legacy).
+- 142412 | Closed | historical reported defect — Other Features (legacy).
+- 142526 | Closed | historical reported defect — Other Features (legacy).
+- 142527 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 142528 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 142529 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 142534 | Closed | historical reported defect — Maps and Collects (legacy).
+- 142535 | Closed | historical reported defect — Other Features (legacy).
+- 142542 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 142584 | Closed | historical reported defect — Maps and Collects (legacy).
+- 142891 | Closed | historical reported defect — Maps and Collects (legacy).
+- 142928 | Closed | historical reported defect — Other Features (legacy).
+- 143082 | Closed | historical reported defect — Maps and Collects (legacy).
+- 143392 | Closed | historical reported defect — Other Features (legacy).
+- 143556 | Closed | historical reported defect — Reports and Exports (legacy).
+- 143765 | Closed | historical reported defect — Other Features (legacy).
+- 143795 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 143832 | Closed | historical reported defect — Other Features (legacy).
+- 143887 | Closed | historical reported defect — Maps and Collects (legacy).
+- 144007 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 144052 | Closed | historical reported defect — Security Roles and Permissions (legacy).
+- 144075 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 144132 | Closed | historical reported defect — Maps and Collects (legacy).
+- 144356 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 144386 | Closed | historical reported defect — Other Features (legacy).
+- 144432 | Closed | historical reported defect — Other Features (legacy).
+- 144489 | Closed | historical reported defect — Reports and Exports (legacy).
+- 144550 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 144587 | Closed | historical reported defect — Maps and Collects (legacy).
+- 144831 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 144856 | Closed | historical reported defect — Maps and Collects (legacy).
+- 144885 | Closed | historical reported defect — Maps and Collects (legacy).
+- 144940 | Closed | historical reported defect — Maps and Collects (legacy).
+
+## 2026-11-10 22:34 - sync batch 309 (delta) (reviewed)
+
+Totals: rules 1515 (0), bug records 8822 (+3913), gaps 838 (0), dossiers 12236.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : New - historical reported defect — Maps and Collects.
+- 153877 : New - historical reported defect — Maps and Collects.
+- 153921 : New - historical reported defect — Maps and Collects.
+- 152799 : New - historical reported defect — Maps and Collects.
+- 152771 : New - historical reported defect — Maps and Collects.
+- 151996 : New - historical reported defect — Maps and Collects.
+- 152991 : New - historical reported defect — Alerts and Rules.
+- 151864 : New - historical reported defect — Maps and Collects.
+- 152681 : New - historical reported defect — Maps and Collects.
+- 152002 : New - historical reported defect — Maps and Collects.
+- 152758 : New - historical reported defect — Maps and Collects.
+- 153007 : New - historical reported defect — Maps and Collects.
+- 151993 : New - historical reported defect — Maps and Collects.
+- 152787 : New - historical reported defect — Maps and Collects.
+- 152140 : New - historical reported defect — Maps and Collects.
+- 152073 : New - historical reported defect — Maps and Collects.
+- 152087 : New - historical reported defect — Maps and Collects.
+- 152875 : New - historical reported defect — Maps and Collects.
+- 152598 : New - historical reported defect — Maps and Collects.
+- 151759 : New - historical reported defect — Maps and Collects.
+- 151861 : New - historical reported defect — Maps and Collects.
+- 152993 : New - historical reported defect — Alerts and Rules.
+- 152775 : New - historical reported defect — Maps and Collects.
+- 152019 : New - historical reported defect — Maps and Collects.
+- 151914 : New - historical reported defect — Maps and Collects.
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+- 163697 : Active - historical reported defect — Reports and Exports.
+- 163757 : New - historical reported defect — Reports and Exports.
+- 163739 : Active - historical reported defect — Maps and Collects.
+
+New/updated dossiers (5425): 1152, 116179, 116181, 116186, 116191, 116327, 116799, 116820, 128966, 129078, 129401, 129593, 129596, 132728, 134505, 137584, 139172, 139370, 139819, 141204, 142017, 142119, 142121, 142123, 142268, 142271, 142426, 142432, 142558, 142560, 142563, 142680, 142700, 142703, 142717, 142805, 142976, 143003, 143010, 143056, 143062, 143090, 143145, 143168, 143173, 143178, 143210, 143263, 143270, 143306, 143442, 143497, 143604, 143625, 143636, 143639, 143645, 143651, 143657, 143687
+
+New bug records (3913):
+- 142805 | Closed | historical reported defect — Maps and Collects (legacy).
+- 143604 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 143625 | New | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 143687 | New | historical reported defect — Maps and Collects (legacy).
+- 143856 | New | historical reported defect — Security Roles and Permissions (legacy).
+- 144570 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 144616 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 146883 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 147207 | New | historical reported defect — Reports and Exports (legacy).
+- 148227 | Closed | historical reported defect — Reports and Exports (legacy).
+- 148233 | Closed | historical reported defect — Reports and Exports (legacy).
+- 148244 | Closed | historical reported defect — Other Features (legacy).
+- 148257 | Closed | historical reported defect — Reports and Exports (legacy).
+- 148272 | Closed | historical reported defect — Other Features (legacy).
+- 148284 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 148335 | New | historical reported defect — Other Features (legacy).
+- 148337 | Closed | historical reported defect — Other Features (legacy).
+- 148396 | Closed | historical reported defect — Other Features (legacy).
+- 148425 | Closed | historical reported defect — Maps and Collects (legacy).
+- 148433 | New | historical reported defect — Alerts and Rules (legacy).
+- 148496 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 148508 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 148519 | Closed | historical reported defect — Other Features (legacy).
+- 148523 | Closed | historical reported defect — Other Features (legacy).
+- 148535 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 148568 | Closed | historical reported defect — Other Features (legacy).
+- 148610 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 148614 | Closed | historical reported defect — Other Features (legacy).
+- 148623 | Closed | historical reported defect — Maps and Collects (legacy).
+- 148627 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 148645 | Closed | historical reported defect — Reports and Exports (legacy).
+- 148647 | Closed | historical reported defect — Reports and Exports (legacy).
+- 148648 | New | historical reported defect — Reports and Exports (legacy).
+- 148654 | Closed | historical reported defect — Other Features (legacy).
+- 148664 | Closed | historical reported defect — Other Features (legacy).
+- 148705 | Closed | historical reported defect — Maps and Collects (legacy).
+- 148708 | Closed | historical reported defect — Other Features (legacy).
+- 148736 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 148740 | New | historical reported defect — Other Features (legacy).
+- 148745 | Closed | historical reported defect — Reports and Exports (legacy).
+
+## 2026-11-10 22:01 - sync batch 253 (delta) (reviewed)
+
+Totals: rules 1515 (0), bug records 4909 (0), gaps 838 (0), dossiers 6811.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+- 163697 : Active - historical reported defect — Reports and Exports.
+- 163757 : New - historical reported defect — Reports and Exports.
+- 163739 : Active - historical reported defect — Maps and Collects.
+
+New/updated dossiers (1444): 130847, 133528, 133529, 136672, 137860, 147146, 147159, 148038, 148091, 151767, 157456, 157882, 157927, 158035, 158037, 158086, 158106, 158144, 158160, 158163, 158192, 158262, 158269, 158288, 158308, 158360, 158362, 158364, 158389, 158395, 158403, 158413, 158414, 158415, 158420, 158422, 158469, 158477, 158480, 158501, 158503, 158507, 158508, 158523, 158524, 158525, 158528, 158541, 158542, 158546, 158549, 158556, 158557, 158560, 158561, 158582, 158642, 158650, 158653, 158655
+
+## 2026-11-10 21:44 - sync batch 253 (delta) (reviewed)
+
+Totals: rules 1515 (0), bug records 4909 (0), gaps 838 (0), dossiers 6811.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+No content delta (source timestamps changed only).
+
+## 2026-11-10 21:44 - sync batch 228 (delta) (reviewed)
+
+Totals: rules 1515 (+856), bug records 4909 (0), gaps 838 (0), dossiers 6811.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+
+New rules (856):
+- B002-DASH-01 (ADO 161472 Time first becomes available -> Default to Last 30 Minutes unless Saved View/defined state restores another value. Options in order: Last 30 Minutes, Last 1 Hour, Last 4 Hours, Last 12 Hours, L...
+- B002-DASH-02 (ADO 161472 User chooses Custom Time -> Require Start and End; Start must be earlier than End; neither may be future; apply to compatible widgets only after valid confirmation.
+- B002-DASH-03 (ADO 161472 Rolling range remains active -> Advance window automatically and show newly available data without manual refresh. Newly added widgets inherit current Time. Saved Views keep relative selections...
+- B002-DASH-04 (ADO 161672 Alerts widget in V5.0 -> Use existing permitted informational and action alerts, statuses/custom status, details/actions and permission behavior. Respond to Time only.
+- B002-DASH-05 (ADO 163179 New Auto Fit row still being built -> Selected New row layout determines available columns; add compatible widgets to next available position. Removing a widget leaves position available withou...
+- B002-DASH-06 (ADO 163179 Remove widget from completed Auto Fit row with survivors -> Recalculate affected row; survivor may expand within min/max dimensions without increasing row height. Treat rows as horizontal bands...
+- B002-DASH-07 (ADO 163179 Remove final widget in Auto Fit row -> Delete empty row, close its vertical space, shift later rows upward intact. Edit, Preview, Save and reopen must produce same layout without save silently ...
+- B002-DASH-08 (ADO 163179 Keyboard removal -> Keep removal keyboard-accessible, announce concise status and move focus in order: next widget action same row; previous action; first action following row; Add Widget fallb...
+- B002-REACH-01 (ADO 161508 Reach availability evaluated -> Require BOTH valid environment license under Portal > Global Settings > Licensing and workspace Reach add-on enabled by Portal Administrator.
+- B002-REACH-02 (ADO 161507 Generate Reach environment license -> License Manager supports one Reach key per environment, hosted or on-premise, including QA/staging/production, configurable in Portal licensing.
+- B002-REACH-03 (ADO 161039 Open Broadcast list -> Documented access Main Menu > Alert Center > Broadcast Events, first submenu, visible within Reach-enabled workspace; combine with environment gating above. Search Title;...
+- B002-REACH-04 (ADO 161039 Broadcast has updates -> Title/Category/Priority/Delivery Channels reflect latest sent original/follow-up/final update; Draft/Scheduled show configured values. Follow-up subset recipient count ...
+- B002-REACH-05 (ADO 161040 Create/edit details -> Required labels: Title, Message, Category and Priority. Category options Emergency/Urgent Advisory/Operational/Administrative/Test-Drill; corresponding priority defaults ...
+- B002-REACH-06 (ADO 161040 All delivery channels disabled -> Show Enable at least one delivery channel. below Send alerts via; disable Next/Back and step-tab navigation until a channel enabled; Cancel available.
+- B002-REACH-07 (ADO 161040 Recipients and scheduling -> Support users/AD groups/security roles/direct mobile/direct email and include-all-workspace-users/smartphones; a predefined Recipient List appears as one row with n...
+- B002-REACH-08 (ADO 161134 Determine row actions by lifecycle state -> Edit/Delete Draft or Scheduled; View Details Active/Completed/Canceled; Complete Active only; Cancel Scheduled/Active; Send Follow-Up Active/Complete...
+- B002-REACH-09 (ADO 161136 Follow-up, cancel or complete -> Require action-specific reason and retain it in resulting History entry: Follow-Up Sent, Event Canceled or Event Completed. Cancel/Complete may include follow-u...
+- B002-REACH-10 (ADO 161203 Deliver original/scheduled/follow-up -> Use selected Activity & Push/Email/SMS channels only when recipient has required delivery capability; unavailable method does not stop other selected met...
+- B002-REACH-11 (ADO 161203 Activity & Push follow-up -> Update existing Broadcast Activity and send new Push linked to it; do not create a new Activity.
+- B002-REACH-12 (ADO 161205 Receive response while Active -> Support Acknowledged/Need Help and optional comment; associate response with event/recipient/time. Multiple submissions allowed while Active; latest response/ti...
+- B002-REACH-13 (ADO 161204 Recipients tab display/export -> Latest response comment shows after Response Time; no comment is em dash, long comment may truncate but hover shows full text. Export current search/filter reci...
+- B002-REACH-14 (ADO 161204 Recipient location and quick actions -> Prefer smartphone used for latest response when its location available; otherwise exactly one smartphone/watch known location or Multiple with per-device...
+- B002-REPORT-01 (ADO 163375 MCP report discovery -> Use report_list, report_get_schema, report_run, report_check_status, report_retrieve_result, report_discard_result. report_list exposes permitted stable report keys; sch...
+- B002-REPORT-02 (ADO 163375 Deferred report handle -> Run returns handle; check_status reports completion without rows; retrieve_result returns one page; discard_result discards handle and subsequent retrieve returns hand...
+- B002-REPORT-03 (ADO 163376 History report request -> Use key history and entitlement report_history. Schema returns status=ok; empty filters return invalid_request and missing_required_parameter. Device plus UTC window r...
+- B002-REPORT-04 (ADO 162855 Reports & Analytics presentation -> Apply workspace Time Format independent of personal clock; preserve on-screen/input precision and underlying values, timezone/DST. Inventory covers Alerts, C...
+- B002-REPORT-05 (ADO 162855 Supported formatted report exports/packages -> Formatted timestamps include hours/minutes/seconds in workspace format; supported formats vary by report and may include CSV/Excel/JSON/XML/KML. A...
+- B002-REPORT-06 (ADO 160247 Export Project Data package includes alerts -> Include Info Alerts and Action Alerts in alerts/ folder using selected structured format and existing Alerts export structure; data accessible aft...
+- B002-RULE-01 (ADO 161201 New Note submitted in current Project -> Note Submitted trigger can optionally restrict to one/multiple Note Templates; no template means any new Note in current Project.
+- B002-RULE-02 (ADO 161201 Configure Note Submitted alert -> Reuse existing Alert/Recipients steps with editable Title/Subtitle/Message. Defaults: [EVENT] Alert; [EVENT] Alert; [EVENT] alert has been triggered from [ASSE...
+- B002-RULE-03 (ADO 163126 Rule performs automated actions without notifications -> Documented story intent allows creating such a rule without recipients.
+- B002-SEC-01 (ADO 163127 Verification enabled and recipient email domain matches configured trusted domain -> Skip email verification for matching domains in Rules and Live Links. Place trusted-domain list under Settin...
+- B002-SEC-02 (ADO 163376 History report requested -> User needs report_history and device-view permission to receive History rows.
+- B003-DASH-01 (ADO 161683 Open an Assigned dashboard inside Subsite/Project -> Constrain Scope, widget data and restored Saved View state to active context and current permissions even when dashboard is assigned elsewhe...
+- B003-HIST-01 (ADO 161602 Open Broadcast History -> View History row Quick Action opens selected event History in current tab; breadcrumb/browser Back returns list. Display consolidated entries newest first. Record firs...
+- B003-HIST-02 (ADO 161602 Complete or Cancel with follow-up -> Create one Event Completed or Event Canceled entry with resulting status and action reason; do not add separate Follow-Up Sent. Standalone follow-up uses Fo...
+- B003-HIST-03 (ADO 161602 Display History row -> Columns: Activity, Broadcast Title, post-activity Status, Category, Priority, affected Recipients, event-wide Response Rate and Need Help at activity time, Delivery Chann...
+- B003-QUEST-01 (ADO 162077 Questionnaire response lifecycle and display dependencies -> Questionnaire step is visible only for Questionnaire mode. Source table supports question order/text, Short text/Single select/Multi...
+- B003-QUEST-02 (ADO 163254 Required question answer state changes -> Unanswered/invalid required question shows red Required without check; valid answer shows green ✓ Required. Clearing/invalidation immediately returns u...
+- B003-REACH-01 (ADO 161005 Configure workspace add-ons -> Portal > Workspaces > [Workspace] > Configuration > Workspace Add-ons exposes 360° Reach switch, alphabetically with other switches.
+
+## 2026-11-10 21:43 - sync batch 228 (delta) (reviewed)
+
+Totals: rules 659 (+57), bug records 4909 (+2087), gaps 838 (+8), dossiers 6811.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : not in digest
+- 153877 : not in digest
+- 153921 : not in digest
+- 152799 : not in digest
+- 152771 : not in digest
+- 151996 : not in digest
+- 152991 : not in digest
+- 151864 : not in digest
+- 152681 : not in digest
+- 152002 : not in digest
+- 152758 : not in digest
+- 153007 : not in digest
+- 151993 : not in digest
+- 152787 : not in digest
+- 152140 : not in digest
+- 152073 : not in digest
+- 152087 : not in digest
+- 152875 : not in digest
+- 152598 : not in digest
+- 151759 : not in digest
+- 151861 : not in digest
+- 152993 : not in digest
+- 152775 : not in digest
+- 152019 : not in digest
+- 151914 : not in digest
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+
+New/updated dossiers (2914): 136672, 137860, 138707, 144225, 151767, 152453, 152457, 153115, 153117, 153174, 153487, 154030, 154491, 154632, 154638, 154646, 154665, 154728, 154783, 154894, 154947, 155048, 155122, 155302, 155417, 155418, 155537, 155605, 155608, 155658, 155763, 155826, 155868, 155893, 155928, 155939, 155940, 155941, 155942, 155943, 155944, 155948, 155949, 155954, 155970, 156175, 156253, 156260, 156320, 156331, 156383, 156471, 156503, 156517, 156553, 156603, 156625, 156657, 156741, 156750
+
+Bug state changes (26):
+- 163503 : Resolved ->  - 
+- 163520 : Active ->  - 
+- 163537 : Active ->  - 
+- 163544 :  -> Resolved - historical reported defect — Maps and Collects.
+- 163564 : Active ->  - 
+- 163565 : Active ->  - 
+- 163566 :  -> New - historical reported defect — Maps and Collects.
+- 163578 : Active ->  - 
+- 163588 :  -> Resolved - historical reported defect — Maps and Collects.
+- 163599 :  -> Closed - historical reported defect — Maps and Collects.
+- 163609 :  -> Active - historical reported defect — Maps and Collects.
+- 163611 :  -> Closed - historical reported defect — Maps and Collects.
+- 163618 :  -> Closed - historical reported defect — Maps and Collects.
+- 163619 :  -> Resolved - historical reported defect — Interactive Dashboards.
+- 163623 :  -> Active - historical reported defect — Maps and Collects.
+- 163626 :  -> Closed - historical reported defect — Maps and Collects.
+- 163642 :  -> Closed - historical reported defect — Maps and Collects.
+- 163648 :  -> Closed - historical reported defect — Maps and Collects.
+- 163651 :  -> Active - historical reported defect — Maps and Collects.
+- 163652 :  -> Closed - historical reported defect — Maps and Collects.
+- 163655 :  -> Closed - historical reported defect — Maps and Collects.
+- 163659 :  -> Closed - historical reported defect — Maps and Collects.
+- 163669 :  -> Closed - historical reported defect — Other Features.
+- 163672 :  -> Closed - historical reported defect — Interactive Dashboards.
+- 163673 :  -> Closed - historical reported defect — Devices and Integrations.
+- 163685 :  -> Active - historical reported defect — Reports and Exports.
+
+New bug records (2087):
+- 136672 |  | 
+- 137860 |  | 
+- 138707 |  | 
+- 151767 |  | 
+- 153115 | New | historical reported defect — Devices and Integrations.
+- 153117 | New | historical reported defect — Devices and Integrations.
+- 153174 | New | historical reported defect — Devices and Integrations.
+- 153487 | New | historical reported defect — Maps and Collects.
+- 154491 | New | historical reported defect — Maps and Collects.
+- 154728 | New | historical reported defect — Maps and Collects.
+- 154783 | New | historical reported defect — Interactive Dashboards.
+- 155048 | New | historical reported defect — Other Features.
+- 155302 | New | historical reported defect — Maps and Collects.
+- 155418 | New | historical reported defect — Maps and Collects.
+- 155537 | New | historical reported defect — Maps and Collects.
+- 155763 | Closed | historical reported defect — Devices and Integrations.
+- 155826 | New | historical reported defect — Security Roles and Permissions.
+- 155868 | New | historical reported defect — Other Features.
+- 155893 | New | historical reported defect — Maps and Collects.
+- 155949 | New | historical reported defect — Maps and Collects.
+- 155970 | New | historical reported defect — Maps and Collects.
+- 156260 | New | historical reported defect — Reports and Exports.
+- 156320 | New | historical reported defect — Maps and Collects.
+- 156383 | New | historical reported defect — Reports and Exports.
+- 156625 | Closed | historical reported defect — Devices and Integrations.
+- 156657 | New | historical reported defect — Devices and Integrations.
+- 156789 | New | historical reported defect — Maps and Collects.
+- 156982 | New | historical reported defect — Maps and Collects.
+- 156992 | New | historical reported defect — Other Features.
+- 157001 | New | historical reported defect — Broadcast Events 360 Reach.
+- 157021 | New | historical reported defect — Devices and Integrations.
+- 157026 | New | historical reported defect — Maps and Collects.
+- 157068 | New | historical reported defect — Maps and Collects.
+- 157093 | Closed | historical reported defect — Maps and Collects.
+- 157109 | Closed | historical reported defect — Maps and Collects.
+- 157131 | Closed | historical reported defect — Other Features.
+- 157189 | Closed | historical reported defect — Maps and Collects.
+- 157190 | Closed | historical reported defect — Other Features.
+- 157192 | Closed | historical reported defect — Reports and Exports.
+- 157206 | Closed | historical reported defect — Reports and Exports.
+
+New rules (57):
+- B171-ADO-163573 (ADO 163573 Genetec / Milestone Camera > Collects > Date Range and Type filters are not applied -> The Collect list should update based on the selected Date Range and Type. Only Collects matching the appli...
+- B171-ADO-163586 (ADO 163586 Settings > Device Templates > Funslots > Config > Features > Automatic Collects on Calls option is missing -> The Automatic Collects on Calls option should be displayed under Config > Features ...
+- B172-DATE-FORMATS (ADO 161479 Workspace Admin date format selection -> Support additional workspace date formats consistently in displays and input across Plus, Track, Protect, Collect, AFP and SRA.
+- B172-DEVICE-LOG (ADO 161681 Device Log at supported phone/tablet/desktop widths -> Use compact flat rows, keep Created time and Description easy to scan; remove Status column/chips; retain Status filter and normal-contras...
+- B172-FAVORITE-RENAME (ADO 161680 Right-click an existing Favorite -> Offer Rename action and edit favorite label in place.
+- B172-INVITE-CODE (ADO 161887 Register a new device in SRA -> Include device invite code in welcome SMS and welcome email.
+- B172-PTT-CONFIG (ADO 161311 Configure Push-to-Talk provider -> Select provider, enter vendor integration details and test connection. Zello requires Work Network Name, Management API Key and API Endpoint; Admin Username/P...
+- B172-PTT-ERROR (ADO 161311 Zello Test Connection failure -> Use generic failure messaging when vendor supplies only generic status; do not invent distinct causes.
+- B173-ADO-161718 (ADO 161718 Device Detail > Config tab redirects to User Profile for Inactive/Archived/Deleted devices -> The Config tab should gray out as the IO environment
+- B173-ADO-162019 (ADO 162019 Preferences - Blanket Approvals toggle can be switched but does not function -> When Blanket Approvals is enabled, the created TRF should not require approval and should be automatically Approv...
+- B173-DATE-FORMATS (ADO 161480 Workspace Date Format -> Retain MM/DD/YYYY,DD/MM/YYYY,YYYY/MM/DD; add MM-DD-YYYY,DD-MM-YYYY,YYYY-MM-DD; preserve existing defaults/selections after upgrade. Include SRA per later scope decision...
+- B173-FILE-FEASIBILITY (ADO 161425 Future File Search feasibility -> Evaluate native text extraction from representative PDF/Word files, unsupported/unparseable behavior, OCR needs and non-indexed versus indexed architecture bef...
+- B173-FILE-PROCESSING (ADO 161426 Future keyword search processing -> Search keyword/phrase in supported metadata and native PDF/Word text; preserve file permissions; allow background processing; skip unsupported/unparseable co...
+- B173-FILE-RESULTS (ADO 161427 Future keyword search results -> Accept keyword query, show processing status, matching file metadata and no-results state; allow authorized open/download of results.
+- B173-MAPPING (ADO 160723 Replace backend mapping dependency -> Replace AutoMapper usage in SilverEyeV3.Web with explicit .NET mappings while preserving API response shapes, business behavior and custom conversions.
+- B173-PTT-ADD (ADO 161369 Add PTT user association -> Suggest360 username as editable/searchable/autocomplete PTT account name; select an existing unlinked vendor account or create one if needed. At cap, allow linking a...
+- B173-PTT-BULK (ADO 161368 Automatic PTT accounts for active workspace users -> List/search linked PTT users and support automatic account creation for active users lacking an account, including future users. Check enoug...
+- B173-PTT-DELETE-SCOPE (ADO 161371 Delete360 user with vendor linkage -> Product comment says retain vendor account if linked in another workspace; otherwise remove vendor account to release subscription.
+- B173-PTT-EDIT (ADO 161370 Change a linked PTT account -> Require a nonblank pre-existing vendor account that is not assigned to another360 username.
+- B173-PTT-INVITE (ADO 161371 Invite new user with automatic PTT enabled -> Suggest editable PTT name; warn on account already linked or no subscriptions; permit360 user creation without PTT account when warnings remain unr...
+- B174-AUDIO-ARCH (ADO 161795 Proposed Web PTT media integration -> Latest discussion chooses direct browser-to-Zello realtime media and360 backend control plane for mappings,membership,permissions/configuration and recordi...
+- B174-AUTO-CHANNEL (ADO 161394 Create Project/Subsite with Zello configured -> Automatically create Channel with owner name incremented until available; add eligible owner members and synchronize future adds/removals. Owner ...
+- B174-AUTO-CHANNEL-LIFECYCLE (ADO 161394 Rename/delete Project/Subsite owning Channel -> Keep Channel name on owner rename; delete corresponding Channel on owner deletion. Forbid direct Channel deletion/manual membership changes while...
+- B174-CHANNEL-ADD (ADO 161333 Add Channel -> Validate name uniqueness within PTT network across workspaces; create360 record and provider Channel when not already present. Cancel creates nothing.
+- B174-CHANNEL-DEFAULT-MUTE (ADO 161418 Open Channel conversation -> Require active360 PTT User record; use Chat-like behavior with Channel name as title and muted by default.
+- B174-CHANNEL-HISTORY (ADO 161419 Authorized Channel user change -> Added user can access whole history; removed user loses Channel history access. Expose Channel Users controls only to authorized manager or workspace admin.
+- B174-CHANNEL-MEMBERS (ADO 161332 Channel membership -> List/search PTT members and synchronize additions/removals with provider. Manual member controls are available only for manually created Channels; automatic Channels follo...
+- B174-CHANNELS (ADO 161330 Manage workspace PTT Channels -> List/search Channels, add/delete and manage users with corresponding provider updates. Replace obsolete Edit Channel action with Manage Users; show source Proje...
+- B174-EMERGENCY-AUDIO (ADO 161412 Future Emergency Channel audio -> Emergency audio supersedes other audio and bypasses Quiet Mode, but muting Emergency Channel blocks it. Source notes one Emergency Channel per Zello network.
+- B174-EMERGENCY-SYNC (ADO 161330 Emergency Channel designation -> Treat Zello Workspace as source of truth; show read-only emergency flag and synchronize on an initial five-minute interval per product comment.
+- B174-PTT-AUDIO (ADO 161412 Future incoming PTT audio -> With active PTT user record and web client open foreground/background, receive included Chat/Channel audio preceded by Talk Permit Tone. Ordinary muted/Quiet Mode a...
+- B175-01 (ADO 161415 Viewing Chat Details for an active PTT participant -> Show Conversation Id, optional Channel Name and current mute badge: muted red No Sound; unmuted green Ear Sound.
+- B175-02 (ADO 161414 Using PTT in a Chat -> Support press-and-hold audio, playback, transcripts, speaker indication and per-chat mute; default unmuted, muted users may still transmit.
+- B175-03 (ADO 161414 Chat participant membership changes after supporting Zello channel creation -> Synchronize additions and removals to the supporting channel.
+- B175-04 (ADO 161445 PTT-capable user opens Chats & Channels List -> Show channels even without activity; support All/Unread/Chats/Channels, favorites, conversation actions and Quiet Mode.
+- B175-05 (ADO 161877 Saving a second Note Submitted rule in the same project -> Prevent more than one Note Submitted trigger rule per project.
+- B175-06 (ADO 160969 Configuring Projects / Actions role access -> Support All, Custom and None; predefined roles fixed at All, custom roles default All; Custom opens Project Actions dialog.
+- B175-07 (ADO 160970 Custom role individual Project Actions configuration -> Default individual View to No; denied Export Project Data cannot be initiated from list quick actions or project actions.
+- B175-08 (ADO 161967 Exporting Home Screen Templates after a Created date filter -> Generate export successfully containing only matching records.
+- B175-09 (ADO 161499 Site custom role hides report Target ID and ID while permitted report data exists -> Display corresponding map breadcrumbs consistently with permitted Alert, Event and History report data.
+
+New gaps (8):
+- X-GAP-02 |  | Batch 177 refreshed 12 bug records and 3 task records. ADO statuses and descriptions were recorded; current application behavior was not retested. | 163598,163610,163670,163671,163...
+- X-GAP-03 |  | ADO 163697 was updated to Active in revision 9. Its current runtime behavior remains unverified; this sync did not retest the reports feature. Source: [ADO 163697](Sources/163697.m...
+- X-GAP-171 |  | ADO163608 is user-metadata estimation scope, not implemented acceptance evidence. Maintain tag permission and taxonomy constraints if this proposal is delivered. | 
+- X-GAP-172 |  | ADO161879 reports web completion but mobile and cross-platform synchronization tests pending; ADO161869 had remaining icon dependency. Design/mockup approval is distinct from imple...
+- X-GAP-173 |  | ADO161380 release confidence percentages and target dates are historical estimates;160967 latest comment reports ready for testing, not independently verified report-export coverag...
+- X-GAP-174 |  | Emergency-status synchronization is set initially to five minutes in comments; verify provider field availability and end-to-end reflection rather than treating discussion as runti...
+- X-GAP-175 |  | ADO 160662 references a spreadsheet only; its Site list cases and execution evidence are unavailable. ADO 161956 closure reflects a customer decision to disable routing, not a demo...
+- X-GAP-184 |  | Question: Should Stops Reports sort by Arrival Date or retain the current Created Date descending order? | 
+
+Gap status changes (1): GAP-02
+
+## 2026-11-08 21:26 - sync batch 170 (delta) (reviewed)
 
 Totals: rules 602 (+31), bug records 2822 (+67), gaps 830 (+7), dossiers 3975.
 

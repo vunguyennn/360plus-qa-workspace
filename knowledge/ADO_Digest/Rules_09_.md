@@ -10,3 +10,4 @@ Machine-extracted from ADO requirements and historical reports (not tested, not 
 - **B160-162139** (ADO 162139) Login Role > Chat >Cannot load chat list due to ACCESS_DENIED error -> Team Admin users with appropriate Chat access must retrieve authorized threads without ACCESS_DENIED/403 or indefinite skeleton loading. Preserve permitted scope rather than inferring unrestricted Chat access.
 - **B161-162076** (ADO 162076) PLUS-5895 KAI Chatbot > Remove "Internal Preview" Text -> KAI chatbot thread attribution should display Powered by OpenAI without Internal Preview text. This is product copy evidence only.
 - **B162-162061** (ADO 162061) [Dark Mode → Create/Edit Note] Normal and Sans Serif font styles are broken -> Create/Edit Note Normal and Sans Serif font styles must render correctly and consistently in Dark Mode.
+- **B175-10** (ADO 161938) Initial Ride List access with All selected -> Load available rides without switching filters.
