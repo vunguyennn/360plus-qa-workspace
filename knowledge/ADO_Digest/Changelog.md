@@ -1,5 +1,109 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
+## 2026-11-11 16:23 - sync batch 368 (delta) (UNREVIEWED)
+
+Totals: rules 1515 (0), bug records 13500 (+2967), gaps 838 (0), dossiers 17726.
+
+Watchlist (knowledge\ado_watchlist.txt) - current state / changed this sync:
+- 163229 : Closed - historical reported defect — Broadcast response audit missing.
+- 163326 : Closed - historical reported defect — Repeated follow-ups reactivate.
+- 163389 : Closed - historical reported defect — Create audit Additional Information.
+- 163466 : Closed - historical reported defect — Email response audit actor.
+- 163467 : Closed - historical reported defect — SMS response audit actor.
+- 163468 : Closed - historical reported defect — Questionnaire response audit comment.
+- 163501 : Closed - historical reported defect — Audit Category/Priority labels.
+- 163230 : Closed - historical reported defect — Real field edits missing fromaudit.
+- 163231 : Closed - historical reported defect — Duplicate copy Create audit.
+- 162344 : Closed - historical reported defect — Filtered list/card count disagreement.
+- 163340 : Closed - historical reported defect — Copy loses channels/responsemode.
+- 163341 : Closed - historical reported defect — Copy list/cards stale.
+- 163355 : Closed - historical reported defect — Recipient selection checkbox.
+- 163339 : New - historical reported defect — Final lifecycle activity time.
+- 163174 : Closed - historical reported defect — Excel Include Header option.
+- 162298 :  - 
+- 162299 :  - 
+- 162302 :  - 
+- 162352 :  - 
+- 163164 :  - 
+- 163530 :  - 
+- 162345 :  - 
+- 153920 : New - historical reported defect — Maps and Collects.
+- 153877 : New - historical reported defect — Maps and Collects.
+- 153921 : New - historical reported defect — Maps and Collects.
+- 152799 : New - historical reported defect — Maps and Collects.
+- 152771 : New - historical reported defect — Maps and Collects.
+- 151996 : New - historical reported defect — Maps and Collects.
+- 152991 : New - historical reported defect — Alerts and Rules.
+- 151864 : New - historical reported defect — Maps and Collects.
+- 152681 : New - historical reported defect — Maps and Collects.
+- 152002 : New - historical reported defect — Maps and Collects.
+- 152758 : New - historical reported defect — Maps and Collects.
+- 153007 : New - historical reported defect — Maps and Collects.
+- 151993 : New - historical reported defect — Maps and Collects.
+- 152787 : New - historical reported defect — Maps and Collects.
+- 152140 : New - historical reported defect — Maps and Collects.
+- 152073 : New - historical reported defect — Maps and Collects.
+- 152087 : New - historical reported defect — Maps and Collects.
+- 152875 : New - historical reported defect — Maps and Collects.
+- 152598 : New - historical reported defect — Maps and Collects.
+- 151759 : New - historical reported defect — Maps and Collects.
+- 151861 : New - historical reported defect — Maps and Collects.
+- 152993 : New - historical reported defect — Alerts and Rules.
+- 152775 : New - historical reported defect — Maps and Collects.
+- 152019 : New - historical reported defect — Maps and Collects.
+- 151914 : New - historical reported defect — Maps and Collects.
+- 163543 :  - 
+- 163678 :  - 
+- 163657 :  - 
+- 163474 :  - 
+- 163697 : Active - historical reported defect — Reports and Exports.
+- 163757 : New - historical reported defect — Reports and Exports.
+- 163739 : Active - historical reported defect — Maps and Collects.
+
+New/updated dossiers (3490): 101658, 102491, 102975, 103021, 103232, 103476, 103505, 103515, 103520, 104879, 104942, 104943, 104946, 104996, 104997, 105005, 105045, 105118, 105269, 107032, 107036, 107043, 107079, 107165, 107166, 107167, 107189, 107204, 112070, 114131, 116144, 116269, 116271, 129537, 129586, 129709, 129715, 129748, 129811, 129813, 129814, 129816, 129857, 130101, 130151, 130238, 130865, 131052, 131417, 132165, 132166, 132192, 132227, 132763, 132771, 132803, 132809, 132812, 132839, 132842
+
+New bug records (2967):
+- 101658 | New | historical reported defect — Maps and Collects (legacy).
+- 102491 | New | historical reported defect — Maps and Collects (legacy).
+- 102975 | New | historical reported defect — Maps and Collects (legacy).
+- 103021 | New | historical reported defect — Interactive Dashboards (legacy).
+- 103232 | New | historical reported defect — Alerts and Rules (legacy).
+- 103476 | New | historical reported defect — Devices and Integrations (legacy).
+- 103505 | New | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 103515 | New | historical reported defect — Other Features (legacy).
+- 103520 | New | historical reported defect — Other Features (legacy).
+- 104879 | New | historical reported defect — Interactive Dashboards (legacy).
+- 104942 | New | historical reported defect — Alerts and Rules (legacy).
+- 104943 | New | historical reported defect — Reports and Exports (legacy).
+- 104946 | New | historical reported defect — Alerts and Rules (legacy).
+- 104996 | New | historical reported defect — Alerts and Rules (legacy).
+- 104997 | New | historical reported defect — Maps and Collects (legacy).
+- 105005 | New | historical reported defect — Maps and Collects (legacy).
+- 105045 | New | historical reported defect — Devices and Integrations (legacy).
+- 105118 | New | historical reported defect — Reports and Exports (legacy).
+- 105269 | New | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 107032 | New | historical reported defect — Maps and Collects (legacy).
+- 107036 | New | historical reported defect — Maps and Collects (legacy).
+- 107043 | New | historical reported defect — Alerts and Rules (legacy).
+- 107079 | New | historical reported defect — Devices and Integrations (legacy).
+- 107165 | New | historical reported defect — Other Features (legacy).
+- 107166 | New | historical reported defect — Maps and Collects (legacy).
+- 107167 | New | historical reported defect — Security Roles and Permissions (legacy).
+- 107189 | New | historical reported defect — Maps and Collects (legacy).
+- 107204 | New | historical reported defect — Maps and Collects (legacy).
+- 112070 | New | historical reported defect — Other Features (legacy).
+- 114131 | New | historical reported defect — Maps and Collects (legacy).
+- 116144 | New | historical reported defect — Other Features (legacy).
+- 116269 | New | historical reported defect — Maps and Collects (legacy).
+- 116271 | New | historical reported defect — Maps and Collects (legacy).
+- 129537 | New | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 129586 | New | historical reported defect — Maps and Collects (legacy).
+- 129709 | New | historical reported defect — Maps and Collects (legacy).
+- 129715 | New | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 129748 | New | historical reported defect — Maps and Collects (legacy).
+- 129811 | New | historical reported defect — Maps and Collects (legacy).
+- 129813 | New | historical reported defect — Maps and Collects (legacy).
+
 ## 2026-11-11 09:25 - sync batch 329 (delta) (reviewed)
 
 Totals: rules 1515 (0), bug records 10533 (+873), gaps 838 (0), dossiers 14236.
