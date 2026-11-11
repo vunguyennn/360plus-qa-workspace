@@ -24,3 +24,17 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-03 21:35 ICT | 5.0.0.1043 | Codex (Avatar > About, authorized Playwright UI) | BC-RESP-01 and BC-LIFE-01; existing event 2391 |
 | 2026-11-03 ICT | 5.0.0.1043 | Codex (Avatar > About, no-send follow-up preview) | Follow-up/lifecycle automation authoring and Cancel-only preview |
 | 2026-11-03 (QA clock PST, ~07:40) | 5.0.0.1043 | Playwright read-build (Avatar > About) | Broadcast validation/read-only automation (no send) |
+| 2026-11-09 ICT | 5.0.0.1090 | Claude (Avatar > About) | UTC offset / timezone display sweep (read-only) |
+| 2026-11-09 ICT | 5.0.0.1100 | Claude (Avatar > About) | Broadcast Events Spec Pack UI scan (read-only) |
+| 2026-11-09 ICT | 5.0.0.1104 | Claude (Avatar > About) | Broadcast Events Spec Pack UI scan, resumed after BE build (read-only) |
+| 2026-11-09 ICT | 5.0.0.1104 | Claude (Avatar > About) | Routes Spec Pack UI scan (read-only) |
+| 2026-11-10 ICT | 5.0.0.1105 | Claude (Avatar > About) | Routes Spec Pack completion scan: Create/Overview/Edit Route (creates one AI_QA_TEST_ route, approved by user) |
+| 2026-11-10 ICT | 5.0.0.1107 | Claude (Avatar > About) | Task 163661 / PLUS-6350 retest: device config template Authorized Numbers save |
+| 2026-11-10 ICT | 5.0.0.1107 | Claude (Avatar > About) | Retest bug 163675 (Operational Log SignalR) and task 163680 (Create Another) |
+| 2026-11-10 ICT | 5.0.0.1107 | Claude (Avatar > About) | Task 163607 / PLUS-6336 Manitoba time zone retest |
+| 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Task 163662 / PLUS-6351 PWA re-brand name acceptance (Vu Workspace AFP 123) |
+| 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Story 162329 Route Enhancements regression + retest of 43 linked bugs |
+| 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Story 162329 exploratory plan run (X1-X16) |
+| 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Task 163581 / PLUS-6334 Alberta time zone acceptance (user TZ Manitoba -> Alberta -> restored Manitoba) |
+| 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Re-read before filing bug 163757 (Alberta export fixed UTC-6) |
+| 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Spec Pack re-verify (Routes, Broadcast Events) for GPT V3.5 pipeline, Phase C |
