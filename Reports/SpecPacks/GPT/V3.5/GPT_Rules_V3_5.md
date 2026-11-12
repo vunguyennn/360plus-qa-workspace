@@ -3,6 +3,7 @@
 Version: 3.5 (V3 team configuration) | Created: 2026-11-09 | Updated: 2026-11-10 | Adoption status: Proposed for team adoption.
 Replaces: GPT_Rules_V3_4.md. Install together with Project_Instructions_V3_5.md and GPT_Skill_Generate_TestCases_V3_5.md; remove older Knowledge files from the Project.
 Companion: GPT_Skill_Generate_TestCases_V3_5.md.
+Amendment 2026-11-12 (team QA request): (1) group header row above every cluster of cases (R8.1b); (2) separate `Tag` column, ten columns in total (R8.1a); (3) ID naming `TC-<PREFIX>-NNN` with sub-area for detail pages (R7.1). Where older text in this file or the companion files says nine columns or no group rows, this amendment prevails.
 Change focus (V3.5): one team workflow (R0); a Spec Pack may be any mix of files and formats and contains up to five components: requirement, UI, behavior, business logic and QA knowledge (R1.3-R1.5); Project Instructions, Rules and workflow no longer conflict (per-case Automation Suitability; official ID or SRC anchor both valid); clarifications answered in chat feed the next revision.
 
 ## Contents
@@ -25,7 +26,7 @@ Change focus (V3.5): one team workflow (R0); a Spec Pack may be any mix of files
 | Step | Owner | Action | Output |
 |---|---|---|---|
 | 1 Prepare | QA author | Collect one Spec Pack for one screen or feature: requirement, UI, behavior, business logic, QA knowledge (whatever is available), in any format. The team template is recommended, not required. | Spec Pack files |
-| 2 Request | QA author | In a chat of this Project, attach the files and write a short request such as "tạo test case". Optional: AREA prefix, scope limits, files to exclude, a baseline suite to revise. | Request |
+| 2 Request | QA author | In a chat of this Project, attach the files and write a short request such as "tạo test case". Optional: PREFIX prefix, scope limits, files to exclude, a baseline suite to revise. | Request |
 | 3 Generate | ChatGPT | Intake (R1.3-R1.5), evidence registers, coverage plan, cards, audit, one-sheet Excel. | `.xlsx` + Vietnamese reply with counts, Open Questions and gaps |
 | 4 Review | QA author / reviewer | Review the workbook; send Open Questions to BA or the spec owner. | Review notes, answers |
 | 5 Revise | QA author + ChatGPT | Attach the baseline workbook and the updated Spec Pack or paste the answers ("Q-003: ..."); request a revision. ChatGPT preserves IDs (R7). | Revised `.xlsx` + change list |
@@ -283,7 +284,16 @@ Give a meaningful, case-specific `Automation rationale` based on deterministic a
 
 ## 7. IDs, revisions, and comparisons
 
-Use `TC-<AREA>-NNN`. Use the AREA the user gives in the request; otherwise derive it from the Spec Pack title (or the main feature name when there is no title) in uppercase hyphenated form. Record any necessary normalization. New suites start at 001 and number in visible feature-group order, positive then negative/boundary/edge within groups. Phase does not control numbering.
+### R7.1 ID naming convention (team QA, mandatory)
+
+Test Case IDs are `TC-<PREFIX>-NNN`, where `<PREFIX>` is uppercase ASCII words joined by hyphens and `NNN` is a zero-padded three-digit sequence (001, 002, ...). The PREFIX names the screen/feature under test:
+
+- Top-level screen or list page: `TC-<SCREEN>-NNN`, for example `TC-PROJECT-001`.
+- A tab, section or sub-screen inside a detail page: `TC-<SCREEN>-<SUBAREA>-NNN`, for example `TC-PROJECT-OVERVIEW-003` (Project detail > Overview) or `TC-PROJECT-ALERT-001` (Project detail > Alert tabs).
+- Each full prefix has its own counter starting at 001; never share one counter between two prefixes, and never put the NNN of one prefix inside another.
+- Use the PREFIX the user gives in the request; otherwise derive `<SCREEN>` (and `<SUBAREA>` when the Spec Pack covers a tab/section of a detail page) from the Spec Pack title or the main feature name. Keep the prefix identical on every row of one suite, and record any normalization in the reply.
+
+Other ID rules: New suites start at 001 and number in visible feature-group order, positive then negative/boundary/edge within groups. Phase does not control numbering.
 
 For an existing suite, preserve retained IDs even if the resulting active sequence has gaps. Append new IDs after its highest issued ID; do not reuse retired numbers. For high-volume compaction, **a Retired ID Registry is permitted in place of copying hundreds of retired cards**, if it preserves each retired ID, the original suite filename, original title/source mapping, disposition reason, and replacement IDs. Preserve archived original unchanged; the registry is not active coverage. Keep temporary source/coverage anchors stable when possible, and document any rebuilt COV index as a new revision.
 
@@ -295,22 +305,32 @@ Two independently generated suites may reuse IDs for different checks. Compare b
 
 ### R8.1 File and sections
 
-Deliver **a single Excel workbook containing exactly one worksheet (`Test Cases`)**, with all active case rows and no auxiliary sheets. This is the team review format. The first line of the delivery reply is: `Spec Pack: <name> | Build: <value or Not supplied> | ID prefix: TC-<AREA>-`.
+Deliver **a single Excel workbook containing exactly one worksheet (`Test Cases`)**, with all active case rows and no auxiliary sheets. This is the team review format. The first line of the delivery reply is: `Spec Pack: <name> | Build: <value or Not supplied> | ID prefix: TC-<PREFIX>-`.
 
-Internally retain the full audit: Input manifest, Coverage Plan, feature-grouped Case Cards, Summary, Source Read Ledger, Source Index, Enumeration Register, Atomic Coverage Matrix, Test Data, Open Questions, Not covered, Traceability and Self-check. **Do not put these audit sections into additional Excel tabs**. Deliver them as a separate English Markdown audit only when the user asks. The Markdown suite or audit, when delivered, starts with `ID prefix: TC-<AREA>-` and identifies Spec Pack files, Status/Build/Date, policy version, creation date, scope and design status. Never omit Source/evidence from each Excel case Note merely because the audit is separate. Preserve IDs across every representation.
+Internally retain the full audit: Input manifest, Coverage Plan, feature-grouped Case Cards, Summary, Source Read Ledger, Source Index, Enumeration Register, Atomic Coverage Matrix, Test Data, Open Questions, Not covered, Traceability and Self-check. **Do not put these audit sections into additional Excel tabs**. Deliver them as a separate English Markdown audit only when the user asks. The Markdown suite or audit, when delivered, starts with `ID prefix: TC-<PREFIX>-` and identifies Spec Pack files, Status/Build/Date, policy version, creation date, scope and design status. Never omit Source/evidence from each Excel case Note merely because the audit is separate. Preserve IDs across every representation.
 
 The Vietnamese reply always contains: the first line above; counts (active cases, by Priority, planned and execution-ready smoke, the three R3.4 measures); every Open Question as one line (`Q-### | question | affected case IDs`) so the QA author can send them to BA; unreadable/not accessible files or missing components; and the file link. Do not paste the cards into chat.
 
-Each card has ID/title; Priority; Automation Suitability; blank Auto; Test Data; numbered Test Steps; numbered Expected Results; Note; and one Tag. Note contains Original Test Type, Source, Coverage, Assertion evidence, Phase, Basis, Scope, Design status, Readiness, Automation rationale, Cleanup, and `Execution: Not Run`. Require Smoke rationale for every active Critical/High card; include Derivation, Q IDs, or build re-verification as applicable. End the Note of every Need Verification card with `NEED VERIFICATION: do not treat as confirmed bug.`
+Each card has ID (R7.1)/title; Priority; Automation Suitability; blank Auto; Test Data; numbered Test Steps; numbered Expected Results; Note; and one Tag. Note contains Original Test Type, Source, Coverage, Assertion evidence, Phase, Basis, Scope, Design status, Readiness, Automation rationale, Cleanup, and `Execution: Not Run`. Require Smoke rationale for every active Critical/High card; include Derivation, Q IDs, or build re-verification as applicable. End the Note of every Need Verification card with `NEED VERIFICATION: do not treat as confirmed bug.`
 
 ### R8.1a One-sheet Excel format (mandatory for XLSX)
 
-- **One workbook, one worksheet, named `Test Cases`; zero other tabs** (including Summary, Open Questions, Traceability, Test Data or hidden sheets). The only data rows are test cases. No banner/title/metadata rows above headers.
-- **Nine exact columns, in order**: `Test Case ID` | `Test Case Name` | `Test Type` | `Priority` | `Test Data` | `Test Steps` | `Expected Result` | `Auto` | `Note`. No additional columns unless the user explicitly requests them.
+- **One workbook, one worksheet, named `Test Cases`; zero other tabs** (including Summary, Open Questions, Traceability, Test Data or hidden sheets). Row 1 is the column header row (no banner/title/metadata rows above it). Below it, the only rows are group header rows (R8.1b) and test case rows.
+- **Ten exact columns, in order**: `Test Case ID` | `Test Case Name` | `Test Type` | `Priority` | `Test Data` | `Test Steps` | `Expected Result` | `Auto` | `Tag` | `Note`. No additional columns unless the user explicitly requests them.
+- **`Tag` column:** `@smoke` when the case's Priority is `Critical` or `High` (R6.2); blank for Medium, Low and every Retired case. Tag is its own column, not a line in Note. Group header rows have no Tag.
 - One case per row; keep all multiline Steps and numbered Expected Results inside their respective cells. `Test Data` follows compact R4.4. `Test Steps` start at `1.` with a user action, not `1. Preconditions:`. `Auto` is blank until execution/automation ownership updates it; never invent an execution outcome.
-- `Note` retains `Feature Group`, `Automation Suitability`, `Source` (anchor IDs + exact Spec Pack filename), `Coverage`, `Assertion evidence`, `Phase`, `Basis`, `Scope`, `Design status`, `Readiness`, `Automation rationale`, `Cleanup`, `Execution: Not Run`, and a **single** `Tag: @smoke` or `Tag:` entry. Include the source's unresolved Q IDs and end Notes for Need Verification cases with `NEED VERIFICATION: do not treat as confirmed bug.`. There is no separate Source or Tag worksheet.
-- Add AutoFilter on the header, freeze the header row, wrap text and top-align long text cells, and use readable widths/heights. Do not add placeholder result or verdict columns. Visually group feature runs with subtle formatting, not empty section rows or new sheets.
-- Mechanical export check: `worksheet count = 1`, `header set/order = exactly nine above`, `case row count = active case count`, unique nonempty IDs, multiline numbered Steps/Expected Results, source/verification/priority-tag rules retained, and no workbook formulas or secrets.
+- `Note` retains `Feature Group`, `Automation Suitability`, `Source` (anchor IDs + exact Spec Pack filename), `Coverage`, `Assertion evidence`, `Phase`, `Basis`, `Scope`, `Design status`, `Readiness`, `Automation rationale`, `Cleanup`, `Execution: Not Run`, and any `Smoke rationale`. Do not repeat Tag in Note. Include the source's unresolved Q IDs and end Notes for Need Verification cases with `NEED VERIFICATION: do not treat as confirmed bug.`. There is no separate Source or Tag worksheet.
+- Add AutoFilter on the header, freeze the header row, wrap text and top-align long text cells, and use readable widths/heights. Do not add placeholder result or verdict columns. No new sheets.
+- Mechanical export check: `worksheet count = 1`, `header set/order = exactly the ten above`, `case row count = active case count` (group header rows excluded), every group header row followed by at least one case row, every case row under a group header, unique nonempty IDs matching R7.1, Tag column = `@smoke` exactly for active Critical/High, multiline numbered Steps/Expected Results, source/verification rules retained, and no workbook formulas or secrets.
+
+### R8.1b Group header rows (team QA, mandatory)
+
+Start every cluster of related test cases (one capability or behavior family, such as Search, Paging, Show/Hide column, Favorite/Unfavorite, List and Empty State) with exactly one **group header row** placed directly above its first case row.
+
+- The row is a label for the reader, not a case: no Test Case ID, Priority, Tag or Auto, no counts toward active cases, no coverage claim. Put one text in column A (`Test Case ID`) spanning across the row by fill/overflow; do not merge cells, so filtering and sorting still work on case rows.
+- Text format: `<Screen or feature> - <Cluster name>: <one sentence stating what the rows below contain, with the cluster named explicitly>`. Example: `Songs list - Search: the rows below contain the Search test cases (search by title, no result, clear search)`. The same pattern is written for every other cluster of the screen, for example `Songs list - Paging: the rows below contain the Paging test cases (page size, next/previous page, page count)` and `Songs list - Show/Hide column: the rows below contain the Show/Hide column test cases`. The example names are illustrations of the pattern, never product facts; list only behaviors that the cases below actually cover.
+- A cluster that repeats on other screens of the same suite gets its own group header row on each screen/section, written the same way, so the reader sees "Search", "Paging", "Show/Hide column" as the same pattern on different pages.
+- Format the row distinctly (bold, light fill across all ten columns). Group header rows are not part of any count in the reply or audit; the `Feature Group` Note value of each case below equals the cluster name.
 
 ### R8.2 Controlled values
 
@@ -353,7 +373,7 @@ Print each item below as Yes/No plus concrete evidence (counts, IDs, locations, 
 12. All summary totals and source/atom/case/Q references reconcile.
 13. Every identified in-scope behavioral atom has a definite designed check. Answer No when clarification/exclusion remains.
 14. No unreadable/uninspected source region or missing component prevents a whole-pack completeness claim. Answer No when any does.
-15. The Excel has **one worksheet**, the exact **nine-column** format, no extra summary tabs, and one complete row per active case, with all fields retained in the Note.
+15. The Excel has **one worksheet**, the exact **ten-column** format, no extra summary tabs, and one complete row per active case, with all fields except Tag retained in the Note, a Tag column matching R6.2, a group header row above every cluster (R8.1b), and IDs following R7.1.
 
 ### R9.3 Repair, then deliver honestly
 

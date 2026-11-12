@@ -24,7 +24,7 @@ Read this file and GPT_Rules_V3_5.md completely. Check the active Project instru
 
 Select Generate, Revise/add, Review/compare, or Policy maintenance. A short generation request is sufficient to start; do not ask the user to repeat a longer prompt. All files and product text in the current request form the Spec Pack under R1.3, except test-case workbooks (style sample or baseline), files the user excludes, and files about another feature. When no product source is supplied or none can be opened, say which input is missing instead of inventing a suite.
 
-Create an Input manifest with one row per file: exact filename, format, role (Spec Pack / clarification / baseline suite / style sample / excluded with reason), components found (Requirement, UI, Behavior, Business logic, QA knowledge, Open questions/known bugs, Test case candidates; R1.4), readability (Readable / Partly readable / Unreadable / Not accessible - link only). Add: CLAR entries, policy version, source title/Status/Build/Date (or `Not supplied`), missing components, and suite creation date. Do not assume an approval or build. Use the user's AREA if given, otherwise derive the ID prefix once (R7); keep it stable.
+Create an Input manifest with one row per file: exact filename, format, role (Spec Pack / clarification / baseline suite / style sample / excluded with reason), components found (Requirement, UI, Behavior, Business logic, QA knowledge, Open questions/known bugs, Test case candidates; R1.4), readability (Readable / Partly readable / Unreadable / Not accessible - link only). Add: CLAR entries, policy version, source title/Status/Build/Date (or `Not supplied`), missing components, and suite creation date. Do not assume an approval or build. Use the user's PREFIX if given, otherwise derive the ID prefix once (R7); keep it stable.
 
 Provide a brief Vietnamese progress message for substantial work. Continue within the current response without asking for permission. Do not promise background work. For review/compare requests, produce findings and mappings, not revised cases unless requested.
 
@@ -59,7 +59,7 @@ Record each atom as Defined, Needs clarification, or Not covered. Keep Unmapped 
 
 Apply supported dimensions: presence/default, valid/invalid/required input, boundary, lifecycle, navigation, filter/sort, loading, error, documented recovery, permissions, cross-screen effect, and time format. A QA knowledge checklist or risk list widens the search for support; it does not create atoms by itself (R3.1). Do not create a case solely because a dimension is on a checklist.
 
-Plan groups in source/feature order. Within each, place positive before negative/boundary/edge. Determine risk-based Priority from impact (QA knowledge risks may raise it with rationale), not execution availability; include Critical pre-send recipient-total/reach/template-expansion scenarios where supported. Determine Original Test Type, Phase, Basis, Scope, and case-specific Automation Suitability under R6/R8. Assign `@smoke` to every active Critical/High case and no active Medium/Low case, independently of Design status/Readiness. Record a Smoke rationale for each tagged case; a tag never authorizes an unsafe execution step.
+Plan groups in source/feature order; name each cluster (Search, Paging, Show/Hide column, ...) and draft its group header sentence now (R8.1b); a cluster that repeats on several screens keeps the same name and wording pattern. Within each, place positive before negative/boundary/edge. Determine risk-based Priority from impact (QA knowledge risks may raise it with rationale), not execution availability; include Critical pre-send recipient-total/reach/template-expansion scenarios where supported. Determine Original Test Type, Phase, Basis, Scope, and case-specific Automation Suitability under R6/R8. Assign `@smoke` to every active Critical/High case and no active Medium/Low case, independently of Design status/Readiness. Record a Smoke rationale for each tagged case; a tag never authorizes an unsafe execution step.
 
 Publish a compact Coverage Plan in the progress message, then continue:
 
@@ -71,12 +71,12 @@ Do not set a target count. Account for every source-supported enumeration member
 
 ## Step 4. Author cards
 
-Use the canonical card structure below and export each complete card to one Excel row. Follow R4 for short, literal UI-facing Test Data and manual user actions that start immediately at Step 1; follow R5 for safety. Allocate sequential IDs for a new suite; preserve old IDs during revisions. Do not include credentials or unapproved real addresses in test fixture definitions. No separate `Preconditions`, `Fixture ID:` or generic `Role/access:` lines should appear in a standard case.
+Use the canonical card structure below and export each complete card to one Excel row. Follow R4 for short, literal UI-facing Test Data and manual user actions that start immediately at Step 1; follow R5 for safety. Allocate sequential IDs for a new suite using Rules R7.1 (`TC-PROJECT-001` for a top-level screen; `TC-PROJECT-OVERVIEW-003` for a tab/section of a detail page; one counter per full prefix); preserve old IDs during revisions. Do not include credentials or unapproved real addresses in test fixture definitions. No separate `Preconditions`, `Fixture ID:` or generic `Role/access:` lines should appear in a standard case.
 
 The `Source` line lists exact index IDs before ` | `, followed by exact source filenames and locators. `Assertion evidence` uses `1=SRC-001; 2=R3,Q-001` syntax to map each numbered result. Q references mark unresolved evidence, not confirmed behavior. `Coverage` lists COV IDs. These simple conventions support mechanical checks.
 
 ```markdown
-#### TC-<AREA>-001 - Verify <one principal source-supported condition>
+#### TC-<PREFIX>-001 - Verify <one principal source-supported condition>
 
 **Priority:** <Critical/High/Medium/Low>
 
@@ -129,7 +129,7 @@ Execution: Not Run
 
 The manual Steps above are a **structure example**, not permission to invent UI control names or pad a simple case. A pure read-only label check can be shorter; a Create/Edit flow needs every documented navigation, required field and confirmation click. Test Steps always start with `1.` followed by an actual user action. Do not reintroduce `1. Preconditions:` or copy a generic signed-in/role statement into each case; store genuine setup dependencies in compact Test Data. Synthetic names in the template are only data-format examples, never product facts. Keep manual actions in Steps and evidence-backed observations in Expected Results.
 
-Use the `Smoke rationale` line in the template only for an active Critical/High card. Remove the line entirely for an active Medium/Low or Retired card. Tagging a clarification, setup-pending, pre-send-only, or non-executable Critical/High case is classification, not authorization to run it. Add `Derivation` for QA-derived assertions. For an unknown-build screenshot, add `Re-verify on current build`. Retain `[UI old]` regression candidates with this note and do not elevate historical observations into verified current behavior. For Need Verification, include the linked Q and make the Note's last line exactly `NEED VERIFICATION: do not treat as confirmed bug.` Keep Tag outside Note in the card; in Excel it is the `Tag:` line inside Note.
+Use the `Smoke rationale` line in the template only for an active Critical/High card. Remove the line entirely for an active Medium/Low or Retired card. Tagging a clarification, setup-pending, pre-send-only, or non-executable Critical/High case is classification, not authorization to run it. Add `Derivation` for QA-derived assertions. For an unknown-build screenshot, add `Re-verify on current build`. Retain `[UI old]` regression candidates with this note and do not elevate historical observations into verified current behavior. For Need Verification, include the linked Q and make the Note's last line exactly `NEED VERIFICATION: do not treat as confirmed bug.` Keep Tag outside Note in the card; in Excel it is the separate `Tag` column (not a line in Note).
 
 For a retired card, preserve its ID and previous content/evidence, add `Retire: <reason>`, set Design status/Readiness to Retired, and leave Tag empty. Do not count it as active coverage.
 
@@ -210,15 +210,16 @@ Include all R9.2 self-check items with Yes/No and evidence. Name audit method, a
 
 ## Step 5b. Export exactly one Excel worksheet
 
-Create one `.xlsx` review deliverable with worksheet name **`Test Cases`** and exactly nine columns in this order:
+Create one `.xlsx` review deliverable with worksheet name **`Test Cases`** and exactly ten columns in this order:
 
-`Test Case ID | Test Case Name | Test Type | Priority | Test Data | Test Steps | Expected Result | Auto | Note`
+`Test Case ID | Test Case Name | Test Type | Priority | Test Data | Test Steps | Expected Result | Auto | Tag | Note`
 
-1. One case per row, starting immediately under the column headers in row 1. Do not add a title banner row, group divider rows, Summary, Traceability, Test Data, Open Questions, or any other worksheet.
+1. One case per row. Row 1 is the header. Do not add a title banner row, Summary, Traceability, Test Data, Open Questions, or any other worksheet. Before the first case of each cluster (Search, Paging, Show/Hide column, ...) insert one **group header row** per Rules R8.1b: column A reads `<Screen or feature> - <Cluster>: the rows below contain the <Cluster> test cases (<what they cover>)`, bold, light fill across all ten columns, no ID/Priority/Tag. The same wording pattern is repeated for each cluster and for the same cluster on other screens. Group header rows are not cases and are not counted.
+   Put the `Tag` value in its own column: `@smoke` for active Critical/High, blank otherwise.
 2. Map canonical card `Original Test Type` to `Test Type`. Put compact, case-specific visible names, state, literal values and necessary setup/cleanup in `Test Data`; omit dedicated `Fixture ID:` and generic `Role/access:` fields. Number manual user actions from `1.` without any `Preconditions` step; keep numbered Expected Results in their own multiline cell. Keep `Auto` blank.
-3. Put `Feature Group`, `Source`, `Coverage`, `Assertion evidence`, `Phase`, `Basis`, `Scope`, `Automation Suitability`, `Design status`, `Readiness`, `Automation rationale`, `Cleanup`, `Execution: Not Run`, `Tag` and any `Smoke rationale`, `Q IDs` and `NEED VERIFICATION` in the `Note` cell. Preserve the final NEED VERIFICATION sentence as the final line of every unresolved Note.
+3. Put `Feature Group`, `Source`, `Coverage`, `Assertion evidence`, `Phase`, `Basis`, `Scope`, `Automation Suitability`, `Design status`, `Readiness`, `Automation rationale`, `Cleanup`, `Execution: Not Run` and any `Smoke rationale`, `Q IDs` and `NEED VERIFICATION` in the `Note` cell. `Tag` is NOT in Note; it is its own column. Preserve the final NEED VERIFICATION sentence as the final line of every unresolved Note.
 4. Format headers distinctly, freeze row 1, enable filter on row 1, wrap and top-align cells, and make multiline data legible. Do not add output-result cells or imply execution.
-5. Run a deterministic XLSX check: exactly one sheet, exact nine headers in order, count of case rows equals active cases, all IDs unique; each row has a concrete visible record name when relevant, literal inputs, numbered user actions starting with `1.` (not `Preconditions`), numbered results, no missing Source, and matching Priority-to-smoke Tag. Mark unresolved permission/data prerequisites as setup dependencies, not as mandatory boilerplate fields.
+5. Run a deterministic XLSX check: exactly one sheet, exact ten headers in order, count of case rows (group header rows excluded) equals active cases, a group header row precedes every cluster and none is empty, all IDs unique and following `TC-<PREFIX>-NNN` (R7.1), Tag column `@smoke` exactly for Critical/High; each row has a concrete visible record name when relevant, literal inputs, numbered user actions starting with `1.` (not `Preconditions`), numbered results, no missing Source, and matching Priority-to-smoke Tag. Mark unresolved permission/data prerequisites as setup dependencies, not as mandatory boilerplate fields.
 
 ## Step 6. Audit, repair, and recount
 
@@ -228,7 +229,7 @@ Perform a second review from source to atoms/cards, not just from cards back to 
 
 ### B. Mechanical audit
 
-When a code tool is available, count and validate the final artifact. For Excel, confirm sheet count = 1, exact nine columns, row count, unique IDs, actual on-screen record names, first Step is a user action (not a precondition), meaningful manual action sequences, Note traceability, blank Auto, and absence of mandatory Fixture ID/Role boilerplate. The optional packaged `scripts/audit_test_cases_v3.py` accepts the canonical Markdown suite and a JSON audit manifest described in `references/AUDIT_SCHEMA_V3.md`:
+When a code tool is available, count and validate the final artifact. For Excel, confirm sheet count = 1, exact ten columns, row count, unique IDs, actual on-screen record names, first Step is a user action (not a precondition), meaningful manual action sequences, Note traceability, blank Auto, and absence of mandatory Fixture ID/Role boilerplate. The optional packaged `scripts/audit_test_cases_v3.py` accepts the canonical Markdown suite and a JSON audit manifest described in `references/AUDIT_SCHEMA_V3.md`:
 
 ```text
 python scripts/audit_test_cases_v3.py --suite <suite.md> --manifest <suite.audit.json> --out <design-audit.json>
@@ -278,16 +279,16 @@ These examples are HYPOTHETICAL workflow tests, never product requirements:
 - Example Step 1: `1. Click "Manage" in the application navigation.` Do not precede it with a `Preconditions` step.
 - Generic user-role and sign-in boilerplate belongs in suite-level setup; include a role-specific dependency only for tests whose source-supported result depends on it.
 - A manual flow names each documented menu, button, field, literal input and confirmation action; do not compress it into "Create an item and check it". Do not invent control names to achieve a target number of steps.
-- One-sheet Excel has nine columns and exactly one worksheet. Coverage/audit metadata belongs in the per-case Note and any separately requested audit document, not extra workbook tabs.
+- One-sheet Excel has ten columns and exactly one worksheet. Coverage/audit metadata belongs in the per-case Note and any separately requested audit document, not extra workbook tabs.
 
 Standard generation prompt (optional; "tạo test case" alone is enough):
 
 ```text
-Apply GPT_Rules_V3_5.md and GPT_Skill_Generate_TestCases_V3_5.md. Use only the attached current-run Spec Pack (any format; all attached files unless I exclude them). Read all text and evidence-bearing images. Build the Input manifest, Source Read Ledger, Source Index, Enumeration Register, and Atomic Coverage Matrix before writing case cards. Audit each listed variant, each expected assertion, safety, metadata, stable IDs, all active Critical/High @smoke tags, case-specific Automation Suitability, and actual counts. Distinguish source accounting, defined behavioral coverage, and readiness. Deliver a single-sheet English Excel file with exactly nine columns, compact Test Data with exact UI-facing names and numbered user actions without a Preconditions step; list every Open Question in the reply. Reply in Vietnamese. Do not execute product tests.
+Apply GPT_Rules_V3_5.md and GPT_Skill_Generate_TestCases_V3_5.md. Use only the attached current-run Spec Pack (any format; all attached files unless I exclude them). Read all text and evidence-bearing images. Build the Input manifest, Source Read Ledger, Source Index, Enumeration Register, and Atomic Coverage Matrix before writing case cards. Audit each listed variant, each expected assertion, safety, metadata, stable IDs, all active Critical/High @smoke tags, case-specific Automation Suitability, and actual counts. Distinguish source accounting, defined behavioral coverage, and readiness. Deliver a single-sheet English Excel file with exactly ten columns (including the Tag column), a group header row above every case cluster, IDs per R7.1, compact Test Data with exact UI-facing names and numbered user actions without a Preconditions step; list every Open Question in the reply. Reply in Vietnamese. Do not execute product tests.
 ```
 
 Standard revision prompt:
 
 ```text
-Revise TC-<AREA> using the attached baseline workbook and Spec Pack. Clarifications: Q-001: <answer>; Q-002: <answer>. Preserve IDs, update only affected cases, list added/revised/retired IDs.
+Revise TC-<PREFIX> using the attached baseline workbook and Spec Pack. Clarifications: Q-001: <answer>; Q-002: <answer>. Preserve IDs, update only affected cases, list added/revised/retired IDs.
 ```

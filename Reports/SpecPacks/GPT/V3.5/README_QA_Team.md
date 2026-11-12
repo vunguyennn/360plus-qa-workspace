@@ -1,6 +1,6 @@
 # Quy trình tạo test case bằng ChatGPT (V3.5) — hướng dẫn cho QA Team
 
-Đầu vào: **Spec Pack** của 1 màn hình/chức năng. Đầu ra: **1 file Excel** (1 sheet `Test Cases`, 9 cột) kèm danh sách Open Questions. ChatGPT chỉ viết test case, không chạy test.
+Đầu vào: **Spec Pack** của 1 màn hình/chức năng. Đầu ra: **1 file Excel** (1 sheet `Test Cases`, 10 cột gồm cột Tag; mỗi cụm case có 1 hàng tiêu đề nhóm; ID dạng `TC-<PREFIX>-NNN`, ví dụ `TC-PROJECT-001`, `TC-PROJECT-OVERVIEW-003`) kèm danh sách Open Questions. ChatGPT chỉ viết test case, không chạy test.
 
 ## 1. Cài đặt ChatGPT Project (làm 1 lần, người quản lý Project)
 1. Mở Project "360 Plus Test Case Writer" > Settings > Instructions: xóa nội dung cũ, dán toàn bộ `Project_Instructions_V3_5.md` (bỏ dòng tiêu đề `#` nếu muốn).
@@ -28,7 +28,7 @@ Mở chat mới trong Project, đính kèm file, gõ:
 ```text
 tạo test case
 ```
-Tùy chọn thêm: `AREA = ROUTES`, `chỉ làm phần List`, `bỏ qua file X.png`.
+Tùy chọn thêm: `PREFIX = ROUTES`, `chỉ làm phần List`, `bỏ qua file X.png`.
 
 ChatGPT trả về: dòng đầu `Spec Pack | Build | ID prefix`, số case theo Priority, số smoke, danh sách **Open Questions** (mỗi câu 1 dòng kèm ID case), file không đọc được/thiếu phần nào, và link tải Excel.
 
@@ -54,14 +54,14 @@ Chạy lại validator và kiểm tra: ID cũ giữ nguyên, chỉ case liên qu
 
 ## 6. Sau khi duyệt
 - Case được duyệt mới đem đi chạy (manual hoặc Playwright). Cột `Auto` do người phụ trách execution điền.
-- `@smoke` = mọi case Critical/High; đó là nhãn kế hoạch, không có nghĩa là case đã sẵn sàng chạy (xem `Readiness` trong Note).
+- `@smoke` = mọi case Critical/High, hiển thị ở cột `Tag` riêng; đó là nhãn kế hoạch, không có nghĩa là case đã sẵn sàng chạy (xem `Readiness` trong Note).
 - Case có `NEED VERIFICATION` chưa phải bug; không file ADO từ case đó khi chưa có câu trả lời của BA.
 
 ## Lỗi thường gặp
 | Hiện tượng | Cách xử lý |
 |---|---|
 | ChatGPT báo không mở được file Rules/Skill | Kiểm tra lại mục 1.2; tên file phải đúng `_V3_5` |
-| Workbook có nhiều sheet hoặc có cột Result | Yêu cầu "xuất lại đúng 1 sheet Test Cases, 9 cột theo R8.1a" |
+| Workbook có nhiều sheet hoặc có cột Result | Yêu cầu "xuất lại đúng 1 sheet Test Cases, 10 cột theo R8.1a" |
 | Steps bắt đầu bằng "Preconditions" | Yêu cầu sửa theo R4.1 |
 | Expected Result có nội dung không có trong Spec Pack | Hỏi "case này dựa trên anchor nào?"; nếu không có thì yêu cầu đổi thành NEEDS CLARIFICATION |
 | Câu trả lời bị cắt giữa chừng | Gõ "tiếp tục phần còn lại, giữ ID" |
