@@ -48,6 +48,8 @@ Write-Output "`n== Index ticket ADO (chi dung lai khi co item moi) =="
 & bash "$ws/knowledge/tools/ado_item_index.sh" --ensure
 Write-Output "`n== Thu muc F:\Test Case Knowledge (manual, chi liet ke file doi) =="
 & bash "$ws/knowledge/tools/manual_kb_sync.sh"
+Write-Output "`n== Note module: so voi mau chuan (kb_note_check) =="
+& bash "$ws/knowledge/tools/kb_note_check.sh" | Select-Object -Last 1
 Write-Output "`n== Index tieu de knowledge (kb_find) =="
 & bash "$ws/knowledge/tools/kb_find.sh" --build
 Write-Output "`n== Quet story moi =="

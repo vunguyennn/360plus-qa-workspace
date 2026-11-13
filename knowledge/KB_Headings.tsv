@@ -94,6 +94,18 @@ knowledge/Alert_Center_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
 knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
 knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
 knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
+knowledge/Archive_Device_Log_UI_Notes.md	1	Archive Device Log UI notes
+knowledge/Archive_Device_Log_UI_Notes.md	3	Scope and entry path
+knowledge/Archive_Device_Log_UI_Notes.md	6	Sources
+knowledge/Archive_Device_Log_UI_Notes.md	10	Business rules
+knowledge/Archive_Device_Log_UI_Notes.md	19	Messages and validation
+knowledge/Archive_Device_Log_UI_Notes.md	22	Settings dependencies
+knowledge/Archive_Device_Log_UI_Notes.md	25	Roles and permissions
+knowledge/Archive_Device_Log_UI_Notes.md	28	Test data
+knowledge/Archive_Device_Log_UI_Notes.md	31	Bug state
+knowledge/Archive_Device_Log_UI_Notes.md	34	Known pitfalls
+knowledge/Archive_Device_Log_UI_Notes.md	37	Design reference
+knowledge/Archive_Device_Log_UI_Notes.md	40	Test cases
 knowledge/Audit_Log_Format.md	1	Audit Logs > Record Management > Broadcast Events: expected row format
 knowledge/Audit_Log_Format.md	19	Observed on build 5.0.0.942 (email link response, events 2319/2320)
 knowledge/Audit_Log_Format.md	25	ADO expectations (from the ADO digest, 2026-10-29; states re-read on ADO the same day)
@@ -552,13 +564,13 @@ knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
 knowledge/INDEX.md	27	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	48	Reference, lookup tools and maintenance
-knowledge/INDEX.md	77	Locations
-knowledge/INDEX.md	81	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	84	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	87	Source labels used in this knowledge base
-knowledge/INDEX.md	90	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	101	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	54	Reference, lookup tools and maintenance
+knowledge/INDEX.md	83	Locations
+knowledge/INDEX.md	87	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	90	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	93	Source labels used in this knowledge base
+knowledge/INDEX.md	96	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	107	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -579,6 +591,18 @@ knowledge/Map_UI_Notes.md	18	Bug state, VERIFIED-ADO 2026-11-13 (keyword match, 
 knowledge/Map_UI_Notes.md	23	Pitfalls
 knowledge/Map_UI_Notes.md	28	Design reference (Figma exports, saved 2026-11-13)
 knowledge/Mistake_Log.md	1	My own mistakes and near-misses (read before concluding; keep one line each)
+knowledge/Note_Submitted_Rule_UI_Notes.md	1	Note Submitted rule trigger UI notes
+knowledge/Note_Submitted_Rule_UI_Notes.md	3	Scope and entry path
+knowledge/Note_Submitted_Rule_UI_Notes.md	6	Sources
+knowledge/Note_Submitted_Rule_UI_Notes.md	10	Business rules
+knowledge/Note_Submitted_Rule_UI_Notes.md	19	Messages and validation
+knowledge/Note_Submitted_Rule_UI_Notes.md	22	Settings dependencies
+knowledge/Note_Submitted_Rule_UI_Notes.md	25	Roles and permissions
+knowledge/Note_Submitted_Rule_UI_Notes.md	28	Test data
+knowledge/Note_Submitted_Rule_UI_Notes.md	31	Bug state
+knowledge/Note_Submitted_Rule_UI_Notes.md	34	Known pitfalls
+knowledge/Note_Submitted_Rule_UI_Notes.md	37	Design reference
+knowledge/Note_Submitted_Rule_UI_Notes.md	40	Test cases
 knowledge/Open_BA_Questions.md	1	Open questions for BA / user (do not invent answers; when answered, update the rule or case study and set CLOSED)
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1	Operational Log shared knowledge
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	7	Operational Log Knowledge
@@ -679,6 +703,18 @@ knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2712	Story 
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2714	162328 PLUS-6000 R5.0 Projects > [Project] > Notes > Operational Log
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2728	Danh mục trạng thái tại thời điểm thu thập
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2739	Source link destinations
+knowledge/Operational_Log_UI_Notes.md	1	Operational Log (Project > Notes) UI notes
+knowledge/Operational_Log_UI_Notes.md	3	Scope and entry path
+knowledge/Operational_Log_UI_Notes.md	6	Sources
+knowledge/Operational_Log_UI_Notes.md	10	Business rules
+knowledge/Operational_Log_UI_Notes.md	19	Messages and validation
+knowledge/Operational_Log_UI_Notes.md	22	Settings dependencies
+knowledge/Operational_Log_UI_Notes.md	25	Roles and permissions
+knowledge/Operational_Log_UI_Notes.md	28	Test data
+knowledge/Operational_Log_UI_Notes.md	31	Bug state
+knowledge/Operational_Log_UI_Notes.md	34	Known pitfalls
+knowledge/Operational_Log_UI_Notes.md	37	Design reference
+knowledge/Operational_Log_UI_Notes.md	40	Test cases
 knowledge/Pending_QA_Items.md	1	Pending QA items (open work that is not a BA question)
 knowledge/Portal_Reach_UI_Notes.md	1	360 Portal (Mapping, API Keys, Email, Licensing, Reports) and Reach license gating — QA notes
 knowledge/Portal_Reach_UI_Notes.md	5	Portal rules and areas (SOURCE)
@@ -798,6 +834,43 @@ knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	55	Next action
 knowledge/session-state/README.md	5	When to write (milestones only)
 knowledge/session-state/README.md	8	What to store (no secrets, no screenshots, no credentials/tokens/response links)
 knowledge/session-state/README.md	11	Resume procedure
+knowledge/Settings_Dependency_Map.md	1	Settings dependency map (setting -> effect -> modules)
+knowledge/Shell_UI_REST_API_Notes.md	1	Shell UI (Help, Resources, Create Account, misc) and REST API R5.0 notes
+knowledge/Shell_UI_REST_API_Notes.md	3	Scope and entry path
+knowledge/Shell_UI_REST_API_Notes.md	6	Sources
+knowledge/Shell_UI_REST_API_Notes.md	10	Business rules
+knowledge/Shell_UI_REST_API_Notes.md	17	Messages and validation
+knowledge/Shell_UI_REST_API_Notes.md	20	Settings dependencies
+knowledge/Shell_UI_REST_API_Notes.md	23	Roles and permissions
+knowledge/Shell_UI_REST_API_Notes.md	26	Test data
+knowledge/Shell_UI_REST_API_Notes.md	29	Bug state
+knowledge/Shell_UI_REST_API_Notes.md	32	Known pitfalls
+knowledge/Shell_UI_REST_API_Notes.md	35	Design reference
+knowledge/Shell_UI_REST_API_Notes.md	38	Test cases
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	1	Spaces: Sites, Subsites, Teams and their detail pages (UI notes)
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	3	Scope and entry path
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	6	Sources
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	11	Business rules
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	20	Messages and validation
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	23	Settings dependencies
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	26	Roles and permissions
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	29	Test data
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	32	Bug state
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	35	Known pitfalls
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	38	Design reference
+knowledge/Spaces_Site_Subsite_Team_UI_Notes.md	41	Test cases
+knowledge/templates/Module_Note_Template.md	1	<Module> UI notes (standard module note, K4)
+knowledge/templates/Module_Note_Template.md	5	Scope and entry path
+knowledge/templates/Module_Note_Template.md	8	Sources
+knowledge/templates/Module_Note_Template.md	11	Business rules
+knowledge/templates/Module_Note_Template.md	14	Messages and validation
+knowledge/templates/Module_Note_Template.md	17	Settings dependencies
+knowledge/templates/Module_Note_Template.md	20	Roles and permissions
+knowledge/templates/Module_Note_Template.md	23	Test data
+knowledge/templates/Module_Note_Template.md	26	Bug state
+knowledge/templates/Module_Note_Template.md	29	Known pitfalls
+knowledge/templates/Module_Note_Template.md	32	Design reference
+knowledge/templates/Module_Note_Template.md	35	Test cases
 knowledge/Test_Case_Library_Broadcast.md	1	Test case library - Broadcast (stable IDs, reuse in every report)
 knowledge/Test_Case_Library_Broadcast.md	5	Template and send safety (TC-SEND)
 knowledge/Test_Case_Library_Broadcast.md	13	Questionnaire (TC-QST)

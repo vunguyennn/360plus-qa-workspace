@@ -42,8 +42,14 @@
 | Export Project Data | Export_Project_Data_UI_Notes.md | EXPORT-PROJECT-DATA | - |
 | Improved Navigation | Improved_Navigation_UI_Notes.md | IMPROVED-NAV, SHELL-UI | CS-004 (measure layout) |
 | Workspace Settings | Workspace_Settings_UI_Notes.md | WORKSPACE-SETTINGS | Time_Handling_Notes.md |
-| Spaces (Sites, Subsites, Teams, details), Operational Log, Rules Note Submitted, REST API | Test_Cases\README.md then ONE TC_*.md digest; no UI note yet (plan K3) | SITE, SITE-DETAILS, SUBSITE, SUBSITE-DETAILS, TEAM, TEAM-DETAILS, OPERATIONAL-LOG, RULES-NOTE-SUBMITTED, REST-API-R50 | Operational_Log_162320\ |
+| Spaces: Sites, Subsites, Teams and details | Spaces_Site_Subsite_Team_UI_Notes.md | SITE, SITE-DETAILS, SUBSITE, SUBSITE-DETAILS, TEAM, TEAM-DETAILS | BA-20, BA-22 |
+| Operational Log (Project Notes) | Operational_Log_UI_Notes.md, Operational_Log_162320\ (shared pack) | OPERATIONAL-LOG | - |
+| Rules > Note Submitted trigger | Note_Submitted_Rule_UI_Notes.md | RULES-NOTE-SUBMITTED | - |
+| Archive Device Log | Archive_Device_Log_UI_Notes.md | ARCHIVE-DEVICE-LOG | Figma\Device_Log_Archive_PLUS-5011\ |
+| Shell UI (Help, Resources, Create Account, misc) and REST API R5.0 | Shell_UI_REST_API_Notes.md | SHELL-UI, REST-API-R50 | BA-27 to BA-29, BA-45 |
+| Setting X changes behaviour of module Y | Settings_Dependency_Map.md (setting -> effect -> modules) | - | - |
 | Cross-module | Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md, Role_Action_Matrix.md, Defect_Patterns.md, Time_Handling_Notes.md, Responsive_Breakpoints.md, Boundary_Negative_Data.md | - | - |
+| Module note quality (standard sections) | bash knowledge/tools/kb_note_check.sh [-v]; template templates\Module_Note_Template.md | - | - |
 
 ## Reference, lookup tools and maintenance
 | Reference lookup by ID or keyword (ADO knowledge) | knowledge\tools\kb_lookup.ps1 <id or keyword> | qa-core | CS-015 |

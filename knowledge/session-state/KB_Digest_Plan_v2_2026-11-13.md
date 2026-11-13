@@ -54,3 +54,8 @@ K1 -> K2 -> K4 template -> K3 (2 modules per round) -> K5 -> K6 -> K7/K8 when th
 ## Progress
 - K1 DONE 2026-11-13: build_ado_digest.ps1 maps jsonl modules "0N_" to the full module name (8 orphan Rules_0N_.md removed; total stays 1515 rules, 0 duplicate IDs); preflight now runs ado_item_index.sh --ensure (rebuild only when the digest has more dossiers than Items_Index.tsv); INDEX.md regrouped (procedures / module table / reference+tools), size unchanged (about 15 KB) because the rows stay one line each; kb_find is the real fast path.
 - K2 DONE 2026-11-13: 11 BA rows updated from the manual answers (4 CANDIDATE DEFECT: BA-01, BA-02, BA-04, BA-48; 2 ANSWERED: BA-14, BA-24; 5 PARTIAL: BA-08, BA-17, BA-18, BA-26, BA-49). OPEN count 48 -> 37 (preflight counts OPEN only). Next: K4 template, then K3. Pitfall: sed -i strips CRLF from Open_BA_Questions.md; restore with sed 's/$/\r/'.
+- K3 DONE 2026-11-13 (digest state only, not read live): notes Spaces_Site_Subsite_Team, Operational_Log, Note_Submitted_Rule, Archive_Device_Log, Shell_UI_REST_API (all in the K4 format). Bug state labelled DIGEST sync batch 382; live read left to K8.
+- K4 DONE: templates\Module_Note_Template.md + tools\kb_note_check.sh (preflight shows the count). Retrofit of the 14 older notes NOT done (they miss about 9 of 11 sections; headings differ, needs content moves): optional follow-up.
+- K5 PARTIAL: Coverage_Matrix_Modules.md now points to the new notes; rule -> TC id mapping per rule NOT done (large; do per module on request).
+- K6 DONE: Settings_Dependency_Map.md (21 rows, each with source). 
+- Remaining: K7 (user confirms guide version), K8 (user signs in to QA web), retrofit old notes, K5 rule-to-TC mapping.
