@@ -22,3 +22,6 @@ Sources: suite `Test_Cases\TC_WORKSPACE-SETTINGS-AUTO.md` (36 cases, 15 Critical
 - Time Format changes must be verified in more than one place (list, detail, picker, export, email); a single page passing is not coverage.
 - Security-role cases need a dedicated custom role; never edit predefined roles or other users' roles.
 - Settings that look saved can revert on reload: reload after Save and re-read.
+
+## Addendum 2026-11-13 (Main Menu & Toolbars)
+Active: 163803 (Role Permissions > Main Menu & Toolbars > Report Toolbar Export) and 163829 (List Toolbar Export); Resolved 163788 (Spaces still appears for a role). See `Improved_Navigation_UI_Notes.md`.

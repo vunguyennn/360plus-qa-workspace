@@ -14,11 +14,11 @@ Cases = team test design (`Test_Cases\TC_*.md`, "Auto" column blank, i.e. none a
 | Reports & Analytics | REPORTS-ANALYTICS-AUTO | 36 (15) | `Reports_Analytics_UI_Notes.md` | 1 A, 1 N | timezone subset: Task_163581 report |
 | Operational Log | OPERATIONAL-LOG-AUTO | 48 (16) | `Operational_Log_162320\` | see snapshot | regression reports exist (PLUS_6000) |
 | Routes / Route Enhancements | ROUTE-ENH-AUTO | 10 (6) | `Routes_Map_Elements_UI_Notes.md` | see Defect_Patterns | exploratory 162329 |
-| Export Project Data | EXPORT-PROJECT-DATA-AUTO | 48 (19) | planned (P2 extras) | - | NT |
-| Audit View Page / Broadcast | AUDIT-VIEW-PAGE-AUTO, AUDIT-BROADCAST-AUTO | 18 (7), 15 (7) | `Audit_Log_Format.md` | - | partial (CS-010) |
-| Improved Navigation | IMPROVED-NAV-AUTO | 45 (13) | planned | - | PLUS-6065 report |
-| Portal / Reach Portal | PORTAL-AUTO, REACH-PORTAL-AUTO | 43 (19), 14 (5) | planned | - | NT (needs Portal access) |
-| Push-to-Talk | PTT-AUTO | 22 (11) | planned | 162345, 162298.. | NT (needs Zello) |
+| Export Project Data | EXPORT-PROJECT-DATA-AUTO | 48 (19) | `Export_Project_Data_UI_Notes.md` | - | NT |
+| Audit View Page / Broadcast | AUDIT-VIEW-PAGE-AUTO, AUDIT-BROADCAST-AUTO | 18 (7), 15 (7) | `Audit_View_Page_UI_Notes.md`, `Audit_Log_Format.md` | 2 N | partial (CS-010) |
+| Improved Navigation | IMPROVED-NAV-AUTO | 45 (13) | `Improved_Navigation_UI_Notes.md` | 2 A, 1 R | PLUS-6065 report |
+| Portal / Reach Portal | PORTAL-AUTO, REACH-PORTAL-AUTO | 43 (19), 14 (5) | `Portal_Reach_UI_Notes.md` | 3 N | NT (needs Portal access) |
+| Push-to-Talk | PTT-AUTO | 22 (11) | `Push_To_Talk_UI_Notes.md` | 1 A, 1 N, 5 R | NT (needs Zello) |
 | Pen / ANZCTC icons | PEN-ANNOTATE-AUTO, ANZCTC-ICONS-AUTO | 26 (11), 238 (11) | none | - | NT |
 | REST API R5.0 | REST-API-R50-AUTO | 13 (4) | none | 163164 Closed | NT (API level) |
 | Note Submitted rule | RULES-NOTE-SUBMITTED-AUTO | 33 (10) | none | - | NT |
