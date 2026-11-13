@@ -13503,3 +13503,2829 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 142068 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
 142069 | Closed | historical reported defect — Other Features (legacy). | 
 142081 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141919 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141911 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141909 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141906 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141902 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141875 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141854 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141848 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141842 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141833 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141824 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141820 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141814 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141811 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141791 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139911 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141987 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141993 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141822 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141965 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141901 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141907 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141967 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141957 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141851 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141849 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141934 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141936 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139781 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141686 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141926 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141904 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141857 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141719 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141923 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141881 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141928 | Closed | historical reported defect — Other Features (legacy). | 
+141869 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141859 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141913 | Closed | historical reported defect — Other Features (legacy). | 
+141175 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141894 | Closed | historical reported defect — Other Features (legacy). | 
+141885 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141884 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141882 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141880 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141889 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141888 | Closed | historical reported defect — Other Features (legacy). | 
+141890 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141876 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141406 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141891 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141886 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141727 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141858 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141861 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141866 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141867 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141878 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141872 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141874 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141873 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141703 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141701 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141834 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139421 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141856 | Closed | historical reported defect — Other Features (legacy). | 
+141744 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141847 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141812 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136247 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136608 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141855 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141830 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141841 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141829 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141806 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141602 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141581 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141669 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136230 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141780 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141832 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141823 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138512 | Closed | historical reported defect — Other Features (legacy). | 
+139553 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139477 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139603 | New | historical reported defect — Other Features (legacy). | 
+139353 | New | historical reported defect — Security Roles and Permissions (legacy). | 
+139045 | New | historical reported defect — Other Features (legacy). | 
+138795 | New | historical reported defect — Devices and Integrations (legacy). | 
+138786 | New | historical reported defect — Other Features (legacy). | 
+138784 | New | historical reported defect — Devices and Integrations (legacy). | 
+138768 | New | historical reported defect — Reports and Exports (legacy). | 
+138718 | New | historical reported defect — Reports and Exports (legacy). | 
+138708 | New | historical reported defect — Maps and Collects (legacy). | 
+138651 | New | historical reported defect — Other Features (legacy). | 
+137963 | New | historical reported defect — Alerts and Rules (legacy). | 
+137878 | New | historical reported defect — Maps and Collects (legacy). | 
+137876 | New | historical reported defect — Alerts and Rules (legacy). | 
+137870 | New | historical reported defect — Alerts and Rules (legacy). | 
+137498 | New | historical reported defect — Reports and Exports (legacy). | 
+137492 | New | historical reported defect — Maps and Collects (legacy). | 
+136590 | New | historical reported defect — Maps and Collects (legacy). | 
+136581 | New | historical reported defect — Devices and Integrations (legacy). | 
+136552 | New | historical reported defect — Other Features (legacy). | 
+136380 | New | historical reported defect — Devices and Integrations (legacy). | 
+136358 | New | historical reported defect — Maps and Collects (legacy). | 
+133781 | New | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+133716 | New | historical reported defect — Devices and Integrations (legacy). | 
+141782 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141713 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141795 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141708 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141750 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141743 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141737 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141774 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141800 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141781 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141778 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141799 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141786 | Closed | historical reported defect — Other Features (legacy). | 
+141783 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141764 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141803 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141789 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141775 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141735 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141768 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141794 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141761 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141758 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141769 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141801 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141787 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141779 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141776 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141572 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141677 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141682 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141681 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141680 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141679 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141675 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141673 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141672 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141668 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141667 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141654 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141653 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141650 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141649 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141648 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141647 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141645 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141644 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141643 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141642 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141641 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141640 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141638 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141623 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141622 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141620 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141619 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141618 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141614 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141608 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141607 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141605 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141600 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141598 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141594 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141593 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141592 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141590 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141589 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141587 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141586 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141585 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141580 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141579 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141575 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141563 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141562 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141554 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141543 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141542 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141541 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141538 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141515 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141514 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141513 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141512 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141511 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141510 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141496 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141492 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141490 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141489 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141487 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141486 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141484 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141479 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141477 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141472 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141464 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141463 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139821 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141790 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141777 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141466 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141621 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141715 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141718 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141729 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141706 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141757 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141756 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141770 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141688 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141734 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141755 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141733 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141771 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141772 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141754 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141709 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141651 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141760 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141762 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141751 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141736 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141482 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141732 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141753 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141740 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141699 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141689 | Closed | historical reported defect — Other Features (legacy). | 
+141678 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141748 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141531 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141745 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141742 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141741 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141704 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141739 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141714 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141712 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141711 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141710 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141707 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141499 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141693 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141700 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141697 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141702 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141695 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141698 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141692 | Closed | historical reported defect — Other Features (legacy). | 
+141560 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141655 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141497 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141662 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141639 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141687 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141611 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141690 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141670 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141547 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141684 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141683 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141578 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141646 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141588 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141534 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141624 | Closed | historical reported defect — Other Features (legacy). | 
+141439 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141346 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141617 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141601 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141610 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141495 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141552 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141519 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141530 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141604 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141537 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141561 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141564 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141565 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141582 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141529 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141520 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141566 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141458 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141559 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141442 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141549 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141354 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141342 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141414 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141550 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141419 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141502 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141508 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141459 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141505 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141500 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141509 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141503 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141462 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141461 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141445 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141438 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141437 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141427 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141423 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141416 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141400 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141396 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141387 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141381 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141357 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141268 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141266 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141249 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141504 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141327 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141305 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141475 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141449 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141447 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141444 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141443 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141399 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141465 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141456 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141455 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+141493 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141368 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141358 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141498 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141331 | Closed | historical reported defect — Other Features (legacy). | 
+141483 | Closed | historical reported defect — Other Features (legacy). | 
+141481 | Closed | historical reported defect — Other Features (legacy). | 
+141473 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141453 | Closed | historical reported defect — Other Features (legacy). | 
+141384 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141452 | Closed | historical reported defect — Other Features (legacy). | 
+141433 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141430 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141494 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141409 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141491 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141314 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141379 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141166 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141474 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141476 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141403 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141393 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141436 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141411 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141386 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141418 | Closed | historical reported defect — Other Features (legacy). | 
+141425 | Closed | historical reported defect — Other Features (legacy). | 
+141441 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141454 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141440 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141448 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140854 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140585 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140890 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141404 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141135 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141183 | New | historical reported defect — Devices and Integrations (legacy). | 
+141143 | New | historical reported defect — Devices and Integrations (legacy). | 
+141077 | New | historical reported defect — Other Features (legacy). | 
+141366 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141424 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141329 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141415 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141278 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141369 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141317 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141395 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141407 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141408 | Closed | historical reported defect — Other Features (legacy). | 
+141410 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141412 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141417 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141413 | Closed | historical reported defect — Other Features (legacy). | 
+141394 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141309 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141334 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141313 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141321 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141371 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141044 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141392 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141367 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141382 | Closed | historical reported defect — Other Features (legacy). | 
+141383 | Closed | historical reported defect — Other Features (legacy). | 
+141333 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141355 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141350 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141361 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141341 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141349 | Closed | historical reported defect — Other Features (legacy). | 
+141332 | Closed | historical reported defect — Other Features (legacy). | 
+141347 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+140958 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141351 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141132 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141038 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141037 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139860 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141353 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141352 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141356 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141348 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141344 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141326 | Closed | historical reported defect — Other Features (legacy). | 
+141330 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141345 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141296 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141340 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141339 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141328 | Closed | historical reported defect — Other Features (legacy). | 
+141324 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141318 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141228 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141158 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140869 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141283 | Closed | historical reported defect — Other Features (legacy). | 
+141287 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141165 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141157 | Closed | historical reported defect — Other Features (legacy). | 
+141164 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141189 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141259 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141179 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141190 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141236 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141241 | Closed | historical reported defect — Other Features (legacy). | 
+141242 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141286 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141285 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141312 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141159 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141315 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141319 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141295 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141310 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141293 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141308 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141303 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141186 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141144 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141103 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140261 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141234 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141244 | Closed | historical reported defect — Other Features (legacy). | 
+141270 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141145 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141146 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141288 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141269 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141261 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141279 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141290 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141126 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141294 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141284 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141289 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141292 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141251 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141272 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141238 | Closed | historical reported defect — Other Features (legacy). | 
+141256 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141274 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141271 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141282 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141277 | Closed | historical reported defect — Other Features (legacy). | 
+141280 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141264 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141267 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141260 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141184 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141230 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141257 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141193 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141233 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141273 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141245 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141237 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141248 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141262 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141235 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141240 | Closed | historical reported defect — Other Features (legacy). | 
+141247 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141263 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141258 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141231 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141243 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141265 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141252 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141255 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141246 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141085 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141191 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141254 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141106 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141232 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141111 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141108 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141229 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141188 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141138 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141192 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141187 | Closed | historical reported defect — Other Features (legacy). | 
+141148 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141136 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141173 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141180 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141178 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141168 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141181 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141182 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141149 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141139 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141134 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141133 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141131 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141128 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141123 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141119 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141118 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141117 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141115 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141112 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141110 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141109 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141107 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141101 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141094 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141087 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141082 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141064 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141052 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141040 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141035 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141012 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141009 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141008 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140986 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140985 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140976 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140975 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141034 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+141011 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140948 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140921 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140865 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139856 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141169 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141151 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141176 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141185 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141177 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141170 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141171 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139897 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140984 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140956 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141172 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141163 | Closed | historical reported defect — Other Features (legacy). | 
+141150 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141152 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141154 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141153 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141141 | Closed | historical reported defect — Other Features (legacy). | 
+140973 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141137 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+141125 | Closed | historical reported defect — Other Features (legacy). | 
+141142 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141114 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141113 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141042 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141140 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140938 | Closed | historical reported defect — Other Features (legacy). | 
+139748 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141069 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141116 | Closed | historical reported defect — Other Features (legacy). | 
+140772 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140788 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140916 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140922 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140953 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141073 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141076 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141102 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141104 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141079 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141086 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140837 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140814 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140904 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140926 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140935 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140969 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+140981 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141081 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140983 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141084 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141083 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141051 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141078 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141080 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141045 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141023 | Closed | historical reported defect — Other Features (legacy). | 
+141097 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140397 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141013 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140802 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141007 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141010 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141061 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141020 | Closed | historical reported defect — Maps and Collects (legacy). | 
+141055 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140785 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141059 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141043 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141039 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141019 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141029 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141046 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141062 | Closed | historical reported defect — Other Features (legacy). | 
+141068 | Closed | historical reported defect — Other Features (legacy). | 
+140933 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140927 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141060 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140920 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140917 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140915 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+141053 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140951 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141032 | Closed | historical reported defect — Other Features (legacy). | 
+141026 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140907 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141028 | Closed | historical reported defect — Other Features (legacy). | 
+141033 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140882 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140816 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140767 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140786 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141024 | Closed | historical reported defect — Other Features (legacy). | 
+141022 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141025 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141036 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140769 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140792 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141030 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141027 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140798 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140923 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140812 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140790 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+141031 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140902 | Closed | historical reported defect — Other Features (legacy). | 
+140887 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140883 | Closed | historical reported defect — Other Features (legacy). | 
+140931 | Closed | historical reported defect — Other Features (legacy). | 
+141021 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140889 | Closed | historical reported defect — Reports and Exports (legacy). | 
+141018 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140972 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140979 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140868 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140855 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140853 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141017 | Closed | historical reported defect — Other Features (legacy). | 
+140848 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140982 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140980 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+141014 | Closed | historical reported defect — Other Features (legacy). | 
+141016 | Closed | historical reported defect — Other Features (legacy). | 
+141015 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140955 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140954 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140891 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140929 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140957 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140970 | Closed | historical reported defect — Other Features (legacy). | 
+140968 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140914 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140974 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140932 | Closed | historical reported defect — Other Features (legacy). | 
+140949 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140928 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140939 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140947 | Closed | historical reported defect — Other Features (legacy). | 
+140945 | Closed | historical reported defect — Other Features (legacy). | 
+140950 | Closed | historical reported defect — Other Features (legacy). | 
+140797 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140906 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140835 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+140967 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140913 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140849 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140924 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140944 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139915 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140911 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140940 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140937 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140946 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140910 | Closed | historical reported defect — Other Features (legacy). | 
+140903 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140901 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140934 | Closed | historical reported defect — Other Features (legacy). | 
+140925 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140918 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140892 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140912 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140845 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140846 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140157 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140936 | Closed | historical reported defect — Other Features (legacy). | 
+140919 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140873 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140841 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140867 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140885 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140856 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140851 | Closed | historical reported defect — Other Features (legacy). | 
+140900 | Closed | historical reported defect — Other Features (legacy). | 
+140881 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140897 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140852 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140886 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140888 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139777 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140871 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140839 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140870 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140624 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140716 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140773 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140633 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140874 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140893 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140737 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140894 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140850 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140880 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140827 | Closed | historical reported defect — Other Features (legacy). | 
+140824 | Closed | historical reported defect — Other Features (legacy). | 
+140834 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140137 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140884 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140739 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139813 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139795 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140879 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139751 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139791 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140789 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139743 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140601 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140626 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140875 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139772 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139787 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139844 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140791 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140771 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140764 | Closed | historical reported defect — Other Features (legacy). | 
+140765 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139851 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140775 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140738 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140794 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140836 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140833 | Closed | historical reported defect — Other Features (legacy). | 
+140832 | Closed | historical reported defect — Other Features (legacy). | 
+139908 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140678 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140671 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140662 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139909 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140628 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139916 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139918 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140612 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140821 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140815 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140776 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140787 | Closed | historical reported defect — Other Features (legacy). | 
+140831 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140840 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139798 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+140780 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140694 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140605 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+140743 | Closed | historical reported defect — Other Features (legacy). | 
+140604 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140599 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140510 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140398 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+140396 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140796 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140766 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140763 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140395 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140768 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140627 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140695 | Closed | historical reported defect — Other Features (legacy). | 
+139903 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140741 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140740 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139890 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140625 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139893 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139895 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139896 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139827 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140620 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+140603 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139952 | Closed | historical reported defect — Reports and Exports (legacy). | 
+140551 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140393 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140240 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140224 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140103 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140081 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140074 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139947 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+140494 | Closed | historical reported defect — Other Features (legacy). | 
+140402 | Closed | historical reported defect — Other Features (legacy). | 
+140770 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139902 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139922 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139788 | Closed | historical reported defect — Other Features (legacy). | 
+139920 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139924 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140244 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140170 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140085 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140082 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139803 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139802 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+140054 | Closed | historical reported defect — Maps and Collects (legacy). | 
+140361 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139912 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139906 | Closed | historical reported defect — Other Features (legacy). | 
+138803 | Closed | historical reported defect — Other Features (legacy). | 
+139839 | Closed | historical reported defect — Other Features (legacy). | 
+139901 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139771 | Closed | historical reported defect — Other Features (legacy). | 
+139853 | Closed | historical reported defect — Other Features (legacy). | 
+139836 | Closed | historical reported defect — Other Features (legacy). | 
+139828 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139797 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139847 | Closed | historical reported defect — Other Features (legacy). | 
+139796 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139834 | Closed | historical reported defect — Other Features (legacy). | 
+137343 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139536 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139832 | Closed | historical reported defect — Other Features (legacy). | 
+139820 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139665 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139763 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139812 | Closed | historical reported defect — Other Features (legacy). | 
+139811 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139775 | Closed | historical reported defect — Other Features (legacy). | 
+139774 | Closed | historical reported defect — Other Features (legacy). | 
+139758 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139825 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139642 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139670 | New | historical reported defect — Other Features (legacy). | 
+139641 | New | historical reported defect — Maps and Collects (legacy). | 
+139540 | New | historical reported defect — Maps and Collects (legacy). | 
+138145 | New | historical reported defect — Devices and Integrations (legacy). | 
+137283 | New | historical reported defect — Other Features (legacy). | 
+137272 | New | historical reported defect — Interactive Dashboards (legacy). | 
+137264 | New | historical reported defect — Interactive Dashboards (legacy). | 
+137207 | New | historical reported defect — Maps and Collects (legacy). | 
+137174 | New | historical reported defect — Maps and Collects (legacy). | 
+137162 | New | historical reported defect — Maps and Collects (legacy). | 
+137095 | New | historical reported defect — Maps and Collects (legacy). | 
+137092 | New | historical reported defect — Navigation and Common UI (legacy). | 
+137082 | New | historical reported defect — Maps and Collects (legacy). | 
+137048 | New | historical reported defect — Maps and Collects (legacy). | 
+136951 | New | historical reported defect — Reports and Exports (legacy). | 
+136824 | New | historical reported defect — Other Features (legacy). | 
+136789 | New | historical reported defect — Other Features (legacy). | 
+136744 | New | historical reported defect — Other Features (legacy). | 
+136685 | New | historical reported defect — Other Features (legacy). | 
+136643 | New | historical reported defect — Reports and Exports (legacy). | 
+136639 | New | historical reported defect — Reports and Exports (legacy). | 
+136637 | New | historical reported defect — Reports and Exports (legacy). | 
+136476 | New | historical reported defect — Other Features (legacy). | 
+136448 | New | historical reported defect — Other Features (legacy). | 
+136240 | New | historical reported defect — Security Roles and Permissions (legacy). | 
+135816 | New | historical reported defect — Other Features (legacy). | 
+135037 | New | historical reported defect — Maps and Collects (legacy). | 
+134785 | New | historical reported defect — Other Features (legacy). | 
+134778 | New | historical reported defect — Maps and Collects (legacy). | 
+134737 | New | historical reported defect — Reports and Exports (legacy). | 
+134676 | New | historical reported defect — Maps and Collects (legacy). | 
+134538 | New | historical reported defect — Devices and Integrations (legacy). | 
+134499 | New | historical reported defect — Maps and Collects (legacy). | 
+134472 | New | historical reported defect — Alerts and Rules (legacy). | 
+134373 | New | historical reported defect — Maps and Collects (legacy). | 
+134366 | New | historical reported defect — Maps and Collects (legacy). | 
+134313 | New | historical reported defect — Navigation and Common UI (legacy). | 
+134312 | New | historical reported defect — Devices and Integrations (legacy). | 
+134307 | New | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+134303 | New | historical reported defect — Devices and Integrations (legacy). | 
+133863 | New | historical reported defect — Alerts and Rules (legacy). | 
+133617 | New | historical reported defect — Maps and Collects (legacy). | 
+133448 | New | historical reported defect — Interactive Dashboards (legacy). | 
+133029 | New | historical reported defect — Maps and Collects (legacy). | 
+132644 | New | historical reported defect — Alerts and Rules (legacy). | 
+132572 | New | historical reported defect — Maps and Collects (legacy). | 
+132567 | New | historical reported defect — Maps and Collects (legacy). | 
+103434 | New | historical reported defect — Other Features (legacy). | 
+103406 | New | historical reported defect — Devices and Integrations (legacy). | 
+139799 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139806 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139780 | Closed | historical reported defect — Other Features (legacy). | 
+139793 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139766 | Closed | historical reported defect — Other Features (legacy). | 
+139783 | Closed | historical reported defect — Other Features (legacy). | 
+139755 | Closed | historical reported defect — Other Features (legacy). | 
+139794 | Closed | historical reported defect — Other Features (legacy). | 
+139776 | Closed | historical reported defect — Other Features (legacy). | 
+139782 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139790 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139778 | Closed | historical reported defect — Other Features (legacy). | 
+139784 | Closed | historical reported defect — Other Features (legacy). | 
+139767 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139765 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139779 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139764 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139754 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139753 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139752 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139747 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139746 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139742 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139720 | Closed | historical reported defect — Other Features (legacy). | 
+139716 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139702 | Closed | historical reported defect — Other Features (legacy). | 
+139701 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139698 | Closed | historical reported defect — Other Features (legacy). | 
+139668 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139659 | Closed | historical reported defect — Other Features (legacy). | 
+139655 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139613 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139597 | Closed | historical reported defect — Other Features (legacy). | 
+139591 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139590 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139573 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139548 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139530 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139482 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139479 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139450 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139404 | Closed | historical reported defect — Other Features (legacy). | 
+138734 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139757 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139734 | Closed | historical reported defect — Other Features (legacy). | 
+108128 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139749 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139738 | Closed | historical reported defect — Other Features (legacy). | 
+139736 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139737 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139739 | Closed | historical reported defect — Other Features (legacy). | 
+139718 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139715 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139726 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139725 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139723 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139730 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139700 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139721 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139719 | Closed | historical reported defect — Other Features (legacy). | 
+139722 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139649 | Closed | historical reported defect — Other Features (legacy). | 
+137262 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139685 | Closed | historical reported defect — Other Features (legacy). | 
+139682 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139669 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139667 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139657 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139656 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139648 | Closed | historical reported defect — Other Features (legacy). | 
+139222 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139635 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139640 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139693 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139681 | Closed | historical reported defect — Other Features (legacy). | 
+139620 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139610 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139666 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139606 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137225 | Closed | historical reported defect — Other Features (legacy). | 
+139638 | Closed | historical reported defect — Maps and Collects (legacy). | 
+109636 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+109481 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+109413 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+109716 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139574 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139652 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137422 | Closed | historical reported defect — Other Features (legacy). | 
+139637 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139634 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139624 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139625 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139632 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139633 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139594 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139615 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139629 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139569 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139627 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139611 | Closed | historical reported defect — Other Features (legacy). | 
+139498 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139609 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139612 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139608 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139607 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139605 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139617 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139614 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139598 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139387 | Closed | historical reported defect — Other Features (legacy). | 
+139596 | Closed | historical reported defect — Other Features (legacy). | 
+139601 | Closed | historical reported defect — Other Features (legacy). | 
+139602 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139604 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139600 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139542 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139559 | Closed | historical reported defect — Other Features (legacy). | 
+139568 | Closed | historical reported defect — Other Features (legacy). | 
+139570 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139422 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139554 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139552 | Closed | historical reported defect — Other Features (legacy). | 
+139437 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139550 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139549 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139529 | Closed | historical reported defect — Other Features (legacy). | 
+139535 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139524 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139528 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139445 | Closed | historical reported defect — Other Features (legacy). | 
+139541 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139466 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139531 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138688 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139208 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139534 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139532 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139523 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139527 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138590 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138640 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139388 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139496 | Closed | historical reported defect — Other Features (legacy). | 
+139439 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139502 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139483 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139525 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139526 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139507 | Closed | historical reported defect — Other Features (legacy). | 
+139420 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139417 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139415 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139492 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139487 | Closed | historical reported defect — Other Features (legacy). | 
+139485 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139458 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139500 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139508 | Closed | historical reported defect — Other Features (legacy). | 
+139340 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139354 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139481 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139267 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139509 | Closed | historical reported defect — Other Features (legacy). | 
+139459 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139419 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139408 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139480 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139504 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139501 | Closed | historical reported defect — Other Features (legacy). | 
+139484 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139486 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139461 | New | historical reported defect — Other Features (legacy). | 
+139495 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139416 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139383 | Closed | historical reported defect — Other Features (legacy). | 
+139352 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139478 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139475 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139467 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139462 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139455 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139472 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139449 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139468 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139268 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139443 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139451 | Closed | historical reported defect — Other Features (legacy). | 
+139355 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139446 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139389 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139319 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139444 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139396 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139448 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139413 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139411 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139281 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139384 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139393 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139386 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139303 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139138 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139414 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138988 | Closed | historical reported defect — Other Features (legacy). | 
+139390 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139249 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139394 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139257 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139395 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139376 | Closed | historical reported defect — Other Features (legacy). | 
+139397 | Closed | historical reported defect — Other Features (legacy). | 
+139345 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139372 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139374 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139346 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139375 | Closed | historical reported defect — Other Features (legacy). | 
+139343 | Closed | historical reported defect — Other Features (legacy). | 
+139385 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139377 | Closed | historical reported defect — Other Features (legacy). | 
+138391 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139391 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139356 | Closed | historical reported defect — Other Features (legacy). | 
+137931 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139339 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139341 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139297 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139300 | Closed | historical reported defect — Other Features (legacy). | 
+139302 | Closed | historical reported defect — Other Features (legacy). | 
+139342 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139350 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139347 | Closed | historical reported defect — Other Features (legacy). | 
+139359 | Closed | historical reported defect — Other Features (legacy). | 
+139360 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139160 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139344 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139348 | Closed | historical reported defect — Other Features (legacy). | 
+139159 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139231 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139088 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139224 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139207 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139109 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139295 | Closed | historical reported defect — Other Features (legacy). | 
+139276 | Closed | historical reported defect — Other Features (legacy). | 
+139292 | Closed | historical reported defect — Other Features (legacy). | 
+139316 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139296 | Closed | historical reported defect — Other Features (legacy). | 
+139315 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139314 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139305 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139293 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139266 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138125 | New | historical reported defect — Maps and Collects (legacy). | 
+138110 | New | historical reported defect — Maps and Collects (legacy). | 
+138097 | New | historical reported defect — Reports and Exports (legacy). | 
+138209 | New | historical reported defect — Other Features (legacy). | 
+138188 | New | historical reported defect — Other Features (legacy). | 
+138026 | New | historical reported defect — Other Features (legacy). | 
+138020 | New | historical reported defect — Reports and Exports (legacy). | 
+137574 | New | historical reported defect — Reports and Exports (legacy). | 
+138733 | New | historical reported defect — Maps and Collects (legacy). | 
+139298 | Closed | historical reported defect — Other Features (legacy). | 
+139301 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139299 | Closed | historical reported defect — Other Features (legacy). | 
+139280 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139313 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139269 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139140 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139304 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139246 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139232 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139264 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139273 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139272 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139274 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139288 | Closed | historical reported defect — Other Features (legacy). | 
+139286 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139277 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139278 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139290 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139279 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139271 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139291 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138432 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139250 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139256 | Closed | historical reported defect — Other Features (legacy). | 
+139275 | Closed | historical reported defect — Other Features (legacy). | 
+139229 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139204 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139265 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139243 | Closed | historical reported defect — Other Features (legacy). | 
+139244 | Closed | historical reported defect — Other Features (legacy). | 
+139261 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139263 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139262 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139252 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139200 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139233 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139259 | Closed | historical reported defect — Other Features (legacy). | 
+139258 | Closed | historical reported defect — Other Features (legacy). | 
+139260 | Closed | historical reported defect — Other Features (legacy). | 
+139058 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139131 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139161 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139203 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139228 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139213 | Closed | historical reported defect — Other Features (legacy). | 
+139236 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139251 | Closed | historical reported defect — Other Features (legacy). | 
+139245 | Closed | historical reported defect — Other Features (legacy). | 
+139226 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139227 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139010 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138990 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139237 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139235 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139170 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139234 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139206 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139167 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139230 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139162 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139071 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139198 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139211 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139215 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139217 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138802 | Closed | historical reported defect — Other Features (legacy). | 
+139158 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139216 | Closed | historical reported defect — Other Features (legacy). | 
+139126 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139214 | Closed | historical reported defect — Other Features (legacy). | 
+139212 | Closed | historical reported defect — Other Features (legacy). | 
+139201 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139157 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139156 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139210 | Closed | historical reported defect — Other Features (legacy). | 
+139209 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139134 | Closed | historical reported defect — Other Features (legacy). | 
+139202 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139194 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139091 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139073 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139123 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139171 | Closed | historical reported defect — Other Features (legacy). | 
+138959 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139119 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139133 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139166 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139155 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139164 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139169 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139141 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139165 | Closed | historical reported defect — Other Features (legacy). | 
+139128 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139129 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139154 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139136 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139125 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139124 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137427 | Closed | historical reported defect — Other Features (legacy). | 
+139120 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139130 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139090 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139135 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139092 | Closed | historical reported defect — Other Features (legacy). | 
+139089 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139083 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137875 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139080 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139082 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138679 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138667 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139076 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138961 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+139081 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139074 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139065 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139041 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139040 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+139038 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139007 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139005 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138994 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138992 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138987 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138981 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138980 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138968 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+138966 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138965 | Closed | historical reported defect — Other Features (legacy). | 
+138964 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138960 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138957 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138956 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138955 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139087 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+139086 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+139077 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139072 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139078 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139042 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138791 | Closed | historical reported defect — Other Features (legacy). | 
+139079 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139085 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139055 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139056 | Closed | historical reported defect — Other Features (legacy). | 
+139075 | Closed | historical reported defect — Other Features (legacy). | 
+138765 | Closed | historical reported defect — Reports and Exports (legacy). | 
+139011 | Closed | historical reported defect — Other Features (legacy). | 
+139054 | Closed | historical reported defect — Other Features (legacy). | 
+139051 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139052 | Closed | historical reported defect — Other Features (legacy). | 
+139053 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138696 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139000 | Closed | historical reported defect — Other Features (legacy). | 
+138998 | Closed | historical reported defect — Other Features (legacy). | 
+139044 | Closed | historical reported defect — Other Features (legacy). | 
+139043 | Closed | historical reported defect — Other Features (legacy). | 
+139006 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+139046 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139009 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139031 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139001 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+139036 | Closed | historical reported defect — Other Features (legacy). | 
+139039 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139012 | Closed | historical reported defect — Other Features (legacy). | 
+139037 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139008 | Closed | historical reported defect — Other Features (legacy). | 
+139002 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138993 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138772 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138762 | Closed | historical reported defect — Other Features (legacy). | 
+138774 | Closed | historical reported defect — Other Features (legacy). | 
+138967 | Closed | historical reported defect — Maps and Collects (legacy). | 
+139004 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138983 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138995 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136278 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138985 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138982 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138583 | Closed | historical reported defect — Other Features (legacy). | 
+138788 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137996 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138748 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138958 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138793 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138797 | Closed | historical reported defect — Other Features (legacy). | 
+138796 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138402 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138792 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138785 | Closed | historical reported defect — Other Features (legacy). | 
+138781 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138780 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138717 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138787 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138790 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138771 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138789 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138776 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137420 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138773 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138769 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138764 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138706 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138752 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138766 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138775 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138763 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138753 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138735 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138715 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138711 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138693 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138678 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138677 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138676 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138673 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138672 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138665 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138649 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138643 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138641 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138638 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138629 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138626 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138719 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138745 | Closed | historical reported defect — Other Features (legacy). | 
+138757 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138729 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138758 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138761 | Closed | historical reported defect — Other Features (legacy). | 
+138754 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138669 | Closed | historical reported defect — Other Features (legacy). | 
+138770 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138747 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138759 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138767 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138738 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138756 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138749 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138716 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138736 | Closed | historical reported defect — Other Features (legacy). | 
+138725 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138721 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138728 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138723 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138722 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138698 | Closed | historical reported defect — Other Features (legacy). | 
+138724 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138739 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138726 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138727 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134316 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138699 | Closed | historical reported defect — Other Features (legacy). | 
+138709 | Closed | historical reported defect — Other Features (legacy). | 
+138695 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138648 | Closed | historical reported defect — Other Features (legacy). | 
+138647 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138656 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138697 | Closed | historical reported defect — Other Features (legacy). | 
+138683 | Closed | historical reported defect — Other Features (legacy). | 
+137506 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138657 | Closed | historical reported defect — Other Features (legacy). | 
+138671 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138692 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138694 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138135 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138107 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138049 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137891 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138680 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138591 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138587 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137613 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138646 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138658 | Closed | historical reported defect — Other Features (legacy). | 
+138661 | Closed | historical reported defect — Other Features (legacy). | 
+138662 | Closed | historical reported defect — Other Features (legacy). | 
+138664 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138650 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138644 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138645 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138637 | Closed | historical reported defect — Other Features (legacy). | 
+138636 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138628 | Closed | historical reported defect — Other Features (legacy). | 
+138595 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138627 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138324 | Closed | historical reported defect — Other Features (legacy). | 
+137299 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138498 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138499 | Closed | historical reported defect — Other Features (legacy). | 
+138581 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138582 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138448 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138440 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138365 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138323 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138106 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138652 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+138660 | Closed | historical reported defect — Other Features (legacy). | 
+138639 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138654 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138655 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138594 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138653 | Closed | historical reported defect — Other Features (legacy). | 
+138514 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137491 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137499 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137503 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137504 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137508 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138332 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138400 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138580 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138318 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138592 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138589 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138555 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137790 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138436 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138513 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134391 | Closed | historical reported defect — Other Features (legacy). | 
+138535 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137401 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138508 | Closed | historical reported defect — Other Features (legacy). | 
+138507 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138320 | Closed | historical reported defect — Other Features (legacy). | 
+138144 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138397 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138336 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138390 | Closed | historical reported defect — Other Features (legacy). | 
+138381 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+138380 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137874 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137987 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137968 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138116 | Closed | historical reported defect — Other Features (legacy). | 
+138327 | Closed | historical reported defect — Other Features (legacy). | 
+138071 | Closed | historical reported defect — Other Features (legacy). | 
+137868 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137944 | Closed | historical reported defect — Other Features (legacy). | 
+138322 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138273 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138291 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138222 | Closed | historical reported defect — Other Features (legacy). | 
+138325 | Closed | historical reported defect — Other Features (legacy). | 
+138292 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138282 | Closed | historical reported defect — Other Features (legacy). | 
+138096 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138302 | Closed | historical reported defect — Other Features (legacy). | 
+138276 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138212 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138213 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138211 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138149 | Closed | historical reported defect — Other Features (legacy). | 
+138137 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138038 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138174 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+138189 | Closed | historical reported defect — Other Features (legacy). | 
+138112 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138100 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138173 | Closed | historical reported defect — Other Features (legacy). | 
+138091 | Closed | historical reported defect — Other Features (legacy). | 
+138114 | Closed | historical reported defect — Other Features (legacy). | 
+137657 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138098 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+138120 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138121 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138123 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138124 | Closed | historical reported defect — Other Features (legacy). | 
+138119 | Closed | historical reported defect — Other Features (legacy). | 
+138118 | Closed | historical reported defect — Other Features (legacy). | 
+138117 | Closed | historical reported defect — Other Features (legacy). | 
+138115 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+138104 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138074 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137841 | Closed | historical reported defect — Other Features (legacy). | 
+137873 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138122 | Closed | historical reported defect — Other Features (legacy). | 
+138051 | Closed | historical reported defect — Other Features (legacy). | 
+138080 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137999 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+138076 | Closed | historical reported defect — Other Features (legacy). | 
+138046 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+138042 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137956 | Closed | historical reported defect — Other Features (legacy). | 
+138033 | Closed | historical reported defect — Other Features (legacy). | 
+138081 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138039 | Closed | historical reported defect — Other Features (legacy). | 
+138099 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138077 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138078 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138005 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137908 | Closed | historical reported defect — Other Features (legacy). | 
+138082 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138040 | Closed | historical reported defect — Other Features (legacy). | 
+138041 | Closed | historical reported defect — Other Features (legacy). | 
+138043 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138024 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138075 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138032 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137998 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137984 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137474 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138035 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138045 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138000 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138031 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138030 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137971 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+138002 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138003 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+138017 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+137608 | Closed | historical reported defect — Other Features (legacy). | 
+133885 | Closed | historical reported defect — Other Features (legacy). | 
+138027 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138029 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137991 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138021 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138028 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138022 | Closed | historical reported defect — Maps and Collects (legacy). | 
+138023 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137981 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137932 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+138004 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137941 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137914 | Closed | historical reported defect — Other Features (legacy). | 
+138007 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137983 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137838 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137823 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137599 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137912 | Closed | historical reported defect — Other Features (legacy). | 
+137994 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137977 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137909 | Closed | historical reported defect — Other Features (legacy). | 
+137970 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137985 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137965 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137989 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137964 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137982 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137974 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137957 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+133890 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137967 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137943 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137969 | Closed | historical reported defect — Other Features (legacy). | 
+137948 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137946 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137910 | Closed | historical reported defect — Other Features (legacy). | 
+137926 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137921 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137877 | Closed | historical reported defect — Other Features (legacy). | 
+137930 | Closed | historical reported defect — Other Features (legacy). | 
+137929 | Closed | historical reported defect — Other Features (legacy). | 
+137927 | Closed | historical reported defect — Other Features (legacy). | 
+137919 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137972 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137973 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137610 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137945 | Closed | historical reported defect — Other Features (legacy). | 
+137966 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137933 | Closed | historical reported defect — Other Features (legacy). | 
+137935 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137940 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137811 | Closed | historical reported defect — Other Features (legacy). | 
+137907 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137906 | Closed | historical reported defect — Other Features (legacy). | 
+137934 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137947 | Closed | historical reported defect — Other Features (legacy). | 
+137938 | Closed | historical reported defect — Other Features (legacy). | 
+137937 | Closed | historical reported defect — Other Features (legacy). | 
+137925 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137866 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137916 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137922 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137917 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137892 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137920 | Closed | historical reported defect — Other Features (legacy). | 
+137840 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137451 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137869 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137911 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137848 | Closed | historical reported defect — Other Features (legacy). | 
+137825 | Closed | historical reported defect — Other Features (legacy). | 
+137863 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137789 | Closed | historical reported defect — Other Features (legacy). | 
+137867 | Closed | historical reported defect — Other Features (legacy). | 
+137881 | Closed | historical reported defect — Other Features (legacy). | 
+137827 | Closed | historical reported defect — Other Features (legacy). | 
+137862 | Closed | historical reported defect — Other Features (legacy). | 
+137787 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137861 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137836 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137419 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137461 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137831 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137837 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137839 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137842 | Closed | historical reported defect — Other Features (legacy). | 
+137780 | Closed | historical reported defect — Other Features (legacy). | 
+137844 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137843 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137793 | Closed | historical reported defect — Other Features (legacy). | 
+137777 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137828 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137778 | Closed | historical reported defect — Other Features (legacy). | 
+137452 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137833 | Closed | historical reported defect — Other Features (legacy). | 
+137834 | Closed | historical reported defect — Other Features (legacy). | 
+137829 | Closed | historical reported defect — Other Features (legacy). | 
+137830 | Closed | historical reported defect — Other Features (legacy). | 
+137835 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137741 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137514 | Closed | historical reported defect — Other Features (legacy). | 
+137824 | Closed | historical reported defect — Other Features (legacy). | 
+137826 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137799 | Closed | historical reported defect — Other Features (legacy). | 
+137800 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137794 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137721 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137404 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137748 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137747 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+137745 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137739 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137528 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137470 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137797 | Closed | historical reported defect — Other Features (legacy). | 
+137792 | Closed | historical reported defect — Other Features (legacy). | 
+137441 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137421 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137795 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137606 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137816 | Closed | historical reported defect — Other Features (legacy). | 
+137604 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137612 | Closed | historical reported defect — Other Features (legacy). | 
+137611 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137603 | Closed | historical reported defect — Other Features (legacy). | 
+137590 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137801 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137510 | Closed | historical reported defect — Other Features (legacy). | 
+137772 | Closed | historical reported defect — Other Features (legacy). | 
+137773 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137598 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137776 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137593 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137774 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137759 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137733 | Closed | historical reported defect — Other Features (legacy). | 
+137770 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137605 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137767 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137771 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137595 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137597 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137723 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137755 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137760 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137591 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137769 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137471 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137738 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137768 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137614 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137615 | Closed | historical reported defect — Other Features (legacy). | 
+137594 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137750 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137746 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137718 | Closed | historical reported defect — Other Features (legacy). | 
+137704 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137727 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137725 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137730 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137715 | Closed | historical reported defect — Other Features (legacy). | 
+137569 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137720 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137617 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137713 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137589 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137719 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137698 | Closed | historical reported defect — Other Features (legacy). | 
+137577 | Closed | historical reported defect — Other Features (legacy). | 
+137616 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137711 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137549 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137453 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137409 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137585 | Closed | historical reported defect — Other Features (legacy). | 
+137576 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137554 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137592 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137550 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137685 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137618 | Closed | historical reported defect — Other Features (legacy). | 
+137548 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137544 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137547 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137543 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137575 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137632 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137567 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137619 | Closed | historical reported defect — Other Features (legacy). | 
+137602 | Closed | historical reported defect — Other Features (legacy). | 
+137600 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137587 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137579 | Closed | historical reported defect — Other Features (legacy). | 
+137425 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137596 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137601 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137573 | Closed | historical reported defect — Other Features (legacy). | 
+137583 | Closed | historical reported defect — Other Features (legacy). | 
+137578 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137581 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137580 | Closed | historical reported defect — Other Features (legacy). | 
+137556 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137570 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137566 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137536 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137535 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137559 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137560 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137534 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137568 | Closed | historical reported defect — Other Features (legacy). | 
+137571 | Closed | historical reported defect — Other Features (legacy). | 
+137368 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137558 | Closed | historical reported defect — Other Features (legacy). | 
+137555 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137562 | Closed | historical reported defect — Other Features (legacy). | 
+137563 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137553 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137520 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137557 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137526 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137405 | Closed | historical reported defect — Other Features (legacy). | 
+137561 | Closed | historical reported defect — Other Features (legacy). | 
+137410 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137413 | Closed | historical reported defect — Other Features (legacy). | 
+137433 | Closed | historical reported defect — Other Features (legacy). | 
+137434 | Closed | historical reported defect — Other Features (legacy). | 
+137552 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137454 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137460 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137463 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137464 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137475 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137476 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137489 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137488 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137484 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137494 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137496 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137509 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137516 | Closed | historical reported defect — Other Features (legacy). | 
+137515 | Closed | historical reported defect — Other Features (legacy). | 
+137511 | Closed | historical reported defect — Other Features (legacy). | 
+137512 | Closed | historical reported defect — Other Features (legacy). | 
+137521 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137522 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137527 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137519 | Closed | historical reported defect — Other Features (legacy). | 
+137182 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137468 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137472 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137485 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137532 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137465 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137529 | Closed | historical reported defect — Other Features (legacy). | 
+137530 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137531 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137462 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137533 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137501 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137518 | Closed | historical reported defect — Other Features (legacy). | 
+137517 | Closed | historical reported defect — Other Features (legacy). | 
+137497 | Closed | historical reported defect — Other Features (legacy). | 
+137490 | Closed | historical reported defect — Other Features (legacy). | 
+137483 | Closed | historical reported defect — Other Features (legacy). | 
+137482 | Closed | historical reported defect — Other Features (legacy). | 
+137455 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137438 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137513 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137487 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137408 | Closed | historical reported defect — Other Features (legacy). | 
+137502 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+137486 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137523 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137525 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137505 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137449 | Closed | historical reported defect — Other Features (legacy). | 
+137481 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137473 | Closed | historical reported defect — Other Features (legacy). | 
+137467 | Closed | historical reported defect — Other Features (legacy). | 
+137448 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137466 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137457 | Closed | historical reported defect — Other Features (legacy). | 
+137456 | Closed | historical reported defect — Other Features (legacy). | 
+137450 | Closed | historical reported defect — Other Features (legacy). | 
+137447 | Closed | historical reported defect — Other Features (legacy). | 
+137446 | Closed | historical reported defect — Other Features (legacy). | 
+137437 | Closed | historical reported defect — Other Features (legacy). | 
+137432 | Closed | historical reported defect — Other Features (legacy). | 
+137431 | Closed | historical reported defect — Other Features (legacy). | 
+137279 | Closed | historical reported defect — Other Features (legacy). | 
+137439 | Closed | historical reported defect — Other Features (legacy). | 
+137290 | Closed | historical reported defect — Other Features (legacy). | 
+137428 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137307 | Closed | historical reported defect — Other Features (legacy). | 
+137416 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+129653 | Closed | historical reported defect — Other Features (legacy). | 
+137417 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137412 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137406 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137398 | Closed | historical reported defect — Other Features (legacy). | 
+137394 | Closed | historical reported defect — Other Features (legacy). | 
+137378 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137372 | Closed | historical reported defect — Other Features (legacy). | 
+137366 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137361 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137345 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137304 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137266 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134330 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137371 | Closed | historical reported defect — Other Features (legacy). | 
+137370 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137347 | Closed | historical reported defect — Other Features (legacy). | 
+137344 | Closed | historical reported defect — Other Features (legacy). | 
+137306 | Closed | historical reported defect — Other Features (legacy). | 
+137348 | Closed | historical reported defect — Other Features (legacy). | 
+137310 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137300 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137309 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137289 | Closed | historical reported defect — Other Features (legacy). | 
+137296 | Closed | historical reported defect — Other Features (legacy). | 
+137277 | Closed | historical reported defect — Other Features (legacy). | 
+137294 | Closed | historical reported defect — Other Features (legacy). | 
+137295 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137297 | Closed | historical reported defect — Other Features (legacy). | 
+137303 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137280 | Closed | historical reported defect — Other Features (legacy). | 
+137271 | Closed | historical reported defect — Other Features (legacy). | 
+137274 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137292 | Closed | historical reported defect — Other Features (legacy). | 
+137291 | Closed | historical reported defect — Other Features (legacy). | 
+137293 | Closed | historical reported defect — Other Features (legacy). | 
+134586 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137250 | Closed | historical reported defect — Other Features (legacy). | 
+137276 | Closed | historical reported defect — Other Features (legacy). | 
+137278 | Closed | historical reported defect — Other Features (legacy). | 
+137253 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137055 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137268 | Closed | historical reported defect — Other Features (legacy). | 
+137270 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+132438 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137252 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137269 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136974 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134848 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137263 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137265 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137255 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137073 | Closed | historical reported defect — Other Features (legacy). | 
+137248 | Closed | historical reported defect — Other Features (legacy). | 
+137267 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137247 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137246 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137127 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137241 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137243 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137251 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137249 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137233 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137226 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137222 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137219 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137218 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137217 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137216 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137214 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137198 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137197 | Closed | historical reported defect — Other Features (legacy). | 
+137187 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137176 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137167 | Closed | historical reported defect — Other Features (legacy). | 
+137153 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137144 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137131 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137126 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137125 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137124 | Closed | historical reported defect — Other Features (legacy). | 
+137103 | Closed | historical reported defect — Other Features (legacy). | 
+137100 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137081 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137080 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137078 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137076 | Closed | historical reported defect — Other Features (legacy). | 
+137046 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137039 | Closed | historical reported defect — Other Features (legacy). | 
+136976 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136975 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136970 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136946 | Closed | historical reported defect — Other Features (legacy). | 
+136945 | Closed | historical reported defect — Other Features (legacy). | 
+136867 | Closed | historical reported defect — Other Features (legacy). | 
+137240 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137239 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137238 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137236 | Closed | historical reported defect — Other Features (legacy). | 
+137223 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137221 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137220 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137215 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137209 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137206 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137200 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137196 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136786 | Closed | historical reported defect — Other Features (legacy). | 
+137224 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136674 | Closed | historical reported defect — Other Features (legacy). | 
+136254 | Closed | historical reported defect — Other Features (legacy). | 
+137119 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134647 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137210 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137208 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137227 | Closed | historical reported defect — Other Features (legacy). | 
+137204 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137188 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137101 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134867 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135045 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137193 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137203 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137199 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136960 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136771 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136738 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137195 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134820 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137194 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137192 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137191 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137190 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137189 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137186 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137185 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137175 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137173 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137172 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137168 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137166 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137165 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137164 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137163 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137161 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137159 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137157 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137147 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137146 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137143 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137141 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137140 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137132 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137120 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137117 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137116 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137115 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137114 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137108 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137096 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137094 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137091 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137088 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137087 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137086 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137085 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137079 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137074 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137070 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137060 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137054 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137053 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137052 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137051 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137047 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137045 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137043 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137041 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137044 | Closed | historical reported defect — Other Features (legacy). | 
+137042 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137018 | Closed | historical reported defect — Other Features (legacy). | 
+134769 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136992 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137121 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137177 | Closed | historical reported defect — Other Features (legacy). | 
+137026 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137169 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134645 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136779 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137084 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137129 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137152 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137160 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137077 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137142 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137093 | Closed | historical reported defect — Other Features (legacy). | 
+137099 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137102 | Closed | historical reported defect — Other Features (legacy). | 
+137090 | Closed | historical reported defect — Other Features (legacy). | 
+137008 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137083 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137089 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137040 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137038 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137028 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137027 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+137015 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137014 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137011 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137007 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137000 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136997 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136996 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136995 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136969 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136968 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137097 | Closed | historical reported defect — Other Features (legacy). | 
+137098 | Closed | historical reported defect — Other Features (legacy). | 
+137056 | Closed | historical reported defect — Other Features (legacy). | 
+137075 | Closed | historical reported defect — Other Features (legacy). | 
+137064 | Closed | historical reported defect — Other Features (legacy). | 
+137050 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+137061 | Closed | historical reported defect — Other Features (legacy). | 
+137057 | Closed | historical reported defect — Other Features (legacy). | 
+136983 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136780 | Closed | historical reported defect — Other Features (legacy). | 
+136787 | Closed | historical reported defect — Other Features (legacy). | 
+137032 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137029 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+137025 | Closed | historical reported defect — Other Features (legacy). | 
+136783 | Closed | historical reported defect — Other Features (legacy). | 
+137024 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137022 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136977 | Closed | historical reported defect — Other Features (legacy). | 
+137037 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+137049 | Closed | historical reported defect — Maps and Collects (legacy). | 
+137006 | Closed | historical reported defect — Other Features (legacy). | 
+137023 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137012 | Closed | historical reported defect — Other Features (legacy). | 
+136989 | Closed | historical reported defect — Other Features (legacy). | 
+135614 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135592 | Closed | historical reported defect — Other Features (legacy). | 
+137021 | Closed | historical reported defect — Other Features (legacy). | 
+137020 | Closed | historical reported defect — Other Features (legacy). | 
+137002 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136944 | Closed | historical reported defect — Reports and Exports (legacy). | 
+137010 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136993 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136908 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136466 | Closed | historical reported defect — Other Features (legacy). | 
+136636 | Closed | historical reported defect — Other Features (legacy). | 
+137001 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136998 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136999 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136994 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136990 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136985 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136971 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136991 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136972 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136988 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136966 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136953 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136986 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136713 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136963 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136979 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136957 | Closed | historical reported defect — Other Features (legacy). | 
+136851 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136855 | Closed | historical reported defect — Other Features (legacy). | 
+136964 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136965 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136959 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136875 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136862 | Closed | historical reported defect — Other Features (legacy). | 
+136864 | Closed | historical reported defect — Other Features (legacy). | 
+136956 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136942 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136903 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136925 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136952 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136907 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136914 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136901 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136922 | Closed | historical reported defect — Other Features (legacy). | 
+136906 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136911 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136919 | Closed | historical reported defect — Other Features (legacy). | 
+136935 | Closed | historical reported defect — Other Features (legacy). | 
+136913 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136890 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136916 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136918 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136910 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136915 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136917 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136920 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136921 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136857 | Closed | historical reported defect — Other Features (legacy). | 
+136909 | Closed | historical reported defect — Other Features (legacy). | 
+136823 | Closed | historical reported defect — Other Features (legacy). | 
+136790 | Closed | historical reported defect — Other Features (legacy). | 
+136721 | Closed | historical reported defect — Other Features (legacy). | 
+136720 | Closed | historical reported defect — Other Features (legacy). | 
+136719 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136718 | Closed | historical reported defect — Other Features (legacy). | 
+136709 | Closed | historical reported defect — Other Features (legacy). | 
+136679 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136642 | Closed | historical reported defect — Other Features (legacy). | 
+136638 | Closed | historical reported defect — Other Features (legacy). | 
+136634 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136631 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136629 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136585 | Closed | historical reported defect — Other Features (legacy). | 
+136577 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136464 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136439 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136400 | Closed | historical reported defect — Other Features (legacy). | 
+136398 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136391 | Closed | historical reported defect — Other Features (legacy). | 
+136387 | Closed | historical reported defect — Other Features (legacy). | 
+136856 | Closed | historical reported defect — Other Features (legacy). | 
+136888 | Closed | historical reported defect — Other Features (legacy). | 
+136889 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136912 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136905 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136885 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136798 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136882 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136681 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136871 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136749 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136904 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136884 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136349 | Closed | historical reported defect — Other Features (legacy). | 
+136891 | Closed | historical reported defect — Other Features (legacy). | 
+136900 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136429 | Closed | historical reported defect — Other Features (legacy). | 
+136880 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136877 | Closed | historical reported defect — Other Features (legacy). | 
+136868 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136849 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136834 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136881 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136861 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136876 | Closed | historical reported defect — Other Features (legacy). | 
+136838 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136872 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136870 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136860 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136859 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136848 | Closed | historical reported defect — Other Features (legacy). | 
+136873 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136458 | Closed | historical reported defect — Other Features (legacy). | 
+136803 | Closed | historical reported defect — Other Features (legacy). | 
+136858 | Closed | historical reported defect — Other Features (legacy). | 
+136865 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136840 | Closed | historical reported defect — Other Features (legacy). | 
+136850 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136845 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136747 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136754 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136745 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136743 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136726 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136724 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136667 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136847 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136836 | Closed | historical reported defect — Other Features (legacy). | 
+136736 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136797 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136468 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136795 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136835 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136832 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136592 | Closed | historical reported defect — Other Features (legacy). | 
+136799 | Closed | historical reported defect — Other Features (legacy). | 
+136842 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136843 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136841 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136833 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136837 | Closed | historical reported defect — Other Features (legacy). | 
+136844 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136825 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136822 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136826 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136273 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136776 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136800 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136792 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136793 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136794 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136753 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136618 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136770 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136791 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136796 | Closed | historical reported defect — Other Features (legacy). | 
+136725 | Closed | historical reported defect — Other Features (legacy). | 
+136781 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136782 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136788 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136785 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136768 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136751 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136746 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136739 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136729 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136727 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136716 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136715 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136683 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136682 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136680 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136677 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136671 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136669 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136662 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136635 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136633 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136632 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136668 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136741 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136553 | Closed | historical reported defect — Other Features (legacy). | 
+136769 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136773 | Closed | historical reported defect — Other Features (legacy). | 
+136784 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136752 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136567 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136777 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136774 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136750 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136748 | Closed | historical reported defect — Other Features (legacy). | 
+136728 | Closed | historical reported defect — Other Features (legacy). | 
+136689 | Closed | historical reported defect — Other Features (legacy). | 
+136686 | Closed | historical reported defect — Other Features (legacy). | 
+136684 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136646 | Closed | historical reported defect — Other Features (legacy). | 
+136626 | Closed | historical reported defect — Other Features (legacy). | 
+136621 | Closed | historical reported defect — Other Features (legacy). | 
+136620 | Closed | historical reported defect — Other Features (legacy). | 
+136591 | Closed | historical reported defect — Other Features (legacy). | 
+136480 | Closed | historical reported defect — Other Features (legacy). | 
+136451 | Closed | historical reported defect — Other Features (legacy). | 
+136405 | Closed | historical reported defect — Other Features (legacy). | 
+136403 | Closed | historical reported defect — Other Features (legacy). | 
+136762 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136688 | Closed | historical reported defect — Other Features (legacy). | 
+136691 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136690 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136740 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136675 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136661 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136660 | Closed | historical reported defect — Other Features (legacy). | 
+136586 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136772 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136616 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136692 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136717 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136613 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136687 | Closed | historical reported defect — Other Features (legacy). | 
+136730 | Closed | historical reported defect — Other Features (legacy). | 
+133741 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136606 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136604 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136670 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136735 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136579 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136714 | Closed | historical reported defect — Other Features (legacy). | 
+136605 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136628 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136664 | Closed | historical reported defect — Other Features (legacy). | 
+136665 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136295 | Closed | historical reported defect — Other Features (legacy). | 
+136676 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136572 | Closed | historical reported defect — Other Features (legacy). | 
+134042 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136663 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+133888 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136666 | Closed | historical reported defect — Other Features (legacy). | 
+136493 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136333 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136512 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136532 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136573 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136582 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136583 | Closed | historical reported defect — Other Features (legacy). | 
+136584 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136588 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136622 | Closed | historical reported defect — Other Features (legacy). | 
+136449 | Closed | historical reported defect — Other Features (legacy). | 
+136589 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136640 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136607 | Closed | historical reported defect — Other Features (legacy). | 
+136625 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136623 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136624 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136455 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136283 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136269 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135654 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136611 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136610 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136381 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136564 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136587 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136551 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136566 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136578 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136550 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136492 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136511 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136461 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136491 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135278 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136255 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136486 | Closed | historical reported defect — Other Features (legacy). | 
+136563 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136565 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135849 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136568 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136570 | Closed | historical reported defect — Other Features (legacy). | 
+136580 | Closed | historical reported defect — Other Features (legacy). | 
+136388 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135660 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136329 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136328 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136330 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136327 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136326 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136575 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136470 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136481 | Closed | historical reported defect — Other Features (legacy). | 
+136569 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136531 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136344 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136343 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136463 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136342 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136340 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136338 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136428 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136384 | Closed | historical reported defect — Other Features (legacy). | 
+136402 | Closed | historical reported defect — Other Features (legacy). | 
+136331 | Closed | historical reported defect — Other Features (legacy). | 
+136469 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136399 | Closed | historical reported defect — Other Features (legacy). | 
+136559 | Closed | historical reported defect — Other Features (legacy). | 
+136483 | Closed | historical reported defect — Other Features (legacy). | 
+136562 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136560 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136392 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136450 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136530 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136561 | Closed | historical reported defect — Other Features (legacy). | 
+136482 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136487 | Closed | historical reported defect — Other Features (legacy). | 
+136479 | Closed | historical reported defect — Other Features (legacy). | 
+136396 | Closed | historical reported defect — Other Features (legacy). | 
+136474 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136478 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136457 | Closed | historical reported defect — Other Features (legacy). | 
+136442 | Closed | historical reported defect — Other Features (legacy). | 
+136397 | Closed | historical reported defect — Other Features (legacy). | 
+136452 | Closed | historical reported defect — Other Features (legacy). | 
+136473 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136472 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136446 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136444 | Closed | historical reported defect — Other Features (legacy). | 
+136383 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136459 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136404 | Closed | historical reported defect — Other Features (legacy). | 
+136460 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136346 | Closed | historical reported defect — Other Features (legacy). | 
+136467 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136447 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136336 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136465 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136337 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134113 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136432 | Closed | historical reported defect — Other Features (legacy). | 
+136374 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136345 | Closed | historical reported defect — Other Features (legacy). | 
+134319 | Closed | historical reported defect — Other Features (legacy). | 
+136371 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136445 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136443 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136376 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136427 | Closed | historical reported defect — Other Features (legacy). | 
+136426 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136435 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136408 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136348 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136339 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136296 | Closed | historical reported defect — Other Features (legacy). | 
+136291 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136288 | Closed | historical reported defect — Other Features (legacy). | 
+136286 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136282 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+135155 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+135048 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136425 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136373 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+135664 | Closed | historical reported defect — Other Features (legacy). | 
+136395 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+136430 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136332 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136437 | Closed | historical reported defect — Other Features (legacy). | 
+136438 | Closed | historical reported defect — Other Features (legacy). | 
+136406 | Closed | historical reported defect — Other Features (legacy). | 
+136440 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136436 | Closed | historical reported defect — Other Features (legacy). | 
+136433 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136401 | Closed | historical reported defect — Other Features (legacy). | 
+136441 | Closed | historical reported defect — Other Features (legacy). | 
+136422 | Closed | historical reported defect — Other Features (legacy). | 
+136375 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136407 | Closed | historical reported defect — Other Features (legacy). | 
+136390 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136434 | Closed | historical reported defect — Other Features (legacy). | 
+136431 | Closed | historical reported defect — Other Features (legacy). | 
+136356 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136354 | Closed | historical reported defect — Other Features (legacy). | 
+136424 | Closed | historical reported defect — Other Features (legacy). | 
+136386 | Closed | historical reported defect — Other Features (legacy). | 
+136361 | Closed | historical reported defect — Other Features (legacy). | 
+136353 | Closed | historical reported defect — Other Features (legacy). | 
+136279 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134315 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136389 | Closed | historical reported defect — Other Features (legacy). | 
+136385 | Closed | historical reported defect — Other Features (legacy). | 
+136359 | Closed | historical reported defect — Other Features (legacy). | 
+136382 | Closed | historical reported defect — Other Features (legacy). | 
+136360 | Closed | historical reported defect — Other Features (legacy). | 
+136306 | Closed | historical reported defect — Other Features (legacy). | 
+136258 | Closed | historical reported defect — Other Features (legacy). | 
+136355 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136372 | Closed | historical reported defect — Other Features (legacy). | 
+136357 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136289 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+133770 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136275 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136281 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136362 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+136347 | Closed | historical reported defect — Other Features (legacy). | 
+134749 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136352 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136290 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136335 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135714 | Closed | historical reported defect — Reports and Exports (legacy). | 
+135754 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136293 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136248 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136280 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136277 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136292 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136294 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136324 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136310 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+134166 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136276 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136274 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+133538 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136308 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136285 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135055 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135662 | Closed | historical reported defect — Other Features (legacy). | 
+135661 | Closed | historical reported defect — Other Features (legacy). | 
+135094 | Closed | historical reported defect — Other Features (legacy). | 
+135093 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+135054 | Closed | historical reported defect — Other Features (legacy). | 
+135053 | Closed | historical reported defect — Other Features (legacy). | 
+134883 | Closed | historical reported defect — Other Features (legacy). | 
+136259 | Closed | historical reported defect — Other Features (legacy). | 
+136260 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136261 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135717 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135870 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135657 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136270 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136271 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+133971 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136257 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+133537 | Closed | historical reported defect — Other Features (legacy). | 
+136268 | Closed | historical reported defect — Maps and Collects (legacy). | 
+133532 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136272 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+133729 | Closed | historical reported defect — Other Features (legacy). | 
+133773 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136249 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136250 | Closed | historical reported defect — Reports and Exports (legacy). | 
+136251 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136252 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+136245 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+136232 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136246 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135095 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+136231 | Closed | historical reported defect — Maps and Collects (legacy). | 
+133762 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy). | 
+135868 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135052 | Closed | historical reported defect — Maps and Collects (legacy). | 
+136178 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135788 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135715 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134632 | Closed | historical reported defect — Maps and Collects (legacy). | 
+133546 | Closed | historical reported defect — Other Features (legacy). | 
+134870 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134397 | Closed | historical reported defect — Other Features (legacy). | 
+135658 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+135716 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+135572 | Closed | historical reported defect — Other Features (legacy). | 
+134081 | Closed | historical reported defect — Other Features (legacy). | 
+135051 | Closed | historical reported defect — Maps and Collects (legacy). | 
+131696 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134985 | Closed | historical reported defect — Other Features (legacy). | 
+134836 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135049 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135042 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+135046 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135036 | Closed | historical reported defect — Other Features (legacy). | 
+135038 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+135047 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135003 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134821 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134980 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135035 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135034 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134864 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134877 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134975 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134876 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134830 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134984 | Closed | historical reported defect — Maps and Collects (legacy). | 
+135002 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134879 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134875 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134881 | Closed | historical reported defect — Other Features (legacy). | 
+134880 | Closed | historical reported defect — Other Features (legacy). | 
+134858 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134851 | Closed | historical reported defect — Other Features (legacy). | 
+134422 | Closed | historical reported defect — Other Features (legacy). | 
+134846 | Closed | historical reported defect — Other Features (legacy). | 
+134878 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134873 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134869 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134853 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134781 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134624 | Closed | historical reported defect — Reports and Exports (legacy). | 
+134856 | Closed | historical reported defect — Other Features (legacy). | 
+134817 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134855 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134854 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134859 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134857 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134841 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134842 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134779 | Closed | historical reported defect — Other Features (legacy). | 
+134847 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134839 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134845 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134834 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134832 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134843 | Closed | historical reported defect — Other Features (legacy). | 
+134850 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134844 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134814 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134838 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134835 | Closed | historical reported defect — Other Features (legacy). | 
+134831 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134829 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134827 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134824 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134823 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134822 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134819 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134818 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134816 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134815 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134813 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134812 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134794 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134790 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134789 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134788 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134786 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134784 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134782 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134780 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134777 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134776 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134775 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134774 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134773 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134772 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134768 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134760 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134758 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134755 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134753 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134752 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134743 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134741 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134740 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134736 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134735 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134734 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134728 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134723 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134722 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134718 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134709 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134706 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134694 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134686 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134684 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134683 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134681 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134680 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134677 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134675 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134674 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134673 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134671 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134670 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134667 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134665 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134664 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134660 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134659 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134646 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134644 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134642 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134641 | Closed | historical reported defect — Other Features (legacy). | 
+134640 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134639 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134637 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134636 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134635 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134634 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134631 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134630 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134629 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134628 | Closed | historical reported defect — Other Features (legacy). | 
+134627 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134626 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134625 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134623 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134622 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134621 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134605 | Closed | historical reported defect — Other Features (legacy). | 
+134597 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134596 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134594 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134837 | Closed | historical reported defect — Other Features (legacy). | 
+134828 | Closed | historical reported defect — Alerts and Rules (legacy). | 
+134825 | Closed | historical reported defect — Other Features (legacy). | 
+134795 | Closed | historical reported defect — Navigation and Common UI (legacy). | 
+134306 | Closed | historical reported defect — Reports and Exports (legacy). | 
+134679 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134738 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
+134810 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134811 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134770 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134787 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134672 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134657 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134656 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134651 | Closed | historical reported defect — Other Features (legacy). | 
+134643 | Closed | historical reported defect — Other Features (legacy). | 
+134633 | Closed | historical reported defect — Other Features (legacy). | 
+134546 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134488 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134483 | Closed | historical reported defect — Other Features (legacy). | 
+134474 | Closed | historical reported defect — Reports and Exports (legacy). | 
+134436 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134433 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134421 | Closed | historical reported defect — Other Features (legacy). | 
+134792 | Closed | historical reported defect — Other Features (legacy). | 
+134771 | Closed | historical reported defect — Other Features (legacy). | 
+134759 | Closed | historical reported defect — Reports and Exports (legacy). | 
+134750 | Closed | historical reported defect — Other Features (legacy). | 
+134415 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134655 | Closed | historical reported defect — Other Features (legacy). | 
+134748 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134739 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134733 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134564 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134742 | Closed | historical reported defect — Other Features (legacy). | 
+134751 | Closed | historical reported defect — Other Features (legacy). | 
+134719 | Closed | historical reported defect — Other Features (legacy). | 
+134720 | Closed | historical reported defect — Other Features (legacy). | 
+134692 | Closed | historical reported defect — Other Features (legacy). | 
+134668 | Closed | historical reported defect — Reports and Exports (legacy). | 
+134090 | Closed | historical reported defect — Reports and Exports (legacy). | 
+134662 | Closed | historical reported defect — Other Features (legacy). | 
+134666 | Closed | historical reported defect — Other Features (legacy). | 
+134555 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134661 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134590 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134663 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134577 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134654 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134579 | Closed | historical reported defect — Other Features (legacy). | 
+134652 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134653 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134602 | Closed | historical reported defect — Other Features (legacy). | 
+134649 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134648 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134600 | Closed | historical reported defect — Other Features (legacy). | 
+134566 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134599 | Closed | historical reported defect — Other Features (legacy). | 
+134606 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134604 | Closed | historical reported defect — Other Features (legacy). | 
+134601 | Closed | historical reported defect — Other Features (legacy). | 
+134603 | Closed | historical reported defect — Other Features (legacy). | 
+134570 | Closed | historical reported defect — Other Features (legacy). | 
+134598 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134567 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134575 | Closed | historical reported defect — Devices and Integrations (legacy). | 
+134331 | Closed | historical reported defect — Security Roles and Permissions (legacy). | 
+134576 | Closed | historical reported defect — Other Features (legacy). | 
+134578 | Closed | historical reported defect — Other Features (legacy). | 
+134592 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134591 | Closed | historical reported defect — Maps and Collects (legacy). | 
+134588 | Closed | historical reported defect — Maps and Collects (legacy). | 

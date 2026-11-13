@@ -1,6 +1,57 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
-## 2026-11-11 16:23 - sync batch 368 (delta) (UNREVIEWED)
+## 2026-11-13 11:11 - sync batch 382 (delta) (reviewed)
+
+Totals:rules 1515 (0), bug records 16326 (+2826), gaps 838 (0), dossiers 21226.
+
+Affected notes: none (no changed ID is cited in knowledge\*.md).
+Watchlist: 54 items, 0 changed, 11 not in digest: 162298, 162299, 162302, 162352, 163164, 163530, 162345, 163543, 163678, 163657, 163474.
+
+Dossiers with changed content (3500; 0 more rewritten without change): 103406, 103434, 105355, 107072, 108128, 108135, 109413, 109481, 109636, 109716, 113109, 129653, 129747, 129896, 130182, 130212, 130316, 130902, 131028, 131204, 131258, 131261, 131408, 131479, 131550, 131657, 131696, 132163, 132435, 132438, 132559, 132567, 132572, 132644, 132949, 132958, 132959, 132966, 132991, 133029, 133081, 133192, 133229, 133235, 133314, 133431, 133433, 133436, 133448, 133514, 133532, 133537, 133538, 133546, 133617, 133643, 133706, 133716, 133729, 133741
+
+New bug records (2826):
+- 103406 | New | historical reported defect — Devices and Integrations (legacy).
+- 103434 | New | historical reported defect — Other Features (legacy).
+- 108128 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 109413 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 109481 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 109636 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 109716 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 129653 | Closed | historical reported defect — Other Features (legacy).
+- 131696 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 132438 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 132567 | New | historical reported defect — Maps and Collects (legacy).
+- 132572 | New | historical reported defect — Maps and Collects (legacy).
+- 132644 | New | historical reported defect — Alerts and Rules (legacy).
+- 133029 | New | historical reported defect — Maps and Collects (legacy).
+- 133448 | New | historical reported defect — Interactive Dashboards (legacy).
+- 133532 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 133537 | Closed | historical reported defect — Other Features (legacy).
+- 133538 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 133546 | Closed | historical reported defect — Other Features (legacy).
+- 133617 | New | historical reported defect — Maps and Collects (legacy).
+- 133716 | New | historical reported defect — Devices and Integrations (legacy).
+- 133729 | Closed | historical reported defect — Other Features (legacy).
+- 133741 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 133762 | Closed | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 133770 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 133773 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 133781 | New | historical reported defect — Broadcast Events 360 Reach (legacy).
+- 133863 | New | historical reported defect — Alerts and Rules (legacy).
+- 133885 | Closed | historical reported defect — Other Features (legacy).
+- 133888 | Closed | historical reported defect — Maps and Collects (legacy).
+- 133890 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 133971 | Closed | historical reported defect — Maps and Collects (legacy).
+- 134042 | Closed | historical reported defect — Security Roles and Permissions (legacy).
+- 134081 | Closed | historical reported defect — Other Features (legacy).
+- 134090 | Closed | historical reported defect — Reports and Exports (legacy).
+- 134113 | Closed | historical reported defect — Maps and Collects (legacy).
+- 134166 | Closed | historical reported defect — Maps and Collects (legacy).
+- 134303 | New | historical reported defect — Devices and Integrations (legacy).
+- 134306 | Closed | historical reported defect — Reports and Exports (legacy).
+- 134307 | New | historical reported defect — Broadcast Events 360 Reach (legacy).
+
+## 2026-11-11 16:23 - sync batch 368 (delta) (reviewed)
 
 Totals: rules 1515 (0), bug records 13500 (+2967), gaps 838 (0), dossiers 17726.
 
