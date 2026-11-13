@@ -38,3 +38,8 @@ Use: when a task needs a design check, open the task for the exact frame, then c
 - Improved Navigation (159348, 160217, 160931): `Figma\Improved_Navigation_PLUS-4806\` (16 images).
 - Broadcast Events (161038, 161137, 161206, 161563): `Figma\Broadcast_Events_PLUS-5207\` (55 images). All 8 pages exported (History 5773, Add Question 5903, Email 161992 and SMS 161994 added after automatic downloads were allowed).
 Each folder has a README.md with file list. Other Figma files in the table above are not exported.
+
+## Group A exported (2026-11-13)
+- Interactive Dashboards (160261, 163178-163179): `Figma\Interactive_Dashboards_PLUS-4884\` (25 images, 30 MB; README committed, images untracked pending size decision).
+- Device Log archive (160256): `Figma\Device_Log_Archive_PLUS-5011\` (6). Archive/Move warning (157781): `Figma\Device_Archive_Warning_PLUS-4429\` (4). UTP popup (154798): `Figma\Web_Map_UTP_Devices_PLUS-3535\` (1). UTP overview (154969): `Figma\UTP_Device_Integration_PLUS-3594\` (1).
+- Remaining groups: B (Templates>Broadcast hKyfnFY..., Event Response oK78Uw3...), C (Targets, Insert Collect, Map Elements attach, Geospatial, Export Project Data), D (Pen, ANZCTC), E (Settings Customize, PTT x2, Smart Search, Workflow Automation, AI Chatbot), F (Figma Make).
