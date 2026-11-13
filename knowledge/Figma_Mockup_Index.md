@@ -32,3 +32,9 @@ Read from ADO on 2026-11-13 (read-only): 56 mockup tasks (51 Closed, 2 Resolved,
 Saved images: Routes (task 162332) exported to `Figma\Routes_PLUS-6013\` (13 screens, see its README.md). Others not exported yet.
 
 Use: when a task needs a design check, open the task for the exact frame, then compare the real UI with measurement. To fetch images from Figma the user must sign in to Figma in Chrome and approve what to export.
+
+## Saved Figma images (2026-11-13, view-only export from the user's signed-in tab)
+- Routes (162332): `Figma\Routes_PLUS-6013\` (13 screens).
+- Improved Navigation (159348, 160217, 160931): `Figma\Improved_Navigation_PLUS-4806\` (16 images).
+- Broadcast Events (161038, 161137, 161206, 161563): `Figma\Broadcast_Events_PLUS-5207\` (44 images). Not yet exported: History 5773 (161609), Add Question 5903 (162078), Email template (161992), SMS template (161994) because Chrome stopped saving further automatic downloads from figma.com (allow automatic downloads for figma.com, then re-run).
+Each folder has a README.md with file list. Other Figma files in the table above are not exported.
