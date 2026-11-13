@@ -17,6 +17,9 @@
 | Interactive Dashboards (story 160260 / PLUS-4884) | read knowledge\Interactive_Dashboards_UI_Notes.md first (condensed), full reference: GPT_Work\PLUS-4884_Interactive_Dashboards_Knowledge.md (feature reference, V5.0 scope, 33 tasks / 235 bugs index) | qa-core | - |
 | Manage > Devices (list, config, command queue, cameras, share, archive) | read knowledge\Manage_Devices_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 MANAGE-DEVICES-AUTO-NNN | qa-core | - |
 | Alert Center Action/Info Alerts (assign, statuses, columns, filters, rules) | read knowledge\Alert_Center_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 ALERT-CENTER-AUTO-NNN | test-data-safety | - |
+| Map (Cesium 2D/3D, bookmarks, tree filter, Collects on map, RF, playback) | read knowledge\Map_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 MAP-AUTO-NNN | qa-core | - |
+| Projects tabs (Warrants, Files, Notes, Rules/Proximity/Replicate, Targets) | read knowledge\Projects_Tabs_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 PROJECTS-TABS-AUTO-NNN | test-data-safety | - |
+| Reports & Analytics (Chat, Device Forward, Split View, breadcrumbs, export times) | read knowledge\Reports_Analytics_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 REPORTS-ANALYTICS-AUTO-NNN | qa-core | - |
 | Workspace Settings (Date & Time, Security Roles, Data Retention, templates) | read knowledge\Workspace_Settings_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 WORKSPACE-SETTINGS-AUTO-NNN | qa-core | - |
 | Need synthetic test data / reuse an old fixture | read GPT_Work\QA_TEST_DATA_CATALOG.md (historical fixtures, IDs, notification-bearing events: do not reuse or resend) | test-data-safety | CS-007 |
 | Find an older report for a feature | GPT_Work\GPT_WORK_KNOWLEDGE_INDEX.md section Historical reports (report family to feature map; re-check bug states and build) | qa-core | - |

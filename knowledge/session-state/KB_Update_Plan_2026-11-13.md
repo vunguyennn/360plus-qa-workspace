@@ -17,5 +17,7 @@ BA-05 cites bug 163388 which ADO cannot read; BA-10 (re-open 162344?); BA-11 (pa
 
 - P2 round 2 DONE: Alert_Center_UI_Notes.md (no Active alert bug; New 157001, 157445), Workspace_Settings_UI_Notes.md (New 162186, 157430, 157552; Resolved 163762, 163784). In INDEX.md.
 
+- P2 rounds 3-4 DONE: Map_UI_Notes.md (42 mostly New 3D/RF bugs; Active 163831; Resolved 163815), Projects_Tabs_UI_Notes.md (New 150893, 155868, 157609), Reports_Analytics_UI_Notes.md (Active 163772; New 163757; 163697 now Resolved). In INDEX.md.
+
 ## Next action
-P2 round 3: Map, Projects tabs (TC_MAP-AUTO.md, TC_PROJECTS-TABS-AUTO.md; Rules_04 and Rules_05 grep by ID; live Active/New bugs by keyword), then Reports & Analytics. Then P3.
+P2 optional extras (Portal, PTT, Reach Portal, Audit Logs 160224/161047, Export Project Data 160235, Improved Navigation) or go to P3: Defect_Patterns (timezone family 163697/163757/163772/163784), Role_Action_Matrix across modules, risk/coverage beyond Broadcast, soften Time_Handling_Notes vs task 163581.
