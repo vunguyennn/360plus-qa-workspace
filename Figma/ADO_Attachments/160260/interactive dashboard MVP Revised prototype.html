@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLUS-5263 Interactive Dashboard MVP</title>
+  <style>
+    :root {
+      --background: #F5F7FA;
+      --foreground: #1C1C21;
+      --card: #FFFFFF;
+      --card-foreground: #1C1C21;
+      --popover: #FFFFFF;
+      --popover-foreground: #1C1C21;
+      --primary: #2555E4;
+      --primary-foreground: #FFFFFF;
+      --secondary: #EBEEF2;
+      --secondary-foreground: #1C1C21;
+      --muted: #78849E;
+      --muted-foreground: #5F6470;
+      --accent: #DBE7FF;
+      --accent-foreground: #173B9F;
+      --destructive: #E3483A;
+      --destructive-foreground: #FFFFFF;
+      --border: #DFE1E6;
+      --input: #FFFFFF;
+      --ring: #2555E4;
+      --success: #168A5B;
+      --success-surface: #E8F7F0;
+      --warning: #946200;
+      --warning-surface: #FFF4D6;
+      --shadow: 0 8px 24px rgba(28, 28, 33, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+    }
+    button:disabled { cursor: not-allowed; opacity: .48; }
+    [hidden] { display: none !important; }
+
+    .app { min-height: 100vh; display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr); }
+    .product-header {
+      align-items: center;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    .header-actions { align-items: center; display: flex; gap: 8px; }
+    .rail {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      color: var(--foreground);
+      display: flex;
+      flex-direction: column;
+      grid-column: 1;
+      grid-row: 2;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .brand { align-items: center; display: flex; font-size: 16px; font-weight: 750; gap: 8px; }
+    .brandmark { background: var(--primary); border-radius: 999px; color: var(--primary-foreground); display: grid; font-size: 10px; height: 24px; place-items: center; width: 24px; }
+    .nav { display: grid; gap: 4px; }
+    .nav button, .rail-settings {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      border-left: 3px solid transparent;
+      color: var(--foreground);
+      display: flex;
+      flex-direction: column;
+      font-size: 11px;
+      gap: 2px;
+      min-height: 48px;
+      padding: 6px 2px;
+      width: 100%;
+    }
+    .nav button.active { background: var(--accent); border-left-color: var(--primary); color: var(--accent-foreground); font-weight: 750; }
+    .nav-icon { font-size: 16px; line-height: 20px; }
+
+    .main { grid-column: 2; grid-row: 2; min-width: 0; }
+    .topbar {
+      align-items: center;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      height: 56px;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .crumb { color: var(--muted-foreground); display: flex; gap: 8px; }
+    .crumb strong { color: var(--foreground); }
+    .avatar { background: var(--accent); border-radius: 999px; color: var(--accent-foreground); display: grid; font-weight: 750; height: 32px; place-items: center; width: 32px; }
+    .page { padding: 24px; }
+    .page-header { align-items: flex-start; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 24px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 24px; letter-spacing: -.02em; margin-bottom: 0; }
+    h2 { font-size: 20px; margin-bottom: 8px; }
+    h3 { font-size: 16px; margin-bottom: 8px; }
+    .subtitle { color: var(--muted-foreground); margin: 8px 0 0; }
+    .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .density-control { align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; display: flex; font-weight: 650; gap: 8px; min-height: 40px; padding-left: 16px; }
+    .density-control select { align-self: stretch; background: var(--card); border: 0; border-left: 1px solid var(--border); border-radius: 0 8px 8px 0; color: var(--foreground); min-height: 38px; padding: 8px 16px; }
+
+    .button { align-items: center; border-radius: 8px; display: inline-flex; font-weight: 650; gap: 8px; justify-content: center; min-height: 40px; padding: 8px 16px; }
+    .button.primary { background: var(--primary); border: 1px solid var(--primary); color: var(--primary-foreground); }
+    .button.secondary { background: var(--card); border: 1px solid var(--primary); color: var(--primary); }
+    .button.neutral { background: var(--card); border: 1px solid var(--border); color: var(--foreground); }
+    .button.tertiary { background: transparent; border: 1px solid transparent; color: var(--primary); }
+    .button.danger { background: var(--destructive); border: 1px solid var(--destructive); color: var(--destructive-foreground); }
+    .icon-button { background: transparent; border: 1px solid transparent; border-radius: 8px; color: var(--muted-foreground); height: 32px; min-width: 32px; padding: 0 8px; }
+    .icon-button:hover { background: var(--secondary); }
+    .status-badge { background: var(--secondary); border-radius: 999px; color: var(--secondary-foreground); display: inline-flex; font-size: 12px; font-weight: 650; padding: 8px; }
+
+    .summary-cards { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+    .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+    .summary-card strong { display: block; font-size: 24px; }
+    .table-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .table-toolbar { align-items: center; border-bottom: 1px solid var(--border); display: flex; gap: 16px; justify-content: space-between; padding: 16px; }
+    .search { background: var(--input); border: 1px solid var(--border); border-radius: 8px; min-height: 40px; padding: 8px 16px; width: min(440px, 100%); }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid var(--border); padding: 16px; text-align: left; }
+    th { color: var(--muted-foreground); font-size: 12px; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .workspace-layout { display: grid; gap: 16px; grid-template-columns: 264px minmax(0, 1fr); }
+    .palette { background: var(--card); border: 1px solid var(--border); border-radius: 8px; height: fit-content; padding: 16px; position: sticky; top: 16px; }
+    .palette p { color: var(--muted-foreground); font-size: 12px; }
+    .layout-panel { border-bottom: 1px solid var(--border); display: grid; gap: 8px; margin-bottom: 24px; padding-bottom: 24px; }
+    .layout-panel h2 { margin-bottom: 0; }
+    .layout-panel .density-control { padding-left: 8px; width: 100%; }
+    .layout-panel .density-control select { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
+    .layout-panel .button { width: 100%; }
+    .palette-list { display: flex; flex-direction: column; gap: 8px; }
+    .palette-item { align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 8px; grid-template-columns: 32px minmax(0,1fr) auto; min-height: 56px; padding: 8px; text-align: left; width: 100%; }
+    .palette-item:hover { border-color: var(--primary); }
+    .widget-symbol, .widget-icon { background: var(--accent); border-radius: 8px; color: var(--accent-foreground); display: grid; height: 32px; place-items: center; width: 32px; }
+    .palette-item strong { font-size: 13px; }
+    .palette-meta { align-items: center; display: flex; gap: 8px; }
+    .added-count { color: var(--muted-foreground); font-size: 11px; font-weight: 650; white-space: nowrap; }
+    .add-mark { color: var(--primary); font-size: 18px; font-weight: 750; }
+
+    .editor-canvas { min-width: 0; }
+    .auto-fit-note { align-items: center; background: var(--success-surface); border: 1px solid var(--border); border-radius: 8px; color: var(--success); display: flex; gap: 8px; margin-bottom: 16px; padding: 8px 16px; }
+    body.adjustment-mode .auto-fit-note { background: var(--secondary); color: var(--foreground); }
+    .empty-state { background: var(--card); border: 1px dashed var(--muted); border-radius: 8px; min-height: 248px; padding: 48px 24px; text-align: center; }
+    .empty-state p { color: var(--muted-foreground); margin-bottom: 24px; }
+    .quick-add { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .dashboard-controls { align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; padding: 16px; position: relative; }
+    .control-label { color: var(--muted-foreground); font-size: 11px; font-weight: 750; letter-spacing: .08em; margin-right: 8px; text-transform: uppercase; }
+    .control-hint { color: var(--muted-foreground); font-size: 12px; margin-left: auto; }
+    .control-button { background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--foreground); font-weight: 650; min-height: 40px; padding: 8px 16px; }
+    .control-select { align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; display: inline-flex; font-weight: 650; min-height: 40px; padding-left: 16px; }
+    .control-select select { align-self: stretch; background: transparent; border: 0; color: var(--foreground); font-weight: 650; min-height: 38px; padding: 8px 16px 8px 8px; }
+    .scope-dot { background: var(--success); border-radius: 999px; display: inline-block; height: 8px; margin-right: 8px; width: 8px; }
+    .control-count { background: var(--secondary); border-radius: 999px; font-size: 11px; margin-left: 8px; padding: 8px; }
+    .scope-popover { background: var(--popover); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); left: 152px; padding: 16px; position: absolute; top: 64px; width: 320px; z-index: 5; }
+    .popover-head { align-items: center; display: flex; justify-content: space-between; margin-bottom: 16px; }
+    .tree { display: flex; flex-direction: column; gap: 8px; }
+    .tree label { align-items: center; display: flex; gap: 8px; min-height: 32px; }
+    .tree .level-2 { padding-left: 24px; }
+    .tree .level-3 { padding-left: 48px; }
+    .popover-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+    .widget-grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .widget { background: var(--card); border: 1px solid var(--border); border-radius: 8px; min-width: 0; overflow: hidden; }
+    .widget-header { align-items: center; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; min-height: 48px; padding: 8px 16px; }
+    .widget-title { align-items: center; display: flex; font-weight: 750; gap: 8px; min-width: 0; }
+    .widget-tools { align-items: center; display: flex; gap: 8px; }
+    .adjustment-controls { align-items: center; border-bottom: 1px solid var(--border); display: none; gap: 8px; justify-content: flex-end; min-height: 48px; padding: 8px 16px; }
+    body.adjustment-mode .adjustment-controls { display: flex; }
+    body.preview-mode .adjustment-controls { display: none; }
+    body.adjustment-mode .widget { border-color: var(--muted); }
+    .widget-content { min-height: 240px; padding: 16px; }
+    .map { background: var(--secondary); min-height: 264px; overflow: hidden; padding: 24px; position: relative; }
+    .map::before, .map::after { background: var(--card); content: ""; height: 16px; left: -10%; position: absolute; top: 45%; transform: rotate(-10deg); width: 120%; }
+    .map::after { background: var(--accent); height: 8px; top: 62%; transform: rotate(-8deg); }
+    .map-pin { background: var(--primary); border: 4px solid var(--card); border-radius: 999px; height: 24px; position: absolute; width: 24px; z-index: 1; }
+    .pin-a { left: 24%; top: 32%; } .pin-b { left: 56%; top: 56%; } .pin-c { left: 76%; top: 28%; }
+    .map-note { background: var(--card); border: 1px solid var(--border); border-radius: 8px; bottom: 16px; left: 16px; padding: 8px 16px; position: absolute; z-index: 2; }
+    .history-chart { align-items: flex-end; display: flex; gap: 8px; height: 176px; padding-top: 24px; }
+    .history-chart span { background: var(--primary); border-radius: 4px 4px 0 0; flex: 1; }
+    .history-meta { color: var(--muted-foreground); display: flex; justify-content: space-between; }
+    .device-list, .alert-list { display: flex; flex-direction: column; }
+    .data-row { align-items: center; border-bottom: 1px solid var(--border); display: grid; gap: 16px; grid-template-columns: minmax(0,1fr) auto; min-height: 56px; padding: 8px 0; }
+    .data-row:last-child { border-bottom: 0; }
+    .data-row small { color: var(--muted-foreground); display: block; }
+    .alert-row { border-left: 4px solid var(--warning); background: var(--warning-surface); margin-bottom: 8px; padding: 8px 16px; }
+    .media-strip, .command-strip { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; }
+    .media-card, .command-card { background: var(--secondary); border: 1px solid var(--border); border-radius: 8px; flex: 0 0 232px; min-height: 152px; overflow: hidden; }
+    .media-preview { background: var(--foreground); color: var(--primary-foreground); display: grid; height: 112px; place-items: center; }
+    .media-meta, .command-card { padding: 16px; }
+    .command-card .button { margin-top: 16px; width: 100%; }
+    .collect-grid { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+    .collect-item { background: var(--secondary); border-radius: 8px; min-height: 88px; padding: 8px; }
+
+    .overlay { align-items: center; background: rgba(28, 28, 33, .54); display: flex; inset: 0; justify-content: center; padding: 24px; position: fixed; z-index: 20; }
+    .dialog { background: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); max-height: calc(100vh - 48px); overflow: auto; width: min(760px, 100%); }
+    .dialog.compact { width: min(520px, 100%); }
+    .dialog-header, .dialog-body, .dialog-footer { padding: 24px; }
+    .dialog-header { border-bottom: 1px solid var(--border); }
+    .dialog-header p { color: var(--muted-foreground); margin-bottom: 0; }
+    .dialog-footer { align-items: center; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; }
+    .steps { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); margin-bottom: 24px; }
+    .step { align-items: center; border-bottom: 3px solid var(--border); color: var(--muted-foreground); display: flex; font-weight: 650; gap: 8px; padding-bottom: 8px; }
+    .step.active { border-color: var(--primary); color: var(--foreground); }
+    .step.done { border-color: var(--success); color: var(--success); }
+    .step-number { background: var(--secondary); border-radius: 999px; display: grid; height: 24px; place-items: center; width: 24px; }
+    .step.active .step-number { background: var(--primary); color: var(--primary-foreground); }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .field label { font-weight: 650; }
+    .field input, .field textarea { background: var(--input); border: 1px solid var(--border); border-radius: 8px; min-height: 40px; padding: 8px 16px; }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .layout-feature { border: 2px solid var(--primary); border-radius: 8px; display: grid; gap: 16px; grid-template-columns: minmax(0,1fr) 248px; padding: 16px; }
+    .layout-feature p, .section-copy { color: var(--muted-foreground); }
+    .layout-preview { background: var(--secondary); border-radius: 8px; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; padding: 8px; }
+    .layout-preview span { background: var(--card); border: 1px solid var(--border); border-radius: 4px; min-height: 48px; }
+    .layout-preview span:last-child { grid-column: 1 / -1; }
+    .legacy-layouts { display: grid; gap: 16px; grid-template-columns: repeat(3,1fr); margin-top: 24px; }
+    .layout-choice, .access-choice { background: var(--card); border: 1px solid var(--border); border-radius: 8px; min-height: 96px; padding: 16px; text-align: left; }
+    .access-options { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    .access-choice.selected { border: 2px solid var(--primary); }
+    .project-list { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 16px; }
+    .project-row { align-items: center; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; min-height: 48px; }
+
+    .success-icon { background: var(--success-surface); border-radius: 999px; color: var(--success); display: grid; font-size: 24px; height: 48px; margin-bottom: 16px; place-items: center; width: 48px; }
+    .toast { background: var(--foreground); border-radius: 8px; bottom: 24px; color: var(--primary-foreground); left: 50%; padding: 8px 16px; position: fixed; transform: translateX(-50%); z-index: 50; }
+    .sr-status { height: 1px; overflow: hidden; position: absolute; width: 1px; clip: rect(0,0,0,0); }
+
+    body.preview-mode .palette, body.preview-mode .auto-fit-note, body.preview-mode .editor-only { display: none !important; }
+    body.preview-mode .workspace-layout { display: block; }
+
+    @media (max-width: 880px) {
+      .app { grid-template-columns: 48px minmax(0, 1fr); }
+      .nav button, .rail-settings { min-width: 48px; width: 48px; }
+      .nav button span:last-child, .rail-settings span:last-child { display: none; }
+      .workspace-layout { grid-template-columns: 1fr; }
+      .palette { position: static; }
+      .widget-grid { grid-template-columns: 1fr; }
+      .widget { grid-column: 1 !important; }
+      .summary-cards, .legacy-layouts, .access-options { grid-template-columns: 1fr; }
+      .layout-feature { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="product-header">
+      <div class="brand"><span class="brandmark" aria-hidden="true">⌁</span><span>360° Plus</span></div>
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Enter full screen">⛶</button>
+        <button class="icon-button" aria-label="Help">?</button>
+        <button class="icon-button" aria-label="Notifications">●</button>
+        <div class="avatar" aria-label="User profile">T</div>
+      </div>
+    </header>
+    <aside class="rail">
+      <nav class="nav" aria-label="Primary navigation">
+        <button aria-label="Home"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+        <button aria-label="Projects"><span class="nav-icon" aria-hidden="true">▣</span><span>Projects</span></button>
+        <button aria-label="Alerts"><span class="nav-icon" aria-hidden="true">△</span><span>Alerts</span></button>
+        <button aria-label="Collects"><span class="nav-icon" aria-hidden="true">▤</span><span>Collects</span></button>
+        <button class="active" aria-label="Dashboards" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboards</span></button>
+        <button aria-label="Map"><span class="nav-icon" aria-hidden="true">◇</span><span>Map</span></button>
+        <button aria-label="Reports"><span class="nav-icon" aria-hidden="true">⌁</span><span>Reports</span></button>
+        <button aria-label="Manage"><span class="nav-icon" aria-hidden="true">⊕</span><span>Manage</span></button>
+      </nav>
+      <button class="rail-settings" aria-label="Settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span>Dashboards</span><span>›</span><strong id="crumb-current">All dashboards</strong></div>
+        <span class="status-badge">Interactive Dashboard V5.0 MVP</span>
+      </header>
+
+      <section class="page" id="list-screen">
+        <div class="page-header">
+          <div><h1>Dashboards</h1><p class="subtitle">Create and manage operational dashboards.</p></div>
+          <button class="button primary" id="new-dashboard">+ New dashboard</button>
+        </div>
+        <div class="summary-cards">
+          <div class="summary-card"><span>All dashboards</span><strong id="all-count">4</strong></div>
+          <div class="summary-card"><span>Personal</span><strong id="personal-count">2</strong></div>
+          <div class="summary-card"><span>Assigned</span><strong>2</strong></div>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar"><input class="search" aria-label="Search dashboards" placeholder="Search by name, Operation, or tags"><span class="status-badge">Existing dashboards remain unchanged</span></div>
+          <table>
+            <thead><tr><th>Name</th><th>Layout</th><th>Access</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="dashboard-rows">
+              <tr><td>Operation dashboard 4-7</td><td>Full Screen Map</td><td>Assigned</td><td>06/08/2026</td><td><button class="icon-button" aria-label="More actions for Operation dashboard 4-7">⋯</button></td></tr>
+              <tr><td>Operation Dashboard Test</td><td>Split Screen Map</td><td>Personal</td><td>06/08/2026</td><td><button class="icon-button" aria-label="More actions for Operation Dashboard Test">⋯</button></td></tr>
+              <tr><td>UX Review - Dashboard 0001</td><td>Custom Grid</td><td>Personal</td><td>12/19/2025</td><td><button class="icon-button" aria-label="More actions for UX Review dashboard">⋯</button></td></tr>
+              <tr id="new-row" hidden><td id="new-row-name">Interactive dashboard</td><td>Interactive Dashboard</td><td id="new-row-access">Personal</td><td>Just now</td><td><button class="button secondary" id="open-saved">Open</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page" id="workspace-screen" hidden>
+        <div class="page-header">
+          <div><h1 id="dashboard-title">New interactive dashboard</h1><p class="subtitle" id="dashboard-subtitle">Interactive Dashboard · Unsaved changes</p></div>
+          <div class="actions">
+            <button class="button secondary" id="preview-dashboard">Preview</button>
+            <button class="button tertiary editor-only" id="cancel-editor">Cancel</button>
+            <button class="button primary editor-only" id="save-dashboard">Save dashboard</button>
+            <button class="button neutral preview-only" id="back-dashboards" hidden>Back to dashboards</button>
+          </div>
+        </div>
+
+        <div class="dashboard-controls" id="dashboard-controls" hidden>
+          <span class="control-label">Dashboard controls</span>
+          <button class="control-button" id="scope-control"><span class="scope-dot"></span>Scope: North Plant <span class="control-count">3 devices</span> ▾</button>
+          <label class="control-select" id="time-control" hidden>Time:
+            <select id="time-range" aria-label="Dashboard time range">
+              <option>Last 30 Minutes</option>
+              <option>Last 1 Hour</option>
+              <option>Last 6 Hours</option>
+              <option>Last 24 Hours</option>
+            </select>
+          </label>
+          <label class="control-select" id="collect-control" hidden>Collect type:
+            <select id="collect-type" aria-label="Dashboard collect type">
+              <option value="All">All collect types</option>
+              <option value="Photo">Photo</option>
+              <option value="Video">Video</option>
+              <option value="Audio">Audio</option>
+              <option value="Telemetry">Telemetry</option>
+            </select>
+          </label>
+          <span class="control-hint">Controls appear because widgets below support them</span>
+          <div class="scope-popover" id="scope-popover" hidden>
+            <div class="popover-head"><strong>Select permitted devices</strong><button class="icon-button" id="close-scope" aria-label="Close device scope">×</button></div>
+            <div class="tree">
+              <label><input type="checkbox" checked> Atlas Team</label>
+              <label class="level-2"><input type="checkbox" checked> North Plant</label>
+              <label class="level-3"><input type="checkbox" checked> Gate Camera 02</label>
+              <label class="level-3"><input type="checkbox" checked> Pump Controller 07</label>
+              <label class="level-3"><input type="checkbox" checked> Yard Tracker 14</label>
+              <label class="level-2"><input type="checkbox"> South Plant</label>
+            </div>
+            <div class="popover-actions"><button class="button neutral" id="cancel-scope">Cancel</button><button class="button primary" id="apply-scope">Apply scope</button></div>
+          </div>
+        </div>
+
+        <div class="workspace-layout">
+          <aside class="palette">
+            <div class="layout-panel editor-only">
+              <h2>Layout</h2>
+              <label class="density-control"><span id="layout-status">Auto Fit</span><select id="auto-fit-density" aria-label="Row density">
+                <option value="1">Full-width rows</option>
+                <option value="2">Up to 2 across</option>
+                <option value="3" selected>Up to 3 across</option>
+                <option value="4">Up to 4 across</option>
+              </select></label>
+              <button class="button neutral" id="adjust-layout">Adjust layout</button>
+            </div>
+            <h2>Add widgets</h2>
+            <p>Select Add for each widget you need. You can add the same type more than once; Auto Fit places every instance.</p>
+            <div class="palette-list" id="palette-list"></div>
+          </aside>
+          <div class="editor-canvas">
+            <div class="auto-fit-note" id="layout-note"><strong>✓ Auto Fit is on</strong><span>Widgets pack into 12-column rows, respect content-safe minimums, and expand to fill available space.</span></div>
+            <div class="empty-state" id="empty-state">
+              <h2>Add your first widget</h2>
+              <p>Start with one widget. Compatible Scope, Time, and Dashboard Filters appear automatically.</p>
+              <div class="quick-add">
+                <button class="button secondary" data-quick-add="controller">+ Controller</button>
+                <button class="button secondary" data-quick-add="history">+ History</button>
+                <button class="button secondary" data-quick-add="alerts">+ Alerts</button>
+              </div>
+            </div>
+            <div class="widget-grid" id="widget-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="creation-overlay" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="creation-title">
+      <div class="dialog-header"><h2 id="creation-title">New dashboard</h2><p id="creation-intro">Complete the existing Details, Layout, and Access steps.</p></div>
+      <div class="dialog-body">
+        <div class="steps" aria-label="Dashboard creation progress">
+          <div class="step active" data-step-marker="1"><span class="step-number">1</span>Details</div>
+          <div class="step" data-step-marker="2"><span class="step-number">2</span>Layout</div>
+          <div class="step" data-step-marker="3"><span class="step-number">3</span>Access</div>
+        </div>
+        <div data-step="1">
+          <h3>Dashboard details</h3><p class="section-copy">Name your dashboard and add an optional description.</p>
+          <div class="field"><label for="dashboard-name">Name (required)</label><input id="dashboard-name" autocomplete="off"></div>
+          <div class="field"><label for="dashboard-description">Description (optional)</label><textarea id="dashboard-description"></textarea></div>
+        </div>
+        <div data-step="2" hidden>
+          <h3>Choose a dashboard layout</h3><p class="section-copy">Create an interactive dashboard or retain a current dashboard layout.</p>
+          <label class="layout-feature">
+            <span><input type="radio" name="layout" value="interactive" checked> <strong>Interactive Dashboard</strong> <span class="status-badge">Recommended</span><p>Compatible widgets update together from shared dashboard controls. The dashboard starts empty.</p></span>
+            <span class="layout-preview" aria-label="Illustrative interactive dashboard preview"><span></span><span></span><span></span></span>
+          </label>
+          <h3 style="margin-top:24px">Current dashboards — non-interactive</h3><p class="section-copy">Widgets retain their existing settings and behavior.</p>
+          <div class="legacy-layouts">
+            <label class="layout-choice"><input type="radio" name="layout" value="full-map"> Full Screen Map</label>
+            <label class="layout-choice"><input type="radio" name="layout" value="split-map"> Split Screen Map</label>
+            <label class="layout-choice"><input type="radio" name="layout" value="custom-grid"> Custom Grid</label>
+          </div>
+        </div>
+        <div data-step="3" hidden>
+          <h3>Access &amp; Project Assignment</h3><p class="section-copy">Choose who can use this dashboard and where it is available. Existing permissions always apply.</p>
+          <div class="access-options">
+            <button class="access-choice selected" data-access="Personal" aria-pressed="true"><strong>Personal</strong><br><span>Only you can access this dashboard.</span></button>
+            <button class="access-choice" data-access="Assigned" aria-pressed="false"><strong>Shared or assigned</strong><br><span>Make it available to eligible Project members.</span></button>
+          </div>
+          <div class="project-list" id="project-assignment" hidden>
+            <strong>Assign to Projects</strong>
+            <p class="section-copy">Eligible members of the selected Projects can view this dashboard according to their existing permissions.</p>
+            <label class="project-row">North Plant <input type="checkbox" checked></label>
+            <label class="project-row">South Plant <input type="checkbox" checked></label>
+            <label class="project-row">Field Operations <input type="checkbox"></label>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer"><button class="button tertiary" id="cancel-creation">Cancel</button><button class="button neutral" id="creation-back" disabled>Back</button><button class="button primary" id="creation-next" disabled>Next</button></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="save-overlay" hidden>
+    <section class="dialog compact" role="dialog" aria-modal="true" aria-labelledby="save-title">
+      <div class="dialog-body"><div class="success-icon">✓</div><h2 id="save-title">Dashboard saved</h2><p>Your interactive dashboard now appears in the Dashboards list. Its widgets and supported dashboard settings will be available when it is reopened.</p></div>
+      <div class="dialog-footer"><button class="button neutral" id="return-list">Back to dashboards</button><button class="button primary" id="open-dashboard">Open dashboard</button></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="autofit-confirm" hidden>
+    <section class="dialog compact" role="dialog" aria-modal="true" aria-labelledby="autofit-confirm-title" aria-describedby="autofit-confirm-description">
+      <div class="dialog-header"><h2 id="autofit-confirm-title">Replace manual layout?</h2></div>
+      <div class="dialog-body"><p id="autofit-confirm-description">Returning to Auto Fit will repack every widget using the selected row density. Your manual positions and full-row adjustments will be removed.</p></div>
+      <div class="dialog-footer"><button class="button neutral" id="cancel-auto-fit">Keep manual layout</button><button class="button primary" id="confirm-auto-fit">Use Auto Fit</button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="sr-status" id="live-status" aria-live="polite"></div>
+
+  <script>
+    const widgetDefinitions = {
+      tracker: { name: 'Device Tracker', icon: '◎', controls: ['scope'], minSpan: 4, compactMinSpan: 3 },
+      history: { name: 'History', icon: '⌁', controls: ['scope','time'], minSpan: 6, compactMinSpan: 6 },
+      collects: { name: 'Collects', icon: '▦', controls: ['scope','time','collect'], minSpan: 4, compactMinSpan: 3 },
+      camera: { name: 'Camera Stream', icon: '▶', controls: ['scope'], minSpan: 6, compactMinSpan: 4 },
+      command: { name: 'Command & Control', icon: '⌘', controls: ['scope'], minSpan: 6, compactMinSpan: 4 },
+      controller: { name: 'Controller', icon: '⌖', controls: ['scope'], minSpan: 4, compactMinSpan: 3 },
+      alerts: { name: 'Alerts', icon: '△', controls: ['scope','time'], minSpan: 4, compactMinSpan: 3 }
+    };
+
+    const state = { step: 1, access: 'Personal', widgets: [], widths: {}, baselineWidths: {}, expandedWidgets: {}, nextWidgetId: 1, preview: false, saved: false, adjusting: false, manualDirty: false, maxPerRow: 3, collectType: 'All' };
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => [...document.querySelectorAll(selector)];
+
+    function showToast(message) {
+      const toast = $('#toast');
+      toast.textContent = message;
+      toast.hidden = false;
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => { toast.hidden = true; }, 1800);
+    }
+
+    function openCreation() {
+      state.step = 1;
+      setAccess('Personal');
+      $('#dashboard-name').value = '';
+      $('#dashboard-description').value = '';
+      $('#creation-next').disabled = true;
+      $('#creation-overlay').hidden = false;
+      renderStep();
+      $('#dashboard-name').focus();
+    }
+
+    function renderStep() {
+      $$('[data-step]').forEach(panel => panel.hidden = Number(panel.dataset.step) !== state.step);
+      $$('[data-step-marker]').forEach(marker => {
+        const markerStep = Number(marker.dataset.stepMarker);
+        marker.classList.toggle('active', markerStep === state.step);
+        marker.classList.toggle('done', markerStep < state.step);
+        marker.querySelector('.step-number').textContent = markerStep < state.step ? '✓' : markerStep;
+      });
+      $('#creation-back').disabled = state.step === 1;
+      $('#creation-next').textContent = state.step === 3 ? 'Create dashboard' : 'Next';
+      $('#creation-next').disabled = state.step === 1 && !$('#dashboard-name').value.trim();
+    }
+
+    function enterEditor() {
+      const name = $('#dashboard-name').value.trim() || 'New interactive dashboard';
+      state.widgets = [];
+      state.widths = {};
+      state.baselineWidths = {};
+      state.expandedWidgets = {};
+      state.nextWidgetId = 1;
+      state.preview = false;
+      state.saved = false;
+      state.adjusting = false;
+      state.manualDirty = false;
+      state.maxPerRow = Number($('#auto-fit-density').value);
+      state.collectType = 'All';
+      $('#collect-type').value = 'All';
+      $('#dashboard-title').textContent = name;
+      $('#dashboard-subtitle').textContent = 'Interactive Dashboard · Unsaved changes';
+      $('#crumb-current').textContent = name;
+      $('#creation-overlay').hidden = true;
+      $('#list-screen').hidden = true;
+      $('#workspace-screen').hidden = false;
+      document.body.classList.remove('preview-mode');
+      document.body.classList.remove('adjustment-mode');
+      renderWidgets();
+    }
+
+    function renderPalette() {
+      const palette = $('#palette-list');
+      palette.innerHTML = Object.entries(widgetDefinitions).map(([type, def]) => {
+        const count = state.widgets.filter(widget => widget.type === type).length;
+        return `<button class="palette-item" data-add-widget="${type}" aria-label="Add ${count ? 'another ' : ''}${def.name} widget">
+          <span class="widget-symbol">${def.icon}</span><strong>${def.name}</strong><span class="palette-meta">${count ? `<span class="added-count">${count} added</span>` : ''}<span class="add-mark">+</span></span>
+        </button>`;
+      }).join('');
+      $$('[data-add-widget]').forEach(button => button.addEventListener('click', () => addWidget(button.dataset.addWidget)));
+    }
+
+    function addWidget(type) {
+      const id = `widget-${state.nextWidgetId++}`;
+      state.widgets.push({ id, type });
+      if (state.adjusting) {
+        const definition = widgetDefinitions[type];
+        const densitySpan = 12 / state.maxPerRow;
+        const minimum = state.maxPerRow === 4 ? definition.compactMinSpan : definition.minSpan;
+        state.widths[id] = Math.max(densitySpan, minimum);
+        state.baselineWidths[id] = state.widths[id];
+        state.manualDirty = true;
+      }
+      renderWidgets();
+      const count = state.widgets.filter(widget => widget.type === type).length;
+      const message = state.adjusting
+        ? `${widgetDefinitions[type].name}${count > 1 ? ` ${count}` : ''} added in the next available position.`
+        : `${widgetDefinitions[type].name}${count > 1 ? ` ${count}` : ''} added. Auto Fit updated the dashboard.`;
+      $('#live-status').textContent = message;
+      showToast(message);
+    }
+
+    function removeWidget(id) {
+      const widget = state.widgets.find(item => item.id === id);
+      if (!widget) return;
+      const name = widgetInstanceName(widget);
+      state.widgets = state.widgets.filter(item => item.id !== id);
+      delete state.widths[id];
+      delete state.baselineWidths[id];
+      delete state.expandedWidgets[id];
+      if (state.adjusting) state.manualDirty = true;
+      renderWidgets();
+      const message = state.adjusting ? `${name} removed from the manual layout.` : `${name} removed. Auto Fit updated the dashboard.`;
+      $('#live-status').textContent = message;
+      showToast(message);
+    }
+
+    function widgetInstanceName(widget) {
+      const matches = state.widgets.filter(item => item.type === widget.type);
+      const position = matches.findIndex(item => item.id === widget.id);
+      return `${widgetDefinitions[widget.type].name}${matches.length > 1 ? ` ${position + 1}` : ''}`;
+    }
+
+    function calculateAutoFitSpans() {
+      const spans = {};
+      const rows = [];
+      let row = [];
+      let used = 0;
+
+      state.widgets.forEach(widget => {
+        const definition = widgetDefinitions[widget.type];
+        const minimum = state.maxPerRow === 4 ? definition.compactMinSpan : definition.minSpan;
+        if (row.length && (row.length >= state.maxPerRow || used + minimum > 12)) {
+          rows.push(row);
+          row = [];
+          used = 0;
+        }
+        row.push({ id: widget.id, span: minimum });
+        used += minimum;
+      });
+      if (row.length) rows.push(row);
+
+      rows.forEach(items => {
+        let remaining = 12 - items.reduce((total, item) => total + item.span, 0);
+        while (remaining > 0) {
+          const smallest = items.reduce((best, item) => item.span < best.span ? item : best, items[0]);
+          smallest.span += 1;
+          remaining -= 1;
+        }
+        items.forEach(item => { spans[item.id] = item.span; });
+      });
+      return spans;
+    }
+
+    function autoFitDescription() {
+      const descriptions = {
+        1: 'Each widget fills a complete row.',
+        2: 'Rows pack up to two widgets and expand them to fill available space.',
+        3: 'Rows pack up to three widgets, respect content-safe minimums, and expand to fill available space.',
+        4: 'Rows pack up to four compatible widgets; content-heavy widgets retain safer minimum widths.'
+      };
+      return descriptions[state.maxPerRow];
+    }
+
+    function calculateLayoutRows() {
+      const autoSpans = calculateAutoFitSpans();
+      const rows = [];
+      let row = [];
+      let used = 0;
+      state.widgets.forEach(widget => {
+        const span = state.adjusting ? (state.widths[widget.id] || autoSpans[widget.id]) : autoSpans[widget.id];
+        if (row.length && used + span > 12) {
+          rows.push(row);
+          row = [];
+          used = 0;
+        }
+        row.push(widget.id);
+        used += span;
+        if (used === 12) {
+          rows.push(row);
+          row = [];
+          used = 0;
+        }
+      });
+      if (row.length) rows.push(row);
+      return rows;
+    }
+
+    function swapWidgets(firstId, secondId) {
+      const first = state.widgets.findIndex(widget => widget.id === firstId);
+      const second = state.widgets.findIndex(widget => widget.id === secondId);
+      if (first < 0 || second < 0) return false;
+      [state.widgets[first], state.widgets[second]] = [state.widgets[second], state.widgets[first]];
+      state.manualDirty = true;
+      return true;
+    }
+
+    function moveWidgetWithinRow(id, direction) {
+      const rows = calculateLayoutRows();
+      const row = rows.find(items => items.includes(id));
+      if (!row) return;
+      const from = row.indexOf(id);
+      const to = from + direction;
+      if (to < 0 || to >= row.length || !swapWidgets(id, row[to])) return;
+      const widget = state.widgets.find(item => item.id === id);
+      renderWidgets();
+      const message = `${widgetInstanceName(widget)} moved ${direction < 0 ? 'left' : 'right'} within its row.`;
+      $('#live-status').textContent = message;
+      showToast(message);
+    }
+
+    function moveWidgetToRow(id, direction) {
+      const rows = calculateLayoutRows();
+      const rowIndex = rows.findIndex(items => items.includes(id));
+      const targetRowIndex = rowIndex + direction;
+      if (rowIndex < 0 || targetRowIndex < 0 || targetRowIndex >= rows.length) return;
+      const position = rows[rowIndex].indexOf(id);
+      const targetRow = rows[targetRowIndex];
+      const targetId = targetRow[Math.min(position, targetRow.length - 1)];
+      if (!swapWidgets(id, targetId)) return;
+      const widget = state.widgets.find(item => item.id === id);
+      renderWidgets();
+      const message = `${widgetInstanceName(widget)} moved to the ${direction < 0 ? 'previous' : 'next'} row.`;
+      $('#live-status').textContent = message;
+      showToast(message);
+    }
+
+    function toggleWidgetWidth(id) {
+      const widget = state.widgets.find(item => item.id === id);
+      if (!widget) return;
+      const definition = widgetDefinitions[widget.type];
+      const currentSpan = state.widths[id] || calculateAutoFitSpans()[id] || definition.minSpan;
+      if (currentSpan === 12) {
+        state.widths[id] = state.baselineWidths[id] || definition.minSpan;
+        delete state.expandedWidgets[id];
+      } else {
+        state.baselineWidths[id] = currentSpan;
+        state.widths[id] = 12;
+        state.expandedWidgets[id] = true;
+      }
+      state.manualDirty = true;
+      renderWidgets();
+      const message = `${widgetInstanceName(widget)} changed to ${state.widths[id] === 12 ? 'full-row' : 'its previous width'}.`;
+      $('#live-status').textContent = message;
+      showToast(message);
+    }
+
+    function setAdjustmentMode(enabled) {
+      if (enabled) {
+        state.expandedWidgets = {};
+        const currentSpans = calculateAutoFitSpans();
+        state.widgets.forEach(widget => {
+          state.widths[widget.id] = currentSpans[widget.id];
+          state.baselineWidths[widget.id] = currentSpans[widget.id];
+        });
+      }
+      state.adjusting = enabled;
+      state.manualDirty = false;
+      document.body.classList.toggle('adjustment-mode', enabled);
+      $('#layout-status').textContent = enabled ? 'Manual adjustment' : 'Auto Fit';
+      $('#auto-fit-density').disabled = false;
+      $('#auto-fit-density').title = enabled ? 'Change the manual row-density baseline while retaining widget order and full-row adjustments' : '';
+      $('#adjust-layout').textContent = enabled ? 'Use Auto Fit' : 'Adjust layout';
+      $('#layout-note').innerHTML = enabled
+        ? `<strong>Manual adjustment enabled</strong><span>${densityLabel()} is the row baseline. Use left/right within a row, up/down between rows, or make a widget full-row. New widgets use the next available position. Drag-and-drop is not included in this MVP.</span>`
+        : `<strong>✓ Auto Fit is on</strong><span>${autoFitDescription()}</span>`;
+      if (!enabled) {
+        state.widths = {};
+        state.baselineWidths = {};
+        state.expandedWidgets = {};
+      }
+      renderWidgets();
+    }
+
+    function densityLabel() {
+      const option = $('#auto-fit-density').options[$('#auto-fit-density').selectedIndex];
+      return option.text;
+    }
+
+    function requestLayoutModeChange() {
+      if (!state.adjusting) { setAdjustmentMode(true); return; }
+      if (!state.manualDirty) { setAdjustmentMode(false); return; }
+      $('#autofit-confirm').hidden = false;
+      $('#cancel-auto-fit').focus();
+    }
+
+    function setAccess(access) {
+      state.access = access;
+      $$('[data-access]').forEach(choice => {
+        const selected = choice.dataset.access === access;
+        choice.classList.toggle('selected', selected);
+        choice.setAttribute('aria-pressed', String(selected));
+      });
+      $('#project-assignment').hidden = access !== 'Assigned';
+    }
+
+    function widgetContent(type) {
+      if (type === 'controller') return `<div class="map"><span class="map-pin pin-a"></span><span class="map-pin pin-b"></span><span class="map-pin pin-c"></span><div class="map-note"><strong>3 devices</strong><br>Following dashboard scope</div></div>`;
+      if (type === 'history') return `<div class="widget-content"><div class="history-meta"><span>Pressure · PSI</span><span class="history-time">Last 30 Minutes</span></div><div class="history-chart"><span style="height:42%"></span><span style="height:56%"></span><span style="height:48%"></span><span style="height:72%"></span><span style="height:64%"></span><span style="height:88%"></span></div></div>`;
+      if (type === 'tracker') return `<div class="widget-content device-list"><div class="data-row"><span><strong>Yard Tracker 14</strong><small>Updated 1 minute ago</small></span><span class="status-badge">Moving</span></div><div class="data-row"><span><strong>Vehicle Tracker 08</strong><small>Updated 3 minutes ago</small></span><span class="status-badge">Stopped</span></div><div class="data-row"><span><strong>Field Tracker 03</strong><small>Updated 6 minutes ago</small></span><span class="status-badge">Moving</span></div></div>`;
+      if (type === 'alerts') return `<div class="widget-content alert-list"><div class="alert-row"><strong>Geofence exit</strong><small>Yard Tracker 14 · 8 minutes ago</small></div><div class="data-row"><span><strong>Low battery</strong><small>Field Tracker 03 · 18 minutes ago</small></span><span>Assigned</span></div><div class="data-row"><span><strong>Speed threshold</strong><small>Vehicle Tracker 08 · 26 minutes ago</small></span><span>Resolved</span></div></div>`;
+      if (type === 'collects') {
+        const collects = [
+          { type: 'Photo', time: '14:28' },
+          { type: 'Video', time: '14:16' },
+          { type: 'Audio', time: '14:03' },
+          { type: 'Photo', time: '13:52' },
+          { type: 'Telemetry', time: '13:44' },
+          { type: 'Video', time: '13:31' }
+        ].filter(item => state.collectType === 'All' || item.type === state.collectType);
+        return `<div class="widget-content"><div class="collect-grid" aria-label="Collects filtered by ${state.collectType}">${collects.map(item => `<div class="collect-item"><strong>${item.type}</strong><br><small>${item.time}</small></div>`).join('') || '<p class="section-copy">No collects match this type.</p>'}</div></div>`;
+      }
+      if (type === 'camera') return `<div class="widget-content"><div class="media-strip">${['Gate Camera 02','Pump Camera 07','Yard Camera 14','Dock Camera 21'].map((name,i) => `<div class="media-card"><div class="media-preview">▶ CAM ${String(i+2).padStart(2,'0')}</div><div class="media-meta"><strong>${name}</strong><br><small>● Online</small></div></div>`).join('')}</div></div>`;
+      return `<div class="widget-content"><div class="command-strip">${['Pump Controller 07','Gate Controller 02','Field Unit 14'].map(name => `<div class="command-card"><strong>${name}</strong><br><small>Available commands respect current permissions.</small><button class="button secondary">Choose command</button></div>`).join('')}</div></div>`;
+    }
+
+    function renderWidgets() {
+      renderPalette();
+      $('#empty-state').hidden = state.widgets.length > 0;
+      const autoSpans = calculateAutoFitSpans();
+      const layoutRows = calculateLayoutRows();
+      $('#widget-grid').innerHTML = state.widgets.map((widget, index) => {
+        const { id, type } = widget;
+        const def = widgetDefinitions[type];
+        const name = widgetInstanceName(widget);
+        const span = state.adjusting ? (state.widths[id] || autoSpans[id]) : autoSpans[id];
+        const isWide = span === 12;
+        const widthToggleDisabled = isWide && state.baselineWidths[id] === 12;
+        const rowIndex = layoutRows.findIndex(row => row.includes(id));
+        const rowPosition = layoutRows[rowIndex].indexOf(id);
+        const rowLength = layoutRows[rowIndex].length;
+        return `<article class="widget ${isWide ? 'wide' : ''}" data-widget-id="${id}" data-widget-type="${type}" data-grid-span="${span}" style="grid-column: span ${span}">
+          <div class="widget-header"><div class="widget-title"><span class="widget-icon">${def.icon}</span>${name}${type === 'camera' ? '<span class="status-badge">3 applicable devices</span>' : ''}</div>
+          <div class="widget-tools"><button class="icon-button" aria-label="More ${name} actions">⋯</button><button class="icon-button editor-only" data-remove-widget="${id}" aria-label="Remove ${name}" title="Remove widget">×</button></div></div>
+          <div class="adjustment-controls" role="toolbar" aria-label="Adjust ${name} position and width">
+            <button class="icon-button" data-move-left="${id}" aria-label="Move ${name} left within its row" title="Move left" ${rowPosition === 0 ? 'disabled' : ''}>←</button>
+            <button class="icon-button" data-move-up="${id}" aria-label="Move ${name} to the previous row" title="Move to previous row" ${rowIndex === 0 ? 'disabled' : ''}>↑</button>
+            <button class="icon-button" data-move-down="${id}" aria-label="Move ${name} to the next row" title="Move to next row" ${rowIndex === layoutRows.length - 1 ? 'disabled' : ''}>↓</button>
+            <button class="icon-button" data-move-right="${id}" aria-label="Move ${name} right within its row" title="Move right" ${rowPosition === rowLength - 1 ? 'disabled' : ''}>→</button>
+            <button class="icon-button" data-toggle-width="${id}" aria-label="${widthToggleDisabled ? `${name} already fills the row` : `Make ${name} ${isWide ? 'its previous width' : 'full row'}`}" title="${widthToggleDisabled ? 'Already full row at this density' : isWide ? 'Restore previous width' : 'Make full row'}" ${widthToggleDisabled ? 'disabled' : ''}>↔</button>
+          </div>${widgetContent(type)}</article>`;
+      }).join('');
+      $$('[data-remove-widget]').forEach(button => button.addEventListener('click', () => removeWidget(button.dataset.removeWidget)));
+      $$('[data-move-left]').forEach(button => button.addEventListener('click', () => moveWidgetWithinRow(button.dataset.moveLeft, -1)));
+      $$('[data-move-right]').forEach(button => button.addEventListener('click', () => moveWidgetWithinRow(button.dataset.moveRight, 1)));
+      $$('[data-move-up]').forEach(button => button.addEventListener('click', () => moveWidgetToRow(button.dataset.moveUp, -1)));
+      $$('[data-move-down]').forEach(button => button.addEventListener('click', () => moveWidgetToRow(button.dataset.moveDown, 1)));
+      $$('[data-toggle-width]').forEach(button => button.addEventListener('click', () => toggleWidgetWidth(button.dataset.toggleWidth)));
+      updateControls();
+    }
+
+    function updateControls() {
+      const activeControls = new Set(state.widgets.flatMap(widget => widgetDefinitions[widget.type].controls));
+      $('#dashboard-controls').hidden = state.widgets.length === 0;
+      $('#scope-control').hidden = !activeControls.has('scope');
+      $('#time-control').hidden = !activeControls.has('time');
+      $('#collect-control').hidden = !activeControls.has('collect');
+    }
+
+    function setPreview(preview) {
+      state.preview = preview;
+      document.body.classList.toggle('preview-mode', preview);
+      $('#preview-dashboard').textContent = preview ? 'Edit dashboard' : 'Preview';
+      $('#back-dashboards').hidden = !preview;
+      $('#dashboard-subtitle').textContent = preview ? 'Interactive Dashboard · Preview' : `Interactive Dashboard · ${state.saved ? 'Saved' : 'Unsaved changes'}`;
+    }
+
+    function showList() {
+      $('#workspace-screen').hidden = true;
+      $('#list-screen').hidden = false;
+      $('#crumb-current').textContent = 'All dashboards';
+      document.body.classList.remove('preview-mode');
+    }
+
+    $('#new-dashboard').addEventListener('click', openCreation);
+    $('#dashboard-name').addEventListener('input', renderStep);
+    $('#cancel-creation').addEventListener('click', () => { $('#creation-overlay').hidden = true; });
+    $('#creation-back').addEventListener('click', () => { state.step -= 1; renderStep(); });
+    $('#creation-next').addEventListener('click', () => {
+      if (state.step < 3) { state.step += 1; renderStep(); return; }
+      const selectedLayout = $('input[name="layout"]:checked').value;
+      if (selectedLayout !== 'interactive') { $('#creation-overlay').hidden = true; showToast('Current dashboard layout retained in its existing flow.'); return; }
+      enterEditor();
+    });
+    $$('[data-access]').forEach(button => button.addEventListener('click', () => setAccess(button.dataset.access)));
+    $$('[data-quick-add]').forEach(button => button.addEventListener('click', () => addWidget(button.dataset.quickAdd)));
+    $('#preview-dashboard').addEventListener('click', () => setPreview(!state.preview));
+    $('#adjust-layout').addEventListener('click', requestLayoutModeChange);
+    $('#cancel-auto-fit').addEventListener('click', () => { $('#autofit-confirm').hidden = true; $('#adjust-layout').focus(); });
+    $('#confirm-auto-fit').addEventListener('click', () => { $('#autofit-confirm').hidden = true; setAdjustmentMode(false); $('#adjust-layout').focus(); showToast('Auto Fit restored and manual layout adjustments removed.'); });
+    $('#auto-fit-density').addEventListener('change', event => {
+      const expandedWidgets = new Set(Object.keys(state.expandedWidgets));
+      state.maxPerRow = Number(event.currentTarget.value);
+      if (state.adjusting) {
+        const updatedSpans = calculateAutoFitSpans();
+        state.widgets.forEach(widget => {
+          state.baselineWidths[widget.id] = updatedSpans[widget.id];
+          state.widths[widget.id] = expandedWidgets.has(widget.id) ? 12 : updatedSpans[widget.id];
+        });
+        state.manualDirty = true;
+        $('#layout-note').innerHTML = `<strong>Manual adjustment enabled</strong><span>${densityLabel()} is the row baseline. Widget order and full-row adjustments are retained. New widgets use the next available position. Drag-and-drop is not included in this MVP.</span>`;
+      } else {
+        state.widths = {};
+        state.baselineWidths = {};
+        $('#layout-note').innerHTML = `<strong>✓ Auto Fit is on</strong><span>${autoFitDescription()}</span>`;
+      }
+      renderWidgets();
+      showToast(state.adjusting
+        ? `Manual row density updated to ${event.currentTarget.options[event.currentTarget.selectedIndex].text}.`
+        : `Auto Fit updated to ${event.currentTarget.options[event.currentTarget.selectedIndex].text}.`);
+    });
+    $('#cancel-editor').addEventListener('click', showList);
+    $('#back-dashboards').addEventListener('click', showList);
+    $('#save-dashboard').addEventListener('click', () => {
+      state.saved = true;
+      $('#new-row').hidden = false;
+      $('#new-row-name').textContent = $('#dashboard-title').textContent;
+      $('#new-row-access').textContent = state.access;
+      $('#all-count').textContent = '5';
+      $('#personal-count').textContent = state.access === 'Personal' ? '3' : '2';
+      $('#save-overlay').hidden = false;
+    });
+    $('#return-list').addEventListener('click', () => { $('#save-overlay').hidden = true; showList(); });
+    $('#open-dashboard').addEventListener('click', () => { $('#save-overlay').hidden = true; setPreview(true); $('#dashboard-subtitle').textContent = 'Interactive Dashboard · Saved just now'; });
+    $('#open-saved').addEventListener('click', () => { $('#list-screen').hidden = true; $('#workspace-screen').hidden = false; $('#crumb-current').textContent = $('#dashboard-title').textContent; setPreview(true); });
+    $('#scope-control').addEventListener('click', () => { $('#scope-popover').hidden = !$('#scope-popover').hidden; });
+    $('#close-scope').addEventListener('click', () => { $('#scope-popover').hidden = true; });
+    $('#cancel-scope').addEventListener('click', () => { $('#scope-popover').hidden = true; });
+    $('#apply-scope').addEventListener('click', () => { $('#scope-popover').hidden = true; showToast('Shared scope applied to compatible widgets.'); });
+    $('#time-range').addEventListener('change', event => {
+      const next = event.currentTarget.value;
+      $$('.history-time').forEach(historyTime => { historyTime.textContent = next; });
+      showToast('Shared time updated. New data continues to appear within this range.');
+    });
+    $('#collect-type').addEventListener('change', event => {
+      state.collectType = event.currentTarget.value;
+      renderWidgets();
+      showToast('Collect Type filter applied.');
+    });
+
+    renderPalette();
+  </script>
+</body>
+</html>
