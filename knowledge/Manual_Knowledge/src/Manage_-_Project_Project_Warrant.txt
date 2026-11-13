@@ -1,0 +1,136 @@
+Project Warrant
+Emty stay 
+Check breadcrumb Show đúng Spaces > Project 2 (Name này lấy trong Setting > Access control > Custom project > Plural name) > Project Name 
+Quick action favorite với coppy passwork dóng với test case trong project > alert
+List data and show Hide column
+- Show những column như trên hình, check show/hide những column nào thì list cx sẽ ẩn hiện như vậy
+- Có thể sort all column 
+- Search work như hình
+- Search không có data show messga như hình
+- Item pere page, pageing 
+- Qucik action and toolbar when select 1 warrant show delete and edit 
+- Khi chọn 2 warrant trở lên in toolbar sẽ không hiện button nào 
+- Column Start date và end date sẽ show data theo format data time trong setting > greneral > Data & time 
+Filter 
+- Statuts is Expired khi start date và end date bé hơn ngày hiện tại
+- Status is activate khi start date <= ngày hiên tại <= end date, or  start date and end date >= ngày hiện tại
+Create warrant 
+From create  và các requite field
+- Detail
+- Recipiens
+* From detail 
+- Field Name: user có thể nhập trùng name 
+- Field Tagger label show theo name trong  Setting > Access control > Custom target > Singular name
+- Field Target: Show list target có status is Activate in project 
++ Có thể chọn 1 hoặc nhiều targer 
++ When chọn target những device được assign to target đó sẽ auto check và show trong device, user có thể uncheck device đó hoặc chọn thêm những device khác 
+- Field Device: Show những device có mode is smartphone, smartwatch, tracker and have status is activate and inactivate
++ Search by device name 
++ Search không có data show message như hình
++ Use không chọn device vẫn có thể  Crate/ edit warrant
+- Field Time Zone: Default show theo time zone của user 
++ Có thể bấm button clear để xóa và chọn time zone khác nhưng chỉ single select
+- Field Valid From, Valid to Show theo format time in setting > Date & time
+ + Không được nhập vaild to bé hơn vaild from
++ If nhập valid from trước thì cx không được nhập valid to lớn hơn vailid from 
++ When chọn ngày Valid to nhập warrant Day, Valid to sẽ auto được điền dựa vào ngày valid to và cộng thêm số ngày warrant day
+- Checkbox Adjust for daylight saving time default check or uncheck dựa vào Setting >  General > Date & Time  > Toggle Respect Daylight Saving Time
+ -  Field Reminders  show các option sau
++  If chọn reminder is None thì Recipient không cần có người nhận vẫn có thể save, Còn chọn khác None thì Recipent it nhất phải có 1 người nhận mới được save 
++ If reminder is 3 thì nếu còn 3 ngày nửa want bị expire(ngày expire là ngày Valid to) thì trong 3 ngày đó ngày nào hệ thống cũng sẽ gửi 1 email tới user đó  VD: Ngày valid to là 20/12/2026 thì ngày 20,19,18,17 / 12/2026 sẽ gửi email đến user được nhập trong recipient  
+- Toggle deactivate device 
++ When bật toggle thì when warrant expire thì device sẽ bị inactivate, nhưng nếu device đó cùng nằm trong 2 warrant và 2 wanrrant đó overlap với nhau và wanrrant kia vẫn đang activate thì device đó sẽ không bị deactivate cho tới khi wanrrant còn lại expire 
+- Ability for a device on an expiring warrant to remain active if the device is on an active overlapping warrant
+Active warrant means that the deal's start date <= current date and the end date is >= the current date. If a warrant is entirely in the past or entirely in the future (i.e. not active), it should be not be considered as overlapping.
+Examples:
+Overlapping Warrants:
+Warrant
+	From
+	To
+	1
+	1/1/2026 0:00
+	1/31/2026 23:59
+	2
+	1/15/2026 0:00
+	2/16/2026 23:59
+Non-Overlapping Warrants:
+Warrant
+	From
+	To
+	1
+	1/1/2026 0:00
+	1/31/2026 23:59
+	2
+	2/2/2026 0:00
+	2/28/2026 23:59
+- Toggle Disable Live Tracking on Expiry Toggle Only show Khi device chọn mode is device models TG-300, TG-302, ST825 
+When "Disable Live Tracking on Expiry" is On 
+"Deactivate Device on Expiry" is set to On and disabled
+FIELDS
+Component: Switch
+Text label: Disable Live Tracking on Expiry
+Default: Off
+Visibility: Only shown for device models TG-300, TG-302, ST825 
+Placement: Above "Deactivate on Expiry"
+*From Recipient
+- User:  wheb search sẽ show all user in workspace, when chọn 1 user sẽ được add user đó add vô Recipients
++ When nhập sai user show message
+-  Mobille Number, Email Address: Show message error when nhập không hợp lệ
+-
+- Setting > SMS > is Warning. Recipien nhập số phone không hợp lệ show các message sau, nhưng khi clicks ra ngoài hoặc enter các số phone vẫn sẽ được nhập vô Recipien 
+- Setting > SMS > is Strict. Recipien nhập số phone không hợp lệ show các message sau, nhưng khi clicks ra ngoài hoặc enter các số phone sẽ không thể được add vô recipient nào nhập số hợp lệ thì mới được add vô recipent 
+Setting > SMS > is Disabled. Recipien nhập số phone không hợp lệ sẽ không show các message, và khi clicks ra ngoài hoặc enter các số phone sẽ show trong recipient 
+Edit warrant 
+- Show from có các field dóng create warrant và user có thể edit all field
+- When edit warrant expire  mà có device overlap trong warant activate user edit time là ngày trong quá khứ và bật toggler Deactivate device thì sẽ show 1 dialog  thông báo (time nằm trong khoản overlap mới show message)
+- Task của function này
+Ability to notify a user that some devices are on another active warrant when the user expires a warrant
+Expiring a warrant means updating the end date to be in the past
+Active warrant means that the deal's start date <= current date and the end date is >= the current date. If a warrant is entirely in the past or entirely in the future (i.e. not active), it should be not be considered as overlapping.
+This user message only occurs when the Deactivate Device(s) on Expiry toggle is set to on
+The message appears when updating the End date (either directly or by updated the Start Date or the Warrant Days)
+UI/UX:
+Component: Dialog Box
+Title: No title
+Text: This warrant has devices that are on another overlapping active warrant. Those devices will remain active
+Buttons:
+Save → Closes the dialog box and saves the warrant
+Cancel --> Closes the dialog box without saving the warrant
+-If edit or create warrant chọn tagert và wanrrant vẫn còn activare when edit device trong device detail > change tagert to tager được chọn trong warrant thì sẽ show message sau đây và bấm oki device sẽ auto được thêm vào wanrrant 
+- Task của function này
+Ability to detect when a Target is assigned to a Device in Device Details
+Ability to detect when the Target on a Device is changed to a different Target
+Ability to identify active warrants associated with the selected Target
+Ability to prompt the user to assign the Device to an active warrant when saving Device Details
+Ability for the user to accept or decline assigning the Device to a warrant
+Ability to assign the device to the latest applicable warrant if the user accepts
+Ability to automatically determine the latest active warrant when multiple active warrants exist for the Target
+Ability to avoid prompting if the Device is already associated with the applicable warrants
+Access Points:
+Manage > Devices > [Device] > Device Details > Target
+Projects > [Project] > Devices > [Device] > Device Details > Target
+UI/UX
+Component: Device Details
+Field: Target
+Action:
+Prompt is triggered when:
+A Target is newly assigned to a Device AND the Target has one or more active warrants
+The Target on a Device is changed to a different Target and the new Target has one or more active warrants
+Prompt is NOT triggered when:
+The Target is removed
+The selected Target has not active warrants
+The Device is already associated with applicable warrants
+Prompt Behavior
+Condition: If one or more active warrant exists
+(Active warrants are those where the current date falls between Valid From and Valid To)
+Text: This target has an active warrant. Would you like to assign this device to the warrant?
+Actions:
+Assign Device
+Device is added to the selected warrant
+Skip
+No changes are made to warrant associations
+Warrant Selection Behavior
+If one active warrant exists for the Target, the warrant is used
+If multiple active warrants exist for the Target, the system selects the latest active warrant
+The latest active warrant is the warrant with the most recent Valid To date
+Edit warrant > Recipient > nếu user đã inactivate sẽ show message

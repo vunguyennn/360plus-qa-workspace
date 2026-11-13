@@ -1,0 +1,24 @@
+  Q-032 | Những workspace users nào được tính vào Total Selected và tại thời điểm nào? | TC-220
+Include all workspace users gồm tất cả users đang Active? Còn user Inactive/Disabled thì sẽ ko được count vào Total Selected
+  Q-033 | Workspace smartphones được tính vào Mobile App (Push) theo device hay mobile login? | TC-221
+  Option A — Theo registered Smartphone: Mobile App (Push) = 3, gồm cả smartphone chưa đăng nhập.
+  Q-034 | Khi bật cả hai checkbox, xử lý overlap trong Total Selected và Estimated Reach như thế nào? | TC-222, TC-223
+overlap giữa các recipient sources vẫn được cộng theo type trong Review. Khi chọn cả hai checkbox, step review vẫn cộng tất cả users và smartphones ở step review
+Estimated Reach tạm thời con số always 100% vì lúc add recipients hiện tại ko tính là recipients sẽ ko nhận đc events
+  Q-035 | Khi bỏ chọn một checkbox, hệ thống loại recipients tương ứng và giữ recipients chọn riêng như thế nào? | TC-224, TC-226
+Expected Result đề xuất — cần bạn xác nhận
+Chọn riêng User A
+	1 recipient
+	Bật Include all users
+	5 recipients
+	Bỏ chọn Include all users
+	1 recipient
+	Cách này đúng expected
+  Q-036 | Save as Draft có lưu và khôi phục trạng thái hai checkbox cùng recipient expansion khi Edit không? | TC-227, TC-228
+The "Include all workspace users" checkbox remains selected when the saved Draft is reopened for editing.
+Tuy nhiên còn một tình huống khác: Draft được lưu khi có 5 users, sau đó workspace có thêm một user.
+Khi mở Draft để Edit, số recipients nên là 5 hay 6? Là 6 mới đúng nhé
+The "Include all workspace smartphones" checkbox remains selected when the saved Draft is reopened for editing.
+Cùng với rule của users Draft được lưu khi có 5 smartphone, sau đó workspace có thêm một smartphone. 6 mới đúng nhé
+  Q-011 | Xác nhận data-testid và build triển khai cho Date Range/status cards | TC-009–022
+  Q-019 | Xác minh recipient mapping, mobile login và fixture thực tế trước khi chạy delivery/Activity | Các case delivery/Activity liên quan

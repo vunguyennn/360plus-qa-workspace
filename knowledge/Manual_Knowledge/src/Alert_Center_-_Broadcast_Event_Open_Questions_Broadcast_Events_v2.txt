@@ -1,0 +1,15 @@
+  Q-001 | Helper text khi tất cả delivery channels Off có còn bắt buộc không? | TC-063
+Ko có helper text
+  Q-002 | Security Role/AD Group members được resolve tại creation hay send time? | TC-080
+Tại creation
+  Q-010 | Canceled event sau đó được gửi và chuyển Active có phải lỗi lifecycle? | TC-155
+Lỗi cycle
+  Q-011 | Tên data-testid mới và build triển khai? | TC-010
+  Q-012 | Hành vi ẩn menu hoặc từ chối truy cập với user không có quyền Broadcast Event Management? | TC-003
+ẩn menu 
+  Q-017 | Error message và thời điểm validation cho past schedule? | TC-109
+khi nhập past schedule so với UTC của user đang sử dụng thì show
+  Q-019 | Xác nhận recipient mapping, mobile login và response fixtures trước khi gửi. | TC-107, TC-108, TC-143, TC-160
+  Q-023 | Date/Time format và cách hiển thị UTC offset chính xác? | TC-157
+  Q-026 | Single Selection không có answer options sẽ disable Add Question hay hiển thị lỗi Invalid Answers? | TC-072
+sẽ bị disable button add question

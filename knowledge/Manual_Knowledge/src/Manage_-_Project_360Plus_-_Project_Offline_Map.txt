@@ -1,0 +1,35 @@
+﻿Go to Project List in manage or Project in main menu
+Select a Project to Open detail
+Expand Project sub menu > select Offline tab
+In the secondary toolbar, Breadcrumb show “Project singular” based on Setting at 1 and show Project name at 2.- When hover on Space: show tooltip “Space”; click on Space, navigate to “[url]/aware/manage/projects”- When hover on Project (1): show tooltip; click on (1), navigate to “[url]/aware/manage/projects”- When hover on project Name (2):show tooltip; click on (2), navigate to “[url]/aware/projects/project/[projectId]/[page]”
+At the secondary toolbar, Show icon Export Project Data, show a tooltip when hovering; and the three-dot icon, show tooltip Quick Action when hovering. - When clicking Quick Action, show a menu that includes Favorite and Copy Project Password
+Export Project Data: Check test case in Export Project Data sheet
+Favorite: - When selected, menu will close, new favorite show in Primary toolbar with “Project name” and show snack bar in the left. When reopen menu is reopened, Favorite changes to Unfavorite. - My favorite show in Smart Search > “Show Favorite”. Check smart search feature and Favorite future sheets- When click on My favorite show on Primary toolbar, will go to this page- When Click Unfavorite, menu will close, and my favorite item in primary toolbar will hide and show snack bar in the left. When reopen menu Unfavorite change to Favorite. 
+Copy Project Password:- Menu show Copy [ProjectSingularName in Setting] Password- When clicking, show snack bar and the password in Password field copied- Can Paste anywhere to recheck the copied password
+Project Offline map check navigation, breadcrumb, export project data, favorite, filter ( filter data, filter count, clear) giống ở Phần Project –Details, Project - Notes
+Create Offline map
+Edit offline map
+Confirm delete 1 or more item
+NOTE IN CHECK LIST FOR OFFLINE MAP
+12.4 Offline Map
+	   - Make sure user can turn On/ Off toggle " Offline Map " in Portal > Workspace > Configuration > Offline Maps     - If toggle  " Offline Map " is ON  , make sure Offilne Map will be display in Project > Setting     - If toggle "Offline Map" is OFF , mak sure Offline Map will be hide in Project > Setting 
+	12.4.1 Create Offline Maps - Enter Name , Search, Min/Max Zoom, Map Style - Zoom in/ Zoom out , User location, Create/Edit/Delete area on Map - Click SAVE
+	Make sure: - Create offline map successfully , offline map will be show on grid - Name is require + If the name was used in the Project that will show red message "The Name is already in use." - Search by address, latitude and longitude or place + When searching the location and clicking on the selected location, the map will focus on the searched location - Estimated Tiles : Default is Disable + If over 6,000 estimated tiles display. Show Error: "Over maximum of 6,000." + If no area selected. Error: "No area selected." + Estimated number of tiles based on the area drawn on the map - Min Zoom : Default is 0 , can choose any option in the dropdown list + If Min zoom must be lower than max zoom.Show  red message : "Min zoom must be less than max zoom." - Max zoom : Default is 15 , can choose any option in the dropdown list - Map Style :  Default is Street , can choose any option in the dropdown list - Can zoom out/ zoom in successfully - Click User Location , the location on the map will be in focus - When create area on map , button edit/delete area will be show on map - Can edit/delete area successfully
+	12.4.2 Edit Offline Maps
+	Make sure: - Edit Offline Map successfully - All field will be updated - Offline map will be show on grid
+	12.4.3 Search by offline map name
+	Make sure - Search will show the correct result and will be show on grid 
+	12.4.4 Show/Hide column 
+	Make sure - Show/ Hide column successfully - Column on grid will match with show/hide column 
+	12.4.5 Sort by Name , Map style , Created date
+	Make sure - Offline map will be sort successfully - Make sure Name is default sort and sort is remembered between usage and sessions.
+	12.4.6 Delete
+	Make sure - Delete successfully - Offline map will not show on grid
+	12.4.7 Check Quick Action
+	Make sure - When clicking on quick action shows  buttons that match the buttons in the toolbar
+	12.4.8 Filter by Create
+	Make sure - Offline map will be show on grid match with filter  - Make sure display Numberic Info Badge, Check more detail in Numberic Info badge Sheet. 
+	12.4.9 Reorder column
+	Make sure: - The column is moved to new place successfully - This would only apply to columns that are not sticky, e.g., user should not be able to reorder the Selection and Quick Actions columns. - Assuming the Table Columns use the same data array as the Show/Hide Columns list, the Show/Hide Columns list should always match the Table Columns order. - For any tables that allow Export, the table order in the exported file should match the table order in the shared table component. - Like with the Show/Hide Column controls, this feature should be persisted as a user setting.
+	12.4.10 Export - CSV - Excel - JSON
+	Make sure: - User can export : CSV , Excel, JSON  - Make sure export successful Note: -  If user turn on toggle include deader. When user export excel will show header match with toggle turn on on setting > report > include header.

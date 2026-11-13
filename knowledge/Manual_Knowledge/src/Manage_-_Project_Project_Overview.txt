@@ -1,0 +1,140 @@
+Project Overview
+Emty status 
+Infor Alert 
+-  Show những collect nằm trong project đó 
+-  Only show Alert trong 14 ngày, Nhũng alert quá 14 ngày sẽ không show
+- Info Alerts Widget layout will consist of a "header with title and search" and a "body region containing a three-line list with leading icon."
++ Line 1 = [Rule Title] + middle dot + [Date] + at + [Timestamp]
++ Line 2 = [Rule Message]
++ Line 3 = [Rule Status]
+note: [Date] get by format: Today, Yesterday, name of day going back 7 days, tháng ngày 
+- Info alert is on the left
+- Sẽ Sắp xếp theo time từ mới nhất đến củ nhất 
+- Search by device, rule title, trigger, or trigger condition
+When click vô 1 alert sẽ navigation to project > alert detail. When back lại sẽ về lại project >overview or when bấm vào project name trên breadcrumb sẽ quay về lại project > overview 
+- Search by device, rule title, trigger, or trigger condition
+-  When không có data sẽ không thể search button search is gray-out 
+- Search sai từ khóa show message 
+Action Alert 
+-  Show những collect nằm trong project đó 
+-  Only show Alert trong 14 ngày, Nhũng alert quá 14 ngày sẽ không show
+- Info Alerts Widget layout will consist of a "header with title and search" and a "body region containing a three-line list with leading icon."
++ Line 1 = [Rule Title] + middle dot + [Date] + at + [Timestamp]
++ Line 2 = [Rule Message]
++ Line 3 = [Rule Status]
+note: [Date] get by format: Today, Yesterday, name of day going back 7 days, tháng ngày 
+- Info alert is on the left
+When click vô 1 alert sẽ navigation to project > alert detail. When back lại sẽ về lại project >overview or when bấm vào project name trên breadcrumb sẽ quay về lại project > overview 
+- Sẽ Sắp xếp theo time từ mới nhất đến củ nhất and sắp xếp theo status Unassigned, Assign, Review, Resolve (New review được bật trong setting >  Alert ) 
+- When user click vào 1 alert có status is unassign >  navigation alert detail bấm assign to me or assign to user alert sẽ được chuyển trạng thái về Assigne và alert sẽ chuyển thành màu amber. When click back lại thì project > overview > Action alert alert đó cx chuyển thành màu amber và chang status to Assign 
+- When user click vào 1 alert có status is assign >  navigation alert detail bấm Review Alert sẽ được chuyển trạng thái về Review và alert sẽ chuyển thành màu amber. When click back lại thì project > overview > Action alert alert đó cx chuyển thành màu amber và chang status to Review 
+- When alert được assign mới vó thể review alert
+- When user click vào 1 alert có status is Asign or review >  navigation alert detail bấm Resolve Alert sẽ được chuyển trạng thái về Resolve và alert sẽ chuyển thành màu green. When click back lại thì project > overview > Action alert alert đó cx chuyển thành màu green và chang status to Resolve
+-  Search by device, rule title, trigger, or trigger condition
+-  When không có data sẽ không thể search button search is gray-out 
+-  Search sai từ khóa show message 
+File widget
+- Search by files name
+- Search không có data 
+Upload File 
+- Dialog  Upload file 
+- Người dùng có thể Drop a file to attach, or browse 
+- When file được thả vô File Name sẽ được auto  được điền theo tên file bỏ vô, user có thể edit name but when nhập các ký tự đặc biệt không subport thì sẽ show lỗi 
+- User có thể upload file có đuôi
+ + Images : jpg , jpeg , png , gif , ico, snag, snagx, tiff, svg
++ Audios : mp3 , m4a , ogg , wav
++ Videos : mp4, m4v , mov , wmv , avi , mpg , ogv , 3gp , 3g2
++ Documents : pdf , doc , ppt, .pptx, .pps, .ppsx , odt , xls, .xlsx , psd txt , kml , xml , zip, ics, eml, rar, msg, csv, rtf.
+- When user upload file không subport và bấm save sẽ show error message 
+-  When Setting > Security > Upload Malware Scanning on Portal is ON:
++ Make sure when Upload a virus-infected file will show Error dialog with message: "The file failed the malware scan and has been blocked." and cannot upload successfully.
+- Location ( address ) include : No location, Custom location , Current location 
+- Default location ( address ) : No Location
+- When selecting Custom Location , show radio buttons Address and Latitude/Longitude => Default to " Address "
+- When chọn Current location upload file sẽ lấy vị trí hiện tại mà user đang đứng
+- When upload file sẽ show spiner loading, khi file tải lên hoàn tất sẽ biến mất
+Quick action 
+- File Upload từ device (Stream and recoder)
+- File upload trên web (project > upload file): .doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx, the quick action will display the option to 'Open in App'. and button edit
+- File upload trên web bàng nút button upload mà không phải thuộc đui doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx sẽ show button edit 
+Preview 
+- Ability to click a list item within the widget to view file in new File Preview
+- Valid files that can be previewed:
++ Images : jpg , jpeg , png , gif , ico
++ Audios : mp3 , ogg , wav
++ Videos : mp4, m4v , ogv , 3gp , 3g2
++ Documents : pdf , doc , ppt, .pptx, .pps, .ppsx, xls, .xlsx, txt, xml , zip
+- If the setting > Document > 'Online Document Viewers' toggle is turned off, when the user clicks to preview a document that requires an online viewer (e.g., Google Docs Viewer or MS Office Online Viewer), they will see the following message: 'This file doesn’t have a preview we can show you.'"
+Note: The following file types cannot be previewed online and will show an error message when the 'Online Document Viewers' toggle is turned off: .doc, .docx, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx.
+- When the user selects files with the following extensions: .doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx, the quick action will display the option to 'Open in App'.
+- When the user clicks 'Open in App,' if the computer has Microsoft Office installed, it will open the file in the corresponding app. For example, if the user clicks 'Open in App' on a .doc file, it will open the file in the Word app. 
+- When the user clicks 'Open in App,' if Microsoft Office is not installed on the computer, an error message will appear: 'Microsoft Word cannot be opened. It may not be installed, or the browser may have blocked it'.
+- View File từ device upload lên từ Stream and recorde 
+- Có thể download and delete và file chứa toàn bộ nội dung của file
+- View file zip thì sẽ show message yêu cầu download về để có thể coi nội dung file
+- Có thể download and delete 
+- Setting >  Customize > Document > Turn of toggle Online Document Viewers
+ + when toggle is of user sẽ show messaeg như sau user phải download về để xem, trên toolba show button edit, download, delete user có thể sủ dụng những button đó
++ When toogle is on sẽ show toàn bộ nội dung của file, trên toolba show button edit, download, delete user có thể sủ dụng những button đó
+- When preview nhũng file khác được upload  từ wed project > upload file. User can view file and in toolbar show buton edit, download, delete 
+Open in App 
+- When the user selects files with the following extensions: .doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx, the quick action will display the option to 'Open in App'.
+- When the user clicks 'Open in App,' if the computer has Microsoft Office installed, it will open the file in the corresponding app. For example, if the user clicks 'Open in App' on a .doc file, it will open the file in the Word app. 
+- When the user clicks 'Open in App,' if Microsoft Office is not installed on the computer, an error message will appear: 'Microsoft Word cannot be opened. It may not be installed, or the browser may have blocked it'.
+Edit File 
+- Có thể edit file name, Location, description (Location cũng có 3 option dóng upload file )
+-  Xóa hêt name sẽ show message 
+Delete file sẽ show dilong confirm 
+Collect 
+- Show all collect trong project 
+- Show những collect mới nhất đến củ nhất
+- Hiên tại UI sẽ show 4 collect, use có thể scroll suống để có thể view những collect khác
+- When device gửi SOS, Collect sẽ có chữ SOS
+- When use live stream, Collect sẽ nằm ở đầu tiên và hiện chữ live and show snackbar 
+ + Collect đang live chỉ có thể mute and unmute
+ + Cick vô collect đang stream sẽ nhìn thấy tên device and button share live link
++ When đang stream mà rớt mạng interup sẽ show message 
++ When kết nối mạng lại được (resume) Collect sẽ tiếp tục show live 
++ When end stream show message and snackbar
+- Collect sẽ hiện time lúc tạo collect 
+* Quick action
+- When hove collect khác stream sẽ hiện quick action 
+*Dialog Share live link 
+- User or Ad group: wheb search sẽ show all user and Ad Group in workspace, when chọn 1 user hoặc 1 adgroup sẽ được add user đó and Ad Group đó vô Recipients
++ When nhập sai user show message
+-  Mobille Number, Email Address: Show message error when nhập không hợp lệ
+- Use có thể nhập 10 email 1 lần cách nhau bằng dấu phẩy. When nhập song clicks chuột ra ngoài hoặc bấm enter các email được nhập sẽ được show ở dướ Recipien 
+- When user nhập quá 10 email sẽ show lỗi
+- Setting > SMS > is Warning. Share live link nhập số phone không hợp lệ show các message sau, nhưng khi clicks ra ngoài hoặc enter các số phone vẫn sẽ được nhập vô Recipien 
+- Setting > SMS > is Strict. Share live link nhập số phone không hợp lệ show các message sau, nhưng khi clicks ra ngoài hoặc enter các số phone sẽ không thể được add vô recipient nào nhập số hợp lệ thì mới được add vô recipent 
+Setting > SMS > is Disabled. Share live link nhập số phone không hợp lệ sẽ không show các message, và khi clicks ra ngoài hoặc enter các số phone sẽ show trong recipient 
+- When Cick on toggle Include map, khi live link send email click Live khi share sẽ bao gồm collect và map
+-  When Cick off toggle Include map, khi live link send email click Live khi share sẽ chỉ show collect 
+- Recipients phải có ít nhất 1 email or phone or user or ad group được add vô thì mới có thể clicks share (Note: when đã có Recipient User có thể nhấn share để đóng dialog không cần qua permission and preview)
+- Và Recipients phải có ít nhất 1 email or phone or user or ad group được add vô thì mới có thể clicks Permissions
+ + Permissions chọn Anyone with the live link: When live link share to email, SMS. Clicks live in email or SMS ai nhận được link sẽ coi được collect
++ Permissions chọn Only people with the PIN: When live link share to email, SMS. Clicks live in email or SMS ai nhận được link sẽ phải nhập đúng pin mới  coi được collect. Chỉ được nhập 4 số
+Nhập không đủ 4 số sẽ gray-out button share
+Change expiry date on this live lin: Show từ 1 tới 30 and Minute, Hours, day 
+- When live link gửi ra quá time quy đinh, live link đó sẽ show message expirate và không thể coi được nội dung collect
+- When share clicks preview sẽ show thông tin của collect user có thể xem nó trước khi share
+Insights Alerts
+Thống kê những alert trong  project theo 3 tháng và 12 tháng 
+- sẽ không show alert of rule device specific 
+-  Sẽ lấy 12 màu 
+Line Chart and Advanced Pie Chart
+3 Months and 12 Months
+Legend = Trigger Condition
+For 360 Panther app this will only ever consist of Alert, Chime, Fault, or System  . 
+Note: 360 Plus app (and Track, Collect, Protect) will tie into all other available trigger conditions, e.g., SOS, Missed Check-in, Video Started (Stream and Record), etc.
+We only display the condition in the legend if it has been used
+- When chọn 3 tháng report sẽ vẽ vào thứ 2 mỗi tuần và lấy data từ chủ nhật củ mỗi tuần. Nhũng ngày trong tuần có alert sẽ được report vào tuần sau
+- 12 tháng lấy data từ tháng trước đó lùi về 12 tháng. Nhũng data mới trong tháng này sẽ được report khi hết tháng qua tháng sau
+Hình này đã hiện thị những alert sẽ show trong Inaights > alert
+Live Map 
+- Show all device and map element in map 
+- Click share live link hiện dialog share live link dóng share live link collect 
+- Click zoom out, zoom in để zoom map
+- Click device show device popup 
+- Clicks map elemet (Poi, Geofence, Router) show popup
+- Click  search addess : enter sẽ show click địa chỉ và khi nhấp vào địa chỉ sẽ zoom map đến địa chỉ đó và show 1 icon POI đánh dấu vị trí đó trên map 

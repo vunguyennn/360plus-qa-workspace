@@ -1,0 +1,50 @@
+Project Alert
+Infro/ Action alert emty 
+Quick action.(Info and Action Alert)
+- Favorite and coppy passwword should viet test case dong project > Overview
+Export by Excel and CSV(Info and Action alert)
+- When user filter and search sau do export thi noi dung trong file export se show dongs tren UI Filter and search 
+- When Show/hide column user check vo column nao thi export cung chi show những column đó 
+- When setting > custom report > Export turn on. Thì khi export file Excel sẽ show thêm header chứa thông tin theo các toggle được bật trong setting.(Note: chỉ show trong file excel không show trong file CSV)
+- Đây là ví dụ ẩn off 2 file và hide 2 file đó khi export và  device cũng sẽ không show mặt dù  có bật hay tắt.
+- Date Range: Sẽ show theo time khi filter Date range. Nếu User không filter date range thì chỗ này sẽ show tróng
+-  Date Range: chỉ filter ngày start mà không filter ngày end sẽ show như này
+- Export khi bật tắt Hash & Password trong setting work dóng trong Project File  
+Filter (Info and Action alert)
+- Show các field sau 
+- Khi filter các field sẽ show count number, button clear ở từng field và button Clear ALL và hiện ở tổng filter 
+- Click clear sẽ clear những cái giá trị được chọn trong field, và show emty file đó và button clear and count number cx sẽ biến mất
+- Click Clear ALL sẽ xóa hết toàn bộ field và mất toàn bộ count filter 
+- When User đóng filter sẽ hiện count filter tổng ở trên khi bấm vô thì sẽ mở filter ra
+- If không có filter nào appy sẽ show mỗi chữ filter
+Khi search or filter không có data sẽ show message này 
+Date Range
+- Show default nếu user chưa change filter lần nào thì show start date is ngày start project và end date để trống và count filter sẽ count is 1 (và nhũng field khác trong report show trống)
+- If user bật remmber filrer in user detail > Preferences filter thì khi user filter song, sau đó f5 lại or back đi chỗ khác rồi quay lại thì sẽ nhớ lại giá trị đã chọn trước đó (Note: Nó sẽ nhớ lại hết toàn bộ filter: như date range, device select, rule name select,…)
+- If user tắt Rember filter trong user detail > Preferences > Filter thì khi user filter song, sau đó f5 lại or back đi chỗ khác rồi quay lại nó chả về giá trị default là date range show date start = start project và những field còn lại như Select Device, Select Rule Name,.. sẽ show trống  
+Device Select, Rule Name Select, Rule Title Select 
+- Data filter của các field này sẽ show dynamic theo date range
+Ví dụ: Search date range is 1-10-2016 to 28-10-2026 Thì list chỉ show những alert trong time đó và file device cũng chỉ show những device tạo ra alert trong time đó, tương tự cũng chỉ show những Rule Name Select, Rule Title Select   của những alert trong time filter.
+- 
+Ví dụ hình filter time khác thì device cx sẽ dynamic data khác
+- When filter Device Select, Rule Name Select, Rule Title Select user có thể chọn 1 hoặc nhiều giá trị và cũng có thể search các giá trị để phụ hợp với nhu cầu filter  
+Info alert list 
+ - Gồm các column trong 2 hình dưới 
+- Check show/hide colum nếu check column nào thì sẽ show column đó trên list, nếu uncheck thì sẽ không hiện column đó trên list 
+- Cột trigger sẽ luôn hiện và nằm ở đầu chứ không nằm trong show/ hide column 
+- Có thể reorde các column trong list but khi reoder column in list thứ tự cũng sẽ được reoder trong show/hide column (Note Không thể reoder column Trigger)
+-  Có thể sort column Boundary Shape mấy column khác không thể sort
+- Item perpage có các option sau 
+- Có thể Next page, last page, Prvious page, fist page
+Action Alert List
+- Có Header filter and list data 
+- Header filter and list: column Review Alert and list alert review aler sẽ bị ẩn nếu 
+- Header filter Review aler sẽ show theo name nhập trong setting > general > alert
+- Các column sẽ show theo 2 hình sau 
+- Column status sẽ không reoder column còn những column còn lại đều có thẻ reorder 
+- Check show/hide colum nếu check column nào thì sẽ show column đó trên list, nếu uncheck thì sẽ không hiện column đó trên list 
+- Item perpage 
+- Có thể Next page, last page, Prvious page, fist page dóng info alert list
+- Only sort column Boundary Shape and  rule name, clicks button sort in column để sort
+- List sẽ được sort theo time mới nhất và status 
+Info alert and action alert Date and Time sẽ show theo format in setting 

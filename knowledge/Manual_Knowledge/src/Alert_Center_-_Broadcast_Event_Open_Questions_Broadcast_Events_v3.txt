@@ -1,0 +1,13 @@
+  Q-003 | Subtitle là trường bắt buộc hay không? Requirement và UI build 1105 chưa thống nhất. | TC-BROADCAST-EVENTS-046
+Subtile là trường bắt buộc, requirement chưa update
+  Q-011 | Tên data-testid chính thức cho date-range buttons và status header cards, cùng build triển khai? | TC-BROADCAST-EVENTS-009–022
+  Q-017 | Error message chính xác và thời điểm validation khi nhập lịch gửi trong quá khứ? | TC-BROADCAST-EVENTS-113
+  Q-019 | Xác nhận approved recipient, mobile login, channel mapping và response fixtures trước khi gửi. | TC-BROADCAST-EVENTS-061, 103–110, 112–113, 146–153
+  Q-023 | Date/Time format, timezone abbreviation và UTC offset chính xác trên List và History? | TC-BROADCAST-EVENTS-166, 169
+  Q-027 | Delete confirmation phải hiển thị Broadcast Title hay event ID? | TC-BROADCAST-EVENTS-127
+Broadcast Title
+  Q-028 | UI action chính xác để xóa question đang được Display Rule tham chiếu? | Not covered
+Phải xóa những item đang gắn display rule trước rồi mới xóa question tham chiếu từ các display rule khác
+  Q-029 | Quy tắc Show/Hide Columns, lưu lựa chọn và ảnh hưởng đến Export? | Not covered
+Lưu lựa chọn có ảnh hưởng đến export
+Quy tắc Show/Hide Columns là ko thể ẩn hết column trên grid, user phải bắt buộc show ít nhất 1 column, nếu cố tình chọn hide hết thì nút OK bị disabled

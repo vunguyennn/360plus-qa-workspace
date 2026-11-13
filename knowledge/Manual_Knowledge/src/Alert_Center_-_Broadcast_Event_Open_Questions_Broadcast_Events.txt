@@ -1,0 +1,53 @@
+  Q-001 | Khi tất cả delivery channels Off, có bắt buộc hiển thị helper và chặn Next/Back/step navigation như R11? | TC-BROADCAST-EVENTS-063
+Ko cần chặn, vẫn cho Next và Save broadcast
+  Q-002 | Security Role/AD Group members được resolve lúc tạo event hay lúc gửi, kể cả scheduled send? | TC-BROADCAST-EVENTS-080
+  Q-005 | Khi có active default Broadcast Template, hệ thống có tự chọn template đó không? | TC-BROADCAST-EVENTS-052
+Có và apply template đó trên broadcast event luôn
+  Q-007 | Complete/Cancel không follow-up có phải cập nhật Sent Date và History Activity Date không? | TC-BROADCAST-EVENTS-144
+Ko có cập nhập cả 2
+  Q-008 | Timezone của Sent Date, History và Schedule được lấy theo User, Workspace hay Project? | TC-BROADCAST-EVENTS-144, 157
+Lấy theo UTC của user
+  Q-009 | Setting nào xác định timezone mặc định của Schedule for Later khi account đổi MST sang PST? | TC-BROADCAST-EVENTS-102, 108
+Setting của User Profile > Preferences > Time Zone
+  Q-010 | Event Canceled nằm giữa Event Scheduled và Event Sent trong History của event đang Active có hợp lệ không? | TC-BROADCAST-EVENTS-155
+Có thể là bug vì schedule rồi cancel thì event ko nên send và active
+  Q-011 | Dev có thể bổ sung stable data-testid cho date-range buttons và status header cards không? | TC-BROADCAST-EVENTS-010
+Có
+  Q-012 | Những Security Role nào được phép hoặc bị từ chối truy cập Broadcast Events? | TC-BROADCAST-EVENTS-003
+Những user ko được add trong Workspace Settings > Security Policies > User Management > Broadcast Event Management
+  Q-013 | Chọn Template có override cả recipients, delivery channels và Response Mode không? Cần template/recipient fixture nào? | TC-BROADCAST-EVENTS-053, 097
+Có override
+Dùng template Vu - Response None - PDF
+  Q-014 | Các recipient sources bị overlap được tính thế nào trên Review trước khi send? | TC-BROADCAST-EVENTS-087, 097
+Overlap thì vẫn count +1 theo type ở bước Review
+  Q-015 | Recipient search chứa dấu apostrophe phải trả kết quả thế nào, và record QA nào dùng để kiểm tra? | TC-BROADCAST-EVENTS-088
+Phải trả đúng như kết quả user search
+Sử dụng Vu Nguyen Testing' User 23 để kiểm tra
+  Q-016 | UI chính xác để quản lý Single Selection options, Display Rule và reorder questions là gì? | TC-BROADCAST-EVENTS-071, 072UI empty state khi chọn Response Mode là Questionaire nhưng ko có Questions nào
+Display Rule toggle chỉ On khi nào có tồn tại 1 question và question đó là Single Selection, từ question thứ 2 trở đi sẽ tồn tại Display Rule
+Khi chọn single selection answer type, thì UI sẽ hiện Answer Options cho user nhập answer option
+Ui khi chọn toggle display rule
+Nó sẽ hiện danh sách Question là single selection ở previous question này, hiện tại condition chỉ có is equal to
+Answer sẽ hiện value answer từ previous question
+Khi drag drop thứ tự của question ở list nếu sai rule sẽ báo message này và ko cho user move, 
+Vì question 2 đang chọn display rule là question 1, nên drag question 2 làm vị trí question 1 sẽ ko hợp lệ
+  Q-017 | Schedule for Later với thời gian quá khứ phải bị chặn hay xử lý như thế nào? | TC-BROADCAST-EVENTS-109
+Sẽ phải show error message, error message này chưa được quyết định 
+  Q-018 | Save as Draft khi chọn Schedule for Later nhưng chưa nhập Date/Time phải có hành vi gì? | TC-BROADCAST-EVENTS-106
+Vẫn phải cho user save as draft
+  Q-019 | QA có thể chuẩn bị recipient, mobile-app login, channel và response-page fixtures an toàn không? | TC-BROADCAST-EVENTS-107, 108, 143, 160
+Đây là list danh sách data test an toàn ở QA
+  Q-020 | Follow-up của Completed event có phải giữ channels và Response Mode từ lần gửi gần nhất không? | TC-BROADCAST-EVENTS-139
+Có
+  Q-021 | Response Rate/Need Help trong History phản ánh dữ liệu tại thời điểm activity hay dữ liệu hiện tại? | TC-BROADCAST-EVENTS-156
+Tại thời điểm activity
+  Q-022 | Date-range options chính thức là Day/Week/Month/Year/All hay Today/Week/Month/All? | TC-BROADCAST-EVENTS-005
+Today/Week/Month/All
+  Q-023 | Date/Time format và UTC offset chính xác trên List và History được quy định thế nào? | TC-BROADCAST-EVENTS-157
+Dựa vào user profile > preferences > Time zone
+  Q-024 | Need Help (0) có được chọn trong Send Follow-Up không, và validation khi group trống là gì? | TC-BROADCAST-EVENTS-137
+Đc chọn nhưng nút Send Now bị disabled user ko thể click
+  Q-025 | Nút xác nhận và hành vi chính xác của Delete confirmation dialog cho Draft/Scheduled là gì? | TC-BROADCAST-EVENTS-123
+Title: Confirm
+Message: Delete selected broadcast event [Broadcast Title]?
+Cancel và Delete buttons

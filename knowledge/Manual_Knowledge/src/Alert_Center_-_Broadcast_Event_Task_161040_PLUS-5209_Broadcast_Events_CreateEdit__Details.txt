@@ -1,0 +1,4 @@
+Ability to disable all delivery channels. When none are enabled, display “Enable at least one delivery channel.” below Send alerts via. Disable Next and prevent step-tab navigation until a channel is enabled. Cancel remains available.
+Ability to review enabled delivery channels only: hide disabled delivery channels and their counts.
+
+Requirement này chốt cuối cùng, sử dung requirement này cuối cùng

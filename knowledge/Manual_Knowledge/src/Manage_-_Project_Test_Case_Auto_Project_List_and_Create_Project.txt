@@ -1,0 +1,29 @@
+Hình Project List 
+When click quick action sẽ show option Favorite 
+1.2  quick action khi check vào Favorite > sẽ show project in toolbar and change status to Unfavorite 
+      - When đứng ở page khác ví dụ home page nhưng click vào favorite project in toolbar sẽ navigation to project list 
+1.3 Các option of item per page 
+1.4 Hình project list khi không có data
+1.5 Hình project search key search không có data
+6 Quick action 
+1.7 tollbar when chọn 1 project 
+1.8 Tollbar when chọn nhiều project 
+1.9 When delete nhiều project show dialog này
+1.10 when delete nhiều project show dilog này 
+1.11 when assign project show list team trong workspace 
+Hinh Create Project
+2.1 Các require field and message 
+Option trong field Project status 
+Hình Option tron field Passwork type
+Case export project sẽ ghi trong 1 sheet khác cung cấp sau
+khi chọn passwords type is System Generated hệ thống sẽ tạo auto tạo ra 1 passwword
+Khi chọn passwords type is custom password, sẽ xuất hiện thêm 1 field password để user có thể nhập pass, và số lượng ký tự tối thiểu là 8 ký tự 
+ When create enter ngày end date bé hơn ngày start date sẽ show error
+ Workspace Settings >  Security Policies > Data Retention > Collect > Retension setting is Never save and  Project overide bật cả 3 toggle như hình thì when create  project cũng sẽ hiện 3 toogle như hình để user có thể bật tắt. 
+-  When user tắt 1 toggle trong setting thì khi create project cũng chỉ hiện 2 toggle đang được bật 
+- When Setting user tắt hết toggle or Retention Setting chọn là Never delete or Custom Timeframe  thì khi tạo project sẽ không show 3 toggle như hình trên 
+- When toggle photo bật thì project sẽ show những  collect có type là photo  trong 60 ngày, quá 60 ngày collect đó sẽ auto bị delete 
+- When toggle stream only và steam and recorde bật thì project sẽ show những  collect có type là audio và video  trong 60 ngày, quá 60 ngày collect đó sẽ auto bị delete 
+- When toglle stream only là bật và stream and recorde is tắt or ngược lại thì những collect có có type là audio và video  trong 60 ngày, quá 60 ngày collect đó sẽ auto bị delete  but những collect đang stream and recorde thì vẫn hiện nhưng khi endstream nó cx sẽ bị xóa và ngược lại 
+- When toggle stream only và steam and recorde tắt thì project sẽ show những  collect có type là audio và video  trong project đều bị xóa  
+- When 3 toggle đều tắt thì tất cả collect trong project đều sẽ bị xóa, but những collect đang stream thì vẫn hiện nhưng khi endstream nó cx sẽ bị xóa  

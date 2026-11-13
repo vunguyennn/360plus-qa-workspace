@@ -1,0 +1,27 @@
+﻿FAVORITE FEATURE
+NOTE FROM CHECK LIST FOR FAVORITE
+Test Case ID
+	Area
+	Test
+	Expect Result
+	Environment
+	Pass/Fail
+	Comment
+	Version number
+	1
+	1.1 Home Screen
+	Add/Unfavorite from quick action of widget 1. Recently Visited 2. Recent Projects 3. Recent Devices 4. Recent Dashboards
+	Make sure:     - Add Favorite: click on quick action and star icon not highlighted.        + When the item has not been added to favorite, the quick action will show "Favorite" and star icon not highlighted.       + When click on Favorite then Snackbar will be show "Favorite has been added", this item will show on the Favorite tab on Sidebar Navigation.        + The quick action will be changed to"Unfavorite" and star icon highlighted     - UnFavorite: click on quick action and  star icon highlighted        + When the item has been added to favorite, the quick action will show "Unfavorite" and star icon highlighted       + When click on Unfavorite then Snackbar will be show "Favorite has been removed", this item be removed from the Favorite tab on Sidebar Navigation.        + The quick action will be changed to "Favorite" and star icon not highlighted
+	1. Web browser on laptop 2. Iphone, Ipad 3. PWA
+		Task 145587: KMI-P964 Home Screen > Widget > Recently Visited BE Task 145567: KMI-P974 Home Screen > Widget > Recent Projects Task 145565: KMI-P976 Home Screen > Widget > Recent Devices Task 145568: KMI-P975 Home Screen > Widget > Recent Dashboards
+			1.2 Sidebar Navigation (Main, Project details, Settings)
+	1.2.1 Add/Unfavorite from quick action of sections: Favorite Alert Center Collects Dashboards Map Report & Analytics Audit Logs Spaces Manage Settings
+	Make sure:     - Add Favorite: click on quick action or star icon not highlighted.        + When the item has not been added to favorite, the quick action will show "Favorite" or star icon not highlighted.       + When click on Favorite or star icon not highlighted then Snackbar will be show "Favorite has been added", this item will show on the Favorite tab on Sidebar Navigation.        + The quick action will be changed to"Unfavorite" or star icon highlighted     - UnFavorite: click on quick action or star icon highlighted        + When the item has been added to favorite, the quick action will show "Unfavorite"       + When click on Unfavorite or star icon highlighted then Snackbar will be show "Favorite has been removed", this item be removed from the Favorite tab on Sidebar Navigation.        + The quick action will be changed to "Favorite" or star icon not highlighted   - Pin favorite: Make sure:        + Pin Favorite: click on“Keep” icon (not yet pinned).        + When the item has not been pinned, shows “Pin to Toolbar” when hover and Keep icon.        + When clicking this item on Favorite list will be appears on the Toolbar.        + The quick action changes to “Unpin from Toolbar” and Keep Off icon.   - Unpin favorite: Make sure:      + When the item has been pinned, quick action shows “Unpin from Toolbar”.      + When clicking,  show “Favorite has been unpinned”when hover on icon, and this item is removed from the Toolbar.      + The quick action changes back to “Pin to Toolbar” or Keep icon.
+	1. Web browser on laptop 2. Iphone, Ipad 3. PWA
+						1.2.2 Rename favorited in Favorite sections
+	Make sure: - Click on quick action of items is added favorite on Favorite sections to rename and keep this name even when reloading the page. Note: This edited name is only stored for the user who changed it.
+	1. Web browser on laptop 2. Iphone, Ipad 3. PWA
+					1.3 Secondary toolbar on page details
+	Add/Unfavorite from quick action of page detail (all page)
+	Make sure:     - Add Favorite: click on quick action and star icon not highlighted.        + When the item has not been added to favorite, the quick action will show "Favorite" and star icon not highlighted.       + When click on Favorite then Snackbar will be show "Favorite has been added", this item will show on the Favorite tab on Sidebar Navigation.        + The quick action will be changed to"Unfavorite" and star icon highlighted     - UnFavorite: click on quick action and  star icon highlighted        + When the item has been added to favorite, the quick action will show "Unfavorite" and star icon highlighted       + When click on Unfavorite then Snackbar will be show "Favorite has been removed", this item be removed from the Favorite tab on Sidebar Navigation.        + The quick action will be changed to "Favorite" and star icon not highlighted
+	1. Web browser on laptop 2. Iphone, Ipad 3. PWA

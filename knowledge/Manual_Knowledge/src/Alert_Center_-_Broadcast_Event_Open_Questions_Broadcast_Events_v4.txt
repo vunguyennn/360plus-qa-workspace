@@ -1,0 +1,31 @@
+  Q-011 | Xác nhận data-testid cho date-range buttons và status header cards cùng build triển khai | TC-009–022
+  Q-017 | Error message chính xác và thời điểm validation của past schedule | TC-113
+Scheduled date and time must be in the future. Khi nhập rồi check validation tại đó luôn
+  Q-019 | Xác nhận recipient mapping, mobile login, channels và response fixtures trước khi thực hiện các trường hợp delivery | TC-061, 103–110, 112–113, 146–153, 179–216
+Test data:
+Broadcast Event: AI_QA_TEST_BE_ACTIVITY_001 (synthetic)
+Recipient: Vu Nguyen Testing' User 23 — recipient được phê duyệt trong Spec Pack
+Response Mode: Standard Response
+Delivery Channel: Activity & Push = On
+Một phiên đăng nhập mobile app được QA xác nhận thuộc đúng recipient
+Giả sử một user có hai mobile-app logins.
+Trong Review:
+Total Selected = 1 user
+Mobile App (Push) có thể = 2
+  Q-023 | Date/Time format, timezone abbreviation và UTC offset trên List/History | TC-166, 169
+Ko có format chuẩn,  Format đc lấy trong Settings > General > Date & Time > Date Format, phải cần check field này
+  Có cần hiển thị timezone abbreviation như MST/PST không? Ko cần
+  Có phải hiển thị UTC offset như UTC-06:00 không? Ko cần
+  Q-030 | Tên action Delete/Remove và confirmation flow chính xác khi xóa question có Display Rule dependency | TC-177, 178
+Còn thiếu: Tên action chính xác trong Quick Actions là Delete hay Remove và có dialog xác nhận bổ sung hay không. Tên chính xác là Remove
+Hệ thống không cho xóa Question 1 vì Question 2 đang tham chiếu Question 1 trong Display Rule. Theo screenshot, dialog có tiêu đề Unable to remove question 
+[Question] cannot be removed because it is used as a Previous Question by: [Question] – [Answer], [Question] – [Answer], [Question] – [Answer], (danh sách liệt kê tất cả [Question] – [Answer],)
+  Q-031 | Export có lấy đúng các cột đang hiển thị hay áp dụng quy tắc mapping khác sau Show/Hide Columns? | TC-176
+Còn cần xác nhận: Có phải Export CSV, Excel và JSON đều chỉ xuất đúng những column đang visible, hay mỗi định dạng có quy tắc riêng? CSV, Excel và JSON đều xuất đúng những column đang visible
+Option A — Export visible columns only
+Chưa xác nhận
+Broadcast Title
+	Category
+	AI_QA_TEST_BE_001
+	Operational
+	Export chỉ có hai cột đang hiển thị. Cách này là đúng

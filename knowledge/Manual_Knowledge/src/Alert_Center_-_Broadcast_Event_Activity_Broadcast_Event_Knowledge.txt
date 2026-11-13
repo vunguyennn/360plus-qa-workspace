@@ -1,0 +1,13 @@
+Broadcast Event > Activity
+Khi recipients của broadcast event có User, thì user đó sẽ nhận đc 1 thông báo Broadcast Event trong Activity
+Ở list này có signalR để update status của broadcast
+Khi send now hoặc schedule for later mà event đc process status đến Active, user nhận đc 1 acitivty có title Response to Broadcast
+Khi vô item sẽ hiện page details của event, trong details sẽ hiện title, subtitle, message, Category, Priority của event send đến cho user đó
+Khi event reponse mode là standard response, event details sẽ show thêm UI select a response và 2 button + field additonal comments và nút submit response, 
+Khi nào user chọn 1 trong 2 response thì nút submit response mới đc click, còn ko chọn thì ko đc click, user có thể gửi response vô số hạn lần
+Nếu event response mode thì sẽ ko có phần select a response UI đó, bổ sung thêm, nếu event có đính kèm file PDF, thì event details hiện thêm Additonal Info kèm file PDF, click vào file PDF sẽ tự down về máy, còn nếu event ko bỏ pdf file vô thì ko show
+Nếu event reponse mode là questionaire thì details sẽ show list question dựa theo rule mà event đó đặt ra, khi question required chưa đc chọn thì badge màu đỏ, khi question đc chọn thì badge hiện checked icon và màu xanh lá
+Tương tự standard reponse, questionaire cũng phải cần chọn hết required thì mới submit đc response
+Khi broadcast event đc follow-up thì item response to broadcast cũ sẽ đc update thành updated broadcast, item này là item cũ đc update lên, nếu item đc tạo thêm là sai logic
+Details của event này cũng sẽ đc update theo thông tin follow-up, nếu follow-up mà đc change title, subtile, message, pdf file, category, priority thì updated broadcast này cũng phải đc update tương tự 
+Khi 1 event đã đc complete hay cancel, thì tên của event cũng đc đổi và sẽ sinh ra 1 item mới, completed broadcast và canceled broadcast, trong details của event này, nếu response mode là standard response hoặc questionaire thì khi complete hay cancel thì user cũng ko submit đc, phần question và select a response UI bị hidden, việc hidden UI này cũng apply cho item cũ Response to Broadcast

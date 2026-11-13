@@ -1,0 +1,157 @@
+Project File
+Emty stay
+Search no data
+Column File 
+- Các column đều có thế search 
+- Khi upload file thành công file sẽ được show in list và header (Hearder show 4 file mới nhất)
+- Item per page 
+Quick action 
+- Favorite and Coppy Password Project dóng với project Alert
+Filter 
+- When filter sẽ highlight chip and show count filter and button clear and clear all
+Upload File 
+- Dialog  Upload file 
+- Người dùng có thể Drop a file to attach, or browse 
+- When file được thả vô File Name sẽ được auto  được điền theo tên file bỏ vô, user có thể edit name but when nhập các ký tự đặc biệt không subport thì sẽ show lỗi 
+- User có thể upload file có đuôi
+ + Images : jpg , jpeg , png , gif , ico, snag, snagx, tiff, svg
++ Audios : mp3 , m4a , ogg , wav
++ Videos : mp4, m4v , mov , wmv , avi , mpg , ogv , 3gp , 3g2
++ Documents : pdf , doc , ppt, .pptx, .pps, .ppsx , odt , xls, .xlsx , psd txt , kml , xml , zip, ics, eml, rar, msg, csv, rtf.
+- When user upload file không subport và bấm save sẽ show error message 
+-  When Setting > Security > Upload Malware Scanning on Portal is ON:
++ Make sure when Upload a virus-infected file will show Error dialog with message: "The file failed the malware scan and has been blocked." and cannot upload successfully.
+- Location ( address ) include : No location, Custom location , Current location 
+- Default location ( address ) : No Location
+- When selecting Custom Location , show radio buttons Address and Latitude/Longitude => Default to " Address "
+- When chọn Current location upload file sẽ lấy vị trí hiện tại mà user đang đứng
+- When upload file sẽ show spiner loading, khi file tải lên hoàn tất sẽ biến mất và hiện file in header
+- Hearder show 4 file mới nhất 
++ If upload file or edit file chọn no location sẽ hiện icon của loại file đó 
++ If upload file or edit file user chọn current location or custom location sẽ show map mini và icon file đúng vị trí upload in map 
+- Expand file in list
++ If upload file or edit file chọn no location sẽ hiện icon add location in map nhỏ
++ If upload file or edit file user chọn current location or custom location sẽ show map mini và icon file đúng vị trí upload in map 
+Quick action 
+- File Upload từ device (Stream and recoder).
+- Quick action in hearder of file và in list dóng nhau
+- Click vào file in list sẽ expand file và show các option dóng qucik action. Map show no location và không thể edit file if file upload auto khi Stream and recoder.
+- File upload trên web (project > upload file): .doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx, the quick action will display the option to 'Open in App'. and button edit
+- Quick action in hearder of file và in list dóng nhau
+- Click vào file in list sẽ expand file và show các option dóng qucik action. Mini map show map khi upload file chọn current location or custom location, Mini map show Add locatio khi upload file chọn No location 
+- File upload trên web bàng nút button upload mà không phải thuộc đui doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx sẽ show button edit 
+Preview 
+- Ability to click a list item within the widget to view file in new File Preview
+- Valid files that can be previewed:
++ Images : jpg , jpeg , png , gif , ico
++ Audios : mp3 , ogg , wav
++ Videos : mp4, m4v , ogv , 3gp , 3g2
++ Documents : pdf , doc , ppt, .pptx, .pps, .ppsx, xls, .xlsx, txt, xml , zip
+- If the setting > Document > 'Online Document Viewers' toggle is turned off, when the user clicks to preview a document that requires an online viewer (e.g., Google Docs Viewer or MS Office Online Viewer), they will see the following message: 'This file doesn’t have a preview we can show you.'"
+Note: The following file types cannot be previewed online and will show an error message when the 'Online Document Viewers' toggle is turned off: .doc, .docx, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx.
+- When the user selects files with the following extensions: .doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx, the quick action will display the option to 'Open in App'.
+- When the user clicks 'Open in App,' if the computer has Microsoft Office installed, it will open the file in the corresponding app. For example, if the user clicks 'Open in App' on a .doc file, it will open the file in the Word app. 
+- When the user clicks 'Open in App,' if Microsoft Office is not installed on the computer, an error message will appear: 'Microsoft Word cannot be opened. It may not be installed, or the browser may have blocked it'.
+- View File từ device upload lên từ Stream and recorde 
+- Có thể download and delete và file chứa toàn bộ nội dung của file
+- View file zip thì sẽ show message yêu cầu download về để có thể coi nội dung file
+- Có thể download and delete 
+- Setting >  Customize > Document > Turn of toggle Online Document Viewers
+ + when toggle is of user sẽ show messaeg như sau user phải download về để xem, trên toolba show button edit, download, delete user có thể sủ dụng những button đó
++ When toogle is on sẽ show toàn bộ nội dung của file, trên toolba show button edit, download, delete user có thể sủ dụng những button đó
+- When preview nhũng file khác được upload  từ wed project > upload file. User can view file and in toolbar show buton edit, download, delete 
+Open in App 
+- When the user selects files with the following extensions: .doc, .ppt, .pptx, .pps, .ppsx, .xls, .xlsx, the quick action will display the option to 'Open in App'.
+- When the user clicks 'Open in App,' if the computer has Microsoft Office installed, it will open the file in the corresponding app. For example, if the user clicks 'Open in App' on a .doc file, it will open the file in the Word app. 
+- When the user clicks 'Open in App,' if Microsoft Office is not installed on the computer, an error message will appear: 'Microsoft Word cannot be opened. It may not be installed, or the browser may have blocked it'.
+Edit File 
+- Có thể edit file name, Location, description (Location cũng có 3 option dóng upload file )
+-  Xóa hêt name sẽ show message 
+Delete file 
+- Khi delete file sẽ show dilong confirm 
+- Có thể delete 1 or nhiều file 
+Downlod file
+- Có thể download từng file or nhiều file 1 lúc
+- Nếu setting không bật hash & Passwork thì khi download file sẽ tải bình thường bằng browe
++ Khi chọn 1 or nhiều file để download if setting không bật has & password thì sẽ download từ từ tứng cái trên brower 
+- Nếu Setting bất Hash & passwork thì khi download file file sẽ zip lại show in activity and show snark bar màu blues khi hệ thông đang zip và snack bar màu green là khi zip thành công và khi được zip thành công mới show trong activity và clicks vào file trong activity để tải file về máy. Note nếu download file zip thì sẽ không zip nửa và đc down về thẳng brower
++ khi chọn 1 or nhiều thì file để download if setting  bật has & password thì các file sẽ được nén lại trong cùng 1 file zip và show bên activity
+- File zip khi download về sẽ có các file download và 1 file mainfes và phải nhập đúng pass trong setting mới có thể mở file
+- File mainfest chứa các thông tin strong task sau 
+Create an XML manifest with hashing information
+Zip manifest and other file (report, list, collect) 
+Zip file with password from Settings > Customize > Exports & Downloads
+Manifest naming convention: manifest.xml
+When exporting reports for multiple devices the system is already placing them in a zip file.  When hashing this would add the single manifest to this zip file
+If a report includes 4 individual excel files
+Hash each of the 4 excel files separately
+Put 4 hash values for the files in one manifest file
+Zip these 4 excel files and the manifest file and password protect
+When exporting multiple collects expectation is system will place collects in a single zip file.  When hashing this would add the single manifest to the zip file called Collects.zip   If exporting single collect will keep same file name with a .zip extension.  
+If multiple collects are selected example 6 collects
+Hash each of the 6 collects separately
+Put 6 hash values for the collects in one manifest file
+Zip these 6 collects and the manifest file and password protect
+Manifest
+For each file in the zip file we want the following fields displayed in the XML
+CreatedDate
+SourceFileName - Name of the file being zipped and password protected
+Password Protected - True when zip file is password protected - assuming this will always be true
+HashType - SHA-256
+HashValue - SHA-256 Hash for the selected file
+HashOffsetBytes - 0
+Example:
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Metadata xmlns="1" MetadataVersion="1.0">
+<SourceFiles>
+<CreatedDate>03262023</CreatedDate>
+<SourceFileName>46243.xlsx
+<HashType>SHA-256</HashType>
+<HashValue>2f3c3fea59dd57627762232651b0de515b44393a80338494ab07e44b0bdfbcb8</HashValue>
+<HashOffsetBytes>0</HashOffsetBytes>
+</SourceFileName>
+<SourceFileName>81043.xlsx
+<HashType>SHA-256</HashType>
+<HashValue>3abcc3fea59dd57627762232651b0de515b44393a80338494ab07e44b0bdfbcb8</HashValue>
+<HashOffsetBytes>0</HashOffsetBytes>
+</SourceFileName>
+<SourceFileName>82745.xlsx
+<HashType>SHA-256</HashType>
+<HashValue>4abc3fea59dd57627762232651b0de515b44393a80338494ab07e44b0bdfbcb8</HashValue>
+<HashOffsetBytes>0</HashOffsetBytes>
+</SourceFileName>
+<SourceFileName>83830.xlsx
+<HashType>SHA-256</HashType>
+<HashValue>5abc3fea59dd57627762232651b0de515b44393a80338494ab07e44b0bdfbcb8</HashValue>
+<HashOffsetBytes>0</HashOffsetBytes>
+</SourceFileName>
+</SourceFiles>
+<Password Protected>True/False</Password Protected>
+</Metadata>
+Hình minh họa file maifest dowload nhiều file
+Hình minh họa file mainfest download 1 file 
+Tag 
+- Add tag cho file có thể add in tollbar, quick action or icon + in column tag , expand file > tags
+- When bấm tags sẽ show dialog chứ các tag có status is activate đã tạo trong Setting > Tags > file 
+- When add tag thành công trên list sẽ hiện tag in column tags
+- When add tags thành công bấm add tags sẽ higlight các tags đã add, user có thể uncheck để bỏ tag ra và save lại or bỏ toàn bộ tags rồi save lại 
+- When chọn nhiều file để add tags, mặc dù file đã có add tags trước đó hay chưa thì cx sẽ show dialog tags chưa có tag nào được chọn và user select tags sẽ add lại tag cho toàn bộ file được chọn
+  + Ví dụ : 1 . file A add tag 1 and file B không add tags nào
+ Chọn 2 file A và B add tags chọn tags 2 => File A and file B sẽ show tag 2 ín list
+- When workspace setting > tag > file không có tag nào or toàn bộ tag bị inactivate icon add tags sẽ bị ẩn user không thể add tags nửa
+- If tag đã được add sau đó bị inactivate in setting > Tag > files thì sẽ vẫn hiện in list không thể edit, và khi add tag sẽ không thấy tag đó in dialog nủa
+Create From  Template
+- When click create from template sẽ show from dialog như hình
+- Field PDF Template show list những template được tạo trong setting > Template > file. Và những template đó phải được assign (Availability) cho project đó  
+- When chọn 1 template in list dropdow, if template đó khi tạo trong setting > template> file có chọn tags thì tags cũng sẽ auto check  khi user chọn  template đó. User vẫn có thể chọn thêm tag khác or uncheck tag đã chọn
+- Field Location dóng với upload file 
+- When create from template chọn template và bấm save, file sẽ tạo thành công và navigation file detail show những thông tin như hình sau(gồm tên file nội dung file các button action in toolbar)
+- When click info sẽ show panle và các thông tin như trong hình
+- When click delete sẽ show dilaog confrim 
+- User có thể edit nội dung file sau đó bấm Save Draf or Submit để save và đóng dialog and bấm button X (close) để cancel và đóng dialog. If bấm đóng dialong thì file sẽ có status is draft
+- Sau khi đóng file list và hearder sẽ show File PDF From
+- Quick action in header in list và expand file sẽ show như hình
+- Khi file có staus is draft bấm button continune sẽ navigation file detail để user có thể edit và có thể bấm button Save Draft và Submit để save lại
+- Khi file có staus is submit bấm button continune sẽ navigation file detail để user có thể edit và có thể bấm button Save để save lại
+- Khi bấm update status user có thể change draft thành submit và ngược lại cũng có thể change submit to draft
+- Khi edit file PDF from file có chữ ký bấm vào nut sig để có thể ký tên và chọn loaij chữ ký

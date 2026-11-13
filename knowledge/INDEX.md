@@ -40,6 +40,7 @@
 | Reference lookup by ID or keyword (ADO knowledge) | knowledge\tools\kb_lookup.ps1 <id or keyword> | qa-core | CS-015 |
 | Old ADO ticket (oldest/newest, by type/state/title, what is ID N) | bash knowledge/tools/ado_item_index.sh --type T --oldest N / --id N / --grep text (index ADO_Digest\Items_Index.tsv, 21k items) | skill qa-ado-old-ticket-lookup, rule ado-old-ticket-lookup | - |
 | Where does our knowledge say X (any note/report) | bash knowledge/tools/kb_find.sh <kw> / --body <kw> / --build (index KB_Headings.tsv) | rule kb-cheap-lookup | - |
+| Manual folder F:\Test Case Knowledge (user adds files by hand) | bash knowledge/tools/manual_kb_sync.sh (changes only); notes: Broadcast_Manual_Decisions.md, Favorites_SmartSearch_Manual_Notes.md, Project_Tabs_Manual_Test_Knowledge.md | rule manual-knowledge-folder | - |
 | Broadcast scripts / fast browser recipes | skill qa-broadcast-e2e scripts\browser-snippets.md (Codex: F:\AI-Workspace\CodexHome\skills\; Claude Code: .claude\skills\) | test-data-safety | CS-011 |
 | Plan Broadcast coverage / reuse case IDs | knowledge\Coverage_Matrix_Broadcast.md, knowledge\Test_Case_Library_Broadcast.md | qa-core | CS-013 |
 | Before concluding / after a mistake | knowledge\Mistake_Log.md, knowledge\Rule_Selfcheck_Scenarios.md | qa-core | CS-010 |

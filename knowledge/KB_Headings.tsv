@@ -356,6 +356,10 @@ knowledge/Broadcast_Event_UI_Notes.md	42	Regression on build 5.0.0.1016 (2026-10
 knowledge/Broadcast_Event_UI_Notes.md	52	Follow-up / Complete / Cancel behaviour (regression 2026-10-30, builds 1016 and 1019)
 knowledge/Broadcast_Event_UI_Notes.md	62	Design reference (Figma exports, saved 2026-11-13)
 knowledge/Broadcast_Event_UI_Notes.md	66	Bug state, VERIFIED-ADO 2026-11-13 (live read; supersedes older "Active" lists in this note)
+knowledge/Broadcast_Manual_Decisions.md	1	Broadcast Events: manual decisions (tester answers to open questions)
+knowledge/Broadcast_Manual_Decisions.md	5	Final requirement (Task 161040 PLUS-5209, marked as the final one)
+knowledge/Broadcast_Manual_Decisions.md	9	Answers by topic
+knowledge/Broadcast_Manual_Decisions.md	23	Activity panel behaviour (Activity Broadcast Event Knowledge)
 knowledge/case-studies/CS-001-active-bug-duplication.md	3	Context
 knowledge/case-studies/CS-001-active-bug-duplication.md	6	Original Goal
 knowledge/case-studies/CS-001-active-bug-duplication.md	9	Observed Problem
@@ -532,6 +536,9 @@ knowledge/Export_Project_Data_UI_Notes.md	12	Tester notes (unverified)
 knowledge/Export_Project_Data_UI_Notes.md	16	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Export_Project_Data_UI_Notes.md	19	Pitfalls
 knowledge/Export_Project_Data_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Favorites_SmartSearch_Manual_Notes.md	1	Favorites and Smart Search: manual checklist knowledge
+knowledge/Favorites_SmartSearch_Manual_Notes.md	5	Favorites
+knowledge/Favorites_SmartSearch_Manual_Notes.md	11	Smart Search
 knowledge/Figma_Mockup_Index.md	1	Figma mockup index for web features (from ADO tasks assigned to Tuong Lai with "Mockup" in the title)
 knowledge/Figma_Mockup_Index.md	36	Saved Figma images (2026-11-13, view-only export from the user's signed-in tab)
 knowledge/Figma_Mockup_Index.md	42	Group A exported (2026-11-13)
@@ -543,12 +550,12 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	69	Locations
-knowledge/INDEX.md	73	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	76	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	79	Source labels used in this knowledge base
-knowledge/INDEX.md	88	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	100	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	70	Locations
+knowledge/INDEX.md	74	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	77	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	80	Source labels used in this knowledge base
+knowledge/INDEX.md	89	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	101	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -681,6 +688,7 @@ knowledge/Projects_Tabs_UI_Notes.md	12	Tester notes from the suite (unverified)
 knowledge/Projects_Tabs_UI_Notes.md	17	Bug state, VERIFIED-ADO 2026-11-13 (keyword match, not exhaustive; web only)
 knowledge/Projects_Tabs_UI_Notes.md	22	Pitfalls
 knowledge/Projects_Tabs_UI_Notes.md	27	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Project_Tabs_Manual_Test_Knowledge.md	1	Manage > Project tabs: manual checklist knowledge
 knowledge/Push_To_Talk_UI_Notes.md	1	Push-to-Talk (Zello) — QA notes
 knowledge/Push_To_Talk_UI_Notes.md	5	Rules (SOURCE)
 knowledge/Push_To_Talk_UI_Notes.md	12	Tester notes (unverified)
@@ -1313,6 +1321,7 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/rules/browser-execution.md	15	Prohibited
 .claude/rules/browser-execution.md	18	On failure
 .claude/rules/kb-cheap-lookup.md	1	Rule — Cheap knowledge lookup (always on)
+.claude/rules/manual-knowledge-folder.md	1	Rule — Manual knowledge folder `F:\Test Case Knowledge` (always on)
 .claude/rules/qa-core.md	1	Rule — QA Core (always on)
 .claude/rules/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)
 .claude/rules/test-data-safety.md	1	Rule — Test Data Safety
