@@ -26,6 +26,7 @@
 | Export Project Data (wizard, templates, ZIP, manifest) | read knowledge\Export_Project_Data_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 EXPORT-PROJECT-DATA-AUTO-NNN | qa-core | - |
 | Improved Navigation (rail, submenus, Main Menu & Toolbars roles) | read knowledge\Improved_Navigation_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 IMPROVED-NAV-AUTO-NNN | qa-core (measure layout) | CS-004 |
 | Cross-module: coverage, risk ranking, role checks, defect patterns, time zone | knowledge\Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md, Role_Action_Matrix.md (cross-module section), Defect_Patterns.md (Update 2026-11-13), Time_Handling_Notes.md (Update 2026-11-13) | qa-core | - |
+| Module notes stale (bug state older than 14 days) | preflight runs knowledge\tools\kb_stale.ps1; re-read states live, update the note and its date | qa-core | - |
 | Workspace Settings (Date & Time, Security Roles, Data Retention, templates) | read knowledge\Workspace_Settings_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 WORKSPACE-SETTINGS-AUTO-NNN | qa-core | - |
 | Need synthetic test data / reuse an old fixture | read GPT_Work\QA_TEST_DATA_CATALOG.md (historical fixtures, IDs, notification-bearing events: do not reuse or resend) | test-data-safety | CS-007 |
 | Find an older report for a feature | GPT_Work\GPT_WORK_KNOWLEDGE_INDEX.md section Historical reports (report family to feature map; re-check bug states and build) | qa-core | - |
@@ -99,4 +100,3 @@ For navigation, roles, settings, dashboards, maps, collects, alerts, rules, repo
 Exact shared entry point: `F:\Claude\knowledge\360Plus_User_Guide\2026-10-23\README.md`.
 
 Source scope: 35 guide HTML pages accessed, including 33 topic/detail pages. Guide knowledge is reference material, not a new requirement, execution authorization, or evidence of current build behavior. Consult current requirements and related story knowledge; document conflicts. Operational Log was not found in the captured guide text; use story 162320 knowledge. December 2026 release notes are future-dated relative to this snapshot. Images, videos, external documents and 84 individual deviceHelp pages have not been independently reviewed.
-| Module notes stale (bug state older than 14 days) | preflight runs knowledge\tools\kb_stale.ps1; re-read states live, update the note and its date | qa-core | - |
