@@ -44,6 +44,8 @@ $tcl = "$ws\knowledge\Test_Cases\Changelog.md"
 if (Test-Path $tcl) { $nn = ([regex]::Matches([IO.File]::ReadAllText($tcl, [Text.Encoding]::UTF8), '\(UNREVIEWED\)')).Count; if ($nn) { Write-Output "Test Cases: $nn muc UNREVIEWED -> chi doc muc dau, tra ID bang tc_lookup.ps1 -Part name/exp, roi build_tc_digest.ps1 -MarkReviewed"; [IO.File]::ReadAllLines($tcl, [Text.Encoding]::UTF8) | Select-Object -Skip 2 -First 8 } }
 Write-Output "`n== Note module cu (bug state qua 14 ngay) =="
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$ws\knowledge\tools\kb_stale.ps1"
+Write-Output "`n== Index tieu de knowledge (kb_find) =="
+& bash "$ws/knowledge/tools/kb_find.sh" --build
 Write-Output "`n== Quet story moi =="
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$ws\knowledge\tools\story_coverage.ps1"
 Write-Output @'

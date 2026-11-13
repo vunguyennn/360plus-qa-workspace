@@ -543,12 +543,12 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	68	Locations
-knowledge/INDEX.md	72	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	75	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	78	Source labels used in this knowledge base
-knowledge/INDEX.md	87	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	99	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	69	Locations
+knowledge/INDEX.md	73	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	76	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	79	Source labels used in this knowledge base
+knowledge/INDEX.md	88	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	100	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1312,6 +1312,7 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/rules/browser-execution.md	6	Mandatory
 .claude/rules/browser-execution.md	15	Prohibited
 .claude/rules/browser-execution.md	18	On failure
+.claude/rules/kb-cheap-lookup.md	1	Rule — Cheap knowledge lookup (always on)
 .claude/rules/qa-core.md	1	Rule — QA Core (always on)
 .claude/rules/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)
 .claude/rules/test-data-safety.md	1	Rule — Test Data Safety
