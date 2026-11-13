@@ -53,3 +53,4 @@ K1 -> K2 -> K4 template -> K3 (2 modules per round) -> K5 -> K6 -> K7/K8 when th
 
 ## Progress
 - K1 DONE 2026-11-13: build_ado_digest.ps1 maps jsonl modules "0N_" to the full module name (8 orphan Rules_0N_.md removed; total stays 1515 rules, 0 duplicate IDs); preflight now runs ado_item_index.sh --ensure (rebuild only when the digest has more dossiers than Items_Index.tsv); INDEX.md regrouped (procedures / module table / reference+tools), size unchanged (about 15 KB) because the rows stay one line each; kb_find is the real fast path.
+- K2 DONE 2026-11-13: 11 BA rows updated from the manual answers (4 CANDIDATE DEFECT: BA-01, BA-02, BA-04, BA-48; 2 ANSWERED: BA-14, BA-24; 5 PARTIAL: BA-08, BA-17, BA-18, BA-26, BA-49). OPEN count 48 -> 37 (preflight counts OPEN only). Next: K4 template, then K3. Pitfall: sed -i strips CRLF from Open_BA_Questions.md; restore with sed 's/$/\r/'.

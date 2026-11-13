@@ -27,3 +27,6 @@ User recipients get one "Response to Broadcast" activity when the event reaches 
 - Questionnaire: question list per the event rules; required unanswered = red badge, answered = green check; all required must be answered to submit.
 - Follow-up updates the SAME activity into "Updated Broadcast" (a new extra item is wrong) and its details follow the follow-up edits (title, subtitle, message, PDF, category, priority).
 - Complete/Cancel creates "Completed Broadcast"/"Canceled Broadcast"; the response UI is hidden (no submit) there and on the old Response item.
+
+## Effect on open BA questions (K2, 2026-11-13)
+Candidate defects (rule answered, build differs; re-test on the current build, ask the user before filing, search duplicates first): BA-01 (past schedule must be blocked, F-2), BA-02 and BA-48 (History Response Rate at activity time, F-3), BA-04 (Add Question disabled for Single Selection without options, O-6). Answered: BA-14 (user Profile time zone). Partial: BA-08 (template overrides recipients, typos open), BA-49 (Complete/Cancel must not change Sent Date; bug 163339 to re-read live). Details: `Open_BA_Questions.md`.
