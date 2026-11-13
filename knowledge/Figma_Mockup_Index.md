@@ -29,4 +29,6 @@ Read from ADO on 2026-11-13 (read-only): 56 mockup tasks (51 Closed, 2 Resolved,
 | 161416, 161420 | **Active** | PLUS-5711/5714 Web > Chat > Chat and Channel mockups | no link yet (task still Active) | Push_To_Talk_UI_Notes |
 | 152486, 154951 | Closed | Workflow Automation mockup request (KMI-P2277); AI Chatbot Config Panel | design/pzdIQ4A5zeNReabxfHx5HA; design/2WdGyVDqUsk7XJOrb45CDC | none |
 
+Saved images: Routes (task 162332) exported to `FigmaRoutes_PLUS-6013` (13 screens, see its README.md). Others not exported yet.
+
 Use: when a task needs a design check, open the task for the exact frame, then compare the real UI with measurement. To fetch images from Figma the user must sign in to Figma in Chrome and approve what to export.
