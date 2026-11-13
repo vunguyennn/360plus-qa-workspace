@@ -550,11 +550,13 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	70	Locations
-knowledge/INDEX.md	74	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	77	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	80	Source labels used in this knowledge base
-knowledge/INDEX.md	89	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	27	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+knowledge/INDEX.md	48	Reference, lookup tools and maintenance
+knowledge/INDEX.md	77	Locations
+knowledge/INDEX.md	81	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	84	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	87	Source labels used in this knowledge base
+knowledge/INDEX.md	90	Shared feature knowledge snapshots 2026 10 23
 knowledge/INDEX.md	101	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
@@ -769,6 +771,11 @@ knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	24	Việc ti�
 knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	32	Open items khác
 knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	39	Quy tắc cần nhớ
 knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	42	Transcript đầy đủ
+knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	1	Plan v2: 360 Plus knowledge digest (2026-11-13)
+knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	5	Current state (measured 2026-11-13)
+knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	14	Phases
+knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	51	Suggested order
+knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	54	Progress
 knowledge/session-state/KB_Update_Plan_2026-11-13.md	1	Checkpoint: KB update plan (P1-P5), 2026-11-13
 knowledge/session-state/KB_Update_Plan_2026-11-13.md	5	Plan (agreed with user)
 knowledge/session-state/KB_Update_Plan_2026-11-13.md	8	Done

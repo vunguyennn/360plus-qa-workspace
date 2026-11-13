@@ -12,57 +12,64 @@
 | Create reports | qa-report-generator | qa-core | CS-008 |
 | UI/dialog layout checks | - | qa-core | CS-004 |
 | Filter panels / filter chips | read knowledge\UI_Filter_Chips.md (full rule) | ui-filter-chips (summary) | - |
-| Broadcast Events UI behavior, page map, send-safety notes | read knowledge\Broadcast_Event_UI_Notes.md | test-data-safety | CS-007 |
 | Excel / CSV export, Include Header, Date Range in export header | read knowledge\Excel_Export_Header.md (reference = Action Alerts export) | qa-core | - |
-| Interactive Dashboards (story 160260 / PLUS-4884) | read knowledge\Interactive_Dashboards_UI_Notes.md first (condensed), full reference: GPT_Work\PLUS-4884_Interactive_Dashboards_Knowledge.md (feature reference, V5.0 scope, 33 tasks / 235 bugs index) | qa-core | - |
-| Manage > Devices (list, config, command queue, cameras, share, archive) | read knowledge\Manage_Devices_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 MANAGE-DEVICES-AUTO-NNN | qa-core | - |
-| Alert Center Action/Info Alerts (assign, statuses, columns, filters, rules) | read knowledge\Alert_Center_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 ALERT-CENTER-AUTO-NNN | test-data-safety | - |
-| Map (Cesium 2D/3D, bookmarks, tree filter, Collects on map, RF, playback) | read knowledge\Map_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 MAP-AUTO-NNN | qa-core | - |
-| Projects tabs (Warrants, Files, Notes, Rules/Proximity/Replicate, Targets) | read knowledge\Projects_Tabs_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 PROJECTS-TABS-AUTO-NNN | test-data-safety | - |
-| Reports & Analytics (Chat, Device Forward, Split View, breadcrumbs, export times) | read knowledge\Reports_Analytics_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 REPORTS-ANALYTICS-AUTO-NNN | qa-core | - |
-| Push-to-Talk (Zello settings, channels, users, Chat roles) | read knowledge\Push_To_Talk_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 PTT-AUTO-NNN | test-data-safety | - |
-| Portal (Mapping, Okta, Email, Licensing, reports) and Reach license gating | read knowledge\Portal_Reach_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 PORTAL-AUTO-NNN or REACH-PORTAL-AUTO-NNN | test-data-safety | - |
-| Audit Logs View Page (Audit Page Views for setting, records) | read knowledge\Audit_View_Page_UI_Notes.md (Broadcast rows: Audit_Log_Format.md) | qa-core | CS-010 |
-| Export Project Data (wizard, templates, ZIP, manifest) | read knowledge\Export_Project_Data_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 EXPORT-PROJECT-DATA-AUTO-NNN | qa-core | - |
-| Improved Navigation (rail, submenus, Main Menu & Toolbars roles) | read knowledge\Improved_Navigation_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 IMPROVED-NAV-AUTO-NNN | qa-core (measure layout) | CS-004 |
-| Cross-module: coverage, risk ranking, role checks, defect patterns, time zone | knowledge\Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md, Role_Action_Matrix.md (cross-module section), Defect_Patterns.md (Update 2026-11-13), Time_Handling_Notes.md (Update 2026-11-13) | qa-core | - |
-| Figma mockups for web features (task id -> Figma file key -> our note) | read knowledge\Figma_Mockup_Index.md; Figma needs the user sign-in, ask before exporting | qa-core | CS-004 |
-| Mockups downloaded from ADO tasks (Dashboards, Camera Stream empty/denied, responsive studies) | Figma\ADO_Attachments\README.md lists task, file, size; compare UI per Visual_Design_Policy.md | qa-core (layout needs measurement) | CS-004 |
-| Module notes stale (bug state older than 14 days) | preflight runs knowledge\tools\kb_stale.ps1; re-read states live, update the note and its date | qa-core | - |
-| Workspace Settings (Date & Time, Security Roles, Data Retention, templates) | read knowledge\Workspace_Settings_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 WORKSPACE-SETTINGS-AUTO-NNN | qa-core | - |
 | Need synthetic test data / reuse an old fixture | read GPT_Work\QA_TEST_DATA_CATALOG.md (historical fixtures, IDs, notification-bearing events: do not reuse or resend) | test-data-safety | CS-007 |
-| Find an older report for a feature | GPT_Work\GPT_WORK_KNOWLEDGE_INDEX.md section Historical reports (report family to feature map; re-check bug states and build) | qa-core | - |
-| Audit log row format (Create/Edit/Delete, response by email/SMS/push) | read knowledge\Audit_Log_Format.md | qa-core (Spec before PASS) | CS-010 |
-| Questionnaire / template / PDF Broadcast tests | read knowledge\Broadcast_Event_UI_Notes.md | test-data-safety | CS-011, CS-013 |
 | Build changed or filing bugs after a long session | - | qa-core (Build drift) | CS-012 |
-| Reference knowledge from ADO (rules, history, proposed regression) | read F:\360Plus_QA_Knowledge\ADO_Knowledge\00_Master_Index.md then ONE module (grep by ID); never list the whole folder | qa-core (source priority) | CS-015 |
 | Start of a QA session | run knowledge\tools\preflight.ps1; read Decisions.md and Open_BA_Questions.md only if relevant | qa-core | CS-012 |
+| Before concluding / after a mistake | knowledge\Mistake_Log.md, knowledge\Rule_Selfcheck_Scenarios.md | qa-core | CS-010 |
+| Test data created or reusable | Workspace\Test_Data_Ledger.md (update at the end of the task); Workspace\Run_Log.md (one line per task) | test-data-safety | - |
+| User gives a sample or spec file | copy to Requirements\Samples\ first | qa-core | CS-010 |
+| New build / smoke test | skill qa-build-smoke | qa-core (Build drift) | CS-012 |
+| User says "chay preflight" (start of a QA session) | run knowledge\tools\preflight.ps1; UNREVIEWED -> skill qa-kb-review; then build check in browser; "preflight_brief" = one line only. No scheduler/hook by choice (Codex runs at irregular times) | qa-core | CS-016 |
+| Long task / resume after compaction | - (session-state\README.md) | token-optimization | CS-009 |
+| Compare UI with Figma / mockup (FAIL vs DESIGN_CLARIFICATION) | read knowledge\Visual_Design_Policy.md | qa-core (layout needs measurement) | CS-004 |
+
+## Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+
+| Module | Note(s) | TC prefix | Related |
+|---|---|---|---|
+| Broadcast Events (UI, send safety, questionnaire/template/PDF) | Broadcast_Event_UI_Notes.md, Broadcast_Manual_Decisions.md (tester answers), Audit_Log_Format.md | BROADCAST-EVENTS, BROADCAST-RESPONSE, BROADCAST-SETTINGS, AUDIT-BROADCAST | Coverage_Matrix_Broadcast.md, Test_Case_Library_Broadcast.md, Risk_Based_Regression_Broadcast.md; CS-007, CS-011, CS-013 |
+| Interactive Dashboards (160260 / PLUS-4884) | Interactive_Dashboards_UI_Notes.md | INTERACTIVE-DASHBOARDS | GPT_Work\PLUS-4884_Interactive_Dashboards_Knowledge.md |
+| Manage > Devices | Manage_Devices_UI_Notes.md | MANAGE-DEVICES, ARCHIVE-DEVICE-LOG | - |
+| Alert Center | Alert_Center_UI_Notes.md | ALERT-CENTER | - |
+| Map, Routes, Map Elements, Pen, ANZCTC | Map_UI_Notes.md, Routes_Map_Elements_UI_Notes.md | MAP, ROUTE-ENH, PEN-ANNOTATE, ANZCTC-ICONS | - |
+| Projects tabs | Projects_Tabs_UI_Notes.md, Project_Tabs_Manual_Test_Knowledge.md (tester checklist) | PROJECTS-TABS | - |
+| Favorites, Smart Search | Favorites_SmartSearch_Manual_Notes.md | - | Improved_Navigation_UI_Notes.md |
+| Reports & Analytics | Reports_Analytics_UI_Notes.md | REPORTS-ANALYTICS | Excel_Export_Header.md |
+| Push-to-Talk | Push_To_Talk_UI_Notes.md | PTT | - |
+| Portal, Reach license gating | Portal_Reach_UI_Notes.md | PORTAL, REACH-PORTAL | - |
+| Audit Logs View Page | Audit_View_Page_UI_Notes.md | AUDIT-VIEW-PAGE | CS-010 |
+| Export Project Data | Export_Project_Data_UI_Notes.md | EXPORT-PROJECT-DATA | - |
+| Improved Navigation | Improved_Navigation_UI_Notes.md | IMPROVED-NAV, SHELL-UI | CS-004 (measure layout) |
+| Workspace Settings | Workspace_Settings_UI_Notes.md | WORKSPACE-SETTINGS | Time_Handling_Notes.md |
+| Spaces (Sites, Subsites, Teams, details), Operational Log, Rules Note Submitted, REST API | Test_Cases\README.md then ONE TC_*.md digest; no UI note yet (plan K3) | SITE, SITE-DETAILS, SUBSITE, SUBSITE-DETAILS, TEAM, TEAM-DETAILS, OPERATIONAL-LOG, RULES-NOTE-SUBMITTED, REST-API-R50 | Operational_Log_162320\ |
+| Cross-module | Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md, Role_Action_Matrix.md, Defect_Patterns.md, Time_Handling_Notes.md, Responsive_Breakpoints.md, Boundary_Negative_Data.md | - | - |
+
+## Reference, lookup tools and maintenance
 | Reference lookup by ID or keyword (ADO knowledge) | knowledge\tools\kb_lookup.ps1 <id or keyword> | qa-core | CS-015 |
 | Old ADO ticket (oldest/newest, by type/state/title, what is ID N) | bash knowledge/tools/ado_item_index.sh --type T --oldest N / --id N / --grep text (index ADO_Digest\Items_Index.tsv, 21k items) | skill qa-ado-old-ticket-lookup, rule ado-old-ticket-lookup | - |
 | Where does our knowledge say X (any note/report) | bash knowledge/tools/kb_find.sh <kw> / --body <kw> / --build (index KB_Headings.tsv) | rule kb-cheap-lookup | - |
 | Manual folder F:\Test Case Knowledge (user adds files by hand) | bash knowledge/tools/manual_kb_sync.sh (changes only); notes: Broadcast_Manual_Decisions.md, Favorites_SmartSearch_Manual_Notes.md, Project_Tabs_Manual_Test_Knowledge.md | rule manual-knowledge-folder | - |
-| Broadcast scripts / fast browser recipes | skill qa-broadcast-e2e scripts\browser-snippets.md (Codex: F:\AI-Workspace\CodexHome\skills\; Claude Code: .claude\skills\) | test-data-safety | CS-011 |
-| Plan Broadcast coverage / reuse case IDs | knowledge\Coverage_Matrix_Broadcast.md, knowledge\Test_Case_Library_Broadcast.md | qa-core | CS-013 |
-| Before concluding / after a mistake | knowledge\Mistake_Log.md, knowledge\Rule_Selfcheck_Scenarios.md | qa-core | CS-010 |
-| Test data created or reusable | Workspace\Test_Data_Ledger.md (update at the end of the task); Workspace\Run_Log.md (one line per task) | test-data-safety | - |
-| User gives a sample or spec file | copy to Requirements\Samples\ first | qa-core | CS-010 |
+| Reference knowledge from ADO (rules, history, proposed regression) | read F:\360Plus_QA_Knowledge\ADO_Knowledge\00_Master_Index.md then ONE module (grep by ID); never list the whole folder | qa-core (source priority) | CS-015 |
 | ADO knowledge digest (rules by module, bug/gap index) | read knowledge\ADO_Digest\README.md then ONE Rules_0N file; grep Bugs_Index / Gaps_Index | qa-core (source priority) | CS-015, CS-016 |
 | The ADO knowledge folder was updated (daily by Codex) | skill qa-kb-review (preflight.ps1 runs kb_sync.ps1; read ADO_Digest\Changelog.md UNREVIEWED) | qa-core | CS-016 |
-| New build / smoke test | skill qa-build-smoke | qa-core (Build drift) | CS-012 |
+| Cross-module: coverage, risk ranking, role checks, defect patterns, time zone | knowledge\Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md, Role_Action_Matrix.md (cross-module section), Defect_Patterns.md (Update 2026-11-13), Time_Handling_Notes.md (Update 2026-11-13) | qa-core | - |
+| Figma mockups for web features (task id -> Figma file key -> our note) | read knowledge\Figma_Mockup_Index.md; Figma needs the user sign-in, ask before exporting | qa-core | CS-004 |
+| Mockups downloaded from ADO tasks (Dashboards, Camera Stream empty/denied, responsive studies) | Figma\ADO_Attachments\README.md lists task, file, size; compare UI per Visual_Design_Policy.md | qa-core (layout needs measurement) | CS-004 |
+| Module notes stale (bug state older than 14 days) | preflight runs knowledge\tools\kb_stale.ps1; re-read states live, update the note and its date | qa-core | - |
+| Find an older report for a feature | GPT_Work\GPT_WORK_KNOWLEDGE_INDEX.md section Historical reports (report family to feature map; re-check bug states and build) | qa-core | - |
+| Broadcast scripts / fast browser recipes | skill qa-broadcast-e2e scripts\browser-snippets.md (Codex: F:\AI-Workspace\CodexHome\skills\; Claude Code: .claude\skills\) | test-data-safety | CS-011 |
+| Plan Broadcast coverage / reuse case IDs | knowledge\Coverage_Matrix_Broadcast.md, knowledge\Test_Case_Library_Broadcast.md | qa-core | CS-013 |
 | Plan regression by risk / sweep similar defects | knowledge\Risk_Based_Regression_Broadcast.md, knowledge\Defect_Patterns.md | qa-core | CS-010, CS-016 |
 | Time, schedule, timezone / responsive widths / roles / boundary data | knowledge\Time_Handling_Notes.md, Responsive_Breakpoints.md, Role_Action_Matrix.md, Boundary_Negative_Data.md | qa-core | CS-004 |
 | Compare an Excel export with the UI | knowledge\tools\Compare-ExcelExport.ps1 | qa-core | - |
-| User says "chay preflight" (start of a QA session) | run knowledge\tools\preflight.ps1; UNREVIEWED -> skill qa-kb-review; then build check in browser; "preflight_brief" = one line only. No scheduler/hook by choice (Codex runs at irregular times) | qa-core | CS-016 |
 | Test a Spaces function (Sites, Site Details, Subsites, Subsite Details, Teams, Team Details, Projects, Project Overview) or Manage Map Elements / Users | read knowledge\Test_Cases\README.md then ONE TC_*.md digest; one case = knowledge\tools\tc_lookup.ps1 <ID> (never open the source files); new/edited cases = Test_Cases\Changelog.md | qa-core | - |
 | Tester notes / suspected defects from the team test cases | knowledge\Test_Cases\Observations_From_Tester_Notes.md (unverified; re-test + duplicate search first) | azure-devops-bugs | CS-010 |
 | Export ADO stories with tasks and bugs for writing test cases | knowledge\tools\ado_export_stories.js in the ADO tab (fill GROUPS; ask before the download) -> knowledge\tools\ado_export_to_txt.ps1 -Json <file> (one txt per group + bugs not Closed) | qa-core | - |
 | New ADO stories without test cases | preflight step 4: knowledge\tools\ado_new_stories.js (SINCE from story_scan_state.txt) -> knowledge\tools\story_coverage.ps1 -Ids "..." -> Coverage_Gaps.md -> story_coverage.ps1 -MarkScanned | qa-core | - |
 | Write a new test case workbook (team style) | knowledge\tools\make_tc_xlsx.ps1 -Data <data.txt>; examples Reports\Broadcast_Events_TC\broadcast_events_tc.txt, Reports\Broadcast_Settings_TC\broadcast_settings_tc.txt; append new cases at the end to keep IDs | qa-core | - |
 | Which functions still lack test cases | knowledge\Test_Cases\Coverage_Gaps.md (ADO R5.0 stories vs suites) | qa-core | - |
-| Long task / resume after compaction | - (session-state\README.md) | token-optimization | CS-009 |
 | ADO knowledge store too big / restructure / cleanup | spec Reports\ADO_Sync_Restructure\ADO_Sync_Structure_Spec.md; knowledge\tools\ado_store_cleanup.ps1 (dry run by default; -Apply only after the user agrees); path resolver knowledge\tools\ado_paths.ps1 (new layout first, old as fallback) used by kb_sync, build_ado_digest, kb_lookup | qa-core | - |
-| Manage > Routes / Map Elements (task 162331 PLUS-6015: create/edit route, line style, Figma diffs, pitfalls) | read knowledge\Routes_Map_Elements_UI_Notes.md | qa-core | - |
-| Compare UI with Figma / mockup (FAIL vs DESIGN_CLARIFICATION) | read knowledge\Visual_Design_Policy.md | qa-core (layout needs measurement) | CS-004 |
 | Open QA work not tied to a BA question (re-runs, unfiled candidate bugs, cleanup) | knowledge\Pending_QA_Items.md (preflight counts OPEN) | qa-core | - |
 | QA + AI assessment for PLUS-6317 / PLUS-6244 (Vietnamese Word doc for QA Lead / Lynn) | F:\Claude\PLUS-6317_Danh_gia_QA_AI_VI.docx (copy in Reports\PLUS-6317\); figures come from the saved reports, recount before reuse | qa-core | - |
 
@@ -80,12 +87,6 @@ Bug states, current build number, story/task text vs closing comments, recipient
 ## Source labels used in this knowledge base
 VERIFIED (observed/accessible evidence) · USER-PROVIDED · INFERRED · UNKNOWN. Not accessible: ChatGPT conversation history (not reviewed); only two Claude Code transcripts exist locally.
 
-
-
-
-
-
-
 ## Shared feature knowledge snapshots 2026 10 23
 
 These are shared source snapshots for GPT Work and Claude Code. Read only the module relevant to the task. Markdown is the preferred text lookup copy; DOCX is the companion Word document. Reverify live task text, bug state, build and environment before testing. Image and attachment links are source references; their binary contents are not embedded. No agent configuration is changed by these references.
@@ -96,7 +97,6 @@ These are shared source snapshots for GPT Work and Claude Code. Read only the mo
 | Operational Log story 162320 PLUS-6000 | 7 tasks and 61 bugs plus related Mobile story | [Operational Log](Operational_Log_162320/Operational_Log_162320_Knowledge.md) | [Word](Operational_Log_162320/Operational_Log_Knowledge_162320_Full.docx) |
 
 Use these paths as the shared copies. Update source snapshots deliberately and together; do not silently overwrite requirements or turn historical bugs into current requirements. Report unresolved conflicts with source IDs. These snapshots do not authorize sending notifications, modifying product data or updating Azure DevOps.
-
 
 ## 360 Plus User Guide shared knowledge 2026 10 23
 

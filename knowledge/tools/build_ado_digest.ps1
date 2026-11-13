@@ -1,4 +1,4 @@
-# build_ado_digest.ps1 - chat loc F:\360Plus_QA_Knowledge thanh F:\Claude\knowledge\ADO_Digest (chi doc nguon, khong sua nguon).
+﻿# build_ado_digest.ps1 - chat loc F:\360Plus_QA_Knowledge thanh F:\Claude\knowledge\ADO_Digest (chi doc nguon, khong sua nguon).
 # Chay lai khi kho ADO duoc dong bo them batch:  powershell -NoProfile -ExecutionPolicy Bypass -File .\build_ado_digest.ps1
 # Nguon: business_rules.jsonl + workflows.json (cau truc), 10_Bug_Regression_Knowledge.md, 11_Knowledge_Gaps.md, module 0*.md.
 # Duong dan qua ado_paths.ps1: cau truc moi (knowledge\, sync\) truoc, cu (ADO_Knowledge\, Sync_State\batch_*\) sau. -Out de thu ra thu muc khac.
@@ -49,7 +49,10 @@ foreach ($mf in Get-ChildItem $AdoP.Knowledge -Filter '0*.md' -File | Where-Obje
   & $flushRule
 }
 # normalise: jsonl rules carry "04_X", markdown fallback carries "04_X.md"; both must land in one group (else the later group overwrites the file)
-$byMod = $rules.Values | Group-Object { ([string]$_.module) -replace '\.md$', '' }
+# jsonl rules sometimes carry only the numeric prefix ("05_"); map it to the full module name seen in the markdown files (K1 fix 2026-11-13)
+$fullNames = @{}
+foreach ($mf in Get-ChildItem $AdoP.Knowledge -Filter '0*.md' -File | Where-Object { $_.Name -notmatch '^00_' }) { $b = $mf.BaseName; $fullNames[$b.Substring(0,2)] = $b }
+$byMod = $rules.Values | Group-Object { $m = ([string]$_.module) -replace '\.md$', ''; if ($m -match '^(\d\d)_?$' -and $fullNames.ContainsKey($Matches[1])) { $fullNames[$Matches[1]] } else { $m } }
 $modNames = @{}
 foreach ($g in $byMod) {
   $mod = $g.Name; if (-not $mod) { $mod = 'unknown' }

@@ -1,6 +1,6 @@
 # Plan v2: 360 Plus knowledge digest (2026-11-13)
 
-Status: PROPOSED (waiting for the user to pick the order). Resume = read this file only.
+Status: K1 DONE (2026-11-13); K2 next. Resume = read this file only.
 
 ## Current state (measured 2026-11-13)
 - Module notes: 14 `*_UI_Notes.md` + 3 manual notes (Broadcast decisions, Favorites/Smart Search, Project tabs) + Time_Handling.
@@ -50,3 +50,6 @@ K9 Maintenance (ongoing)
 
 ## Suggested order
 K1 -> K2 -> K4 template -> K3 (2 modules per round) -> K5 -> K6 -> K7/K8 when the user is available.
+
+## Progress
+- K1 DONE 2026-11-13: build_ado_digest.ps1 maps jsonl modules "0N_" to the full module name (8 orphan Rules_0N_.md removed; total stays 1515 rules, 0 duplicate IDs); preflight now runs ado_item_index.sh --ensure (rebuild only when the digest has more dossiers than Items_Index.tsv); INDEX.md regrouped (procedures / module table / reference+tools), size unchanged (about 15 KB) because the rows stay one line each; kb_find is the real fast path.

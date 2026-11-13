@@ -1,5 +1,13 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
+## 2026-11-13 16:55 - sync batch 382 (delta) (auto-reviewed: no content delta)
+
+Totals:rules 1515 (0), bug records 16326 (0), gaps 838 (0), dossiers 21226.
+
+Affected notes: none (no changed ID is cited in knowledge\*.md).
+Watchlist: 57 items, 0 changed, 14 not in digest: 162298, 162299, 162302, 162352, 163164, 163530, 162345, 163543, 163678, 163657, 163474, 163808, 163838, 163818.
+No content delta (source timestamps changed only).
+
 ## 2026-11-13 11:11 - sync batch 382 (delta) (reviewed)
 
 Totals:rules 1515 (0), bug records 16326 (+2826), gaps 838 (0), dossiers 21226.

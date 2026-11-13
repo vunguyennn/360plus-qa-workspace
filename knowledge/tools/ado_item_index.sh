@@ -1,9 +1,14 @@
 #!/bin/bash
 # ado_item_index.sh - build/query the one-line-per-item ADO index (cheap lookup of old tickets).
+# Ensure: ado_item_index.sh --ensure   (rebuild only when the digest has more dossiers than the index; preflight calls this)
 # Build : ado_item_index.sh --build        (reads headers of dossiers in F:\360Plus_QA_Knowledge\ADO_Knowledge -> knowledge/ADO_Digest/Items_Index.tsv)
 # Query : ado_item_index.sh [--type Bug|"User Story"|Task|Epic|Feature] [--state S] [--oldest N] [--newest N] [--id N] [--grep text]
 # Columns: id <TAB> type <TAB> state <TAB> created(YYYY-MM-DD) <TAB> changed(YYYY-MM-DD) <TAB> title
 SRC=/f/360Plus_QA_Knowledge/ADO_Knowledge; OUT=/f/Claude/knowledge/ADO_Digest/Items_Index.tsv
+if [ "$1" = "--ensure" ]; then
+  n=$(grep -o 'dossiers [0-9]*' /f/Claude/knowledge/ADO_Digest/Changelog.md | head -1 | grep -o '[0-9]*$'); have=$(wc -l < "$OUT" 2>/dev/null || echo 0)
+  if [ -n "$n" ] && [ "$n" -gt "$have" ]; then echo "Items_Index: $have < dossiers $n -> rebuilding"; exec bash "$0" --build; else echo "Items_Index: up to date ($have items)"; fi; exit 0
+fi
 if [ "$1" = "--build" ]; then
   find "$SRC" -regex '.*/[0-9]+\.md' -print0 | xargs -0 awk '
     FNR==1{ if(id!="") emit(); id=FILENAME; sub(/.*\//,"",id); sub(/\.md$/,"",id); t=$0; sub(/^# [0-9]+: /,"",t); ty=st=cr=ch=""; n=0 }
