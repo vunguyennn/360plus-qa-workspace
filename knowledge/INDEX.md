@@ -26,6 +26,7 @@
 | Export Project Data (wizard, templates, ZIP, manifest) | read knowledge\Export_Project_Data_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 EXPORT-PROJECT-DATA-AUTO-NNN | qa-core | - |
 | Improved Navigation (rail, submenus, Main Menu & Toolbars roles) | read knowledge\Improved_Navigation_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 IMPROVED-NAV-AUTO-NNN | qa-core (measure layout) | CS-004 |
 | Cross-module: coverage, risk ranking, role checks, defect patterns, time zone | knowledge\Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md, Role_Action_Matrix.md (cross-module section), Defect_Patterns.md (Update 2026-11-13), Time_Handling_Notes.md (Update 2026-11-13) | qa-core | - |
+| Figma mockups for web features (task id -> Figma file key -> our note) | read knowledge\Figma_Mockup_Index.md; Figma needs the user sign-in, ask before exporting | qa-core | CS-004 |
 | Mockups downloaded from ADO tasks (Dashboards, Camera Stream empty/denied, responsive studies) | Figma\ADO_Attachments\README.md lists task, file, size; compare UI per Visual_Design_Policy.md | qa-core (layout needs measurement) | CS-004 |
 | Module notes stale (bug state older than 14 days) | preflight runs knowledge\tools\kb_stale.ps1; re-read states live, update the note and its date | qa-core | - |
 | Workspace Settings (Date & Time, Security Roles, Data Retention, templates) | read knowledge\Workspace_Settings_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 WORKSPACE-SETTINGS-AUTO-NNN | qa-core | - |

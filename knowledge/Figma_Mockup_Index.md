@@ -1,0 +1,32 @@
+# Figma mockup index for web features (from ADO tasks assigned to Tuong Lai with "Mockup" in the title)
+
+Read from ADO on 2026-11-13 (read-only): 56 mockup tasks (51 Closed, 2 Resolved, 3 Active); 38 are web (rest mobile/watch, skipped). Link = `https://www.figma.com/<type>/<file key>` found in the task description or its comments (page and node ids omitted; open the task to get the exact frame). Figma needs its own sign-in: nothing was opened or downloaded from Figma. Mockups are design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`). Attachment-based mockups already saved: `Figma\ADO_Attachments\README.md`.
+
+| Task | State | Feature (task title) | Figma file key | Our note |
+|---|---|---|---|---|
+| 162332 | Closed | PLUS-6016 Manage > Routes > Create/Edit Routes | design/iet15u3MKDt1hfBvnta0fX (PLUS-6013 Route Enhancements) | Routes_Map_Elements_UI_Notes |
+| 161009 | Closed | PLUS-5524 Settings > Templates > Broadcast Events | design/hKyfnFYFJC96fjvwSY4Mvu | Broadcast_Event_UI_Notes |
+| 161038, 161137, 161206, 161563, 161609, 161992, 161994, 162078 | Closed | Broadcast Events: Create/Edit Details, Send Follow-Up, Event Details, Activity, History, Email and SMS templates, Add recipients | design/vyFe7xPQ2QuM3C1aNfejFG (one file) | Broadcast_Event_UI_Notes |
+| 161700 | Closed | PLUS-5819 SMS and Email Link > Event Response | design/oK78Uw3uMeKxMJNGrAMP83 | Broadcast_Event_UI_Notes |
+| 159348 | Closed | PLUS-5049 Navigation Sidebar Consolidation | make/SoJ9Ml48fbFkNnsg9W7zi4 (Figma Make) | Improved_Navigation_UI_Notes |
+| 160217 | Closed | PLUS-5272 Navigation Submenu Panel | design/BaRg7GqzVZWnGvbcON2QOB | Improved_Navigation_UI_Notes |
+| 160931 | Closed | PLUS-5465 Settings > Reduce Top-Line | design/BaRg7GqzVZWnGvbcON2QOB | Improved_Navigation_UI_Notes |
+| 155799 | Closed | PLUS-3873 Move Smart Search to Main Toolbar | design/3yVDOjHsI1bIEQ3TRnZeNI | Improved_Navigation_UI_Notes |
+| 160261 | Closed | PLUS-5263 Interactive Dashboards | design/8McnRvuHVcarxnUuVPq1em (plus attachments saved) | Interactive_Dashboards_UI_Notes |
+| 160237 | Closed | PLUS-5266 Projects > Export Project Data | design/1SYJsUWm7A1nQqnBiWcgeg | Export_Project_Data_UI_Notes |
+| 160256 | Closed | PLUS-5279 Manage > Devices > Device > Log (Archive Device Log) | design/jvku7HQ63UiBLi01vICA89 | Manage_Devices_UI_Notes |
+| 157781 | Closed | PLUS-4430 Device > Archive / Move & Archive warning | design/tBNqklruL6BjJXxk512NU3 | Manage_Devices_UI_Notes |
+| 154798, 154969 | Closed | PLUS-3536 Web Map UTP TI/LBS Device Popup; PLUS-3598 Devices > UTP TI/LBS > Overview Cards | design/JtdoVYUK6LH4qiF06ri50R; design/x10oJMCnOiICl8Ad1KzIVZ | Map_UI_Notes, Manage_Devices_UI_Notes |
+| 158429 | Closed | PLUS-4793 Devices > Device Details | no link found | Manage_Devices_UI_Notes |
+| 158111 | Closed | PLUS-4723 Web > Projects > Targets > Create/Edit | design/7uT70A9ZsE9ypPxYGV9hwt | Projects_Tabs_UI_Notes |
+| 158113, 158203 | Closed | PLUS-4717/4737 Notes > Note Detail > Insert Collect | design/xuqkHnvsR9Xl5iqVaOXrTh | Projects_Tabs_UI_Notes |
+| 158154 | Closed | PLUS-4729 Map Elements > Attach images | design/E40SJcXVy7Hhf7o85lEnTX | Map_UI_Notes |
+| 158157 | Closed | PLUS-4727 Reports & Analytics > Geospatial Filter | design/jsN07OOpViveM6MoIcUHZK | Reports_Analytics_UI_Notes |
+| 161875, 161876 | Closed | PLUS-5833 Annotations > Pen Enhancement | design/vKJerPQ9R52GxL8E3mc54R (also e4KJxnemZVuc3B2krd0HGk, mobile) | Map_UI_Notes |
+| 161880, 161882 | Closed | PLUS-5834 Annotations > ANZCTC Icon Set | design/dDsxLcHGqk6bScwJgo3a9A (also NUph38X8Moj5SvkewdGcEv) | Map_UI_Notes |
+| 161373, 161926 | Resolved | PLUS-5684/5685 Push-to-Talk User and Channel Management | design/BKii9YfKMK5LEtjbPzfNCB; design/mnRAfkoMRAjkrRTqU3tSJK | Push_To_Talk_UI_Notes |
+| 162085 | Closed | PLUS-5897 Workspace Settings > Customize | design/PBfb168P6ieTMbJ9tpHeEf | Workspace_Settings_UI_Notes |
+| 161416, 161420 | **Active** | PLUS-5711/5714 Web > Chat > Chat and Channel mockups | no link yet (task still Active) | Push_To_Talk_UI_Notes |
+| 152486, 154951 | Closed | Workflow Automation mockup request (KMI-P2277); AI Chatbot Config Panel | design/pzdIQ4A5zeNReabxfHx5HA; design/2WdGyVDqUsk7XJOrb45CDC | none |
+
+Use: when a task needs a design check, open the task for the exact frame, then compare the real UI with measurement. To fetch images from Figma the user must sign in to Figma in Chrome and approve what to export.
