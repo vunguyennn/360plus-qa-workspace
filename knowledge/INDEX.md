@@ -38,6 +38,7 @@
 | Reference knowledge from ADO (rules, history, proposed regression) | read F:\360Plus_QA_Knowledge\ADO_Knowledge\00_Master_Index.md then ONE module (grep by ID); never list the whole folder | qa-core (source priority) | CS-015 |
 | Start of a QA session | run knowledge\tools\preflight.ps1; read Decisions.md and Open_BA_Questions.md only if relevant | qa-core | CS-012 |
 | Reference lookup by ID or keyword (ADO knowledge) | knowledge\tools\kb_lookup.ps1 <id or keyword> | qa-core | CS-015 |
+| Old ADO ticket (oldest/newest, by type/state/title, what is ID N) | bash knowledge/tools/ado_item_index.sh --type T --oldest N / --id N / --grep text (index ADO_Digest\Items_Index.tsv, 21k items) | skill qa-ado-old-ticket-lookup, rule ado-old-ticket-lookup | - |
 | Broadcast scripts / fast browser recipes | skill qa-broadcast-e2e scripts\browser-snippets.md (Codex: F:\AI-Workspace\CodexHome\skills\; Claude Code: .claude\skills\) | test-data-safety | CS-011 |
 | Plan Broadcast coverage / reuse case IDs | knowledge\Coverage_Matrix_Broadcast.md, knowledge\Test_Case_Library_Broadcast.md | qa-core | CS-013 |
 | Before concluding / after a mistake | knowledge\Mistake_Log.md, knowledge\Rule_Selfcheck_Scenarios.md | qa-core | CS-010 |
