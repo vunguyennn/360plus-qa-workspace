@@ -99,3 +99,4 @@ For navigation, roles, settings, dashboards, maps, collects, alerts, rules, repo
 Exact shared entry point: `F:\Claude\knowledge\360Plus_User_Guide\2026-10-23\README.md`.
 
 Source scope: 35 guide HTML pages accessed, including 33 topic/detail pages. Guide knowledge is reference material, not a new requirement, execution authorization, or evidence of current build behavior. Consult current requirements and related story knowledge; document conflicts. Operational Log was not found in the captured guide text; use story 162320 knowledge. December 2026 release notes are future-dated relative to this snapshot. Images, videos, external documents and 84 individual deviceHelp pages have not been independently reviewed.
+| Module notes stale (bug state older than 14 days) | preflight runs knowledge\tools\kb_stale.ps1; re-read states live, update the note and its date | qa-core | - |
