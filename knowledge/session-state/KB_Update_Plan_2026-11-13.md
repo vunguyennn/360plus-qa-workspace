@@ -21,3 +21,9 @@ BA-05 cites bug 163388 which ADO cannot read; BA-10 (re-open 162344?); BA-11 (pa
 
 ## Next action
 P2 optional extras (Portal, PTT, Reach Portal, Audit Logs 160224/161047, Export Project Data 160235, Improved Navigation) or go to P3: Defect_Patterns (timezone family 163697/163757/163772/163784), Role_Action_Matrix across modules, risk/coverage beyond Broadcast, soften Time_Handling_Notes vs task 163581.
+
+## Update (later 2026-11-13)
+- P2 extras DONE: Push_To_Talk, Portal_Reach, Audit_View_Page, Export_Project_Data, Improved_Navigation notes (all `knowledge\*_UI_Notes.md`, INDEX rows added).
+- P3 DONE: Defect_Patterns + Time_Handling_Notes (Update 2026-11-13), Role_Action_Matrix (cross-module), Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md.
+- New live facts: Active 163803, 163829 (Main Menu & Toolbars export), 163772, 163812, 163423, 163831, 163180, 162345; 163509 is New (suite said Active).
+- Remaining: P4 needs user input (Figma, user guide, page walk). P5 (stale-note check in preflight) next. Open user items as in the first section.

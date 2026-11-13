@@ -20,6 +20,12 @@
 | Map (Cesium 2D/3D, bookmarks, tree filter, Collects on map, RF, playback) | read knowledge\Map_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 MAP-AUTO-NNN | qa-core | - |
 | Projects tabs (Warrants, Files, Notes, Rules/Proximity/Replicate, Targets) | read knowledge\Projects_Tabs_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 PROJECTS-TABS-AUTO-NNN | test-data-safety | - |
 | Reports & Analytics (Chat, Device Forward, Split View, breadcrumbs, export times) | read knowledge\Reports_Analytics_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 REPORTS-ANALYTICS-AUTO-NNN | qa-core | - |
+| Push-to-Talk (Zello settings, channels, users, Chat roles) | read knowledge\Push_To_Talk_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 PTT-AUTO-NNN | test-data-safety | - |
+| Portal (Mapping, Okta, Email, Licensing, reports) and Reach license gating | read knowledge\Portal_Reach_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 PORTAL-AUTO-NNN or REACH-PORTAL-AUTO-NNN | test-data-safety | - |
+| Audit Logs View Page (Audit Page Views for setting, records) | read knowledge\Audit_View_Page_UI_Notes.md (Broadcast rows: Audit_Log_Format.md) | qa-core | CS-010 |
+| Export Project Data (wizard, templates, ZIP, manifest) | read knowledge\Export_Project_Data_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 EXPORT-PROJECT-DATA-AUTO-NNN | qa-core | - |
+| Improved Navigation (rail, submenus, Main Menu & Toolbars roles) | read knowledge\Improved_Navigation_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 IMPROVED-NAV-AUTO-NNN | qa-core (measure layout) | CS-004 |
+| Cross-module: coverage, risk ranking, role checks, defect patterns, time zone | knowledge\Coverage_Matrix_Modules.md, Risk_Based_Regression_Modules.md, Role_Action_Matrix.md (cross-module section), Defect_Patterns.md (Update 2026-11-13), Time_Handling_Notes.md (Update 2026-11-13) | qa-core | - |
 | Workspace Settings (Date & Time, Security Roles, Data Retention, templates) | read knowledge\Workspace_Settings_UI_Notes.md, then ONE case via knowledge\tools\tc_lookup.ps1 WORKSPACE-SETTINGS-AUTO-NNN | qa-core | - |
 | Need synthetic test data / reuse an old fixture | read GPT_Work\QA_TEST_DATA_CATALOG.md (historical fixtures, IDs, notification-bearing events: do not reuse or resend) | test-data-safety | CS-007 |
 | Find an older report for a feature | GPT_Work\GPT_WORK_KNOWLEDGE_INDEX.md section Historical reports (report family to feature map; re-check bug states and build) | qa-core | - |
