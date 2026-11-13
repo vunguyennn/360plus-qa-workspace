@@ -1,8 +1,6 @@
 # Figma export: PLUS-5207 R5.0 > 360 Reach > Broadcast Events (file key vyFe7xPQ2QuM3C1aNfejFG)
 
-Exported 2026-11-13 from the user's signed-in Figma tab (view-only), PNG 1x, images over 40 KB only (small connector/note layers dropped; names with -1, -2 are Figma duplicates). Prefix = Figma page: 5542 Create/Edit (task 161038), 5593 Send Follow-Up / Cancel / Complete (161137), 5617 Recipients (161206), 161563 Activity (161563).
-
-NOT exported yet: pages 5773 History (161609), 5903 Add Question (162078), Task 161992 Email template, Task 161994 SMS template (Chrome stopped saving further automatic downloads; see knowledge\Figma_Mockup_Index.md).
+Exported 2026-11-13 from the user's signed-in Figma tab (view-only), PNG 1x; only images over 20-40 KB kept (small connector/note layers dropped; -1, -2 are Figma duplicate names). Prefix = Figma page: 5542 Create/Edit (task 161038), 5593 Send Follow-Up / Cancel / Complete (161137), 5617 Recipients (161206), 161563 Activity (161563), 5773 History (161609), 5903 Add Question (162078), 161992 Email template, 161994 SMS template (tasks 161992/161994). All 8 pages exported.
 
 Mockup = design intent (knowledge\Visual_Design_Policy.md); notes: knowledge\Broadcast_Event_UI_Notes.md.
 
@@ -25,6 +23,9 @@ Mockup = design intent (knowledge\Visual_Design_Policy.md); notes: knowledge\Bro
 | 161563_Activity__Updated Broadcast Dialog-2.png | 70966 |
 | 161563_Activity__Updated Broadcast Dialog-3.png | 71026 |
 | 161563_Activity__Updated Broadcast Dialog.png | 93097 |
+| 161992_Email-template__Broadcast Event Email.png | 40029 |
+| 161992_Email-template__Event Response webpage-1.png | 83766 |
+| 161994_SMS-template__SMS.png | 122879 |
 | 5542_Create-Edit__Category.png | 60308 |
 | 5542_Create-Edit__Priority.png | 48800 |
 | 5542_Create-Edit__Step 1_ Info-1.png | 70649 |
@@ -52,3 +53,11 @@ Mockup = design intent (knowledge\Visual_Design_Policy.md); notes: knowledge\Bro
 | 5617_Recipients__Recipients List-1.png | 429493 |
 | 5617_Recipients__Recipients List-2.png | 463521 |
 | 5617_Recipients__Recipients List.png | 423483 |
+| 5773_History__Broadcast Event List.png | 435997 |
+| 5773_History__History List.png | 369340 |
+| 5773_History__Quick Actions.png | 26257 |
+| 5773_History__Recipients List.png | 423483 |
+| 5903_Add-Question__Answer Type.png | 25576 |
+| 5903_Add-Question__New Question - Short Text.png | 68554 |
+| 5903_Add-Question__New Question - Single Selection without Display Rule-1.png | 154879 |
+| 5903_Add-Question__New Question - Single Selection without Display Rule.png | 115434 |
