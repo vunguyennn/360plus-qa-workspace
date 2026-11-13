@@ -565,12 +565,12 @@ knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, sa
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
 knowledge/INDEX.md	27	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
 knowledge/INDEX.md	54	Reference, lookup tools and maintenance
-knowledge/INDEX.md	83	Locations
-knowledge/INDEX.md	87	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	90	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	93	Source labels used in this knowledge base
-knowledge/INDEX.md	96	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	107	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	84	Locations
+knowledge/INDEX.md	88	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	91	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	94	Source labels used in this knowledge base
+knowledge/INDEX.md	97	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	108	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
