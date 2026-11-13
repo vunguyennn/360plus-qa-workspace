@@ -1,0 +1,1387 @@
+knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
+knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
+knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	18	Gợi ý thiết kế test của QA
+knowledge/360Plus_User_Guide/2026-10-23/02_Security_and_Spaces.md	1	Security Roles và phạm vi Spaces
+knowledge/360Plus_User_Guide/2026-10-23/02_Security_and_Spaces.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/02_Security_and_Spaces.md	11	Mô hình dữ liệu
+knowledge/360Plus_User_Guide/2026-10-23/02_Security_and_Spaces.md	26	Membership và Users
+knowledge/360Plus_User_Guide/2026-10-23/02_Security_and_Spaces.md	33	Gợi ý coverage QA
+knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	1	Settings và các điều kiện ảnh hưởng expected result
+knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	10	Date và Time
+knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	19	Các cấu hình cần ghi lại khi test
+knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	1	Dashboards và framework điều khiển widget
+knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	9	Layout và availability
+knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	13	Ma trận shared controls
+knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	34	Editor và Saved Views
+knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	40	Đọc kèm
+knowledge/360Plus_User_Guide/2026-10-23/05_Map_Collects_and_LiveLinks.md	1	Map Collects và Live Links
+knowledge/360Plus_User_Guide/2026-10-23/05_Map_Collects_and_LiveLinks.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/05_Map_Collects_and_LiveLinks.md	13	Map và Collects
+knowledge/360Plus_User_Guide/2026-10-23/05_Map_Collects_and_LiveLinks.md	23	Downloads
+knowledge/360Plus_User_Guide/2026-10-23/05_Map_Collects_and_LiveLinks.md	30	Live Links
+knowledge/360Plus_User_Guide/2026-10-23/05_Map_Collects_and_LiveLinks.md	38	Gợi ý coverage QA
+knowledge/360Plus_User_Guide/2026-10-23/06_Alerts_and_Rules.md	1	Alert Center và Rules
+knowledge/360Plus_User_Guide/2026-10-23/06_Alerts_and_Rules.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/06_Alerts_and_Rules.md	10	Workflow
+knowledge/360Plus_User_Guide/2026-10-23/06_Alerts_and_Rules.md	21	Alert Center
+knowledge/360Plus_User_Guide/2026-10-23/06_Alerts_and_Rules.md	29	Gợi ý coverage QA
+knowledge/360Plus_User_Guide/2026-10-23/07_Reports_Exports_and_Audit.md	1	Reports Exports và Audit Logs
+knowledge/360Plus_User_Guide/2026-10-23/07_Reports_Exports_and_Audit.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/07_Reports_Exports_and_Audit.md	10	Chọn đúng report family
+knowledge/360Plus_User_Guide/2026-10-23/07_Reports_Exports_and_Audit.md	22	Reporting workflow
+knowledge/360Plus_User_Guide/2026-10-23/07_Reports_Exports_and_Audit.md	28	Gợi ý verification export
+knowledge/360Plus_User_Guide/2026-10-23/08_Devices_and_Integrations.md	1	Devices Tracker và Integrations
+knowledge/360Plus_User_Guide/2026-10-23/08_Devices_and_Integrations.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/08_Devices_and_Integrations.md	13	Kiến thức sử dụng
+knowledge/360Plus_User_Guide/2026-10-23/08_Devices_and_Integrations.md	19	Gợi ý test theo capability
+knowledge/360Plus_User_Guide/2026-10-23/08_Devices_and_Integrations.md	27	Giới hạn truy cập nguồn
+knowledge/360Plus_User_Guide/2026-10-23/09_Reach_Broadcast.md	1	360 Reach và Broadcast Events
+knowledge/360Plus_User_Guide/2026-10-23/09_Reach_Broadcast.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/09_Reach_Broadcast.md	10	Điều kiện và flow
+knowledge/360Plus_User_Guide/2026-10-23/09_Reach_Broadcast.md	16	Các quy tắc guide bổ sung
+knowledge/360Plus_User_Guide/2026-10-23/09_Reach_Broadcast.md	25	Đọc kèm nguồn chi tiết
+knowledge/360Plus_User_Guide/2026-10-23/10_Source_Precedence_and_QA_Loading.md	1	Cách nạp knowledge và xử lý khác biệt nguồn
+knowledge/360Plus_User_Guide/2026-10-23/10_Source_Precedence_and_QA_Loading.md	5	Nguồn
+knowledge/360Plus_User_Guide/2026-10-23/10_Source_Precedence_and_QA_Loading.md	10	Nạp theo nhiệm vụ
+knowledge/360Plus_User_Guide/2026-10-23/10_Source_Precedence_and_QA_Loading.md	18	Thứ tự dùng nguồn
+knowledge/360Plus_User_Guide/2026-10-23/10_Source_Precedence_and_QA_Loading.md	24	Gaps đã phát hiện
+knowledge/360Plus_User_Guide/2026-10-23/10_Source_Precedence_and_QA_Loading.md	32	Quy tắc workspace
+knowledge/360Plus_User_Guide/2026-10-23/DEVICE_REFERENCE_LINKS.md	1	Device reference links not independently opened
+knowledge/360Plus_User_Guide/2026-10-23/README.md	1	360 Plus User Guide Shared Knowledge
+knowledge/360Plus_User_Guide/2026-10-23/README.md	5	Chọn tài liệu theo chức năng
+knowledge/360Plus_User_Guide/2026-10-23/README.md	22	Đọc cùng knowledge hiện có
+knowledge/360Plus_User_Guide/2026-10-23/README.md	29	Phân biệt kiến thức và expected result
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	1	Source catalog 360 Plus User Guide
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	43	Section anchors
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	45	Overview
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	47	Dashboards
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	62	Settings
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	138	Device Types
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	158	Glossary
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	182	All releases
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	184	360° Reach Add-On
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	209	Getting Started
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	212	Navigation Menu
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	234	Home Screen
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	246	Security Model & Roles
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	263	Map
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	280	Collects
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	291	Alert Center
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	313	Reports
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	347	Manage
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	350	Rules
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	361	Tracker Setup & Info
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	413	Tracker Commands & Configuration
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	415	Acronyms
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	417	Spaces
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	451	Devices
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	470	2026
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	483	2025
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	498	2024
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	512	2023
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	520	2022
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	527	2021
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	531	KML Network Links
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	536	Live Links
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	542	Map Elements
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	561	Users
+knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	576	3rd Party Integrations
+knowledge/Alert_Center_UI_Notes.md	1	Alert Center > Action / Info Alerts — QA notes
+knowledge/Alert_Center_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
+knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
+knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
+knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
+knowledge/Audit_Log_Format.md	1	Audit Logs > Record Management > Broadcast Events: expected row format
+knowledge/Audit_Log_Format.md	19	Observed on build 5.0.0.942 (email link response, events 2319/2320)
+knowledge/Audit_Log_Format.md	25	ADO expectations (from the ADO digest, 2026-10-29; states re-read on ADO the same day)
+knowledge/Audit_View_Page_UI_Notes.md	1	Audit Logs > View Page (stories 160224 / 161047) — QA notes
+knowledge/Audit_View_Page_UI_Notes.md	5	Rules (from the suite design, SOURCE)
+knowledge/Audit_View_Page_UI_Notes.md	12	Bug state, VERIFIED-ADO 2026-11-13
+knowledge/Audit_View_Page_UI_Notes.md	15	Pitfalls
+knowledge/Boundary_Negative_Data.md	1	Boundary and negative data (reuse in new tests; prefix every record `AI_QA_TEST_`)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1	Broadcast Events shared knowledge
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7	Broadcast Events Knowledge
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	23	Cách sử dụng tài liệu
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	29	Mục lục
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	33	Tổng hợp flow và quy tắc chính
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	35	Tạo và cấu hình
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	39	Người nhận và estimated reach
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	43	Vòng đời event
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	47	Follow up và nhận phản hồi
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	51	History và báo cáo
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	55	List và filter
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	59	Những điểm cần đối chiếu giữa các nguồn
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	65	Danh mục theo module
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	67	Creation and General Behavior
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	105	Delivery and Activity
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	135	History and Exports
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	205	Lifecycle and Follow Up
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	259	List and Filters
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	303	Questionnaire
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	359	Recipients and Responses
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	447	Scheduling
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	483	Templates
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	515	Story gốc đầy đủ
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	517	161037 PLUS-5207 R5.0 > 360° Reach > Broadcast Events
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	529	Nội dung task đầy đủ
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	531	161038 PLUS-5542 Broadcast Events Create/Edit > Details > Mockup
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	589	161039 PLUS-5208 Broadcast Events List
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	749	161040 PLUS-5209 Broadcast Events Create/Edit > Details
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	865	161134 PLUS-5213 Broadcast Events List > Quick Actions
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	908	161135 PLUS-5214 Broadcast Events List > Click Row
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	928	161136 PLUS-5554 Broadcast Events > Send Follow-Up / Follow-Up / Complete Broadcast Dialog
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1052	161137 PLUS-5593 Broadcast Events > Send Follow-Up / Cancel / Complete Broadcast Dialog Mockup
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1068	161203 PLUS-5439 Broadcast Events Send Now / Scheduled / Follow-up > Delivery Processing
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1100	161204 PLUS-5457 Broadcast Event > [Broadcast Event Title] > Recipients
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1165	161205 PLUS-5471 Broadcast Events Send Now / Scheduled / Follow-Up > Receipt Processing
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1191	161206 PLUS-5617 Broadcast Event > [Broadcast Event Title] > Recipients Mockup
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1205	161337 PLUS-5208 Broadcast Events List - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1363	161338 PLUS-5554 Broadcast Events > Send Follow-Up / Cancel / Complete Broadcast Dialog - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1413	161339 PLUS-5439 Broadcast Events Send Now / Scheduled / Update > Delivery Processing - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1445	161340 PLUS-5471 Broadcast Events Send Now / Scheduled / Update > Receipt Processing - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1473	161341 PLUS-5457 Broadcast Event > [Broadcast Event Title] > Recipients - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1538	161448 PLUS-5209 Broadcast Events Create/Edit > Details - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1656	161563 PLUS - XXXX Broadcast Events > Activity mockup
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1732	161602 PLUS-5773 Broadcast Events > History
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1781	161609 PLUS-5773 Broadcast Events > History - Mockup
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1828	161719 PLUS-5773 Broadcast Events > History - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1878	161751 PLUS-5840 Broadcast Events Create/Edit > Details Change Request (1)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1903	161752 PLUS-5841 Broadcast Event > [Broadcast Event Title] > Recipients Change Request (1)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1924	161763 PLUS-5840 Broadcast Events Create/Edit > Details Change Request (1) - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1949	161764 PLUS-5841 Broadcast Event > [Broadcast Event Title] > Recipients Change Request (1) - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1970	161866 Broadcast Events > Activity API Support
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	1988	161986 PLUS-5875 Broadcast Events List > Change Order (1)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2008	161992 Create Mockup for Broadcast Event Email Template
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2036	161994 Create Mockup for Broadcast Event SMS Template
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2056	162077 PLUS-5902 Broadcast Events Create/Edit > Add Question
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2171	162078 PLUS-5903 Broadcast Events Create/Edit > Add Question Mockup
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2187	162079 PLUS-5900 Broadcast Events Create/Edit > Details > Change Order (1)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2213	162123 PLUS-5902 Broadcast Events Create/Edit > Add Question - BE
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2328	163254 Activity and Webpage Response > Required Questions > Display Completion Status Indicators
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2362	Nội dung bug đầy đủ
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2364	162349 Alert Center > Broadcast Events > Favorite > Favorite section displays only the icon instead of the icon and text
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2394	162350 Broadcast Events > Create/Edit > Details > Info tab should be removed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2426	162380 Smartphone field remains enabled when "Include all workspace smartphones" is selected
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2454	162394 Portal > 360 Reach > Alert Center does not display the Broadcast Events section
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2488	162404 Broadcast Events > Create/Edit > Details > Review step > Estimated Reach displays 99.19% instead of 100%
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2520	162450 Broadcast Events > Create/Edit > Save as Draft > Unable to save a Broadcast Event as a draft
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2552	162489 Broadcast Events > Create/Edit > Step 1 > Back button is enabled
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2584	162522 Broadcast Event > Create Broadcast Event > Workspace Admin > Unable to create a Broadcast Event
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2618	162527 Broadcast Event > View Broadcast Event Details > Breadcrumb displays an incorrect name
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2648	162528 Broadcast Events > Create/Edit > Save as Draft > Save as Draft button remains enabled after clicking
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2682	162557 Portal > Workspace > 360 Reach Off > 360 Plus > Alert Center > Broadcast Events are displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2720	162915 Broadcast Event > Workspace Admin > Unable to Create Broadcast Event
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2752	162340 Broadcast Events > Activity > Title, Subtitle, Message > Replacement tokens display instead of actual values
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2784	162384 Activity > Broadcast Event > View Details > Form loads indefinitely
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2814	162409 Activity > Broadcast Event item > Incorrect icon is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2842	162504 Broadcast Event > Activity > Event Details > Message format is inconsistent
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2870	162523 Broadcast Event > Send Now a Broadcast > Status and Activity item are not updated in real time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2900	162581 Dark Mode > Activity > Broadcast Event > Broadcast Event content is not visible
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2932	162585 Activity > Broadcast Event > PDF File > Downloaded PDF is not hashed when file hashing is enabled
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2964	162586 Email > Broadcast Event > Additional Information is displayed when no PDF file is available
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	2994	162591 Broadcast Event list > Delivery Channels column should not be sortable
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3030	162912 Dark Mode > Activity > Broadcast Event Details > Activity Title Header Is Not Visible
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3060	163244 Broadcast Event > Email > PDF filename does not match the attachment filename when opened
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3090	162355 Broadcast Events > History > Column title displays "Title" instead of "Broadcast Title"
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3120	162399 Broadcast Events List > Quick Actions > History button displays incorrect text
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3152	162423 Alert Center > Broadcast Event > Export CSV/Excel > Title column is missing
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3182	162424 Alert Center > Broadcast Event > Export JSON > CSV file is downloaded instead of JSON
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3208	162425 Alert Center > Broadcast Event > Export CSV/Excel/JSON > Delivery Channel > Email and SMS values are missing
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3242	162444 Broadcast Events > Broadcast History > Cancel Broadcast with No Follow-Up > Broadcast information is displayed incorrectly
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3274	162446 Broadcast Events > History > Draft item > Draft status label is displayed in grey instead of purple
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3302	162473 Broadcast Events > History > Activity column > Incorrect text is displayed for Completed and Canceled activities
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3334	162691 Broadcast Event List > Broadcast Event History > Delivery Channels column should not be sortable
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3364	162739 Broadcast Events > History > Scheduled Event > Missing Event Scheduled activity on first schedule
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3396	162757 Broadcast Events > History > Recipients > Targeted recipient count is not displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3428	162758 Broadcast Events > History > Recipients > Delivery Channels > Missing dash when no communication is sent
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3460	162763 Broadcast Event > Recipients and Event History > Favorites > Incorrect favorite icon is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3494	162769 Broadcast Event > History > Secondary Toolbar > Missing Favorites button
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3522	162774 Broadcast Event > Broadcast Event List > Export CSV, Excel, and JSON > Sent Date does not include time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3554	162799 Broadcast Event > Scheduled and Draft Event > View History > Incorrect Recipient List breadcrumb is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3584	162802 Broadcast Event > History > Scheduled and Draft Events are incorrectly logged multiple times
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3620	162949 Broadcast Event > Broadcast History > Export CSV, Excel, JSON > Reason Column Is Missing from Exported Files
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3652	162950 Broadcast Event > Recipient List > Export CSV, Excel, JSON > Additional Comments Column Is Missing from Exported Files
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3682	162959 Broadcast Events > History > Draft and Scheduled Items > Subsequent Edits Overlap with the Initial History Entries
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3712	162992 Broadcast Event > History > Event Sent History Is Not Displayed as the Latest Entry After Changing a Scheduled Event to Send Now
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3744	162995 Broadcast Event > History > File Hashing Enabled > Export CSV, Excel, JSON > Downloaded Files Are Empty (0 KB)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3776	163052 PLUS-6173 Broadcast recipient exports omit the time from Response Time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3808	163054 PLUS-6174 Broadcast recipient exports show a location age when no location exists
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3840	163055 PLUS-6176 Completing or canceling a Broadcast Event without a follow-up does not create a History entry
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	3970	163056 PLUS-6177 Broadcast Event History omits the activity time from the table and exports
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4042	163057 PLUS-6179 Broadcast Event History exports omit the Activity column
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4108	163058 PLUS-6180 Broadcast Event History JSON export downloads with a CSV file extension
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4176	163060 PLUS-6182 Completing a Broadcast Event fails to preserve its final response totals in the list and exports
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4242	163301 PLUS-6256 Excel export from Broadcast Events list does not download a file
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4274	163339 Broadcast Events > Event History > Activity Date and list Sent Date do not update when an event is Completed or Canceled
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4334	162395 Broadcast Events > Send Follow-Up / Cancel / Complete Broadcast Dialog > Reason text contains multiple asterisks
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4366	162401 A recipient can still submit a response to a Broadcast Event after the event status has changed to Canceled or Completed.
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4392	162418 Alert Center > Broadcast Event > Send Follow-Up > Unable to send a follow-up for the second time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4424	162420 Activity > Broadcast Event > Send Follow-Up > Event is not updated in real time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4452	162511 Broadcast Events > Send Follow-Up / Follow-Up / Complete Broadcast Dialog > Response Mode should be read-only
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4484	162512 Activity > Broadcast Event items before Completed/Canceled > Response fields should be hidden
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4512	162533 Broadcast Events > Cancel Broadcast Event > Cancel with No Follow-Up > Unable to cancel the Broadcast Event
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4548	162554 Broadcast Events > Follow-Up a Broadcast Event > Activity > Activity details are blank until page refresh
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4584	162635 Broadcast Event > Recipients > Completed Broadcast Event > Missing Follow-Up button
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4612	162638 Broadcast Event > Recipients > Completed Broadcast Event > Missing initial avatar for SMS recipients
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4642	162654 Broadcast Event > Broadcast Event List > Make a Copy of Follow-Up / Canceled / Completed Broadcast Event > Copy content is not displayed in the latest event
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4674	162725 Broadcast Event > Recipients > Standard Response > Complete or Cancel a Broadcast Event > Action buttons are not updated in real time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4714	162737 Broadcast Event List > Quick Actions > Active Event > Missing Complete button
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4746	162765 Broadcast Events > Completed Broadcast Event > Recipients > Complete Broadcast and Cancel Broadcast buttons are displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4778	162766 Broadcast Events > Canceled Broadcast Event > Recipients > Action buttons are displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4808	162928 Dark Mode > Broadcast Events > Send Follow-Up / Follow-Up / Complete Broadcast Dialog > "No Follow-up Message" Text Is Not Visible
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4840	163034 Broadcast Event List > Sending a Follow-Up Changes a Completed Broadcast Event's Status to Active
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4870	163118 PLUS-6194 Send Follow-Up disables Response Mode for an active event originally sent with None
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4940	163166 Broadcast Event List > Sent Date Is Not Displayed After Completing or Canceling a Broadcast Event Without a Follow-Up
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	4972	163326 Broadcast Events > Status changes to Active instead of remaining Completed after sending two follow-up events
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5004	163340 Broadcast Events List > Quick Actions > Make a Copy > Delivery channels and Response Mode are not copied from a Completed event
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5056	162338 Broadcast Events List > Create Broadcast > Today filter does not display broadcasts
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5086	162344 Broadcast Events > Filters panel > Filter count does not match the filtered list
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5118	162353 Broadcast Events List > Quick Actions > Make a Copy > Duplicate event is not opened in the Details step
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5150	162405 Broadcast Events List > Category column > Incorrect category icon is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5178	162427 Alert Center > Broadcast Event > Status column > Tooltip is displayed when hovering over the status badge
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5208	162448 Broadcast Event List > No Broadcast Events UI > Date filter is missing from the secondary toolbar
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5238	162449 Broadcast Event List > No Broadcast Events UI > Subtitle text and "New Broadcast Event" button are missing
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5266	162494 Broadcast Events List > Quick Actions > Incorrect Copy icon is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5296	162556 Broadcast Events List > No Data UI > Created Broadcast Event is not displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5330	162558 Broadcast Events > Create/Edit > Save as Draft > Broadcast List > Category and Priority display values when not selected
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5362	162567 Broadcast Event List > Delete Broadcast Event > Delete dialog displays an incorrect name
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5392	162772 Broadcast Event > Broadcast Event List > Date Range > Filter Today > Incorrect date range text is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5424	162943 Broadcast Events > List Shows No Data on Initial Load Until Clear Filter Is Clicked
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5458	163004 Broadcast Event List > Broadcast Events Sent Now Are Not Displayed in the Today Filter for UTC-5 Users
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5490	163341 Broadcast Events List > Quick Actions > Make a Copy > List and status cards do not show the new duplicate Draft until the page is reloaded
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5542	163342 Broadcast Events List > Event Details > Quick Actions > Share Live Link buttons are missing for users and smartphones with locations
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5574	162465 Broadcast Events > Create/Edit > Questionnaire step > Add Question button remains enabled without a question
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5608	162466 Broadcast Events > Create/Edit > Questionnaire step > Quick Action > "Quick Action" text is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5640	162467 Broadcast Events > Create/Edit > Response Mode None or Standard Response > Skipped Questionnaire stepper is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5672	162487 Broadcast Events > Create/Edit > Questionnaire step > Incorrect search placeholder text
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5704	162488 Broadcast Events > Create/Edit > Questionnaire step > Search does not return matching questions
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5738	162491 Broadcast Events > Create/Edit > Step 1 > Response Mode Questionnaire > Next button navigates to Recipients instead of Questionnaire
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5770	162530 Activity > Broadcast Event Questionnaire > Multiple-selection answers are displayed as a dropdown list
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5802	162531 Activity > Broadcast Event Questionnaire > Long question text is truncated
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5832	162532 Email > Broadcast Response Screen > Broadcast Event Questionnaire > Unable to scroll when 4 or more questions are displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5864	162559 Activity > Questionnaire > Required badge is incorrectly sized and aligned, causing inconsistent question layout and excessive text wrapping
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5882	162631 Broadcast Event List > Send Follow-Up > Questionnaire Response > Question is not displayed in Activity, Email, or SMS
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5916	162694 Broadcast Event List > Recipients > Questionnaire Mode > Response column > Chip should display "Responded" instead of "Acknowledged"
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5950	162696 Broadcast Event List > Recipients > Questionnaire Mode > Response filter count is not updated correctly
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	5984	162733 Broadcast Event List > Questionnaire Event > Follow-Up Event > Email, Activity, and SMS Response > Unable to submit response
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6018	162787 Broadcast Event > Scheduled Event > Questionnaire > Save as Draft button is incorrectly displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6050	162831 Broadcast Event > Recipients > Questionnaire Mode > Filter Responded > All recipients are displayed instead of responded recipients
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6082	162833 Broadcast Event > Recipients > Questionnaire Mode > Follow-Up > Answer with Follow-Up Event > Recipient response is not updated in the list
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6112	162844 Workspace Settings > Broadcast Template / Broadcast Event List > Questionnaire Mode > Edit Question > Previous Question's Answer Is Not Displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6144	162846 Workspace Settings > Broadcast Template / Broadcast Event List > Questionnaire Mode > Drag and Drop Cannot Move an Item to the End of the Question List
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6176	162920 Broadcast Events > Questionnaire Mode > Send Follow-Up / Follow-Up / Complete Broadcast Dialog > Recipient List Displays Incorrect Response Options
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6208	162945 Broadcast Template > Questionnaire > Missing Answer Type Chip for Multi-Select Questions
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6240	162958 Users in Broadcast Event Management > New/Edit Broadcast > Select Broadcast Template > Recipient and Questionnaire Lists Do Not Load
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6270	163165 Broadcast Event List > Send Follow-Up > Questionnaire Option Is Displayed for None and Standard Response Modes
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6300	162343 Broadcast Events > Edit Draft Broadcast > Remove and add new recipient > Save Broadcast > Endpoint returns 404 error
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6336	162383 Broadcast Events List does not update response information after recipient submits a response
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6368	162385 Broadcast Event Details > Recipient response information is not updated after a response is successfully submitted
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6420	162441 Broadcast Events > Create/Edit > Details > Recipient step > Security Role > Unable to scroll to view more items
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6456	162451 Broadcast Events > Create/Edit > Recipient > Smartphone > Review step > Mobile App (Push) count is not counted
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6490	162495 Broadcast Events > Create/Edit > Step 1 > Response Mode None or Standard Response > Next button navigates to Send or Schedule instead of Recipients
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6522	162498 Broadcast Events > Create/Edit > Recipients > Security Role > Project/Subsite name is incorrectly displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6554	162552 Broadcast Events > Response Mode = None > Send or Schedule > Schedule for Later > Broadcast Event remains scheduled after the scheduled time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6590	162553 Broadcast Events > Response Mode = None > Send Now > Broadcast Event remains scheduled after clicking Send Now
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6622	162566 Broadcast Event > SMS Link on Mobile > Response form content is squeezed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6652	162637 Broadcast Event > Recipients > Smartphone recipient displays "Unknown Recipient" instead of Device Name
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6682	162641 Broadcast Event > Activity > Event Details > Submit a Response > Button and confirmation message break the UI
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6712	162642 Broadcast Event > Recipients > Response Time column > Display actual time in the Response Time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6744	162643 Broadcast Event > Recipients > Response Time column > Display "—" when Response is "No Response"
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6776	162645 Broadcast Event > Recipients > Response Time column > Display actual time in the Response Time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6808	162646 Broadcast Event > Recipients > Reported Ago > Reported Ago format is inconsistent
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6838	162647 Broadcast Event > Recipients > Clear Filters > Recipient list is not restored to the default list
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6870	162648 Broadcast Event > Recipients > Search > Incorrect search placeholder text
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6900	162650 Broadcast Event > Recipients > Header Filters > Incorrect "Acknowledged" label and missing "Need Help" icon
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6938	162651 Broadcast Event > Recipients > User > Quick Actions > Share Live Link > Unable to share user's live link
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6968	162653 Broadcast Event > Recipients > User > Quick Actions > Share Live Link button is missing for users with location
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	6998	162665 Broadcast Event > Recipient response row is not updated after recipient submits a response
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7038	162668 Broadcast Event > Recipients > Search > Search does not work after clearing filters
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7072	162670 Broadcast Event > Additional Comment column is missing from the Recipient Response list
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7088	162681 Broadcast Event > Recipients > Bulk Select should not be disabled
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7116	162722 Broadcast Event > Recipients > Search > Search results do not update the All Recipients filter count
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7144	162723 Broadcast Event > Recipients > Standard Response > Response Acknowledged > Need Help filter count is incorrect
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7176	162724 Broadcast Event > Recipients > Standard Response > User avatar is not displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7210	162742 Broadcast Event > Recipients > Standard Response > Device icon and marker are inconsistent with Device List
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7246	162778 Broadcast Event > Recipients > Recipient added to multiple source delivery channels > Duplicate recipient is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7276	162830 Broadcast Event > New/Edit Broadcast > Response Mode = None > Send Now > Event is incorrectly scheduled instead of sent immediately
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7308	162839 Broadcast Event > Response Mode = None > Activity, SMS, Email > Response Form > Additional Comment field is incorrectly displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7340	162923 Dark Mode > Activity > Broadcast Event Details > Response Title Is Not Visible
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7374	162929 Broadcast Events > Recipient List > Response Column > Tooltip Is Incorrectly Displayed on Hover
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7406	162944 Settings > Customize > Recipient Lists > Step 2 – Missing Recipient Selection Fields
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7436	163033 SMS & Email Link and Activity > Event Response Webpage > Incorrect Broadcast Event Title Is Displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7476	163355 Broadcast Events List > New/Edit Broadcast Event > Recipient Step > Recipient checkbox is not checked when the recipient is added
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7514	162347 Broadcast Events > Create/Edit > Details > Send or Schedule > Schedule for Later > Incorrect Date and Time field labels
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7548	162389 Broadcast Events > Create/Edit > Send or Schedule > Send Now > Broadcast Event status does not update in real time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7582	162391 Broadcast Events > Create/Edit > Send or Schedule > Schedule for Later toggle content is incorrectly aligned
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7614	162392 Broadcast Events > Create/Edit > Send or Schedule > Date and Time fields are not disabled when Schedule for Later is not selected
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7646	162443 Broadcast Events > Create/Edit > Details > Send or Schedule > Send button remains enabled after clicking
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7682	162453 Broadcast Events > Create/Edit > Send or Schedule > Send Now and Schedule for Later icons are not center-aligned
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7716	162454 Broadcast Events > Create/Edit > Send or Schedule > Time Zone field is blank after reopening a scheduled event
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7756	162455 Broadcast Events > Create/Edit > Send or Schedule > Schedule Broadcast button remains enabled with an invalid Time Zone
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7790	162573 Broadcast Events List > Sent Date > Time is missing from the Sent Date field
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7818	162583 Dark Mode > Broadcast Event > New/Edit Broadcast > Send or Schedule step > Send Now and Schedule for Later options are not visible
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7850	162753 Broadcast Event > New/Edit Broadcast Event > Send or Schedule > Schedule for Later > Past dates can be selected
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7886	162785 Broadcast Event > New/Edit Broadcast Event > Send or Schedule > Schedule for Later > Date 7 is incorrectly disabled for UTC-5 users
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7920	162811 Broadcast Events > Create > Details > Send or Schedule > Time Zone does not match Account > Preferences > Date & Time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7952	162825 Broadcast Event > New/Edit Broadcast Event > Send or Schedule > Schedule for Later > Invalid Date and Time text color is incorrect
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	7984	162865 Broadcast Event > New/Edit Broadcast Event > Send or Schedule > Scheduled Time Is Incorrectly Affected by Daylight Saving Time
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8020	162869 Broadcast Event > New/Edit Broadcast Event > Send or Schedule > Incorrect Time Zone Name Is Displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8050	162913 Broadcast Event > New/Edit Broadcast Event > Send or Schedule > Clicking the Date Field Does Not Open the Date Picker
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8082	162337 Broadcast Events > Create/Edit > Details > Broadcast Template > "No Template Selected" option is missing
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8114	162520 Broadcast Events > Create/Edit > Broadcast Template > No Template Selected > Default values are missing
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8148	162525 Settings > Templates > Broadcast > Duplicate name is not detected when the new template name contains leading spaces
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8178	162576 Broadcast Events List > Send Follow-Up using another Broadcast Template > Event details are not updated
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8210	162579 Broadcast Event List > Delete Broadcast Event > Delete dialog > Incorrect "template" text is displayed
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8240	162587 Settings > Templates > Broadcast Events > Edit > Recipients > Count column is pushed out of view when recipient name is too long
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8274	162590 Broadcast Event > Select Template with PDF File > Send Broadcast > Endpoint returns 403 error
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8308	162594 Broadcast Event List > Send Follow-Up / Cancel / Complete Broadcast Dialog > Changing template incorrectly changes Response Mode
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8342	162863 Workspace Settings > Template > Broadcast > Copied Template Does Not Include the Original PDF File
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8374	162879 Workspace Settings > Templates > Broadcast > Edit Template > Template Cannot Be Saved After Replacing Recipients with All Users and All Devices
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8408	162882 Workspace Settings > Templates > Broadcast > Edit Template > All Workspace Smartphones Recipient Name and Badge Are Inconsistent
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8438	162999 Settings > Templates > Broadcast > Inactive Users and Smartphones Are Displayed in Recipients
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8470	163190 Settings > Broadcast Template > PDF File Is Not Saved When the File Name Contains the ° Character
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8500	Danh mục trạng thái tại thời điểm thu thập
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8510	Source link destinations
+knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
+knowledge/Broadcast_Event_UI_Notes.md	5	Safety
+knowledge/Broadcast_Event_UI_Notes.md	11	Page map
+knowledge/Broadcast_Event_UI_Notes.md	20	Known behaviors to expect (not bugs unless the rule changes)
+knowledge/Broadcast_Event_UI_Notes.md	25	Candidate defects found (not filed)
+knowledge/Broadcast_Event_UI_Notes.md	28	Added 2026-10-29 (build 5.0.0.942-951)
+knowledge/Broadcast_Event_UI_Notes.md	36	Review step counts per selected user (rule from the user, 2026-10-30)
+knowledge/Broadcast_Event_UI_Notes.md	42	Regression on build 5.0.0.1016 (2026-10-30) - what changed vs 920
+knowledge/Broadcast_Event_UI_Notes.md	52	Follow-up / Complete / Cancel behaviour (regression 2026-10-30, builds 1016 and 1019)
+knowledge/Broadcast_Event_UI_Notes.md	62	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Broadcast_Event_UI_Notes.md	66	Bug state, VERIFIED-ADO 2026-11-13 (live read; supersedes older "Active" lists in this note)
+knowledge/case-studies/CS-001-active-bug-duplication.md	3	Context
+knowledge/case-studies/CS-001-active-bug-duplication.md	6	Original Goal
+knowledge/case-studies/CS-001-active-bug-duplication.md	9	Observed Problem
+knowledge/case-studies/CS-001-active-bug-duplication.md	12	Root Cause
+knowledge/case-studies/CS-001-active-bug-duplication.md	15	Incorrect Approach
+knowledge/case-studies/CS-001-active-bug-duplication.md	18	Improved Approach
+knowledge/case-studies/CS-001-active-bug-duplication.md	24	Permanent Rule
+knowledge/case-studies/CS-001-active-bug-duplication.md	27	Verification Checklist
+knowledge/case-studies/CS-001-active-bug-duplication.md	30	Sources
+knowledge/case-studies/CS-001-active-bug-duplication.md	33	Confidence
+knowledge/case-studies/CS-002-azure-evidence-upload.md	3	Context
+knowledge/case-studies/CS-002-azure-evidence-upload.md	6	Original Goal
+knowledge/case-studies/CS-002-azure-evidence-upload.md	9	Observed Problem
+knowledge/case-studies/CS-002-azure-evidence-upload.md	12	Root Cause
+knowledge/case-studies/CS-002-azure-evidence-upload.md	15	Incorrect Approach
+knowledge/case-studies/CS-002-azure-evidence-upload.md	18	Improved Approach
+knowledge/case-studies/CS-002-azure-evidence-upload.md	24	Permanent Rule
+knowledge/case-studies/CS-002-azure-evidence-upload.md	27	Verification Checklist
+knowledge/case-studies/CS-002-azure-evidence-upload.md	30	Sources
+knowledge/case-studies/CS-002-azure-evidence-upload.md	33	Confidence
+knowledge/case-studies/CS-003-browser-connection.md	3	Context
+knowledge/case-studies/CS-003-browser-connection.md	6	Original Goal
+knowledge/case-studies/CS-003-browser-connection.md	9	Observed Problem
+knowledge/case-studies/CS-003-browser-connection.md	12	Root Cause
+knowledge/case-studies/CS-003-browser-connection.md	15	Incorrect Approach
+knowledge/case-studies/CS-003-browser-connection.md	18	Improved Approach
+knowledge/case-studies/CS-003-browser-connection.md	21	Permanent Rule
+knowledge/case-studies/CS-003-browser-connection.md	24	Verification Checklist
+knowledge/case-studies/CS-003-browser-connection.md	27	Sources
+knowledge/case-studies/CS-003-browser-connection.md	30	Confidence
+knowledge/case-studies/CS-004-favorites-rename.md	3	Context
+knowledge/case-studies/CS-004-favorites-rename.md	6	Original Goal
+knowledge/case-studies/CS-004-favorites-rename.md	9	Observed Problem
+knowledge/case-studies/CS-004-favorites-rename.md	12	Root Cause
+knowledge/case-studies/CS-004-favorites-rename.md	15	Incorrect Approach
+knowledge/case-studies/CS-004-favorites-rename.md	18	Improved Approach
+knowledge/case-studies/CS-004-favorites-rename.md	21	Permanent Rule
+knowledge/case-studies/CS-004-favorites-rename.md	24	Verification Checklist
+knowledge/case-studies/CS-004-favorites-rename.md	27	Sources
+knowledge/case-studies/CS-004-favorites-rename.md	30	Confidence
+knowledge/case-studies/CS-005-operational-log.md	3	Context
+knowledge/case-studies/CS-005-operational-log.md	6	Original Goal
+knowledge/case-studies/CS-005-operational-log.md	9	Observed Problem (all verified)
+knowledge/case-studies/CS-005-operational-log.md	16	Root Cause
+knowledge/case-studies/CS-005-operational-log.md	19	Incorrect Approach
+knowledge/case-studies/CS-005-operational-log.md	22	Improved Approach
+knowledge/case-studies/CS-005-operational-log.md	25	Permanent Rule
+knowledge/case-studies/CS-005-operational-log.md	28	Verification Checklist
+knowledge/case-studies/CS-005-operational-log.md	31	Sources
+knowledge/case-studies/CS-005-operational-log.md	34	Confidence
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	3	Context
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	6	Original Goal
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	9	Observed Problem (verified)
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	15	Root Cause
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	18	Incorrect Approach
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	21	Improved Approach
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	24	Permanent Rule
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	27	Verification Checklist
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	30	Sources
+knowledge/case-studies/CS-006-broadcast-audit-logs.md	33	Confidence
+knowledge/case-studies/CS-007-broadcast-e2e.md	3	Context
+knowledge/case-studies/CS-007-broadcast-e2e.md	6	Original Goal
+knowledge/case-studies/CS-007-broadcast-e2e.md	9	Observed Problem (verified)
+knowledge/case-studies/CS-007-broadcast-e2e.md	14	Root Cause
+knowledge/case-studies/CS-007-broadcast-e2e.md	17	Incorrect Approach
+knowledge/case-studies/CS-007-broadcast-e2e.md	20	Improved Approach
+knowledge/case-studies/CS-007-broadcast-e2e.md	23	Permanent Rule
+knowledge/case-studies/CS-007-broadcast-e2e.md	26	Verification Checklist
+knowledge/case-studies/CS-007-broadcast-e2e.md	29	Sources
+knowledge/case-studies/CS-007-broadcast-e2e.md	32	Confidence
+knowledge/case-studies/CS-008-missing-test-reports.md	3	Context
+knowledge/case-studies/CS-008-missing-test-reports.md	6	Original Goal
+knowledge/case-studies/CS-008-missing-test-reports.md	9	Observed Problem
+knowledge/case-studies/CS-008-missing-test-reports.md	12	Root Cause
+knowledge/case-studies/CS-008-missing-test-reports.md	15	Incorrect Approach
+knowledge/case-studies/CS-008-missing-test-reports.md	18	Improved Approach
+knowledge/case-studies/CS-008-missing-test-reports.md	21	Permanent Rule
+knowledge/case-studies/CS-008-missing-test-reports.md	24	Verification Checklist
+knowledge/case-studies/CS-008-missing-test-reports.md	27	Sources
+knowledge/case-studies/CS-008-missing-test-reports.md	30	Confidence
+knowledge/case-studies/CS-009-session-token-optimization.md	3	Context
+knowledge/case-studies/CS-009-session-token-optimization.md	6	Original Goal
+knowledge/case-studies/CS-009-session-token-optimization.md	9	Observed Inefficient Patterns (verified from the session; counts approximate)
+knowledge/case-studies/CS-009-session-token-optimization.md	27	Root Causes (supported)
+knowledge/case-studies/CS-009-session-token-optimization.md	30	Improved Workflow
+knowledge/case-studies/CS-009-session-token-optimization.md	33	Before/After (measurable, approximate)
+knowledge/case-studies/CS-009-session-token-optimization.md	39	Estimated savings (estimate, not measured)
+knowledge/case-studies/CS-009-session-token-optimization.md	42	Permanent rules introduced
+knowledge/case-studies/CS-009-session-token-optimization.md	45	Lessons
+knowledge/case-studies/CS-009-session-token-optimization.md	48	Confidence
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	1	Case Study - Audit log: a record exists is not the same as the format is correct (CS-010)
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	3	Context
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	9	Root Cause
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	12	Incorrect Approach
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	15	Improved Approach
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	18	Permanent Rule
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	21	Verification Checklist
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	24	Sources
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	27	Confidence
+knowledge/case-studies/CS-010-audit-log-format-vs-spec.md	30	Postscript 2026-10-29
+knowledge/case-studies/CS-011-template-adds-recipients.md	1	Case Study - Broadcast template silently adds recipients (CS-011)
+knowledge/case-studies/CS-011-template-adds-recipients.md	3	Context
+knowledge/case-studies/CS-011-template-adds-recipients.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-011-template-adds-recipients.md	9	Root Cause
+knowledge/case-studies/CS-011-template-adds-recipients.md	12	Incorrect Approach
+knowledge/case-studies/CS-011-template-adds-recipients.md	15	Improved Approach
+knowledge/case-studies/CS-011-template-adds-recipients.md	18	Permanent Rule
+knowledge/case-studies/CS-011-template-adds-recipients.md	21	Verification Checklist
+knowledge/case-studies/CS-011-template-adds-recipients.md	24	Sources
+knowledge/case-studies/CS-011-template-adds-recipients.md	27	Confidence
+knowledge/case-studies/CS-012-build-changed-mid-session.md	1	Case Study - Build changed mid-session before filing bugs (CS-012)
+knowledge/case-studies/CS-012-build-changed-mid-session.md	3	Context
+knowledge/case-studies/CS-012-build-changed-mid-session.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-012-build-changed-mid-session.md	9	Root Cause
+knowledge/case-studies/CS-012-build-changed-mid-session.md	12	Incorrect Approach
+knowledge/case-studies/CS-012-build-changed-mid-session.md	15	Improved Approach
+knowledge/case-studies/CS-012-build-changed-mid-session.md	18	Permanent Rule
+knowledge/case-studies/CS-012-build-changed-mid-session.md	21	Verification Checklist
+knowledge/case-studies/CS-012-build-changed-mid-session.md	24	Sources
+knowledge/case-studies/CS-012-build-changed-mid-session.md	27	Confidence
+knowledge/case-studies/CS-013-questionnaire-template-pdf-e2e.md	1	Case Study - Questionnaire e2e with template and PDF (CS-013) - reusable test set
+knowledge/case-studies/CS-013-questionnaire-template-pdf-e2e.md	3	Context
+knowledge/case-studies/CS-013-questionnaire-template-pdf-e2e.md	6	Observed (verified, PASS unless noted)
+knowledge/case-studies/CS-013-questionnaire-template-pdf-e2e.md	14	Improved Approach
+knowledge/case-studies/CS-013-questionnaire-template-pdf-e2e.md	17	Permanent Rule
+knowledge/case-studies/CS-013-questionnaire-template-pdf-e2e.md	20	Sources
+knowledge/case-studies/CS-013-questionnaire-template-pdf-e2e.md	23	Confidence
+knowledge/case-studies/CS-014-ado-rest-bug-filing-workflow.md	1	Case Study - Filing bugs through REST from the ADO tab (CS-014)
+knowledge/case-studies/CS-014-ado-rest-bug-filing-workflow.md	3	Context
+knowledge/case-studies/CS-014-ado-rest-bug-filing-workflow.md	6	Observed Problems and fixes (verified)
+knowledge/case-studies/CS-014-ado-rest-bug-filing-workflow.md	14	Improved Approach
+knowledge/case-studies/CS-014-ado-rest-bug-filing-workflow.md	17	Permanent Rule
+knowledge/case-studies/CS-014-ado-rest-bug-filing-workflow.md	20	Sources
+knowledge/case-studies/CS-014-ado-rest-bug-filing-workflow.md	23	Confidence
+knowledge/case-studies/CS-015-using-360plus-qa-knowledge-folder.md	1	Case Study - Using F:\360Plus_QA_Knowledge (CS-015)
+knowledge/case-studies/CS-015-using-360plus-qa-knowledge-folder.md	3	What it is
+knowledge/case-studies/CS-015-using-360plus-qa-knowledge-folder.md	6	Layout (do not list the whole folder, 3312 files)
+knowledge/case-studies/CS-015-using-360plus-qa-knowledge-folder.md	11	How to use
+knowledge/case-studies/CS-015-using-360plus-qa-knowledge-folder.md	14	Known limits
+knowledge/case-studies/CS-015-using-360plus-qa-knowledge-folder.md	17	Permanent Rule
+knowledge/case-studies/CS-015-using-360plus-qa-knowledge-folder.md	20	Confidence
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	1	Case Study - The daily ADO knowledge folder revealed changes to tickets I had filed (CS-016)
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	3	Context
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	6	Observed (verified live in ADO on 2026-10-29)
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	12	Root Cause
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	15	Incorrect Approach
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	18	Improved Approach
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	23	Permanent Rule
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	26	Verification Checklist
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	29	Sources
+knowledge/case-studies/CS-016-kb-reveals-ticket-changes.md	32	Confidence
+knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
+knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
+knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)
+knowledge/Coverage_Matrix_Broadcast.md	22	Questionnaire
+knowledge/Coverage_Matrix_Broadcast.md	31	Lifecycle (from build 920 regression, see report)
+knowledge/Coverage_Matrix_Modules.md	1	Coverage matrix: modules beyond Broadcast (2026-11-13)
+knowledge/Decisions.md	1	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
+knowledge/Defect_Patterns.md	1	Defect patterns (sweep list) - from 758 ADO records + 2026-10 sessions
+knowledge/Defect_Patterns.md	23	From the team test case notes (2026-10-29, unverified; see Test_Cases\Observations_From_Tester_Notes.md)
+knowledge/Defect_Patterns.md	33	Update 2026-11-13 (live ADO read + P2 module notes; states change, re-read before use)
+knowledge/Excel_Export_Header.md	1	Excel export and report header (360 Plus)
+knowledge/Excel_Export_Header.md	5	Setting
+knowledge/Excel_Export_Header.md	11	Toggle to header-line mapping (verified 2026-10-22, Action Alerts export)
+knowledge/Excel_Export_Header.md	17	File layout when ON
+knowledge/Excel_Export_Header.md	22	Date Range value (reference = Action Alerts)
+knowledge/Excel_Export_Header.md	38	Report/List Name values
+knowledge/Excel_Export_Header.md	41	UI notes (not export bugs, unreported)
+knowledge/Excel_Export_Header.md	45	How to test an export quickly
+knowledge/Export_Project_Data_UI_Notes.md	1	Export Project Data (story 160235) — QA notes
+knowledge/Export_Project_Data_UI_Notes.md	5	Rules (SOURCE, ADO)
+knowledge/Export_Project_Data_UI_Notes.md	12	Tester notes (unverified)
+knowledge/Export_Project_Data_UI_Notes.md	16	Bug state, VERIFIED-ADO 2026-11-13
+knowledge/Export_Project_Data_UI_Notes.md	19	Pitfalls
+knowledge/Export_Project_Data_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Figma_Mockup_Index.md	1	Figma mockup index for web features (from ADO tasks assigned to Tuong Lai with "Mockup" in the title)
+knowledge/Figma_Mockup_Index.md	36	Saved Figma images (2026-11-13, view-only export from the user's signed-in tab)
+knowledge/Figma_Mockup_Index.md	42	Group A exported (2026-11-13)
+knowledge/Figma_Mockup_Index.md	47	All exports finished (2026-11-13)
+knowledge/Improved_Navigation_UI_Notes.md	1	Improved Navigation (story 159347 / PLUS-5847) — QA notes
+knowledge/Improved_Navigation_UI_Notes.md	5	Rules (SOURCE)
+knowledge/Improved_Navigation_UI_Notes.md	12	Tester notes (unverified)
+knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
+knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
+knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
+knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
+knowledge/INDEX.md	68	Locations
+knowledge/INDEX.md	72	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	75	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	78	Source labels used in this knowledge base
+knowledge/INDEX.md	87	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	99	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
+knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
+knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
+knowledge/Interactive_Dashboards_UI_Notes.md	22	Bug state, VERIFIED-ADO 2026-11-13
+knowledge/Interactive_Dashboards_UI_Notes.md	25	Pitfalls / checks
+knowledge/Interactive_Dashboards_UI_Notes.md	32	Where to look
+knowledge/Interactive_Dashboards_UI_Notes.md	35	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Manage_Devices_UI_Notes.md	1	Manage > Devices — QA notes
+knowledge/Manage_Devices_UI_Notes.md	5	Rules worth knowing (SOURCE, rule id / ADO)
+knowledge/Manage_Devices_UI_Notes.md	16	Tester constraints from the suite (unverified notes)
+knowledge/Manage_Devices_UI_Notes.md	22	Bug state, VERIFIED-ADO 2026-11-13 (Active/New, device and camera area; list is a title keyword match, not exhaustive)
+knowledge/Manage_Devices_UI_Notes.md	29	Pitfalls
+knowledge/Manage_Devices_UI_Notes.md	35	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Map_UI_Notes.md	1	Map (Cesium 2D/3D, bookmarks, tree filter, annotations, RF, playback) — QA notes
+knowledge/Map_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
+knowledge/Map_UI_Notes.md	14	Tester notes from the suite (unverified)
+knowledge/Map_UI_Notes.md	18	Bug state, VERIFIED-ADO 2026-11-13 (keyword match, web only, Id above 150000)
+knowledge/Map_UI_Notes.md	23	Pitfalls
+knowledge/Map_UI_Notes.md	28	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Mistake_Log.md	1	My own mistakes and near-misses (read before concluding; keep one line each)
+knowledge/Open_BA_Questions.md	1	Open questions for BA / user (do not invent answers; when answered, update the rule or case study and set CLOSED)
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1	Operational Log shared knowledge
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	7	Operational Log Knowledge
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	23	Cách sử dụng và phạm vi nguồn
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	29	Mục lục
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	33	Flow và quy tắc nghiệp vụ
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	35	Chọn loại note
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	39	Info và phạm vi dữ liệu
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	43	Tạo và chỉnh sửa entry
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	47	Creator và Alias
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	51	Table và Collects
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	55	Tìm kiếm và filter
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	59	Revisions và export
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	63	Lưu ý khi xác định expected result
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	69	Danh mục theo module
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	71	Collects and Media
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	97	Create and Edit Operational Log
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	127	Creator and Alias
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	143	Exports and Downloads
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	159	Project Notes List
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	173	Revisions
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	189	Rules and Alerts
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	195	Search and Filters
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	219	UI and UX
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	225	Story Web gốc đầy đủ
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	227	162320 PLUS-6000 R5.0 Projects > [Project] > Notes > Operational Log
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	263	Nội dung task đầy đủ
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	265	162321 PLUS-6001 Web > Projects > [Project] > Notes List
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	302	162322 PLUS-6003 Web > Projects > [Project] > Notes > Operational Logs > Create/Edit
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	340	162323 PLUS-6006 Web > Projects > [Project] > Notes > Operational Logs > Create/Edit Mockup
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	358	162434 PLUS-6001 Web > Projects > [Project] > Notes List - BE
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	394	162435 PLUS-6003 Web > Projects > [Project] > Notes > Operational Logs > Create/Edit - BE
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	430	162661 PLUS-6046 Users > User Record > Alias
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	444	162664 PLUS-6046 Users > User Record > Alias - BE
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	456	Nội dung bug đầy đủ
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	458	163105 Project > Notes > Operational Log Collect names cannot be clicked individually
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	488	163106 Project > Notes > Operational Log table columns and Collect details are clipped
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	522	163107 Project > Notes > Operational Log empty Collect cells do not display em dash
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	552	163129 Operational Log > Custom Collect display name is replaced by the internal filename after saving and reopening
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	602	163220 Projects > [Project] > Notes > Operational Logs > Create/Edit > New/Edit Log Entry > Collects > Add From Collects > Dialog reopens unexpectedly
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	632	163250 Project > Notes > Operational Logs > New/Edit Entry > Add from Collects > Collect thumbnail is displayed as a black image after saving and reopening the entry
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	666	163276 Project > Notes > Operational Log > Add from Collects Does Not Display Newly Uploaded Collects
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	712	163287 Project > Notes > Operational Log > Add from Collects > Selection Checkmark Position Does Not Match Figma
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	748	163288 Project > Notes > Operational Log > New Log Entry > Collect Thumbnails Have Inconsistent Sizes and Unnecessary Column Header
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	794	163306 Project > Notes > Operational Log > Collect Name Column Incorrectly Truncates Collects Using "+N"
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	824	163320 Project > Notes > Operational Log > Log Tab > Collect Names Are Displayed Without Proper Separators
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	860	163344 Project > Notes > Operational Log > Edit Log Entry > Unexpected "." Characters Displayed in Selected Collects Table
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	892	163069 Operational Log → New Log Entry > Date & Time does not default to the current date and time
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	932	163081 Operational Log → Table > Required Date & Time Created column is missing
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	970	163109 Project > Notes > Operational Log timestamps do not respect configured UTC-5 time zone
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1006	163219 Projects > [Project] > Notes > Operational Logs > Create/Edit > No confirmation is displayed when deleting a log entry
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1036	163222 Projects > [Project] > Notes > Operational Logs > Create/Edit > Paginator count is not updated after deleting a log entry
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1068	163232 Projects > [Project] > Notes > Operational Logs > Create > Whitespace-only Title shows generic "Unable to save the operational log" instead of Title validation
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1112	163275 Project > Notes > Operational Log > Unable to Save When Using a Note Template Containing Tokens
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1162	163281 Project > Notes > Operational Log > New Log Entry > Rich Text Editor Displays Black Dot on Hover and Missing Text Highlight Color Icon
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1212	163284 Operational Log > Updating Info content and a log entry in the same save discards the Info content changes
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1264	163296 Project > Notes > Operational Log > Note Tooltip Cannot Be Scrolled When Content Is Too Long
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1308	163316 Project > Notes > Operational Log > Log Tab > Remove "Actions" Column Header
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1338	163337 Operational Log > Log Tab > Freeze Header and Footer, Allow Scrolling Only Within the Log Entry List
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1380	163074 Operational Log → Filters → Creator > Entry creators are unavailable for selection
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1418	163274 Project > Operational Log > Edit > Info Tab > Creator and Date/Time Fields Do Not Match Figma Design
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1446	163304 Dark Mode > Operational Log > Log Tab > Creator Filter Has Incorrect Styling
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1476	163309 Manage > Users > User Profile > Alias Field Incorrectly Displayed in SRA Workspace
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1506	163343 Operational Log > New/Edit Log Entry, Revision dialog > Rename "Created By" Column to "Creator" and Display User Alias
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1550	163110 Project > Notes > Operational Log CSV export omits corresponding Collect Type values
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1586	163111 Project > Notes > Operational Log Export menu does not support Excel
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1616	163283 Project > Notes > Excel Export > Last Update Column Does Not Follow Date & Time Settings
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1654	163307 [NOTE] Project > Notes > Operational Log > Export Does Not Include Unsaved Log Entries and Is Unavailable When Creating a New Operational Log
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1700	163331 Project > Notes > Operational Log > Export Log List > Revision Date & Time Displays Incorrect Value
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1736	163333 Project > Notes > Operational Log > Download All Collects Does Not Include Audio/Video Files
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1768	163336 Export Project Data > Notes Export Is Missing Columns from the Notes List
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1814	163070 Project Notes → Show/Hide Columns > Required user-record columns are missing
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1848	163104 Project > Notes > Last Update is blank or missing time after editing a Note
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1882	163167 Project > Notes > Show/Hide Columns Menu Is Missing Full Name, Username, Email, Mobile, and Phone
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1914	163285 Project > Notes > New Note Menu Icons Do Not Match Figma Design
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1944	163071 Operational Log → Revisions > Selected revision details remain blank
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1986	163168 Project > Notes > Revisions Dialog Displays Blank Notes and Missing Time Values
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2018	163310 Operational Log > Revisions > Rich Text Editor Toolbar Displayed Instead of Read-Only Note Field
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2044	163314 Operational Log > Revisions > Missing Spacing Between Note Field and Collect List
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2078	163321 [NOTE] Project > Notes > Operational Log > Log Tab > Revisions Do Not Display Previous Log Entry Versions After Editing
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2118	163329 Project > Notes > Operational Log > Log Tab > Revisions Do Not Display Saved Media Description
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2156	163334 Operational Log > Revisions Dialog > UI Layout Breaks and Revision List Is Not Fully Displayed After Multiple Edits
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2200	163359 Rules > Note Submitted > Creating an Operational Log Triggers a Note Submitted Alert
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2232	163365 Alert Details > Address Displays Incorrect Location Instead of Device's Current Location
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2268	163073 Operational Log → Filters > Date and date-range filtering controls are missing
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2300	163080 Operational Log → Filters → Has Media > Audio filter includes an entry without media
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2336	163108 Project > Notes > Operational Log Has Media filter is missing without-media option
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2368	163277 Project > Notes > New Operational Log > Filter Is Missing Clear Buttons and Applied Filter Count
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2420	163278 Project > Notes > Insert Collect > Filters Do Not Apply in Collect Selection
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2450	163282 Project > Notes > Operational Log > Add from Collects > Device Filter Displays Devices Outside the Current Project
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2482	163312 Project > Notes > Operational Log > Log Tab > Filter Panel Typography and Clear Button Layout Issues
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2526	163317 Project > Notes > Operational Log > Log Tab > Media Type Filter Does Not Include VideoStream and AudioStream Collects
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2580	163322 Project > Notes > Operational Log > Log Tab > Remove Blue Focus Border from Search Field
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2614	163323 Project > Notes > Operational Log > Log Tab > Filter Applied Button Does Not Use the Configured Accent Color
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2648	163327 Project > Notes > Operational Log > Date Range Picker Does Not Open When Clicking the Input Field
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2680	162942 Project Note → Create/Edit Note > Missing Top Spacing Above the Create/Edit Note Text
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2712	Story Mobile liên quan
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2714	162328 PLUS-6000 R5.0 Projects > [Project] > Notes > Operational Log
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2728	Danh mục trạng thái tại thời điểm thu thập
+knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	2739	Source link destinations
+knowledge/Pending_QA_Items.md	1	Pending QA items (open work that is not a BA question)
+knowledge/Portal_Reach_UI_Notes.md	1	360 Portal (Mapping, API Keys, Email, Licensing, Reports) and Reach license gating — QA notes
+knowledge/Portal_Reach_UI_Notes.md	5	Portal rules and areas (SOURCE)
+knowledge/Portal_Reach_UI_Notes.md	11	Reach license gating (SOURCE, 161508 and suite)
+knowledge/Portal_Reach_UI_Notes.md	16	Bug state, VERIFIED-ADO 2026-11-13 (web only)
+knowledge/Portal_Reach_UI_Notes.md	20	Pitfalls
+knowledge/Projects_Tabs_UI_Notes.md	1	Projects tabs (Warrants, Files, Notes, Rules, Targets) — QA notes
+knowledge/Projects_Tabs_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
+knowledge/Projects_Tabs_UI_Notes.md	12	Tester notes from the suite (unverified)
+knowledge/Projects_Tabs_UI_Notes.md	17	Bug state, VERIFIED-ADO 2026-11-13 (keyword match, not exhaustive; web only)
+knowledge/Projects_Tabs_UI_Notes.md	22	Pitfalls
+knowledge/Projects_Tabs_UI_Notes.md	27	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Push_To_Talk_UI_Notes.md	1	Push-to-Talk (Zello) — QA notes
+knowledge/Push_To_Talk_UI_Notes.md	5	Rules (SOURCE)
+knowledge/Push_To_Talk_UI_Notes.md	12	Tester notes (unverified)
+knowledge/Push_To_Talk_UI_Notes.md	16	Bug state, VERIFIED-ADO 2026-11-13 (web only)
+knowledge/Push_To_Talk_UI_Notes.md	20	Pitfalls
+knowledge/Push_To_Talk_UI_Notes.md	24	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Quality_Report.md	3	Created / verified
+knowledge/Quality_Report.md	8	Checks
+knowledge/Quality_Report.md	19	Limitations / source gaps
+knowledge/Quality_Report.md	29	Phase 1 update 2026-10-21
+knowledge/Reports_Analytics_UI_Notes.md	1	Reports & Analytics — QA notes (Chat, Device Forward, Split View, breadcrumbs, exports)
+knowledge/Reports_Analytics_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
+knowledge/Reports_Analytics_UI_Notes.md	13	Tester notes from the suite (unverified)
+knowledge/Reports_Analytics_UI_Notes.md	17	Bug state, VERIFIED-ADO 2026-11-13 (keyword match, not exhaustive; web only)
+knowledge/Reports_Analytics_UI_Notes.md	24	Pitfalls
+knowledge/Reports_Analytics_UI_Notes.md	29	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Responsive_Breakpoints.md	1	Responsive layout checks (from ADO 162729 / PLUS-6058 and CS-004)
+knowledge/Risk_Based_Regression_Broadcast.md	1	Risk-based regression pack - Broadcast (build-change smoke + deep list)
+knowledge/Risk_Based_Regression_Broadcast.md	5	A. Smoke after every build change (about 10 calls; skill qa-build-smoke)
+knowledge/Risk_Based_Regression_Broadcast.md	8	B. Deep list by risk
+knowledge/Risk_Based_Regression_Broadcast.md	21	C. Do not repeat
+knowledge/Risk_Based_Regression_Modules.md	1	Risk-based regression pack - modules beyond Broadcast (draft 2026-11-13)
+knowledge/Risk_Based_Regression_Modules.md	5	A. Smoke after a build change (extends skill qa-build-smoke; read-only, no sends)
+knowledge/Risk_Based_Regression_Modules.md	8	B. Deep list by risk
+knowledge/Risk_Based_Regression_Modules.md	20	C. Rules
+knowledge/Role_Action_Matrix.md	1	Role x action matrix (Broadcast + Audit Logs) - plan, nothing executed yet
+knowledge/Role_Action_Matrix.md	17	Cross-module role checks (plan 2026-11-13, nothing executed; fill with P/F/NT and account)
+knowledge/Routes_Map_Elements_UI_Notes.md	1	Manage > Routes / Map Elements - UI notes (task 162331 PLUS-6015, build 5.0.0.1019, 2026-10-30)
+knowledge/Routes_Map_Elements_UI_Notes.md	5	Dev note (read first)
+knowledge/Routes_Map_Elements_UI_Notes.md	8	Flow (observed)
+knowledge/Routes_Map_Elements_UI_Notes.md	17	Known differences vs Figma (DESIGN_CLARIFICATION, not bugs; see Visual_Design_Policy.md)
+knowledge/Routes_Map_Elements_UI_Notes.md	20	Candidate bugs (NOT filed; see Pending_QA_Items.md)
+knowledge/Routes_Map_Elements_UI_Notes.md	24	Automation pitfalls on these pages
+knowledge/Routes_Map_Elements_UI_Notes.md	30	Test data
+knowledge/Routes_Map_Elements_UI_Notes.md	33	Design reference (Figma exports, saved 2026-11-13)
+knowledge/Routes_Map_Elements_UI_Notes.md	37	Bug state, VERIFIED-ADO 2026-11-13 (live read)
+knowledge/Rule_Selfcheck_Scenarios.md	1	Rule self-check scenarios (read when rules change; run mentally or as a prompt test)
+knowledge/Rule_Selfcheck_Scenarios.md	20	Run 2026-10-29 (after rule compaction)
+knowledge/session-state/BC_FOLLOWUP_CODE_2026-11-03.md	1	Follow-up/lifecycle automation authoring — DONE
+knowledge/session-state/BC_FOLLOWUP_CODE_2026-11-03.md	17	Continuation 2026-11-03 (validation / read-only) - DONE
+knowledge/session-state/BC_RESP_LIFE_2026-11-03.md	1	BC-RESP-01 / BC-LIFE-01 — DONE
+knowledge/session-state/checkpoint_2026-10-30_regression_161037.md	11	Progress (build 1016)
+knowledge/session-state/checkpoint_2026-10-30_regression_161037.md	21	Progress 2 (build 1016, 2026-10-30 ~4:10 EST)
+knowledge/session-state/checkpoint_2026-10-30_regression_161037.md	28	Progress 3 (flows with follow-up/cancel/complete)
+knowledge/session-state/checkpoint_2026-11-10_exploratory_162329.md	1	Checkpoint 2026-11-10 — Exploratory run story 162329 (plan Reports\Story_162329_Route_Regression\Exploratory_Plan_162329.md)
+knowledge/session-state/checkpoint_2026-11-10_regression_162329.md	1	Checkpoint 2026-11-10 — Regression story 162329 Route Enhancements
+knowledge/session-state/checkpoint_2026-11-10_regression_162329.md	13	Progress 07:33 CST (build 1115)
+knowledge/session-state/checkpoint_2026-11-10_regression_162329.md	22	DONE 07:40 CST: report Reports\Story_162329_Route_Regression\Story_162329_Regression_2026-11-10.md (PASS 30 / FAIL 5 / NT 8 / new 2). Test routes 29620, 29621 kept ACTIVE pending user review. Next: user decides filing/comments + cleanup.
+knowledge/session-state/checkpoint_2026-11-10_regression_162329.md	24	2026-11-10 ~07:45 CST: per user request, set State=Active + AssignedTo=Vinh Tran on 163566 (reason Approved), 163609/163623/163651/163739 (reason Regression). Verified by re-read; Priority/Severity/Tags/FoundIn unchanged. No comments added.
+knowledge/session-state/checkpoint_2026-11-10_regression_162329.md	26	2026-11-10 ~07:55 CST: retest comments added (build 5.0.0.1115; Steps/Actual/Expected/Environment/Evidence, inline image) on 163566 (c12762526), 163609 (c12762527, no image, DOM value), 163623 (c12762528), 163651 (c12762529), 163739 (c12762530). Verified: images HTTP 200, no password, state Active / Vinh Tran.
+knowledge/session-state/checkpoint_2026-11-10_task_163581.md	1	Checkpoint 2026-11-10 — Task 163581 PLUS-6334 timezone (Alberta only)
+knowledge/session-state/checkpoint_2026-11-10_task_163581.md	19	FULL PLAN RUN (Alberta only) - UTC_Locations_Full_Test_Plan.md
+knowledge/session-state/HANDOFF_2026-10-26.md	1	Handoff to a new Claude Code session (written 2026-10-26)
+knowledge/session-state/HANDOFF_2026-10-26.md	5	Environment and defaults
+knowledge/session-state/HANDOFF_2026-10-26.md	12	Knowledge layout (use, do not bulk-read)
+knowledge/session-state/HANDOFF_2026-10-26.md	18	Work finished this session (summary)
+knowledge/session-state/HANDOFF_2026-10-26.md	25	Open items / decisions waiting for the user or BA
+knowledge/session-state/HANDOFF_2026-10-26.md	33	Test data left in QA (all prefix AI_QA_TEST_)
+knowledge/session-state/HANDOFF_2026-10-26.md	36	Working rules the user confirmed
+knowledge/session-state/HANDOFF_2026-10-26.md	45	Useful technique notes
+knowledge/session-state/HANDOFF_2026-11-03_to_Codex.md	1	Handoff 2026-11-03 - Claude Code → Codex
+knowledge/session-state/HANDOFF_2026-11-03_to_Codex.md	5	State
+knowledge/session-state/HANDOFF_2026-11-03_to_Codex.md	10	Open work
+knowledge/session-state/HANDOFF_2026-11-03_to_Codex.md	21	Test data still in QA
+knowledge/session-state/HANDOFF_2026-11-06_conversation.md	1	Handoff - toàn bộ conversation Claude Code (2026-10-29 → 2026-11-06)
+knowledge/session-state/HANDOFF_2026-11-06_conversation.md	5	1. Quy ước làm việc đã chốt với user
+knowledge/session-state/HANDOFF_2026-11-06_conversation.md	12	2. Đã hoàn thành (có file kiểm được)
+knowledge/session-state/HANDOFF_2026-11-06_conversation.md	26	3. Việc còn treo (cần quyết định hoặc hành động)
+knowledge/session-state/HANDOFF_2026-11-06_conversation.md	37	4. Dữ liệu test còn trong QA
+knowledge/session-state/HANDOFF_2026-11-06_conversation.md	41	5. Trả lời đã cung cấp trong chat (chưa lưu thành file riêng)
+knowledge/session-state/HANDOFF_2026-11-06_conversation.md	46	6. Bài học kỹ thuật đã gặp
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	1	Handoff 2026-11-10 — Spec Packs (Routes, Broadcast Events) + GPT V3.2
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	3	Mục tiêu pipeline
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	7	Đã xong
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	13	Đang dở: quét phần còn lại của Broadcast (user cho phép gửi tới vunguyen@appvity.com, check Outlook, test Activity panel thoải mái)
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	21	Chặn hiện tại
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	24	Việc tiếp theo (theo thứ tự)
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	32	Open items khác
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	39	Quy tắc cần nhớ
+knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	42	Transcript đầy đủ
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	1	Checkpoint: KB update plan (P1-P5), 2026-11-13
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	5	Plan (agreed with user)
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	8	Done
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	12	Volatile (re-read before use)
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	15	Open items for user
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	22	Next action
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	25	Update (later 2026-11-13)
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	31	Plan: export all remaining web Figma files (proposed 2026-11-13, not started)
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	35	Update: Figma export group A DONE (5 files). Next: group B. Helper scripts in the session scratchpad (figma_file.sh, figma_readme.sh) may be gone after restart: method is in the plan above. Large folders (>10 MB) commit README only until the user decides on git size.
+knowledge/session-state/KB_Update_Plan_2026-11-13.md	38	Update: Figma export COMPLETE (groups A-F). Skipped: ANZCTC (export disabled), Workflow Automation (password), Figma Make file. Git: small folders committed with images; Dashboards and Pen images untracked (local exclude). Downloads still holds old Figma zips from the first three files (Routes, Navigation, Broadcast): ask the user before deleting.
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	1	Plan 2026-11-10 — Test case pipeline V3.5 (Spec Pack → ChatGPT → Excel)
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	6	Current state (verified 2026-11-10)
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	14	Phase A — Make V3.5 usable by the team (agent, no browser)
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	23	Phase B — Pilot V3.5 (user runs ChatGPT, agent reviews)
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	33	Phase C — Bring Spec Packs up to date (browser, needs user sign-in)
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	42	Phase D — Close the loop
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	49	Decisions needed from user
+knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	55	Next action
+knowledge/session-state/README.md	5	When to write (milestones only)
+knowledge/session-state/README.md	8	What to store (no secrets, no screenshots, no credentials/tokens/response links)
+knowledge/session-state/README.md	11	Resume procedure
+knowledge/Test_Case_Library_Broadcast.md	1	Test case library - Broadcast (stable IDs, reuse in every report)
+knowledge/Test_Case_Library_Broadcast.md	5	Template and send safety (TC-SEND)
+knowledge/Test_Case_Library_Broadcast.md	13	Questionnaire (TC-QST)
+knowledge/Test_Case_Library_Broadcast.md	26	Audit log format (TC-AUD) - compare with `Audit_Log_Format.md`
+knowledge/Test_Case_Library_Broadcast.md	39	Operator
+knowledge/Test_Case_Library_Broadcast.md	46	Added 2026-10-29 (areas from the ADO digest; statuses in Coverage_Matrix_Broadcast.md)
+knowledge/Time_Handling_Notes.md	1	Time handling in QA tests (360 Plus)
+knowledge/Time_Handling_Notes.md	13	Update 2026-11-13 (from task 163581 / Alberta run on build 5.0.0.1115; see `session-state\checkpoint_2026-11-10_task_163581.md`)
+knowledge/UI_Filter_Chips.md	1	Rule — Filter chips (360 Plus UI)
+knowledge/UI_Filter_Chips.md	5	Selection mode (per filter group)
+knowledge/UI_Filter_Chips.md	11	Behavior to check
+knowledge/UI_Filter_Chips.md	16	UI state
+knowledge/UTC_Offset_Display_Locations.md	1	Where 360 Plus shows "(UTC±n.nn) <time zone name>" (UI sweep, read-only)
+knowledge/UTC_Offset_Display_Locations.md	5	Time zone sources seen at the same moment (2026-11-09 02:45 UTC)
+knowledge/UTC_Offset_Display_Locations.md	14	Places that show the offset + name (found)
+knowledge/UTC_Offset_Display_Locations.md	29	Seen without offset (plain date/time)
+knowledge/UTC_Offset_Display_Locations.md	32	Not determined (no data or not opened)
+knowledge/UTC_Offset_Display_Locations.md	35	Offset vs Chrome IANA data (candidate defect, not filed)
+knowledge/Visual_Design_Policy.md	1	Visual comparison policy (Figma vs UI)
+knowledge/Visual_Design_Policy.md	5	Verdicts
+knowledge/Visual_Design_Policy.md	11	How to report
+knowledge/Visual_Design_Policy.md	17	Example
+knowledge/Workspace_Settings_UI_Notes.md	1	Workspace Settings — QA notes (Date & Time, Security Roles, Retention, Templates)
+knowledge/Workspace_Settings_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
+knowledge/Workspace_Settings_UI_Notes.md	12	Tester notes from the suite (unverified)
+knowledge/Workspace_Settings_UI_Notes.md	16	Bug state, VERIFIED-ADO 2026-11-13 (keyword match, not exhaustive)
+knowledge/Workspace_Settings_UI_Notes.md	21	Pitfalls
+knowledge/Workspace_Settings_UI_Notes.md	26	Addendum 2026-11-13 (Main Menu & Toolbars)
+knowledge/Workspace_Settings_UI_Notes.md	29	Design reference (Figma exports, saved 2026-11-13)
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	1	Spec: storage layout for F:\360Plus_QA_Knowledge (ADO sync)
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	6	1. Current state (measured 2026-11-03, batch 134 done, batch 135 in progress)
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	18	2. Target layout
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	44	3. Sync rules
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	58	4. Read contract (consumers in F:\Claude rely on this; do not break it)
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	70	5. Migration (one time)
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	83	6. Validation after each run
+Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	92	7. Expected size
+Reports/ADO_Sync_Restructure/Prompt_for_sync_tool.md	1	Lần đầu (dựng danh sách toàn bộ ID, không tải chi tiết)
+Reports/ADO_Sync_Restructure/Prompt_for_sync_tool.md	4	Mỗi lần chạy (đổi N nếu muốn nhanh hơn, ví dụ 50 hoặc 100)
+Reports/Azure_DevOps_Bug_Audit/Azure_DevOps_Bug_Correction_Report.md	5	Summary
+Reports/Azure_DevOps_Bug_Audit/Azure_DevOps_Bug_Correction_Report.md	20	Initial audit (before correction)
+Reports/Azure_DevOps_Bug_Audit/Azure_DevOps_Bug_Correction_Report.md	29	Detailed results (verified after save + reload)
+Reports/Azure_DevOps_Bug_Audit/Azure_DevOps_Bug_Correction_Report.md	42	Evidence files used (originals kept locally)
+Reports/Azure_DevOps_Bug_Audit/Azure_DevOps_Bug_Correction_Report.md	48	Remaining problems / notes
+Reports/Azure_DevOps_Bug_Audit/Azure_DevOps_Bug_Correction_Report.md	54	Permanent rule
+Reports/Azure_DevOps_Bug_Audit/Azure_DevOps_Bug_Correction_Report.md	58	Follow-up 2026-10-21 (user rule change)
+Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	5	Results (executed this run)
+Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	27	Excluded (existing Active/New bugs): 163539, 163542 (decimals, matches the user's screenshot), 162999, 163509.
+Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	28	NOT TESTED this run: scheduled send/cancel, template with PDF/upload PDF, follow-up send, Complete/Cancel with follow-up, audit logs, permissions by role, Share Live Link, exports, recipient search/remove/lists, responsive layout.
+Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	29	Observations (not defects yet): Escape closes the whole create wizard when a question-row menu is open; VoIP mobile number needs two Enters ("Warning - Invalid mobile number, type is VoIP"); one transient /oauth <-> /initial-landing loop (~40 s) not reproduced; email body shows an "Additional Info" label with no value.
+Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	32	Addendum - follow-up / complete / cancel flows (2026-10-30 ~4:17-4:26 EST)
+Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	50	Build per case (added 2026-11-03)
+Reports/Claude_Code_QA_Tools_Recommendations.md	6	1. Existing environment audit (VERIFIED on this machine)
+Reports/Claude_Code_QA_Tools_Recommendations.md	21	2. Research summary (official sources)
+Reports/Claude_Code_QA_Tools_Recommendations.md	34	3. Evaluation and overlap decisions
+Reports/Claude_Code_QA_Tools_Recommendations.md	47	4. Top 5 (smallest useful combination)
+Reports/Claude_Code_QA_Tools_Recommendations.md	61	5. Token-optimization opportunities (evidence-based)
+Reports/Claude_Code_QA_Tools_Recommendations.md	71	6. Azure DevOps: MCP vs browser/in-page REST (decision)
+Reports/Claude_Code_QA_Tools_Recommendations.md	78	7. Recommended custom Skills vs rules vs MCP
+Reports/Claude_Code_QA_Tools_Recommendations.md	93	8. Compatibility / security concerns
+Reports/Claude_Code_QA_Tools_Recommendations.md	101	9. Installation priority
+Reports/Claude_Code_QA_Tools_Recommendations.md	107	10. Step-by-step setup plan (nothing executed yet)
+Reports/Claude_Code_QA_Tools_Recommendations.md	130	11. Open questions for you
+Reports/Claude_Code_QA_Tools_Recommendations.md	137	Sources
+Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	1	Case Study — Missed dialog button alignment (PLUS-5791 Favorites > Rename)
+Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	5	Context (Bối cảnh)
+Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	8	What was missed
+Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	21	Why it was missed
+Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	27	Lesson (Bài học)
+Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	30	Rule applied from now on (Cách áp dụng)
+Reports/Migrate_to_Codex/Migration_Flow.md	1	Chuyển workspace QA F:\Claude từ Claude Code sang Codex
+Reports/Migrate_to_Codex/Migration_Flow.md	5	0. Kiểm kê hiện trạng
+Reports/Migrate_to_Codex/Migration_Flow.md	20	1. Chuẩn bị (khoảng 10 phút)
+Reports/Migrate_to_Codex/Migration_Flow.md	25	2. Chỉ dẫn: tạo AGENTS.md
+Reports/Migrate_to_Codex/Migration_Flow.md	35	3. Skill: chuyển 9 skill
+Reports/Migrate_to_Codex/Migration_Flow.md	44	4. Memory và quyết định
+Reports/Migrate_to_Codex/Migration_Flow.md	55	5. Cấu hình Codex (config.toml trong F:\AI-Workspace\CodexHome)
+Reports/Migrate_to_Codex/Migration_Flow.md	61	6. Dọn chỗ nhắc Claude trong knowledge và tool
+Reports/Migrate_to_Codex/Migration_Flow.md	66	7. Kiểm tra trong Codex (bắt buộc trước khi bỏ Claude)
+Reports/Migrate_to_Codex/Migration_Flow.md	78	8. Chạy song song và tắt Claude
+Reports/Migrate_to_Codex/Migration_Flow.md	83	9. Rollback
+Reports/Migrate_to_Codex/Migration_Flow.md	86	10. Việc còn treo cần mang sang
+Reports/OperationalLog/Failed_Bug_Reports.md	5	BUG-01 - Collect Name / Collect Type cells empty instead of an em dash when an entry has no Collects
+Reports/OperationalLog/Failed_Bug_Reports.md	14	BUG-03 - Last Update shows date only, no time
+Reports/OperationalLog/Failed_Bug_Reports.md	23	BUG-04 - Collect Name is truncated, and shows file name instead of display name after reload
+Reports/PLUS-5207_Resolved_Bug_Retest/Broadcast_Pending_Failures.md	3	163059 - Follow-up creates a separate Activity entry
+Reports/PLUS-5207_Resolved_Bug_Retest/Broadcast_Pending_Failures.md	10	163060 - Completing without follow-up loses response totals
+Reports/PLUS-6065/PLUS-6065_Bug_Report.md	3	Progress message reads "Please wait..." instead of exact "Please wait"
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	5	1. Story and tasks
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	13	2. Existing bugs
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	23	3. Test data
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	29	4. Audit verification
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	40	5. Passed areas
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	43	6. New candidate defects (NOT filed - see section 11)
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	52	7. Failed test cases
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	55	8. Blocked / not tested / clarification
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	59	9. Results
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	62	10. Remaining risks
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	65	11. Recommendation: NEW DEFECTS FOUND
+Reports/PLUS_5552_Full_Regression/PLUS_5552_Full_Story_Regression_Summary.md	68	Filed 2026-10-21 (build 5.0.0.875, State New, Assigned Vu Nguyen, tags "Vu Nguyen; AI_QA")
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	5	1. Task summary
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	8	2. Requirements reviewed
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	11	3. Existing bugs
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	19	4. Execution summary
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	22	5. Passed
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	25	6. Failed
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	28	7. Skipped
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	31	8. New defects
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	34	9. Needs clarification / not tested
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	42	10. Acceptance criteria coverage
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	45	11. Remaining risks
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	48	12. Closure recommendation: NOT READY TO CLOSE
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	51	Test data
+Reports/PLUS_5791_Full_Test/PLUS_5791_Favorites_Rename_QA_Summary.md	57	Filed 2026-10-21 (build 5.0.0.875, State New, Assigned Vu Nguyen, tags "Vu Nguyen; AI_QA")
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	5	1. Requirement summary
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	8	2. Files reviewed
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	11	3. Known-bug matrix
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	19	4. Events created (synthetic, email only to vunguyen@appvity.com)
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	25	5. SMS results
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	28	6. Email results
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	31	7. Send / Follow-up / Cancel / Complete
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	34	8. Response validation
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	37	9. Failed
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	42	10. New defects
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	45	11. Blocked / not tested / needs clarification
+Reports/PLUS_5818/PLUS_5818_SMS_Email_Event_Response_QA_Summary.md	50	12. Final assessment: NOT READY TO CLOSE
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	5	1. Story summary
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	8	2. Tasks reviewed (7)
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	11	3. Bugs excluded or not re-run
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	21	4. Execution summary
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	24	5. Passed areas
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	27	6. New candidate defects (not filed - Azure DevOps requires "Found In" build, unknown)
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	36	7. Failed test cases
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	39	8. Blocked / not tested
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	43	9. Needs clarification
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	46	10. Remaining risks
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	49	11. Recommendation: NEW DEFECTS FOUND (testing incomplete)
+Reports/PLUS_6000_Full_Regression/PLUS_6000_Full_Story_Regression_Summary.md	57	Filed 2026-10-21 (build 5.0.0.875, State New, Assigned Vu Nguyen, tags "Vu Nguyen; AI_QA")
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	5	1. Story information
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	8	2. Resolved bug inventory (verified in ADO today)
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	18	3. Active bug exclusions
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	21	4. Test execution summary
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	24	5. Passed bugs
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	28	6. Failed bugs
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	33	7. Blocked / not tested
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	36	8. Regression findings
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	39	9. Remaining risks
+Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	42	10. Final QA recommendation: FAIL
+Reports/PLUS_6351_PWA_Rebrand_163662/PLUS_6351_PWA_Rebrand_163662_Summary.md	11	Results (12 cases)
+Reports/PLUS_6351_PWA_Rebrand_163662/PLUS_6351_PWA_Rebrand_163662_Summary.md	29	Test data
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	1	Route Enhancements - Test Cases for Playwright automation
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	8	1. Requirement baseline (source priority: written requirement > ADO comment > observed build)
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	30	2. Conventions for the Playwright author (project `F:\360Plus_Playwright`)
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	46	3. Test cases - create and edit (task 162331)
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	71	4. Test cases - style (task 162331 + mockup 162332)
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	88	5. Test cases - impact areas and regression (D2, story)
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	101	6. Candidate bugs to verify (NOT filed; duplicate search on live ADO first)
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	109	7. Open questions for BA (add to `knowledge\Open_BA_Questions.md` when confirmed needed)
+Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	118	8. Suggested run order and data
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	1	Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	1. Requirement baseline
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	45	2. UI inventory (build 1100)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	46	2.1 List page `/aware/alerts-center/broadcast-events/list`
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	66	2.2 Create dialog `mat-dialog-container` (prefix of every id below: settings-broadcast-event-dialog-)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	91	3. Behavior
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	135	4. Business logic and rules
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	148	5. UX / layout
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	151	6. Open questions (for BA)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	166	7. Known bugs / exclusions (states from the ADO digest; re-read live ADO before use)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	179	8. Coverage checklist
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	186	9. Test case candidates (not yet written; will be generated after review)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	189	Session note
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	193	Update 2026-11-10 (build 5.0.0.1105; read-only except Draft records; nothing was sent or scheduled)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	196	List
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	204	Create wizard (dialog "Create Broadcast Event", 4 steps: Details, Recipients, Review, Send or Schedule)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	216	Not scanned on 1105 (still [UI old]/[UI 1104])
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	219	Test data cleanup
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	222	Update 2026-11-10 (b), build 5.0.0.1105: Month range and Active-event dialogs (read-only, nothing submitted)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	230	Update 2026-11-10 (c), build 5.0.0.1105: remaining scan (read-only; no record created, nothing submitted)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	22	1. Requirement baseline
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	73	2. UI inventory
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	118	3. Behavior
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	164	4. Business logic and rules
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	180	5. UX / layout
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	187	6. Open questions (send to BA)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	218	7. Known bugs / exclusions
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	237	8. Coverage checklist
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	241	9. Test case candidates
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	1	GPT Rules V3: 360 Plus Test Case Writer
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	9	Contents
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	22	0. Team workflow
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	24	R0.1 Roles and loop
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	37	1. Authority, task boundary and Spec Pack intake
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	39	R1.1 One active policy
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	45	R1.2 Task modes
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	52	R1.3 Source boundary and what forms the Spec Pack
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	71	R1.4 Spec Pack components
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	89	R1.5 Accepted formats and intake
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	110	2. Evidence and source completeness
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	112	R2.1 Read coverage is evidence, not a promise
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	120	R2.2 Stable Source Index
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	128	R2.3 Evidence-to-assertion policy
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	148	R2.4 Metadata and bugs
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	154	3. Atomic coverage and completeness claims
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	156	R3.1 Build coverage before cards
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	168	R3.2 Boundaries and interactions
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	174	R3.3 One principal outcome
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	180	R3.4 Three separate measures
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	190	4. Case design, assertions, and data
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	192	R4.1 Steps and results
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	200	R4.1a Manual-executable detail standard
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	208	R4.2 Scenario-specific fixtures
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	216	R4.3 Visual evidence
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	220	R4.4 Minimum Test Data fields and quality gate
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	240	5. Safety and external dependencies
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	242	R5.1 Notification boundary
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	250	R5.2 Test-owned changes only
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	258	6. Priority, smoke, and automation
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	260	R6.1 Priority
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	264	R6.2 Mandatory smoke tags by Priority (team-selected policy)
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	272	R6.3 Planning-only automation
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	285	7. IDs, revisions, and comparisons
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	287	R7.1 ID naming convention (team QA, mandatory)
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	304	8. Output contract and controlled values
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	306	R8.1 File and sections
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	316	R8.1a One-sheet Excel format (mandatory for XLSX)
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	326	R8.1b Group header rows (team QA, mandatory)
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	335	R8.2 Controlled values
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	344	R8.3 Summary and questions
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	350	9. Mandatory audit and release gate
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	352	R9.1 Structural and semantic audits are different
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	358	R9.2 Self-check with evidence
+Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	378	R9.3 Repair, then deliver honestly
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	1	GPT Skill V3: Generate and Audit Atomic Test Cases
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	9	Contents
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	21	Step 0. Select the task and policy
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	31	Step 1. Inspect the whole source
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	42	Step 2. Build evidence and enumeration registers
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	54	Step 3. Build the atomic coverage plan
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	72	Step 4. Author cards
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	138	Step 5. Build supporting sections
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	142	Summary
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	165	Source Read Ledger
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	170	Source Index
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	175	Enumeration Register
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	182	Atomic Coverage Matrix
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	187	Test Data
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	192	Open Questions
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	197	Not covered
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	204	Traceability and Self-check
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	211	Step 5b. Export exactly one Excel worksheet
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	224	Step 6. Audit, repair, and recount
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	226	A. Re-read source evidence
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	230	B. Mechanical audit
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	242	C. Semantic audit
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	246	D. Repair loop
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	252	Step 7. Deliver and preserve revisions
+Reports/SpecPacks/GPT/V3.5/GPT_Skill_Generate_TestCases_V3_5.md	260	Step 8. Example decisions and team prompt
+Reports/SpecPacks/GPT/V3.5/Project_Instructions_V3_5.md	1	Project Instructions — 360 Plus Test Case Writer (V3.5)
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	1	Quy trình tạo test case bằng ChatGPT (V3.5) — hướng dẫn cho QA Team
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	5	1. Cài đặt ChatGPT Project (làm 1 lần, người quản lý Project)
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	10	2. Chuẩn bị Spec Pack (QA author)
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	26	3. Tạo test case
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	35	4. Review (QA author / reviewer)
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	45	5. Sửa case khi BA trả lời
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	55	6. Sau khi duyệt
+Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	60	Lỗi thường gặp
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	1	Rules: Test Case Writer for 360 Plus (always apply)
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	5	1. Source and honesty
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	17	2. Known bugs and exclusions
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	22	3. Quality of each test case
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	32	4. Test data and safety
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	39	5. Automation intent
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	44	6. Priority
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	51	7. Output rules
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	58	8. Self-check before you answer (mandatory)
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	67	9. Team conventions (from the team's approved test case file; this section overrides any conflicting text above)
+Reports/SpecPacks/GPT/_archive/GPT_Rules.md	82	10. Sample test case files (style reference only)
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	1	Skill: Generate a complete test case file from a Spec Pack
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	5	When to use
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	8	Step 1. Read and index (do not write cases yet)
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	13	Step 2. Plan (silent, then show a one-table plan)
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	18	Step 3. Write the cases
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	42	Step 4. Supporting sheets and sections (all required)
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	49	Step 4b. Default case format: case cards (matches the team's approved file; Rules section 9)
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	53	<Area> Test Cases
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	58	<Feature group>
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	97	Step 5. Format of the final answer
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	112	Quality bar (the file is rejected if any is true)
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	125	Follow-up requests
+Reports/SpecPacks/GPT/_archive/GPT_Skill_Generate_TestCases.md	130	Kick-off prompt (paste with the Spec Pack)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	1	GPT Rules V3.2: 360 Plus Test Case Writer
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	7	Contents
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	19	1. Authority and task boundary
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	21	R1.1 One active policy
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	29	R1.2 Task modes
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	36	R1.3 Source boundary
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	44	2. Evidence and source completeness
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	46	R2.1 Read coverage is evidence, not a promise
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	54	R2.2 Stable Source Index
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	62	R2.3 Evidence-to-assertion policy
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	79	R2.4 Metadata and bugs
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	85	3. Atomic coverage and completeness claims
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	87	R3.1 Build coverage before cards
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	97	R3.2 Boundaries and interactions
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	103	R3.3 One principal outcome
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	109	R3.4 Three separate measures
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	119	4. Case design, assertions, and data
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	121	R4.1 Steps and results
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	129	R4.2 Scenario-specific fixtures
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	137	R4.3 Visual evidence
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	141	5. Safety and external dependencies
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	143	R5.1 Notification boundary
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	151	R5.2 Test-owned changes only
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	159	6. Priority, smoke, and automation
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	161	R6.1 Priority
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	165	R6.2 Mandatory smoke tags by Priority (team-selected policy)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	173	R6.3 Planning-only automation
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	184	7. IDs, revisions, and comparisons
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	192	8. Output contract and controlled values
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	194	R8.1 File and sections
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	202	R8.2 Controlled values
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	211	R8.3 Summary and questions
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	217	9. Mandatory audit and release gate
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	219	R9.1 Structural and semantic audits are different
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	225	R9.2 Self-check with evidence
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	244	R9.3 Repair, then deliver honestly
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	252	10. V3.2 amendments (these override any conflicting earlier text in sections 1-9)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	254	R10.1 Spec Pack confidence tags map to Basis
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	257	R10.2 Known bugs and mismatches
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	264	R10.3 Grouping instead of over-splitting (amends R3.1 and R3.3)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	270	R10.4 Specific Test Data, short Steps (amends R4.1 and R4.2)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	275	R10.5 Approved recipient (amends R5.1)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	278	R10.6 Priority and smoke reporting (amends R6.1, R6.2, R8.3)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Rules_V3.2.md	282	R10.7 Output without file creation (amends R8.1 and R9.3)
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	1	GPT Skill V3.2: Generate and Audit Atomic Test Cases
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	8	Contents
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	20	Step 0. Select the task and policy
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	30	Step 1. Inspect the whole source
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	41	Step 2. Build evidence and enumeration registers
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	51	Step 3. Build the atomic coverage plan
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	69	Step 4. Author cards
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	129	Step 5. Build supporting sections
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	133	Summary
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	156	Source Read Ledger
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	161	Source Index
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	166	Enumeration Register
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	173	Atomic Coverage Matrix
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	178	Test Data
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	183	Open Questions
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	188	Not covered
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	195	Traceability and Self-check
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	202	Step 6. Audit, repair, and recount
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	204	A. Re-read source evidence
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	208	B. Mechanical audit
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	220	C. Semantic audit
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	224	D. Repair loop
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	230	Step 7. Deliver and preserve revisions
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	238	Step 8. Example decisions and team prompt
+Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	255	9. V3.2 amendments (override earlier steps where they conflict)
+Reports/SpecPacks/GPT/_archive/V3.2/Project_Instructions_V3.2.md	1	Project Instructions V3.2 - 360 Plus Test Case Authoring
+Reports/SpecPacks/Routes_SpecPack.md	1	Spec Pack: Routes (Manage > Map Elements: list + Create Route wizard)
+Reports/SpecPacks/Routes_SpecPack.md	16	1. Requirement baseline (task 162331 Description list; AC empty)
+Reports/SpecPacks/Routes_SpecPack.md	34	2. UI inventory
+Reports/SpecPacks/Routes_SpecPack.md	35	2a. List page Manage > Map Elements (/aware/manage/map-elements)
+Reports/SpecPacks/Routes_SpecPack.md	47	2b. Create Route page (/aware/map-elements/add?target=route&returnUrl=...; opens map first)
+Reports/SpecPacks/Routes_SpecPack.md	71	3. Behavior
+Reports/SpecPacks/Routes_SpecPack.md	99	4. Business logic
+Reports/SpecPacks/Routes_SpecPack.md	108	5. UX / layout
+Reports/SpecPacks/Routes_SpecPack.md	111	6. Open questions
+Reports/SpecPacks/Routes_SpecPack.md	122	7. Known bugs / exclusions
+Reports/SpecPacks/Routes_SpecPack.md	125	8. Coverage checklist
+Reports/SpecPacks/Routes_SpecPack.md	128	9. Test case candidates (not written; wait for review and Q answers)
+Reports/SpecPacks/Routes_SpecPack.md	131	Update 2026-11-10 (build 5.0.0.1105)
+Reports/SpecPacks/Routes_SpecPack.md	140	Scan notes (2026-11-09)
+Reports/SpecPacks/Routes_SpecPack.md	143	Update 2026-11-10, second scan (build 5.0.0.1105): list, Follow streets, main map
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	1	Review checklist (v2, 2026-11-10, khớp GPT Rules V3.5)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	5	Part 1 — Spec Pack (before generation)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	7	A. Header and traceability
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	15	B. Requirements
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	20	C. UI inventory
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	27	D. Behavior
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	33	E. Business logic
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	39	F. UX / layout
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	42	G. Open questions and bugs
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	46	H. QA knowledge
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	52	Part 2 — Generated workbook (after ChatGPT)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	56	I. Structure (validator)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	64	J. Semantics (sample at least 10-15 cases, all Critical)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	74	K. Reply and counts
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	79	L. Revision run
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	1	Spec Pack: <Screen / Function name>
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	26	1. Requirement baseline
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	31	2. UI inventory (mọi control trên màn hình)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	38	3. Behavior (hành động → kết quả)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	43	4. Business logic and rules
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	48	5. UX / layout (chỉ ghi khi đã đo hoặc có Figma baseline)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	53	6. Open questions (gửi BA)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	60	7. Known bugs / exclusions
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	64	8. Coverage checklist (đánh dấu cho từng control/chức năng)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	69	9. Test case candidates (tùy chọn)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	73	10. QA knowledge (dùng cho coverage, priority, test data, readiness; không phải Expected Result)
+Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	1	Exploratory test plan: Story 162329 (PLUS-6013) Route Enhancements
+Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	6	0. Before each session
+Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	13	1. Inputs needed from you (blockers)
+Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	24	2. Charters
+Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	49	3. Heuristics to keep in mind
+Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	58	4. Reporting
+Reports/Story_162329_Route_Regression/Exploratory_Results_2026-11-10.md	1	Story 162329 Route Enhancements: exploratory run results
+Reports/Story_162329_Route_Regression/Exploratory_Results_2026-11-10.md	12	1. Summary
+Reports/Story_162329_Route_Regression/Exploratory_Results_2026-11-10.md	23	2. Defects
+Reports/Story_162329_Route_Regression/Exploratory_Results_2026-11-10.md	34	3. NEEDS CLARIFICATION (no written rule)
+Reports/Story_162329_Route_Regression/Exploratory_Results_2026-11-10.md	44	4. Passed in this run
+Reports/Story_162329_Route_Regression/Exploratory_Results_2026-11-10.md	55	5. Not covered
+Reports/Story_162329_Route_Regression/Exploratory_Results_2026-11-10.md	66	6. Test data (all ACTIVE, access 00 API - SV Subsite 1 unless noted)
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	1	Story 162329 (PLUS-6013) Route Enhancements: regression and retest of linked bugs
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	13	1. Result
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	24	2. Bugs that still fail on 5.0.0.1115
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	34	3. New findings (not filed; duplicate search on Brown, Yellow, palette, Line Color, thickness found nothing)
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	41	4. Bugs re-tested PASS (30)
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	45	5. NOT TESTED (8) and why
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	57	6. Requirement coverage this run (task 162331 + BA decisions)
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	80	7. Observations
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	86	8. Test data
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	96	2026-11-10 ~07:45 CST: per user request, set State=Active + AssignedTo=Vinh Tran on 163566 (reason Approved), 163609/163623/163651/163739 (reason Regression). Verified by re-read; Priority/Severity/Tags/FoundIn unchanged. No comments added.
+Reports/Story_162329_Route_Regression/Story_162329_Regression_2026-11-10.md	98	2026-11-10 ~07:55 CST: retest comments added (build 5.0.0.1115; Steps/Actual/Expected/Environment/Evidence, inline image) on 163566 (c12762526), 163609 (c12762527, no image, DOM value), 163623 (c12762528), 163651 (c12762529), 163739 (c12762530). Verified: images HTTP 200, no password, state Active / Vinh Tran.
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	5	1. Requirement Summary (source: ADO Task 161048 / BE 161250 / Story 161047)
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	10	2. Existing bugs
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	17	3. Test Execution Summary
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	21	4. Failed Scenarios
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	24	5. New Defects
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	27	6. Blocked / Not Tested / Needs Clarification
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	33	7. Regression
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	36	8. Acceptance Criteria Coverage
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	39	9. Remaining Risks
+Reports/Task_161048/Task_161048_Audit_Logs_Closure_Review.md	42	10. Final Recommendation: NOT READY TO CLOSE
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	5	1. Requirement summary
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	9	2. Knowledge reviewed
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	12	3. Existing bugs
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	20	4. Synthetic data (all deleted at end)
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	27	5. Audit verification
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	38	6. Failed
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	43	7. New defects
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	46	8. Needs clarification
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	52	9. Blocked / not tested
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	57	10. Results
+Reports/Task_161048/Task_161048_Broadcast_CRUD_Audit_Closure_Report.md	60	11. Recommendation: NOT READY TO CLOSE
+Reports/Task_162331_Route_Create_Edit/Task_162331_acceptance.md	5	Requirement results
+Reports/Task_162331_Route_Create_Edit/Task_162331_acceptance.md	26	Differences vs Figma (UI)
+Reports/Task_162331_Route_Create_Edit/Task_162331_acceptance.md	35	Verdict: INCONCLUSIVE (not READY). Form, save, persistence and Overview verified; map-based creation, manual drawing, path customization and preview are not implemented yet. Task must stay Active. Candidate bugs (not filed): Overview does not highlight the saved colour; main map ignores the line style.
+Reports/Task_163581_Timezone/Task_163581_Acceptance_2026-11-10.md	1	Task 163581 (PLUS-6334) RCMP time zone offset: acceptance test with Mountain Time (Alberta)
+Reports/Task_163581_Timezone/Task_163581_Acceptance_2026-11-10.md	13	Recommendation: NOT READY
+Reports/Task_163581_Timezone/Task_163581_Acceptance_2026-11-10.md	17	Results
+Reports/Task_163581_Timezone/Task_163581_Acceptance_2026-11-10.md	41	Not tested in this run
+Reports/Task_163581_Timezone/Task_163581_Acceptance_2026-11-10.md	51	Observation (not counted)
+Reports/Task_163581_Timezone/Task_163581_Acceptance_2026-11-10.md	55	Settings and data
+Reports/Task_163581_Timezone/Test_Plan_163581.md	1	Test plan: Task 163581 (PLUS-6334) RCMP > Timezone offset bug
+Reports/Task_163581_Timezone/Test_Plan_163581.md	13	1. What changed (from the dev comments, used to pick the risk areas)
+Reports/Task_163581_Timezone/Test_Plan_163581.md	23	2. Oracle: expected UTC offsets (IANA tzdata 2026e, computed with Intl on 2026-11-10)
+Reports/Task_163581_Timezone/Test_Plan_163581.md	40	3. Preconditions and data
+Reports/Task_163581_Timezone/Test_Plan_163581.md	50	4. Test cases
+Reports/Task_163581_Timezone/Test_Plan_163581.md	54	A. Preferences and labels (C1, C4)
+Reports/Task_163581_Timezone/Test_Plan_163581.md	67	B. Auto-sync from the browser time zone (C2)
+Reports/Task_163581_Timezone/Test_Plan_163581.md	85	C. Time conversion on screens (C3, C5)
+Reports/Task_163581_Timezone/Test_Plan_163581.md	103	D. Boundaries and date math
+Reports/Task_163581_Timezone/Test_Plan_163581.md	113	E. Regression on other time zones
+Reports/Task_163581_Timezone/Test_Plan_163581.md	130	F. Session and environment
+Reports/Task_163581_Timezone/Test_Plan_163581.md	139	5. Open questions for the BA / dev
+Reports/Task_163581_Timezone/Test_Plan_163581.md	150	6. Execution order and effort
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	1	Full test plan: every place where the UTC / time zone issue of RCMP can appear (task 163581, PLUS-6334)
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	10	1. Oracle and how to prove a value
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	38	2. Inventory of locations
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	42	A. Settings and global display
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	52	B. Alerts
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	63	C. Reports & Analytics (and the same reports inside Project)
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	83	D. Map, devices and playback
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	94	E. Broadcast Events
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	104	F. Projects and notes
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	113	G. Dashboards
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	119	H. Admin, audit and others
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	133	3. Execution plan
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	173	4. Data to prepare
+Reports/Task_163581_Timezone/UTC_Locations_Full_Test_Plan.md	181	5. Open questions (carry over)
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	1	UTC / time zone location sweep: Mountain Time (Alberta), results
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	14	1. Summary
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	35	2. Defects
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	43	3. NEEDS CLARIFICATION
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	53	4. Results by location (Alberta)
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	102	5. Next steps
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	114	6. Data
+Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	118	7. Filing (2026-11-10, on the user's request)
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	1	Rule — Azure DevOps Bugs (authoritative)
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	8	Prohibited
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	13	Rule 1 — Required structure of Repro Steps
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	26	Rule 2 — QA domain is mandatory
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	29	Rule 3 — Test account is mandatory
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	33	Rule 3b — Tags
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	36	Rule 4 — Screenshot evidence must be uploaded and embedded
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	44	Rule 5 — Preserve existing information when updating
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	47	Rule 6 — Pre-submission checklist
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	59	Technique
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	62	Rule 7 — Post-save verification
+Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	66	Rule 8 - New ticket vs original bug (added 2026-10-29, CS-014)
+Workspace/backup_2026-10-29/startup/browser-execution.md	6	Mandatory
+Workspace/backup_2026-10-29/startup/browser-execution.md	15	Prohibited
+Workspace/backup_2026-10-29/startup/browser-execution.md	18	On failure
+Workspace/backup_2026-10-29/startup/CLAUDE.md	5	Defaults
+Workspace/backup_2026-10-29/startup/CLAUDE.md	12	Workflow
+Workspace/backup_2026-10-29/startup/CLAUDE.md	15	Critical rules
+Workspace/backup_2026-10-29/startup/CLAUDE.md	23	Skills (`.claude\skills`, loaded on demand — descriptions only at startup)
+Workspace/backup_2026-10-29/startup/CLAUDE.md	26	Knowledge (load on demand — do not bulk-read)
+Workspace/backup_2026-10-29/startup/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)
+Workspace/backup_2026-10-29/startup/test-data-safety.md	6	Mandatory
+Workspace/backup_2026-10-29/startup/test-data-safety.md	13	Prohibited
+Workspace/backup_2026-10-29/startup/test-data-safety.md	18	Templates add recipients (added 2026-10-29, CS-011)
+Workspace/backup_2026-10-29/startup/ui-filter-chips.md	1	Rule — Filter chips (360 Plus UI)
+Workspace/backup_2026-10-29/startup/ui-filter-chips.md	5	Selection mode (per filter group)
+Workspace/backup_2026-10-29/startup/ui-filter-chips.md	11	Behavior to check
+Workspace/backup_2026-10-29/startup/ui-filter-chips.md	16	UI state
+Workspace/QA_Build_Version.md	1	QA Build Version Log — https://qaweb360plus.360awareqa.com/
+Workspace/Run_Log.md	1	Run log (one line per task; lets us measure whether token optimization works)
+Workspace/Test_Data_Ledger.md	1	Test data ledger (mine only; never touch other testers' records)
+Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend notification-bearing events)
+.claude/rules/ado-old-ticket-lookup.md	1	Rule — Old ADO ticket lookup (summary; always on)
+.claude/rules/azure-devops-bugs.md	1	Rule — Azure DevOps Bugs (summary; always on)
+.claude/rules/browser-execution.md	6	Mandatory
+.claude/rules/browser-execution.md	15	Prohibited
+.claude/rules/browser-execution.md	18	On failure
+.claude/rules/qa-core.md	1	Rule — QA Core (always on)
+.claude/rules/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)
+.claude/rules/test-data-safety.md	1	Rule — Test Data Safety
+.claude/rules/test-data-safety.md	6	Mandatory
+.claude/rules/test-data-safety.md	13	Prohibited
+.claude/rules/test-data-safety.md	18	Templates add recipients (added 2026-10-29, CS-011)
+.claude/rules/ui-filter-chips.md	1	Rule — Filter chips (summary; always on)
+.claude/skills/ado-sync/SKILL.md	6	ADO sync without MCP (Claude in Chrome, read-only REST)
+.claude/skills/ado-sync/SKILL.md	10	Preconditions (once per session)
+.claude/skills/ado-sync/SKILL.md	16	A. Normal batch (newest changed/new items)
+.claude/skills/ado-sync/SKILL.md	22	B. BACKFILL batch (only when the user asks)
+.claude/skills/ado-sync/SKILL.md	27	C. Knowledge (after a run of batches)
+.claude/skills/ado-sync/SKILL.md	33	D. Digest and review (F:\Claude)
+.claude/skills/ado-sync/SKILL.md	36	Pitfalls (seen 2026-11-10)
+.claude/skills/qa-ado-old-ticket-lookup/SKILL.md	6	Old ADO ticket lookup (token-cheap)
+.claude/skills/qa-azure-bug-filing/references/ado-rest-snippets.md	1	ADO REST snippets and evidence staging (verified 2026-10-26/29)
+.claude/skills/qa-azure-bug-filing/references/ado-rest-snippets.md	5	Output filter
+.claude/skills/qa-azure-bug-filing/references/ado-rest-snippets.md	10	Read (fields + comments + relations in one call)
+.claude/skills/qa-azure-bug-filing/references/ado-rest-snippets.md	17	Create (copy field defaults from a sibling bug)
+.claude/skills/qa-azure-bug-filing/references/ado-rest-snippets.md	20	Evidence upload
+.claude/skills/qa-azure-bug-filing/references/ado-rest-snippets.md	26	Verify after save (one call)
+.claude/skills/qa-azure-bug-filing/references/ado-rest-snippets.md	29	Resolved retest queue (verified 2026-10-29: 33 Resolved bugs with Id > 160000)
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	1	Rule — Azure DevOps Bugs (authoritative)
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	8	Prohibited
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	13	Rule 1 — Required structure of Repro Steps
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	26	Rule 2 — QA domain is mandatory
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	29	Rule 3 — Test account is mandatory
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	33	Rule 3b — Tags
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	36	Rule 4 — Screenshot evidence must be uploaded and embedded
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	44	Rule 5 — Preserve existing information when updating
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	47	Rule 6 — Pre-submission checklist
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	59	Technique
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	62	Rule 7 — Post-save verification
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	66	Rule 8 - New ticket vs original bug (added 2026-10-29, CS-014)
+.claude/skills/qa-azure-bug-filing/SKILL.md	6	QA Azure DevOps Bug Filing
+.claude/skills/qa-azure-bug-filing/SKILL.md	10	Create
+.claude/skills/qa-azure-bug-filing/SKILL.md	16	Evidence upload (verified technique)
+.claude/skills/qa-azure-bug-filing/SKILL.md	21	Verify (mandatory)
+.claude/skills/qa-azure-bug-filing/SKILL.md	26	Fast technique (2026-10-29)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	1	Broadcast e2e - JS snippets (javascript_tool, tab QA)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	5	V - Doc build (sau khi mo Avatar > About bang click)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	8	V - Chon template theo ten (dropdown Broadcast Template da mo)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	12	V - Doc Review counts (BAT BUOC truoc khi Send)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	16	V - Dialog: bam Back / liet ke nut
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	19	V (bang click toa do) / U (bang DOM) - Go recipient cua template
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	22	V - Cau hoi dang hien tren response page (sau moi lan chon dap an)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	25	V - Bang recipient o man operator (/broadcast-events/<id>/list)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	28	V - Dong audit log (Reports > Audit Logs > Record Management, da go event id vao o search)
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	32	V - Outlook
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	35	Quy tac
+.claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	39	Extra observation snippets (added 2026-10-29)
+.claude/skills/qa-broadcast-e2e/SKILL.md	6	QA Broadcast E2E
+.claude/skills/qa-broadcast-e2e/SKILL.md	21	Additions (2026-10-29)
+.claude/skills/qa-build-smoke/SKILL.md	6	QA Build Smoke
+.claude/skills/qa-chrome-troubleshooting/SKILL.md	6	QA Chrome Troubleshooting
+.claude/skills/qa-kb-review/SKILL.md	6	QA Knowledge Review (ADO digest refresh)
+.claude/skills/qa-report-generator/references/qa-reporting-rule.md	6	Mandatory
+.claude/skills/qa-report-generator/references/qa-reporting-rule.md	14	Prohibited
+.claude/skills/qa-report-generator/SKILL.md	6	QA Report Generator
+.claude/skills/qa-report-generator/SKILL.md	10	Steps
+.claude/skills/qa-report-generator/SKILL.md	18	results.json schema
+.claude/skills/qa-resolved-bug-retest/references/resolved-bug-retest-rule.md	6	Mandatory
+.claude/skills/qa-resolved-bug-retest/references/resolved-bug-retest-rule.md	14	Prohibited
+.claude/skills/qa-resolved-bug-retest/SKILL.md	6	QA Resolved Bug Retest
+.claude/skills/qa-story-regression/references/active-bug-exclusion.md	6	Mandatory (before executing any test)
+.claude/skills/qa-story-regression/references/active-bug-exclusion.md	15	Prohibited
+.claude/skills/qa-story-regression/references/requirements-analysis.md	6	Source priority
+.claude/skills/qa-story-regression/references/requirements-analysis.md	9	Mandatory
+.claude/skills/qa-story-regression/references/story-regression-rule.md	6	Mandatory
+.claude/skills/qa-story-regression/references/story-regression-rule.md	15	Prohibited
+.claude/skills/qa-story-regression/SKILL.md	6	QA Story Regression
+.claude/skills/qa-story-regression/SKILL.md	10	Procedure
+.claude/skills/qa-task-acceptance/SKILL.md	6	QA Task Acceptance
