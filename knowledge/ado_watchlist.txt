@@ -20,9 +20,9 @@
 162299   # PTT Channels: project/subsite channel (Resolved) - PTT-AUTO
 162302   # PTT Channels: unable to delete (Resolved) - PTT-AUTO
 162352   # PTT Users & Channels favorites (Resolved) - PTT-AUTO
-163164   # REST API Recipient List error message for active (Resolved) - REST-API-R50-AUTO
+163164   # REST API Recipient List error message for active (Closed 2026-11-13) - REST-API-R50-AUTO
 # Active/New: scenario excluded (SKIPPED_ACTIVE_BUG); re-enable the case when Closed
-163530   # Share Live Link device indicator colour (Active) - SHELL-UI-AUTO
+163530   # Share Live Link device indicator colour (Closed 2026-11-13) - SHELL-UI-AUTO
 162345   # Invite User PTT "tied to another" message (Active) - PTT-AUTO
 153920   # Map 2D Edit mode RF location icon freezes (New) - MAP-AUTO
 153877   # 3D map delete RF location flicker (New) - MAP-AUTO
@@ -50,7 +50,7 @@
 152019   # Map 3D heading (New) - MAP-AUTO
 151914   # Map 3D route/polygon last point (New) - MAP-AUTO
 163543   # filed 2026-10-30: Recipients 'User or AD Group' search never returns with an apostrophe (New, Found In 5.0.0.1019, parent 161037)
-163678   # Event History > Unable to Export Data (Active, seen 2026-11-08 batch 163) - BROADCAST
+163678   # Event History > Unable to Export Data (Closed, checked live 2026-11-13) - BROADCAST
 163657   # Activity Panel > Respond to Broadcast Detail stuck loading (Active, seen 2026-11-08 batch 163) - BROADCAST
 163474   # Ask ATLAS MCP: only Workspace Admin can connect (Active) - ASK-ATLAS
 163697
