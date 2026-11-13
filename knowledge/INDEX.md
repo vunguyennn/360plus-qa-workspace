@@ -15,6 +15,7 @@
 | Broadcast Events UI behavior, page map, send-safety notes | read knowledge\Broadcast_Event_UI_Notes.md | test-data-safety | CS-007 |
 | Excel / CSV export, Include Header, Date Range in export header | read knowledge\Excel_Export_Header.md (reference = Action Alerts export) | qa-core | - |
 | Interactive Dashboards (story 160260 / PLUS-4884) | read knowledge\Interactive_Dashboards_UI_Notes.md first (condensed), full reference: GPT_Work\PLUS-4884_Interactive_Dashboards_Knowledge.md (feature reference, V5.0 scope, 33 tasks / 235 bugs index) | qa-core | - |
+| Manage > Devices (list, config, command queue, cameras, share, archive) | read knowledgeManage_Devices_UI_Notes.md, then ONE case via tools	c_lookup.ps1 MANAGE-DEVICES-AUTO-NNN | qa-core | - |
 | Need synthetic test data / reuse an old fixture | read GPT_Work\QA_TEST_DATA_CATALOG.md (historical fixtures, IDs, notification-bearing events: do not reuse or resend) | test-data-safety | CS-007 |
 | Find an older report for a feature | GPT_Work\GPT_WORK_KNOWLEDGE_INDEX.md section Historical reports (report family to feature map; re-check bug states and build) | qa-core | - |
 | Audit log row format (Create/Edit/Delete, response by email/SMS/push) | read knowledge\Audit_Log_Format.md | qa-core (Spec before PASS) | CS-010 |
