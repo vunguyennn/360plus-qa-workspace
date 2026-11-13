@@ -24,3 +24,7 @@ Sources: suite `Test_Cases\TC_MAP-AUTO.md` (44 cases, 15 Critical, 24 tester not
 - 3D vs 2D differ (context menu, bookmarks auto-move); record which mode every result used.
 - Map claims about layout, overlay and breadcrumbs need a measured or full-scale check (CS-004).
 - Do not leave synthetic bookmarks, annotations or sticky notes; prefix `AI_QA_TEST_` and delete your own.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Web Map UTP device popup: `Figma\Web_Map_UTP_Devices_PLUS-3535\` (154798). Map Element attach files: `Figma\Map_Element_Attach_Files_PLUS-4724\` (158154). Pen enhancements: `Figma\Pen_Enhanced_Features_PLUS-5829\` (161875, images local only). Routes: `Figma\Routes_PLUS-6013\`. ANZCTC icon set: not exportable (export disabled by the owner).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

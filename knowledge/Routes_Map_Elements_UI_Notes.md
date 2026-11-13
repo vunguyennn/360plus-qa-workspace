@@ -29,3 +29,7 @@ Stepper "Details" vs "Detail"; no default empty destination row; placeholder "En
 
 ## Test data
 AI_QA_TEST_ROUTE_FS_1030 (map element 29168, access 00 API - SV Subsite 1) left in QA; listed in `Workspace\Test_Data_Ledger.md`. Delete after the user reviews it.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Create/Edit Route screens (Step 1 Detail, Draw manually, Follow Streets, Edit Route, Access): `Figma\Routes_PLUS-6013\` (task 162332).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

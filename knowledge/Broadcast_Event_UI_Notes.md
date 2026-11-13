@@ -58,3 +58,7 @@ Header Completed count vs rows under Category/Priority filter; Event Completed/C
 - Events left (own): 2363 Canceled, 2364 Completed, 2365 Canceled, 2319 Completed + follow-up. No Active test events remain.
 
 - Filed 2026-10-30: bug 163543 (New, assigned Vu Nguyen, parent 161037, Found In 5.0.0.1019): Recipients User or AD Group search never returns when the text contains an apostrophe. Evidence: Reports\Bug_User_Search_Apostrophe\.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Create/Edit, Follow-Up/Cancel/Complete, Recipients, Activity, History, Add Question, Email and SMS templates: `Figma\Broadcast_Events_PLUS-5207\`. Event response page: `Figma\Event_Response_PLUS-5817\`. Template settings: `Figma\Broadcast_Templates_PLUS-5047\`.
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

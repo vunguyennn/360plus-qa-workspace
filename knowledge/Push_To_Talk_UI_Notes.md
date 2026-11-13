@@ -20,3 +20,7 @@ Sources: suite `Test_Cases\TC_PTT-AUTO.md` (22 cases, 11 Critical, 12 tester not
 ## Pitfalls
 - Chat options in custom roles: use your own role and restore it.
 - Chips in Chats & Channels list follow `UI_Filter_Chips.md`.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- User management: `Figma\PTT_User_Management_PLUS-5650\` (161373). Channel management: `Figma\PTT_Channel_Management_PLUS-5649\` (161926).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

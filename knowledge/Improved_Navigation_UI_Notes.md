@@ -19,3 +19,7 @@ Sources: suite `Test_Cases\TC_IMPROVED-NAV-AUTO.md` (45 cases, 13 Critical, 11 t
 ## Pitfalls
 - Role/toolbar cases change shared Security Roles: dedicated custom role, restore afterwards.
 - Check six width classes and the 600 px case with measurement (CS-004).
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Rail, Home and Nav Side Bar (5049), submenu panel boards (5272), Settings frames (5465): `Figma\Improved_Navigation_PLUS-4806\` (159348, 160217, 160931). Smart Search in the main toolbar (R4.6, older): `Figma\Smart_Search_Main_Toolbar_PLUS-3869\` (155799).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

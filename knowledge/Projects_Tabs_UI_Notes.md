@@ -23,3 +23,7 @@ Sources: suite `Test_Cases\TC_PROJECTS-TABS-AUTO.md` (70 cases, 28 Critical, 11 
 - Warrant dates depend on time zone and DST: record the project time zone and use `Time_Handling_Notes.md`.
 - Files created by test must use `AI_QA_TEST_` and be deleted by you; never touch other testers' project files.
 - Search in file content can lag indexing: wait and re-check before calling it a defect.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Targets create/edit: `Figma\Target_Improvements_PLUS-4579\` (158111). Notes > Insert Collect link: `Figma\Notes_Link_to_Collect_PLUS-4688\` (158113, 158203).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

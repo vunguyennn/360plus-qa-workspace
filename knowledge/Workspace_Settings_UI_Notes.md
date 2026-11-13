@@ -25,3 +25,7 @@ Sources: suite `Test_Cases\TC_WORKSPACE-SETTINGS-AUTO.md` (36 cases, 15 Critical
 
 ## Addendum 2026-11-13 (Main Menu & Toolbars)
 Active: 163803 (Role Permissions > Main Menu & Toolbars > Report Toolbar Export) and 163829 (List Toolbar Export); Resolved 163788 (Spaces still appears for a role). See `Improved_Navigation_UI_Notes.md`.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Settings reorganization frames (General, Customize, Security Roles, Tags, Templates, 3rd Party): `Figma\Improved_Navigation_PLUS-4806\` (prefix 5465). Recipient Lists (Customize): `Figma\Recipient_Lists_Customize_PLUS-5884\` (162085). Broadcast templates: `Figma\Broadcast_Templates_PLUS-5047\` (161009).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

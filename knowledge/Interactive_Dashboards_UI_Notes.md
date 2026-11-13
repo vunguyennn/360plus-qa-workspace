@@ -31,3 +31,7 @@ Story snapshot (2026-10-21) listed 13 Active bugs. Live now: **only 163180 is Ac
 
 ## Where to look
 Suite digest `Test_Cases\TC_INTERACTIVE-DASHBOARDS-AUTO.md` (one case: `tools\tc_lookup.ps1 <ID>`) · rules `ADO_Digest\Rules_03_Interactive_Dashboards.md` (grep by ID) · task catalogue (33 tasks) in the GPT_Work file · filter chips rule `UI_Filter_Chips.md` for any chip groups.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- `Figma\Interactive_Dashboards_PLUS-4884\README.md`: edit/view/preview mode, widget settings, scope, saved views (prefix 5263) and Auto Fit boards (prefix 6210; some proposals are labelled "Not approved"). PNGs are local only (not in git). Task attachments: `Figma\ADO_Attachments\`.
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

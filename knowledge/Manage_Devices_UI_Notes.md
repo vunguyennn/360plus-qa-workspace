@@ -31,3 +31,7 @@ Re-read state right before testing or filing; check duplicates against live ADO 
 - Shared devices: edit config on the shared end and confirm the owner end (017); move a shared device from the Access card (042).
 - Permission cases (016..043): include a role with Config-template-only access (163812 is Active).
 - Layout/tile claims need measurement (CS-004).
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Device Log archive: `Figma\Device_Log_Archive_PLUS-5011\` (task 160256). Archive / Move & Archive warning dialogs: `Figma\Device_Archive_Warning_PLUS-4429\` (157781). UTP TI/LBS overview cards: `Figma\UTP_Device_Integration_PLUS-3594\` (154969).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

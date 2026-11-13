@@ -25,3 +25,7 @@ Sources: suite `Test_Cases\TC_REPORTS-ANALYTICS-AUTO.md` (36 cases, 15 Critical,
 - Time zone matters for every claim: record the user and workspace time zone and the build next to each result.
 - Export vs UI: compare column by column with `Compare-ExcelExport.ps1`; a file that exists is not a correct file (CS-010).
 - Large-data and speed cases are measurements: report numbers and the data size, not impressions.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Geospatial filter / Search This Area: `Figma\Geospatial_Reports_PLUS-4658\` (158157).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.

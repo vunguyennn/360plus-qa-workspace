@@ -19,3 +19,7 @@ Sources: suite `Test_Cases\TC_EXPORT-PROJECT-DATA-AUTO.md` (48 cases, 19 Critica
 ## Pitfalls
 - Verify the ZIP contents by listing and counting, not by file size; compare device rows with the UI (`Compare-ExcelExport.ps1`).
 - Time columns in exported reports follow workspace Time Format (162855): see `Reports_Analytics_UI_Notes.md`.
+
+## Design reference (Figma exports, saved 2026-11-13)
+- Export configuration and template selection board (one large image, crop to read): `Figma\Export_Project_Data_PLUS-4881\` (160237).
+Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.
