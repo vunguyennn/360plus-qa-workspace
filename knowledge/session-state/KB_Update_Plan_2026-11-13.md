@@ -15,5 +15,7 @@ Bug states (read 2026-11-13), build (last logged 5.0.0.1115 on 2026-11-10, not r
 ## Open items for user
 BA-05 cites bug 163388 which ADO cannot read; BA-10 (re-open 162344?); BA-11 (passwords in 162654/163355); 163678 now Closed, retest export; map element TC xlsx has 88 duplicate-ID rows.
 
+- P2 round 2 DONE: Alert_Center_UI_Notes.md (no Active alert bug; New 157001, 157445), Workspace_Settings_UI_Notes.md (New 162186, 157430, 157552; Resolved 163762, 163784). In INDEX.md.
+
 ## Next action
-P2 round 2: Alert Center, then Workspace Settings (sources: TC_ALERT-CENTER-AUTO.md, TC_WORKSPACE-SETTINGS-AUTO.md, ADO_Digest Rules_05/02 grep by ID, live Active/New bugs by keyword). Then Map, Projects tabs, Reports.
+P2 round 3: Map, Projects tabs (TC_MAP-AUTO.md, TC_PROJECTS-TABS-AUTO.md; Rules_04 and Rules_05 grep by ID; live Active/New bugs by keyword), then Reports & Analytics. Then P3.
