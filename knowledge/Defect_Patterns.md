@@ -29,3 +29,17 @@ Sweep recipe: (1) find the matching rows in `ADO_Digest\Bugs_Index.md` by keywor
 | Paging state | page size change resets to page 1, total stays correct | SITE-AUTO-173; SUBSITE-AUTO-270 |
 | Map element editing | geofence resize, route add points from details | SUBSITE-DETAILS-AUTO-700..704, 723 |
 | Credential masking | passwords in forms are masked | SITE-DETAILS-AUTO-650 |
+
+## Update 2026-11-13 (live ADO read + P2 module notes; states change, re-read before use)
+| Pattern | What to sweep | Seen in |
+|---|---|---|
+| Timezone family: label/offset ignores DST, screen vs export mismatch, filter returns no data | for each report check screen vs export, summer vs winter date, and the user, workspace and rule time zones; Pacific, Central, Mountain (Alberta) first | 163697 (was Active 11-10, now Resolved: retest), 163757 (New, export fixed UTC-6), 163772 (Active, Time Filter no data for Pacific/Central), 163784 (Resolved, no warning after clearing Default Time Zone), 163762 (Resolved, rule email ignores Date Format), 163152 (12-hour setting ignored in warrant email). Oracle for Edmonton in `Time_Handling_Notes.md` |
+| Workspace Date/Time Format not applied in a secondary output | emails, SMS, rule tokens, report exports, subscriptions, time inputs | 163762, 163152, Workspace Settings suite 004-012 |
+| Permission-gated actions still visible or usable | Edit/Delete/Command actions for viewer, custom and login roles; config-template-only roles; assigned vs global items | Dashboards 163208, 163226, 163209, 163252 (Closed/Resolved), 163812 (Active, Select Config Template Only edits Device Details), 163267, 150893 (New, warrant), 162186 (New, Chat permission values) |
+| Media thumbnail / preview wrong or black | Collects in List, Split, Map pop-up, cluster; video, audio, image | 163831 (Active, black thumbnail), 163588 and 163778 (Resolved), 163393 and 163513 (Closed) |
+| 3D map behaviour differs from 2D | every Map case in both modes: context menu, bookmarks, overlays, breadcrumbs | 42 mostly New 3D/RF bugs, see `Map_UI_Notes.md` |
+| View/layout state not saved or not restored | Saved Views, Command & Control selected view, edit-mode layout after breakpoint change, display modes after reload | 163180 (Active), 163251, 163207, 163216 (Closed) |
+| Camera/RTMP/PTZ control gaps | PTZ overlay, RTMP preview, Take Photo, recording start/stop per vendor (Genetec, EdgeVis, ONVIF, RTMP) | 163571, 158151, 161090, 161114 (New), 163423 (Active) |
+| Long-lived New bugs | "New" for months means untriaged; still skip the exact scenario, ask before treating as fixed | Map 3D set, Devices RTMP set |
+
+Sweep tip: when a Closed or Resolved bug is cited as the oracle, retest on the current build first; Closed is not proof of a fix.
