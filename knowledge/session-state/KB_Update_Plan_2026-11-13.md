@@ -34,3 +34,5 @@ Method that worked: open file, per page: click page, Escape x2, ctrl+A, Return (
 
 ## Update: Figma export group A DONE (5 files). Next: group B. Helper scripts in the session scratchpad (figma_file.sh, figma_readme.sh) may be gone after restart: method is in the plan above. Large folders (>10 MB) commit README only until the user decides on git size.
 - Decision 2026-11-13 (user): Figma image folders under 10 MB are committed with images; larger folders keep README only and PNGs stay out of git (local exclude in .git/info/exclude for Figma/Interactive_Dashboards_PLUS-4884/*.png; add the same line for any new large folder).
+
+## Update: Figma export COMPLETE (groups A-F). Skipped: ANZCTC (export disabled), Workflow Automation (password), Figma Make file. Git: small folders committed with images; Dashboards and Pen images untracked (local exclude). Downloads still holds old Figma zips from the first three files (Routes, Navigation, Broadcast): ask the user before deleting.
