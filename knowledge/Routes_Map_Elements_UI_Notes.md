@@ -33,3 +33,9 @@ AI_QA_TEST_ROUTE_FS_1030 (map element 29168, access 00 API - SV Subsite 1) left 
 ## Design reference (Figma exports, saved 2026-11-13)
 - Create/Edit Route screens (Step 1 Detail, Draw manually, Follow Streets, Edit Route, Access): `Figma\Routes_PLUS-6013\` (task 162332).
 Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.
+
+## Bug state, VERIFIED-ADO 2026-11-13 (live read)
+- Story 162329 (PLUS-6013 Route Enhancements) is **Active**. Tasks 162331, 162332 (mockup) and 162433 (BE) are Closed.
+- **Active:** 163808 (Route > Follow Streets > Edit Route: destination points issue). **Resolved (retest):** 163815 (Draw Manually > Edit Route: destination point disappears when dragged), 163761 (Security Role > Map Elements > Actions does not change to None automatically). **New:** 163566 (Edit Line Styles: line colour not applied).
+- **Closed:** 163706, 163732, 163733, 163734, 163739 (Route edit family). Closed is not proof of a fix: retest first.
+- Re-read states before testing or filing and search duplicates live.

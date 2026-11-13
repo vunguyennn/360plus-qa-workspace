@@ -62,3 +62,10 @@ Header Completed count vs rows under Category/Priority filter; Event Completed/C
 ## Design reference (Figma exports, saved 2026-11-13)
 - Create/Edit, Follow-Up/Cancel/Complete, Recipients, Activity, History, Add Question, Email and SMS templates: `Figma\Broadcast_Events_PLUS-5207\`. Event response page: `Figma\Event_Response_PLUS-5817\`. Template settings: `Figma\Broadcast_Templates_PLUS-5047\`.
 Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.
+
+## Bug state, VERIFIED-ADO 2026-11-13 (live read; supersedes older "Active" lists in this note)
+- **Active:** 163657 (Activity Panel > Respond to Broadcast detail stuck loading), 163838 (event allows navigation when all delivery channels are disabled).
+- **Resolved (retest before relying):** 163816 (Schedule for Later: missing validation message).
+- **New:** 163818 and 163819 (selected Recipient Lists are expanded into individual recipients, in templates and in events; likely related to the "template adds recipients" behaviour, BA-08: inference, not confirmed), 163821 (PDF attachment cannot be downloaded from the response page in Safari on macOS), 163543 (Create > Recipients), 163509 (360 Reach license expired: SMS/Email response page; New, not Active), 163735 (DEMO, role: SignalR updates missing in Activity panel).
+- **Closed (cited here before):** 162344, 162999, 163229, 163326, 163340, 163341, 163539, 163542, 163164. Closed is not proof of a fix: retest on the current build. 163339 could not be read from ADO this time (was New earlier).
+- Re-read states before testing or filing and search duplicates live.

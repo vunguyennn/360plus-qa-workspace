@@ -56,3 +56,6 @@
 163697
 163757
 163739
+163808   # Route > Follow Streets > Edit Route destination points (Active 2026-11-13) - ROUTES
+163838   # BE allows navigation when all delivery channels disabled (Active 2026-11-13) - BROADCAST
+163818   # Recipient Lists expand into individuals in templates (New 2026-11-13) - BROADCAST
