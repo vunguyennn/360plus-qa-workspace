@@ -106,6 +106,7 @@ knowledge/Archive_Device_Log_UI_Notes.md	31	Bug state
 knowledge/Archive_Device_Log_UI_Notes.md	34	Known pitfalls
 knowledge/Archive_Device_Log_UI_Notes.md	37	Design reference
 knowledge/Archive_Device_Log_UI_Notes.md	40	Test cases
+knowledge/Archive_Device_Log_UI_Notes.md	43	Observed findings 2026-11-17 (builds 5.0.0.1156 and 5.0.0.1160)
 knowledge/Audit_Log_Format.md	1	Audit Logs > Record Management > Broadcast Events: expected row format
 knowledge/Audit_Log_Format.md	19	Observed on build 5.0.0.942 (email link response, events 2319/2320)
 knowledge/Audit_Log_Format.md	25	ADO expectations (from the ADO digest, 2026-10-29; states re-read on ADO the same day)
@@ -1053,16 +1054,17 @@ Reports/SpecPacks/Archive_Device_Log_SpecPack.md	94	2A. UI scan 2026-11-17, buil
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	127	2B. Full flow Archive/Restore, 2026-11-17, build 5.0.0.1156 (UI that, co thay doi trang thai)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	160	2C. Doi chieu voi ADO (comment + revision), 2026-11-17 (build 5.0.0.1156)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	173	2D. UI vong 2, 2026-11-17 (build la final theo Vu Nguyen; tag [UI 5.0.0.1156], chua doc lai so build trong luc test)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	191	3. Behavior (hanh dong -> ket qua)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	218	4. Business logic and rules
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	238	5. UX / layout (chua do; ADO bug da dong lien quan)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	250	6. Open questions (gui BA)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	265	7. Known bugs / exclusions (45 bug, tat ca Closed, doc live 2026-11-17, lan doi cuoi 2026-09-20)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	317	8. Coverage checklist
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	320	9. Test case candidates
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	323	10. QA knowledge
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	334	Ghi chu nguon
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	338	Nhat ky xac nhan (2026-11-17)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	191	2E. UI vong 3 (open-question probe), 2026-11-17, build 5.0.0.1160 (tag [UI 5.0.0.1160])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	215	3. Behavior (hanh dong -> ket qua)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	242	4. Business logic and rules
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	262	5. UX / layout (chua do; ADO bug da dong lien quan)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	274	6. Open questions (gui BA)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	289	7. Known bugs / exclusions (45 bug, tat ca Closed, doc live 2026-11-17, lan doi cuoi 2026-09-20)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	341	8. Coverage checklist
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	344	9. Test case candidates
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	347	10. QA knowledge
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	358	Ghi chu nguon
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	362	Nhat ky xac nhan (2026-11-17)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	1	Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	1. Requirement baseline
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	45	2. UI inventory (build 1100)
@@ -1095,9 +1097,8 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	237	8. Coverage checklist
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	241	9. Test case candidates
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	38	What was folded into the suite
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	44	Counts
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	58	Next step for the QA lead
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	1	Open Questions - Archive Device Log (DLA)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	12	Summary
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	21	Open Questions Register

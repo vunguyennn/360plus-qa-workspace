@@ -290,28 +290,28 @@ AR: Keyboard-modifier click is scriptable; deterministic checkbox count.
 CL: None - selection cleared
 X: Derivation: R23 states range selection with Shift + click is implemented; a range from row 1 to row 4 contains rows 1-4.
 
-## Medium | Functional | Verify Select All during list loading does not keep the previous view's selection count
-R: Device; {DA}; at least one log archived (To be prepared).
+## Medium | Functional | Verify Select All used while the list reloads ends with no selection after loading
+R: Device; {DA}; one log archived in step 5 (To be prepared).
 C: {PRIV} Device Log default view.
-I: Switch Status chip to Archived, tick header checkbox while the skeleton is shown.
-U: Cleanup: Untick; Restore the archived log.
+I: Switch Status chip to Archived, tick the header checkbox while the list reloads.
+U: Cleanup: Restore the archived log. Do not click any toolbar button during the reload.
 S: @nav DA
 S: Click the row action button (more_vert) on the first row, then click "Archive".
 S: @filter
 S: Click the "Archived" chip in the Status group.
 S: Immediately tick the header checkbox while the list is still loading.
-S: Wait until the list finishes loading.
-E: 1. NEEDS CLARIFICATION: Q-012 - expected selection count and toolbar state when Select All is used during loading (build 5.0.0.1156 showed the previous view's count, then reset).
-Src: F19, C6, K1 | sec 2B, sec 2C, sec 10
-AE: 1=F19,C6,Q-012
+S: Wait until the list finishes loading (paginator shows "1 - 1 of 1").
+E: 1. After loading completes no row is ticked, no "item(s) selected" counter is shown and no selection toolbar button is shown.
+Src: F19, C6, K1, CLAR-003, P12 | sec 2B, sec 2C, sec 2E, sec 10
+AE: 1=P12,CLAR-003
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
 AS: Partial
 AR: Timing-dependent; needs a throttled network to hit the loading window reliably.
-CL: Untick; Restore the archived log.
-Q: Q-012
+CL: Restore the archived log; audit rows remain.
+X: Risk note (not an expected result): during the reload build 5.0.0.1160 still showed the previous view's "8 item(s) selected" with the Archive button (P12); clicking Archive in that window was not tried. Answered by observation (Q-012, CLAR-003), not BA-approved.
 
 @@ Device Log - Single Archive and Restore: the rows below contain the Single Archive and Restore test cases (row menu action, toast text, toast timing, data integrity, device status independence)
 
@@ -870,26 +870,29 @@ AR: Deterministic membership check.
 SR: Priority High; a wrong Undo scope would change entries the user did not act on.
 CL: Restore the pre-archived log; audit rows remain.
 
-## Medium | Lifecycle | Verify the Undo behaviour after the toast has closed or after leaving the page
+## Medium | Lifecycle | Verify no Undo remains after the Archive toast closes
 R: Device; {DA}; first Active row (existing log).
 C: {PRIV} Device Log default view.
 I: Row action = Archive; wait until the toast closes.
-U: Cleanup: Restore the archived log.
+U: Cleanup: Restore the archived log (Archived view > row menu > Restore).
 S: @nav DA
-S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
 S: Wait until the toast disappears.
 S: Look for any remaining Undo control on the Device Log screen.
-E: 1. NEEDS CLARIFICATION: Q-006 - is any Undo available after the toast closes or after navigating away? No rule is documented.
-Src: R12, R14, Q6 | sec 1, sec 6
-AE: 1=Q-006
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. After the toast closes no Undo control is shown anywhere on the Device Log screen.
+E: 2. The recorded row stays archived: it is listed in the Archived view and its row menu offers only "Restore".
+Src: R12, R14, F3, CLAR-003, P6 | sec 1, sec 2B, sec 2E
+AE: 1=P6,CLAR-003; 2=P6,F3
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Expected outcome undefined; cannot assess automation until the rule is known.
+AS: Yes
+AR: Deterministic DOM check after the toast is gone.
 CL: Restore the archived log; audit rows remain.
-Q: Q-006
+X: Answered by observation on 5.0.0.1160 (Q-006 part 1, CLAR-003): toast gone about 6 s after the click (includes the API call). Bulk maximum (Q-006 part 2) still open.
 
 @@ Device Log - Status filter: the rows below contain the Status filter test cases (default Active, single select chips, Archived view, Clear, Clear All, empty state, filter during new logs)
 
@@ -1046,26 +1049,28 @@ AR: no-data testids exist; deterministic.
 CL: None - read-only
 X: Re-verify on current build.
 
-## Low | Filter | Verify the "Clear Filters" button of the empty state
-R: Device; {DA} with 0 Archived logs.
+## Low | Filter | Verify the "Clear Filters" button of the empty state removes all filters and lists Active and Archived rows
+R: Device; {DA} with 0 Archived logs (state at start).
 C: {PRIV} Device Log, Status = Archived (empty).
 I: Click "Clear Filters".
-U: Cleanup: None.
+U: Cleanup: None - filters are not saved.
 S: @nav DA
+S: Read the paginator total N of the Active view.
 S: @filter
 S: Click the "Archived" chip in the Status group.
 S: Click "Clear Filters" in the empty state.
-E: 1. NEEDS CLARIFICATION: Q-013 - which filters are cleared and which rows are listed afterwards is not documented.
-Src: S14 | sec 2A
-AE: 1=Q-013
+E: 1. No chip is selected in the Status group (neither Active nor Archived) and the filter button reads "Filter".
+E: 2. The grid lists all logs of the device: the paginator total equals N plus the number of Archived logs (N when there are none).
+Src: S14, CLAR-003, P13 | sec 2A, sec 2E
+AE: 1=P13; 2=P13
 Ph: 3
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Outcome undefined.
+AS: Yes
+AR: Status chip testids and paginator range allow a deterministic check.
 CL: None
-Q: Q-013
+X: Answered by observation on 5.0.0.1160 (Q-013, CLAR-003): 9 of 9 listed for {DA}.
 
 ## Medium | Filter | Verify a new incoming log does not appear while Status = Archived is applied
 R: Device; owner-prepared device that receives logs in real time (To be prepared); one log archived before the check.
@@ -1253,45 +1258,45 @@ CL: None - read-only
 X: Derivation: B22 says Custom + No has no action; CLAR-001 (QA lead, 2026-11-17): Custom + No gives the same result as None (tester-reported, BA not confirmed).
 
 ## Medium | Permission | Verify a predefined role shows Devices Archive = All and the cell is disabled
-R: Security role; predefined role (name To be confirmed, Q-011).
+R: Security role; Site Custom Admin (predefined role with system description, existing).
 C: Signed in with an account that can view Security Roles.
 I: None.
 U: Cleanup: None - read-only.
 S: @roles
-S: Expand a predefined role panel.
+S: Click the toggle of the "Site Custom Admin" panel.
 S: Look at the Archive cell in the Devices row.
-E: 1. The Archive cell shows "All" and cannot be changed (disabled).
-Src: R17, U12, U13, L2, Q11 | sec 1, sec 2, sec 4, sec 6
-AE: 1=R17,L2
+E: 1. The Archive cell shows "All" and is disabled (cannot be changed).
+Src: R17, U12, U13, L2, S18, CLAR-003, P10 | sec 1, sec 2, sec 2A, sec 2E, sec 4
+AE: 1=R17,L2,P10
 Ph: 5
 B: D
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
 AR: testid tbl-select-archive allows a disabled-state check.
 CL: None - read-only
-Q: Q-011
+X: Predefined role identified on 5.0.0.1160 (Q-011): Site Custom Admin carries the system description text and a disabled Archive = All.
 
-## Low | Permission | Verify a predefined role's Archive Records dialog shows Device Log Entries = Yes
-R: Security role; predefined role (name To be confirmed, Q-011).
+## Low | Permission | Verify a predefined role's Archive Records dialog opens read-only with Device Log Entries = Yes
+R: Security role; Site Custom Admin (predefined role, existing).
 C: Signed in with an account that can view Security Roles.
 I: None.
-U: Cleanup: Close the dialog with "Cancel".
+U: Cleanup: Click "Close"; nothing changed.
 S: @roles
-S: Expand a predefined role panel.
-S: Open the Archive cell of the Devices row (if the dialog can be opened in view mode).
-E: 1. The "Archive Records" dialog lists "Device Log Entries" with Archive = "Yes".
-E: 2. NEEDS CLARIFICATION: Q-011 - which roles are predefined and whether their Archive Records dialog can be opened while the cell is disabled.
-Src: 161539, R17 | sec 1, sec 7
-AE: 1=161539; 2=Q-011
+S: Click the toggle of the "Site Custom Admin" panel.
+S: Click the disabled Archive cell ("All") of the Devices row.
+E: 1. A dialog "Archive Records" opens with the row "Device Log Entries" = "Yes" and the value cannot be changed.
+E: 2. The only button is "Close" (no Save).
+Src: 161539, R17, CLAR-003, P10 | sec 1, sec 2E, sec 7
+AE: 1=161539,P10; 2=P10
 Ph: 5
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: Not Assessed
-AR: Entry point to the dialog for a disabled cell is unknown.
-CL: Cancel - nothing saved
-Q: Q-011
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog testids exist (archive-records table).
+CL: Close - nothing changed
+X: Answered by observation on 5.0.0.1160 (Q-011, CLAR-003).
 
 @@ Security Roles - Archive permission: the rows below contain the Security Roles Archive permission test cases (column order, defaults, Archive Records dialog, save/reopen, permission cascade)
 
@@ -1485,7 +1490,7 @@ AR: Deterministic.
 CL: Cancel - nothing saved
 X: Answered from pack (Q-010 / D6): observed, BA not confirmed. Re-verify on current build.
 
-## Medium | Functional | Verify the Devices Archive value when only Edit is changed
+## Medium | Functional | Verify changing only Devices Edit leaves Devices Archive at None
 R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
 C: New Site Custom Security Role dialog.
 I: Devices Edit = All.
@@ -1493,17 +1498,18 @@ U: Cleanup: Cancel; nothing saved.
 S: @newrole
 S: Type "AI_QA_TEST_DLA_Role01" into "Title".
 S: Set the Devices Edit cell to "All".
-E: 1. NEEDS CLARIFICATION: Q-010 - whether changing Edit alone changes Devices Archive is not documented (only Create/Delete cascade is).
-Src: B19, A10, Q2 | sec 1B, sec 3, sec 6
-AE: 1=Q-010
+E: 1. Devices Archive stays "None".
+E: 2. Devices Create and Delete stay unticked and Command stays "None".
+Src: B19, A10, CLAR-003, P11 | sec 1B, sec 2E, sec 3
+AE: 1=P11; 2=P11
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Outcome undefined.
+AS: Yes
+AR: Deterministic cell values.
 CL: Cancel - nothing saved
-Q: Q-010
+X: Answered by observation on 5.0.0.1160 (Q-010, CLAR-003). Only Create and Delete cascade to Archive.
 
 ## Low | Validation | Verify Save of a new role is disabled while Title is empty
 R: Security role; new role with empty Title (not saved).
@@ -1524,25 +1530,29 @@ AR: customize-role-btn-save testid.
 CL: Cancel - nothing saved
 X: Re-verify on current build.
 
-## Medium | UI | Verify the Members > Add Users permission table order places Archive before Delete
-R: Team; owner-prepared team with Members tab (To be prepared).
+## Medium | UI | Verify the Members > Add Users permission table appears after choosing a Role and places Archive before Delete
+R: Team; New SVTeam (existing team, Members Plural tab).
 C: Signed in with an account that can add team members.
-I: None.
-U: Cleanup: Close the dialog without adding a user.
-S: Open the prepared team.
-S: Click "Members".
-S: Click "+" (Add Users).
-E: 1. NEEDS CLARIFICATION: Q-014 - bug 161728 expects a permission table with Archive before Delete (Delete last), but build 5.0.0.1156 showed only user and Role selectors without a permission table (D7).
-Src: L16, 161728, D7 | sec 2D, sec 4, sec 7
-AE: 1=L16,161728,D7,Q-014
+I: Role = New SVTeam - Admin (selected, not saved).
+U: Cleanup: Click "Cancel"; no user added.
+S: Click "Manage" in the application navigation.
+S: Click "Teams Plural".
+S: Click the team "New SVTeam".
+S: Click the "Members Plural" tab.
+S: Click the "+" button.
+S: Open "Role" and select "New SVTeam - Admin".
+E: 1. Before a Role is chosen the "Add Users" dialog shows only "Search and select user(s)" and "Role".
+E: 2. After step 6 a permission table appears with the columns View, Edit, Create, Command, Actions, Archive, Delete in this order (Delete last).
+Src: L16, 161728, D7, CLAR-003, P14 | sec 2D, sec 2E, sec 4, sec 7
+AE: 1=D7,P14; 2=L16,161728,P14
 Ph: 4
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: Not Assessed
-AR: Location of the table is unknown.
-CL: Close without saving
-Q: Q-014
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header order is a deterministic read.
+CL: Cancel - no user added
+X: Q-014 resolved on 5.0.0.1160: the table is shown only after a Role is selected (D7 looked before choosing a Role).
 
 @@ Audit Trails - Record Management: the rows below contain the Audit Trails test cases (Archive/Restore event rows, Additional Information format, Undo and Cancel produce no row)
 
@@ -1751,7 +1761,7 @@ AS: Yes
 AR: Deterministic.
 CL: None; audit rows remain.
 
-## Low | Data | Verify the Category/Module value of Archive and Restore audit rows
+## Low | Data | Verify the Record Management grid has no Category/Module column for Archive rows
 R: Device; {DA}; first Active row (existing log).
 C: {PRIV} Reports > Audit Logs > Record Management.
 I: Archive one log.
@@ -1759,18 +1769,19 @@ U: Cleanup: Restore the log.
 S: @nav DA
 S: Click the row action button (more_vert) on the first row, then click "Archive"; wait until the toast disappears.
 S: @audit
-S: Read every column of the newest row for the device.
-E: 1. NEEDS CLARIFICATION: Q-004 - the expected Category/Module value is not documented (Event Name and Additional Information are).
-Src: Q4, D8 | sec 2D, sec 6
-AE: 1=Q-004
+S: Click the column picker icon at the right end of the grid header.
+E: 1. The grid columns are Username, Event Name, Event Description, Entity Type, Entity Name, Additional Information, IP Address, Session ID, Date/Time.
+E: 2. The column picker lists no Category or Module column.
+Src: F20, D8, CLAR-003, P4 | sec 2B, sec 2D, sec 2E
+AE: 1=F20,P4; 2=P4
 Ph: 4
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Expected value unknown.
-CL: Restore the log; audit rows remain.
-Q: Q-004
+AS: Yes
+AR: Header and picker texts are deterministic.
+CL: Press Escape to close the picker; Restore the log; audit rows remain.
+X: Answered by observation on 5.0.0.1160 (Q-004, CLAR-003).
 
 @@ Device Log - Export: the rows below contain the Export test cases (Export menu, internal export with Status, sanitized export for users without Archive Records, Created format, Date Range)
 
@@ -1839,6 +1850,7 @@ Rd: Ready for preparation
 AS: Partial
 AR: Workbook parsing is scriptable; download needs approval.
 CL: Restore the log; delete the file.
+X: Header observed on 5.0.0.1160 (P7): Direction, Type, Status, Created, Description; that file had no Archived row, so assertion 2 is still unobserved.
 
 ## Medium | Export | Verify a privileged export with Status = Active excludes the Archived entry
 R: Device; {DB}; one log archived in step 5 (To be prepared).
@@ -1987,29 +1999,30 @@ AS: Yes
 AR: date-filter testids exist.
 CL: None
 
-## Medium | Export | Verify the date range used by Excel export after the Date Range filter is cleared
-R: Device; {DB}; file devices-logs.xlsx.
-C: {PRIV} Device Log.
-I: Date Range set, then cleared; Export = Excel.
-U: Download approval needed; Cleanup: delete the file.
-S: @nav DB
+## Medium | Export | Verify an Excel export after clearing the Date Range has a blank Date Range and all rows of the remaining filters
+R: Device; {DA}; file devices-logs.xlsx.
+C: {PRIV} Device Log, all filters cleared.
+I: Date Range = 2026-11-01 to 2026-11-17 (synthetic), then cleared; Export = Excel.
+U: Download approval needed; do not commit the file; Cleanup: delete the file.
+S: @nav DA
 S: @filter
-S: Pick a start and end date in "Start date - End date".
-S: Clear the Date Range filter (Clear All).
+S: Click "Clear" in the Status group.
+S: Pick 2026-11-01 and 2026-11-17 in "Start date - End date".
+S: Click "Clear" in the Date Range group.
 S: Click the Export icon, then click "Excel".
-S: Open the file and read the Date Range of the information block.
-E: 1. The file does not use the cleared Date Range (161934).
-E: 2. NEEDS CLARIFICATION: Q-007 - which Date Range the export should state and include after clearing is not documented.
-Src: B17, 161934, Q7 | sec 3, sec 6, sec 7
-AE: 1=161934; 2=Q-007
+S: Open the downloaded file.
+E: 1. The information block reads "Date Range:" with no value.
+E: 2. The data rows include logs outside 2026-11-01 to 2026-11-17 and their count equals the paginator total after step 8 (9 rows for {DA}).
+Src: B17, 161934, CLAR-003, P7 | sec 2E, sec 3, sec 7
+AE: 1=161934,P7; 2=P7
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
 AS: Partial
-AR: File check scriptable; expected range undefined.
+AR: File check scriptable; download needs approval.
 CL: Delete the file.
-Q: Q-007
+X: Answered by observation on 5.0.0.1160 (Q-007, CLAR-003). The same file showed header Direction, Type, Status, Created, Description for the privileged account.
 
 @@ Reports - Logs: the rows below contain the Reports & Analytics Logs test cases (Archived entries hidden for users without Archive Records, privileged view)
 
@@ -2017,7 +2030,7 @@ Q: Q-007
 R: Device; {DB}; one log archived by the privileged account (To be prepared).
 C: Privileged QA account archives one log; then {NONE}
 I: Device Select = {DB}; Date Range = the day of the recorded Created value.
-U: Two accounts; Cleanup: privileged account restores the log.
+U: Two accounts; Cleanup: privileged account restores the log; untick the device in Device Select (the report keeps Device Select between visits).
 S: As the privileged account, open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log).
 S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
 S: Sign out and sign in as the restricted user.
@@ -2035,26 +2048,28 @@ AR: Two accounts; report filters testids not captured.
 SR: Priority Critical; cross-module exposure of archived evidence (R8).
 CL: Privileged account restores the log; audit rows remain.
 
-## Medium | Permission | Verify Reports > Logs content for a privileged user after an entry is archived
-R: Device; {DB}; one log archived in step 2 (To be prepared).
-C: {PRIV} Reports > Logs.
-I: Device Select = {DB}; Date Range = the day of the recorded Created value.
-U: Cleanup: Restore the log.
-S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log).
+## Medium | Permission | Verify Reports > Logs lists an Archived entry for a privileged user without a Status marker
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Reports > Logs; Device Select is multi-select and is kept between visits.
+I: Device Select += {DA}; search = warrant expiration.
+U: Cleanup: Restore the log; untick {DA} in Device Select so the report filter returns to its earlier state.
+S: @nav DA
 S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
 S: Click "Reports" in the application navigation, then click "Logs".
-S: Select device "{DB}" in Device Select and set Date Range to the day of the recorded Created value.
-E: 1. NEEDS CLARIFICATION: Q-015 - whether Reports > Logs includes Archived entries for users with Archive Records is not documented (R8 covers only users without it).
-Src: R8, F23, D7 | sec 1, sec 2B, sec 2D
-AE: 1=Q-015
+S: Click the filter button, open "Device Select", search "Vu Target 2_Vu Fixed" and tick the device.
+S: Type "warrant expiration" into "Search by device name or message" and press Enter.
+E: 1. The archived row (same Message and date-time) is listed.
+E: 2. It uses the same regular style as other rows and the report has no Status column (columns Device Name, Date, Day, Message, Direction, Source, Target ID, ID).
+Src: R8, F23, D7, CLAR-003, P5 | sec 1, sec 2B, sec 2D, sec 2E
+AE: 1=P5; 2=P5,D7
 Ph: 4
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Outcome undefined.
-CL: Restore the log; audit rows remain.
-Q: Q-015
+AS: Partial
+AR: Device picker has no testids; row text match is deterministic.
+CL: Restore the log; untick the device in Device Select; audit rows remain.
+X: Answered by observation on 5.0.0.1160 (Q-015, CLAR-003). R8 (users without Archive Records) is covered by TC-DLA-090.
 
 @@ Device Log - New incoming logs: the rows below contain the New incoming log test cases (default Active state, selectability, kept selection, Date Range)
 

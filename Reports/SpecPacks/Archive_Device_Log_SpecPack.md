@@ -12,7 +12,7 @@
 | Environment | https://qaweb360plus.360awareqa.com/ |
 | Account / role used | Account QA mac dinh, ten hien thi "Vu Nguyen Testing' User 23" (co quyen thay filter Status va menu Archive) |
 | Related ADO items | Story 160252; Task 160253, 160254, 160255, 160256, 160257 (FE) va 160905, 160906, 160907, 160908 (BE); 45 bug (muc 7) |
-| Status | Reviewed by Claude vs ADO live (2026-11-17), them UI vong 2 (muc 2D); cho Vu Nguyen approve. Open question da tra loi bang quan sat: Q1, Q2 (mot phan), Q4, Q5, Q11; con mo: Q3, Q6, Q7, Q8 |
+| Status | Reviewed by Claude vs ADO live (2026-11-17), UI vong 2 (2D, build 1156) va vong 3 (2E, build 1160); cho Vu Nguyen approve. CLAR-003: hanh vi quan sat dung lam expected. Con mo: Q3 (mobile), Q6 phan bulk max, Q8 (scope, theo K7), layout X1-X8 |
 | Suggested ID prefix | TC-DLA- |
 | Attached files | Khong. Figma: link o task 160257 va 160256 (khong mo duoc tu ChatGPT, can export hinh neu muon dung) |
 
@@ -188,6 +188,30 @@ Test voi tai khoan co quyen Archive, user Archive = None (Vu Nguyen, do Vu Nguye
 
 **Chua test (giu NOT TESTED):** user Archive = None thay entry Archived bi an tren cung thiet bi (TC-089); Reports > Logs loai Archived (TC-096); export loai Archived cho user None (TC-097/098, 2 file export); Excel noi bo co Status; mobile (Q3, B23); gioi han bulk va Undo sau het toast (Q6); Date Range clear va export (Q7); realtime (K1); Dark Mode/layout (X1-X8).
 
+### 2E. UI vong 3 (open-question probe), 2026-11-17, build 5.0.0.1160 (tag [UI 5.0.0.1160])
+
+Nguon: Claude test tren QA, tai khoan co quyen Archive. **CLAR-003** (Vu Nguyen, 2026-11-17): "ko can doi BA review, test lay expected result luon" -> hanh vi quan sat duoc dung lam Expected Result (Basis "Observed in source"), KHONG phai BA duyet. Du lieu: device 99813, log "Device automatically deactivated upon warrant expiration" 2026-11-16 2:58:56 AM (Log ID 616493512) archive roi restore; trang thai cuoi 9 Active, 0 Archived.
+
+| ID | Quan sat | Tra loi |
+|---|---|---|
+| P1 | Build Avatar > About = 5.0.0.1160 (pack truoc do 1156). | Build drift, ghi QA_Build_Version |
+| P2 | Archive bang menu hang: toast "Device log archived." + icon Undo (`restore`); 9 -> 8. | Khop F1 |
+| P3 | Restore bang menu hang: toast "Device log restored." (icon `archive`); view Archived rong. | Khop F4 |
+| P4 | Record Management: cot Username, Event Name, Event Description, Entity Type, Entity Name, Additional Information, IP Address, Session ID, Date/Time; column picker khong co Category/Module. Filter Entity Types mac dinh **All** (F20 ghi "Broadcast Event": DIFFERS). Dong audit: "Archive Device Log Entries", Smartphone, "Archived device log entry. Log ID: 616493512 - Device automatically deactivated upon warrant expiration." | Q4 |
+| P5 | Reports > Logs, tai khoan co quyen: log da Archived VAN hien (chu thuong, khong cot Status; cot Device Name, Date, Day, Message, Direction, Source, Target ID, ID). Device Select la multi-select va duoc luu giua cac lan mo (da khoi phuc ve 1 device nhu cu). | Q-015 |
+| P6 | Toast Archive tu tat ~6,3 s sau click (gom API); sau do khong con nut Undo nao tren man hinh; log van Archived, chi Restore bang menu hang. | Q6 (Undo); bulk max van mo |
+| P7 | Date Range 2026-11-01..17 -> 2 log; Clear Date Range -> o trong, 9 of 9. Export Excel sau khi clear: "Date Range:" trong, 9 dong (ca log ngoai khoang cu); header Direction, Type, **Status**, Created, Description (tai khoan co quyen). File da xoa. | Q7; Excel noi bo co Status |
+| P8 | Security Roles: moi nhom (Site Custom, Subsite, Team, Project) dau tien la role he thong (vd Site Custom Admin/Viewer) co doan mo ta he thong. | Q11 |
+| P9 | Role moi (Site Custom), hang Devices mac dinh: View All, Edit None, Create bo, Command None, Actions All, Archive None, Delete bo. | R17 |
+| P10 | Site Custom Admin: Devices Archive = All, disabled; bam o disabled van mo dialog "Archive Records" chi xem: Device Log Entries = Yes, chi nut Close. | Q11, bug 161539 OK |
+| P11 | Role moi, chi doi Devices Edit = All: Archive van None, Create/Delete khong tick, Command None. Cancel, khong luu. | Q2 (Edit) |
+| P12 | Chon Archived roi tick Select All ngay khi list dang tai: hien "8 item(s) selected" + nut Archive (so cua view cu); tai xong 0 chon, khong toolbar. Khong bam Archive trong luc do. | Q-012 (rui ro K1 van con) |
+| P13 | Empty state > "Clear Filters": bo moi filter ke ca Status (khong chip nao chon), nut thanh "Filter", hien 9 of 9 (Active + Archived). | Q-013 |
+| P14 | Team "New SVTeam" > Members Plural > "+": dialog Add Users chi co user va Role; **sau khi chon Role** hien bang quyen View, Edit, Create, Command, Actions, Archive, Delete (Delete cuoi). Cancel, khong them user. | Q-014; bug 161728 OK; D7 sua lai |
+| P15 | Mobile: khong thu nho duoc cua so Chrome (dang maximize, viewport 2133 px). | Q3 NOT TESTED |
+
+**Chua test (giu NOT TESTED):** user Archive = None (TC-052, 084, 090: can doi tai khoan), mobile (Q3), gioi han bulk (Q6 phan 2), layout/theme (X1-X8), log realtime (K1).
+
 ## 3. Behavior (hanh dong -> ket qua)
 | ID | Action | Precondition | Result | Error / empty / loading | Req link | Tag |
 |---|---|---|---|---|---|---|
@@ -252,13 +276,13 @@ Test voi tai khoan co quyen Archive, user Archive = None (Vu Nguyen, do Vu Nguye
 |---|---|---|---|---|
 | Q1 | Quyen "Archive" khi Custom > Device Log Entries = No: user co duoc nhin thay entry Archived va thao tac Archive/Restore khong? Bug 161980 con comment "still error" (Custom No van thay Archive; None van xem duoc Archived). Ket qua mong doi cuoi cung la gi? | B22, L2, test phan quyen | Logan Herrera / chua hoi | OBSERVED 2026-11-17 (D1): None = khong Status, checkbox, Quick Actions, filter Status. Custom/No giong None theo Vu Nguyen (USER-REPORTED, D2). BA chua xac nhan bang van ban. |
 | Q2 | Tu dong doi Archive sang All khi bat Create hoac Delete (bug 161639) chi co trong bug, khong co trong task 160253. Day la requirement chinh thuc? Co ap dung cho moi record type va cho Edit khong? | B19 | Logan Herrera / chua hoi | OBSERVED (D6): tick Devices > Create thi Edit/Actions/Archive = All, Delete tu tick. Delete, Edit rieng chua thu. BA chua xac nhan. |
-| Q3 | Mobile snackbar: text "[#] Device Log Entries Archived" khac toast desktop "[#] device log entries archived." Hai nen thong nhat? Restore tren mobile co snackbar rieng khong? | B23, R13 | Logan Herrera / chua hoi | CHUA TEST (khong co mobile). Giu NEEDS CLARIFICATION. |
-| Q4 | Audit event: gia tri Event Name va Event Description cho Archive/Restore la gi (comment 2026-09-07 chi chot Additional Information, noi Event Name/Description phan biet archive hay restore)? Cot Category/Module la gi? | L8-L10 | Logan Herrera / chua hoi | OBSERVED (D8): Event Name "Archive/Restore Device Log Entries"; Category chua chot. |
+| Q3 | Mobile snackbar: text "[#] Device Log Entries Archived" khac toast desktop "[#] device log entries archived." Hai nen thong nhat? Restore tren mobile co snackbar rieng khong? | B23, R13 | Logan Herrera / chua hoi | CHUA TEST (P15: khong thu nho duoc cua so; co the la app native). Giu NEEDS CLARIFICATION. |
+| Q4 | Audit event: gia tri Event Name va Event Description cho Archive/Restore la gi (comment 2026-09-07 chi chot Additional Information, noi Event Name/Description phan biet archive hay restore)? Cot Category/Module la gi? | L8-L10 | Logan Herrera / chua hoi | OBSERVED (D8, P4): Event Name "Archive/Restore Device Log Entries"; KHONG co cot Category/Module (column picker 1160). Tra loi xong (CLAR-003). |
 | Q5 | Chon "Select All" tren nhieu trang: tong so chon, trang thai Select All khi chuyen trang va khi co log moi (bug 161920 comment cuoi con 2 loi). Hanh vi mong doi chinh xac? | B8, B13 | Logan Herrera / chua hoi | OBSERVED (D5): Select All = trang hien tai (25), mat khi chuyen trang; log moi den chua test. |
-| Q6 | Gioi han: so entry toi da cho mot lan bulk Archive/Restore? Quy tac ve Undo khi toast het han hoac user chuyen trang? | B4, B7 | Logan Herrera / chua hoi | CHUA TEST (bulk max khong an toan; Undo sau het toast chua thu). |
-| Q7 | Date Range hien tai: sau khi clear Date Range, Export dung gia tri nao (bug 161934 mo ta "Date Range filter should show blank")? Co mot thong nhat Export luon theo filter dang ap? | B17 | Logan Herrera / chua hoi | CHUA TEST (export sau clear Date Range). |
+| Q6 | Gioi han: so entry toi da cho mot lan bulk Archive/Restore? Quy tac ve Undo khi toast het han hoac user chuyen trang? | B4, B7 | Logan Herrera / chua hoi | Undo: OBSERVED P6 (1160): het toast thi khong con Undo, chi Restore bang menu hang. Gioi han bulk: CHUA TEST (khong an toan). |
+| Q7 | Date Range hien tai: sau khi clear Date Range, Export dung gia tri nao (bug 161934 mo ta "Date Range filter should show blank")? Co mot thong nhat Export luon theo filter dang ap? | B17 | Logan Herrera / chua hoi | OBSERVED P7 (1160): sau clear Date Range, Excel ghi "Date Range:" trong va gom moi log cua filter con lai (9 dong). Tra loi xong (CLAR-003). |
 | Q8 | Pham vi san pham: story ap dung Plus, Track, Protect, Collect, AFP. Chi test 360 Plus tren QA la du? | Pham vi | Vu Nguyen / chua hoi | Chua tra loi; chi quan sat 360 Plus QA. |
-| Q11 | Role "Site Custom Viewer" dang co Devices Archive = All, trong khi custom role moi mac dinh None. Day la du lieu cu hay role mac dinh cua workspace? Co duoc dung lam du lieu test khong? | K5, B22 | Vu Nguyen / chua hoi | OBSERVED (D7, S18): Site Custom Viewer / Admin co Devices Archive = All; chi doc, khong sua. |
+| Q11 | Role "Site Custom Viewer" dang co Devices Archive = All, trong khi custom role moi mac dinh None. Day la du lieu cu hay role mac dinh cua workspace? Co duoc dung lam du lieu test khong? | K5, B22 | Vu Nguyen / chua hoi | OBSERVED (D7, S18, P8, P10): Site Custom Admin/Viewer la role he thong (mo ta he thong), Archive = All disabled; dialog chi xem Device Log Entries = Yes. |
 | Q9 | (Da rut khoi danh sach hoi BA, xem 2C: Status column la lech so voi requirement da chot.) Chi hoi neu BA muon bo cot Status cung voi Show/Hide Column (bug 161803): co y bo hay khong? | U4, F2 | Logan Herrera / chua hoi (chi can neu dev bao co y bo) | Bo qua: build final (Vu Nguyen), cot Status van thieu = lech C1, khong tao bug. |
 | Q10 | Toast Archive/Restore chi hien 1 icon (nut Undo): Archive toast icon `restore`, Restore toast icon `archive`; khong co icon dac trung cho hanh dong. Comment 2026-08-28 (BA): "standard Archive icon for Archive, standard Restore icon for Restore". Icon nay la Undo hay icon hanh dong? Doi chieu Figma 160256. | R13, F1, F4, F10 | Logan Herrera / chua hoi | OBSERVED (D9): toast chi co icon Undo; giu lech C5 (build final). Figma 160256 chua co. |
 
@@ -346,3 +370,4 @@ De trong (de ChatGPT sinh sau khi review pack).
 | UI build 5.0.0.1156 | Quet that: Device Log, Security Roles, dialog Archive Records, full flow Archive/Restore/Undo, Audit Record Management | Muc 2A, 2B, 2C |
 | UI vong 2 (2026-11-17, user Archive = None + tai khoan co quyen) | Log/filter/checkbox cua user None, export CSV/Excel user None, archive 1 log + CSV co Status, Select All nhieu trang, Create cascade, Reports > Logs, Add Users; da Restore | Muc 2D (D1-D9); Q1, Q2, Q4, Q5, Q11 tra loi bang quan sat |
 | Chua lam | Khong file bug ADO; chua test: user None co thay entry Archived bi an (TC-089/096/097/098), Excel co Status, mobile, gioi han bulk, Date Range export, Dark Mode, log realtime | Muc 7 NOT TESTED, 2D |
+| UI vong 3 (2026-11-17, build 5.0.0.1160, CLAR-003) | Probe open question: audit columns, Undo sau toast, Date Range export, Reports Logs, Security Roles predefined/Edit, Select All luc tai, Clear Filters, Add Users | Muc 2E (P1-P15); Q4, Q6 (Undo), Q7, Q11, Q-012..Q-015 tra loi bang quan sat; Q3 chua test; log 616493512 da restore |

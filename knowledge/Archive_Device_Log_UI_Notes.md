@@ -39,3 +39,18 @@ Figma: `Figma\Device_Log_Archive_PLUS-5011\` (6 images). Mockup = design intent.
 
 ## Test cases
 Prefix ARCHIVE-DEVICE-LOG (`tools\tc_lookup.ps1 ARCHIVE-DEVICE-LOG-AUTO-NNN`).
+
+## Observed findings 2026-11-17 (builds 5.0.0.1156 and 5.0.0.1160)
+SOURCE: Spec Pack `Reports/SpecPacks/Archive_Device_Log_SpecPack.md` sections 2A-2E; status OBSERVED (QA lead allowed observed behaviour as expected, CLAR-003; not BA-approved).
+- NEW: privileged grid has NO Status column (1156, 1160); archived rows are italic grey only. Requirement 160257 still asks for it (deviation kept, no bug, build declared final).
+- NEW: single Archive/Restore from the row menu has no confirm; only toolbar bulk actions confirm. Toasts show only the Undo icon.
+- NEW: no Undo after the toast closes (~6 s incl. API); recovery is row menu > Restore.
+- NEW: Select All = current page only, cleared on paging; Select All during a reload briefly shows the previous view's count (risk), then 0.
+- NEW: empty state "Clear Filters" clears all filters including Status (both states listed).
+- NEW: Excel export after clearing Date Range: "Date Range:" blank, all rows of the remaining filters; privileged export has Status column (Direction, Type, Status, Created, Description), user with Archive = None has none.
+- NEW: Reports > Logs shows archived entries to privileged users (no marker); its Device Select is multi-select and persists between visits (restore it after tests).
+- NEW: Record Management has no Category/Module column; Entity Types filter now defaults to All (DIFFERS from the 1156 note "Broadcast Event" default; SUPERSEDED 2026-11-17).
+- NEW: predefined roles (Site Custom Admin/Viewer, first in each section, system description) show Archive = All disabled; clicking opens a read-only Archive Records dialog (Device Log Entries = Yes, Close only).
+- NEW: Create or Delete cascade Archive to All; Edit alone does not. New Site Custom role Devices defaults: View All, Edit None, Command None, Actions All, Archive None.
+- NEW: Members > Add Users shows the permission table only after a Role is chosen; order View, Edit, Create, Command, Actions, Archive, Delete.
+- Test suite: `Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Test_Cases_DLA.xlsx` (TC-DLA-, 103 cases).

@@ -18,7 +18,7 @@ function Macro([string]$m) {
   switch -regex ($m) {
     '^@nav (\w+)$' { $d = Expand ('{' + $Matches[1] + '}'); return @('Click "Manage" in the application navigation.', 'Click "Devices".', "Click the device `"$d`" in the Devices list.", 'Click the "Log" tab.') }
     '^@filter$' { return @('Click the filter button above the grid ("1 filter applied" or "Filter") to open the Filters panel.') }
-    '^@audit$' { return @('Click "Reports" in the application navigation.', 'Click "Audit Logs".', 'Click "Record Management".', 'Open the "Entity Types" filter and select "All".') }
+    '^@audit$' { return @('Click "Reports" in the application navigation.', 'Click "Audit Logs".', 'Click "Record Management".', 'Check that the "Entity Types" filter is "All" (select "All" if another value is set).') }
     '^@roles$' { return @('Click "Settings" in the application navigation.', 'Click "Security Policies".', 'Click "Security Roles".') }
     '^@newrole$' { return @('Click "Settings" in the application navigation.', 'Click "Security Policies".', 'Click "Security Roles".', 'Click the "+" (Add) button.', 'Click "Site Custom Security Role".') }
     default { throw "Unknown macro $m" }
