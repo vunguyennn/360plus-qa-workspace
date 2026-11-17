@@ -38,3 +38,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Task 163581 / PLUS-6334 Alberta time zone acceptance (user TZ Manitoba -> Alberta -> restored Manitoba) |
 | 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Re-read before filing bug 163757 (Alberta export fixed UTC-6) |
 | 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Spec Pack re-verify (Routes, Broadcast Events) for GPT V3.5 pipeline, Phase C |
+| 2026-11-17 ICT | 5.0.0.1152 | Claude (Avatar > About) | Broadcast Templates open-questions verification (read-only UI) |
