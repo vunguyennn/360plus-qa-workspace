@@ -48,3 +48,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | Re-check before filing new bug 'Review: All N recipients text ignores selected channels' (163841 follow-up); earlier retests of 163838/163841/Collects download ran on 1158 |
 | 2026-11-17 ICT | 5.0.0.1150 | Claude (Avatar > About) | Bug 163818 retest on qa360web1.360awaredemo.com (demo env, user-specified; QA env was 1160) |
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-DLA open-question probe (Story 160252 Archive Device Log), QA lead authorised observed behaviour as expected |
+| 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-BTPL Round 6: Q-037 re-check on template 215 (no save, no send) |

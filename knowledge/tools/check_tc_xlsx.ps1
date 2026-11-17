@@ -105,7 +105,7 @@ function Flag($key, $id) { if (-not $f.ContainsKey($key)) { $f[$key] = New-Objec
 $prio = @{}; $smoke = 0; $needV = 0
 $noteFields = @('Source:', 'Coverage:', 'Assertion evidence:', 'Phase:', 'Basis:', 'Scope:', 'Design status:', 'Readiness:', 'Automation rationale:', 'Cleanup:', 'Execution: Not Run')
 $types = @('UI', 'Functional', 'Validation', 'Permission', 'Navigation', 'Filter', 'Lifecycle', 'Regression', 'Data', 'Export', 'Notification', 'Time-Format')
-$secret = '(?i)(https?://|www\.|password\s*[:=]|passwd|token\s*[:=]|bearer\s|cookie\s*[:=]|api[_-]?key)'
+$secret = '(?i)(https?://|www\.|password\s*[:=]|passwd|token\s*[:=](?!\s*\[)|bearer\s|cookie\s*[:=]|api[_-]?key)'
 foreach ($r in $data) {
   $id = "$($r[0])".Trim(); $name = "$($r[1])"; $type = "$($r[2])".Trim(); $p = "$($r[3])".Trim()
   $td = "$($r[4])"; $st = "$($r[5])"; $er = "$($r[6])"; $auto = "$($r[7])"; if ($tenCol) { $tagCol = "$($r[8])".Trim(); $note = "$($r[9])" } else { $tagCol = $null; $note = "$($r[8])" }

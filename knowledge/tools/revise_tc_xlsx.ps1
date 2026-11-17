@@ -1,0 +1,45 @@
+<#
+Revise selected cases of a ten-column TC workbook in place (IDs kept): replace Expected Result, mark resolved, add a clarification line.
+Usage: revise_tc_xlsx.ps1 -In <xlsx> -Out <xlsx> -Rev <rev.txt>
+rev.txt blocks:
+  ### TC-XXX-001 | resolved   (or: | keep  -> only ER replaced, stays Need Verification)
+  E: 1. ...
+  E: 2. ...
+  N: <line added to Note before "Execution: Not Run">
+#>
+param([Parameter(Mandatory)][string]$In, [Parameter(Mandatory)][string]$Out, [Parameter(Mandatory)][string]$Rev)
+$ErrorActionPreference = 'Stop'
+$revs = @{}; $cur = $null
+foreach ($l in (Get-Content -LiteralPath $Rev -Encoding UTF8)) {
+  if ($l -match '^###\s+(TC-[A-Z0-9-]+)\s*\|\s*(resolved|keep)') { $cur = @{ Mode = $Matches[2]; E = @(); N = @() }; $revs[$Matches[1]] = $cur; continue }
+  if (-not $cur) { continue }
+  if ($l -match '^E:\s*(.*)$') { $cur.E += $Matches[1] } elseif ($l -match '^N:\s*(.*)$') { $cur.N += $Matches[1] }
+}
+Copy-Item -LiteralPath $In -Destination $Out -Force
+$xl = New-Object -ComObject Excel.Application; $xl.Visible = $false; $xl.DisplayAlerts = $false
+$done = @()
+try {
+  $wb = $xl.Workbooks.Open($Out); $ws = $wb.Worksheets.Item('Test Cases'); $rowCount = $ws.UsedRange.Rows.Count
+  for ($i = 2; $i -le $rowCount; $i++) {
+    $id = "$($ws.Cells($i, 1).Value2)".Trim(); if (-not $revs.ContainsKey($id)) { continue }
+    $r = $revs[$id]
+    $ws.Cells($i, 7).Value2 = ($r.E -join "`n")
+    $note = "$($ws.Cells($i, 10).Value2)" -split "`r?`n"
+    $lst = New-Object Collections.Generic.List[string]
+    foreach ($ln in $note) {
+      if ($r.Mode -eq 'resolved') {
+        if ($ln -match '^NEED VERIFICATION:') { continue }
+        $ln = $ln -replace '^Basis:\s*Need Verification', 'Basis: Observed in source' -replace '^Design status:\s*Needs clarification', 'Design status: Defined' -replace 'NEEDS CLARIFICATION', 'answered (see Clarification)'
+        if ($ln -match '^Q IDs:') { $ln = $ln + ' (answered, see Clarification)' }
+      } elseif ($ln -match '^NEED VERIFICATION:') { continue }
+      if ($ln -match '^Execution: Not Run') { foreach ($n in $r.N) { $lst.Add($n) } }
+      $lst.Add($ln)
+    }
+    if ($r.Mode -eq 'keep') { $lst.Add('NEED VERIFICATION: do not treat as confirmed bug.') }
+    $ws.Cells($i, 10).Value2 = ($lst -join "`n")
+    $done += $id
+  }
+  $wb.Save(); $wb.Close($false)
+} finally { $xl.Quit(); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($xl) }
+$miss = @($revs.Keys | Where-Object { $done -notcontains $_ })
+"revised=$($done.Count) missing=$($miss -join ',')"

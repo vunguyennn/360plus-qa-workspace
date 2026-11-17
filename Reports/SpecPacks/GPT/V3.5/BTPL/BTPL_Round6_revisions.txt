@@ -1,0 +1,171 @@
+# Round 6 revisions (Claude, 2026-11-17). CLAR-BT-001 = QA lead: observed build behaviour is the Expected Result (no BA wait).
+# Evidence: Reports/Broadcast_Templates_Clarification_Probe_20261117.md rounds 1-5 (builds 1152-1158) + round 6 (build 5.0.0.1160).
+
+### TC-BTPL-040 | resolved
+E: 1. The unsaved "Template Name" field accepts all 600 typed characters and shows no length validation message while typing.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152). Save of 600 characters is covered by TC-BTPL-244.
+
+### TC-BTPL-232 | resolved
+E: 1. The "Description" field accepts all 6000 typed characters and shows no length validation message while typing.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152); Save persistence covered by TC-BTPL-245.
+
+### TC-BTPL-233 | resolved
+E: 1. The "Title" field accepts all 600 typed characters and shows no length validation message while typing.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152); Save of 600 characters covered by TC-BTPL-246.
+
+### TC-BTPL-234 | resolved
+E: 1. The "Subtitle" field accepts all 600 typed characters and shows no length validation message while typing.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152); Save of 600 characters covered by TC-BTPL-247.
+
+### TC-BTPL-235 | resolved
+E: 1. The "Message" field accepts all 6000 typed characters and shows no length validation message while typing.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152); persistence covered by TC-BTPL-248.
+
+### TC-BTPL-243 | resolved
+E: 1. The template with a 255-character Name is created and listed.
+E: 2. After reopening "Edit Broadcast Template" the Name field shows all 255 characters.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 3-5 (builds 1152, 1156: POST 201, persisted). The exact maximum lies between 256 and 599 and is not asserted here.
+
+### TC-BTPL-245 | resolved
+E: 1. After Save and reopening "Edit Broadcast Template", the "Description" field shows the full 6000-character value.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 3-5 (PATCH 204, persisted on 1156).
+
+### TC-BTPL-248 | resolved
+E: 1. After Save and reopening "Edit Broadcast Template", the "Message" field shows the full value entered (about 6000 characters) with no characters removed.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 4-5 (build 1156, persisted).
+
+### TC-BTPL-253 | resolved
+E: 1. After Save and reopening "Edit Broadcast Template", the "Title" field shows all 255 characters.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 4-5 (build 1156). Title 600 is rejected (TC-BTPL-246); the exact maximum is between 256 and 599.
+
+### TC-BTPL-254 | resolved
+E: 1. After Save and reopening "Edit Broadcast Template", the "Subtitle" field shows all 255 characters.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 4-5 (build 1156). Subtitle 600 is rejected (TC-BTPL-247).
+
+### TC-BTPL-244 | keep
+E: 1. The create request is rejected (observed HTTP 400) and no template with the 600-character Name is created (template list count unchanged).
+E: 2. NEEDS CLARIFICATION: Q-020 - a visible validation or error message is expected; builds 1152-1158 closed the wizard silently (defect candidate: silent data loss, kept out of the Expected Result).
+N: Clarification: CLAR-BT-001 applied only to assertion 1; assertion 2 kept open because the observed silent closure loses user input without feedback.
+
+### TC-BTPL-246 | keep
+E: 1. The edit is rejected (observed PATCH HTTP 400) and the saved Title is unchanged after reopening.
+E: 2. NEEDS CLARIFICATION: Q-020 - a visible validation or error message is expected; builds 1156-1158 closed the editor silently (defect candidate).
+N: Clarification: CLAR-BT-001 applied only to assertion 1; assertion 2 kept open (silent failure).
+
+### TC-BTPL-247 | keep
+E: 1. The edit is rejected (observed HTTP 400) and the saved Subtitle is unchanged after reopening.
+E: 2. NEEDS CLARIFICATION: Q-020 - a visible validation or error message is expected; build 1156 closed the editor silently (defect candidate).
+N: Clarification: CLAR-BT-001 applied only to assertion 1; assertion 2 kept open (silent failure).
+
+### TC-BTPL-257 | keep
+E: 1. The edit is rejected (observed PATCH HTTP 400) and the original Template Name is unchanged after reopening.
+E: 2. NEEDS CLARIFICATION: Q-020 - a visible validation or error message is expected; build 1156 closed the dialog silently (defect candidate).
+N: Clarification: CLAR-BT-001 applied only to assertion 1; assertion 2 kept open (silent failure).
+
+### TC-BTPL-222 | resolved
+E: 1. With zero questions in the Questionnaire step, "Next" is disabled.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 1 and 5 (builds 1152, 1156-1158). Same as Broadcast Events.
+
+### TC-BTPL-223 | resolved
+E: 1. Clicking the enabled "Add Question" button opens the dialog "Invalid Answers" with the text "Please provide at least one valid answer option.".
+E: 2. The question is not added to the Questionnaire.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 1 and 5. Differs from Broadcast Events (button disabled there).
+
+### TC-BTPL-224 | resolved
+E: 1. Clicking the enabled "Add Question" button opens the dialog "Invalid Answers" with the text "Please provide at least one valid answer option.".
+E: 2. The question is not added to the Questionnaire.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152).
+
+### TC-BTPL-225 | resolved
+E: 1. Clicking "Add Question" opens the dialog "Invalid Answers" with the text "Please provide at least one valid answer option.".
+E: 2. The question is not added to the Questionnaire.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152).
+
+### TC-BTPL-226 | resolved
+E: 1. Clicking "Add Question" opens the dialog "Invalid Answers" with the text "Please provide at least one valid answer option.".
+E: 2. The question is not added to the Questionnaire.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152).
+
+### TC-BTPL-227 | resolved
+E: 1. The "Single select" question with the single answer option "Yes" is added and listed in the Questionnaire.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 1 and 5. Minimum = one non-empty option.
+
+### TC-BTPL-228 | resolved
+E: 1. The "Multi-select" question with the single answer option "Opt A" is added and listed in the Questionnaire.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 1 (build 1152). Minimum = one non-empty option.
+
+### TC-BTPL-098 | resolved
+E: 1. A dialog "Unable to remove question" opens with the text "Q1 cannot be removed because it is used as a Previous Question by: Q2.".
+E: 2. Q1 stays in the Questionnaire.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 1 and 5 (builds 1152, 1156-1158); same dialog as Broadcast Events.
+
+### TC-BTPL-099 | resolved
+E: 1. A dialog "Unable to move question" opens with the text "Q2 can not be moved to order 1 because of its display rule dependencies.".
+E: 2. The question order stays Q1, Q2.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 1 and 5. Wording "can not" is the observed text.
+
+### TC-BTPL-252 | resolved
+E: 1. The Email Address with a 65-character local part is not added to the Recipients table and stays in the input.
+E: 2. After Enter or leaving the field the red text "Invalid email address." is shown.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 4-5 (build 1156). Matches the 64-character local-part limit.
+
+### TC-BTPL-255 | resolved
+E: 1. The address "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com" (64-character local part) is accepted and shown as an Email Address recipient row.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 4 (build 1156).
+
+### TC-BTPL-120 | resolved
+E: 1. Searching the Recipient List picker for the inactive list "AI_QA_TEST_RL_CLARIFY_20261117" shows "No results found"; inactive lists are not offered.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 1-2 (build 1152).
+
+### TC-BTPL-230 | resolved
+E: 1. After the source Recipient List becomes Inactive, the saved template still shows the copied User recipient row (Count 1) in Edit > Recipients.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 2 (build 1152). The template stores a member snapshot, not a list reference.
+
+### TC-BTPL-231 | resolved
+E: 1. The Event Recipients step shows the copied User recipient row from the template.
+E: 2. Review shows "Email" = 1 for that recipient.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 2 (build 1152; Events list Recipients 1 of 1). Total Selected rule: see TC-BTPL-156.
+
+### TC-BTPL-242 | resolved
+E: 1. The saved template still shows only the original copied User row (Count 1); the member added later to the source Recipient List is not shown.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 3 (build 1152). Source-list edits do not propagate to saved templates.
+
+### TC-BTPL-239 | resolved
+E: 1. The Cancel dialog opens with "Send Follow-up" selected by default and shows "Cancel Reason" (required), "Recipients" and "Broadcast Template".
+E: 2. The option "No Follow-up" is available.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 2 (build 1152). Safety: the default would notify recipients; choose "No Follow-up" before confirming.
+
+### TC-BTPL-156 | resolved
+E: 1. Review "Total Selected" equals the sum of the destination counts of the enabled channel lines shown (Mobile App (Push) + Email + SMS), not the number of selected recipients.
+E: 2. A disabled channel has no line in Review and adds nothing to "Total Selected".
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 5 (1158: Email-only Total 2 = Email 2) and round 6 (5.0.0.1160: Email-only Total 2 = Email 2; Push ON Total 18 = Push 16 + Email 2).
+
+### TC-BTPL-186 | resolved
+E: 1. The selected Broadcast Template supplies its two prepared User recipients, and the separately added User remains selected before sending.
+E: 2. Review "Total Selected" equals the sum of the enabled channel lines shown (destinations), which can be larger than the 3 selected Users.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: rule observed on 1158 and 5.0.0.1160 (probe rounds 5-6). Do not send if the Review counts exceed the approved recipients (CS-007).
+
+### TC-BTPL-237 | resolved
+E: 1. For the email-only selected QA recipient, Review shows "Email" = 1 and no "Mobile App (Push)" or "SMS" line.
+E: 2. "Total Selected" equals the Email line (1); hidden Push destinations are not counted.
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: formula observed on 1158 and 5.0.0.1160 with a User + Email fixture (Total 2 = Email 2); this one-User fixture showed 17 on 1152 (old behaviour). Re-verify on execution.
+
+### TC-BTPL-238 | resolved
+E: 1. The "All Workspace Users" source row "Count" shows its current membership (observed 241), not a destination count.
+E: 2. Review "Total Selected" equals Mobile App (Push) + Email + SMS destinations of the enabled channels (observed 28 + 234 + 19 = 281).
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe rounds 1 and 3 (1152), rule re-confirmed on 1158/1160. Numbers change with workspace membership; assert the sum, not the literal values.
+
+### TC-BTPL-249 | resolved
+E: 1. With Activity & Push Notification and Email enabled, Review shows a "Mobile App (Push)" line with the User's push destinations and an "Email" line.
+E: 2. "Total Selected" equals Push + Email (observed 16 + 1 = 17 for one User on 1152; 16 + 2 = 18 for User + Email on 5.0.0.1160).
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 3 (1152) and round 6 (5.0.0.1160, Push toggled ON without saving).
+
+### TC-BTPL-250 | resolved
+E: 1. With Activity & Push Notification disabled, Review shows no "Mobile App (Push)" line and "Email" shows 2 for the prepared User plus standalone Email Address.
+E: 2. "Total Selected" shows 2 (equal to the enabled Email line).
+N: Clarification: CLAR-BT-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe round 5 (1158) and round 6 (5.0.0.1160, template 215). The summary sentence is covered by TC-BTPL-256.
+
+### TC-BTPL-256 | keep
+E: 1. Review shows "Total Selected" = 2 and "Email" = 2 with Push disabled.
+E: 2. NEEDS CLARIFICATION: Q-037 - the summary sentence still reads "All 18 recipients will receive this broadcast" on 1158 and 5.0.0.1160 (it counts disabled Push destinations); the sentence and "Total Selected" disagree on the same screen (defect candidate).
+N: Clarification: CLAR-BT-001 applied to assertion 1 only; assertion 2 kept open because the screen contradicts itself. Re-confirmed on 5.0.0.1160 (probe round 6).

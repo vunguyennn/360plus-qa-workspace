@@ -68,3 +68,11 @@ Build re-read: 1156 at start, **5.0.0.1158** at the end (site redeployed twice; 
 | Q-015 | VERIFIED: Remove Q1 (Q2 depends) -> "Unable to remove question - ... cannot be removed because it is used as a Previous Question by: ..."; drag Q2 above Q1 -> "Unable to move question - ... can not be moved to order 1 because of its display rule dependencies." (the first drag attempt gave no dialog, the second did). |
 | Q-037 | CHANGED on 1158: template 215 (Email-only, User + email) Review shows Total Selected 2, Email 2 (on 1152/1156 it was 18 / 2), but the sentence still reads "All 18 recipients will receive this broadcast". Total now follows enabled channels; the sentence is inconsistent. Push-ON case not re-run on 1158. |
 | Not re-run | Q-017, Q-026, Q-028, Q-029, Q-030, Q-032, Q-038 (Round 1-3 observations stand; Q-029/Q-026/Q-030 never tested). |
+
+## Round 6 — build 5.0.0.1160 (2026-11-17, Claude) and suite revision
+Template 215 (`AI_QA_TEST_TPL_BIS_C_...`, User + email, Email-only) opened in Edit, nothing saved (Cancel; reopened: Push still OFF).
+| Q | Result on 1160 |
+|---|---|
+| Q-037 | Email-only: Total Selected 2, Email 2, sentence "All 18 recipients will receive this broadcast" (same as 1158). Push toggled ON without saving: Push 16 + Email 2, Total 18, sentence "All 18". Rule: Total = sum of enabled channel destinations; the sentence always counts every channel (defect candidate when a channel is off). |
+
+**CLAR-BT-001** (QA lead, 2026-11-17): observed build behaviour is used as the Expected Result (no BA wait). Applied in `Reports/SpecPacks/GPT/V3.5/BTPL/TC-BTPL_Broadcast_Templates_V3_5_Round6_20261117.xlsx` (IDs kept; revision list `BTPL_Round6_revisions.txt`): 32 cases resolved (Q-014, Q-015, Q-017, Q-020 input/persist, Q-029 Cancel dialog, Q-037 formula, Q-039). Still NEED VERIFICATION (9): TC-BTPL-244, 246, 247, 257 (silent Save failure, Q-020), 256 (sentence vs Total, Q-037), 135 (Q-032 layout), 251 (Q-038 layout), 236 (Q-026 AD Group + Role overlap untested), 197 (Q-030 French baseline).
