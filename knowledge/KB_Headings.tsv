@@ -1539,3 +1539,11 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/skills/qa-story-regression/SKILL.md	6	QA Story Regression
 .claude/skills/qa-story-regression/SKILL.md	10	Procedure
 .claude/skills/qa-task-acceptance/SKILL.md	6	QA Task Acceptance
+.claude/skills/qa-testcase-author/SKILL.md	6	QA Test-case Author (write -> question -> probe -> revise)
+.claude/skills/qa-testcase-author/SKILL.md	14	Phase 0 - Intake (tokens: read once)
+.claude/skills/qa-testcase-author/SKILL.md	19	Phase 1 - Author (new suite)
+.claude/skills/qa-testcase-author/SKILL.md	28	Phase 2 - Open Questions
+.claude/skills/qa-testcase-author/SKILL.md	37	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
+.claude/skills/qa-testcase-author/SKILL.md	50	Phase 4 - Revise and re-validate
+.claude/skills/qa-testcase-author/SKILL.md	59	Phase 5 - Close
+.claude/skills/qa-testcase-author/SKILL.md	68	Reference runs
