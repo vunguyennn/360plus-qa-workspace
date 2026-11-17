@@ -1049,16 +1049,17 @@ Reports/SpecPacks/Archive_Device_Log_SpecPack.md	71	2. UI inventory (tu mo ta ta
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	94	2A. UI scan 2026-11-17, build 5.0.0.1156 (chi doc; tag [UI 5.0.0.1156])
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	127	2B. Full flow Archive/Restore, 2026-11-17, build 5.0.0.1156 (UI that, co thay doi trang thai)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	160	2C. Doi chieu voi ADO (comment + revision), 2026-11-17 (build 5.0.0.1156)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	173	3. Behavior (hanh dong -> ket qua)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	200	4. Business logic and rules
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	220	5. UX / layout (chua do; ADO bug da dong lien quan)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	232	6. Open questions (gui BA)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	247	7. Known bugs / exclusions (45 bug, tat ca Closed, doc live 2026-11-17, lan doi cuoi 2026-09-20)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	299	8. Coverage checklist
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	302	9. Test case candidates
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	305	10. QA knowledge
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	316	Ghi chu nguon
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	320	Nhat ky xac nhan (2026-11-17)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	173	2D. UI vong 2, 2026-11-17 (build la final theo Vu Nguyen; tag [UI 5.0.0.1156], chua doc lai so build trong luc test)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	191	3. Behavior (hanh dong -> ket qua)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	218	4. Business logic and rules
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	238	5. UX / layout (chua do; ADO bug da dong lien quan)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	250	6. Open questions (gui BA)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	265	7. Known bugs / exclusions (45 bug, tat ca Closed, doc live 2026-11-17, lan doi cuoi 2026-09-20)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	317	8. Coverage checklist
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	320	9. Test case candidates
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	323	10. QA knowledge
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	334	Ghi chu nguon
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	338	Nhat ky xac nhan (2026-11-17)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	1	Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	1. Requirement baseline
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	45	2. UI inventory (build 1100)
@@ -1101,6 +1102,16 @@ Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Tri
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	24	C. Genuine BA / Dev decisions (send)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	28	D. Scope / environment (ask QA lead, not BA)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	32	Counts
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	36	E. UI scan 2026-11-17 (read-only, build not re-read this run; QA account is privileged)
+Reports/SpecPacks/GPT/Pilot/DLA_BA_Questions_To_Send_20261117.md	1	Archive Device Log Records (Story 160252, PLUS-5011 R5.0) - questions for BA / Dev
+Reports/SpecPacks/GPT/Pilot/DLA_BA_Questions_To_Send_20261117.md	5	Decisions needed
+Reports/SpecPacks/GPT/Pilot/DLA_BA_Questions_To_Send_20261117.md	15	Build vs requirement (please re-verify; not filed as bugs)
+Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	1	DLA open questions - UI conclusions (2026-11-17)
+Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	17	Not testable now (stay open)
+Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	25	Test case impact
+Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	31	Addendum: restricted user (signed in by the user, 2026-11-17)
+Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	46	Addendum 2: role and export (user authorized download, 2026-11-17)
+Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	57	Addendum 3: privileged account (2026-11-17)
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	1	GPT Rules V3: 360 Plus Test Case Writer
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	9	Contents
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	22	0. Team workflow
@@ -1405,6 +1416,7 @@ Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	53	4. R
 Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	102	5. Next steps
 Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	114	6. Data
 Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	118	7. Filing (2026-11-10, on the user's request)
+Reports/Task_163871_Add_Entry_Labels_20261117.md	1	Task 163871 (PLUS-6418) Save -> Add Entry : acceptance test
 Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	1	Rule — Azure DevOps Bugs (authoritative)
 Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	8	Prohibited
 Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	13	Rule 1 — Required structure of Repro Steps
