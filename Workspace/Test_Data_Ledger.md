@@ -60,3 +60,4 @@ Templates: "Vu - Question Easy - PDF" adds 21 recipients (remove before sending)
 | 2026-11-10 | AI_QA_TEST_ROUTE_REG_1110_DM | Route (Draw manually, 3 pts Miami, Arrows, Red, 6px, 0%) | access 00 API - SV Subsite 1 | story 162329 regression | ACTIVE (delete at end) |
 | 2026-11-10 | AI_QA_TEST_ROUTE_EXP_1110_1..5 | Routes 29622-29626 (exploratory; 29622/29625 have no access - bug N3 repro) | 00 API - SV Subsite 1 | story 162329 exploratory | ACTIVE |
 | 2026-11-10 | AI_QA_TEST_ROUTE_EXP_1110_X3 / _H (renamed, unicode) / _IMP | Routes 29627, 29628, 29629 (exploratory) | 00 API - SV Subsite 1 | story 162329 exploratory | ACTIVE |
+| AI_QA_TEST_ROUTE_Q012_<>&"'%/;#@! | Route 29715 (00 API - SV Subsite 1) | 2026-11-17 | left in QA, delete after review |
