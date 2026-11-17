@@ -1,6 +1,6 @@
 # Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 
-> Template v2. Muc 1-8 duoc dung tu ADO (story + 9 task + 45 bug, tat ca Closed) va gan tag `[REQ ADO nnn]` / `[GUESS]`. **Muc 2A la ket qua quet UI chi doc tren build 5.0.0.1156 (2026-11-17)**, tag `[UI 5.0.0.1156]`. Quet UI chua bao gom phan can doi trang thai du lieu (Archive/Restore, Status Archived, confirm dialog, toast, audit, export): xem danh sach "Chua quet" trong 2A.
+> Template v2. Muc 1-8 duoc dung tu ADO (story + 9 task + 45 bug, tat ca Closed) va gan tag `[REQ ADO nnn]` / `[GUESS]`. **Muc 2A (quet chi doc) va 2B (full flow Archive/Restore/Undo/audit) la ket qua UI that tren build 5.0.0.1156 (2026-11-17)**, tag `[UI 5.0.0.1156]`. Chua quet: user khong co quyen Archive, file Export, mobile, Dark Mode/layout, nhieu trang/log realtime (xem "Chua quet" cuoi muc 2B).
 > Khong ghi mat khau, token, cookie, response link hay duong dan `Account\`. Mot so bug co credential trong Repro Steps; da loai bo khoi pack.
 
 | Field | Value |
@@ -74,7 +74,7 @@
 | U19 | Items per page / pagination, No Results Found state | Pagination / empty state | Not captured | | Cac bug 161524, 161643, 161717 mo ta loi (empty state "0 of 0", grid khong full height, noi dung khong can giua) | [REQ ADO 161524] |
 
 ### 2A. UI scan 2026-11-17, build 5.0.0.1156 (chi doc; tag [UI 5.0.0.1156])
-Account hien thi: "Vu Nguyen Testing' User 23" (Avatar menu). Device: `00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset` (id 99813), Log tab: 9 log, **tat ca Active, khong co log Archived**. Khong Archive/Restore/Undo/Save nao duoc thuc hien; khong tao du lieu nao. Role "Site Custom Viewer" chi duoc mo rong de xem, khong sua.
+Account hien thi: "Vu Nguyen Testing' User 23" (Avatar menu). Device: `00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset` (id 99813), Log tab: 9 log, **tat ca Active, khong co log Archived**. Phan 2A (S1-S22) la quet chi doc, chua Archive/Restore/Save; Archive/Restore that duoc thuc hien o muc 2B. Role "Site Custom Viewer" chi duoc mo rong de xem, khong sua.
 
 **Device > Log** (`/aware/devices/device/99813/log`)
 | ID | Element | data-testid / locator | Gia tri quan sat | Tag |
@@ -106,7 +106,36 @@ Account hien thi: "Vu Nguyen Testing' User 23" (Avatar menu). Device: `00 Vu Web
 | S21 | Dialog Archive Records | `permission-roles-archive-records-table`, `-record-type-cell`, `-archive-cell`, `-archive-select`, `-cancel-button`, `-save-button` | Cot "Record Type" va "Archive"; 1 dong "Device Log Entries" mac dinh **No**; Cancel enabled, Save disabled (chua doi gia tri). Khop R18 va bug 161559 (default No). Chua thu dat Yes + Save (se tao/sua role). | [UI 5.0.0.1156] |
 | S22 | Tick Delete o hang Devices (role chua luu) | `...-tbl-chk-delete` | Create duoc tick, Edit, Command, Actions va Archive tu doi thanh **All** (khop bug 161639 da sua) | [UI 5.0.0.1156] |
 
-**Chua quet (can du lieu/hanh dong thay doi trang thai):** cot Status, icon/dong Archived, Quick Action Restore, toolbar Restore, dialog Confirm archive/Confirm restore, toast va Undo, snackbar mobile, Audit Trails > Record Management, Reports & Analytics > Logs, Export file, user khong co quyen Archive, role predefined (Archive disabled). Cac muc nay van la `[REQ ADO]` o muc 2-3.
+### 2B. Full flow Archive/Restore, 2026-11-17, build 5.0.0.1156 (UI that, co thay doi trang thai)
+Thuc hien tren device 99813 (9 log, deu Active luc dau). Tat ca Archive/Restore deu duoc hoan tac: **trang thai cuoi 9 Active, 0 Archived** (da dem lai sau khi restore). Log ID trong audit: 567131875, 580642283, 616493512 (chi lien quan toi 3 trong 9 log).
+
+| ID | Flow | Ket qua quan sat | Tag |
+|---|---|---|---|
+| F1 | Archive 1 log bang menu hang (more_vert > Archive) | **Khong co dialog confirm** (confirm chi hien o thao tac toolbar). Toast "Device log archived." kem icon Undo (material icon `restore`). Log roi khoi view Active (9 -> 8), tong 8 of 8. Toast xuat hien sau API ~3 giay (do duoc 3.4s) va tu tat sau ~4-5s. | [UI 5.0.0.1156] |
+| F2 | Xem Status = Archived | Log da archive hien o view Archived voi chu **nghieng, mau xam** (`italic text-secondary`, rgb 122,124,133). **Khong co cot Status va khong co badge** nao khac. Header cot van la Direction, Type, Created, Description (Q9). | [UI 5.0.0.1156] |
+| F3 | Menu hang cua log Archived | Chi 1 muc "Restore" (icon `restore`). Menu hang log Active chi 1 muc "Archive". | [UI 5.0.0.1156] |
+| F4 | Restore 1 log bang menu hang | Khong co dialog confirm. Toast "Device log restored." kem icon Undo (icon `archive`). Log ve view Active, view Archived hien "No results found". | [UI 5.0.0.1156] |
+| F5 | Toolbar khi chon CHI log Active | Chi 1 nut: aria-label `Device logs selection Archive action button`, tooltip "Archive selected entries". Header hien "N item(s) selected" (phan tu `p`, khong testid). | [UI 5.0.0.1156] |
+| F6 | Toolbar khi chon CHI log Archived | Chi 1 nut: aria-label `Device logs selection Restore action button`. | [UI 5.0.0.1156] |
+| F7 | Toolbar khi chon HON HOP (1 Active + 1 Archived) | Hien **ca 2 nut** Archive va Restore. | [UI 5.0.0.1156] |
+| F8 | Dialog "Confirm archive" (2 log Active) | Component `kmi-archive-dialog` (mat-dialog-container), khong testid. Title "Confirm archive". Noi dung: "The following changes will be made:" / "2 active log entries will be archived." / "Are you sure you want to archive the selected log entries?". Nut Cancel, Archive. Khong co dong "already archived" khi so = 0. | [UI 5.0.0.1156] |
+| F9 | Cancel trong Confirm archive | Dialog dong, khong doi du lieu (van 9 of 9), khong audit; **selection bi xoa** (khong con "N item(s) selected"). | [UI 5.0.0.1156] |
+| F10 | Confirm archive 2 log (bulk) | Toast **1 cai**: "2 device log entries archived." kem icon `restore` (Undo). List 9 -> 7. Selection duoc bo chon (header khong tick). | [UI 5.0.0.1156] |
+| F11 | Dialog "Confirm restore" voi chon hon hop (1 Archived + 1 Active) | "1 archived log entry will be restored." / "1 active log entry will not be affected." / "Are you sure you want to restore the selected log entries?" (so it/so nhieu va wording dung spec; bug 161922, 161969 phu hop). Nut Cancel, Restore. | [UI 5.0.0.1156] |
+| F12 | Confirm restore hon hop | Chi entry Archived duoc restore; toast "Device log restored." (so luong thuc su doi = 1, dung "entry thuc su thay doi"). | [UI 5.0.0.1156] |
+| F13 | Undo sau Restore (bam icon Undo tren toast) | Log tro lai trang thai Archived. | [UI 5.0.0.1156] |
+| F14 | Undo sau Archive (bam icon Undo tren toast) | Log tro lai Active (chu thuong). | [UI 5.0.0.1156] |
+| F15 | Dialog "Confirm restore" (2 log Archived, dung Select All trong view Archived) | "2 archived log entries will be restored." / "Are you sure ...". Toast "2 device log entries restored." Archived view ve rong. | [UI 5.0.0.1156] |
+| F16 | Search khi Status khong loc | Tu khoa "warrant" -> 4 of 4, gom 2 log Archived. | [UI 5.0.0.1156] |
+| F17 | Search khi Status = Active | Cung tu khoa -> 2 of 2, khong co log Archived (R7 dat). | [UI 5.0.0.1156] |
+| F18 | Export (icon download) | Menu 2 muc: **CSV** va **Excel**. Chua tai file (can phep tai file). Icon bi disable khi list rong. | [UI 5.0.0.1156] |
+| F19 | Chon Select All khi list dang tai (view Archived dang load, skeleton) | Header hien "7 item(s) selected" (so luong cua view cu) kem nut Archive; sau khi list tai xong selection bi reset. **Rui ro:** thao tac khi list chua tai co the tac dong len selection cu. Chua kiem tra xem bam Archive luc do co tac dong khong (khong thu). | [UI 5.0.0.1156] |
+| F20 | Audit: Reports > Audit Logs > Record Management (Entity Types filter mac dinh chi "Broadcast Event"; phai chon All) | Event Name "Archive Device Log Entries" / "Restore Device Log Entries"; Event Description "Log entry for each time a user archives a Device Log entry." / "...restores an archived Device Log entry."; Entity Type "Smartphone"; Entity Name = ten device; cot khac: Username, Additional Information, IP Address, Session ID, Date/Time. | [UI 5.0.0.1156] |
+| F21 | Audit Additional Information | Archive 1: "Archived device log entry. Log ID: [id] - [description]." Archive nhieu: "Archived 2 device log entries. Log ID: [id] - [desc], Log ID: [id] - [desc]." Restore 1: "Restored device log entry. Log ID: [id] - [desc]." (khop L8-L10, bug 161782). | [UI 5.0.0.1156] |
+| F22 | Audit va Undo | 5 hanh dong commit (Archive 1, Restore 1, Archive 2, Restore hon hop 1, Archive 1) tao dung 5 dong; **4 thao tac Undo (restore->archive, archive->active, ...) khong tao dong audit nao** (khop L11, bug 161810). Luu y: audit cung gom record cua tester khac tren device khac (khong lien quan). | [UI 5.0.0.1156] |
+| F23 | Reports & Analytics > Logs | Cot: Device Name, Date, Day, Message, Direction, Source, Target ID, ID; 2 filter mac dinh; khong thay Archived/Status. Tim "warrant expiration" voi filter mac dinh -> No results found (filter mac dinh khong gom ngay/thiet bi cua log nay). **Chua xac minh** R8 (loai Archived cho user khong co quyen). | [UI 5.0.0.1156] |
+
+**Chua quet:** user khong co quyen Archive (R6, R8, R9, U2, U7), role predefined (Archive disabled), file Export CSV/Excel (Status column, Date Range, Create time, SRA format), snackbar mobile (162110, 162128, 162130), Dark Mode/Light Theme/layout (X1-X7), phan trang nhieu trang va Select All qua nhieu trang (Q5), log moi den realtime (B13, B14), nut Show/Hide Column (da xac nhan khong co), "Archived" Quick Actions column (Q10: hien tai chi la menu more_vert). Cac muc nay van la `[REQ ADO]`/NOT TESTED o muc 2-3, 5.
 
 **Ghi chu cho ChatGPT:** nhieu element chinh (checkbox, menu item, chip Type/Direction, nut Clear All, Quick Action menu) **khong co data-testid** tren build nay; dung aria-label/role/text nhu bang tren.
 
@@ -180,8 +209,11 @@ Account hien thi: "Vu Nguyen Testing' User 23" (Avatar menu). Device: `00 Vu Web
 | Q6 | Gioi han: so entry toi da cho mot lan bulk Archive/Restore? Quy tac ve Undo khi toast het han hoac user chuyen trang? | B4, B7 | Logan Herrera / chua hoi | |
 | Q7 | Date Range hien tai: sau khi clear Date Range, Export dung gia tri nao (bug 161934 mo ta "Date Range filter should show blank")? Co mot thong nhat Export luon theo filter dang ap? | B17 | Logan Herrera / chua hoi | |
 | Q8 | Pham vi san pham: story ap dung Plus, Track, Protect, Collect, AFP. Chi test 360 Plus tren QA la du? | Pham vi | Vu Nguyen / chua hoi | |
-| Q9 | Cot Status (Active/Archived) khong thay trong Device > Log o build 5.0.0.1156 voi account co quyen Archive khi chi co log Active (9 dong). Cot chi hien khi co Archived, hay khi Status filter bi clear, hay bi thieu? (spec 160257: cot Status hien cho user co Archive Records) | U4, B1, S2 | Logan Herrera / chua hoi (can xac nhan bang du lieu Archived truoc) | |
-| Q10 | Spec 160257 mo ta cot Quick Actions rieng (Archive/Restore tren hang) va toolbar "Restore selected records"; UI hien tai chi co menu more_vert (1 muc "Archive") va 1 nut toolbar Archive. Menu more_vert chinh la Quick Actions? Restore xuat hien o dau (menu dong Archived, toolbar khi chon Archived)? | U5-U7, S4, S5 | Logan Herrera / chua hoi | |
+| Q9 | Cot Status (Active/Archived) **khong ton tai** trong Device > Log o build 5.0.0.1156, ke ca khi co log Archived va khi Status filter bi clear (F2); log Archived chi khac bang chu nghieng xam. Spec 160257 mo ta cot Status (Active, Archived) cho user co Archive Records. Day la thay doi co chu y (dung chu nghieng thay cot) hay thieu? | U4, B1, S2, F2 | Logan Herrera / chua hoi | |
+| Q10 | Spec 160257 mo ta cot Quick Actions rieng (Archive/Restore) va tooltip/nut toolbar "Archive selected records"/"Restore selected records"; UI that dung menu more_vert (1 muc Archive hoac Restore theo trang thai, F1, F3) va nut toolbar Archive/Restore theo selection (F5-F7). Menu more_vert chinh la "Quick Actions"? Co can cot rieng? Tooltip toolbar Restore la gi (chua do)? | U5-U7, S4, S5 | Logan Herrera / chua hoi | |
+| Q12 | Archive/Restore don le (menu hang) khong co dialog confirm, chi toolbar bulk co confirm (F1, F4, F8). Spec 160257 chi noi confirm cho "Bulk Confirmation" (khop). Xac nhan hanh vi nay la dung? | B3, B5 | Logan Herrera / chua hoi | |
+| Q13 | Toast Undo: icon la `restore` o toast Archive va `archive` o toast Restore (F1, F4, F10); spec: "Archive: standard Archive icon; Restore: standard Restore icon". Icon dang hien thi la icon cua hanh dong Undo hay cua hanh dong vua lam? | R13 | Logan Herrera / chua hoi | |
+| Q14 | Chon Select All trong luc list chua tai xong (skeleton) hien "7 item(s) selected" voi toolbar Archive (F19), roi bi reset khi list tai xong. Day co the bi tac dong nham len selection cu? Hanh vi mong doi khi chon luc dang tai? | B8, Q5 | Logan Herrera / chua hoi | |
 | Q11 | Role "Site Custom Viewer" dang co Devices Archive = All, trong khi custom role moi mac dinh None. Day la du lieu cu hay role mac dinh cua workspace? Co duoc dung lam du lieu test khong? | K5, B22 | Vu Nguyen / chua hoi | |
 
 ## 7. Known bugs / exclusions (tat ca 45 bug Closed; State doc live 2026-11-17, Rev khop dossier)

@@ -928,6 +928,7 @@ Reports/Broadcast_Templates_Clarification_Probe_20261117.md	18	Side observations
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	23	Test data
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	26	Round 2 (data created, authorized by user) — 2026-11-17, build 5.0.0.1152
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	37	Round 3 (UI + network, build 5.0.0.1152) — 2026-11-17
+Reports/Broadcast_Templates_Clarification_Probe_20261117.md	50	Round 4 — build 5.0.0.1156 (build changed from 1152 during the session; Avatar > About re-read 2026-11-17)
 Reports/Claude_Code_QA_Tools_Recommendations.md	6	1. Existing environment audit (VERIFIED on this machine)
 Reports/Claude_Code_QA_Tools_Recommendations.md	21	2. Research summary (official sources)
 Reports/Claude_Code_QA_Tools_Recommendations.md	34	3. Evaluation and overlap decisions
@@ -1039,15 +1040,16 @@ Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices >
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	2. UI inventory (tu mo ta task; chua doi chieu UI that)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	76	2A. UI scan 2026-11-17, build 5.0.0.1156 (chi doc; tag [UI 5.0.0.1156])
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	113	3. Behavior (hanh dong -> ket qua)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	140	4. Business logic and rules
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	160	5. UX / layout (chua do; ADO bug da dong lien quan)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	172	6. Open questions (gui BA)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	187	7. Known bugs / exclusions (tat ca 45 bug Closed; State doc live 2026-11-17, Rev khop dossier)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	238	8. Coverage checklist
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	241	9. Test case candidates
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	244	10. QA knowledge
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	255	Ghi chu nguon
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	109	2B. Full flow Archive/Restore, 2026-11-17, build 5.0.0.1156 (UI that, co thay doi trang thai)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	142	3. Behavior (hanh dong -> ket qua)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	169	4. Business logic and rules
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	189	5. UX / layout (chua do; ADO bug da dong lien quan)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	201	6. Open questions (gui BA)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	219	7. Known bugs / exclusions (tat ca 45 bug Closed; State doc live 2026-11-17, Rev khop dossier)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	270	8. Coverage checklist
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	273	9. Test case candidates
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	276	10. QA knowledge
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	287	Ghi chu nguon
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	1	Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	1. Requirement baseline
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	45	2. UI inventory (build 1100)
