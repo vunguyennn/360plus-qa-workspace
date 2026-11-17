@@ -45,3 +45,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-17 ICT | 5.0.0.1158 | Claude (Avatar > About) | Build changed again (1156 -> 1158) during Broadcast Templates verification; frontend toast 'New update available' seen mid-test |
 | 2026-11-17 ICT | 5.0.0.1158 | Claude (Avatar > About) | Task 163871 acceptance test start |
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | Bug 163818 retest (PLUS-6393 template expands Recipient Lists) |
+| 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | Re-check before filing new bug 'Review: All N recipients text ignores selected channels' (163841 follow-up); earlier retests of 163838/163841/Collects download ran on 1158 |
