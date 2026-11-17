@@ -1101,6 +1101,16 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open
+Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
+Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	1	Spec Pack: Projects > [Project] > Export Project Data (Story 160235, PLUS-4881 R5.0)
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	22	1. Requirement baseline
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	50	3. Behavior (action -> result)
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	62	4. Business logic and rules
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	71	5. UX / layout
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	77	6. Open questions
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	92	7. Known bugs (all Closed except 162308 New; states as of the last ADO sync, VERIFIED-ADO 2026-11-13)
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	95	10. QA knowledge
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	1	Open Questions - Archive Device Log (DLA)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	12	Summary
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	21	Open Questions Register

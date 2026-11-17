@@ -13,8 +13,15 @@ $tok = @{
   '{PRIV}' = 'Signed in with the privileged QA account (Devices > Archive = All).'
   '{NONE}' = 'Signed in as a QA user whose only role is AI_QA_TEST_DLA_ArchiveNone (Site Custom Security Role, Devices > Archive = None; To be prepared by QA owner).'
 }
+# Per-suite tokens/macros in the source file:  TOKEN: {X} = value   and   MACRO: @name = step 1 || step 2 || ...
+$userMacro = @{}
+foreach ($l in $lines) {
+  if ($l -match '^TOKEN:\s*(\{\w+\})\s*=\s*(.+)$') { $tok[$Matches[1]] = $Matches[2].Trim() }
+  elseif ($l -match '^MACRO:\s*(@\w+)\s*=\s*(.+)$') { $userMacro[$Matches[1]] = @($Matches[2] -split '\s*\|\|\s*') }
+}
 function Expand([string]$s) { foreach ($k in $tok.Keys) { $s = $s.Replace($k, $tok[$k]) }; $s }
 function Macro([string]$m) {
+  if ($userMacro.ContainsKey($m)) { $r = @(); foreach ($x in $userMacro[$m]) { if ($x -match '^@\w+$') { $r += Macro $x } else { $r += $x } }; return $r }
   switch -regex ($m) {
     '^@nav (\w+)$' { $d = Expand ('{' + $Matches[1] + '}'); return @('Click "Manage" in the application navigation.', 'Click "Devices".', "Click the device `"$d`" in the Devices list.", 'Click the "Log" tab.') }
     '^@filter$' { return @('Click the filter button above the grid ("1 filter applied" or "Filter") to open the Filters panel.') }
@@ -53,6 +60,7 @@ function Flush {
 }
 foreach ($l in $lines) {
   if ($l -match '^#(?!#)' -or -not $l.Trim()) { continue }
+  if ($l -match '^(TOKEN|MACRO):') { continue }
   if ($l -match '^PREFIX:\s*(\S+)') { $prefix = $Matches[1]; continue }
   if ($l -match '^SPEC:\s*(.+)$') { $spec = $Matches[1].Trim(); continue }
   if ($l -match '^@@\s*(.+)$') { Flush; $grp = $Matches[1].Trim(); [void]$rows.Add(@($grp, '', '', '', '', '', '', '', '', '')); continue }

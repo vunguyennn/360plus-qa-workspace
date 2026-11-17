@@ -1,0 +1,2024 @@
+# TC-EPD source (Claude, V3.5 rules, 2026-11-17). Built by knowledge/tools/build_tc_xlsx.ps1. Format: see DLA_Claude/DLA_cases_src.txt header.
+PREFIX: TC-EPD-
+SPEC: Export_Project_Data_SpecPack.md
+TOKEN: {PV} = 00 Vu Web Plus Project 02/03/23 &
+TOKEN: {P} = AI_QA_TEST_EPD_Project01
+TOKEN: {PE} = AI_QA_TEST_EPD_Empty01
+TOKEN: {T} = AI_QA_TEST_EPD_Template01
+TOKEN: {ADM} = Signed in with the QA account whose role has Project Actions = All and can save export templates.
+TOKEN: {DL} = Downloading the package needs explicit QA approval (file name, source, size); do not commit exported content.
+MACRO: @proj = Click the Projects item in the application navigation (it shows the workspace Project Plural Name). || Click the project "{PV}" in the Projects list.
+MACRO: @projP = Click the Projects item in the application navigation (it shows the workspace Project Plural Name). || Click the project "{P}" in the Projects list.
+MACRO: @open = @proj || Click the "Export Project Data" icon button to the left of the Quick Actions menu.
+MACRO: @openP = @projP || Click the "Export Project Data" icon button to the left of the Quick Actions menu.
+MACRO: @toFormats = In "Data Sections", tick "Project Details". || Click "Next".
+MACRO: @toPreview = @toFormats || Tick "CSV". || Click "Next".
+MACRO: @zip = Click "Export". || Wait until the package is downloaded or listed as ready in Activity, then download it. || Extract the ZIP (enter the password if the workspace protects exports) and list its folders and files.
+
+@@ Export Project Data - Entry points: the rows below contain the Entry point test cases (Projects list quick action, project-level icon, tooltip, modal start step)
+
+## High | Navigation | Verify the Projects list Quick Actions item "Export Project Data" opens the workflow for that project
+R: Project; {PV} (existing QA project).
+C: {ADM} Projects list.
+I: Quick Actions > Export Project Data.
+U: Cleanup: Click "Cancel" in the modal; nothing exported.
+S: Click the Projects item in the application navigation (it shows the workspace Project Plural Name).
+S: Click the Quick Actions (more) button on the row of project "{PV}".
+S: Click "Export Project Data".
+E: 1. A modal titled "Export Project Data" opens for project "{PV}".
+E: 2. The modal shows the Configure step first.
+Src: R1, R3 | sec 1
+AE: 1=R1; 2=R3
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu item and modal title are stable texts.
+SR: Priority High; main entry point of the feature (R1).
+CL: Cancel - nothing exported
+
+## Medium | UI | Verify the Projects list Quick Actions menu keeps Assign Team and Delete next to Export Project Data
+R: Project; {PV} (existing QA project).
+C: {ADM} Projects list.
+I: None.
+U: Cleanup: Press Escape; no action chosen.
+S: Click the Projects item in the application navigation (it shows the workspace Project Plural Name).
+S: Click the Quick Actions (more) button on the row of project "{PV}".
+E: 1. The menu contains "Export Project Data", "Assign Team" and "Delete".
+Src: R1 | sec 1
+AE: 1=R1
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static menu inventory.
+CL: None - menu closed
+
+## High | Navigation | Verify the project-level "Export Project Data" icon is left of Quick Actions and opens the workflow
+R: Project; {PV} (existing QA project).
+C: {ADM} Project detail page.
+I: None.
+U: Cleanup: Click "Cancel"; nothing exported.
+S: @proj
+S: Hover over the export icon button to the left of the Quick Actions (more) button.
+S: Click that icon button.
+E: 1. The icon button is shown to the left of the Quick Actions menu and its hover text reads "Export Project Data" (or "Export [Project Singular Name] Data" when the name is customised).
+E: 2. Clicking it opens the "Export Project Data" modal on the Configure step.
+Src: R2, R3, 161555, 161726 | sec 1, sec 7
+AE: 1=R2,161555,161726; 2=R3
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Tooltip text and placement can be read from the DOM.
+SR: Priority High; visible project-level entry point (R2, past defect 161555).
+CL: Cancel - nothing exported
+
+## Medium | UI | Verify the export icon tooltip uses the configured Project Singular Name
+R: Project; {PV}; Project Singular Name as configured in Settings > Customize (read in step 1-3).
+C: {ADM}
+I: None.
+U: Cleanup: None - read-only.
+S: Click "Settings" in the application navigation.
+S: Click "Customize".
+S: Read the configured Project Singular Name.
+S: @proj
+S: Hover over the export icon button left of the Quick Actions menu.
+E: 1. The tooltip reads "Export <Project Singular Name> Data" with the name read in step 3.
+Src: R2, 161726 | sec 1, sec 7
+AE: 1=161726
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text comparison with the setting value.
+CL: None - read-only
+
+## Medium | UI | Verify the export icon is available on every applicable project detail page
+R: Project; {PV}.
+C: {ADM} Project detail.
+I: Visit each project detail tab.
+U: Cleanup: None - read-only.
+S: @proj
+S: Click each tab of the project detail page in turn.
+S: On each tab, look for the export icon button left of the Quick Actions menu.
+E: 1. NEEDS CLARIFICATION: Q-009 - bug 161653 requires the icon on "the applicable Project Detail pages" but does not list them.
+Src: 161653, X2 | sec 5, sec 7
+AE: 1=161653,Q-009
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Page list undefined.
+CL: None - read-only
+Q: Q-009
+
+## High | UI | Verify the workflow opens on Configure with the steps Configure, Formats, Preview and no Method step
+R: Project; {PV}.
+C: {ADM}
+I: None.
+U: Cleanup: Cancel.
+S: @open
+E: 1. The stepper shows exactly Configure, Formats and Preview, with Configure active.
+E: 2. No "Method" step is shown.
+Src: R3 | sec 1
+AE: 1=R3; 2=R3
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static stepper inventory.
+SR: Priority High; R3 removes the Method step.
+CL: Cancel - nothing exported
+
+## Medium | UI | Verify Smart Search does not overlap the Export Project Data dialog
+R: Project; {PV}.
+C: {ADM} modal open.
+I: Smart Search opened with Ctrl+K.
+U: Cleanup: Escape; Cancel.
+S: @open
+S: Press Ctrl+K to open Smart Search.
+E: 1. The Export Project Data dialog stays fully visible and is not covered by the Smart Search panel.
+Src: B7, 161723 | sec 3, sec 7
+AE: 1=161723
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Overlap check needs bounding boxes or visual review.
+CL: Escape; Cancel
+
+@@ Export Project Data - Reference Template: the rows below contain the Reference Template test cases (default, list content, pre-population, independence from the saved template)
+
+## Medium | UI | Verify Reference Template defaults to "No Reference Template" with the instruction text
+R: Project; {PV}.
+C: {ADM}
+I: None.
+U: Cleanup: Cancel.
+S: @open
+S: Look at the Reference Template field.
+E: 1. The instruction reads "Choose a saved export template.".
+E: 2. The field shows "No Reference Template".
+Src: R4, 161582, 161733 | sec 1, sec 7
+AE: 1=R4,161582; 2=161733
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static texts.
+CL: Cancel - nothing exported
+
+## Medium | Functional | Verify the Reference Template list shows every Export Template the user may use
+R: Export templates; the list in Settings > Templates > Export Templates (at least one template exists).
+C: {ADM}
+I: None.
+U: Cleanup: Cancel; nothing changed.
+S: Click "Settings" in the application navigation.
+S: Click "Templates", then "Export Templates", and record the names of all templates.
+S: @open
+S: Open the Reference Template list.
+E: 1. The list contains every template name recorded in step 2, plus "No Reference Template".
+Src: R4, 161735 | sec 1, sec 7
+AE: 1=161735
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Set comparison of names.
+CL: Cancel - nothing exported
+
+## High | Functional | Verify selecting a Reference Template pre-populates sections, reports, device filter, date range and formats
+R: Export template; {T} (To be prepared: sections Devices, Reports; reports Alerts and Events; Device Filters = All devices in this project; Date Range = Last 30 Days; formats CSV and JSON).
+C: {ADM} project {PV}.
+I: Reference Template = {T}.
+U: QA owner prepares {T}; Cleanup: Cancel; delete {T} after the suite.
+S: @open
+S: Select "{T}" in Reference Template.
+S: Click "Next".
+E: 1. Data Sections show Devices and Reports ticked and "2 of 11 selected".
+E: 2. Reports to Include show Alerts and Events ticked; Device Filters = "All devices in this project"; Date Range = "Last 30 Days".
+E: 3. On the Formats step CSV and JSON are ticked.
+Src: R5, 161828 | sec 1, sec 7
+AE: 1=R5; 2=R5,161828; 3=R5
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic once the template exists.
+SR: Priority High; wrong pre-population exports the wrong data.
+CL: Cancel; delete {T} after the suite
+
+## Medium | Functional | Verify a Reference Template with Specific devices shows the selected device count
+R: Export template; AI_QA_TEST_EPD_Template02 (To be prepared: Reports + Specific devices = one device of {PV}).
+C: {ADM} project {PV}.
+I: Reference Template = AI_QA_TEST_EPD_Template02.
+U: QA owner prepares the template; Cleanup: Cancel; delete it after the suite.
+S: @open
+S: Select "AI_QA_TEST_EPD_Template02" in Reference Template.
+E: 1. Device Filters = "Specific devices" and the Devices field reads "1 device selected".
+E: 2. Opening the Devices list shows the template's device ticked.
+Src: R10, B2, 161641, 161848 | sec 1, sec 3, sec 7
+AE: 1=161641,161848; 2=161641
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic.
+CL: Cancel; delete the template after the suite
+
+## High | Functional | Verify changing a pre-populated configuration does not change the saved template
+R: Export template; {T} (To be prepared, see TC-EPD-010).
+C: {ADM} project {PV}.
+I: Reference Template = {T}; untick "Devices".
+U: Cleanup: Cancel; nothing exported.
+S: @open
+S: Select "{T}" in Reference Template.
+S: Untick "Devices" in Data Sections.
+S: Click "Cancel".
+S: Click "Settings", then "Templates", then "Export Templates", and open "{T}".
+E: 1. The saved template {T} still includes the Devices section.
+Src: R6 | sec 1
+AE: 1=R6
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Compare template content before/after.
+SR: Priority High; silent template edits would change later exports (R6).
+CL: Close the template without saving
+
+## Medium | Functional | Verify switching back to "No Reference Template" lets the user configure and continue
+R: Export template; {T}.
+C: {ADM} project {PV}.
+I: Reference Template = {T}, then "No Reference Template"; Data Sections = Project Details.
+U: Cleanup: Cancel.
+S: @open
+S: Select "{T}" in Reference Template.
+S: Select "No Reference Template".
+S: Tick "Project Details" if it is not ticked.
+S: Click "Next".
+S: Tick "CSV" and click "Next".
+E: 1. The Formats step and then the Preview step open (no reference-template validation error).
+E: 2. "Export" is enabled on Preview.
+Src: B1, 161587, 161823 | sec 3, sec 7
+AE: 1=161587,161823; 2=161823
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic.
+CL: Cancel - nothing exported
+
+@@ Export Project Data - Save as Template: the rows below contain the Save as Template test cases (visibility by permission, new template, unique name, modified reference)
+
+## High | Permission | Verify "Save as Template" is shown to a user allowed to save export templates
+R: Project; {PV}.
+C: {ADM}
+I: None.
+U: Cleanup: Cancel.
+S: @open
+S: Look at the Reference Template area.
+E: 1. A "Save as Template" text button is shown in the Reference Template area.
+Src: R7 | sec 1
+AE: 1=R7
+Ph: 5
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Presence check.
+SR: Priority High; permission-controlled action.
+CL: Cancel - nothing exported
+X: Exact permission setting: Q-001.
+
+## High | Permission | Verify "Save as Template" is hidden from a user without template-save permission
+R: Security role; AI_QA_TEST_EPD_NoTemplateRole (To be prepared: can export project data, cannot save export templates).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_NoTemplateRole.
+I: None.
+U: QA owner prepares role and user (Q-001); Cleanup: Cancel.
+S: @open
+S: Look at the Reference Template area and at Preview (tick "Project Details", click "Next", tick "CSV", click "Next").
+E: 1. "Save as Template" is not shown on Configure or Preview.
+Src: R7, 161900 | sec 1, sec 7
+AE: 1=R7,161900
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared role.
+SR: Priority High; unauthorised template creation (past defect 161900).
+CL: Cancel - nothing exported
+Q: Q-001
+
+## High | Functional | Verify "Save as Template" creates a new template with the current setup only
+R: Export template; AI_QA_TEST_EPD_Template_Save01 (synthetic, created by this test).
+C: {ADM} project {PV}.
+I: Data Sections = Devices, Notes; template name = AI_QA_TEST_EPD_Template_Save01.
+U: Creates a test template; Cleanup: delete AI_QA_TEST_EPD_Template_Save01 in Settings > Templates > Export Templates.
+S: @open
+S: Tick "Devices" and "Notes" in Data Sections.
+S: Click "Save as Template".
+S: Type "AI_QA_TEST_EPD_Template_Save01" as the template name and confirm the save.
+S: Open the Reference Template list.
+E: 1. "AI_QA_TEST_EPD_Template_Save01" is listed in Reference Template.
+E: 2. Selecting it pre-populates Devices and Notes only; no project data is stored in the template (it has no export files).
+Src: R7 | sec 1
+AE: 1=R7; 2=R7
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Save dialog fields unknown (Q-006).
+SR: Priority High; core template creation path.
+CL: Delete the created template
+Q: Q-006
+
+## Medium | Validation | Verify Save as Template rejects a template name that already exists
+R: Export template; {T} (existing name).
+C: {ADM} project {PV}.
+I: Template name = {T}.
+U: Cleanup: Cancel the save dialog and the modal.
+S: @open
+S: Tick "Project Details".
+S: Click "Save as Template".
+S: Type "{T}" as the template name and confirm.
+E: 1. A validation message about the existing name is shown and no second template named {T} is created.
+Src: R7, 161569 | sec 1, sec 7
+AE: 1=161569
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Template count before/after.
+CL: Cancel
+X: Exact message text not supplied (Q-006).
+
+## Medium | Functional | Verify Save as Template from a modified Reference Template saves a new template and leaves the original unchanged
+R: Export templates; {T} and AI_QA_TEST_EPD_Template_Save02 (created by this test).
+C: {ADM} project {PV}.
+I: Reference Template = {T}; untick "Devices"; save as AI_QA_TEST_EPD_Template_Save02.
+U: Cleanup: delete AI_QA_TEST_EPD_Template_Save02.
+S: @open
+S: Select "{T}" in Reference Template.
+S: Untick "Devices".
+S: Click "Save as Template", type "AI_QA_TEST_EPD_Template_Save02" and confirm.
+S: Open "{T}" and "AI_QA_TEST_EPD_Template_Save02" in Settings > Templates > Export Templates.
+E: 1. AI_QA_TEST_EPD_Template_Save02 exists without the Devices section.
+E: 2. {T} still includes Devices.
+Src: R6, R7 | sec 1
+AE: 1=R7; 2=R6,R7
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Template comparison.
+CL: Delete AI_QA_TEST_EPD_Template_Save02
+
+@@ Export Project Data - Data Sections: the rows below contain the Data Sections test cases (list, required selection, counter, Select All, None, permissions)
+
+## Medium | UI | Verify Data Sections lists the 11 sections in alphabetical order with the instruction text
+R: Project; {PV}.
+C: {ADM}
+I: None.
+U: Cleanup: Cancel.
+S: @open
+E: 1. The instruction reads "Select the data sections to include.".
+E: 2. The checkboxes are, in order: Alerts, Collects, Devices, Files, Map Elements, Members, Notes, Project Details, Reports, Targets and Images, Warrants.
+Src: R8, 161582, 161589 | sec 1, sec 7
+AE: 1=R8,161582; 2=R8,161589
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static set and order.
+CL: Cancel
+X: Static inventory: one exact set-level assertion. Custom names may replace "Targets"/"Members" (TC-EPD-058).
+
+## High | Validation | Verify Next on Configure is disabled until at least one data section is selected
+R: Project; {PV}.
+C: {ADM} no section ticked.
+I: Tick "Project Details".
+U: Cleanup: Cancel.
+S: @open
+S: Click "None" in Data Sections if any section is ticked.
+S: Tick "Project Details".
+E: 1. With no section ticked, "Next" is disabled.
+E: 2. After ticking "Project Details", "Next" is enabled.
+Src: R8 | sec 1
+AE: 1=R8; 2=R8
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Button state.
+SR: Priority High; required-selection rule.
+CL: Cancel
+
+## Medium | Functional | Verify the Data Sections counter shows the number selected out of 11
+R: Project; {PV}.
+C: {ADM}
+I: Tick Alerts, Devices, Notes.
+U: Cleanup: Cancel.
+S: @open
+S: Click "None".
+S: Tick "Alerts", "Devices" and "Notes".
+E: 1. The counter reads "3 of 11 selected".
+Src: R8 | sec 1
+AE: 1=R8
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text check.
+CL: Cancel
+
+## Medium | Functional | Verify Select All ticks all 11 sections and shows Report Configuration
+R: Project; {PV}.
+C: {ADM}
+I: Select All.
+U: Cleanup: Cancel.
+S: @open
+S: Click "Select All" in Data Sections.
+E: 1. All 11 sections are ticked and the counter reads "11 of 11 selected".
+E: 2. The Report Configuration section is shown below Data Sections.
+Src: R8, R9 | sec 1
+AE: 1=R8; 2=R9
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+
+## Medium | Functional | Verify None clears all sections and disables Next
+R: Project; {PV}.
+C: {ADM}
+I: Select All, then None.
+U: Cleanup: Cancel.
+S: @open
+S: Click "Select All".
+S: Click "None".
+E: 1. No section is ticked and the counter reads "0 of 11 selected".
+E: 2. "Next" is disabled and Report Configuration is hidden.
+Src: R8, R9 | sec 1
+AE: 1=R8; 2=R8,R9
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+X: Derivation: the counter format "N of 11 selected" with N = 0; Next rule and Report Configuration visibility from R8/R9.
+
+## Medium | Permission | Verify data sections the user cannot view are hidden
+R: Security role; AI_QA_TEST_EPD_NoNotesRole (To be prepared: export allowed, Notes View = None).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_NoNotesRole.
+I: None.
+U: QA owner prepares role and user; Cleanup: Cancel.
+S: @open
+E: 1. "Notes" is not listed in Data Sections and the counter total excludes it.
+Src: R23, 161899 | sec 1, sec 7
+AE: 1=161899
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared role.
+CL: Cancel
+
+@@ Export Project Data - Report Configuration: the rows below contain the Report Configuration test cases (visibility, reports list, required report, device filters, date range)
+
+## High | UI | Verify Report Configuration appears only while Reports is selected
+R: Project; {PV}.
+C: {ADM}
+I: Tick, then untick "Reports".
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+S: Untick "Reports".
+E: 1. Before ticking Reports, no Report Configuration section is shown.
+E: 2. After ticking Reports, Report Configuration is shown below Data Sections.
+E: 3. After unticking Reports, Report Configuration is hidden again.
+Src: R9, 161665 | sec 1, sec 7
+AE: 1=R9; 2=R9; 3=R9,161665
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Visibility toggle.
+SR: Priority High; report settings must exist only when reports are exported.
+CL: Cancel
+
+## Medium | UI | Verify Reports to Include lists the 13 reports
+R: Project; {PV}.
+C: {ADM} Reports ticked.
+I: None.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+E: 1. Reports to Include lists Alerts, Chat, Collects Detail, Collects Summary, Common Stops, Device Forward, Events, History, Live Links, LBS, Log, RF Survey, Stops.
+Src: R9 | sec 1
+AE: 1=R9
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static set.
+CL: Cancel
+X: Static inventory: one exact set-level assertion. Reports hidden by role or workspace type: TC-EPD-091, TC-EPD-095.
+
+## High | Validation | Verify the user cannot continue with Reports included and no report selected
+R: Project; {PV}.
+C: {ADM}
+I: Reports ticked; Reports to Include = None.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+S: Click "None" in Reports to Include.
+E: 1. "Next" is disabled while no report is selected.
+E: 2. Ticking "Events" enables "Next".
+Src: R9, 161568 | sec 1
+AE: 1=R9; 2=R9
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Button state.
+SR: Priority High; required-selection rule for reports.
+CL: Cancel
+X: Derivation: R9 requires at least one report; the Configure Next button is the only continue control (same pattern as sections and as bug 161568 for templates).
+
+## Medium | Functional | Verify the reports counter, Select All and None
+R: Project; {PV}.
+C: {ADM} Reports ticked.
+I: Select All, None, then tick Events and Log.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+S: Click "Select All" in Reports to Include.
+S: Click "None" in Reports to Include.
+S: Tick "Events" and "Log".
+E: 1. After Select All the counter reads "13 of 13 selected".
+E: 2. After None the counter reads "0 of 13 selected".
+E: 3. After ticking two reports the counter reads "2 of 13 selected".
+Src: R9 | sec 1
+AE: 1=R9; 2=R9; 3=R9
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text checks.
+CL: Cancel
+
+## Medium | UI | Verify Device Filters options
+R: Project; {PV}.
+C: {ADM} Reports ticked.
+I: Open Device Filters.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+S: Open "Device Filters".
+E: 1. The options are "All devices in this project", "Specific devices" and "No device filter" (single select).
+Src: R10 | sec 1
+AE: 1=R10
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static set.
+CL: Cancel
+
+## High | Functional | Verify Specific devices shows a searchable Devices field with a selected count
+R: Project; {PV} (has at least two devices).
+C: {ADM} Reports ticked.
+I: Device Filters = Specific devices; tick two devices.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+S: Select "Specific devices" in Device Filters.
+S: Open the "Devices" field.
+S: Tick the first two devices in the list.
+E: 1. The Devices field is shown with placeholder "Select devices" and its list has a search field.
+E: 2. After ticking two devices the field reads "2 devices selected" (not device names).
+Src: R10, 161848, 161857 | sec 1, sec 7
+AE: 1=R10,161857; 2=R10,161848
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+SR: Priority High; device scoping of reports (R10).
+CL: Cancel
+
+## Medium | Functional | Verify the device search narrows the Specific devices list
+R: Project; {PV}; device "00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset" (existing device).
+C: {ADM} Specific devices list open.
+I: Search = Vu Target 2.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports" and select "Specific devices".
+S: Open the "Devices" field.
+S: Type "Vu Target 2" into its search field.
+E: 1. Only devices whose names contain "Vu Target 2" are listed.
+Src: R10, 161857 | sec 1, sec 7
+AE: 1=161857
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: List filtering.
+CL: Cancel
+X: Derivation: a search field (161857) narrows the list to matching names.
+
+## Medium | UI | Verify Date Range options and default Project Duration
+R: Project; {PV}.
+C: {ADM} Reports ticked.
+I: Open Date Range.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+S: Open "Date Range".
+E: 1. Before opening, Date Range shows "Project Duration".
+E: 2. The options are Project Duration, Last 7 Days, Last 30 Days, Last 90 Days, Custom Range.
+Src: R11 | sec 1
+AE: 1=R11; 2=R11
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static set.
+CL: Cancel
+
+## Medium | UI | Verify the Project Duration info tooltip shows the project start and end dates
+R: Project; {PV}; its Start Date and End Date as shown on the project Overview.
+C: {ADM}
+I: Hover the Project Duration info icon.
+U: Cleanup: Cancel.
+S: @proj
+S: Record the project Start Date and End Date shown on the project Overview.
+S: Click the "Export Project Data" icon button and tick "Reports".
+S: Hover over the info icon next to Date Range.
+E: 1. The tooltip shows the Start Date and End Date recorded in step 3.
+Src: R11, 161745, 161711 | sec 1, sec 7
+AE: 1=161745,161711
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text comparison.
+CL: Cancel
+
+## Medium | Functional | Verify Custom Range shows Start Date and End Date with a calendar picker
+R: Project; {PV}.
+C: {ADM} Reports ticked.
+I: Date Range = Custom Range.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+S: Select "Custom Range" in Date Range.
+S: Click the calendar icon of the date field.
+E: 1. Start Date and End Date fields are shown.
+E: 2. A calendar picker opens and allows choosing dates.
+Src: R11, 161588 | sec 1, sec 7
+AE: 1=R11; 2=161588
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+
+## Medium | Validation | Verify Custom Range with an End Date before the Start Date
+R: Project; {PV}.
+C: {ADM} Custom Range.
+I: Start Date = 2026-11-10; End Date = 2026-11-01 (synthetic).
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports" and select "Custom Range".
+S: Enter Start Date 2026-11-10 and End Date 2026-11-01.
+E: 1. NEEDS CLARIFICATION: Q-005 - validation for an End Date before the Start Date (and empty or future dates) is not documented.
+Src: R11, Q5 | sec 1, sec 6
+AE: 1=Q-005
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Outcome undefined.
+CL: Cancel
+Q: Q-005
+
+## Medium | Validation | Verify a device-specific report with "No device filter"
+R: Project; {PV}.
+C: {ADM}
+I: Reports = Log; Device Filters = No device filter.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports", click "None" in Reports to Include and tick "Log".
+S: Select "No device filter".
+S: Click "Next", tick "CSV" and click "Next".
+E: 1. NEEDS CLARIFICATION: Q-007 - whether a report that needs a device is blocked, warned or exported empty when no device filter is set.
+Src: R10, Q7 | sec 1, sec 6
+AE: 1=Q-007
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Outcome undefined.
+CL: Cancel
+Q: Q-007
+
+@@ Export Project Data - Formats: the rows below contain the Formats test cases (step content, required format, Back, unsupported combinations)
+
+## High | UI | Verify the Formats step texts, groups and format options
+R: Project; {PV}.
+C: {ADM}
+I: Data Sections = Project Details.
+U: Cleanup: Cancel.
+S: @open
+S: @toFormats
+E: 1. The header reads "Choose export formats" with the instruction "Select one or more formats. Availability depends on the data included.".
+E: 2. "Common formats" lists CSV ("Best for data analysis and broad compatibility") and Excel ("Formatted workbook for review and reporting").
+E: 3. "Specialized formats" ("For integrations, GIS, and legacy systems") lists JSON ("Structured data for systems and integrations"), KML ("Map data for compatible GIS applications") and XML ("Structured interchange for legacy systems").
+Src: R13 | sec 1
+AE: 1=R13; 2=R13; 3=R13
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static texts.
+SR: Priority High; format selection drives what is generated.
+CL: Cancel
+X: Static inventory: one exact set-level assertion.
+
+## High | Validation | Verify Next on Formats is disabled until a format is selected and no "Select at least one format." text is shown
+R: Project; {PV}.
+C: {ADM}
+I: No format, then CSV.
+U: Cleanup: Cancel.
+S: @open
+S: @toFormats
+S: Tick "CSV".
+E: 1. With no format ticked, "Next" is disabled and the text "Select at least one format." is not shown.
+E: 2. After ticking CSV, "Next" is enabled.
+Src: R13, 161644 | sec 1, sec 7
+AE: 1=R13,161644; 2=R13
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Button state and text absence.
+SR: Priority High; required-selection rule.
+CL: Cancel
+
+## Medium | Navigation | Verify Back on Formats returns to Configure
+R: Project; {PV}.
+C: {ADM}
+I: Data Sections = Project Details.
+U: Cleanup: Cancel.
+S: @open
+S: @toFormats
+S: Click "Back".
+E: 1. The Configure step is shown again.
+Src: R13 | sec 1
+AE: 1=R13
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+
+## High | Validation | Verify an unsupported format for the configured sections blocks Export on Preview
+R: Project; {PV}.
+C: {ADM}
+I: A section/format combination that is not supported (from the format matrix, Q-002).
+U: Cleanup: Cancel.
+S: @open
+S: Tick only the section of the unsupported combination.
+S: Click "Next", tick only the unsupported format and click "Next".
+E: 1. Preview shows an Error / Blocking banner saying the selected format is not supported.
+E: 2. "Export" is disabled.
+Src: R14, 161853 | sec 1, sec 7
+AE: 1=161853; 2=R14,161853
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs the format matrix to pick the input.
+SR: Priority High; unsupported formats caused export failures (161853).
+CL: Cancel
+Q: Q-002
+
+@@ Export Project Data - Stepper and Cancel: the rows below contain the Stepper and Cancel test cases (locked steps, Cancel on each step)
+
+## High | Validation | Verify Formats and Preview steps cannot be opened before Configure is complete
+R: Project; {PV}.
+C: {ADM} no section ticked.
+I: Click the Formats and Preview step headers.
+U: Cleanup: Cancel.
+S: @open
+S: Click "None" in Data Sections.
+S: Click the "Formats" step header.
+S: Click the "Preview" step header.
+E: 1. The Configure step stays open after both clicks; Formats and Preview are disabled.
+Src: R18, 161584, 161645 | sec 1, sec 7
+AE: 1=161584,161645
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+SR: Priority High; skipping steps bypasses validation.
+CL: Cancel
+
+## Medium | Validation | Verify Preview cannot be opened from Formats before a format is selected
+R: Project; {PV}.
+C: {ADM}
+I: No format ticked.
+U: Cleanup: Cancel.
+S: @open
+S: @toFormats
+S: Click the "Preview" step header.
+E: 1. The Formats step stays open; Preview is disabled.
+Src: R18, 161645 | sec 1, sec 7
+AE: 1=161645
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+
+## Medium | Functional | Verify Cancel on Configure closes the workflow without exporting
+R: Project; {PV}.
+C: {ADM}
+I: Data Sections = Project Details; Cancel.
+U: Cleanup: None.
+S: @open
+S: Tick "Project Details".
+S: Click "Cancel".
+S: Open Activity (notification panel).
+E: 1. The modal closes and no download starts.
+E: 2. No new export item appears in Activity.
+Src: R12 | sec 1
+AE: 1=R12; 2=R12
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: None
+
+## Medium | Functional | Verify Cancel on Preview closes the workflow without exporting
+R: Project; {PV}.
+C: {ADM}
+I: Reach Preview; Cancel.
+U: Cleanup: None.
+S: @open
+S: @toPreview
+S: Click "Cancel".
+E: 1. The modal closes; no download starts and no export item appears in Activity.
+Src: R15 | sec 1
+AE: 1=R15
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: None
+
+@@ Export Project Data - Preview: the rows below contain the Preview test cases (layout, Ready, Warning, Error banners, Edit actions, summary cards)
+
+## High | UI | Verify the Preview layout: banner, review label, summary cards and actions
+R: Project; {P} (To be prepared with data in every section).
+C: {ADM}
+I: Sections = Project Details, Reports (report Events); format CSV.
+U: Cleanup: Cancel.
+S: @openP
+S: Tick "Project Details" and "Reports"; in Reports to Include click "None" and tick "Events".
+S: Click "Next", tick "CSV" and click "Next".
+E: 1. A validation banner is at the top, followed by the label "Review your configuration before exporting project data.".
+E: 2. Summary cards Reference Template, Data Configuration, Report Configuration, Formats and Export Package are shown; Export Package has no Edit action.
+E: 3. Actions "Cancel", "Back" and "Export" are shown.
+Src: R15, 161865, 161594 | sec 1, sec 7
+AE: 1=R15,161865; 2=R15,161594; 3=R15
+Ph: 1
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Static inventory.
+SR: Priority High; last check before export.
+CL: Cancel
+
+## High | Functional | Verify Preview shows "Ready to export" when every selected section has data
+R: Project; {P} (To be prepared: at least one Device and one Note).
+C: {ADM}
+I: Sections = Devices, Notes; format CSV.
+U: Cleanup: Cancel.
+S: @openP
+S: Tick "Devices" and "Notes".
+S: Click "Next", tick "CSV" and click "Next".
+E: 1. The banner reads "Ready to export" and "No issues detected.".
+E: 2. "Export" is enabled.
+Src: R16, 161928 | sec 1, sec 7
+AE: 1=R16,161928; 2=R16
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic.
+SR: Priority High; a false warning hides real status (161928).
+CL: Cancel
+
+## High | Functional | Verify the Warning banner names only the selected sections without data and keeps Export enabled
+R: Project; {P} (Devices present, no Warrants).
+C: {ADM}
+I: Sections = Devices, Warrants; format CSV.
+U: Cleanup: Cancel.
+S: @openP
+S: Tick "Devices" and "Warrants".
+S: Click "Next", tick "CSV" and click "Next".
+E: 1. The banner reads "Some selected items have no exportable data." and names Warrants, not Devices or any unselected section.
+E: 2. "Export" is enabled.
+Src: R16, 161867, 161591 | sec 1, sec 7
+AE: 1=R16,161867; 2=R16
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Text check.
+SR: Priority High; the warning must point at the right sections (161867).
+CL: Cancel
+
+## Medium | Functional | Verify a project with no data shows the Warning / Partial Data banner
+R: Project; {PE} (To be prepared: no devices, notes, files or other data).
+C: {ADM}
+I: Sections = Devices, Notes, Files; format CSV.
+U: QA owner prepares {PE}; Cleanup: Cancel.
+S: Click the Projects item in the application navigation (it shows the workspace Project Plural Name).
+S: Click the project "{PE}".
+S: Click the "Export Project Data" icon button.
+S: Tick "Devices", "Notes" and "Files", click "Next", tick "CSV" and click "Next".
+E: 1. The Warning / Partial Data banner is shown and "Export" is enabled.
+Src: B6, 161591 | sec 3, sec 7
+AE: 1=161591,R16
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+
+## Medium | Functional | Verify the Error / Blocking banner when the server cannot be reached disables Export
+R: Project; {PV}.
+C: {ADM} browser can switch to offline (DevTools > Network > Offline).
+I: Network offline before Preview.
+U: Cleanup: Set the network back online; Cancel.
+S: @open
+S: @toFormats
+S: Tick "CSV".
+S: Set the browser network to Offline.
+S: Click "Next".
+E: 1. The banner reads "Unable to validate export." and "We could not reach the server. Try again.".
+E: 2. "Export" is disabled.
+Src: R16 | sec 1
+AE: 1=R16; 2=R16
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs network emulation.
+CL: Network online; Cancel
+
+## Medium | Navigation | Verify Edit on the Data Configuration card returns to Data Sections
+R: Project; {PV}.
+C: {ADM} Preview.
+I: Edit on Data Configuration.
+U: Cleanup: Cancel.
+S: @open
+S: @toPreview
+S: Click "Edit" on the Data Configuration card.
+E: 1. The Configure step opens with the Data Sections area in view and "Project Details" still ticked.
+Src: R15 | sec 1
+AE: 1=R15
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+
+## Medium | Navigation | Verify Edit on the Formats card returns to the Formats step
+R: Project; {PV}.
+C: {ADM} Preview.
+I: Edit on Formats.
+U: Cleanup: Cancel.
+S: @open
+S: @toPreview
+S: Click "Edit" on the Formats card.
+E: 1. The Formats step opens with "CSV" ticked.
+Src: R15 | sec 1
+AE: 1=R15
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel
+
+## Medium | Navigation | Verify Edit on the Reference Template card returns to Reference Template
+R: Project; {PV}.
+C: {ADM} Preview.
+I: Edit on Reference Template.
+U: Cleanup: Cancel.
+S: @open
+S: @toPreview
+S: Click "Edit" on the Reference Template card.
+E: 1. The Configure step opens focused on the Reference Template field.
+Src: R15 | sec 1
+AE: 1=R15
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Focus is visible but harder to assert.
+CL: Cancel
+
+## Medium | Navigation | Verify Edit on the Report Configuration card returns to Report Configuration
+R: Project; {PV}.
+C: {ADM} Preview with Reports.
+I: Sections = Reports (Events); CSV.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports"; in Reports to Include click "None" and tick "Events".
+S: Click "Next", tick "CSV" and click "Next".
+S: Click "Edit" on the Report Configuration card.
+E: 1. The Configure step opens with the Report Configuration section in view and "Events" ticked.
+Src: R15 | sec 1
+AE: 1=R15
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Scroll position check.
+CL: Cancel
+
+## Medium | UI | Verify the Report Configuration card is absent when Reports is not selected
+R: Project; {PV}.
+C: {ADM} Preview without Reports.
+I: Sections = Project Details; CSV.
+U: Cleanup: Cancel.
+S: @open
+S: @toPreview
+E: 1. Preview shows no Report Configuration card.
+Src: R15, 161665 | sec 1, sec 7
+AE: 1=R15,161665
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Presence check.
+CL: Cancel
+
+## Medium | UI | Verify the Export Package card uses the Project Singular Name and has no Edit action
+R: Project; {PV}; Project Singular Name from Settings > Customize.
+C: {ADM} Preview.
+I: Sections = Project Details; CSV.
+U: Cleanup: Cancel.
+S: @open
+S: @toPreview
+S: Read the Export Package card.
+E: 1. The card shows the package name and delivery behaviour, and its label uses the configured Project Singular Name.
+E: 2. The card has no Edit action.
+Src: R15, 161729, 161594 | sec 1, sec 7
+AE: 1=R15,161729; 2=161594
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text check.
+CL: Cancel
+X: Package name pattern not specified (Q-003).
+
+## Medium | UI | Verify the Delivery Behavior tooltip text
+R: Project; {PV}.
+C: {ADM} Preview.
+I: Hover Delivery Behavior.
+U: Cleanup: Cancel.
+S: @open
+S: @toPreview
+S: Hover over the Delivery Behavior info in the Export Package card.
+E: 1. The tooltip reads "After you start the export, we'll prepare the package. Depending on workspace settings, it will either download automatically or appear in Activity when it's ready.".
+Src: R17 | sec 1
+AE: 1=R17
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static text.
+CL: Cancel
+
+## Medium | UI | Verify Preview shows only the device selected under Specific devices
+R: Project; {PV} (two or more devices).
+C: {ADM}
+I: Reports (Events); Specific devices = first device in the list.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports"; in Reports to Include click "None" and tick "Events".
+S: Select "Specific devices", open "Devices", tick the first device and record its name.
+S: Click "Next", tick "CSV" and click "Next".
+E: 1. The Report Configuration card shows Specific devices with only the recorded device (1 device), not all devices.
+Src: B3, 161571 | sec 3, sec 7
+AE: 1=161571
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text check.
+CL: Cancel
+
+## Medium | UI | Verify customised Project, Target and Member names are used in Configure and Preview
+R: Project; {PV}; custom names from Settings > Customize (Project, Target, Member singular/plural).
+C: {ADM}
+I: Sections = Targets and Images, Members; CSV.
+U: Cleanup: Cancel.
+S: Click "Settings", then "Customize", and record the custom Project, Target and Member names.
+S: @open
+S: Tick the Targets and Members sections, click "Next", tick "CSV" and click "Next".
+E: 1. Configure and Preview show the project name, and the Target and Member section labels, with the custom names recorded in step 1.
+Src: R22, 161578, 161580, 161581 | sec 1, sec 7
+AE: 1=161578,161580,161581
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text comparison with settings.
+CL: Cancel
+
+@@ Export Project Data - Export and delivery: the rows below contain the Export and delivery test cases (Activity flow, direct download, manifest, hashing, password, large export)
+
+## Critical | Functional | Verify Export with "Hash & Password Protect files" On delivers a protected package through Activity
+R: Project; {P}; workspace setting "Hash & Password Protect files on export and download" = On.
+C: {ADM}
+I: Sections = Project Details; CSV.
+U: {DL} Cleanup: delete the downloaded file; leave the setting as it was.
+S: @openP
+S: @toPreview
+S: Click "Export".
+S: Wait until the package is listed as ready in Activity, then download it.
+S: Open the ZIP.
+E: 1. After Export, the package is prepared and appears in Activity when ready.
+E: 2. The ZIP asks for a password to extract its content.
+Src: R17, R19, 161747 | sec 1, sec 7
+AE: 1=R17,R19; 2=R19
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Activity wait and password entry are manual.
+SR: Priority Critical; protected delivery of evidence data.
+CL: Delete the downloaded file
+
+## High | Functional | Verify Export with the hash/password setting Off downloads directly without the Activity flow
+R: Project; {P}; workspace setting "Hash & Password Protect files on export and download" = Off (set by QA owner, restored after).
+C: {ADM}
+I: Sections = Project Details; CSV.
+U: {DL} Cleanup: restore the setting; delete the file.
+S: @openP
+S: @toPreview
+S: Click "Export".
+E: 1. The ZIP downloads directly.
+E: 2. No "Download available in activity feed" snackbar is shown.
+Src: R17, 161747 | sec 1, sec 7
+AE: 1=161747; 2=161747
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs the setting changed.
+SR: Priority High; wrong delivery path (161747).
+CL: Restore the setting; delete the file
+
+## High | Data | Verify the ZIP root contains manifest.json with the export metadata
+R: Project; {P}.
+C: {ADM}
+I: Sections = Project Details, Devices; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Project Details" and "Devices", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open manifest.json at the ZIP root.
+E: 1. manifest.json is at the root of the ZIP.
+E: 2. It contains the manifest version, export type, export timestamp, project metadata, security metadata (password protection and hashing status), included sections, file paths and record counts.
+Src: R19 | sec 1
+AE: 1=R19; 2=R19
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: JSON parse.
+SR: Priority High; manifest is the traceability index.
+CL: Delete the file
+X: Exact key names not asserted (example only in 160238; Q-003).
+
+## High | Data | Verify manifest paths and record counts match the files in the ZIP
+R: Project; {P}.
+C: {ADM}
+I: Sections = Devices, Notes; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Devices" and "Notes", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Compare each manifest content path and record count with the files in the ZIP.
+E: 1. Every path listed in manifest.json exists in the ZIP.
+E: 2. Each record count equals the number of data rows of that file.
+Src: R19 | sec 1
+AE: 1=R19; 2=R19
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Scriptable comparison.
+SR: Priority High; mismatched counts break evidence traceability.
+CL: Delete the file
+
+## High | Data | Verify that with hashing enabled the manifest lists the algorithm and a hash per exported file
+R: Project; {P}; hashing On.
+C: {ADM}
+I: Sections = Devices; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Devices", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open manifest.json.
+E: 1. The security metadata shows hashing enabled and names the hash algorithm.
+E: 2. Each exported file entry has a hash value tied to its path.
+Src: R19 | sec 1
+AE: 1=R19; 2=R19
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: JSON check.
+SR: Priority High; evidence integrity.
+CL: Delete the file
+
+## Medium | Data | Verify the manifest names the Reference Template used
+R: Project; {P}; Export template {T}.
+C: {ADM}
+I: Reference Template = {T}.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Select "{T}" in Reference Template, click "Next" and "Next".
+S: @zip
+S: Open manifest.json.
+E: 1. The manifest export template information shows "{T}".
+Src: R19 | sec 1
+AE: 1=R19
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: JSON check.
+CL: Delete the file
+
+## Medium | Functional | Verify a large Select All export appears in Activity when complete
+R: Project; owner-prepared large project (To be prepared).
+C: {ADM}
+I: Select All sections; CSV.
+U: {DL} Known bug 162308 (New) covers this scenario; Cleanup: delete the file.
+S: Click the Projects item in the application navigation (it shows the workspace Project Plural Name).
+S: Click the prepared large project.
+S: Click the "Export Project Data" icon button.
+S: Click "Select All", click "Next", tick "CSV", click "Next" and click "Export".
+S: Wait for completion and open Activity.
+E: 1. The export appears in Activity when complete.
+E: 2. NEEDS CLARIFICATION: Q-004 - expected completion time and notification for large exports.
+Src: B8, 162308, Q4 | sec 3, sec 6, sec 7
+AE: 1=R19,162308; 2=Q-004
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Not executable
+AS: Not Assessed
+AR: Known New bug 162308 on this exact scenario; long running.
+CL: Delete the file
+Q: Q-004
+
+@@ Export Project Data - Package content: the rows below contain the Package content test cases (project, devices, map elements, collects, files, notes, warrants, targets, alerts, members, reports, date formats)
+
+## High | Data | Verify project/ contains the Project Details fields
+R: Project; {P} with Team, Description, Number, Field Office, Status, Start and End Date filled.
+C: {ADM}
+I: Sections = Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: @toPreview
+S: @zip
+S: Open the file in project/.
+E: 1. project/ contains a file with the fields Team Name, Project Name, Project Description, Project Number, Field Office, Project Status, Start Date and End Date.
+E: 2. The values equal the project Overview values.
+Src: R21 | sec 1
+AE: 1=R21; 2=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: File parse.
+SR: Priority High; project identity in evidence packages.
+CL: Delete the file
+
+## Critical | Data | Verify devices/ contains exactly the project's devices with the Device List data
+R: Project; {P} with a known number of devices.
+C: {ADM}
+I: Sections = Devices; CSV.
+U: {DL} Cleanup: delete the file.
+S: @projP
+S: Open the project's Devices tab and record the device count and the names.
+S: Click the "Export Project Data" icon button, tick "Devices", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open the file in devices/.
+E: 1. The number of data rows equals the device count recorded in step 3.
+E: 2. Device names and values match the project's Device List.
+Src: L1, 162043, 161739 | sec 4, sec 7
+AE: 1=162043; 2=161739
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Compare-ExcelExport style comparison.
+SR: Priority Critical; wrong device data in evidence (162043, 161739).
+CL: Delete the file
+
+## High | Data | Verify the devices export includes columns hidden in the Device List
+R: Project; {P}; one Device List column hidden by the tester (for example "Last Fix").
+C: {ADM}
+I: Hide one column, export Devices CSV.
+U: {DL} Cleanup: show the column again; delete the file.
+S: @projP
+S: Open the Devices tab and hide one column with the Show/Hide column control; record its name.
+S: Click the "Export Project Data" icon button, tick "Devices", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open the file in devices/.
+E: 1. The hidden column recorded in step 3 is present in the exported file.
+Src: R20 | sec 1
+AE: 1=R20
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Header check.
+SR: Priority High; complete datasets regardless of column visibility (R20).
+CL: Show the column again; delete the file
+
+## Medium | Data | Verify map-elements/ contains the project's map elements
+R: Project; {P} with at least one map element.
+C: {ADM}
+I: Sections = Map Elements; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Map Elements", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. map-elements/ contains a file listing the project's map elements with the Map Elements List export fields.
+Src: R21 | sec 1
+AE: 1=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: File check.
+CL: Delete the file
+
+## High | Data | Verify collects/ contains the collect media with original file names
+R: Project; {P} with one collect that has a media file (name recorded).
+C: {ADM}
+I: Sections = Collects; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Collects", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. collects/ contains the collect media file with its original file name and it opens after extraction.
+Src: R21, 161948 | sec 1, sec 7
+AE: 1=R21,161948
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Media opening is manual.
+SR: Priority High; media missing from package (161948).
+CL: Delete the file
+
+## High | Data | Verify the collects export is limited to the current project
+R: Project; {P}; another project with collects exists in the workspace.
+C: {ADM}
+I: Sections = Collects; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Collects", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open the collects data file.
+E: 1. Only collects of {P} are listed.
+E: 2. The file has no Site/Team or Subsite/Project columns.
+Src: R21, 161943 | sec 1, sec 7
+AE: 1=161943; 2=161943
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: File check.
+SR: Priority High; workspace-wide data leak (161943).
+CL: Delete the file
+
+## High | Data | Verify files/ keeps original file names and types
+R: Project; {P} with uploaded files AI_QA_TEST_EPD_doc.pdf and AI_QA_TEST_EPD_img.png (To be prepared).
+C: {ADM}
+I: Sections = Files; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Files", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. files/ contains AI_QA_TEST_EPD_doc.pdf and AI_QA_TEST_EPD_img.png with the same names and types, and both open.
+Src: R21 | sec 1
+AE: 1=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: File opening manual.
+SR: Priority High; evidence files must be intact.
+CL: Delete the file
+
+## Medium | Data | Verify notes/ contains all note fields even with hidden list columns
+R: Project; {P} with one note; one Notes list column hidden.
+C: {ADM}
+I: Sections = Notes; CSV.
+U: {DL} Cleanup: show the column again; delete the file.
+S: @projP
+S: Open the Notes tab, hide one column and record its name.
+S: Click the "Export Project Data" icon button, tick "Notes", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. notes/ contains the note with the Notes List export fields, including the hidden column recorded in step 3.
+Src: R20, R21 | sec 1
+AE: 1=R20,R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Header check.
+CL: Show the column; delete the file
+
+## Medium | Data | Verify warrants/ contains the project's warrants
+R: Project; {P} with one warrant.
+C: {ADM}
+I: Sections = Warrants; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Warrants", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. warrants/ contains a file with the project's warrant and the Warrants List export fields.
+Src: R21 | sec 1
+AE: 1=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: File check.
+CL: Delete the file
+
+## High | Data | Verify targets/ contains the target list plus images/ and files/
+R: Project; {P} with one target that has an image and a file.
+C: {ADM}
+I: Sections = Targets and Images; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Targets and Images", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. targets/ contains the targets data file, an images/ folder with the target image and a files/ folder with the target file.
+E: 2. The image and file open after extraction.
+Src: R21 | sec 1
+AE: 1=R21; 2=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Opening manual.
+SR: Priority High; target evidence structure.
+CL: Delete the file
+
+## High | Data | Verify alerts/ contains Info and Action alerts in the Alert List column order
+R: Project; {P} with one Info alert and one Action alert.
+C: {ADM}
+I: Sections = Alerts; CSV.
+U: {DL} Cleanup: delete the file.
+S: @projP
+S: Open the project's alert list and record the column order.
+S: Click the "Export Project Data" icon button, tick "Alerts", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. alerts/ contains Info Alerts and Action Alerts data.
+E: 2. The column order equals the order recorded in step 3.
+Src: R21, 161748 | sec 1, sec 7
+AE: 1=R21; 2=161748
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Header comparison.
+SR: Priority High; alert evidence content.
+CL: Delete the file
+
+## Medium | Time-Format | Verify alert Date/Time values include the UTC offset like the Alert List
+R: Project; {P} with one alert.
+C: {ADM}
+I: Sections = Alerts; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Alerts", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Compare the Date/Time value with the same alert in the Alert List.
+E: 1. The exported Date/Time includes the UTC offset and time zone in the same form as the Alert List (example "2026/08/06 03:42 PM (UTC+7:00) Indochina Time").
+Src: L2, 161935, 162658 | sec 4, sec 7
+AE: 1=161935,162658
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: String comparison.
+CL: Delete the file
+
+## Medium | Data | Verify members/ contains the project members
+R: Project; {P} with two members.
+C: {ADM}
+I: Sections = Members; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Members", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. members/ contains a file listing the two project members with the Members List fields.
+Src: R21 | sec 1
+AE: 1=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: File check.
+CL: Delete the file
+
+## High | Data | Verify reports/ contains only the selected reports
+R: Project; {P} with device activity in the project period.
+C: {ADM}
+I: Reports = Events, Log; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Reports"; in Reports to Include click "None" and tick "Events" and "Log".
+S: Click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. reports/ contains report files for Events and Log only.
+Src: R21 | sec 1
+AE: 1=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: File list check.
+SR: Priority High; unselected reports must not be generated.
+CL: Delete the file
+
+## High | Data | Verify a Specific devices filter limits report rows to the selected device
+R: Project; {P} with two devices that have Events.
+C: {ADM}
+I: Reports = Events; Specific devices = one device.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Reports"; click "None" and tick "Events".
+S: Select "Specific devices", tick one device and record its name.
+S: Click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. The export completes without a server error.
+E: 2. Every row of the Events report belongs to the recorded device.
+Src: B3, 161847 | sec 3, sec 7
+AE: 1=161847; 2=161847
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: File check.
+SR: Priority High; device scoping of evidence (161847).
+CL: Delete the file
+
+## Medium | Data | Verify a Last 7 Days date range limits report rows
+R: Project; {P} with Events older and newer than 7 days.
+C: {ADM}
+I: Reports = Events; Date Range = Last 7 Days.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Reports"; click "None" and tick "Events"; select "Last 7 Days".
+S: Click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. Every Events row is dated within the last 7 days before the export time.
+Src: R21 | sec 1
+AE: 1=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Date check.
+CL: Delete the file
+
+## Medium | Data | Verify an LBS report export succeeds
+R: Project; {P}.
+C: {ADM}
+I: Reports = LBS; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Reports"; click "None" and tick "LBS".
+S: Click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. Preview validates, the export is generated and reports/ contains the LBS report file.
+Src: B5, 161647 | sec 3, sec 7
+AE: 1=161647
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic.
+CL: Delete the file
+
+## Medium | Data | Verify All devices with a Custom Range exports
+R: Project; {P}.
+C: {ADM}
+I: Reports = Events; All devices in this project; Custom Range 2026-11-01 to 2026-11-15 (synthetic).
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Reports"; click "None" and tick "Events"; keep "All devices in this project".
+S: Select "Custom Range" and enter 2026-11-01 and 2026-11-15.
+S: Click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. The export request is accepted and the package is generated with the Events report.
+Src: B4, 162001 | sec 3, sec 7
+AE: 1=162001
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic.
+CL: Delete the file
+
+## Medium | Data | Verify the report Location column has no extra whitespace
+R: Project; {P} with location history.
+C: {ADM}
+I: Reports = History; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Reports"; click "None" and tick "History".
+S: Click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Compare the Location values with the History report export from Reports & Analytics.
+E: 1. Location values have the same spacing as the Report List export (no extra whitespace between latitude and longitude).
+Src: L3, 162264 | sec 4, sec 7
+AE: 1=162264
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: String comparison.
+CL: Delete the files
+
+## Low | Data | Verify Device Forward XML tags match the Report List XML export
+R: Project; {P} with Device Forward data.
+C: {ADM}
+I: Reports = Device Forward; XML.
+U: {DL} Cleanup: delete the files.
+S: @openP
+S: Tick "Reports"; click "None" and tick "Device Forward".
+S: Click "Next", tick "XML" and click "Next".
+S: @zip
+S: Compare the XML tag names with the Device Forward XML exported from Reports & Analytics.
+E: 1. The XML tag structure is the same as the Report List export.
+Src: L3, 162516 | sec 4, sec 7
+AE: 1=162516
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: XML comparison.
+CL: Delete the files
+
+## Medium | Time-Format | Verify exported dates follow the workspace Date & Time format
+R: Project; {P}; Settings > General > Date & Time format (recorded).
+C: {ADM}
+I: Sections = Devices; Excel.
+U: {DL} Cleanup: delete the file.
+S: Click "Settings", then "General", and record the Date & Time format.
+S: @openP
+S: Tick "Devices", click "Next", tick "Excel" and click "Next".
+S: @zip
+S: Open the devices Excel file.
+E: 1. The header shows "Export Date/Time" in the recorded Date & Time format and the report/list name "Device List".
+E: 2. Every date/time value in the file follows the recorded format.
+Src: R22, 161902, 161737 | sec 1, sec 7
+AE: 1=161737; 2=161902
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Format check.
+CL: Delete the file
+
+## Medium | Data | Verify only supported section/format combinations are generated
+R: Project; {P}.
+C: {ADM}
+I: Sections = Devices, Files; CSV and KML.
+U: {DL} Cleanup: delete the file.
+S: @openP
+S: Tick "Devices" and "Files", click "Next", tick "CSV" and "KML" and click "Next".
+S: @zip
+E: 1. NEEDS CLARIFICATION: Q-002 - which files are expected for each section/format pair (for example KML for Devices, any format for Files) is not documented.
+Src: R14, Q2 | sec 1, sec 6
+AE: 1=Q-002
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Not Assessed
+AR: Matrix unknown.
+CL: Delete the file
+Q: Q-002
+
+@@ Export Project Data - Permissions and workspace: the rows below contain the Permissions and workspace test cases (Project Actions, report permissions, Target ID, device access, SRA/RF, hidden features)
+
+## High | Permission | Verify Project Actions = All shows the Export Project Data entry
+R: Security role; AI_QA_TEST_EPD_ActionsAll (To be prepared: Projects > Actions = All).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_ActionsAll.
+I: None.
+U: QA owner prepares role and user; Cleanup: None.
+S: @proj
+S: Look left of the Quick Actions menu, then open the Quick Actions menu in the Projects list.
+E: 1. The "Export Project Data" icon and the list Quick Actions item are shown.
+Src: R23, 162073 | sec 1, sec 7
+AE: 1=162073
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared role.
+SR: Priority High; permission grant path (162073).
+CL: None
+
+## High | Permission | Verify Project Actions = None hides the Export Project Data entry
+R: Security role; AI_QA_TEST_EPD_ActionsNone (To be prepared: Projects > Actions = None).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_ActionsNone.
+I: None.
+U: QA owner prepares role and user; Cleanup: None.
+S: @proj
+S: Open the Quick Actions menu in the Projects list.
+E: 1. No "Export Project Data" icon is shown on the project and no such item is in the Quick Actions menu.
+Src: R23, 161904 | sec 1, sec 7
+AE: 1=161904
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared role.
+SR: Priority High; unauthorised export of project data.
+CL: None
+
+## Medium | Permission | Verify Project Actions = Custom with Export Project Data = No hides the entry
+R: Security role; AI_QA_TEST_EPD_ActionsCustomNo (To be prepared: Actions = Custom, Export Project Data = No).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_ActionsCustomNo.
+I: None.
+U: QA owner prepares role and user; Cleanup: None.
+S: @proj
+S: Open the Quick Actions menu in the Projects list.
+E: 1. No "Export Project Data" icon or menu item is shown.
+Src: R23, 161904 | sec 1, sec 7
+AE: 1=161904
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared role.
+CL: None
+
+## Medium | Permission | Verify reports without View permission are hidden from Reports to Include
+R: Security role; AI_QA_TEST_EPD_NoChatRole (To be prepared: export allowed, Chat report View = None).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_NoChatRole.
+I: Reports ticked.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+E: 1. "Chat" is not listed in Reports to Include and the counter total excludes it.
+Src: R23, 161899 | sec 1, sec 7
+AE: 1=161899
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared role.
+CL: Cancel
+
+## Medium | Permission | Verify an Events report export succeeds without the Target ID column for a user without Target ID permission
+R: Security role; AI_QA_TEST_EPD_NoTargetIdRole (To be prepared: cannot view Target ID).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_NoTargetIdRole.
+I: Reports = Events; CSV.
+U: {DL} Cleanup: delete the file.
+S: @open
+S: Tick "Reports"; click "None" and tick "Events".
+S: Click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. The export completes.
+E: 2. The Events report has no Target ID column.
+Src: R23, 162267 | sec 1, sec 7
+AE: 1=162267; 2=162267
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs role and download.
+CL: Delete the file
+
+## Medium | Permission | Verify a role user with device access can reach Preview with a device-specific report
+R: Security role; AI_QA_TEST_EPD_DeviceRole (To be prepared: access to one device of {PV}).
+C: Signed in as a QA user whose only role is AI_QA_TEST_EPD_DeviceRole.
+I: Reports = Log; Specific devices = the accessible device.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports"; click "None" and tick "Log"; select "Specific devices" and tick the accessible device.
+S: Click "Next", tick "CSV" and click "Next".
+E: 1. The Preview step opens.
+Src: R23, 162288 | sec 1, sec 7
+AE: 1=162288
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared role.
+CL: Cancel
+
+## Low | Permission | Verify Export Project Data is not available in an SRA / RF workspace
+R: Workspace; SRA/RF QA workspace (only if authorised; not the default QA URL).
+C: Signed in to an SRA/RF workspace.
+I: None.
+U: Switching environment needs explicit approval; Cleanup: None.
+S: @proj
+S: Look for the export icon and the Quick Actions item.
+E: 1. Export Project Data is not offered.
+Src: R24, 161906 | sec 1, sec 7
+AE: 1=161906
+Ph: 5
+B: D
+DS: Defined
+Rd: Not executable
+AS: Partial
+AR: Other environment.
+CL: None
+
+## Medium | Permission | Verify sections of features disabled in the workspace are hidden
+R: Project; {PV}.
+C: {ADM} 360 Plus QA workspace.
+I: None.
+U: Cleanup: Cancel.
+S: @open
+S: Tick "Reports".
+E: 1. NEEDS CLARIFICATION: Q-008 - which Data Sections and Reports must be hidden in the 360 Plus QA workspace (bug 162093 lists only Protect and Track).
+Src: L5, 162093, Q8 | sec 4, sec 6, sec 7
+AE: 1=Q-008
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Expected set unknown.
+CL: Cancel
+Q: Q-008
+
+@@ Export Project Data - Theme and history: the rows below contain the Theme and history test cases (Dark Mode banner, Export Report History dates)
+
+## Low | UI | Verify the warning banner text is readable in Dark Mode
+R: Project; {PE} (no data, gives a warning).
+C: {ADM} Dark Mode theme.
+I: Sections = Devices; CSV.
+U: Cleanup: Cancel; restore the theme.
+S: Switch the user theme to Dark Mode (Avatar > Themes).
+S: Click the Projects item, click "{PE}", click the "Export Project Data" icon button.
+S: Tick "Devices", click "Next", tick "CSV" and click "Next".
+E: 1. NEEDS CLARIFICATION: Q-010 - bug 161743 asks for dark text with "proper contrast" but no colour or contrast value is supplied.
+Src: X1, 161743 | sec 5, sec 7
+AE: 1=161743,Q-010
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Contrast computable once a target is set.
+CL: Cancel; restore the theme
+Q: Q-010
+
+## Medium | Time-Format | Verify the Export Report History date column follows the Date & Time settings
+R: Project; {P} with at least one completed export.
+C: {ADM}
+I: None.
+U: Cleanup: None - read-only.
+S: Click "Settings", then "General", and record the Date & Time format.
+S: Open the project Export Report History view for "{P}".
+E: 1. The Date column uses the recorded Date & Time format with consistent precision and UTC offset notation (example "05:09:24 PM (UTC+7.00) SE Asia Standard Time").
+Src: L4, 162185, 162496 | sec 4, sec 7
+AE: 1=162185,162496
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Format check.
+CL: None - read-only
+Q: Q-011
+X: Entry point of "Export Report History" is not described in the pack (Q-011).
