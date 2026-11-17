@@ -32,3 +32,8 @@ Q-008 (other products Track, Protect, Collect, AFP), Q-014 (SRA workspace and hi
 ## Counts
 
 23 questions: 4 partly answerable from pack (A), 7 need scan or design input (B), 10 for BA/Dev incl. Q-010 and Q-012 (C), 2 scope (D). Q-009 intentionally absent (withdrawn, see pack 2C C1).
+
+## E. UI scan 2026-11-17 (read-only, build not re-read this run; QA account is privileged)
+
+- **Q-018 (partly answered, UI-SCAN):** Reports & Analytics > Logs (`/aware/reports-and-analytics/log-report`). Columns: Device Name, Date, Day, Message, Direction, Source, Target ID, ID (no Status column). Filter drawer (`reports-and-analytics-filter-drawer`): Device Select (autocomplete, `reports-and-analytics-clear-device-select-button`), Date Range (`date-filter-range-start-input` / `-end-input`), Time From/To (hour, minute, AM/PM; `date-time-picker-filter-*`), Advanced chip "All Dates in UTC", Clear All. The page preselected an Archived device ("Vu CP00 Tablet A7 - Archived 11/04/2026"), 6521 rows. This does not show whether Archived Device Log entries are excluded: that needs an unprivileged user (not available), so TC-DLA-096 stays NEED VERIFICATION.
+- **Q-017 (partly answered, UI-SCAN):** entry path Manage > Spaces > Teams > open a team > Members tab > "+" opens "Add Users" with only "Search and select user(s)" and "Role" dropdown. No Security Roles table with Archive/Delete columns in that dialog. The Archive-before-Delete order (L16) was not seen here; check the Role dropdown or Settings > Security Policies > Security Roles for Team/Project/Site/Subsite. Dialog cancelled, nothing saved.
