@@ -42,3 +42,14 @@ Account: Vu Nguyen (user signed in; role/permission configuration not visible to
 | Device 99813 | Not accessible to this user | URL redirected to the profile page (Devices list shows only 2 devices), so the earlier test device is not usable with this account. |
 
 Side effect: the browser session is now this user, so the earlier privileged session is gone; sign back in before any privileged retest.
+
+## Addendum 2: role and export (user authorized download, 2026-11-17)
+
+- **Q-001:** the user (test owner) set this account to Devices > Archive = None and reports that Custom with Device Log Entries = No gives identical results. I observed only the None case (TC-088 result above); the Custom/No equivalence is USER-REPORTED, not observed by me. Conclusion: None and Custom/No behave the same (no Archive controls, no Status, no checkboxes). Mark TC-DLA-093/094 expected result accordingly if the BA confirms.
+- **Export from Device 125373 Log (restricted user, 7963 logs, no filter):**
+  - CSV `devices-logs.csv` (UTF-16, 815 KB): header Direction, Type, Created, Description; 7963 data rows (= on-screen total); no Status column; no "archiv" text. Created format "2026-11-02 11:15:56 PM" (date and time kept).
+  - Excel `devices-logs.xlsx` (166 KB): sheet "Logs"; first cell holds a metadata block (workspace "QA web 360plus", report "Device Log", Date Range blank, export time); then header Direction, Type, Created, Description; about 7963 rows; no Status column; no "archiv" text.
+  - TC-DLA-099/100 (unprivileged export omits Status): OBSERVED, matches.
+  - TC-DLA-097/098 (export excludes Archived entries): NOT VERIFIED. No Archived entry is known on this device, so absence of archived text proves nothing; needs a privileged count on the same device (Status = Active vs cleared).
+  - TC-DLA-106/107 (date and time in Created): format observed for the restricted export only.
+- Export files stay in the user's Downloads folder (`devices-logs.csv`, `devices-logs.xlsx`), not committed (log content).
