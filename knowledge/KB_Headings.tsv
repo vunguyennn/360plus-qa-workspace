@@ -373,6 +373,11 @@ knowledge/Broadcast_Manual_Decisions.md	5	Final requirement (Task 161040 PLUS-52
 knowledge/Broadcast_Manual_Decisions.md	9	Answers by topic
 knowledge/Broadcast_Manual_Decisions.md	23	Activity panel behaviour (Activity Broadcast Event Knowledge)
 knowledge/Broadcast_Manual_Decisions.md	31	Effect on open BA questions (K2, 2026-11-13)
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	1	Broadcast Templates — probe findings vs knowledge (2026-11-17)
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	5	Knowledge delta
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	8	DIFFERS
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	12	NEW
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	20	CONFIRMS
 knowledge/case-studies/CS-001-active-bug-duplication.md	3	Context
 knowledge/case-studies/CS-001-active-bug-duplication.md	6	Original Goal
 knowledge/case-studies/CS-001-active-bug-duplication.md	9	Observed Problem
@@ -929,6 +934,7 @@ Reports/Broadcast_Templates_Clarification_Probe_20261117.md	23	Test data
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	26	Round 2 (data created, authorized by user) — 2026-11-17, build 5.0.0.1152
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	37	Round 3 (UI + network, build 5.0.0.1152) — 2026-11-17
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	50	Round 4 — build 5.0.0.1156 (build changed from 1152 during the session; Avatar > About re-read 2026-11-17)
+Reports/Broadcast_Templates_Clarification_Probe_20261117.md	60	Round 5 — verification of the Round 4 summary (builds 1156 then 1158)
 Reports/Claude_Code_QA_Tools_Recommendations.md	6	1. Existing environment audit (VERIFIED on this machine)
 Reports/Claude_Code_QA_Tools_Recommendations.md	21	2. Research summary (official sources)
 Reports/Claude_Code_QA_Tools_Recommendations.md	34	3. Evaluation and overlap decisions

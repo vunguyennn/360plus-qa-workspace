@@ -112,3 +112,5 @@ For navigation, roles, settings, dashboards, maps, collects, alerts, rules, repo
 Exact shared entry point: `F:\Claude\knowledge\360Plus_User_Guide\2026-10-23\README.md`.
 
 Source scope: 35 guide HTML pages accessed, including 33 topic/detail pages. Guide knowledge is reference material, not a new requirement, execution authorization, or evidence of current build behavior. Consult current requirements and related story knowledge; document conflicts. Operational Log was not found in the captured guide text; use story 162320 knowledge. December 2026 release notes are future-dated relative to this snapshot. Images, videos, external documents and 84 individual deviceHelp pages have not been independently reviewed.
+
+- Broadcast Templates probe findings vs knowledge (2026-11-17, builds 1152/1156/1158): [Broadcast_Templates_Probe_Findings_20261117.md](Broadcast_Templates_Probe_Findings_20261117.md)

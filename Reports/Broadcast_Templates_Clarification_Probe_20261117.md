@@ -56,3 +56,15 @@ Data touched: template id 215 (`AI_QA_TEST_TPL_BIS_C_...`, Name 255) edited, now
 | Q-020 | Same silent failure on 1156: Title 600 chars alone -> PATCH 400, dialog closes with no message, nothing saved. Title 255 + Subtitle 255 + Message ~6000 + Description 6000 + Name 255 -> saved and persisted after reopen. So Name and Title limits are each between 256 and 599; Subtitle 600 not isolated; Message and Description accept 6000. |
 | Q-037 | Not fixed on 1156: template with 1 email + own User, Email-only delivery -> Review Total Selected 18, Email 2 (User adds 16 hidden Push destinations). |
 | Q-015/Q-014/Q-028/Q-017 | Not re-run on 1156 (observed on 1152). |
+
+## Round 5 — verification of the Round 4 summary (builds 1156 then 1158)
+Build re-read: 1156 at start, **5.0.0.1158** at the end (site redeployed twice; a frontend toast "New update available" appeared mid-test and a reload derailed one wizard run: stray clicks opened Help tabs and a template Edit dialog; Settings > General was checked afterwards, nothing changed or typed there; extra tabs closed). Wizard runs were cancelled, no send.
+
+| Q | Result |
+|---|---|
+| Q-020 | VERIFIED on 1156 with network: Name 600 alone -> PATCH 400; Title 600 alone -> 400; Subtitle 600 alone -> 400; Title/Subtitle 255 + Message ~6000 + Description 6000 + Name 255 -> saved and persisted. UI gives no message on 400. |
+| Q-039 | VERIFIED: local part 65 chars -> red "Invalid email address." appears after Enter/blur and no row is added; 64 chars accepted (round 4). |
+| Q-014 | VERIFIED: Next disabled with no question; Single Selection with 0 options: Add Question click -> dialog "Invalid Answers - Please provide at least one valid answer option."; 1 option "Yes" accepted. |
+| Q-015 | VERIFIED: Remove Q1 (Q2 depends) -> "Unable to remove question - ... cannot be removed because it is used as a Previous Question by: ..."; drag Q2 above Q1 -> "Unable to move question - ... can not be moved to order 1 because of its display rule dependencies." (the first drag attempt gave no dialog, the second did). |
+| Q-037 | CHANGED on 1158: template 215 (Email-only, User + email) Review shows Total Selected 2, Email 2 (on 1152/1156 it was 18 / 2), but the sentence still reads "All 18 recipients will receive this broadcast". Total now follows enabled channels; the sentence is inconsistent. Push-ON case not re-run on 1158. |
+| Not re-run | Q-017, Q-026, Q-028, Q-029, Q-030, Q-032, Q-038 (Round 1-3 observations stand; Q-029/Q-026/Q-030 never tested). |
