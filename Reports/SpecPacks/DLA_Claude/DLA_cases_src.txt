@@ -1,0 +1,2308 @@
+# Source for TC-DLA suite (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1
+# Header: ## Priority | Type | Title ; R/C/I/U = Test Data fields ; S = step (@nav X, @audit, @roles, @newrole, @filter macros) ; E = expected
+# Note keys: Src AE Ph B DS Rd AS AR SR CL Q X Sc
+PREFIX: TC-DLA-
+SPEC: Archive_Device_Log_SpecPack.md
+
+@@ Device Log - Grid inventory: the rows below contain the Device Log grid inventory test cases (columns, Archived row styling, toolbar, row action menus, select tooltips)
+
+## Medium | UI | Verify the Device Log grid header set for a privileged user is Direction, Type, Created, Description
+R: Device; {DA} (owner-prepared, existing system logs).
+C: {PRIV} Device Log default view (Status = Active).
+I: None.
+U: Cleanup: None - read-only.
+S: @nav DA
+E: 1. The grid header shows the columns Direction, Type, Created and Description in this order.
+Src: U3, S2 | sec 2, sec 2A
+AE: 1=U3,S2
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header texts are static and readable from the table header row; no testid on headers, so locate by header text.
+CL: None - read-only
+
+## High | UI | Verify the privileged Device Log grid shows a Status column with Active and Archived values
+R: Device; {DA}; one log row archived for this test (To be prepared in step 5).
+C: {PRIV} Device Log, Status filter cleared so Active and Archived rows are both listed.
+I: Status filter = cleared.
+U: Archive one existing log in step 5; Cleanup: Restore that log through row menu > Restore.
+S: @nav DA
+S: Click the row action button (more_vert, "Device logs action menu") on the first row and record its Description.
+S: Click "Archive" in the row menu.
+S: @filter
+S: Click "Clear" in the Status group of the Filters panel.
+S: Look at the grid header and at the row recorded in step 5.
+E: 1. The grid header contains a "Status" column.
+E: 2. The row recorded in step 5 shows Status "Archived"; the other rows show Status "Active".
+Src: R3, U4, B1, C1, F2, D9, CLAR-002 | sec 1, sec 2, sec 2B, sec 2C, sec 2D, sec 3
+AE: 1=U4,B1,Q-001; 2=R3,U4,Q-001
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Column presence and cell text are deterministic DOM checks once one archived row exists.
+SR: Priority High; the Status column is the requirement's way for privileged users to identify archived records (R3), and builds 1156 lacked it.
+CL: Restore the archived row (row menu > Restore); audit rows remain.
+Q: Q-001
+X: Discrepancy: requirement 160257 (U4, B1) is the target; build 5.0.0.1156 showed no Status column (C1, D9). CLAR-002: build declared final by QA lead, deviation kept, no bug filed. Re-verify on current build.
+
+## Medium | UI | Verify an Archived row is visually distinguished from Active rows (italic grey text)
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Status chip = Archived.
+U: Cleanup: Restore the archived log (row menu > Restore).
+S: @nav DA
+S: Click the row action button (more_vert) on the first row and record its Description.
+S: Click "Archive" in the row menu.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. The row recorded in step 5 is listed in the Archived view.
+E: 2. Its cell text is rendered in italic, grey (secondary) style, different from the regular style of Active rows.
+Src: R3, F2, F14 | sec 1, sec 2B
+AE: 1=R3,F2; 2=F2,F14
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Italic style is checkable via computed style; "grey" needs a colour value or visual review because no design baseline is supplied.
+CL: Restore the archived row; audit rows remain.
+X: Re-verify on current build (observed on 5.0.0.1156).
+
+## Medium | UI | Verify the Device Log top toolbar has Pause and Export only and no Show/Hide Column button
+R: Device; {DA} (existing logs).
+C: {PRIV} Device Log default view, no row selected.
+I: None.
+U: Cleanup: None - read-only.
+S: @nav DA
+S: Look at the icons in the toolbar above the grid.
+E: 1. The toolbar shows a Pause icon and an Export (download) icon.
+E: 2. No Show/Hide Column button is present.
+Src: R22, A3, S6, 161803 | sec 1, sec 1B, sec 2A, sec 7
+AE: 1=S6; 2=R22,A3,161803
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Presence/absence of toolbar buttons is a stable DOM check (no testids; use aria-label/icon name).
+CL: None - read-only
+
+## High | UI | Verify the row action menu of an Active row contains only "Archive"
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view (Status = Active).
+I: None.
+U: Cleanup: Press Escape to close the menu; nothing changed.
+S: @nav DA
+S: Click the row action button (more_vert, "Device logs action menu") on the first row.
+E: 1. The menu opens with exactly one item: "Archive" (archive icon).
+E: 2. No "Restore" item is shown.
+Src: L4, U7, S5, F3, C2 | sec 2, sec 2A, sec 2B, sec 2C, sec 4
+AE: 1=L4,S5,F3; 2=L4,U7
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu item list is deterministic; menu items have no testid, locate by text.
+SR: Priority High; the row action is the single-entry Archive entry point (L4).
+CL: None - menu closed without action
+
+## High | UI | Verify the row action menu of an Archived row contains only "Restore"
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Status chip = Archived.
+U: Cleanup: Restore the archived log after the check.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row and record its Description.
+S: Click "Archive" in the row menu.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the row recorded in step 5.
+E: 1. The menu opens with exactly one item: "Restore" (restore icon).
+E: 2. No "Archive" item is shown.
+Src: L4, U7, F3 | sec 2, sec 2B, sec 4
+AE: 1=L4,F3; 2=L4
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic menu check after a scripted archive of one row.
+SR: Priority High; the row action is the single-entry Restore entry point (L4).
+CL: Restore the archived row; audit rows remain.
+
+## Low | UI | Verify the Bulk Select and Log Select checkboxes show tooltips
+R: Device; {DA} (existing logs).
+C: {PRIV} Device Log default view.
+I: None.
+U: Cleanup: None - read-only.
+S: @nav DA
+S: Hover over the header checkbox of the grid.
+S: Hover over the checkbox of the first row.
+E: 1. Hovering the header checkbox shows the tooltip "Bulk Select".
+E: 2. Hovering a row checkbox shows the tooltip "Log Select".
+Src: 161633, S3, X6 | sec 2A, sec 5, sec 7
+AE: 1=161633,X6; 2=161633,S3
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Tooltip text can be read after hover; stable strings.
+CL: None - read-only
+
+@@ Device Log - Selection and toolbar: the rows below contain the Selection and toolbar test cases (selection counter, Archive/Restore toolbar buttons by row status, Select All, Shift range)
+
+## High | Functional | Verify selecting one Active row shows the selection counter and only the Archive toolbar button
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view (Status = Active).
+I: Checkbox of row 1 = ticked.
+U: Cleanup: Untick the checkbox; nothing changed.
+S: @nav DA
+S: Tick the checkbox of the first row.
+S: Hover over the toolbar button that appears.
+E: 1. The text "1 item(s) selected" is shown and the header checkbox is indeterminate.
+E: 2. Exactly one selection toolbar button is shown: Archive (no Restore button).
+E: 3. Its tooltip reads "Archive selected entries".
+Src: U5, S3, S4, F5, 161525 | sec 2, sec 2A, sec 2B, sec 7
+AE: 1=S3,F5; 2=U5,L4,F5; 3=U5,161525
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counter text, button count and tooltip are deterministic.
+SR: Priority High; the toolbar is the bulk Archive entry point and must only target Active rows.
+CL: None - selection cleared
+
+## High | Functional | Verify selecting only Archived rows shows only the Restore toolbar button
+R: Device; {DA}; two logs archived in steps 5-6 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Archived rows ticked = 2.
+U: Cleanup: Restore both archived logs.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the row action button (more_vert) on the new first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Tick the checkboxes of both Archived rows.
+S: Hover over the toolbar button that appears.
+E: 1. Exactly one selection toolbar button is shown: Restore (no Archive button).
+E: 2. Its tooltip reads "Restore selected entries".
+Src: U6, L4, F6, 161526 | sec 2, sec 2B, sec 4, sec 7
+AE: 1=U6,L4,F6; 2=U6,161526
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic button and tooltip check after archiving two rows.
+SR: Priority High; the toolbar Restore must only target Archived rows (L4).
+CL: Restore both archived logs; audit rows remain.
+
+## High | Functional | Verify a mixed selection (Active + Archived) shows both Archive and Restore toolbar buttons
+R: Device; {DA}; one log archived in step 5 (To be prepared) and one Active log.
+C: {PRIV} Device Log, Status filter cleared.
+I: Ticked rows = 1 Archived + 1 Active.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Tick the checkbox of the row recorded in step 5.
+S: Tick the checkbox of one Active row.
+E: 1. The text "2 item(s) selected" is shown.
+E: 2. Both toolbar buttons Archive and Restore are shown.
+Src: L4, F7 | sec 2B, sec 4
+AE: 1=S3,F5; 2=F7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic button presence check.
+SR: Priority High; mixed selection drives the "will not be affected" logic of both bulk actions.
+CL: Restore the archived log; audit rows remain.
+X: Re-verify on current build (observed on 5.0.0.1156).
+
+## Medium | Functional | Verify Select All selects only the rows of the current page
+R: Device; {DB} (owner-prepared device with more than one page of logs).
+C: {PRIV} Device Log default view, page 1.
+I: Header checkbox = ticked.
+U: Cleanup: Untick the header checkbox; nothing changed.
+S: @nav DB
+S: Read the "Items per page" value of the paginator.
+S: Tick the header checkbox (Bulk Select).
+E: 1. The counter shows "N item(s) selected" where N equals the number of rows on the current page (the Items per page value), not the total log count.
+Src: D5, CLAR-001 | sec 2D, sec 6 Q5
+AE: 1=D5,Q-005
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counter text compared with page size; deterministic.
+CL: None - selection cleared
+X: Answered from pack (Q-005 / D5): observed, not BA-approved.
+
+## Medium | Functional | Verify the selection is cleared after moving to the next page and back
+R: Device; {DB} (more than one page of logs).
+C: {PRIV} Device Log default view, page 1.
+I: Header checkbox = ticked.
+U: Cleanup: None - nothing changed.
+S: @nav DB
+S: Tick the header checkbox (Bulk Select).
+S: Click the next-page button of the paginator.
+S: Click the previous-page button of the paginator.
+E: 1. On page 2 no row is ticked and no selection counter is shown.
+E: 2. Back on page 1 no row is ticked and no selection counter is shown.
+Src: D5 | sec 2D, sec 6 Q5
+AE: 1=D5,Q-005; 2=D5,Q-005
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic checkbox state across paginator clicks (paginator testids listed in S13).
+CL: None
+
+## Low | Functional | Verify Shift + click selects the range of rows between two clicked rows
+R: Device; {DA} (at least 5 existing logs).
+C: {PRIV} Device Log default view.
+I: Click row 1 checkbox, then Shift + click row 4 checkbox.
+U: Cleanup: Untick all; nothing changed.
+S: @nav DA
+S: Tick the checkbox of row 1.
+S: Hold Shift and click the checkbox of row 4.
+E: 1. Rows 1, 2, 3 and 4 are ticked and the counter shows "4 item(s) selected".
+Src: R23, A4 | sec 1, sec 1B
+AE: 1=R23,A4
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Keyboard-modifier click is scriptable; deterministic checkbox count.
+CL: None - selection cleared
+X: Derivation: R23 states range selection with Shift + click is implemented; a range from row 1 to row 4 contains rows 1-4.
+
+## Medium | Functional | Verify Select All during list loading does not keep the previous view's selection count
+R: Device; {DA}; at least one log archived (To be prepared).
+C: {PRIV} Device Log default view.
+I: Switch Status chip to Archived, tick header checkbox while the skeleton is shown.
+U: Cleanup: Untick; Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Immediately tick the header checkbox while the list is still loading.
+S: Wait until the list finishes loading.
+E: 1. NEEDS CLARIFICATION: Q-012 - expected selection count and toolbar state when Select All is used during loading (build 5.0.0.1156 showed the previous view's count, then reset).
+Src: F19, C6, K1 | sec 2B, sec 2C, sec 10
+AE: 1=F19,C6,Q-012
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Timing-dependent; needs a throttled network to hit the loading window reliably.
+CL: Untick; Restore the archived log.
+Q: Q-012
+
+@@ Device Log - Single Archive and Restore: the rows below contain the Single Archive and Restore test cases (row menu action, toast text, toast timing, data integrity, device status independence)
+
+## High | Lifecycle | Verify archiving one Active row from the row menu needs no confirmation and removes it from the Active view
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view (Status = Active).
+I: Row action = Archive.
+U: Cleanup: Restore the archived log (Archived view > row menu > Restore).
+S: @nav DA
+S: Read the total in the paginator range (for example "1 - 9 of 9") and record the Description of the first row.
+S: Click the row action button (more_vert) on the first row.
+S: Click "Archive".
+E: 1. No confirmation dialog is shown.
+E: 2. The row recorded in step 5 is no longer listed in the Active view.
+E: 3. The paginator total decreases by 1.
+Src: R3, R5, C3, F1, B3 | sec 1, sec 2B, sec 2C, sec 3
+AE: 1=C3,F1; 2=R5,F1; 3=F1
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row disappearance and paginator total are deterministic after the API call.
+SR: Priority High; single Archive is the main flow of the story.
+CL: Restore the archived log; audit rows remain.
+
+## High | Notification | Verify the single Archive toast reads "Device log archived." and offers Undo
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view.
+I: Row action = Archive.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row.
+S: Click "Archive".
+E: 1. One toast appears with the text "Device log archived.".
+E: 2. The toast contains an Undo control.
+Src: R12, R13, A1, F1 | sec 1, sec 1B, sec 2B
+AE: 1=R13,A1,F1; 2=R12,F1
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Toast text is a stable string; read it within the display window.
+SR: Priority High; the toast is the only feedback and the only Undo entry point.
+CL: Restore the archived log; audit rows remain.
+
+## Medium | UI | Verify the Archive and Restore toasts use the standard Archive and Restore action icons
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view.
+I: Row action = Archive, then Restore.
+U: Cleanup: Log ends Active after step 9.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Look at the icon(s) in the toast.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Look at the icon(s) in the toast.
+E: 1. The Archive toast shows the standard Archive icon (R13).
+E: 2. The Restore toast shows the standard Restore icon (R13).
+E: 3. NEEDS CLARIFICATION: Q-002 - build 5.0.0.1156 shows only the Undo button icon (restore on the Archive toast, archive on the Restore toast); confirm whether this meets R13.
+Src: R13, A1, C5, D9, CLAR-002 | sec 1, sec 1B, sec 2C, sec 2D
+AE: 1=R13,A1; 2=R13,A1; 3=C5,D9,Q-002
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Icon name can be read from the DOM, but deciding whether it is the "action" icon or the Undo icon needs the Figma baseline.
+CL: Log restored in step 9; audit rows remain.
+Q: Q-002
+X: Discrepancy: requirement text is the target; build shows Undo icon only (C5). CLAR-002: build final, deviation kept, no bug filed.
+
+## Medium | Notification | Verify the Archive toast closes by itself after about 4-5 seconds without blocking the page
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view.
+I: Row action = Archive.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row.
+S: Click "Archive" and start a stopwatch when the toast appears.
+S: While the toast is visible, click the filter button.
+S: Stop the stopwatch when the toast disappears.
+E: 1. The toast disappears without user action after approximately 4-5 seconds.
+E: 2. While the toast is visible the filter button responds (the Filters panel opens).
+Src: R12, L6, F1 | sec 1, sec 2B, sec 4
+AE: 1=R12,L6,F1; 2=R12
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Duration is measurable by script, but the requirement gives an approximate window, so the tolerance needs agreement.
+CL: Restore the archived log; audit rows remain.
+
+## High | Lifecycle | Verify restoring one Archived row from the row menu needs no confirmation, shows "Device log restored." and returns it to Active
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Row action = Restore.
+U: Cleanup: None - log returns to Active.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row.
+S: Click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. No confirmation dialog is shown after clicking "Restore".
+E: 2. A toast reads "Device log restored." with an Undo control.
+E: 3. The recorded row is no longer listed in the Archived view and is listed in the Active view.
+Src: R3, R13, C3, F4 | sec 1, sec 2B, sec 2C
+AE: 1=C3,F4; 2=R13,A1,F4; 3=R3,F4
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic toast text and row movement between views.
+SR: Priority High; Restore is the reverse main flow and protects against data loss.
+CL: None - restored in the test; audit rows remain.
+
+## High | Data | Verify archiving keeps the original log content unchanged
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view.
+I: Row action = Archive.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Record Direction, Type, Created and Description of the first row.
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Read Direction, Type, Created and Description of the archived row.
+E: 1. Direction, Type, Created and Description of the archived row equal the values recorded in step 5.
+Src: R1, R2, L1 | sec 1, sec 4
+AE: 1=R1,R2,L1
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field-by-field comparison is deterministic.
+SR: Priority High; archive must not alter evidence content (R1, R2), data-integrity risk.
+CL: Restore the archived log; audit rows remain.
+
+## Medium | Lifecycle | Verify a log of an Inactive device can be archived and restored
+R: Device; AI_QA_TEST_DLA_InactiveDevice (owner-prepared device in Inactive state with at least one log; To be prepared).
+C: {PRIV} Device Log of the Inactive device.
+I: Row action = Archive, then Restore.
+U: QA owner provides an Inactive device with logs; Cleanup: log restored in step 8.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the device "AI_QA_TEST_DLA_InactiveDevice".
+S: Click the "Log" tab.
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+E: 1. After step 5 the toast "Device log archived." appears and the row leaves the Active view.
+E: 2. After step 8 the toast "Device log restored." appears and the row leaves the Archived view.
+E: 3. The device state stays Inactive (archive state of the log is independent of the device state).
+Src: R21, A2, L7 | sec 1, sec 1B, sec 4
+AE: 1=R21,R13; 2=R21,R13; 3=R21,A2
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs an Inactive device with logs; then the same deterministic checks as the Active device.
+CL: Log restored in step 8; device state unchanged; audit rows remain.
+
+@@ Device Log - Bulk Archive: the rows below contain the Bulk Archive test cases (Confirm archive dialog, Cancel, confirm, mixed selection wording, toast count, Bulk Select reset)
+
+## High | UI | Verify the Confirm archive dialog for two Active rows shows the summary text and Cancel/Archive buttons
+R: Device; {DA}; first two Active rows (existing logs).
+C: {PRIV} Device Log default view.
+I: Ticked rows = 2 Active.
+U: Cleanup: Click "Cancel"; nothing changed.
+S: @nav DA
+S: Tick the checkboxes of the first two rows.
+S: Click the Archive toolbar button ("Archive selected entries").
+E: 1. A dialog titled "Confirm archive" opens.
+E: 2. It reads "The following changes will be made:", "2 active log entries will be archived." and "Are you sure you want to archive the selected log entries?".
+E: 3. No "already archived" line is shown, and the buttons are "Cancel" and "Archive".
+Src: R15, B4, L5, F8 | sec 1, sec 2B, sec 3, sec 4
+AE: 1=R15,F8; 2=B4,L5,F8; 3=F8
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog text is static and readable (component kmi-archive-dialog, no testid).
+SR: Priority High; the confirm dialog is the safeguard before bulk state change.
+CL: Cancel - nothing changed
+
+## High | Functional | Verify Cancel in Confirm archive changes nothing and clears the selection
+R: Device; {DA}; first two Active rows (existing logs).
+C: {PRIV} Device Log default view.
+I: Ticked rows = 2 Active; dialog action = Cancel.
+U: Cleanup: None - nothing changed.
+S: @nav DA
+S: Read the paginator total.
+S: Tick the checkboxes of the first two rows.
+S: Click the Archive toolbar button.
+S: Click "Cancel" in the "Confirm archive" dialog.
+E: 1. The dialog closes and no toast is shown.
+E: 2. The paginator total equals the value read in step 5 and both rows are still listed in the Active view.
+E: 3. No row is ticked and no selection counter is shown.
+Src: R15, B6, F9 | sec 1, sec 2B, sec 3
+AE: 1=R15,B6; 2=B6,F9; 3=F9
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic count and state comparison.
+SR: Priority High; Cancel must not archive records (unintended state change).
+CL: None
+X: Assertion 3 is observed on 5.0.0.1156 (F9); re-verify on current build.
+
+## High | Lifecycle | Verify confirming bulk Archive of two Active rows archives both and shows one summary toast
+R: Device; {DA}; first two Active rows (existing logs).
+C: {PRIV} Device Log default view.
+I: Ticked rows = 2 Active; dialog action = Archive.
+U: Cleanup: Restore both logs (Archived view > Select All > Restore > Restore).
+S: @nav DA
+S: Read the paginator total and record the Descriptions of the first two rows.
+S: Tick the checkboxes of the first two rows.
+S: Click the Archive toolbar button.
+S: Click "Archive" in the "Confirm archive" dialog.
+E: 1. Exactly one toast appears: "2 device log entries archived." with an Undo control.
+E: 2. The two recorded rows are no longer listed and the paginator total decreases by 2.
+Src: R13, B4, A1, F10 | sec 1, sec 1B, sec 2B, sec 3
+AE: 1=R13,A1,F10; 2=R5,F10
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Toast count and row count are deterministic.
+SR: Priority High; bulk Archive is a core flow and the toast count reports the changed entries.
+CL: Restore both logs; audit rows remain.
+
+## Medium | Functional | Verify the Bulk Select header checkbox is unchecked after a bulk action completes
+R: Device; {DA}; first two Active rows (existing logs).
+C: {PRIV} Device Log default view.
+I: Ticked rows = 2 Active; dialog action = Archive.
+U: Cleanup: Restore both logs.
+S: @nav DA
+S: Tick the checkboxes of the first two rows.
+S: Click the Archive toolbar button.
+S: Click "Archive" in the "Confirm archive" dialog.
+E: 1. After the toast appears the header checkbox is unchecked (not indeterminate) and no selection counter is shown.
+Src: B8, 161648, F10 | sec 2B, sec 3, sec 7
+AE: 1=B8,161648,F10
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox state is a deterministic attribute check.
+CL: Restore both logs; audit rows remain.
+
+## High | UI | Verify the Confirm archive dialog for a mixed selection states one entry archived and one not affected
+R: Device; {DA}; one log archived in step 5 (To be prepared) and one Active log.
+C: {PRIV} Device Log, Status filter cleared.
+I: Ticked rows = 1 Active + 1 Archived.
+U: Cleanup: Cancel the dialog; Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Tick the checkbox of the recorded (Archived) row and of one Active row.
+S: Click the Archive toolbar button.
+E: 1. The "Confirm archive" dialog reads "1 active log entry will be archived.".
+E: 2. It reads "1 log entry is already archived and will not be affected.".
+Src: R15, B4, L5 | sec 1, sec 3, sec 4
+AE: 1=B4,L5; 2=B4,L5
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static text check after a deterministic mixed selection.
+SR: Priority High; the dialog must tell the user which entries change before a bulk state change.
+CL: Cancel; Restore the archived log; audit rows remain.
+
+## Medium | Validation | Verify the plural wording "2 log entries are already archived and will not be affected." in Confirm archive
+R: Device; {DA}; two logs archived in steps 5-6 (To be prepared) and one Active log.
+C: {PRIV} Device Log, Status filter cleared.
+I: Ticked rows = 1 Active + 2 Archived.
+U: Cleanup: Cancel the dialog; Restore both archived logs.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Click the row action button (more_vert) on the new first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Tick the two recorded rows and one Active row.
+S: Click the Archive toolbar button.
+E: 1. The dialog reads "1 active log entry will be archived.".
+E: 2. The dialog reads "2 log entries are already archived and will not be affected.".
+Src: L5, 161922, 161969 | sec 4, sec 7
+AE: 1=L5; 2=L5,161922,161969
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static text; deterministic selection.
+CL: Cancel; Restore both archived logs; audit rows remain.
+
+## High | Lifecycle | Verify confirming a mixed bulk Archive changes only the Active entry and the toast counts only changed entries
+R: Device; {DA}; one log archived in step 5 (To be prepared) and one Active log.
+C: {PRIV} Device Log, Status filter cleared.
+I: Ticked rows = 1 Active + 1 Archived; dialog action = Archive.
+U: Cleanup: Restore both logs.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Tick the recorded (Archived) row and one Active row; record the Active row Description.
+S: Click the Archive toolbar button.
+S: Click "Archive" in the dialog.
+S: Click the "Archived" chip in the Status group.
+E: 1. The toast reports one changed entry ("Device log archived.").
+E: 2. Both recorded rows are listed in the Archived view.
+Src: R13, R14, L4 | sec 1, sec 4
+AE: 1=R13,A1; 2=L4
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Toast text and Archived view membership are deterministic.
+SR: Priority High; the count must equal entries actually changed (R13).
+CL: Restore both logs; audit rows remain.
+X: Derivation: R13 says the count equals entries actually changed; one changed entry uses the single-entry text, as observed for mixed Restore (F12).
+
+## Medium | UI | Verify selecting one row and clicking the Archive toolbar button opens Confirm archive immediately
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view.
+I: Ticked rows = 1.
+U: Cleanup: Click "Cancel".
+S: @nav DA
+S: Tick the checkbox of the first row.
+S: Click the Archive toolbar button.
+E: 1. The "Confirm archive" dialog opens and reads "1 active log entry will be archived.".
+Src: 161962, L5, R15 | sec 4, sec 7
+AE: 1=161962,L5
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic dialog open check.
+CL: Cancel - nothing changed
+
+@@ Device Log - Bulk Restore: the rows below contain the Bulk Restore test cases (Confirm restore dialog, mixed selection, toast count, Cancel)
+
+## High | UI | Verify the Confirm restore dialog for two Archived rows shows the summary text and Cancel/Restore buttons
+R: Device; {DA}; two logs archived in steps 5-6 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Ticked rows = 2 Archived (header checkbox).
+U: Cleanup: Cancel; Restore both logs.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the row action button (more_vert) on the new first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Tick the header checkbox.
+S: Click the Restore toolbar button.
+E: 1. A dialog titled "Confirm restore" opens.
+E: 2. It reads "2 archived log entries will be restored." and "Are you sure you want to restore the selected log entries?".
+E: 3. The buttons are "Cancel" and "Restore".
+Src: R15, B5, L5, F15, 161527 | sec 1, sec 2B, sec 3, sec 4
+AE: 1=R15,161527; 2=B5,L5,F15; 3=F11
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static dialog text.
+SR: Priority High; confirm safeguard before bulk restore.
+CL: Cancel; Restore both logs; audit rows remain.
+
+## High | UI | Verify the Confirm restore dialog for a mixed selection states one entry restored and one not affected
+R: Device; {DA}; one log archived in step 5 (To be prepared) and one Active log.
+C: {PRIV} Device Log, Status filter cleared.
+I: Ticked rows = 1 Archived + 1 Active.
+U: Cleanup: Cancel; Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Tick the recorded row and one Active row.
+S: Click the Restore toolbar button.
+E: 1. The dialog reads "1 archived log entry will be restored.".
+E: 2. The dialog reads "1 active log entry will not be affected.".
+Src: R15, B5, L5, F11, 161922 | sec 1, sec 2B, sec 3, sec 4
+AE: 1=L5,F11; 2=L5,F11,161922
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static text with deterministic mixed selection.
+SR: Priority High; the dialog must state which entries change before bulk restore.
+CL: Cancel; Restore the archived log; audit rows remain.
+
+## High | Lifecycle | Verify confirming a mixed bulk Restore restores only the Archived entry
+R: Device; {DA}; one log archived in step 5 (To be prepared) and one Active log.
+C: {PRIV} Device Log, Status filter cleared.
+I: Ticked rows = 1 Archived + 1 Active; dialog action = Restore.
+U: Cleanup: None - the archived log is restored by the test.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Tick the recorded row and one Active row.
+S: Click the Restore toolbar button.
+S: Click "Restore" in the dialog.
+S: Click the "Archived" chip in the Status group.
+E: 1. The toast reads "Device log restored." (one changed entry).
+E: 2. The Archived view shows "No results found" for this device (no Archived rows left).
+Src: R13, R14, F12 | sec 1, sec 2B
+AE: 1=R13,F12; 2=L4,F12
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic toast and empty Archived view (device starts with 0 Archived).
+SR: Priority High; Restore must not touch Active entries and the count must equal changed entries.
+CL: None; audit rows remain.
+
+## High | Lifecycle | Verify confirming bulk Restore of two Archived rows shows "2 device log entries restored." and empties the Archived view
+R: Device; {DA}; two logs archived in steps 5-6 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Header checkbox ticked; dialog action = Restore.
+U: Cleanup: None - restored by the test.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the row action button (more_vert) on the new first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Tick the header checkbox.
+S: Click the Restore toolbar button.
+S: Click "Restore" in the dialog.
+E: 1. Exactly one toast appears: "2 device log entries restored.".
+E: 2. The Archived view shows "No results found".
+Src: R13, A1, F15 | sec 1, sec 1B, sec 2B
+AE: 1=R13,A1,F15; 2=F15
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic toast text and empty state.
+SR: Priority High; bulk Restore is a core flow.
+CL: None; audit rows remain.
+
+## Medium | Functional | Verify Cancel in Confirm restore keeps the Archived rows archived
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Ticked rows = 1 Archived; dialog action = Cancel.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Tick the recorded row.
+S: Click the Restore toolbar button.
+S: Click "Cancel" in the "Confirm restore" dialog.
+E: 1. The dialog closes and no toast is shown.
+E: 2. The recorded row is still listed in the Archived view.
+Src: R15, B6 | sec 1, sec 3
+AE: 1=B6; 2=R15,B6
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Restore the archived log; audit rows remain.
+
+@@ Device Log - Undo: the rows below contain the Undo test cases (Undo after single Archive, single Restore, mixed bulk Archive, Undo after toast expiry)
+
+## High | Lifecycle | Verify Undo on the Archive toast returns the row to Active
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view.
+I: Row action = Archive, then toast Undo.
+U: Cleanup: None - Undo restores the state.
+S: @nav DA
+S: Record the Description of the first row and the paginator total.
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the Undo control on the toast before it closes.
+E: 1. The recorded row is listed again in the Active view in regular (not italic) style.
+E: 2. The paginator total equals the value recorded in step 5.
+Src: R14, B7, F14 | sec 1, sec 2B, sec 3
+AE: 1=R14,F14; 2=R14
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic, but the click must happen inside the toast window.
+SR: Priority High; Undo is the recovery path for accidental archive.
+CL: None
+
+## High | Lifecycle | Verify Undo on the Restore toast returns the row to Archived
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view.
+I: Row action = Restore, then toast Undo.
+U: Cleanup: Restore the log again after the check (row menu > Restore, wait for the toast to close).
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Click the Undo control on the toast before it closes.
+E: 1. The recorded row is listed again in the Archived view.
+Src: R14, B7, F13 | sec 1, sec 2B, sec 3
+AE: 1=R14,F13
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic within the toast window.
+SR: Priority High; Undo must reverse exactly the toast's action.
+CL: Restore the log; audit rows remain.
+
+## High | Lifecycle | Verify Undo after a mixed bulk Archive reverts only the entry that the action changed
+R: Device; {DA}; one log archived in step 5 (To be prepared) and one Active log.
+C: {PRIV} Device Log, Status filter cleared.
+I: Ticked rows = 1 Active + 1 Archived; dialog action = Archive; then toast Undo.
+U: Cleanup: Restore the pre-archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description as "pre-archived", then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Tick the pre-archived row and one Active row; record the Active row Description.
+S: Click the Archive toolbar button, then click "Archive" in the dialog.
+S: Click the Undo control on the toast before it closes.
+S: Click the "Archived" chip in the Status group.
+E: 1. The pre-archived row is still listed in the Archived view.
+E: 2. The row that was Active before step 9 is not listed in the Archived view (it is Active again).
+Src: R14, B7 | sec 1, sec 3
+AE: 1=R14; 2=R14
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic membership check.
+SR: Priority High; a wrong Undo scope would change entries the user did not act on.
+CL: Restore the pre-archived log; audit rows remain.
+
+## Medium | Lifecycle | Verify the Undo behaviour after the toast has closed or after leaving the page
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log default view.
+I: Row action = Archive; wait until the toast closes.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Wait until the toast disappears.
+S: Look for any remaining Undo control on the Device Log screen.
+E: 1. NEEDS CLARIFICATION: Q-006 - is any Undo available after the toast closes or after navigating away? No rule is documented.
+Src: R12, R14, Q6 | sec 1, sec 6
+AE: 1=Q-006
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Expected outcome undefined; cannot assess automation until the rule is known.
+CL: Restore the archived log; audit rows remain.
+Q: Q-006
+
+@@ Device Log - Status filter: the rows below contain the Status filter test cases (default Active, single select chips, Archived view, Clear, Clear All, empty state, filter during new logs)
+
+## High | Filter | Verify the Status filter defaults to Active and only Active rows are listed
+R: Device; {DA}; one log archived beforehand in step 5 (To be prepared).
+C: {PRIV} Device Log opened fresh after archiving.
+I: None.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Click "Devices" and open the device "{DA}" again, then click the "Log" tab.
+S: Click the filter button.
+E: 1. Before step 7 the filter button reads "1 filter applied".
+E: 2. The Filters panel header reads "Filters (1)" and in the Status group the "Active" chip is selected.
+E: 3. The recorded (Archived) row is not listed.
+Src: R4, R5, L3, A8, S7, S11, 161923, 161939 | sec 1, sec 1B, sec 2A, sec 4, sec 7
+AE: 1=S7,161939; 2=S8,S11,L3; 3=R5,L3
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Status chip testids exist (device-logs-status-chip-active/archived); deterministic.
+SR: Priority High; the default must hide Archived entries (R5).
+CL: Restore the archived log; audit rows remain.
+
+## Medium | Filter | Verify the Status group is single select (choosing Archived deselects Active)
+R: Device; {DA} (existing logs).
+C: {PRIV} Device Log default view.
+I: Status chip = Archived.
+U: Cleanup: Click "Active" again; nothing saved.
+S: @nav DA
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. "Archived" is selected and "Active" is no longer selected; only one Status chip is selected.
+E: 2. The Status group count stays "(1)".
+Src: L14, A9, S11, 161778 | sec 1B, sec 2A, sec 4, sec 7
+AE: 1=L14,A9,161778; 2=S11
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Chip testids allow a deterministic selected-state check.
+CL: None
+
+## High | Filter | Verify Status = Archived lists only Archived rows
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log.
+I: Status chip = Archived.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. The grid lists exactly one row, the recorded row, and the paginator reads "1 - 1 of 1".
+Src: R4, B9, 161933 | sec 1, sec 3, sec 7
+AE: 1=R4,B9
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic when the device starts with 0 Archived rows.
+SR: Priority High; privileged users must find archived records (R3, R4).
+CL: Restore the archived log; audit rows remain.
+
+## High | Filter | Verify clearing the Status filter lists Active and Archived rows and resets the filter label
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log.
+I: Status = cleared.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Read the paginator total N of the Active view.
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+E: 1. No Status chip is selected and the Status count and "Clear" link are no longer shown.
+E: 2. The paginator total equals N (Active and Archived rows together) and the recorded row is listed.
+E: 3. The filter button label reads "Filter".
+Src: R4, B10, S7, S11 | sec 1, sec 2A, sec 3
+AE: 1=S11; 2=R4,B10; 3=S7
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic counts and labels.
+SR: Priority High; clearing Status is the documented way to see both states (R4).
+CL: Restore the archived log; audit rows remain.
+
+## Medium | Filter | Verify the Filters panel groups and chip sets for a privileged user
+R: Device; {DA} (existing logs).
+C: {PRIV} Device Log default view.
+I: None.
+U: Cleanup: None - read-only.
+S: @nav DA
+S: @filter
+E: 1. The panel shows the groups Type (chips Alerts, IP, Email, SMS, Activity), Direction (chips Incoming, Outgoing), Status (chips Active, Archived) and Date Range (placeholder "Start date - End date").
+E: 2. The Status group is placed below the Direction group.
+Src: U11, S9, S10, S11, S12 | sec 2, sec 2A
+AE: 1=S9,S10,S11,S12; 2=U11
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static inventory; Status and Date Range have testids.
+CL: None - read-only
+X: Static inventory: one exact set-level assertion. Re-verify on current build.
+
+## Medium | Filter | Verify Clear All removes all filters including Status and lists Active and Archived rows
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log; Status = Active plus Direction = Incoming.
+I: Direction chip = Incoming; then Clear All.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click the "Incoming" chip in the Direction group.
+S: Click "Clear All" in the Filters panel.
+E: 1. No chip is selected in any group and the panel header no longer shows a count.
+E: 2. The recorded (Archived) row is listed together with Active rows.
+Src: L14, 161974, R4 | sec 1, sec 4, sec 7
+AE: 1=161974; 2=R4,B10
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Restore the archived log; audit rows remain.
+X: Derivation: Clear All removes every filter (161974); with no Status filter both states are shown (R4).
+
+## Medium | UI | Verify the empty Archived view shows the No results state, no paginator and a disabled Export
+R: Device; {DA} with 0 Archived logs (state at start).
+C: {PRIV} Device Log.
+I: Status chip = Archived.
+U: Cleanup: None - read-only.
+S: @nav DA
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. The grid shows "No results found" and "Try adjusting your search or filter options to find what you're looking for." with a "Clear Filters" button.
+E: 2. No paginator is shown (no "0 of 0").
+E: 3. The Export icon is disabled.
+Src: S14, S6, 161524 | sec 2A, sec 7
+AE: 1=S14; 2=S14,161524; 3=S6,S14
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: no-data testids exist; deterministic.
+CL: None - read-only
+X: Re-verify on current build.
+
+## Low | Filter | Verify the "Clear Filters" button of the empty state
+R: Device; {DA} with 0 Archived logs.
+C: {PRIV} Device Log, Status = Archived (empty).
+I: Click "Clear Filters".
+U: Cleanup: None.
+S: @nav DA
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click "Clear Filters" in the empty state.
+E: 1. NEEDS CLARIFICATION: Q-013 - which filters are cleared and which rows are listed afterwards is not documented.
+Src: S14 | sec 2A
+AE: 1=Q-013
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Outcome undefined.
+CL: None
+Q: Q-013
+
+## Medium | Filter | Verify a new incoming log does not appear while Status = Archived is applied
+R: Device; owner-prepared device that receives logs in real time (To be prepared); one log archived before the check.
+C: {PRIV} Device Log, Status = Archived view open.
+I: Trigger one new incoming log on the device (owner method).
+U: QA owner triggers a device log; Cleanup: Restore the archived log.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the prepared device.
+S: Click the "Log" tab.
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Ask the QA owner to trigger one new log on the device and wait 30 seconds.
+E: 1. The new log is not listed in the Archived view; only the archived row remains.
+Src: B9, 161933, K1 | sec 3, sec 7, sec 10
+AE: 1=B9,161933
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Requires a controllable source of new device logs.
+CL: Restore the archived log; audit rows remain.
+X: The 30-second wait is a synthetic observation window, not a product timing.
+
+@@ Device Log - Search with Status: the rows below contain the Search test cases (search with Status Active, cleared, Archived)
+
+## High | Filter | Verify search with Status = Active does not return Archived entries
+R: Device; {DA}; logs containing "warrant" (existing; 4 matches observed); one matching log archived in step 6.
+C: {PRIV} Device Log default view.
+I: Search = warrant.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Type "warrant" into "Search".
+S: Click the row action button (more_vert) on the first result, record its Description, then click "Archive".
+S: Clear the search box and type "warrant" again.
+E: 1. The recorded (Archived) row is not in the results.
+E: 2. Every result row is an Active row (regular style).
+Src: R7, B11, F17 | sec 1, sec 2B, sec 3
+AE: 1=R7,B11,F17; 2=R7
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic text search (kmi-quick-search-input testid).
+SR: Priority High; search must not expose archived entries in the default view (R7).
+CL: Restore the archived log; audit rows remain.
+
+## High | Filter | Verify search with Status cleared returns Archived entries too
+R: Device; {DA}; logs containing "warrant"; one matching log archived in step 6.
+C: {PRIV} Device Log.
+I: Search = warrant; Status = cleared.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Type "warrant" into "Search" and read the result count M.
+S: Click the row action button (more_vert) on the first result, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+E: 1. The results include the recorded (Archived) row.
+E: 2. The paginator total equals M.
+Src: R7, B12, F16 | sec 1, sec 2B, sec 3
+AE: 1=R7,B12,F16; 2=R7
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+SR: Priority High; privileged users must be able to find archived entries (R7).
+CL: Restore the archived log; audit rows remain.
+
+## Medium | Filter | Verify search with Status = Archived returns only matching Archived entries
+R: Device; {DA}; logs containing "warrant"; one matching log archived in step 6.
+C: {PRIV} Device Log.
+I: Search = warrant; Status chip = Archived.
+U: Cleanup: Restore the archived log.
+S: @nav DA
+S: Type "warrant" into "Search".
+S: Click the row action button (more_vert) on the first result, record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. Exactly one row is listed: the recorded row.
+Src: R7, B12 | sec 1, sec 3
+AE: 1=R7,B12
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Restore the archived log; audit rows remain.
+
+@@ Device Log - Permissions: the rows below contain the Permissions test cases (user without Archive Records, Custom Yes/No, predefined role)
+
+## High | Permission | Verify a user with Devices Archive = None sees no selection, Quick Actions or Status controls
+R: Device; {DB} (existing logs).
+C: {NONE}
+I: None.
+U: QA owner assigns the role; Cleanup: None - read-only.
+S: @nav DB
+S: @filter
+E: 1. The grid columns are exactly Direction, Type, Created, Description (no Status column).
+E: 2. No row checkbox, no header (Bulk Select) checkbox and no row action (more_vert) button are shown; the toolbar shows only Pause and Export.
+E: 3. The Filters panel shows Type, Direction and Date Range and no Status group.
+Src: R6, B2, U2, U4, U7, U11, D1, CLAR-001 | sec 1, sec 2, sec 2D, sec 3
+AE: 1=B2,U4,D1; 2=B2,U2,U7,D1; 3=B2,U11,D1
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic presence checks once the restricted account exists.
+SR: Priority High; permission isolation of archive controls.
+CL: None - read-only
+
+## Critical | Permission | Verify a user with Devices Archive = None cannot see an entry archived by a privileged user
+R: Device; {DB}; one log archived by the privileged account in step 3 (To be prepared).
+C: Two sessions: privileged QA account archives; then {NONE}
+I: Search = the Description recorded in step 3.
+U: Two accounts needed; Cleanup: privileged account restores the log.
+S: As the privileged account, click "Manage", then "Devices", then the device "{DB}", then the "Log" tab.
+S: Read the paginator total N.
+S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
+S: Sign out and sign in as the restricted user (Devices Archive = None).
+S: Click "Manage", then "Devices", then the device "{DB}", then the "Log" tab.
+S: Type the recorded Description into "Search".
+E: 1. Before step 6 the restricted user's paginator total equals N - 1.
+E: 2. No row with the recorded Description and Created value is listed.
+Src: R1, R6, A7, B2 | sec 1, sec 1B, sec 3
+AE: 1=R6; 2=R1,R6
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs two accounts and a sign-out/sign-in hand-off.
+SR: Priority Critical; exposure of archived evidence to unauthorised users is the main risk of the story (R1, R6).
+CL: Privileged account restores the log; audit rows remain.
+
+## High | Permission | Verify a Custom role with Device Log Entries = Yes can view, archive and restore
+R: Security role; AI_QA_TEST_DLA_CustomYes (Site Custom Security Role, Devices Archive = Custom, Device Log Entries = Yes; To be prepared by QA owner).
+C: Signed in as a QA user whose only role is AI_QA_TEST_DLA_CustomYes; device {DA}.
+I: Row action = Archive, then Restore.
+U: QA owner creates the role and assigns it; Cleanup: log restored in the test.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+E: 1. Row checkboxes, the row action menu and the Status filter group are available.
+E: 2. Step 5 shows the toast "Device log archived." and step 8 lists the recorded row in the Archived view.
+E: 3. Step 9 shows the toast "Device log restored.".
+Src: R19, B22, 161980 | sec 1, sec 3, sec 7
+AE: 1=R19,B22; 2=R3,B22; 3=R3,B22
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a prepared custom role and account; then deterministic.
+SR: Priority High; custom permission is the configurable access path (B22, past defect 161980).
+CL: Log restored; role kept for reuse or deleted by owner; audit rows remain.
+
+## High | Permission | Verify a Custom role with Device Log Entries = No behaves like Archive = None
+R: Security role; AI_QA_TEST_DLA_CustomNo (Site Custom Security Role, Devices Archive = Custom, Device Log Entries = No; To be prepared by QA owner).
+C: Signed in as a QA user whose only role is AI_QA_TEST_DLA_CustomNo; device {DB}.
+I: None.
+U: QA owner creates the role and assigns it; Cleanup: None - read-only.
+S: @nav DB
+S: @filter
+E: 1. No row checkbox, no row action (more_vert) button and no Status column are shown.
+E: 2. The Filters panel shows no Status group.
+Src: B22, R6, 161980, CLAR-001, D2 | sec 1, sec 2D, sec 3, sec 6 Q1
+AE: 1=B22,CLAR-001; 2=R6,CLAR-001
+Ph: 5
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic presence checks.
+SR: Priority High; Custom/No must not grant archive access (past defect 161980 "still error").
+CL: None - read-only
+X: Derivation: B22 says Custom + No has no action; CLAR-001 (QA lead, 2026-11-17): Custom + No gives the same result as None (tester-reported, BA not confirmed).
+
+## Medium | Permission | Verify a predefined role shows Devices Archive = All and the cell is disabled
+R: Security role; predefined role (name To be confirmed, Q-011).
+C: Signed in with an account that can view Security Roles.
+I: None.
+U: Cleanup: None - read-only.
+S: @roles
+S: Expand a predefined role panel.
+S: Look at the Archive cell in the Devices row.
+E: 1. The Archive cell shows "All" and cannot be changed (disabled).
+Src: R17, U12, U13, L2, Q11 | sec 1, sec 2, sec 4, sec 6
+AE: 1=R17,L2
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: testid tbl-select-archive allows a disabled-state check.
+CL: None - read-only
+Q: Q-011
+
+## Low | Permission | Verify a predefined role's Archive Records dialog shows Device Log Entries = Yes
+R: Security role; predefined role (name To be confirmed, Q-011).
+C: Signed in with an account that can view Security Roles.
+I: None.
+U: Cleanup: Close the dialog with "Cancel".
+S: @roles
+S: Expand a predefined role panel.
+S: Open the Archive cell of the Devices row (if the dialog can be opened in view mode).
+E: 1. The "Archive Records" dialog lists "Device Log Entries" with Archive = "Yes".
+E: 2. NEEDS CLARIFICATION: Q-011 - which roles are predefined and whether their Archive Records dialog can be opened while the cell is disabled.
+Src: 161539, R17 | sec 1, sec 7
+AE: 1=161539; 2=Q-011
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Not Assessed
+AR: Entry point to the dialog for a disabled cell is unknown.
+CL: Cancel - nothing saved
+Q: Q-011
+
+@@ Security Roles - Archive permission: the rows below contain the Security Roles Archive permission test cases (column order, defaults, Archive Records dialog, save/reopen, permission cascade)
+
+## Medium | UI | Verify the Security Roles permission table column order places Archive between Actions and Delete
+R: Security role; Site Custom Viewer (existing role, view only).
+C: Signed in with an account that can view Security Roles.
+I: None.
+U: Cleanup: None - read-only.
+S: @roles
+S: Click the toggle of the "Site Custom Viewer" panel.
+E: 1. The permission columns are View, Edit, Create, Command, Actions, Archive, Delete in this order (Delete last).
+Src: R16, U12, A11, S17, L16 | sec 1, sec 1B, sec 2, sec 2A, sec 4
+AE: 1=R16,A11,S17,L16
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: testids per column exist (tbl-cell-view ... tbl-cell-delete).
+CL: None - read-only
+
+## Medium | UI | Verify only the Devices row has an Archive selector
+R: Security role; Site Custom Viewer (existing role, view only).
+C: Signed in with an account that can view Security Roles.
+I: None.
+U: Cleanup: None - read-only.
+S: @roles
+S: Click the toggle of the "Site Custom Viewer" panel.
+S: Look at the Archive column of every row.
+E: 1. Only the Devices row contains an Archive selector; other rows have an empty Archive cell.
+Src: S17 | sec 2A
+AE: 1=S17
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Count of tbl-select-archive elements = 1.
+CL: None - read-only
+X: Re-verify on current build.
+
+## High | Functional | Verify a new custom role has Devices Archive = None with options All, Custom, None
+R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
+C: Signed in with an account allowed to create Security Roles.
+I: Title = AI_QA_TEST_DLA_Role01.
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role01" into "Title".
+S: Click the Archive cell of the Devices row.
+E: 1. Before step 7 the Archive cell of Devices shows "None" and is enabled.
+E: 2. The opened list has exactly the options All, Custom, None (single select).
+Src: R17, U13, L2, S20 | sec 1, sec 2, sec 2A, sec 4
+AE: 1=R17,L2,S20; 2=R17,U13,S20
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: testid customize-role-tbl-select-archive.
+SR: Priority High; a wrong default would grant archive access to new roles.
+CL: Cancel - nothing saved
+
+## High | UI | Verify choosing Custom opens the Archive Records dialog with Device Log Entries = No
+R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
+C: New Site Custom Security Role dialog.
+I: Title = AI_QA_TEST_DLA_Role01; Devices Archive = Custom.
+U: Cleanup: Cancel both dialogs; nothing saved.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role01" into "Title".
+S: Click the Archive cell of the Devices row.
+S: Click "Custom".
+E: 1. A dialog titled "Archive Records" opens with a table whose columns are "Record Type" and "Archive".
+E: 2. It has one row "Device Log Entries" with Archive = "No".
+E: 3. "Cancel" is enabled and "Save" is disabled while the value is unchanged.
+Src: R18, U14, U15, S21, 161559 | sec 1, sec 2, sec 2A, sec 7
+AE: 1=R18,U14,S21; 2=R18,U15,161559; 3=S21
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: archive-records testids exist.
+SR: Priority High; default No prevents unintended archive access.
+CL: Cancel - nothing saved
+
+## Low | Functional | Verify Cancel in the Archive Records dialog keeps "Custom" in the Devices Archive cell
+R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
+C: New Site Custom Security Role dialog, Archive Records dialog open.
+I: Devices Archive = Custom; dialog action = Cancel.
+U: Cleanup: Cancel the role dialog; nothing saved.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role01" into "Title".
+S: Click the Archive cell of the Devices row, then click "Custom".
+S: Click "Cancel" in the "Archive Records" dialog.
+E: 1. The dialog closes and the Devices Archive cell shows "Custom".
+Src: S20 | sec 2A
+AE: 1=S20
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic cell text.
+CL: Cancel - nothing saved
+X: Re-verify on current build.
+
+## High | Functional | Verify Device Log Entries = Yes is kept after saving the role and reopening the dialog
+R: Security role; AI_QA_TEST_DLA_Role02 (synthetic; To be prepared by this test).
+C: Signed in with an account allowed to create Security Roles.
+I: Title = AI_QA_TEST_DLA_Role02; Devices Archive = Custom; Device Log Entries = Yes.
+U: Creates a test-only role; Cleanup: delete role AI_QA_TEST_DLA_Role02 (QA owner) and log it in the Test Data Ledger.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role02" into "Title".
+S: Click the Archive cell of the Devices row, then click "Custom".
+S: Change "Device Log Entries" to "Yes" in the "Archive Records" dialog.
+S: Click "Save" in the "Archive Records" dialog.
+S: Click "Save" in the role dialog.
+S: Click the toggle of the "AI_QA_TEST_DLA_Role02" panel and open the Devices Archive cell.
+E: 1. The role is saved and listed as "AI_QA_TEST_DLA_Role02".
+E: 2. The reopened "Archive Records" dialog shows "Device Log Entries" = "Yes".
+Src: B20, 162096, R18 | sec 1, sec 3, sec 7
+AE: 1=B21; 2=B20,162096
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic after save; requires role-creation rights.
+SR: Priority High; a lost Yes value silently removes archive access (past defect 162096).
+CL: Delete role AI_QA_TEST_DLA_Role02.
+
+## Medium | Functional | Verify changing Devices Archive of a saved custom role and saving hides Save/Cancel and keeps the value
+R: Security role; AI_QA_TEST_DLA_Role03 (synthetic custom role, Devices Archive = None; To be prepared).
+C: Security Roles page, role AI_QA_TEST_DLA_Role03 expanded.
+I: Devices Archive = All.
+U: QA owner prepares the role; Cleanup: delete the role.
+S: @roles
+S: Click the toggle of the "AI_QA_TEST_DLA_Role03" panel.
+S: Change the Devices Archive cell to "All".
+S: Click "Save".
+S: Reload the page and expand "AI_QA_TEST_DLA_Role03" again.
+E: 1. After step 6 the Save and Cancel buttons are no longer displayed.
+E: 2. After step 7 the Devices Archive cell shows "All".
+Src: B21, 161976 | sec 3, sec 7
+AE: 1=B21,161976; 2=161976
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic.
+CL: Delete role AI_QA_TEST_DLA_Role03.
+
+## Medium | Functional | Verify ticking Delete for Devices sets Create, Edit, Command, Actions and Archive to All
+R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
+C: New Site Custom Security Role dialog.
+I: Devices Delete = ticked.
+U: Cleanup: Cancel; nothing saved.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role01" into "Title".
+S: Tick "Delete" in the Devices row.
+E: 1. Create is ticked and Edit, Command, Actions and Archive show "All" in the Devices row.
+Src: B19, A10, S22, 161639 | sec 1B, sec 2A, sec 3, sec 7
+AE: 1=B19,A10,S22,161639
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic cell values (testids exist).
+CL: Cancel - nothing saved
+
+## Medium | Functional | Verify ticking Create for Devices sets Edit, Actions and Archive to All and ticks Delete
+R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
+C: New Site Custom Security Role dialog.
+I: Devices Create = ticked.
+U: Cleanup: Cancel; nothing saved.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role01" into "Title".
+S: Tick "Create" in the Devices row.
+E: 1. Edit, Actions and Archive show "All" in the Devices row.
+E: 2. Delete is ticked and disabled.
+Src: B19, A10, D6 | sec 1B, sec 2D, sec 3
+AE: 1=B19,A10,D6; 2=D6
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Cancel - nothing saved
+X: Answered from pack (Q-010 / D6): observed, BA not confirmed. Re-verify on current build.
+
+## Medium | Functional | Verify the Devices Archive value when only Edit is changed
+R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
+C: New Site Custom Security Role dialog.
+I: Devices Edit = All.
+U: Cleanup: Cancel; nothing saved.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role01" into "Title".
+S: Set the Devices Edit cell to "All".
+E: 1. NEEDS CLARIFICATION: Q-010 - whether changing Edit alone changes Devices Archive is not documented (only Create/Delete cascade is).
+Src: B19, A10, Q2 | sec 1B, sec 3, sec 6
+AE: 1=Q-010
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Outcome undefined.
+CL: Cancel - nothing saved
+Q: Q-010
+
+## Low | Validation | Verify Save of a new role is disabled while Title is empty
+R: Security role; new role with empty Title (not saved).
+C: New Site Custom Security Role dialog.
+I: Title = empty.
+U: Cleanup: Cancel; nothing saved.
+S: @newrole
+S: Leave "Title" empty.
+E: 1. "Title" is marked required (*) and "Save" is disabled.
+Src: S19 | sec 2A
+AE: 1=S19
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: customize-role-btn-save testid.
+CL: Cancel - nothing saved
+X: Re-verify on current build.
+
+## Medium | UI | Verify the Members > Add Users permission table order places Archive before Delete
+R: Team; owner-prepared team with Members tab (To be prepared).
+C: Signed in with an account that can add team members.
+I: None.
+U: Cleanup: Close the dialog without adding a user.
+S: Open the prepared team.
+S: Click "Members".
+S: Click "+" (Add Users).
+E: 1. NEEDS CLARIFICATION: Q-014 - bug 161728 expects a permission table with Archive before Delete (Delete last), but build 5.0.0.1156 showed only user and Role selectors without a permission table (D7).
+Src: L16, 161728, D7 | sec 2D, sec 4, sec 7
+AE: 1=L16,161728,D7,Q-014
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Not Assessed
+AR: Location of the table is unknown.
+CL: Close without saving
+Q: Q-014
+
+@@ Audit Trails - Record Management: the rows below contain the Audit Trails test cases (Archive/Restore event rows, Additional Information format, Undo and Cancel produce no row)
+
+## High | Data | Verify a single Archive creates a Record Management row with Event Name "Archive Device Log Entries"
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Row action = Archive; wait for the toast to close; Entity Types = All.
+U: Cleanup: Restore the log (this creates its own Restore audit row; audit rows are not deleted).
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Wait until the toast disappears.
+S: @audit
+E: 1. The newest row for Entity Name "{DA}" has Event Name "Archive Device Log Entries".
+E: 2. Its Event Description is "Log entry for each time a user archives a Device Log entry." and Entity Type is "Smartphone".
+E: 3. Username is the privileged QA account.
+Src: R11, R20, F20, D8, U17 | sec 1, sec 2, sec 2B, sec 2D
+AE: 1=R11,F20,D8; 2=F20; 3=F20
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic grid read after filter.
+SR: Priority High; audit is required evidence for every archive (R11).
+CL: Restore the log; audit rows remain.
+X: Answered from pack (Q-004 / D8): Event Name observed, BA not confirmed. Entity Type "Smartphone" depends on the device type of {DA}.
+
+## High | Data | Verify the single Archive audit Additional Information reads "Archived device log entry. Log ID: [id] - [description]."
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Row action = Archive.
+U: Cleanup: Restore the log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Wait until the toast disappears.
+S: @audit
+S: Read Additional Information of the newest Archive row for the device.
+E: 1. Additional Information equals "Archived device log entry. Log ID: <numeric id> - <recorded Description>.".
+Src: L8, A5, F21 | sec 1B, sec 2B, sec 4
+AE: 1=L8,A5,F21
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Pattern match on the text.
+SR: Priority High; the Log ID ties the audit row to the evidence (past defect 161782).
+CL: Restore the log; audit rows remain.
+
+## High | Data | Verify a bulk Archive of two entries creates one aggregated audit row listing both Log IDs
+R: Device; {DA}; first two Active rows (existing logs).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Ticked rows = 2; dialog action = Archive.
+U: Cleanup: Restore both logs.
+S: @nav DA
+S: Record the Descriptions of the first two rows and tick both checkboxes.
+S: Click the Archive toolbar button, then click "Archive" in the dialog.
+S: Wait until the toast disappears.
+S: @audit
+E: 1. Exactly one new Archive row exists for this action.
+E: 2. Its Additional Information reads "Archived 2 device log entries. Log ID: <id> - <Description 1>, Log ID: <id> - <Description 2>." ("Log ID:" repeated per entry).
+Src: L9, A5, F21, 161782 | sec 1B, sec 2B, sec 4, sec 7
+AE: 1=A5,L9; 2=L9,161782,F21
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic text and row count.
+SR: Priority High; one record per bulk action is the documented audit contract.
+CL: Restore both logs; audit rows remain.
+
+## High | Data | Verify a single Restore creates an audit row "Restore Device Log Entries" with "Restored device log entry. Log ID: ..."
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Row action = Restore.
+U: Cleanup: None - log ends Active.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive"; wait until the toast disappears.
+S: @filter
+S: Click the "Archived" chip, then click the row action button on the recorded row and click "Restore".
+S: Wait until the toast disappears.
+S: @audit
+E: 1. The newest row for the device has Event Name "Restore Device Log Entries" and Event Description "Log entry for each time a user restores an archived Device Log entry.".
+E: 2. Its Additional Information reads "Restored device log entry. Log ID: <id> - <recorded Description>.".
+Src: L10, F20, F21 | sec 2B, sec 4
+AE: 1=F20; 2=L10,F21
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+SR: Priority High; restore must be auditable (R11).
+CL: None; audit rows remain.
+
+## Medium | Data | Verify a bulk Restore of two entries creates one aggregated "Restored 2 device log entries." audit row
+R: Device; {DA}; two logs archived in steps 5-6 (To be prepared).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Header checkbox in Archived view; dialog action = Restore.
+U: Cleanup: None - logs end Active.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the row action button (more_vert) on the new first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip, tick the header checkbox, click the Restore toolbar button, then click "Restore".
+S: Wait until the toast disappears.
+S: @audit
+E: 1. Exactly one new Restore row exists for the bulk action.
+E: 2. Its Additional Information reads "Restored 2 device log entries. Log ID: <id> - <desc>, Log ID: <id> - <desc>.".
+Src: L10, A5 | sec 1B, sec 4
+AE: 1=A5; 2=L10
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: None; audit rows remain.
+
+## High | Data | Verify Undo after Archive creates no audit row
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Row action = Archive; toast Undo.
+U: Cleanup: None - Undo returns the row to Active.
+S: @audit
+S: Record the newest row (Date/Time) for Entity Name "{DA}".
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the Undo control on the toast before it closes.
+S: @audit
+E: 1. No new Record Management row exists for the device after the row recorded in step 5 (neither Archive nor Restore).
+Src: L11, A6, B7, F22, 161810 | sec 1B, sec 2B, sec 3, sec 4, sec 7
+AE: 1=L11,A6,F22,161810
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Compare newest row before and after.
+SR: Priority High; Undo must leave the audit trail matching the final committed state (R20).
+CL: None
+X: Shared workspace: other testers' rows on other devices do not count (filter by Entity Name).
+
+## Medium | Data | Verify Undo after Restore creates no audit row for the restore
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Row action = Restore; toast Undo.
+U: Cleanup: Restore the log afterwards.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive"; wait until the toast disappears.
+S: @filter
+S: Click the "Archived" chip, click the row action button on the recorded row, then click "Restore".
+S: Click the Undo control on the toast before it closes.
+S: @audit
+E: 1. The newest row for the device is the Archive row of step 5; no Restore row exists after it.
+Src: L11, A6, 161810 | sec 1B, sec 4, sec 7
+AE: 1=L11,A6
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: Restore the log; audit rows remain.
+
+## Medium | Data | Verify Cancel in a bulk confirm dialog creates no audit row
+R: Device; {DA}; first two Active rows (existing logs).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Ticked rows = 2; dialog action = Cancel.
+U: Cleanup: None.
+S: @audit
+S: Record the newest row (Date/Time) for Entity Name "{DA}".
+S: @nav DA
+S: Tick the first two rows, click the Archive toolbar button, then click "Cancel".
+S: @audit
+E: 1. No new Record Management row exists for the device after the row recorded in step 5.
+Src: B6 | sec 3
+AE: 1=B6
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: None
+
+## Medium | Data | Verify Archive then Restore (both committed) creates two audit rows
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Device Log, then Reports > Audit Logs.
+I: Archive, wait toast close; Restore, wait toast close.
+U: Cleanup: None - log ends Active.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive"; wait until the toast disappears.
+S: @filter
+S: Click the "Archived" chip, click the row action button on the recorded row, click "Restore", and wait until the toast disappears.
+S: @audit
+E: 1. The two newest rows for the device are "Restore Device Log Entries" (newest) and "Archive Device Log Entries", both naming the same Log ID.
+Src: L11, A6 | sec 1B, sec 4
+AE: 1=L11,A6
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic.
+CL: None; audit rows remain.
+
+## Low | Data | Verify the Category/Module value of Archive and Restore audit rows
+R: Device; {DA}; first Active row (existing log).
+C: {PRIV} Reports > Audit Logs > Record Management.
+I: Archive one log.
+U: Cleanup: Restore the log.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row, then click "Archive"; wait until the toast disappears.
+S: @audit
+S: Read every column of the newest row for the device.
+E: 1. NEEDS CLARIFICATION: Q-004 - the expected Category/Module value is not documented (Event Name and Additional Information are).
+Src: Q4, D8 | sec 2D, sec 6
+AE: 1=Q-004
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Expected value unknown.
+CL: Restore the log; audit rows remain.
+Q: Q-004
+
+@@ Device Log - Export: the rows below contain the Export test cases (Export menu, internal export with Status, sanitized export for users without Archive Records, Created format, Date Range)
+
+## Medium | Export | Verify the Export icon opens a menu with CSV and Excel
+R: Device; {DA} (existing logs).
+C: {PRIV} Device Log default view.
+I: None.
+U: Cleanup: Press Escape; no download.
+S: @nav DA
+S: Click the Export (download) icon.
+E: 1. A menu opens with exactly two items: "CSV" and "Excel".
+Src: F18, U16 | sec 2, sec 2B
+AE: 1=F18
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Deterministic menu read.
+CL: None
+X: Re-verify on current build.
+
+## High | Export | Verify a privileged CSV export with Status cleared contains a Status column and the Archived entry
+R: Device; {DB}; one log archived in step 5 (To be prepared); file devices-logs.csv.
+C: {PRIV} Device Log, Status filter cleared.
+I: Export = CSV.
+U: Downloading the file needs local QA approval; file contains log data, do not commit it; Cleanup: Restore the log, delete the file.
+S: @nav DB
+S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Click the Export icon, then click "CSV".
+S: Open the downloaded file.
+E: 1. The header is Direction, Type, Status, Created, Description.
+E: 2. The row with the recorded Description and Created has Status "Archived"; the number of data rows equals the paginator total.
+Src: R10, L12, B16, D4 | sec 1, sec 2D, sec 3, sec 4
+AE: 1=L12,D4; 2=R10,B16,D4
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: File parsing is scriptable (UTF-16 CSV); download needs approval.
+SR: Priority High; internal export must include archived evidence for authorised users (R10).
+CL: Restore the log; delete the downloaded file.
+
+## Medium | Export | Verify a privileged Excel export with Status cleared contains a Status column and the Archived entry
+R: Device; {DB}; one log archived in step 5 (To be prepared); file devices-logs.xlsx.
+C: {PRIV} Device Log, Status filter cleared.
+I: Export = Excel.
+U: Download approval needed; do not commit the file; Cleanup: Restore the log, delete the file.
+S: @nav DB
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group.
+S: Click the Export icon, then click "Excel".
+S: Open the downloaded file, sheet "Logs".
+E: 1. The column header row includes "Status".
+E: 2. The row with the recorded Description has Status "Archived".
+Src: R10, L12, B16 | sec 1, sec 3, sec 4
+AE: 1=L12; 2=R10,B16
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Workbook parsing is scriptable; download needs approval.
+CL: Restore the log; delete the file.
+
+## Medium | Export | Verify a privileged export with Status = Active excludes the Archived entry
+R: Device; {DB}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status = Active (default).
+I: Export = CSV.
+U: Download approval needed; Cleanup: Restore the log, delete the file.
+S: @nav DB
+S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
+S: Click the Export icon, then click "CSV".
+S: Open the downloaded file.
+E: 1. No row with the recorded Description and Created is present and the data row count equals the Active paginator total.
+Src: R10, L12 | sec 1, sec 4
+AE: 1=R10,L12
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Scriptable file check; download approval.
+CL: Restore the log; delete the file.
+X: Derivation: R10 includes Archived only when the Status filter includes Archived; with Status = Active the filter excludes them.
+
+## High | Export | Verify a CSV export by a user with Devices Archive = None has no Status column
+R: Device; {DB}; file devices-logs.csv.
+C: {NONE}
+I: Export = CSV.
+U: Download approval needed; Cleanup: delete the file.
+S: @nav DB
+S: Click the Export icon, then click "CSV".
+S: Open the downloaded file.
+E: 1. The header is Direction, Type, Created, Description (no Status column).
+Src: B15, L12, 161604, D3 | sec 2D, sec 3, sec 4, sec 7
+AE: 1=B15,L12,161604,D3
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Scriptable once the restricted account exists.
+SR: Priority High; the Status column reveals archive metadata to unauthorised users (past defect 161604).
+CL: Delete the file.
+
+## Critical | Export | Verify an export by a user with Devices Archive = None excludes Archived entries
+R: Device; {DB}; one log archived by the privileged account (To be prepared).
+C: Privileged QA account archives one log; then {NONE}
+I: Export = CSV.
+U: Two accounts; download approval needed; Cleanup: privileged account restores the log; delete the file.
+S: As the privileged account, click "Manage", then "Devices", then the device "{DB}", then the "Log" tab.
+S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
+S: Sign out and sign in as the restricted user.
+S: Click "Manage", then "Devices", then the device "{DB}", then the "Log" tab.
+S: Click the Export icon, then click "CSV".
+S: Open the downloaded file.
+E: 1. No row with the recorded Description and Created is present.
+E: 2. The data row count equals the restricted user's paginator total.
+Src: R9, L12, B15 | sec 1, sec 3, sec 4
+AE: 1=R9,L12; 2=R9
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Two accounts and file parsing.
+SR: Priority Critical; sanitized export leaking archived entries is a data exposure (R9).
+CL: Privileged account restores the log; delete the file.
+
+## Medium | Export | Verify an Excel export by a user with Devices Archive = None has no Status column
+R: Device; {DB}; file devices-logs.xlsx.
+C: {NONE}
+I: Export = Excel.
+U: Download approval needed; Cleanup: delete the file.
+S: @nav DB
+S: Click the Export icon, then click "Excel".
+S: Open the downloaded file, sheet "Logs".
+E: 1. The column header row is Direction, Type, Created, Description (no Status).
+Src: B15, L12, D3 | sec 2D, sec 3, sec 4
+AE: 1=B15,D3
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Scriptable workbook check.
+CL: Delete the file.
+
+## Low | Export | Verify the Excel export layout: sheet "Logs" with an information block above the header
+R: Device; {DB}; file devices-logs.xlsx.
+C: {PRIV} Device Log default view.
+I: Export = Excel.
+U: Download approval needed; Cleanup: delete the file.
+S: @nav DB
+S: Click the Export icon, then click "Excel".
+S: Open the downloaded file.
+E: 1. The workbook has a sheet "Logs".
+E: 2. Above the column header the sheet shows an information block with workspace, report "Device Log", Date Range and export time.
+Src: D3 | sec 2D
+AE: 1=D3; 2=D3
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Workbook structure is parseable.
+CL: Delete the file.
+X: Re-verify on current build.
+
+## Medium | Time-Format | Verify the Created column in CSV and Excel exports contains date and time in the app format
+R: Device; {DB}; files devices-logs.csv and devices-logs.xlsx.
+C: {PRIV} Device Log default view.
+I: Export = CSV, then Excel.
+U: Download approval needed; Cleanup: delete both files.
+S: @nav DB
+S: Record the Created value of the first row in the grid.
+S: Click the Export icon, then click "CSV".
+S: Click the Export icon, then click "Excel".
+S: Open both files and find the first data row.
+E: 1. Created in both files contains date and time (for example "2026-11-02 11:15:56 PM").
+E: 2. The date/time format matches the Created value shown in the grid for the same row.
+Src: B18, 161929, D3 | sec 2D, sec 3, sec 7
+AE: 1=B18,161929,D3; 2=161929
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Scriptable comparison; download approval.
+CL: Delete both files.
+
+## Low | Filter | Verify the Date Range field is blank after the Date Range filter is cleared
+R: Device; {DB} (existing logs).
+C: {PRIV} Device Log.
+I: Date Range = a synthetic range covering the last 7 days, then cleared.
+U: Cleanup: None.
+S: @nav DB
+S: @filter
+S: Pick a start and end date in "Start date - End date".
+S: Clear the Date Range filter (Clear All in the Filters panel).
+E: 1. The Date Range field shows the placeholder "Start date - End date" (blank).
+Src: B17, 161934 | sec 3, sec 7
+AE: 1=B17,161934
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: date-filter testids exist.
+CL: None
+
+## Medium | Export | Verify the date range used by Excel export after the Date Range filter is cleared
+R: Device; {DB}; file devices-logs.xlsx.
+C: {PRIV} Device Log.
+I: Date Range set, then cleared; Export = Excel.
+U: Download approval needed; Cleanup: delete the file.
+S: @nav DB
+S: @filter
+S: Pick a start and end date in "Start date - End date".
+S: Clear the Date Range filter (Clear All).
+S: Click the Export icon, then click "Excel".
+S: Open the file and read the Date Range of the information block.
+E: 1. The file does not use the cleared Date Range (161934).
+E: 2. NEEDS CLARIFICATION: Q-007 - which Date Range the export should state and include after clearing is not documented.
+Src: B17, 161934, Q7 | sec 3, sec 6, sec 7
+AE: 1=161934; 2=Q-007
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: File check scriptable; expected range undefined.
+CL: Delete the file.
+Q: Q-007
+
+@@ Reports - Logs: the rows below contain the Reports & Analytics Logs test cases (Archived entries hidden for users without Archive Records, privileged view)
+
+## Critical | Permission | Verify Reports > Logs excludes Archived entries for a user with Devices Archive = None
+R: Device; {DB}; one log archived by the privileged account (To be prepared).
+C: Privileged QA account archives one log; then {NONE}
+I: Device Select = {DB}; Date Range = the day of the recorded Created value.
+U: Two accounts; Cleanup: privileged account restores the log.
+S: As the privileged account, open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log).
+S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
+S: Sign out and sign in as the restricted user.
+S: Click "Reports" in the application navigation, then click "Logs".
+S: Select device "{DB}" in Device Select and set Date Range to the day of the recorded Created value.
+E: 1. No row with the recorded Message/Description and date-time is listed.
+Src: R8, L13 | sec 1, sec 4
+AE: 1=R8,L13
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Two accounts; report filters testids not captured.
+SR: Priority Critical; cross-module exposure of archived evidence (R8).
+CL: Privileged account restores the log; audit rows remain.
+
+## Medium | Permission | Verify Reports > Logs content for a privileged user after an entry is archived
+R: Device; {DB}; one log archived in step 2 (To be prepared).
+C: {PRIV} Reports > Logs.
+I: Device Select = {DB}; Date Range = the day of the recorded Created value.
+U: Cleanup: Restore the log.
+S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log).
+S: Click the row action button (more_vert) on the first row, record its Description and Created, then click "Archive".
+S: Click "Reports" in the application navigation, then click "Logs".
+S: Select device "{DB}" in Device Select and set Date Range to the day of the recorded Created value.
+E: 1. NEEDS CLARIFICATION: Q-015 - whether Reports > Logs includes Archived entries for users with Archive Records is not documented (R8 covers only users without it).
+Src: R8, F23, D7 | sec 1, sec 2B, sec 2D
+AE: 1=Q-015
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Outcome undefined.
+CL: Restore the log; audit rows remain.
+Q: Q-015
+
+@@ Device Log - New incoming logs: the rows below contain the New incoming log test cases (default Active state, selectability, kept selection, Date Range)
+
+## Medium | Regression | Verify a new incoming log appears in the Active view and not in the Archived view
+R: Device; owner-prepared device that receives logs in real time (To be prepared).
+C: {PRIV} Device Log open, default view.
+I: Trigger one new log (owner method).
+U: QA owner triggers a log; Cleanup: None.
+S: Click "Manage", then "Devices", then the prepared device, then the "Log" tab.
+S: Ask the QA owner to trigger one new log and wait until it appears at the top of the list.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. The new log is listed in the Active view without a page refresh.
+E: 2. The new log is not listed in the Archived view.
+Src: B13, 161705, 161921, A12, K1 | sec 1B, sec 3, sec 7, sec 10
+AE: 1=B13,161705; 2=161921,A12
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a controllable log source.
+CL: None
+
+## Medium | Regression | Verify a new incoming log can be selected and archived/restored without error
+R: Device; owner-prepared real-time device (To be prepared).
+C: {PRIV} Device Log open, default view.
+I: New log; row actions Archive then Restore.
+U: QA owner triggers a log; Cleanup: log restored in the test.
+S: Click "Manage", then "Devices", then the prepared device, then the "Log" tab.
+S: Ask the QA owner to trigger one new log and wait until it appears.
+S: Tick the checkbox of the new log.
+S: Untick it, click its row action button (more_vert), then click "Archive".
+S: @filter
+S: Click the "Archived" chip, click the row action button on the new log, then click "Restore".
+E: 1. The checkbox of the new log can be ticked and the counter shows "1 item(s) selected".
+E: 2. Archive shows "Device log archived." and Restore shows "Device log restored." with no error message.
+Src: B13, 161709, 161921, A12 | sec 1B, sec 3, sec 7
+AE: 1=161709,B13; 2=161921,A12
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a controllable log source.
+CL: Log restored; audit rows remain.
+
+## Medium | Regression | Verify existing selected rows stay selected when a new log arrives
+R: Device; owner-prepared real-time device (To be prepared).
+C: {PRIV} Device Log open, default view.
+I: Two rows ticked; then a new log arrives.
+U: QA owner triggers a log; Cleanup: Untick rows.
+S: Click "Manage", then "Devices", then the prepared device, then the "Log" tab.
+S: Tick the checkboxes of the first two rows and record their Descriptions.
+S: Ask the QA owner to trigger one new log and wait until it appears.
+E: 1. The two recorded rows are still ticked and the counter still shows "2 item(s) selected".
+Src: B13, 161920 | sec 3, sec 7
+AE: 1=161920,B13
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a controllable log source.
+CL: Untick rows.
+
+## Low | Regression | Verify a new log within the active Date Range filter appears in the list
+R: Device; owner-prepared real-time device (To be prepared).
+C: {PRIV} Device Log, Date Range = today.
+I: Date Range start = today, end = today.
+U: QA owner triggers a log; Cleanup: Clear the Date Range.
+S: Click "Manage", then "Devices", then the prepared device, then the "Log" tab.
+S: @filter
+S: Set "Start date - End date" to today - today.
+S: Ask the QA owner to trigger one new log.
+E: 1. The new log appears in the filtered list without a page refresh.
+Src: B14, 161975 | sec 3, sec 7
+AE: 1=B14,161975
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Needs a controllable log source.
+CL: Clear the Date Range.
+
+@@ Device Log - Mobile: the rows below contain the Mobile test cases (selection counter, archive snackbar, snackbar Restore)
+
+## Low | UI | Verify the mobile selection counter reads "1 Select" / "2 Select"
+R: Device; {DA} (existing logs).
+C: {PRIV} Device Log on mobile (Q-003: mobile client or viewport To be confirmed).
+I: Select one row, then a second row.
+U: Cleanup: Unselect rows.
+S: Open the Log tab of device "{DA}" on mobile.
+S: Select one log row.
+S: Select a second log row.
+E: 1. The counter reads "1 Select" after step 2 and "2 Select" after step 3, without a "Common." prefix.
+Src: X7, 162110 | sec 5, sec 7
+AE: 1=162110,X7
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Not Assessed
+AR: Mobile client/viewport not defined (Q-003).
+CL: Unselect rows.
+Q: Q-003
+
+## Medium | Notification | Verify the mobile archive snackbar text and Restore icon
+R: Device; {DA}; one log archived on mobile in step 3.
+C: {PRIV} Device Log on mobile.
+I: Select one row; Archive.
+U: Cleanup: Restore the log.
+S: Open the Log tab of device "{DA}" on mobile.
+S: Select one log row.
+S: Tap Archive.
+E: 1. A snackbar shows "1 Device Log Entries Archived" with a Restore icon (162128).
+E: 2. NEEDS CLARIFICATION: Q-003 - mobile text "[#] Device Log Entries Archived" differs from desktop "[#] device log entries archived." (R13); which one is the target, and is there a separate mobile Restore snackbar?
+Src: B23, U18, 162128, R13 | sec 1, sec 2, sec 3, sec 7
+AE: 1=162128,B23; 2=Q-003
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Not Assessed
+AR: Mobile client not defined.
+CL: Restore the log; audit rows remain.
+Q: Q-003
+
+## Medium | Functional | Verify the Restore icon on the mobile snackbar restores the archived entries without error
+R: Device; {DA}; one log archived on mobile.
+C: {PRIV} Device Log on mobile.
+I: Select one row; Archive; tap Restore on the snackbar.
+U: Cleanup: None - restored.
+S: Open the Log tab of device "{DA}" on mobile.
+S: Select one log row and record its Description.
+S: Tap Archive.
+S: Tap the Restore icon on the snackbar.
+E: 1. No error (no 400 message) is shown.
+E: 2. The recorded row is listed again in the Active view.
+Src: B23, 162130 | sec 3, sec 7
+AE: 1=162130; 2=162130
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Not Assessed
+AR: Mobile client not defined (Q-003).
+CL: None; audit rows remain.
+Q: Q-003
+
+@@ Device Log - Theme and layout: the rows below contain the Theme and layout test cases (Dark Mode dialogs, Light Theme search bar, dialog border, filter count spacing, empty state layout)
+
+## Low | UI | Verify Confirm archive and Confirm restore dialog text is readable in Dark Mode
+R: Device; {DA}; two Active rows.
+C: {PRIV} Dark Mode theme.
+I: Ticked rows = 2; open Confirm archive.
+U: Cleanup: Cancel; restore theme setting.
+S: Switch the user theme to Dark Mode.
+S: Open the Log tab of device "{DA}" (Manage > Devices > {DA} > Log).
+S: Tick two rows and click the Archive toolbar button.
+E: 1. NEEDS CLARIFICATION: Q-016 - no contrast value or design baseline is supplied for "readable" (161779); measured target needed.
+Src: X3, 161779 | sec 5, sec 7
+AE: 1=X3,161779,Q-016
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Contrast ratio is computable once a threshold is agreed.
+CL: Cancel; restore the theme.
+Q: Q-016
+
+## Low | UI | Verify the Device Log search bar background in Light Theme
+R: Device; {DA}.
+C: {PRIV} Light Theme.
+I: None.
+U: Cleanup: None - read-only.
+S: Open the Log tab of device "{DA}" (Manage > Devices > {DA} > Log).
+S: Look at the search bar.
+E: 1. NEEDS CLARIFICATION: Q-016 - bug 161608 title says "transparent white" but its Expected Result text is about a toast; no colour value is supplied.
+Src: X4, 161608 | sec 5, sec 7
+AE: 1=X4,161608,Q-016
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Not Assessed
+AR: Target colour undefined.
+CL: None - read-only
+Q: Q-016
+
+## Low | UI | Verify the Archive Records dialog border matches other permission dialogs
+R: Security role; AI_QA_TEST_DLA_Role01 (not saved).
+C: New Site Custom Security Role dialog.
+I: Devices Archive = Custom.
+U: Cleanup: Cancel; nothing saved.
+S: @newrole
+S: Type "AI_QA_TEST_DLA_Role01" into "Title".
+S: Click the Archive cell of the Devices row, then click "Custom".
+E: 1. NEEDS CLARIFICATION: Q-016 - border style of the reference permission dialog is not supplied (161627).
+Src: X1, 161627 | sec 5, sec 7
+AE: 1=X1,161627,Q-016
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Computed border can be compared once the reference dialog is named.
+CL: Cancel - nothing saved
+Q: Q-016
+
+## Low | UI | Verify the Status filter count spacing matches the other filter counts
+R: Device; {DA}.
+C: {PRIV} Device Log, Filters panel open.
+I: Status = Active, Type = Alerts.
+U: Cleanup: Clear the Type chip.
+S: @nav DA
+S: @filter
+S: Click the "Alerts" chip in the Type group.
+E: 1. NEEDS CLARIFICATION: Q-016 - no spacing value is supplied (161631); measure Status "(1)" against Type "(1)" once a tolerance is agreed.
+Src: X2, 161631 | sec 5, sec 7
+AE: 1=X2,161631,Q-016
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Spacing measurable by bounding boxes.
+CL: Clear the Type chip.
+Q: Q-016
+
+## Low | UI | Verify the No results state fills the grid height and is centred
+R: Device; {DA} with 0 Archived logs.
+C: {PRIV} Device Log, Status = Archived (empty).
+I: Status chip = Archived.
+U: Cleanup: None.
+S: @nav DA
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. NEEDS CLARIFICATION: Q-016 - no layout measurement baseline is supplied for full height and centring (161643, 161717).
+Src: X5, 161643, 161717 | sec 5, sec 7
+AE: 1=X5,161643,161717,Q-016
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Bounding boxes measurable once a tolerance is agreed.
+CL: None
+Q: Q-016

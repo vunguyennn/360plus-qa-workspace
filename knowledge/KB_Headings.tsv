@@ -935,6 +935,9 @@ Reports/Broadcast_Templates_Clarification_Probe_20261117.md	26	Round 2 (data cre
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	37	Round 3 (UI + network, build 5.0.0.1152) — 2026-11-17
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	50	Round 4 — build 5.0.0.1156 (build changed from 1152 during the session; Avatar > About re-read 2026-11-17)
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	60	Round 5 — verification of the Round 4 summary (builds 1156 then 1158)
+Reports/Bug_163818_Retest_20261117.md	1	Bug 163818 retest (PLUS-6393: Recipient Lists expanded into individual recipients)
+Reports/Bug_163818_Retest_20261117.md	22	Send / Schedule round (added 2026-11-17, build 1160)
+Reports/Bug_163818_Retest_20261117.md	36	Demo environment round: https://qa360web1.360awaredemo.com/ (user-specified), build 5.0.0.1150, 2026-11-17
 Reports/Claude_Code_QA_Tools_Recommendations.md	6	1. Existing environment audit (VERIFIED on this machine)
 Reports/Claude_Code_QA_Tools_Recommendations.md	21	2. Research summary (official sources)
 Reports/Claude_Code_QA_Tools_Recommendations.md	34	3. Evaluation and overlap decisions
@@ -1091,6 +1094,10 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	218	7. Known bugs / exclusions
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	237	8. Coverage checklist
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	241	9. Test case candidates
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	38	What was folded into the suite
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	44	Counts
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	58	Next step for the QA lead
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	1	Open Questions - Archive Device Log (DLA)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	12	Summary
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	21	Open Questions Register
