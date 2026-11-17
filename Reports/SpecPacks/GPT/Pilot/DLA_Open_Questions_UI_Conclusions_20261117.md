@@ -27,3 +27,18 @@ Basis: user instruction "build on QA is final". Status labels: OBSERVED-FINAL = 
 - TC-DLA-114: expected result may state current-page-only selection and cleared on page change.
 - TC-DLA-001/109 and 039/040: keep the requirement, tag as known deviation (user: build final).
 - Ask before editing the workbook.
+
+## Addendum: restricted user (signed in by the user, 2026-11-17)
+
+Account: Vu Nguyen (user signed in; role/permission configuration not visible to me, so I cannot say whether it is Archive = None or Custom/No). Read-only.
+
+| Case / Q | Result | Detail |
+|---|---|---|
+| TC-DLA-088 (no Archive-specific controls) | OBSERVED, matches expected | Device "Vu CP02 S25" (id 125373) Log: columns Direction, Type, Created, Description; no row checkboxes (0 checkboxes), no Bulk Select, no Quick Actions menu; toolbar only pause and export icons; Filter panel has Type, Direction, Date Range only (no Status). |
+| TC-DLA-089 (Archived entries not visible) | NOT VERIFIED | The control absence is shown, but I could not prove an Archived entry exists on this device and is hidden; needs the privileged account to compare counts on the same device. |
+| Q-001 (None vs Custom/No) | STILL OPEN | Role of this account unknown; None and Custom/No cannot be told apart from the UI. |
+| TC-DLA-093/094 | NOT VERIFIED | Need the account's role settings. |
+| TC-DLA-096, 097-100 | NOT TESTED | Reports > Logs exclusion needs a known Archived entry; Export needs a file download (needs explicit permission). |
+| Device 99813 | Not accessible to this user | URL redirected to the profile page (Devices list shows only 2 devices), so the earlier test device is not usable with this account. |
+
+Side effect: the browser session is now this user, so the earlier privileged session is gone; sign back in before any privileged retest.
