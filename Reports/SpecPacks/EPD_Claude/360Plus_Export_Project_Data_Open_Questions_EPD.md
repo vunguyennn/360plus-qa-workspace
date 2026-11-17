@@ -39,3 +39,25 @@ Most of these can be answered by a read-only UI probe (Q-001, Q-005, Q-006 up to
 | Not executable | 2 (TC-EPD-065 known bug 162308; TC-EPD-094 SRA/RF other environment) |
 | Not covered | Settings > Export Templates management (task 160711, separate pack); Protect/Track/Collect/AFP |
 | Validator | `knowledge\tools\check_tc_xlsx.ps1`: 39/39 PASS |
+
+## Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)
+
+| Q | Status | Answer | Cases |
+|---|---|---|---|
+| Q-001 | OPEN (partly) | Export permission = Project role > Project row > Actions (All, or Custom with "Export Project Singular Feg Data" Yes/No). No separate template-save permission found. | 014, 015 |
+| Q-002 | OPEN | All 5 formats stay enabled; Log/Alerts/Notes + KML not blocked on Preview. Which files are generated needs one ZIP download. | 040, 087 |
+| Q-003 | OPEN | Export Package card shows "<Project Singular Name>: <project name>"; manifest needs one ZIP download. | 055, 061 |
+| Q-004 | OPEN | Known New bug 162308; BA/Dev. | 065 |
+| Q-005 | ANSWERED-OBS | "Start date is required." / "The Start Date field must be less than the End Date field."; Next disabled; calendar only. | 035 |
+| Q-006 | ANSWERED-OBS | "Save as template" on Preview; dialog "Save As Template" with "Template Name*"; duplicate -> "The Template Name is already in use.", Save disabled, case-insensitive. | 014-018 |
+| Q-007 | ANSWERED-OBS | Warning banner naming Log; Export enabled. | 036 |
+| Q-008 | ANSWERED-OBS | Nothing hidden in 360 Plus QA (11 sections, 13 reports). | 095 |
+| Q-009 | ANSWERED-OBS | Icon on all 16 project pages. | 005 |
+| Q-010 | OPEN | Needs a contrast target (BA/design). | 096 |
+| Q-011 | ANSWERED-OBS | Refers to the History report inside the package. | 097 |
+| Q-012 NEW | OPEN (defect candidate) | Duration tooltip Start Date 2024-01-01 vs project 2023-12-31; no End Date shown. | 034 |
+| Q-013 NEW | OPEN | Cards say "1 sections selected" / "1 reports selected". | 047 |
+| Q-014 NEW | OPEN (copy deviation) | Tooltip "we will ... it is" vs task "we'll ... it's". | 058 |
+| Q-015 NEW | OPEN | Edit on Data Configuration keeps the old scroll position. | 052 |
+
+Counts after round 2: 97 cases, 7 NEED VERIFICATION (TC-EPD-034, 047, 052, 058, 065, 087, 096); validator 39/39 PASS. Data touched: none saved (all dialogs cancelled). To finish Q-002/Q-003 one ZIP download of project "00 Vu Web Plus Project 02/03/23 &" (Project Details + Notes + one report, CSV + KML) is needed, with your approval.

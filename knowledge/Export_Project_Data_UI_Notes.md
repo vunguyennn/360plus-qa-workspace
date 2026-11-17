@@ -23,3 +23,12 @@ Sources: suite `Test_Cases\TC_EXPORT-PROJECT-DATA-AUTO.md` (48 cases, 19 Critica
 ## Design reference (Figma exports, saved 2026-11-13)
 - Export configuration and template selection board (one large image, crop to read): `Figma\Export_Project_Data_PLUS-4881\` (160237).
 Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.
+
+## Knowledge delta 2026-11-17 (build 5.0.0.1160, OBSERVED; CLAR-EPD-001)
+SOURCE: `Reports/SpecPacks/Export_Project_Data_SpecPack.md` section 2A (P1-P11); suite `Reports/SpecPacks/EPD_Claude/` (TC-EPD-, 97 cases).
+- NEW: all labels use custom names ("Export <Project Singular Name> Data", "<Project Singular Name> Duration", custom section names); icon on all 16 project pages.
+- DIFFERS: "Save as template" is on the Preview Reference Template card, not on Configure (task 160236 says Reference Template area). Duplicate name check is inline and case-insensitive.
+- NEW: Device Filters required, no default; Custom Range errors "Start date is required." / "The Start Date field must be less than the End Date field.".
+- NEW: Preview does not block Log/Alerts/Notes + KML (format matrix still unknown).
+- NEW (defect candidates, not filed): Duration tooltip date one day off (2024-01-01 vs 2023-12-31); "1 sections selected"; tooltip copy "we will/it is".
+- NEW: Export permission = Project role > Project row > Actions > Custom "Export <Project Singular Name> Data".

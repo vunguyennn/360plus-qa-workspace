@@ -47,6 +47,22 @@
 | R23 | Permissions: the Export Project Data entry is shown only when the user's role allows the Projects Export Project Data action (Project Actions = All shows it; None or Custom = No hides it). Data sections and reports without View permission are hidden. Missing Target ID permission: report export still succeeds without the Target ID column. | bugs 161904, 162073, 161899, 162267 | [REQ ADO 161904, 162073, 161899, 162267] |
 | R24 | Not available in SRA / RF workspaces. | bug 161906 | [REQ ADO 161906] |
 
+### 2A. UI probe 2026-11-17, build 5.0.0.1160 (tag [UI 5.0.0.1160]; CLAR-EPD-001: QA lead asked to answer the open questions from the UI)
+Project "00 Vu Web Plus Project 02/03/23 &" (id 15655), QA account with Project Actions = All. Only Cancel was used: no export, no template saved, no role saved.
+| ID | Observation |
+|---|---|
+| P1 | Custom names everywhere: list Quick Actions "Export Project Singular Feg Data", "Assign Team Singular", "Delete"; icon aria-label/tooltip "Export Project Singular Feg Data"; modal title "Export Project Singular Feg Data". |
+| P2 | The export icon is on all 16 project pages: Overview, Controller, Devices, Map Elements, Alerts, Collects, Files, Notes, Warrants, Target Plural, Dashboards, Reports, Details, Rules, Members Plural, Offline Maps. |
+| P3 | Configure: "Choose a saved export template.", Reference Template = "No Reference Template" (list: 16 templates); "Select the data sections to include.", "0 of 11 selected", Select All, None; 11 sections incl. custom labels "Members Plural", "Project Singular Feg Details", "Target Plural and Images" (none hidden). Reports: 13 listed, "0 of 13 selected" (none hidden). Stepper tabs Formats/Preview disabled until Configure is valid. |
+| P4 | Device Filters is required with no default; options "All devices in this Project Singular Feg (372)", "Specific devices", "No device filter". Date Range default "Project Singular Feg Duration"; options + Last 7/30/90 Days, Custom Range. Duration tooltip: "Start Date 2024-01-01" (no End Date) while project Details shows Start Date 2023-12-31 (one day off, defect candidate). |
+| P5 | "Save as template" is NOT on Configure; it is a text button in the Reference Template card of Preview. Dialog "Save As Template": field "Template Name*" (no max length), Cancel, Save. Existing name ("SV French" or "sv french") -> "The Template Name is already in use." and Save disabled (case-insensitive). Cancelled. |
+| P6 | Custom Range: dates picked from the calendar only (typing ignored); empty -> "Start date is required.", Next disabled; End before Start -> "The Start Date field must be less than the End Date field.", Next disabled; valid range -> Next enabled. End Date calendar does not disable earlier dates. |
+| P7 | Report Log + No device filter + KML -> Preview Warning "Some selected items have no exportable data." / "The export can continue, but some selected sections, such as Log in Report Configuration, may be empty."; Export enabled. |
+| P8 | Formats: all 5 formats enabled for Log, Alerts and Notes; Alerts + KML and Notes + KML -> "Ready to export / No issues detected."; no blocking combination found. No "Select at least one format." text. |
+| P9 | Preview: label "Review your configuration before exporting project data" (no full stop); cards "1 sections selected", "1 reports selected" (plural); Export Package "Project Singular Feg: 00 Vu Web Plus Project 02/03/23 &" with "Export package help" tooltip "After you start the export, we will prepare the package. Depending on workspace settings, it will either download automatically or appear in Activity when it is ready." (task text uses we'll / it's). Edit on Data Configuration returned to Configure but kept the earlier scroll position. |
+| P10 | Security Roles: Project role > "Project Plural Singu" row > Actions (All/Custom/None); Custom opens "Project Singular Feg Actions" with one action "Export Project Singular Feg Data" (default No). No separate permission for saving export templates found in Site or Project role tables (Q1 open). |
+| P11 | No "Export Report History" screen; bugs 162185/162496 concern the History report inside the export package. |
+
 ## 3. Behavior (action -> result)
 | ID | Action | Result | Req | Tag |
 |---|---|---|---|---|

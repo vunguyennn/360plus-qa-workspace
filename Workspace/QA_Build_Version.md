@@ -50,3 +50,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-DLA open-question probe (Story 160252 Archive Device Log), QA lead authorised observed behaviour as expected |
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-BTPL Round 6: Q-037 re-check on template 215 (no save, no send) |
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-ROUTE Round 2 probe (Q-004/005/006/011), re-read at end of probe |
+| 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-EPD open-question probe (Export Project Data), page reload mid-probe, build re-read unchanged |

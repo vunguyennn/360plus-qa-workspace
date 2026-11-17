@@ -9,8 +9,8 @@ TOKEN: {ADM} = Signed in with the QA account whose role has Project Actions = Al
 TOKEN: {DL} = Downloading the package needs explicit QA approval (file name, source, size); do not commit exported content.
 MACRO: @proj = Click the Projects item in the application navigation (it shows the workspace Project Plural Name). || Click the project "{PV}" in the Projects list.
 MACRO: @projP = Click the Projects item in the application navigation (it shows the workspace Project Plural Name). || Click the project "{P}" in the Projects list.
-MACRO: @open = @proj || Click the "Export Project Data" icon button to the left of the Quick Actions menu.
-MACRO: @openP = @projP || Click the "Export Project Data" icon button to the left of the Quick Actions menu.
+MACRO: @open = @proj || Click the export icon button ("Export <Project Singular Name> Data") to the left of the Quick Actions menu.
+MACRO: @openP = @projP || Click the export icon button ("Export <Project Singular Name> Data") to the left of the Quick Actions menu.
 MACRO: @toFormats = In "Data Sections", tick "Project Details". || Click "Next".
 MACRO: @toPreview = @toFormats || Tick "CSV". || Click "Next".
 MACRO: @zip = Click "Export". || Wait until the package is downloaded or listed as ready in Activity, then download it. || Extract the ZIP (enter the password if the workspace protects exports) and list its folders and files.
@@ -106,17 +106,18 @@ U: Cleanup: None - read-only.
 S: @proj
 S: Click each tab of the project detail page in turn.
 S: On each tab, look for the export icon button left of the Quick Actions menu.
-E: 1. NEEDS CLARIFICATION: Q-009 - bug 161653 requires the icon on "the applicable Project Detail pages" but does not list them.
-Src: 161653, X2 | sec 5, sec 7
-AE: 1=161653,Q-009
+E: 1. The export icon button is shown on every project page: Overview, Controller, Devices, Map Elements, Alerts, Collects, Files, Notes, Warrants, Targets, Dashboards, Reports, Details, Rules, Members, Offline Maps.
+Src: 161653, X2, CLAR-EPD-001, P2 | sec 2A, sec 5, sec 7
+AE: 1=161653,P2
 Ph: 3
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Page list undefined.
+AS: Yes
+AR: aria-label check per page.
 CL: None - read-only
-Q: Q-009
+Q: Q-009 (answered)
+X: Clarification: CLAR-EPD-001 (QA lead 2026-11-17: answer open questions from the UI) - observed on 5.0.0.1160, project "00 Vu Web Plus Project 02/03/23 &", not BA-approved.
 
 ## High | UI | Verify the workflow opens on Configure with the steps Configure, Formats, Preview and no Method step
 R: Project; {PV}.
@@ -290,8 +291,9 @@ C: {ADM}
 I: None.
 U: Cleanup: Cancel.
 S: @open
-S: Look at the Reference Template area.
-E: 1. A "Save as Template" text button is shown in the Reference Template area.
+S: @toPreview
+S: Look at the Reference Template card.
+E: 1. A "Save as template" text button is shown in the Reference Template card of the Preview step (not on Configure).
 Src: R7 | sec 1
 AE: 1=R7
 Ph: 5
@@ -311,7 +313,7 @@ I: None.
 U: QA owner prepares role and user (Q-001); Cleanup: Cancel.
 S: @open
 S: Look at the Reference Template area and at Preview (tick "Project Details", click "Next", tick "CSV", click "Next").
-E: 1. "Save as Template" is not shown on Configure or Preview.
+E: 1. "Save as template" is not shown on Configure or Preview.
 Src: R7, 161900 | sec 1, sec 7
 AE: 1=R7,161900
 Ph: 5
@@ -331,8 +333,9 @@ I: Data Sections = Devices, Notes; template name = AI_QA_TEST_EPD_Template_Save0
 U: Creates a test template; Cleanup: delete AI_QA_TEST_EPD_Template_Save01 in Settings > Templates > Export Templates.
 S: @open
 S: Tick "Devices" and "Notes" in Data Sections.
-S: Click "Save as Template".
-S: Type "AI_QA_TEST_EPD_Template_Save01" as the template name and confirm the save.
+S: Click "Next", tick "CSV" and click "Next".
+S: Click "Save as template" in the Reference Template card.
+S: Type "AI_QA_TEST_EPD_Template_Save01" into "Template Name" in the "Save As Template" dialog and click "Save".
 S: Open the Reference Template list.
 E: 1. "AI_QA_TEST_EPD_Template_Save01" is listed in Reference Template.
 E: 2. Selecting it pre-populates Devices and Notes only; no project data is stored in the template (it has no export files).
@@ -343,7 +346,7 @@ B: D
 DS: Defined
 Rd: Ready for preparation
 AS: Partial
-AR: Save dialog fields unknown (Q-006).
+AR: Dialog "Save As Template" has one field "Template Name*" and Cancel/Save (observed 5.0.0.1160).
 SR: Priority High; core template creation path.
 CL: Delete the created template
 Q: Q-006
@@ -354,10 +357,12 @@ C: {ADM} project {PV}.
 I: Template name = {T}.
 U: Cleanup: Cancel the save dialog and the modal.
 S: @open
-S: Tick "Project Details".
-S: Click "Save as Template".
-S: Type "{T}" as the template name and confirm.
-E: 1. A validation message about the existing name is shown and no second template named {T} is created.
+S: @toPreview
+S: Click "Save as template" in the Reference Template card.
+S: Type "{T}" into "Template Name" and press Tab.
+S: Replace the name with the same text in lower case and press Tab.
+E: 1. The message "The Template Name is already in use." is shown under the field and "Save" is disabled.
+E: 2. The same message is shown for the lower-case name (the check ignores letter case).
 Src: R7, 161569 | sec 1, sec 7
 AE: 1=161569
 Ph: 6
@@ -367,7 +372,7 @@ Rd: Setup pending
 AS: Yes
 AR: Template count before/after.
 CL: Cancel
-X: Exact message text not supplied (Q-006).
+X: Clarification: CLAR-EPD-001 (QA lead 2026-11-17: answer open questions from the UI) - observed on 5.0.0.1160, project "00 Vu Web Plus Project 02/03/23 &", not BA-approved. Checked with the existing template name "SV French"; nothing saved.
 
 ## Medium | Functional | Verify Save as Template from a modified Reference Template saves a new template and leaves the original unchanged
 R: Export templates; {T} and AI_QA_TEST_EPD_Template_Save02 (created by this test).
@@ -377,7 +382,7 @@ U: Cleanup: delete AI_QA_TEST_EPD_Template_Save02.
 S: @open
 S: Select "{T}" in Reference Template.
 S: Untick "Devices".
-S: Click "Save as Template", type "AI_QA_TEST_EPD_Template_Save02" and confirm.
+S: Click "Next" and "Next", click "Save as template", type "AI_QA_TEST_EPD_Template_Save02" into "Template Name" and click "Save".
 S: Open "{T}" and "AI_QA_TEST_EPD_Template_Save02" in Settings > Templates > Export Templates.
 E: 1. AI_QA_TEST_EPD_Template_Save02 exists without the Devices section.
 E: 2. {T} still includes Devices.
@@ -605,7 +610,7 @@ U: Cleanup: Cancel.
 S: @open
 S: Tick "Reports".
 S: Open "Device Filters".
-E: 1. The options are "All devices in this project", "Specific devices" and "No device filter" (single select).
+E: 1. Device Filters is required (no default value) and its options are "All devices in this <Project Singular Name> (<device count>)", "Specific devices" and "No device filter" (single select).
 Src: R10 | sec 1
 AE: 1=R10
 Ph: 1
@@ -668,8 +673,8 @@ U: Cleanup: Cancel.
 S: @open
 S: Tick "Reports".
 S: Open "Date Range".
-E: 1. Before opening, Date Range shows "Project Duration".
-E: 2. The options are Project Duration, Last 7 Days, Last 30 Days, Last 90 Days, Custom Range.
+E: 1. Before opening, Date Range shows "<Project Singular Name> Duration" (Project Duration with the custom name).
+E: 2. The options are <Project Singular Name> Duration, Last 7 Days, Last 30 Days, Last 90 Days, Custom Range.
 Src: R11 | sec 1
 AE: 1=R11; 2=R11
 Ph: 1
@@ -690,6 +695,7 @@ S: Record the project Start Date and End Date shown on the project Overview.
 S: Click the "Export Project Data" icon button and tick "Reports".
 S: Hover over the info icon next to Date Range.
 E: 1. The tooltip shows the Start Date and End Date recorded in step 3.
+E: 2. NEEDS CLARIFICATION: Q-012 - on 5.0.0.1160 the tooltip showed "Start Date 2024-01-01" (no End Date) while project Details shows Start Date 2023-12-31 (one day off; defect candidate, not filed).
 Src: R11, 161745, 161711 | sec 1, sec 7
 AE: 1=161745,161711
 Ph: 3
@@ -728,18 +734,22 @@ I: Start Date = 2026-11-10; End Date = 2026-11-01 (synthetic).
 U: Cleanup: Cancel.
 S: @open
 S: Tick "Reports" and select "Custom Range".
-S: Enter Start Date 2026-11-10 and End Date 2026-11-01.
-E: 1. NEEDS CLARIFICATION: Q-005 - validation for an End Date before the Start Date (and empty or future dates) is not documented.
-Src: R11, Q5 | sec 1, sec 6
-AE: 1=Q-005
+S: Pick 2026-11-15 as Start Date and 2026-11-01 as End Date in the calendar pickers.
+S: Pick 2026-11-20 as End Date.
+E: 1. With Custom Range and empty dates, "Start date is required." is shown and "Next" is disabled; the date fields are filled from the calendar picker only.
+E: 2. With End Date 2026-11-01 before Start Date 2026-11-15, the red text "The Start Date field must be less than the End Date field." is shown and "Next" is disabled.
+E: 3. With End Date 2026-11-20, the message disappears and "Next" is enabled (a report and a Device Filter are selected).
+Src: R11, CLAR-EPD-001, P6 | sec 1, sec 2A
+AE: 1=P6; 2=P6; 3=P6
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Outcome undefined.
+AS: Yes
+AR: Error text and button state.
 CL: Cancel
-Q: Q-005
+Q: Q-005 (answered)
+X: Clarification: CLAR-EPD-001 (QA lead 2026-11-17: answer open questions from the UI) - observed on 5.0.0.1160, project "00 Vu Web Plus Project 02/03/23 &", not BA-approved. The End Date calendar does not disable dates before the Start Date.
 
 ## Medium | Validation | Verify a device-specific report with "No device filter"
 R: Project; {PV}.
@@ -750,17 +760,19 @@ S: @open
 S: Tick "Reports", click "None" in Reports to Include and tick "Log".
 S: Select "No device filter".
 S: Click "Next", tick "CSV" and click "Next".
-E: 1. NEEDS CLARIFICATION: Q-007 - whether a report that needs a device is blocked, warned or exported empty when no device filter is set.
-Src: R10, Q7 | sec 1, sec 6
-AE: 1=Q-007
+E: 1. Preview shows the Warning banner "Some selected items have no exportable data." with "The export can continue, but some selected sections, such as Log in Report Configuration, may be empty.".
+E: 2. "Export" stays enabled (not blocked).
+Src: R10, R16, CLAR-EPD-001, P7 | sec 1, sec 2A
+AE: 1=P7; 2=P7,R16
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Outcome undefined.
+AS: Yes
+AR: Banner text and button state.
 CL: Cancel
-Q: Q-007
+Q: Q-007 (answered)
+X: Clarification: CLAR-EPD-001 (QA lead 2026-11-17: answer open questions from the UI) - observed on 5.0.0.1160, project "00 Vu Web Plus Project 02/03/23 &", not BA-approved.
 
 @@ Export Project Data - Formats: the rows below contain the Formats test cases (step content, required format, Back, unsupported combinations)
 
@@ -844,6 +856,7 @@ DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Needs the format matrix to pick the input.
+X: Observed 5.0.0.1160 (P8): Log + KML gave a Warning (empty data), Alerts + KML and Notes + KML gave "Ready to export"; no blocking combination found yet, Q-002 stays open.
 SR: Priority High; unsupported formats caused export failures (161853).
 CL: Cancel
 Q: Q-002
@@ -940,7 +953,8 @@ U: Cleanup: Cancel.
 S: @openP
 S: Tick "Project Details" and "Reports"; in Reports to Include click "None" and tick "Events".
 S: Click "Next", tick "CSV" and click "Next".
-E: 1. A validation banner is at the top, followed by the label "Review your configuration before exporting project data.".
+E: 1. A validation banner is at the top, followed by the label "Review your configuration before exporting project data".
+E: 4. NEEDS CLARIFICATION: Q-013 - the summary cards read "1 sections selected" and "1 reports selected" on 5.0.0.1160 (plural with a count of 1); confirm the wording.
 E: 2. Summary cards Reference Template, Data Configuration, Report Configuration, Formats and Export Package are shown; Export Package has no Edit action.
 E: 3. Actions "Cancel", "Back" and "Export" are shown.
 Src: R15, 161865, 161594 | sec 1, sec 7
@@ -1047,6 +1061,7 @@ S: @open
 S: @toPreview
 S: Click "Edit" on the Data Configuration card.
 E: 1. The Configure step opens with the Data Sections area in view and "Project Details" still ticked.
+E: 2. NEEDS CLARIFICATION: Q-015 - on 5.0.0.1160 the Configure step kept its earlier scroll position (Report Configuration in view) instead of moving to Data Sections.
 Src: R15 | sec 1
 AE: 1=R15
 Ph: 2
@@ -1141,7 +1156,7 @@ U: Cleanup: Cancel.
 S: @open
 S: @toPreview
 S: Read the Export Package card.
-E: 1. The card shows the package name and delivery behaviour, and its label uses the configured Project Singular Name.
+E: 1. The card shows "<Project Singular Name>: <project name>" (observed "Project Singular Feg: 00 Vu Web Plus Project 02/03/23 &") and an "Export package help" info icon for the delivery behaviour.
 E: 2. The card has no Edit action.
 Src: R15, 161729, 161594 | sec 1, sec 7
 AE: 1=R15,161729; 2=161594
@@ -1162,7 +1177,8 @@ U: Cleanup: Cancel.
 S: @open
 S: @toPreview
 S: Hover over the Delivery Behavior info in the Export Package card.
-E: 1. The tooltip reads "After you start the export, we'll prepare the package. Depending on workspace settings, it will either download automatically or appear in Activity when it's ready.".
+E: 1. The tooltip reads "After you start the export, we'll prepare the package. Depending on workspace settings, it will either download automatically or appear in Activity when it's ready." (160236).
+E: 2. NEEDS CLARIFICATION: Q-014 - 5.0.0.1160 shows "we will" and "it is" instead of "we'll" and "it's" (copy deviation from 160236, not filed).
 Src: R17 | sec 1
 AE: 1=R17
 Ph: 3
@@ -1969,17 +1985,19 @@ I: None.
 U: Cleanup: Cancel.
 S: @open
 S: Tick "Reports".
-E: 1. NEEDS CLARIFICATION: Q-008 - which Data Sections and Reports must be hidden in the 360 Plus QA workspace (bug 162093 lists only Protect and Track).
-Src: L5, 162093, Q8 | sec 4, sec 6, sec 7
-AE: 1=Q-008
+E: 1. In the 360 Plus QA workspace no Data Section is hidden: all 11 sections are listed ("0 of 11 selected").
+E: 2. No report is hidden: all 13 reports are listed ("0 of 13 selected").
+Src: L5, 162093, CLAR-EPD-001, P3 | sec 2A, sec 4, sec 7
+AE: 1=P3; 2=P3
 Ph: 5
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
-AS: Not Assessed
-AR: Expected set unknown.
+AS: Yes
+AR: Counter check.
 CL: Cancel
-Q: Q-008
+Q: Q-008 (answered)
+X: Clarification: CLAR-EPD-001 (QA lead 2026-11-17: answer open questions from the UI) - observed on 5.0.0.1160, project "00 Vu Web Plus Project 02/03/23 &", not BA-approved. Hidden sections apply to Protect/Track workspaces (162093), not tested here.
 
 @@ Export Project Data - Theme and history: the rows below contain the Theme and history test cases (Dark Mode banner, Export Report History dates)
 
@@ -2003,13 +2021,16 @@ AR: Contrast computable once a target is set.
 CL: Cancel; restore the theme
 Q: Q-010
 
-## Medium | Time-Format | Verify the Export Report History date column follows the Date & Time settings
+## Medium | Time-Format | Verify the exported History report Date column follows the Date & Time settings
 R: Project; {P} with at least one completed export.
 C: {ADM}
 I: None.
 U: Cleanup: None - read-only.
 S: Click "Settings", then "General", and record the Date & Time format.
-S: Open the project Export Report History view for "{P}".
+S: @openP
+S: Tick "Reports"; click "None" and tick "History"; click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open the History report file in reports/.
 E: 1. The Date column uses the recorded Date & Time format with consistent precision and UTC offset notation (example "05:09:24 PM (UTC+7.00) SE Asia Standard Time").
 Src: L4, 162185, 162496 | sec 4, sec 7
 AE: 1=162185,162496
@@ -2020,5 +2041,5 @@ Rd: Setup pending
 AS: Yes
 AR: Format check.
 CL: None - read-only
-Q: Q-011
-X: Entry point of "Export Report History" is not described in the pack (Q-011).
+Q: Q-011 (answered)
+X: Clarification: CLAR-EPD-001 (QA lead 2026-11-17: answer open questions from the UI) - observed on 5.0.0.1160, project "00 Vu Web Plus Project 02/03/23 &", not BA-approved. No separate "Export Report History" screen exists; the bugs refer to the History report inside the export package (162496 title). {DL}
