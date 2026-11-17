@@ -12,7 +12,7 @@
 | Environment | https://qaweb360plus.360awareqa.com/ |
 | Account / role used | Account QA mac dinh, ten hien thi "Vu Nguyen Testing' User 23" (co quyen thay filter Status va menu Archive) |
 | Related ADO items | Story 160252; Task 160253, 160254, 160255, 160256, 160257 (FE) va 160905, 160906, 160907, 160908 (BE); 45 bug (muc 7) |
-| Status | Draft |
+| Status | Reviewed by Claude vs ADO live (2026-11-17); cho Vu Nguyen approve |
 | Suggested ID prefix | TC-DLA- |
 | Attached files | Khong. Figma: link o task 160257 va 160256 (khong mo duoc tu ChatGPT, can export hinh neu muon dung) |
 
@@ -50,7 +50,25 @@
 | R22 | KHONG them cot Show/Hide vao Log list (mockup co nhung khong thuoc pham vi). | Comment 2026-09-07 (BA) tren 160257; bug 161803 | [REQ ADO 160257] |
 | R23 | Chon dai (Shift + click) trong Device Log da duoc trien khai; BA xac nhan dat yeu cau (2026-09-03). Khong nam trong AC. | Comment 2026-08-31, 09-03 tren 160257 | [REQ ADO 160257] |
 
-## 2. UI inventory (tu mo ta task; chua doi chieu UI that)
+## 1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
+| ID | Adjustment | Nguon (item, ngay) | Anh huong |
+|---|---|---|---|
+| A1 | Toast: Archive "Device log archived."; Restore "Device log restored."; Bulk "[#] device log entries archived/restored."; icon Archive/Restore chuan; bulk = 1 toast, so luong = entry that su doi. Task 160257 da duoc cap nhat (rev 19-22). | 160257, 2026-08-28 (Logan Herrera) | R13, B4, B5 |
+| A2 | Archive/Restore ap dung cho moi trang thai device; trang thai archive cua log doc lap voi trang thai device. | 160257, 2026-09-07 | R21, L7 |
+| A3 | KHONG them cot Show/Hide (mockup co nhung ngoai pham vi). | 160257, 2026-09-07; bug 161803 | R22 |
+| A4 | Shift + click chon dai da trien khai, BA xac nhan dat (khong thuoc AC). | 160257, 2026-08-31, 09-03 | R23 |
+| A5 | Audit Additional Information: don "Archived device log entry. Log ID: [id] - [desc]."; nhieu "Archived 3 device log entries. Log ID: [id] - [desc], Log ID: ..." (moi entry co nhan "Log ID:", bug 161782); Restore tuong tu. Moi hanh dong bulk = 1 record tong hop. | 160255, 2026-09-07; bug 161782 | L8-L10 |
+| A6 | Undo: Archive->Undo = khong audit; Restore->Undo = khong audit; Archive->Commit->Restore->Commit = ca hai record. BA: "understanding is correct". | 160255, 2026-09-07; bug 161810 | L11, B7 |
+| A7 | Yeu cau "archive selected Device Log Entries from users without Archive Records permission" sai wording; y dung: user co quyen thi archive, user khong co quyen thi khong xem duoc entry Archived. | 160256, 2026-07-08 | R6 |
+| A8 | Status filter mac dinh Active (Archived an mac dinh); clear Status hien ca hai. | 160257 AC + bug 161923 | L3 |
+| A9 | Status filter: 2 chip = single select. | Rule ui-filter-chips + bug 161778 | L14 |
+| A10 | Archive tu dong = All khi chon Create/Delete (nhu cac quyen khac). Chi co trong bug, khong co trong task. | bug 161639 | B19, Q2 |
+| A11 | Cot Archive truoc Delete; Delete la cot cuoi (ke ca Members > Add Users). | 160253, bug 161728 | L16 |
+| A12 | Dev xac nhan Status: moi log moi mac dinh Active; Restore khong duoc 404/400. | bug 161921, 161957, 162130 | B13, B23 |
+
+**Khong tim thay trong ADO** (de tranh doan): quyet dinh bo cot Status; dinh nghia Quick Actions la cot rieng; so entry toi da cho mot lan bulk; text tooltip nut Restore toolbar (bug 161526 mo ta "Restore selected entries" va spec 160257 ghi "Restore selected entries").
+
+## 2. UI inventory (tu mo ta task; doi chieu UI that o 2A-2C)
 | ID | Control (label) | Type | data-testid | Default state | Visible when / Enabled when | Tag |
 |---|---|---|---|---|---|---|
 | U1 | Device Log Table | Table | Not captured | Hien Active entries | Manage > Devices > [Device] > Log | [REQ ADO 160257] |
@@ -226,56 +244,57 @@ Da doc lai 38 comment cua story/task/bug va **lich su revision** cua task 160257
 | Q9 | (Da rut khoi danh sach hoi BA, xem 2C: Status column la lech so voi requirement da chot.) Chi hoi neu BA muon bo cot Status cung voi Show/Hide Column (bug 161803): co y bo hay khong? | U4, F2 | Logan Herrera / chua hoi (chi can neu dev bao co y bo) | |
 | Q10 | Toast Archive/Restore chi hien 1 icon (nut Undo): Archive toast icon `restore`, Restore toast icon `archive`; khong co icon dac trung cho hanh dong. Comment 2026-08-28 (BA): "standard Archive icon for Archive, standard Restore icon for Restore". Icon nay la Undo hay icon hanh dong? Doi chieu Figma 160256. | R13, F1, F4, F10 | Logan Herrera / chua hoi | |
 
-## 7. Known bugs / exclusions (tat ca 45 bug Closed; State doc live 2026-11-17, Rev khop dossier)
-"Closed" khong chung minh fix da co tren build hien tai. Cot cuoi: bug con comment "still error" tai thoi diem comment (re-read live truoc khi dung lam regression). **Khong loai tru** bug nao khoi test (Closed); dung lam regression candidates.
+## 7. Known bugs / exclusions (45 bug, tat ca Closed, doc live 2026-11-17, lan doi cuoi 2026-09-20)
+"Closed" khong chung minh fix co tren build. Cot cuoi la ket qua quan sat THAT tren build 5.0.0.1156 (2026-11-17), chi ghi **DA XAC NHAN OK** khi da thay hanh vi dung. Tong: 16 DA XAC NHAN OK, 2 MOT PHAN, 27 NOT TESTED (khong tinh la PASS). **Khong loai tru bug nao khoi test** (deu Closed); dung lam regression candidate. Cac bug con comment "still error": 161803 (build 194), 161810 (build 254), 161920, 161974 (build 265), 161975, 161980, 162128 (build 364); 161803, 161810, 161974 da khong con tai hien tren 1156 (xem cot cuoi), con lai chua test.
+Bo sung ngoai danh sach bug (ung vien defect, chua file, chi file khi BA/ban yeu cau): **cot Status khong co tren luoi Device Log** (C1), icon toast co the lech (C5).
 
-| ADO ID | Scenario (rut gon) | Ghi chu |
-|---|---|---|
-| 161524 | Pagination hien "0 of 0" khi khong co log | |
-| 161525 | Tooltip Archive selected records sai ("Archive") | Expected "Archive selected entries" |
-| 161526 | Tooltip Restore selected records sai ("Restore") | Expected "Restore selected entries" |
-| 161527 | Confirm cua Restore hien chu "Archive" | |
-| 161531 | Khong co toast sau Archive/Restore | |
-| 161532 | Filter Active van hien Archived | |
-| 161539 | Predefined roles: Device Log Entries phai la Yes | |
-| 161559 | Custom role: Archive Custom, mac dinh phai la No | |
-| 161604 | Export Log: cot Status hien khi khong co quyen Archive | |
-| 161607 | SRA Workspace Export phai dung format SRA cu | URL SRA workspace rieng |
-| 161608 | Search bar nen transparent white (Light) | Tieu de va Repro Steps khong khop (Repro copy tu 161531). Can xac nhan |
-| 161627 | Dialog Archive Records thieu border | |
-| 161631 | Status filter count spacing khong deu | |
-| 161633 | Bulk Select/Log Select khong co tooltip | |
-| 161639 | Archive khong tu doi All khi chon Create/Delete | Xem Q2 |
-| 161643 | No Results grid khong full height | |
-| 161648 | Bulk Select van checked sau action | |
-| 161705 | Log moi: Status rong cho den khi refresh | |
-| 161709 | Khong chon duoc log moi bang bulk select | |
-| 161717 | No Data UI khong can giua | |
-| 161728 | Members > Add Users: thu tu cot Archive/Delete sai | |
-| 161778 | Chon duoc 2 chip Status cung luc | Phai single select |
-| 161779 | Dark Mode: noi dung Confirm dialog kho doc | |
-| 161782 | Audit: thieu Log ID/Log information | Comment 2026-09-11: moi entry phai co nhan "Log ID:" |
-| 161803 | Nut Show/Hide Column phai bo | Comment: build 5.0.0.194 con hien |
-| 161810 | Undo van ghi audit record | Comment: build 5.0.0.254 "still error" |
-| 161920 | Log moi lam mat chon cac entry da chon | Comment: con loi Select All (dem sai, khong clear khi sang trang) |
-| 161921 | Log moi hien Archived, Restore tra 404 | |
-| 161922 | Confirm cho entry khong bi anh huong sai chu | |
-| 161923 | Status filter khong mac dinh Active | |
-| 161929 | Export: cot Create thieu gio | |
-| 161933 | Archived filter hien log Active moi den | |
-| 161934 | Export Excel dung Date Range cu sau khi clear | |
-| 161939 | Status filter khong tinh vao tong filter count | |
-| 161957 | Archive/Restore tra HTTP 400 | |
-| 161962 | Confirm dialog khong hien ngay (chon 1 hang) | Repro Steps co credential: khong copy |
-| 161969 | Ngu phap "2 log entries is already archived" | Expected "are" |
-| 161974 | Filter panel thieu total count va Clear All | Comment: build 5.0.0.265 "still error" |
-| 161975 | Log moi khong hien khi dang ap Date Range | Comment: con loi khi ngay bat dau va ket thuc la hom nay |
-| 161976 | Custom Role: Save/Cancel van hien sau Save | |
-| 161980 | User co Device Archive = All khong xem/quan ly duoc Archived | Comment 2026-09-15, 09-16: con loi voi Custom No va None; xem Q1 |
-| 162096 | Device Log Entries permission khong duoc luu | |
-| 162110 | Mobile: dem chon hien "1 Common.Select" | |
-| 162128 | Mobile: snackbar thieu noi dung archive va Restore | Comment: build 5.0.0.364 con loi khi chon nhieu |
-| 162130 | Mobile: Restore tu snackbar tra Error 400 | |
+| ADO ID | State live | Scenario (title) | Expected (tu bug) | Build 1156 (2026-11-17) |
+|---|---|---|---|---|
+| 161524 | Closed | Device Details > Log > Items per page > Displays "0 of 0" | The pagination should display the appropriate empty-state information when there are no log records, instead of "0 of 0".  | MOT PHAN: Phan nao: empty state "No results found" khong co "0 of 0" (khong co paginator); chua do text empty-state mong doi |
+| 161525 | Closed | Device Details > Log > Archive Selected Records > Toolbar Action > Incorrect tooltip is displayed | The tooltip should display "Archive selected entries".  | DA XAC NHAN OK: Tooltip toolbar "Archive selected entries" (F5) |
+| 161526 | Closed | Device Details > Log > Restore Selected Records > Toolbar Action > Incorrect tooltip is displayed | The tooltip should display "Restore selected entries".  | NOT TESTED: Chua doc tooltip nut Restore toolbar |
+| 161527 | Closed | Device Details > Log > Bulk Select > Restore Selected Records > Incorrect confirmation message is displayed | The confirmation message should correctly display "Restore" for the Restore Selected Records action.  | DA XAC NHAN OK: Confirm restore co tieu de/noi dung "restore" (F11, F15) |
+| 161531 | Closed | Device Details > Log > Restore/Archive > Success toast message is not displayed | A success toast message should be displayed after a log record is successfully archived or restored.  | DA XAC NHAN OK: Toast hien sau Archive/Restore don le va bulk (F1, F4, F10, F15) |
+| 161532 | Closed | Device Details > Log > Filter > Status > Archived logs are displayed when filtering by Active | Only Active logs should be displayed when the Status filter is set to Active.  | DA XAC NHAN OK: Chip Active chi hien log Active; search Active khong thay Archived (F17) |
+| 161539 | Closed | Workspace Settings > Security Policies > Security Roles > Default Roles > Archive > Device Log Entries should  | The Device Log Entries setting should be set to "Yes" in the Archive dialog for the default roles.  | NOT TESTED: Chua mo role predefined |
+| 161559 | Closed | Workspace Settings > Security Policies > Security Roles > Create Custom Role > Archive > Default value is not  | The default value for Archive should be set to "No" when Custom is selected.  | DA XAC NHAN OK: Dialog Archive Records mac dinh Device Log Entries = No (S21) |
+| 161604 | Closed | Device Details > Log > Export Log > Status column is displayed without Archive permission | The Status column should be removed from the exported log when the user does not have Archive permission.  | NOT TESTED: Chua tai file Export |
+| 161607 | Closed | SRA Workspace > Device Details > Log > Export Log > Export format should revert to the previous SRA format | The Export Log should use the previous export format for SRA Workspace.  | NOT TESTED: Chua tai file Export; can SRA workspace |
+| 161608 | Closed | Device Details > Log > Search bar > The background color should be transparent white for Light Theme | A success toast message should be displayed after a log record is successfully archived or restored.  | NOT TESTED: Chua kiem; title va Repro Steps khong khop |
+| 161627 | Closed | Settings > Security Roles > Archive Records Dialog > Missing border | The Archive Records dialog should display a border consistent with other permission dialogs.  | NOT TESTED: Chua do border dialog (X1) |
+| 161631 | Closed | Device Details > Log > Filter > Status > Count indicator spacing is inconsistent | The Status filter count indicator should have consistent spacing with the other count indicators.  | NOT TESTED: Chua do spacing |
+| 161633 | Closed | Device Details > Log > Log Grid > Bulk Select and Log Select are missing tooltips | A tooltip should be displayed when hovering over Bulk Select and Log Select controls.  | DA XAC NHAN OK: Tooltip "Bulk Select" (header) va "Log Select" (dong) co hien (F19, S3) |
+| 161639 | Closed | Workspace Settings > Security Policies > Security Roles > Archive permission does not automatically change to  | The Archive permission should automatically change to "All" when the Create or Delete permission is selected, consistent with other permissions.  | DA XAC NHAN OK: Tick Delete: Create, Edit, Command, Actions va Archive thanh All (S22) |
+| 161643 | Closed | Device Details > Log > No Results Found > Grid does not extend to full screen height | The grid should extend to the full available screen height when there are no log records.  | NOT TESTED: Chua do chieu cao grid |
+| 161648 | Closed | Device Details > Log > Archive/Restore > Bulk Select checkbox remains checked after action | The Bulk Select checkbox should be unchecked automatically after the Archive or Restore action is completed.  | DA XAC NHAN OK: Sau Archive bulk, header checkbox khong tick, selection bi xoa (F10) |
+| 161705 | Closed | Device Details > Log > New Incoming Log > Status value is blank until page refresh | The Status value should be displayed immediately when a new incoming log is received, without requiring a page refresh.  | NOT TESTED: Can log moi den realtime |
+| 161709 | Closed | Device Details > Log > New Incoming Log > Cannot bulk select new incoming logs | The new incoming log should be selectable using the bulk selection checkbox.  | NOT TESTED: Can log moi den realtime |
+| 161717 | Closed | Device Details > Log > No Data UI > Content is not centered | The No Data UI should be centered within the section.  | NOT TESTED: Chua do canh giua |
+| 161728 | Closed | Team/Project/Site/Subsite > Members > Add Users > Security Roles > Incorrect column order | The Archive column should be placed before the Delete column, and the Delete column should be the last column in the table.  | NOT TESTED: Chua mo Members > Add Users |
+| 161778 | Closed | Device Details > Log > Filter panel > Status > Multiple status filter chips can be selected simultaneously | Users should only be allowed to select one Status filter chip at a time.  | DA XAC NHAN OK: Status la single select: chon Archived thi Active bo chon (S11) |
+| 161779 | Closed | Dark Mode > Device Details > Log > Confirm archive and Confirm restore dialogs > Content text is not readable | The content text in both dialogs should use a readable color with sufficient contrast.  | NOT TESTED: Chua test Dark Mode |
+| 161782 | Closed | Reports > Audit Logs > Record Management > Archive/Restore Device Logs > Incorrect information is displayed | The Log ID and Log information should be displayed for Archive/Restore Device Logs audit log entries.  Archive  Single: Archived device log entry. Log ID: [Log ID] - [Log | DA XAC NHAN OK: Audit co "Log ID: [id] - [desc]" cho tung entry, ca don va nhieu (F21) |
+| 161803 | Closed | Device Details > Log > Show/Hide Column button should be removed | The Show/Hide Column button should be removed from Device Details > Log.  | DA XAC NHAN OK: Toolbar Log chi co Pause va Export, khong co Show/Hide Column (S6) |
+| 161810 | Closed | Reports > Audit Logs > Record Management > Archive/Restore > Undo > Audit record should not be logged | No audit record should be logged when the Undo action is performed.  | DA XAC NHAN OK: 4 thao tac Undo khong tao audit; 5 hanh dong commit tao 5 dong (F22) |
+| 161920 | Closed | Device > Log > Selected log entries are automatically unchecked when a new log entry is received | Previously selected log entries should remain selected when new log entries are received/added to the list.  | NOT TESTED: Can log moi den realtime |
+| 161921 | Closed | Device > Log > New log entry incorrectly displays Archived status and causes Restore to fail | A newly generated log entry should always have Active status by default. The status should change to Archived only after the user successfully archives that log entry.  | NOT TESTED: Can log moi den realtime |
+| 161922 | Closed | Device > Log > Archive/Restore confirmation dialog displays incorrect status message for unaffected entries | Archive: 2 log entries are already archived and will not be affected.  Restore: 2 active log entries will not be affected.  | MOT PHAN: Mixed Restore dung wording (F11); mixed Archive chua thu |
+| 161923 | Closed | Device > Log > Status filter does not default to Active | The Status filter should default to Active, and only Active Device Log entries should be displayed.  Per PLUS-5013 Acceptance Criteria:  “Archived Device Log Entries ar | DA XAC NHAN OK: Mo Device Log: Status mac dinh Active, "1 filter applied" (S7, S11) |
+| 161929 | Closed | [Device Detail → Log] Exported CSV/Excel files – Create column should include both date and time | The Create column in both CSV and Excel exports should display the complete date and time for each log record.  The format should be consistent with the date/time format  | NOT TESTED: Chua tai file Export |
+| 161933 | Closed | [Device Log] Archived status filter displays logs with Active status | When Status = Archived is selected, the log list should display only Archived logs.  Newly created or updated logs with Status = Active should not appear while the Archiv | NOT TESTED: Can log moi den realtime khi dang loc Archived |
+| 161934 | Closed | [Device Detail → Log] Export Excel uses the previous Date Range after the filter is cleared | After clearing the Date Range filter, field Date Range filter should show blank.   https://thu123.360awareqa.com/aware/devices/device/108840/overview minhthutran140899@gm | NOT TESTED: Chua tai file Export |
+| 161939 | Closed | [Device Detail → Log] Status filter count is not included in the total filter count | Selecting Active or Archived should be counted as one active filter.  The total filter count should update correctly whenever a Status filter is selected.   https://thu12 | DA XAC NHAN OK: Filters (1) va nut "1 filter applied" khi chon Status (S7, S8) |
+| 161957 | Closed | [Device Detail → Log] Archive/Restore Log Device returns error 400 | The Archive action should successfully archive the selected log/device without errors.  The Restore action should successfully restore the selected log/device without err | DA XAC NHAN OK: Archive/Restore don le, bulk, Undo deu khong loi HTTP (F1-F15) |
+| 161962 | Closed | [Device Detail → Log] Archive/Restore confirmation dialog is not displayed correctly | When one log row is selected and the user clicks Archive or Restore, the confirmation dialog should be displayed immediately.   https://thu123.360awareqa.com/aware/device | NOT TESTED: Chua thu chon 1 dong roi bam toolbar |
+| 161969 | Closed | [Device Detail → Log] Incorrect grammar in Archive/Restore confirmation dialog | The confirmation dialog should display: “2 log entries are already archived and will not be affected.”   https://thu123.360awareqa.com/aware/devices/device/106866/log | NOT TESTED: Chua co mixed Archive de thay cau "are already archived" |
+| 161974 | Closed | [Device Detail → Log] Filter panel is missing the total filter count and Clear All button | The total number of selected filters should be displayed correctly.  A Clear All button should be available to allow users to remove all selected filters at once.   https | DA XAC NHAN OK: Filters (N) va nut Clear All co (S8, S7) |
+| 161975 | Closed | [Device Detail → Log] New logs are not displayed when Date Range filter is active | When a new log is created within the selected Date Range, the new log should be displayed in the Log list.  The appropriate new log signal/notification should be triggere | NOT TESTED: Can log moi den realtime voi Date Range |
+| 161976 | Closed | [Settings → Custom Role] Save and Cancel buttons remain displayed after updating Device Archive permission | After clicking Save successfully, the Save and Cancel buttons should no longer be displayed.  The updated Archive permission should be saved and the page should return to | NOT TESTED: Chua Save role |
+| 161980 | Closed | [Device Detail → Log] Users with Device Archive permission cannot view or manage archived logs | Users with Device → Archive = All permission should be able to:View archived device logs.  Archive applicable device logs.  Restore archived device logs.  The available | NOT TESTED: Chua test user role Viewer/Custom |
+| 162096 | Closed | [Create custom Role → Device → Archive] Device Log Entries permission is not saved | The Device Log Entries permission should remain Yes after saving and reopening the Archive Records dialog.   https://thu123.360awareqa.com/aware/workspace-settings/securi | NOT TESTED: Chua Save role (chi xem dialog) |
+| 162110 | Closed | [Mobile → Device → Log] Selection count displays incorrect text | The selection count should display “1 Select” or “2 Select” without the “Common.” prefix.  https://thu123.360awareqa.com/aware/devices/device/106866/log [REDA | NOT TESTED: Mobile chua test |
+| 162128 | Closed | [Mobile → Device Log] Snackbar does not display archive confirmation and Restore option | After archiving the selected log entries, the snackbar should display:  [#] Device Log Entries Archived  Restore icon   https://thu123.360awareqa.com/aware/devices/device | NOT TESTED: Mobile chua test |
+| 162130 | Closed | [Mobile → Device Log] Restore action from the archive snackbar returns Error 400 | Clicking the Restore icon in the snackbar should successfully restore the archived log entries without any error.  https://thu123.360awareqa.com/aware/devices/device/1088 | NOT TESTED: Mobile chua test |
 
 ## 8. Coverage checklist
 Display · Default value (Status = Active; Archive = All/None; Device Log Entries = No) · Valid input · Invalid input (archive entry da Archived, restore entry Active) · Boundary (1 entry, nhieu entry, Select All nhieu trang) · Required vs optional · Permission/role (predefined, custom All/None/Custom Yes/No, khong co quyen) · Empty state · Error state (400/404) · Loading state · Save then reopen (dialog Archive Records) · Cancel/close without saving (confirm dialog, Security Roles) · Effect on other screens (Audit Logs, Reports & Analytics > Logs, Export, Members > Add Users) · Time zone/date/format (cot Create, Date Range) · Notification/export (toast, snackbar, export) · Dark/Light theme · Mobile.
@@ -297,3 +316,14 @@ De trong (de ChatGPT sinh sau khi review pack).
 ## Ghi chu nguon
 - Doc live 2026-11-17: story 160252 (28 field, 54 con: 9 Task, 45 Bug, tat ca Closed), cap nhat dossier: so Rev tung item khop `F:\360Plus_QA_Knowledge` (batch_022 va batch_194).
 - Noi dung Description/AC/comment lay tu dossier (cung Rev voi live). Anh dinh kem cua bug 162128, 162130 va hinh Figma chua duoc mo.
+
+## Nhat ky xac nhan (2026-11-17)
+| Hang muc | Cach xac nhan | Ket qua |
+|---|---|---|
+| Story 160252 va 54 item con | Doc live qua REST (read-only), doi chieu System.Rev tung item voi dossier local | 55 item deu Closed; Rev khop; lan doi cuoi 2026-09-20; khong item moi |
+| Mo ta/AC task 160257 (rev 30) | Doc live, kiem tra 14 chuoi chinh (toast, dialog, tooltip, filter, audit, export) | Khop muc 1-4 (dong co dau ">" khong so chuoi duoc vi ma hoa HTML, da doi chieu bang mat voi dossier) |
+| Task 160253, 160254, 160255, 160256, BE 160905-160908 | Doc dossier cung Rev voi live | 160908 la ban cu cua 160257 (rev 11): khong dung lam nguon |
+| Comment (38) va lich su revision 160257/160256 | Quet tu khoa + so sanh do dai/noi dung theo rev | Muc 1B; khong co comment bo cot Status/Quick Actions |
+| 45 bug | Doc Repro/Expected tu dossier; so sanh Rev; quan sat build 1156 | Muc 7: 16 OK, 2 mot phan, 27 NOT TESTED |
+| UI build 5.0.0.1156 | Quet that: Device Log, Security Roles, dialog Archive Records, full flow Archive/Restore/Undo, Audit Record Management | Muc 2A, 2B, 2C |
+| Chua lam | Khong file bug ADO; khong test user khong co quyen, mobile, Export file, Dark Mode, log realtime | Muc 7 NOT TESTED, muc 2B "Chua quet" |
