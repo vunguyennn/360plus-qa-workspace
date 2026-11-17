@@ -15,3 +15,14 @@ Observations only; NOT confirmed defects (BA answers still pending). Test route:
 | Q-013 | Not reproduced: blur before results leaves typed text, Next stays disabled; on refocus suggestions reappeared, no stuck spinner. Selecting "Polo Park" replaced the text with only "Winnipeg, Manitoba". |
 | Q-002/Q-006/Q-011 | Not tested this run (Q-006/Q-011 need draw + main-map check). |
 | Q-009 | Not tested: no approved recipient (sharing needs explicit yes). |
+
+## Round 2 - build 5.0.0.1160 (2026-11-17, Claude; CLAR-ROUTE-001: QA lead allows observed behaviour as Expected Result)
+| Q | Observation on 1160 |
+|---|---|
+| Q-005 | New Route steps "Details", "Route", "Access"; Route step: Thickness 4px, Line Color "Blue" rgb(5,126,255) selected (1152 note said 37,85,228), Transparency 0%. |
+| Q-004 | Swatch tooltips: Red, Pink, Magenta, Purple, Indigo, Blue, Teal, Green, Lime, Yellow (234,179,8), Light Yellow (253,224,71), Amber (255,179,15), Orange, Brown (122,64,11), White, Light Gray, Dark Gray, Black, Gray. No "Bright Yellow", no (255,255,0). Map is canvas: saved stroke colour not readable. |
+| Q-006 | Draw manually (wizard cancelled): destinations list rows with drag handle, X and trash. Trash deletes a point and its segment; last row trash disabled; Next disabled with 1 point. Map markers not draggable (drag pans the map); after finishing, clicks add no point; toolbar "Edit Element" = "No map elements to edit". R6 add/move not met (KEPT-REQ). |
+| Q-011 | Test route 29715 set to Dash Dot + Save: Overview draws dash-dot, kept after reload (before Save the Overview did not preview the new style). Main map shows routes with dashed/dotted/dash-dot styles; 1019 "solid on main map" not reproduced. Route 29715 restored to Solid (verified after reload). |
+| Data | Wizard `AI_QA_TEST_ROUTE_PROBE_1160` cancelled (Routes count 344 unchanged). Route 29715 style Solid -> Dash Dot -> Solid. |
+
+Suite revised: `Reports/SpecPacks/GPT/V3.5/ROUTE/360Plus_Routes_Test_Cases_V3_5_Round2_20261117.xlsx` (IDs kept, `ROUTE_Round2_revisions.txt`): resolved TC-ROUTE-032, 035, 054, 058, 066, 079; kept NEED VERIFICATION TC-ROUTE-034 (Q-003, R9 preview) and 040 (Q-006, R6 add/move). Steps of TC-ROUTE-072 to 079 now start with "Click Map in the application navigation" (no typed URL).

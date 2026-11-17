@@ -1,0 +1,43 @@
+# Round 2 revisions (Claude, 2026-11-17). CLAR-ROUTE-001 = QA lead: observed build behaviour is the Expected Result (no BA wait), same policy as TC-DLA / TC-BTPL.
+# Evidence: Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md (build 1152) and its section "Round 2 - build 5.0.0.1160".
+
+### TC-ROUTE-032 | resolved
+E: 1. With exactly one completed destination row, "Next" is disabled and "Add Destination" is enabled.
+E: 2. After a second destination is completed, "Next" is enabled.
+N: Clarification: CLAR-ROUTE-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe build 1152 (Q-008). Consistent with R4 (start plus one or more destinations).
+
+### TC-ROUTE-034 | keep
+E: 1. After two destinations are selected, the creation map shows the route preview before Create: it zooms to the destinations and draws the road-following line (R5, R9).
+E: 2. NEEDS CLARIFICATION: Q-003 - builds 1104, 1105 and 1152 show no zoom and no line before Create (one marker only); the line appears on Overview after Create. Requirement R9 kept as target (KEPT-REQ, deviation, not filed).
+N: Clarification: CLAR-ROUTE-001 not applied: observed behaviour contradicts requirement R9 (preview before saving). Related: on 5.0.0.1160 the Overview map also did not preview a changed Line style before Save.
+
+### TC-ROUTE-035 | resolved
+E: 1. After leaving the destination field before suggestions load, the typed text stays, no loading spinner remains and "Next" stays disabled.
+E: 2. When the field gets focus again, the suggestion list is shown again without retyping.
+N: Clarification: CLAR-ROUTE-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: probe build 1152 (Q-013: the stuck spinner seen on 1105 did not reproduce).
+
+### TC-ROUTE-040 | keep
+E: 1. In the Route step of a Draw manually route, the trash button of a destination row removes that point and its line segment; with one row left its trash button is disabled and "Next" is disabled.
+E: 2. NEEDS CLARIFICATION: Q-006 - R6 requires adding and moving points; on 5.0.0.1160 the map markers could not be dragged, clicks after the drawing was finished added no point, and "Edit Element" showed "No map elements to edit" (KEPT-REQ, deviation, not filed). Editing after save was not probed.
+N: Clarification: CLAR-ROUTE-001 applied to assertion 1 only (observed on 5.0.0.1160, wizard cancelled, nothing saved).
+
+### TC-ROUTE-054 | resolved
+E: 1. The Line Color palette offers the swatches "Yellow" rgb(234,179,8), "Light Yellow" rgb(253,224,71) and "Brown" rgb(122,64,11) (tooltip names); no swatch is named "Bright Yellow" and none is rgb(255,255,0).
+E: 2. Selecting "Yellow" marks that swatch as selected.
+N: Clarification: CLAR-ROUTE-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: 5.0.0.1160 swatch tooltips and fills; R11 (bright yellow and brown available) is met by "Yellow" and "Brown". The saved stroke colour cannot be read (canvas map) and is not asserted.
+
+### TC-ROUTE-058 | resolved
+E: 1. The New Route steps read "Details", "Route" and "Access".
+E: 2. The destination input placeholder reads "Enter location or destination".
+E: 3. In the Route step, Thickness shows "4px" and Line Color "Blue" rgb(5,126,255) is selected by default; Transparency shows "0%".
+N: Clarification: CLAR-ROUTE-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: steps, 4px, Blue and 0% on 5.0.0.1160; placeholder on 1152. Figma notes (Detail, 3px, dark colour) are not attached and are superseded by the build per CLAR-ROUTE-001.
+
+### TC-ROUTE-066 | resolved
+E: 1. After Create, the New Route panel closes and the page stays on the add map; no success message and no redirect to the list are shown.
+E: 2. The new route is listed in Manage > Map Elements and the Routes summary card increases by 1.
+N: Clarification: CLAR-ROUTE-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: builds 1105 and 1152 (Routes 342 -> 343).
+
+### TC-ROUTE-079 | resolved
+E: 1. After the route is saved with "Dash Dot", the Overview map draws it dashed with dots and the style is kept after reloading the page.
+E: 2. The main Map draws saved route line styles (dashed, dotted, dash-dot) as saved, not as solid lines.
+N: Clarification: CLAR-ROUTE-001 (QA lead 2026-11-17) - observed behaviour used as Expected Result, not BA-approved. Evidence: 5.0.0.1160, test route 29715 set to Dash Dot then restored to Solid; main map showed dash/dot routes. The 1019 "solid on main map" candidate does not reproduce. Test route 29715 itself was not located on the main map view (access-scoped).

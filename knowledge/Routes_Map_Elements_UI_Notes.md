@@ -39,3 +39,11 @@ Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requ
 - **Active:** 163808 (Route > Follow Streets > Edit Route: destination points issue). **Resolved (retest):** 163815 (Draw Manually > Edit Route: destination point disappears when dragged), 163761 (Security Role > Map Elements > Actions does not change to None automatically). **New:** 163566 (Edit Line Styles: line colour not applied).
 - **Closed:** 163706, 163732, 163733, 163734, 163739 (Route edit family). Closed is not proof of a fix: retest first.
 - Re-read states before testing or filing and search duplicates live.
+
+## Knowledge delta 2026-11-17 (build 5.0.0.1160, OBSERVED; CLAR-ROUTE-001 lets the QA lead use it as expected, not BA-approved)
+SOURCE: `Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md` (rounds 1152 and 1160).
+- NEW: New Route defaults: steps Details/Route/Access, Thickness 4px, Line Color "Blue" rgb(5,126,255), Transparency 0% (DIFFERS from 1104 5px and 1152 note rgb(37,85,228); SUPERSEDED 2026-11-17).
+- NEW: palette names: Yellow (234,179,8), Light Yellow (253,224,71), Brown (122,64,11); no "Bright Yellow" (255,255,0) (DIFFERS from the 1019 note; SUPERSEDED 2026-11-17).
+- NEW: Draw manually: points are deleted via row trash only; markers not draggable, no add after finish (R6 add/move deviation, kept as NEED VERIFICATION).
+- NEW: saved line style shows on Overview after Save (no pre-save preview) and on the main map (1019 "solid on main map" not reproduced).
+- CONFIRMS: Create keeps the add map, no toast (Q-007); 1 destination -> Next disabled (Q-008).

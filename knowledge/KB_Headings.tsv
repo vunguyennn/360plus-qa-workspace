@@ -770,6 +770,7 @@ knowledge/Routes_Map_Elements_UI_Notes.md	24	Automation pitfalls on these pages
 knowledge/Routes_Map_Elements_UI_Notes.md	30	Test data
 knowledge/Routes_Map_Elements_UI_Notes.md	33	Design reference (Figma exports, saved 2026-11-13)
 knowledge/Routes_Map_Elements_UI_Notes.md	37	Bug state, VERIFIED-ADO 2026-11-13 (live read)
+knowledge/Routes_Map_Elements_UI_Notes.md	43	Knowledge delta 2026-11-17 (build 5.0.0.1160, OBSERVED; CLAR-ROUTE-001 lets the QA lead use it as expected, not BA-approved)
 knowledge/Rule_Selfcheck_Scenarios.md	1	Rule self-check scenarios (read when rules change; run mentally or as a prompt test)
 knowledge/Rule_Selfcheck_Scenarios.md	20	Run 2026-10-29 (after rule compaction)
 knowledge/session-state/BC_FOLLOWUP_CODE_2026-11-03.md	1	Follow-up/lifecycle automation authoring — DONE
@@ -1200,6 +1201,25 @@ Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	35	4. Review (QA author / reviewer)
 Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	45	5. Sửa case khi BA trả lời
 Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	55	6. Sau khi duyệt
 Reports/SpecPacks/GPT/V3.5/README_QA_Team.md	60	Lỗi thường gặp
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	1	360 Plus – Routes: Open Questions for BA Review
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	15	Quick index
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	33	Questions and source evidence
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	35	Q-001 — Access / authorization
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	51	Q-002 — Map-selected Follow streets / UX confirmation
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	67	Q-003 — Follow streets / pre-save preview
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	83	Q-004 — Line Color / Bright Yellow RGB
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	99	Q-005 — Design baseline / labels and defaults
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	115	Q-006 — Manual route / geometry editing
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	131	Q-007 — Create / post-save feedback
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	147	Q-008 — Follow streets / destination minimum
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	163	Q-009 — Share / safety authorization
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	179	Q-010 — Import KML & Export / contract
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	195	Q-011 — Main map / saved line style
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	211	Q-012 — Route Name / validation boundaries
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	227	Q-013 — Address autocomplete / focus lost
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	243	Instructions for replying
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	255	Evidence limitations
+Reports/SpecPacks/GPT/V3.5/ROUTE/Routes_Open_Questions_BA_Review.md	261	Round 2 answers (Claude, 2026-11-17, build 5.0.0.1160) — CLAR-ROUTE-001: observed behaviour used as Expected Result
 Reports/SpecPacks/GPT/_archive/GPT_Rules.md	1	Rules: Test Case Writer for 360 Plus (always apply)
 Reports/SpecPacks/GPT/_archive/GPT_Rules.md	5	1. Source and honesty
 Reports/SpecPacks/GPT/_archive/GPT_Rules.md	17	2. Known bugs and exclusions
@@ -1295,6 +1315,7 @@ Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	238	Ste
 Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	255	9. V3.2 amendments (override earlier steps where they conflict)
 Reports/SpecPacks/GPT/_archive/V3.2/Project_Instructions_V3.2.md	1	Project Instructions V3.2 - 360 Plus Test Case Authoring
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
+Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	19	Round 2 - build 5.0.0.1160 (2026-11-17, Claude; CLAR-ROUTE-001: QA lead allows observed behaviour as Expected Result)
 Reports/SpecPacks/Routes_SpecPack.md	1	Spec Pack: Routes (Manage > Map Elements: list + Create Route wizard)
 Reports/SpecPacks/Routes_SpecPack.md	16	1. Requirement baseline (task 162331 Description list; AC empty)
 Reports/SpecPacks/Routes_SpecPack.md	34	2. UI inventory
