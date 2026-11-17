@@ -1,26 +1,26 @@
 # 360 Plus / 360 Aware — QA Knowledge Base (for ChatGPT Project)
 
-Tổng hợp từ kho knowledge của workspace QA (snapshot chính 2026-10-23, bổ sung đến 2026-11-13). Đây là **kiến thức tham chiếu**, không phải requirement mới và không phải bằng chứng về build hiện tại.
+Tổng hợp từ kho knowledge của workspace QA (snapshot chính 2026-10-23, bổ sung đến **2026-11-17**). Đây là **kiến thức tham chiếu**, không phải requirement mới và không phải bằng chứng về build hiện tại. Dùng kèm `360Plus_QA_Onboarding_Curriculum.md` (lộ trình đào tạo).
 
-**Nhãn nguồn:** VERIFIED = đã quan sát trên QA; USER-PROVIDED = người dùng cung cấp; INFERRED = suy luận; UNKNOWN = chưa biết. Không ghi nhãn = từ User Guide / ADO snapshot.
+**Nhãn nguồn:** VERIFIED = đã quan sát trên QA; SOURCE = requirement/task/rule trích từ ADO; MANUAL = đáp án của tester/BA cho câu hỏi mở (quy tắc làm việc); OBSERVED = thấy trên build nhưng BA chưa duyệt; USER-PROVIDED = người dùng cung cấp; NOT RUN = chưa chạy trên build; INFERRED = suy luận; UNKNOWN = chưa biết. Không ghi nhãn = từ User Guide / ADO snapshot.
 **Luôn kiểm tra lại trước khi kết luận:** trạng thái bug, số build, requirement hiện hành, license/role/setting của workspace.
 **Không có trong file này (cố ý):** credentials, token, password, link phản hồi có token.
 
 ## Mục lục
-A. Sản phẩm và môi trường · B. Navigation & UI chung · C. Security, Roles, Spaces · D. Settings, Date/Time · E. Dashboards · F. Map, Collects, Live Links · G. Alert Center & Rules · H. Reports, Exports, Audit Logs · I. Devices & Integrations · J. 360 Reach — Broadcast Events · K. Operational Log (Project Notes) · L. Routes / Map Elements · M. Chuẩn UI (filter chips, Figma, responsive, time, export) · N. Mẫu lỗi (defect patterns) · O. Dữ liệu biên/âm · P. Câu hỏi BA đang mở · Q. Quy ước test data & thông báo · R. Thuật ngữ & ID tham chiếu · S. Giới hạn của file này
+A. Sản phẩm và môi trường · B. Navigation & UI chung · C. Security, Roles, Spaces · D. Settings, Date/Time · E. Dashboards · F. Map, Collects, Live Links · G. Alert Center & Rules · H. Reports, Exports, Audit Logs · I. Devices & Integrations · J. 360 Reach — Broadcast Events · K. Operational Log (Project Notes) · L. Routes / Map Elements · M. Chuẩn UI (filter chips, Figma, responsive, time, export) · N. Mẫu lỗi (defect patterns) · O. Dữ liệu biên/âm · P. Câu hỏi BA đang mở · Q. Quy ước test data & thông báo · R. Thuật ngữ & ID tham chiếu · S. Workspace Settings & bản đồ phụ thuộc setting · T. Spaces (Site/Subsite/Team) & Project tabs (Warrant, File, Offline Map…) · U. Manage > Devices & Archive Device Log · V. Alert Center chi tiết & rule Note Submitted · W. Navigation, Favorites, Smart Search, Shell, Portal/Reach license, Push-to-Talk, Export Project Data, Audit View Page · X. Reports & Time zone (mở rộng) · Y. Bài học thực tế (case studies, lỗi hay gặp) · Z. Giới hạn của file này
 
 ---
 
 ## A. Sản phẩm và môi trường
 
 - Sản phẩm: **360 Plus** (web, hãng/nhóm Appvity; module nền tảng "360 Aware"). Phạm vi tính năng theo story có ghi "Plus, Track, Protect, Collect và AFP" (các sản phẩm/edition cùng nền tảng).
-- Release đang test trong kho: **R5.0 (build 5.0.0.xxx)**. Các build đã ghi nhận: 895, 907, 920, 942, 951, 972, 1016, 1019 (build tăng theo thời gian; luôn đọc build thực tế).
+- Release đang test trong kho: **R5.0 (build 5.0.0.xxx)**. Các build đã ghi nhận: 895, 907, 920, 942, 951, 972, 1016, 1019, 1090, 1115, 1150, 1152, 1156, 1158 (giữa tháng 11/2026; build tăng gần như mỗi ngày — luôn đọc build thực tế). Ngoài QA còn môi trường demo (vd qa360web1) dùng khi retest đặc biệt; ghi rõ môi trường trong Environment.
 - **QA URL:** https://qaweb360plus.360awareqa.com/ . Route mẫu: `/aware/alerts-center/broadcast-events/list`, `/aware/workspace-settings/customize-reports`.
 - **Số build:** Avatar > About → "Version 5.0.0.xxx". Dùng làm "Found In" cho bug.
 - Workspace QA là **dùng chung** nhiều tester; sự kiện/data của người khác có thể xuất hiện. Tên workspace hiện thấy trong header export: `QA web 360plus` (chưa đối chiếu với nhãn UI — UNKNOWN).
 - Đồng hồ header QA hiển thị **EST (UTC-5)**; người test ở **UTC+7** (lệch 12 giờ). Luôn ghi timezone khi nêu giờ.
 - Tool phụ trợ: **Azure DevOps** (https://appvity.visualstudio.com/, project "360 Aware Web Project") cho story/task/bug; Figma cho mockup; Outlook + RingCentral để nhận email/SMS khi test Broadcast.
-- Chủ test mặc định gán bug: Vu Nguyen. Tag trên bug: `Vu Nguyen`.
+- Gán bug và tag: theo quy định của team (thời điểm ghi: bug mới mặc định State New, assign Vu Nguyen, tag `Vu Nguyen`, parent = story, related = task). QA mới hỏi lead trước khi file bug đầu tiên.
 - Entry points phụ thuộc **license và setting**: Reach (Broadcast Events) cần license cho environment *và* bật cho workspace trong System Admin Portal; không thấy menu ≠ regression. Mapping/3D (Cesium)/Street View là add-on.
 
 ## B. Navigation và UI chung
@@ -89,6 +89,8 @@ A. Sản phẩm và môi trường · B. Navigation & UI chung · C. Security, R
 - **Saved View:** lưu shared controls + presentation hỗ trợ; không tạo dashboard mới; relative time vẫn relative khi restore, Custom giữ start/end; không mở rộng quyền/scope. **Default View không xoá được.** Xoá view cần quyền Edit dashboard (Assigned dùng "Dashboards (Assigned) Edit", không cần Delete dashboard). Xoá view Assigned/Global ảnh hưởng mọi người dùng view đó.
 - Regression gợi ý: hai instance cùng loại; control không được hỗ trợ; restore view có device mất quyền; dữ liệu ngoài Project; Save/Cancel; đổi row layout; relative vs custom time.
 - Kho lịch sử: story có 33 task / 235 bug (tham chiếu riêng, V5.0 scope).
+- Trạng thái bug (đọc ADO 2026-11-13): snapshot story 21/10 có 13 bug Active; nay **chỉ 163180 Active** (Edit Mode layout không hồi phục sau khi đổi breakpoint). 12 bug kia Closed (163036, 163207, 163216, 163249, 163251, 163252, 163259, 163261, 163262, 163265, 163266, 163267) — **Closed không phải bằng chứng đã fix: retest**.
+- Kiểm tra cô lập: mở dashboard legacy phải **không** có shared controls. Biến thể quyền (viewer, custom role không có Delete, Login Role): Edit/Delete và action C&C phải theo quyền (163208, 163226, 163209, 163252, 163227).
 
 ## F. Map, Collects, Live Links
 
@@ -172,13 +174,36 @@ Phạm vi snapshot: 1 story, 34 task, 181 bug. Phần lớn bug lịch sử đã
 - Mobile VoIP: Enter lần 1 hiện "Warning - Invalid mobile number, type is VoIP." và chưa thêm; Enter lần 2 thêm (BA-47 mở).
 - Tìm user có dấu nháy đơn (`Testing' User 23`) **không bao giờ trả kết quả** → bug 163543 (New) — dùng từ khoá không có dấu `'`.
 - **Template có thể tự thêm recipient** (QA từng gặp: template thêm 21 người, Review Total 22; BA-08 mở). Sau chọn template luôn đọc Review; xoá hàng thừa ở bước Recipients (chọn tất cả, bỏ tick hàng của mình, Remove selected) và đọc lại Total.
-- Bug mở liên quan: 162999 (list recipient của template hiện user/smartphone inactive).
+- Bug mở liên quan: 162999 (list recipient của template hiện user/smartphone inactive). 163818/163819 (Recipient List bị bung thành từng cá nhân) và 163881 (câu "All N recipients" khác Total Selected) — đang retest tháng 11.
+- **Mâu thuẫn nguồn (dạy học viên cách xử lý):** task 161203 nói AD Group/Security Role resolve **lúc gửi** (động); đáp án tester Q-002 (MANUAL, 2026-11-13) nói resolve **lúc tạo**. Khi test Scheduled event phải nêu cả hai và xin BA chốt.
+
+### J.2b Quyết định thủ công (MANUAL — đáp án tester cho câu hỏi Q-xxx, file mới nhất thắng)
+- **Kênh gửi (Task 161040, bản final):** được tắt hết kênh; khi không kênh nào bật → hiện "Enable at least one delivery channel." dưới "Send alerts via", Next disabled, chặn chuyển step, Cancel vẫn dùng; ở Template (Settings > Templates) Back cũng bị disable. Review chỉ hiện kênh đang bật. (Bản cũ v1/v2 nói không chặn — đã bị thay.)
+- **Quyền:** chỉ user có trong Workspace Settings > Security Policies > User Management > *Broadcast Event Management* mới dùng được; người khác không thấy menu (Q-012).
+- **Template:** template mặc định đang active được tự chọn và áp cho event mới (Q-005); chọn template **ghi đè** recipients, channels, Response Mode (Q-013). Subtitle là bắt buộc (Q-003).
+- **Thời gian:** Sent Date, History, Schedule dùng **time zone của user** (User Profile > Preferences > Time Zone); không cần viết tắt hay UTC offset; format ngày theo Settings > General > Date & Time (Q-008/009/023). Complete/Cancel không follow-up thì **không** đổi Sent Date / activity date (Q-007).
+- **Schedule quá khứ:** phải báo lỗi "Scheduled date and time must be in the future" (Q-017) → hành vi build "chấp nhận và gửi ngay" (BA-01) là **ứng viên defect**. Save Draft với Schedule for Later chưa có ngày: được phép (Q-018).
+- **Vòng đời:** event Canceled sau đó lại thành Active = bug (Q-010). Follow-up event Completed giữ channels + Response Mode của lần gửi cuối (Q-020). History Response Rate/Need Help = **giá trị tại thời điểm hoạt động** (Q-021) → build hiện giá trị hiện tại là ứng viên defect (BA-02/48). Need Help (0) chọn được trong Send Follow-Up nhưng Send Now vẫn disabled (Q-024).
+- **Recipients:** nguồn chồng nhau vẫn +1 theo từng loại ở Review (Q-014). Tìm tên có dấu `'` phải trả đúng kết quả (Q-015; bug 163543). Push đếm theo **lần đăng nhập app đã đăng ký** (1 user 2 login → Total 1, Push 2; Q-019). "Include all workspace users/smartphones": thêm toàn bộ Active, Estimated Reach hiện 100%, bỏ tick chỉ gỡ phần đã bung (giữ người chọn riêng), Draft mở lại tính lại theo workspace hiện tại (Q-032..036).
+- **Questionnaire:** Single Selection chưa có đáp án → Add Question disabled (Q-026). Display Rule chỉ khi có câu Single Selection phía trước, điều kiện duy nhất "is equal to", câu 1 không có rule (Q-016). Hành động xoá tên "Remove"; xoá câu đang là nguồn rule → dialog "Unable to remove question" liệt kê "[Question] - [Answer]" phụ thuộc (Q-028/030).
+- **Delete Draft/Scheduled:** dialog title "Confirm", message "Delete selected broadcast event [Broadcast Title]?" (hiện title, không phải ID), nút Cancel/Delete (Q-025/027).
+- **Grid:** Show/Hide Columns không cho ẩn hết (OK disabled); lựa chọn được lưu và **ảnh hưởng Export** — CSV/Excel/JSON chỉ xuất cột đang hiện (Q-029/031).
+- **Activity panel (user recipient):** 1 activity "Response to Broadcast" khi event Active (cập nhật real-time qua SignalR) hiển thị title, subtitle, message, Category, Priority. Standard Response: 2 nút + Additional comments + Submit (chỉ bật khi đã chọn; submit không giới hạn). Mode None: không có UI trả lời. Có PDF: mục "Additional Info". Questionnaire: câu required chưa trả lời có badge đỏ, đã trả lời tick xanh. Follow-up cập nhật **cùng** activity thành "Updated Broadcast" (tạo thêm item mới là sai). Complete/Cancel tạo "Completed Broadcast"/"Canceled Broadcast" và ẩn UI trả lời.
+
+### J.2c Broadcast Templates — phát hiện probe 2026-11-17 (OBSERVED build 1152/1156/1158, chưa BA duyệt)
+- **Total Selected** ở build 1152/1156 đếm **điểm đến theo kênh** (1 user = Push 16 + Email 1 = 17), kể cả kênh đang tắt; build 1158 chỉ đếm kênh đang bật (template chỉ Email: Total 2) nhưng câu chữ vẫn ghi "All 18 recipients will receive this broadcast" (bug 163881). Đừng dùng công thức cũ "recipient hợp lệ / tổng recipient" cho Template đến khi BA chốt (Q-037).
+- Chọn Recipient List trong Template = **chụp snapshot** thành viên; sửa list gốc hoặc list Inactive sau đó không đổi template. List Inactive không xuất hiện trong dropdown.
+- Name/Title/Subtitle 600 ký tự → backend trả 400, wizard đóng im lặng, **không lưu gì**; 255 ký tự OK; Description/Message ~6000 OK.
+- Email recipient: local part 64 ký tự OK, 65 → "Invalid email address." và không thêm.
+- Questionnaire: Next disabled khi chưa có câu; 0 đáp án hợp lệ → dialog "Invalid Answers"; 1 đáp án được nhận; nút sửa câu là "Save Question". Dialog phụ thuộc rule: "Unable to remove question" / "Unable to move question"; xoá chỉ có hiệu lực sau Save Template, Cancel thì hoàn tác.
+- Cancel event Scheduled: dialog mặc định chọn "Send Follow-up".
+- Tên recipient dài đẩy cột Count/Contact ra ngoài viewport; giá trị dài tràn ở Review > Event Details (ứng viên lỗi layout — cần đo).
 
 ### J.3 Vòng đời event
 - Trạng thái: **Draft**, **Scheduled**, **Active**, **Completed**, **Canceled**.
 - Quick Actions theo trạng thái (VERIFIED): Draft = Edit, Make a Copy, History, Delete; Scheduled thêm Cancel; Active = Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up; Completed = Make a Copy, View Details, History, Send Follow-Up; Canceled = Make a Copy, View Details, History.
 - **Make a Copy** tạo Draft ngay (kể cả khi huỷ dialog); copy giữ channels + Response Mode (bug 163340 fixed ở 942) và Draft hiện ngay không cần reload (163341). Recipients có/không được copy: BA-09. Tự xoá bản copy của mình.
-- **Schedule:** thời điểm quá khứ được chấp nhận và gửi ngay (BA-01, không dùng); date picker làm xám ngày quá khứ, ô ngày không nhận gõ tay; ô giờ nhận gõ (hh:mm + nút AM/PM).
+- **Schedule:** thời điểm quá khứ được chấp nhận và gửi ngay (BA-01, không dùng; theo Q-017 đây là ứng viên defect, xem J.2b); date picker làm xám ngày quá khứ, ô ngày không nhận gõ tay; ô giờ nhận gõ (hh:mm + nút AM/PM).
 - **Follow-up / Complete / Cancel:** Complete và Cancel mặc định "Send Follow-up" (cần reason; Recipients "All original recipients (N)"; kênh điền sẵn từ gốc; title điền sẵn bằng title mới nhất). "No Follow-up" ẩn form + thông báo "No follow-up message will be broadcasted to recipients." Send Follow-Up trên event Completed mở với mọi kênh tắt và Response Mode None. Follow-up có thể chọn nhóm recipient.
 - Activity hiện tại được **cập nhật** (không tạo item mới): user recipient chỉ có **một** item/event; follow-up đổi thành "Updated Broadcast - <title mới>" (B002-REACH-11). Push mới trỏ vào Activity đó; SMS/Email mới phát sinh. Chỉ **user recipient** có Activity item (recipient chỉ email/SMS thì không).
 - Phản hồi: response mới nhất của recipient là response hiện tại; thời gian, comment, thống kê cập nhật real-time khi Active. Link phản hồi gốc của event đã Complete/Cancel chỉ hiện nội dung (không control, không message). Response page: `/broadcast-event-response` (mở từ nút email "Respond to Broadcast", tab mới).
@@ -270,7 +295,7 @@ Phạm vi snapshot: 7 task, 61 bug, 1 story Mobile liên quan. Guide người d�
 
 ### M.6 Thời gian / timezone
 - Header QA = EST (UTC-5); user UTC+7. Audit Log Date/Time và operator Response Time dùng cùng đồng hồ với header, định dạng `yyyy-mm-dd hh:mm`.
-- Lỗi lịch sử: filter ngày của Audit Logs gửi sai UTC start/end khi DST bật (160972, Closed); license expiry hiển thị sớm một ngày khi test timezone/DST (163095); 163697 (Active, offset trang report khi DST), 163757 (New, export cố định UTC-6 Alberta), 163721 (EPS support). DST Mỹ đổi đầu tháng 11 ⇒ retest filter ngày và schedule quanh mốc đó.
+- Lỗi lịch sử: filter ngày của Audit Logs gửi sai UTC start/end khi DST bật (160972, Closed); license expiry hiển thị sớm một ngày khi test timezone/DST (163095); 163697 (offset trang report khi DST — Active 10/11, **Resolved** 13/11: retest), 163757 (New, export cố định UTC-6 Alberta), 163772 (**Active**, Time Filter của Reports không trả dữ liệu cho user Pacific/Central), 163762 & 163784 (Resolved), 163721 (EPS support). Xem thêm mục X. DST Mỹ đổi đầu tháng 11 ⇒ retest filter ngày và schedule quanh mốc đó.
 - Evidence thời gian: ghi giờ header, range đã chọn, timezone trình duyệt (`Intl.DateTimeFormat().resolvedOptions().timeZone`), format workspace/user (khôi phục nếu đổi). Timezone tham chiếu cho evidence/schedule: BA-14 mở.
 
 ## N. Mẫu lỗi (từ ~758 bản ghi ADO + phiên 2026-10/11) — khi thấy 1 lỗi thì quét 4–5 màn anh em
@@ -339,8 +364,183 @@ Kế hoạch tổ hợp (pairwise gọn): Response Mode (None/Standard/Questionn
 - **Estimated Reach:** số recipient duy nhất có ≥1 kênh khả dụng. **Activity (bell):** panel thông báo trong app. **Response page:** trang công khai trả lời broadcast từ link email/SMS. **Recipient List:** danh sách người nhận tái sử dụng. **Broadcast Template:** mẫu nội dung/cấu hình. **Quick Actions:** menu thao tác theo hàng. **Space:** Site/Subsite/Team/Project. **C2:** Command & Control. **MGRS:** hệ lưới quân sự. **SRA:** (xuất hiện trong ghi chú Operational Log; ý nghĩa chưa xác nhận — UNKNOWN).
 - **Release Notes 2026** có mục December v5.0 (sau ngày snapshot) — không coi là đã deploy hay bug đã fix trên build QA.
 
-## S. Giới hạn của file này
+## S. Workspace Settings & bản đồ phụ thuộc setting
 
-- Không có: danh sách đầy đủ 181 bug Broadcast + 61 bug Operational Log + 235 bug Interactive Dashboards (chỉ nêu các bug tiêu biểu); nội dung từng trang deviceHelp (84 model); nội dung ảnh/video/Figma/SharePoint; test case chi tiết của bộ Spaces; chi tiết Dashboard lịch sử.
-- Trạng thái bug/build nêu ở đây là **thời điểm ghi** (chủ yếu 2026-10-22 → 2026-11-03); các thay đổi sau đó chưa có.
+Nguồn: bộ test WORKSPACE-SETTINGS (36 case), rule ADO, đọc ADO 2026-11-13 (SOURCE, NOT RUN trừ khi ghi khác).
+
+- **Date & Time:** Date Format + Time Format của workspace phải áp **toàn app**: list, ô nhập giờ, report, export, subscription, giờ trong email/SMS alert, token trong rule. Mẫu lỗi: email hết hạn warrant dùng 24h trong khi workspace 12h (163152; expected 11:59:59 PM). License expiry phải tôn trọng timezone + DST (162947). Đổi Time Format phải kiểm **nhiều nơi** (list, detail, picker, export, email) — một trang PASS chưa phải coverage.
+- **Security Roles:** Full Name ở Devices > Custom Fields (role định sẵn = Yes và bị khoá); *Main Menu & Toolbars* cấp quyền từng mục View Yes/No (kể cả Help > Resources); Chat permission có 3 giá trị No / Chats & Channels / Chats & Manage Channels (bug 162186: không chọn được hết). Menu bị ẩn phải **bị chặn thật** (gõ URL trực tiếp cũng không vào), không chỉ ẩn trên UI. Bug Active 163803 (Report Toolbar Export) và 163829 (List Toolbar Export); 163788 Resolved (Spaces vẫn hiện với role).
+- **Data Retention:** Files panel bắt buộc "Retention on Archived and Inactive Devices": Never Save, Never Delete (mặc định), Custom Timeframe (1–30, mặc định 30; đơn vị Hours/Days/Months/Years, mặc định Years). Nhãn "Device Metadata" thay "Locations".
+- **Templates:** Device Forward (Template Name bắt buộc, duy nhất), Home Screen, Emitter/Receiver (chỉ workspace RF). Xoá template mình tạo. Bug New: 157430 (Home trống sau khi đổi Device/Home Screen Template), 157552 (export Home Screen templates lỗi sau khi search).
+- **Bẫy:** workspace dùng chung → đổi Date/Time hoặc retention ảnh hưởng **mọi tester**: ghi giá trị gốc trước, khôi phục cuối cùng. Setting "đã lưu" có thể quay lại sau reload → reload và đọc lại. Test role → tạo custom role riêng, **không sửa role định sẵn hay role của người khác**.
+
+**Bản đồ phụ thuộc (setting → ảnh hưởng → module):**
+
+| Setting (đường dẫn) | Ảnh hưởng | Module |
+|---|---|---|
+| Settings > General > Date & Time > Date Format | format ngày ở list, History, export, warrant, project | Broadcast, Projects, Operational Log, Alerts |
+| Settings > General > Date & Time > Respect DST | mặc định checkbox "Adjust for daylight saving time" của warrant | Projects > Warrant |
+| User Profile > Preferences > Time Zone | timezone Sent Date/History/Schedule; mặc định timezone warrant | Broadcast, Warrant, Operational Log |
+| User Profile > Preferences > Filter ("remember filter") | nhớ filter sau refresh; tắt = mặc định | Project Alerts, các filter panel |
+| Settings > Access Control > tên tuỳ biến (Project, Team, Site, Subsite, Target số ít/nhiều) | nhãn, breadcrumb, menu dùng tên đã cấu hình | Projects, Spaces, Warrants, Targets, Offline Map |
+| Settings > General > Alert (tên bước Review) | tên bước/cột Review của Action Alerts | Alert Center, Project Alert |
+| Settings > Reports > Exports "Include Header" | Excel có khối header (CSV không) | mọi export dạng lưới (mục M.5) |
+| Settings > Customize > Exports & Downloads (Hash & Password) | tải về thành ZIP có mật khẩu + manifest.xml (SHA-256), báo trong Activity; tắt = tải thường | Project File, Collects, export report |
+| Settings > Customize > Document > Online Document Viewers | tắt: file Office không preview ("This file doesn't have a preview we can show you."), vẫn có "Open in App" | Project File/Overview |
+| Settings > Security > Upload Malware Scanning (Portal) | file nhiễm bị chặn bằng dialog lỗi | Project File upload |
+| Security Policies > Data Retention > Collect (+ override project) | Never save + override → tối đa 3 toggle khi Create Project; tự xoá sau 60 ngày | Create Project, Collects |
+| Security Policies > User Management > Broadcast Event Management | ai dùng được Broadcast | Broadcast |
+| Security Roles > Archive Records | cột Status, archive/restore, xem archived, export | Device Log, Reports Logs, audit |
+| Security role Notes > View | ẩn trigger Note Submitted | Rules |
+| SMS recipient validation (Warning / Strict / Disabled) | số sai: cảnh báo nhưng nhận / chặn / không báo | Warrant, Broadcast (BA-47 VoIP) |
+| Workspace > Configuration > Offline Maps | hiện/ẩn Offline Map trong Project | Projects |
+| Portal: Create Account; "Hide Help and Release Notes" | trang tự đăng ký; ẩn Resources/Release Notes | Shell UI |
+| Broadcast: template mặc định đang active | tự chọn và ghi đè recipients/channels/Response Mode | Broadcast |
+| Project status Inactive | chặn tạo mới ở tab Device, Note, Target, Rule, Member | Projects |
+| User Alias (profile) | Creator hiện Alias thay tên thật | Operational Log, Notes |
+
+Cách dùng: trước khi kết luận lệch, tìm dòng của trang đang test, đọc trạng thái setting trên build, ghi vào Environment. Không có dòng ở đây ≠ không có phụ thuộc.
+
+## T. Spaces (Site / Subsite / Team) và Project tabs
+
+**T.1 Spaces** (Manage > Spaces > Sites / Subsites / Teams; bộ test SITE, SITE-DETAILS, SUBSITE, SUBSITE-DETAILS, TEAM, TEAM-DETAILS; SOURCE = tiêu đề case, NOT RUN)
+- Tên hiển thị tuỳ biến (Settings > Access Control: Site/Subsite/Team số ít/nhiều) → nhãn trên UI có thể khác tài liệu. Breadcrumb detail: Home > Spaces > [Plural] > [Name].
+- Grid: mở không lỗi, có Create, cột Name, empty state có nút tạo. Create: Name bắt buộc, Save disabled khi Name trống, tên toàn khoảng trắng bị từ chối, bấm Save nhiều lần chỉ tạo **1** bản ghi, bản ghi mới hiện không cần reload và còn sau refresh. Subsite cần chọn Site cha + Name mới Save được.
+- Delete: Site/Subsite có dialog xác nhận; **Team phải gõ chữ "Delete"** mới bật Permanently Delete; bulk delete hiện số đã chọn.
+- Filter Created (ngày chính xác, khoảng bao gồm hai đầu). Mâu thuẫn: bộ Site nói End < Start bị từ chối, bộ Team nói End < Start bị thay bằng Start → hỏi BA.
+- Quyền: chỉ View vẫn mở được trang; không View = không có menu và URL trực tiếp bị chặn; không Create = ẩn Create; không Delete = ẩn Delete.
+- Tab detail: Overview, Devices (tạo Camera/Smartphone/Smartwatch/Tracker; trùng URL camera/serial bị từ chối; RTMP URL tự sinh, read-only), Quick Actions thiết bị (Archive phải gõ "Archive", Move, Share/Unshare, Merge, Delete Metadata theo khoảng ngày, Delete/Restore/Permanently Delete), Subsites/Projects, Map Elements (tên trùng bị từ chối), Rules. Team Details là bản sao Site Details (BA-22: case nào thật sự áp dụng).
+- Ghi chú tester (chưa xác minh): tên Unicode bị thành "??"; đổi items per page không về trang 1; menu Quick Actions thứ 2 không bấm được khi menu 1 đang mở; menu cột không đóng khi click ngoài/Escape; Choose Photo nhận file không phải ảnh.
+
+**T.2 Project tabs** (MANUAL checklist + bộ PROJECTS-TABS 70 case)
+- Mọi tab: breadcrumb Spaces > [Project plural] > tên project; toolbar phụ có Export Project Data và Quick Action (Favorite, Copy [Project] Password).
+- **Details:** tên team read-only; tên project bắt buộc + duy nhất; status Active/Inactive (Inactive chặn tạo ở tab Device, Note, Target, Rule, Member); password che + nút mắt; Start date bắt buộc, End tuỳ chọn, Start > End báo lỗi, End < hôm nay hiện chip "Expired"; avatar tối đa 2 ký tự.
+- **Create Project:** password System Generated hoặc Custom (≥8 ký tự).
+- **Offline Map:** bật ở Workspace > Configuration > Offline Maps. Tên bắt buộc + duy nhất ("The Name is already in use."); min zoom mặc định 0 phải < max zoom mặc định 15 ("Min zoom must be less than max zoom."); style mặc định Street; lỗi số tile "Over maximum of 6,000." và "No area selected.".
+- **Alert tab (Info/Action):** export theo filter + cột đang hiện; Date Range mặc định từ ngày bắt đầu project; Device/Rule options động theo khoảng ngày. Info: cột Trigger cố định đầu, chỉ Boundary Shape sort được. Action: cột Status cố định, tên Review từ Settings.
+- **File:** upload kéo/thả (cả dialog là vùng thả), tên tự điền, quét malware ("The file failed the malware scan and has been blocked."), Location No/Custom/Current; header hiện 4 file mới nhất; zip phải tải về; tìm kiếm trong nội dung file có thể chậm do index (chờ rồi kiểm lại trước khi gọi là lỗi).
+- **Overview:** widget Info/Action alert chỉ 14 ngày gần nhất, mới nhất trước; luồng status Unassigned > Assigned (vàng) > Review (vàng, cần assign trước) > Resolved (xanh). Widget Collect: mới nhất trước, 4 item, live collect lên đầu có nhãn Live.
+- **Warrant:** status Expired (end < hôm nay) hoặc Active. Tạo cần Name (cho phép trùng), Target (chọn target tự tick device của nó), Devices (tuỳ chọn), Time Zone (mặc định của user), Valid From/To (To ≥ From), DST checkbox (mặc định theo Settings), Reminders (None = không cần recipient; khác thì ≥1; email hằng ngày N ngày trước Valid To), *Deactivate Device on Expiry* (device vẫn active nếu còn warrant khác chồng lấn), *Disable Live Tracking on Expiry* (chỉ model TG-300, TG-302, ST825; bắt buộc bật deactivate). Message khi hết hạn warrant chồng lấn: "This warrant has devices that are on another overlapping active warrant. Those devices will remain active". Gán target có warrant active cho device → hỏi "This target has an active warrant. Would you like to assign this device to the warrant?" (Assign Device/Skip).
+- **Rules > Proximity:** bán kính theo đơn vị workspace (metric 20…800 m, 1–10 km; imperial thêm 50–500 ft); Within Proximity Duration chỉ hiện với Within Proximity. **Replicate Rule không được xuất hiện** trong Rules của Subsite/Project. Trigger Device loại trừ với chọn device cụ thể.
+- Bug New: 150893 (custom role có Create Devices không dùng được Warrant), 155868, 157609 (recipient warrant cũ sau khi xoá user). Câu hỏi mở BA-16..19, OQ-01..04.
+
+## U. Manage > Devices và Archive Device Log
+
+**U.1 Devices** (bộ MANAGE-DEVICES 51 case, rule ADO; SOURCE)
+- **Command tab & hàng đợi:** trạng thái Queued, Awaiting Ack, Processed, Timeout (tự huỷ), Cancelled by user, Failed; failover thêm dòng cho kênh mới. Hàng đợi tự poll mỗi 3 giây khi tab đang mở. Device archived/inactive/deleted: vẫn xem/xuất queue nhưng **không gửi command mới**.
+- **Config > Features:** Notes, Activity, Help, SOS countdown (No Delay/3/5/10 s, app 4.7+), Rotate Map, Automatic Collects on Calls (mặc định None) — xếp theo alphabet, cấu hình được qua device template.
+- **SRA smartphone:** ẩn Cancel SOS, Emergency Contacts, Map, PIN Codes, SOS, Home và Features Activity/Chat/Files/Home/Sign In.
+- **Collects destination:** project/subsite chọn được lưu; mất quyền hoặc đích bị xoá → về home, cấp lại quyền **không** khôi phục lựa chọn cũ.
+- **Archive / Move & Archive:** dialog cảnh báo "Have all records been uploaded..." và phải gõ **CONFIRM**; move bắt buộc archive; bản mới là Active; Get Settings ẩn với device archived/deleted. Khi test chỉ bấm Cancel (không archive thật).
+- **Shared & Forwarded filter:** single select (All mặc định, Forwarded, Shared) dưới Status.
+- Cần phần cứng đặc biệt (LBS, PR500/PR510, PR400/450, Landguard, RTMP live) → **BLOCKED**, không PASS. Không bao giờ ghi lại token trong RTMP URL.
+- Bug Active: 163423 (sửa/lưu camera ONVIF lỗi NullReferenceException), 163812 (role "Select Config Template Only" vẫn sửa được Device Details). New: 163571 (Genetec PTZ), 157495, 157607, 161090, 161114 (RTMP).
+- Phân biệt: **lưu cấu hình trên web → command vào hàng đợi → ACK → thiết bị thực sự áp dụng**. Save trên UI không chứng minh thiết bị đã nhận.
+
+**U.2 Archive Device Log** (stories 160254–160257; Manage > Devices > [Device] > Log)
+- Security Roles có cột Archive; role định sẵn = All (không đổi được); custom role mới = None; Custom mở dialog "Archive Records" Yes/No từng loại. Một quyền bao gồm archive, xem archived, restore.
+- Archive chuyển entry Active → Archived, giữ nội dung. Archived **ẩn mặc định**. User có quyền: cột Status, filter Status (Active/Archived) dưới Direction, Quick Actions Archive/Restore, bulk có xác nhận tóm tắt số thay đổi và số bỏ qua, Undo từ toast (~4–5 giây). User không quyền: không cột Status, không action, không thấy archived.
+- Search chỉ gồm archived khi chọn Archived hoặc xoá filter Status. Export: user không quyền chỉ có Active (kể cả Reports & Analytics > Logs).
+- Audit (Record Management): đơn "Archived/Restored device log entry. Log ID: [ID] - [Description]"; bulk "Archived/Restored [N] device log entries".
+
+## V. Alert Center chi tiết và rule Note Submitted
+
+**V.1 Alert Center** (bộ ALERT-CENTER 30 case; SOURCE)
+- Rule setup: phần Alert có *Flash While Unassigned* và *Repeat Audio Notification* (chỉ đặt được khi đã chọn Play Sound). Action Alert có Auto-assignee và Task List; assignee nhận email + Activity kể cả không là recipient của rule.
+- **Assign to Me** (gán user hiện tại → Assigned) và **Assign to User** thay nút Assign Alert cũ.
+- Status theo role: filter header chỉ hiện status role được thấy; status tuỳ biến (Review) có chip vàng, nằm giữa Assigned và Resolved, cần resolution comment; được comment trên alert Resolved.
+- Cột: Message, Day, Recipient Names/Emails/Mobiles, Boundary Shape/Coordinates/Radius có sẵn nhưng **ẩn mặc định**; Lat/Long/MGRS bật mặc định, 6 chữ số thập phân. Address = "Place Name - Physical Address" nếu có tên địa điểm. Boundary: Bounding Box, Circle, Polygon hoặc trống.
+- Filters: panel phải đóng mặc định; Device Select trước, Rule Select sau, multiselect có search.
+- SOS bị huỷ: chỉ báo Cancelled xanh/trắng sau status, Cancellation Message trên Resolution Message.
+- Full Name trong Device Info chỉ hiện khi Security Roles > Devices > Custom Fields > Full Name = Yes.
+- Bug New: 157001 (recipient có quyền nhưng không nhận Activity), 157445 (màu status Task List không cập nhật), 152991, 157473, 152993. Không có bug Active (ID > 155000) lúc 2026-11-13.
+- Test rule/alert gửi email thật → **chỉ recipient đã duyệt**. Test role → custom role riêng và khôi phục.
+
+**V.2 Rule Note Submitted** (161200/161201, R5.0; Projects > [Project] > Rules)
+- Note Templates là multi-select tuỳ chọn đầu tiên. Không chọn template → bắn với **mọi note mới** trong project; có chọn → chỉ note dùng các template đó. **Sửa note cũ không trigger** (hành vi khi edit vẫn là câu hỏi mở OQ-03).
+- **Chỉ 1 rule Note Submitted mỗi Project.** Không có trong Rules của Subsite, workspace SRA, RF.
+- Nội dung alert mặc định: Title/Subtitle "[EVENT] Alert", Message "[EVENT] alert has been triggered from [ASSET]" (EVENT = Note Submitted).
+- Ẩn khi role bỏ Notes > View. Operational Log đã lưu với rule bật → có alert (163359).
+- REST: subscription với alertType không hỗ trợ (vd 999) phải bị từ chối (không trả HTTP 200) (163084).
+- Bug lịch sử Closed: 162428 (count header ≠ alert đã lọc), 162429 (filter Rule Title rỗng sai), 162475.
+
+## W. Navigation, Favorites, Smart Search, Shell, Portal/Reach, Push-to-Talk, Export Project Data, Audit View Page
+
+**W.1 Improved Navigation** (story 159347 / PLUS-5847)
+- Rail chính phẳng theo thứ tự duyệt, không heading, không mở lồng; có nhãn mặc định, thu gọn được thành icon (tooltip chỉ ở chế độ icon); Favorites chỉ ở thanh truy cập nhanh phía trên; một mục active tại một thời điểm; thiếu chiều cao → mục **More** phía trên Settings, rail không cuộn.
+- Submenu theo ngữ cảnh cho Alert Center, Reports and Analytics, Manage, Settings. Mở Projects từ rail → active Projects; từ Manage > Spaces > Projects → active Manage. Lần đầu mở trang tổng/đích đầu tiên được phép; quay lại → khôi phục đích cuối (có fallback khi mất quyền).
+- Main Menu & Toolbars theo role: View All / Alert Center / Custom / Dashboards & Reports; Custom có nhóm Main Menu, Main Toolbar, List Toolbar, Report Toolbar (mặc định Yes, phải còn ≥1 mục Main Menu); Home và Smart Search không cấu hình được; tắt 1 action List Toolbar chỉ ẩn action đó.
+- Responsive: xem M.4 (6 lớp độ rộng, 1280 px là mốc overlay/cố định).
+
+**W.2 Favorites & Smart Search** (MANUAL checklist)
+- Favorite từ quick action hoặc icon sao ở widget Home, các mục sidebar, toolbar phụ của trang detail. Bấm → snackbar "Favorite has been added", xuất hiện ở tab Favorite của sidebar, action đổi thành "Unfavorite" + sao sáng. Đổi tên trong Favorite được lưu riêng cho user (bug lịch sử 163112, bài học CS-004 đo layout dialog Rename).
+- Smart Search: mở bằng sidebar hoặc **Ctrl+K / Cmd+K**, đóng ESC. Mục: Recently Visited (3), Filters (Search Project, Search Device, Show Favorites, Show Recently Visited tối đa 20), Quick Actions, Site Navigation, Recent Chat (3), Preferences (Dark/Light), Help.
+- Phím tắt tạo nhanh: Ctrl/Cmd+Shift+ C Camera, S Smartphone, H Smartwatch, K Tracker, D Dashboard, P Project (dialog lưu bằng Ctrl/Cmd+S). Phím điều hướng: H Home, M Map, A Alert Center, S Workspace Settings, U Users, D Devices, B Dashboards, P Projects, C Collects, G User Guide, N Release Notes. Không có kết quả → "No results found" + "Clear your search and try again" + "Cancel Smart Search". Kết quả bị **security trim** theo role.
+
+**W.3 Shell UI & REST R5.0**
+- Resources (Workspace Settings): Upload Document; Help > Resources cho end user; Portal switch "Hide Help and Release Notes" ẩn Resources. Create Account / Reset Password cấu hình ở Portal (BA-29: user tự đăng ký kế thừa mặc định nào).
+- Device archived: message không được tới thiết bị thật.
+- REST: SE.CreateTemplate từ chối input sai và tên trùng; Recipient List validation "active" (163164); endpoint Broadcast phải test **không gửi**.
+
+**W.4 360 Portal & gating license Reach**
+- Portal là login riêng (người có quyền tự đăng nhập; không bao giờ gõ hay in key). Khu vực: Mapping (provider, Google key frontend/backend, basemap, overlay WMS), Authorized Workspaces, API Keys (hành vi 4.6), Okta (bật → Identity Management xuất hiện trong Settings > 3rd Party Integrations), Email (OAuth2), FEMA IPAWS retention (xoá dữ liệu — không chạy), License Keys, Workspace Add-ons, report Feature Usage/User Engagement/User Details.
+- **Reach chỉ khả dụng khi CẢ HAI:** license environment hợp lệ (Portal > Global Settings > Licensing) **và** add-on Reach bật cho workspace. License hợp lệ + add-on tắt = không có; license thiếu/hết hạn = không có dù bật. Event Scheduled không được gửi sau khi hết hạn; response page phải xử lý license hết hạn (bug 163509 **New**).
+
+**W.5 Push-to-Talk (Zello)** — Workspace Settings > 3rd Party Integrations > Push-to-Talk: provider Zello, Channels, Users. Users/Channels disabled khi cấu hình Zello chưa đủ; nút xoá màu đỏ; tạo/xoá channel ghi audit (Create Record / Delete Record Permanent). Bug Active 162345 (Invite User > New User > Create new PTT user). Cần mạng Zello test, nếu không → BLOCKED. Không bao giờ ghi Zello key.
+
+**W.6 Export Project Data** (story 160235)
+- Vào từ quick action Projects List hoặc action cấp project; modal bắt đầu ở Configure. Quyền: Security Roles > Projects > Actions.
+- 11 Data Sections: Alerts, Collects, Devices, Files, Map Elements, Members, Notes, Project Details, Reports, Targets and Images, Warrants (≥1). Khoảng ngày report: Project Duration, Last 7/30/90, Custom; format ≥1 trong CSV, Excel, JSON, KML, XML.
+- Reference Template điền sẵn; sửa export hiện tại **không** sửa template; "Save as Template" tạo template mới. Preview: Ready / cảnh báo không chặn / lỗi chặn (Export disabled).
+- Gói ZIP có `manifest.json` ở gốc, thư mục `project/`, `devices/` (đủ field bất kể cột đang hiện), `files/`, `collects/`, `alerts/`, `map-elements/`; mật khẩu + hashing theo setting workspace. Kiểm bằng cách liệt kê và đếm nội dung ZIP, **không** dựa vào dung lượng. Bug New 162308 (Select All export lớn không xuất hiện).
+
+**W.7 Audit Logs > View Page** (160224 / 161047)
+- Portal Reports có "Audit Page Views for": None / Workspace Admins Only / All Users (setting dùng chung — khôi phục). Mỗi lần vào trang main menu tạo **đúng 1** bản ghi View Page; refresh All Events không được thêm bản ghi thừa. Mở Live Link được chia sẻ cũng được ghi.
+- Bug New: 161704 (trang Create Task List không được ghi), 160504 (tạo Annotation ghi audit trùng).
+
+## X. Reports & Time zone (mở rộng)
+
+- **Thời gian trong report** (162855): theo Time Format workspace (độc lập đồng hồ cá nhân), giữ giá trị gốc, tôn trọng timezone + DST; export có giờ:phút:giây theo format workspace.
+- **Device Forward report** (157778): chỉ device có forward, mỗi forward một dòng (tối đa 5/device); chip Delivery Method Email / RemoteServer / WebService; cột phụ thuộc kênh truyền.
+- **Stops mặc định:** All Devices, không khoảng ngày, thời gian dừng từ 5 phút, tốc độ < 2, dừng 1 phút. Common Stops có các cột Prox Name/Location/Arrival/Departure/Duration/Distance.
+- Preset ngày "Previous X Days" phải gồm hôm nay; nhóm preset là single select.
+- **Nơi hiển thị "(UTC±n.nn) <tên timezone>"** (quét build 1090): đồng hồ toolbar (viết tắt + giây, vd `19:45:21 (UTC-7.00) PST`), preview Date & Time của user và workspace, cột ngày Action/Info Alerts, Reports Stops/History/Events/Logs/RF Survey/Live Links. **Không có offset:** Broadcast list, Collects, Chat, Collects Detail, Audit Logs, Device Forward, Dashboards, Map, các list Manage → không xác minh được offset ở đó: ghi "not verifiable", **không ghi PASS**.
+- Cùng một thời điểm, 3 nguồn timezone có thể khác nhau (toolbar PST, user Alberta, workspace UTC-11) → cần BA chốt nơi nào dùng nguồn nào (BA-14).
+- **Ca Alberta (task 163581, build 1115):** Edmonton UTC-7 mùa đông tới 08/03/2026, từ 08/03/2026 cố định UTC-6. Report hiện sai giờ mùa hè (163697, nay Resolved → retest); JSON export dùng cố định UTC-6 "Alberta Standard Time" trong khi màn hình dùng UTC-7 cho lịch sử mùa đông (163757 New). Một vùng có 4 tên gọi khác nhau (Mountain Time (Alberta), MST, Mountain Daylight Time, Alberta Standard Time).
+- Đổi timezone của user chỉ có hiệu lực **sau khi đăng nhập lại**; cần người dùng đồng ý và phải khôi phục.
+- Bug Active 163772 (Time Filter không trả dữ liệu cho user Pacific/Central). Dải lỗi timezone có nhiều bug gần trùng → luôn tìm trùng trước khi file.
+
+## Y. Bài học thực tế (case studies và lỗi hay gặp) — dùng để dạy "tư duy senior"
+
+| Mã | Chuyện gì xảy ra | Bài học |
+|---|---|---|
+| CS-001 | Bug được báo lại dù đã có bug Active cùng kịch bản | Đọc trạng thái bug **hôm nay** trước khi test; chỉ skip đúng kịch bản Active; tìm trùng trước khi file |
+| CS-002 | Bug thiếu ảnh nhúng / thiếu môi trường | Upload + nhúng ảnh, ghi QA URL/account/build/browser, mở lại ticket để kiểm |
+| CS-004 | Dialog Rename Favorites lệch căn chỉnh (PLUS-5791) | Đo `getBoundingClientRect` so với dialog anh em; nhìn DOM không đủ để khẳng định UI |
+| CS-005 | Operational Log: nhầm lỗi môi trường thành lỗi sản phẩm | Đọc comment đóng bug; tách lỗi môi trường; rút lại kết luận sai ở **mọi nơi** đã ghi |
+| CS-006 | Audit Broadcast: đoán hành động nào được audit | Suy hành động cần audit từ task, không giả định |
+| CS-007 | Broadcast E2E gửi thông báo | Đọc số đếm Review trước khi gửi; kiểm cả hai phía (gửi và nhận); so link gốc vs link mới |
+| CS-008 | Báo cáo có trong lời tóm tắt nhưng file không tồn tại | Kiểm file tồn tại; cập nhật md + xlsx cùng lúc |
+| CS-010 | Cho PASS vì "có bản ghi audit" mà không so format | **Spec trước PASS**: tìm mẫu, so từng cột |
+| CS-011 | Template tự thêm 21 recipient, chỉ phát hiện ở Review (Total 22) | Luôn đọc Review sau khi chọn template; gỡ hàng thừa trước khi Send |
+| CS-012 | Build đổi giữa phiên, phát hiện muộn khi file bug | Đọc build đầu phiên **và** ngay trước khi file |
+| CS-013 | Questionnaire + template + PDF E2E; typo "Questionaire" | Bộ test tái sử dụng; soát chính tả tên template/tooltip |
+| CS-016 | Gộp nhiều cột audit vào 1 bug; team tách thành 163466/163467/163468 | **Một triệu chứng gốc / một bug**; tìm trùng lại ngay sau khi file |
+
+Lỗi thao tác hay gặp khi test (không phải bug sản phẩm):
+- Bấm **Escape** khi menu của hàng câu hỏi đang mở → đóng cả wizard Broadcast, mất dữ liệu. Đóng menu bằng click ra ngoài.
+- Ô search Manage > Map Elements giữ text cũ → xoá hết trước khi gõ.
+- Nút Next ở Review có thể đổi vị trí khi layout thay đổi → nhìn lại trước khi click.
+- Click bằng script (automation) có thể tạo trạng thái giả (2 nút cùng sáng) → xác nhận bằng click thật trước khi gọi là lỗi.
+- Báo số liệu theo trí nhớ ("13/17 PASS") sai so với report đã lưu (11 PASS) → luôn đếm lại từ report.
+- Workspace dùng chung: event/data của tester khác có thể xuất hiện; không sửa/xoá dữ liệu không phải của mình.
+
+**Smoke test sau build mới (đọc, không tạo dữ liệu, không gửi):** 1) Ghi build (Avatar > About). 2) Dashboards: mở dashboard interactive, đổi Time. 3) Devices list → mở 1 device → tab Command. 4) Action Alerts → mở 1 alert → mở filter. 5) Reports > History hiện offset và dữ liệu. 6) Map 2D và 3D. 7) Projects > Warrants, Files. 8) Workspace Settings > Date & Time preview. 9) Broadcast list + mở dialog tạo (Cancel, không gửi).
+
+**Ưu tiên regression theo rủi ro (tháng 11/2026):** 1) Timezone/DST trong report và export (163772, 163757, 163697, 163784, 163762). 2) Quyền hiển thị theo role (163812, 162186, 150893, 163252). 3) Dashboard Edit Mode/Saved View (163180). 4) Thumbnail collect (163831 Active). 5) Camera ONVIF/RTMP/PTZ (163423). 6) Rule → Activity (157001, 157445). 7) Map 3D (~40 bug New chưa triage). 8) Warrant & kích hoạt device (DST, chồng lấn).
+
+## Z. Giới hạn của file này
+
+- Không có: danh sách đầy đủ 181 bug Broadcast + 61 bug Operational Log + 235 bug Interactive Dashboards (chỉ nêu các bug tiêu biểu); nội dung từng trang deviceHelp (84 model); nội dung ảnh/video/Figma/SharePoint; nội dung chi tiết từng test case của các bộ (chỉ có quy tắc rút ra); ~21.000 work item ADO lịch sử.
+- Trạng thái bug/build nêu ở đây là **thời điểm ghi** (chủ yếu 2026-10-22 → 2026-11-17); các thay đổi sau đó chưa có. Phần lớn mục S–W là SOURCE/MANUAL (NOT RUN) — chưa được chạy lại trên build.
 - Khi người dùng hỏi điều ngoài file: nói rõ "knowledge chưa có", đề nghị dán requirement/bug/screenshot liên quan; không suy diễn thành sự thật.
