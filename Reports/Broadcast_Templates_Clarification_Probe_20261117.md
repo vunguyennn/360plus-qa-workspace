@@ -46,3 +46,13 @@ Extra data created (all `AI_QA_TEST_`): templates `AI_QA_TEST_TPL_BIS_C_20261117
 | Q-017.2 | Template keeps a snapshot: after adding a second member to the source Recipient List (and list Inactive), the saved template still shows only the original member. Source-list edits do not propagate. |
 | Side | Review step "Event Details" panel: long Template Name/Title/Subtitle/Message overflow horizontally past the panel (values cut off by the Category/Priority column). New Template wizard step jump by clicking step header is allowed when editing. Emails with local part over 64 chars are rejected client-side. |
 | Not done | Q-026 AD Group + Security Role overlap (no known shared membership), User + Smartphone overlap (owner of smartphone unknown), Q-029 Completed event (needs a real Send Now, paused by count anomaly), Q-030 (language switch changes user preference). |
+
+## Round 4 — build 5.0.0.1156 (build changed from 1152 during the session; Avatar > About re-read 2026-11-17)
+Data touched: template id 215 (`AI_QA_TEST_TPL_BIS_C_...`, Name 255) edited, now Title 255, Subtitle 255, Description 6000, Message about 6000 (all persisted). Wizard `AI_QA_TEST_RL_EMAILLEN_PROBE` cancelled (not saved). No send.
+
+| Q | Observation on 1156 |
+|---|---|
+| Q-039 | Email Address, local part 64 chars: accepted, row added to Recipients. Local part 65 chars: not added (stays in the field). Earlier a 109-char local part showed "Invalid email address". Boundary 64 accepted / 65 rejected matches the RFC 64-char local-part limit; BA has not stated the rule. |
+| Q-020 | Same silent failure on 1156: Title 600 chars alone -> PATCH 400, dialog closes with no message, nothing saved. Title 255 + Subtitle 255 + Message ~6000 + Description 6000 + Name 255 -> saved and persisted after reopen. So Name and Title limits are each between 256 and 599; Subtitle 600 not isolated; Message and Description accept 6000. |
+| Q-037 | Not fixed on 1156: template with 1 email + own User, Email-only delivery -> Review Total Selected 18, Email 2 (User adds 16 hidden Push destinations). |
+| Q-015/Q-014/Q-028/Q-017 | Not re-run on 1156 (observed on 1152). |
