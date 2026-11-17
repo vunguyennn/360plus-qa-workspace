@@ -80,15 +80,20 @@ try {
 }
 finally { $zip.Dispose() }
 
-$expected = @('Test Case ID', 'Test Case Name', 'Test Type', 'Priority', 'Test Data', 'Test Steps', 'Expected Result', 'Auto', 'Note')
 $hdr = if ($rows.Count) { @($rows[0][0..11] | ForEach-Object { "$_".Trim() }) } else { @() }
+# V3.5 amendment 2026-11-12: ten columns with a separate Tag column (legacy nine-column layout still accepted)
+$tenCol = ($hdr[8] -eq 'Tag')
+$expected = if ($tenCol) { @('Test Case ID', 'Test Case Name', 'Test Type', 'Priority', 'Test Data', 'Test Steps', 'Expected Result', 'Auto', 'Tag', 'Note') } else { @('Test Case ID', 'Test Case Name', 'Test Type', 'Priority', 'Test Data', 'Test Steps', 'Expected Result', 'Auto', 'Note') }
+$ncols = $expected.Count
 $hdrOk = $true
-for ($i = 0; $i -lt 9; $i++) { if ($hdr[$i] -ne $expected[$i]) { $hdrOk = $false } }
-$extra = @($hdr[9..11] | Where-Object { $_ }).Count
-Add-Check 'C02 Nine headers in order, no extra columns' ($hdrOk -and $extra -eq 0) ("row1=[" + (($hdr[0..8]) -join ' | ') + "]; extra=$extra")
+for ($i = 0; $i -lt $ncols; $i++) { if ($hdr[$i] -ne $expected[$i]) { $hdrOk = $false } }
+$extra = @($hdr[$ncols..11] | Where-Object { $_ }).Count
+Add-Check 'C02 Exact headers in order (ten with Tag; legacy nine accepted), no extra columns' ($hdrOk -and $extra -eq 0) ("row1=[" + (($hdr[0..($ncols-1)]) -join ' | ') + "]; extra=$extra")
 Add-Check 'C03 No formulas' ($formulaCount -eq 0) "formulas=$formulaCount"
 
-$data = @($rows | Select-Object -Skip 1 | Where-Object { ($_[0..8] -join '').Trim() })
+$body = @($rows | Select-Object -Skip 1 | Where-Object { ($_[0..($ncols-1)] -join "").Trim() })
+$groupRows = @($body | Where-Object { "$($_[0])".Trim() -notmatch "^TC-" -and -not (($_[1..($ncols-1)] -join "").Trim()) })
+$data = @($body | Where-Object { "$($_[0])".Trim() -match "^TC-" -or (($_[1..($ncols-1)] -join "").Trim()) })
 $ids = @($data | ForEach-Object { "$($_[0])".Trim() })
 $badId = @($ids | Where-Object { $_ -notmatch '^TC-[A-Z0-9]+(-[A-Z0-9]+)*-\d{3,}$' })
 $dup = @($ids | Group-Object | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name })
@@ -103,7 +108,7 @@ $types = @('UI', 'Functional', 'Validation', 'Permission', 'Navigation', 'Filter
 $secret = '(?i)(https?://|www\.|password\s*[:=]|passwd|token\s*[:=]|bearer\s|cookie\s*[:=]|api[_-]?key)'
 foreach ($r in $data) {
   $id = "$($r[0])".Trim(); $name = "$($r[1])"; $type = "$($r[2])".Trim(); $p = "$($r[3])".Trim()
-  $td = "$($r[4])"; $st = "$($r[5])"; $er = "$($r[6])"; $auto = "$($r[7])"; $note = "$($r[8])"
+  $td = "$($r[4])"; $st = "$($r[5])"; $er = "$($r[6])"; $auto = "$($r[7])"; if ($tenCol) { $tagCol = "$($r[8])".Trim(); $note = "$($r[9])" } else { $tagCol = $null; $note = "$($r[8])" }
   if ($name -notmatch '^\s*Verify\b') { Flag 'Title does not start with Verify' $id }
   if ($types -notcontains $type) { Flag "Test Type not controlled value" $id }
   if (@('Critical', 'High', 'Medium', 'Low') -notcontains $p) { Flag 'Priority not Critical/High/Medium/Low' $id }
@@ -125,9 +130,15 @@ foreach ($r in $data) {
   foreach ($nf in $noteFields) { if ($note -notmatch [regex]::Escape($nf)) { Flag "Note missing '$nf'" $id } }
   if ($note -notmatch '(?i)Automation Suitability\s*:\s*(Yes|Partial|No|Not Assessed)') { Flag 'Note missing Automation Suitability value' $id }
   if ($note -notmatch 'Source:\s*\S+.*\|') { Flag 'Source line lacks "anchors | filename"' $id }
-  $tagLines = @([regex]::Matches($note, '(?im)^\s*Tag\s*:.*$') | ForEach-Object { $_.Value.Trim() })
-  if ($tagLines.Count -ne 1) { Flag 'Note must have exactly one Tag: line' $id }
-  $isSmoke = ($tagLines -join ' ') -match '@smoke'
+  $tagLines = @([regex]::Matches($note, '(?im)^s*Tags*:.*$') | ForEach-Object { $_.Value.Trim() })
+  if ($tenCol) {
+    if ($tagLines.Count -ne 0) { Flag 'Tag column invalid or Tag line in Note' $id }
+    $isSmoke = ($tagCol -eq '@smoke')
+    if ($tagCol -and $tagCol -ne '@smoke') { Flag 'Tag column invalid or Tag line in Note' $id }
+  } else {
+    if ($tagLines.Count -ne 1) { Flag 'Tag column invalid or Tag line in Note' $id }
+    $isSmoke = ($tagLines -join ' ') -match '@smoke'
+  }
   if ($isSmoke) { $smoke++ }
   $retired = $note -match '(?i)Design status:\s*Retired'
   if (($p -in @('Critical', 'High')) -and -not $retired -and -not $isSmoke) { Flag 'Critical/High without @smoke' $id }
@@ -146,7 +157,7 @@ foreach ($r in $data) {
 $rowChecks = @('Title does not start with Verify', 'Test Type not controlled value', 'Priority not Critical/High/Medium/Low', 'Test Data empty',
   'Fixture ID / Role-access boilerplate in Test Data', 'Test Data lacks Record type / visible Name', 'Steps do not start with "1."', 'Steps contain Preconditions',
   'Steps contain automation code', 'Step numbering not sequential', 'Expected Result not numbered from 1.', 'Vague wording in Expected Result', 'Auto not blank',
-  'Note missing Automation Suitability value', 'Source line lacks "anchors | filename"', 'Note must have exactly one Tag: line', 'Critical/High without @smoke',
+  'Note missing Automation Suitability value', 'Source line lacks "anchors | filename"', 'Tag column invalid or Tag line in Note', 'Critical/High without @smoke',
   'Medium/Low/Retired tagged @smoke', 'Smoke case lacks Smoke rationale', 'Smoke rationale on untagged case', 'Unresolved case: Note last line is not NEED VERIFICATION',
   'URL or secret-like pattern', 'Execution verdict text') + ($noteFields | ForEach-Object { "Note missing '$_'" })
 $k = 5
@@ -160,7 +171,7 @@ foreach ($c in $rowChecks) {
 $planned = [int]$prio['Critical'] + [int]$prio['High']
 Add-Check ('C{0:D2} Smoke total = Critical + High' -f $k) ($smoke -eq $planned) "smoke=$smoke; critical+high=$planned (retired cards excluded only if marked Design status: Retired)"
 $summary = [pscustomobject]@{
-  File = $full; Cases = $data.Count; Critical = [int]$prio['Critical']; High = [int]$prio['High']; Medium = [int]$prio['Medium']; Low = [int]$prio['Low']
+  File = $full; Cases = $data.Count; GroupRows = $groupRows.Count; Critical = [int]$prio['Critical']; High = [int]$prio['High']; Medium = [int]$prio['Medium']; Low = [int]$prio['Low']
   SmokeTagged = $smoke; PlannedSmoke = $planned; NeedVerification = $needV
   Failed = @($results | Where-Object { $_.Result -eq 'FAIL' }).Count; Passed = @($results | Where-Object { $_.Result -eq 'PASS' }).Count
 }
