@@ -40,3 +40,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-10 ICT | 5.0.0.1115 | Claude (Avatar > About) | Spec Pack re-verify (Routes, Broadcast Events) for GPT V3.5 pipeline, Phase C |
 | 2026-11-17 ICT | 5.0.0.1152 | Claude (Avatar > About) | Broadcast Templates open-questions verification (read-only UI) |
 | 2026-11-17 ICT | 5.0.0.1152 | Claude (Avatar > About) | Routes open-questions verification (Q-001..Q-013, UI) |
+| 2026-11-17 ICT | 5.0.0.1156 | Claude (Avatar > About) | Archive Device Log Records Spec Pack: UI scan (read-only) |
+| 2026-11-17 ICT | 5.0.0.1156 | Claude (Avatar > About) | Build changed from 1152 during Broadcast Templates clarification probe; re-verify Total Selected, long-value 400, email length on 1156 |

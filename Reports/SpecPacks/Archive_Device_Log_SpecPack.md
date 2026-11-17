@@ -1,6 +1,6 @@
 # Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 
-> Template v2. Pack nay duoc dung **chi tu ADO** (story + 9 task + 45 bug, tat ca Closed). **Chua quet UI** tren QA: moi dong deu la `[REQ ADO nnn]` hoac `[GUESS]`, khong co `[UI <build>]`. Chua doc build. Hanh vi that tren build can duoc xac nhan bang UI scan truoc khi ket luan PASS/FAIL.
+> Template v2. Muc 1-8 duoc dung tu ADO (story + 9 task + 45 bug, tat ca Closed) va gan tag `[REQ ADO nnn]` / `[GUESS]`. **Muc 2A la ket qua quet UI chi doc tren build 5.0.0.1156 (2026-11-17)**, tag `[UI 5.0.0.1156]`. Quet UI chua bao gom phan can doi trang thai du lieu (Archive/Restore, Status Archived, confirm dialog, toast, audit, export): xem danh sach "Chua quet" trong 2A.
 > Khong ghi mat khau, token, cookie, response link hay duong dan `Account\`. Mot so bug co credential trong Repro Steps; da loai bo khoi pack.
 
 | Field | Value |
@@ -8,9 +8,9 @@
 | Owner | Claude (doc ADO) |
 | Reviewer | Vu Nguyen |
 | Date | 2026-11-17 |
-| Build (Avatar > About) | Not read (pack chua quet UI) |
-| Environment | https://qaweb360plus.360awareqa.com/ (chua mo trong lan lap pack nay) |
-| Account / role used | Khong co (khong chay UI) |
+| Build (Avatar > About) | 5.0.0.1156 (doc 2026-11-17, da ghi vao Workspace\QA_Build_Version.md) |
+| Environment | https://qaweb360plus.360awareqa.com/ |
+| Account / role used | Account QA mac dinh, ten hien thi "Vu Nguyen Testing' User 23" (co quyen thay filter Status va menu Archive) |
 | Related ADO items | Story 160252; Task 160253, 160254, 160255, 160256, 160257 (FE) va 160905, 160906, 160907, 160908 (BE); 45 bug (muc 7) |
 | Status | Draft |
 | Suggested ID prefix | TC-DLA- |
@@ -72,6 +72,43 @@
 | U17 | Audit Trails > Record Management: Event Name, Event Description, Additional Information | Columns | Not captured | | Xem muc 4 L8-L10 | [REQ ADO 160255] |
 | U18 | Mobile: snackbar Archive (co icon Restore), dem so chon | Snackbar | Not captured | | Mobile Device > Log | [REQ ADO 162128] |
 | U19 | Items per page / pagination, No Results Found state | Pagination / empty state | Not captured | | Cac bug 161524, 161643, 161717 mo ta loi (empty state "0 of 0", grid khong full height, noi dung khong can giua) | [REQ ADO 161524] |
+
+### 2A. UI scan 2026-11-17, build 5.0.0.1156 (chi doc; tag [UI 5.0.0.1156])
+Account hien thi: "Vu Nguyen Testing' User 23" (Avatar menu). Device: `00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset` (id 99813), Log tab: 9 log, **tat ca Active, khong co log Archived**. Khong Archive/Restore/Undo/Save nao duoc thuc hien; khong tao du lieu nao. Role "Site Custom Viewer" chi duoc mo rong de xem, khong sua.
+
+**Device > Log** (`/aware/devices/device/99813/log`)
+| ID | Element | data-testid / locator | Gia tri quan sat | Tag |
+|---|---|---|---|---|
+| S1 | Quick search | `kmi-quick-search-container`, `kmi-quick-search-input` | placeholder "Search" | [UI 5.0.0.1156] |
+| S2 | Header bang: Direction, Type, Created, Description | Khong co testid | **Khong co cot Status va khong co cot Quick Actions rieng** trong luc 9 log deu Active (xem Q9, Q10) | [UI 5.0.0.1156] |
+| S3 | Checkbox Select All (header) va checkbox tung dong | `mat-checkbox` khong testid; tooltip "Log Select" tren checkbox dong | Chon 1 dong: thanh "1 item(s) selected", checkbox header indeterminate | [UI 5.0.0.1156] |
+| S4 | Toolbar Archive (khi co dong duoc chon) | aria-label `Device logs selection Archive action button`; khong testid | Icon archive; tooltip "Archive selected entries" (khop R, bug 161525). Khong thay nut Restore trong luc chi chon Active. | [UI 5.0.0.1156] |
+| S5 | Quick Action tung dong | button aria-label `Device logs action menu` (icon more_vert); khong testid | Menu chi co 1 muc: "Archive" (icon archive); menu item khong testid. Khong bam. | [UI 5.0.0.1156] |
+| S6 | Nut Pause (live) va Export | khong testid | Toolbar tren: icon pause va icon download (Export). Khong co nut Show/Hide Column (khop R22, bug 161803). Export bi disable khi list rong. | [UI 5.0.0.1156] |
+| S7 | Filter button | khong testid | Nhan "1 filter applied" (Status = Active mac dinh); khi Status bi clear nhan thanh "Filter" | [UI 5.0.0.1156] |
+| S8 | Filter panel (end panel) | `end-panel` | Header "Filters (1)", nut "Clear All" (khong testid), chi hien khi co filter | [UI 5.0.0.1156] |
+| S9 | Nhom Type (Alerts, IP, Email, SMS, Activity) | listbox, option khong testid | 5 chip, multi select | [UI 5.0.0.1156] |
+| S10 | Nhom Direction (Incoming, Outgoing) | listbox, option khong testid | 2 chip | [UI 5.0.0.1156] |
+| S11 | Nhom Status | `device-logs-status-container`, `-header`, `-title`, `-count`, `-clear-button`, `-chips`, `device-logs-status-chip-active`, `device-logs-status-chip-archived` | Mac dinh Active duoc chon, dem "(1)", nut "Clear". Chon Archived thi Active tu bo chon (single select, khop rule 2-chip va bug 161778). Clear: 2 chip deu bo chon, hien ca 9 log, dem va "Clear" bien mat. | [UI 5.0.0.1156] |
+| S12 | Date Range | `date-filter-form`, `date-filter-container`, `date-filter-header-row`, `date-filter-header`, `date-filter-range-field`, `date-filter-range-start-input`, `date-filter-range-end-input`, `date-filter-range-toggle` | Placeholder "Start date - End date" | [UI 5.0.0.1156] |
+| S13 | Paginator | `paginator-page-size`, `paginator-page-size-trigger`, `paginator-range`, `paginator-first`, `paginator-prev`, `paginator-next`, `paginator-last` (container `src-app-controls-aware-web-device-logs-device-logs-paginator`) | "Items per page: 20", "1 - 9 of 9" | [UI 5.0.0.1156] |
+| S14 | Empty state (Status = Archived, 0 log) | `no-data-container`, `no-data-icon`, `no-data-title`, `no-data-subtitle`, `no-data-action-container`, `no-data-action-button-query` | "No results found", "Try adjusting your search or filter options to find what you're looking for.", nut "Clear Filters"; paginator khong hien, Export disable | [UI 5.0.0.1156] |
+
+**Settings > Security Policies > Security Roles** (`/aware/workspace-settings/security-roles`)
+| ID | Element | data-testid | Gia tri quan sat | Tag |
+|---|---|---|---|---|
+| S15 | Search, nut Add (+) | `permission-roles-security-roles-input-search`, `...-btn-add-trigger` | Add mo menu 4 loai: Site Custom Security Role, Subsite Singular Security Role, Team Singular Security Role, Project Singular Feg Security Role | [UI 5.0.0.1156] |
+| S16 | Panel role (mo rong) | `permission-roles-security-roles-panel`, `...-btn-toggle` | | [UI 5.0.0.1156] |
+| S17 | Bang quyen (xem) | `...-tbl-row`, `-tbl-cell-section`, `-tbl-cell-view/edit/create/command/move/archive/delete`, `-tbl-chk-view/edit/create/delete/move`, `-tbl-select-view/edit/command/move/archive`, `-tbl-dropdown-view` (prefix `permission-roles-security-roles-`) | Thu tu cot: View, Edit, Create, Command, Actions, **Archive**, Delete (khop R16). Chi hang Devices co `tbl-select-archive`; o do disabled khi xem. Cot Actions dung testid `tbl-select-move` / `tbl-chk-move`. | [UI 5.0.0.1156] |
+| S18 | Role "Site Custom Viewer" (da co) | | Devices Archive = "All" (dang disabled trong che do xem) | [UI 5.0.0.1156] |
+| S19 | Dialog tao role "New Site Custom Security Role" | `permission-roles-customize-role-input-title`, `-select-site-picker`, `-textarea-description`, `-tbl-*` (nhu S17), `-btn-cancel`, `-btn-save` | Title* bat buoc; Save disabled khi Title trong; Cancel dong khong luu | [UI 5.0.0.1156] |
+| S20 | Devices Archive (role moi) | `permission-roles-customize-role-tbl-select-archive` | Enabled, mac dinh **None**, 3 lua chon All, Custom, None (khop R17). Chon Custom mo dialog Archive Records. Sau khi Cancel dialog con, o van hien "Custom". | [UI 5.0.0.1156] |
+| S21 | Dialog Archive Records | `permission-roles-archive-records-table`, `-record-type-cell`, `-archive-cell`, `-archive-select`, `-cancel-button`, `-save-button` | Cot "Record Type" va "Archive"; 1 dong "Device Log Entries" mac dinh **No**; Cancel enabled, Save disabled (chua doi gia tri). Khop R18 va bug 161559 (default No). Chua thu dat Yes + Save (se tao/sua role). | [UI 5.0.0.1156] |
+| S22 | Tick Delete o hang Devices (role chua luu) | `...-tbl-chk-delete` | Create duoc tick, Edit, Command, Actions va Archive tu doi thanh **All** (khop bug 161639 da sua) | [UI 5.0.0.1156] |
+
+**Chua quet (can du lieu/hanh dong thay doi trang thai):** cot Status, icon/dong Archived, Quick Action Restore, toolbar Restore, dialog Confirm archive/Confirm restore, toast va Undo, snackbar mobile, Audit Trails > Record Management, Reports & Analytics > Logs, Export file, user khong co quyen Archive, role predefined (Archive disabled). Cac muc nay van la `[REQ ADO]` o muc 2-3.
+
+**Ghi chu cho ChatGPT:** nhieu element chinh (checkbox, menu item, chip Type/Direction, nut Clear All, Quick Action menu) **khong co data-testid** tren build nay; dung aria-label/role/text nhu bang tren.
 
 ## 3. Behavior (hanh dong -> ket qua)
 | ID | Action | Precondition | Result | Error / empty / loading | Req link | Tag |
@@ -143,6 +180,9 @@
 | Q6 | Gioi han: so entry toi da cho mot lan bulk Archive/Restore? Quy tac ve Undo khi toast het han hoac user chuyen trang? | B4, B7 | Logan Herrera / chua hoi | |
 | Q7 | Date Range hien tai: sau khi clear Date Range, Export dung gia tri nao (bug 161934 mo ta "Date Range filter should show blank")? Co mot thong nhat Export luon theo filter dang ap? | B17 | Logan Herrera / chua hoi | |
 | Q8 | Pham vi san pham: story ap dung Plus, Track, Protect, Collect, AFP. Chi test 360 Plus tren QA la du? | Pham vi | Vu Nguyen / chua hoi | |
+| Q9 | Cot Status (Active/Archived) khong thay trong Device > Log o build 5.0.0.1156 voi account co quyen Archive khi chi co log Active (9 dong). Cot chi hien khi co Archived, hay khi Status filter bi clear, hay bi thieu? (spec 160257: cot Status hien cho user co Archive Records) | U4, B1, S2 | Logan Herrera / chua hoi (can xac nhan bang du lieu Archived truoc) | |
+| Q10 | Spec 160257 mo ta cot Quick Actions rieng (Archive/Restore tren hang) va toolbar "Restore selected records"; UI hien tai chi co menu more_vert (1 muc "Archive") va 1 nut toolbar Archive. Menu more_vert chinh la Quick Actions? Restore xuat hien o dau (menu dong Archived, toolbar khi chon Archived)? | U5-U7, S4, S5 | Logan Herrera / chua hoi | |
+| Q11 | Role "Site Custom Viewer" dang co Devices Archive = All, trong khi custom role moi mac dinh None. Day la du lieu cu hay role mac dinh cua workspace? Co duoc dung lam du lieu test khong? | K5, B22 | Vu Nguyen / chua hoi | |
 
 ## 7. Known bugs / exclusions (tat ca 45 bug Closed; State doc live 2026-11-17, Rev khop dossier)
 "Closed" khong chung minh fix da co tren build hien tai. Cot cuoi: bug con comment "still error" tai thoi diem comment (re-read live truoc khi dung lam regression). **Khong loai tru** bug nao khoi test (Closed); dung lam regression candidates.
