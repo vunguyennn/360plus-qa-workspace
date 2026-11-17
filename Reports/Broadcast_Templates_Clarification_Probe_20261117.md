@@ -22,3 +22,14 @@
 
 ## Test data
 No records created or modified. Template wizard `AI_QA_TEST_CLARIFY_20261117` and the draft Event edit were cancelled without saving.
+
+## Round 2 (data created, authorized by user) — 2026-11-17, build 5.0.0.1152
+Data created (all `AI_QA_TEST_`): Recipient List `AI_QA_TEST_RL_CLARIFY_20261117` (1 member = own account; now set Inactive), Broadcast Template `AI_QA_TEST_TPL_RL_CLARIFY_20261117` (Standard Response, Email only), Event "AI_QA_TEST_ title" scheduled 2026-12-31 11:00 AM ET then Cancelled with No Follow-up (status Canceled, Recipients 1 of 1). No notification sent.
+
+| Q | Observation |
+|---|---|
+| Q-017.1 | Template recipient-list search "SV Test" returns "No results found" although Inactive lists "SV Testing 1" and "Copy of SV Test123xxxedkit (1)" exist; an Active list (own) is found. Inactive lists are NOT offered. Confirmed. |
+| Q-017.2 | Choosing a Recipient List on a Template expands it into its MEMBERS (table shows User row, Count 1), not the list name. After the list was set Inactive, the saved template still shows the same member (Edit > Recipients). Template stores members, not a list reference. |
+| Q-017.3 | Creating an Event from that template carried the member (Recipients step shows User row; Review shows email 1; Events list shows Recipients 1 of 1). An Inactive list has no effect because members were already copied. Note for BA: confirm that "copy members at selection time" is intended (later list edits will not propagate). |
+| Q-029 | Scheduled event: row click opens `Edit Broadcast Event` (no Save as Draft button, unlike Draft); Quick Actions = Edit, Make a Copy, History, Cancel, Delete (no Send Follow-Up). Entering a schedule needs date as YYYY-MM-DD and 12-hour time. Cancel dialog defaults to "Send Follow-up" (would notify) with fields Cancel Reason*, Recipients, Broadcast Template; "No Follow-up" is a radio option. Completed state not reached (needs Send Now). |
+| NEW Q-033 | Review step "Total Selected" does not match recipients: template/event with one list member shows Total Selected 17, Email 1, "All 17 recipients will receive this broadcast", while the Events list shows 1 of 1. Earlier All Workspace Users (row 241) showed Total 281. Differences +16 and +40 are unexplained. Needs Dev: what does Total Selected count? Possible defect in Review count (CS-007: do not send when Total is larger than chosen recipients). |
