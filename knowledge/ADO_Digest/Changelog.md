@@ -1,5 +1,71 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
+## 2026-11-17 14:33 - sync batch 531 (delta) (reviewed)
+
+Totals:rules 1515 (0), bug records 32329 (+16003), gaps 838 (0), dossiers 51020.
+
+Affected notes (57) - our knowledge files citing a changed ID; review only these:
+- Audit_Log_Format.md : 2320, 972
+- Boundary_Negative_Data.md : 300
+- Broadcast_Event_UI_Notes.md : 920, 80, 88, 2320, 1016, 2363, 2364, 106, 1019, 2365
+- Broadcast_Manual_Decisions.md : 100
+- Broadcast_Templates_Probe_Findings_20261117.md : 1156, 1158
+- Coverage_Matrix_Broadcast.md : 972, 920
+- Coverage_Matrix_Modules.md : 147
+- Defect_Patterns.md : 920, 63, 104, 112, 109, 704, 723
+- Excel_Export_Header.md : 72, 95, 87
+- Export_Project_Data_UI_Notes.md : 90
+- Figma_Mockup_Index.md : 5685
+- INDEX.md : 84, 1156, 1158
+- Interactive_Dashboards_UI_Notes.md : 147
+- Note_Submitted_Rule_UI_Notes.md : 999
+- Open_BA_Questions.md : 920, 972, 107, 109, 110, 2363, 2364, 1016
+Watchlist: 57 items, 0 changed, 14 not in digest: 162298, 162299, 162302, 162352, 163164, 163530, 162345, 163543, 163678, 163657, 163474, 163808, 163838, 163818.
+
+Dossiers with changed content (29994; 0 more rewritten without change): 100, 1000, 1001, 10015, 1002, 1004, 1005, 1006, 1007, 10079, 1008, 10080, 10081, 10087, 10088, 1009, 10090, 10095, 10098, 10099, 101, 1010, 10100, 10101, 10102, 10104, 10105, 10106, 10108, 10109, 1011, 10118, 1012, 10120, 10122, 10123, 10125, 10126, 1013, 1014, 10140, 10142, 10143, 1015, 10159, 1016, 101618, 101621, 101622, 101623, 101643, 101644, 101645, 101646, 101647, 101648, 101649, 101650, 101651, 101652
+
+New bug records (16003):
+- 1000 | Closed | historical reported defect — Other Features (legacy).
+- 10015 | New | historical reported defect — Other Features (legacy).
+- 1002 | Closed | historical reported defect — Security Roles and Permissions (legacy).
+- 1005 | Closed | historical reported defect — Other Features (legacy).
+- 10079 | Resolved | historical reported defect — Maps and Collects (legacy).
+- 10087 | Active | historical reported defect — Other Features (legacy).
+- 10088 | Closed | historical reported defect — Maps and Collects (legacy).
+- 10090 | New | historical reported defect — Maps and Collects (legacy).
+- 10095 | Closed | historical reported defect — Other Features (legacy).
+- 10098 | Closed | historical reported defect — Other Features (legacy).
+- 10099 | Closed | historical reported defect — Maps and Collects (legacy).
+- 10100 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 10101 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 10102 | Closed | historical reported defect — Other Features (legacy).
+- 10104 | Closed | historical reported defect — Other Features (legacy).
+- 10105 | Closed | historical reported defect — Maps and Collects (legacy).
+- 10106 | Closed | historical reported defect — Devices and Integrations (legacy).
+- 10108 | Closed | historical reported defect — Other Features (legacy).
+- 10109 | New | historical reported defect — Devices and Integrations (legacy).
+- 10118 | Closed | historical reported defect — Maps and Collects (legacy).
+- 1012 | Closed | historical reported defect — Other Features (legacy).
+- 10120 | Closed | historical reported defect — Maps and Collects (legacy).
+- 10122 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 10123 | Closed | historical reported defect — Security Roles and Permissions (legacy).
+- 10125 | Closed | historical reported defect — Other Features (legacy).
+- 10126 | Closed | historical reported defect — Other Features (legacy).
+- 1013 | Closed | historical reported defect — Maps and Collects (legacy).
+- 1014 | Closed | historical reported defect — Other Features (legacy).
+- 10140 | Closed | historical reported defect — Navigation and Common UI (legacy).
+- 10142 | Closed | historical reported defect — Other Features (legacy).
+- 10143 | Closed | historical reported defect — Alerts and Rules (legacy).
+- 1015 | Closed | historical reported defect — Other Features (legacy).
+- 10159 | Closed | historical reported defect — Security Roles and Permissions (legacy).
+- 101618 | Closed | historical reported defect — Other Features (legacy).
+- 101621 | Closed | historical reported defect — Reports and Exports (legacy).
+- 101622 | Closed | historical reported defect — Other Features (legacy).
+- 101623 | Closed | historical reported defect — Other Features (legacy).
+- 101652 | Closed | historical reported defect — Maps and Collects (legacy).
+- 101659 | Closed | historical reported defect — Interactive Dashboards (legacy).
+- 101660 | Closed | historical reported defect — Maps and Collects (legacy).
+
 ## 2026-11-13 16:55 - sync batch 382 (delta) (auto-reviewed: no content delta)
 
 Totals:rules 1515 (0), bug records 16326 (0), gaps 838 (0), dossiers 21226.

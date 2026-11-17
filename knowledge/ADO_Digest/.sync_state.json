@@ -1,11 +1,11 @@
 {
-    "fingerprint":  "382|21226|6.39300084390284E+17",
-    "batch":  382,
-    "sources":  21226,
-    "syncTime":  "2026-11-13 16:55",
-    "syncTimeUtc":  "2026-11-13T09:55:20.3057032Z",
+    "fingerprint":  "531|51020|6.39304964126311E+17",
+    "batch":  531,
+    "sources":  51020,
+    "syncTime":  "2026-11-17 14:33",
+    "syncTimeUtc":  "2026-11-17T07:33:56.8909216Z",
     "reviewed":  true,
     "rules":  1515,
-    "bugs":  16326,
+    "bugs":  32329,
     "gaps":  838
 }
