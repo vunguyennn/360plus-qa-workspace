@@ -53,3 +53,11 @@ Side effect: the browser session is now this user, so the earlier privileged ses
   - TC-DLA-097/098 (export excludes Archived entries): NOT VERIFIED. No Archived entry is known on this device, so absence of archived text proves nothing; needs a privileged count on the same device (Status = Active vs cleared).
   - TC-DLA-106/107 (date and time in Created): format observed for the restricted export only.
 - Export files stay in the user's Downloads folder (`devices-logs.csv`, `devices-logs.xlsx`), not committed (log content).
+
+## Addendum 3: privileged account (2026-11-17)
+
+- Device 125373 had 0 Archived entries (Status = Archived: "No results found"), Active = 7963.
+- Archived one entry via row menu (no confirm dialog): "Device Boot Completed." 2026-11-04 9:48:51 PM. Active became 7962; with Status cleared total 7963 and the archived row shows italic grey, no Status column.
+- Privileged CSV (Status cleared): header Direction, Type, Status, Created, Description (Status present); 7963 rows; exactly 1 Archived row (the entry above). TC-DLA-101/103 CSV part OBSERVED. Excel not exported by the privileged account yet.
+- Restricted export taken earlier had 7963 rows BEFORE this archive, so it does not prove exclusion. A new restricted-user export/count (expect 7962 rows, entry hidden) is still needed.
+- Test data: this entry is left ARCHIVED on purpose until the restricted-user check; see Workspace/Test_Data_Ledger.md.
