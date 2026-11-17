@@ -1090,6 +1090,17 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	218	7. Known bugs / exclusions
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	237	8. Coverage checklist
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	241	9. Test case candidates
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	1	Open Questions - Archive Device Log (DLA)
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	12	Summary
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	21	Open Questions Register
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	49	Handling notes
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	57	BA / QA answer template
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	1	DLA Open Questions - QA triage (2026-11-17)
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	5	A. Answerable from the Spec Pack (QA can fill, do not send to BA)
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	14	B. Needs a new UI scan (QA, not BA)
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	24	C. Genuine BA / Dev decisions (send)
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	28	D. Scope / environment (ask QA lead, not BA)
+Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA_QA_Triage.md	32	Counts
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	1	GPT Rules V3: 360 Plus Test Case Writer
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	9	Contents
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	22	0. Team workflow
