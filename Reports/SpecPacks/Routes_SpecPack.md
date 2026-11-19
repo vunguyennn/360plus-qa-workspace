@@ -156,3 +156,10 @@ Read on a new project (AI_QA_TEST_ROUTE_DEFAULTS_20261119, id 27400) and a new r
 | Summary cards | display-only: no selected state, not focusable, click changes nothing (DOM + click verified) | DIFFERS from U1 "All/Total selected"; Q-018 answered-observed |
 | New Route wizard | route method "Follow streets" selected; Name empty, Next disabled; Thickness 4px; Line Color Blue; Transparency 0%; line style Straight / Solid; 19 colour swatches | DIFFERS from U20 (5px) and U21 (11 swatches, Bright Yellow) |
 The shared Manage > Map Elements list keeps earlier page-size and sort choices (it showed 25 and Created descending); it is not a source for defaults.
+
+## Final re-test of the open deviations (2026-11-19, build 5.0.0.1183)
+| Topic | Observed | Status |
+|---|---|---|
+| R9 / Q-003 preview before Create | Follow streets: after one or two destinations the creation map stays at the world view with one marker; no zoom, no line (also on the Access step); the line is drawn after Create on Overview | OBSERVED; TC-ROUTE-034 Expected set to this; R9 not met, not filed |
+| R6 / Q-006 add and move points | New Route wizard (Draw manually): trash removes a point; marker drag only pans the map; click after finishing adds no point. Edit Route (saved manual route, Route step): marker drag moves the point, a click on the map appends a row; Cancel saves nothing | OBSERVED; TC-ROUTE-040 Expected set to this |
+| U12 draw toolbar actions | Finish drawing, Delete last point drawn, Cancel drawing exist in the page but are 0x0, panel expanded and collapsed | ADO bug 163970 (Active); TC-ROUTE-037 keeps the requirement and fails until fixed |

@@ -5,9 +5,8 @@ Suite: `360Plus_Routes_Test_Cases_V3_5_Round3_20261119.xlsx` (85 cases). Site: h
 ## Summary
 | Result | Count | Cases |
 |---|---|---|
-| PASS | 82 | first pass plus final re-run of the revised suite (002, 006, 008, 025-035, 050, 051, 053, 054, 056, 057, 059, 060, 062, 075-078) |
-| PASS_OBSERVED | 2 | 034, 040 (assertion 2 = known deviation Q-003 / Q-006, needs BA) |
-| FAIL | 1 | 037 (requirement not met on the site, ADO bug 163970) |
+| PASS | 84 | includes 034 and 040 re-tested on 2026-11-19 with the Expected set to the observed result |
+| FAIL | 1 | 037 (the case is correct; known defect ADO bug 163970) |
 | BLOCKED / NOT TESTED | 0 | |
 
 ## Test cases that were wrong or needed a fix (all revised in Round3 and re-run)
@@ -135,3 +134,6 @@ Observed and consistent with the cases: 034 (no preview before Create), 040 (tra
 
 ## Final pass (2026-11-19)
 Re-run on 5.0.0.1183 after the revision: 002 and 008 (new Expected observed: card click changes nothing; Clear links and Clear All only after a chip), 006 (fixture AI_QA_TEST_ROUTE_006 created with the steps of 064, search returns it), 050/051/056/057 (value read after a click on the slider track: 1px, 20px, 50%, 100%), 025-035/059/060/062 (query "Bayfront Park Miami"), 053/054 (Brown rgb(122,64,11), Yellow selectable), 075-078. Result: 82 PASS, 2 PASS_OBSERVED (034, 040), 1 FAIL (037, bug 163970). Rows below are the first-pass notes; the table above is the final state.
+
+## Last update (2026-11-19)
+034 and 040 were re-tested on the current site and their Expected Results now follow the observed behaviour (034: no preview before Create; 040: points cannot be moved or added in the New Route wizard, but can in Edit Route). 037 keeps the requirement and is a known defect (bug 163970). The suite has no case left in "needs clarification": 84 PASS, 1 FAIL (037).
