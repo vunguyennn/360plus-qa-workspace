@@ -633,7 +633,7 @@ knowledge/Note_Submitted_Rule_UI_Notes.md	34	Known pitfalls
 knowledge/Note_Submitted_Rule_UI_Notes.md	37	Design reference
 knowledge/Note_Submitted_Rule_UI_Notes.md	40	Test cases
 knowledge/Note_Submitted_Rule_UI_Notes.md	43	Knowledge delta 2026-11-19 (Spec Pack `Note_Submitted_Rule_SpecPack.md`, TC-NSR; build 5.0.0.1172; SOURCE: ADO read + UI probe, status OBSERVED, not BA-approved)
-knowledge/Note_Submitted_Rule_UI_Notes.md	50	Knowledge delta 2026-11-19 (real trigger test, build 5.0.0.1172; report `ReportsNote_Submitted_Trigger_Probe_20261119.md`; status OBSERVED)
+knowledge/Note_Submitted_Rule_UI_Notes.md	50	Knowledge delta 2026-11-19 (real trigger test, build 5.0.0.1172; report `Reports\Note_Submitted_Trigger_Probe_20261119.md`; status OBSERVED)
 knowledge/Open_BA_Questions.md	1	Open questions for BA / user (do not invent answers; when answered, update the rule or case study and set CLOSED)
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1	Operational Log shared knowledge
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	7	Operational Log Knowledge

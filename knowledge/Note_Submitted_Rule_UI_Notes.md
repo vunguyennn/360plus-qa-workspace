@@ -47,7 +47,7 @@ Prefix RULES-NOTE-SUBMITTED (`tools\tc_lookup.ps1 RULES-NOTE-SUBMITTED-AUTO-NNN`
 - Test data: project 00 Vu Web Plus Project 02/03/23 & already has the rule "vin add note 222" (another tester, Inactive); use a QA-owned project for create cases.
 - Impacted surfaces of this trigger: see `360Plus_Impacted_Areas_Map.md` (Rules).
 
-## Knowledge delta 2026-11-19 (real trigger test, build 5.0.0.1172; report `ReportsNote_Submitted_Trigger_Probe_20261119.md`; status OBSERVED)
+## Knowledge delta 2026-11-19 (real trigger test, build 5.0.0.1172; report `Reports\Note_Submitted_Trigger_Probe_20261119.md`; status OBSERVED)
 - CONFIRMS: a Note with the selected template raises one Info alert within about 40 s (Alert Center Info 71 to 72; Note Submitted card 0 to 1); a Note with another template raises none; alert text "Note Submitted alert has been triggered from <Note title>."; Note icon in Activity and Home Recent Alerts; saved template kept on reopen; Alert Detail has Alert Collects, Attachments and Battery History.
 - NEW: [EVENT] resolves to "Note Submitted", [ASSET] to the Note title (alert Rule Title and Subtitle "Note Submitted Alert"); alert Type default Info Alert; Home > Recently Visited lists opened Alert Detail; first loads are slow (project Alerts tab about 20 s empty state, Alert Detail and edit dialog 15 to 20 s).
 - DIFFERS: Attachments shows one bar "Drop a file to attach, or browse" and no separate Upload button (bug 162438 mentions an Upload button; Q-013).

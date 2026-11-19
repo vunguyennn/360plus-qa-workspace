@@ -71,7 +71,7 @@ Project "00 Vu Web Plus Project 02/03/23 &" (id 15655), signed-in QA account. Re
 | P9 | Not probed (needs new data or sends): triggering, Alert Detail, Activity icons, emails, Custom Role, Subsite/SRA/RF. Build 5.0.0.1172 read from Avatar > About. |
 
 ### 2B. Real trigger test 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead: "trigger thật luôn, gửi cho user của mình đang login")
-Full report: `ReportsNote_Submitted_Trigger_Probe_20261119.md`. Project "00 Vu Route 2" (id 20086, no rules before or after). Rule AI_QA_TEST_NSR_Rule01 (Note Submitted, template "Note Template from QA", Info Alert, Activity/Push and Email on, SMS off, recipient = signed-in user only), created and deleted in the session; Notes A (template of the rule) and B (another template) kept.
+Full report: `Reports\Note_Submitted_Trigger_Probe_20261119.md`. Project "00 Vu Route 2" (id 20086, no rules before or after). Rule AI_QA_TEST_NSR_Rule01 (Note Submitted, template "Note Template from QA", Info Alert, Activity/Push and Email on, SMS off, recipient = signed-in user only), created and deleted in the session; Notes A (template of the rule) and B (another template) kept.
 | ID | Observation |
 |---|---|
 | P10 | Note A created: one Info alert within about 40 s (Alert Center Info 71 to 72, Note Submitted card 0 to 1; Trigger "Note Submitted", Rule Title and Subtitle "Note Submitted Alert"). Note B (other template): no second alert after 70+ s. |
