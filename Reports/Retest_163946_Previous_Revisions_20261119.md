@@ -62,3 +62,6 @@ New bug 163968: table Date & Time of Current and Previous Revision rows shows th
 | First tick of checkbox after opening dialog | Intermittent on 1182 (no revision rows until untick/tick); not seen on 1183 |
 | Sort order vs mockup | newest first (matches example, differs from Figma) |
 Cleanup: test note AI_QA_TEST_REV_163946 left in project 00 Vu Route 2; Date & Time preference restored; nothing else changed.
+
+## Update 3: bug 163971 (extra Previous Revision row)
+Per the 163946 example, creating an entry is not a revision; one edit gives one Previous Revision. Build 5.0.0.1183 table: never-edited entries C and D show 1 Previous Revision, B (1 edit) shows 2, A (2 edits) shows 3; export shows A 2, B 1, C 0, D 0 (correct). Filed as 163971 (New, assigned vunguyen@appvity.com, parent 162320, Related 163946/163965, evidence verified); comment on 163965 points to it.
