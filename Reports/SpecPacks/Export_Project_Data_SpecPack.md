@@ -137,3 +137,8 @@ Closed bugs are regression candidates (not exclusions). 162308 New: skip only it
 | K5 | Setup | Roles: user with Project Actions = All, user with Export not allowed, user without template-save permission; workspace setting "Hash & Password Protect files on export and download" On/Off (restore after). |
 | K6 | Cleanup | Delete templates created by tests; restore workspace settings and roles; delete downloaded files. |
 | K7 | Out of scope | Settings > Export Templates management (160711); SRA/RF (feature absent by design, one negative check only if an SRA workspace is authorised); Protect/Track/Collect/AFP. |
+
+## Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Read on a new project (id 27400), build 5.0.0.1183, wizard closed with Cancel.
+- CONFIRMS R4 / P4 / R11: Reference Template = "No Reference Template"; 0 of 11 sections selected and Next disabled; Reports to Include: none of the rows seen (Chat to Stops) ticked, Alerts and History not scrolled into view; Device Filters required with no default ("Device Filters is required."); Date Range = "Project Singular Feg Duration"; Formats step opens with no format ticked and Next disabled.
+- NEW: Formats step shows Common formats (CSV, Excel) and Specialized formats (JSON, KML, ...); no format is preselected.

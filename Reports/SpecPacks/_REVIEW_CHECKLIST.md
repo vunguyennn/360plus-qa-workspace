@@ -20,7 +20,7 @@ Part 1 dùng trước khi đưa Spec Pack cho ChatGPT. Part 2 dùng khi review w
 ## C. UI inventory
 - [ ] All controls listed: buttons, fields, tabs, filters/chips, columns, dialogs, tooltips, menus.
 - [ ] Labels copied exactly as shown; data-testid recorded where present.
-- [ ] Default, disabled and hidden conditions stated.
+- [ ] Default, disabled and hidden conditions stated, each default read on an item created in this run (not a used list or record; rule default-values-fresh-item).
 - [ ] Filter chip groups follow `knowledge\UI_Filter_Chips.md` (2 chips = single select, more = multi select, date presets single select).
 - [ ] Screenshots are readable at native size and named by row ID.
 

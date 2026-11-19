@@ -271,3 +271,10 @@ This list only prompts the search for evidence; it creates no case without a mat
 | K6 | Cleanup | Delete only templates created in this run. Default Template is a shared workspace setting: record the previous default before any test and restore it afterwards. Restore language and theme. Preserve failure evidence before cleanup | test-data-safety |
 | K7 | Out of scope | Sending Broadcasts and email/SMS delivery rendering (tasks 161992, 161994, Broadcast E2E); REST API contract tests (162822 attachment not read); performance of very large lists | proposed |
 | K8 | Existing coverage | The team workbook of 203 cases for this area exists (knowledge\Test_Cases\TC_BROADCAST-SETTINGS-AUTO.md, IDs BROADCAST-SETTINGS-AUTO-NNN, open questions OQ-01..22). Check it before writing new cases to avoid duplicates; it also covers Recipient Lists and Broadcast Event Management | knowledge\Test_Cases\README.md |
+
+## Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Read in the New Broadcast Template dialog (cancelled, nothing saved) and the Broadcasts template list, build 5.0.0.1183.
+- CONFIRMS: steps Info, Details, Recipients, Review; Template Name empty and required; "Default template" unchecked (UI label is lower-case "template"); Title and Subtitle "[category] Alert"; Message starts "Attention:" with tokens [priority], [category], [Workspace Name]; Activity & Push, Email and SMS On; Response Mode = Standard Response; Category and Priority empty (required).
+- CONFIRMS Category -> Priority mapping on selection: Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low.
+- CONFIRMS Show/Hide Columns: Name, Description, Created all checked.
+- NOT re-verified on a fresh item: defaults of the send/cancel dialogs that depend on existing events (Cancel dialog "Send Follow-up" selected, default template preselected on a new event).

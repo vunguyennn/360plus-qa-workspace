@@ -135,3 +135,9 @@ Full report: `Reports\Note_Submitted_Trigger_Probe_20261119.md`. Project "00 Vu 
 
 ## 7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
 161826, 161827, 161834, 161835, 161846, 161877, 161886, 161888, 161891, 161932, 161954, 161960, 161991, 161999, 162041, 162042, 162045, 162046, 162047, 162052, 162057, 162065, 162087, 162089, 162095, 162098, 162099, 162106, 162117, 162156, 162180, 162217, 162218, 162237, 162245, 162387, 162388, 162408, 162413, 162419, 162428, 162429, 162438, 162475, 162476, 162728.
+
+## Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Read on a new project (id 27400), New Rule wizard cancelled, build 5.0.0.1183.
+- CONFIRMS R12 / Q-002: Alert step Title and Subtitle "[EVENT] Alert", Message "[EVENT] alert has been triggered from [ASSET]."; Alert Type = Info Alert, Live Link = Collect and Map Live Link, Live Link Viewing Permissions = Anyone, channels (Activity & Push, Email, SMS) On, Live Link expiry 30 Hours.
+- CONFIRMS trigger list: no Trigger Type preselected; order Check-in, Collect, Note Submitted (NEW badge), Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS.
+- NEW: with Note Submitted selected the Note Templates field is empty ("Select Note Templates") and Next is enabled.

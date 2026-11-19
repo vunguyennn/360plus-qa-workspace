@@ -62,7 +62,7 @@ Khi BA trả lời: điền cột Answer rồi chạy revise, hoặc dán vào c
 |---|---|---|---|
 
 ## 8. Coverage checklist (đánh dấu cho từng control/chức năng)
-Display · Default value · Valid input · Invalid input · Boundary (min/max/length) · Required vs optional · Permission/role · Empty state · Error state · Loading state · Save then reopen · Cancel/close without saving · Effect on other screens · Time zone/date/format (nếu có) · Notification/export (nếu có)
+Display · Default value (read on a newly created item, never a used view) · Valid input · Invalid input · Boundary (min/max/length) · Required vs optional · Permission/role · Empty state · Error state · Loading state · Save then reopen · Cancel/close without saving · Effect on other screens · Time zone/date/format (nếu có) · Notification/export (nếu có)
 
 Checklist này chỉ nhắc ChatGPT đi tìm bằng chứng; nó không tạo ra case khi mục 1-5 không có kết quả tương ứng.
 

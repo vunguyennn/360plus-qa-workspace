@@ -371,3 +371,8 @@ De trong (de ChatGPT sinh sau khi review pack).
 | UI vong 2 (2026-11-17, user Archive = None + tai khoan co quyen) | Log/filter/checkbox cua user None, export CSV/Excel user None, archive 1 log + CSV co Status, Select All nhieu trang, Create cascade, Reports > Logs, Add Users; da Restore | Muc 2D (D1-D9); Q1, Q2, Q4, Q5, Q11 tra loi bang quan sat |
 | Chua lam | Khong file bug ADO; chua test: user None co thay entry Archived bi an (TC-089/096/097/098), Excel co Status, mobile, gioi han bulk, Date Range export, Dark Mode, log realtime | Muc 7 NOT TESTED, 2D |
 | UI vong 3 (2026-11-17, build 5.0.0.1160, CLAR-003) | Probe open question: audit columns, Undo sau toast, Date Range export, Reports Logs, Security Roles predefined/Edit, Select All luc tai, Clear Filters, Add Users | Muc 2E (P1-P15); Q4, Q6 (Undo), Q7, Q11, Q-012..Q-015 tra loi bang quan sat; Q3 chua test; log 616493512 da restore |
+
+## Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Read in a new Site Custom Security Role dialog (cancelled), build 5.0.0.1183.
+- CONFIRMS: Devices row of a new custom role: View All, Edit None, Create unticked, Command None, Actions All, Archive None (bug 161559 expected "No"/default None for Custom).
+- NOT re-verified on a fresh item: Device Log Status filter default = Active (bug 161923) - needs a new device with log entries; the previous reading came from an existing device.

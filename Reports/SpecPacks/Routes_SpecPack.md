@@ -59,7 +59,7 @@ Tags: [UI 1104] observed this session · [UI old] observed on 1019, not re-verif
 | U19 | Line styles (7 buttons): "Straight / Solid", "Dash", "Dash Dot", "Dotted", "Cordon Inner", "Cordon Outer", "Arrows" | buttons | route-form-line-style-solid-btn / -dashed-btn / -dash_dot-btn / -dotted-btn / -inner_cordon-btn / -outer_cordon-btn / -arrows-btn | Solid highlighted | [UI 1104] |
 | U20 | Thickness slider "5px" | range | route-form-thickness-slider | min 1, max 20, step 1, default 5 on 1104; SUPERSEDED 2026-11-19: default 4px on 1160 and 1183 | [UI 1104] [UI 1183] |
 | U21 | Line Color palette, 11 swatches: Black rgb(28,28,33), Brown rgb(139,69,19), Red, Pink, Orange, Amber, "Bright Yellow" rgb(234,179,8), Green, Blue rgb(5,126,255), Purple, White rgb(255,255,255) | swatches | route-form-color-<name>-btn | Blue selected | [UI 1104] SUPERSEDED 2026-11-19: 19 swatches on 1160/1183 (Red, Pink, Magenta, Purple, Indigo, Blue, Teal, Green, Lime, Yellow, Light Yellow, Amber, Orange, Brown, White, Light Gray, Dark Gray, Black, Gray), no "Bright Yellow" |
-| U22 | Transparency slider "0%" | range | route-form-transparency-slider | min 0, max 100, step 1, default 0 | [UI 1104] |
+| U22 | Transparency slider "0%" | range | route-form-transparency-slider | min 0, max 100, step 1, default 0 | [UI 1104] VERIFIED on a new route wizard 2026-11-19 (build 1183): 0% |
 | U23 | Footer step 2: Cancel, Back, Next | buttons | route-form-step-2-next-btn | Next disabled until the route is valid | [UI 1104] |
 | U24 | Step 3 Access: search "Search Site Custom, Subsite Singular, Team Singular, Project Singular Feg"; tree of parent rows (e.g. "00 API - SV Site 1") with expand chevron; expanded parent lists child rows with a radio each (e.g. "00 API - SV Subsite 1", "KV Subsite Check Delete", "Phong Subsite 22"); footer Cancel, Back, Create | tree + radios + buttons | route-form-access-tree, -access-tree-select-search-input, -access-tree-select-tree-list, -access-tree-select-parent-<id>, -access-tree-select-child-<id>, route-form-create-btn | Create disabled with no selection; enabled after one child radio is selected (1105) | [UI 1104] / [UI 1105] |
 | U25 | Edit Route form on the main map (/aware/map). Entry points (QA owner): pen tool "Edit mode", or click the route then Edit in its popup. Panel title "Edit Route"; same 3-step wizard as New Route: step 1 Details (Name prefilled, method radio Follow streets selected, Next enabled); step 2 Route (saved destination rows with drag handle, pin, address input, clear X, trash; "+ Add Destination" enabled; banner "Right-click on the map to open the action menu or enter your destination in the field below."; line style, thickness, colour, transparency); step 3 Access (saved access radio checked). Footer: Cancel on every step, Back on steps 2-3, Next on steps 1-2, "Save" on step 3 (enabled). Cancel closes the panel without saving. Read on an existing route, nothing edited | form | route-form-container, route-form-dialog-title, route-form-step-N-tab, route-form-step-1-next-btn, route-form-step-2-next-btn, route-form-back-btn, route-form-cancel-btn, route-form-create-btn (same ids as New Route) | all steps open without edits | [UI 1105] |
@@ -115,7 +115,7 @@ No measured values on 1104. Figma frames (task 162332): stepper "Detail", destin
 | Q2 | ANSWERED by observation on 1105: R3 is delivered via main map right-click > Create Map Element > Route and "Add first/next destination" (B24); BA to confirm it is the intended UX (R3) | R3 |
 | Q3 | Follow streets creation: should the map zoom to the destinations and draw the route preview before Create? On 1104 one marker at the address, no zoom and no line | B8, R5, R9 |
 | Q4 | Is the colour label "Bright Yellow" meant to be rgb(255,255,0) (requirement) or rgb(234,179,8) (swatch on 1104)? | U21, R11 |
-| Q5 | Confirm the approved labels/defaults (Details vs Detail, placeholder, 5 px vs 3 px, default colour) | Section 5 |
+| Q5 | Confirm the approved labels/defaults (Details vs Detail, placeholder, 5 px vs 3 px, default colour) - OBSERVED 2026-11-19 build 1183: "Details", placeholder "Enter location or destination", 4px, Blue; not BA-approved | Section 5 |
 | Q6 | Is the Edit/delete-point behaviour of a manual route delivered, and where (creation map toolbar "edit" says "No map elements to edit")? | R6, R7 |
 | Q7 | Where does the user land after Create (1019: stays on the add map without a message)? | B13 |
 
@@ -145,3 +145,14 @@ Read-only; typed throwaway names (AI_QA_TEST_ROUTE_SPEC_1109, AI_QA_TEST_ROUTE_S
 - Changes since the 1019 notes: R3 (street route by selecting a location on the map) is now implemented; R6, R7, R9 (draw manually, preview of the drawn line, finish/delete last point/cancel drawing) are implemented for Draw manually; Follow streets still shows no zoom and no line during creation (Q3); line style is drawn on the creation map and Overview.
 - Open or unchanged: no success message or redirect after Create (Q7); R7 customize path after drawing and "move/delete a drawn point" were not exercised (Q6); Q1 (Access purpose) and Q4-Q5 unchanged.
 - Test data: AI_QA_TEST_ROUTE_SPEC_FS_1110 (id 29589, Follow streets, 2 destinations, access 00 API - SV Subsite 1) created and DELETED after Overview, Move/Share/Tags dialog checks (all closed with Cancel); AI_QA_TEST_ROUTE_SPEC_RC_1110 was only typed in the wizard and cancelled (never saved). Search "AI_QA_TEST_ROUTE_SPEC" returns No results.
+
+## Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Read on a new project (AI_QA_TEST_ROUTE_DEFAULTS_20261119, id 27400) and a new route wizard, build 5.0.0.1183; evidence Routes_Defaults_Fresh_Project_Probe_2026-11-19.md.
+| Default | Value | Status |
+|---|---|---|
+| Project > Map Elements Items per page | 10 (options 5, 10, 25, 50, 100, 250) | OBSERVED (U5 superseded) |
+| Default sort | Map Element Name ascending; Created has no arrow | OBSERVED (U5 superseded) |
+| Column chooser | all six options checked | CONFIRMS U5 |
+| Summary cards | no selected state visible on any card | NEW, Q-018 (is "All" meant to be highlighted?) |
+| New Route wizard | route method "Follow streets" selected; Name empty, Next disabled; Thickness 4px; Line Color Blue; Transparency 0%; line style Straight / Solid; 19 colour swatches | DIFFERS from U20 (5px) and U21 (11 swatches, Bright Yellow) |
+The shared Manage > Map Elements list keeps earlier page-size and sort choices (it showed 25 and Created descending); it is not a source for defaults.
