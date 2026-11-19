@@ -39,15 +39,16 @@ Notes: Project > Notes (Evidence); "+" offers Standard and Operational Log, and 
 
 ### Alerts (Info and Action)
 Source: rules and device events. Lives in Alert Center, Project > Alerts, Home Recent Alerts, Activity, emails. Statuses Unassigned, Assigned, Resolved plus configured status; Assign to Me, Assign to User. See `Alert_Center_UI_Notes.md`.
+More surfaces (SEED, that note): rule Alert section (Flash While Unassigned, Repeat Audio needs Play Sound), auto-assignee and Task List (assignee gets email and Activity even if not a recipient), configurable Review status (amber chip, resolution comment, role decides where the item returns), list columns hidden by default (Message, Day, Recipient Names/Emails/Mobiles, Boundary Shape/Coordinates/Radius, MGRS), Filters panel (Device Select, Rule Select), SOS Cancelled indicator and message, Full Name in Device Info (Security Roles > Devices > Custom Fields), PSAP panel, Share Live Link (Device > Actions > Live Links), Settings > General > Alert (Review Alert name), Excel export header (Month range ends 22:59), mobile bugs are out of scope for web.
 
 ### Export Project Data
 Entry: Projects list Quick Actions and the icon on every Project page (Overview, Notes, Alerts and the others). Touches: Security Roles > Project Actions, Export Templates (Settings > Templates), Settings > General > Date & Time, Settings > Customize > Exports & Downloads (hash and password: Off still delivered through Activity on 1172, see bug 161747), Settings > Customize (custom names in modal and CSV headers), Activity (delivery item and snackbars), workspace types (Protect, Track hide sections; SRA, RF absent), Smart Search overlap, Dark Mode. Package: manifest.json, manifest.xml, folders Alerts/Notes/Project and one CSV per list (VERIFIED-UI 5.0.0.1172, 2026-11-19). See `Export_Project_Data_UI_Notes.md`.
 
 ### Device Log and Archive
-Entry: Manage > Devices > device > Log tab. Touches: Security Roles Devices > Archive, Audit Logs (Record Management), Reports (Device Select persists). See `Archive_Device_Log_UI_Notes.md`.
+Entry: Manage > Devices > device > Log tab. Touches: Security Roles Devices > Archive and the Archive Records dialog (one permission covers archive, view archived and restore; predefined roles All, custom role default None), Status filter below Direction, Audit Logs (Record Management, one event per action, Undo), Reports and Analytics Logs and exports (OQ-04 exclusion), toast counts for bulk archive. Observed on builds 1156/1160 (2026-11-17): no Status column, archived rows italic grey (requirement 160257 differs). See `Archive_Device_Log_UI_Notes.md`.
 
 ### Broadcast Events
-Entry: Alert Center > Broadcast Events; templates, Recipient Lists, response page. Touches: Activity, audit logs, Favorites, email, SMS. See `Broadcast_Event_UI_Notes.md`. SEED.
+Entry: Alert Center > Broadcast Events; templates, Recipient Lists, response page. Touches: Create dialog (Details, Questionnaire, Recipients, Review, Send or Schedule), Quick Actions per status (Draft, Scheduled, Active, Completed, Canceled), details page and History, response page (email link without login), Activity, Audit Logs (Create/Edit/Delete/Response, actor), Favorites, Smart Search, email, SMS, push, Settings > Security Policies > User Management > Broadcast Event Management, active default Template (overrides recipients and channels; can add recipients, see CS-011), delivery channels (all off blocks Next), Reach licence gating, Date & Time and Time Zone (Sent Date, Schedule), Excel export header, role matrix (`Role_Action_Matrix.md`). Make a Copy persists a Draft at once. See `Broadcast_Event_UI_Notes.md`, `Broadcast_Manual_Decisions.md`. SEED.
 
 ### Routes and Map Elements
 Entry: Project > Map Elements. Touches: Route trigger of Rules, Map, Reports. See `Routes_Map_Elements_UI_Notes.md`. SEED.
@@ -100,6 +101,12 @@ Source `Push_To_Talk_UI_Notes.md`. Touches: Settings > 3rd Party Integrations > 
 
 ### Portal and Reach licence (separate login)
 Source `Portal_Reach_UI_Notes.md`. Touches: Mapping (providers, basemaps, WMS), Authorized Workspaces, API Keys, Okta (Identity Management menu), Email methods, Licensing, Add-ons, Audit Page Views setting, Reach gating (valid environment licence AND workspace Reach add-on, else Broadcast Events menu hidden and scheduled events stop), Portal Reports.
+
+### Security Roles and Members (Settings > Security Roles; Project/Subsite/Team Members)
+Source `Role_Action_Matrix.md`, `Workspace_Settings_UI_Notes.md`, `Spaces_Site_Subsite_Team_UI_Notes.md`, `Settings_Dependency_Map.md`. SEED. A role change reaches every module, so list it as a surface of each function. Touches: Rules (Note Submitted needs Notes > View), Alerts and Activity access, Devices (Create, Share, Archive, Delete, Custom Fields > Full Name, Select Config Template Only), Dashboards (Edit/Delete on global dashboards, C&C device scope), Reports (Chat and Device Forward defaults), Map (Go Invisible), Export Project Data (Project Actions), Notes, Broadcast and Audit visibility, Main Menu & Toolbars (View per item, Custom groups), Chat values (No, Chats & Channels, Chats & Manage Channels), Archive Records dialog, Spaces (Sites, Subsites, Teams View, Create, Delete), Members tab of a space. Hidden menu items must be enforced, not only hidden. Use your own custom role and restore it; never edit predefined roles.
+
+### Home and Chat
+Source `Shell_UI_REST_API_Notes.md`, `Favorites_SmartSearch_Manual_Notes.md`, `Push_To_Talk_UI_Notes.md`. SEED. Home widgets (Snapshot, Recently Visited, Recent Projects, Recent Alerts, Recent Tasks, Recent Chats, Recent Devices, Recent Dashboards) show data of Projects, Alerts, Devices, Dashboards and Chat and carry Favorite stars. Chat: header icon, Chat permission in Security Roles, Chat report (Reports), Push-to-Talk channels, Recent Chat in Smart Search, French Chat Panel translation (162236), Activity.
 
 ### Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
 - Date Format, Time Format, user Time Zone, Respect DST: Broadcast, Projects, Warrants, Operational Log, Alerts, Reports, exports, emails, rule tokens.
