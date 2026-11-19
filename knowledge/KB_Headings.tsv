@@ -1327,6 +1327,14 @@ Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	230	Ste
 Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	238	Step 8. Example decisions and team prompt
 Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	255	9. V3.2 amendments (override earlier steps where they conflict)
 Reports/SpecPacks/GPT/_archive/V3.2/Project_Instructions_V3.2.md	1	Project Instructions V3.2 - 360 Plus Test Case Authoring
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	3. Behavior (action -> result)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	71	4. Business logic and rules
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	78	5. UX / layout
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	84	6. Open questions (BA / UI probe)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	98	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
+Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	19	Round 2 - build 5.0.0.1160 (2026-11-17, Claude; CLAR-ROUTE-001: QA lead allows observed behaviour as Expected Result)
 Reports/SpecPacks/Routes_SpecPack.md	1	Spec Pack: Routes (Manage > Map Elements: list + Create Route wizard)

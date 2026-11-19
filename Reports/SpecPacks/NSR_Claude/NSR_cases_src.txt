@@ -1,0 +1,1335 @@
+# TC-NSR source (Claude, V3.5 rules, 2026-11-19). Built by knowledge/tools/build_tc_xlsx.ps1. Format: see DLA_Claude/DLA_cases_src.txt header.
+PREFIX: TC-NSR-
+SPEC: Note_Submitted_Rule_SpecPack.md
+TOKEN: {P} = 00 Vu Web Plus Project 02/03/23 &
+TOKEN: {P2} = AI_QA_TEST_NSR_Project02 (To be prepared by QA owner)
+TOKEN: {TA} = AI_QA_TEST_NSR_TemplateA
+TOKEN: {TB} = AI_QA_TEST_NSR_TemplateB
+TOKEN: {RULE} = AI_QA_TEST_NSR_Rule01
+TOKEN: {ADM} = Signed in with the QA account whose role can create rules and notes in the project.
+TOKEN: {ROLE} = Signed in as a QA user whose only role is the Custom Security Role AI_QA_TEST_NSR_NoNoteView (Notes > View unchecked, Rules and Alerts allowed; To be prepared by QA owner).
+TOKEN: {REC} = the single approved QA recipient (test-data-safety); no other recipient.
+TOKEN: {NOTE} = Note Templates AI_QA_TEST_NSR_TemplateA and AI_QA_TEST_NSR_TemplateB exist and are available to the project (To be prepared by QA owner in Settings).
+MACRO: @rules = Click the Projects item in the application navigation. || Click the project "{P}" in the Projects list. || Click the "Rules" tab.
+MACRO: @new = @rules || Click the button that creates a new rule (Create Rule). || Enter the rule name "{RULE}" in the Details step. || Click "Next" to reach the Trigger step.
+MACRO: @trig = @new || Select "Note Submitted" in the Trigger Type radio group.
+MACRO: @tplA = @trig || Open the "Note Templates" dropdown and tick "{TA}".
+MACRO: @toAlert = Click "Next" to reach the Alert step.
+MACRO: @toRecip = @toAlert || Click "Next" to reach the Recipients step.
+MACRO: @save = Select the approved QA recipient {REC} in Recipients. || Click "Save" (Finish) and wait until the rule is listed in the Rules list.
+MACRO: @reopen = Click the rule "{RULE}" in the Rules list to open it for edit.
+MACRO: @noteA = Click the "Notes" tab of project "{P}". || Click the button that adds a new Note. || Choose the Note Template "{TA}", enter the text "AI_QA_TEST_NSR note A" in the required fields and save the Note.
+MACRO: @noteB = Click the "Notes" tab of project "{P}". || Click the button that adds a new Note. || Choose the Note Template "{TB}", enter the text "AI_QA_TEST_NSR note B" in the required fields and save the Note.
+MACRO: @noteNone = Click the "Notes" tab of project "{P}". || Click the button that adds a new Note. || Leave the Note Template empty (no template), enter the text "AI_QA_TEST_NSR note none" and save the Note.
+MACRO: @alerts = Click "Alert Center" in the application navigation.
+MACRO: @action = @alerts || Click "Action Alerts".
+MACRO: @info = @alerts || Click "Info Alerts".
+
+@@ Note Submitted Rule - Trigger Type and Trigger Details: the rows below contain the Create Rule Trigger step test cases (option list, New marker, Note Templates field)
+
+## High | UI | Verify the Trigger Type group lists nine options with Note Submitted right after Collect
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Create Rule wizard, Trigger step.
+I: None.
+U: Cleanup: Cancel the wizard; nothing saved.
+S: @new
+E: 1. The Trigger Type radio group shows Check-in, Collect, Note Submitted, Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS in this order.
+E: 2. Note Submitted is placed directly after Collect.
+Src: R2, X1 | sec 1, sec 5
+AE: 1=R2; 2=R2,X1
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Option labels and order are static DOM text.
+SR: Priority High; the option is the entry point of the whole feature (R1, R2).
+CL: Cancel the wizard.
+
+## Medium | UI | Verify the Note Submitted radio shows the "New" status marker
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Trigger step.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @new
+E: 1. The Note Submitted radio shows a "New" status marker next to its label.
+Src: R3, X1 | sec 1, sec 5
+AE: 1=R3
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Marker text is DOM text; bug 161826 covered its absence.
+CL: Cancel the wizard.
+
+## High | UI | Verify selecting Note Submitted shows the Note Templates field first in Trigger Details
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Trigger step with another trigger selected first (for example Check-in).
+I: Trigger Type = Note Submitted.
+U: Cleanup: Cancel the wizard.
+S: @new
+S: Select "Check-in" in Trigger Type and note that Note Templates is not shown.
+S: Select "Note Submitted" in Trigger Type.
+E: 1. The Trigger Details panel shows a "Note Templates" field.
+E: 2. The Note Templates field is the first field of Trigger Details.
+Src: R4, B1, X2 | sec 1, sec 3, sec 5
+AE: 1=R4,B1; 2=R4,X2
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Presence and order of the field are DOM checks.
+SR: Priority High; the template filter is the only Trigger Details control of this trigger.
+CL: Cancel the wizard.
+
+## Medium | UI | Verify the Note Templates field shows the label "Note Templates" and the placeholder "Select Note Templates"
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Trigger step, Note Submitted selected, nothing chosen in the field.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @trig
+E: 1. The field label reads "Note Templates".
+E: 2. The empty field shows the placeholder "Select Note Templates".
+Src: R4, R5 | sec 1
+AE: 1=R4; 2=R5
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Label and placeholder are static texts; bugs 161932 and 161891 covered both.
+CL: Cancel the wizard.
+
+## Medium | Functional | Verify Note Templates is optional and the wizard continues to the Alert step with it empty
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Trigger step, Note Submitted selected, no template ticked.
+I: Note Templates = empty.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: Click "Next".
+E: 1. No required-field error is shown for Note Templates.
+E: 2. The wizard moves to the Alert step.
+Src: R5, R13 | sec 1
+AE: 1=R5; 2=R13
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Step change and absence of an error are DOM checks.
+CL: Cancel the wizard.
+
+## Medium | Functional | Verify the Note Templates options list the available Note Templates
+R: Rule; {NOTE}
+C: {ADM} Trigger step, Note Submitted selected.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: Open the "Note Templates" dropdown and record all options.
+S: Click the "Notes" tab of project "{P}", open the new-Note template picker and record the templates offered there.
+E: 1. The dropdown lists "{TA}" and "{TB}".
+E: 2. Every template offered when creating a Note in the project appears in the dropdown, and no other templates appear.
+Src: R5 | sec 1
+AE: 1=R5; 2=R5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Two lists are read from DOM and compared.
+CL: Cancel the wizard.
+X: Derivation: R5 says "Available Note Templates"; QA compares with the template picker of the Notes tab.
+
+## Medium | Functional | Verify more than one Note Template can be selected in the field
+R: Rule; {NOTE}
+C: {ADM} Trigger step, Note Submitted selected.
+I: Note Templates = {TA} and {TB}.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: Open the "Note Templates" dropdown and tick "{TA}".
+S: Tick "{TB}".
+E: 1. The field shows both "{TA}" and "{TB}" as selected.
+E: 2. The dropdown stays usable for further ticks (multi-select).
+Src: R5 | sec 1
+AE: 1=R5; 2=R5
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Selected values are DOM text.
+CL: Cancel the wizard.
+
+## Low | UI | Verify switching away from Note Submitted hides the Note Templates field and switching back shows it again
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Trigger step.
+I: Trigger Type = Note Submitted, then Check-in, then Note Submitted.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: Select "Check-in".
+S: Select "Note Submitted" again.
+E: 1. With Check-in selected the Note Templates field is not shown.
+E: 2. With Note Submitted selected again the Note Templates field is shown.
+Src: R4, B1 | sec 1, sec 3
+AE: 1=R4; 2=B1
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Visibility toggles are DOM checks.
+CL: Cancel the wizard.
+X: Derivation: R4 says selecting Note Submitted displays the field; hiding on other triggers is the inverse.
+
+@@ Note Submitted Rule - Create, save, reopen and edit: the rows below contain the rule persistence test cases (save with template, save without template, All templates, one-rule limit)
+
+## Critical | Functional | Verify a Note Submitted rule with one Note Template can be created and appears in the Rules list
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Project {P} has no Note Submitted rule yet (To be prepared: delete a pre-existing one only if it was created by QA).
+I: Name = {RULE}; Trigger = Note Submitted; Note Templates = {TA}; Recipient = {REC}.
+U: Create rule {RULE}; Cleanup: delete {RULE} from the Rules list.
+S: @tplA
+S: @toRecip
+S: @save
+E: 1. The wizard moves through Alert and Recipients without error and saves.
+E: 2. The Rules list shows "{RULE}" with the trigger Note Submitted.
+Src: R1, R4, R6, R13 | sec 1
+AE: 1=R1,R13; 2=R1
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Wizard steps and list row are DOM checks.
+SR: Priority Critical; creating the rule is the main user goal of story 161200.
+CL: Delete rule {RULE}.
+
+## High | Functional | Verify a Note Submitted rule can be saved with no Note Template selected
+R: Rule; {RULE}
+C: {ADM} Project {P} has no Note Submitted rule.
+I: Note Templates = empty; Recipient = {REC}.
+U: Create rule {RULE}; Cleanup: delete {RULE}.
+S: @trig
+S: @toRecip
+S: @save
+E: 1. The rule saves and "{RULE}" is listed with the trigger Note Submitted.
+Src: R7 | sec 1
+AE: 1=R7
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Save and list row are DOM checks.
+SR: Priority High; the empty selection is the any-Note variant of the rule (R7).
+CL: Delete rule {RULE}.
+
+## High | Functional | Verify the saved Note Template selection is shown again when the rule is reopened
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Project {P} has no Note Submitted rule.
+I: Note Templates = {TA} and {TB}.
+U: Create rule {RULE}; Cleanup: delete {RULE}.
+S: @trig
+S: Open the "Note Templates" dropdown and tick "{TA}" and "{TB}".
+S: @toRecip
+S: @save
+S: @reopen
+S: Click "Next" until the Trigger step shows Note Templates.
+E: 1. Note Submitted is the selected trigger.
+E: 2. Note Templates shows "{TA}" and "{TB}" as selected.
+Src: R9 | sec 1, sec 7 (bugs 161846, 162237)
+AE: 1=R9; 2=R9
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Reopened values are DOM text.
+SR: Priority High; two bugs (161846, 162237) lost the selection after save.
+CL: Delete rule {RULE}.
+
+## Medium | Functional | Verify a rule saved with every template selected shows that all templates are selected when reopened
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Project {P} has no Note Submitted rule.
+I: Note Templates = all templates (select-all option).
+U: Create rule {RULE}; Cleanup: delete {RULE}.
+S: @trig
+S: Open the "Note Templates" dropdown and choose the select-all option (NEEDS CLARIFICATION: control name, Q-003).
+S: @toRecip
+S: @save
+S: @reopen
+S: Click "Next" until the Trigger step shows Note Templates.
+E: 1. NEEDS CLARIFICATION: Q-003 - the field indicates that all Note Templates are selected (bug 162237).
+Src: R9 | sec 1, sec 6
+AE: 1=R9,Q-003
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Indication form unknown until Q-003 is answered.
+Q: Q-003
+CL: Delete rule {RULE}.
+
+## Medium | Functional | Verify a newly created Note Template is selected automatically when the rule uses Check All
+R: Rule; {RULE}; Note Template AI_QA_TEST_NSR_TemplateNew (created in step 3).
+C: {ADM} Rule {RULE} saved with all templates (Check All) and left open for edit.
+I: New template name = AI_QA_TEST_NSR_TemplateNew.
+U: Create a Note Template in Settings; Cleanup: delete the template and rule {RULE}.
+S: Open rule {RULE} for edit and go to the Trigger step; note the selected templates.
+S: Cancel, then create a Note Template named "AI_QA_TEST_NSR_TemplateNew" in the Settings templates area.
+S: Open rule {RULE} for edit again and go to the Trigger step.
+E: 1. NEEDS CLARIFICATION: Q-003 - "AI_QA_TEST_NSR_TemplateNew" is selected automatically (bug 162052) and the field still shows all selected.
+Src: R10 | sec 1, sec 7 (bug 162052)
+AE: 1=R10,Q-003
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: No
+AR: Needs a template created in Settings and a precise All-state definition.
+Q: Q-003
+CL: Delete template and rule.
+
+## Medium | Functional | Verify editing a saved rule changes the Note Templates and the change persists
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with {TA}.
+I: Note Templates changed from {TA} to {TB}.
+U: Uses rule {RULE}; Cleanup: delete {RULE}.
+S: @reopen
+S: Click "Next" until the Trigger step shows Note Templates.
+S: Untick "{TA}" and tick "{TB}".
+S: Click "Next" to the last step and "Save".
+S: @reopen
+S: Click "Next" until the Trigger step shows Note Templates.
+E: 1. Note Templates shows only "{TB}" as selected.
+Src: R9 | sec 1
+AE: 1=R9
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Reopened values are DOM text.
+CL: Delete rule {RULE}.
+X: Derivation: R9 requires the selection to be saved and shown again; editing is the same persistence path.
+
+## High | Functional | Verify a second Note Submitted rule cannot be created in the same project
+R: Rule; {RULE}
+C: {ADM} Rule {RULE} (Note Submitted) already exists in project {P}.
+I: Trigger Type = Note Submitted.
+U: Uses rule {RULE}; Cleanup: Cancel the wizard.
+S: @new
+E: 1. The Note Submitted radio is greyed out (not selectable) in Trigger Type.
+E: 2. NEEDS CLARIFICATION: Q-007 - explanatory text or tooltip for the greyed-out state.
+Src: R11 | sec 1, sec 7 (bugs 161877, 161954)
+AE: 1=R11; 2=Q-007
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: The disabled state is a DOM attribute.
+SR: Priority High; bug 161877 allowed duplicate Note Submitted rules.
+Q: Q-007
+CL: Cancel the wizard.
+X: The disabled radio is documented (161954); only the extra text is open.
+
+## High | Functional | Verify the Note Submitted radio stays selectable when editing the rule that already uses it
+R: Rule; {RULE}
+C: {ADM} Rule {RULE} (Note Submitted) exists in project {P}.
+I: None.
+U: Uses rule {RULE}; Cleanup: Cancel the wizard.
+S: @reopen
+S: Click "Next" until the Trigger Type group is shown.
+E: 1. Note Submitted is selected and its radio is not greyed out.
+Src: R11 | sec 1, sec 7 (bug 161954)
+AE: 1=R11
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The disabled attribute is a DOM check.
+SR: Priority High; bug 161954 greyed the option while editing.
+CL: Cancel the wizard.
+
+## Medium | Functional | Verify the Note Submitted radio becomes selectable again after the existing rule is deleted
+R: Rule; {RULE}
+C: {ADM} Rule {RULE} (Note Submitted) exists in project {P}.
+I: None.
+U: Delete rule {RULE} (created by QA); Cleanup: none.
+S: @rules
+S: Delete rule "{RULE}" through its row action and confirm.
+S: Click the button that creates a new rule (Create Rule).
+S: Enter a rule name and click "Next" to reach the Trigger step.
+E: 1. The Note Submitted radio is selectable again.
+Src: R11 | sec 1
+AE: 1=R11
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Disabled attribute is a DOM check.
+CL: Cancel the wizard; rule already deleted.
+X: Derivation: R11 limits the project to one rule; deleting it frees the slot.
+
+@@ Note Submitted Rule - Alert, Advanced and Recipients steps: the rows below contain the later wizard step test cases (default alert text, Advanced, Ignore Duplicates, Action section, Rules list columns)
+
+## Medium | UI | Verify the Alert step shows the default Title, Subtitle and Message for Note Submitted
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Alert step reached with Note Submitted.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: @toAlert
+E: 1. Title shows "[EVENT] Alert".
+E: 2. Subtitle shows "[EVENT] Alert".
+E: 3. Message shows "[EVENT] alert has been triggered from [ASSET]."
+Src: R12 | sec 1
+AE: 1=R12; 2=R12; 3=R12
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Default values are DOM input values.
+CL: Cancel the wizard.
+
+## Medium | Functional | Verify Title, Subtitle and Message can be edited and the edited values are saved
+R: Rule; {RULE}
+C: {ADM} Project {P} has no Note Submitted rule.
+I: Title = AI_QA_TEST_NSR title; Subtitle = AI_QA_TEST_NSR subtitle; Message = AI_QA_TEST_NSR message.
+U: Create rule {RULE}; Cleanup: delete {RULE}.
+S: @trig
+S: @toAlert
+S: Replace Title, Subtitle and Message with the values above.
+S: Click "Next" to the Recipients step.
+S: @save
+S: @reopen
+S: Click "Next" until the Alert step is shown.
+E: 1. The three fields accept the edited text.
+E: 2. After reopening, the Alert step shows the edited values.
+Src: R12 | sec 1
+AE: 1=R12; 2=R12
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Input values are DOM checks.
+CL: Delete rule {RULE}.
+
+## Medium | Functional | Verify the wizard continues from the Alert step to the Recipients step for Note Submitted
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Alert step.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: @toRecip
+E: 1. The Recipients step is shown with its usual recipient controls.
+Src: R13 | sec 1
+AE: 1=R13
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Step change is a DOM check.
+CL: Cancel the wizard.
+
+## High | UI | Verify Advanced (optional) and Ignore Duplicates are shown for the Note Submitted trigger
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Note Submitted selected.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: Look at the Trigger step for the Advanced (optional) section and Ignore Duplicates, expanding Advanced if needed.
+E: 1. The Advanced (optional) section is shown.
+E: 2. The Ignore Duplicates control is shown.
+Src: R14 | sec 1, sec 7 (bugs 161960, 162218)
+AE: 1=R14; 2=R14
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Section and control presence are DOM checks.
+SR: Priority High; bug 161960 reported these options missing.
+CL: Cancel the wizard.
+
+## High | UI | Verify the Action configuration is not shown for the Note Submitted trigger
+R: Rule; Create Rule wizard of project {P}.
+C: {ADM} Note Submitted selected.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @trig
+S: Look for the Action configuration (Action trigger and C2 action) on the Trigger step and in Advanced.
+E: 1. NEEDS CLARIFICATION: Q-004 - the Action configuration is removed or hidden (bug 162218), while Advanced and Ignore Duplicates stay available.
+Src: R14 | sec 1, sec 6, sec 7 (bugs 161960, 162218)
+AE: 1=R14,Q-004
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Section presence is a DOM check once Q-004 is answered.
+SR: Priority High; bugs 161960 and 162218 contradict each other on this section.
+Q: Q-004
+CL: Cancel the wizard.
+
+## Medium | Functional | Verify Ignore Duplicates can be set to 1 minute and is saved with the rule
+R: Rule; {RULE}
+C: {ADM} Project {P} has no Note Submitted rule.
+I: Ignore Duplicates = 1 minute.
+U: Create rule {RULE}; Cleanup: delete {RULE}.
+S: @trig
+S: Set Ignore Duplicates to 1 minute.
+S: @toRecip
+S: @save
+S: @reopen
+S: Click "Next" until the Ignore Duplicates control is shown.
+E: 1. Ignore Duplicates shows 1 minute after reopening.
+Src: R15 | sec 1, sec 7 (bug 162117)
+AE: 1=R15
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Saved value is a DOM check.
+CL: Delete rule {RULE}.
+
+## Medium | UI | Verify the Rules list shows the Note Submitted rule with Action columns consistent with its saved details
+R: Rule; {RULE}
+C: {ADM} Rule {RULE} saved with Note Submitted.
+I: None.
+U: Uses rule {RULE}; Cleanup: delete {RULE}.
+S: @rules
+S: Find the row "{RULE}" and read the Trigger and Action columns.
+E: 1. The row shows the trigger Note Submitted.
+E: 2. NEEDS CLARIFICATION: Q-004 - the Action Trigger and Action C2 cells are consistent with the saved details (bug 162087).
+Src: R16 | sec 1, sec 6, sec 7 (bug 162087)
+AE: 1=R16; 2=R16,Q-004
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Cell texts are DOM checks once Q-004 is answered.
+Q: Q-004
+CL: Delete rule {RULE}.
+
+@@ Note Submitted Rule - Triggering on new Notes: the rows below contain the execution test cases (template match, no template, other template, other project, Ignore Duplicates, tokens)
+
+## Critical | Functional | Verify a new Note using the selected template triggers the rule and creates an alert
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with Note Templates = {TA} and recipient {REC}; Alert Center open count noted.
+I: Note with template {TA}.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}; the Note and alert stay (audit data).
+S: @alerts
+S: Click "Info Alerts" and record the count of alerts of rule "{RULE}" (0 expected).
+S: @noteA
+S: @info
+S: Search or filter Rule Name "{RULE}".
+E: 1. The Note is saved and found in the Notes list (precondition, bug 162728).
+E: 2. An alert for rule "{RULE}" appears in Alert Center (Info or Action list) for project "{P}".
+Src: R6, R20, R33 | sec 1, sec 7 (bugs 161888, 162728)
+AE: 1=R33; 2=R6,R20
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: The alert row is a DOM check after the Note is saved.
+SR: Priority Critical; this is the core purpose of the story (alert when a Note with the selected template is submitted).
+CL: Delete rule {RULE}; alert and Note remain.
+
+## High | Functional | Verify a new Note using another template does not trigger a rule limited to template A
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with Note Templates = {TA} only.
+I: Note with template {TB}.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}.
+S: @noteB
+S: @info
+S: Filter Rule Name "{RULE}" and wait one minute.
+E: 1. No alert of rule "{RULE}" is shown in Info Alerts or Action Alerts.
+Src: R6 | sec 1
+AE: 1=R6
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Absence of an alert after a wait is a DOM check.
+SR: Priority High; template filtering is the only filter of this trigger.
+CL: Delete rule {RULE}.
+
+## Critical | Functional | Verify a rule with no template triggers on any new Note
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with Note Templates = empty and recipient {REC}.
+I: Note with template {TB}.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}.
+S: @noteB
+S: @info
+S: Filter Rule Name "{RULE}".
+E: 1. An alert for rule "{RULE}" appears for the new Note.
+Src: R7 | sec 1
+AE: 1=R7
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Alert row is a DOM check.
+SR: Priority Critical; the empty selection means any new Note (R7).
+CL: Delete rule {RULE}.
+
+## High | Functional | Verify a rule with two templates triggers for a Note using the second template
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with Note Templates = {TA} and {TB}.
+I: Note with template {TB}.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}.
+S: @noteB
+S: @info
+S: Filter Rule Name "{RULE}".
+E: 1. An alert for rule "{RULE}" appears for the new Note.
+Src: R6 | sec 1
+AE: 1=R6
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Alert row is a DOM check.
+SR: Priority High; multi-select must match any selected template (R5, R6).
+CL: Delete rule {RULE}.
+X: Derivation: R5 and R6 say the rule applies to Notes using the selected template(s).
+
+## High | Functional | Verify a Note without a template does not trigger a rule configured for all templates
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with all templates selected.
+I: Note with no template.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}.
+S: @noteNone
+S: @info
+S: Filter Rule Name "{RULE}" and wait one minute.
+E: 1. No alert of rule "{RULE}" appears for the Note without a template.
+Src: R8 | sec 1, sec 7 (bug 162413)
+AE: 1=R8
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Absence of an alert after a wait is a DOM check.
+SR: Priority High; bug 162413 triggered the rule wrongly.
+CL: Delete rule {RULE}.
+
+## Medium | Functional | Verify a Note submitted in another project does not trigger the rule
+R: Rule; {RULE}; Project {P2}; {NOTE}
+C: {ADM} Rule {RULE} saved in project {P} with no template; project {P2} exists.
+I: Note created in project {P2}.
+U: Create one Note in {P2}; Cleanup: delete {RULE}.
+S: Click the Projects item in the application navigation.
+S: Click the project "{P2}" and open its "Notes" tab.
+S: Click the button that adds a new Note, enter the text "AI_QA_TEST_NSR other project" and save.
+S: @info
+S: Filter Rule Name "{RULE}".
+E: 1. No alert of rule "{RULE}" appears for the Note of project {P2}.
+Src: L1, R7 | sec 1, sec 4
+AE: 1=L1
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Absence of an alert is a DOM check.
+CL: Delete rule {RULE}.
+
+## Medium | Functional | Verify editing an existing Note does not trigger the rule
+R: Rule; {RULE}
+C: {ADM} Rule {RULE} saved with no template; one Note exists that was created before the rule.
+I: Edit of the older Note text.
+U: Edit one existing QA Note; Cleanup: delete {RULE}.
+S: Click the "Notes" tab of project "{P}".
+S: Open an older Note created before the rule and change its text, then save.
+S: @info
+S: Filter Rule Name "{RULE}" and wait one minute.
+E: 1. NEEDS CLARIFICATION: Q-006 - no alert is created for the edited Note (user guide: edit does not trigger).
+Src: B8, L1 | sec 3, sec 6
+AE: 1=B8,Q-006
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Absence of an alert is a DOM check once Q-006 is answered.
+Q: Q-006
+CL: Delete rule {RULE}.
+
+## High | Functional | Verify Ignore Duplicates of 1 minute ignores a second Note within the window
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with no template, Ignore Duplicates = 1 minute.
+I: Two Notes with template {TA} within 30 seconds.
+U: Create rule {RULE} and two Notes; Cleanup: delete {RULE}.
+S: @noteA
+S: @noteA
+S: @info
+S: Filter Rule Name "{RULE}" and count the alerts.
+E: 1. Exactly one alert of rule "{RULE}" is listed for the two Notes.
+Src: R15 | sec 1, sec 7 (bug 162117)
+AE: 1=R15
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Alert count is a DOM check.
+SR: Priority High; bug 162117 reported the setting having no effect.
+CL: Delete rule {RULE}.
+
+## Medium | Functional | Verify two Notes create two alerts when Ignore Duplicates is off
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with no template and Ignore Duplicates off.
+I: Two Notes with template {TA} within 30 seconds.
+U: Create rule {RULE} and two Notes; Cleanup: delete {RULE}.
+S: @noteA
+S: @noteA
+S: @info
+S: Filter Rule Name "{RULE}" and count the alerts.
+E: 1. Two alerts of rule "{RULE}" are listed, one per Note.
+Src: R15, R7 | sec 1
+AE: 1=R15
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Alert count is a DOM check.
+CL: Delete rule {RULE}.
+X: Derivation: control case for Ignore Duplicates; without it every new Note is a trigger event (R7).
+
+## Medium | Functional | Verify tokens in the alert content resolve to Note alert data
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with Message = "Time [TIME] Location [LOCATION] Speed [SPEED]" (token names as offered by the Alert step token list).
+I: One Note with template {TA}.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}.
+S: @trig
+S: @toAlert
+S: Open the token picker in the Message field and record the available tokens.
+S: Insert the Time, Location and Speed tokens in Message.
+S: @toRecip
+S: @save
+S: @noteA
+S: @info
+S: Open the alert of rule "{RULE}" and read the alert text.
+E: 1. NEEDS CLARIFICATION: Q-010 - the Time token shows the correct Note time (bug 162156); Location and Speed show data or the defined empty value.
+Src: R17 | sec 1, sec 6, sec 7 (bug 162156)
+AE: 1=R17,Q-010
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Token output is DOM text once the supported tokens are known.
+Q: Q-010
+CL: Delete rule {RULE}.
+
+@@ Note Submitted Alerts - Alert Center lists, filters and Alert Detail: the rows below contain the alert list and detail test cases (Info and Action lists, Note Submitted header filter, Rule filters, Alert Detail fields)
+
+## High | Functional | Verify the Note Submitted alert is listed in Alert Center Action Alerts
+R: Alert; rule {RULE}
+C: {ADM} Rule {RULE} (Note Submitted, Action alert) produced an alert from a Note with template {TA}.
+I: None.
+U: Uses rule {RULE}; Cleanup: delete {RULE}.
+S: @action
+S: Search the list for the Rule Name "{RULE}".
+E: 1. The alert of rule "{RULE}" is listed in Action Alerts.
+Src: R20 | sec 1, sec 7 (bug 161888)
+AE: 1=R20
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: A list row is a DOM check.
+SR: Priority High; bug 161888 reported these alerts missing.
+CL: Delete rule {RULE}.
+
+## High | UI | Verify the Info Alerts header has a Note Submitted filter
+R: Alert; Alert Center > Info Alerts
+C: {ADM} Info Alerts list.
+I: None.
+U: Cleanup: none - read-only.
+S: @info
+E: 1. The Info Alerts header filters include "Note Submitted".
+Src: R21 | sec 1, sec 7 (bug 161886)
+AE: 1=R21
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header filter label is DOM text.
+SR: Priority High; bug 161886 reported the filter missing.
+CL: None - read-only.
+
+## Medium | Functional | Verify the Note Submitted filter count equals the number of listed results
+R: Alert; Alert Center > Info Alerts
+C: {ADM} At least one Note Submitted alert exists.
+I: Filter = Note Submitted.
+U: Cleanup: clear the filter.
+S: @info
+S: Click the "Note Submitted" header filter and read the number shown in the filter header.
+S: Count the rows listed in the Info Alerts list.
+E: 1. The count in the filter header equals the number of listed rows.
+Src: R21 | sec 1, sec 7 (bug 162428)
+AE: 1=R21
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Two numbers are read from DOM.
+CL: Clear the filter.
+
+## Medium | Functional | Verify the Rule Name and Rule Subtitle filters show Note Submitted alert data
+R: Alert; Alert Center > Info/Action Alerts
+C: {ADM} A Note Submitted alert of rule {RULE} exists.
+I: Filter = Rule Name "{RULE}".
+U: Cleanup: clear the filters.
+S: @info
+S: Open the Filters panel and the Rule Name and Rule Subtitle filters.
+S: Select "{RULE}" in Rule Name.
+E: 1. "{RULE}" is offered in Rule Name and its subtitle in Rule Subtitle.
+E: 2. The list shows the alert of rule "{RULE}".
+Src: R22 | sec 1, sec 7 (bug 162045)
+AE: 1=R22; 2=R22
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Filter options are DOM text.
+CL: Clear the filters.
+
+## Medium | Functional | Verify Rule Name and Rule Title filters list only Note Submitted rules of the current project
+R: Alert; projects {P} and {P2}
+C: {ADM} Note Submitted rules exist in two projects; open project {P} Alerts tab.
+I: Filter panel Rule Name and Rule Title.
+U: Cleanup: clear the filters.
+S: Click the Projects item in the application navigation and open project "{P}".
+S: Click the "Alerts" tab and open the Filters panel.
+S: Open Rule Name and Rule Title and record the Note Submitted values.
+E: 1. Only Note Submitted rules and alerts of project "{P}" are listed.
+E: 2. No Note Submitted rule of project {P2} appears.
+Src: R22 | sec 1, sec 7 (bug 162245)
+AE: 1=R22; 2=R22
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Option lists are DOM text.
+CL: Clear the filters.
+
+## Medium | Functional | Verify filtering by the Note Submitted Rule Title returns its alerts
+R: Alert; rule {RULE}
+C: {ADM} An alert of rule {RULE} exists.
+I: Filter = Rule Title of {RULE}.
+U: Cleanup: clear the filter.
+S: @info
+S: Open the Filters panel and select the Rule Title of "{RULE}".
+E: 1. The list shows the alerts triggered by rule "{RULE}", not "No data".
+Src: R22 | sec 1, sec 7 (bug 162429)
+AE: 1=R22
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows are DOM checks.
+CL: Clear the filter.
+
+## Medium | UI | Verify the Alert Detail of a Note Submitted alert shows Collect and Battery fields
+R: Alert; rule {RULE}
+C: {ADM} An alert of rule {RULE} exists.
+I: None.
+U: Cleanup: none - read-only.
+S: @info
+S: Open the alert of rule "{RULE}" to show Alert Detail.
+E: 1. Alert Detail shows the Collect field.
+E: 2. Alert Detail shows the Battery field.
+Src: R25 | sec 1, sec 7 (bug 162046)
+AE: 1=R25; 2=R25
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Field labels are DOM text.
+CL: None - read-only.
+
+## Medium | UI | Verify the Alert Detail shows the Attachments field with the attachment link
+R: Alert; rule {RULE}; a Note with an attached file (To be prepared by QA owner)
+C: {ADM} An alert from a Note with one attachment exists.
+I: None.
+U: Cleanup: none - read-only.
+S: @info
+S: Open the alert whose Note has the attachment.
+E: 1. Alert Detail shows an "Attachments" field.
+E: 2. The attachment link is shown under the Attachments field, not under Additional Info.
+Src: R25 | sec 1, sec 7 (bugs 162387, 162388)
+AE: 1=R25; 2=R25
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Field and link location are DOM checks.
+CL: None - read-only.
+
+## Medium | UI | Verify Additional Info of a Note Submitted alert shows only relevant information
+R: Alert; rule {RULE}
+C: {ADM} An alert of rule {RULE} exists.
+I: None.
+U: Cleanup: none - read-only.
+S: @info
+S: Open the alert of rule "{RULE}" and read the Additional Info section.
+E: 1. NEEDS CLARIFICATION: Q-008 - Additional Info shows only the relevant Note information and no attachment link.
+Src: R25 | sec 1, sec 6, sec 7 (bug 162388)
+AE: 1=R25,Q-008
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Content known after Q-008.
+Q: Q-008
+CL: None - read-only.
+
+## Medium | UI | Verify the Attachments section shows the drop area and the Upload button
+R: Alert; rule {RULE}
+C: {ADM} An alert of rule {RULE} exists.
+I: None.
+U: Cleanup: none; no file is uploaded.
+S: @info
+S: Open the alert of rule "{RULE}" and look at the Attachments section.
+E: 1. The Attachments section shows the area "Drop a file to attach, or browse".
+E: 2. The section shows an Upload button.
+Src: R25 | sec 1, sec 7 (bug 162438)
+AE: 1=R25; 2=R25
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Texts and button are DOM checks.
+CL: None - nothing uploaded.
+
+## Low | Functional | Verify EP data in Alert Detail loads after assigning and unassigning the alert
+R: Alert; rule {RULE}
+C: {ADM} An Action Alert of rule {RULE} is Unassigned.
+I: Assign to Me, then unassign.
+U: Assign and unassign one alert; Cleanup: leave the alert Unassigned.
+S: @action
+S: Open the Action Alert of rule "{RULE}".
+S: Click "Assign to Me" and measure the time until the EP data is shown.
+S: Unassign the alert and measure again.
+E: 1. NEEDS CLARIFICATION: Q-009 - the EP data loads within the accepted time limit (bug 162419).
+Src: R32 | sec 1, sec 6, sec 7 (bug 162419)
+AE: 1=R32,Q-009
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Timing needs a defined limit.
+Q: Q-009
+CL: Leave the alert Unassigned.
+
+@@ Note Submitted Alerts - Icons and other surfaces: the rows below contain the icon and cross-module display test cases (Activity, Overview, Home, Insights)
+
+## Medium | UI | Verify the Activity panel shows the Note icon for a Note Submitted alert
+R: Alert; rule {RULE}
+C: {ADM} An alert of rule {RULE} exists and shows in Activity.
+I: None.
+U: Cleanup: none - read-only.
+S: Open the Activity panel from the application header.
+S: Find the entry of rule "{RULE}".
+E: 1. The entry uses the Note icon.
+Src: R24 | sec 1, sec 7 (bug 161827)
+AE: 1=R24
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Icon name or class is a DOM check; visual shape needs a zoomed screenshot.
+CL: None - read-only.
+
+## Medium | UI | Verify the Project Overview alert list shows the correct icon for a Note Submitted alert
+R: Alert; rule {RULE}
+C: {ADM} An alert of rule {RULE} exists in project {P}.
+I: None.
+U: Cleanup: none - read-only.
+S: Click the Projects item in the application navigation.
+S: Click the project "{P}" and open its "Overview" tab.
+S: Find the entry of rule "{RULE}" in the alerts area.
+E: 1. The entry shows the Note icon, not a generic or blank icon.
+Src: R24 | sec 1, sec 7 (bug 162042)
+AE: 1=R24
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Icon is a DOM check; visual shape needs a zoomed screenshot.
+CL: None - read-only.
+
+## Medium | UI | Verify Home Recent Alerts shows the Note icon for a Note Submitted alert
+R: Alert; rule {RULE}
+C: {ADM} An alert of rule {RULE} exists.
+I: None.
+U: Cleanup: none - read-only.
+S: Click "Home" in the application navigation.
+S: Find the entry of rule "{RULE}" in Recent Alerts.
+E: 1. The entry shows the Note icon, not a blank icon.
+Src: R24 | sec 1, sec 7 (bug 162047)
+AE: 1=R24
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Icon is a DOM check; visual shape needs a zoomed screenshot.
+CL: None - read-only.
+
+## Medium | Functional | Verify the Recent Alerts Trigger filter lists Note Submitted and FEMA
+R: Alert; Home > Recent Alerts
+C: {ADM} Home page.
+I: None.
+U: Cleanup: none - read-only.
+S: Click "Home" in the application navigation.
+S: Open the Trigger filter of Recent Alerts and read its options.
+E: 1. The Trigger filter includes "Note Submitted".
+E: 2. The Trigger filter includes the FEMA option.
+Src: R23 | sec 1, sec 7 (bug 162217)
+AE: 1=R23; 2=R23
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Option labels are DOM text.
+CL: None - read-only.
+
+## Medium | UI | Verify the Assign Alert activity of a Note Submitted alert shows the Note icon
+R: Alert; rule {RULE}
+C: {ADM} A Note Submitted Action Alert was assigned to the signed-in user.
+I: None.
+U: Cleanup: none - read-only.
+S: Click the avatar of the signed-in user and open the user profile Overview.
+S: Find the Assign Alert activity of rule "{RULE}".
+E: 1. The activity shows the Note icon.
+Src: R24 | sec 1, sec 7 (bug 162475)
+AE: 1=R24
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Icon is a DOM check; visual shape needs a zoomed screenshot.
+CL: None - read-only.
+
+## Medium | Functional | Verify the Project Insights Alerts charts include Note Submitted alerts
+R: Alert; project {P}
+C: {ADM} At least one Note Submitted alert exists in project {P} in the chart period.
+I: None.
+U: Cleanup: none - read-only.
+S: Click the Projects item in the application navigation and open project "{P}".
+S: Open "Overview" > "Insights" > "Alerts".
+S: Read the Line Chart and the Pie Chart data.
+E: 1. The Line Chart includes Note Submitted alerts.
+E: 2. The Pie Chart shows a Note Submitted segment.
+Src: R26 | sec 1, sec 7 (bug 162180)
+AE: 1=R26; 2=R26
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Chart values are read from tooltips or legend.
+CL: None - read-only.
+
+@@ Note Submitted Alerts - Notifications and alert handling: the rows below contain the Alert Forward, assignment email, flash and audio, and C2 test cases
+
+## High | Functional | Verify Alert Forward sends the notification to the configured recipient
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with Alert Forward set to {REC} only.
+I: One Note with template {TA}.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}.
+S: @trig
+S: @toRecip
+S: In Recipients enable Alert Forward and choose only {REC}.
+S: Click "Save" (Finish) and wait until the rule is listed.
+S: @noteA
+S: Open the mailbox of {REC} and look for the Note Submitted alert message.
+E: 1. {REC} receives one notification for the Note.
+Src: R27 | sec 1, sec 7 (bug 162089)
+AE: 1=R27
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: Needs an external mailbox.
+SR: Priority High; bug 162089 reported no notification; one send to the approved recipient only.
+CL: Delete rule {RULE}.
+
+## Medium | Functional | Verify the assignment email title and message for a Note Submitted Action Alert
+R: Alert; rule {RULE}
+C: {ADM} An Unassigned Note Submitted Action Alert exists; the assignee is {REC}.
+I: Assign the alert to the account of {REC}.
+U: Assign one alert; Cleanup: unassign.
+S: @action
+S: Open the Action Alert of rule "{RULE}" and click "Assign to User", choose the account of {REC}.
+S: Open the assignment email in the mailbox of {REC}.
+E: 1. The email title is "Note Submit Action Alert".
+E: 2. The email message names the assignee and the alert as defined in bug 162408.
+Src: R30 | sec 1, sec 7 (bug 162408)
+AE: 1=R30; 2=R30
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: Needs an external mailbox.
+CL: Unassign the alert.
+
+## Medium | Functional | Verify the Open 360 Plus button in the assignment email opens the assigned alert
+R: Alert; rule {RULE}
+C: {ADM} The assignment email of the previous case is in the mailbox of {REC}.
+I: None.
+U: Cleanup: none.
+S: Open the assignment email in the mailbox of {REC}.
+S: Click the "Open 360° Plus" button.
+E: 1. 360 Plus opens on the page of the assigned alert or task.
+Src: R30 | sec 1, sec 7 (bug 162099)
+AE: 1=R30
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: Needs an external mailbox.
+CL: None.
+
+## Medium | UI | Verify the assignment email shows the alert icon
+R: Alert; rule {RULE}
+C: {ADM} The assignment email of the earlier case is in the mailbox of {REC}.
+I: None.
+U: Cleanup: none.
+S: Open the assignment email in the mailbox of {REC}.
+E: 1. The email shows the Note alert icon and no broken image.
+Src: R24 | sec 1, sec 7 (bug 162098)
+AE: 1=R24
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: Needs an external mailbox and a visual check.
+CL: None.
+
+## Medium | Functional | Verify Flash While Unassigned and Repeat Audio continue after a page refresh while the alert is unassigned
+R: Rule; {RULE}; {NOTE}
+C: {ADM} Rule {RULE} saved with Flash While Unassigned and Repeat Audio Notification on (Play Sound chosen).
+I: One Note with template {TA}; page refresh.
+U: Create rule {RULE} and one Note; Cleanup: assign the alert, delete {RULE}.
+S: @noteA
+S: Wait until the alert banner flashes and the audio repeats.
+S: Refresh the page (F5) and keep the alert Unassigned.
+S: Assign the alert to the signed-in user.
+E: 1. After the refresh the banner still flashes and the audio still repeats while the alert is Unassigned.
+E: 2. Both stop after the alert is assigned.
+Src: R29 | sec 1, sec 7 (bug 162065)
+AE: 1=R29; 2=R29
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: Audio needs a manual check; flashing needs a recording (UI/UX needs measurement).
+CL: Assign the alert; delete {RULE}.
+
+## Medium | Functional | Verify a configured C2 action is sent when a Note Submitted rule fires
+R: Rule; {RULE}; a device (To be prepared by QA owner)
+C: {ADM} Rule {RULE} with a C2 action configured (only if the Action section is available on the build).
+I: One Note with template {TA}.
+U: Create rule {RULE} and one Note; Cleanup: delete {RULE}.
+S: @trig
+S: Look for the Action section; if it is not shown the case is closed as per Q-004.
+E: 1. NEEDS CLARIFICATION: Q-004 - the alert and the configured C2 command are both sent (bug 162095), or the Action section does not exist for this trigger (bug 162218).
+Src: R28, R14 | sec 1, sec 6, sec 7 (bugs 162095, 162218)
+AE: 1=R28,Q-004
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs a device; contradiction between bugs open.
+Q: Q-004
+CL: Delete rule {RULE}.
+
+@@ Note Submitted Rule - Permissions and workspace scope: the rows below contain the Custom Role, Subsite, SRA and Workspace RF test cases
+
+## High | Permission | Verify Create Rule hides Note Submitted when Notes View permission is unchecked
+R: Rule; role AI_QA_TEST_NSR_NoNoteView
+C: {ROLE} Create Rule wizard of project {P}.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @new
+E: 1. The Trigger Type group has no Note Submitted option.
+Src: R19 | sec 1, sec 7 (bug 162057)
+AE: 1=R19
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Option absence is a DOM check.
+SR: Priority High; bug 162057 still showed the option without Note View.
+CL: Cancel the wizard.
+
+## High | Permission | Verify Edit Rule hides Note Submitted when Notes View permission is unchecked
+R: Rule; {RULE}; role AI_QA_TEST_NSR_NoNoteView
+C: {ROLE} Project {P} has a rule of another trigger that can be edited (To be prepared).
+I: None.
+U: Cleanup: Cancel the wizard.
+S: @rules
+S: Open any existing editable rule and click "Next" until the Trigger Type group is shown.
+E: 1. The Trigger Type group has no Note Submitted option.
+Src: R19 | sec 1, sec 7 (bug 162057)
+AE: 1=R19
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Option absence is a DOM check.
+SR: Priority High; bug 162057 covered Create and Edit.
+CL: Cancel the wizard.
+
+## Medium | Permission | Verify the Rules list hides the Note Submitted rule when Notes View permission is unchecked
+R: Rule; {RULE}; role AI_QA_TEST_NSR_NoNoteView
+C: {ROLE} Rule {RULE} (Note Submitted) exists in project {P}.
+I: None.
+U: Cleanup: none - read-only.
+S: @rules
+E: 1. Rule "{RULE}" is not listed in the Rules list.
+Src: R19 | sec 1, sec 7 (bug 162106)
+AE: 1=R19
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: List rows are DOM checks.
+CL: None - read-only.
+
+## High | Permission | Verify a user with the right Custom Role permission sees the Note Submit Action Alert
+R: Alert; rule {RULE}; role with Alerts and Notes View allowed
+C: Signed in as a QA user with a Custom Role that allows Notes View and Alert Center (To be prepared by QA owner); an alert of rule {RULE} exists.
+I: None.
+U: Cleanup: none - read-only.
+S: @action
+S: Search the list for Rule Name "{RULE}".
+E: 1. The Note Submit Action Alert is listed and can be opened.
+Src: R31 | sec 1, sec 7 (bug 161999)
+AE: 1=R31
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: A list row is a DOM check.
+SR: Priority High; bug 161999 hid these alerts from Custom Roles.
+CL: None - read-only.
+
+## Medium | Permission | Verify an Activity item of a Note Submit alert opens Alert Detail for a Custom Role user
+R: Alert; rule {RULE}
+C: Signed in as the Custom Role user of the previous case; the Activity panel lists the alert.
+I: None.
+U: Cleanup: none - read-only.
+S: Open the Activity panel from the application header.
+S: Click the entry of rule "{RULE}".
+E: 1. The Note Submit Alert Detail opens.
+E: 2. No Access Denied message appears and the user is not taken to User Detail.
+Src: R31 | sec 1, sec 7 (bug 162476)
+AE: 1=R31; 2=R31
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Navigation target is a DOM/URL check.
+CL: None - read-only.
+
+## High | Navigation | Verify Subsite Create Rule does not offer Note Submitted
+R: Rule; Subsite (To be prepared by QA owner)
+C: {ADM} Create Rule wizard of a Subsite.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: Click the Subsites item in the application navigation and open a Subsite.
+S: Click the "Rules" tab, click the button that creates a new rule, enter a name and click "Next".
+E: 1. NEEDS CLARIFICATION: Q-001 - the Trigger Type group has no Note Submitted option (bug 161834).
+Src: R18 | sec 1, sec 6, sec 7 (bugs 161834, 161835)
+AE: 1=R18,Q-001
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Option absence is a DOM check once Q-001 is answered.
+SR: Priority High; task 161211 still names Subsites while bug 161834 removed the option.
+Q: Q-001
+CL: Cancel the wizard.
+
+## Medium | Navigation | Verify SRA workspace Rules do not offer Note Submitted
+R: Rule; SRA workspace (To be prepared by QA owner)
+C: Signed in to an SRA workspace; Create Rule wizard of a Subsite or Project.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: Open the Rules tab of a Project in the SRA workspace and start a new rule up to the Trigger step.
+E: 1. The Trigger Type group has no Note Submitted option (bugs 161835, 161991).
+Src: R18 | sec 1, sec 7 (bugs 161835, 161991)
+AE: 1=R18
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Option absence is a DOM check.
+CL: Cancel the wizard.
+
+## Medium | Navigation | Verify Workspace RF Create Rule does not offer Note Submitted
+R: Rule; Workspace RF (To be prepared by QA owner)
+C: Signed in to a Workspace RF account.
+I: None.
+U: Cleanup: Cancel the wizard.
+S: Open Create Rule in the Workspace RF and go to the Trigger step.
+E: 1. The Trigger Type group has no Note Submitted option (bug 162041).
+Src: R18 | sec 1, sec 7 (bug 162041)
+AE: 1=R18
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Option absence is a DOM check.
+CL: Cancel the wizard.
