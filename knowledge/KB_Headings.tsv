@@ -29,9 +29,10 @@ knowledge/360Plus_Impacted_Areas_Map.md	115	Settings tree and user Preferences (
 knowledge/360Plus_Impacted_Areas_Map.md	124	UI check of the SEED rows (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; screens opened, nothing changed)
 knowledge/360Plus_Impacted_Areas_Map.md	136	Second UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; dialog cancelled, nothing saved)
 knowledge/360Plus_Impacted_Areas_Map.md	146	Third UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only) and digest comparison
-knowledge/360Plus_Impacted_Areas_Map.md	152	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
-knowledge/360Plus_Impacted_Areas_Map.md	161	3. Scope differences to remember
-knowledge/360Plus_Impacted_Areas_Map.md	165	4. How to use
+knowledge/360Plus_Impacted_Areas_Map.md	152	Fourth UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19; QA lead allowed creating and editing a test role)
+knowledge/360Plus_Impacted_Areas_Map.md	157	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
+knowledge/360Plus_Impacted_Areas_Map.md	166	3. Scope differences to remember
+knowledge/360Plus_Impacted_Areas_Map.md	170	4. How to use
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
