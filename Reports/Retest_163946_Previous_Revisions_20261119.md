@@ -24,3 +24,26 @@ Other observations: edit of an entry before the note is saved creates no revisio
 NOT TESTED: entries with Collects/media, multiple pages, search/filter with checkbox checked, Edit dialog of existing note with many revisions (>2), alias on revision rows, date format preference.
 
 Verdict: **FAIL (keep bug 163946; Resolved fix not accepted)** because #7, #8, #9. No ticket or comment created, state unchanged.
+
+## Update 2026-11-19 (build 5.0.0.1182): new bugs and full-case round
+New bugs (State New, assigned vunguyen@appvity.com at creation, parent 162320, Related 163946, evidence uploaded and verified): 
+- 163964 Previous Revision rows display a blank Note
+- 163965 Log table does not match the export (row count and Date & Time); comment added: one extra blank Previous Revision row per entry in the table (entry C never edited still has 1; table 9 rows vs export 6)
+- 163966 Export lists Previous Revision rows apart from their Current entry (export ordered by date; table groups under Current)
+Not filed: Revisions dialog "Versions (0)" is covered by existing active bug 163321.
+ADO history shows 163964 and 163965 were reassigned to ducho@appvity.com and set Active at 09:26 UTC by the signed-in user identity (not by this session's scripts); left unchanged.
+
+Full-case round (3 entries A/B/C, 3 revisions on A):
+| Check | Result |
+|---|---|
+| Table order (checked and unchecked) | newest first; differs from Figma (oldest first); matches 163946 example order |
+| Previous Revision grouped under its Current row in table | PASS |
+| Pagination counts include revision rows ("1 - 9 of 9") | PASS (counts table rows) |
+| Search "REV B" with Previous Revisions checked | PASS: Current row + its revision rows kept |
+| First tick of the checkbox right after opening the dialog | INTERMITTENT: once showed no Previous Revision rows; untick/tick showed them (observed, not filed) |
+| Export CSV/Excel checked: 6 columns incl. Entry Type, no Revision columns | PASS |
+| Export content = actual versions (A v3/v2/v1, B v2/v1, C v1) | PASS (6 rows) |
+| Previous Revision notes in table | FAIL (163964) |
+| Table vs export row count | FAIL (163965) |
+| Export order | FAIL (163966) |
+NOT TESTED: entries with Collects/media (project has none), filter dialog, alias vs real name on revision rows, date format preference, Edit of Previous Revision row (no menu shown).
