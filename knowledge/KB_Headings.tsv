@@ -2,14 +2,14 @@ knowledge/360Plus_Impacted_Areas_Map.md	1	360 Plus impacted-areas map (function 
 knowledge/360Plus_Impacted_Areas_Map.md	6	1. Application shell (where surfaces are)
 knowledge/360Plus_Impacted_Areas_Map.md	15	2. Function map
 knowledge/360Plus_Impacted_Areas_Map.md	17	Rules (Project > Rules; Subsite > Rules)
-knowledge/360Plus_Impacted_Areas_Map.md	36	Notes and Note Templates
-knowledge/360Plus_Impacted_Areas_Map.md	39	Alerts (Info and Action)
-knowledge/360Plus_Impacted_Areas_Map.md	42	Export Project Data
-knowledge/360Plus_Impacted_Areas_Map.md	45	Device Log and Archive
-knowledge/360Plus_Impacted_Areas_Map.md	48	Broadcast Events
-knowledge/360Plus_Impacted_Areas_Map.md	51	Routes and Map Elements
-knowledge/360Plus_Impacted_Areas_Map.md	54	3. Scope differences to remember
-knowledge/360Plus_Impacted_Areas_Map.md	58	4. How to use
+knowledge/360Plus_Impacted_Areas_Map.md	37	Notes and Note Templates
+knowledge/360Plus_Impacted_Areas_Map.md	40	Alerts (Info and Action)
+knowledge/360Plus_Impacted_Areas_Map.md	43	Export Project Data
+knowledge/360Plus_Impacted_Areas_Map.md	46	Device Log and Archive
+knowledge/360Plus_Impacted_Areas_Map.md	49	Broadcast Events
+knowledge/360Plus_Impacted_Areas_Map.md	52	Routes and Map Elements
+knowledge/360Plus_Impacted_Areas_Map.md	55	3. Scope differences to remember
+knowledge/360Plus_Impacted_Areas_Map.md	59	4. How to use
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -633,6 +633,7 @@ knowledge/Note_Submitted_Rule_UI_Notes.md	34	Known pitfalls
 knowledge/Note_Submitted_Rule_UI_Notes.md	37	Design reference
 knowledge/Note_Submitted_Rule_UI_Notes.md	40	Test cases
 knowledge/Note_Submitted_Rule_UI_Notes.md	43	Knowledge delta 2026-11-19 (Spec Pack `Note_Submitted_Rule_SpecPack.md`, TC-NSR; build 5.0.0.1172; SOURCE: ADO read + UI probe, status OBSERVED, not BA-approved)
+knowledge/Note_Submitted_Rule_UI_Notes.md	50	Knowledge delta 2026-11-19 (real trigger test, build 5.0.0.1172; report `ReportsNote_Submitted_Trigger_Probe_20261119.md`; status OBSERVED)
 knowledge/Open_BA_Questions.md	1	Open questions for BA / user (do not invent answers; when answered, update the rule or case study and set CLOSED)
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	1	Operational Log shared knowledge
 knowledge/Operational_Log_162320/Operational_Log_162320_Knowledge.md	7	Operational Log Knowledge
@@ -995,6 +996,12 @@ Reports/Migrate_to_Codex/Migration_Flow.md	66	7. Kiểm tra trong Codex (bắt b
 Reports/Migrate_to_Codex/Migration_Flow.md	78	8. Chạy song song và tắt Claude
 Reports/Migrate_to_Codex/Migration_Flow.md	83	9. Rollback
 Reports/Migrate_to_Codex/Migration_Flow.md	86	10. Việc còn treo cần mang sang
+Reports/Note_Submitted_Trigger_Probe_20261119.md	1	Note Submitted rule: real trigger test, 2026-11-19 (build 5.0.0.1172)
+Reports/Note_Submitted_Trigger_Probe_20261119.md	5	Setup
+Reports/Note_Submitted_Trigger_Probe_20261119.md	11	Results (observed, not BA-approved)
+Reports/Note_Submitted_Trigger_Probe_20261119.md	32	Findings
+Reports/Note_Submitted_Trigger_Probe_20261119.md	40	Not tested
+Reports/Note_Submitted_Trigger_Probe_20261119.md	43	Data touched
 Reports/OperationalLog/Failed_Bug_Reports.md	5	BUG-01 - Collect Name / Collect Type cells empty instead of an em dash when an entry has no Collects
 Reports/OperationalLog/Failed_Bug_Reports.md	14	BUG-03 - Last Update shows date only, no time
 Reports/OperationalLog/Failed_Bug_Reports.md	23	BUG-04 - Collect Name is truncated, and shows file name instead of display name after reload
@@ -1353,11 +1360,12 @@ Reports/SpecPacks/GPT/_archive/V3.2/Project_Instructions_V3.2.md	1	Project Instr
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	73	3. Behavior (action -> result)
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	85	4. Business logic and rules
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	92	5. UX / layout
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	98	6. Open questions (BA / UI probe)
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	124	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	73	2B. Real trigger test 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead: "trigger thật luôn, gửi cho user của mình đang login")
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	82	3. Behavior (action -> result)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	94	4. Business logic and rules
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	101	5. UX / layout
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	107	6. Open questions (BA / UI probe)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	134	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
 Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	19	Round 2 - build 5.0.0.1160 (2026-11-17, Claude; CLAR-ROUTE-001: QA lead allows observed behaviour as Expected Result)

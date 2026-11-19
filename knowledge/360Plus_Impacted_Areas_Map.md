@@ -31,10 +31,11 @@ A rule changes these surfaces (every row has at least one bug in story 161200, V
 | Devices | C2 action (only triggers that have an Action section) |
 | Security Roles | visibility of a trigger depends on the source permission (Note Submitted needs Notes > View); alert and Activity access by role |
 | Settings > Templates | Note Templates feed the Note Submitted trigger |
+| Home > Recently Visited | opened Alert Detail pages are listed (VERIFIED-UI 5.0.0.1172, 2026-11-19) |
 Cross-checks for any new trigger: radio order and NEW badge, one-rule limit, edit vs create state, saved values after reopen, Ignore Duplicates, alert content tokens (EVENT, ASSET, DATETIME, ADDRESS, LATITUDE, LONGITUDE, ALTITUDE, SPEED, HEADING, ACCURACY), icon on every surface, Custom Role view, workspace scope (Subsite, SRA, RF).
 
 ### Notes and Note Templates
-Notes: Project > Notes (Evidence). Templates: Settings > Templates. Touches: Note Submitted rule (template filter), Alert Detail attachments, Security Roles Notes > View, Export Project Data (Notes section), Operational Log (saved log can raise the alert, ADO 163359, SEED). Bug 162728: a new Note not found after save blocks every trigger test.
+Notes: Project > Notes (Evidence); "+" offers Standard and Operational Log, and the New Note dialog opens with the last template used (VERIFIED-UI 5.0.0.1172). Templates: Settings > Templates. Touches: Note Submitted rule (template filter), Alert Detail attachments, Security Roles Notes > View, Export Project Data (Notes section), Operational Log (saved log can raise the alert, ADO 163359, SEED). Bug 162728: a new Note not found after save blocks every trigger test (build 1172: Note found after save).
 
 ### Alerts (Info and Action)
 Source: rules and device events. Lives in Alert Center, Project > Alerts, Home Recent Alerts, Activity, emails. Statuses Unassigned, Assigned, Resolved plus configured status; Assign to Me, Assign to User. See `Alert_Center_UI_Notes.md`.

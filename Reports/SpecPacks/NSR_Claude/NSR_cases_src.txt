@@ -209,7 +209,7 @@ AS: Partial
 AR: Wizard steps and list row are DOM checks.
 SR: Priority Critical; creating the rule is the main user goal of story 161200.
 CL: Delete rule {RULE}.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS. Rule saved Active, listed with Trigger Note Submitted (project 00 Vu Route 2).
 ## High | Functional | Verify a Note Submitted rule can be saved with no Note Template selected
 R: Rule; {RULE}
 C: {ADM} Project {P} has no Note Submitted rule.
@@ -253,7 +253,7 @@ AS: Partial
 AR: Reopened values are DOM text.
 SR: Priority High; two bugs (161846, 162237) lost the selection after save.
 CL: Delete rule {RULE}.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS for one template (edit dialog showed "Note Template from QA").
 ## Medium | Functional | Verify a rule saved with every template selected shows Select All ticked and every template ticked when reopened
 R: Rule; {RULE}; {NOTE}
 C: {ADM} Project {P} has no Note Submitted rule.
@@ -364,7 +364,7 @@ AS: Yes
 AR: The disabled attribute and field text are DOM checks.
 SR: Priority High; bug 161954 greyed the option while editing.
 CL: Cancel the dialog.
-X: Observed 5.0.0.1172 (P3).
+X: Observed 5.0.0.1172 (P3). Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS on rule AI_QA_TEST_NSR_Rule01 and on "vin add note 222".
 
 ## Medium | Functional | Verify the Note Submitted radio becomes selectable again after the existing rule is deleted
 R: Rule; {RULE}
@@ -408,7 +408,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Default values are DOM input values.
 CL: Cancel the wizard.
-X: Observed 5.0.0.1172 2026-11-19 (probe P5).
+X: Observed 5.0.0.1172 2026-11-19 (probe P5). Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS on the New Rule dialog.
 ## Medium | Functional | Verify Title, Subtitle and Message can be edited and the edited values are saved
 R: Rule; {RULE}
 C: {ADM} Project {P} has no Note Submitted rule.
@@ -560,7 +560,7 @@ AS: Partial
 AR: The alert row is a DOM check after the Note is saved.
 SR: Priority Critical; this is the core purpose of the story (alert when a Note with the selected template is submitted).
 CL: Delete rule {RULE}; alert and Note remain.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS. One Info alert at 22:02 (Rule Title "Note Submitted Alert"); Activity item and Home Recent Alerts item arrived; Note found after save.
 ## High | Functional | Verify a new Note using another template does not trigger a rule limited to template A
 R: Rule; {RULE}; {NOTE}
 C: {ADM} Rule {RULE} saved with Save and Activate (Status Active) and Note Templates = {TA} only.
@@ -580,7 +580,7 @@ AS: Partial
 AR: Absence of an alert after a wait is a DOM check.
 SR: Priority High; template filtering is the only filter of this trigger.
 CL: Delete rule {RULE}.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS. Note B (other template) created no second alert after 70+ s.
 ## Critical | Functional | Verify a rule with no template triggers on any new Note
 R: Rule; {RULE}; {NOTE}
 C: {ADM} Rule {RULE} saved with Save and Activate (Status Active) and Note Templates = empty and recipient {REC}.
@@ -752,7 +752,7 @@ AS: Partial
 AR: Token list is DOM text; rendering depends on Note data.
 Q: Q-010
 CL: Delete rule {RULE}.
-X: Observed 5.0.0.1172 (P5): ten tokens. Bug 162156 names "Time, Speed, Location, Log, Lat"; the picker uses DATETIME, ADDRESS, LATITUDE; Log has no token. Q-010 token names answered; rendering open.
+X: Observed 5.0.0.1172 (P5): ten tokens. Bug 162156 names "Time, Speed, Location, Log, Lat"; the picker uses DATETIME, ADDRESS, LATITUDE; Log has no token. Q-010 token names answered; rendering open. Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): [EVENT] became "Note Submitted" and [ASSET] became the Note title in the alert text and Activity; DATETIME, ADDRESS, SPEED not exercised.
 
 @@ Note Submitted Alerts - Alert Center lists, filters and Alert Detail: the rows below contain the alert list and detail test cases (Info and Action lists, Note Submitted header filter, Rule filters, Alert Detail fields)
 
@@ -793,7 +793,7 @@ AS: Yes
 AR: Card label and count are DOM text (the label is cut to "Note Submi..." in the card; read the full text from the DOM or a tooltip).
 SR: Priority High; bug 161886 reported the header filter missing.
 CL: None - read-only.
-X: Observed 5.0.0.1172 (P8): card present, count 0 for Nov 2026 Month.
+X: Observed 5.0.0.1172 (P8): card present, count 0 for Nov 2026 Month. Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS. Card count 0 before and 1 after the trigger; All 71 to 72.
 
 ## Medium | Functional | Verify the Note Submitted filter count equals the number of listed results
 R: Alert; Alert Center > Info Alerts
@@ -813,7 +813,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Two numbers are read from DOM.
 CL: Clear the filter.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS for 1 result: card count 1, list 1 row (Alert Center Info Alerts).
 ## Medium | Functional | Verify the Rule Name Select and Rule Title Select filters offer the Note Submitted rule
 R: Alert; Alert Center > Info Alerts
 C: {ADM} A Note Submitted alert of rule {RULE} exists in the period.
@@ -836,7 +836,7 @@ AS: Partial
 AR: Filter options are DOM text.
 Q: Q-011
 CL: Clear the filters.
-X: Observed 5.0.0.1172 (P8): Rule Subtitle is a column, not a filter.
+X: Observed 5.0.0.1172 (P8): Rule Subtitle is a column, not a filter. Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PARTIAL. Rule Name Select lists AI_QA_TEST_NSR_Rule01; Rule Title Select not read.
 
 ## Medium | Functional | Verify Rule Name and Rule Title filters list only Note Submitted rules of the current project
 R: Alert; projects {P} and {P2}
@@ -894,7 +894,7 @@ Rd: Setup pending
 AS: Yes
 AR: Field labels are DOM text.
 CL: None - read-only.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS. Sections "Alert Collects" and "Battery History" are present.
 ## Medium | UI | Verify the Alert Detail shows the Attachments field with the attachment link
 R: Alert; rule {RULE}; a Note with an attached file (To be prepared by QA owner)
 C: {ADM} An alert from a Note with one attachment exists.
@@ -913,7 +913,7 @@ Rd: Setup pending
 AS: Partial
 AR: Field and link location are DOM checks.
 CL: None - read-only.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PARTIAL. Attachments section present ("There are no attachments yet on this Alert."); link not tested, no attachment.
 ## Medium | UI | Verify Additional Info of a Note Submitted alert shows only relevant information
 R: Alert; rule {RULE}
 C: {ADM} An alert of rule {RULE} exists.
@@ -941,17 +941,18 @@ U: Cleanup: none; no file is uploaded.
 S: @info
 S: Open the alert of rule "{RULE}" and look at the Attachments section.
 E: 1. The Attachments section shows the area "Drop a file to attach, or browse".
-E: 2. The section shows an Upload button.
+E: 2. NEEDS CLARIFICATION: Q-013 - an Upload button is shown (bug 162438); observed one blue bar "Drop a file to attach, or browse" and no separate Upload button.
 Src: R25 | sec 1, sec 7 (bug 162438)
 AE: 1=R25; 2=R25
 Ph: 3
-B: D
-DS: Defined
+B: NV
+DS: Needs clarification
 Rd: Setup pending
 AS: Yes
 AR: Texts and button are DOM checks.
 CL: None - nothing uploaded.
-
+Q: Q-013
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): drop bar with a "browse" link present; no separate Upload button seen.
 ## Low | Functional | Verify EP data in Alert Detail loads after assigning and unassigning the alert
 R: Alert; rule {RULE}
 C: {ADM} An Action Alert of rule {RULE} is Unassigned.
@@ -992,7 +993,7 @@ Rd: Setup pending
 AS: Partial
 AR: Icon name or class is a DOM check; visual shape needs a zoomed screenshot.
 CL: None - read-only.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS. Note icon in a blue circle; text "Note Submitted alert has been triggered from <Note title>."
 ## Medium | UI | Verify the Project Overview alert list shows the correct icon for a Note Submitted alert
 R: Alert; rule {RULE}
 C: {ADM} An alert of rule {RULE} exists in project {P}.
@@ -1029,7 +1030,7 @@ Rd: Setup pending
 AS: Partial
 AR: Icon is a DOM check; visual shape needs a zoomed screenshot.
 CL: None - read-only.
-
+X: Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS. "Note Submitted Alert 10:02 PM" with the Note icon.
 ## Medium | Functional | Verify the Recent Alerts Trigger filter lists Note Submitted and FEMA IPAWS
 R: Alert; Home > Recent Alerts
 C: {ADM} Home page, Recent Alerts widget.
@@ -1048,7 +1049,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Chip labels are DOM text.
 CL: None - read-only.
-X: Observed 5.0.0.1172 (P9). The popover also has Type (Info Alerts, Action Alerts) and Status (Unassigned, Assigned, Resolved) groups.
+X: Observed 5.0.0.1172 (P9). The popover also has Type (Info Alerts, Action Alerts) and Status (Unassigned, Assigned, Resolved) groups. Executed 2026-11-19 build 5.0.0.1172 (Reports\Note_Submitted_Trigger_Probe_20261119.md): PASS (earlier probe, nine chips).
 
 ## Medium | UI | Verify the Assign Alert activity of a Note Submitted alert shows the Note icon
 R: Alert; rule {RULE}

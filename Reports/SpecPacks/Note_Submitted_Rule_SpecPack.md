@@ -70,6 +70,15 @@ Project "00 Vu Web Plus Project 02/03/23 &" (id 15655), signed-in QA account. Re
 | P8 | Home > Recent Alerts filter popover: Type (Info Alerts, Action Alerts), Status (Unassigned, Assigned, Resolved), Trigger (nine chips incl. Note Submitted and FEMA IPAWS). |
 | P9 | Not probed (needs new data or sends): triggering, Alert Detail, Activity icons, emails, Custom Role, Subsite/SRA/RF. Build 5.0.0.1172 read from Avatar > About. |
 
+### 2B. Real trigger test 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead: "trigger thật luôn, gửi cho user của mình đang login")
+Full report: `ReportsNote_Submitted_Trigger_Probe_20261119.md`. Project "00 Vu Route 2" (id 20086, no rules before or after). Rule AI_QA_TEST_NSR_Rule01 (Note Submitted, template "Note Template from QA", Info Alert, Activity/Push and Email on, SMS off, recipient = signed-in user only), created and deleted in the session; Notes A (template of the rule) and B (another template) kept.
+| ID | Observation |
+|---|---|
+| P10 | Note A created: one Info alert within about 40 s (Alert Center Info 71 to 72, Note Submitted card 0 to 1; Trigger "Note Submitted", Rule Title and Subtitle "Note Submitted Alert"). Note B (other template): no second alert after 70+ s. |
+| P11 | Activity panel item "Note Submitted Alert" with Note icon and text "Note Submitted alert has been triggered from <Note title>." ([EVENT] = "Note Submitted", [ASSET] = Note title). Home > Recent Alerts shows the same item with the Note icon. Home > Recently Visited lists the opened Alert Detail. |
+| P12 | Alert Detail: title and message, button "Info Alert", Live Map, Device Info, Last Known Location Info, Alert Location Info, Additional Info (empty when the rule's Additional Info is empty), Alert Collects, Attachments ("There are no attachments yet on this Alert." and one blue bar "Drop a file to attach, or browse"; no separate Upload button), Battery History, Activity. |
+| P13 | Create with a project that has no Note Submitted rule: all nine radios selectable; Next enabled with Note Templates empty. Reopen after save keeps the template. Slow screens: project Alerts tab empty for about 20 s on first load; Alert Detail and the edit dialog fill after 15 to 20 s. Email delivery not verified (mailbox not opened). |
+
 ## 3. Behavior (action -> result)
 | ID | Action | Result | Req | Tag |
 |---|---|---|---|---|
@@ -119,6 +128,7 @@ Project "00 Vu Web Plus Project 02/03/23 &" (id 15655), signed-in QA account. Re
 | Q-010 | ANSWERED-OBS (token names); rendering open | Tokens: EVENT, ASSET, DATETIME, ADDRESS, LATITUDE, LONGITUDE, ALTITUDE, SPEED, HEADING, ACCURACY (P5). Bug 162156 names Time, Location, Log, Lat; these differ from the picker. |
 | Q-001, Q-005, Q-006, Q-008, Q-009 | OPEN | Not answerable without BA or new data. Q-006: KB note says a saved Operational Log raises the alert (163359); editing an existing Note is not defined (KB OQ-03). |
 | Q-011 (new) | OPEN | Bug 162045 names a "Rule Subtitle" filter; Alert Center has Rule Name Select and Rule Title Select only (P7). |
+| Q-013 (new) | OPEN | Bug 162438 expects an Upload button in Attachments; the build shows one blue "Drop a file to attach, or browse" bar and no separate button (P12). |
 | Q-012 (new) | OPEN | Should the Note Templates field say "All Note Templates" when everything is ticked (bug 162237)? |
 
 ## 7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
