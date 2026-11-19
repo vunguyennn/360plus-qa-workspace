@@ -578,6 +578,7 @@ knowledge/Export_Project_Data_UI_Notes.md	16	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Export_Project_Data_UI_Notes.md	19	Pitfalls
 knowledge/Export_Project_Data_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/Export_Project_Data_UI_Notes.md	27	Knowledge delta 2026-11-17 (build 5.0.0.1160, OBSERVED; CLAR-EPD-001)
+knowledge/Export_Project_Data_UI_Notes.md	36	Knowledge delta 2026-11-19 (real export, build 5.0.0.1172; report `Reports\Export_Project_Data_Real_Export_Probe_20261119.md`; status OBSERVED)
 knowledge/Favorites_SmartSearch_Manual_Notes.md	1	Favorites and Smart Search: manual checklist knowledge
 knowledge/Favorites_SmartSearch_Manual_Notes.md	5	Favorites
 knowledge/Favorites_SmartSearch_Manual_Notes.md	11	Smart Search
@@ -978,6 +979,11 @@ Reports/Claude_Code_QA_Tools_Recommendations.md	101	9. Installation priority
 Reports/Claude_Code_QA_Tools_Recommendations.md	107	10. Step-by-step setup plan (nothing executed yet)
 Reports/Claude_Code_QA_Tools_Recommendations.md	130	11. Open questions for you
 Reports/Claude_Code_QA_Tools_Recommendations.md	137	Sources
+Reports/Export_Project_Data_Real_Export_Probe_20261119.md	1	Export Project Data: real export probe, 2026-11-19 (build 5.0.0.1172)
+Reports/Export_Project_Data_Real_Export_Probe_20261119.md	5	What was done
+Reports/Export_Project_Data_Real_Export_Probe_20261119.md	11	Results
+Reports/Export_Project_Data_Real_Export_Probe_20261119.md	28	Findings
+Reports/Export_Project_Data_Real_Export_Probe_20261119.md	34	Data touched
 Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	1	Case Study — Missed dialog button alignment (PLUS-5791 Favorites > Rename)
 Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	5	Context (Bối cảnh)
 Reports/Lessons/Case_Study_PLUS-5791_Rename_Dialog_Alignment.md	8	What was missed
@@ -1135,15 +1141,18 @@ Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)
+Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	65	Round 3: real export 2026-11-19 (build 5.0.0.1172)
+Reports/SpecPacks/EPD_Claude/Bug_To_Case_Map_EPD.md	1	Bug to case map: Export Project Data (story 160235)
 Reports/SpecPacks/Export_Project_Data_SpecPack.md	1	Spec Pack: Projects > [Project] > Export Project Data (Story 160235, PLUS-4881 R5.0)
 Reports/SpecPacks/Export_Project_Data_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Export_Project_Data_SpecPack.md	50	2A. UI probe 2026-11-17, build 5.0.0.1160 (tag [UI 5.0.0.1160]; CLAR-EPD-001: QA lead asked to answer the open questions from the UI)
-Reports/SpecPacks/Export_Project_Data_SpecPack.md	66	3. Behavior (action -> result)
-Reports/SpecPacks/Export_Project_Data_SpecPack.md	78	4. Business logic and rules
-Reports/SpecPacks/Export_Project_Data_SpecPack.md	87	5. UX / layout
-Reports/SpecPacks/Export_Project_Data_SpecPack.md	93	6. Open questions
-Reports/SpecPacks/Export_Project_Data_SpecPack.md	108	7. Known bugs (all Closed except 162308 New; states as of the last ADO sync, VERIFIED-ADO 2026-11-13)
-Reports/SpecPacks/Export_Project_Data_SpecPack.md	111	10. QA knowledge
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	66	2B. Real export 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead: "lam buoc 1 va buoc 2")
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	76	3. Behavior (action -> result)
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	88	4. Business logic and rules
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	97	5. UX / layout
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	103	6. Open questions
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	127	7. Known bugs (all Closed except 162308 New; states as of the last ADO sync, VERIFIED-ADO 2026-11-13)
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	130	10. QA knowledge
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	1	Open Questions - Archive Device Log (DLA)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	12	Summary
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	21	Open Questions Register

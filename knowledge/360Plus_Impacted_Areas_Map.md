@@ -41,7 +41,7 @@ Notes: Project > Notes (Evidence); "+" offers Standard and Operational Log, and 
 Source: rules and device events. Lives in Alert Center, Project > Alerts, Home Recent Alerts, Activity, emails. Statuses Unassigned, Assigned, Resolved plus configured status; Assign to Me, Assign to User. See `Alert_Center_UI_Notes.md`.
 
 ### Export Project Data
-Entry: Projects list Quick Actions and the icon on every Project page. Touches: Security Roles > Project Actions, Export Templates, Settings > General Date and Time, Activity (package delivery), custom names. See `Export_Project_Data_UI_Notes.md`.
+Entry: Projects list Quick Actions and the icon on every Project page (Overview, Notes, Alerts and the others). Touches: Security Roles > Project Actions, Export Templates (Settings > Templates), Settings > General > Date & Time, Settings > Customize > Exports & Downloads (hash and password: Off still delivered through Activity on 1172, see bug 161747), Settings > Customize (custom names in modal and CSV headers), Activity (delivery item and snackbars), workspace types (Protect, Track hide sections; SRA, RF absent), Smart Search overlap, Dark Mode. Package: manifest.json, manifest.xml, folders Alerts/Notes/Project and one CSV per list (VERIFIED-UI 5.0.0.1172, 2026-11-19). See `Export_Project_Data_UI_Notes.md`.
 
 ### Device Log and Archive
 Entry: Manage > Devices > device > Log tab. Touches: Security Roles Devices > Archive, Audit Logs (Record Management), Reports (Device Select persists). See `Archive_Device_Log_UI_Notes.md`.

@@ -3,12 +3,15 @@ PREFIX: TC-EPD-
 SPEC: Export_Project_Data_SpecPack.md
 TOKEN: {PV} = 00 Vu Web Plus Project 02/03/23 &
 TOKEN: {P} = AI_QA_TEST_EPD_Project01
+TOKEN: {PR} = 00 Vu Route 2
 TOKEN: {PE} = AI_QA_TEST_EPD_Empty01
 TOKEN: {T} = AI_QA_TEST_EPD_Template01
 TOKEN: {ADM} = Signed in with the QA account whose role has Project Actions = All and can save export templates.
 TOKEN: {DL} = Downloading the package needs explicit QA approval (file name, source, size); do not commit exported content.
 MACRO: @proj = Click the Projects item in the application navigation (it shows the workspace Project Plural Name). || Click the project "{PV}" in the Projects list.
 MACRO: @projP = Click the Projects item in the application navigation (it shows the workspace Project Plural Name). || Click the project "{P}" in the Projects list.
+MACRO: @projR = Click the Projects item in the application navigation (it shows the workspace Project Plural Name). || Click the project "{PR}" in the Projects list.
+MACRO: @openR = @projR || Click the export icon button ("Export <Project Singular Name> Data") to the left of the Quick Actions menu.
 MACRO: @open = @proj || Click the export icon button ("Export <Project Singular Name> Data") to the left of the Quick Actions menu.
 MACRO: @openP = @projP || Click the export icon button ("Export <Project Singular Name> Data") to the left of the Quick Actions menu.
 MACRO: @toFormats = In "Data Sections", tick "Project Details". || Click "Next".
@@ -1268,12 +1271,12 @@ AE: 1=161747; 2=161747
 Ph: 2
 B: D
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
 AR: Needs the setting changed.
 SR: Priority High; wrong delivery path (161747).
 CL: Restore the setting; delete the file
-
+X: FAILED twice 2026-11-19 on 5.0.0.1172: Settings > Customize > Exports & Downloads "Hash & Password Protect files on export and download" was Off (manifest security flags false), yet each export showed the snackbar "Processing Download", then "Download available in activity feed", and the zip was delivered through Activity; no browser download. Candidate regression of Closed bug 161747; not filed (comment on the original bug only if the QA lead asks).
 ## High | Data | Verify the ZIP root contains manifest.json with the export metadata
 R: Project; {P}.
 C: {ADM}
@@ -1284,18 +1287,18 @@ S: Tick "Project Details" and "Devices", click "Next", tick "CSV" and click "Nex
 S: @zip
 S: Open manifest.json at the ZIP root.
 E: 1. manifest.json is at the root of the ZIP.
-E: 2. It contains the manifest version, export type, export timestamp, project metadata, security metadata (password protection and hashing status), included sections, file paths and record counts.
+E: 2. It contains manifestVersion, exportType, exportMethod, exportFormats, exportedAtUtc, security (passwordProtected, hashingEnabled), project (name, number), exportTemplate, includedSections, includedReports, generatedReports, summary and contents (path, recordCount per file).
 Src: R19 | sec 1
 AE: 1=R19; 2=R19
 Ph: 4
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Yes
 AR: JSON parse.
 SR: Priority High; manifest is the traceability index.
 CL: Delete the file
-X: Exact key names not asserted (example only in 160238; Q-003).
+X: Q-003 answered. Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): keys as listed in E2.
 
 ## High | Data | Verify manifest paths and record counts match the files in the ZIP
 R: Project; {P}.
@@ -1318,7 +1321,7 @@ AS: Yes
 AR: Scriptable comparison.
 SR: Priority High; mismatched counts break evidence traceability.
 CL: Delete the file
-
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): contents[] lists 4 paths with recordCount 1, 0, 2, 1 equal to the CSV data rows; PASS for that package.
 ## High | Data | Verify that with hashing enabled the manifest lists the algorithm and a hash per exported file
 R: Project; {P}; hashing On.
 C: {ADM}
@@ -1340,7 +1343,7 @@ AS: Yes
 AR: JSON check.
 SR: Priority High; evidence integrity.
 CL: Delete the file
-
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): with hashing Off the manifest shows security.hashingEnabled false and no hash fields; the Hash-On shape (algorithm key name, per-file hash) is not observed yet.
 ## Medium | Data | Verify the manifest names the Reference Template used
 R: Project; {P}; Export template {T}.
 C: {ADM}
@@ -1360,7 +1363,7 @@ Rd: Setup pending
 AS: Yes
 AR: JSON check.
 CL: Delete the file
-
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): without a Reference Template the key exportTemplate is null.
 ## Medium | Functional | Verify a large Select All export appears in Activity when complete
 R: Project; owner-prepared large project (To be prepared).
 C: {ADM}
@@ -1386,7 +1389,7 @@ Q: Q-004
 
 @@ Export Project Data - Package content: the rows below contain the Package content test cases (project, devices, map elements, collects, files, notes, warrants, targets, alerts, members, reports, date formats)
 
-## High | Data | Verify project/ contains the Project Details fields
+## High | Data | Verify Project/ contains the Project Details fields
 R: Project; {P} with Team, Description, Number, Field Office, Status, Start and End Date filled.
 C: {ADM}
 I: Sections = Project Details; CSV.
@@ -1394,8 +1397,8 @@ U: {DL} Cleanup: delete the file.
 S: @openP
 S: @toPreview
 S: @zip
-S: Open the file in project/.
-E: 1. project/ contains a file with the fields Team Name, Project Name, Project Description, Project Number, Field Office, Project Status, Start Date and End Date.
+S: Open the file in Project/.
+E: 1. Project/ contains a file with the fields Team Name, Project Name, Project Description, Project Number, Field Office, Project Status, Start Date and End Date.
 E: 2. The values equal the project Overview values.
 Src: R21 | sec 1
 AE: 1=R21; 2=R21
@@ -1407,7 +1410,7 @@ AS: Yes
 AR: File parse.
 SR: Priority High; project identity in evidence packages.
 CL: Delete the file
-
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): file Project/Project Details.csv, header "Team Singular","Project Singular Feg","Project Singular Feg Description","Project Singular Feg Number","Field Office","Project Singular Feg Status","Start Date","End Date" (custom names applied).
 ## Critical | Data | Verify devices/ contains exactly the project's devices with the Device List data
 R: Project; {P} with a known number of devices.
 C: {ADM}
@@ -1430,7 +1433,7 @@ AS: Yes
 AR: Compare-ExcelExport style comparison.
 SR: Priority Critical; wrong device data in evidence (162043, 161739).
 CL: Delete the file
-
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
 ## High | Data | Verify the devices export includes columns hidden in the Device List
 R: Project; {P}; one Device List column hidden by the tester (for example "Last Fix").
 C: {ADM}
@@ -1471,7 +1474,7 @@ Rd: Setup pending
 AS: Yes
 AR: File check.
 CL: Delete the file
-
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
 ## High | Data | Verify collects/ contains the collect media with original file names
 R: Project; {P} with one collect that has a media file (name recorded).
 C: {ADM}
@@ -1491,7 +1494,7 @@ AS: Partial
 AR: Media opening is manual.
 SR: Priority High; media missing from package (161948).
 CL: Delete the file
-
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
 ## High | Data | Verify the collects export is limited to the current project
 R: Project; {P}; another project with collects exists in the workspace.
 C: {ADM}
@@ -1533,8 +1536,8 @@ AS: Partial
 AR: File opening manual.
 SR: Priority High; evidence files must be intact.
 CL: Delete the file
-
-## Medium | Data | Verify notes/ contains all note fields even with hidden list columns
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
+## Medium | Data | Verify Notes/ contains all note fields even with hidden list columns
 R: Project; {P} with one note; one Notes list column hidden.
 C: {ADM}
 I: Sections = Notes; CSV.
@@ -1543,7 +1546,7 @@ S: @projP
 S: Open the Notes tab, hide one column and record its name.
 S: Click the "Export Project Data" icon button, tick "Notes", click "Next", tick "CSV" and click "Next".
 S: @zip
-E: 1. notes/ contains the note with the Notes List export fields, including the hidden column recorded in step 3.
+E: 1. Notes/ contains the note with the Notes List export fields, including the hidden column recorded in step 3.
 Src: R20, R21 | sec 1
 AE: 1=R20,R21
 Ph: 4
@@ -1553,7 +1556,7 @@ Rd: Setup pending
 AS: Yes
 AR: Header check.
 CL: Show the column; delete the file
-
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): file Notes/Notes.csv, header Title, Type, Note, Created By, Created, Last Update; list-column visibility not tested.
 ## Medium | Data | Verify warrants/ contains the project's warrants
 R: Project; {P} with one warrant.
 C: {ADM}
@@ -1572,7 +1575,7 @@ Rd: Setup pending
 AS: Yes
 AR: File check.
 CL: Delete the file
-
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
 ## High | Data | Verify targets/ contains the target list plus images/ and files/
 R: Project; {P} with one target that has an image and a file.
 C: {ADM}
@@ -1593,8 +1596,8 @@ AS: Partial
 AR: Opening manual.
 SR: Priority High; target evidence structure.
 CL: Delete the file
-
-## High | Data | Verify alerts/ contains Info and Action alerts in the Alert List column order
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
+## High | Data | Verify Alerts/ contains Info and Action alerts in the Alert List column order
 R: Project; {P} with one Info alert and one Action alert.
 C: {ADM}
 I: Sections = Alerts; CSV.
@@ -1603,7 +1606,7 @@ S: @projP
 S: Open the project's alert list and record the column order.
 S: Click the "Export Project Data" icon button, tick "Alerts", click "Next", tick "CSV" and click "Next".
 S: @zip
-E: 1. alerts/ contains Info Alerts and Action Alerts data.
+E: 1. Alerts/ contains Info Alerts and Action Alerts data.
 E: 2. The column order equals the order recorded in step 3.
 Src: R21, 161748 | sec 1, sec 7
 AE: 1=R21; 2=161748
@@ -1615,7 +1618,7 @@ AS: Yes
 AR: Header comparison.
 SR: Priority High; alert evidence content.
 CL: Delete the file
-
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): Alerts/InfoAlerts/Info Alert List.csv (25 columns) and Alerts/ActionAlerts/Action Alert List.csv (header only when empty); the column-order comparison with the list is not done.
 ## Medium | Time-Format | Verify alert Date/Time values include the UTC offset like the Alert List
 R: Project; {P} with one alert.
 C: {ADM}
@@ -1654,7 +1657,7 @@ Rd: Setup pending
 AS: Yes
 AR: File check.
 CL: Delete the file
-
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
 ## High | Data | Verify reports/ contains only the selected reports
 R: Project; {P} with device activity in the project period.
 C: {ADM}
@@ -1675,7 +1678,7 @@ AS: Yes
 AR: File list check.
 SR: Priority High; unselected reports must not be generated.
 CL: Delete the file
-
+X: Q-018: observed folders are Title Case (Project/, Notes/, Alerts/InfoAlerts/); the lowercase folder name in this case comes from the task text, check the real name on the first export of this section.
 ## High | Data | Verify a Specific devices filter limits report rows to the selected device
 R: Project; {P} with two devices that have Events.
 C: {ADM}
@@ -2043,3 +2046,292 @@ AR: Format check.
 CL: None - read-only
 Q: Q-011 (answered)
 X: Clarification: CLAR-EPD-001 (QA lead 2026-11-17: answer open questions from the UI) - observed on 5.0.0.1160, project "00 Vu Web Plus Project 02/03/23 &", not BA-approved. No separate "Export Report History" screen exists; the bugs refer to the History report inside the export package (162496 title). {DL}
+
+@@ Export Project Data - Package structure observed on build 1172: the rows below contain the real-package test cases (ZIP name, folders, manifest.json, manifest.xml, CSV layout, empty section, Preview banners)
+
+## High | Data | Verify the ZIP file name follows the timestamp, user name and Project pattern
+R: Project; {PR} (existing QA project, ten records or fewer).
+C: {ADM}
+I: Sections = Alerts, Notes, Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Read the ZIP file name and the exportedAtUtc value in manifest.json.
+E: 1. The file name is the local export time as yyyy_MM_ddTHH_mm_ss, then the signed-in user's display name, then "_Project.zip".
+E: 2. The time in the name is the user's local time; manifest.json exportedAtUtc is the same moment in UTC.
+Src: R19, P13 | sec 1, sec 2B
+AE: 1=R19,P13; 2=R19,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Name pattern is a string check.
+SR: Priority High; the name is the only file identifier in Activity.
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): "2026_11_18T22_16_02_<user name>_Project.zip" with exportedAtUtc "2026-11-19T04:16:02Z" (UTC-6 workspace time). The pattern is observed only; no requirement text names it.
+
+## Critical | Data | Verify the package holds manifest.json, manifest.xml and the four CSV files for Alerts, Notes and Project Details
+R: Project; {PR}; one Info alert, two Notes, no Action alert.
+C: {ADM}
+I: Sections = Alerts, Notes, Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+E: 1. The ZIP root holds manifest.json and manifest.xml and the folders Alerts, Notes and Project.
+E: 2. The files are Alerts/InfoAlerts/Info Alert List.csv, Alerts/ActionAlerts/Action Alert List.csv, Notes/Notes.csv and Project/Project Details.csv, and nothing else.
+Src: R19, R21, P13 | sec 1, sec 2B
+AE: 1=R19,P13; 2=R21,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: File listing is a script check.
+SR: Priority Critical; the structure is the contract of the package.
+Q: Q-018
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): exactly these six entries. R21 names lowercase folders (project/, notes/, alerts/); the build uses Title Case.
+
+## High | Data | Verify manifest.json keys and values for the Alerts, Notes and Project Details package
+R: Project; {PR}.
+C: {ADM}
+I: Sections = Alerts, Notes, Project Details; CSV; no Reference Template.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open manifest.json.
+E: 1. manifestVersion is "1.0", exportType is "project-data-export", exportMethod is "custom-selection" and exportFormats is ["CSV"].
+E: 2. security.passwordProtected and security.hashingEnabled equal the workspace setting (false when "Hash & Password Protect files on export and download" is Off).
+E: 3. project.name is "00 Vu Route 2" and project.number is "222"; exportTemplate is null; includedSections is ["Alerts","Notes","Project Details"]; includedReports and generatedReports are empty.
+E: 4. summary.generatedFiles is 4 and contents lists 4 paths.
+Src: R19, P13 | sec 1, sec 2B
+AE: 1=R19,P13; 2=R19,P13; 3=R19,P13; 4=R19,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: JSON parse.
+SR: Priority High; manifest is the traceability index.
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): all values as in E. Q-003 answered for the Hash-Off shape.
+
+## Medium | Data | Verify manifest.json contents lists each file with the record count of its rows
+R: Project; {PR}.
+C: {ADM}
+I: Sections = Alerts, Notes, Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Count the data rows of each CSV and compare with contents in manifest.json.
+E: 1. recordCount is 1 for Info Alert List.csv, 0 for Action Alert List.csv, 2 for Notes.csv and 1 for Project Details.csv.
+Src: R19, P13 | sec 1, sec 2B
+AE: 1=R19,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row counts are scriptable.
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): counts 1, 0, 2, 1 equal the rows.
+
+## Medium | Data | Verify manifest.xml lists the source files and the security flags
+R: Project; {PR}.
+C: {ADM}
+I: Sections = Alerts, Notes, Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open manifest.xml.
+E: 1. The root element Metadata holds CreatedDate (MMddyyyy local date), SourceFiles with the five file paths (manifest.json and the four CSV files), HashingEnabled and PasswordProtected, both False when the setting is Off.
+Src: R19, P13 | sec 1, sec 2B
+AE: 1=R19,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: XML parse.
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): CreatedDate 11182026. manifest.xml is not named in the task text (R19 names manifest.json only).
+
+## Medium | Data | Verify each CSV is UTF-8 with a byte order mark, one header row and quoted fields
+R: Project; {PR}.
+C: {ADM}
+I: Sections = Alerts, Notes, Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open Project Details.csv, Notes.csv and Info Alert List.csv in a text editor.
+E: 1. Each file starts with a UTF-8 byte order mark and one header row.
+E: 2. Every header and value is wrapped in double quotes.
+Src: R20, P13 | sec 1, sec 2B
+AE: 1=P13; 2=P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Byte check.
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): BOM present, all fields quoted. Observed only; no requirement text.
+
+## Medium | Data | Verify Project Details.csv columns use the customised names and the project values
+R: Project; {PR} (Project Number 222, Field Office 333, Status Active, Start Date 2026-11-04, no End Date).
+C: {ADM}
+I: Sections = Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open Project/Project Details.csv and compare with the Details tab of the project.
+E: 1. The header is Team Singular, Project Singular Feg, Project Singular Feg Description, Project Singular Feg Number, Field Office, Project Singular Feg Status, Start Date, End Date (workspace custom names).
+E: 2. The row shows the team "00 Projets Fermés et Archivés", project "00 Vu Route 2", number "222", field office "333", status "Active", start date 2026-11-04 and an empty end date.
+Src: R21, R22, P13 | sec 1, sec 2B
+AE: 1=R21,R22,P13; 2=R21,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Cell compare.
+SR: Priority Medium; customised names were a bug source (161737).
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): header and row as in E.
+
+## Medium | Data | Verify Notes.csv lists every note of the project with Title, Type, Note, Created By, Created and Last Update
+R: Project; {PR}; Notes AI_QA_TEST_NSR_NoteA and AI_QA_TEST_NSR_NoteB (kept from TC-NSR).
+C: {ADM}
+I: Sections = Notes; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Notes", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open Notes/Notes.csv and compare with the Notes tab.
+E: 1. The header is Title, Type, Note, Created By, Created, Last Update.
+E: 2. Two rows exist, for AI_QA_TEST_NSR_NoteA (Standard, text "QA Test") and AI_QA_TEST_NSR_NoteB (Standard), created 2026-11-18, Last Update empty.
+Src: R20, R21, P13 | sec 1, sec 2B
+AE: 1=R21,P13; 2=R20,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Cell compare.
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): header and rows as in E. The text of Note B is template content with unresolved tokens, as in the Notes list.
+
+## Medium | Data | Verify Info Alert List.csv has 25 columns and one row per Info alert with the UTC offset in Date and Time
+R: Project; {PR}; one Info alert of rule AI_QA_TEST_NSR_Rule01 (deleted rule; alert kept from TC-NSR).
+C: {ADM}
+I: Sections = Alerts; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open Alerts/InfoAlerts/Info Alert List.csv and compare with the project's Info Alerts list.
+E: 1. The header has 25 columns from Trigger to Boundary Radius, including Rule Name, Rule Title, Rule SubTitle, Message, Date and Time, Recipient Names, Recipient Emails and Recipient Mobile Numbers.
+E: 2. One row shows Trigger "Note Submitted", Rule Name "AI_QA_TEST_NSR_Rule01", Message "Note Submitted alert has been triggered from AI_QA_TEST_NSR_NoteA." and Date and Time "2026-11-18 22:02 (UTC-6.00) Central Standard Time".
+Src: R21, L2, P13 | sec 1, sec 4, sec 2B
+AE: 1=R21,P13; 2=L2,P13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Cell compare.
+SR: Priority Medium; offset format was a bug source (161935).
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): header and row as in E. The column order versus the on-screen list is not compared.
+
+## Medium | Data | Verify an empty alert type still gets a header-only CSV and recordCount 0
+R: Project; {PR} (no Action alert).
+C: {ADM}
+I: Sections = Alerts; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Alerts", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Open Alerts/ActionAlerts/Action Alert List.csv and its entry in manifest.json.
+E: 1. The file exists with the header row only (27 columns starting with Status) and no data row.
+E: 2. Its manifest recordCount is 0.
+Src: R19, R21, P13 | sec 1, sec 2B
+AE: 1=R21,P13; 2=R19,P13
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: File and count checks.
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): header only, recordCount 0.
+
+## Medium | Data | Verify date cells in Project Details.csv and Notes.csv carry no leading space
+R: Project; {PR}.
+C: {ADM}
+I: Sections = Notes, Project Details; CSV.
+U: {DL} Cleanup: delete the file.
+S: @openR
+S: Tick "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: @zip
+S: Read the Start Date cell of Project Details.csv and the Created cell of Notes.csv in a text editor.
+E: 1. NEEDS CLARIFICATION: Q-016 - the date cells hold the date only (2026-11-04, 2026-11-18); the build writes a leading space inside the quotes (" 2026-11-04").
+Src: R20, P13 | sec 1, sec 6
+AE: 1=R20,Q-016
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Cell text is a string check.
+Q: Q-016
+CL: Delete the downloaded file.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): Start Date " 2026-11-04" and Created " 2026-11-18" with a leading space. Bug 162264 removed extra whitespace in the Report Location column only. Not called a defect until the list export and BA are compared.
+
+## Medium | UI | Verify the Preview shows the Ready banner when only Project Details is selected with CSV
+R: Project; {PR}.
+C: {ADM}
+I: Sections = Project Details; CSV.
+U: Cleanup: Cancel the dialog; nothing exported.
+S: @openR
+S: @toPreview
+E: 1. The banner reads "Ready to export" with "No issues detected." and Export is enabled.
+Src: R16, P15 | sec 1, sec 2B
+AE: 1=R16,P15
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Banner text is DOM text.
+CL: Cancel the dialog.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): banner as in E.
+
+## Medium | UI | Verify the Preview warning when one selected alert type has no data while the other has data
+R: Project; {PR} (one Info alert, no Action alert).
+C: {ADM}
+I: Sections = Alerts, Notes, Project Details; CSV.
+U: Cleanup: Cancel the dialog; nothing exported.
+S: @openR
+S: Tick "Alerts", "Notes" and "Project Details", click "Next", tick "CSV" and click "Next".
+S: Read the banner at the top of the Preview step.
+E: 1. NEEDS CLARIFICATION: Q-017 - the banner is Ready, or the warning names Action Alerts only; the build shows a Warning "Some selected items have no exportable data. ... such as Alerts in Data Configuration, may be empty." although the package holds one Info alert.
+Src: R16, P15 | sec 1, sec 6
+AE: 1=R16,Q-017
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Banner text is DOM text.
+Q: Q-017
+CL: Cancel the dialog.
+X: Observed 2026-11-19 build 5.0.0.1172, project "00 Vu Route 2" (real export, Reports\Export_Project_Data_Real_Export_Probe_20261119.md): Warning shown; the exported package had Info Alert List 1 row and Action Alert List 0 rows. R16 says the message names only the affected items.

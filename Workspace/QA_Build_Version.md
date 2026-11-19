@@ -52,3 +52,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-ROUTE Round 2 probe (Q-004/005/006/011), re-read at end of probe |
 | 2026-11-17 ICT | 5.0.0.1160 | Claude (Avatar > About) | TC-EPD open-question probe (Export Project Data), page reload mid-probe, build re-read unchanged |
 | 2026-11-19 ICT | 5.0.0.1172 | Claude (Avatar > About) | TC-NSR (Note Submitted rule, story 161200) open-question UI probe, read-only |
+| 2026-11-19 ICT | 5.0.0.1172 | Claude (Avatar > About) | TC-EPD real export (Export Project Data, project 00 Vu Route 2): build unchanged since the TC-NSR run earlier the same day |

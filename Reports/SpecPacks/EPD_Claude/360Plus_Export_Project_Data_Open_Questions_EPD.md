@@ -61,3 +61,14 @@ Most of these can be answered by a read-only UI probe (Q-001, Q-005, Q-006 up to
 | Q-015 NEW | OPEN | Edit on Data Configuration keeps the old scroll position. | 052 |
 
 Counts after round 2: 97 cases, 7 NEED VERIFICATION (TC-EPD-034, 047, 052, 058, 065, 087, 096); validator 39/39 PASS. Data touched: none saved (all dialogs cancelled). To finish Q-002/Q-003 one ZIP download of project "00 Vu Web Plus Project 02/03/23 &" (Project Details + Notes + one report, CSV + KML) is needed, with your approval.
+
+## Round 3: real export 2026-11-19 (build 5.0.0.1172)
+Report `Reports\Export_Project_Data_Real_Export_Probe_20261119.md`. Q-003 (manifest key names, ZIP name) is answered for the Hash-Off shape (P13, P14); the Hash-On shape stays open. New questions:
+
+| Q | Question | Affected cases | Answer | Status |
+|---|---|---|---|---|
+| Q-016 | Leading space in date cells of Project Details.csv and Notes.csv (" 2026-11-04")? | TC-EPD-108 | Observed in the real export (P16); bug 162264 only covered Report Location. | OPEN (BA) |
+| Q-017 | Which Preview banner when one selected alert type has no data but the other has? | TC-EPD-110 | Build shows Warning naming Alerts although 1 Info alert exists (P15). | OPEN (BA) |
+| Q-018 | Folder names: lowercase in R21 or Title Case as built? | TC-EPD-099 and cases 066-078 | Build uses Title Case (P13). | OPEN (BA) |
+
+Suite now 110 cases (13 new, TC-EPD-098 to 110, group "Package structure observed on build 1172"); validator 39/39. Case TC-EPD-060 (hash setting Off, direct download) FAILED twice: delivery went through Activity (P12); candidate regression of Closed bug 161747, not filed.

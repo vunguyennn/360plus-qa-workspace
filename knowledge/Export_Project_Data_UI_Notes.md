@@ -32,3 +32,8 @@ SOURCE: `Reports/SpecPacks/Export_Project_Data_SpecPack.md` section 2A (P1-P11);
 - NEW: Preview does not block Log/Alerts/Notes + KML (format matrix still unknown).
 - NEW (defect candidates, not filed): Duration tooltip date one day off (2024-01-01 vs 2023-12-31); "1 sections selected"; tooltip copy "we will/it is".
 - NEW: Export permission = Project role > Project row > Actions > Custom "Export <Project Singular Name> Data".
+
+## Knowledge delta 2026-11-19 (real export, build 5.0.0.1172; report `Reports\Export_Project_Data_Real_Export_Probe_20261119.md`; status OBSERVED)
+- CONFIRMS: Ready banner for a data-bearing section; manifest.json at the root with project, sections and record counts; custom names in the Project Details.csv header; alert date with UTC offset; Hash-Off manifest has no hash fields (bug 162775).
+- NEW: ZIP name `yyyy_MM_ddTHH_mm_ss_<user>_Project.zip` (local time); manifest.xml exists; folders are Title Case (Alerts/InfoAlerts, Alerts/ActionAlerts, Notes, Project) and CSV names are `Info Alert List.csv`, `Action Alert List.csv`, `Notes.csv`, `Project Details.csv`; empty list gets a header-only CSV; CSV are UTF-8 with BOM and fully quoted; manifest.json key list in the Spec Pack P14; the setting lives in Settings > Customize > Exports & Downloads.
+- DIFFERS: with "Hash & Password Protect files on export and download" Off the package is delivered through Activity (blue "Processing Download", green "Download available in activity feed"), not directly (twice); R17 and bug 161747 say direct download. Candidate regression, not filed. Date cells carry a leading space (Q-016). Preview Warning names Alerts although Info alerts have data (Q-017). R21 lowercase folder names differ from the build (Q-018).

@@ -63,6 +63,16 @@ Project "00 Vu Web Plus Project 02/03/23 &" (id 15655), QA account with Project 
 | P10 | Security Roles: Project role > "Project Plural Singu" row > Actions (All/Custom/None); Custom opens "Project Singular Feg Actions" with one action "Export Project Singular Feg Data" (default No). No separate permission for saving export templates found in Site or Project role tables (Q1 open). |
 | P11 | No "Export Report History" screen; bugs 162185/162496 concern the History report inside the export package. |
 
+### 2B. Real export 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead: "lam buoc 1 va buoc 2")
+Full report: `Reports\Export_Project_Data_Real_Export_Probe_20261119.md`. Project "00 Vu Route 2" (id 20086; 2 Notes, 1 Info alert, no Action alert), QA account, sections Alerts + Notes + Project Details (first run) and Project Details (second run), CSV. One package downloaded (2.6 KB), read, deleted; the second package stays in Activity, not downloaded. No template saved, no setting changed.
+| ID | Observation |
+|---|---|
+| P12 | Delivery: after Export the snackbar "Processing Download" (blue) then "Download available in activity feed" (green); an Activity item "Download available" with the file name; no browser download. This happened twice while Settings > Customize > Exports & Downloads "Hash & Password Protect files on export and download" was Off (toggle off, manifest security flags false). R17 and bug 161747 expect a direct download in this state. |
+| P13 | File name pattern `yyyy_MM_ddTHH_mm_ss_<user display name>_Project.zip` in workspace local time (UTC-6) while manifest exportedAtUtc is UTC. Not password protected. Root: manifest.json, manifest.xml, folders Alerts (InfoAlerts, ActionAlerts), Notes, Project. Files: Info Alert List.csv (25 columns), Action Alert List.csv (27 columns, header only, recordCount 0), Notes.csv (6 columns), Project Details.csv (8 columns, custom names in the header). All CSV start with a UTF-8 byte order mark and quote every field. |
+| P14 | manifest.json keys: manifestVersion "1.0", exportType "project-data-export", exportMethod "custom-selection", exportFormats, exportedAtUtc, security{passwordProtected, hashingEnabled}, project{name, number}, exportTemplate (null without template), includedSections, includedReports, generatedReports, summary{reportsIncluded, reportsGenerated, generatedFiles}, contents[{path, recordCount}]. manifest.xml: Metadata with CreatedDate (MMddyyyy), SourceFiles (5), HashingEnabled, PasswordProtected. recordCount values 1, 0, 2, 1 equal the CSV rows. No hash or algorithm fields with hashing Off (matches bug 162775). |
+| P15 | Preview banner: Alerts + Notes + Project Details gave a Warning "Some selected items have no exportable data" naming Alerts although the package holds 1 Info alert (Action alerts are empty); Project Details only gave "Ready to export / No issues detected." |
+| P16 | Date cells: Project Details.csv Start Date " 2026-11-04" and Notes.csv Created " 2026-11-18" carry a leading space inside the quotes; Info Alert Date and Time "2026-11-18 22:02 (UTC-6.00) Central Standard Time" has the offset. Setting location: Settings > Customize > Exports & Downloads. |
+
 ## 3. Behavior (action -> result)
 | ID | Action | Result | Req | Tag |
 |---|---|---|---|---|
@@ -104,6 +114,15 @@ Project "00 Vu Web Plus Project 02/03/23 &" (id 15655), QA account with Project 
 | Q9 | Which Project Detail pages must show the export icon (161653 "applicable pages")? | R2 |
 | Q10 | Dark Mode warning text colour / contrast target (161743). | X1 |
 | Q11 | Where is the project "Export Report History" view (162185, 162496)? | L4 |
+
+**Status after the real export (build 5.0.0.1172, 2026-11-19, section 2B):**
+| Q | Status | Answer |
+|---|---|---|
+| Q3 / Q-003 | ANSWERED-OBS (Hash Off) | manifest.json keys and ZIP name pattern in P13, P14. Hash-On shape (algorithm key, per-file hash) not observed. |
+| Q-016 (new) | OPEN | Leading space in date cells (P16): intended? |
+| Q-017 (new) | OPEN | Warning banner names Alerts while Info alerts have data (P15): which wording is expected when only one alert type is empty? |
+| Q-018 (new) | OPEN | R21 names lowercase folders; the build uses Title Case (P13). Which spelling is the contract? |
+| 161747 | CANDIDATE REGRESSION | Delivery with the hash setting Off goes through Activity (P12), twice. Closed bug; comment on it only if the QA lead asks. |
 
 ## 7. Known bugs (all Closed except 162308 New; states as of the last ADO sync, VERIFIED-ADO 2026-11-13)
 Closed bugs are regression candidates (not exclusions). 162308 New: skip only its exact scenario (Select All large export to Activity). IDs: 161555, 161569, 161571, 161578, 161580, 161581, 161582, 161584, 161587, 161588, 161589, 161591, 161594, 161641, 161644, 161645, 161647, 161653, 161665, 161711, 161723, 161726, 161729, 161733, 161735, 161737, 161739, 161743, 161745, 161747, 161748, 161823, 161828, 161847, 161848, 161853, 161857, 161865, 161867, 161899, 161900, 161902, 161904, 161906, 161928, 161935, 161943, 161948, 162001, 162043, 162073, 162093, 162185, 162201, 162264, 162267, 162288, 162496, 162516, 162658; New: 162308.
