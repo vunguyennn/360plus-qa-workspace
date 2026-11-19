@@ -47,3 +47,18 @@ Full-case round (3 entries A/B/C, 3 revisions on A):
 | Table vs export row count | FAIL (163965) |
 | Export order | FAIL (163966) |
 NOT TESTED: entries with Collects/media (project has none), filter dialog, alias vs real name on revision rows, date format preference, Edit of Previous Revision row (no menu shown).
+
+## Update 2 (build 5.0.0.1183, drift from 1182 at about 03:34 CST): remaining cases
+Rechecked on 1183: 163964 (blank Note), 163965 (extra blank Previous Revision for never-edited entry D; table 11 rows vs export 7), 163966 (export order) all still reproduce.
+New bug 163968: table Date & Time of Current and Previous Revision rows shows the entry creation time for every row (entry A all 03:19) while the 163946 example and the export give each version its own time (A v3 03:27, v2 03:22, v1 03:19). Found after the QA lead compared the UI with the requirement example. State New, assigned vunguyen@appvity.com, Related 163946/163965, parent 162320, evidence verified. Comment added to 163965 (unchecked table also shows creation time).
+| Remaining case | Result |
+|---|---|
+| Filter panel (Creator, Date Range, Media Type) with Previous Revisions checked | PASS: Non Media keeps rows; Audio gives "No results found" |
+| Click / right-click on Previous Revision row | PASS (no menu, no action; matches mockup) |
+| Pagination with revision rows | PASS: "1 - 10 of 11", page 2 "11 - 11 of 11" (revisions of one entry can split across pages) |
+| Alias on revision rows | PASS: Previous Revision rows show alias "Cyclone" (real name only before the note is first saved) |
+| Date/time preference (24-hour off, seconds on) | Table and export ignore it (still YYYY/MM/DD HH:mm, no seconds); example shows MM/DD/YYYY hh:mm:ss AM/PM. NEEDS BA (closed bug 163454 removed seconds from export). Preference restored to 24-hour on. |
+| Collects / media on entries | NOT TESTED: project has no Collects; "Add from Collects" shows nothing, "Upload New Collect" needs the native file dialog |
+| First tick of checkbox after opening dialog | Intermittent on 1182 (no revision rows until untick/tick); not seen on 1183 |
+| Sort order vs mockup | newest first (matches example, differs from Figma) |
+Cleanup: test note AI_QA_TEST_REV_163946 left in project 00 Vu Route 2; Date & Time preference restored; nothing else changed.
