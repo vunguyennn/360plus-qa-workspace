@@ -5,13 +5,12 @@ Suite: `360Plus_Routes_Test_Cases_V3_5_Round3_20261119.xlsx` (85 cases). Site: h
 ## Summary
 | Result | Count | Cases |
 |---|---|---|
-| PASS | 70 | includes 035, 075, 076 run after the first pass |
+| PASS | 72 | includes 035, 075, 076, 077, 078 run after the first pass |
 | PASS_DISPLAY | 4 | 050, 051, 056, 057 (slider label shows the value; committed value not re-read) |
 | PASS_OBSERVED | 2 | 034, 040 (assertion 2 = known deviation Q-003 / Q-006) |
 | PARTIAL | 2 | 008, 054 |
 | FAIL (test case wrong or UI differs) | 4 | 002, 025, 037, 053 |
 | BLOCKED | 1 | 006 (fixture missing; preparation now in Test Data) |
-| NOT TESTED | 2 | 077, 078 (entry steps verified, rename/Save not executed) |
 
 ## Test cases that are wrong or need a fix
 | Case | Problem | Suggested fix |
@@ -120,8 +119,8 @@ Observed and consistent with the cases: 034 (no preview before Create), 040 (tra
 | TC-ROUTE-074 | PASS | "Add next destination" offered after the first destination |
 | TC-ROUTE-075 | PASS | Click an end marker of a route on the main map (scope ticked in the Control Panel), popup offers "Edit Details" and "Manage Map Element"; Edit Route opens with Details, Route, Access, name filled, method cards greyed, Next enabled (run on an existing route, cancelled) |
 | TC-ROUTE-076 | PASS | Edit Route step 2 shows the saved destinations, style, thickness, colour and transparency; step 3 shows the tree expanded to the saved subsite with its radio checked and Save enabled (existing route, cancelled) |
-| TC-ROUTE-077 | NOT_TESTED | Entry steps verified; the temporary name and Cancel were not executed |
-| TC-ROUTE-078 | NOT_TESTED | Entry steps verified; rename and Save were not executed |
+| TC-ROUTE-077 | PASS | On route 066 (main map, end marker, Edit Details): Name replaced by AI_QA_TEST_ROUTE_077_TEMP, Cancel closes the panel; 064, 065, 066 keep their names, no TEMP route listed |
+| TC-ROUTE-078 | PASS | On route 064: Name changed to AI_QA_TEST_ROUTE_078_UPDATED, Next, Next, Save; the panel closes and Manage > Map Elements lists AI_QA_TEST_ROUTE_078_UPDATED (Route, Access 00 API - SV Subsite 1). The site stalled for about a minute right after (loading skeletons), then recovered |
 | TC-ROUTE-079 | PASS | Assertion 1: Dash Dot kept after reload, Overview draws dash-dot. Assertion 2: main map shows dashed, dotted and dash-dot saved routes with their styles (visual, Vietnam area) |
 | TC-ROUTE-080 | PASS | Menu: Move, Share, Tags, Delete (no Edit) |
 | TC-ROUTE-081 | PASS | Dialog "Move AI_QA_TEST_ROUTE_064" with "Subsite Singular & Project Singular Feg" and Type columns, current subsite radio checked, Cancel/Save; Cancel moves nothing (route name differs from the case: fixture 064) |
@@ -132,5 +131,6 @@ Observed and consistent with the cases: 034 (no preview before Create), 040 (tra
 
 ## Update after review (2026-11-19, later)
 - ADO bug 163970 (Active, assigned Vinh Tran, Found In 1182): reproduced on 5.0.0.1183 with the dialog collapsed and expanded; comment posted with the two screenshots (`Reports\Evidence_163970\`) and a mention of Vinh Tran. State, priority, severity, tags and links were not changed. Note: the Repro Steps of that bug contain the test account password in clear text; it should be removed by the bug owner.
+- 077 and 078 were run later on routes 066 and 064 (both PASS); route 064 is now named AI_QA_TEST_ROUTE_078_UPDATED.
 - Test cases revised in `360Plus_Routes_Test_Cases_V3_5_Round3_20261119.xlsx` (39 cases, each with a Clarification line in Note): 002, 008, 029, 037, 053, 054 (Expected or steps), 025-035/059/060/062 (query "Bayfront Park Miami"), 075-078 (new entry steps), and Test Data preparation for 006, 064-071, 075-085.
 - Edit Route entry: click an end marker of the route on the main map, then "Edit Details" in the popup (the line itself gives no popup; the route's scope must be ticked in the Control Panel filter).

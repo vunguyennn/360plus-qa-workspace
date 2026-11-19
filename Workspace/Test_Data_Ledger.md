@@ -72,3 +72,4 @@ Templates: "Vu - Question Easy - PDF" adds 21 recipients (remove before sending)
 | 2026-11-19 | Project `AI_QA_TEST_ROUTE_DEFAULTS_20261119` (id 27400, team 00 Bi Team), build 5.0.0.1183, route `AI_QA_TEST_ROUTE_DEFAULTS_A` (Dallas -> Austin) | Created to read Map Elements list defaults (10 per page, Name ascending) | KEPT (evidence) |
 | 2026-11-19 | Routes AI_QA_TEST_ROUTE_064, _065 (description set), _066 in 00 API - SV Subsite 1, build 5.0.0.1183 (TC-ROUTE dry run); AI_QA_TEST_ROUTE_085 created and deleted | Fixtures for the dry run | 064/065/066 KEPT (evidence), 085 DELETED |
 | 2026-11-19 | Wizards for bug 163970 evidence and TC-ROUTE-035 (AI_QA_TEST_ROUTE_163970, _035) | Cancelled, nothing saved | CLOSED |
+| 2026-11-19 | Route AI_QA_TEST_ROUTE_064 renamed to AI_QA_TEST_ROUTE_078_UPDATED (case 078), build 5.0.0.1183; case 077 cancelled without saving | Edit Route test | KEPT (evidence) |
