@@ -1,10 +1,10 @@
 {
-    "fingerprint":  "531|51020|6.39304964126311E+17",
-    "batch":  531,
-    "sources":  51020,
-    "syncTime":  "2026-11-17 14:33",
-    "syncTimeUtc":  "2026-11-17T07:33:56.8909216Z",
-    "reviewed":  true,
+    "fingerprint":  "551|55020|6.39305259648139E+17",
+    "batch":  551,
+    "sources":  55020,
+    "syncTime":  "2026-11-18 09:19",
+    "syncTimeUtc":  "2026-11-18T02:19:18.1989112Z",
+    "reviewed":  false,
     "rules":  1515,
     "bugs":  32329,
     "gaps":  838

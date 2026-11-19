@@ -1,5 +1,15 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
+## 2026-11-18 09:19 - sync batch 551 (delta) (UNREVIEWED)
+
+Totals:rules 1515 (0), bug records 32329 (0), gaps 838 (0), dossiers 55020.
+
+Affected notes (1) - our knowledge files citing a changed ID; review only these:
+- 360Plus_User_Guide\2026-10-23\SOURCE_CATALOG.md : 126622
+Watchlist: 57 items, 0 changed, 14 not in digest: 162298, 162299, 162302, 162352, 163164, 163530, 162345, 163543, 163678, 163657, 163474, 163808, 163838, 163818.
+
+Dossiers with changed content (3600; 0 more rewritten without change): 123733, 123734, 123735, 123736, 123737, 123738, 123739, 123740, 123741, 123742, 123743, 123744, 123745, 123746, 123747, 123748, 123749, 123750, 123751, 123752, 123753, 123754, 123755, 123756, 123757, 123758, 123759, 123760, 123761, 123762, 123763, 123764, 123765, 123766, 123767, 123768, 123769, 123770, 123771, 123772, 123773, 123774, 123775, 123776, 123777, 123778, 123779, 123780, 123781, 123782, 123783, 123784, 123785, 123786, 123787, 123788, 123789, 123790, 123791, 123792
+
 ## 2026-11-17 14:33 - sync batch 531 (delta) (reviewed)
 
 Totals:rules 1515 (0), bug records 32329 (+16003), gaps 838 (0), dossiers 51020.
