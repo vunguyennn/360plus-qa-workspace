@@ -44,7 +44,8 @@
 | Workspace Settings | Workspace_Settings_UI_Notes.md | WORKSPACE-SETTINGS | Time_Handling_Notes.md |
 | Spaces: Sites, Subsites, Teams and details | Spaces_Site_Subsite_Team_UI_Notes.md | SITE, SITE-DETAILS, SUBSITE, SUBSITE-DETAILS, TEAM, TEAM-DETAILS | BA-20, BA-22 |
 | Operational Log (Project Notes) | Operational_Log_UI_Notes.md, Operational_Log_162320\ (shared pack) | OPERATIONAL-LOG | - |
-| Rules > Note Submitted trigger | Note_Submitted_Rule_UI_Notes.md | RULES-NOTE-SUBMITTED | - |
+| Rules > Note Submitted trigger | Note_Submitted_Rule_UI_Notes.md (+ ReportsSpecPacksNote_Submitted_Rule_SpecPack.md, TC-NSR) | RULES-NOTE-SUBMITTED | CS-017 |
+| Which surfaces does a function touch (rules, notes, alerts, export, device log...) before scoping a test, Spec Pack or case suite | knowledgeðPlus_Impacted_Areas_Map.md (kb_find.sh --body <function>) | rule impacted-areas | CS-017 |
 | Archive Device Log | Archive_Device_Log_UI_Notes.md | ARCHIVE-DEVICE-LOG | Figma\Device_Log_Archive_PLUS-5011\ |
 | Shell UI (Help, Resources, Create Account, misc) and REST API R5.0 | Shell_UI_REST_API_Notes.md | SHELL-UI, REST-API-R50 | BA-27 to BA-29, BA-45 |
 | Setting X changes behaviour of module Y | Settings_Dependency_Map.md (setting -> effect -> modules) | - | - |
