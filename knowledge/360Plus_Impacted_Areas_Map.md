@@ -53,7 +53,7 @@ Entry: Alert Center > Broadcast Events; templates, Recipient Lists, response pag
 Entry: Project > Map Elements. Touches: Route trigger of Rules, Map, Reports. See `Routes_Map_Elements_UI_Notes.md`. SEED.
 
 ## 3. Scope differences to remember
-- Note Submitted trigger: Project only. Removed from Subsite, SRA workspace and Workspace RF create-rule (bugs 161834, 161835, 161991, 162041). Task 161211 title still says Projects/Subsites: BA question Q-001.
+- Note Submitted trigger: Project only. Removed from Subsite, SRA workspace and Workspace RF create-rule (bugs 161834, 161835, 161991, 162041). Reason (QA lead, 2026-11-19): Subsites cannot create Notes. Task 161211 title still says Projects/Subsites (out of date).
 - Features can be hidden per workspace type (Plus, Track, Protect, Collect, AFP). Check the story's applicability line.
 
 ## 4. How to use

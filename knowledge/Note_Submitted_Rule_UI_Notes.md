@@ -52,3 +52,6 @@ Prefix RULES-NOTE-SUBMITTED (`tools\tc_lookup.ps1 RULES-NOTE-SUBMITTED-AUTO-NNN`
 - NEW: [EVENT] resolves to "Note Submitted", [ASSET] to the Note title (alert Rule Title and Subtitle "Note Submitted Alert"); alert Type default Info Alert; Home > Recently Visited lists opened Alert Detail; first loads are slow (project Alerts tab about 20 s empty state, Alert Detail and edit dialog 15 to 20 s).
 - DIFFERS: Attachments shows one bar "Drop a file to attach, or browse" and no separate Upload button (bug 162438 mentions an Upload button; Q-013).
 - Test data: rule created and deleted; Notes A and B and the alert kept (ledger).
+
+## Clarification 2026-11-19 (CLAR-NSR-001, QA lead in chat; status APPROVED-BY-QA-LEAD, not BA, not seen on the UI)
+- Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites (answers OQ-02 and Q-001). Matches bugs 161834 and 161835. Task 161211 title "Projects/Subsites" is out of date. TC-NSR-063 expects no Note Submitted option in Subsite Create Rule.

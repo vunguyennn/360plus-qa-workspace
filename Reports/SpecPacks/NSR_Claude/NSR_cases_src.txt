@@ -1314,19 +1314,19 @@ I: None.
 U: Cleanup: Cancel the wizard.
 S: Click the Subsites item in the application navigation and open a Subsite.
 S: Click the "Rules" tab, click the button that creates a new rule, enter a name and click "Next".
-E: 1. NEEDS CLARIFICATION: Q-001 - the Trigger Type group has no Note Submitted option (bug 161834).
-Src: R18 | sec 1, sec 6, sec 7 (bugs 161834, 161835)
-AE: 1=R18,Q-001
+E: 1. The Trigger Type group has no Note Submitted option, because Subsites cannot create Notes (bug 161834).
+Src: R18, CLAR-NSR-001 | sec 1, sec 6, sec 7 (bugs 161834, 161835)
+AE: 1=R18,CLAR-NSR-001
 Ph: 5
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Setup pending
 AS: Yes
-AR: Option absence is a DOM check once Q-001 is answered.
-SR: Priority High; task 161211 still names Subsites while bug 161834 removed the option.
+AR: Option absence is a DOM check.
+SR: Priority High; bug 161834 removed the option from Subsites and task 161211 still names Subsites.
 Q: Q-001
 CL: Cancel the wizard.
-
+X: Clarification: CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Derivation: bugs 161834 and 161835 plus the chat statement. Not yet seen on the UI (needs a Subsite).
 ## Medium | Navigation | Verify SRA workspace Rules do not offer Note Submitted
 R: Rule; SRA workspace (To be prepared by QA owner)
 C: Signed in to an SRA workspace; Create Rule wizard of a Subsite or Project.

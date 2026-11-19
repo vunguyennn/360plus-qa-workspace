@@ -39,7 +39,7 @@
 | R15 | Ignore Duplicates works: duplicate alerts within the set window (e.g. 1 minute) are ignored. | bug 162117 | [REQ ADO 162117] |
 | R16 | Rules list shows Action Trigger / Action C2 values consistent with saved Action Details. | bug 162087 | [REQ ADO 162087] (see Q-004) |
 | R17 | Tokens in Alert Detail text resolve: Time shows correct time; Speed, Location, Log, Lat etc. show data. | bug 162156 | [REQ ADO 162156] |
-| R18 | Note Submitted trigger is removed in Subsites, SRA Workspace > Subsites/Projects, and Workspace RF > Create Rule. | bugs 161834, 161835, 161991, 162041 | [REQ ADO 161834, 161835, 161991, 162041] (task 161211 title still says Projects/Subsites, see Q-001) |
+| R18 | Note Submitted trigger is removed in Subsites, SRA Workspace > Subsites/Projects, and Workspace RF > Create Rule. | bugs 161834, 161835, 161991, 162041 | [REQ ADO 161834, 161835, 161991, 162041] (task 161211 title still says Projects/Subsites; Q-001 answered by CLAR-NSR-001: Subsites cannot create Notes) |
 | R19 | Custom Role: with Notes > View unchecked, Note Submit is hidden from Create/Edit Rule and from the rule list. | bugs 162057, 162106 | [REQ ADO 162057, 162106] |
 | R20 | A matching new Note creates an alert shown in Alert Center > Info/Action Alerts for that project. | bug 161888 | [REQ ADO 161888] |
 | R21 | Info Alerts header has a "Note Submitted" filter; its count equals the number of listed results. | bugs 161886, 162428 | [REQ ADO 161886, 162428] |
@@ -126,7 +126,8 @@ Full report: `Reports\Note_Submitted_Trigger_Probe_20261119.md`. Project "00 Vu 
 | Q-004 | ANSWERED-OBS | No Action section on the Trigger step; Advanced has Ignore Duplicates only; Rules list Action columns empty for the rule (P4). Matches bug 162218; 161960 and 162095 superseded. C2 cannot be configured for this trigger. |
 | Q-007 | ANSWERED-OBS | Radio greyed, no tooltip or text (P2). |
 | Q-010 | ANSWERED-OBS (token names); rendering open | Tokens: EVENT, ASSET, DATETIME, ADDRESS, LATITUDE, LONGITUDE, ALTITUDE, SPEED, HEADING, ACCURACY (P5). Bug 162156 names Time, Location, Log, Lat; these differ from the picker. |
-| Q-001, Q-005, Q-006, Q-008, Q-009 | OPEN | Not answerable without BA or new data. Q-006: KB note says a saved Operational Log raises the alert (163359); editing an existing Note is not defined (KB OQ-03). |
+| Q-001 | ANSWERED-CLAR | CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Task 161211 title (Projects/Subsites) is out of date. Not observed on the UI. |
+| Q-005, Q-006, Q-008, Q-009 | OPEN | Not answerable without BA or new data. Q-006: KB note says a saved Operational Log raises the alert (163359); editing an existing Note is not defined (KB OQ-03). |
 | Q-011 (new) | OPEN | Bug 162045 names a "Rule Subtitle" filter; Alert Center has Rule Name Select and Rule Title Select only (P7). |
 | Q-013 (new) | OPEN | Bug 162438 expects an Upload button in Attachments; the build shows one blue "Drop a file to attach, or browse" bar and no separate button (P12). |
 | Q-012 (new) | OPEN | Should the Note Templates field say "All Note Templates" when everything is ticked (bug 162237)? |
