@@ -8,7 +8,7 @@
 | Owner | Claude (ADO read) |
 | Reviewer | Vu Nguyen |
 | Date | 2026-11-19 |
-| Build (Avatar > About) | not read for this pack (no UI rows) |
+| Build (Avatar > About) | 5.0.0.1172 (read 2026-11-19, UI probe section 2A) |
 | Environment | https://qaweb360plus.360awareqa.com/ |
 | Account / role used | none yet |
 | Related ADO items | Story 161200 (Closed; BA Logan Herrera; applies to Plus, Track, Protect, Collect, AFP); Tasks 161201 (UI), 161211 (BE); 46 bugs (section 7) |
@@ -56,6 +56,20 @@
 | R32 | EP data in Alert Detail loads within reasonable time after assign/unassign. | bug 162419 | [REQ ADO 162419] (no time limit, see Q-009) |
 | R33 | Creating a Note in Project > Notes: the new Note is found after save (precondition for every trigger test). | bug 162728 | [REQ ADO 162728] |
 
+### 2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
+Project "00 Vu Web Plus Project 02/03/23 &" (id 15655), signed-in QA account. Read-only: the New Rule dialog and the edit dialog of the existing rule "vin add note 222" (Note Submitted, Inactive, created 2026-09-21, another tester's rule) were opened and cancelled. No rule created or saved, no Note created, nothing sent.
+| ID | Observation |
+|---|---|
+| P1 | Rules tab: project navigation > Settings section > Rules. Blue "+" opens dialog "New Rule" with steps Details (Name*, Description), Trigger, Alert, Recipients. Buttons: Cancel, Next; last step Cancel, Back, "Save but Don't Activate", "Save and Activate". Row Quick Actions: Activate, Alert Forward, Delete (no Edit; clicking the rule name opens the edit dialog with clickable steps). Esc closes the whole dialog. |
+| P2 | Trigger step radios in order: Check-in, Collect, Note Submitted (NEW badge), Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS. Because the project already has a Note Submitted rule, the Note Submitted radio is greyed out on New Rule; hover shows no tooltip or text. |
+| P3 | Edit dialog: Note Submitted selected and enabled. Trigger Details panel "Note Templates" with floating label "Select Note Templates". The rule was saved with all templates: the closed field lists the names comma-separated and cut with an ellipsis; the dropdown shows "Select All" on top (ticked) and 45 template rows, all ticked, each with a checkbox. |
+| P4 | Trigger step: "Advanced (optional)" holds only "Ignore Duplicates" (value Never on that rule). No Action section. The Rules list has columns Action Trigger, Action C2 Command, Action Devices; the Note Submitted row has them empty. |
+| P5 | Alert step: Alert Type (Info Alert on that rule), Include Live Link, Live Link Viewing Permissions, Audio Notification; Advanced: Send alerts via Activity and Push Notifications / Email / SMS, Live Link expiry (value, unit), Alert content Title "[EVENT] Alert", Subtitle "[EVENT] Alert", Message "[EVENT] alert has been triggered from [ASSET].", Additional Info, PDF Attachment. Insert Token list: EVENT, ASSET, DATETIME, ADDRESS, LATITUDE, LONGITUDE, ALTITUDE, SPEED, HEADING, ACCURACY. |
+| P6 | Recipients step: Mobile Number, Email Address, User or AD Group, Recipients chips, Recipients by Security Role, Security Roles Alerted by. |
+| P7 | Alert Center > Info Alerts (Month, Nov 2026): header cards All 71, Check-ins, Collects, Note Submi... (0), Device Spe..., FEMA IPAWS 42, Geofence 5, Route 20. Filters panel: Device Select, Rule Name Select, Rule Title Select (no Rule Subtitle filter). Columns Trigger, Trigger Condition, Rule Title, Rule Subtitle, Heading, Accuracy, Date and Time. |
+| P8 | Home > Recent Alerts filter popover: Type (Info Alerts, Action Alerts), Status (Unassigned, Assigned, Resolved), Trigger (nine chips incl. Note Submitted and FEMA IPAWS). |
+| P9 | Not probed (needs new data or sends): triggering, Alert Detail, Activity icons, emails, Custom Role, Subsite/SRA/RF. Build 5.0.0.1172 read from Avatar > About. |
+
 ## 3. Behavior (action -> result)
 | ID | Action | Result | Req | Tag |
 |---|---|---|---|---|
@@ -94,6 +108,18 @@
 | Q-008 | Exact Alert Detail "Additional Info" content for Note Submit alerts. | R25 |
 | Q-009 | Time limit for "EP data loads reasonably" (162419). | R32 |
 | Q-010 | Which Note data does [EVENT]/[ASSET] resolve to for a Note alert, and which tokens are supported (162156)? | R12, R17 |
+
+**Status after the UI probe (build 5.0.0.1172, 2026-11-19, section 2A):**
+| Q | Status | Answer |
+|---|---|---|
+| Q-002 | ANSWERED-OBS | Alert defaults are Title/Subtitle "[EVENT] Alert", Message "[EVENT] alert has been triggered from [ASSET]." (P5); no difference for this trigger found. |
+| Q-003 | ANSWERED-OBS (control); wording open as Q-012 | Control is "Select All" on top of the dropdown with a checkbox on each template (P3). The field shows names only; no "All" text. Auto-select of a new template not probed. |
+| Q-004 | ANSWERED-OBS | No Action section on the Trigger step; Advanced has Ignore Duplicates only; Rules list Action columns empty for the rule (P4). Matches bug 162218; 161960 and 162095 superseded. C2 cannot be configured for this trigger. |
+| Q-007 | ANSWERED-OBS | Radio greyed, no tooltip or text (P2). |
+| Q-010 | ANSWERED-OBS (token names); rendering open | Tokens: EVENT, ASSET, DATETIME, ADDRESS, LATITUDE, LONGITUDE, ALTITUDE, SPEED, HEADING, ACCURACY (P5). Bug 162156 names Time, Location, Log, Lat; these differ from the picker. |
+| Q-001, Q-005, Q-006, Q-008, Q-009 | OPEN | Not answerable without BA or new data. Q-006: KB note says a saved Operational Log raises the alert (163359); editing an existing Note is not defined (KB OQ-03). |
+| Q-011 (new) | OPEN | Bug 162045 names a "Rule Subtitle" filter; Alert Center has Rule Name Select and Rule Title Select only (P7). |
+| Q-012 (new) | OPEN | Should the Note Templates field say "All Note Templates" when everything is ticked (bug 162237)? |
 
 ## 7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
 161826, 161827, 161834, 161835, 161846, 161877, 161886, 161888, 161891, 161932, 161954, 161960, 161991, 161999, 162041, 162042, 162045, 162046, 162047, 162052, 162057, 162065, 162087, 162089, 162095, 162098, 162099, 162106, 162117, 162156, 162180, 162217, 162218, 162237, 162245, 162387, 162388, 162408, 162413, 162419, 162428, 162429, 162438, 162475, 162476, 162728.

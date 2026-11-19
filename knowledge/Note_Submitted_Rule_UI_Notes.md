@@ -39,3 +39,10 @@ None exported.
 
 ## Test cases
 Prefix RULES-NOTE-SUBMITTED (`tools\tc_lookup.ps1 RULES-NOTE-SUBMITTED-AUTO-NNN`); also REST-API-R50 case 9.
+
+## Knowledge delta 2026-11-19 (Spec Pack `Note_Submitted_Rule_SpecPack.md`, TC-NSR; build 5.0.0.1172; SOURCE: ADO read + UI probe, status OBSERVED, not BA-approved)
+- CONFIRMS: trigger order and NEW badge (P2); Note Templates first in Trigger Details, optional multi-select (P3); Alert defaults "[EVENT] Alert" and "[EVENT] alert has been triggered from [ASSET]." (P5); one Note Submitted rule per Project, radio greyed on New Rule (P2); Home Recent Alerts Trigger filter has Note Submitted and FEMA IPAWS (P8); Info Alerts header has a Note Submitted card (P7).
+- NEW: dialog is "New Rule" with steps Details, Trigger, Alert, Recipients; last step buttons "Save but Don't Activate" and "Save and Activate"; Quick Actions are Activate, Alert Forward, Delete (P1). Note Templates dropdown has "Select All" and per-template checkboxes; closed field shows names with an ellipsis, no "All" text (P3). Insert Token list: EVENT, ASSET, DATETIME, ADDRESS, LATITUDE, LONGITUDE, ALTITUDE, SPEED, HEADING, ACCURACY (P5). Alert step has Alert Type, Include Live Link, send channels, Live Link expiry, Additional Info, PDF Attachment (P5). Info Alerts Filters panel: Device Select, Rule Name Select, Rule Title Select (P7).
+- DIFFERS: Action configuration is not present for this trigger; Advanced holds Ignore Duplicates only (P4). Bug 161960 asked for Action; bug 162218 (removal) is what the build does. Bug 162156 names Time, Location, Log, Lat tokens; the picker names are DATETIME, ADDRESS, LATITUDE (no Log). Bug 162045 names a Rule Subtitle filter; Alert Center has none (Q-011).
+- Test data: project 00 Vu Web Plus Project 02/03/23 & already has the rule "vin add note 222" (another tester, Inactive); use a QA-owned project for create cases.
+- Impacted surfaces of this trigger: see `360Plus_Impacted_Areas_Map.md` (Rules).
