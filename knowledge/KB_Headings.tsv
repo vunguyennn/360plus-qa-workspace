@@ -8,8 +8,23 @@ knowledge/360Plus_Impacted_Areas_Map.md	43	Export Project Data
 knowledge/360Plus_Impacted_Areas_Map.md	46	Device Log and Archive
 knowledge/360Plus_Impacted_Areas_Map.md	49	Broadcast Events
 knowledge/360Plus_Impacted_Areas_Map.md	52	Routes and Map Elements
-knowledge/360Plus_Impacted_Areas_Map.md	55	3. Scope differences to remember
-knowledge/360Plus_Impacted_Areas_Map.md	59	4. How to use
+knowledge/360Plus_Impacted_Areas_Map.md	55	Added 2026-11-19 from the knowledge store (label SEED: taken from the module notes, not re-seen on a build; the note name is the source)
+knowledge/360Plus_Impacted_Areas_Map.md	57	Operational Log (Project > Notes > New Note > Operational Log)
+knowledge/360Plus_Impacted_Areas_Map.md	60	Projects tabs: Warrants, Files, Targets, Overview, Members, Details, Offline Maps
+knowledge/360Plus_Impacted_Areas_Map.md	71	Spaces: Sites, Subsites, Teams (Manage > Spaces; detail pages)
+knowledge/360Plus_Impacted_Areas_Map.md	74	Manage Devices (Manage > Devices; device detail)
+knowledge/360Plus_Impacted_Areas_Map.md	77	Map (Cesium 2D/3D)
+knowledge/360Plus_Impacted_Areas_Map.md	80	Collects
+knowledge/360Plus_Impacted_Areas_Map.md	83	Reports and Analytics (Reports; Project > Reports)
+knowledge/360Plus_Impacted_Areas_Map.md	86	Interactive Dashboards (Dashboards)
+knowledge/360Plus_Impacted_Areas_Map.md	89	Workspace Settings (Settings)
+knowledge/360Plus_Impacted_Areas_Map.md	92	Navigation, Favorites and Smart Search (shell)
+knowledge/360Plus_Impacted_Areas_Map.md	95	Audit Logs (Audit View Page, Record Management)
+knowledge/360Plus_Impacted_Areas_Map.md	98	Push-to-Talk (Zello) and Chat
+knowledge/360Plus_Impacted_Areas_Map.md	101	Portal and Reach licence (separate login)
+knowledge/360Plus_Impacted_Areas_Map.md	104	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
+knowledge/360Plus_Impacted_Areas_Map.md	113	3. Scope differences to remember
+knowledge/360Plus_Impacted_Areas_Map.md	117	4. How to use
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide

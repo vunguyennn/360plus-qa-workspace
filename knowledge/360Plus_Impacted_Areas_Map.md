@@ -52,6 +52,64 @@ Entry: Alert Center > Broadcast Events; templates, Recipient Lists, response pag
 ### Routes and Map Elements
 Entry: Project > Map Elements. Touches: Route trigger of Rules, Map, Reports. See `Routes_Map_Elements_UI_Notes.md`. SEED.
 
+### Added 2026-11-19 from the knowledge store (label SEED: taken from the module notes, not re-seen on a build; the note name is the source)
+
+### Operational Log (Project > Notes > New Note > Operational Log)
+Source `Operational_Log_UI_Notes.md`. Touches: Notes list (Type, Last Update), Log tab (entries, revisions, Collects), Settings > General > Date & Time and user Time Zone (entry times, Excel Last Update), user Alias (Creator), Collects (Collect Name/Type columns), Excel/CSV export, Note Submitted rule (bug 163359: log save must raise the alert when a rule exists), Security Roles Notes, Warrant and Note Template on the Info tab.
+
+### Projects tabs: Warrants, Files, Targets, Overview, Members, Details, Offline Maps
+Source `Projects_Tabs_UI_Notes.md`, `Project_Tabs_Manual_Test_Knowledge.md`. Touches:
+- Warrants: Settings > General > Date & Time (DST, time zone), Devices (expiry can deactivate a device), email/SMS recipients (SMS validation setting), Targets (prompt on active warrant).
+- Files: Exports & Downloads (hash/password zip), Online Document Viewers, Upload Malware Scanning (Portal), File Templates, Tags, search in content.
+- Targets: Settings > Access Control custom names (Target singular/plural).
+- Rules tab: Proximity radius follows Distance Units; Replicate Rule must not appear in Project/Subsite Rules; rule actions (auto-assignee, Task List).
+- Overview: recent alerts order (BA-17), Insights charts.
+- Create Project: Data Retention > Collect override.
+- Offline Maps: workspace toggle (Configuration > Offline Maps).
+- Project status Inactive blocks creating on Device, Note, Target, Rule and Member tabs.
+
+### Spaces: Sites, Subsites, Teams (Manage > Spaces; detail pages)
+Source `Spaces_Site_Subsite_Team_UI_Notes.md`. Touches: custom names (Settings > Access Control), breadcrumbs, Devices tab (create Camera, Smartphone, Smartwatch, Tracker), Members and Security Roles per space level (Workspace Administrator vs Site Administrator), Created filter, Rules tab of a Subsite (trigger set differs, see sec 3), delete with typed confirmation (Team), Manage > Subsites.
+
+### Manage Devices (Manage > Devices; device detail)
+Source `Manage_Devices_UI_Notes.md`. Touches: Command tab and queue, Config > Features (Notes, Activity, SOS countdown, Automatic Collects), Device Log and Archive (see above), Archive and Move dialogs, Collects destination (project/subsite), Forward/Share filter, Device Forward report, SRA smartphone sections hidden, Security Roles Devices (Config Template Only, Archive Records), Rules C2 action (Devices), Map markers (default device icon), Dashboards widgets, hardware-only cases BLOCKED (PR500/510, Landguard, RTMP).
+
+### Map (Cesium 2D/3D)
+Source `Map_UI_Notes.md`, `Routes_Map_Elements_UI_Notes.md`. Touches: Collects (pin, thumbnail), tree filter, Annotations and Sticky Notes, bookmarks, units (imperial/metric), RF layers (RF workspace), Go Invisible (role), playback, Routes and Map Elements, breadcrumbs. Record 2D or 3D for every result.
+
+### Collects
+Source `Map_UI_Notes.md`, `Manage_Devices_UI_Notes.md`, `Settings_Dependency_Map.md`. Touches: Map (pin and thumbnail), Project > Collects and Files, Dashboards (Collects widget), Device destination (Collects destination), Data Retention > Collect (60-day auto-delete), Exports & Downloads (hash zip), Operational Log entries (Collect Name/Type), device Config > Automatic Collects.
+
+### Reports and Analytics (Reports; Project > Reports)
+Source `Reports_Analytics_UI_Notes.md`, `Excel_Export_Header.md`, `Time_Handling_Notes.md`. Touches: workspace Time Format, user Time Zone and DST (timezone bug family 163772, 163757, 163697), Device Forward report (Project sees its own devices), Common Stops, Stops, Chat report, Export Project Data (11 sections), Include Header setting, Favorites, Device Log (Device Select persists), Security Roles (report access, trimming), Portal Reports (Feature Usage, User Engagement, User Details), Split View, breadcrumbs.
+
+### Interactive Dashboards (Dashboards)
+Source `Interactive_Dashboards_UI_Notes.md`. Touches: widgets (Device Tracker, History, Collects, Camera Stream, Command & Control, Controller, Alerts), shared controls (View, Scope, Time, Locations, Collect Type), Devices and Collects data, Alerts data, Security Roles (global dashboard Edit/Delete, device visibility, C&C), breakpoints and edit mode, Favorites, Home Recent Dashboards.
+
+### Workspace Settings (Settings)
+Source `Workspace_Settings_UI_Notes.md`, `Settings_Dependency_Map.md`. Each setting reaches many modules; look up the row in the dependency map. Touches: Date & Time (every date, report, export, email/SMS and rule token), Security Roles (Main Menu & Toolbars, Chat values, Full Name, Archive Records), Data Retention (Files, Device Metadata), Templates (Device Forward, Home Screen, Emitter/Receiver in RF only, Note, Export, Broadcast), Access Control custom names, Customize (Exports & Downloads, Document viewers), Security Policies (Broadcast Event Management, retention), 3rd Party Integrations (Push-to-Talk, Identity Management).
+
+### Navigation, Favorites and Smart Search (shell)
+Source `Improved_Navigation_UI_Notes.md`, `Favorites_SmartSearch_Manual_Notes.md`, `Shell_UI_REST_API_Notes.md`. Touches: left rail and contextual submenus, Main Menu & Toolbars per role, Favorites (Home widgets, sidebar, toolbar of every detail page), Smart Search (Ctrl K: Recently Visited, Filters, Quick Actions, Site Navigation, Recent Chat, Preferences, Help), Help > Resources and Release Notes, What's New, Create Account and Reset Password pages, responsive breakpoints (600 px toolbar), Dark Mode.
+
+### Audit Logs (Audit View Page, Record Management)
+Source `Audit_View_Page_UI_Notes.md`, `Audit_Log_Format.md`. Touches: Portal "Audit Page Views for" setting (None, Workspace Admins Only, All Users), All Events and Record Management, Broadcast (Create/Edit/Delete/Response), Push-to-Talk (channel create/delete), Device Log archive, Security Roles save (proposal 163123), Live Link opens, annotations, French labels.
+
+### Push-to-Talk (Zello) and Chat
+Source `Push_To_Talk_UI_Notes.md`. Touches: Settings > 3rd Party Integrations > Push-to-Talk (Channels, Users), Portal, Security Roles Chat values, Audit Logs, Chat report (future transcripts), subscription limits, Invite User > New User. Needs a Zello network (BLOCKED otherwise).
+
+### Portal and Reach licence (separate login)
+Source `Portal_Reach_UI_Notes.md`. Touches: Mapping (providers, basemaps, WMS), Authorized Workspaces, API Keys, Okta (Identity Management menu), Email methods, Licensing, Add-ons, Audit Page Views setting, Reach gating (valid environment licence AND workspace Reach add-on, else Broadcast Events menu hidden and scheduled events stop), Portal Reports.
+
+### Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
+- Date Format, Time Format, user Time Zone, Respect DST: Broadcast, Projects, Warrants, Operational Log, Alerts, Reports, exports, emails, rule tokens.
+- User Preferences > Filter (remember filter): every filter panel.
+- Access Control custom names: labels in Projects, Spaces, Warrants, Targets, Offline Maps, Export modal.
+- Exports & Downloads hash/password: Files, Collects, report exports, Export Project Data.
+- Archive Records permission: Device Log, Reports Logs, audit.
+- Broadcast: Event Management policy, default Template, delivery channels, Reach licence.
+- Project status Inactive; Offline Maps toggle; SMS recipient validation (Warrant and Broadcast recipients).
+
 ## 3. Scope differences to remember
 - Note Submitted trigger: Project only. Removed from Subsite, SRA workspace and Workspace RF create-rule (bugs 161834, 161835, 161991, 162041). Reason (QA lead, 2026-11-19): Subsites cannot create Notes. Task 161211 title still says Projects/Subsites (out of date).
 - Features can be hidden per workspace type (Plus, Track, Protect, Collect, AFP). Check the story's applicability line.
