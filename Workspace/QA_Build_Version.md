@@ -56,3 +56,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-19 ICT | 5.0.0.1182 | Claude (Avatar > About) | Retest bug 163946 (Previous Revisions toggle), Resolved 2026-11-19 08:49Z |
 | 2026-11-19 ICT | 5.0.0.1183 | Claude (Avatar > About) | Build drift during 163946 retest (1182 -> 1183 at ~03:34 CST); remaining-case round + recheck of 163964/163965/163966 |
 | 2026-11-19 ICT | 5.0.0.1183 | Claude (Avatar > About) | TC-ROUTE defaults probe on new project 27400 (build unchanged since 163946 retest) |
+| 2026-11-19 ICT | 5.0.0.1183 | Claude (Avatar > About) | TC-ROUTE dry run, bug 163970 comment, Round3 revision; build unchanged since 163946 retest |

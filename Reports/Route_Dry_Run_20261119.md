@@ -5,13 +5,13 @@ Suite: `360Plus_Routes_Test_Cases_V3_5_Round3_20261119.xlsx` (85 cases). Site: h
 ## Summary
 | Result | Count | Cases |
 |---|---|---|
-| PASS | 67 | |
+| PASS | 70 | includes 035, 075, 076 run after the first pass |
 | PASS_DISPLAY | 4 | 050, 051, 056, 057 (slider label shows the value; committed value not re-read) |
 | PASS_OBSERVED | 2 | 034, 040 (assertion 2 = known deviation Q-003 / Q-006) |
 | PARTIAL | 2 | 008, 054 |
 | FAIL (test case wrong or UI differs) | 4 | 002, 025, 037, 053 |
-| BLOCKED | 5 | 006 (fixture missing), 075, 076, 077, 078 (route popup with Edit did not open) |
-| NOT TESTED | 1 | 035 |
+| BLOCKED | 1 | 006 (fixture missing; preparation now in Test Data) |
+| NOT TESTED | 2 | 077, 078 (entry steps verified, rename/Save not executed) |
 
 ## Test cases that are wrong or need a fix
 | Case | Problem | Suggested fix |
@@ -78,9 +78,9 @@ Observed and consistent with the cases: 034 (no preview before Create), 040 (tra
 | TC-ROUTE-032 | PASS | One completed row: Next disabled, Add Destination enabled; two rows: Next enabled |
 | TC-ROUTE-033 | PASS | Access step opens, tree shown, no radio selected, Create disabled |
 | TC-ROUTE-034 | PASS_OBSERVED | Assertion 2 holds (no zoom/line before Create, one marker); assertion 1 (R9 preview) not met, known deviation Q-003 |
-| TC-ROUTE-035 | NOT_TESTED | Not executed in this run (time) |
+| TC-ROUTE-035 | PASS | After typing and clicking outside before choosing: the text stays, no spinner, Next and Add Destination disabled; focusing the field again shows the suggestion again |
 | TC-ROUTE-036 | PASS | Banner "Click on the map to add points. Double-click to place the final point and finish drawing."; no destinations, no Add Destination |
-| TC-ROUTE-037 | FAIL | After the first map click the three actions exist in the DOM (links titled Finish drawing / Delete last point drawn / Cancel drawing) but are 0x0 and not visible/exposed; the Route step shows no drawing toolbar |
+| TC-ROUTE-037 | FAIL | Finish drawing, Delete last point drawn, Cancel drawing exist in the DOM but are 0x0 with the panel expanded and collapsed. Reported in ADO bug 163970 (comment with 2 screenshots, tagged Vinh Tran); case now keeps the requirement and NEEDS CLARIFICATION |
 | TC-ROUTE-038 | PASS | 3 destination rows, white markers, blue polyline, Next enabled (map points are labelled "Atlantic Ocean", "Indian Ocean", "Indian Ocean": the Arabian Sea point is labelled Indian Ocean) |
 | TC-ROUTE-039 | PASS | Dash Dot selected; preview line drawn dash-dot |
 | TC-ROUTE-040 | PASS_OBSERVED | Assertion 1: trash removes the point and segment; with one row left its trash and Next are disabled. Assertion 2 (Q-006) unchanged |
@@ -118,10 +118,10 @@ Observed and consistent with the cases: 034 (no preview before Create), 040 (tra
 | TC-ROUTE-072 | PASS | Right-click main map > Create Map Element > Route opens New Route on Details, Follow streets selected, no destination rows |
 | TC-ROUTE-073 | PASS | Right-click on the route map shows "Add first destination"; first row filled with the reverse-geocoded address (Hem 54 Bach Dang, ...), one blue marker; next right-click offers "Add next destination" |
 | TC-ROUTE-074 | PASS | "Add next destination" offered after the first destination |
-| TC-ROUTE-075 | BLOCKED | Route popup with Edit could not be opened: clicking the saved route line on the main map (route 065 after enabling scope 00 API - SV Site 1 and moving to Miami) only highlighted it, no popup (3 attempts) |
-| TC-ROUTE-076 | BLOCKED | Same as 075 |
-| TC-ROUTE-077 | BLOCKED | Same as 075 |
-| TC-ROUTE-078 | BLOCKED | Same as 075 |
+| TC-ROUTE-075 | PASS | Click an end marker of a route on the main map (scope ticked in the Control Panel), popup offers "Edit Details" and "Manage Map Element"; Edit Route opens with Details, Route, Access, name filled, method cards greyed, Next enabled (run on an existing route, cancelled) |
+| TC-ROUTE-076 | PASS | Edit Route step 2 shows the saved destinations, style, thickness, colour and transparency; step 3 shows the tree expanded to the saved subsite with its radio checked and Save enabled (existing route, cancelled) |
+| TC-ROUTE-077 | NOT_TESTED | Entry steps verified; the temporary name and Cancel were not executed |
+| TC-ROUTE-078 | NOT_TESTED | Entry steps verified; rename and Save were not executed |
 | TC-ROUTE-079 | PASS | Assertion 1: Dash Dot kept after reload, Overview draws dash-dot. Assertion 2: main map shows dashed, dotted and dash-dot saved routes with their styles (visual, Vietnam area) |
 | TC-ROUTE-080 | PASS | Menu: Move, Share, Tags, Delete (no Edit) |
 | TC-ROUTE-081 | PASS | Dialog "Move AI_QA_TEST_ROUTE_064" with "Subsite Singular & Project Singular Feg" and Type columns, current subsite radio checked, Cancel/Save; Cancel moves nothing (route name differs from the case: fixture 064) |
@@ -129,3 +129,8 @@ Observed and consistent with the cases: 034 (no preview before Create), 040 (tra
 | TC-ROUTE-083 | PASS | Tag Map Element: existing tag chips, Cancel, Save disabled |
 | TC-ROUTE-084 | PASS | Confirm dialog "Delete selected map element?" with Cancel and Delete; Cancel keeps the route |
 | TC-ROUTE-085 | PASS | Delete confirmed on AI_QA_TEST_ROUTE_085 (own route): search shows No results found |
+
+## Update after review (2026-11-19, later)
+- ADO bug 163970 (Active, assigned Vinh Tran, Found In 1182): reproduced on 5.0.0.1183 with the dialog collapsed and expanded; comment posted with the two screenshots (`Reports\Evidence_163970\`) and a mention of Vinh Tran. State, priority, severity, tags and links were not changed. Note: the Repro Steps of that bug contain the test account password in clear text; it should be removed by the bug owner.
+- Test cases revised in `360Plus_Routes_Test_Cases_V3_5_Round3_20261119.xlsx` (39 cases, each with a Clarification line in Note): 002, 008, 029, 037, 053, 054 (Expected or steps), 025-035/059/060/062 (query "Bayfront Park Miami"), 075-078 (new entry steps), and Test Data preparation for 006, 064-071, 075-085.
+- Edit Route entry: click an end marker of the route on the main map, then "Edit Details" in the popup (the line itself gives no popup; the route's scope must be ticked in the Control Panel filter).
