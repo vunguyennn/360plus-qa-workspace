@@ -153,6 +153,6 @@ Read on a new project (AI_QA_TEST_ROUTE_DEFAULTS_20261119, id 27400) and a new r
 | Project > Map Elements Items per page | 10 (options 5, 10, 25, 50, 100, 250) | OBSERVED (U5 superseded) |
 | Default sort | Map Element Name ascending; Created has no arrow | OBSERVED (U5 superseded) |
 | Column chooser | all six options checked | CONFIRMS U5 |
-| Summary cards | no selected state visible on any card | NEW, Q-018 (is "All" meant to be highlighted?) |
+| Summary cards | display-only: no selected state, not focusable, click changes nothing (DOM + click verified) | DIFFERS from U1 "All/Total selected"; Q-018 answered-observed |
 | New Route wizard | route method "Follow streets" selected; Name empty, Next disabled; Thickness 4px; Line Color Blue; Transparency 0%; line style Straight / Solid; 19 colour swatches | DIFFERS from U20 (5px) and U21 (11 swatches, Bright Yellow) |
 The shared Manage > Map Elements list keeps earlier page-size and sort choices (it showed 25 and Created descending); it is not a source for defaults.

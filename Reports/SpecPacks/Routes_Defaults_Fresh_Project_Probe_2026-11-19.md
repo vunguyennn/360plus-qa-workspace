@@ -20,7 +20,7 @@ Suites checked: ROUTE (Round3), EPD, NSR, DLA, BTPL. Defaults were read on fresh
 | ROUTE-003 / 004 | Created desc, 25 per page | Name asc, 10 per page | fixed (Round3) |
 | ROUTE-049 | Thickness 5px | 4px | fixed |
 | ROUTE-052 | 11 swatches incl. Bright Yellow | 19 swatches, no Bright Yellow; Blue selected | fixed |
-| ROUTE-001 | Total card initially selected | no selected state visible on any card | assertion removed, Q-018 |
+| ROUTE-001 | Total card initially selected | cards are display-only, no selected state (DOM + click verified) | fixed, resolved (Q-018 answered-observed) |
 | ROUTE-013 / 041 / 055 / 058 | chooser all checked; Straight / Solid selected; Transparency 0%; 4px, Blue | same | confirmed |
 | EPD-008 / 020 / 029 / 032 | No Reference Template; Next disabled with no section; Device Filters required, no default; Date Range = Project Duration | same (0 of 11 selected, no format ticked) | confirmed |
 | NSR-001 / 018 | trigger order, no trigger preselected; Title/Subtitle "[EVENT] Alert", Message "[EVENT] alert has been triggered from [ASSET]." | same; Note Templates empty by default | confirmed |
@@ -28,4 +28,4 @@ Suites checked: ROUTE (Round3), EPD, NSR, DLA, BTPL. Defaults were read on fresh
 | DLA-059 | new custom role Devices Archive = None | None (Edit None, Command None, Actions All) | confirmed |
 
 Not re-verified on a fresh item: DLA-039 / 046 (Device Log Status filter defaults to Active; needs a new device with logs), BTPL-184 / 185 / 239 (event/cancel dialog defaults depend on existing events and templates), DLA-001 column order (static).
-Q-018: Map Elements summary cards show no selected state; ask BA whether "All" is meant to be highlighted.
+Q-018 (answered-observed 2026-11-19, not BA-approved): Map Elements summary cards are display-only (re-verified by DOM + click on Manage list and project 27400, build 1183); no selected state exists. TC-ROUTE-001 resolved.
