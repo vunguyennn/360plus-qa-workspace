@@ -46,6 +46,7 @@
 | Operational Log (Project Notes) | Operational_Log_UI_Notes.md, Operational_Log_162320\ (shared pack) | OPERATIONAL-LOG | - |
 | Rules > Note Submitted trigger | Note_Submitted_Rule_UI_Notes.md (+ ReportsSpecPacksNote_Submitted_Rule_SpecPack.md, TC-NSR) | RULES-NOTE-SUBMITTED | CS-017 |
 | Which surfaces does a function touch (rules, notes, alerts, export, device log...) before scoping a test, Spec Pack or case suite | knowledgeðPlus_Impacted_Areas_Map.md (kb_find.sh --body <function>) | rule impacted-areas | CS-017 |
+| Writing or probing a test case about a DEFAULT (page size, sort, columns, default option) | create a new AI_QA_TEST_ item and read it there; knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md | default-values-fresh-item | CS-018 |
 | Archive Device Log | Archive_Device_Log_UI_Notes.md | ARCHIVE-DEVICE-LOG | Figma\Device_Log_Archive_PLUS-5011\ |
 | Shell UI (Help, Resources, Create Account, misc) and REST API R5.0 | Shell_UI_REST_API_Notes.md | SHELL-UI, REST-API-R50 | BA-27 to BA-29, BA-45 |
 | Setting X changes behaviour of module Y | Settings_Dependency_Map.md (setting -> effect -> modules) | - | - |

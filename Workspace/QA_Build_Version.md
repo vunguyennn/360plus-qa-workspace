@@ -55,3 +55,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-19 ICT | 5.0.0.1172 | Claude (Avatar > About) | TC-EPD real export (Export Project Data, project 00 Vu Route 2): build unchanged since the TC-NSR run earlier the same day |
 | 2026-11-19 ICT | 5.0.0.1182 | Claude (Avatar > About) | Retest bug 163946 (Previous Revisions toggle), Resolved 2026-11-19 08:49Z |
 | 2026-11-19 ICT | 5.0.0.1183 | Claude (Avatar > About) | Build drift during 163946 retest (1182 -> 1183 at ~03:34 CST); remaining-case round + recheck of 163964/163965/163966 |
+| 2026-11-19 ICT | 5.0.0.1183 | Claude (Avatar > About) | TC-ROUTE defaults probe on new project 27400 (build unchanged since 163946 retest) |

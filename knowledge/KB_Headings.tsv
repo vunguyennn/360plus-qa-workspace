@@ -576,6 +576,16 @@ knowledge/case-studies/CS-017-function-impacts-many-surfaces.md	31	Permanent Rul
 knowledge/case-studies/CS-017-function-impacts-many-surfaces.md	34	Verification Checklist
 knowledge/case-studies/CS-017-function-impacts-many-surfaces.md	40	Sources
 knowledge/case-studies/CS-017-function-impacts-many-surfaces.md	43	Confidence
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	1	Case Study - Default values must be read on a fresh item: Routes list (CS-018)
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	3	Context
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	6	Observed Problem
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	11	Root Cause
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	14	Incorrect Approach
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	17	Improved Approach
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	23	Permanent Rule
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	26	Verification Checklist
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	32	Sources
+knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	35	Confidence
 knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
 knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
 knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)
@@ -617,13 +627,13 @@ knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
 knowledge/INDEX.md	27	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	55	Reference, lookup tools and maintenance
-knowledge/INDEX.md	85	Locations
-knowledge/INDEX.md	89	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	92	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	95	Source labels used in this knowledge base
-knowledge/INDEX.md	98	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	109	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	56	Reference, lookup tools and maintenance
+knowledge/INDEX.md	86	Locations
+knowledge/INDEX.md	90	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	93	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	96	Source labels used in this knowledge base
+knowledge/INDEX.md	99	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	110	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1100,6 +1110,9 @@ Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	39	9
 Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md	42	10. Final QA recommendation: FAIL
 Reports/PLUS_6351_PWA_Rebrand_163662/PLUS_6351_PWA_Rebrand_163662_Summary.md	11	Results (12 cases)
 Reports/PLUS_6351_PWA_Rebrand_163662/PLUS_6351_PWA_Rebrand_163662_Summary.md	29	Test data
+Reports/Retest_163946_Previous_Revisions_20261119.md	1	Retest Bug 163946 (PLUS-6425) Log > Toggle for Show Revision
+Reports/Retest_163946_Previous_Revisions_20261119.md	28	Update 2026-11-19 (build 5.0.0.1182): new bugs and full-case round
+Reports/Retest_163946_Previous_Revisions_20261119.md	51	Update 2 (build 5.0.0.1183, drift from 1182 at about 03:34 CST): remaining cases
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	1	Route Enhancements - Test Cases for Playwright automation
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	8	1. Requirement baseline (source priority: written requirement > ADO comment > observed build)
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	30	2. Conventions for the Playwright author (project `F:\360Plus_Playwright`)
@@ -1400,6 +1413,7 @@ Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	102	5. UX / layout
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	108	6. Open questions (BA / UI probe)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	136	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
 Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
+Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	19	Round 2 - build 5.0.0.1160 (2026-11-17, Claude; CLAR-ROUTE-001: QA lead allows observed behaviour as Expected Result)
 Reports/SpecPacks/Routes_SpecPack.md	1	Spec Pack: Routes (Manage > Map Elements: list + Create Route wizard)
@@ -1570,6 +1584,7 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/rules/browser-execution.md	6	Mandatory
 .claude/rules/browser-execution.md	15	Prohibited
 .claude/rules/browser-execution.md	18	On failure
+.claude/rules/default-values-fresh-item.md	1	Rule — Default values need a fresh item (always on)
 .claude/rules/impacted-areas.md	1	Rule — Impacted areas (always on)
 .claude/rules/kb-cheap-lookup.md	1	Rule — Cheap knowledge lookup (always on)
 .claude/rules/manual-knowledge-folder.md	1	Rule — Manual knowledge folder `F:\Test Case Knowledge` (always on)
