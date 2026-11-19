@@ -78,6 +78,7 @@ Full report: `Reports\Note_Submitted_Trigger_Probe_20261119.md`. Project "00 Vu 
 | P11 | Activity panel item "Note Submitted Alert" with Note icon and text "Note Submitted alert has been triggered from <Note title>." ([EVENT] = "Note Submitted", [ASSET] = Note title). Home > Recent Alerts shows the same item with the Note icon. Home > Recently Visited lists the opened Alert Detail. |
 | P12 | Alert Detail: title and message, button "Info Alert", Live Map, Device Info, Last Known Location Info, Alert Location Info, Additional Info (empty when the rule's Additional Info is empty), Alert Collects, Attachments ("There are no attachments yet on this Alert." and one blue bar "Drop a file to attach, or browse"; no separate Upload button), Battery History, Activity. |
 | P13 | Create with a project that has no Note Submitted rule: all nine radios selectable; Next enabled with Note Templates empty. Reopen after save keeps the template. Slow screens: project Alerts tab empty for about 20 s on first load; Alert Detail and the edit dialog fill after 15 to 20 s. Email delivery not verified (mailbox not opened). |
+| P14 | Subsite "00 Vu Subsite 12/06/2023" (id 18696), read-only 2026-11-19: tabs Overview, Devices, Map Elements, Rules, Dashboards, AD Groups, Members Plural (no Notes tab). Rules > "+" > Trigger step lists eight radios: Check-in, Collect, Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS; no Note Submitted, not even greyed out. Dialog cancelled, nothing saved. Confirms CLAR-NSR-001 on the UI. |
 
 ## 3. Behavior (action -> result)
 | ID | Action | Result | Req | Tag |
@@ -126,7 +127,7 @@ Full report: `Reports\Note_Submitted_Trigger_Probe_20261119.md`. Project "00 Vu 
 | Q-004 | ANSWERED-OBS | No Action section on the Trigger step; Advanced has Ignore Duplicates only; Rules list Action columns empty for the rule (P4). Matches bug 162218; 161960 and 162095 superseded. C2 cannot be configured for this trigger. |
 | Q-007 | ANSWERED-OBS | Radio greyed, no tooltip or text (P2). |
 | Q-010 | ANSWERED-OBS (token names); rendering open | Tokens: EVENT, ASSET, DATETIME, ADDRESS, LATITUDE, LONGITUDE, ALTITUDE, SPEED, HEADING, ACCURACY (P5). Bug 162156 names Time, Location, Log, Lat; these differ from the picker. |
-| Q-001 | ANSWERED-CLAR | CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Task 161211 title (Projects/Subsites) is out of date. Not observed on the UI. |
+| Q-001 | ANSWERED-CLAR | CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Task 161211 title (Projects/Subsites) is out of date. Observed on the UI in P14 (no Notes tab, no Note Submitted trigger in a Subsite). |
 | Q-005, Q-006, Q-008, Q-009 | OPEN | Not answerable without BA or new data. Q-006: KB note says a saved Operational Log raises the alert (163359); editing an existing Note is not defined (KB OQ-03). |
 | Q-011 (new) | OPEN | Bug 162045 names a "Rule Subtitle" filter; Alert Center has Rule Name Select and Rule Title Select only (P7). |
 | Q-013 (new) | OPEN | Bug 162438 expects an Upload button in Attachments; the build shows one blue "Drop a file to attach, or browse" bar and no separate button (P12). |

@@ -11,7 +11,7 @@ ID prefix: TC-NSR-
 
 | Q | Question | Affected cases | Answer | Status |
 |---|---|---|---|---|
-| Q-001 | Task 161211 says Projects/Subsites, but bugs 161834, 161835, 161991, 162041 remove the trigger from Subsites, SRA and Workspace RF. Is the trigger Project-only? | TC-NSR-063 | CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Task 161211 title is out of date. Not observed on the UI. | ANSWERED-CLAR |
+| Q-001 | Task 161211 says Projects/Subsites, but bugs 161834, 161835, 161991, 162041 remove the trigger from Subsites, SRA and Workspace RF. Is the trigger Project-only? | TC-NSR-063, 066 | CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Task 161211 title is out of date. UI evidence 2026-11-19 (P14): Subsite has no Notes tab and its Trigger step has eight options, no Note Submitted. | ANSWERED-CLAR + OBS |
 | Q-002 | Is default alert content different for this trigger? | TC-NSR-018 to 020 | UI shows Title/Subtitle "[EVENT] Alert" and Message "[EVENT] alert has been triggered from [ASSET]." (P5). | ANSWERED-OBS |
 | Q-003 | Control for "all templates" and behaviour for templates created later | TC-NSR-012, 013 | Control is "Select All" on top of the dropdown; all rows ticked when saved (P3). Auto-select of a new template not probed (013 stays Needs clarification). | ANSWERED-OBS (control) |
 | Q-004 | Is the Action configuration present for this trigger? | TC-NSR-022, 024, 057 | No. Advanced holds Ignore Duplicates only; Action columns in the Rules list are empty (P4). Bug 162218 is the final behaviour; 161960 and 162095 are superseded. | ANSWERED-OBS |

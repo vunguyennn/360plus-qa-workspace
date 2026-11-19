@@ -1371,11 +1371,11 @@ Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Proje
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	73	2B. Real trigger test 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead: "trigger thật luôn, gửi cho user của mình đang login")
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	82	3. Behavior (action -> result)
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	94	4. Business logic and rules
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	101	5. UX / layout
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	107	6. Open questions (BA / UI probe)
-Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	135	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	83	3. Behavior (action -> result)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	95	4. Business logic and rules
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	102	5. UX / layout
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	108	6. Open questions (BA / UI probe)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	136	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
 Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	19	Round 2 - build 5.0.0.1160 (2026-11-17, Claude; CLAR-ROUTE-001: QA lead allows observed behaviour as Expected Result)

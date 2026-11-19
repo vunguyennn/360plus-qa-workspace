@@ -55,3 +55,4 @@ Prefix RULES-NOTE-SUBMITTED (`tools\tc_lookup.ps1 RULES-NOTE-SUBMITTED-AUTO-NNN`
 
 ## Clarification 2026-11-19 (CLAR-NSR-001, QA lead in chat; status APPROVED-BY-QA-LEAD, not BA, not seen on the UI)
 - Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites (answers OQ-02 and Q-001). Matches bugs 161834 and 161835. Task 161211 title "Projects/Subsites" is out of date. TC-NSR-063 expects no Note Submitted option in Subsite Create Rule.
+- UI evidence 2026-11-19 (build 5.0.0.1172, Subsite "00 Vu Subsite 12/06/2023", read-only): Subsite tabs have no Notes tab; Subsite Create Rule Trigger step has eight options (Check-in, Collect, Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS), no Note Submitted. Suite cases TC-NSR-063 and 066.

@@ -3,6 +3,7 @@ PREFIX: TC-NSR-
 SPEC: Note_Submitted_Rule_SpecPack.md
 TOKEN: {P} = AI_QA_TEST_NSR_Project01
 TOKEN: {PX} = 00 Vu Web Plus Project 02/03/23 &
+TOKEN: {SUB} = 00 Vu Subsite 12/06/2023
 TOKEN: {P2} = AI_QA_TEST_NSR_Project02 (To be prepared by QA owner)
 TOKEN: {TA} = AI_QA_TEST_NSR_TemplateA
 TOKEN: {TB} = AI_QA_TEST_NSR_TemplateB
@@ -25,6 +26,7 @@ MACRO: @reopen = Click the rule name "{RULE}" in the Rules list to open the edit
 MACRO: @noteA = Click the "Notes" tab of project "{P}". || Click the button that adds a new Note. || Choose the Note Template "{TA}", enter the text "AI_QA_TEST_NSR note A" in the required fields and save the Note.
 MACRO: @noteB = Click the "Notes" tab of project "{P}". || Click the button that adds a new Note. || Choose the Note Template "{TB}", enter the text "AI_QA_TEST_NSR note B" in the required fields and save the Note.
 MACRO: @noteNone = Click the "Notes" tab of project "{P}". || Click the button that adds a new Note. || Leave the Note Template empty (no template), enter the text "AI_QA_TEST_NSR note none" and save the Note.
+MACRO: @subRules = Click "Manage" in the application navigation. || Click "Subsites Plural" in the Manage menu (Spaces section). || Click the Subsite "{SUB}" in the list. || Click the "Rules" tab.
 MACRO: @alerts = Click "Alert Center" in the application navigation.
 MACRO: @action = @alerts || Click "Action Alerts".
 MACRO: @info = @alerts || Click "Info Alerts".
@@ -1308,25 +1310,28 @@ AR: Navigation target is a DOM/URL check.
 CL: None - read-only.
 
 ## High | Navigation | Verify Subsite Create Rule does not offer Note Submitted
-R: Rule; Subsite (To be prepared by QA owner)
-C: {ADM} Create Rule wizard of a Subsite.
+R: Rule; Subsite {SUB} (existing, rules of other triggers only).
+C: {ADM} Rules tab of the Subsite.
 I: None.
-U: Cleanup: Cancel the wizard.
-S: Click the Subsites item in the application navigation and open a Subsite.
-S: Click the "Rules" tab, click the button that creates a new rule, enter a name and click "Next".
-E: 1. The Trigger Type group has no Note Submitted option, because Subsites cannot create Notes (bug 161834).
-Src: R18, CLAR-NSR-001 | sec 1, sec 6, sec 7 (bugs 161834, 161835)
-AE: 1=R18,CLAR-NSR-001
+U: Cleanup: Cancel the dialog; nothing saved.
+S: @subRules
+S: Click the blue "+" button on the Rules screen.
+S: Enter the rule name "AI_QA_TEST_NSR_SubsiteProbe" in the "Name*" field of the "New Rule" dialog (Details step).
+S: Click "Next" to reach the Trigger step.
+E: 1. The Trigger Type group has no Note Submitted option, not even a greyed-out one, because Subsites cannot create Notes (bug 161834).
+E: 2. The group shows eight options: Check-in, Collect, Geofence, Proximity, Route, SOS, Device Specific and FEMA IPAWS.
+Src: R18, CLAR-NSR-001, P14 | sec 1, sec 2B, sec 6, sec 7 (bugs 161834, 161835)
+AE: 1=R18,CLAR-NSR-001,P14; 2=R18,P14
 Ph: 5
-B: DQ
+B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
 AR: Option absence is a DOM check.
 SR: Priority High; bug 161834 removed the option from Subsites and task 161211 still names Subsites.
 Q: Q-001
-CL: Cancel the wizard.
-X: Clarification: CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Derivation: bugs 161834 and 161835 plus the chat statement. Not yet seen on the UI (needs a Subsite).
+CL: Cancel the dialog.
+X: Clarification: CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes, so the Note Submitted trigger does not apply to Subsites. Observed 2026-11-19 build 5.0.0.1172, Subsite "00 Vu Subsite 12/06/2023" (id 18696), read-only, dialog cancelled: Trigger step has the eight options of E2 and no Note Submitted radio.
 ## Medium | Navigation | Verify SRA workspace Rules do not offer Note Submitted
 R: Rule; SRA workspace (To be prepared by QA owner)
 C: Signed in to an SRA workspace; Create Rule wizard of a Subsite or Project.
@@ -1360,3 +1365,24 @@ Rd: Setup pending
 AS: Yes
 AR: Option absence is a DOM check.
 CL: Cancel the wizard.
+
+## Medium | Navigation | Verify the Subsite has no Notes tab
+R: Subsite {SUB} (existing).
+C: {ADM} Subsite Overview.
+I: None.
+U: Cleanup: none - read-only.
+S: Click "Manage" in the application navigation.
+S: Click "Subsites Plural" in the Manage menu (Spaces section).
+S: Click the Subsite "{SUB}" in the list.
+S: Read the tabs above the Subsite content.
+E: 1. The tabs are Overview, Devices, Map Elements, Rules, Dashboards, AD Groups and Members Plural, and there is no Notes tab.
+Src: R18, CLAR-NSR-001, P14 | sec 1, sec 2B, sec 6
+AE: 1=R18,CLAR-NSR-001,P14
+Ph: 5
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Tab labels are DOM text.
+CL: None - read-only.
+X: Clarification: CLAR-NSR-001 (QA lead, chat 2026-11-19): Subsites cannot create Notes. Observed 2026-11-19 build 5.0.0.1172, Subsite "00 Vu Subsite 12/06/2023" (id 18696), read-only, dialog cancelled: tabs as in E1. This is the UI evidence for why Note Submitted does not apply to Subsites.
