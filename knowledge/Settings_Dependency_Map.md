@@ -27,3 +27,5 @@ K6, 2026-11-13. Each row cites where the fact is written; none was re-run on a b
 | User Alias (profile) | Creator shows the Alias instead of the real name | Operational Log, Notes list | Operational_Log_UI_Notes |
 
 Usage: before judging a mismatch, check the row for the page under test, read the setting state in the build, and note it in Environment. Add a row when a new dependency is found (cite the source).
+
+- UI 2026-11-19 (build 5.0.0.1172, read-only): Security Roles and Access Control are cards under Settings > Security Policies; Exports & Downloads, Email, Recipient Lists, Forms, Map Markers, Documents and Reports are cards under Settings > Customize; user Preferences > Notifications has one switch (Play sound for new chat). See 360Plus_Impacted_Areas_Map.md.
