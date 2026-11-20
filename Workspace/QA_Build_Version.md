@@ -59,3 +59,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-19 ICT | 5.0.0.1183 | Claude (Avatar > About) | TC-ROUTE dry run, bug 163970 comment, Round3 revision; build unchanged since 163946 retest |
 | 2026-11-20 ICT | 5.0.0.1190 | Claude (Avatar > About) | Build drift 1183 -> 1190 since the 2026-11-19 TC-ROUTE dry run; extension round for TC-ROUTE-086+ runs on 1190 |
 | 2026-11-20 ICT | 5.0.0.1190 | Claude (Avatar > About) | Retest bug 163685 (phone number 50-char FE validation), Resolved |
+| 2026-11-20 ICT | 5.0.0.1190 | Claude (Avatar > About) | Re-read before filing bug 163978; unchanged during the Edit Route / surfaces round |

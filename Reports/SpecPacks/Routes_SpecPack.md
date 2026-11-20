@@ -169,3 +169,5 @@ P-R4: Tags save/remove, Share/Unshare (badge, no notification), Move to a subsit
 
 P-R4b (2026-11-20, build 1190): Edit Route wizard saves name, Dash Dot, 10px, Orange (map line thick orange dash-dot; Overview shows name and Orange). Overview Route Details then shows Straight / Solid and 4px instead of the saved style and thickness (Q-022 open, NEED VERIFICATION). Entry: Control Panel filter > end marker > Edit Details. Knowledge delta: NEW 2.
 
+P-R4c (2026-11-20, build 1190): Edit Route add/reorder/delete destinations and Access change persist; Project Overview has no Map Elements widget; Rules Route trigger lists the project route under On These Routes; Security Roles table has a Map Elements row. Bug 163978 filed for Q-022. Knowledge delta: NEW 6, CONFIRMS 0, DIFFERS 0.
+
