@@ -177,3 +177,5 @@ P-R4e (2026-11-20, build 1190): QA lead answers: duplicate route names allowed b
 
 P-R4f: QA lead requirement CLAR-ROUTE-002: an edit on any Route surface must be reflected correctly on all others; Q-025 closed as duplicate of known bug (163978). Knowledge delta: NEW 1.
 
+P-R4g: QA lead: Dash on a Follow streets route is drawn dashed (Q-021 answered); build 1190 draws it solid on the Overview map (TC-ROUTE-093 FAIL, no bug filed). Knowledge delta: DIFFERS 1.
+

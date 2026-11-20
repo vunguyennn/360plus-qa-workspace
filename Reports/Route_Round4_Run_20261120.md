@@ -88,3 +88,6 @@ Created and deleted: AI_QA_TEST_ROUTE_ENTRY_PROJ_E, _MAP_E, _SUBSITE (x2, one du
 ## Update (QA lead, 2026-11-20)
 TC-ROUTE-113 / Q-025 is a duplicate of an existing bug (linked to 163978); no new bug. Requirement: when a Route is edited on any surface, all other surfaces must show the correct saved values. TC-ROUTE-095 and 113 now keep that Expected Result as Defined and FAIL on build 1190 (known defect), like TC-ROUTE-037. Remaining NEED VERIFICATION: TC-ROUTE-093 only.
 
+
+TC-ROUTE-093 answered by the QA lead: Dash on a Follow streets Route is drawn dashed (Q-021 closed). Case rewritten as Defined and FAILS on build 1190 (line looked solid, one observation); no ADO bug filed yet. No case is left in NEED VERIFICATION in the Round 4 extension.
+
