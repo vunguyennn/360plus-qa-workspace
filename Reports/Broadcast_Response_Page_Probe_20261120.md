@@ -53,3 +53,6 @@ Questionnaire Details: Show/Hide lists Avatar to Reported Ago, Question 1 to 8, 
 - Keyboard: Tab order card, PDF button, Q1 radio, Q7 checkboxes, Q8 text box, comments; disabled Submit skipped.
 - NOT TESTED: export file contents (the export click under automation produced no file), phone/tablet widths (window maximized, resize did not change the viewport), another recipient's token (needs a second approved recipient), SMS and push.
 - Data: AI_QA_TEST_RESP_QST2_20261120 (Active, unanswered) added to the ledger below.
+
+## Correction (QA lead, 2026-11-20)
+The changing titles Completed Broadcast, Canceled Broadcast and Updated Broadcast are the headings of Activity panel items; the response page keeps its title after Complete or Cancel (OQ-33 closed). Export flow: Export > CSV creates a Download available item in the Activity panel; the zip holds Broadcast Event History.csv and manifest.xml and is encrypted (could not be read). Downloaded zips and the earlier PDF copy were deleted.

@@ -404,6 +404,8 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8999	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9006	Knowledge delta 2026-11-20 (response page and email, real sends, OBSERVED build 1199)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9012	Correction 2026-11-20 (QA lead)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9016	Knowledge delta 2026-11-20 (third probe round, OBSERVED build 1199)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9022	Correction 2026-11-20 (QA lead answers)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9027	Correction 2026-11-20 (QA lead: titles in Activity, export flow)
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1019,6 +1021,7 @@ Reports/Broadcast_Response_Page_Probe_20261120.md	39	Corrections by the QA lead 
 Reports/Broadcast_Response_Page_Probe_20261120.md	44	Bug filed (QA lead request 2026-11-20)
 Reports/Broadcast_Response_Page_Probe_20261120.md	47	Recipient (Details) variants probed
 Reports/Broadcast_Response_Page_Probe_20261120.md	50	Third round (History variants, export, layout, keyboard)
+Reports/Broadcast_Response_Page_Probe_20261120.md	57	Correction (QA lead, 2026-11-20)
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	1	Broadcast Templates — Clarification probe (UI, read-only)
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	18	Side observations
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	23	Test data

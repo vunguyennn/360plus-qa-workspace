@@ -9023,3 +9023,8 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - OQ-19: a None event shows the response cards, the response columns and the Follow-Up options on Details (matches the build; not a defect).
 - OQ-36: the Recipient search does not search answers (re-checked: all answer texts give 0 results; the single match in the first probe was a stale list). OQ-37: question columns are not sortable (intended).
 - OQ-33 still open: page title after Complete or Cancel (observed: the old title stays; the earlier requirement text says Completed Broadcast / Canceled Broadcast).
+
+## Correction 2026-11-20 (QA lead: titles in Activity, export flow)
+- OQ-33 closed: the state titles (Respond to Broadcast, Broadcast Event, Updated, Canceled, Completed Broadcast) are the headings of the Activity panel items; the response page keeps its own title after Complete or Cancel. My earlier DIFFERS note is withdrawn (the older case text mixed the two surfaces).
+- NEW export flow (OBSERVED 1199): Export > CSV creates a Download available item in the Activity panel (name <timestamp>_<user>_Broadcast Event History); clicking it downloads an encrypted zip with Broadcast Event History.csv and manifest.xml. Content NOT TESTED (password). This explains why the export click seemed to produce no file.
+- Activity panel items for other testers' events show the headings Respond to Broadcast and Broadcast Event; Updated, Completed and Canceled items were not generated (email recipient only).
