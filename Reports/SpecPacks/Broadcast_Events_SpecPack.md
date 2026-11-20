@@ -256,7 +256,7 @@ Site https://vublankv40.360awareqa.com/ (user-named), account Vu Nguyen Testing'
 | F3 | Header cards: All Broadcast, Draft, Scheduled, Active, Completed, Canceled; All selected by default | OBSERVED | CONFIRMS |
 | F4 | Columns: Broadcast Title, Status, Category, Priority, Recipients, Delivery Channels, Response Mode, Responded, Need Help, Sent Date, Sent By; Show/Hide Columns chooser (Select All + 11 columns, OK/Cancel) | OBSERVED | NEW (chooser) |
 | F5 | Filter drawer: Category (Emergency, Urgent Advisory, Operational, Administrative, Test / Drill), Priority (Critical, High, Normal, Low); no chip selected initially | OBSERVED | CONFIRMS |
-| F6 | "..." menu only has Favorite | OBSERVED | DIFFERS (R3 also lists Rate Range) |
+| F6 | "..." menu has Favorite and Date Range (no Rate Range). A first read before a page refresh showed only Favorite (stale render); corrected after refresh | OBSERVED 1183 | CONFIRMS Date Range; DIFFERS (R3 also lists Rate Range) |
 | F7 | Draft Quick Actions: Edit, Make a Copy, History, Delete. Make a Copy creates the copy immediately (counter 1 -> 2) and opens the Edit dialog; same title as source | OBSERVED | NEW |
 | F8 | Draft saved without Category/Priority shows empty cells; Recipients 0, Standard Response, Responded 0, Need Help 0 | OBSERVED | NEW |
 | F9 | Copy row listed first; its Sent Date was empty while the original showed 11/19/2026 10:47 PM | OBSERVED, needs BA | NEW |
