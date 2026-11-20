@@ -8991,3 +8991,7 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - Per column (range All): Title A-Z, case ignored, blank titles first; Status Active, Canceled, Completed, Draft, Scheduled; Recipients text order ("0" first, "9 of 9" last descending); Response Mode blank, None, Questionnaire, Standard Response; Responded and Need Help 0 to 4 (single digits only); Sent Date oldest first by date and time; Sent By A-Z on displayed text. Delivery Channels not sortable.
 - Not probed: two-digit Recipients/Responded/Need Help ordering, sorting after hiding the column. Sort survives chips, search, range, Clear All, reload and Details back.
 - Cases 286-304 (sort per column and sort combined with chip, search, card, range, paging, new record).
+
+## Knowledge delta 2026-11-20 (round-trip cases 305-324)
+- NEW: cases compare all fields after Save as Draft, Send Now and Schedule (Draft text/PDF/channels/questions/recipients, sent event in list/Details/History/email/response page, reopened Scheduled event and Review counts). Open: template selection after Draft save, Draft saved from the Send or Schedule step, Sent Date of a Scheduled row (NEEDS CLARIFICATION, not probed).
+- DIFFERS: old note "range and sort persist after reload" (case OQ-09) is SUPERSEDED 2026-11-20: after reload the range is Today, the sort stays (build 1199).
