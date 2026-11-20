@@ -163,3 +163,7 @@ The shared Manage > Map Elements list keeps earlier page-size and sort choices (
 | R9 / Q-003 preview before Create | Follow streets: after one or two destinations the creation map stays at the world view with one marker; no zoom, no line (also on the Access step); the line is drawn after Create on Overview | OBSERVED; TC-ROUTE-034 Expected set to this; R9 not met, not filed |
 | R6 / Q-006 add and move points | New Route wizard (Draw manually): trash removes a point; marker drag only pans the map; click after finishing adds no point. Edit Route (saved manual route, Route step): marker drag moves the point, a click on the map appends a row; Cancel saves nothing | OBSERVED; TC-ROUTE-040 Expected set to this |
 | U12 draw toolbar actions | Finish drawing, Delete last point drawn, Cancel drawing exist in the page but are 0x0, panel expanded and collapsed | ADO bug 163970 (Active); TC-ROUTE-037 keeps the requirement and fails until fixed |
+
+## Round 4 extension probe (2026-11-20, build 5.0.0.1190)
+P-R4: Tags save/remove, Share/Unshare (badge, no notification), Move to a subsite and back, Overview Route Details needs Save (Cancel/Save appear after a change; unsaved discarded on reload), Dash+Red persisted; Dash on a Follow streets route looks solid on the map (Q-021 open, NEED VERIFICATION). Details: Reports\Route_Round4_Run_20261120.md. Knowledge delta: NEW 7, CONFIRMS 1 (defaults 10/Name asc on 1190), DIFFERS 0.
+

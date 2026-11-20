@@ -76,3 +76,4 @@ Templates: "Vu - Question Easy - PDF" adds 21 recipients (remove before sending)
 | 2026-11-19 | Route AI_QA_TEST_ROUTE_006 (Draw manually, 00 API - SV Subsite 1), build 5.0.0.1183 | Fixture for TC-ROUTE-006 | KEPT (evidence) |
 | 2026-11-19 | Wizards AI_QA_TEST_ROUTE_034 and _040 and an Edit Route of AI_QA_TEST_ROUTE_078_UPDATED, build 5.0.0.1183 | Re-test of 034 and 040 | Cancelled, nothing saved, CLOSED |
 | 2026-11-20 | AI_QA_TEST_LIST_SPEC_A (Draft) + its Make a Copy in vublankv40 workspace, build 5.0.0.1183 | Default probe for Broadcast Events list Spec Pack | KEPT |
+| 2026-11-20 | Route AI_QA_TEST_ROUTE_DEFAULTS_A (id 29747) in project 27400, build 5.0.0.1190 | Tag test 3 add/remove, Share/Unshare, Move to 00 API - SV Subsite 1 and back, Overview style Dash+Red then Solid+Blue | all restored; route KEPT (evidence) |
