@@ -1,7 +1,7 @@
 ﻿# TC-ROUTE Round 4 extension - real run 2026-11-20
 
 Build **5.0.0.1190** (Avatar > About; drift from 1183 used on 2026-11-19, logged in `Workspace\QA_Build_Version.md`). Account ntranhoang.vu@gmail.com, QA site. Fixture: route `AI_QA_TEST_ROUTE_DEFAULTS_A` (id 29747) in project `AI_QA_TEST_ROUTE_DEFAULTS_20261119` (27400).
-Workbook: `Reports\SpecPacks\GPT\V3.5\ROUTE\360Plus_Routes_Test_Cases_V3_5_Round4_20261120.xlsx` (111 cases = 85 + 26 new; checker 39/39 PASS). Expected Results follow the observed behaviour (CLAR-ROUTE-001), not BA-approved.
+Workbook: `Reports\SpecPacks\GPT\V3.5\ROUTE\360Plus_Routes_Test_Cases_V3_5_Round4_20261120.xlsx` (113 cases = 85 + 28 new; checker 39/39 PASS). Expected Results follow the observed behaviour (CLAR-ROUTE-001), not BA-approved.
 
 ## Result of the new cases (executed on the site)
 | Case | Result | Observed |
@@ -75,5 +75,12 @@ Mistake and fix: during a Move-back, the Move dialog had not applied my search t
 ## Test data (this run)
 Created and deleted: AI_QA_TEST_ROUTE_ENTRY_PROJ_E, _MAP_E, _SUBSITE (x2, one duplicate by design). Wizards cancelled: name-length probe. The empty-list probe moved the fixture Route to the Subsite and back. Fixture AI_QA_TEST_ROUTE_DEFAULTS_A ends in project 27400, Blue, Straight / Solid, 4px, two destinations.
 
+
+## Answers from the QA lead and the last probe (2026-11-20, CLAR-ROUTE-002)
+- TC-ROUTE-110 (duplicate Name): ANSWERED. The workspace setting Settings > General > Naming Convention > "Require Unique Map Element Names" is OFF, so duplicates are allowed. Case rewritten as Defined (Q-023 closed). Behaviour with the setting ON is NOT TESTED (shared workspace setting, not changed).
+- TC-ROUTE-111 (one-character Name): ANSWERED. Bug 163567 Expected Result says the name must not require at least 2 characters, so one character is valid. Case rewritten as Defined (Q-024 closed). My earlier wording "missing minimum length" was wrong.
+- TC-ROUTE-112 (Manage Map Element icon): PASS. The second icon of the main-map route popup opens the Route Overview in a dialog over the map (address stays the main Map; close button); closing it returns to the map with the popup open.
+- TC-ROUTE-113 (NEED VERIFICATION, Q-025): after the Overview was saved with Blue / Solid, the standalone Overview shows Blue / Solid, but the main map still draws a thick orange dash-dot line (with a thin blue line beneath) and the route dialog shows the route in orange (the values saved earlier by Edit Route). Reproduced at about 03:02 and 03:15. Likely the same root cause as ADO bug 163978 (Overview and Edit Route keep different style data); not added to the bug, waiting for the QA lead.
 ## NOT TESTED (still)
-- The "Manage Map Element" icon of the main-map route popup (second icon after Edit Details): not opened this round.
+- Unique-name behaviour with Require Unique Map Element Names ON; permissions for restricted users; Subsite/SRA visibility; email/SMS/push; Audit Log and Activity.
+

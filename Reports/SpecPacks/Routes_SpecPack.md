@@ -173,3 +173,5 @@ P-R4c (2026-11-20, build 1190): Edit Route add/reorder/delete destinations and A
 
 P-R4d (2026-11-20, build 1190): create entry points Project / Subsite / map right-click / empty list scope the Access step differently (Project and Subsite preselect their own container, map right-click shows the full tree and wizard closes after Create, the add page keeps the drawing); Overview edit+Save works for routes from every entry; duplicate Name and one-character Name accepted (Q-023, Q-024, related closed bugs 163575, 163567). Knowledge delta: NEW 5, CONFIRMS 1, DIFFERS 0.
 
+P-R4e (2026-11-20, build 1190): QA lead answers: duplicate route names allowed because workspace setting Require Unique Map Element Names is OFF (Settings > General > Naming Convention); one-character Name is valid (bug 163567 Expected). Manage Map Element icon of the map popup opens the Overview in a dialog. Q-025: main map and the dialog still show Edit Route's orange dash-dot after an Overview save to Blue/Solid. Knowledge delta: NEW 3, DIFFERS 1 (Q-023/Q-024 earlier read as defects, now ANSWERED-CLAR).
+
