@@ -171,3 +171,5 @@ P-R4b (2026-11-20, build 1190): Edit Route wizard saves name, Dash Dot, 10px, Or
 
 P-R4c (2026-11-20, build 1190): Edit Route add/reorder/delete destinations and Access change persist; Project Overview has no Map Elements widget; Rules Route trigger lists the project route under On These Routes; Security Roles table has a Map Elements row. Bug 163978 filed for Q-022. Knowledge delta: NEW 6, CONFIRMS 0, DIFFERS 0.
 
+P-R4d (2026-11-20, build 1190): create entry points Project / Subsite / map right-click / empty list scope the Access step differently (Project and Subsite preselect their own container, map right-click shows the full tree and wizard closes after Create, the add page keeps the drawing); Overview edit+Save works for routes from every entry; duplicate Name and one-character Name accepted (Q-023, Q-024, related closed bugs 163575, 163567). Knowledge delta: NEW 5, CONFIRMS 1, DIFFERS 0.
+

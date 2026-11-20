@@ -1,7 +1,7 @@
 ﻿# TC-ROUTE Round 4 extension - real run 2026-11-20
 
 Build **5.0.0.1190** (Avatar > About; drift from 1183 used on 2026-11-19, logged in `Workspace\QA_Build_Version.md`). Account ntranhoang.vu@gmail.com, QA site. Fixture: route `AI_QA_TEST_ROUTE_DEFAULTS_A` (id 29747) in project `AI_QA_TEST_ROUTE_DEFAULTS_20261119` (27400).
-Workbook: `Reports\SpecPacks\GPT\V3.5\ROUTE\360Plus_Routes_Test_Cases_V3_5_Round4_20261120.xlsx` (102 cases = 85 + 17 new; checker 39/39 PASS). Expected Results follow the observed behaviour (CLAR-ROUTE-001), not BA-approved.
+Workbook: `Reports\SpecPacks\GPT\V3.5\ROUTE\360Plus_Routes_Test_Cases_V3_5_Round4_20261120.xlsx` (111 cases = 85 + 26 new; checker 39/39 PASS). Expected Results follow the observed behaviour (CLAR-ROUTE-001), not BA-approved.
 
 ## Result of the new cases (executed on the site)
 | Case | Result | Observed |
@@ -55,3 +55,25 @@ Restored: destinations (2), Access (AI_QA_TEST_ROUTE_DEFAULTS_20261119), style S
 - Audit Log and an Activity feed for routes: no entry point found (command search "audit": no results).
 - Real send of any notification.
 
+
+## Entry points: create, edit, save (third run, 2026-11-20, build 1190)
+| Case | Result | Observed |
+|---|---|---|
+| TC-ROUTE-103 create from Project > Map Elements (Follow streets) | PASS | Add-map address carries accessType project and the project id; Access step shows only that project, preselected, Create enabled; after Create the screen stays on the add map (no message); route listed with the project as Access |
+| TC-ROUTE-104 create from Subsite > Map Elements tab (Draw manually) | PASS | Same pattern with accessType Subsite; Access step = "00 API - SV Site 1 > 00 API - SV Subsite 1" preselected; Total 32 to 33 |
+| TC-ROUTE-105 create from main-map right-click | PASS | Menu: Create Map Element > Annotate, Geofence, Point of Interest, Route; "Add first destination" and "Add next destination" on the map; Access step is the full tree with nothing selected and Create disabled until a radio is chosen; wizard closes after Create |
+| TC-ROUTE-106 empty-list "New Map Element" | PASS | Same four types; Route opens the same add map with the project as access |
+| TC-ROUTE-107/108/109 edit + Save on Overview (route from Project list / map right-click / Subsite) | PASS x3 | Name and colour persisted after reload in each; Overview from a list carries returnUrl and the container in the breadcrumb |
+| TC-ROUTE-110 duplicate Name | NEED VERIFICATION | No message, Next enabled, second Route with the same Name created (Subsite total 33 to 34). Closed bug 163575 reports the missing message; Q-023 |
+| TC-ROUTE-111 one-character Name | NEED VERIFICATION | "A" accepted, Next enabled. Closed bug 163567 reports the missing minimum length of 2; Q-024 |
+The "Create a route" link of the add page is the left-toolbar tool (same element), so it is covered by 017/103-105.
+
+Observation not turned into a case (Q-025, unexplained): at about 03:02 the fixture Route 29747 (set back to Blue, Straight / Solid, 4px) showed Orange and a thick dash-dot line on both the main map and the Overview, i.e. the Dash Dot / 10px / Orange saved earlier by Edit Route. A Move to the Subsite and back (from the Overview Access panel and from the list) did not reproduce it, so the cause is unknown. It was set back to Blue and verified after reload. Worth a retest by the team: repeated Edit Route saves after an Overview Save.
+
+Mistake and fix: during a Move-back, the Move dialog had not applied my search text yet and my click picked the first project in the list, so the fixture Route was briefly in another team's project (the project whose name is a string of special characters). It was moved back to AI_QA_TEST_ROUTE_DEFAULTS_20261119 and the Access panel was verified. No other data of that project was touched.
+
+## Test data (this run)
+Created and deleted: AI_QA_TEST_ROUTE_ENTRY_PROJ_E, _MAP_E, _SUBSITE (x2, one duplicate by design). Wizards cancelled: name-length probe. The empty-list probe moved the fixture Route to the Subsite and back. Fixture AI_QA_TEST_ROUTE_DEFAULTS_A ends in project 27400, Blue, Straight / Solid, 4px, two destinations.
+
+## NOT TESTED (still)
+- The "Manage Map Element" icon of the main-map route popup (second icon after Edit Details): not opened this round.
