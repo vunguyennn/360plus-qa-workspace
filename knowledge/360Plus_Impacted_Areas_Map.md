@@ -172,3 +172,6 @@ Each card is a surface of the functions in sec 2: Recipient Lists (Broadcast), T
 2. Spec Pack: one UI section per surface (probe read-only first), tag each row with the surface.
 3. Test cases: one group per surface; a surface not probed is NOT TESTED with the reason.
 4. After the task: add new surfaces or scope notes here, run `kb_find.sh --build`, commit with the batch.
+
+### Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
+List (header cards, range, search, Filter panel Category and Priority, sort, paging, export), create/edit wizard, Quick Actions per status, Follow-Up/Complete/Cancel dialogs, Details (recipients, cards, answers by question), History (13 columns), response webpage (email link), email (Respond to Broadcast button), Delivery Channels, Activity panel (not probed), Audit logs (separate suite), Security Roles (Broadcast Event Management). Cases: `Test Cases\Broadcast_Events_Automation_Test_Cases.xlsx` (single workbook); probe: `Reports\Broadcast_Response_Page_Probe_20261120.md`.

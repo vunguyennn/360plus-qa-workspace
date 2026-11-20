@@ -9002,3 +9002,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - NEW Recipient (Details): no filter panel (More Actions: Favorite, View History); search matches name, email and mobile (partial, case ignored) but not the Response text; all data columns sortable; Show/Hide lists Avatar to Email; 10 per page; recipient Quick Actions: mobile number Call, smartphone Share Live Link, user Manage User + Chat (+ Share Live Link with a smartphone), email-only none.
 - NEW Complete/Cancel dialogs: Reason, Send Follow-up / No Follow-up, Recipients, Template, Title, Subtitle, Message, PDF, Category, Priority, channels, Response Mode; primary button disabled until a reason is entered.
 - Workbook: single file, 438 cases after the dedupe merge (Response page suite merged in); ID map in Reports\SpecPacks\Broadcast_Events_ID_Map_20261120.tsv. Open: OQ-26..32, OQ-R5..R9.
+
+## Knowledge delta 2026-11-20 (response page and email, real sends, OBSERVED build 1199)
+- NEW: response page layout, controls and states (see Spec Pack update 2026-11-20 (c) and Reports\Broadcast_Response_Page_Probe_20261120.md); form stays editable after submit; re-response replaces the previous one.
+- NEW: email layout and button Respond to Broadcast; scheduled send on time; Scheduled row Sent Date = scheduled time.
+- DIFFERS (QA lead vs build): None mode should have no link; the email has the button (OQ-R5). Complete/Cancel pages keep their title (OQ-33). Old OQ-01 past schedule accepted is SUPERSEDED (blocked).
+- Candidate defects (not filed): email shows Additional Info (PDF) without a PDF (OQ-35); child of a hidden parent question stays visible (OQ-34); None-mode email button (OQ-R5).

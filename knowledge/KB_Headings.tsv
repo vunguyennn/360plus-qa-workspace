@@ -33,6 +33,7 @@ knowledge/360Plus_Impacted_Areas_Map.md	152	Fourth UI check (VERIFIED-UI 5.0.0.1
 knowledge/360Plus_Impacted_Areas_Map.md	157	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
 knowledge/360Plus_Impacted_Areas_Map.md	166	3. Scope differences to remember
 knowledge/360Plus_Impacted_Areas_Map.md	170	4. How to use
+knowledge/360Plus_Impacted_Areas_Map.md	176	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -400,6 +401,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8985	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8990	Knowledge delta 2026-11-20 (sort per column, build 1199, OBSERVED + QA lead A-Z rule)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8995	Knowledge delta 2026-11-20 (round-trip cases 305-324)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8999	Knowledge delta 2026-11-20 (full-suite build, History, Recipient, list dialogs; OBSERVED build 1199)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9006	Knowledge delta 2026-11-20 (response page and email, real sends, OBSERVED build 1199)
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1006,6 +1008,11 @@ Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	28	NOT TESTED t
 Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	29	Observations (not defects yet): Escape closes the whole create wizard when a question-row menu is open; VoIP mobile number needs two Enters ("Warning - Invalid mobile number, type is VoIP"); one transient /oauth <-> /initial-landing loop (~40 s) not reproduced; email body shows an "Additional Info" label with no value.
 Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	32	Addendum - follow-up / complete / cancel flows (2026-10-30 ~4:17-4:26 EST)
 Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	50	Build per case (added 2026-11-03)
+Reports/Broadcast_Response_Page_Probe_20261120.md	1	Response page probe - Broadcast Events (build 5.0.0.1199, 2026-11-20)
+Reports/Broadcast_Response_Page_Probe_20261120.md	5	Events created (own, AI_QA_TEST_ prefix)
+Reports/Broadcast_Response_Page_Probe_20261120.md	12	Observations (OBSERVED, not BA-approved)
+Reports/Broadcast_Response_Page_Probe_20261120.md	27	Second half of the probe (follow-up, Complete, Cancel)
+Reports/Broadcast_Response_Page_Probe_20261120.md	36	Cleanup
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	1	Broadcast Templates — Clarification probe (UI, read-only)
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	18	Side observations
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	23	Test data
@@ -1214,6 +1221,7 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	222	Update 2026-11-10 (b), build 
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	230	Update 2026-11-10 (c), build 5.0.0.1105: remaining scan (read-only; no record created, nothing submitted)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	246	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	250	Update 2026-11-20 - default re-probe on a fresh workspace (build 5.0.0.1183)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	267	Update 2026-11-20 (c) - History, Recipient (Details) and Response page, build 5.0.0.1199
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	73	2. UI inventory

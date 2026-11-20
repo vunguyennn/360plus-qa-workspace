@@ -263,3 +263,19 @@ Site https://vublankv40.360awareqa.com/ (user-named), account Vu Nguyen Testing'
 | F10 | Export button opens a menu: CSV, Excel, JSON (re-read after refresh 2026-11-20; a first read before refresh showed only a tooltip, stale). File contents NOT PROBED (no download made) | OBSERVED 1183 | CONFIRMS R3 formats |
 Re-verified after page refresh 2026-11-20: F3, F4, F5, F6, F7, F9, F10 (F1, F2 were read after refresh). NOT PROBED: export file contents, sort order (needs differing titles), search, status chips on non-Draft, Week/Month/stepper behaviour, History, Delete, non-Draft rows.
 Test data: AI_QA_TEST_LIST_SPEC_A x2 (original + copy), KEPT.
+
+## Update 2026-11-20 (c) - History, Recipient (Details) and Response page, build 5.0.0.1199
+Sources: read-only probes of the list, History and Details; three real sends (Standard, Questionnaire, scheduled None) and one follow-up, Complete and Cancel on own events, to vunguyen@appvity.com (Email only), authorized by the QA lead in chat. Full notes: `Reports\Broadcast_Response_Page_Probe_20261120.md`. Test cases: sheets History Screen, Recipient Screen, Resp Page *, Send or Schedule, Delivery & Receipt in `Test Cases\Broadcast_Events_Automation_Test_Cases.xlsx`.
+| # | Finding | Status | Class |
+|---|---|---|---|
+| R1 | Response page (Standard): title Respond to Broadcast, Category icon, Title, Subtitle, Message with tokens resolved, Category and Priority rows, Select a response (Acknowledge Message, Need Help), Additional Comments (Optional), Submit Response disabled until an option is chosen | OBSERVED | NEW |
+| R2 | After Submit: Response submitted successfully., the form stays editable and Submit enabled; reload gives a blank form; re-response replaces the previous response and its comment | OBSERVED | NEW |
+| R3 | Email: subject = Title; logo, Category icon, Title, Subtitle, Message, Category and Priority, Additional Info (PDF) line, button Respond to Broadcast; the Additional Info (PDF) text shows even without a PDF | OBSERVED | NEW (defect candidate OQ-35) |
+| R4 | Response Mode None: the email has the Respond to Broadcast button and the page (title Broadcast Event) has no controls; the QA lead says None has no link | OBSERVED vs QA LEAD | DIFFERS (defect candidate OQ-R5) |
+| R5 | Questionnaire page: radios, checkboxes, short text; conditional chain Q1 -> Q2/Q3/Q4 -> Q5/Q6; Submit disabled until the visible required questions are answered; a hidden question's answer is not saved; a child of a hidden parent stays visible | OBSERVED | NEW (defect candidate OQ-34) |
+| R6 | After Complete or Cancel without a follow-up the page keeps its title and shows no controls (no Completed Broadcast / Canceled Broadcast title) | OBSERVED | DIFFERS from the earlier requirement text (OQ-33) |
+| R7 | Follow-up: dialog resets Priority on a Category change, page title Updated Broadcast, original link keeps the original content while Active | OBSERVED | NEW |
+| R8 | Scheduled send: a None event scheduled for 11:09 became Active and mailed at 11:09 AST; the Scheduled row's Sent Date shows the scheduled time; past times are blocked | OBSERVED | DIFFERS from OQ-01 (past time was accepted) |
+| R9 | History: 13 columns, title-only search, newest first; Recipient: no filter panel, search by name, email, mobile, all data columns sortable, recipient Quick Actions per type | OBSERVED | NEW |
+QA lead rules recorded: sort is A-Z / Z-A; default Items per page 10; arrows disabled after a custom range is intended; None is information only.
+NOT PROBED: SMS and push content, response from a phone, link expiry, token tampering (needs two approved recipients), layout checks.
