@@ -8986,3 +8986,8 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - Response Mode None only informs the recipients (no response link or button). CONFIRMS the cases for the email; DIFFERS from the observed Details/Follow-Up on 1199, which show response cards and response-based options for a None event (defect candidate, OQ-19 kept open).
 - Sorting is A-Z / Z-A on the displayed text; Priority ascending Critical, High, Low, Normal is intended (OQ-24 closed, supersedes the 2026-11-20 doubt).
 - Test cases: 285 in total; sheet "Send or Schedule" now has real scheduled sends for None, Standard Response and Questionnaire, a Time Zone case, a real Send Now for None and a History/Sent Date case (IDs 280-285).
+
+## Knowledge delta 2026-11-20 (sort per column, build 1199, OBSERVED + QA lead A-Z rule)
+- Per column (range All): Title A-Z, case ignored, blank titles first; Status Active, Canceled, Completed, Draft, Scheduled; Recipients text order ("0" first, "9 of 9" last descending); Response Mode blank, None, Questionnaire, Standard Response; Responded and Need Help 0 to 4 (single digits only); Sent Date oldest first by date and time; Sent By A-Z on displayed text. Delivery Channels not sortable.
+- Not probed: two-digit Recipients/Responded/Need Help ordering, sorting after hiding the column. Sort survives chips, search, range, Clear All, reload and Details back.
+- Cases 286-304 (sort per column and sort combined with chip, search, card, range, paging, new record).
