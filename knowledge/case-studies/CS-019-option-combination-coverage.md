@@ -31,3 +31,6 @@ Suite BROADCAST-EVENTS-AUTO (196 cases, 2026-10-29). On 2026-11-20 the user aske
 - [ ] Undefined behaviour kept as NEEDS CLARIFICATION with an OQ
 - [ ] No UI run or data created unless the user asked for execution
 Origin: BROADCAST-EVENTS-AUTO, sheet "Category Priority Response Mode" (44 cases, IDs 197-240, OQ-16..21).
+
+## Addendum 2026-11-20 - list controls
+The user asked next whether date range, header filter, filter panel with search and paging were covered. Each control had a single-purpose case; no case crossed them. Sheet "List Range Search Filter Paging" (IDs 241-275, OQ-22..25) was written after a read-only browser probe (user allowed it): filter panel applies at once with indicators; card click filters rows without recounting the cards; Clear All also clears search and card; header click only sorts (single column, asc/desc toggle, Priority alphabetical Critical, High, Low, Normal); paging options 5/10/25/50/100/250, filter change returns to page 1; custom Date Range through More Actions (picker only, arrows disabled). Items per page showed 250 on the used account, so the default was left NOT PROBED (rule default-values-fresh-item).

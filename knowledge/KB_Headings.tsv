@@ -394,6 +394,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8470	1631
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8500	Danh mục trạng thái tại thời điểm thu thập
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8510	Source link destinations
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8957	Knowledge delta 2026-11-20 (build 1199, Category / Priority / Response Mode, OBSERVED, not BA-approved)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8965	Knowledge delta 2026-11-20 (build 1199, list controls, OBSERVED read-only, not BA-approved)
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -594,6 +595,7 @@ knowledge/case-studies/CS-019-option-combination-coverage.md	12	Root Cause
 knowledge/case-studies/CS-019-option-combination-coverage.md	16	Improved Approach
 knowledge/case-studies/CS-019-option-combination-coverage.md	24	Permanent Rule
 knowledge/case-studies/CS-019-option-combination-coverage.md	27	Verification Checklist
+knowledge/case-studies/CS-019-option-combination-coverage.md	35	Addendum 2026-11-20 - list controls
 knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
 knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
 knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)

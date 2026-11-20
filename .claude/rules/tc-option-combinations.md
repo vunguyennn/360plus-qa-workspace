@@ -9,3 +9,4 @@
 6. "Test case" requests mean write and validate the workbook. Do not run the UI or create QA data unless the user asks to run/probe (qa-testcase-author Phase 3). If it is unclear, ask once.
 
 Related: [[default-values-fresh-item]], [[impacted-areas]]. Origin: CS-019.
+7. List pages: a suite for a list must cross its controls, not only list each one. Matrix = date range (presets + custom, basis, end day, arrows) x search x filter panel (group AND/OR, indicator, per-group Clear, Clear All) x header status cards x sort (column, toggle, persistence) x paging (options, default, buttons, reset to page 1, page size kept). One case per interaction rule (what resets what, what persists, whether cards recount). Unknown behaviour: probe read-only in the browser when the user allows it, otherwise NEEDS CLARIFICATION. Restore remembered UI state (page size, sort, filters, panel) after probing.

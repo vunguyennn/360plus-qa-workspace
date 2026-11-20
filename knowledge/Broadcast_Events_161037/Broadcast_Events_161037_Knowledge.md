@@ -8961,3 +8961,11 @@ SOURCE: UI probe of 9 Drafts (AI_QA_TEST_BECP_D01..D09), no send. Test cases: BR
 - NEW: a Questionnaire Draft saves with no questions (OQ-16).
 - NEW: the New Broadcast Event dialog renders the Send or Schedule radios (sendNow, scheduleForLater) in the DOM from the first step.
 - Not yet observed (cases written, OQ-17..21): Priority after changing Category with an override, questions lost on mode switch, None-mode cards and follow-up options, Priority/Category sort order, minimum schedule lead time. No Send/Schedule was executed.
+
+## Knowledge delta 2026-11-20 (build 1199, list controls, OBSERVED read-only, not BA-approved)
+SOURCE: browser probe of Alert Center > Broadcast Events list; cases 241-275 (sheet "List Range Search Filter Paging").
+- NEW: Filter panel has Category and Priority chips only; applies instantly; indicators "N filter(s) applied", Filters (N), per-group Clear, Clear All (also clears search and card).
+- NEW: header cards recount for chips + search + range; clicking a card filters rows without changing the other counts; second click returns to All Broadcast.
+- NEW: header click sorts one column, toggles asc/desc; no header filter menu.
+- DIFFERS (refines OQ-20): Priority sorts Critical, High, Low, Normal (alphabetical, Low before Normal; OQ-24); Category alphabetical.
+- NEW: paging options 5/10/25/50/100/250, page size persists across range change, chip change returns to page 1; custom Date Range (More Actions) is picker-only, label "Nov 16 - Nov 20 2026", prev/next arrows disabled, preset not selected (OQ-25).
