@@ -40,6 +40,7 @@ Do NOT add the `AI_QA` tag. Use only the team's normal tags (e.g. `Vu Nguyen`) u
 - After saving, reopen and confirm the image renders and belongs to the correct Bug ID.
 - If inline embedding fails, attach the file, report "inline verification failed" and do NOT call the ticket compliant.
 - Never fabricate or regenerate evidence; if the file is missing, record `EVIDENCE FILE MISSING`.
+- Annotate every evidence image before uploading it (user rule, 2026-11-20): draw a red box or arrow on the defect area, add a short label (for example "Expected: 3 buttons / Actual: none"), keep the original untouched and upload the annotated copy; this applies to new bugs and to comments on existing bugs. Annotation only highlights real pixels, it never changes or adds content.
 
 ## Rule 5 — Preserve existing information when updating
 Keep Bug ID, Title (unless a correction is needed), original steps, Actual/Expected, comments, attachments, Tags, Area, Iteration, Assigned To, links. Never change State, Reason, Priority or Severity. Do not duplicate screenshots. Only add or correct missing reporting information.
@@ -50,7 +51,7 @@ Keep Bug ID, Title (unless a correction is needed), original steps, Actual/Expec
 - [ ] Actual Result
 - [ ] Expected Result (with requirement source or "needs BA confirmation")
 - [ ] QA URL, actual Test Account, accurate Environment (verified build, browser)
-- [ ] Evidence images uploaded AND embedded inline, matching this bug
+- [ ] Evidence images annotated (box/arrow + label on the defect), uploaded AND embedded inline, matching this bug
 - [ ] No local path as sole evidence; no secrets; no "Credentials" line; no `AI_QA` tag
 - [ ] Duplicate search done (Active/New/Resolved/Closed) — none found
 - [ ] Re-checked on the current build before filing

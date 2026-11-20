@@ -18,6 +18,9 @@ Full rule text (rules 1-8, checklist, post-save verification): `references\azure
 - Typing "- " lines in the editor auto-builds broken lists and can cut URLs: build the Environment/Evidence paragraphs in the editor DOM, then click the work item's own **Save**.
 - Local file paths in the ticket do not count as evidence.
 
+## Annotate evidence (user rule 2026-11-20, before every upload)
+Applies to new bugs and to comments. Save the screenshot with `save_to_disk`, copy it to `F:ClaudeReports<Evidence_ID>`, then draw on a COPY named `*_annotated.png` with PowerShell `System.Drawing` (load, `Graphics.DrawRectangle` red 4 px around the defect area, optional arrow line, `DrawString` label such as "Actual: buttons missing", save PNG). Take box coordinates from the screenshot frame (scale 1 = full size). Keep the original file; upload only the annotated one; caption it in the ticket. Never alter the content, only highlight it. Check the result with Read (image) before uploading.
+
 ## Verify (mandatory)
 Reload the bug; check QA URL, account, Actual/Expected, image count; each `<img>` fetches with HTTP 200 and an image content type; State/Severity/Priority/tags/links unchanged. Output filters block text containing `=`, `?`, `&` — return booleans/counts. Report IDs only after this check.
 
