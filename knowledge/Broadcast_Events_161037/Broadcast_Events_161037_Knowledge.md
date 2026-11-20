@@ -8981,3 +8981,8 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - NEW: Date Range filters on the Sent Date column (Draft = created date), end day included; the picker cannot make a reversed range; typing in the date field is ignored.
 - NEW: Clear All also resets the range to Today, clears search and card; Details then browser back resets range, chips, search and card but keeps the sort; reload resets the range to Today and keeps the sort; search is case-insensitive and matches inside the title; special characters (100% a&b) give the empty state, no error.
 - Still open: OQ-24 (Priority order Critical, High, Low, Normal intended?), OQ-16 (Draft without questions), OQ-19 intent, send-on-time for a scheduled event.
+
+## Knowledge delta 2026-11-20 (QA lead answers, APPROVED-BY-QA-LEAD)
+- Response Mode None only informs the recipients (no response link or button). CONFIRMS the cases for the email; DIFFERS from the observed Details/Follow-Up on 1199, which show response cards and response-based options for a None event (defect candidate, OQ-19 kept open).
+- Sorting is A-Z / Z-A on the displayed text; Priority ascending Critical, High, Low, Normal is intended (OQ-24 closed, supersedes the 2026-11-20 doubt).
+- Test cases: 285 in total; sheet "Send or Schedule" now has real scheduled sends for None, Standard Response and Questionnaire, a Time Zone case, a real Send Now for None and a History/Sent Date case (IDs 280-285).
