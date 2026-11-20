@@ -46,3 +46,10 @@ ADO bug 163996 (New, assigned to Vu Nguyen for review, Found In 5.0.0.1199, Spri
 
 ## Recipient (Details) variants probed
 Questionnaire Details: Show/Hide lists Avatar to Reported Ago, Question 1 to 8, Mobile, Email; question columns not sortable; search matched the Multi Select answer but not the short text answer or the comment; page sizes 5 to 250, default 10; export CSV/Excel/JSON.
+
+## Third round (History variants, export, layout, keyboard)
+- History: None event rows Event Sent above Event Scheduled (Scheduled row Recipients 0, Activity Date shows the scheduled time 11:09 although scheduled at 11:05); Event Completed row (Completed, last Category/Priority Operational/Normal, reason, time of the previous activity 11:10: active bug 163339); Event Canceled row of a Questionnaire event (Response Rate 100, Need Help 0, time 11:06: bug 163339); Response Rate shown as plain numbers (0, 12.5, 100); email-only events show only the Email icon.
+- PDF button on the response page downloads note-pdf-export.pdf (0.676 MB); the downloaded copy in Downloads was deleted after the check.
+- Keyboard: Tab order card, PDF button, Q1 radio, Q7 checkboxes, Q8 text box, comments; disabled Submit skipped.
+- NOT TESTED: export file contents (the export click under automation produced no file), phone/tablet widths (window maximized, resize did not change the viewport), another recipient's token (needs a second approved recipient), SMS and push.
+- Data: AI_QA_TEST_RESP_QST2_20261120 (Active, unanswered) added to the ledger below.

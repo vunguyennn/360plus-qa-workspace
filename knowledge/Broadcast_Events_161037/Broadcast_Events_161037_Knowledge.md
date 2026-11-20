@@ -9012,3 +9012,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 ## Correction 2026-11-20 (QA lead)
 - Response Mode None: the email and link exist; the recipient cannot respond (information page, no controls). This CONFIRMS the observation; the DIFFERS and defect-candidate lines above for None are withdrawn (OQ-R5 closed).
 - The email always shows the line Additional Info (PDF); the file is linked only when a PDF is attached. Not a defect (OQ-35 closed).
+
+## Knowledge delta 2026-11-20 (third probe round, OBSERVED build 1199)
+- NEW History: Scheduled row Recipients 0 and Activity Date = scheduled time; Completed/Canceled rows keep the previous activity time (bug 163339); Response Rate plain numbers; email-only events show only the Email icon; Questionnaire rows Need Help 0 (OQ-40).
+- NEW Recipient Details variants (Standard/None vs Questionnaire): cards, chips, question columns, Show/Hide list, question columns not sortable, search covers the Multi Select answer only (OQ-36, OQ-37, OQ-38).
+- NEW response page: PDF button downloads the file; Tab order; disabled Submit skipped. Layout at phone width, export file contents and other-recipient tokens: NOT TESTED (limits listed in the probe note).
+- Bug filed: ADO 163996 (child of a hidden question stays visible and blocks Submit).
