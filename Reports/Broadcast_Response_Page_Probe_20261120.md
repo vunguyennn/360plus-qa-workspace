@@ -1,0 +1,37 @@
+# Response page probe - Broadcast Events (build 5.0.0.1199, 2026-11-20)
+
+Authorized by the QA lead in chat (2026-11-20): real sends to vunguyen@appvity.com only, Email channel only, Review Total 1 checked before every send. Mailbox: Outlook web (signed in by the user). Response links carry a personal token; tokens are not recorded here.
+
+## Events created (own, AI_QA_TEST_ prefix)
+| Event | Mode / Category / Priority | Sent | Notes |
+|---|---|---|---|
+| AI_QA_TEST_RESP_STD_20261120 | Standard Response / Emergency / Critical | Send Now 11:02 AST (Outlook 10:02) | no template, no PDF |
+| AI_QA_TEST_RESP_QST_20261120 | Questionnaire / Emergency / Critical (template "Vu - Question Easy - PDF") | Send Now 11:06 AST (Outlook 10:07) | 8 template questions, PDF note-pdf-export.pdf; template added 6 extra recipients, removed before sending, Review Total 1 |
+| AI_QA_TEST_RESP_NONE_20261120 | None / Operational / Normal | Scheduled 11:05:29 for 11:09 AST, sent 11:09 | email arrived 10:09 (Outlook) |
+
+## Observations (OBSERVED, not BA-approved)
+Email (all three): logo 360 Plus, Category icon and color, title, subtitle, Message with tokens resolved (Critical Emergency, workspace name "QA web 360plus"), Category and Priority line, Additional Info (PDF) line, button Respond to Broadcast. Standard event without PDF still shows the text "Additional Info (PDF)" with no link (candidate defect); Questionnaire event shows it with the file name as a link.
+- Response Mode None: the email STILL has the Respond to Broadcast button (QA lead said None has no link; DIFFERS, candidate defect). The page behind it is titled "Broadcast Event", shows icon, title, subtitle, message, Category and Priority and no response controls, no comment field.
+- Standard page: title Respond to Broadcast; Category icon; Title; Subtitle; Message; Category row (red Emergency); Priority row; "Select a response": Acknowledge Message (I have received and understand this message.), Need Help (I need assistance or have a safety concern.); Additional Comments (Optional) textarea without maxlength; Submit Response disabled until an option is selected; selecting one deselects the other (green / red styling).
+- After Submit: text "Response submitted successfully."; the form stays editable, selection and comment stay, Submit stays enabled. After reload the form is blank (no prefill) and Submit is disabled.
+- Re-response (Need Help after Acknowledge, no comment): Details show only the latest response (Need Help), the comment is cleared, cards update (Acknowledged 0, Need Help 1).
+- Comment with a new line, <b>x</b>, Vietnamese text and & is saved and shown as text in Details (line break shown as a space, text cut with ellipsis).
+- Details for an email responder: Location, Address, Reported Ago, Mobile show dashes; Response Time has date and time.
+- List: Responded 1, Need Help 0 after the response; Sent Date of a Scheduled row shows the scheduled date and time (2026/11/20 11:09); the scheduled event became Active at 11:09 and the email arrived at 11:09 AST (10:09 Outlook time zone).
+- Time zones: 360 Plus list shows 11:02 AST; Outlook shows 10:02 for the same email (mailbox zone UTC-5).
+- Questionnaire page: PDF line "Additional Info (PDF) note-pd... - 0.676 MB" as a button (click opened no new tab); Q1 Select Yes or No (Required) radio; Q7 Multi Select (Option A, B, C) checkboxes; Q8 Short Text textarea; Additional Comments (Optional); Submit disabled. Q1 Yes shows Q2 (optional text) and Q4 (Required Yes/No) and Submit stays disabled until Q4 is answered; Q4 Yes shows Q5 (Required text) and keeps Submit disabled; Q4 No shows Q6 (optional); Q1 No shows Q3 (optional) and Submit is enabled.
+- Hidden conditional answers: Q2 text entered, then Q1 switched to No: Q2 is hidden and its answer is NOT saved. After Q1 switched to No while Q4 was No, Q6 (child of the hidden Q4) stayed visible (candidate defect).
+- Details of the Questionnaire event: columns Question 1..8 after Reported Ago; cards All Recipients, Responded, No Response (no Need Help card); values Q1 No, Q7 "Option A, Option C", Q8 text; Q2 empty.
+- List for the Questionnaire event shows Need Help 0 (the older case says Need Help is empty for Questionnaire events: to re-check).
+
+## Second half of the probe (follow-up, Complete, Cancel)
+- Follow-up (1 recipient, Category changed Emergency -> Operational): the dialog resets Priority to Normal; channels default to the last update (Email only); email subject is the follow-up Title; page title Updated Broadcast with the follow-up Title, Subtitle, Message, Category and Priority and the response options; the follow-up email also shows the Additional Info (PDF) line without a PDF.
+- Original link after the follow-up (event Active): original content and a working form.
+- Details after the follow-up: the old response stays (Need Help 11:03); History: Follow-Up Sent row 0 / 0 with the reason, Event Sent row 100 / 1.
+- Complete without a follow-up (dialog default is Send Follow-up; No Follow-up shows "No follow-up message will be broadcasted to recipients."): both links keep their titles and content but show no response options, no comment box, no Submit. Page title does not change to Completed Broadcast.
+- Cancel (Questionnaire event, no follow-up): page keeps title Respond to Broadcast, content and PDF line, no questions, no Submit; the Details toolbar of the Canceled event has no actions.
+- Time zones: 360 Plus list 11:02 AST; Outlook 10:02 for the same email.
+- Template Vu - Question Easy - PDF applies Emergency / Critical / Questionnaire, 8 questions and a PDF, and adds 6 recipients (removed with Remove selected, no confirmation).
+
+## Cleanup
+Tabs opened for the probe (4 response-page tabs and Outlook) were closed. Events kept: see Workspace\Test_Data_Ledger.md.
