@@ -40,3 +40,9 @@ Tabs opened for the probe (4 response-page tabs and Outlook) were closed. Events
 - Response Mode None: the email and the link DO exist; the recipient simply cannot respond. The observed button Respond to Broadcast and the information page (title Broadcast Event, no controls) match the rule. Not a defect (OQ-R5 closed). Open: Details cards and Follow-Up options for None (OQ-19).
 - The email always shows the line Additional Info (PDF); the file is linked only when a PDF exists. Not a defect (OQ-35 closed).
 - Still a candidate defect: a child question of a hidden parent stays visible (Q6 after Q4 hidden, OQ-34); the QA lead asked for a bug assigned to the QA lead for review.
+
+## Bug filed (QA lead request 2026-11-20)
+ADO bug 163996 (New, assigned to Vu Nguyen for review, Found In 5.0.0.1199, Sprint 255 - 1109, Priority 2, Severity 2 - High; parent story 161698, related tasks 161699 and 162077): Email > Broadcast Response Screen > Questionnaire > a question whose parent is hidden stays visible and Required, Submit Response stays disabled. Reproduced on a second Questionnaire event (AI_QA_TEST_RESP_QST2_20261120, 1 more email to the approved recipient): Q1 Yes, Q4 Yes (Q5 required appears), Q1 changed to No: Q5 stays and Submit stays disabled; with Q4 = No, Q6 stays. Two annotated screenshots embedded inline and verified (HTTP 200 image/png). Duplicate search in ADO found no existing bug. Evidence folder: Reports\BE_QuestionChildHidden_Evidence.
+
+## Recipient (Details) variants probed
+Questionnaire Details: Show/Hide lists Avatar to Reported Ago, Question 1 to 8, Mobile, Email; question columns not sortable; search matched the Multi Select answer but not the short text answer or the comment; page sizes 5 to 250, default 10; export CSV/Excel/JSON.

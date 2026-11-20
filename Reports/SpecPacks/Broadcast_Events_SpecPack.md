@@ -279,3 +279,10 @@ Sources: read-only probes of the list, History and Details; three real sends (St
 | R9 | History: 13 columns, title-only search, newest first; Recipient: no filter panel, search by name, email, mobile, all data columns sortable, recipient Quick Actions per type | OBSERVED | NEW |
 QA lead rules recorded: sort is A-Z / Z-A; default Items per page 10; arrows disabled after a custom range is intended; None is information only.
 NOT PROBED: SMS and push content, response from a phone, link expiry, token tampering (needs two approved recipients), layout checks.
+
+## Update 2026-11-20 (d) - Recipient Details variants and bug 163996
+| # | Finding | Status | Class |
+|---|---|---|---|
+| D1 | Details by Response Mode: Standard and None show cards All Recipients, Acknowledged, Need Help, No Response and chips Acknowledged / Need Help / No Response; Questionnaire shows cards All Recipients, Responded, No Response, chip Responded and the columns Question 1..N between Reported Ago and Mobile | OBSERVED | NEW |
+| D2 | Show/Hide Columns lists every data column (Questionnaire: including the question columns); search matches name, email, mobile (and the Multi Select answer, not the short text answer); question columns are not sortable; default 10 per page | OBSERVED | NEW (OQ-36, OQ-37) |
+| D3 | A question whose parent is hidden stays visible, a required child keeps Submit disabled (ADO bug 163996) | OBSERVED | DIFFERS from expected Display Rule behaviour |

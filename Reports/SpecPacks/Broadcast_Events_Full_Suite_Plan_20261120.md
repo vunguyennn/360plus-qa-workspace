@@ -136,3 +136,9 @@ Still open: OQ-02 (History Response Rate at send time or now), OQ-03 (Responded 
 - Edited: case 100 now states the observed past-time block (OQ-01 superseded); 146 and 116 hold the observed values; the scheduled-send Standard Response case now uses the overridden Operational / Critical combination; None-mode cases say "no Acknowledge or Need Help button (link: OQ-R5)".
 - Format decision: kept the current 9-column workbook format (QA lead), so the V3.5 validator does not apply; counts are checked from the build output and the Excel sheet row counts.
 - Not done / limits: Response page cases are not probed (needs a real send; send budget not yet approved); Recipient and History cases are probed read-only on 1199; real send and schedule cases are written, not run; layout cases need a measured check.
+
+## Progress 2026-11-20 (later): counts against the original plan
+- Original plan: about 150 new cases on top of the migrated ones (List 40, Recipient 45, History 30, Response page 35), target 480-520.
+- Written so far: 463 cases in the single workbook (351 migrated and reviewed, 28 duplicates removed, about 140 new since the plan). Recipient Screen 43 of about 45 planned (now split by Standard, None and Questionnaire variants), History Screen 18 of about 30, Response page 36 plus the 27 migrated, List about 40 new.
+- Still to write: History Screen about 12 (per activity type, per Response Mode variant, export contents, paging with more than 10 rows), Recipient export contents per variant, Response page security with two recipients, SMS and push, layout checks.
+- ADO bug 163996 filed for the child-of-hidden-question defect.
