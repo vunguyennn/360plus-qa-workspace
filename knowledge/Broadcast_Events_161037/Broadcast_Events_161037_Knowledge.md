@@ -8969,3 +8969,15 @@ SOURCE: browser probe of Alert Center > Broadcast Events list; cases 241-275 (sh
 - NEW: header click sorts one column, toggles asc/desc; no header filter menu.
 - DIFFERS (refines OQ-20): Priority sorts Critical, High, Low, Normal (alphabetical, Low before Normal; OQ-24); Category alphabetical.
 - NEW: paging options 5/10/25/50/100/250, page size persists across range change, chip change returns to page 1; custom Date Range (More Actions) is picker-only, label "Nov 16 - Nov 20 2026", prev/next arrows disabled, preset not selected (OQ-25).
+
+## Knowledge delta 2026-11-20 (build 1199, open-question probe round, OBSERVED unless marked QA lead)
+SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA lead answers in chat. Cases 241-279, OQ-16..25.
+- NEW (QA lead): default Items per page is 10 (options 5/10/25/50/100/250; the probed account showed a remembered 250); after a custom Date Range the Previous/Next arrows are disabled and no preset is selected, intended; every column except Delivery Channels sorts.
+- NEW: changing Category resets an overridden Priority to the new Category default (OQ-17, wizard only).
+- NEW: Response Mode None then back to Questionnaire keeps the question in the wizard, no confirmation; Questionnaire step keeps Next disabled until one question exists, Save as Draft stays enabled.
+- NEW: None-mode event: Details show the same four cards, follow-up options All original/No Response/Need Help/Acknowledged (OQ-19, intent unknown).
+- NEW: Schedule for Later: past dates disabled; a past time shows "Scheduled date and time must be in the future" and disables Schedule Broadcast; the current minute and later are accepted; Schedule Broadcast disabled until date and time are set. Send on time not tested.
+- DIFFERS: earlier open question OQ-01 (BA-01) said a past schedule was accepted and sent at once; on build 1199 the wizard blocks a past time. Old statement kept: SUPERSEDED 2026-11-20 by this observation (UI validation only; API not probed).
+- NEW: Date Range filters on the Sent Date column (Draft = created date), end day included; the picker cannot make a reversed range; typing in the date field is ignored.
+- NEW: Clear All also resets the range to Today, clears search and card; Details then browser back resets range, chips, search and card but keeps the sort; reload resets the range to Today and keeps the sort; search is case-insensitive and matches inside the title; special characters (100% a&b) give the empty state, no error.
+- Still open: OQ-24 (Priority order Critical, High, Low, Normal intended?), OQ-16 (Draft without questions), OQ-19 intent, send-on-time for a scheduled event.
