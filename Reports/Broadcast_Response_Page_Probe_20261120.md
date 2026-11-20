@@ -35,3 +35,8 @@ Email (all three): logo 360 Plus, Category icon and color, title, subtitle, Mess
 
 ## Cleanup
 Tabs opened for the probe (4 response-page tabs and Outlook) were closed. Events kept: see Workspace\Test_Data_Ledger.md.
+
+## Corrections by the QA lead (2026-11-20, after the probe)
+- Response Mode None: the email and the link DO exist; the recipient simply cannot respond. The observed button Respond to Broadcast and the information page (title Broadcast Event, no controls) match the rule. Not a defect (OQ-R5 closed). Open: Details cards and Follow-Up options for None (OQ-19).
+- The email always shows the line Additional Info (PDF); the file is linked only when a PDF exists. Not a defect (OQ-35 closed).
+- Still a candidate defect: a child question of a hidden parent stays visible (Q6 after Q4 hidden, OQ-34); the QA lead asked for a bug assigned to the QA lead for review.

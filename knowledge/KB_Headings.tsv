@@ -402,6 +402,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8990	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8995	Knowledge delta 2026-11-20 (round-trip cases 305-324)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8999	Knowledge delta 2026-11-20 (full-suite build, History, Recipient, list dialogs; OBSERVED build 1199)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9006	Knowledge delta 2026-11-20 (response page and email, real sends, OBSERVED build 1199)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9012	Correction 2026-11-20 (QA lead)
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1013,6 +1014,7 @@ Reports/Broadcast_Response_Page_Probe_20261120.md	5	Events created (own, AI_QA_T
 Reports/Broadcast_Response_Page_Probe_20261120.md	12	Observations (OBSERVED, not BA-approved)
 Reports/Broadcast_Response_Page_Probe_20261120.md	27	Second half of the probe (follow-up, Complete, Cancel)
 Reports/Broadcast_Response_Page_Probe_20261120.md	36	Cleanup
+Reports/Broadcast_Response_Page_Probe_20261120.md	39	Corrections by the QA lead (2026-11-20, after the probe)
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	1	Broadcast Templates — Clarification probe (UI, read-only)
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	18	Side observations
 Reports/Broadcast_Templates_Clarification_Probe_20261117.md	23	Test data

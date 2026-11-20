@@ -9008,3 +9008,7 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - NEW: email layout and button Respond to Broadcast; scheduled send on time; Scheduled row Sent Date = scheduled time.
 - DIFFERS (QA lead vs build): None mode should have no link; the email has the button (OQ-R5). Complete/Cancel pages keep their title (OQ-33). Old OQ-01 past schedule accepted is SUPERSEDED (blocked).
 - Candidate defects (not filed): email shows Additional Info (PDF) without a PDF (OQ-35); child of a hidden parent question stays visible (OQ-34); None-mode email button (OQ-R5).
+
+## Correction 2026-11-20 (QA lead)
+- Response Mode None: the email and link exist; the recipient cannot respond (information page, no controls). This CONFIRMS the observation; the DIFFERS and defect-candidate lines above for None are withdrawn (OQ-R5 closed).
+- The email always shows the line Additional Info (PDF); the file is linked only when a PDF is attached. Not a defect (OQ-35 closed).
