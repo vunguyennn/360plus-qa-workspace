@@ -15,3 +15,4 @@ Related single-lesson notes: `Reports\Lessons\Case_Study_PLUS-5791_Rename_Dialog
 Bug states in these files are dated snapshots — re-verify in ADO.
 | CS-009 | Session token optimization | Stop identical retries; pre-clean outputs; read once; refs over coordinates; checkpoints | token-optimization |
 | CS-018 | Defaults read on a worn-in list | Create a new AI_QA_TEST_ item and read defaults there; never copy from old views | default-values-fresh-item |
+| CS-019 | Broadcast Events Category/Priority/Response Mode gaps | Cover every option value x action with default and override; no fixed macro value; test case = write, not run | tc-option-combinations |

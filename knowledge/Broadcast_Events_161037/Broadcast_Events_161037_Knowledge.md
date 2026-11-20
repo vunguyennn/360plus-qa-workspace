@@ -8953,3 +8953,11 @@ https://qaweb360plus.360awareqa.com/aware/workspace-settings/templates/broadcast
 - https://vublankv33.360awareqa.com/aware/alerts-center/broadcast-events/list
 - https://vublankv33.360awareqa.com/aware/users/user/2747/overview
 - mailto:user@company.com
+
+## Knowledge delta 2026-11-20 (build 1199, Category / Priority / Response Mode, OBSERVED, not BA-approved)
+SOURCE: UI probe of 9 Drafts (AI_QA_TEST_BECP_D01..D09), no send. Test cases: BROADCAST-EVENTS-AUTO sheet "Category Priority Response Mode" (IDs 197-240).
+- CONFIRMS: Category defaults Priority (Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low); Response Mode options None, Standard Response, Questionnaire, default Standard Response; Category options Emergency, Urgent Advisory, Operational, Administrative, Test / Drill.
+- NEW: Draft keeps an overridden Priority (Emergency/Low, Operational/Critical, Administrative/High, Urgent Advisory/Normal) in the list and after reopening (checked on D07).
+- NEW: a Questionnaire Draft saves with no questions (OQ-16).
+- NEW: the New Broadcast Event dialog renders the Send or Schedule radios (sendNow, scheduleForLater) in the DOM from the first step.
+- Not yet observed (cases written, OQ-17..21): Priority after changing Category with an override, questions lost on mode switch, None-mode cards and follow-up options, Priority/Category sort order, minimum schedule lead time. No Send/Schedule was executed.

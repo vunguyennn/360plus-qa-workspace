@@ -393,6 +393,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8438	1629
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8470	163190 Settings > Broadcast Template > PDF File Is Not Saved When the File Name Contains the ° Character
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8500	Danh mục trạng thái tại thời điểm thu thập
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8510	Source link destinations
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8957	Knowledge delta 2026-11-20 (build 1199, Category / Priority / Response Mode, OBSERVED, not BA-approved)
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -586,6 +587,13 @@ knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	23	Permanent Rule
 knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	26	Verification Checklist
 knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	32	Sources
 knowledge/case-studies/CS-018-defaults-need-a-fresh-item.md	35	Confidence
+knowledge/case-studies/CS-019-option-combination-coverage.md	1	Case Study - Test cases must cover option combinations, and "test case" means write, not run (CS-019)
+knowledge/case-studies/CS-019-option-combination-coverage.md	3	Context
+knowledge/case-studies/CS-019-option-combination-coverage.md	6	Observed Problem
+knowledge/case-studies/CS-019-option-combination-coverage.md	12	Root Cause
+knowledge/case-studies/CS-019-option-combination-coverage.md	16	Improved Approach
+knowledge/case-studies/CS-019-option-combination-coverage.md	24	Permanent Rule
+knowledge/case-studies/CS-019-option-combination-coverage.md	27	Verification Checklist
 knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
 knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
 knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)
@@ -1045,6 +1053,8 @@ Reports/Note_Submitted_Trigger_Probe_20261119.md	43	Data touched
 Reports/OperationalLog/Failed_Bug_Reports.md	5	BUG-01 - Collect Name / Collect Type cells empty instead of an em dash when an entry has no Collects
 Reports/OperationalLog/Failed_Bug_Reports.md	14	BUG-03 - Last Update shows date only, no time
 Reports/OperationalLog/Failed_Bug_Reports.md	23	BUG-04 - Collect Name is truncated, and shows file name instead of display name after reload
+Reports/Phone_Number_50char_Impacted_Areas_Retest_20261120.md	1	Phone number 50-char FE limit: impacted-areas retest (bug 163685 context)
+Reports/Phone_Number_50char_Impacted_Areas_Retest_20261120.md	16	Round 2: save round-trip (build 1199)
 Reports/PLUS-5207_Resolved_Bug_Retest/Broadcast_Pending_Failures.md	3	163059 - Follow-up creates a separate Activity entry
 Reports/PLUS-5207_Resolved_Bug_Retest/Broadcast_Pending_Failures.md	10	163060 - Completing without follow-up loses response totals
 Reports/PLUS-6065/PLUS-6065_Bug_Report.md	3	Progress message reads "Please wait..." instead of exact "Please wait"
@@ -1113,6 +1123,16 @@ Reports/PLUS_6351_PWA_Rebrand_163662/PLUS_6351_PWA_Rebrand_163662_Summary.md	29	
 Reports/Retest_163946_Previous_Revisions_20261119.md	1	Retest Bug 163946 (PLUS-6425) Log > Toggle for Show Revision
 Reports/Retest_163946_Previous_Revisions_20261119.md	28	Update 2026-11-19 (build 5.0.0.1182): new bugs and full-case round
 Reports/Retest_163946_Previous_Revisions_20261119.md	51	Update 2 (build 5.0.0.1183, drift from 1182 at about 03:34 CST): remaining cases
+Reports/Retest_163946_Previous_Revisions_20261119.md	66	Update 3: bug 163971 (extra Previous Revision row)
+Reports/Route_Dry_Run_20261119.md	1	TC-ROUTE dry run on the QA site (2026-11-19)
+Reports/Route_Dry_Run_20261119.md	5	Summary
+Reports/Route_Dry_Run_20261119.md	12	Test cases that were wrong or needed a fix (all revised in Round3 and re-run)
+Reports/Route_Dry_Run_20261119.md	26	Environment notes
+Reports/Route_Dry_Run_20261119.md	32	Test data created (prefix AI_QA_TEST_)
+Reports/Route_Dry_Run_20261119.md	40	Per-case result
+Reports/Route_Dry_Run_20261119.md	129	Update after review (2026-11-19, later)
+Reports/Route_Dry_Run_20261119.md	135	Final pass (2026-11-19)
+Reports/Route_Dry_Run_20261119.md	138	Last update (2026-11-19)
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	1	Route Enhancements - Test Cases for Playwright automation
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	8	1. Requirement baseline (source priority: written requirement > ADO comment > observed build)
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	30	2. Conventions for the Playwright author (project `F:\360Plus_Playwright`)
@@ -1122,6 +1142,18 @@ Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	88	5. Test cas
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	101	6. Candidate bugs to verify (NOT filed; duplicate search on live ADO first)
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	109	7. Open questions for BA (add to `knowledge\Open_BA_Questions.md` when confirmed needed)
 Reports/Route_Enhancements_TC/Route_Enhancements_Playwright_TC.md	118	8. Suggested run order and data
+Reports/Route_Round4_Run_20261120.md	6	Result of the new cases (executed on the site)
+Reports/Route_Round4_Run_20261120.md	20	Edit Route wizard (second run, same day, build 1190)
+Reports/Route_Round4_Run_20261120.md	29	(superseded list, see "STILL NOT TESTED" below)
+Reports/Route_Round4_Run_20261120.md	33	Test data / cleanup
+Reports/Route_Round4_Run_20261120.md	37	Bug filed: ADO 163978 (case 095)
+Reports/Route_Round4_Run_20261120.md	40	Remaining areas run on 2026-11-20 (build 1190)
+Reports/Route_Round4_Run_20261120.md	52	STILL NOT TESTED
+Reports/Route_Round4_Run_20261120.md	59	Entry points: create, edit, save (third run, 2026-11-20, build 1190)
+Reports/Route_Round4_Run_20261120.md	75	Test data (this run)
+Reports/Route_Round4_Run_20261120.md	79	Answers from the QA lead and the last probe (2026-11-20, CLAR-ROUTE-002)
+Reports/Route_Round4_Run_20261120.md	84	NOT TESTED (still)
+Reports/Route_Round4_Run_20261120.md	88	Update (QA lead, 2026-11-20)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
@@ -1141,6 +1173,7 @@ Reports/SpecPacks/Archive_Device_Log_SpecPack.md	344	9. Test case candidates
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	347	10. QA knowledge
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	358	Ghi chu nguon
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	362	Nhat ky xac nhan (2026-11-17)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	375	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	1	Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	1. Requirement baseline
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	45	2. UI inventory (build 1100)
@@ -1161,6 +1194,8 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	216	Not scanned on 1105 (still [U
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	219	Test data cleanup
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	222	Update 2026-11-10 (b), build 5.0.0.1105: Month range and Active-event dialogs (read-only, nothing submitted)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	230	Update 2026-11-10 (c), build 5.0.0.1105: remaining scan (read-only; no record created, nothing submitted)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	246	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	250	Update 2026-11-20 - default re-probe on a fresh workspace (build 5.0.0.1183)
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	73	2. UI inventory
@@ -1172,6 +1207,7 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	218	7. Known bugs / exclusions
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	237	8. Coverage checklist
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	241	9. Test case candidates
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	275	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open
@@ -1190,6 +1226,7 @@ Reports/SpecPacks/Export_Project_Data_SpecPack.md	97	5. UX / layout
 Reports/SpecPacks/Export_Project_Data_SpecPack.md	103	6. Open questions
 Reports/SpecPacks/Export_Project_Data_SpecPack.md	127	7. Known bugs (all Closed except 162308 New; states as of the last ADO sync, VERIFIED-ADO 2026-11-13)
 Reports/SpecPacks/Export_Project_Data_SpecPack.md	130	10. QA knowledge
+Reports/SpecPacks/Export_Project_Data_SpecPack.md	141	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	1	Open Questions - Archive Device Log (DLA)
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	12	Summary
 Reports/SpecPacks/GPT/Pilot/360Plus_Device_Log_Archive_Open_Questions_DLA.md	21	Open Questions Register
@@ -1412,8 +1449,10 @@ Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	95	4. Business logic and rules
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	102	5. UX / layout
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	108	6. Open questions (BA / UI probe)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	136	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
+Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	139	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
+Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	19	Round 2 - build 5.0.0.1160 (2026-11-17, Claude; CLAR-ROUTE-001: QA lead allows observed behaviour as Expected Result)
 Reports/SpecPacks/Routes_SpecPack.md	1	Spec Pack: Routes (Manage > Map Elements: list + Create Route wizard)
@@ -1431,6 +1470,9 @@ Reports/SpecPacks/Routes_SpecPack.md	128	9. Test case candidates (not written; w
 Reports/SpecPacks/Routes_SpecPack.md	131	Update 2026-11-10 (build 5.0.0.1105)
 Reports/SpecPacks/Routes_SpecPack.md	140	Scan notes (2026-11-09)
 Reports/SpecPacks/Routes_SpecPack.md	143	Update 2026-11-10, second scan (build 5.0.0.1105): list, Follow streets, main map
+Reports/SpecPacks/Routes_SpecPack.md	149	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Routes_SpecPack.md	160	Final re-test of the open deviations (2026-11-19, build 5.0.0.1183)
+Reports/SpecPacks/Routes_SpecPack.md	167	Round 4 extension probe (2026-11-20, build 5.0.0.1190)
 Reports/SpecPacks/_REVIEW_CHECKLIST.md	1	Review checklist (v2, 2026-11-10, khớp GPT Rules V3.5)
 Reports/SpecPacks/_REVIEW_CHECKLIST.md	5	Part 1 — Spec Pack (before generation)
 Reports/SpecPacks/_REVIEW_CHECKLIST.md	7	A. Header and traceability
@@ -1591,6 +1633,7 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/rules/qa-core.md	1	Rule — QA Core (always on)
 .claude/rules/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)
 .claude/rules/specpack-findings-vs-knowledge.md	1	Rule — Spec Pack findings vs knowledge (always on)
+.claude/rules/tc-option-combinations.md	1	Rule — Option-combination coverage when writing test cases (always on)
 .claude/rules/test-data-safety.md	1	Rule — Test Data Safety
 .claude/rules/test-data-safety.md	6	Mandatory
 .claude/rules/test-data-safety.md	13	Prohibited
@@ -1618,16 +1661,17 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	29	Rule 3 — Test account is mandatory
 .claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	33	Rule 3b — Tags
 .claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	36	Rule 4 — Screenshot evidence must be uploaded and embedded
-.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	44	Rule 5 — Preserve existing information when updating
-.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	47	Rule 6 — Pre-submission checklist
-.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	59	Technique
-.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	62	Rule 7 — Post-save verification
-.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	66	Rule 8 - New ticket vs original bug (added 2026-10-29, CS-014)
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	45	Rule 5 — Preserve existing information when updating
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	48	Rule 6 — Pre-submission checklist
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	60	Technique
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	63	Rule 7 — Post-save verification
+.claude/skills/qa-azure-bug-filing/references/azure-devops-bugs-full.md	67	Rule 8 - New ticket vs original bug (added 2026-10-29, CS-014)
 .claude/skills/qa-azure-bug-filing/SKILL.md	6	QA Azure DevOps Bug Filing
 .claude/skills/qa-azure-bug-filing/SKILL.md	10	Create
 .claude/skills/qa-azure-bug-filing/SKILL.md	16	Evidence upload (verified technique)
-.claude/skills/qa-azure-bug-filing/SKILL.md	21	Verify (mandatory)
-.claude/skills/qa-azure-bug-filing/SKILL.md	26	Fast technique (2026-10-29)
+.claude/skills/qa-azure-bug-filing/SKILL.md	21	Annotate evidence (user rule 2026-11-20, before every upload)
+.claude/skills/qa-azure-bug-filing/SKILL.md	24	Verify (mandatory)
+.claude/skills/qa-azure-bug-filing/SKILL.md	29	Fast technique (2026-10-29)
 .claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	1	Broadcast e2e - JS snippets (javascript_tool, tab QA)
 .claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	5	V - Doc build (sau khi mo Avatar > About bang click)
 .claude/skills/qa-broadcast-e2e/scripts/browser-snippets.md	8	V - Chon template theo ten (dropdown Broadcast Template da mo)
@@ -1670,3 +1714,4 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/skills/qa-testcase-author/SKILL.md	50	Phase 4 - Revise and re-validate
 .claude/skills/qa-testcase-author/SKILL.md	59	Phase 5 - Close
 .claude/skills/qa-testcase-author/SKILL.md	68	Reference runs
+.claude/skills/qa-testcase-author/SKILL.md	72	Option-combination matrix (added 2026-11-20, CS-019)

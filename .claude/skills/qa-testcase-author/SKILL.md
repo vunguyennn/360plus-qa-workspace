@@ -68,3 +68,9 @@ Save the list as `<PREFIX>\..._Open_Questions_<PREFIX>.md`.
 ## Reference runs
 - New suite plus 2 probe rounds: TC-DLA (`Reports\SpecPacks\DLA_Claude\`, pack section 2E).
 - Revision of a GPT Round 5 workbook: TC-BTPL Round 6 (`Reports\SpecPacks\GPT\V3.5\BTPL\`; probe report `Reports\Broadcast_Templates_Clarification_Probe_20261117.md`).
+
+## Option-combination matrix (added 2026-11-20, CS-019)
+- Phase 1 starts with the dimension list: option fields and their values (for Broadcast Events: Category 5, Priority 4 with Category defaults Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low; Response Mode None / Standard Response / Questionnaire) crossed with actions (Draft, Send Now, Schedule, Follow-Up, Make a Copy, filter, sort). Rule `.claude\rules\tc-option-combinations.md`.
+- Every value gets default and override cases; no fixed value for a tested dimension in `@PRE` macros; sends are pairwise and counted in the Test Data sheet.
+- Mark undefined behaviour NEEDS CLARIFICATION with an OQ (examples in BROADCAST-EVENTS-AUTO OQ-16..21).
+- "Viết / update test case" never starts Phase 3. Run the UI only when the user asks ("chạy", "test thật", "lấy answer"). Reference: BROADCAST-EVENTS-AUTO sheet "Category Priority Response Mode".
