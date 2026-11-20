@@ -167,3 +167,5 @@ The shared Manage > Map Elements list keeps earlier page-size and sort choices (
 ## Round 4 extension probe (2026-11-20, build 5.0.0.1190)
 P-R4: Tags save/remove, Share/Unshare (badge, no notification), Move to a subsite and back, Overview Route Details needs Save (Cancel/Save appear after a change; unsaved discarded on reload), Dash+Red persisted; Dash on a Follow streets route looks solid on the map (Q-021 open, NEED VERIFICATION). Details: Reports\Route_Round4_Run_20261120.md. Knowledge delta: NEW 7, CONFIRMS 1 (defaults 10/Name asc on 1190), DIFFERS 0.
 
+P-R4b (2026-11-20, build 1190): Edit Route wizard saves name, Dash Dot, 10px, Orange (map line thick orange dash-dot; Overview shows name and Orange). Overview Route Details then shows Straight / Solid and 4px instead of the saved style and thickness (Q-022 open, NEED VERIFICATION). Entry: Control Panel filter > end marker > Edit Details. Knowledge delta: NEW 2.
+
