@@ -175,3 +175,5 @@ P-R4d (2026-11-20, build 1190): create entry points Project / Subsite / map righ
 
 P-R4e (2026-11-20, build 1190): QA lead answers: duplicate route names allowed because workspace setting Require Unique Map Element Names is OFF (Settings > General > Naming Convention); one-character Name is valid (bug 163567 Expected). Manage Map Element icon of the map popup opens the Overview in a dialog. Q-025: main map and the dialog still show Edit Route's orange dash-dot after an Overview save to Blue/Solid. Knowledge delta: NEW 3, DIFFERS 1 (Q-023/Q-024 earlier read as defects, now ANSWERED-CLAR).
 
+P-R4f: QA lead requirement CLAR-ROUTE-002: an edit on any Route surface must be reflected correctly on all others; Q-025 closed as duplicate of known bug (163978). Knowledge delta: NEW 1.
+

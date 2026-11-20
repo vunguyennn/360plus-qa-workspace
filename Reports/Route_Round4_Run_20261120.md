@@ -84,3 +84,7 @@ Created and deleted: AI_QA_TEST_ROUTE_ENTRY_PROJ_E, _MAP_E, _SUBSITE (x2, one du
 ## NOT TESTED (still)
 - Unique-name behaviour with Require Unique Map Element Names ON; permissions for restricted users; Subsite/SRA visibility; email/SMS/push; Audit Log and Activity.
 
+
+## Update (QA lead, 2026-11-20)
+TC-ROUTE-113 / Q-025 is a duplicate of an existing bug (linked to 163978); no new bug. Requirement: when a Route is edited on any surface, all other surfaces must show the correct saved values. TC-ROUTE-095 and 113 now keep that Expected Result as Defined and FAIL on build 1190 (known defect), like TC-ROUTE-037. Remaining NEED VERIFICATION: TC-ROUTE-093 only.
+
