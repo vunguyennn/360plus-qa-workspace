@@ -260,6 +260,6 @@ Site https://vublankv40.360awareqa.com/ (user-named), account Vu Nguyen Testing'
 | F7 | Draft Quick Actions: Edit, Make a Copy, History, Delete. Make a Copy creates the copy immediately (counter 1 -> 2) and opens the Edit dialog; same title as source | OBSERVED | NEW |
 | F8 | Draft saved without Category/Priority shows empty cells; Recipients 0, Standard Response, Responded 0, Need Help 0 | OBSERVED | NEW |
 | F9 | Copy row listed first; its Sent Date was empty while the original showed 11/19/2026 10:47 PM | OBSERVED, needs BA | NEW |
-| F10 | Export click showed only a tooltip, no menu seen; formats NOT PROBED | NOT PROBED | - |
-NOT PROBED: sort order (needs differing titles), search, status chips on non-Draft, Week/Month/stepper behaviour, History, Delete, non-Draft rows.
+| F10 | Export button opens a menu: CSV, Excel, JSON (re-read after refresh 2026-11-20; a first read before refresh showed only a tooltip, stale). File contents NOT PROBED (no download made) | OBSERVED 1183 | CONFIRMS R3 formats |
+Re-verified after page refresh 2026-11-20: F3, F4, F5, F6, F7, F9, F10 (F1, F2 were read after refresh). NOT PROBED: export file contents, sort order (needs differing titles), search, status chips on non-Draft, Week/Month/stepper behaviour, History, Delete, non-Draft rows.
 Test data: AI_QA_TEST_LIST_SPEC_A x2 (original + copy), KEPT.
