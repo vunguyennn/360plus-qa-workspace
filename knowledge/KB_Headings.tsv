@@ -399,6 +399,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8973	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8985	Knowledge delta 2026-11-20 (QA lead answers, APPROVED-BY-QA-LEAD)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8990	Knowledge delta 2026-11-20 (sort per column, build 1199, OBSERVED + QA lead A-Z rule)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8995	Knowledge delta 2026-11-20 (round-trip cases 305-324)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	8999	Knowledge delta 2026-11-20 (full-suite build, History, Recipient, list dialogs; OBSERVED build 1199)
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1181,6 +1182,16 @@ Reports/SpecPacks/Archive_Device_Log_SpecPack.md	347	10. QA knowledge
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	358	Ghi chu nguon
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	362	Nhat ky xac nhan (2026-11-17)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	375	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	1	Broadcast Events - review of the current cases and plan for a complete suite
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	5	1. Review of the current cases
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	33	2. Target structure
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	57	3. Work plan
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	72	4. Gaps to write per screen (new cases, estimate)
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	106	5. Test data and sends
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	113	6. Open questions carried over
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	117	7. Decisions needed from the QA lead
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	124	Progress log (single workbook decision, QA lead 2026-11-20)
+Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	133	Dedupe merge pass (2026-11-20) - single workbook
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	1	Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	1. Requirement baseline
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	45	2. UI inventory (build 1100)
