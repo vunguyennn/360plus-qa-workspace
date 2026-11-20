@@ -58,7 +58,7 @@ Sources used: knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Knowledg
 | U10 | Table columns: Broadcast Title, Status, Category, Priority, Recipients, Delivery Channels, Response Mode, Responded, Need Help, Sent Date, Sent By (+ actions column) | table | cells: broadcast-event-title-cell, -status-cell, -category-cell, -priority-cell, -recipients-cell, -deliveryChannels-cell, -responseMode-cell, -totalResponded-cell, -totalNeedHelp-cell, -sentDate-cell, -sentBy-cell, broadcast-events-actions-cell | column header says "Broadcast Title" (R5 says Title) | UI 1100 |
 | U11 | Row actions menu | button | broadcast-events-row-actions-button | menu content not opened on 1100 | UI 1100 |
 | U12 | Delivery channel icons | icons | broadcast-event-delivery-channel-email-icon / -activity-push-icon / -sms-icon | | UI 1100 |
-| U13 | Paginator, "Items per page" (value 250) | paginator | src-app-main-aware-web-broadcast-events-paginator | All range showed 250 rows on the first page | UI 1100 |
+| U13 | Paginator, "Items per page": options 5, 10, 25, 50, 100, 250; DEFAULT 10 (250 is only the largest option) | paginator | src-app-main-aware-web-broadcast-events-paginator | SUPERSEDED 2026-11-20: the earlier note "250 per page by default" was a worn-in view; a fresh workspace shows 10, also with range All (UI 1183) | UI 1183 |
 | U14 | Filter drawer: Category and Priority chip groups | drawer | broadcast-events-filter-drawer, broadcast-events-category-filter-chip-listbox, broadcast-events-priority-filter-chip-listbox | chips not opened on 1100 | UI 1100 |
 | U15 | Empty state "No results found" + "Clear Filters" | state | (not captured) | seen with Today range | UI 1100 |
 | U16 | Favorite bookmarks of the toolbar (e.g. "Broadcast Events", "Event History") | buttons | bookmark-toolbar-list-item-* | per user | UI 1100 |
@@ -92,7 +92,7 @@ Sources used: knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Knowledg
 | ID | Action | Precondition | Result | Req | Tag |
 |---|---|---|---|---|---|
 | B1 | Open the list | Reach enabled | Default range Today; header counts and rows follow the range; empty state when none | R1, R3 | UI 1100 |
-| B2 | Choose range All | | List loads (about 10-25 s on 430 events in build 920); 250 rows per page by default | R3 | UI 1100 (rows) / UI old (timing) |
+| B2 | Choose range All | | List loads (about 10-25 s on 430 events in build 920); 10 rows per page by default (SUPERSEDED 2026-11-20: 250 was a remembered choice, not the default) | R3 | UI 1100 (rows) / UI old (timing) |
 | B3 | Click "+" | | Create dialog opens at Details; first click can only show a tooltip (build 951) | R8 | UI 1100 (dialog opens) |
 | B4 | Open Create, leave defaults | | Template none; Title/Subtitle "[category] Alert"; default message; all channels On; Standard Response; Next disabled | R9, R10 | UI 1100 |
 | B5 | Choose Category | | Priority fills: Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low; Next becomes enabled | R9 | UI 1100 (all five checked) |
@@ -245,3 +245,21 @@ The four Draft records created in this scan (AI_QA_TEST_BE_SPEC_1110 event 2622,
 
 ## Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Not re-read: defaults in this pack (event dialog, response mode, recipient counts) were taken from existing events and templates before the rule default-values-fresh-item. Treat them as OBSERVED on a used view until re-read on a new event; do not copy them into an Expected Result as a default without that check.
+
+---
+## Update 2026-11-20 - default re-probe on a fresh workspace (build 5.0.0.1183)
+Site https://vublankv40.360awareqa.com/ (user-named), account Vu Nguyen Testing' User 23, build from Avatar > About = 5.0.0.1183. Workspace had 0 events, so no remembered view. Created AI_QA_TEST_LIST_SPEC_A (Draft) and its Make a Copy (Draft); nothing sent.
+| # | Finding | Status | Class |
+|---|---|---|---|
+| F1 | Items per page default = 10 (empty list, 1 row, 2 rows, ranges Today and All). Options 5/10/25/50/100/250 | OBSERVED 1183 | DIFFERS (old: 250) |
+| F2 | Range bar: "< Today >" stepper, toggles Today / Week / Month / All; default Today; NO Year toggle. On the first load of the empty state it was not shown until a refresh (user confirmed) | OBSERVED 1183 | DIFFERS (R3 lists Day/Week/Month/Year/All) |
+| F3 | Header cards: All Broadcast, Draft, Scheduled, Active, Completed, Canceled; All selected by default | OBSERVED | CONFIRMS |
+| F4 | Columns: Broadcast Title, Status, Category, Priority, Recipients, Delivery Channels, Response Mode, Responded, Need Help, Sent Date, Sent By; Show/Hide Columns chooser (Select All + 11 columns, OK/Cancel) | OBSERVED | NEW (chooser) |
+| F5 | Filter drawer: Category (Emergency, Urgent Advisory, Operational, Administrative, Test / Drill), Priority (Critical, High, Normal, Low); no chip selected initially | OBSERVED | CONFIRMS |
+| F6 | "..." menu only has Favorite | OBSERVED | DIFFERS (R3 also lists Rate Range) |
+| F7 | Draft Quick Actions: Edit, Make a Copy, History, Delete. Make a Copy creates the copy immediately (counter 1 -> 2) and opens the Edit dialog; same title as source | OBSERVED | NEW |
+| F8 | Draft saved without Category/Priority shows empty cells; Recipients 0, Standard Response, Responded 0, Need Help 0 | OBSERVED | NEW |
+| F9 | Copy row listed first; its Sent Date was empty while the original showed 11/19/2026 10:47 PM | OBSERVED, needs BA | NEW |
+| F10 | Export click showed only a tooltip, no menu seen; formats NOT PROBED | NOT PROBED | - |
+NOT PROBED: sort order (needs differing titles), search, status chips on non-Draft, Week/Month/stepper behaviour, History, Delete, non-Draft rows.
+Test data: AI_QA_TEST_LIST_SPEC_A x2 (original + copy), KEPT.
