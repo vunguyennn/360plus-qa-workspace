@@ -120,3 +120,10 @@ Still open: OQ-02 (History Response Rate at send time or now), OQ-03 (Responded 
 2. Where the wizard and the list dialogs live: inside TC-BEL (recommended) or a fifth workbook.
 3. Scope of the cross-cutting surfaces: Activity panel, Insights and KPIs, Security Roles.
 4. Send budget for the Response page probe (3 sends) and for SMS.
+
+## Progress log (single workbook decision, QA lead 2026-11-20)
+- Decision: extend the current workbook (Test Cases\Broadcast_Events_Automation_Test_Cases.xlsx); one workbook only; remove duplicates in a final merge pass (old IDs mapped in the Note column); the Response page suite (27 cases) is merged into the same workbook as sheets.
+- Phase 1 probe done on build 1199 (read-only): History, Recipient (Details) and the list Quick Actions per status. The Response page was NOT probed (needs a real send; waiting for the QA lead's yes).
+- Phase 3 written so far: History Screen 24 cases, Recipient Screen 24 cases (IDs 325-372); OQ-26..29 added.
+- Observed inventory: Quick Actions per status - Draft: Edit, Make a Copy, History, Delete; Scheduled: Edit, Make a Copy, History, Cancel, Delete; Active: Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up. History: 13 columns, search by title only, no filter panel, 10 per page, export CSV/Excel/JSON, More Actions: Favorite. Details: no filter panel, search name/email/mobile, 10 per page, Quick Actions per recipient type.
+- Next: Response page (cases written from the existing 27 + knowledge, NOT PROBED where a link is needed), List gaps, Delivery content, then the dedupe merge and the final build/validate.
