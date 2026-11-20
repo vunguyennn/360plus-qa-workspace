@@ -9018,3 +9018,8 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - NEW Recipient Details variants (Standard/None vs Questionnaire): cards, chips, question columns, Show/Hide list, question columns not sortable, search covers the Multi Select answer only (OQ-36, OQ-37, OQ-38).
 - NEW response page: PDF button downloads the file; Tab order; disabled Submit skipped. Layout at phone width, export file contents and other-recipient tokens: NOT TESTED (limits listed in the probe note).
 - Bug filed: ADO 163996 (child of a hidden question stays visible and blocks Submit).
+
+## Correction 2026-11-20 (QA lead answers)
+- OQ-19: a None event shows the response cards, the response columns and the Follow-Up options on Details (matches the build; not a defect).
+- OQ-36: the Recipient search does not search answers (re-checked: all answer texts give 0 results; the single match in the first probe was a stale list). OQ-37: question columns are not sortable (intended).
+- OQ-33 still open: page title after Complete or Cancel (observed: the old title stays; the earlier requirement text says Completed Broadcast / Canceled Broadcast).
