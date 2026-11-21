@@ -396,3 +396,6 @@ QA lead approved current site behavior as Expected. Reused explicitly dated prio
 
 ## Update 2026-11-21 (aj) - Hidden sorted column, build 1199
 QA lead approved current site behavior as Expected. On the 17-row Today list, Broadcast Title ascending was active. After hiding Title, the sequence of all remaining visible row values was unchanged; after showing Title, its ascending sort indicator was still shown. Other sorted columns and directions were not probed (OQ-55 partial). All columns and previous Recipients ascending sort were restored; no notification sent.
+
+## Update 2026-11-21 (ak) - List sort and range persistence, build 1199
+QA lead approved current site behavior as Expected. In the observed account, Recipients ascending remained selected after navigation to an own event History and back, and after list reload. Selecting Week then reloading selected Today, while Recipients ascending remained. OQ-09 remains partial for fresh-account default sort and other users. No notification sent.

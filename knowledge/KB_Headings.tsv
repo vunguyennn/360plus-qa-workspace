@@ -456,6 +456,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9228	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9231	Knowledge delta 2026-11-21 - Activity header
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9234	Knowledge delta 2026-11-21 - Approval of prior build 1199 observations
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9237	Knowledge delta 2026-11-21 - Hidden sorted list column
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9240	Knowledge delta 2026-11-21 - List persistence
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1328,6 +1329,7 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	388	Update 2026-11-21 (ag) - Reci
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	391	Update 2026-11-21 (ah) - Activity header controls, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	394	Update 2026-11-21 (ai) - QA approval of prior build 1199 observations
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	397	Update 2026-11-21 (aj) - Hidden sorted column, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	400	Update 2026-11-21 (ak) - List sort and range persistence, build 1199
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	1	Broadcast Events — đối chiếu spec với Expected
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	279	Ma trận Category / Priority theo hành động
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)

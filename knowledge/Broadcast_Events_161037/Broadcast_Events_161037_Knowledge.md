@@ -9236,3 +9236,6 @@ OQ-20, OQ-22, OQ-R1, OQ-R4 and OQ-R9 marked answered from dated build 1199 obser
 
 ## Knowledge delta 2026-11-21 - Hidden sorted list column
 OQ-55 partially answered for Broadcast Title ascending on build 1199; see SpecPack update (aj). Columns and prior sort restored; no notification sent.
+
+## Knowledge delta 2026-11-21 - List persistence
+OQ-09 partially answered for observed account sort and Week reload behavior on build 1199; see SpecPack update (ak). Fresh-account default and cross-user variants remain open.
