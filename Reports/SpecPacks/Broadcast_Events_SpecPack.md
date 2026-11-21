@@ -297,3 +297,11 @@ CLAR-BE-20261121: QA lead stated that the current site behavior is the BA-approv
 | W4 / OQ-66 | Clearing Title or Message with other fields valid disables Next; after focus moved no inline error text was visible. | OBSERVED + QA LEAD APPROVED | NEW |
 | W5 | Clearing Subtitle with other fields valid disables Next; Subtitle is marked required. Restoring it enables Next. | OBSERVED + QA LEAD APPROVED | DIFFERS from task 161040 optional Subtitle interpretation; Draft save not probed |
 | W6 | Turning all channels off shows Enable at least one delivery channel. and disables Next; restoring Email enables Next with valid Details. | OBSERVED + QA LEAD APPROVED | CONFIRMS task 161040; step tabs and Cancel not probed in this group |
+
+## Update 2026-11-21 (f) - Questionnaire authoring probe, build 5.0.0.1199
+CLAR-BE-20261121: QA lead approved current site behavior as Expected. No notification was sent. Own Draft AI_QA_TEST_CDX_WIZQ_20261121_9F28 was saved with 0 recipients and reopened.
+- OQ-07: Single Selection and Multi-Select with no options show Invalid Answers / Please provide at least one valid answer option.
+- OQ-16: empty Questionnaire disables Next; empty Draft save was previously observed on build 1199 on 2026-11-20, not repeated in this group.
+- OQ-18: four questions persisted across switching to None and back in one wizard, then persisted in the reopened Draft. Saving in None and reopening remains open.
+- OQ-51: duplicate Same options accepted for both selection types; Multi-Select duplicates persisted in reopened Draft. Single Selection was accepted in unsaved edit only. Add/remove controls observed; reordering remains open.
+- OQ-52: default Always Visible; enabled Condition is read-only is equal to. OQ-53: of previous Multi-Select, Short Text and Single Selection, only Single Selection was offered as parent. Response page was not probed.

@@ -9143,3 +9143,6 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Back is hidden on the first Details step (OQ-68); all channels off shows the helper and disables Next, restoring Email removes the channel-related block; Emergency / Low changed to Operational resets Priority to Normal in the wizard (OQ-17 wizard part).
 - DIFFERS: Build 1199 marks Subtitle required and disables Next when blank. The earlier interpretation of task 161040 that Subtitle is optional is SUPERSEDED 2026-11-21 as the approved Expected by the QA lead current-site decision; the source task remains recorded above. Saving a Draft with blank Subtitle was not probed.
 - DIFFERS: First-step Back is hidden, whereas bug 162489 describes it as disabled. Task 161040 and the current-site approval support the hidden Expected; the bug text is retained.
+
+## Knowledge delta 2026-11-21 - Questionnaire authoring (build 1199)
+QA lead approved current site behavior as Expected. Details and limits are in SpecPack update (f). No notification sent. OQ-07, OQ-16, OQ-52 and OQ-53 answered for observed UI; OQ-18 and OQ-51 remain partial. Own zero-recipient Draft AI_QA_TEST_CDX_WIZQ_20261121_9F28 is retained and recorded in Test_Data_Ledger.
