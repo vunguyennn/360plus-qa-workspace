@@ -9242,3 +9242,6 @@ OQ-09 partially answered for observed account sort and Week reload behavior on b
 
 ## Knowledge delta 2026-11-21 - Account time zone and fresh wizard
 OQ-65 answered for two Account Preferences time zones on build 1199 with QA lead authorization and user-performed sign-ins; fresh wizard matched each. OQ-70 remains partial for other workplace configurations. See SpecPack update (al). Account preference restored; no notification sent.
+
+## Knowledge delta 2026-11-21 - Follow-Up template and response modes
+OQ-73 answered for observed None, Standard and Questionnaire sources on build 1199; selected templates did not override Follow-Up Response Mode. See SpecPack updates (m), (v) and (am). No notification sent.
