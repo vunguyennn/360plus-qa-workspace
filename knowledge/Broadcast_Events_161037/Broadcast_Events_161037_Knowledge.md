@@ -9123,3 +9123,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 
 - CONFIRMS: Tasks 161040 and 162077 describe the saved event configuration, recipients, Questionnaire fields and review data; task 161134 permits editing Scheduled events and bug 162454 specifies retaining the selected Time Zone. Source: tasks 161040, 162077 and 161134; bug 162454 above. Build: not applicable.
 - NEW: Four existing Draft and Scheduled round-trip cases now identify the fields to compare and use named, to-be-prepared fixtures; one missing Questionnaire navigation step was added. No event was created, sent or tested.
+
+### Knowledge delta 2026-11-21 - line trace and option coverage
+
+- CONFIRMS: Tasks 161040 and 162077 define the creation wizard controls, recipient count and table, Estimated Reach, date selection and Questionnaire Required values. Source: tasks 161040 and 162077 above. Build: not applicable.
+- DIFFERS: Task 161136 states both all delivery channels on and last-sent values as follow-up channel defaults. OQ-72 remains open. The earlier statement in Knowledge delta 2026-11-21 - test case spec review batch 2 that the channel switches default from the last sent communication is SUPERSEDED for channel defaults by this source conflict; last-sent content fields remain as specified. Source: task 161136 above.
+- NEW: OQ-70 records the Time field default described as a time zone; OQ-71 records the unspecified interaction of Category and Priority filter groups and card counts. Seven filter combinations and twelve wizard cases were appended. The traceability report has 269 source lines with preliminary links; those links are not a completed semantic audit. Source: tasks 161039, 161040, 161136 and 162077; Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md. No UI test, probe, data creation or send was performed.
