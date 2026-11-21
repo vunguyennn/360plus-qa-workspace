@@ -315,3 +315,6 @@ QA lead approved current site behavior as Expected. Selected active template AI_
 
 ## Update 2026-11-21 (i) - Schedule boundary and account preference, build 1199
 QA lead approved current site as Expected. Account Preferences > Date & Time shows (UTC-04:00) Atlantic Time (Canada), matching the fresh wizard default observed in update (g); no account settings changed. Other preference configurations remain unprobed (OQ-65). On own Draft with today selected, when toolbar clock was 07:37 AST, input 07:36 showed Scheduled date and time must be in the future. and disabled Schedule Broadcast; 07:37 and 07:38 enabled it (OQ-21). No schedule submitted, edits canceled, no notification sent.
+
+## Update 2026-11-21 (j) - Wizard required Category and token authoring, build 1199
+QA lead approved current site as Expected. Fresh wizard with Category empty and independently selected Priority Low had Next disabled. Priority blank with Category selected was not achieved and remains open under OQ-66. Category token inserted at caret in Title (AA[Category]ZZ), Workspace Name in Subtitle (BB[Workspace Name]YY), Priority in Message (CC[Priority]XX); Review showed all three literally (OQ-67). Caret position in Message was verified before insertion. Review had one approved Email recipient; Push/SMS off; wizard canceled, no notification sent.

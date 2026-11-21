@@ -9155,3 +9155,6 @@ Build 1199 probe: OQ-47 and OQ-18 answered for observed template-based Draft; de
 
 ## Knowledge delta 2026-11-21 - Schedule boundary and account zone
 OQ-21 answered for current-minute validation on build 1199; OQ-65 partially answered by reading matching Account Preferences. See SpecPack update (i). QA lead approved current site as Expected; no notification sent.
+
+## Knowledge delta 2026-11-21 - Wizard Category and tokens
+Build 1199 probe answers OQ-67 for the three observed fields and partially answers OQ-66 for blank Category. Details and scope in SpecPack update (j). QA lead approved current site as Expected; no notification sent.

@@ -429,6 +429,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9147	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9150	Knowledge delta 2026-11-21 - Schedule authoring (build 1199)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9153	Knowledge delta 2026-11-21 - Wizard template and mode persistence
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9156	Knowledge delta 2026-11-21 - Schedule boundary and account zone
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9159	Knowledge delta 2026-11-21 - Wizard Category and tokens
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1274,6 +1275,7 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	301	Update 2026-11-21 (f) - Quest
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	309	Update 2026-11-21 (g) - Schedule authoring probe, build 5.0.0.1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	313	Update 2026-11-21 (h) - Wizard template and mode persistence, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	316	Update 2026-11-21 (i) - Schedule boundary and account preference, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	319	Update 2026-11-21 (j) - Wizard required Category and token authoring, build 1199
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	1	Broadcast Events — đối chiếu spec với Expected
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	279	Ma trận Category / Priority theo hành động
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
