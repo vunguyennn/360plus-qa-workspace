@@ -9221,3 +9221,6 @@ OQ-54 answered for single-day, earlier-end and future-range UI on build 1199; se
 
 ## Knowledge delta 2026-11-21 - Scheduled edits
 OQ-10 partially answered for Title, Subtitle, Short Text question, scheduled time and History on build 1199; OQ-11 partially answered for Scheduled row Delete visibility. See SpecPack update (ae). Temporary schedule canceled with No Follow-up; no notification sent.
+
+## Knowledge delta 2026-11-21 - Email recipient location fields
+OQ-12 and OQ-R7 partially answered for one Email Address recipient on build 1199: Location, Address and Reported Ago dashes, Mobile blank. See SpecPack update (af); other device and permission variants remain unverified.
