@@ -9112,3 +9112,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Bug 162487 specifies the Questionnaire search placeholder Search by Question; bug 162488 specifies matching-question search. Bug 162846 specifies dragging to any valid position including the end. Source: bugs 162487, 162488 and 162846 above. Build: not applicable.
 - DIFFERS: Task 161040 says Back is hidden on the first step, whereas bug 162489 says it is disabled. OQ-68 records the conflict without selecting either outcome. Source: task 161040 and bug 162489 above. Build: not applicable.
 - NEW: Corrected four existing cases and appended a dedicated search-placeholder case. No UI test or probe was performed.
+
+### Knowledge delta 2026-11-21 - expected results versus observations
+
+- CONFIRMS: Task 161203 requires scheduled delivery at the configured time but specifies no email arrival SLA; the QA lead confirmed the None-mode email and link exist and cannot be used to respond. Source: task 161203 and QA lead decision 2026-11-20. Build: not applicable.
+- CONFIRMS: Bug 162769 requires a Favorites button on the History secondary toolbar; bug 162763 calls for the correct icon but its text does not identify that icon. OQ-69 remains open for the icon. Source: bugs 162763 and 162769 above.
+- NEW: Four Expected Results were separated from build 1199 observations and one History toolbar case was appended. OQ-30 and OQ-32 remain open. No UI test or probe was performed.
