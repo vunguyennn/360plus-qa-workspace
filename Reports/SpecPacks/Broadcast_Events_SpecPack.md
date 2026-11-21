@@ -342,3 +342,6 @@ QA lead approved current site behavior as Expected. In Today, Operational + Norm
 
 ## Update 2026-11-21 (r) - User or AD Group search, build 1199
 QA lead approved current site behavior as Expected. In own Draft, opening User or AD Group empty offered user and group results. Nonmatching ZZQ_NO_USER_987654321 yielded no options and no no-match message after loading. The QA user appeared again marked selected after being selected and searched for; the selection was unsaved and canceled. Reopened list showed the Draft still had its single approved Email Address recipient. No notification sent. OQ-30 answered for this UI.
+
+## Update 2026-11-21 (s) - Recipient Details response search, build 1199
+QA lead approved current site as Expected. In own Active event, the recipient row showed Acknowledged; searching Acknowledged produced No results found after loading, while searching the approved email found that row. Search for the displayed dash did not finish loading and was cleared; OQ-29 remains partial. No notification sent during this search probe.

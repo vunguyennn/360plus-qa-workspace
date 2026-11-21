@@ -9182,3 +9182,6 @@ OQ-71 answered for observed filter combinations on build 1199; see SpecPack upda
 
 ## Knowledge delta 2026-11-21 - User or AD Group search
 OQ-30 answered for observed empty, no-match and selected-user search behavior on build 1199; see SpecPack update (r). Unsaved QA-user selection canceled; no notification sent.
+
+## Knowledge delta 2026-11-21 - Recipient response search
+OQ-29 partially answered on build 1199: Response text Acknowledged is not matched, while email finds the recipient. Dash search remains unverified; see SpecPack update (s). No notification sent in this probe.
