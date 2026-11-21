@@ -64,3 +64,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-20 ICT | 5.0.0.1199 | Claude (Avatar > About) | Retest all impacted areas of phone number (FE 50-char limit, bug 163685); drift 1197 -> 1199 |
 | 2026-11-20 | 5.0.0.1199 | Avatar > About, Broadcast Events Category/Priority/Response Mode run |
 | 2026-11-20 ICT | 5.0.0.1199 | Claude (Avatar > About) | Re-read before filing the Questionnaire hidden-parent bug; unchanged during the session |
+| 2026-11-21 ICT | 5.0.0.1199 | Claude (Avatar > About) | Start of the Activity probe and send matrix run (recipients: QA account user and vunguyen@appvity.com); unchanged since 2026-11-20 |
