@@ -9152,3 +9152,6 @@ QA lead approved current site behavior as Expected. OQ-48 answered for Draft dat
 
 ## Knowledge delta 2026-11-21 - Wizard template and mode persistence
 Build 1199 probe: OQ-47 and OQ-18 answered for observed template-based Draft; details and limits in SpecPack update (h). QA lead approved current site as Expected. No notification sent.
+
+## Knowledge delta 2026-11-21 - Schedule boundary and account zone
+OQ-21 answered for current-minute validation on build 1199; OQ-65 partially answered by reading matching Account Preferences. See SpecPack update (i). QA lead approved current site as Expected; no notification sent.

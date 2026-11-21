@@ -312,3 +312,6 @@ Own Draft AI_QA_TEST_CDX_WIZQ_20261121_9F28: selected 2026/11/22 23:59 Atlantic 
 
 ## Update 2026-11-21 (h) - Wizard template and mode persistence, build 1199
 QA lead approved current site behavior as Expected. Selected active template AI_QA_TEST_QA_Broadcast_A_20261026_1354_Q; its preloaded user was removed before saving own Draft AI_QA_TEST_CDX_TPL_20261121_C84, with zero recipients and Email only. On reopening, the selected template remained shown (OQ-47). The template-based Draft initially had two questions. After changing mode to None and saving, reopening and changing back to Questionnaire displayed No questions (OQ-18); switching modes without saving previously retained questions. Draft remains in None mode; no notifications sent.
+
+## Update 2026-11-21 (i) - Schedule boundary and account preference, build 1199
+QA lead approved current site as Expected. Account Preferences > Date & Time shows (UTC-04:00) Atlantic Time (Canada), matching the fresh wizard default observed in update (g); no account settings changed. Other preference configurations remain unprobed (OQ-65). On own Draft with today selected, when toolbar clock was 07:37 AST, input 07:36 showed Scheduled date and time must be in the future. and disabled Schedule Broadcast; 07:37 and 07:38 enabled it (OQ-21). No schedule submitted, edits canceled, no notification sent.
