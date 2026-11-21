@@ -9218,3 +9218,6 @@ OQ-40 answered for observed one-response Questionnaire fixture on build 1199; li
 
 ## Knowledge delta 2026-11-21 - Custom date ranges
 OQ-54 answered for single-day, earlier-end and future-range UI on build 1199; see SpecPack update (ad). Today restored; no event scheduled or notification sent.
+
+## Knowledge delta 2026-11-21 - Scheduled edits
+OQ-10 partially answered for Title, Subtitle, Short Text question, scheduled time and History on build 1199; OQ-11 partially answered for Scheduled row Delete visibility. See SpecPack update (ae). Temporary schedule canceled with No Follow-up; no notification sent.
