@@ -387,3 +387,6 @@ QA lead approved current site behavior as Expected. Own Completed Standard Respo
 
 ## Update 2026-11-21 (ag) - Recipient export delivery, build 1199
 The CSV export requested in update (aa) appeared in Activity as Download available and was downloaded as Broadcast Recipient Response.zip. ZIP metadata indicated an encrypted entry; CSV contents were not opened and no password was entered. The hidden-column/export relationship remains OQ-38. File retained in the browser Downloads folder; no notification sent to an event recipient.
+
+## Update 2026-11-21 (ah) - Activity header controls, build 1199
+QA lead approved current site behavior as Expected. Pinned Activity header exposed tooltips Mark All as Read, Unpin and Close. Unpin opened a floating Activity panel whose header offered Pin to Side; selecting it restored the pinned panel, then Activity was closed. Mark All as Read was not invoked because existing unrelated Activity items would be changed; OQ-58 remains partial for that action. No notification sent.

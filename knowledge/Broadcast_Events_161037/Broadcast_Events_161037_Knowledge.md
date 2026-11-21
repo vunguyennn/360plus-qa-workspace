@@ -9227,3 +9227,6 @@ OQ-12 and OQ-R7 partially answered for one Email Address recipient on build 1199
 
 ## Knowledge delta 2026-11-21 - Recipient export delivery
 OQ-38 remains partial: the CSV export from update (aa) arrived via Activity as an encrypted ZIP; contents unverified without entering a password. See SpecPack update (ag).
+
+## Knowledge delta 2026-11-21 - Activity header
+OQ-58 partially answered for header tooltips, Unpin and Pin to Side on build 1199; Mark All as Read action not invoked. Pinned state restored; see SpecPack update (ah).
