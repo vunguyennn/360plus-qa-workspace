@@ -399,3 +399,6 @@ QA lead approved current site behavior as Expected. On the 17-row Today list, Br
 
 ## Update 2026-11-21 (ak) - List sort and range persistence, build 1199
 QA lead approved current site behavior as Expected. In the observed account, Recipients ascending remained selected after navigation to an own event History and back, and after list reload. Selecting Week then reloading selected Today, while Recipients ascending remained. OQ-09 remains partial for fresh-account default sort and other users. No notification sent.
+
+## Update 2026-11-21 (al) - Account time zone and fresh wizard, build 1199
+QA lead explicitly authorized temporarily changing the QA account Preferences time zone, and performed each required sign-in. With Atlantic UTC-4 initially, a fresh wizard preselected Atlantic; after changing Preferences to Bangkok/Hanoi/Jakarta UTC+7, signing out and user sign-in, a new wizard without a template preselected UTC+7. In both, Time was initially blank with placeholder 00:00 and required validation. The UTC+7 wizard was canceled without saving or sending; Preferences restored to Atlantic UTC-4 and user signed in again. OQ-65 answered for the two observed account configurations; preselection DIFFERS from task 161040 None. OQ-70 remains partial for different workplace settings. No password entered and no notification sent.

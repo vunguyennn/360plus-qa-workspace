@@ -9239,3 +9239,6 @@ OQ-55 partially answered for Broadcast Title ascending on build 1199; see SpecPa
 
 ## Knowledge delta 2026-11-21 - List persistence
 OQ-09 partially answered for observed account sort and Week reload behavior on build 1199; see SpecPack update (ak). Fresh-account default and cross-user variants remain open.
+
+## Knowledge delta 2026-11-21 - Account time zone and fresh wizard
+OQ-65 answered for two Account Preferences time zones on build 1199 with QA lead authorization and user-performed sign-ins; fresh wizard matched each. OQ-70 remains partial for other workplace configurations. See SpecPack update (al). Account preference restored; no notification sent.
