@@ -94,3 +94,5 @@ Templates: "Vu - Question Easy - PDF" adds 21 recipients (remove before sending)
 | 2026-11-21 | Make a Copy of AI_QA_TEST_CDX_OQ03_20261121_15A | OQ-04 / OQ-05 probe, build 1199; automatically created Draft with same title | KEPT; no notification sent by copy; do not delete unless requested |
 | 2026-11-21 | Make a Copy of AI_QA_TEST_CDX_OQ03_20261121_15A | Draft copy retains one recipient vunguyen@appvity.com and Email-only channels | KEPT; no notification sent by copy |
 | 2026-11-21 | AI_QA_TEST_CDX_OQ03_20261121_15A (event 2786) | Completed with No Follow-up and 500-character Complete Reason containing CJK and markup, OQ-49 probe; no additional notification | Completed, KEPT; total notifications remain two Emails from prior probe |
+| 2026-11-21 | Make a Copy of Draft AI_QA_TEST_CDX_WIZQ_20261121_9F28 | OQ-04 Draft-source probe, build 1199; automatic new Draft with same Title | KEPT; no notification sent; do not delete unless requested |
+| 2026-11-21 | Draft copy of AI_QA_TEST_CDX_WIZQ_20261121_9F28 | Retains 1 approved Email recipient and four questions; copied schedule has Send Now selected with Date and Time blank | Draft KEPT; no notification sent |

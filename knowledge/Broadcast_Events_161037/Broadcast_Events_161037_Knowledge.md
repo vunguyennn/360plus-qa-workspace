@@ -9194,3 +9194,6 @@ OQ-62 answered for observed input formatting, incomplete-input hint and keyboard
 
 ## Knowledge delta 2026-11-21 - Questionnaire Follow-Up template mode
 OQ-73 partially answered with Questionnaire source and independently verified None-mode template on build 1199; mode stayed Questionnaire. See SpecPack update (v). No notification sent.
+
+## Knowledge delta 2026-11-21 - Copy Questionnaire Draft
+OQ-04 partially answered for a Draft Questionnaire source with one Email Address; copy retained Title and recipient, questions and displayed rule, but cleared Date and Time and selected Send Now. See SpecPack update (w). Copy retained; no notification sent.

@@ -354,3 +354,6 @@ QA lead approved current site behavior as Expected. In own Draft with a future D
 
 ## Update 2026-11-21 (v) - Questionnaire Follow-Up template mode, build 1199
 QA lead approved current site behavior as Expected. For own Active Questionnaire event AI_QA_TEST_MX_S03_Oper_Norm_Quest, selecting template Vu - Response None changed the content and Category/Priority after loading, while Response Mode remained disabled Questionnaire. A fresh unsaved wizard independently showed Response Mode None when the same template loaded. Template temporarily enabled Push and SMS in the unsent Follow-Up dialog; both switched off before cancel. Wizard canceled without creation; no notification sent. OQ-73 remains partial for other combinations.
+
+## Update 2026-11-21 (w) - Make a Copy from Questionnaire Draft, build 1199
+QA lead approved current site behavior as Expected. Copy of own Draft AI_QA_TEST_CDX_WIZQ_20261121_9F28 retained Title, one vunguyen@appvity.com Email Address recipient, Questionnaire and four observed questions in order with answer types and displayed rule. Source Draft had Schedule for Later 2026/11/22 23:59 Atlantic; copy had Send Now selected and Date and Time blank. Copy automatically created and retained; no notification or schedule submitted. OQ-04 remains partial for other source statuses and recipient types.
