@@ -9230,3 +9230,6 @@ OQ-38 remains partial: the CSV export from update (aa) arrived via Activity as a
 
 ## Knowledge delta 2026-11-21 - Activity header
 OQ-58 partially answered for header tooltips, Unpin and Pin to Side on build 1199; Mark All as Read action not invoked. Pinned state restored; see SpecPack update (ah).
+
+## Knowledge delta 2026-11-21 - Approval of prior build 1199 observations
+OQ-20, OQ-22, OQ-R1, OQ-R4 and OQ-R9 marked answered from dated build 1199 observations with QA lead current-site approval; see SpecPack update (ai). No new notification sent.

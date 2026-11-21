@@ -390,3 +390,6 @@ The CSV export requested in update (aa) appeared in Activity as Download availab
 
 ## Update 2026-11-21 (ah) - Activity header controls, build 1199
 QA lead approved current site behavior as Expected. Pinned Activity header exposed tooltips Mark All as Read, Unpin and Close. Unpin opened a floating Activity panel whose header offered Pin to Side; selecting it restored the pinned panel, then Activity was closed. Mark All as Read was not invoked because existing unrelated Activity items would be changed; OQ-58 remains partial for that action. No notification sent.
+
+## Update 2026-11-21 (ai) - QA approval of prior build 1199 observations
+QA lead approved current site behavior as Expected. Reused explicitly dated prior build 1199 observations from 2026-11-20: list category sort and column sortability (OQ-20), date range Sent Date/end inclusion (OQ-22), Standard Response resubmission replacing the old response and comment and reload clearing the form (OQ-R1), and confirmation with editable form after submit (OQ-R4/R9). No new notification or response was submitted in this reconciliation. Date-range single-day and earlier-end behaviors were also re-probed in update (ad).
