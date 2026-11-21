@@ -9179,3 +9179,6 @@ OQ-50 answered for Send Follow-Up, Complete and Cancel on build 1199; see SpecPa
 
 ## Knowledge delta 2026-11-21 - Combined list filters
 OQ-71 answered for observed filter combinations on build 1199; see SpecPack update (q). Header counts matched after data loaded. Filters restored; no notification sent.
+
+## Knowledge delta 2026-11-21 - User or AD Group search
+OQ-30 answered for observed empty, no-match and selected-user search behavior on build 1199; see SpecPack update (r). Unsaved QA-user selection canceled; no notification sent.

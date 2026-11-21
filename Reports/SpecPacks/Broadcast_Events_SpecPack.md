@@ -339,3 +339,6 @@ QA lead approved current site behavior as Expected. On own Active event with Sen
 
 ## Update 2026-11-21 (q) - Combined list filters, build 1199
 QA lead approved current site behavior as Expected. In Today, Operational + Normal produced 4 rows (2 Draft, 2 Active) and matching header counts after loading. Selecting Operational and Test / Drill plus Normal and Low produced 6 rows: Operational/Normal or Test / Drill/Low, 3 Draft and 3 Active; counts matched after loading. Observed combinations support OR within each selected group and AND between Category and Priority (OQ-71). Other exact combinations were not individually probed. Filters cleared afterward; no data changed or notification sent.
+
+## Update 2026-11-21 (r) - User or AD Group search, build 1199
+QA lead approved current site behavior as Expected. In own Draft, opening User or AD Group empty offered user and group results. Nonmatching ZZQ_NO_USER_987654321 yielded no options and no no-match message after loading. The QA user appeared again marked selected after being selected and searched for; the selection was unsaved and canceled. Reopened list showed the Draft still had its single approved Email Address recipient. No notification sent. OQ-30 answered for this UI.
