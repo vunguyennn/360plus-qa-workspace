@@ -9224,3 +9224,6 @@ OQ-10 partially answered for Title, Subtitle, Short Text question, scheduled tim
 
 ## Knowledge delta 2026-11-21 - Email recipient location fields
 OQ-12 and OQ-R7 partially answered for one Email Address recipient on build 1199: Location, Address and Reported Ago dashes, Mobile blank. See SpecPack update (af); other device and permission variants remain unverified.
+
+## Knowledge delta 2026-11-21 - Recipient export delivery
+OQ-38 remains partial: the CSV export from update (aa) arrived via Activity as an encrypted ZIP; contents unverified without entering a password. See SpecPack update (ag).

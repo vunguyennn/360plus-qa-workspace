@@ -384,3 +384,6 @@ QA lead approved current site behavior as Expected. Own copied Questionnaire Dra
 
 ## Update 2026-11-21 (af) - Email recipient location fields, build 1199
 QA lead approved current site behavior as Expected. Own Completed Standard Response event 2786, whose sole Email Address recipient had responded Acknowledged, displayed dashes for Location, Address and Reported Ago and a blank Mobile cell. This is scoped to the observed Email Address recipient; associated-user device-location and browser permission variants remain unverified (OQ-12 and OQ-R7 partial). No notification sent in this read-only probe.
+
+## Update 2026-11-21 (ag) - Recipient export delivery, build 1199
+The CSV export requested in update (aa) appeared in Activity as Download available and was downloaded as Broadcast Recipient Response.zip. ZIP metadata indicated an encrypted entry; CSV contents were not opened and no password was entered. The hidden-column/export relationship remains OQ-38. File retained in the browser Downloads folder; no notification sent to an event recipient.
