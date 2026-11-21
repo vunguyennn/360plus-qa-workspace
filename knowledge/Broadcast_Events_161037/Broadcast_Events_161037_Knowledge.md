@@ -9200,3 +9200,6 @@ OQ-04 partially answered for a Draft Questionnaire source with one Email Address
 
 ## Knowledge delta 2026-11-21 - History search fields
 OQ-26 answered for observed Title, Activity, Reason and Performed By queries on build 1199; see SpecPack update (x). No notification sent.
+
+## Knowledge delta 2026-11-21 - Recipient Details filters
+OQ-28 answered for observed Recipient Details cards, search and action menu on build 1199; distinguish surrounding list-level Filter. See SpecPack update (y). No notification sent.

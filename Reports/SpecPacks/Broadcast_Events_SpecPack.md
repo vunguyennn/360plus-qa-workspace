@@ -360,3 +360,6 @@ QA lead approved current site behavior as Expected. Copy of own Draft AI_QA_TEST
 
 ## Update 2026-11-21 (x) - History search fields, build 1199
 QA lead approved current site behavior as Expected. On own completed event 2786 with three History rows, a Title substring returned all three; queries Event Completed, probe response state (a Follow-Up Reason substring), and Vu Nguyen (Performed By) each returned No results found. Search cleared afterward; no data changed or notification sent. OQ-26 answered for these queries.
+
+## Update 2026-11-21 (y) - Recipient Details filters, build 1199
+QA lead approved current site behavior as Expected. On own Completed event 2786, the Recipient Details action area showed status cards and recipient search without its own Filter panel; Quick Actions showed Favorite and View History. The surrounding list-level Filter remained visible as a separate control. Selecting No Response hid the one Acknowledged recipient; All Recipients restored it after loading. OQ-28 answered for the observed Details UI. No notification sent.
