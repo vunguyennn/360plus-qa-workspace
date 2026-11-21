@@ -9101,3 +9101,8 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Tasks 161040 and 162077 define the Include all workspace users and smartphones table rows, their removal when unchecked, the Review fields and the Event Details back icon. Source: tasks 161040 and 162077 above. Build: not applicable.
 - CONFIRMS: Task 161136 defines template override and one-PDF behavior; bug 162594 preserves Response Mode when selecting a follow-up template. Source: task 161136 and bug 162594 above. Build: not applicable.
 - NEW: Added seven source-traced test cases and corrected two History fixtures to the one approved email recipient. Updated the workbook summary to include response page and Activity coverage. No UI test, probe, send or data creation was performed.
+
+### Knowledge delta 2026-11-21 - template and timing inventory
+
+- CONFIRMS: Task 161040 specifies active Broadcast Templates, Send Now as the initial timing selection, timing-dependent action labels, and Time Zone choices matching Account Preferences. Source: task 161040 above. Build: not applicable.
+- NEW: Four test cases cover these requirements; OQ-65 remains open for the conflicting Time Zone default. No product test, probe or send was performed.
