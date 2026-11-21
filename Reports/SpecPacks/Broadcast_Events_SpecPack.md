@@ -345,3 +345,6 @@ QA lead approved current site behavior as Expected. In own Draft, opening User o
 
 ## Update 2026-11-21 (s) - Recipient Details response search, build 1199
 QA lead approved current site as Expected. In own Active event, the recipient row showed Acknowledged; searching Acknowledged produced No results found after loading, while searching the approved email found that row. Search for the displayed dash did not finish loading and was cleared; OQ-29 remains partial. No notification sent during this search probe.
+
+## Update 2026-11-21 (t) - Follow-Up channel defaults and reason length, build 1199
+QA lead approved current site as Expected. On own event 2786, after Email-only original and Email-only Follow-Up, a new Send Follow-Up dialog defaulted Email on and Push/SMS off (OQ-72 partial; no other channel combinations tried). A 500-character reason containing 漢 and literal <b>x</b> remained in the Follow-Up input and enabled Send Now with valid other fields; that dialog was canceled. The same reason was submitted using Complete with No Follow-up. History Event Completed contained the exact 500 characters. Maximum length and Follow-Up/Cancel reason persistence remain unverified (OQ-49 partial). Event is Completed and retained; no additional notification sent.

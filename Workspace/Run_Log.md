@@ -14,3 +14,5 @@ Target next runs: Broadcast send+respond+verify in under 12 calls using `scripts
 | 2026-11-03 | Write BC-FOLLOWUP-01, BC-LIFE-03, BC-LIFE-04; no sends authorized | qa-broadcast-e2e | ? | 0 | Fixed SPA ID wait and read-only Response Mode in no-send preview | 5 guard PASS + 1 preview PASS; 3 sending cases SKIPPED | Event 2391 unchanged Completed; .env send gate 0; logs/followup-code-validation.json and followup-preview-validation.json |
 
 | 2026-11-21 | OQ-03 follow-up response baseline | qa-broadcast-e2e | build 1199 | two Emails to approved recipient | Review Total 1; follow-up All original recipients 1; Email only | Observed list reset to 0, Details retained Acknowledged 1 | AI_QA_TEST_CDX_OQ03_20261121_15A retained Active |
+
+| 2026-11-21 | OQ-49, OQ-72 | qa-broadcast-e2e | build 1199 | 0 new notifications | Follow-Up input 500 characters; Complete No Follow-up | History exact 500 characters; Email-only next Follow-Up defaults | event 2786 Completed, retained |

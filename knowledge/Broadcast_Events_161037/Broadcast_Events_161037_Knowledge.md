@@ -9185,3 +9185,6 @@ OQ-30 answered for observed empty, no-match and selected-user search behavior on
 
 ## Knowledge delta 2026-11-21 - Recipient response search
 OQ-29 partially answered on build 1199: Response text Acknowledged is not matched, while email finds the recipient. Dash search remains unverified; see SpecPack update (s). No notification sent in this probe.
+
+## Knowledge delta 2026-11-21 - Follow-Up defaults and long reason
+OQ-72 partially answered for an Email-only last original and Follow-Up; OQ-49 partially answered for a 500-character CJK/markup example and Complete History persistence on build 1199. See SpecPack update (t). Event 2786 Completed with No Follow-up; no new notification.
