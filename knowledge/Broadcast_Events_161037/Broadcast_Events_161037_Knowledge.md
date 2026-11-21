@@ -9052,3 +9052,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - DIFFERS: Task 161134 says Make a Copy opens Info, while bug 162353 says Details. Both sources remain recorded; OQ-05 requests a decision and the case does not choose an opening step. Build: not applicable; source conflict.
 - Clarification gaps OQ-16 through OQ-18 and OQ-45 through OQ-53 remain open; observations on build 1199 remain observations, not approved Expected Results. Source: tasks 161040, 161136 and 162077; probe 2026-11-20.
 - Authoring batch: 25 existing cases revised and 8 cases appended, preserving existing IDs. Sorting on displayed text follows the QA lead decision of 2026-11-20. No UI test or probe.
+
+### Knowledge delta 2026-11-21 - open question linkage
+
+- CONFIRMS: Task 161204 specifies recipient actions for single selection; the multiple-selection state needs clarification. Source: task 161204 above. Build: not applicable; specification review.
+- DIFFERS: Questionnaire Need Help has competing task and earlier bug expectations, and build 1199 displayed 0. OQ-40 remains open; the observation is not an approved target. Source: task 161039, bug 162945, probe 2026-11-20.
+- NEW: OQ-54 through OQ-60 link pre-existing unresolved case assertions to explicit questions. No test or probe was performed.
