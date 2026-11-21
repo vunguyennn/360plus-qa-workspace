@@ -9146,3 +9146,6 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 
 ## Knowledge delta 2026-11-21 - Questionnaire authoring (build 1199)
 QA lead approved current site behavior as Expected. Details and limits are in SpecPack update (f). No notification sent. OQ-07, OQ-16, OQ-52 and OQ-53 answered for observed UI; OQ-18 and OQ-51 remain partial. Own zero-recipient Draft AI_QA_TEST_CDX_WIZQ_20261121_9F28 is retained and recorded in Test_Data_Ledger.
+
+## Knowledge delta 2026-11-21 - Schedule authoring (build 1199)
+QA lead approved current site behavior as Expected. OQ-48 answered for Draft date/time/zone persistence; OQ-62, OQ-65 and OQ-70 partially answered with scope and remaining gaps in SpecPack update (g). Own Draft retained; no notifications sent or schedules submitted.
