@@ -9078,3 +9078,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Task 161136 requires a reason for each action and specifies the fields for Complete and Cancel. It does not independently specify that entering a reason always enables the primary button. Source: task 161136 above. Build: not applicable.
 - DIFFERS / CORRECTION: The earlier Knowledge delta statement on OQ-40 saying an earlier bug supports an empty Need Help value, and the case citation to bug 162945 for that assertion, are SUPERSEDED 2026-11-21: bug 162945 concerns the Multi-select answer type chip, not the Need Help value. OQ-40 remains open; the build 1199 observation of 0 is not an approved target. Source: task 161039 and bug 162945 above.
 - NEW: OQ-63 records the unspecified primary-button state for blank Title or Message. No UI test or probe was performed.
+
+### Knowledge delta 2026-11-21 - access and follow-up mode review
+
+- CONFIRMS: Task 161039 and bug 162557 require the Broadcast Events menu to be hidden when workspace 360 Reach is off. The supplied task text does not specify direct URL behavior. Source: task 161039 and bug 162557 above. Build: not applicable.
+- CONFIRMS: Bug 163118 permits editing Response Mode from None to Standard Response for a follow-up; bug 163165 excludes Questionnaire for original None or Standard Response events. Remaining combinations stay open in OQ-08. Source: bugs 163118 and 163165 above. Build: not applicable.
+- NEW: OQ-64 records the direct access and Broadcast Event Management membership gaps; no permission was changed and no UI test or probe was performed.
