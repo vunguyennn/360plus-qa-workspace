@@ -351,3 +351,6 @@ QA lead approved current site as Expected. On own event 2786, after Email-only o
 
 ## Update 2026-11-21 (u) - Time input hint, build 1199
 QA lead approved current site behavior as Expected. In own Draft with a future Date and selected Time Zone, incomplete input 09 showed 24-hour time required and disabled Schedule Broadcast. Ctrl+A and Backspace cleared Time, showing time is required. and disabling Schedule. No dedicated Time clear button was visible; the visible Clear button belonged to Time Zone. Combined with update (g), OQ-62 is answered for the observed input UI. Changes canceled; no schedule submitted or notification sent.
+
+## Update 2026-11-21 (v) - Questionnaire Follow-Up template mode, build 1199
+QA lead approved current site behavior as Expected. For own Active Questionnaire event AI_QA_TEST_MX_S03_Oper_Norm_Quest, selecting template Vu - Response None changed the content and Category/Priority after loading, while Response Mode remained disabled Questionnaire. A fresh unsaved wizard independently showed Response Mode None when the same template loaded. Template temporarily enabled Push and SMS in the unsent Follow-Up dialog; both switched off before cancel. Wizard canceled without creation; no notification sent. OQ-73 remains partial for other combinations.

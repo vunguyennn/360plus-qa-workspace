@@ -9191,3 +9191,6 @@ OQ-72 partially answered for an Email-only last original and Follow-Up; OQ-49 pa
 
 ## Knowledge delta 2026-11-21 - Time input hint
 OQ-62 answered for observed input formatting, incomplete-input hint and keyboard clearing on build 1199; see SpecPack updates (g) and (u). No schedule submitted.
+
+## Knowledge delta 2026-11-21 - Questionnaire Follow-Up template mode
+OQ-73 partially answered with Questionnaire source and independently verified None-mode template on build 1199; mode stayed Questionnaire. See SpecPack update (v). No notification sent.
