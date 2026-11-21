@@ -9044,3 +9044,11 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Tasks 161040 and 162077 specify that Questionnaire Quick Actions Edit opens the question dialog and Remove removes the question; the task names the editable fields. Source: task 161040 and task 162077 above. Build: not applicable (documentation review).
 - CONFIRMS: Task 161136 disables Response Mode when creating a follow-up from a Questionnaire event, which must retain Questionnaire. This does not establish that Standard Response is always read-only. Source: task 161136 above. Build: not applicable (documentation review).
 - Test-case changes: corrected existing cases old IDs 445, 454 and 459; no UI probe and no product behavior observation.
+
+### Knowledge delta 2026-11-21 - test case spec review batch 2
+
+- CONFIRMS: Task 161040 hides disabled delivery channels and their counts on Review and defines reach using unique recipients with a usable enabled channel. Source: task 161040 above. Build: not applicable; specification review.
+- CONFIRMS: Task 161136 defaults Follow-Up recipients to All original recipients and Broadcast Template to None; the listed content, PDF, category, priority and channels default from the last sent communication. Source: task 161136 above. Build: not applicable; specification review.
+- DIFFERS: Task 161134 says Make a Copy opens Info, while bug 162353 says Details. Both sources remain recorded; OQ-05 requests a decision and the case does not choose an opening step. Build: not applicable; source conflict.
+- Clarification gaps OQ-16 through OQ-18 and OQ-45 through OQ-53 remain open; observations on build 1199 remain observations, not approved Expected Results. Source: tasks 161040, 161136 and 162077; probe 2026-11-20.
+- Authoring batch: 25 existing cases revised and 8 cases appended, preserving existing IDs. Sorting on displayed text follows the QA lead decision of 2026-11-20. No UI test or probe.
