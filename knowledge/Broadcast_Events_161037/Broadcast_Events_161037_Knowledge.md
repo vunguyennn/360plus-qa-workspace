@@ -9170,3 +9170,6 @@ Build 1199 probes answered OQ-08, OQ-17 and OQ-63; OQ-50 and OQ-73 remain partia
 
 ## Knowledge delta 2026-11-21 - Response baseline after Follow-Up
 OQ-03 answered for one Standard Response email recipient on build 1199; current-site behavior approved as Expected by QA lead. List Responded reset while Details retained Acknowledged. SpecPack update (n) records the two authorized emails, recipient and safety checks.
+
+## Knowledge delta 2026-11-21 - Make a Copy from Active
+OQ-05 answered for observed Active source; OQ-04 partially answered for Title and one Email Address recipient on build 1199. See SpecPack update (o); QA lead approved site as Expected. Draft copy retained; no notification sent by copy.
