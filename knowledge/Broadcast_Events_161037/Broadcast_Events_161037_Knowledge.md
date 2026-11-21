@@ -9149,3 +9149,6 @@ QA lead approved current site behavior as Expected. Details and limits are in Sp
 
 ## Knowledge delta 2026-11-21 - Schedule authoring (build 1199)
 QA lead approved current site behavior as Expected. OQ-48 answered for Draft date/time/zone persistence; OQ-62, OQ-65 and OQ-70 partially answered with scope and remaining gaps in SpecPack update (g). Own Draft retained; no notifications sent or schedules submitted.
+
+## Knowledge delta 2026-11-21 - Wizard template and mode persistence
+Build 1199 probe: OQ-47 and OQ-18 answered for observed template-based Draft; details and limits in SpecPack update (h). QA lead approved current site as Expected. No notification sent.
