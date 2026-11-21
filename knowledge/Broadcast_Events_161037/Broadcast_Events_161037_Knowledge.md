@@ -9176,3 +9176,6 @@ OQ-05 answered for observed Active source; OQ-04 partially answered for Title an
 
 ## Knowledge delta 2026-11-21 - Complete and Cancel channel validation
 OQ-50 answered for Send Follow-Up, Complete and Cancel on build 1199; see SpecPack updates (m) and (p). No lifecycle action submitted and no notification sent in this probe.
+
+## Knowledge delta 2026-11-21 - Combined list filters
+OQ-71 answered for observed filter combinations on build 1199; see SpecPack update (q). Header counts matched after data loaded. Filters restored; no notification sent.

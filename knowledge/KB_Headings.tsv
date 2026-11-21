@@ -436,6 +436,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9168	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9171	Knowledge delta 2026-11-21 - Response baseline after Follow-Up
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9174	Knowledge delta 2026-11-21 - Make a Copy from Active
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9177	Knowledge delta 2026-11-21 - Complete and Cancel channel validation
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9180	Knowledge delta 2026-11-21 - Combined list filters
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1288,6 +1289,7 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	328	Update 2026-11-21 (m) - Follo
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	331	Update 2026-11-21 (n) - Response baseline after Follow-Up, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	334	Update 2026-11-21 (o) - Make a Copy from Active, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	337	Update 2026-11-21 (p) - Complete and Cancel follow-up channel validation, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	340	Update 2026-11-21 (q) - Combined list filters, build 1199
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	1	Broadcast Events — đối chiếu spec với Expected
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	279	Ma trận Category / Priority theo hành động
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)

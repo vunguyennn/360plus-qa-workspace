@@ -336,3 +336,6 @@ QA lead approved current site behavior as Expected. Make a Copy of own Active AI
 
 ## Update 2026-11-21 (p) - Complete and Cancel follow-up channel validation, build 1199
 QA lead approved current site behavior as Expected. On own Active event with Send Follow-up selected and other required fields valid, turning off Email so all three channels were off showed Enable at least one delivery channel. and disabled Complete Broadcast and Cancel Broadcast respectively. Both dialogs closed without performing the actions or sending. Combined with Send Follow-Up probe (m), OQ-50 is answered.
+
+## Update 2026-11-21 (q) - Combined list filters, build 1199
+QA lead approved current site behavior as Expected. In Today, Operational + Normal produced 4 rows (2 Draft, 2 Active) and matching header counts after loading. Selecting Operational and Test / Drill plus Normal and Low produced 6 rows: Operational/Normal or Test / Drill/Low, 3 Draft and 3 Active; counts matched after loading. Observed combinations support OR within each selected group and AND between Category and Priority (OQ-71). Other exact combinations were not individually probed. Filters cleared afterward; no data changed or notification sent.
