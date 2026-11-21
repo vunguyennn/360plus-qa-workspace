@@ -432,6 +432,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9156	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9159	Knowledge delta 2026-11-21 - Wizard Category and tokens
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9162	Knowledge delta 2026-11-21 - Wizard Title persistence
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9165	Knowledge delta 2026-11-21 - Answer option controls
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9168	Knowledge delta 2026-11-21 - Follow-Up dialog
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1280,6 +1281,7 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	316	Update 2026-11-21 (i) - Sched
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	319	Update 2026-11-21 (j) - Wizard required Category and token authoring, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	322	Update 2026-11-21 (k) - Wizard Title persistence, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	325	Update 2026-11-21 (l) - Questionnaire answer option controls, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	328	Update 2026-11-21 (m) - Follow-Up dialog, build 1199
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	1	Broadcast Events — đối chiếu spec với Expected
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	279	Ma trận Category / Priority theo hành động
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
