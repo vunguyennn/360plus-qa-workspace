@@ -9071,3 +9071,10 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Task 161040 lists five Categories, four Priorities, category-based defaults and the ability to override Priority; task 161134 provides Make a Copy for all statuses; task 161136 supports Category and Priority for Follow-Up. Source: tasks 161040, 161134 and 161136 above. Build: not applicable; source review.
 - NEW: Added 23 coverage cases: five Scheduled combinations, nine Follow-Up combinations and nine Make a Copy combinations. The nine Follow-Up cases and five Scheduled cases that reach their send time represent up to 14 planned notifications; execution is not authorized by this authoring task, and must satisfy the approved-recipient and Review conditions. Source: case source file, QA lead instruction 2026-11-21.
 - No product behavior was observed or tested, and open questions remain open.
+
+### Knowledge delta 2026-11-21 - follow-up and source correction
+
+- CONFIRMS: Bug 162920 specifies Responded and No Response as the response-based Questionnaire follow-up options and excludes Need Help and Acknowledged. Source: bug 162920 above. Build: not applicable; source review.
+- CONFIRMS: Task 161136 requires a reason for each action and specifies the fields for Complete and Cancel. It does not independently specify that entering a reason always enables the primary button. Source: task 161136 above. Build: not applicable.
+- DIFFERS / CORRECTION: The earlier Knowledge delta statement on OQ-40 saying an earlier bug supports an empty Need Help value, and the case citation to bug 162945 for that assertion, are SUPERSEDED 2026-11-21: bug 162945 concerns the Multi-select answer type chip, not the Need Help value. OQ-40 remains open; the build 1199 observation of 0 is not an approved target. Source: task 161039 and bug 162945 above.
+- NEW: OQ-63 records the unspecified primary-button state for blank Title or Message. No UI test or probe was performed.
