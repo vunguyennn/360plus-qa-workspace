@@ -9173,3 +9173,6 @@ OQ-03 answered for one Standard Response email recipient on build 1199; current-
 
 ## Knowledge delta 2026-11-21 - Make a Copy from Active
 OQ-05 answered for observed Active source; OQ-04 partially answered for Title and one Email Address recipient on build 1199. See SpecPack update (o); QA lead approved site as Expected. Draft copy retained; no notification sent by copy.
+
+## Knowledge delta 2026-11-21 - Complete and Cancel channel validation
+OQ-50 answered for Send Follow-Up, Complete and Cancel on build 1199; see SpecPack updates (m) and (p). No lifecycle action submitted and no notification sent in this probe.

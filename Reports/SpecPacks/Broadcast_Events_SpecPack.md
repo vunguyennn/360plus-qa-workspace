@@ -333,3 +333,6 @@ QA lead approved current site behavior as Expected. Own event AI_QA_TEST_CDX_OQ0
 
 ## Update 2026-11-21 (o) - Make a Copy from Active, build 1199
 QA lead approved current site behavior as Expected. Make a Copy of own Active AI_QA_TEST_CDX_OQ03_20261121_15A immediately created a Draft and opened Edit Broadcast Event with Details selected (OQ-05; task Info label DIFFERS). The Title was unchanged without a prefix, and the single vunguyen@appvity.com Email Address recipient was present in the copy (OQ-04 partial). Source was Email-only Standard Response. Draft copy retained with same Title; no notification sent by the copy. Other source statuses and recipient types not probed.
+
+## Update 2026-11-21 (p) - Complete and Cancel follow-up channel validation, build 1199
+QA lead approved current site behavior as Expected. On own Active event with Send Follow-up selected and other required fields valid, turning off Email so all three channels were off showed Enable at least one delivery channel. and disabled Complete Broadcast and Cancel Broadcast respectively. Both dialogs closed without performing the actions or sending. Combined with Send Follow-Up probe (m), OQ-50 is answered.
