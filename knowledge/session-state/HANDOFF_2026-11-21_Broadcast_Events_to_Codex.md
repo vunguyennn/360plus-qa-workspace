@@ -59,3 +59,31 @@ One complete, accurate test case workbook for 360 Plus Broadcast Events, as fast
 
 ## Commit cadence
 Commit and push after each finished batch (user authorization in memory `commit-per-batch`); stage only the batch files; end commit messages with the attribution line the harness gives.
+
+## Rules for writing these test cases (mandatory; Codex's AGENTS.md does NOT list them)
+`AGENTS.md` and `agents\rules\` only hold six rules; the rules below live in `F:\Claude\.claude\rules\` and the authoring skill lives in `F:\Claude\.claude\skills\qa-testcase-author\SKILL.md` (it is not installed in the Codex skills folder: read the file directly). Read each file when its trigger applies.
+| File | Trigger and essence |
+|---|---|
+| `.claude\rules\tc-option-combinations.md` | Writing cases for a feature with option fields (Category, Priority, Response Mode, channels, states). List the dimensions first; give every value a case for every action with default AND override; never hard-code a tested value in a precondition macro; pairwise for sends; each send case asserts list, Details, History and email; undefined behaviour = NEEDS CLARIFICATION, never an invented Expected; list pages cross their controls (range x search x filter x cards x sort x paging); round-trip every save/send/schedule field |
+| `.claude\rules\specpack-findings-vs-knowledge.md` | After a Spec Pack or probe round: classify findings CONFIRMS / NEW / DIFFERS against knowledge, write them into the module note with SOURCE, build, date, mark superseded statements, run `kb_find.sh --build`, end the answer with a Knowledge delta block. Observed is not approved |
+| `.claude\rules\default-values-fresh-item.md` | Any Expected that states a DEFAULT (page size, sort, selected option): read it on a newly created `AI_QA_TEST_` item, never on a worn-in list; else NEEDS CLARIFICATION |
+| `.claude\rules\impacted-areas.md` | Any request about a 360 Plus function: look it up in `knowledge\360Plus_Impacted_Areas_Map.md` and cover every surface (list, Details, History, Activity, email, SMS, push, roles); a surface not covered is NOT TESTED, never silent |
+| `.claude\rules\kb-cheap-lookup.md` | Questions about what knowledge/reports say: `bash knowledge/tools/kb_find.sh <keyword>` then `--body`, read only the hit section, never bulk-read |
+| `.claude\rules\manual-knowledge-folder.md` | `F:\Test Case Knowledge`: sync changed files only with `knowledge\tools\manual_kb_sync.sh` |
+| `.claude\rules\ado-old-ticket-lookup.md` | Old ADO items: `knowledge\tools\ado_item_index.sh`, never grep the dossiers |
+| `.claude\rules\qa-core.md`, `test-data-safety.md`, `browser-execution.md`, `token-optimization.md`, `azure-devops-bugs.md`, `ui-filter-chips.md` | Same six rules that `AGENTS.md` already lists (copies in `agents\rules\`) |
+
+### Authoring workflow (from skill qa-testcase-author, adapted to this suite)
+1. Read the task spec once (knowledge note section of the task, not the whole file); list its requirements and columns.
+2. Compare field by field with the existing case Expected; fix, then add the missing cases. Expected comes from the spec or the QA lead; the build behaviour is written separately as "Observed on <build> ... DIFFERS". Do not turn a defect candidate into an Expected Result.
+3. Unknown or undefined behaviour: `NEEDS CLARIFICATION: OQ-nn` in Expected plus an `@OQ` row; ask the QA lead.
+4. One principal outcome per case; fixtures literal and real; every assertion cites its source (task id, bug id, QA lead date, probe date).
+5. Probe the UI only when the QA lead allows it (read-only first; cancel wizards; never click Send or Schedule Broadcast without Review Total 1 and an approved recipient).
+6. Team format policy for new suites: `Reports\SpecPacks\GPT\V3.5\GPT_Rules_V3_5.md`, `GPT_Skill_Generate_TestCases_V3_5.md`, `Project_Instructions_V3_5.md` (this suite keeps the older 9-column format by the QA lead's choice).
+7. After a batch: rebuild the workbook, check the field count, add the Knowledge delta, `kb_find.sh --build`, commit and push.
+
+### Mistakes to avoid (made in this work)
+- Writing Expected from what the build does instead of the spec (Activity sheet was first written from guesses; read tasks 161563 and 161866 and bug 163033 before asking the QA lead).
+- Asking the QA lead questions that the task text already answers.
+- Running or sending data when the request was only "write the test cases".
+- Reading an unreliable probe (a stale list gave a false search result): re-check before writing it as a fact.
