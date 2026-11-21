@@ -9197,3 +9197,6 @@ OQ-73 partially answered with Questionnaire source and independently verified No
 
 ## Knowledge delta 2026-11-21 - Copy Questionnaire Draft
 OQ-04 partially answered for a Draft Questionnaire source with one Email Address; copy retained Title and recipient, questions and displayed rule, but cleared Date and Time and selected Send Now. See SpecPack update (w). Copy retained; no notification sent.
+
+## Knowledge delta 2026-11-21 - History search fields
+OQ-26 answered for observed Title, Activity, Reason and Performed By queries on build 1199; see SpecPack update (x). No notification sent.

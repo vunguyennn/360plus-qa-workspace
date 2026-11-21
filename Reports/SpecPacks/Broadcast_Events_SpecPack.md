@@ -357,3 +357,6 @@ QA lead approved current site behavior as Expected. For own Active Questionnaire
 
 ## Update 2026-11-21 (w) - Make a Copy from Questionnaire Draft, build 1199
 QA lead approved current site behavior as Expected. Copy of own Draft AI_QA_TEST_CDX_WIZQ_20261121_9F28 retained Title, one vunguyen@appvity.com Email Address recipient, Questionnaire and four observed questions in order with answer types and displayed rule. Source Draft had Schedule for Later 2026/11/22 23:59 Atlantic; copy had Send Now selected and Date and Time blank. Copy automatically created and retained; no notification or schedule submitted. OQ-04 remains partial for other source statuses and recipient types.
+
+## Update 2026-11-21 (x) - History search fields, build 1199
+QA lead approved current site behavior as Expected. On own completed event 2786 with three History rows, a Title substring returned all three; queries Event Completed, probe response state (a Follow-Up Reason substring), and Vu Nguyen (Performed By) each returned No results found. Search cleared afterward; no data changed or notification sent. OQ-26 answered for these queries.
