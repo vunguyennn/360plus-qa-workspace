@@ -9058,3 +9058,10 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Task 161204 specifies recipient actions for single selection; the multiple-selection state needs clarification. Source: task 161204 above. Build: not applicable; specification review.
 - DIFFERS: Questionnaire Need Help has competing task and earlier bug expectations, and build 1199 displayed 0. OQ-40 remains open; the observation is not an approved target. Source: task 161039, bug 162945, probe 2026-11-20.
 - NEW: OQ-54 through OQ-60 link pre-existing unresolved case assertions to explicit questions. No test or probe was performed.
+
+### Knowledge delta 2026-11-21 - macro and dependent-case review
+
+- CONFIRMS: Task 161040 requires disabled channels and their counts to be hidden in Review; Total Selected and enabled channel counts remain visible. Source: task 161040 above. Build: not applicable; documentation review.
+- CONFIRMS: Task 161136 restricts a Questionnaire follow-up to Questionnaire, while task 161040 requires a Category and specifies category-priority defaults. Source: tasks 161040 and 161136 above. Build: not applicable.
+- NEW: Test-case authoring review moved Category and Priority choices from shared macro F into dependent case steps and removed an Activity macro instruction to send to the QA account. The Activity cases require an appropriate existing authorized item; no item was created or tested. Source: QA lead instruction 2026-11-21 and case source file.
+- OQ-61 and OQ-62 record unapproved real-time follow-up/response behavior and the time input format. Existing OQs remain open. Observations on 1199 remain observations.
