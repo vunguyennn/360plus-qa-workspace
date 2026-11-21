@@ -9215,3 +9215,6 @@ OQ-13 answered for observed list and Details UI on build 1199; see SpecPack upda
 
 ## Knowledge delta 2026-11-21 - Questionnaire Need Help display
 OQ-40 answered for observed one-response Questionnaire fixture on build 1199; list and two History rows showed Need Help 0. See SpecPack update (ac); no notification sent.
+
+## Knowledge delta 2026-11-21 - Custom date ranges
+OQ-54 answered for single-day, earlier-end and future-range UI on build 1199; see SpecPack update (ad). Today restored; no event scheduled or notification sent.

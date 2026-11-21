@@ -375,3 +375,6 @@ QA lead approved current site behavior as Expected. Own Completed Standard Respo
 
 ## Update 2026-11-21 (ac) - Questionnaire Need Help display, build 1199
 QA lead approved current site behavior as Expected. Own Questionnaire event AI_QA_TEST_RESP_QST_20261120 had one response, and its list row showed Need Help 0. Event Sent and Event Canceled History rows each showed Need Help 0. OQ-40 answered for this observed fixture; other answer combinations are not inferred. No notification sent.
+
+## Update 2026-11-21 (ad) - Custom list date ranges, build 1199
+QA lead approved current site behavior as Expected. A custom range 2026/11/20 through 2026/11/20 showed 17 rows whose Sent Dates were all on Nov 20. In the picker, selecting Nov 24 then earlier Nov 19 set Nov 19 as a new start, cleared the end and disabled OK. A future range Nov 29-30 was accepted and showed No results found for the observed fixture. Today restored; no event scheduled or notification sent. OQ-54 answered for these UI behaviors.
