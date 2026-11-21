@@ -366,3 +366,6 @@ QA lead approved current site behavior as Expected. On own Completed event 2786,
 
 ## Update 2026-11-21 (z) - Recipient minimum visible columns, build 1199
 QA lead approved current site behavior as Expected. In own Standard Response event Recipient Details, Show/Hide Columns with all ten data columns unchecked had OK disabled. Selecting Name alone enabled OK. Canceled the menu without applying changes; OQ-56 answered for this UI. No notification sent.
+
+## Update 2026-11-21 (aa) - Recipient column persistence, build 1199
+QA lead approved current site behavior as Expected. In own Completed Standard Response event, Mobile was visible initially; after hiding it and reloading Recipient Details, Mobile remained hidden. Mobile was restored and visible again. CSV export was selected with Mobile hidden but the browser direct-download event timed out; export content was not inspected. OQ-38 remains partial for export behavior and persistence across users. No notification sent.

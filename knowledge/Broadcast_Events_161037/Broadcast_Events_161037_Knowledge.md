@@ -9206,3 +9206,6 @@ OQ-28 answered for observed Recipient Details cards, search and action menu on b
 
 ## Knowledge delta 2026-11-21 - Recipient minimum columns
 OQ-56 answered for Standard Response Recipient Show/Hide Columns on build 1199; see SpecPack update (z). Canceled without applying changes; no notification sent.
+
+## Knowledge delta 2026-11-21 - Recipient column persistence
+OQ-38 partially answered for same-user reload of hidden Mobile on build 1199; Mobile restored. Export content unverified; see SpecPack update (aa). No notification sent.

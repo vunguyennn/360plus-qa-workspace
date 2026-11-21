@@ -446,6 +446,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9198	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9201	Knowledge delta 2026-11-21 - History search fields
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9204	Knowledge delta 2026-11-21 - Recipient Details filters
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9207	Knowledge delta 2026-11-21 - Recipient minimum columns
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9210	Knowledge delta 2026-11-21 - Recipient column persistence
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1308,6 +1309,7 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	358	Update 2026-11-21 (w) - Make 
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	361	Update 2026-11-21 (x) - History search fields, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	364	Update 2026-11-21 (y) - Recipient Details filters, build 1199
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	367	Update 2026-11-21 (z) - Recipient minimum visible columns, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	370	Update 2026-11-21 (aa) - Recipient column persistence, build 1199
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	1	Broadcast Events — đối chiếu spec với Expected
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	279	Ma trận Category / Priority theo hành động
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
