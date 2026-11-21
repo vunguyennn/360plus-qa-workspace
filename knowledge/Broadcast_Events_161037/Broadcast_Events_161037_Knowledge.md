@@ -9095,3 +9095,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 
 - CONFIRMS: The QA lead permits future sends only to vunguyen@appvity.com with Email on, Push and SMS off, and Review Total 1; this authoring task authorizes no send. Source: QA lead instruction in this conversation, 2026-11-21. Build: not applicable.
 - NEW: Revised 23 case steps and the response-page send setup to enforce the approved recipient, enabled channel and Review check. SMS/Push and the case where dynamic membership can change after Review are marked blocked under the present authorization. Source: test case source review. No data was created and no test, probe or send was performed.
+
+### Knowledge delta 2026-11-21 - wizard and follow-up coverage gaps
+
+- CONFIRMS: Tasks 161040 and 162077 define the Include all workspace users and smartphones table rows, their removal when unchecked, the Review fields and the Event Details back icon. Source: tasks 161040 and 162077 above. Build: not applicable.
+- CONFIRMS: Task 161136 defines template override and one-PDF behavior; bug 162594 preserves Response Mode when selecting a follow-up template. Source: task 161136 and bug 162594 above. Build: not applicable.
+- NEW: Added seven source-traced test cases and corrected two History fixtures to the one approved email recipient. Updated the workbook summary to include response page and Activity coverage. No UI test, probe, send or data creation was performed.
