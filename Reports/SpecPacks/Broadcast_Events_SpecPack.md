@@ -318,3 +318,6 @@ QA lead approved current site as Expected. Account Preferences > Date & Time sho
 
 ## Update 2026-11-21 (j) - Wizard required Category and token authoring, build 1199
 QA lead approved current site as Expected. Fresh wizard with Category empty and independently selected Priority Low had Next disabled. Priority blank with Category selected was not achieved and remains open under OQ-66. Category token inserted at caret in Title (AA[Category]ZZ), Workspace Name in Subtitle (BB[Workspace Name]YY), Priority in Message (CC[Priority]XX); Review showed all three literally (OQ-67). Caret position in Message was verified before insertion. Review had one approved Email recipient; Push/SMS off; wizard canceled, no notification sent.
+
+## Update 2026-11-21 (k) - Wizard Title persistence, build 1199
+QA lead approved current site as Expected. A fresh Draft with a 301-character Title containing 漢 and literal <b>x</b> was saved and reopened; its full input value matched exactly. Its list cell displayed the markup characters as text. This establishes acceptance of this example, not a maximum length or general markup/security behavior (OQ-46 remains partial). Draft AI_QA_TEST_CDX_TITLE_20261121_ prefix is retained, zero recipients, Email only; no notification sent.

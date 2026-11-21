@@ -9158,3 +9158,6 @@ OQ-21 answered for current-minute validation on build 1199; OQ-65 partially answ
 
 ## Knowledge delta 2026-11-21 - Wizard Category and tokens
 Build 1199 probe answers OQ-67 for the three observed fields and partially answers OQ-66 for blank Category. Details and scope in SpecPack update (j). QA lead approved current site as Expected; no notification sent.
+
+## Knowledge delta 2026-11-21 - Wizard Title persistence
+OQ-46 partially answered for a 301-character Title containing CJK and literal markup on build 1199; see SpecPack update (k) for scope. QA lead approved current site as Expected. Draft retained; no notification sent.
