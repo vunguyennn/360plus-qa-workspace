@@ -9065,3 +9065,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Task 161136 restricts a Questionnaire follow-up to Questionnaire, while task 161040 requires a Category and specifies category-priority defaults. Source: tasks 161040 and 161136 above. Build: not applicable.
 - NEW: Test-case authoring review moved Category and Priority choices from shared macro F into dependent case steps and removed an Activity macro instruction to send to the QA account. The Activity cases require an appropriate existing authorized item; no item was created or tested. Source: QA lead instruction 2026-11-21 and case source file.
 - OQ-61 and OQ-62 record unapproved real-time follow-up/response behavior and the time input format. Existing OQs remain open. Observations on 1199 remain observations.
+
+### Knowledge delta 2026-11-21 - option matrix authoring
+
+- CONFIRMS: Task 161040 lists five Categories, four Priorities, category-based defaults and the ability to override Priority; task 161134 provides Make a Copy for all statuses; task 161136 supports Category and Priority for Follow-Up. Source: tasks 161040, 161134 and 161136 above. Build: not applicable; source review.
+- NEW: Added 23 coverage cases: five Scheduled combinations, nine Follow-Up combinations and nine Make a Copy combinations. The nine Follow-Up cases and five Scheduled cases that reach their send time represent up to 14 planned notifications; execution is not authorized by this authoring task, and must satisfy the approved-recipient and Review conditions. Source: case source file, QA lead instruction 2026-11-21.
+- No product behavior was observed or tested, and open questions remain open.
