@@ -9245,3 +9245,6 @@ OQ-65 answered for two Account Preferences time zones on build 1199 with QA lead
 
 ## Knowledge delta 2026-11-21 - Follow-Up template and response modes
 OQ-73 answered for observed None, Standard and Questionnaire sources on build 1199; selected templates did not override Follow-Up Response Mode. See SpecPack updates (m), (v) and (am). No notification sent.
+
+## Knowledge delta 2026-11-22 (Asia/Saigon) - Response comment examples
+OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and acceptance of a 1000 UTF-16-code-unit example on build 1199. Full long stored value and maximum remain unverified; see SpecPack update for scope. Existing QA event retained; no new notification sent.

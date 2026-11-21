@@ -20,3 +20,5 @@ Target next runs: Broadcast send+respond+verify in under 12 calls using `scripts
 | 2026-11-21 | OQ-10 and OQ-11 Scheduled edit probe | qa-broadcast-e2e | build 1199 | 0 notifications | Review Total 1; Email only; temporary far-future schedule | Edited values persisted; History remained one scheduled entry; Delete menu visible | test event canceled No Follow-up and retained |
 
 | 2026-11-21 | OQ-65 and OQ-70 account time zone probe | browser QA | build 1199 | 0 notifications | QA lead authorized temporary Preferences change and performed sign-ins | fresh wizard matched UTC-4 and UTC+7; Time blank | Atlantic UTC-4 restored |
+
+| 2026-11-22 Asia/Saigon | OQ-R6 comment examples | qa-broadcast-e2e | build 1199 | 0 new notifications | Existing approved Email recipient response | whitespace displayed dash; Unicode/emoji/markup literal; 1000 code units accepted | final QA comment short; event retained Active |
