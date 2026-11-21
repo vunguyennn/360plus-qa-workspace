@@ -9038,3 +9038,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - Expected results rewritten from the task text, observation kept separately as "build differs". Added: Complete/Cancel with follow-up = one entry (no Follow-Up Sent), Draft Saved and Event Scheduled only the first time, schedule date/time edits create no entry, History opens in the current tab and Back returns, Reason column rules, Status after each activity (History); toolbar hover texts, header filter defaults, recipient toolbar swap on selection, avatar initials (Recipient); delivery attempted only with the required info and continuing through other methods (Delivery).
 - OQ-33 CLOSED by the QA lead 2026-11-21: the Event Response webpage shows Completed Broadcast and Canceled Broadcast too (bug 163033); build 1199 keeps the old title (regression candidate, not filed).
 - Build differs from spec (not filed): Sent Date and Activity Date of Scheduled (OQ-39), Response Rate snapshot (OQ-02), Delivery Channels/Response Mode dashes (OQ-41), Performed By System (OQ-42), Need Help on Questionnaire (OQ-40), Responded unit (OQ-44).
+
+### Knowledge delta 2026-11-21 - test case spec review batch 1
+
+- CONFIRMS: Tasks 161040 and 162077 specify that Questionnaire Quick Actions Edit opens the question dialog and Remove removes the question; the task names the editable fields. Source: task 161040 and task 162077 above. Build: not applicable (documentation review).
+- CONFIRMS: Task 161136 disables Response Mode when creating a follow-up from a Questionnaire event, which must retain Questionnaire. This does not establish that Standard Response is always read-only. Source: task 161136 above. Build: not applicable (documentation review).
+- Test-case changes: corrected existing cases old IDs 445, 454 and 459; no UI probe and no product behavior observation.

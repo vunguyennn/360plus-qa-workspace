@@ -408,6 +408,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9022	Corr
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9027	Correction 2026-11-20 (QA lead: titles in Activity, export flow)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9032	Knowledge delta 2026-11-20 (spec review: Activity and History, tasks 161563, 161602, 161719)
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9037	Spec traceability pass 2026-11-21 (History 161602, Recipient 161204, List 161039, Delivery 161203, bug 163033)
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9042	Knowledge delta 2026-11-21 - test case spec review batch 1
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -899,6 +900,19 @@ knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	24	Việc ti�
 knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	32	Open items khác
 knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	39	Quy tắc cần nhớ
 knowledge/session-state/Handoff_2026-11-10_SpecPacks_Broadcast.md	42	Transcript đầy đủ
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	1	Handoff 2026-11-21 - Claude Code -> Codex: Broadcast Events test case suite
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	5	Goal (QA lead)
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	8	Where things are
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	21	Format of the txt (do not break it)
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	28	Current state (build 5.0.0.1199, 2026-11-21)
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	33	QA lead rules and answers (2026-11-20/21)
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	41	Open work
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	50	Safety and test data
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	55	Practical tips from this session
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	60	Commit cadence
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	63	Rules for writing these test cases (mandatory; Codex's AGENTS.md does NOT list them)
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	76	Authoring workflow (from skill qa-testcase-author, adapted to this suite)
+knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	85	Mistakes to avoid (made in this work)
 knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	1	Plan v2: 360 Plus knowledge digest (2026-11-13)
 knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	5	Current state (measured 2026-11-13)
 knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	14	Phases
