@@ -9118,3 +9118,8 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - CONFIRMS: Task 161203 requires scheduled delivery at the configured time but specifies no email arrival SLA; the QA lead confirmed the None-mode email and link exist and cannot be used to respond. Source: task 161203 and QA lead decision 2026-11-20. Build: not applicable.
 - CONFIRMS: Bug 162769 requires a Favorites button on the History secondary toolbar; bug 162763 calls for the correct icon but its text does not identify that icon. OQ-69 remains open for the icon. Source: bugs 162763 and 162769 above.
 - NEW: Four Expected Results were separated from build 1199 observations and one History toolbar case was appended. OQ-30 and OQ-32 remain open. No UI test or probe was performed.
+
+### Knowledge delta 2026-11-21 - round-trip case review
+
+- CONFIRMS: Tasks 161040 and 162077 describe the saved event configuration, recipients, Questionnaire fields and review data; task 161134 permits editing Scheduled events and bug 162454 specifies retaining the selected Time Zone. Source: tasks 161040, 162077 and 161134; bug 162454 above. Build: not applicable.
+- NEW: Four existing Draft and Scheduled round-trip cases now identify the fields to compare and use named, to-be-prepared fixtures; one missing Questionnaire navigation step was added. No event was created, sent or tested.
