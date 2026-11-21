@@ -372,3 +372,6 @@ QA lead approved current site behavior as Expected. In own Completed Standard Re
 
 ## Update 2026-11-21 (ab) - Completed and Canceled action availability, build 1199
 QA lead approved current site behavior as Expected. Own Completed Standard Response event 2786 list Quick Actions offered Make a Copy, View Details, History and Send Follow-Up; Details offered Send Follow-Up without Complete or Cancel. Own Canceled Questionnaire event 2769 list Quick Actions offered Make a Copy, View Details and History; Details showed no lifecycle action, and Quick Actions contained Favorite and View History. OQ-13 answered for UI; no direct API behavior probed. List search cleared and Today restored; no notification sent.
+
+## Update 2026-11-21 (ac) - Questionnaire Need Help display, build 1199
+QA lead approved current site behavior as Expected. Own Questionnaire event AI_QA_TEST_RESP_QST_20261120 had one response, and its list row showed Need Help 0. Event Sent and Event Canceled History rows each showed Need Help 0. OQ-40 answered for this observed fixture; other answer combinations are not inferred. No notification sent.

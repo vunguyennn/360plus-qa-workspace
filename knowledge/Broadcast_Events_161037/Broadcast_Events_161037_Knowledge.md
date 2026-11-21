@@ -9212,3 +9212,6 @@ OQ-38 partially answered for same-user reload of hidden Mobile on build 1199; Mo
 
 ## Knowledge delta 2026-11-21 - Completed and Canceled UI actions
 OQ-13 answered for observed list and Details UI on build 1199; see SpecPack update (ab). No lifecycle action submitted or notification sent in this probe.
+
+## Knowledge delta 2026-11-21 - Questionnaire Need Help display
+OQ-40 answered for observed one-response Questionnaire fixture on build 1199; list and two History rows showed Need Help 0. See SpecPack update (ac); no notification sent.
