@@ -9233,3 +9233,6 @@ OQ-58 partially answered for header tooltips, Unpin and Pin to Side on build 119
 
 ## Knowledge delta 2026-11-21 - Approval of prior build 1199 observations
 OQ-20, OQ-22, OQ-R1, OQ-R4 and OQ-R9 marked answered from dated build 1199 observations with QA lead current-site approval; see SpecPack update (ai). No new notification sent.
+
+## Knowledge delta 2026-11-21 - Hidden sorted list column
+OQ-55 partially answered for Broadcast Title ascending on build 1199; see SpecPack update (aj). Columns and prior sort restored; no notification sent.

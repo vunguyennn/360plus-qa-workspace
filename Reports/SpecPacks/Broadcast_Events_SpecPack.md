@@ -393,3 +393,6 @@ QA lead approved current site behavior as Expected. Pinned Activity header expos
 
 ## Update 2026-11-21 (ai) - QA approval of prior build 1199 observations
 QA lead approved current site behavior as Expected. Reused explicitly dated prior build 1199 observations from 2026-11-20: list category sort and column sortability (OQ-20), date range Sent Date/end inclusion (OQ-22), Standard Response resubmission replacing the old response and comment and reload clearing the form (OQ-R1), and confirmation with editable form after submit (OQ-R4/R9). No new notification or response was submitted in this reconciliation. Date-range single-day and earlier-end behaviors were also re-probed in update (ad).
+
+## Update 2026-11-21 (aj) - Hidden sorted column, build 1199
+QA lead approved current site behavior as Expected. On the 17-row Today list, Broadcast Title ascending was active. After hiding Title, the sequence of all remaining visible row values was unchanged; after showing Title, its ascending sort indicator was still shown. Other sorted columns and directions were not probed (OQ-55 partial). All columns and previous Recipients ascending sort were restored; no notification sent.
