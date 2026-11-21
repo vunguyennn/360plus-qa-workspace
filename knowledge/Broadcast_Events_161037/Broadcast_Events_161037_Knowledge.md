@@ -9167,3 +9167,6 @@ OQ-51 remains partial: no reorder control visible in observed Single Selection E
 
 ## Knowledge delta 2026-11-21 - Follow-Up dialog
 Build 1199 probes answered OQ-08, OQ-17 and OQ-63; OQ-50 and OQ-73 remain partial. See SpecPack update (m). QA lead approved current site as Expected. Dialogs canceled; no notification sent.
+
+## Knowledge delta 2026-11-21 - Response baseline after Follow-Up
+OQ-03 answered for one Standard Response email recipient on build 1199; current-site behavior approved as Expected by QA lead. List Responded reset while Details retained Acknowledged. SpecPack update (n) records the two authorized emails, recipient and safety checks.
