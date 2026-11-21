@@ -286,3 +286,14 @@ NOT PROBED: SMS and push content, response from a phone, link expiry, token tamp
 | D1 | Details by Response Mode: Standard and None show cards All Recipients, Acknowledged, Need Help, No Response and chips Acknowledged / Need Help / No Response; Questionnaire shows cards All Recipients, Responded, No Response, chip Responded and the columns Question 1..N between Reported Ago and Mobile | OBSERVED | NEW |
 | D2 | Show/Hide Columns lists every data column (Questionnaire: including the question columns); search matches name, email, mobile (and the Multi Select answer, not the short text answer); question columns are not sortable; default 10 per page | OBSERVED | NEW (OQ-36, OQ-37) |
 | D3 | A question whose parent is hidden stays visible, a required child keeps Submit disabled (ADO bug 163996) | OBSERVED | DIFFERS from expected Display Rule behaviour |
+
+## Update 2026-11-21 (e) - Wizard Details probe, build 5.0.0.1199
+CLAR-BE-20261121: QA lead stated that the current site behavior is the BA-approved Expected. Probe used a fresh New Broadcast Event wizard, no template selected, and was not saved or sent.
+| ID | Finding | Status | Comparison |
+| --- | --- | --- | --- |
+| W1 / OQ-45 | Before selecting Category, Priority is blank and enabled. | OBSERVED + QA LEAD APPROVED | NEW |
+| W2 / OQ-68 | Back is not displayed on the first Details step. | OBSERVED + QA LEAD APPROVED | CONFIRMS task 161040; DIFFERS from bug 162489 disabled-button wording |
+| W3 / OQ-17 | Emergency with Priority overridden to Low, then changed to Operational, changes Priority to Normal. | OBSERVED + QA LEAD APPROVED | CONFIRMS earlier wizard observation; Follow-Up not re-probed |
+| W4 / OQ-66 | Clearing Title or Message with other fields valid disables Next; after focus moved no inline error text was visible. | OBSERVED + QA LEAD APPROVED | NEW |
+| W5 | Clearing Subtitle with other fields valid disables Next; Subtitle is marked required. Restoring it enables Next. | OBSERVED + QA LEAD APPROVED | DIFFERS from task 161040 optional Subtitle interpretation; Draft save not probed |
+| W6 | Turning all channels off shows Enable at least one delivery channel. and disables Next; restoring Email enables Next with valid Details. | OBSERVED + QA LEAD APPROVED | CONFIRMS task 161040; step tabs and Cancel not probed in this group |
