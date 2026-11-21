@@ -9161,3 +9161,6 @@ Build 1199 probe answers OQ-67 for the three observed fields and partially answe
 
 ## Knowledge delta 2026-11-21 - Wizard Title persistence
 OQ-46 partially answered for a 301-character Title containing CJK and literal markup on build 1199; see SpecPack update (k) for scope. QA lead approved current site as Expected. Draft retained; no notification sent.
+
+## Knowledge delta 2026-11-21 - Answer option controls
+OQ-51 remains partial: no reorder control visible in observed Single Selection Edit Question on build 1199. Details in SpecPack update (l); no notification sent.

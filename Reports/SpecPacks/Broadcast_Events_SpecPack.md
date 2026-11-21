@@ -321,3 +321,6 @@ QA lead approved current site as Expected. Fresh wizard with Category empty and 
 
 ## Update 2026-11-21 (k) - Wizard Title persistence, build 1199
 QA lead approved current site as Expected. A fresh Draft with a 301-character Title containing 漢 and literal <b>x</b> was saved and reopened; its full input value matched exactly. Its list cell displayed the markup characters as text. This establishes acceptance of this example, not a maximum length or general markup/security behavior (OQ-46 remains partial). Draft AI_QA_TEST_CDX_TITLE_20261121_ prefix is retained, zero recipients, Email only; no notification sent.
+
+## Update 2026-11-21 (l) - Questionnaire answer option controls, build 1199
+QA lead approved current site as Expected. On own Draft, Edit Question for a Single Selection question with Yes and No showed editable answer fields, Remove buttons, and Add option; no answer-option reorder control was visible. This does not establish whether an alternative reorder mechanism exists; OQ-51 remains partial. Dialog closed without saving; no notification sent.
