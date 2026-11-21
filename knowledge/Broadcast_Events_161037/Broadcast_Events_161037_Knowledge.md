@@ -9106,3 +9106,9 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 
 - CONFIRMS: Task 161040 specifies active Broadcast Templates, Send Now as the initial timing selection, timing-dependent action labels, and Time Zone choices matching Account Preferences. Source: task 161040 above. Build: not applicable.
 - NEW: Four test cases cover these requirements; OQ-65 remains open for the conflicting Time Zone default. No product test, probe or send was performed.
+
+### Knowledge delta 2026-11-21 - Questionnaire source and first-step Back
+
+- CONFIRMS: Bug 162487 specifies the Questionnaire search placeholder Search by Question; bug 162488 specifies matching-question search. Bug 162846 specifies dragging to any valid position including the end. Source: bugs 162487, 162488 and 162846 above. Build: not applicable.
+- DIFFERS: Task 161040 says Back is hidden on the first step, whereas bug 162489 says it is disabled. OQ-68 records the conflict without selecting either outcome. Source: task 161040 and bug 162489 above. Build: not applicable.
+- NEW: Corrected four existing cases and appended a dedicated search-placeholder case. No UI test or probe was performed.
