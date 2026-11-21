@@ -9209,3 +9209,6 @@ OQ-56 answered for Standard Response Recipient Show/Hide Columns on build 1199; 
 
 ## Knowledge delta 2026-11-21 - Recipient column persistence
 OQ-38 partially answered for same-user reload of hidden Mobile on build 1199; Mobile restored. Export content unverified; see SpecPack update (aa). No notification sent.
+
+## Knowledge delta 2026-11-21 - Completed and Canceled UI actions
+OQ-13 answered for observed list and Details UI on build 1199; see SpecPack update (ab). No lifecycle action submitted or notification sent in this probe.

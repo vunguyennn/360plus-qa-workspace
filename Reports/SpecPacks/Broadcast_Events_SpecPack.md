@@ -369,3 +369,6 @@ QA lead approved current site behavior as Expected. In own Standard Response eve
 
 ## Update 2026-11-21 (aa) - Recipient column persistence, build 1199
 QA lead approved current site behavior as Expected. In own Completed Standard Response event, Mobile was visible initially; after hiding it and reloading Recipient Details, Mobile remained hidden. Mobile was restored and visible again. CSV export was selected with Mobile hidden but the browser direct-download event timed out; export content was not inspected. OQ-38 remains partial for export behavior and persistence across users. No notification sent.
+
+## Update 2026-11-21 (ab) - Completed and Canceled action availability, build 1199
+QA lead approved current site behavior as Expected. Own Completed Standard Response event 2786 list Quick Actions offered Make a Copy, View Details, History and Send Follow-Up; Details offered Send Follow-Up without Complete or Cancel. Own Canceled Questionnaire event 2769 list Quick Actions offered Make a Copy, View Details and History; Details showed no lifecycle action, and Quick Actions contained Favorite and View History. OQ-13 answered for UI; no direct API behavior probed. List search cleared and Today restored; no notification sent.
