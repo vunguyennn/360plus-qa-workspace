@@ -363,3 +363,6 @@ QA lead approved current site behavior as Expected. On own completed event 2786 
 
 ## Update 2026-11-21 (y) - Recipient Details filters, build 1199
 QA lead approved current site behavior as Expected. On own Completed event 2786, the Recipient Details action area showed status cards and recipient search without its own Filter panel; Quick Actions showed Favorite and View History. The surrounding list-level Filter remained visible as a separate control. Selecting No Response hid the one Acknowledged recipient; All Recipients restored it after loading. OQ-28 answered for the observed Details UI. No notification sent.
+
+## Update 2026-11-21 (z) - Recipient minimum visible columns, build 1199
+QA lead approved current site behavior as Expected. In own Standard Response event Recipient Details, Show/Hide Columns with all ten data columns unchecked had OK disabled. Selecting Name alone enabled OK. Canceled the menu without applying changes; OQ-56 answered for this UI. No notification sent.
