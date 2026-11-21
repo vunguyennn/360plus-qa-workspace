@@ -9090,3 +9090,8 @@ SOURCE: read-only browser probe (wizards cancelled, nothing saved or sent) + QA 
 - DIFFERS: Task 161040 specifies the Time Zone default as None; bug 162811 expects the field to match Account Preferences. OQ-65 retains the source conflict without choosing a default. Source: task 161040 and bug 162811 above. Build: not applicable.
 - CONFIRMS: Bug 162753 prohibits past date and time; it does not establish a current-minute lead-time rule. OQ-21 remains open; the build 1199 observation is recorded separately. Source: bug 162753 above, probe 2026-11-20.
 - NEW: OQ-66 and OQ-67 identify unspecified required-field UI validation and token insertion/Review rendering. Two scheduling cases no longer assert an unsourced two-minute email latency. Source: task 161040 and case source file. No test or probe was performed.
+
+### Knowledge delta 2026-11-21 - authoring safety and dependent steps
+
+- CONFIRMS: The QA lead permits future sends only to vunguyen@appvity.com with Email on, Push and SMS off, and Review Total 1; this authoring task authorizes no send. Source: QA lead instruction in this conversation, 2026-11-21. Build: not applicable.
+- NEW: Revised 23 case steps and the response-page send setup to enforce the approved recipient, enabled channel and Review check. SMS/Push and the case where dynamic membership can change after Review are marked blocked under the present authorization. Source: test case source review. No data was created and no test, probe or send was performed.
