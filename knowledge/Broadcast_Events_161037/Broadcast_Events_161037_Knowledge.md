@@ -9267,3 +9267,6 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 
 ## Knowledge delta 2026-11-22 - Hidden Category descending
 - NEW, SOURCE OQ-55 probe build 5.0.0.1199, 2026-11-22: hiding Category while sorted descending retained the observed order of nine Drafts; showing Category again retained the descending indicator. QA lead approved observed current behavior as Expected. Other sort columns and directions remain unverified. See Broadcast_Events_SpecPack.md update 2026-11-22. Prior columns and sort restored; no notification sent.
+
+## Knowledge delta 2026-11-22 - Follow-Up token menus
+- NEW, SOURCE Follow-Up probe build 5.0.0.1199, 2026-11-22: Title, Subtitle and Message each offered Workspace Name, Category and Priority; one token per field was inserted in an unsent dialog on a Completed event. QA lead approved observed current behavior as Expected for the token case. The same dialog showed three channels off and disabled Response Mode None; lifecycle/channel context is unverified, so no general default is inferred and OQ-72 remains partial. See Broadcast_Events_SpecPack.md update 2026-11-22. No notification sent.

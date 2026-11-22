@@ -431,3 +431,7 @@ In a fresh unsaved wizard, a Multi-Select question with Alpha and Beta was added
 ## Update 2026-11-22 — OQ-55 Category descending hidden (build 1199)
 
 With the nine existing AI_QA_TEST_BECP_D01–D09 Drafts, Category descending was selected. Hiding Category kept the same displayed title order; showing it again showed Category still sorted descending. Category, prior Recipients ascending sort, Today range and blank search were restored. No event was modified and no notification sent. QA lead approved observed current behavior as Expected; other columns and directions remain unverified.
+
+## Update 2026-11-22 — Follow-Up token menus (build 1199)
+
+On own Completed event AI_QA_TEST_RESP_STD_20261120 follow-up, Send Follow-Up offered Workspace Name, Category and Priority in each of the Title, Subtitle and Message token menus. Category was inserted in Title, Workspace Name in Subtitle and Priority in Message. The dialog was canceled, with no send. The observed dialog also showed all three delivery switches off, the helper Enable at least one delivery channel, and a disabled Response Mode showing None. This single Completed-event observation is not generalized: the preceding lifecycle/channel context requires investigation and OQ-72 remains partial. QA lead approved observed current behavior as Expected for the token case.

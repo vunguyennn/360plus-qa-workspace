@@ -138,16 +138,16 @@ Nguồn: `F:\Claude\knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Kn
 | 161136 : 979 | / Placeholder Text (If no default template) : Select a Template / / / | 575 | 575: The placeholder is Select a Template when no default template exists; active templates are offered and the inactive template is not offered | ĐÃ ĐỐI CHIẾU |
 | 161136 : 981 | / Default: None / / / | 120 | 120: Dialog title is Send Follow-Up and Follow-up Reason is required~Title, Subtitle, Message, PDF, Category and Priority default from the last sent original or follow-up~Recipients default to All original recipients; Broadcast Template defaults to None~After an Email-only original and Follow-Up, Email defaults on and Push and SMS off | ĐÃ ĐỐI CHIẾU |
 | 161136 : 982 | / Title* / Text w/ Token Insert / Default: [category] Alert / | 120, 510 | 120: Dialog title is Send Follow-Up and Follow-up Reason is required~Title, Subtitle, Message, PDF, Category and Priority default from the last sent original or follow-up~Recipients default to All original recipients; Broadcast Template defaults to None~After an Email-only original and Follow-Up, Email defaults on and Push and SMS off / 510: Title, Subtitle, Message, PDF, Category and Priority sho | P |
-| 161136 : 984 | / Tokens: / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 986 | / [Workspace Name] = Knowmadics / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 987 | / [Category] = Emergency / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 988 | / [Priority] = Critical / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
+| 161136 : 984 | Tokens: structural heading for the field token examples. | — | Covered by the individual token lines and case 625. | NGỮ CẢNH CẤU TRÚC |
+| 161136 : 986 | Title token example: Workspace Name. | 625 | 625: The Title token menu offers Workspace Name; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
+| 161136 : 987 | Title token example: Category. | 625 | 625: The Title token menu offers Category; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
+| 161136 : 988 | Title token example: Priority. | 625 | 625: The Title token menu offers Priority; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
 | 161136 : 990 | Title defaults to the last sent original or follow-up; selecting a template overrides it. | 510, 543, 622 | 622: Original inheritance when no follow-up exists / 510: Last follow-up inheritance / 543: Template override. | ĐÃ ĐỐI CHIẾU |
 | 161136 : 991 | / Subtitle / Text w/ Token Insert / Default: [category] Alert / | 120, 510 | 120: Dialog title is Send Follow-Up and Follow-up Reason is required~Title, Subtitle, Message, PDF, Category and Priority default from the last sent original or follow-up~Recipients default to All original recipients; Broadcast Template defaults to None~After an Email-only original and Follow-Up, Email defaults on and Push and SMS off / 510: Title, Subtitle, Message, PDF, Category and Priority sho | P |
-| 161136 : 993 | / Tokens: / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 995 | / [Workspace Name] = Knowmadics / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 996 | / [Category] = Emergency / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 997 | / [Priority] = Critical / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
+| 161136 : 993 | Tokens: structural heading for the field token examples. | — | Covered by the individual token lines and case 625. | NGỮ CẢNH CẤU TRÚC |
+| 161136 : 995 | Subtitle token example: Workspace Name. | 625 | 625: The Subtitle token menu offers Workspace Name; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
+| 161136 : 996 | Subtitle token example: Category. | 625 | 625: The Subtitle token menu offers Category; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
+| 161136 : 997 | Subtitle token example: Priority. | 625 | 625: The Subtitle token menu offers Priority; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
 | 161136 : 999 | Subtitle defaults to the last sent original or follow-up; selecting a template overrides it. | 510, 543, 622 | 622: Original inheritance when no follow-up exists / 510: Last follow-up inheritance / 543: Template override. | ĐÃ ĐỐI CHIẾU |
 | 161136 : 1000 | / Message* / Text w/ Token Insert / Default: / | 120, 510 | 120: Dialog title is Send Follow-Up and Follow-up Reason is required~Title, Subtitle, Message, PDF, Category and Priority default from the last sent original or follow-up~Recipients default to All original recipients; Broadcast Template defaults to None~After an Email-only original and Follow-Up, Email defaults on and Push and SMS off / 510: Title, Subtitle, Message, PDF, Category and Priority sho | P |
 | 161136 : 1002 | / Attention: / / / | 054 | 054: Without a selected template, Title and Subtitle default to [category] Alert; Message contains the documented default; Category and Priority are blank; Priority is enabled; all three delivery channels are on; Response Mode is Standard Response | P |
@@ -155,10 +155,10 @@ Nguồn: `F:\Claude\knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Kn
 | 161136 : 1006 | / Please review this information and follow any provided instructions. / / / | 054 | 054: Without a selected template, Title and Subtitle default to [category] Alert; Message contains the documented default; Category and Priority are blank; Priority is enabled; all three delivery channels are on; Response Mode is Standard Response | P |
 | 161136 : 1008 | / Additional updates will be provided as information becomes available. / / / | 054 | 054: Without a selected template, Title and Subtitle default to [category] Alert; Message contains the documented default; Category and Priority are blank; Priority is enabled; all three delivery channels are on; Response Mode is Standard Response | P |
 | 161136 : 1010 | / [Workspace Name] / / / | 054 | 054: Without a selected template, Title and Subtitle default to [category] Alert; Message contains the documented default; Category and Priority are blank; Priority is enabled; all three delivery channels are on; Response Mode is Standard Response | P |
-| 161136 : 1012 | / Tokens: / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 1014 | / [Workspace Name] = Knowmadics / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 1015 | / [Category] = Emergency / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
-| 161136 : 1016 | / [Priority] = Critical / / / | 156 | 156: The fields show AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX respectively | P |
+| 161136 : 1012 | Tokens: structural heading for the field token examples. | — | Covered by the individual token lines and case 625. | NGỮ CẢNH CẤU TRÚC |
+| 161136 : 1014 | Message token example: Workspace Name. | 625 | 625: The Message token menu offers Workspace Name; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
+| 161136 : 1015 | Message token example: Category. | 625 | 625: The Message token menu offers Category; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
+| 161136 : 1016 | Message token example: Priority. | 625 | 625: The Message token menu offers Priority; insertion is sampled across the three fields. | ĐÃ ĐỐI CHIẾU |
 | 161136 : 1018 | Message defaults to the last sent original or follow-up; selecting a template overrides it. | 510, 543, 622 | 622: Original inheritance when no follow-up exists / 510: Last follow-up inheritance / 543: Template override. | ĐÃ ĐỐI CHIẾU |
 | 161136 : 1019 | / PDF Attachement (optional) / Label / / | 544, 576 | 544: The uploaded PDF is displayed as a chip; Upload PDF is disabled while the PDF is present and enabled after removal / 576: Send Follow-Up displays Delivery, Send alerts via, Activity & Push Notification, Email, SMS, PDF Attachement (optional) and Send Now; Cancel Broadcast displays Cancel Broadcast as its primary action | ĐÃ ĐỐI CHIẾU |
 | 161136 : 1020 | / Upload PDF / Button / Allows the user to select 1 PDF to send with the alert. / | 544 | 544: The uploaded PDF is displayed as a chip; Upload PDF is disabled while the PDF is present and enabled after removal | ĐÃ ĐỐI CHIẾU |
@@ -274,7 +274,7 @@ Nguồn: `F:\Claude\knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Kn
 | 162557 : 2710 | ✅ Expected Result: Broadcast Events should be hidden from Alert Center when 360 Reach is turned off. | 002 | 002: Broadcast Events is not displayed in Alert Center when workspace 360 Reach is off (task 161039; bug 162557)~Direct URL behavior: NEEDS CLARIFICATION: OQ-64 | ĐÃ ĐỐI CHIẾU |
 | 162958 : 6264 | ✅ Expected Result: The recipient list and questionnaire list should load correctly from the selected Broadcast Template. | 006 | 006: Questions and recipients from the template are loaded | ĐÃ ĐỐI CHIẾU |
 
-Dòng được đưa vào bảng: 269; đã đối chiếu: 229; chưa liên kết: 0; dòng có OQ trong Expected được liên kết: 4; còn lại là liên kết sơ bộ hoặc ngữ cảnh. Các case dùng tiền tố BROADCAST-EVENTS-AUTO-.
+Dòng được đưa vào bảng: 269; đã đối chiếu: 238; chưa liên kết: 0; dòng có OQ trong Expected được liên kết: 4; còn lại là liên kết sơ bộ hoặc ngữ cảnh. Các case dùng tiền tố BROADCAST-EVENTS-AUTO-.
 
 ## Ma trận Category / Priority theo hành động
 
@@ -309,3 +309,7 @@ Task 161040 dòng 798–799: các case 151–155 bao phủ giá trị Priority m
 ## Rà soát bổ sung 2026-11-22 — nội dung wizard và Follow-Up
 
 Đối chiếu 12 dòng về mặc định và token wizard, cùng kế thừa nội dung Follow-Up. Case 620–622 bổ sung để nêu rõ token, văn bản Message và trường hợp kế thừa từ original; chưa chạy các case này như một bộ kiểm tra. Dấu khác biệt Subtitle và các mâu thuẫn mặc định Follow-Up khác được giữ riêng; các dòng sơ bộ khác không tự động hoàn tất.
+
+## Rà soát bổ sung 2026-11-22 — token Follow-Up
+
+Đối chiếu chín dòng token theo case 625; ba dòng Tokens là tiêu đề cấu trúc. Probe chỉ kiểm tra menu và chèn token trong hộp thoại chưa gửi, không xác minh giá trị token trong email.
