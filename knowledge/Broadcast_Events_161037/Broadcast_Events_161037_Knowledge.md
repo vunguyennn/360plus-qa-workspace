@@ -9273,3 +9273,6 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 
 ## Knowledge delta 2026-11-22 - Responded fixture review
 - CONFIRMS, SOURCE OQ-44 read-only list review build 5.0.0.1199, 2026-11-22: among 78 AI_QA_TEST_ events, the nine nonzero Responded examples all showed 1 for one of one recipients; the displayed unit remains ambiguous. No event changed or notification sent. See Broadcast_Events_SpecPack.md update 2026-11-22.
+
+## Knowledge delta 2026-11-22 - Favorites icon source
+- NEW, SOURCE ADO bug 162763 attachment reviewed 2026-11-22, VERIFIED-ADO Closed: the reported incorrect Recipients Favorites example is bookmark-shaped. Neither the bug text nor the attachment identifies the approved replacement for Recipients or History; OQ-69 remains open. No build behavior was inferred. See Broadcast_Events_SpecPack.md update 2026-11-22.

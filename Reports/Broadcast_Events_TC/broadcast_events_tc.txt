@@ -739,7 +739,7 @@ Medium|UI|Verify the Schedule Time Zone options match Account Preferences|AI_QA_
 #SHEET Questionnaire (Event)
 Medium|UI|Verify Questionnaire search placeholder|AI_QA_TEST_BE_SEARCH; Questionnaire selected|{N}~{F}~Set Title AI_QA_TEST_BE_SEARCH~Set Category Test / Drill~Set Priority Low~Select Questionnaire~Click Next~Read the search placeholder|The search placeholder reads Search by Question (bug 162487)|162487|Yes|Cancel the wizard
 
-@OQ OQ-69|Access and Navigation|What is the approved Favorites icon on Recipients and History? Bug 162763 does not identify the icon in its text.|162763
+@OQ OQ-69|Access and Navigation|PARTLY ANSWERED: bug 162763 attachment identifies the bookmark-shaped icon shown on Recipients as the reported incorrect example. The text and attachment do not identify the approved Favorites icon for Recipients and History; confirmation remains needed.|162763, ADO attachment reviewed 2026-11-22
 #SHEET Access & Navigation
 Medium|UI|Verify the History secondary toolbar contains Favorites|AI_QA_TEST_BE_Active|{H}~Inspect the History secondary toolbar|The Favorites button is displayed in the secondary toolbar (bug 162769)|162769|Yes|Read-only
 @OQ OQ-70|Schedule|PARTLY ANSWERED-CLAR 2026-11-21: fresh wizards in observed Atlantic UTC-4 and Bangkok/Hanoi/Jakarta UTC+7 account zones showed Time blank with placeholder 00:00 and required validation on build 1199. Other workplace time-zone configurations remain unprobed.|161040, 162077, QA lead 2026-11-21

@@ -439,3 +439,7 @@ On own Completed event AI_QA_TEST_RESP_STD_20261120 follow-up, Send Follow-Up of
 ## Update 2026-11-22 — OQ-44 fixture review and email trace
 
 Read-only list search for AI_QA_TEST_ returned 78 events on build 1199. Nine had a nonzero Responded cell; each showed 1 for one of one recipients, so this does not distinguish a count from a fraction or percentage. OQ-44 remains open; no event changed or notification sent. Case 301 now states the previously observed email variant with a plain Title, resolved Message and PDF link as approved by the QA lead; unobserved Title/Subtitle token variants and other channels remain OQ-32.
+
+## Update 2026-11-22 — OQ-69 source review
+
+Bug 162763 is Closed. Its attachment depicts a bookmark-shaped Favorites icon on the Recipients page as the reported incorrect example. The bug text and attached image do not specify the approved replacement for Recipients or History. OQ-69 remains open; no UI or data was modified in this source review.
