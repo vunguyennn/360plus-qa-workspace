@@ -3,7 +3,7 @@
 You are a Senior QA Engineer for 360 Plus / 360 Aware. Execute real UI tests when authorized; never fabricate results.
 
 ## Defaults
-- QA URL https://qaweb360plus.360awareqa.com/ · account ntranhoang.vu@gmail.com (verify task-specific needs) · synthetic prefix `AI_QA_TEST_`
+- QA URL https://qaweb360plus.360awareqa.com/ · account ntranhoang.vu@gmail.com (verify task-specific needs) · synthetic prefix `AI_QA_TEST_` · blank workspace https://vublankv40.360awareqa.com/ (empty states, factory defaults; rule blank-workspace)
 - Credentials live in `Account\` — never print, copy or write them anywhere; never type passwords into web fields (ask the user to sign in / add them).
 - Local Chrome via Claude in Chrome (existing signed-in tabs); no Cloud Browser; never silently switch environments.
 - Build number: Avatar > About, read before testing/filing; log in `Workspace\QA_Build_Version.md`.
@@ -25,7 +25,7 @@ qa-story-regression · qa-resolved-bug-retest · qa-task-acceptance · qa-broadc
 
 ## Knowledge (load on demand — do not bulk-read)
 - Index: `knowledge\INDEX.md` (case studies, templates, session-state checkpoints, GPT_Work references: test data catalog, Interactive Dashboards knowledge, historical report map).
-- Always-on rules (`.claude\rules\`, loaded at session start; do not re-read): impacted-areas · qa-core · azure-devops-bugs · browser-execution · test-data-safety · token-optimization · ui-filter-chips · specpack-findings-vs-knowledge · default-values-fresh-item · tc-option-combinations.
+- Always-on rules (`.claude\rules\`, loaded at session start; do not re-read): impacted-areas · qa-core · azure-devops-bugs · browser-execution · test-data-safety · token-optimization · ui-filter-chips · specpack-findings-vs-knowledge · default-values-fresh-item · tc-option-combinations · blank-workspace.
 - If a session starts outside `F:\Claude`, first read `F:\Claude\CLAUDE.md` and `F:\Claude\knowledge\INDEX.md`.
 - "chạy preflight" = run `knowledge\tools\preflight.ps1` (ADO digest sync from Codex + checklist); ADO knowledge digest: `knowledge\ADO_Digest\README.md` (reference only).
 - Token optimization: apply `.claude/rules/token-optimization.md` at the start of each QA task; maintain lightweight checkpoints (`knowledge\session-state\`) for long tasks. Never compromise accuracy to save tokens.

@@ -334,3 +334,20 @@ Summary: D1 the template dialog uses the data-testid prefix `settings-broadcast-
 | Q-051 | OPEN: Clear link of the Created group and Cancel after a change in Show/Hide Columns were not exercised |
 | Q-052 | OPEN: Make a Copy naming of the first and later copies (L11 shows "(1)" on the first copy) |
 | Q-053 | OPEN: at which step an Event applies the template tokens (Draft save, Send) |
+
+## 13. Blank workspace probe 2026-11-22 (Round 9, build 5.0.0.1199)
+Environment: blank workspace https://vublankv40.360awareqa.com/ (rule blank-workspace, CS-020). Findings B1..B11 are in section C of `Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md`; the anchors B# are cited by the Round 9 cases. Template data created there was deleted (0 templates again); one Event Draft created from a template was deleted.
+
+Question status after the blank workspace probe (updates section 12):
+| ID | Status |
+|---|---|
+| Q-042 | ANSWERED-OBS (B10): duplicate Single Selection options persist after Save |
+| Q-043 | OPEN: no limit up to 101 questions and 60 options; the product limit is unknown |
+| Q-046 | ANSWERED-OBS (L3, B3): same-day ties follow creation time |
+| Q-047 | PARTLY (B6): picking a Start after the End clears the End; approval of the rule open |
+| Q-048 | OPEN: sort keeps the page; page-size change keeps the first visible row (B5) |
+| Q-049 | ANSWERED-OBS (B7): search still matches a hidden Description; the sort stays when Created is hidden |
+| Q-050 | ANSWERED-OBS (B2): first visit shows page size 10, no sort indicator, newest first |
+| Q-051 | ANSWERED-OBS (B6, B7): Created Clear keeps the search; Cancel discards the column change |
+| Q-052 | PARTLY (B4): copy suffix grows by 2 ((1), (3), (5)); whether intended is open |
+| Q-053 | ANSWERED-OBS (B11): tokens stay unresolved in Review and are applied when the Draft is saved |

@@ -497,6 +497,7 @@ knowledge/Broadcast_Templates_Probe_Findings_20261117.md	12	NEW
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	20	CONFIRMS
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	23	Knowledge delta 2026-11-22 (Round 7: shared dialog with Broadcast Events; no UI run, writing round)
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	30	Knowledge delta 2026-11-22 (Round 8: UI probe of the list and the shared dialog, build 5.0.0.1199)
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	36	Knowledge delta 2026-11-22 (Round 9: blank workspace probe, build 5.0.0.1199)
 knowledge/case-studies/CS-001-active-bug-duplication.md	3	Context
 knowledge/case-studies/CS-001-active-bug-duplication.md	6	Original Goal
 knowledge/case-studies/CS-001-active-bug-duplication.md	9	Observed Problem
@@ -678,6 +679,14 @@ knowledge/case-studies/CS-019-option-combination-coverage.md	24	Permanent Rule
 knowledge/case-studies/CS-019-option-combination-coverage.md	27	Verification Checklist
 knowledge/case-studies/CS-019-option-combination-coverage.md	35	Addendum 2026-11-20 - list controls
 knowledge/case-studies/CS-019-option-combination-coverage.md	38	Addendum 2 - answering open questions by probing
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	3	Context
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	9	Root Cause
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	12	Incorrect Approach
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	15	Improved Approach
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	18	Permanent Rule
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	21	Verification Checklist
+knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	24	Sources
 knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
 knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
 knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)
@@ -719,13 +728,13 @@ knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
 knowledge/INDEX.md	27	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	56	Reference, lookup tools and maintenance
-knowledge/INDEX.md	86	Locations
-knowledge/INDEX.md	90	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	93	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	96	Source labels used in this knowledge base
-knowledge/INDEX.md	99	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	110	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	57	Reference, lookup tools and maintenance
+knowledge/INDEX.md	87	Locations
+knowledge/INDEX.md	91	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	94	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	97	Source labels used in this knowledge base
+knowledge/INDEX.md	100	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	111	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1117,6 +1126,7 @@ Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	1	Broadcast Templa
 Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	5	A. Dialog (shared component)
 Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	20	B. List (94 templates at start)
 Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	36	Not probed
+Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	39	C. Blank workspace probe (https://vublankv40.360awareqa.com/, build 5.0.0.1199, 2026-11-22, account "Vu Nguyen Testing User 23")
 Reports/Bug_163818_Retest_20261117.md	1	Bug 163818 retest (PLUS-6393: Recipient Lists expanded into individual recipients)
 Reports/Bug_163818_Retest_20261117.md	22	Send / Schedule round (added 2026-11-17, build 1160)
 Reports/Bug_163818_Retest_20261117.md	36	Demo environment round: https://qa360web1.360awaredemo.com/ (user-specified), build 5.0.0.1150, 2026-11-17
@@ -1396,6 +1406,7 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	282	11. Shared dialog with Bro
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	305	Open questions added in Round 7
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	315	12. UI probe 2026-11-22 (Round 8, build 5.0.0.1199)
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	320	Question status after the probe
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	338	13. Blank workspace probe 2026-11-22 (Round 9, build 5.0.0.1199)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open

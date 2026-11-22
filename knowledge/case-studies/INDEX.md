@@ -16,3 +16,4 @@ Bug states in these files are dated snapshots — re-verify in ADO.
 | CS-009 | Session token optimization | Stop identical retries; pre-clean outputs; read once; refs over coordinates; checkpoints | token-optimization |
 | CS-018 | Defaults read on a worn-in list | Create a new AI_QA_TEST_ item and read defaults there; never copy from old views | default-values-fresh-item |
 | CS-019 | Broadcast Events Category/Priority/Response Mode gaps | Cover every option value x action with default and override; no fixed macro value; test case = write, not run | tc-option-combinations |
+| CS-020 | Empty states and factory defaults need a blank workspace | Use https://vublankv40.360awareqa.com/ for empty/first-use cases; delete what you create; state the environment | blank-workspace |
