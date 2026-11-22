@@ -675,7 +675,7 @@ Medium|Functional|Verify the Completed Quick Actions exclude unavailable actions
 Medium|Functional|Verify the Canceled Quick Actions exclude unavailable actions|Canceled event|{L}~Open Quick Actions|Edit, Complete, Cancel, Send Follow-Up and Delete are not visible for Canceled status|161134|Yes|Read-only
 
 @OQ OQ-54|List|ANSWERED-CLAR 2026-11-21: on build 1199 a same-day custom range showed that date; selecting an end before the start reset it as a new start with no end; a future range was accepted and showed no results for the observed fixture.|161039, QA lead 2026-11-21
-@OQ OQ-55|List|PARTLY ANSWERED-CLAR 2026-11-21: with Broadcast Title sorted ascending on build 1199, hiding it preserved the observed order of the remaining row values; showing it again showed Title ascending. Other sort columns and directions remain unprobed.|161039, QA lead 2026-11-21
+@OQ OQ-55|List|PARTLY ANSWERED-CLAR: on build 1199 hiding a sorted column preserved the observed row order and showing it again retained the sort for Broadcast Title ascending (2026-11-21) and Category descending with nine Drafts (2026-11-22). Other columns and directions remain unprobed.|161039, QA lead 2026-11-21, Probe build 1199 2026-11-22
 @OQ OQ-56|Recipients|ANSWERED-CLAR 2026-11-21: on build 1199 Show/Hide Columns disables OK when all ten data columns are unchecked and enables OK with Name as the only checked column.|161204, QA lead 2026-11-21
 @OQ OQ-57|Recipients|Do recipient exports include Questionnaire question columns?|161204
 @OQ OQ-58|Activity|PARTLY ANSWERED-CLAR 2026-11-21: the pinned Activity header on build 1199 shows controls with tooltips Mark All as Read, Unpin and Close; Unpin opens a floating panel with Pin to Side, which restores the pinned panel. Mark All as Read was not invoked because it would modify unrelated Activity items.|161563, 161866, QA lead 2026-11-21
@@ -849,3 +849,6 @@ High|Functional|Verify follow-up fields inherit the original when no follow-up e
 
 #SHEET Questionnaire (Event)
 Medium|UI|Verify visible answer-option controls for a Multi-Select question|Unsaved Multi-Select question with two distinct options|{N}~Set Category Test / Drill and Response Mode Questionnaire~Add a Multi-Select question with Alpha and Beta options~Open Edit Question~Inspect the Answer Options controls|The options show editable fields and Remove controls, plus Add option; no reorder control is visible|162077, QA lead 2026-11-21, Probe build 1199 2026-11-22|Yes|Cancel the wizard without saving; other reorder mechanisms remain OQ-51
+
+#SHEET List Range Search Filter Paging
+Medium|Sorting|Verify hiding a descending-sorted Category column|Nine distinguishable Draft events with several Category values|{L}~Sort Category descending~Record the displayed title order~Hide Category~Compare the title order~Show Category again|The observed title order is unchanged while Category is hidden; showing Category again displays its descending sort|161039, QA lead 2026-11-21, Probe build 1199 2026-11-22|Yes|Restore the original columns and sort; other columns and directions remain OQ-55

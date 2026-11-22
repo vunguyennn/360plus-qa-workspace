@@ -427,3 +427,7 @@ On own completed Standard Response event AI_QA_TEST_RESP_STD_20261120 follow-up,
 ## Update 2026-11-22 — OQ-51 Multi-Select option controls (build 1199)
 
 In a fresh unsaved wizard, a Multi-Select question with Alpha and Beta was added to the in-memory Questionnaire and reopened in Edit Question. Both options had editable fields and Remove controls, with Add option below; no reorder control was visible. The wizard was canceled without saving or sending. Other reorder mechanisms are not excluded; OQ-51 remains partial. QA lead approved observed current behavior as Expected.
+
+## Update 2026-11-22 — OQ-55 Category descending hidden (build 1199)
+
+With the nine existing AI_QA_TEST_BECP_D01–D09 Drafts, Category descending was selected. Hiding Category kept the same displayed title order; showing it again showed Category still sorted descending. Category, prior Recipients ascending sort, Today range and blank search were restored. No event was modified and no notification sent. QA lead approved observed current behavior as Expected; other columns and directions remain unverified.
