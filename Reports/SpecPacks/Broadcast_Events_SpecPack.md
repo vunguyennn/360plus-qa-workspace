@@ -443,3 +443,7 @@ Read-only list search for AI_QA_TEST_ returned 78 events on build 1199. Nine had
 ## Update 2026-11-22 — OQ-69 source review
 
 Bug 162763 is Closed. Its attachment depicts a bookmark-shaped Favorites icon on the Recipients page as the reported incorrect example. The bug text and attached image do not specify the approved replacement for Recipients or History. OQ-69 remains open; no UI or data was modified in this source review.
+
+## Update 2026-11-22 — OQ-60 fixture and OQ-72 lifecycle review
+
+A read-only search returned 78 AI_QA_TEST_ list rows displaying recipient counts of 0 or 1 only. Because recipient-count bug 163972 is New (VERIFIED-ADO 2026-11-22), these cells do not prove no event has multiple recipients; OQ-60 remains unprobed. For AI_QA_TEST_RESP_STD_20261120, the 2026-11-20 probe records an Email-only follow-up followed by Complete with No Follow-up. On 2026-11-22 History showed Email on Follow-Up Sent; opening the Completed event Follow-Up after fields loaded again showed Push, Email and SMS off, matching the earlier 2026-11-22 observation. Task 161136 says to default from the last sent communication; this difference is retained for clarification under OQ-72, not generalized or filed as a bug. The earlier 2026-11-22 note that lifecycle/channel context was unverified is superseded by this source review. Dialog canceled; no notification sent.

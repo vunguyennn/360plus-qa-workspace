@@ -9276,3 +9276,7 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 
 ## Knowledge delta 2026-11-22 - Favorites icon source
 - NEW, SOURCE ADO bug 162763 attachment reviewed 2026-11-22, VERIFIED-ADO Closed: the reported incorrect Recipients Favorites example is bookmark-shaped. Neither the bug text nor the attachment identifies the approved replacement for Recipients or History; OQ-69 remains open. No build behavior was inferred. See Broadcast_Events_SpecPack.md update 2026-11-22.
+
+## Knowledge delta 2026-11-22 - Completed Follow-Up channels
+- DIFFERS, SOURCE task 161136, 2026-11-20 response probe and 2026-11-22 History/UI review, build 1199: after an Email-only Follow-Up and Complete with No Follow-up, the Completed event Follow-Up dialog showed all three switches off on two openings; task 161136 specifies last-sent defaults. History shows Email on Follow-Up Sent. Needs clarification OQ-72; no general default or new defect asserted. The earlier note that preceding lifecycle/channel context was unverified is SUPERSEDED by this source review.
+- NEW, SOURCE OQ-60 fixture search build 1199, 2026-11-22: 78 AI_QA_TEST_ list rows displayed counts 0 or 1; bug 163972 is New (VERIFIED-ADO 2026-11-22), so a suitable multiple-recipient fixture was not established from list counts. OQ-60 remains unprobed. See Broadcast_Events_SpecPack.md update 2026-11-22. No event modified or notification sent.
