@@ -9261,3 +9261,6 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 
 ## Knowledge delta 2026-11-22 - Recipient dash search
 - NEW, SOURCE OQ-29 probe build 5.0.0.1199, 2026-11-22: on the observed email-only recipient, ASCII hyphen search finished with no results while the full email control returned one row; empty displayed fields showed em dashes. An em-dash query continued loading over 15 seconds and remains unverified. QA lead approved observed current behavior as Expected. See Broadcast_Events_SpecPack.md update 2026-11-22. No record changed or notification sent.
+
+## Knowledge delta 2026-11-22 - Multi-Select option controls
+- NEW, SOURCE OQ-51 probe build 5.0.0.1199, 2026-11-22: Edit Question for an unsaved Multi-Select question with two options showed editable fields, Remove and Add option, without a visible reorder control. Other mechanisms remain unverified. QA lead approved observed current behavior as Expected. See Broadcast_Events_SpecPack.md update 2026-11-22. No event saved or notification sent.

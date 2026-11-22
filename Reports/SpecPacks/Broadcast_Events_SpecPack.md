@@ -423,3 +423,7 @@ Fresh unsaved wizard, no template: selecting Test / Drill set Priority Low and e
 ## Update 2026-11-22 — OQ-29 dash searches (build 1199)
 
 On own completed Standard Response event AI_QA_TEST_RESP_STD_20261120 follow-up, one Email Address recipient had em dashes in empty fields. Full email search returned the recipient; an ASCII hyphen search returned No results found after loading. The displayed em dash search continued loading for more than 15 seconds after a one-row email control and remains unverified. Clearing search restored the recipient. No record was modified or notification sent. QA lead approved observed current site behavior as Expected; no conclusion is made for em-dash results.
+
+## Update 2026-11-22 — OQ-51 Multi-Select option controls (build 1199)
+
+In a fresh unsaved wizard, a Multi-Select question with Alpha and Beta was added to the in-memory Questionnaire and reopened in Edit Question. Both options had editable fields and Remove controls, with Add option below; no reorder control was visible. The wizard was canceled without saving or sending. Other reorder mechanisms are not excluded; OQ-51 remains partial. QA lead approved observed current behavior as Expected.
