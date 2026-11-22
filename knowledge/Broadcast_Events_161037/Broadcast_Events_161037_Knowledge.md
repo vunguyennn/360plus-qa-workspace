@@ -9255,3 +9255,6 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 
 ## Knowledge delta 2026-11-22 - Draft delete confirmation
 - CONFIRMS build 5.0.0.1199: Draft Quick Actions > Delete shows Confirm, “Delete selected broadcast event” and the selected title. Cancel leaves the Draft in the list. SOURCE: OQ-11 probe 2026-11-22; QA lead approved current observed behavior. Scheduled confirmation and Details availability remain unverified. No event was deleted. See Broadcast_Events_SpecPack.md update 2026-11-22.
+
+## Knowledge delta 2026-11-22 - Priority clear attempt
+- NEW, SOURCE OQ-66 probe on build 5.0.0.1199, 2026-11-22: in a fresh wizard, Test / Drill set Priority Low. The menu showed four named values without a blank option; selecting Low again or pressing Backspace retained Low. QA lead approved observed current behavior as Expected. A supported route to Category selected with Priority blank and the associated validation remain unverified; case 149 setup is pending. See Broadcast_Events_SpecPack.md update 2026-11-22. No record was saved or notification sent.

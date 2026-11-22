@@ -289,3 +289,7 @@ Mỗi ô là cặp ID: mặc định / ghi đè. Việc có ID chỉ xác nhận
 | Make a Copy | 529 / 534 | 530 / 535 | 531 / 220 | 532 / 536 | 533 / 537 |
 
 Filter: Emergency mặc định/ghi đè 223/222; Urgent Advisory 564/565; Operational 563/223; Administrative 566/567; Test / Drill 568/569. Cách kết hợp hai nhóm và cập nhật số liệu vẫn là OQ-71. Sort: 242–243 bao phủ bốn Priority và năm Category theo tiêu đề/test data; Response Mode có 272. Các ID là kế hoạch case, không phải kết quả chạy.
+
+## Rà soát bổ sung 2026-11-22 — Priority
+
+Task 161040 dòng 798–799: các case 151–155 bao phủ giá trị Priority mặc định theo Category; case 149 vẫn giữ yêu cầu Priority bắt buộc và OQ-66, với thiết lập đang chờ vì chưa tìm được cách hợp lệ để xóa Priority sau khi chọn Category. Case 612 ghi nhận menu và hai thao tác đã thử trên build 1199; không xem đó là bằng chứng mọi cách xóa đều không khả dụng. Các liên kết sơ bộ khác giữ nguyên trạng thái.

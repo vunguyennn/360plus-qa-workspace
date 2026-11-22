@@ -415,3 +415,7 @@ QA lead approved current site behavior as Expected. An existing approved-recipie
 ## Update 2026-11-22 — OQ-11 Draft delete confirmation (build 1199)
 
 Own Draft AI_QA_TEST_BECP_D03_Oper_Norm: Quick Actions > Delete opened a Confirm dialog with “Delete selected broadcast event” and the selected title, plus Cancel and Delete. Cancel closed the dialog; searching again after the list loaded showed the same Draft. No deletion or notification occurred. QA lead approved observed current behavior as Expected. Scheduled confirmation and Delete availability from Details remain unprobed.
+
+## Update 2026-11-22 — OQ-66 Priority clear attempt (build 1199)
+
+Fresh unsaved wizard, no template: selecting Test / Drill set Priority Low and enabled Next with the default content and delivery channels. The Priority list offered Critical, High, Normal and Low; no blank option was visible. Selecting Low again and pressing Backspace retained Low. The wizard was canceled without saving or sending. This does not prove that all clear methods are impossible; validation with Priority blank and Category selected remains unverified. Case 149 requires a supported fixture whose setup is still pending. QA lead approved observed current behavior as Expected.
