@@ -451,3 +451,14 @@ A read-only search returned 78 AI_QA_TEST_ list rows displaying recipient counts
 ## Update 2026-11-22 — OQ-11 Details/row-click probe (build 1199)
 
 Read-only, no data created, nothing deleted or sent. A Draft row click (AI_QA_TEST_BECP_D02_Urg_High) opens the Edit Broadcast Event wizard with Save as Draft, Cancel and Next; no Delete is offered there; Cancel closed it and the Draft count stayed 26. The Details More menu of the Completed event AI_QA_TEST_RESP_STD_20261120 follow-up lists Favorite and View History only (Send Follow-Up is a separate button); no Delete. No own Scheduled event exists (search AI_QA_TEST_ with the Scheduled card gave 0; AI_QA_TEST_CDX_SCHED_OQ10_20261121_71A is Canceled), so Scheduled Delete confirmation stays NOT TESTED. Added case 627. UI restored (Today, empty search). Note: the Details recipient table shows Items per page 10 while the list showed 250 (remembered list preference).
+
+## Update 2026-11-22 (b) — Multi-recipient fixtures, Responded, toolbar, Location (build 1199)
+
+QA lead 2026-11-22: observed behavior on the current build is Expected (BA settled), within the observed variant. Read-only; nothing created, changed, deleted or sent; no toolbar action invoked.
+- Fixtures: the all-range list (643 events, page size 250) has multi-recipient events on pages 2 and 3 (recipient values 2 to 1885, x of y format; bug 163972 New). Earlier searches limited to AI_QA_TEST_ missed them (OQ-44/60).
+- OQ-44: Responded is a count. Active Standard Response event with 8 recipients: Details Acknowledged 1, Need Help 3, No Response 4; list Responded 4, Need Help 3. Case Responded rate updated; the Recipients cell of that row reads 8 of 8 (bug 163972).
+- OQ-60: two selected recipients show "2 items selected" with no Call or Share Live Link icon; one selected shows both (tooltips Call, Share Live Link). Case updated.
+- OQ-12/R7: a user recipient with several devices shows Location and Address as Multiple with an info icon; hover lists each device with its coordinates (not recorded). Added case 628.
+- Cases resolved from observation: Priority is required (no blank Priority once Category is chosen), Sent Date of a Scheduled event (scheduled delivery time), whitespace-only comment (dash in Details).
+- Not touched: Activity items (OQ-58/59/61) because opening an item or Mark All as Read changes unread state of the shared account; Scheduled-Delete fixture; export content.
+- UI restored: Today range, empty search, page 1, recipients unticked.

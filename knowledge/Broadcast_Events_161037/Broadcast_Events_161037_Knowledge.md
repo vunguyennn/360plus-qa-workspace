@@ -9283,3 +9283,7 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 
 ## Knowledge delta 2026-11-22 - Details menu and Draft row click
 - NEW, SOURCE OQ-11 second probe on build 5.0.0.1199, 2026-11-22 (OBSERVED, read-only): Draft row click opens the Edit wizard (no Details page, no Delete); the Details More menu of a Completed event shows Favorite and View History only. Scheduled Delete confirmation and Details of Scheduled/Active/Canceled events remain NOT PROBED (no own Scheduled fixture). Link: Reports\SpecPacks\Broadcast_Events_SpecPack.md update 2026-11-22 (OQ-11 Details/row-click). CONFIRMS 0 / NEW 1 / DIFFERS 0.
+
+## Knowledge delta 2026-11-22 (b) - Multi-recipient fixtures and observed Expected
+- NEW (OBSERVED, QA lead 2026-11-22 approves observed behavior, build 5.0.0.1199): Responded in the list is a count of responding recipients (8-recipient event: Responded 4 = Acknowledged 1 + Need Help 3); selecting 2 recipients shows no Call or Share Live Link (1 selected shows both); Location and Address show Multiple with a device tooltip for a multi-device user; multi-recipient fixtures exist on pages 2-3 of the all-range list (search AI_QA_TEST_ alone misses them).
+- DIFFERS from task text, recorded and accepted by QA lead: Responded unit (task 161039 says rate), Sent Date of Scheduled (scheduled time vs scheduling action), Priority required (no blank Priority reachable). Whitespace-only comment CONFIRMS earlier probe. Counts: CONFIRMS 1 / NEW 3 / DIFFERS 3. Link: SpecPack update 2026-11-22 (b).
