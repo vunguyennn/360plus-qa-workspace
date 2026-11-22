@@ -830,3 +830,8 @@ Medium|UI|Verify Response Mode options in a new event|Fresh wizard without a tem
 
 #SHEET Recipient Screen
 Medium|Search|Verify ASCII hyphen search for an email recipient with empty displayed fields|Own event with one Email Address recipient whose empty fields display em dashes; email does not contain a hyphen|{DT}~Search the full email and confirm one result~Search the ASCII hyphen character|The email search returns the recipient; the ASCII hyphen search returns no results|161204, QA lead 2026-11-21, Probe build 1199 2026-11-22|Yes|Wait for results to finish; clear search after the check; em-dash search remains OQ-29
+
+#SHEET Create & Edit Wizard
+Medium|UI|Verify delivery switch labels in a new event|Fresh wizard without a template|{N}~Inspect the switches under Send alerts via|The switches are labelled Activity & Push Notification, Email and SMS|161040, 162077|Yes|Cancel without saving; default On is checked by case 054
+#SHEET Questionnaire (Event)
+Medium|UI|Verify the question table indicates each Display Rule|Unsaved Questionnaire with a Single Selection parent and two child questions|{N}~Set Category Test / Drill and Response Mode Questionnaire~Open Questionnaire~Add a Single Selection parent with Yes and No options~Add one Always Visible question and one question conditional on the parent answer Yes~Read the Display Rule column for each child|The Display Rule column distinguishes Always Visible from the rule based on the selected previous answer|161040, 162077|Yes|Cancel without saving; does not test hidden-parent behavior tracked by bug 163996
