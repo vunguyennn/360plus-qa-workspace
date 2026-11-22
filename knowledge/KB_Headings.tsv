@@ -470,6 +470,7 @@ knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9271	Know
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9274	Knowledge delta 2026-11-22 - Responded fixture review
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9277	Knowledge delta 2026-11-22 - Favorites icon source
 knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9280	Knowledge delta 2026-11-22 - Completed Follow-Up channels
+knowledge/Broadcast_Events_161037/Broadcast_Events_161037_Knowledge.md	9284	Knowledge delta 2026-11-22 - Details menu and Draft row click
 knowledge/Broadcast_Event_UI_Notes.md	1	Broadcast Events — UI notes from the full regression (2026-10-22, build 5.0.0.920)
 knowledge/Broadcast_Event_UI_Notes.md	5	Safety
 knowledge/Broadcast_Event_UI_Notes.md	11	Page map
@@ -1356,6 +1357,7 @@ Reports/SpecPacks/Broadcast_Events_SpecPack.md	435	Update 2026-11-22 — Follow-
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	439	Update 2026-11-22 — OQ-44 fixture review and email trace
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	443	Update 2026-11-22 — OQ-69 source review
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	447	Update 2026-11-22 — OQ-60 fixture and OQ-72 lifecycle review
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	451	Update 2026-11-22 — OQ-11 Details/row-click probe (build 1199)
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	1	Broadcast Events — đối chiếu spec với Expected
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	279	Ma trận Category / Priority theo hành động
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	293	Rà soát bổ sung 2026-11-22 — Priority
