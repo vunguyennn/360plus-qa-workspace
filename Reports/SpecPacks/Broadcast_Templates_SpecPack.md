@@ -351,3 +351,6 @@ Question status after the blank workspace probe (updates section 12):
 | Q-051 | ANSWERED-OBS (B6, B7): Created Clear keeps the search; Cancel discards the column change |
 | Q-052 | PARTLY (B4): copy suffix grows by 2 ((1), (3), (5)); whether intended is open |
 | Q-053 | ANSWERED-OBS (B11): tokens stay unresolved in Review and are applied when the Draft is saved |
+
+## 14. Probe of open Need Verification cases 2026-11-22 (Round 10, build 5.0.0.1199)
+Findings P1..P4 are in section D of `Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md` (anchors P#). New question: Q-054 - which recipient state produces an Estimated Reach below 100%? Observed behaviour was used as Expected (CLAR-BT-001). Silent save failure for 600-character Name/Title/Subtitle (P3) and the 20-role cap of the Security Role list (P1) are product questions, not approved rules.

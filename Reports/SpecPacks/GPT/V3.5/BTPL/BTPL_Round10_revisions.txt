@@ -1,0 +1,285 @@
+# Round 8 revisions (Claude, 2026-11-22). Evidence: Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md (UI probe, build 5.0.0.1199).
+# CLAR-BT-001: observed build behaviour is the Expected Result. CLAR-BT-003 (QA lead 2026-11-22): a template keeps its tokens as text; they are applied when an Event is created from it.
+
+### TC-BTPL-050 | resolved
+Z: resolves to the workspace Name => stays unresolved on Review
+E: 1. The "Review" Title value contains the inserted text "[Workspace Name]" unresolved; the workspace Name is not substituted.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22). SUPERSEDED 2026-11-22: the earlier Expected Result said the Review value resolves the token (R18, B15); a template keeps its tokens.
+
+### TC-BTPL-051 | resolved
+Z: resolves to the selected Category => stays unresolved on Review
+E: 1. The "Review" Subtitle value contains the inserted text "[Category]" unresolved; the selected Category "Operational" is not substituted.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22). SUPERSEDED 2026-11-22: the earlier Expected Result said the Review value resolves the token (R18, B15); a template keeps its tokens.
+
+### TC-BTPL-052 | resolved
+Z: resolves to the selected Priority => stays unresolved on Review
+E: 1. The "Review" Message value contains the inserted text "[Priority]" unresolved; the selected Priority is not substituted.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22). SUPERSEDED 2026-11-22: the earlier Expected Result said the Review value resolves the token (R18, B15); a template keeps its tokens.
+
+### TC-BTPL-023 | resolved
+Z: Copy of AI_QA_TEST_TPL_20261112_CopySource => Copy of AI_QA_TEST_TPL_20261112_CopySource (1)
+N: Clarification: CLAR-BT-001 + probe L11 (build 5.0.0.1199): the first copy of a never copied template is named "Copy of <Name> (1)" and is created at once without a dialog. SUPERSEDED 2026-11-22: the earlier name had no suffix. Second and third copy names stay under Q-052 (TC-BTPL-203).
+
+### TC-BTPL-203 | keep
+E: 1. NEEDS CLARIFICATION: Q-052 - the first copy of a never copied template was observed as "Copy of <Name> (1)" (probe L11), so the sequence is expected to be "(1)", "(2)", "(3)"; the second and third copy names were not probed and existing copies in the workspace carry (3), (5), (7).
+N: Clarification: probe L11 contradicts the earlier Expected Result (first copy without suffix). Kept as Need Verification until Q-052 is answered.
+
+### TC-BTPL-202 | keep
+E: 1. NEEDS CLARIFICATION: Q-046 - on the observed list two templates created on the same day ("vu list count" before "ban test template", 2026/11/17) are not in Name order, so ties seem to follow the full creation time, which the list does not show. Name ascending as the tie-break is not confirmed.
+N: Clarification: probe L3 (build 5.0.0.1199). Kept as Need Verification until Q-046 is answered; see TC-BTPL-348.
+
+### TC-BTPL-201 | keep
+E: 1. NEEDS CLARIFICATION: Q-047 - on the calendar flow, choosing an earlier day after a Start date moved the Start date to the earlier day and left End date empty (TC-BTPL-365); how an End date earlier than the Start date can arise, and whether it is reset to the Start date, was not reproduced.
+N: Clarification: probe L6 (build 5.0.0.1199). Kept as Need Verification until Q-047 is answered.
+
+### TC-BTPL-006 | resolved
+Z: exposes Edit and Delete toolbar actions => exposes Edit Broadcast Template, Make a Copy and Delete toolbar actions
+E: 1. The toolbar reads "1 item selected" and offers "Edit Broadcast Template", "Make a Copy" and "Delete" for exactly one selected template.
+E: 2. The selection checkbox selects the template without opening "Edit Broadcast Template".
+N: Clarification: probe L9 (build 5.0.0.1199, 2026-11-22): the single-row toolbar also offers Make a Copy.
+
+### TC-BTPL-009 | resolved
+Z: Edit and Delete are unavailable => Edit Broadcast Template, Make a Copy and Delete are unavailable
+E: 1. The toolbar reads "2 items selected" and offers no "Edit Broadcast Template", "Make a Copy" or "Delete" action for the two selected templates (no bulk action).
+E: 2. The two rows remain selected without opening the Edit dialog.
+N: Clarification: probe L9 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-021 | resolved
+Z: exposes Edit Broadcast Template and Make a Copy => exposes Edit Broadcast Template, Make a Copy and Delete
+E: 1. The menu contains "Edit Broadcast Template", "Make a Copy" and "Delete" (Delete in red).
+N: Clarification: probe L10 (build 5.0.0.1199, 2026-11-22): Quick Actions also contains Delete.
+
+### TC-BTPL-217 | resolved
+E: 1. With every column unticked in Show/Hide Columns the "OK" button is disabled, so the list cannot enter a zero-column state; at least one of "Name", "Description" or "Created" stays visible.
+N: Clarification: probe L8 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-260 | resolved
+E: 1. Pressing Esc while the question-row menu is open closes the whole "New Broadcast Template" dialog and nothing is saved (the template count is unchanged).
+Z: Open Question(s): Q-044 => Open Question(s): Q-044 (answered by probe D10)
+N: Clarification: CLAR-BT-001 + probe D10 (build 5.0.0.1199, 2026-11-22). Whether the behaviour is intended stays a product question.
+
+### TC-BTPL-261 | resolved
+E: 1. "Details" shows "Provide the details of your broadcast event template" and the labels "Content", "Title", "Subtitle", "Message", "Upload PDF", "Category", "Priority", "Delivery", "Send alerts via", "Activity & Push Notification", "Email", "SMS" and "Response Mode"; no "PDF Attachement (optional)" label is shown.
+E: 2. "Recipients" shows "Add recipients", "Search and add users, AD groups, security roles, smartphones, mobile numbers, or email addresses.", the fields "User or AD Group", "Security Role", "Smartphone", "Mobile Number" and "Email Address", "Search and add predefined recipient lists." with "Recipient List", and "No selected recipients" while the table is empty.
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D4, D5)
+Z: Legacy value: the wording comes from the Events baseline case BASE-572 and was not independently verified in the template dialog. => Observed in the template dialog (probe D4, D5, build 5.0.0.1199, 2026-11-22); differs from the Events baseline BASE-572.
+N: Clarification: CLAR-BT-001 + probe D4, D5 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-262 | resolved
+E: 1. The instruction above the Review sections reads "Please review the details below before sending or scheduling this broadcast."
+Z: Open Question(s): Q-041 => Open Question(s): Q-041 (answered by probe D3)
+N: Clarification: CLAR-BT-001 + probe D3 (build 5.0.0.1199, 2026-11-22): the wording is the same as in the Event dialog.
+
+### TC-BTPL-266 | resolved
+E: 1. The "Review" Event Details show Title "AA[Category]ZZ", Subtitle "BB[Workspace Name]YY" and Message "CC[Priority]XX" with the tokens unresolved.
+Z: Open Question(s): Q-040 => Open Question(s): Q-040 (answered by probe D2)
+Z: Conflict: do not run together with TC-BTPL-050..052 until Q-040 is answered. => Q-040 answered 2026-11-22 (probe D2): TC-BTPL-050..052 were revised to the same unresolved-token expectation.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-287 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D9)
+Z: Legacy value: Events baseline case BASE-431; Edit and Remove are also used by TC-BTPL-093 and TC-BTPL-094, but the menu inventory was not independently verified. => Observed in the template dialog (probe D9, build 5.0.0.1199, 2026-11-22): the menu lists Edit and Remove.
+N: Clarification: CLAR-BT-001 + probe D9. The menu lists "Edit" and "Remove".
+E: 1. The menu lists "Edit" and "Remove".
+
+### TC-BTPL-288 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D9)
+Z: Legacy value: Events baseline case BASE-075, not independently verified. => Observed in the template dialog (probe D9, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe D9.
+E: 1. The Quick Actions column header contains no "Quick Action" text.
+
+### TC-BTPL-296 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D7)
+Z: Legacy value: Events baseline case BASE-549 (bug 162487 cited there; state not re-read), not independently verified in the template dialog. => Observed in the template dialog (probe D7, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe D7.
+E: 1. The placeholder reads "Search by Question".
+
+### TC-BTPL-297 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D5)
+Z: Legacy value: Events baseline case BASE-554 (read in a fresh wizard, rule default-values-fresh-item), not independently verified in the template dialog. => Observed in the template dialog (probe D5, fresh new template wizard, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe D5.
+E: 1. Both "Include all workspace users" and "Include all workspace smartphones" are unchecked.
+
+### TC-BTPL-298 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D5)
+N: Clarification: CLAR-BT-001 + probe D5 (build 5.0.0.1199): the User or AD Group and Security Role fields are present and enabled while Include all workspace users is unchecked.
+E: 1. The "User or AD Group" and "Security Role" search fields are enabled while "Include all workspace users" is unchecked.
+
+
+# ---- Round 9 additions (blank workspace probe, section C of the probe report; later blocks override Round 8 blocks of the same ID) ----
+
+### TC-BTPL-004 | resolved
+Z: Broadcasts list in isolated QA workspace without templates => Blank workspace vublankv40 (Vu Blank v40) (build read in Avatar > About), Broadcasts list without templates
+E: 1. The list shows an icon, "No broadcast templates", "Get started by creating a new broadcast template." and a "New Broadcast Template" button; the search field, "Filter" and the paginator ("0 of 0") remain visible.
+N: Clarification: CLAR-BT-001 + probe B1 (blank workspace, build 5.0.0.1199, 2026-11-22). SUPERSEDED 2026-11-22: the earlier Expected Result read "No Broadcast Templates".
+
+### TC-BTPL-010 | resolved
+E: 1. The list shows templates newest first by default; for a user who never changed the view the Created header shows no sort indicator until a header is clicked (the "descending" indicator appears once Created has been sorted).
+N: Clarification: CLAR-BT-001 + probe B2 and L2 (build 5.0.0.1199). The factory default was read in the blank workspace (TC-BTPL-389); the QA workspace shows a remembered state.
+
+### TC-BTPL-029 | resolved
+E: 1. The selected default template is removed.
+E: 2. No other Broadcast Template is automatically marked as "Default template".
+E: 3. A new Broadcast Event then shows "No Template Selected" in "Broadcast Template" with empty Category and Priority.
+N: Clarification: CLAR-BT-001 + probe B9 (blank workspace, build 5.0.0.1199): the delete confirmation has no extra warning for a default template.
+
+### TC-BTPL-185 | resolved
+N: Clarification: probe B9 (blank workspace, build 5.0.0.1199): the default template was preselected in a new Event and filled Category "Operational".
+
+### TC-BTPL-201 | keep
+E: 1. When a Start date later than the chosen End date is picked in the calendar, "Start date" shows the new date and "End date" is cleared; it is not set to the Start date. NEEDS CLARIFICATION: Q-047 - whether this clearing is the approved rule for an End date earlier than the Start date.
+N: Clarification: probe B6 (blank workspace, build 5.0.0.1199). The steps must pick the later Start date after the End date; typing into the date fields is not possible.
+
+### TC-BTPL-202 | resolved
+Z: use Name ascending as the secondary sort => are ordered by creation time, not by Name
+E: 1. Among templates created on the same date the template created later appears before the earlier one under Created descending and after it under Created ascending; the order does not follow Name.
+N: Clarification: CLAR-BT-001 + probe L3 and B3 (build 5.0.0.1199). SUPERSEDED 2026-11-22: the earlier Expected Result said Name ascending. Create "AI_QA_TEST_TPL_20261112_TieA" first and "AI_QA_TEST_TPL_20261112_TieB" second.
+
+### TC-BTPL-203 | keep
+E: 1. After three Make a Copy actions on the same source the list contains "Copy of AI_QA_TEST_TPL_20261112_CopyRepeat (1)", "(3)" and "(5)" (observed: the suffix grows by 2 and (2), (4) are skipped), with no wizard opened.
+E: 2. NEEDS CLARIFICATION: Q-052 - whether the step of 2 is intended.
+N: Clarification: probe B4 (blank workspace, build 5.0.0.1199): copies of two sources gave (1), (3), (5), (7), (9), (11).
+
+### TC-BTPL-285 | resolved
+E: 1. "Add Question" accepts the two identical options "Same" and "Same" without a validation message and the question appears in the Questionnaire table.
+E: 2. After Save and reopening, "Edit Question" shows two answer options, both "Same".
+Z: Open Question(s): Q-042 => Open Question(s): Q-042 (answered by probe B10)
+N: Clarification: CLAR-BT-001 + probe B10 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-286 | keep
+E: 1. NEEDS CLARIFICATION: Q-043 - no limit was reached with 101 questions in one template or 60 options in one question (unsaved probe); the product limits are not defined, so no limit is asserted.
+N: Clarification: probe B10 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-321 | resolved
+Z: Type "qa-btpl-recipient@example.test" in "Email Address" and press Enter. => Read the selected recipients (the template recipient qa-btpl-recipient@example.test is already listed).
+Z: Open the Draft row and read its Title, Subtitle and Message. => Click the Draft row to open "Edit Broadcast Event" and read its Title, Subtitle and Message.
+E: 1. The Draft is listed with Title "Operational Alert"; in "Edit Broadcast Event" Title and Subtitle read "Operational Alert" and the Message reads "This is a Normal Operational notification from <workspace name>." with the real Workspace Name; "Review" had shown the tokens unresolved before the Draft was saved.
+Z: Open Question(s): Q-053 => Open Question(s): Q-053 (answered by probe B11)
+N: Clarification: CLAR-BT-001 + CLAR-BT-003 + probe B11 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-335 | resolved
+E: 1. The row whose Description contains the searched text is still listed while the Description column is hidden.
+Z: Open Question(s): Q-049 => Open Question(s): Q-049 (answered by probe B7)
+N: Clarification: CLAR-BT-001 + probe B7 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-349 | resolved
+E: 1. The rows stay in the same Created descending order (newest first) after the Created column is hidden; no sort indicator is visible because the column is hidden.
+Z: Open Question(s): Q-049 => Open Question(s): Q-049 (answered by probe B7)
+N: Clarification: CLAR-BT-001 + probe B7 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-351 | resolved
+E: 1. On the first visit of a user in a blank workspace "Items per page" shows 10 and no header shows a sort indicator; rows are newest first.
+Z: Open Question(s): Q-050 => Open Question(s): Q-050 (answered by probe B2)
+N: Clarification: CLAR-BT-001 + probe B2 (blank workspace vublankv40 (Vu Blank v40), build 5.0.0.1199); see TC-BTPL-389.
+
+### TC-BTPL-348 | resolved
+E: 1. Same-day templates follow creation time, not Name: "vu list count" (created later) is listed before "ban test template" under Created descending.
+Z: Open Question(s): Q-046 => Open Question(s): Q-046 (answered by probe L3, B3)
+N: Clarification: CLAR-BT-001 + probe L3 and B3 (build 5.0.0.1199).
+
+### TC-BTPL-355 | resolved
+Z: Verify changing the page size from a later page returns to page 1 => Verify changing the page size keeps the first visible row on the new page
+E: 1. After the change the page that holds the first row shown before is displayed ("21 - 30" at size 10 gives "1 - 25 of 94" at size 25; "11 - 12 of 12" at size 5 gives "11 - 12 of 12" at size 10).
+N: Clarification: CLAR-BT-001 + probe L7 and B5 (build 5.0.0.1199). SUPERSEDED 2026-11-22: the earlier Expected Result said the list always returns to page 1.
+
+### TC-BTPL-357 | resolved
+Z: Derived from the observed label rule; 250 was not selected in the probe. => Observed in the blank workspace with 12 templates (probe B5): "1 - 12 of 12" and all four paging buttons disabled.
+
+### TC-BTPL-368 | resolved
+E: 1. Clicking "Clear" next to "Created (1)" removes only the date filter; the search text "vu" stays and the list is filtered by it.
+Z: Open Question(s): Q-051 => Open Question(s): Q-051 (answered by probe B6)
+N: Clarification: CLAR-BT-001 + probe B6 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-370 | resolved
+Z: Derived from the empty state observed for a search with no match; no template exists before 2026/09/02. => Observed in the blank workspace (range 11/20 to 11/21 gave "No results found" and "0 of 0", probe B6).
+
+### TC-BTPL-377 | resolved
+E: 1. The panel closes and the table still shows "Name", "Description" and "Created"; reopening the panel shows all three ticked.
+Z: Open Question(s): Q-051 => Open Question(s): Q-051 (answered by probe B7)
+N: Clarification: CLAR-BT-001 + probe B7 (blank workspace, build 5.0.0.1199).
+
+
+# ---- Round 10 additions (probe of the open Need Verification cases, section D of the probe report; later blocks override earlier blocks of the same ID) ----
+
+### TC-BTPL-244 | resolved
+Z: Save failure provides an approved validation response => Save closes the dialog without a message and creates nothing
+E: 1. After "Save" on "Review" the dialog closes within about one second without any message and no template is created (the list is unchanged).
+N: Clarification: CLAR-BT-001 + probe P3 (blank workspace, build 5.0.0.1199, 2026-11-22): 599 and 600 characters were both rejected this way. A silent failure is a product question, not an approved validation response.
+
+### TC-BTPL-257 | resolved
+Z: shows an approved validation response => is not saved and the dialog closes without a message
+E: 1. After "Save" on "Review" the dialog closes without any message and the list still shows the old Name; the 600-character Name is not stored.
+N: Clarification: CLAR-BT-001 + probe P3 (blank workspace, build 5.0.0.1199, 2026-11-22). A silent failure is a product question.
+
+### TC-BTPL-246 | resolved
+Z: Save rejection has the BA-approved validation response => Save closes the dialog without a message and creates nothing
+E: 1. After "Save" on "Review" the dialog closes within about one second without any message and no template is created.
+N: Clarification: CLAR-BT-001 + probe P3 (blank workspace, build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-247 | resolved
+Z: Save rejection has the BA-approved validation response => Save closes the dialog without a message and creates nothing
+E: 1. After "Save" on "Review" the dialog closes within about one second without any message and no template is created.
+N: Clarification: CLAR-BT-001 + probe P3 (blank workspace, build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-135 | keep
+E: 1. Measured at 1920 x 1080 (the window could not be set to 1707 x 811): the Contact / Identifier value of the 107-character email is cut with an ellipsis in a 280 px column and the "Count" header and cell end at x 1733, 5 px beyond the right edge of the dialog (x 1728).
+N: Clarification: probe P4 (blank workspace, build 5.0.0.1199). Re-measure at 1707 x 811 before reporting a layout defect.
+
+### TC-BTPL-251 | resolved
+E: 1. Measured at 1920 x 1080: a 255-character Title stays on one line inside the Event Details column (x 245 to 1140) and a Message of about 1900 characters wraps inside the same column (800 px high) without clipping or overflow; the Recipients & Delivery Channels tile stays at x 1422, inside the dialog.
+N: Clarification: CLAR-BT-001 + probe P4 (blank workspace, build 5.0.0.1199, measured with element rectangles).
+
+### TC-BTPL-256 | resolved
+Z: uses the approved count when Push is disabled => reads All N recipients with N equal to Total Selected when Push is disabled
+E: 1. With "Activity & Push Notification" Off the sentence reads "All N recipients will receive this broadcast", where N equals "Total Selected" (2 for one User and one Email Address with Email On).
+N: Clarification: CLAR-BT-001 + probe P1 (blank workspace, build 5.0.0.1199): Total Selected counts destinations of the enabled channels, so a recipient with no enabled channel is not counted.
+
+### TC-BTPL-289 | resolved
+E: 1. No tooltip appears on hover or keyboard focus; a long question text is shown in one line, the Questionnaire table widens and scrolls horizontally (scroll width 2558 px against 1470 px), and the full text is read by scrolling.
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe P2)
+Z: Legacy value: Events baseline case BASE-509, not independently verified. => Observed in the template dialog (probe P2, build 5.0.0.1199, 2026-11-22); differs from the Events baseline.
+N: Clarification: CLAR-BT-001 + probe P2 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-294 | resolved
+E: 1. The "Display Rule" column shows "Always Visible" for the unconditional question and "Status? = Yes" for the question shown when "Status?" is "Yes".
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe P2)
+Z: Legacy value: Events baseline case BASE-617 states only that the column distinguishes the two rules; the exact cell text is not recorded. => Observed in the template dialog (probe P2, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe P2. In the New Question dialog the rule shows "Show this question when", "Previous Question", "Condition" (read-only "is equal to") and "Answer".
+
+### TC-BTPL-295 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe P2)
+Z: Legacy value: Events baseline case BASE-074 (bug 162488 cited there; state not re-read), not independently verified in the template dialog. => Observed in the template dialog (probe P2, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe P2: searching "follow" lists only "Need follow-up?", upper case "FOLLOW" gives the same, a text without a match shows "No results found", clearing the field lists all questions again.
+
+### TC-BTPL-301 | resolved
+Z: scrolls to every role and shows the correct Project or Subsite scope => lists the first 20 roles and narrows by typed text
+E: 1. With an empty query "Security Role" lists 20 roles (alphabetical order is not applied) and scrolling to the end of the list loads no further role (checked in the QA workspace with 94 templates and many roles).
+E: 2. Typing narrows the list ("Vu Chat" gives "Vu Chat - None", "Vu Chat Role", "Vu Chat Role - No"); role names are shown without a Project or Subsite prefix.
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe P1)
+N: Clarification: CLAR-BT-001 + probe P1 (QA workspace, build 5.0.0.1199). SUPERSEDED 2026-11-22: the Events baseline expected every role to be reachable by scrolling. The blank workspace has no roles to list.
+
+### TC-BTPL-302 | resolved
+E: 1. Ticking the header checkbox ticks every row of the recipients table.
+E: 2. After one row is unticked the header checkbox shows the partial state, and "Remove selected" removes the ticked rows and keeps the unticked row.
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe P1)
+N: Clarification: CLAR-BT-001 + probe P1 (blank workspace, build 5.0.0.1199, four recipients).
+
+### TC-BTPL-303 | resolved
+Z: invalid number = 123 => invalid number = 5555550100 (country +1)
+Z: Type "123" in "Mobile Number" and press Enter. => Type "5555550100" in "Mobile Number" with country code "+1" and press Enter.
+E: 1. The country list offers 243 entries written as "<Country>+<code>" (for example "Vietnam+84") and the code shows "+84" after the change.
+E: 2. A number with the "+84" code is added as a "Mobile Number" row "+84912345678" with Count 1 (the row appears about three seconds after Enter) and the field returns to "+1".
+E: 3. "5555550100" with "+1" is rejected with "Error - Invalid mobile number." and no row is added; the lookup also rejects real numbers by type ("Error - Invalid mobile number, type is landline." and "... type is VoIP.").
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe P1)
+N: Clarification: CLAR-BT-001 + probe P1 (blank workspace, build 5.0.0.1199). Use a real mobile number approved by the QA owner for an accepted +1 number.
+
+### TC-BTPL-305 | resolved
+E: 1. At 100 percent the Estimated Reach shows "100%" in green (rgb 42, 191, 85) with the sentence "All 1 recipients will receive this broadcast".
+E: 2. No unreachable-recipient warning and no "View Recipients" action are shown; the only buttons are "Cancel", "Back" and "Save".
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe P1)
+N: Clarification: CLAR-BT-001 + probe P1 (blank workspace, build 5.0.0.1199).
+
+### TC-BTPL-306 | keep
+E: 1. At 100 percent the percentage text and the 238 x 4 px progress bar are green (rgb 42, 191, 85).
+E: 2. NEEDS CLARIFICATION: Q-054 - no state below 100 percent could be produced: a recipient with no enabled channel is dropped from Total Selected, so Estimated Reach stayed 100 percent in four channel combinations (Email only, SMS only, Push off, Email plus User).
+N: Clarification: probe P1 (blank workspace, build 5.0.0.1199). TC-BTPL-160 to 163 expect a drop below 100 percent for an unreachable recipient and need a recipient without any contact data.

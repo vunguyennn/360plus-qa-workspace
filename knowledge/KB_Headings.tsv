@@ -498,6 +498,7 @@ knowledge/Broadcast_Templates_Probe_Findings_20261117.md	20	CONFIRMS
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	23	Knowledge delta 2026-11-22 (Round 7: shared dialog with Broadcast Events; no UI run, writing round)
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	30	Knowledge delta 2026-11-22 (Round 8: UI probe of the list and the shared dialog, build 5.0.0.1199)
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	36	Knowledge delta 2026-11-22 (Round 9: blank workspace probe, build 5.0.0.1199)
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	42	Knowledge delta 2026-11-22 (Round 10: probe of open cases, build 5.0.0.1199)
 knowledge/case-studies/CS-001-active-bug-duplication.md	3	Context
 knowledge/case-studies/CS-001-active-bug-duplication.md	6	Original Goal
 knowledge/case-studies/CS-001-active-bug-duplication.md	9	Observed Problem
@@ -1127,6 +1128,7 @@ Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	5	A. Dialog (share
 Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	20	B. List (94 templates at start)
 Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	36	Not probed
 Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	39	C. Blank workspace probe (https://vublankv40.360awareqa.com/, build 5.0.0.1199, 2026-11-22, account "Vu Nguyen Testing User 23")
+Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md	55	D. Probe of the open Need Verification cases (blank workspace vublankv40 and QA workspace, build 5.0.0.1199, 2026-11-22)
 Reports/Bug_163818_Retest_20261117.md	1	Bug 163818 retest (PLUS-6393: Recipient Lists expanded into individual recipients)
 Reports/Bug_163818_Retest_20261117.md	22	Send / Schedule round (added 2026-11-17, build 1160)
 Reports/Bug_163818_Retest_20261117.md	36	Demo environment round: https://qa360web1.360awaredemo.com/ (user-specified), build 5.0.0.1150, 2026-11-17
@@ -1407,6 +1409,7 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	305	Open questions added in Ro
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	315	12. UI probe 2026-11-22 (Round 8, build 5.0.0.1199)
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	320	Question status after the probe
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	338	13. Blank workspace probe 2026-11-22 (Round 9, build 5.0.0.1199)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	355	14. Probe of open Need Verification cases 2026-11-22 (Round 10, build 5.0.0.1199)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open
