@@ -9248,3 +9248,7 @@ OQ-73 answered for observed None, Standard and Questionnaire sources on build 11
 
 ## Knowledge delta 2026-11-22 (Asia/Saigon) - Response comment examples
 OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and acceptance of a 1000 UTF-16-code-unit example on build 1199. Full long stored value and maximum remain unverified; see SpecPack update for scope. Existing QA event retained; no new notification sent.
+
+## Knowledge delta 2026-11-22 (Asia/Saigon) - Questionnaire reload
+- QA lead approved current site behavior as Expected. On build 1199, an existing Questionnaire response was confirmed saved in Details; reloading its link did not prefill the previous answers and Submit Response was disabled. Conditional fields were hidden while their parent was blank (OQ-R8; tasks 161699 and 162077).
+- Observed on 1199: the page remained on Submitting for over 15 seconds even though Details showed Responded and saved answers. This observation is separate from Expected. Existing hidden-parent bug 163996 was not re-probed. No notification was sent.
