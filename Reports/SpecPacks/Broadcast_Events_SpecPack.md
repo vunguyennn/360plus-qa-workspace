@@ -419,3 +419,7 @@ Own Draft AI_QA_TEST_BECP_D03_Oper_Norm: Quick Actions > Delete opened a Confirm
 ## Update 2026-11-22 — OQ-66 Priority clear attempt (build 1199)
 
 Fresh unsaved wizard, no template: selecting Test / Drill set Priority Low and enabled Next with the default content and delivery channels. The Priority list offered Critical, High, Normal and Low; no blank option was visible. Selecting Low again and pressing Backspace retained Low. The wizard was canceled without saving or sending. This does not prove that all clear methods are impossible; validation with Priority blank and Category selected remains unverified. Case 149 requires a supported fixture whose setup is still pending. QA lead approved observed current behavior as Expected.
+
+## Update 2026-11-22 — OQ-29 dash searches (build 1199)
+
+On own completed Standard Response event AI_QA_TEST_RESP_STD_20261120 follow-up, one Email Address recipient had em dashes in empty fields. Full email search returned the recipient; an ASCII hyphen search returned No results found after loading. The displayed em dash search continued loading for more than 15 seconds after a one-row email control and remains unverified. Clearing search restored the recipient. No record was modified or notification sent. QA lead approved observed current site behavior as Expected; no conclusion is made for em-dash results.

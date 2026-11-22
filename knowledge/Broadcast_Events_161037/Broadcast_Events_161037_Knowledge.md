@@ -9258,3 +9258,6 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 
 ## Knowledge delta 2026-11-22 - Priority clear attempt
 - NEW, SOURCE OQ-66 probe on build 5.0.0.1199, 2026-11-22: in a fresh wizard, Test / Drill set Priority Low. The menu showed four named values without a blank option; selecting Low again or pressing Backspace retained Low. QA lead approved observed current behavior as Expected. A supported route to Category selected with Priority blank and the associated validation remain unverified; case 149 setup is pending. See Broadcast_Events_SpecPack.md update 2026-11-22. No record was saved or notification sent.
+
+## Knowledge delta 2026-11-22 - Recipient dash search
+- NEW, SOURCE OQ-29 probe build 5.0.0.1199, 2026-11-22: on the observed email-only recipient, ASCII hyphen search finished with no results while the full email control returned one row; empty displayed fields showed em dashes. An em-dash query continued loading over 15 seconds and remains unverified. QA lead approved observed current behavior as Expected. See Broadcast_Events_SpecPack.md update 2026-11-22. No record changed or notification sent.
