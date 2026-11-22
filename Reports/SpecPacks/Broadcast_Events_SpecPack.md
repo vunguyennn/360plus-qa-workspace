@@ -411,3 +411,7 @@ QA lead approved current site behavior as Expected. Reused own Active AI_QA_TEST
 
 ## Update 2026-11-22 (Asia/Saigon) - Questionnaire reload, build 1199
 QA lead approved current site behavior as Expected. An existing approved-recipient Questionnaire response was submitted with synthetic answers; Details showed Responded and the recorded answers. Reloading the response link showed a blank form, with conditional questions hidden and Submit Response disabled: previous answers were not prefilled (OQ-R8). Observed on 1199: the response page continued to display Submitting for over 15 seconds although Details confirmed that the response was saved. Hidden-parent behavior tracked by bug 163996 was not re-probed. No new notification sent.
+
+## Update 2026-11-22 — OQ-11 Draft delete confirmation (build 1199)
+
+Own Draft AI_QA_TEST_BECP_D03_Oper_Norm: Quick Actions > Delete opened a Confirm dialog with “Delete selected broadcast event” and the selected title, plus Cancel and Delete. Cancel closed the dialog; searching again after the list loaded showed the same Draft. No deletion or notification occurred. QA lead approved observed current behavior as Expected. Scheduled confirmation and Delete availability from Details remain unprobed.

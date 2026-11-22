@@ -9252,3 +9252,6 @@ OQ-R6 partially answered for whitespace, Vietnamese, emoji, literal markup and a
 ## Knowledge delta 2026-11-22 (Asia/Saigon) - Questionnaire reload
 - QA lead approved current site behavior as Expected. On build 1199, an existing Questionnaire response was confirmed saved in Details; reloading its link did not prefill the previous answers and Submit Response was disabled. Conditional fields were hidden while their parent was blank (OQ-R8; tasks 161699 and 162077).
 - Observed on 1199: the page remained on Submitting for over 15 seconds even though Details showed Responded and saved answers. This observation is separate from Expected. Existing hidden-parent bug 163996 was not re-probed. No notification was sent.
+
+## Knowledge delta 2026-11-22 - Draft delete confirmation
+- CONFIRMS build 5.0.0.1199: Draft Quick Actions > Delete shows Confirm, “Delete selected broadcast event” and the selected title. Cancel leaves the Draft in the list. SOURCE: OQ-11 probe 2026-11-22; QA lead approved current observed behavior. Scheduled confirmation and Details availability remain unverified. No event was deleted. See Broadcast_Events_SpecPack.md update 2026-11-22.

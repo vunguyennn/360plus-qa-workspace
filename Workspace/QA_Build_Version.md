@@ -66,3 +66,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-20 ICT | 5.0.0.1199 | Claude (Avatar > About) | Re-read before filing the Questionnaire hidden-parent bug; unchanged during the session |
 | 2026-11-21 ICT | 5.0.0.1199 | Claude (Avatar > About) | Start of the Activity probe and send matrix run (recipients: QA account user and vunguyen@appvity.com); unchanged since 2026-11-20 |
 | 2026-11-21 ICT | 5.0.0.1199 | Codex (Avatar > About) | Broadcast Events Wizard and time read-only/cancel probe; no notifications authorized |
+
+- 2026-11-22: 5.0.0.1199 (Avatar > About; Broadcast Events continuation).
