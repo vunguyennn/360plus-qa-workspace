@@ -4,16 +4,53 @@
 |---|---|
 | Owner | Claude (draft for QA review) |
 | Reviewer | Vu Nguyen |
-| Date | 2026-11-09, updated 2026-11-10 (build 5.0.0.1105, Draft-only scan, no send) |
+| Date | 2026-11-09; updated through 2026-11-22 (current build 5.0.0.1199; baseline sections 1-9 date from 2026-11-10 and are marked where superseded, see section 0) |
 | Approved recipient | Vu Nguyen (QA owner); nonsecret label only, address kept in the workspace Account fixtures; at most ONE send card per flow, check Total Selected = 1 first |
 | Build (Avatar > About) | 5.0.0.1104 for the resumed scan (read 2026-11-09 after the BE build); the first part of the scan (B3-B7, U20-U35 defaults) was on 5.0.0.1100. Both logged in Workspace\QA_Build_Version.md |
-| Environment | https://qaweb360plus.360awareqa.com/ |
+| Environment | https://qaweb360plus.360awareqa.com/ (shared QA workspace). Blank workspace https://vublankv40.360awareqa.com/ for empty states and factory defaults (rule blank-workspace, CS-020; only two older Draft events there) |
 | Account / role used | Vu Nguyen Testing' User 23 (QA workspace); role not verified |
 | Related ADO items | Story 161037 (PLUS-5207); tasks 161039, 161040, 161134, 161135, 161136, 161203, 161205, 161602, 161752, 162077; bugs listed in section 7 |
-| Status | DRAFT v4 (needs review; see the "Update 2026-11-10 (a)(b)(c), build 1105" sections at the end). Rows tagged [UI 1100]/[UI 1104] were observed this session; rows tagged [UI old] were not re-verified |
+| Status | CURRENT v5 (2026-11-22, build 1199): section 0 is the consolidated state; sections 1-9 are the 2026-11-10 baseline with SUPERSEDED marks; the dated "Update" sections at the end are the evidence log. Rows tagged [UI 1100]/[UI 1104] were observed on those builds; [UI old] rows were not re-verified |
 
 **Tags:** `[UI 1100]` / `[UI 1104]` observed in this session on build 5.0.0.1100 / 5.0.0.1104 · `[UI old]` observed in an earlier session (build in note), not re-verified · `[REQ nnn]` from ADO requirement/comment · `[GUESS]` assumption, needs BA.
 Sources used: knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Knowledge.md (task text, snapshot 2026-10-23), knowledge\Broadcast_Event_UI_Notes.md (builds 920-1019), Coverage_Matrix_Broadcast.md, ADO digest Rules_08, Pending_QA_Items PQ-07.
+
+---
+
+## 0. Current state (consolidated 2026-11-22, build 5.0.0.1199)
+**Basis.** QA lead statements: CLAR-BE-20261120 (sort is plain A-Z / Z-A; default Items per page 10; arrows disabled after a custom range; Response Mode None informs only; the email always shows "Additional Info (PDF)") and CLAR-BE-20261121 (the observed current site behaviour is the Expected Result; recorded per update below). Observed is not BA-approved. The Create/Edit dialog is the same component as Settings > Templates > Broadcasts (CLAR-BT-002); see section 0 of `Broadcast_Templates_SpecPack.md`.
+
+### 0.1 Current behaviour by area (build 1199)
+| Area | Current behaviour | Evidence |
+|---|---|---|
+| Wizard shape | Steps Details, [Questionnaire], Recipients, Review, Send or Schedule; no Info step; title Create / Edit Broadcast Event; Back is not shown on the first step; Next stays disabled until Category is chosen (Priority is blank and enabled before that) | updates (e), (j); OQ-45, OQ-66, OQ-68 |
+| Details validation | Title, Subtitle and Message are required (Subtitle required differs from the optional reading of 161040); clearing one disables Next with no inline text; all channels off shows "Enable at least one delivery channel." and disables Next | update (e) W4-W6; Follow-Up dialogs OQ-50, OQ-63 |
+| Category / Priority | Defaults Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low; a Priority override survives Save and Copy; changing the Category after an override resets Priority to the new default; the Priority menu has no blank option | OQ-17; cases 183-192, 529-537 |
+| Tokens | Inserted at the caret; Review shows them literally; the delivery email shows them resolved; a Draft saved from a template shows them applied (Title "Operational Alert", Message with the real Workspace Name) | OQ-67, OQ-32; blank workspace probe 2026-11-22 (Templates pack B11) |
+| Template | A selected template overrides Details, channels, recipients and questions; the default template is preselected (Category filled); deleting the default leaves "No Template Selected"; a reopened Draft keeps its template | OQ-47; Templates pack B9 |
+| Questionnaire | Next disabled with no question; Single / Multi selection with no option shows "Invalid Answers"; duplicate options accepted; Display Rule defaults to Always Visible, Condition read-only "is equal to", only a Single Selection question is offered as parent; questions survive a mode switch in one wizard but are gone after Save in None and reopen | OQ-07, OQ-16, OQ-18, OQ-51 to OQ-53 |
+| Recipients and Review | Search, Include all, Recipient List as in R12; Show/Hide Columns disables OK when no column is ticked; Total Selected counts the destinations of the enabled channels; Estimated Reach did not fall below 100% in four channel combinations; the Review instruction reads "Please review the details below before sending or scheduling this broadcast." | OQ-30, OQ-56; Templates pack P1, D3 |
+| Schedule | Past time blocked ("Scheduled date and time must be in the future."); the time input needs 24-hour time; the Time Zone preselects the account preference zone (differs from 161040 "None"); a Draft keeps its schedule; editing a Scheduled event keeps it Scheduled with no History row | OQ-01, OQ-21, OQ-62, OQ-65, OQ-48, OQ-10 |
+| Make a Copy | Creates a Draft at once and opens Edit at Details (not Info); keeps Title, recipient and questions; the schedule of a Scheduled source is not copied | OQ-04, OQ-05; update (w) |
+| List | Default range Today; custom ranges include the end day and an earlier end restarts the range; sort A-Z / Z-A per column except Delivery Channels; sort and column choice are remembered per user; a hidden sorted column keeps its order; Items per page 10 (5, 10, 25, 50, 100, 250); filter groups OR inside and AND between; Responded shows 1 for one of one | OQ-09, OQ-20, OQ-22 to OQ-24, OQ-44, OQ-54, OQ-55, OQ-71 |
+| Follow-Up / Complete / Cancel | Completed has Send Follow-Up only; Canceled has no lifecycle action; Follow-Up Response Mode follows the original (Questionnaire stays disabled); all channels off blocks the primary action; reasons and titles accept CJK and literal markup | OQ-03, OQ-08, OQ-13, OQ-49, OQ-50, OQ-72, OQ-73 |
+| History / Activity / Response page | History search matches Title only; Event Sent row shows current (not historical) rates; Activity items open an in-panel detail; the response page shows state titles and keeps an editable form after submit | OQ-26, OQ-02, OQ-59, OQ-33, OQ-R1, OQ-R4 |
+
+### 0.2 Baseline rows superseded by observation (old statement kept below)
+| Baseline row | Old statement | Current (build 1199) |
+|---|---|---|
+| B6, Q1, PQ-07 | All channels off: no helper text and Next stays enabled | Helper shown and Next disabled (update (e) W6); PQ-07 no longer reproduces |
+| B13, OQ-01 | A past Schedule time is accepted and sent at once | The wizard blocks it; the API was not probed |
+| R9, Q3 | Subtitle optional (table) | Subtitle is required in the build |
+| B34, Q9 | Time Zone preset "(UTC-07:00) Mountain Time" | Preselects the account preference zone; time blank with placeholder 00:00 |
+| B14, Q4 | Make a Copy opens the Info step | Opens Details (task 161134 wording differs; bug 162353) |
+| R9, R13 | Token resolution point not stated for Review | Review shows tokens literally; the Draft save applies them; the email shows them resolved |
+
+### 0.3 Open questions (11 open, 21 partly answered; full table in `Reports\Broadcast_Events_TC\broadcast_events_tc.txt`, 82 rows)
+OQ-06 dynamic recipients resolved at creation or at send (also Scheduled); OQ-15 export columns per format; OQ-R3 link expiry; OQ-31 questionnaire size limits (the template dialog accepted 101 questions and 60 options unsaved); OQ-34 / bug 163996 children of a hidden parent; OQ-41 and OQ-42 History shows channels, Response Mode and Performed By for activities that sent nothing (defect candidates); OQ-43 which app user may receive Activity items; OQ-57 recipient export question columns; OQ-61 real-time Activity updates; OQ-64 access rules with Reach off, non-managers and removed membership. Defect candidates also: OQ-02 (Event Sent row shows current rates), bug 163339 (Complete without follow-up keeps the old Sent Date).
+
+### 0.4 Test suite and companions
+Cases: `Reports\Broadcast_Events_TC\broadcast_events_tc.txt` (BROADCAST-EVENTS-AUTO, the team workbook `Broadcast_Events_Test_Cases_R5.0_Final.xlsx` holds 633 cases). Plan `Broadcast_Events_Full_Suite_Plan_20261120.md`, traceability `Broadcast_Events_Spec_Traceability_20261121.md`, id map `Broadcast_Events_ID_Map_20261120.tsv`, Vietnamese question sheet `Reports\Broadcast_Events_Cau_Hoi_Tra_Loi_20261122.docx`. The Templates dialog cases are `TC-BTPL-001..392` (Templates pack section 0).
 
 ---
 
@@ -96,15 +133,15 @@ Sources used: knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Knowledg
 | B3 | Click "+" | | Create dialog opens at Details; first click can only show a tooltip (build 951) | R8 | UI 1100 (dialog opens) |
 | B4 | Open Create, leave defaults | | Template none; Title/Subtitle "[category] Alert"; default message; all channels On; Standard Response; Next disabled | R9, R10 | UI 1100 |
 | B5 | Choose Category | | Priority fills: Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low; Next becomes enabled | R9 | UI 1100 (all five checked) |
-| B6 | Turn all three channels off | Category and Priority set | NO "Enable at least one delivery channel." text and Next stays ENABLED. Expected R11. Mismatch known as PQ-07 (not filed) | R11 | UI 1100 (also 1043) |
+| B6 (SUPERSEDED 2026-11-22, see 0.2) | Turn all three channels off | Category and Priority set | NO "Enable at least one delivery channel." text and Next stays ENABLED. Expected R11. Mismatch known as PQ-07 (not filed) | R11 | UI 1100 (also 1043) |
 | B7 | Click Cancel in the dialog | | Dialog closes, nothing saved | R14 | UI 1100 |
 | B8 | Escape while a question-row menu is open | | Whole Create wizard closes with nothing saved | - | UI old (1016) |
 | B9 | Recipients: type an email + Enter | | Row added; Review shows Total 1, Email 1 | R12, R21 | UI old |
 | B10 | Recipients: template that carries its own recipients | | Review total rises (22 on a 1-recipient test); remove extra rows and re-read Review before any send | R12 | UI old (CS-011) |
 | B11 | Recipient search containing an apostrophe | | Never returns (bug 163543, New) | R12 | UI old (1019) |
 | B12 | Add mobile +15202762353 (VoIP) | | First Enter shows warning "Invalid mobile number, type is VoIP."; second Enter adds the row | R12 | UI old |
-| B13 | Schedule for Later with a past time | | Accepted and sent at once (do not use) | R14 | UI old |
-| B14 | Make a Copy | any status | Draft created immediately (even if the dialog is cancelled); channels and Response Mode kept (163340 fixed); Draft shows without reload (163341 fixed); task text says opens Info step, bug 162353 says Details | R15 | UI old (1016) |
+| B13 (SUPERSEDED 2026-11-22, see 0.2) | Schedule for Later with a past time | | Accepted and sent at once (do not use) | R14 | UI old |
+| B14 (PARTLY SUPERSEDED 2026-11-22: opens Details, see 0.2) | Make a Copy | any status | Draft created immediately (even if the dialog is cancelled); channels and Response Mode kept (163340 fixed); Draft shows without reload (163341 fixed); task text says opens Info step, bug 162353 says Details | R15 | UI old (1016) |
 | B15 | Quick actions per status | | Draft: Edit, Make a Copy, History, Delete. Scheduled adds Cancel. Active: Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up. Completed: Make a Copy, View Details, History, Send Follow-Up. Canceled: Make a Copy, View Details, History | R15 | UI old (920) |
 | B16 | Complete / Cancel dialog | Active | Defaults to Send Follow-up, Recipients "All original recipients (N)", channels prefilled from the original, title prefilled with the latest title; "No Follow-up" hides the form and shows "No follow-up message will be broadcasted to recipients." | R16 | UI old (1016-1019) |
 | B17 | Send Follow-Up on a Completed event | | Opens with all channels off and Response Mode None | R16 | UI old |
@@ -124,7 +161,7 @@ Sources used: knowledge\Broadcast_Events_161037\Broadcast_Events_161037_Knowledg
 | B31 | Row actions menu per status | | Draft: Edit, Make a Copy, History, Delete. Scheduled: Edit, Make a Copy, History, Cancel, Delete. Active: Make a Copy, View Details, History, Complete, Cancel, Send Follow-Up. Completed: Make a Copy, View Details, History, Send Follow-Up. Canceled: Make a Copy, View Details, History. All equal to R15 | R15 | UI 1104 (supersedes B15) |
 | B32 | Recipients step with no recipient | | Next disabled; adding an email row (Enter) enables Next and clears the field | R12 | UI 1104 |
 | B33 | Review with one email recipient | | Total 1, Push 0, Email 1, SMS 0, Estimated Reach 100%, "All 1 recipients will receive this broadcast" | R13, R21 | UI 1104 |
-| B34 | Schedule for Later chosen | | Date*, Time*, Time Zone* appear; Time Zone preset "(UTC-07:00) Mountain Time (US & Canada)"; "Schedule Broadcast" disabled until date and time are set | R14 | UI 1104 |
+| B34 (Time Zone preset SUPERSEDED 2026-11-22, see 0.2) | Schedule for Later chosen | | Date*, Time*, Time Zone* appear; Time Zone preset "(UTC-07:00) Mountain Time (US & Canada)"; "Schedule Broadcast" disabled until date and time are set | R14 | UI 1104 |
 | B35 | Cancel in the dialog after data was entered | | Dialog closes at once without a confirmation; nothing was saved or sent | R14 | UI 1104 |
 | B36 | Complete dialog (Active event) | | Send Follow-up preselected, Recipients "All original recipients (1)", Reason empty, submit "Complete Broadcast" disabled; choosing No Follow-up hides the form and shows "No follow-up message will be broadcasted to recipients." (submit still disabled until a reason) | R16 | UI 1104 |
 | B37 | Send Follow-Up dialog (Active event) | | Title "Send Follow-Up", no Send/No Follow-up radios, Recipients options: All original recipients (1), No Response (1), Need Help (0), Acknowledged (0); Response Mode None; submit "Send Now" disabled | R16 | UI 1104 |
@@ -151,15 +188,15 @@ Nothing measured on build 1100. Visual notes only (screenshots, not measurements
 ## 6. Open questions (for BA)
 | ID | Question | Affects | Answer |
 |---|---|---|---|
-| Q1 | All channels off: is the helper "Enable at least one delivery channel." plus a disabled Next still required (161040, confirmed 161448)? The build shows neither (PQ-07) | R11, B6 | |
-| Q2 | Security Role/AD group members: resolved when the event is created or when it is sent (also at the scheduled time)? 161040 and 161203 differ | L4, B20 | |
-| Q3 | Subtitle: optional (161040 table, Learned_Summary) or required (label "Subtitle*" on the build, template says required)? | U23 | |
-| Q4 | Make a Copy: open at Info step (161134) or Details step (162353); Info tab was removed (162350) | B14 | |
-| Q5 | Default template ("Default: Default template, if available"): which template, if any, should preselect? | U21 | |
+| Q1 | All channels off: is the helper "Enable at least one delivery channel." plus a disabled Next still required (161040, confirmed 161448)? The build shows neither (PQ-07) | R11, B6 | ANSWERED-OBS 2026-11-22: build 1199 shows the helper and disables Next (OQ-50, update (e) W6) |
+| Q2 | Security Role/AD group members: resolved when the event is created or when it is sent (also at the scheduled time)? 161040 and 161203 differ | L4, B20 | OPEN (OQ-06) |
+| Q3 | Subtitle: optional (161040 table, Learned_Summary) or required (label "Subtitle*" on the build, template says required)? | U23 | ANSWERED-OBS 2026-11-22: Subtitle is required in the build (update (e) W5) |
+| Q4 | Make a Copy: open at Info step (161134) or Details step (162353); Info tab was removed (162350) | B14 | ANSWERED-OBS 2026-11-22: opens Details (OQ-05) |
+| Q5 | Default template ("Default: Default template, if available"): which template, if any, should preselect? | U21 | ANSWERED-OBS 2026-11-22: the default template is preselected with its Category (Templates pack B9) |
 | Q6 | List column title: "Title" (R5) vs "Broadcast Title" (build; History fix 162355 renamed it) | U10 | |
-| Q7 | Complete without follow-up: confirm the Sent Date / History Activity Date must show the completion time (bug 163339 reproduces on 1016-1019) | B18 | |
-| Q8 | Time zone shown in Sent Date, History and Schedule for Later: user preference, workspace or project zone? (see knowledge\UTC_Offset_Display_Locations.md) | B2, B25 | |
-| Q9 | Schedule for Later presets "(UTC-07:00) Mountain Time (US & Canada)" while the toolbar clock showed "(UTC-6.00) MST" at the same time. Which source presets the Time Zone field, and is the toolbar label correct? | B34 | |
+| Q7 | Complete without follow-up: confirm the Sent Date / History Activity Date must show the completion time (bug 163339 reproduces on 1016-1019) | B18 | OPEN: bug 163339 still reported; see 0.3 |
+| Q8 | Time zone shown in Sent Date, History and Schedule for Later: user preference, workspace or project zone? (see knowledge\UTC_Offset_Display_Locations.md) | B2, B25 | PARTLY (OQ-14): list and History show the account zone; mailbox shows its own zone |
+| Q9 | Schedule for Later presets "(UTC-07:00) Mountain Time (US & Canada)" while the toolbar clock showed "(UTC-6.00) MST" at the same time. Which source presets the Time Zone field, and is the toolbar label correct? | B34 | ANSWERED-OBS 2026-11-22: preselects the account preference zone (OQ-65) |
 | Q10 | History order: should "Event Canceled" appear above "Event Scheduled" for an event whose list status is Active (event 2595)? Confirm with the event owner and the History rules | B39 | |
 | Q11 | Header cards and range buttons have no data-testid (list page); can dev add them for automation? | U2, U6 | |
 
@@ -176,14 +213,14 @@ Nothing measured on build 1100. Visual notes only (screenshots, not measurements
 | 163678, 163657 | Active (digest batch 163) | Event History export fails; Activity > Respond to Broadcast detail stuck loading |
 | PQ-07 | candidate, not filed | All channels off: no helper text, Next enabled (B6) |
 
-## 8. Coverage checklist
+## 8. Coverage checklist (2026-11-10 baseline; current coverage is the test suite, see 0.4)
 Status: [x] observed on 1100, [~] observed on an older build, [ ] not covered.
 - List: display [x], default range [x], empty state [x], range All [x], range Month and header counts [x], sort [~], search [~], status header filters [ ] (counts seen, card click not tested), Category/Priority chip filter [x] (Category tested; Priority chips not clicked), export [~], show/hide columns [ ], pagination [~], role/permission [ ], Reach-off workspace [~].
 - Create: Details defaults [x], Category-to-Priority [x], channels off [x on 1100], Template override [ ], tokens [ ], PDF upload [~], Response Mode None/Standard/Questionnaire [~], Recipients email [x], other recipient types [ ], Include all [ ], Review counts/Estimated Reach [x for 1 email], Send Now [~ (button seen, not used)], Schedule for Later fields [x], Save as Draft [~], Cancel [x].
 - Quick Actions menu per status [x], Complete and Send Follow-Up dialogs open state [x] (no submit), Details page layout [x], History page columns [x]; Cancel Broadcast dialog, Activity panel, Response page, Audit log, Dark Mode, time zone display: [~] or [ ] (see section 3).
 - Not covered at all: SMS delivery (VoIP blocked), push on a real device, questionnaire PDF download, Multi-select questions authoring.
 
-## 9. Test case candidates (not yet written; will be generated after review)
+## 9. Test case candidates (WRITTEN, see 0.4; the original grouping is kept below)
 Suggested groups for the team (IDs placeholders): BC-LST (list, filters, range, export), BC-CRT (create/validation), BC-REC (recipients, Review counts), BC-SCH (send/schedule), BC-QA (quick actions per status), BC-FUP (follow-up/complete/cancel), BC-HST (history), BC-RSP (response page/questionnaire), BC-AUD (audit log). Existing libraries to reuse and not duplicate: knowledge\Test_Case_Library_Broadcast.md, knowledge\Test_Cases\TC_BROADCAST-EVENTS-AUTO.md (e.g. BROADCAST-EVENTS-AUTO-069 all channels off).
 
 ## Session note

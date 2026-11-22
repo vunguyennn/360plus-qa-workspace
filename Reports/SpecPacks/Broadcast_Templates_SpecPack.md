@@ -4,18 +4,60 @@
 |---|---|
 | Owner | Claude (draft for QA review) |
 | Reviewer | Vu Nguyen |
-| Date | 2026-11-12 |
-| Build (Avatar > About) | NOT READ. This draft is built from ADO requirements only; no UI session was run. Read the build before any test or filing and log it in Workspace\QA_Build_Version.md |
-| Environment | https://qaweb360plus.360awareqa.com/ (page path from bug reports: /aware/workspace-settings/templates/broadcasts) |
-| Account / role used | Not applicable (no UI session). Tests need a Workspace Admin in a Reach-licensed workspace |
+| Date | 2026-11-12; updated through 2026-11-22 (UI probes on builds 5.0.0.1152 to 1160 and 1199; sections 1-10 are the 2026-11-12 baseline marked where superseded, sections 11-14 are probe addenda) |
+| Build (Avatar > About) | 5.0.0.1199 for the 2026-11-22 probes (read in both workspaces); 1152-1160 for the Round 6 probes of 2026-11-17. Logged in Workspace\QA_Build_Version.md |
+| Environment | https://qaweb360plus.360awareqa.com/ (page path /aware/workspace-settings/templates/broadcasts; 94 templates, shared). Blank workspace https://vublankv40.360awareqa.com/ for empty states and factory defaults (rule blank-workspace, CS-020) |
+| Account / role used | Vu Nguyen Testing' User 23 (QA workspace admin) in both workspaces; other roles not probed |
 | Approved recipient | Vu Nguyen (QA owner); label only, address stays in the workspace Account fixtures. Template tests need no send; any event created from a template is Pre-send only unless the Review Total Selected equals 1 |
 | Related ADO items | Story 161008 (PLUS-5047). Tasks 161009 (mockup), 161010 + 161244 BE (Create/Edit), 161011 + 161245 BE (List), 161750 + 161762 BE (smartphone recipients), 162086 (row click opens edit), 162822 (REST API). About 76 child/related bugs, section 7 |
-| Status | DRAFT v1 (needs review). Every row is `[REQ ...]` or `[GUESS]`; nothing in this pack was observed on a build |
+| Status | CURRENT v2 (2026-11-22): section 0 is the consolidated state (observed on 1199, not BA approved); sections 1-10 keep the requirement baseline with SUPERSEDED marks; sections 11-14 are the probe addenda |
 | Suggested ID prefix | TC-BTPL- |
 | Attached files | None. Figma links in ADO comments are not exported (ChatGPT cannot open links); see section 5 |
 
 **Tags:** `[REQ ADO nnn]` from the work item description or a comment of that item (newest comment treated as a decision only where it is written as one) · `[REQ digest nnn]` from knowledge\ADO_Digest (machine-extracted, source attachment not re-read) · `[BUG nnn]` expected result of a closed bug, used as a rule only where no task text exists · `[GUESS]` assumption, matching Open question in section 6. No `[UI ...]` tag exists in this pack.
 Sources read this session: ADO work items 161008, 161009, 161010, 161011, 161244, 161245, 161750, 161762, 162086, 162822 and their comments; expected results of 76 Broadcast Template bugs; knowledge\Broadcast_Events_161037; ADO_Digest Rules_08 and Gaps_Index; the 2026-10-23 User Guide extract; CS-011. Task 162822 text is "Attached file" (the TXT attachment was not read). Task 161011 text is cut off in ADO at the Quick Actions Menu ("Edit Broadcast Te...").
+
+---
+
+## 0. Current state (consolidated 2026-11-22, build 5.0.0.1199)
+**Basis.** QA lead statements: CLAR-BT-001 (the observed build behaviour is the Expected Result, no BA wait; Round 6, 2026-11-17), CLAR-BT-002 (the dialog is the same component as Alert Center > Broadcast Events; the template dialog adds the Info step and the final Save and has no Save as Draft or Send/Schedule), CLAR-BT-003 (a template keeps its tokens as text; they are applied when an Event is created from it). Observed is not BA approved. Evidence: `Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md` (D1-D11, L1-L12, B1-B11, P1-P4), `Reports\Broadcast_Templates_Clarification_Probe_20261117.md`, sections 11-14 below. Shared-dialog behaviour of Events is in `Broadcast_Events_SpecPack.md` section 0.
+
+### 0.1 Current behaviour by area (build 1199)
+| Area | Current behaviour | Evidence |
+|---|---|---|
+| List layout | Search "Search by name or description", Filter, "+" New Broadcast Template, overflow menu "Favorite" / "Unfavorite" (adds a "Broadcasts" shortcut to the top bar, persists), Show/Hide Columns, columns Name, Description, Created (workspace date format) | L1, B8 |
+| Empty list | Icon, "No broadcast templates", "Get started by creating a new broadcast template.", button "New Broadcast Template"; search, Filter and paginator ("0 of 0") stay visible | B1 |
+| View state | First visit: 10 per page, no sort indicator, newest first. Sort, page size and column choice are remembered per user; search and the Created filter reset on reload | B2, L2 |
+| Sort | First click ascending, then descending, then ascending (no unsorted state); one column active; case-insensitive; blank Description first when ascending; same-day rows follow creation time; sort keeps the page and clears the selection; a hidden sorted column keeps the order | L3, L4, B3, B7 |
+| Search | Name or Description, substring, case-insensitive, spaces trimmed, also matches a hidden Description; returns to page 1; keeps sort and size; the Clear icon clears only the search; no match shows "No results found / Try adjusting your search or filter options to find what you're looking for. / Clear Filters" ("0 of 0") | L5, B7 |
+| Created filter | Calendar only (typing is not accepted); Start only = on or after; same day twice = that day; both ends inclusive; picking a Start after the End clears the End; "Filters (1)", "Created (1) Clear", "Clear All", "1 filter applied" (search not counted); Clear keeps the search; Clear All clears both; applying returns to page 1 | L6, B6 |
+| Paging | 5, 10, 25, 50, 100, 250; "1 - 10 of 94"; First/Previous disabled on page 1, Next/Last on the last; changing the size keeps the page that holds the first visible row; selection cleared on page change | L7, B5 |
+| Selection and row actions | Header checkbox selects the rows of the page; one row: "1 item selected" with Edit Broadcast Template, Make a Copy, Delete; two or more: no action; Quick Actions: Edit Broadcast Template, Make a Copy, Delete | L9, L10 |
+| Copy and Delete | Make a Copy creates "Copy of <Name> (1)" at once (next copies (3), (5): the suffix grows by 2; a copy of a copy is "Copy of Copy of <Name> (1) (1)"); Delete confirmation "Delete selected broadcast template <Name>?" with Cancel / Delete; deleting the default template leaves new Events on "No Template Selected" | L11, L12, B4, B9 |
+| Info step | Template Name* (unique, trimmed, case-insensitive), Description, Default template; Next disabled until a name; Name 255 saved, 600 closes the dialog silently on Save | Round 6 knowledge note; P3 |
+| Details | Provide the details of your broadcast event template; Title and Subtitle default "[category] Alert", Message five lines with tokens; Category / Priority / Response Mode options as in Events; tokens stay unresolved on Details, Review, after Save and reopen and in a new Event editor; Title or Subtitle of 600 characters is accepted in the field but Save closes the dialog silently | D2, D4, D6, P3 |
+| Questionnaire | Empty state "No questions / Get started by adding the first question."; New Question dialog (Question*, Helper Text, Answer Type Short Text / Single Selection / Multi-Select, Required, Display Rule, Add Question); Display Rule column "Always Visible" or "Status? = Yes"; search "Search by Question" (case-insensitive); row menu Edit / Remove; duplicate options accepted and persisted; no limit reached at 101 questions and 60 options; Esc with a row menu open closes the dialog | D7-D10, P2, B10 |
+| Recipients | Fields User or AD Group, Security Role (20 roles listed, no further load), Smartphone, Mobile Number (243 country codes, carrier lookup), Email Address, Include all workspace users / smartphones (unchecked), Recipient List; table Name, Type, Contact / Identifier, Count; header checkbox and Remove selected | D5, P1 |
+| Review | Instruction "Please review the details below before sending or scheduling this broadcast."; Event Details (Template Name, Title, Subtitle, Message, Category, Priority, Response Mode), Total Selected counts the destinations of the enabled channels, Estimated Reach did not fall below 100% (green rgb 42,191,85); Save, Back, Cancel | D3, P1 |
+| Events integration | The template fills a new Event (tokens still literal until the Draft is saved, then applied); the default template is preselected | D2, B9, B11 |
+
+### 0.2 Baseline rows superseded by observation (old statement kept below)
+| Baseline row | Old statement | Current (build 1199) |
+|---|---|---|
+| R18, B15 | The token resolves on Review / use | Stays unresolved (CLAR-BT-003); an Event applies it when the Draft is saved |
+| U11, B1 | Empty state "No Broadcast Templates" | "No broadcast templates / Get started by creating a new broadcast template." with a button |
+| B8, Q8 | Copy named "Copy N" or "Copy of <Name>" | "Copy of <Name> (1)", later (3), (5) |
+| U6, Q5, L12 | Default order created descending | Factory view: newest first without a sort indicator; remembered per user afterwards |
+| U8, U9, U10, B6 | Edit and Delete for one row; several rows undecided; Quick Actions Edit and Make a Copy | One row also has Make a Copy; several rows offer nothing; Quick Actions also has Delete |
+| B33, R40 | A recipient without an enabled channel lowers Estimated Reach | Such a recipient is dropped from Total Selected; no value below 100% was produced (Q-054) |
+| U35, Q23 | Review may list Response Due | Not shown |
+| Tag line | "No [UI ...] tag exists in this pack" | Observed rows carry the probe anchors D#, L#, B#, P# |
+
+### 0.3 Open questions (Round 10)
+Q-043 questionnaire limits (none reached at 101 / 60); Q-045 BA/Dev confirmation of the template-only differences; Q-047 End earlier than Start; Q-048 sort keeps the page; Q-052 copy suffix grows by 2; Q-054 how a recipient reaches Estimated Reach below 100%. Product questions raised by the observations (defect candidates): silent close on Save with a 600-character Name, Title or Subtitle; Security Role list capped at 20; Make a Copy suffix. Still not tested: French and Dark Mode (needs an account language change), AD Group and Security Role overlap, Recipient List add/remove count. Section 6 below keeps the original Q1-Q27 with answers filled where observed.
+
+### 0.4 Test suite
+`Reports\SpecPacks\GPT\V3.5\BTPL\TC-BTPL_Broadcast_Templates_V3_5_Round10_20261122.xlsx`: 392 cases (TC-BTPL-001..257 baseline with 51 revised cases in Round 6-10, 258..316 shared dialog, 317..321 tokens, 322..392 Broadcasts list), 6 still Need Verification (135, 197, 236, 286, 304, 306). Questions file `BTPL_Round10_Open_Questions.md`.
 
 ---
 
@@ -80,12 +122,12 @@ data-testid values were not captured (no UI session). Labels are copied from the
 | U3 | Favorite (list) | Toggle (location not stated) | Not favorite | Always | [REQ 161011] |
 | U4 | Created date filter (Start date, End date) | Filter panel | No filter | Always | [REQ 161011] |
 | U5 | Show/Hide Columns menu | Menu | Name, Description, Created shown | Always | [GUESS: from bug 162035; not in task text] |
-| U6 | Grid: Name, Description, Created | Table | Sorted per Q5 | Rows selectable (bulk) | [REQ 161011, BUG 161666] |
+| U6 (SUPERSEDED 2026-11-22, see 0.2) | Grid: Name, Description, Created | Table | Sorted per Q5 | Rows selectable (bulk) | [REQ 161011, BUG 161666] |
 | U7 | New Broadcast Template | Toolbar button | Enabled | No row selected | [REQ 161011] |
 | U8 | Edit | Toolbar button | Hidden | Exactly 1 row selected | [REQ 161011] |
-| U9 | Delete | Toolbar button | Hidden | Exactly 1 row selected (multi-select: Q4) | [REQ 161011] |
-| U10 | Quick Actions menu: Edit Broadcast Template, Make a Copy | Row menu | Closed | Per row | [REQ 161011, BUG 162027] |
-| U11 | Empty state "No Broadcast Templates" | Icon + text | Hidden | List has no templates | [BUG 161651] |
+| U9 (SUPERSEDED 2026-11-22, see 0.2) | Delete | Toolbar button | Hidden | Exactly 1 row selected (multi-select: Q4) | [REQ 161011] |
+| U10 (SUPERSEDED 2026-11-22, see 0.2) | Quick Actions menu: Edit Broadcast Template, Make a Copy | Row menu | Closed | Per row | [REQ 161011, BUG 162027] |
+| U11 (SUPERSEDED 2026-11-22, see 0.2) | Empty state "No Broadcast Templates" | Icon + text | Hidden | List has no templates | [BUG 161651] |
 | U12 | Dialog "New Broadcast Template" / "Edit Broadcast Template" | Dialog | Closed | Esc closes | [REQ 161010, BUG 162092] |
 | U13 | Stepper: Info, Details, Questionnaire, Recipients, Review | Stepper | Info active | Questionnaire only when Response Mode = Questionnaire | [REQ 161010] |
 | U14 | Template Name* (placeholder "Template Name*") | Text | Empty | Info step | [REQ 161010] |
@@ -123,16 +165,16 @@ data-testid values were not captured (no UI session). Labels are copied from the
 | B3 | Type a keyword in search | Templates with distinct names and descriptions | List shows templates whose Name or Description matches | Case and surrounding spaces: Q2. API text says name only (Q3) | R3 | [REQ 161011, BUG 162993] |
 | B4 | Set Created Start and End date | Templates created on different dates | Only templates created in the range are listed; one specific date works | Boundary inclusion: Q6 | R10 | [REQ] |
 | B5 | Check Created column against Workspace Date Format | Date format changed in workspace settings | Created uses the configured format | | R9 | [BUG 161849] |
-| B6 | Select no row / one row / several rows | List with 3+ rows | None: New only. One: Edit and Delete. Several: bulk select works; actions per Q4 | | R5, R6 | [REQ] |
+| B6 (SUPERSEDED 2026-11-22, see 0.2) | Select no row / one row / several rows | List with 3+ rows | None: New only. One: Edit and Delete. Several: bulk select works; actions per Q4 | | R5, R6 | [REQ] |
 | B7 | Click a row | Any template | Edit dialog opens | | R8 | [REQ 162086] |
-| B8 | Quick Actions > Make a Copy | Template with PDF, recipients, questions | Copy created with unique "Copy N" name, not default, with recipients and the PDF; where the copy opens (Info step or list): Q8 | | R7, R20, R47 | [REQ digest, BUG 162863] |
+| B8 (SUPERSEDED 2026-11-22, see 0.2) | Quick Actions > Make a Copy | Template with PDF, recipients, questions | Copy created with unique "Copy N" name, not default, with recipients and the PDF; where the copy opens (Info step or list): Q8 | | R7, R20, R47 | [REQ digest, BUG 162863] |
 | B9 | Delete one template, confirm | Template created in this run | Template removed from the list; Cancel in the dialog keeps it | Deleting the default template: Q9; template already used by events: Q10 | R5 | [REQ] |
 | B10 | New Broadcast Template, leave Info empty | Dialog open | Next disabled until Template Name is entered | | R15 | [REQ] |
 | B11 | Enter an existing name; then the same name with leading/trailing spaces | Existing template | Helper "The Template Name is already in use."; Next disabled both times | Case-insensitive match: Q2 | R15, R16 | [REQ, BUG 162417, 162525] |
 | B12 | Tick Default Template on template B while A is default; Save; reopen A and B | Two templates | B default, A no longer default; setting persists | | R17 | [REQ, BUG 162381] |
 | B13 | Open Details with defaults | New dialog | Title and Subtitle `[category] Alert`; default Message in 5 lines; Category None; Priority empty or default per Q11; 3 switches On; Response Mode Standard Response | | R18, R21, R22, R24 | [REQ] |
 | B14 | Choose each Category | Details step | Priority sets to the mapped value; user can override | Change Category after override: Q11 | R21 | [REQ] |
-| B15 | Insert each token in Title, Subtitle, Message | Details step | Token inserted; on Review/use the token resolves to Workspace Name / Category / Priority values | | R18 | [REQ] |
+| B15 (SUPERSEDED 2026-11-22, see 0.2) | Insert each token in Title, Subtitle, Message | Details step | Token inserted; on Review/use the token resolves to Workspace Name / Category / Priority values | | R18 | [REQ] |
 | B16 | Upload a PDF; try to upload a second; remove it; upload again | Details step | One PDF only; Upload PDF disabled while chip shown; remove re-enables it | Non-PDF, zero byte, large file: Q12 | R19 | [REQ] |
 | B17 | Switch all three delivery channels off | Details step | Helper shown; Next and Back disabled; stepper navigation blocked; Cancel works. Turning one back on restores navigation | | R23 | [REQ] |
 | B18 | Choose Response Mode None, Standard Response, Questionnaire | Details step | Questionnaire step appears only for Questionnaire | Switch back and forth with questions already added: Q13 | R24, R25 | [REQ] |
@@ -150,7 +192,7 @@ data-testid values were not captured (no UI session). Labels are copied from the
 | B30 | Select rows, Remove Selected; row Quick Action Remove | 3+ recipients | Selected rows removed; "Selected recipients (X)" updates | | R34 | [REQ] |
 | B31 | Reopen the template after saving recipients of mixed types | Template with User, Security Role, Smartphone | Same order as added; Security Role name unchanged | | R35 | [BUG 162655, 162599] |
 | B32 | Review step | Template with known recipients | Details and counts match what was entered; Email/SMS counts follow R37; disabled channels hidden | | R38, R39 | [REQ] |
-| B33 | Review with at least one recipient lacking an enabled channel | e.g. Mobile Number only with SMS off | Estimated Reach below 100%, amber, "[X] recipients will not receive this broadcast", View Recipients opens the list | Exact thresholds: formula only | R40 | [REQ] |
+| B33 (SUPERSEDED 2026-11-22, see 0.2) | Review with at least one recipient lacking an enabled channel | e.g. Mobile Number only with SMS off | Estimated Reach below 100%, amber, "[X] recipients will not receive this broadcast", View Recipients opens the list | Exact thresholds: formula only | R40 | [REQ] |
 | B34 | Click Save on Review | All steps valid | Dialog closes, template shown in grid, one audit record | Save with no edit on an existing template still saves | R41, R44 | [REQ] |
 | B35 | Click Cancel, or press Esc, mid-wizard | Data entered | Dialog closes; nothing saved; no confirm dialog is specified (Q18) | | R12, R13 | [REQ] |
 | B36 | Click steppers after finishing all steps | New dialog | Jump to Step 3 or 4 works | | R14 | [BUG 162069] |
@@ -190,26 +232,26 @@ No measured values exist. The Figma design (PLUS-5047 Settings > Templates > Bro
 | Q1 | Which roles can see and edit Settings > Templates > Broadcasts (Workspace Admin, users granted Broadcast Event Management, WPA)? What does a user without rights see? | B2, B42, permission cases | not asked | |
 | Q2 | Is the duplicate-name check and the search case-insensitive? Is Unicode normalized? | B3, B11, L1 | not asked | |
 | Q3 | Search: UI intent is Name or Description (161011, bug 162993) but the API text says name only. Which is canonical? | B3 | not asked (digest B038-GAP-03) | |
-| Q4 | What do the toolbar and bulk actions do when several rows are selected (bulk delete only?) | B6, U9 | not asked | |
-| Q5 | Default sort order of the list: alphabetical, or created descending as in the API? | U6, B1 | not asked | |
-| Q6 | Is the Created end date inclusive? What if only Start or only End is set? | B4 | not asked | |
+| Q4 | What do the toolbar and bulk actions do when several rows are selected (bulk delete only?) | B6, U9 | not asked | ANSWERED-OBS: several rows show no action (L9) |
+| Q5 | Default sort order of the list: alphabetical, or created descending as in the API? | U6, B1 | not asked | ANSWERED-OBS: factory view newest first, no sort indicator (B2) |
+| Q6 | Is the Created end date inclusive? What if only Start or only End is set? | B4 | not asked | ANSWERED-OBS: both ends inclusive; Start alone works; a later Start clears the End (L6, B6) |
 | Q7 | Wording of the Delete confirm dialog; is a "Type Delete" confirmation needed? | U39, B9 | not asked | |
-| Q8 | After Make a Copy, what opens (the Info step as for events, or the list)? What exact name does the copy get? | B8 | not asked | |
-| Q9 | Can the default template be deleted? What becomes the default then? | B9, L2 | not asked | |
+| Q8 | After Make a Copy, what opens (the Info step as for events, or the list)? What exact name does the copy get? | B8 | not asked | ANSWERED-OBS: copy is created at once as Copy of <Name> (1) (L11, B4) |
+| Q9 | Can the default template be deleted? What becomes the default then? | B9, L2 | not asked | ANSWERED-OBS: no new default; new Events show No Template Selected (B9) |
 | Q10 | What happens to events or drafts that used a template when the template is deleted or edited? | B9, B39 | not asked | |
 | Q11 | If the user overrides Priority and then changes Category, does Priority reset? What is Priority when Category is None? | B13, B14 | not asked | |
 | Q12 | PDF: allowed types, maximum size, zero byte, error text | B16 | not asked | |
-| Q13 | Switching Response Mode away from Questionnaire and back: are the questions kept? | B18 | not asked | |
-| Q14 | Single/Multi-select question with no or one option: allowed? Limits on questions and options? | B19 | not asked | |
+| Q13 | Switching Response Mode away from Questionnaire and back: are the questions kept? | B18 | not asked | ANSWERED-OBS: kept in one session; gone after Save in None and reopen (Events OQ-18) |
+| Q14 | Single/Multi-select question with no or one option: allowed? Limits on questions and options? | B19 | not asked | PARTLY: no option gives Invalid Answers (Round 6); no limit at 101 questions and 60 options (B10) |
 | Q15 | Removing or reordering a question that another question's Display Rule depends on | B20 | not asked | |
-| Q16 | Error text and rules for invalid Mobile Number / Email Address; maximum recipients | B24 | not asked | |
-| Q17 | Are inactive Recipient Lists shown in the Recipient List dropdown? | B25 | not asked | |
-| Q18 | Is there an "unsaved changes" confirmation on Cancel/Esc? | B35 | not asked | |
+| Q16 | Error text and rules for invalid Mobile Number / Email Address; maximum recipients | B24 | not asked | ANSWERED-OBS: Error - Invalid mobile number. (type lookup); email local part 64 ok, 65 rejected (P1, Round 6) |
+| Q17 | Are inactive Recipient Lists shown in the Recipient List dropdown? | B25 | not asked | ANSWERED-OBS: inactive lists are not offered (Round 6) |
+| Q18 | Is there an "unsaved changes" confirmation on Cancel/Esc? | B35 | not asked | ANSWERED-OBS: no confirmation on Cancel or Esc (Round 6) |
 | Q19 | Do template edits change drafts or Scheduled events already created from it? | B39 | not asked | |
-| Q20 | Length limits for Template Name, Description, Title, Subtitle, Message | Boundary cases | not asked | |
+| Q20 | Length limits for Template Name, Description, Title, Subtitle, Message | Boundary cases | not asked | ANSWERED-OBS: Name 255 saved; 600 Name, Title or Subtitle closes the dialog on Save without a message; Message 6000 saved (P3, Round 6) |
 | Q21 | Inactive users and smartphones in the template Recipients list: bug 162999 vs the digest decision to keep the presentation. Which behaviour is expected on the current build? | L10 | not asked | |
-| Q22 | Subtitle is marked required in the template (Subtitle*) but is optional in the Broadcast Event editor. Which is intended? | U17, validation cases | not asked (digest B036-GAP-01) | |
-| Q23 | Review still lists Response Due although the Response Due time was removed on 2026-08-11. Is the field shown in the template Review? | U35, B32 | not asked | |
+| Q22 | Subtitle is marked required in the template (Subtitle*) but is optional in the Broadcast Event editor. Which is intended? | U17, validation cases | not asked (digest B036-GAP-01) | ANSWERED-OBS: Subtitle is required in both dialogs (Events W5) |
+| Q23 | Review still lists Response Due although the Response Due time was removed on 2026-08-11. Is the field shown in the template Review? | U35, B32 | not asked | ANSWERED-OBS: Response Due is not shown (D3) |
 | Q24 | Smartphone search is "Enabled when Include all workspace users is unchecked" (161750). Should it follow Include all workspace smartphones instead? | U28, B26 | not asked | |
 | Q25 | The Availability column was removed on 2026-08-19 but the description table still lists it. Confirm it must not appear. Also the description says "favorite the File template list": confirm where Favorite lives for this list | R4, U3 | partly answered (column removed); favorite not asked | |
 | Q26 | If a user is both inside All Workspace Users and added individually, are they deduplicated in the Review counts and in the event? (Asked in ADO on 2026-08-12; the answer covers resolving at creation, not this exact case) | L6, L7 | not asked directly | |
@@ -234,11 +276,11 @@ States come from the local ADO raw store (checked 2026-11-12). Exclude no scenar
 | 162993 | Closed (PLUS-6148) | Search does not match description keywords | No |
 | Cosmetic, closed | Closed | 161654, 161656, 161658, 161661, 161742, 161744, 161944, 161945, 161978, 162009, 162029, 162030, 162031, 162035, 162152, 162545, 162589, 161736, 161740 | No |
 
-## 8. Coverage checklist
+## 8. Coverage checklist (2026-11-12 baseline; current coverage is the test suite, see 0.4)
 List: Display, Empty state, Search (valid / no match / Name vs Description), Created filter (range / single date / boundary), Favorite, Sort, Bulk select, Date format, Row click, Quick Actions, Make a Copy, Delete confirm and cancel · Info: required, duplicate, trim, Default Template · Details: defaults, tokens, PDF (add / remove / second / re-add), Category to Priority, channels all off, Response Mode · Questionnaire: add / edit / remove / reorder / rules / required · Recipients: each search type, Recipient List, Include-all x2, Remove, counts, order, avatars, inactive · Review: fields, counts, Estimated Reach (100% and below), View Recipients, back icon · Save then reopen · Cancel and Esc · Audit log · Use in Broadcast Events (select / No Template / default preselect / Follow-Up) · Language and Dark Mode · Permission/role.
 This list only prompts the search for evidence; it creates no case without a matching row in sections 1-5.
 
-## 9. Test case candidates
+## 9. Test case candidates (WRITTEN, see 0.4; the original list is kept below)
 | TC ID | Title | Links | Type | Priority |
 |---|---|---|---|---|
 | TC-BTPL-001 | List columns, toolbar states, empty state | R2-R5, R11, B1, B6 | Manual | High |

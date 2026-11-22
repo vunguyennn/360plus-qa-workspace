@@ -30,3 +30,8 @@ User recipients get one "Response to Broadcast" activity when the event reaches 
 
 ## Effect on open BA questions (K2, 2026-11-13)
 Candidate defects (rule answered, build differs; re-test on the current build, ask the user before filing, search duplicates first): BA-01 (past schedule must be blocked, F-2), BA-02 and BA-48 (History Response Rate at activity time, F-3), BA-04 (Add Question disabled for Single Selection without options, O-6). Answered: BA-14 (user Profile time zone). Partial: BA-08 (template overrides recipients, typos open), BA-49 (Complete/Cancel must not change Sent Date; bug 163339 to re-read live). Details: `Open_BA_Questions.md`.
+
+## QA lead decisions 2026-11-20 to 2026-11-22 (chat; SOURCE label CLAR-BE / CLAR-BT)
+- CLAR-BE-20261120: list sorting is plain A-Z / Z-A on displayed text (Priority Critical, High, Low, Normal is correct); default Items per page 10; after a custom range the arrows are disabled; every column except Delivery Channels sorts; Response Mode None only informs (email and link exist, no response); the email always shows "Additional Info (PDF)".
+- CLAR-BE-20261121: the observed current site behaviour is the Expected Result (no BA wait) for the 2026-11-21 probes of wizard, Questionnaire, Follow-Up, schedule and list; recorded per update in the Events Spec Pack.
+- CLAR-BT-001 (2026-11-17), CLAR-BT-002 and CLAR-BT-003 (2026-11-22): observed template behaviour is Expected; the template dialog is the same component as the Event dialog; a template keeps its tokens, an Event applies them when created. Blank workspace https://vublankv40.360awareqa.com/ may be used for empty states and factory defaults (rule blank-workspace).

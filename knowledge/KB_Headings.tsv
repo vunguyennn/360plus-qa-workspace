@@ -485,11 +485,13 @@ knowledge/Broadcast_Event_UI_Notes.md	42	Regression on build 5.0.0.1016 (2026-10
 knowledge/Broadcast_Event_UI_Notes.md	52	Follow-up / Complete / Cancel behaviour (regression 2026-10-30, builds 1016 and 1019)
 knowledge/Broadcast_Event_UI_Notes.md	62	Design reference (Figma exports, saved 2026-11-13)
 knowledge/Broadcast_Event_UI_Notes.md	66	Bug state, VERIFIED-ADO 2026-11-13 (live read; supersedes older "Active" lists in this note)
+knowledge/Broadcast_Event_UI_Notes.md	73	Build 1199 consolidated state (2026-11-22; SUPERSEDES the older build notes above where they differ)
 knowledge/Broadcast_Manual_Decisions.md	1	Broadcast Events: manual decisions (tester answers to open questions)
 knowledge/Broadcast_Manual_Decisions.md	5	Final requirement (Task 161040 PLUS-5209, marked as the final one)
 knowledge/Broadcast_Manual_Decisions.md	9	Answers by topic
 knowledge/Broadcast_Manual_Decisions.md	23	Activity panel behaviour (Activity Broadcast Event Knowledge)
 knowledge/Broadcast_Manual_Decisions.md	31	Effect on open BA questions (K2, 2026-11-13)
+knowledge/Broadcast_Manual_Decisions.md	34	QA lead decisions 2026-11-20 to 2026-11-22 (chat; SOURCE label CLAR-BE / CLAR-BT)
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	1	Broadcast Templates — probe findings vs knowledge (2026-11-17)
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	5	Knowledge delta
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	8	DIFFERS
@@ -1309,78 +1311,83 @@ Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	124	Progress log 
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	133	Dedupe merge pass (2026-11-20) - single workbook
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	140	Progress 2026-11-20 (later): counts against the original plan
 Reports/SpecPacks/Broadcast_Events_SpecPack.md	1	Spec Pack: Broadcast Events (List + Create/Edit wizard + Quick Actions + Follow-Up/Complete/Cancel)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	1. Requirement baseline
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	45	2. UI inventory (build 1100)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	46	2.1 List page `/aware/alerts-center/broadcast-events/list`
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	66	2.2 Create dialog `mat-dialog-container` (prefix of every id below: settings-broadcast-event-dialog-)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	91	3. Behavior
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	135	4. Business logic and rules
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	148	5. UX / layout
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	151	6. Open questions (for BA)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	166	7. Known bugs / exclusions (states from the ADO digest; re-read live ADO before use)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	179	8. Coverage checklist
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	186	9. Test case candidates (not yet written; will be generated after review)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	189	Session note
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	193	Update 2026-11-10 (build 5.0.0.1105; read-only except Draft records; nothing was sent or scheduled)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	196	List
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	204	Create wizard (dialog "Create Broadcast Event", 4 steps: Details, Recipients, Review, Send or Schedule)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	216	Not scanned on 1105 (still [UI old]/[UI 1104])
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	219	Test data cleanup
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	222	Update 2026-11-10 (b), build 5.0.0.1105: Month range and Active-event dialogs (read-only, nothing submitted)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	230	Update 2026-11-10 (c), build 5.0.0.1105: remaining scan (read-only; no record created, nothing submitted)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	246	Defaults verification 2026-11-19 (rule default-values-fresh-item)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	250	Update 2026-11-20 - default re-probe on a fresh workspace (build 5.0.0.1183)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	267	Update 2026-11-20 (c) - History, Recipient (Details) and Response page, build 5.0.0.1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	283	Update 2026-11-20 (d) - Recipient Details variants and bug 163996
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	290	Update 2026-11-21 (e) - Wizard Details probe, build 5.0.0.1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	301	Update 2026-11-21 (f) - Questionnaire authoring probe, build 5.0.0.1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	309	Update 2026-11-21 (g) - Schedule authoring probe, build 5.0.0.1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	313	Update 2026-11-21 (h) - Wizard template and mode persistence, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	316	Update 2026-11-21 (i) - Schedule boundary and account preference, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	319	Update 2026-11-21 (j) - Wizard required Category and token authoring, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	322	Update 2026-11-21 (k) - Wizard Title persistence, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	325	Update 2026-11-21 (l) - Questionnaire answer option controls, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	328	Update 2026-11-21 (m) - Follow-Up dialog, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	331	Update 2026-11-21 (n) - Response baseline after Follow-Up, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	334	Update 2026-11-21 (o) - Make a Copy from Active, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	337	Update 2026-11-21 (p) - Complete and Cancel follow-up channel validation, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	340	Update 2026-11-21 (q) - Combined list filters, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	343	Update 2026-11-21 (r) - User or AD Group search, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	346	Update 2026-11-21 (s) - Recipient Details response search, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	349	Update 2026-11-21 (t) - Follow-Up channel defaults and reason length, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	352	Update 2026-11-21 (u) - Time input hint, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	355	Update 2026-11-21 (v) - Questionnaire Follow-Up template mode, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	358	Update 2026-11-21 (w) - Make a Copy from Questionnaire Draft, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	361	Update 2026-11-21 (x) - History search fields, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	364	Update 2026-11-21 (y) - Recipient Details filters, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	367	Update 2026-11-21 (z) - Recipient minimum visible columns, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	370	Update 2026-11-21 (aa) - Recipient column persistence, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	373	Update 2026-11-21 (ab) - Completed and Canceled action availability, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	376	Update 2026-11-21 (ac) - Questionnaire Need Help display, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	379	Update 2026-11-21 (ad) - Custom list date ranges, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	382	Update 2026-11-21 (ae) - Scheduled edits, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	385	Update 2026-11-21 (af) - Email recipient location fields, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	388	Update 2026-11-21 (ag) - Recipient export delivery, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	391	Update 2026-11-21 (ah) - Activity header controls, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	394	Update 2026-11-21 (ai) - QA approval of prior build 1199 observations
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	397	Update 2026-11-21 (aj) - Hidden sorted column, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	400	Update 2026-11-21 (ak) - List sort and range persistence, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	403	Update 2026-11-21 (al) - Account time zone and fresh wizard, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	406	Update 2026-11-21 (am) - Follow-Up template across Response Modes, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	409	Update 2026-11-22 (Asia/Saigon) - Standard Response comment examples, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	412	Update 2026-11-22 (Asia/Saigon) - Questionnaire reload, build 1199
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	415	Update 2026-11-22 — OQ-11 Draft delete confirmation (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	419	Update 2026-11-22 — OQ-66 Priority clear attempt (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	423	Update 2026-11-22 — OQ-29 dash searches (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	427	Update 2026-11-22 — OQ-51 Multi-Select option controls (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	431	Update 2026-11-22 — OQ-55 Category descending hidden (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	435	Update 2026-11-22 — Follow-Up token menus (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	439	Update 2026-11-22 — OQ-44 fixture review and email trace
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	443	Update 2026-11-22 — OQ-69 source review
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	447	Update 2026-11-22 — OQ-60 fixture and OQ-72 lifecycle review
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	451	Update 2026-11-22 — OQ-11 Details/row-click probe (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	455	Update 2026-11-22 (b) — Multi-recipient fixtures, Responded, toolbar, Location (build 1199)
-Reports/SpecPacks/Broadcast_Events_SpecPack.md	466	Update 2026-11-22 (c) — Scheduled fixture probes and Activity item click (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	20	0. Current state (consolidated 2026-11-22, build 5.0.0.1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	23	0.1 Current behaviour by area (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	39	0.2 Baseline rows superseded by observation (old statement kept below)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	49	0.3 Open questions (11 open, 21 partly answered; full table in `Reports\Broadcast_Events_TC\broadcast_events_tc.txt`, 82 rows)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	52	0.4 Test suite and companions
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	57	1. Requirement baseline
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	82	2. UI inventory (build 1100)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	83	2.1 List page `/aware/alerts-center/broadcast-events/list`
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	103	2.2 Create dialog `mat-dialog-container` (prefix of every id below: settings-broadcast-event-dialog-)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	128	3. Behavior
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	172	4. Business logic and rules
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	185	5. UX / layout
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	188	6. Open questions (for BA)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	203	7. Known bugs / exclusions (states from the ADO digest; re-read live ADO before use)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	216	8. Coverage checklist (2026-11-10 baseline; current coverage is the test suite, see 0.4)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	223	9. Test case candidates (WRITTEN, see 0.4; the original grouping is kept below)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	226	Session note
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	230	Update 2026-11-10 (build 5.0.0.1105; read-only except Draft records; nothing was sent or scheduled)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	233	List
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	241	Create wizard (dialog "Create Broadcast Event", 4 steps: Details, Recipients, Review, Send or Schedule)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	253	Not scanned on 1105 (still [UI old]/[UI 1104])
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	256	Test data cleanup
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	259	Update 2026-11-10 (b), build 5.0.0.1105: Month range and Active-event dialogs (read-only, nothing submitted)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	267	Update 2026-11-10 (c), build 5.0.0.1105: remaining scan (read-only; no record created, nothing submitted)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	283	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	287	Update 2026-11-20 - default re-probe on a fresh workspace (build 5.0.0.1183)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	304	Update 2026-11-20 (c) - History, Recipient (Details) and Response page, build 5.0.0.1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	320	Update 2026-11-20 (d) - Recipient Details variants and bug 163996
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	327	Update 2026-11-21 (e) - Wizard Details probe, build 5.0.0.1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	338	Update 2026-11-21 (f) - Questionnaire authoring probe, build 5.0.0.1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	346	Update 2026-11-21 (g) - Schedule authoring probe, build 5.0.0.1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	350	Update 2026-11-21 (h) - Wizard template and mode persistence, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	353	Update 2026-11-21 (i) - Schedule boundary and account preference, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	356	Update 2026-11-21 (j) - Wizard required Category and token authoring, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	359	Update 2026-11-21 (k) - Wizard Title persistence, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	362	Update 2026-11-21 (l) - Questionnaire answer option controls, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	365	Update 2026-11-21 (m) - Follow-Up dialog, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	368	Update 2026-11-21 (n) - Response baseline after Follow-Up, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	371	Update 2026-11-21 (o) - Make a Copy from Active, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	374	Update 2026-11-21 (p) - Complete and Cancel follow-up channel validation, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	377	Update 2026-11-21 (q) - Combined list filters, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	380	Update 2026-11-21 (r) - User or AD Group search, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	383	Update 2026-11-21 (s) - Recipient Details response search, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	386	Update 2026-11-21 (t) - Follow-Up channel defaults and reason length, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	389	Update 2026-11-21 (u) - Time input hint, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	392	Update 2026-11-21 (v) - Questionnaire Follow-Up template mode, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	395	Update 2026-11-21 (w) - Make a Copy from Questionnaire Draft, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	398	Update 2026-11-21 (x) - History search fields, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	401	Update 2026-11-21 (y) - Recipient Details filters, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	404	Update 2026-11-21 (z) - Recipient minimum visible columns, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	407	Update 2026-11-21 (aa) - Recipient column persistence, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	410	Update 2026-11-21 (ab) - Completed and Canceled action availability, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	413	Update 2026-11-21 (ac) - Questionnaire Need Help display, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	416	Update 2026-11-21 (ad) - Custom list date ranges, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	419	Update 2026-11-21 (ae) - Scheduled edits, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	422	Update 2026-11-21 (af) - Email recipient location fields, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	425	Update 2026-11-21 (ag) - Recipient export delivery, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	428	Update 2026-11-21 (ah) - Activity header controls, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	431	Update 2026-11-21 (ai) - QA approval of prior build 1199 observations
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	434	Update 2026-11-21 (aj) - Hidden sorted column, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	437	Update 2026-11-21 (ak) - List sort and range persistence, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	440	Update 2026-11-21 (al) - Account time zone and fresh wizard, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	443	Update 2026-11-21 (am) - Follow-Up template across Response Modes, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	446	Update 2026-11-22 (Asia/Saigon) - Standard Response comment examples, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	449	Update 2026-11-22 (Asia/Saigon) - Questionnaire reload, build 1199
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	452	Update 2026-11-22 — OQ-11 Draft delete confirmation (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	456	Update 2026-11-22 — OQ-66 Priority clear attempt (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	460	Update 2026-11-22 — OQ-29 dash searches (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	464	Update 2026-11-22 — OQ-51 Multi-Select option controls (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	468	Update 2026-11-22 — OQ-55 Category descending hidden (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	472	Update 2026-11-22 — Follow-Up token menus (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	476	Update 2026-11-22 — OQ-44 fixture review and email trace
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	480	Update 2026-11-22 — OQ-69 source review
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	484	Update 2026-11-22 — OQ-60 fixture and OQ-72 lifecycle review
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	488	Update 2026-11-22 — OQ-11 Details/row-click probe (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	492	Update 2026-11-22 (b) — Multi-recipient fixtures, Responded, toolbar, Location (build 1199)
+Reports/SpecPacks/Broadcast_Events_SpecPack.md	503	Update 2026-11-22 (c) — Scheduled fixture probes and Activity item click (build 1199)
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	1	Broadcast Events — đối chiếu spec với Expected
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	279	Ma trận Category / Priority theo hành động
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	293	Rà soát bổ sung 2026-11-22 — Priority
@@ -1393,23 +1400,28 @@ Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	317	Rà soát b
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	321	Rà soát bổ sung 2026-11-22 — chế độ phản hồi
 Reports/SpecPacks/Broadcast_Events_Spec_Traceability_20261121.md	325	Rà soát bổ sung 2026-11-22 — kênh Follow-Up sau Complete
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	1	Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	22	1. Requirement baseline
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	73	2. UI inventory
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	118	3. Behavior
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	164	4. Business logic and rules
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	180	5. UX / layout
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	187	6. Open questions (send to BA)
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	218	7. Known bugs / exclusions
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	237	8. Coverage checklist
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	241	9. Test case candidates
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	275	Defaults verification 2026-11-19 (rule default-values-fresh-item)
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	282	11. Shared dialog with Broadcast Events (added 2026-11-22, Round 7)
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	305	Open questions added in Round 7
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	315	12. UI probe 2026-11-22 (Round 8, build 5.0.0.1199)
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	320	Question status after the probe
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	338	13. Blank workspace probe 2026-11-22 (Round 9, build 5.0.0.1199)
-Reports/SpecPacks/Broadcast_Templates_SpecPack.md	355	14. Probe of open Need Verification cases 2026-11-22 (Round 10, build 5.0.0.1199)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	22	0. Current state (consolidated 2026-11-22, build 5.0.0.1199)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	25	0.1 Current behaviour by area (build 1199)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	44	0.2 Baseline rows superseded by observation (old statement kept below)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	56	0.3 Open questions (Round 10)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	59	0.4 Test suite
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	64	1. Requirement baseline
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	115	2. UI inventory
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	160	3. Behavior
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	206	4. Business logic and rules
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	222	5. UX / layout
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	229	6. Open questions (send to BA)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	260	7. Known bugs / exclusions
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	279	8. Coverage checklist (2026-11-12 baseline; current coverage is the test suite, see 0.4)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	283	9. Test case candidates (WRITTEN, see 0.4; the original list is kept below)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	305	10. QA knowledge
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	317	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	324	11. Shared dialog with Broadcast Events (added 2026-11-22, Round 7)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	347	Open questions added in Round 7
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	357	12. UI probe 2026-11-22 (Round 8, build 5.0.0.1199)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	362	Question status after the probe
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	380	13. Blank workspace probe 2026-11-22 (Round 9, build 5.0.0.1199)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	397	14. Probe of open Need Verification cases 2026-11-22 (Round 10, build 5.0.0.1199)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open
