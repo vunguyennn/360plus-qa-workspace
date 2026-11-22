@@ -311,3 +311,26 @@ CLAR-BT-002 (QA lead, chat 2026-11-22): "the Settings > Templates > Broadcast di
 | Q-043 | What are the product limits for questions per questionnaire, options per question and answer length? (CLAR-005: unknown) | Limit case | new limits case |
 | Q-044 | Does Esc with a question-row menu open close the whole template dialog, and is that intended? | Dismiss behaviour | new Esc case |
 | Q-045 | Confirm with BA/Dev that the Info step, the final Save and the missing Send/Schedule step are the only differences between the template dialog and the Event dialog (CLAR-BT-002 assumption behind every Round 7 case) | Basis of the shared-component cases | all Round 7 cases |
+
+## 12. UI probe 2026-11-22 (Round 8, build 5.0.0.1199)
+Full findings with ids D1..D11 (shared dialog) and L1..L12 (Broadcasts list): `Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md`. The ids D# and L# are the anchors cited by the Round 8 cases (rule CLAR-BT-001: observed build behaviour is the Expected Result). CLAR-BT-003 (QA lead, 2026-11-22): a template keeps its tokens as text; they are applied when an Event item is created from it.
+
+Summary: D1 the template dialog uses the data-testid prefix `settings-broadcast-event-dialog-` (supports CLAR-BT-002); D2 tokens stay unresolved on Details, Review, after Save and reopen, and in a new Event editor; D3 Review instruction is the Events wording; D4/D5 labels differ from the Events baseline; D7-D10 Questionnaire step observations; L2 sort, page size and columns are remembered per user, search and date filter are not; L3-L4 sort rules; L5 search rules and empty state; L6 Created filter rules; L7 paging; L8 columns; L9 selection toolbar; L10-L12 Quick Actions, Make a Copy naming "(1)", Delete confirmation.
+
+### Question status after the probe
+| ID | Status |
+|---|---|
+| Q-040 | ANSWERED-OBS (D2): Review shows tokens unresolved; TC-BTPL-050..052 revised |
+| Q-041 | ANSWERED-OBS (D3): same Review instruction as Events |
+| Q-042 | OPEN (duplicate Single Selection options after Save not probed) |
+| Q-043 | OPEN (questionnaire limits unknown) |
+| Q-044 | ANSWERED-OBS (D10): Esc closes the whole dialog |
+| Q-045 | PARTLY: D1 supports the shared component; template-only differences still to be confirmed by BA/Dev |
+| Q-046 | OPEN: tie-break of same-day templates when sorting (TC-BTPL-202, 348) |
+| Q-047 | OPEN: End date earlier than Start date on the Created filter (TC-BTPL-201, 365) |
+| Q-048 | OPEN: sorting keeps the current page instead of returning to page 1 (L4); intended? |
+| Q-049 | OPEN: search and sort when the Description or Created column is hidden |
+| Q-050 | OPEN: factory default sort and page size (remembered per user on the used account) |
+| Q-051 | OPEN: Clear link of the Created group and Cancel after a change in Show/Hide Columns were not exercised |
+| Q-052 | OPEN: Make a Copy naming of the first and later copies (L11 shows "(1)" on the first copy) |
+| Q-053 | OPEN: at which step an Event applies the template tokens (Draft save, Send) |

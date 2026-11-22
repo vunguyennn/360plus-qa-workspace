@@ -6,14 +6,16 @@ rev.txt blocks:
   E: 1. ...
   E: 2. ...
   N: <line added to Note before "Execution: Not Run">
+  Z: <old text> => <new text>   (optional, repeatable: replace text in name, test data, steps, expected result and note; E: lines are optional when only Z: is needed)
 #>
 param([Parameter(Mandatory)][string]$In, [Parameter(Mandatory)][string]$Out, [Parameter(Mandatory)][string]$Rev)
 $ErrorActionPreference = 'Stop'
 $revs = @{}; $cur = $null
 foreach ($l in (Get-Content -LiteralPath $Rev -Encoding UTF8)) {
-  if ($l -match '^###\s+(TC-[A-Z0-9-]+)\s*\|\s*(resolved|keep)') { $cur = @{ Mode = $Matches[2]; E = @(); N = @() }; $revs[$Matches[1]] = $cur; continue }
+  if ($l -match '^###\s+(TC-[A-Z0-9-]+)\s*\|\s*(resolved|keep)') { $cur = @{ Mode = $Matches[2]; E = @(); N = @(); Z = @() }; $revs[$Matches[1]] = $cur; continue }
   if (-not $cur) { continue }
   if ($l -match '^E:\s*(.*)$') { $cur.E += $Matches[1] } elseif ($l -match '^N:\s*(.*)$') { $cur.N += $Matches[1] }
+  elseif ($l -match '^Z:\s*(.*?)\s*=>\s*(.*)$') { $cur.Z += , @($Matches[1], $Matches[2]) }   # text replacement in name, data, steps, expected, note (applied in order)
 }
 Copy-Item -LiteralPath $In -Destination $Out -Force
 $xl = New-Object -ComObject Excel.Application; $xl.Visible = $false; $xl.DisplayAlerts = $false
@@ -23,10 +25,12 @@ try {
   for ($i = 2; $i -le $rowCount; $i++) {
     $id = "$($ws.Cells($i, 1).Value2)".Trim(); if (-not $revs.ContainsKey($id)) { continue }
     $r = $revs[$id]
-    $ws.Cells($i, 7).Value2 = ($r.E -join "`n")
+    if ($r.E.Count) { $ws.Cells($i, 7).Value2 = ($r.E -join "`n") }
+    foreach ($z in $r.Z) { foreach ($c in 2, 5, 6, 7) { $v = "$($ws.Cells($i, $c).Value2)"; if ($v.Contains($z[0])) { $ws.Cells($i, $c).Value2 = $v.Replace($z[0], $z[1]) } } }
     $note = "$($ws.Cells($i, 10).Value2)" -split "`r?`n"
     $lst = New-Object Collections.Generic.List[string]
     foreach ($ln in $note) {
+      foreach ($z in $r.Z) { $ln = $ln.Replace($z[0], $z[1]) }
       if ($r.Mode -eq 'resolved') {
         if ($ln -match '^NEED VERIFICATION:') { continue }
         $ln = $ln -replace '^Basis:\s*Need Verification', 'Basis: Observed in source' -replace '^Design status:\s*Needs clarification', 'Design status: Defined' -replace 'NEEDS CLARIFICATION', 'answered (see Clarification)'

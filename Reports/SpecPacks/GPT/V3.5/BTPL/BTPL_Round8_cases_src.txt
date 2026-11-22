@@ -1,0 +1,3236 @@
+# Source for the TC-BTPL Round 7 add-on cases (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1 (START: 258), merged into the Round 6 workbook by knowledge/tools/merge_tc_xlsx.ps1.
+# Scope: behaviour of the Broadcast Event dialog that Settings > Templates > Broadcasts shares with Alert Center > Broadcast Events (CLAR-BT-002, QA lead 2026-11-22).
+# Header: ## Priority | Type | Title ; R/C/I/U = Test Data ; S = step (@macros) ; E = expected ; Src AE Ph B DS Rd AS AR SR CL Q X
+PREFIX: TC-BTPL-
+SPEC: Broadcast_Templates_SpecPack.md
+START: 258
+TOKEN: {LIST} = AI_QA_TEST_TPL_20261112_ListSingle
+TOKEN: {EM} = qa-btpl-recipient@example.test
+MACRO: @newtpl = Click "Workspace Settings" in the application navigation. || Click "Templates". || Click the "Broadcasts" tab. || Click "New Broadcast Template".
+MACRO: @tpl = Click "Workspace Settings" in the application navigation. || Click "Templates". || Click the "Broadcasts" tab.
+MACRO: @newev = Click "Alert Center" in the application navigation. || Click "Broadcast Events". || Click "New Broadcast Event (+)".
+MACRO: @r0 = Click "Next" on the "Info" step. || Select "Operational" from "Category". || Click "Next" on "Details".
+MACRO: @q0 = Click "Next" on the "Info" step. || Select "Operational" from "Category". || Select "Questionnaire" from "Response Mode". || Click "Next" on "Details".
+MACRO: @savelist = Select "{LIST}" in "Recipient List". || Click "Next" on "Recipients". || Click "Save" on "Review".
+MACRO: @addq = Click "Add question". || Type "Status?" into "Question". || Select "Short Text" from "Answer Type". || Click "Add Question".
+
+@@ Broadcast Template wizard - Shared dialog navigation: the rows below contain the Shared dialog navigation test cases (behavior shared with the Alert Center Broadcast Event dialog, CLAR-BT-002)
+
+## High | Navigation | Verify Back returns to the preceding step from Review down to Info
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_BackNav (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Response Mode Standard Response
+I: Category = Operational; Recipient List = {LIST}
+U: Active Recipient List {LIST} with one synthetic QA recipient is prepared by the QA owner; Cancel the wizard at the end, nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_BackNav" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Click "Next" on "Details".
+S: Select "{LIST}" in "Recipient List".
+S: Click "Next" on "Recipients".
+S: Click "Back" on "Review" and note the selected step.
+S: Click "Back" on "Recipients" and note the selected step.
+S: Click "Back" on "Details" and note the selected step.
+E: 1. After the first "Back" the "Recipients" step is selected.
+E: 2. After the second "Back" the "Details" step is selected.
+E: 3. After the third "Back" the "Info" step is selected and "Back" is not displayed on it.
+Src: SC1, SC2, CLAR-BT-002 | sec 11
+AE: 1=SC1; 2=SC1; 3=SC2
+Ph: 3
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Step selection and the Back button are visible states of the stepper and footer; selectors still need inspection.
+SR: Back navigation is part of the primary create and edit path of every template.
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events observation SC1, SC2 (build 1199) applied to the template dialog under CLAR-BT-002; not re-observed in Templates.
+
+## High | Functional | Verify Back and Next keep the entered values of Info, Details and Recipients
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_KeepValues (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; new wizard, no prior interaction
+I: Description = AI_QA_TEST_TPL_20261122_KeepDesc; Category = Test / Drill; Title = AI_QA_TEST_TPL_20261122_KeepTitle; Subtitle = AI_QA_TEST_TPL_20261122_KeepSub; SMS = Off; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Cancel the wizard at the end, nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_KeepValues" into "Template Name".
+S: Type "AI_QA_TEST_TPL_20261122_KeepDesc" into "Description".
+S: Click "Next" on the "Info" step.
+S: Select "Test / Drill" from "Category".
+S: Clear "Title" and type "AI_QA_TEST_TPL_20261122_KeepTitle".
+S: Clear "Subtitle" and type "AI_QA_TEST_TPL_20261122_KeepSub".
+S: Turn "SMS" Off.
+S: Click "Next" on "Details".
+S: Select "{LIST}" in "Recipient List".
+S: Click "Next" on "Recipients".
+S: Click "Back" three times until "Info" is shown and read "Template Name" and "Description".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details" and read the selected recipients.
+E: 1. "Info" shows "Template Name" "AI_QA_TEST_TPL_20261122_KeepValues" and "Description" "AI_QA_TEST_TPL_20261122_KeepDesc".
+E: 2. "Details" shows Title "AI_QA_TEST_TPL_20261122_KeepTitle", Subtitle "AI_QA_TEST_TPL_20261122_KeepSub", Category "Test / Drill", Priority "Low", "Activity & Push Notification" and "Email" On, "SMS" Off and Response Mode "Standard Response".
+E: 3. "Recipients" still lists the "{LIST}" row.
+Src: SC1, SC15, CLAR-BT-002 | sec 11
+AE: 1=SC1; 2=SC1,SC15; 3=SC1
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Field values after navigation are readable from the inputs; selectors still need inspection.
+SR: Losing typed values while moving between steps would lose template content before Save.
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events case "Back and Next keep the entered values" and observation SC1 applied to the template dialog under CLAR-BT-002; not re-observed in Templates.
+
+## Medium | Navigation | Verify Esc while a Questionnaire question-row menu is open
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_EscMenu (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step with one question
+I: Question = Status?; Answer Type = Short Text
+U: Cancel if the dialog stays open; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_EscMenu" into "Template Name".
+S: @q0
+S: @addq
+S: Open "Quick Actions" for the question "Status?".
+S: Press the Esc key.
+E: 1. NEEDS CLARIFICATION: Q-044 - the Events baseline (old build 1016) closed the whole wizard with nothing saved; the template dialog behaviour and whether closing the whole dialog is intended are not confirmed.
+Src: SC16, CLAR-BT-002 | sec 11
+AE: 1=SC16
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: The dismiss result is visible, but the expected rule is not approved.
+CL: Cancel the wizard if it is still open; no template saved.
+Q: Q-044
+
+## Medium | UI | Verify the Details and Recipients section labels and instructional text
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_Labels (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; new wizard
+I: None.
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_Labels" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Read the section labels on "Details".
+S: Select "Operational" from "Category".
+S: Click "Next" on "Details".
+S: Read the labels and instructions on "Recipients".
+E: 1. "Details" shows the labels "PDF Attachement (optional)" (spelling as shown by the build), "Delivery" and "Send alerts via".
+E: 2. "Recipients" shows "Add recipients", "Search and add users, AD groups, security roles, mobile numbers, or email addresses.", "User or AD Group", "Security Role", "Mobile Number", "Email Address" and "These recipients will receive the broadcast."
+Src: SC17, SC1, CLAR-BT-002 | sec 11
+AE: 1=SC17; 2=SC17
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Static label text is readable from the DOM; the exact wording is a legacy Events baseline value.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: the wording comes from the Events baseline case BASE-572 and was not independently verified in the template dialog.
+
+## Medium | UI | Verify the Review step instruction text of the template wizard
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ReviewText (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Review step
+I: Category = Operational; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Cancel the wizard at the end.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ReviewText" into "Template Name".
+S: @r0
+S: Select "{LIST}" in "Recipient List".
+S: Click "Next" on "Recipients".
+S: Read the instruction text above the Review sections.
+E: 1. NEEDS CLARIFICATION: Q-041 - the Events dialog shows "Please review the details below before sending or scheduling this broadcast.", which does not fit a Save-only template; the approved template wording is not known.
+Src: SC17, CLAR-BT-002 | sec 11
+AE: 1=SC17
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The text is readable; the expected wording is not approved.
+Q: Q-041
+CL: Cancel the wizard; no template saved.
+
+@@ Broadcast Template wizard - Shared Details checks: the rows below contain the Shared Details checks test cases (behavior shared with the Alert Center Broadcast Event dialog, CLAR-BT-002)
+
+## High | Validation | Verify Next on Details stays disabled while Category is blank even when Priority is selected
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_CatBlank (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; new wizard, no prior interaction
+I: Priority = Low; Category untouched
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_CatBlank" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Low" from "Priority" without choosing a Category.
+S: Read the state of "Next" on "Details".
+E: 1. "Priority" can be selected before a Category is chosen and shows "Low".
+E: 2. "Next" on "Details" is disabled while "Category" has no selection.
+Src: SC3, CLAR-BT-002 | sec 11
+AE: 1=SC3; 2=SC3
+Ph: 1
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The disabled state of Next is readable from the control; selectors still need inspection.
+SR: A template without Category must not reach Save.
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events observation SC3 (build 1199) applied under CLAR-BT-002; not re-observed in Templates.
+
+## Medium | UI | Verify Priority has no blank option and keeps its value when re-selected or Backspace is pressed
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_PriorityKeep (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; new wizard
+I: Category = Test / Drill; Priority re-selected = Low; key = Backspace
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_PriorityKeep" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Test / Drill" from "Category".
+S: Open "Priority" and read the options.
+S: Select "Low" again.
+S: Click in "Priority" and press the Backspace key.
+E: 1. "Priority" defaults to "Low" and the menu offers exactly "Critical", "High", "Normal" and "Low" with no blank option.
+E: 2. After selecting "Low" again and after pressing Backspace, "Priority" still shows "Low".
+Src: SC4, CLAR-BT-002 | sec 11
+AE: 1=SC4; 2=SC4
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu options and the field value are readable; selectors still need inspection.
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events probe 2026-11-22 (OQ-66) applied under CLAR-BT-002; not re-observed in Templates. It does not prove that every clear method is impossible.
+
+## Medium | Functional | Verify a token is inserted at the caret position in Title, Subtitle and Message
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TokenCaret (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; new wizard
+I: Title = AAZZ + [Category] at caret; Subtitle = BBYY + [Workspace Name] at caret; Message = CCXX + [Priority] at caret
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_TokenCaret" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Clear "Title", type "AAZZ", press Home, press the Right Arrow key twice.
+S: Open the token-insert control for "Title" and select "[Category]".
+S: Clear "Subtitle", type "BBYY", press Home, press the Right Arrow key twice.
+S: Open the token-insert control for "Subtitle" and select "[Workspace Name]".
+S: Clear "Message", type "CCXX", press Home, press the Right Arrow key twice.
+S: Open the token-insert control for "Message" and select "[Priority]".
+E: 1. "Title" reads "AA[Category]ZZ".
+E: 2. "Subtitle" reads "BB[Workspace Name]YY".
+E: 3. "Message" reads "CC[Priority]XX".
+Src: SC5, CLAR-BT-002 | sec 11
+AE: 1=SC5; 2=SC5; 3=SC5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Field values are readable; caret placement by keyboard needs a stable selector.
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events update (j) applied under CLAR-BT-002; not re-observed in Templates.
+
+## Medium | UI | Verify the Review step shows inserted tokens unresolved
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TokenReview (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Review step
+I: Title = AA[Category]ZZ; Subtitle = BB[Workspace Name]YY; Message = CC[Priority]XX; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Cancel the wizard at the end.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_TokenReview" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Clear "Title", type "AAZZ", press Home, press the Right Arrow key twice, open the token-insert control for "Title" and select "[Category]".
+S: Clear "Subtitle", type "BBYY", press Home, press the Right Arrow key twice, open the token-insert control for "Subtitle" and select "[Workspace Name]".
+S: Clear "Message", type "CCXX", press Home, press the Right Arrow key twice, open the token-insert control for "Message" and select "[Priority]".
+S: Click "Next" on "Details".
+S: Select "{LIST}" in "Recipient List".
+S: Click "Next" on "Recipients".
+S: Read Title, Subtitle and Message in the Event Details section of "Review".
+E: 1. NEEDS CLARIFICATION: Q-040 - the Events dialog showed AA[Category]ZZ, BB[Workspace Name]YY and CC[Priority]XX unresolved on Review, but TC-BTPL-050, TC-BTPL-051 and TC-BTPL-052 expect the Review values to be resolved. The approved template behaviour is not known.
+Src: SC5, R18, B15, CLAR-BT-002 | sec 11, sec 1, sec 3
+AE: 1=SC5,R18,B15
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The Review text is readable; the expected rule is not approved and conflicts with three existing cases.
+Q: Q-040
+CL: Cancel the wizard; no template saved.
+X: Conflict: do not run together with TC-BTPL-050..052 until Q-040 is answered.
+
+
+@@ Broadcast Template wizard - Category Priority Response Mode round trip: the rows below contain the Category Priority Response Mode round trip test cases (default and overridden Priority across the three Response Modes; shared dialog, CLAR-BT-002)
+
+## High | Lifecycle | Verify a template saved with Emergency, default Priority Critical and Standard Response keeps all three after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxDefEmer (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Emergency; Priority = default (Critical); Response Mode = Standard Response; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxDefEmer" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Emergency" from "Category".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxDefEmer" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Category" is "Emergency", "Priority" is "Critical" and "Response Mode" is "Standard Response".
+E: 2. "Review" shows Category "Emergency", Priority "Critical" and Response Mode "Standard Response".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: A saved template that loses Category, Priority or Response Mode would change every Event started from it.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxDefEmer" (QA-owned) after the check.
+X: Derivation: Events Draft round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Urgent Advisory, default Priority High and None keeps all three after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxDefUrg (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Urgent Advisory; Priority = default (High); Response Mode = None; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxDefUrg" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Urgent Advisory" from "Category".
+S: Select "None" from "Response Mode".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxDefUrg" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Category" is "Urgent Advisory", "Priority" is "High" and "Response Mode" is "None".
+E: 2. "Review" shows Category "Urgent Advisory", Priority "High" and Response Mode "None".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: A saved template that loses Category, Priority or Response Mode would change every Event started from it.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxDefUrg" (QA-owned) after the check.
+X: Derivation: Events Draft round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Operational, default Priority Normal and Questionnaire keeps all three after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxDefOper (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Operational; Priority = default (Normal); Response Mode = Questionnaire; Recipient List = {LIST}; one Short Text question Status?
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxDefOper" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Select "Questionnaire" from "Response Mode".
+S: Click "Next" on "Details".
+S: @addq
+S: Click "Next" on "Questionnaire".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxDefOper" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details" and read the Questionnaire table.
+S: Click "Next" on "Questionnaire".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Category" is "Operational", "Priority" is "Normal" and "Response Mode" is "Questionnaire".
+E: 2. The Questionnaire table lists the question "Status?" with Answer Type "Short Text".
+E: 3. "Review" shows Category "Operational", Priority "Normal" and Response Mode "Questionnaire".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=SC10; 3=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: A saved template that loses Category, Priority or Response Mode would change every Event started from it.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxDefOper" (QA-owned) after the check.
+X: Derivation: Events Draft round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Administrative, default Priority Low and Standard Response keeps all three after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxDefAdmin (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Administrative; Priority = default (Low); Response Mode = Standard Response; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxDefAdmin" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Administrative" from "Category".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxDefAdmin" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Category" is "Administrative", "Priority" is "Low" and "Response Mode" is "Standard Response".
+E: 2. "Review" shows Category "Administrative", Priority "Low" and Response Mode "Standard Response".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: A saved template that loses Category, Priority or Response Mode would change every Event started from it.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxDefAdmin" (QA-owned) after the check.
+X: Derivation: Events Draft round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Test / Drill, default Priority Low and None keeps all three after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxDefDrill (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Test / Drill; Priority = default (Low); Response Mode = None; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxDefDrill" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Test / Drill" from "Category".
+S: Select "None" from "Response Mode".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxDefDrill" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Category" is "Test / Drill", "Priority" is "Low" and "Response Mode" is "None".
+E: 2. "Review" shows Category "Test / Drill", Priority "Low" and Response Mode "None".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: A saved template that loses Category, Priority or Response Mode would change every Event started from it.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxDefDrill" (QA-owned) after the check.
+X: Derivation: Events Draft round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Emergency, Priority overridden to Low and Questionnaire keeps the override after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvEmer (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Emergency; Priority = Low (default would be Critical); Response Mode = Questionnaire; Recipient List = {LIST}; one Short Text question Status?
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxOvEmer" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Emergency" from "Category".
+S: Select "Low" from "Priority".
+S: Select "Questionnaire" from "Response Mode".
+S: Click "Next" on "Details".
+S: @addq
+S: Click "Next" on "Questionnaire".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxOvEmer" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details" and read the Questionnaire table.
+S: Click "Next" on "Questionnaire".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Priority" is "Low", not the Category default "Critical"; "Category" is "Emergency" and "Response Mode" is "Questionnaire".
+E: 2. The Questionnaire table lists the question "Status?" with Answer Type "Short Text".
+E: 3. "Review" shows Priority "Low" with Category "Emergency" and Response Mode "Questionnaire".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=SC10; 3=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: An override that resets to the Category default on Save would silently change the priority of every Event started from the template.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxOvEmer" (QA-owned) after the check.
+X: Derivation: Events Draft override round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Urgent Advisory, Priority overridden to Normal and Standard Response keeps the override after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvUrg (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Urgent Advisory; Priority = Normal (default would be High); Response Mode = Standard Response; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxOvUrg" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Urgent Advisory" from "Category".
+S: Select "Normal" from "Priority".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxOvUrg" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Priority" is "Normal", not the Category default "High"; "Category" is "Urgent Advisory" and "Response Mode" is "Standard Response".
+E: 2. "Review" shows Priority "Normal" with Category "Urgent Advisory" and Response Mode "Standard Response".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: An override that resets to the Category default on Save would silently change the priority of every Event started from the template.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxOvUrg" (QA-owned) after the check.
+X: Derivation: Events Draft override round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Operational, Priority overridden to Critical and None keeps the override after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvOper (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Operational; Priority = Critical (default would be Normal); Response Mode = None; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxOvOper" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Select "Critical" from "Priority".
+S: Select "None" from "Response Mode".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxOvOper" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Priority" is "Critical", not the Category default "Normal"; "Category" is "Operational" and "Response Mode" is "None".
+E: 2. "Review" shows Priority "Critical" with Category "Operational" and Response Mode "None".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: An override that resets to the Category default on Save would silently change the priority of every Event started from the template.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxOvOper" (QA-owned) after the check.
+X: Derivation: Events Draft override round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Administrative, Priority overridden to High and Questionnaire keeps the override after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvAdmin (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Administrative; Priority = High (default would be Low); Response Mode = Questionnaire; Recipient List = {LIST}; one Short Text question Status?
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxOvAdmin" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Administrative" from "Category".
+S: Select "High" from "Priority".
+S: Select "Questionnaire" from "Response Mode".
+S: Click "Next" on "Details".
+S: @addq
+S: Click "Next" on "Questionnaire".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxOvAdmin" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details" and read the Questionnaire table.
+S: Click "Next" on "Questionnaire".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Priority" is "High", not the Category default "Low"; "Category" is "Administrative" and "Response Mode" is "Questionnaire".
+E: 2. The Questionnaire table lists the question "Status?" with Answer Type "Short Text".
+E: 3. "Review" shows Priority "High" with Category "Administrative" and Response Mode "Questionnaire".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=SC10; 3=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: An override that resets to the Category default on Save would silently change the priority of every Event started from the template.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxOvAdmin" (QA-owned) after the check.
+X: Derivation: Events Draft override round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a template saved with Test / Drill, Priority overridden to Critical and Standard Response keeps the override after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvDrill (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Category = Test / Drill; Priority = Critical (default would be Low); Response Mode = Standard Response; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_MxOvDrill" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Test / Drill" from "Category".
+S: Select "Critical" from "Priority".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_MxOvDrill" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read Category, Priority and Response Mode in "Review".
+E: 1. On the reopened "Details" step "Priority" is "Critical", not the Category default "Low"; "Category" is "Test / Drill" and "Response Mode" is "Standard Response".
+E: 2. "Review" shows Priority "Critical" with Category "Test / Drill" and Response Mode "Standard Response".
+Src: SC15, SC10, R21, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R21; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Saved field values are readable on reopen and on Review; no notification is sent; selectors still need inspection.
+SR: An override that resets to the Category default on Save would silently change the priority of every Event started from the template.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_MxOvDrill" (QA-owned) after the check.
+X: Derivation: Events Draft override round trip (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+
+@@ Broadcast Template wizard - Field round trip after Save: the rows below contain the Field round trip after Save test cases (every configured field compared before and after Save and reopen; shared dialog, CLAR-BT-002)
+
+## High | Lifecycle | Verify a saved template keeps all three delivery channels On after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ChAll (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Activity & Push Notification = On; Email = On; SMS = On; Category = Operational; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ChAll" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_ChAll" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the three delivery switches on "Details".
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read the delivery counts on "Review".
+E: 1. On the reopened "Details" step "Activity & Push Notification", "Email" and "SMS" are all On.
+E: 2. "Review" lists the Mobile App (Push), Email and SMS counts.
+Src: SC15, R22, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R22; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Switch states are readable on reopen; no notification is sent; selectors still need inspection.
+SR: Lost delivery channels would change what every Event started from the template sends.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_ChAll" (QA-owned) after the check.
+X: Derivation: Events Draft channel persistence (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a saved template keeps the Email-only channel setting after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ChEmail (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Activity & Push Notification = Off; Email = On; SMS = Off; Category = Operational; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ChEmail" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Turn "Activity & Push Notification" Off.
+S: Turn "SMS" Off.
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_ChEmail" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the three delivery switches on "Details".
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read the delivery counts on "Review".
+E: 1. On the reopened "Details" step "Email" is On and "Activity & Push Notification" and "SMS" are Off.
+E: 2. "Review" shows the Email count and does not show the Mobile App (Push) and SMS counts.
+Src: SC15, R22, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R22; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Switch states and visible count tiles are readable on reopen; selectors still need inspection.
+SR: Channels that revert to On after Save would send over channels the template excluded.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_ChEmail" (QA-owned) after the check.
+X: Derivation: Events Draft channel persistence (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify a saved template keeps Push and SMS On with Email Off after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ChPushSms (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: Activity & Push Notification = On; Email = Off; SMS = On; Category = Operational; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ChPushSms" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Turn "Email" Off.
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_ChPushSms" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the three delivery switches on "Details".
+S: Click "Next" on "Details".
+S: Click "Next" on "Recipients" and read the delivery counts on "Review".
+E: 1. On the reopened "Details" step "Activity & Push Notification" and "SMS" are On and "Email" is Off.
+E: 2. "Review" shows the Mobile App (Push) and SMS counts and does not show the Email count.
+Src: SC15, R22, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R22; 2=R38
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Switch states and visible count tiles are readable on reopen; selectors still need inspection.
+SR: Email silently re-enabled after Save would email recipients the template excluded.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_ChPushSms" (QA-owned) after the check.
+X: Derivation: Events Draft channel persistence (SC15) applied under CLAR-BT-002; not re-observed in Templates.
+
+## Medium | Data | Verify Title, Subtitle and Message with CJK characters and literal markup persist exactly after Save and reopen
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TextExact (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template
+I: Title = AI_QA_TEST_TPL_20261122_漢 <b>x</b>; Subtitle = AI_QA_TEST_TPL_20261122_Sub <i>y</i>; Message = two lines "Line one 漢" and "Line two <b>z</b>"; Category = Operational; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_TextExact" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Clear "Title" and type "AI_QA_TEST_TPL_20261122_漢 <b>x</b>".
+S: Clear "Subtitle" and type "AI_QA_TEST_TPL_20261122_Sub <i>y</i>".
+S: Clear "Message", type "Line one 漢", press Enter and type "Line two <b>z</b>".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_TextExact" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read "Title", "Subtitle" and "Message".
+E: 1. "Title", "Subtitle" and "Message" show exactly the typed characters, including 漢, the literal tags <b>x</b>, <i>y</i> and <b>z</b> as text, and the line break between the two Message lines.
+Src: SC15, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R38
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Field values and the line break are readable on reopen; selectors still need inspection.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_TextExact" (QA-owned) after the check.
+X: Derivation: Events update (k) (301-character Title with 漢 and literal markup persisted) applied under CLAR-BT-002 to a short value; it proves acceptance of this example, not a maximum length or general markup safety.
+
+## Critical | Data | Verify a saved template keeps every recipient type and its Review counts after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_RecipAll (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template, no prior interaction
+I: User = AI_QA_TEST_TPL_20261112_UserBoth; AD Group = AI_QA_TEST_TPL_20261112_ADGroup; Security Role = AI_QA_TEST_TPL_20261112_RoleOps; Smartphone = AI_QA_TEST_TPL_20261112_SmartphoneActive; Mobile Number = +1 555-555-0100; Email Address = {EM}; Recipient List = {LIST}
+U: The listed fixtures are prepared by the QA owner; nothing is sent; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_RecipAll" into "Template Name".
+S: @r0
+S: Type "AI_QA_TEST_TPL_20261112_UserBoth" into "User or AD Group" search and select the matching result.
+S: Type "AI_QA_TEST_TPL_20261112_ADGroup" into "User or AD Group" search and select the matching result.
+S: Type "AI_QA_TEST_TPL_20261112_RoleOps" into "Security Role" search and select the matching result.
+S: Type "AI_QA_TEST_TPL_20261112_SmartphoneActive" into "Smartphone" search and select the matching result.
+S: Type "+1 555-555-0100" in "Mobile Number" and select the matching entry.
+S: Type "{EM}" in "Email Address" and select the matching entry.
+S: Select "{LIST}" in "Recipient List".
+S: Read the Type and Count of every row in the selected recipients table.
+S: Click "Next" on "Recipients" and read Total Selected and the channel counts on "Review".
+S: Click "Save" on "Review".
+S: Click the row body of "AI_QA_TEST_TPL_20261122_RecipAll" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step.
+S: Click "Next" on "Details" and read the Type and Count of every row in the selected recipients table.
+S: Click "Next" on "Recipients" and read Total Selected and the channel counts on "Review".
+E: 1. After reopening, the recipients table lists the same seven recipients with the same Type values in the same order as before Save.
+E: 2. The "Review" Total Selected and channel counts equal the values read before Save (membership unchanged during the check).
+Src: SC15, R35, B31, CLAR-BT-002 | sec 11, sec 1, sec 3
+AE: 1=SC15,R35; 2=SC15,B31
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Rows, Type values and counts are readable before and after; no notification is sent; selectors still need inspection.
+SR: Lost or reordered recipients would change who receives every Event started from the template.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_RecipAll" (QA-owned) after the check.
+X: Derivation: Events Draft recipient persistence (SC15, case "Draft keeps every recipient type and the Review counts") applied under CLAR-BT-002; AD Group and Security Role counts follow current membership (TC-BTPL-141), so run it when membership is stable.
+
+## High | Lifecycle | Verify saving a reopened template without changes leaves every value unchanged
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ReSave (synthetic; created in this case)
+C: Workspace Settings > Templates > Broadcasts; template saved once with Category Operational, Priority Critical, Email only, one Recipient List
+I: Description = AI_QA_TEST_TPL_20261122_ReSaveDesc; Category = Operational; Priority = Critical; Activity & Push Notification = Off; Email = On; SMS = Off; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Default template stays unchecked; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ReSave" into "Template Name".
+S: Type "AI_QA_TEST_TPL_20261122_ReSaveDesc" into "Description".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Select "Critical" from "Priority".
+S: Turn "Activity & Push Notification" Off.
+S: Turn "SMS" Off.
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_ReSave" to open "Edit Broadcast Template".
+S: Click "Next" on "Info", "Details" and "Recipients" without changing anything.
+S: Click "Save" on "Review".
+S: Click the row body of "AI_QA_TEST_TPL_20261122_ReSave" to open "Edit Broadcast Template" again.
+S: Read "Template Name", "Description" and, on the next steps, Category, Priority, delivery switches and recipients.
+E: 1. After the second save the template still shows Name "AI_QA_TEST_TPL_20261122_ReSave", Description "AI_QA_TEST_TPL_20261122_ReSaveDesc", Category "Operational", Priority "Critical", only "Email" On and the "{LIST}" recipient row.
+Src: SC15, CLAR-BT-002 | sec 11
+AE: 1=SC15
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Field values are readable on each reopen; selectors still need inspection.
+SR: A save without edits that alters values would corrupt templates during routine opening.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_ReSave" (QA-owned) after the check.
+X: Derivation: Events case "saving a reopened Draft without changes leaves every value unchanged" (SC15) applied under CLAR-BT-002; complements TC-BTPL-166, which only checks that Save completes.
+
+## Medium | Functional | Verify a template saved in Response Mode None shows no questions after switching back to Questionnaire
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QNoneSaved (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; template created in Questionnaire mode with one question, then changed to None and saved
+I: Question = Status? (Short Text); Response Mode path = Questionnaire > None (saved) > Questionnaire (unsaved)
+U: Active Recipient List {LIST} prepared by the QA owner; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QNoneSaved" into "Template Name".
+S: @q0
+S: @addq
+S: Click "Next" on "Questionnaire".
+S: Click "Back" on "Recipients" and "Back" on "Questionnaire" until "Details" is shown.
+S: Select "None" from "Response Mode".
+S: Click "Next" on "Details".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_QNoneSaved" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step.
+S: Select "Questionnaire" from "Response Mode".
+S: Click "Next" on "Details".
+E: 1. After reopening in None and switching back to "Questionnaire", the "Questionnaire" step shows no questions.
+Src: SC10, CLAR-BT-002 | sec 11
+AE: 1=SC10
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The empty Questionnaire table is readable; selectors still need inspection.
+CL: Cancel without saving, then delete the template "AI_QA_TEST_TPL_20261122_QNoneSaved" (QA-owned).
+X: Derivation: Events update (h) and OQ-18 applied under CLAR-BT-002; not re-observed in Templates. Complements TC-BTPL-080 (unsaved switch keeps the questions) and TC-BTPL-211.
+
+
+@@ Broadcast Template wizard - Shared Questionnaire checks: the rows below contain the Shared Questionnaire checks test cases (Questionnaire step behavior shared with the Alert Center Broadcast Event dialog, CLAR-BT-002)
+
+## High | Functional | Verify duplicate answer options in a Multi-Select question are accepted and persist after Save and reopen
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QDupMulti (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; Response Mode Questionnaire
+I: Question = Pick any; Answer Type = Multi-Select; options = Same, Same; Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QDupMulti" into "Template Name".
+S: @q0
+S: Click "Add question".
+S: Type "Pick any" into "Question".
+S: Select "Multi-Select" from "Answer Type".
+S: Type "Same" into the first answer option.
+S: Click "Add option" and type "Same" into the second answer option.
+S: Click "Add Question".
+S: Click "Next" on "Questionnaire".
+S: @savelist
+S: Click the row body of "AI_QA_TEST_TPL_20261122_QDupMulti" to open "Edit Broadcast Template".
+S: Click "Next" on "Info" and "Next" on "Details".
+S: Open "Quick Actions" for the question "Pick any" and click "Edit".
+E: 1. "Add Question" accepts the two identical options "Same" and "Same" without a validation message.
+E: 2. After Save and reopening, "Edit Question" shows two answer options, both "Same".
+Src: SC6, CLAR-BT-002 | sec 11
+AE: 1=SC6; 2=SC6
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Option fields and the saved options are readable; selectors still need inspection.
+SR: Duplicate options reach the response page and the answer reports.
+CL: Close "Edit Question" without saving, then delete the template "AI_QA_TEST_TPL_20261122_QDupMulti" (QA-owned).
+X: Derivation: Events update (f) OQ-51 applied under CLAR-BT-002; accepting duplicates is observed behaviour approved by the QA lead for Events, not a statement that duplicates are good design.
+
+## Medium | Functional | Verify duplicate answer options in a Single Selection question are accepted in an unsaved edit
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QDupSingle (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Response Mode Questionnaire
+I: Question = Pick one; Answer Type = Single Selection; options = Same, Same
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QDupSingle" into "Template Name".
+S: @q0
+S: Click "Add question".
+S: Type "Pick one" into "Question".
+S: Select "Single Selection" from "Answer Type".
+S: Type "Same" into the first answer option.
+S: Click "Add option" and type "Same" into the second answer option.
+S: Click "Add Question".
+E: 1. "Add Question" accepts the two identical options "Same" and "Same" without a validation message and the question appears in the Questionnaire table.
+E: 2. NEEDS CLARIFICATION: Q-042 - whether the duplicate Single Selection options persist after Save and reopen is not known (Events saw them only in an unsaved edit).
+Src: SC6, CLAR-BT-002 | sec 11
+AE: 1=SC6; 2=SC6
+Ph: 6
+B: DQ
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Part 1 is readable in the table; part 2 has no approved rule.
+Q: Q-042
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events update (f) OQ-51 applied under CLAR-BT-002; part 1 only.
+
+## Low | Functional | Verify the product limits for questions, answer options and answer length
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QLimits (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Response Mode Questionnaire; unsaved wizard
+I: Probe values only (not confirmed limits): 20 questions Q01 to Q20; 20 options per question; 100 characters in a Short Text question
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QLimits" into "Template Name".
+S: @q0
+S: Add 20 Short Text questions named "Q01" to "Q20", one at a time, with "Add question", the question text and "Add Question".
+S: Add one Single Selection question with 20 answer options named "O01" to "O20".
+S: Add one Short Text question whose text is 100 characters long.
+S: Read any validation message.
+E: 1. NEEDS CLARIFICATION: Q-043 - no questionnaire size limit is confirmed (CLAR-005 in the Events Q&A: limits unknown); the 20 / 20 / 100 values are QA probe thresholds, never Expected Results.
+Src: SC7, CLAR-BT-002 | sec 11
+AE: 1=SC7
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: No
+AR: The expected limit is not defined, so no automated assertion can be written.
+Q: Q-043
+CL: Cancel the wizard; no template saved.
+
+## Medium | UI | Verify the question row Quick Actions menu lists Edit and Remove
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QRowMenu (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step with one question
+I: Question = Status?; Answer Type = Short Text
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QRowMenu" into "Template Name".
+S: @q0
+S: @addq
+S: Open "Quick Actions" for the question "Status?".
+E: 1. The menu lists "Edit" and "Remove".
+Src: SC11, CLAR-BT-002 | sec 11
+AE: 1=SC11
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Menu items are readable from the opened menu; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-431; Edit and Remove are also used by TC-BTPL-093 and TC-BTPL-094, but the menu inventory was not independently verified.
+
+## Low | UI | Verify the Quick Actions column header of the Questionnaire table has no extra text
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QHeader (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step
+I: None.
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QHeader" into "Template Name".
+S: @q0
+S: Read the Questionnaire table header cells.
+E: 1. The Quick Actions column header contains no "Quick Action" text.
+Src: SC11, CLAR-BT-002 | sec 11
+AE: 1=SC11
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Header text is readable from the DOM; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-075, not independently verified.
+
+## Medium | UI | Verify the full text of a truncated question is available on hover or focus
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QLongText (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step
+I: Question = AI_QA_TEST_TPL_20261122_LongQuestion_ followed by 180 letters A; Answer Type = Short Text
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QLongText" into "Template Name".
+S: @q0
+S: Click "Add question".
+S: Type "AI_QA_TEST_TPL_20261122_LongQuestion_" followed by 180 letters "A" into "Question".
+S: Select "Short Text" from "Answer Type".
+S: Click "Add Question".
+S: Hover over the question text in the table.
+S: Move the keyboard focus to the same question text.
+E: 1. The full question text is available on hover and on focus.
+Src: SC11, CLAR-BT-002 | sec 11
+AE: 1=SC11
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Tooltip content appears only on hover or focus; the mechanism (title, tooltip component) needs inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-509, not independently verified.
+
+## Medium | UI | Verify Edit Question of a Single Selection question shows editable options, Remove and Add option but no reorder control
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QOptSingle (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step
+I: Question = Pick one; Answer Type = Single Selection; options = Yes, No
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QOptSingle" into "Template Name".
+S: @q0
+S: Click "Add question".
+S: Type "Pick one" into "Question".
+S: Select "Single Selection" from "Answer Type".
+S: Type "Yes" into the first answer option, click "Add option" and type "No" into the second answer option.
+S: Click "Add Question".
+S: Open "Quick Actions" for "Pick one" and click "Edit".
+S: Read the answer option controls.
+E: 1. Each answer option has an editable field and a "Remove" control, an "Add option" button is shown below them, and no answer-option reorder control is visible.
+Src: SC9, CLAR-BT-002 | sec 11
+AE: 1=SC9
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Controls are visible in the dialog; absence of a reorder control cannot exclude another mechanism, so the assertion is limited to what is visible.
+CL: Close "Edit Question" without saving and cancel the wizard; no template saved.
+X: Derivation: Events update (l) and 2026-11-22 probe applied under CLAR-BT-002 (OQ-51 stays partial: other reorder mechanisms are not excluded).
+
+## Medium | UI | Verify Edit Question of a Multi-Select question shows editable options, Remove and Add option but no reorder control
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QOptMulti (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step
+I: Question = Pick any; Answer Type = Multi-Select; options = Alpha, Beta
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QOptMulti" into "Template Name".
+S: @q0
+S: Click "Add question".
+S: Type "Pick any" into "Question".
+S: Select "Multi-Select" from "Answer Type".
+S: Type "Alpha" into the first answer option, click "Add option" and type "Beta" into the second answer option.
+S: Click "Add Question".
+S: Open "Quick Actions" for "Pick any" and click "Edit".
+S: Read the answer option controls.
+E: 1. Each answer option has an editable field and a "Remove" control, an "Add option" button is shown below them, and no answer-option reorder control is visible.
+Src: SC9, CLAR-BT-002 | sec 11
+AE: 1=SC9
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Controls are visible in the dialog; absence of a reorder control cannot exclude another mechanism, so the assertion is limited to what is visible.
+CL: Close "Edit Question" without saving and cancel the wizard; no template saved.
+X: Derivation: Events probe 2026-11-22 (OQ-51) applied under CLAR-BT-002 (partial: other reorder mechanisms are not excluded).
+
+## Medium | Functional | Verify the Display Rule defaults to Always Visible and the enabled Condition is read-only
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QRuleDefault (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step with a Single Selection parent and a dependent question
+I: Parent = Status? (Single Selection; Yes, No); dependent = Need follow-up? (Short Text)
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QRuleDefault" into "Template Name".
+S: @q0
+S: Click "Add question", type "Status?", select "Single Selection", type "Yes" and "No" as the two options and click "Add Question".
+S: Click "Add question", type "Need follow-up?" into "Question" and select "Short Text" from "Answer Type".
+S: Read the default "Display Rule".
+S: Enable the conditional Display Rule and select the parent question "Status?".
+S: Read "Condition".
+E: 1. The default Display Rule of "Need follow-up?" is "Always Visible".
+E: 2. After enabling the rule and selecting "Status?", "Condition" shows the read-only value "is equal to".
+Src: SC8, CLAR-BT-002 | sec 11
+AE: 1=SC8; 2=SC8
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Default text and the read-only Condition are readable; selectors still need inspection.
+CL: Close the dialog and cancel the wizard; no template saved.
+X: Derivation: Events update (f) OQ-52 applied under CLAR-BT-002; not re-observed in Templates. Complements TC-BTPL-091 and TC-BTPL-092.
+
+## High | Functional | Verify only a Single Selection question is offered as a Display Rule parent
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QRuleParents (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step with four questions
+I: Q1 = Multi-Select (Alpha, Beta); Q2 = Short Text; Q3 = Single Selection (Yes, No); Q4 = Short Text with Display Rule enabled
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QRuleParents" into "Template Name".
+S: @q0
+S: Click "Add question", type "Q1", select "Multi-Select", type "Alpha" and "Beta" as the options and click "Add Question".
+S: Click "Add question", type "Q2", select "Short Text" and click "Add Question".
+S: Click "Add question", type "Q3", select "Single Selection", type "Yes" and "No" as the options and click "Add Question".
+S: Click "Add question", type "Q4" into "Question" and select "Short Text" from "Answer Type".
+S: Enable the conditional Display Rule.
+S: Open the list of earlier questions.
+E: 1. The list offers "Q3" (Single Selection).
+E: 2. "Q1" (Multi-Select) and "Q2" (Short Text) are not offered.
+Src: SC8, CLAR-BT-002 | sec 11
+AE: 1=SC8; 2=SC8
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The option list is readable when the select is open; selectors still need inspection.
+SR: A rule that depends on a question type without fixed answers would never evaluate on the response page.
+CL: Close the dialog and cancel the wizard; no template saved.
+X: Derivation: Events update (f) OQ-53 applied under CLAR-BT-002; not re-observed in Templates. TC-BTPL-090 only checks that earlier answer choices are shown.
+
+## Medium | UI | Verify the Questionnaire table indicates the Display Rule of each question
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QRuleColumn (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step with one parent and two children
+I: Parent = Status? (Single Selection; Yes, No); child A = Always visible; child B = visible when Status? is Yes
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QRuleColumn" into "Template Name".
+S: @q0
+S: Click "Add question", type "Status?", select "Single Selection", type "Yes" and "No" as the options and click "Add Question".
+S: Click "Add question", type "Child A", select "Short Text" and click "Add Question".
+S: Click "Add question", type "Child B", select "Short Text", enable the Display Rule, select "Status?" with the answer "Yes" and click "Add Question".
+S: Read the "Display Rule" column of the Questionnaire table for "Child A" and "Child B".
+E: 1. The "Display Rule" column distinguishes the always visible "Child A" from "Child B", whose rule is based on the answer "Yes" of "Status?".
+Src: SC11, SC8, CLAR-BT-002 | sec 11
+AE: 1=SC11,SC8
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Cell text is readable; the exact cell wording is not documented.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-617 states only that the column distinguishes the two rules; the exact cell text is not recorded.
+
+## Medium | Filter | Verify Questionnaire search returns the matching question
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QSearch (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step with two Short Text questions
+I: Questions = Need assistance; Are you safe; search text = assistance
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QSearch" into "Template Name".
+S: @q0
+S: Click "Add question", type "Need assistance", select "Short Text" and click "Add Question".
+S: Click "Add question", type "Are you safe", select "Short Text" and click "Add Question".
+S: Type "assistance" into the Questionnaire search field.
+E: 1. The table lists "Need assistance" and does not list "Are you safe".
+Src: SC11, CLAR-BT-002 | sec 11
+AE: 1=SC11
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Table rows are readable after the search; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-074 (bug 162488 cited there; state not re-read), not independently verified in the template dialog.
+
+## Medium | UI | Verify the Questionnaire search placeholder reads Search by Question
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_QPlaceholder (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Questionnaire step
+I: None.
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_QPlaceholder" into "Template Name".
+S: @q0
+S: Read the placeholder of the Questionnaire search field.
+E: 1. The placeholder reads "Search by Question".
+Src: SC11, CLAR-BT-002 | sec 11
+AE: 1=SC11
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Placeholder text is readable from the DOM; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-549 (bug 162487 cited there; state not re-read), not independently verified in the template dialog.
+
+
+@@ Broadcast Template wizard - Shared Recipients checks: the rows below contain the Shared Recipients checks test cases (Recipients step behavior shared with the Alert Center Broadcast Event dialog, CLAR-BT-002)
+
+## Medium | UI | Verify Include all workspace users and Include all workspace smartphones are unchecked initially
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_RecipDefaults (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; newly opened wizard on Recipients, no prior interaction
+I: None.
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_RecipDefaults" into "Template Name".
+S: @r0
+S: Read the state of "Include all workspace users" and "Include all workspace smartphones".
+E: 1. Both "Include all workspace users" and "Include all workspace smartphones" are unchecked.
+Src: SC13, CLAR-BT-002 | sec 11
+AE: 1=SC13
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox state is readable from the control; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-554 (read in a fresh wizard, rule default-values-fresh-item), not independently verified in the template dialog.
+
+## Medium | UI | Verify the User or AD Group and Security Role searches are enabled while Include all workspace users is unchecked
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_SearchEnabled (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Recipients step
+I: None.
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_SearchEnabled" into "Template Name".
+S: @r0
+S: Check that "Include all workspace users" is unchecked.
+S: Read the state of the "User or AD Group" and "Security Role" search fields.
+E: 1. The "User or AD Group" and "Security Role" search fields are enabled while "Include all workspace users" is unchecked.
+Src: SC13, CLAR-BT-002 | sec 11
+AE: 1=SC13
+Ph: 1
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: The enabled state is readable from the controls; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-619. The disabled side is covered by TC-BTPL-122.
+
+## Medium | Functional | Verify User or AD Group search with an empty query and with non-matching text
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_SearchEmpty (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Recipients step
+I: Non-matching text = ZZQ_NO_USER_987654321
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_SearchEmpty" into "Template Name".
+S: @r0
+S: Open "User or AD Group" with an empty query and read the results.
+S: Type "ZZQ_NO_USER_987654321" into "User or AD Group" and wait until loading ends.
+E: 1. The empty query offers user and AD group results.
+E: 2. The non-matching text shows no options and no no-match message.
+Src: SC12, CLAR-BT-002 | sec 11
+AE: 1=SC12; 2=SC12
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Results are readable after loading; selectors still need inspection.
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events update (r) applied under CLAR-BT-002; not re-observed in Templates. Absence of a no-match message is observed behaviour approved for Events, not a statement that it is good UX.
+
+## Medium | Functional | Verify an already selected user is listed again marked as selected in the search
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_SearchMarked (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Recipients step
+I: User = AI_QA_TEST_TPL_20261112_UserBoth
+U: The user fixture is prepared by the QA owner; Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_SearchMarked" into "Template Name".
+S: @r0
+S: Type "AI_QA_TEST_TPL_20261112_UserBoth" into "User or AD Group" and select the matching result.
+S: Type "AI_QA_TEST_TPL_20261112_UserBoth" into "User or AD Group" again.
+E: 1. The user appears again in the search results marked as selected.
+E: 2. The recipients table still lists the user once.
+Src: SC12, CLAR-BT-002 | sec 11
+AE: 1=SC12; 2=SC12
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The marked state and the row count are readable; selectors still need inspection.
+CL: Cancel the wizard; no template saved.
+X: Derivation: Events update (r) applied under CLAR-BT-002; the single table row is the template-side check added by QA and was not observed.
+
+## Medium | Functional | Verify the Security Role list scrolls to every role and shows the correct Project or Subsite scope
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_RoleScroll (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Recipients step; workspace with more roles than fit the list
+I: Security Role search opened with an empty query
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_RoleScroll" into "Template Name".
+S: @r0
+S: Open "Security Role" with an empty query.
+S: Scroll the list to its last entry.
+S: Read the scope name shown with each role.
+E: 1. Every security role of the workspace is reachable by scrolling to the end of the list.
+E: 2. The Project or Subsite name shown with each role is correct for that role.
+Src: SC13, CLAR-BT-002 | sec 11
+AE: 1=SC13; 2=SC13
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Scrolling and the role list are readable, but the expected role set must be known for the workspace; compare with Settings > Security Policies > Security Roles.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-077, not independently verified in the template dialog. Complements TC-BTPL-134 (saved role name has no Project/Subsite prefix).
+
+## High | Functional | Verify the header checkbox selects every recipient row and Remove selected removes only the ticked rows
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_BulkRemove (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Recipients step with five recipients
+I: User = AI_QA_TEST_TPL_20261112_UserBoth; AD Group = AI_QA_TEST_TPL_20261112_ADGroup; Security Role = AI_QA_TEST_TPL_20261112_RoleOps; Smartphone = AI_QA_TEST_TPL_20261112_SmartphoneActive; Email Address = {EM}
+U: The fixtures are prepared by the QA owner; Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_BulkRemove" into "Template Name".
+S: @r0
+S: Type "AI_QA_TEST_TPL_20261112_UserBoth" into "User or AD Group" and select the matching result.
+S: Type "AI_QA_TEST_TPL_20261112_ADGroup" into "User or AD Group" and select the matching result.
+S: Type "AI_QA_TEST_TPL_20261112_RoleOps" into "Security Role" and select the matching result.
+S: Type "AI_QA_TEST_TPL_20261112_SmartphoneActive" into "Smartphone" and select the matching result.
+S: Type "{EM}" in "Email Address" and select the matching entry.
+S: Tick the header checkbox of the selected recipients table.
+S: Untick the row of "{EM}".
+S: Click "Remove selected".
+E: 1. After the header checkbox is ticked all five rows are ticked.
+E: 2. After "Remove selected" the User, AD Group, Security Role and Smartphone rows are removed and the "{EM}" row remains.
+E: 3. "Selected recipients" shows 1.
+Src: SC13, R35, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC13; 2=SC13; 3=SC13
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Row ticks, remaining rows and the count are readable; selectors still need inspection.
+SR: Bulk removal is the fastest way to lose or keep the wrong recipients in a template.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-420, not independently verified in the template dialog. Complements TC-BTPL-130 (Remove selected removes only checked rows).
+
+## Medium | Functional | Verify the Mobile Number country code can be changed and an invalid number is rejected
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_CountryCode (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Recipients step
+I: Country code = +84 (changed from the default +1); invalid number = 123
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_CountryCode" into "Template Name".
+S: @r0
+S: Open the country code control of "Mobile Number" and select "+84".
+S: Type "123" in "Mobile Number" and press Enter.
+E: 1. The country code shows "+84" after the change.
+E: 2. The invalid number "123" is rejected and no recipient row is added (message wording: see TC-BTPL-111).
+Src: SC13, CLAR-BT-002 | sec 11
+AE: 1=SC13; 2=SC13
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: The selected code and the absence of a new row are readable; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-423 (country code list not recorded; +84 is a QA choice). Complements TC-BTPL-109 and TC-BTPL-111.
+
+## Medium | Functional | Verify a Recipient List row shows its count and removing it restores the Review totals
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ListRemove (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Recipients step
+I: Recipient List = {LIST}
+U: Active Recipient List {LIST} prepared by the QA owner; Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ListRemove" into "Template Name".
+S: @r0
+S: Read "Selected recipients" and the state of "Next" on "Recipients".
+S: Select "{LIST}" in "Recipient List" and read the list row name and Count.
+S: Click "Next" on "Recipients" and read Total Selected on "Review".
+S: Click "Back" on "Review".
+S: Remove the "{LIST}" row with its Quick Actions "Remove".
+S: Read "Selected recipients".
+E: 1. The "{LIST}" row shows its name and its member Count, and "Review" Total Selected includes that count.
+E: 2. After removing the row, "Selected recipients" returns to 0 and "Next" on "Recipients" is disabled.
+Src: SC13, R35, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC13; 2=SC13
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Row, counts and the disabled Next are readable; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-425, not independently verified in the template dialog.
+
+@@ Broadcast Template wizard - Shared Review checks: the rows below contain the Shared Review checks test cases (Review step behavior shared with the Alert Center Broadcast Event dialog, CLAR-BT-002)
+
+## Medium | UI | Verify the unreachable-recipient warning and View Recipients are hidden at 100 percent Estimated Reach
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ReachFull (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Review step with one reachable Email Address recipient
+I: Email Address = {EM}; Email = On
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ReachFull" into "Template Name".
+S: @r0
+S: Type "{EM}" in "Email Address" and select the matching entry.
+S: Click "Next" on "Recipients".
+S: Read Estimated Reach, the warning area and the actions on "Review".
+E: 1. Estimated Reach is 100 percent.
+E: 2. The below-100-percent warning and the "View Recipients" action are not shown.
+Src: SC14, R38, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC14; 2=SC14
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Percentage and hidden elements are readable; selectors still need inspection.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-542, not independently verified in the template dialog. The below-100 side is covered by TC-BTPL-160 and TC-BTPL-161.
+
+## Medium | UI | Verify the Estimated Reach progress bar is green at full reach and amber below full reach
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_ReachBar (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; Review step
+I: Full reach: Email Address = {EM} with Email On. Partial reach: add Mobile Number +1 555-555-0100 with SMS Off and Push Off
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_ReachBar" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Turn "Activity & Push Notification" Off.
+S: Turn "SMS" Off.
+S: Click "Next" on "Details".
+S: Type "{EM}" in "Email Address" and select the matching entry.
+S: Click "Next" on "Recipients" and zoom in on the Estimated Reach percentage and progress bar.
+S: Click "Back" on "Review".
+S: Type "+1 555-555-0100" in "Mobile Number" and select the matching entry.
+S: Click "Next" on "Recipients" and zoom in on the Estimated Reach percentage and progress bar.
+E: 1. At 100 percent the percentage and the progress bar are green.
+E: 2. Below 100 percent the percentage and the progress bar are amber and show the same percentage.
+Src: SC14, CLAR-BT-002 | sec 11
+AE: 1=SC14; 2=SC14
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The colour needs a zoomed or measured visual check; without it the result is NOT TESTED.
+Q: Q-045
+CL: Cancel the wizard; no template saved.
+X: Legacy value: Events baseline case BASE-557, not independently verified in the template dialog. UI colour needs a measured or zoomed check (rule qa-core); otherwise NOT TESTED.
+
+
+@@ Broadcast Events - Template Category Priority Response Mode (Pre-send): the rows below contain the Template Category Priority Response Mode (Pre-send) test cases (a saved template applied in a new Broadcast Event; no Send)
+
+## High | Functional | Verify choosing template MxOvEmer fills a new Broadcast Event with Emergency, Priority Low and Questionnaire
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvEmer (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Alert Center > Broadcast Events; new Broadcast Event wizard, no prior interaction; stop before Send
+I: Template = AI_QA_TEST_TPL_20261122_MxOvEmer; expected Category = Emergency; Priority = Low (not the default Critical); Response Mode = Questionnaire
+U: Nothing is sent or saved; Cancel the wizard. Do not select Send Now or Schedule.
+S: @newev
+S: Open "Broadcast Template".
+S: Select "AI_QA_TEST_TPL_20261122_MxOvEmer".
+S: Read "Category", "Priority" and "Response Mode" on "Details".
+E: 1. "Category" is "Emergency", "Priority" is "Low" (the saved override, not the default "Critical") and "Response Mode" is "Questionnaire".
+E: 2. The Questionnaire step of the new event lists the template question "Status?".
+Src: SC15, R43, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R43; 2=R43
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Applied values are readable on the Details step; no notification is sent; selectors still need inspection.
+SR: A template must start events with its own Category, Priority and Response Mode, not the dialog defaults.
+CL: Cancel the wizard; no event created.
+X: Derivation: Events template selection (SC15, update (h)) applied under CLAR-BT-002; the interplay was not re-observed with these exact values.
+
+## High | Functional | Verify choosing template MxOvUrg fills a new Broadcast Event with Urgent Advisory, Priority Normal and Standard Response
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvUrg (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Alert Center > Broadcast Events; new Broadcast Event wizard, no prior interaction; stop before Send
+I: Template = AI_QA_TEST_TPL_20261122_MxOvUrg; expected Category = Urgent Advisory; Priority = Normal (not the default High); Response Mode = Standard Response
+U: Nothing is sent or saved; Cancel the wizard. Do not select Send Now or Schedule.
+S: @newev
+S: Open "Broadcast Template".
+S: Select "AI_QA_TEST_TPL_20261122_MxOvUrg".
+S: Read "Category", "Priority" and "Response Mode" on "Details".
+E: 1. "Category" is "Urgent Advisory", "Priority" is "Normal" (the saved override, not the default "High") and "Response Mode" is "Standard Response".
+Src: SC15, R43, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R43
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Applied values are readable on the Details step; no notification is sent; selectors still need inspection.
+SR: A template must start events with its own Category, Priority and Response Mode, not the dialog defaults.
+CL: Cancel the wizard; no event created.
+X: Derivation: Events template selection (SC15, update (h)) applied under CLAR-BT-002; the interplay was not re-observed with these exact values.
+
+## High | Functional | Verify choosing template MxOvOper fills a new Broadcast Event with Operational, Priority Critical and None
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvOper (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Alert Center > Broadcast Events; new Broadcast Event wizard, no prior interaction; stop before Send
+I: Template = AI_QA_TEST_TPL_20261122_MxOvOper; expected Category = Operational; Priority = Critical (not the default Normal); Response Mode = None
+U: Nothing is sent or saved; Cancel the wizard. Do not select Send Now or Schedule.
+S: @newev
+S: Open "Broadcast Template".
+S: Select "AI_QA_TEST_TPL_20261122_MxOvOper".
+S: Read "Category", "Priority" and "Response Mode" on "Details".
+E: 1. "Category" is "Operational", "Priority" is "Critical" (the saved override, not the default "Normal") and "Response Mode" is "None".
+Src: SC15, R43, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R43
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Applied values are readable on the Details step; no notification is sent; selectors still need inspection.
+SR: A template must start events with its own Category, Priority and Response Mode, not the dialog defaults.
+CL: Cancel the wizard; no event created.
+X: Derivation: Events template selection (SC15, update (h)) applied under CLAR-BT-002; the interplay was not re-observed with these exact values.
+
+## High | Functional | Verify choosing template MxOvAdmin fills a new Broadcast Event with Administrative, Priority High and Questionnaire
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvAdmin (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Alert Center > Broadcast Events; new Broadcast Event wizard, no prior interaction; stop before Send
+I: Template = AI_QA_TEST_TPL_20261122_MxOvAdmin; expected Category = Administrative; Priority = High (not the default Low); Response Mode = Questionnaire
+U: Nothing is sent or saved; Cancel the wizard. Do not select Send Now or Schedule.
+S: @newev
+S: Open "Broadcast Template".
+S: Select "AI_QA_TEST_TPL_20261122_MxOvAdmin".
+S: Read "Category", "Priority" and "Response Mode" on "Details".
+E: 1. "Category" is "Administrative", "Priority" is "High" (the saved override, not the default "Low") and "Response Mode" is "Questionnaire".
+E: 2. The Questionnaire step of the new event lists the template question "Status?".
+Src: SC15, R43, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R43; 2=R43
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Applied values are readable on the Details step; no notification is sent; selectors still need inspection.
+SR: A template must start events with its own Category, Priority and Response Mode, not the dialog defaults.
+CL: Cancel the wizard; no event created.
+X: Derivation: Events template selection (SC15, update (h)) applied under CLAR-BT-002; the interplay was not re-observed with these exact values.
+
+## High | Functional | Verify choosing template MxOvDrill fills a new Broadcast Event with Test / Drill, Priority Critical and Standard Response
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvDrill (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Alert Center > Broadcast Events; new Broadcast Event wizard, no prior interaction; stop before Send
+I: Template = AI_QA_TEST_TPL_20261122_MxOvDrill; expected Category = Test / Drill; Priority = Critical (not the default Low); Response Mode = Standard Response
+U: Nothing is sent or saved; Cancel the wizard. Do not select Send Now or Schedule.
+S: @newev
+S: Open "Broadcast Template".
+S: Select "AI_QA_TEST_TPL_20261122_MxOvDrill".
+S: Read "Category", "Priority" and "Response Mode" on "Details".
+E: 1. "Category" is "Test / Drill", "Priority" is "Critical" (the saved override, not the default "Low") and "Response Mode" is "Standard Response".
+Src: SC15, R43, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R43
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Applied values are readable on the Details step; no notification is sent; selectors still need inspection.
+SR: A template must start events with its own Category, Priority and Response Mode, not the dialog defaults.
+CL: Cancel the wizard; no event created.
+X: Derivation: Events template selection (SC15, update (h)) applied under CLAR-BT-002; the interplay was not re-observed with these exact values.
+
+
+@@ Broadcast Template list - Make a Copy Category Priority Response Mode: the rows below contain the Make a Copy Category Priority Response Mode test cases (copy of an overridden template; shared dialog, CLAR-BT-002)
+
+## High | Lifecycle | Verify Make a Copy keeps Emergency, Priority Low and Questionnaire of template MxOvEmer
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvEmer (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Workspace Settings > Templates > Broadcasts; no existing copy of this source Name
+I: Quick Actions > Make a Copy; expected copy Name = Copy of AI_QA_TEST_TPL_20261122_MxOvEmer; Priority = Low (not the default Critical)
+U: Delete only the new copy afterwards (QA-owned).
+S: @tpl
+S: Open "Quick Actions" for "AI_QA_TEST_TPL_20261122_MxOvEmer".
+S: Click "Make a Copy".
+S: Click the row body of "Copy of AI_QA_TEST_TPL_20261122_MxOvEmer" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+E: 1. The copy "Copy of AI_QA_TEST_TPL_20261122_MxOvEmer" is created immediately and its "Details" show "Category" "Emergency", "Priority" "Low" (not "Critical") and "Response Mode" "Questionnaire".
+E: 2. The copy keeps the question "Status?" on its Questionnaire step.
+Src: SC15, R3, R7, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R3,R7; 2=SC15
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The copy and its values are readable in the list and on Edit; no notification is sent; selectors still need inspection.
+SR: A copy that resets Priority or Response Mode would hand testers a different template than the source.
+CL: Delete "Copy of AI_QA_TEST_TPL_20261122_MxOvEmer" after the check.
+X: Derivation: Events Make a Copy retention (SC15, updates (o), (w)) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify Make a Copy keeps Urgent Advisory, Priority Normal and Standard Response of template MxOvUrg
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvUrg (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Workspace Settings > Templates > Broadcasts; no existing copy of this source Name
+I: Quick Actions > Make a Copy; expected copy Name = Copy of AI_QA_TEST_TPL_20261122_MxOvUrg; Priority = Normal (not the default High)
+U: Delete only the new copy afterwards (QA-owned).
+S: @tpl
+S: Open "Quick Actions" for "AI_QA_TEST_TPL_20261122_MxOvUrg".
+S: Click "Make a Copy".
+S: Click the row body of "Copy of AI_QA_TEST_TPL_20261122_MxOvUrg" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+E: 1. The copy "Copy of AI_QA_TEST_TPL_20261122_MxOvUrg" is created immediately and its "Details" show "Category" "Urgent Advisory", "Priority" "Normal" (not "High") and "Response Mode" "Standard Response".
+Src: SC15, R3, R7, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R3,R7
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The copy and its values are readable in the list and on Edit; no notification is sent; selectors still need inspection.
+SR: A copy that resets Priority or Response Mode would hand testers a different template than the source.
+CL: Delete "Copy of AI_QA_TEST_TPL_20261122_MxOvUrg" after the check.
+X: Derivation: Events Make a Copy retention (SC15, updates (o), (w)) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify Make a Copy keeps Operational, Priority Critical and None of template MxOvOper
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvOper (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Workspace Settings > Templates > Broadcasts; no existing copy of this source Name
+I: Quick Actions > Make a Copy; expected copy Name = Copy of AI_QA_TEST_TPL_20261122_MxOvOper; Priority = Critical (not the default Normal)
+U: Delete only the new copy afterwards (QA-owned).
+S: @tpl
+S: Open "Quick Actions" for "AI_QA_TEST_TPL_20261122_MxOvOper".
+S: Click "Make a Copy".
+S: Click the row body of "Copy of AI_QA_TEST_TPL_20261122_MxOvOper" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+E: 1. The copy "Copy of AI_QA_TEST_TPL_20261122_MxOvOper" is created immediately and its "Details" show "Category" "Operational", "Priority" "Critical" (not "Normal") and "Response Mode" "None".
+Src: SC15, R3, R7, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R3,R7
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The copy and its values are readable in the list and on Edit; no notification is sent; selectors still need inspection.
+SR: A copy that resets Priority or Response Mode would hand testers a different template than the source.
+CL: Delete "Copy of AI_QA_TEST_TPL_20261122_MxOvOper" after the check.
+X: Derivation: Events Make a Copy retention (SC15, updates (o), (w)) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify Make a Copy keeps Administrative, Priority High and Questionnaire of template MxOvAdmin
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvAdmin (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Workspace Settings > Templates > Broadcasts; no existing copy of this source Name
+I: Quick Actions > Make a Copy; expected copy Name = Copy of AI_QA_TEST_TPL_20261122_MxOvAdmin; Priority = High (not the default Low)
+U: Delete only the new copy afterwards (QA-owned).
+S: @tpl
+S: Open "Quick Actions" for "AI_QA_TEST_TPL_20261122_MxOvAdmin".
+S: Click "Make a Copy".
+S: Click the row body of "Copy of AI_QA_TEST_TPL_20261122_MxOvAdmin" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+E: 1. The copy "Copy of AI_QA_TEST_TPL_20261122_MxOvAdmin" is created immediately and its "Details" show "Category" "Administrative", "Priority" "High" (not "Low") and "Response Mode" "Questionnaire".
+E: 2. The copy keeps the question "Status?" on its Questionnaire step.
+Src: SC15, R3, R7, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R3,R7; 2=SC15
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The copy and its values are readable in the list and on Edit; no notification is sent; selectors still need inspection.
+SR: A copy that resets Priority or Response Mode would hand testers a different template than the source.
+CL: Delete "Copy of AI_QA_TEST_TPL_20261122_MxOvAdmin" after the check.
+X: Derivation: Events Make a Copy retention (SC15, updates (o), (w)) applied under CLAR-BT-002; not re-observed in Templates.
+
+## High | Lifecycle | Verify Make a Copy keeps Test / Drill, Priority Critical and Standard Response of template MxOvDrill
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_MxOvDrill (saved with the override values; prepared by the QA owner or created as in its round-trip case)
+C: Workspace Settings > Templates > Broadcasts; no existing copy of this source Name
+I: Quick Actions > Make a Copy; expected copy Name = Copy of AI_QA_TEST_TPL_20261122_MxOvDrill; Priority = Critical (not the default Low)
+U: Delete only the new copy afterwards (QA-owned).
+S: @tpl
+S: Open "Quick Actions" for "AI_QA_TEST_TPL_20261122_MxOvDrill".
+S: Click "Make a Copy".
+S: Click the row body of "Copy of AI_QA_TEST_TPL_20261122_MxOvDrill" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read the Details fields.
+E: 1. The copy "Copy of AI_QA_TEST_TPL_20261122_MxOvDrill" is created immediately and its "Details" show "Category" "Test / Drill", "Priority" "Critical" (not "Low") and "Response Mode" "Standard Response".
+Src: SC15, R3, R7, CLAR-BT-002 | sec 11, sec 1
+AE: 1=SC15,R3,R7
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The copy and its values are readable in the list and on Edit; no notification is sent; selectors still need inspection.
+SR: A copy that resets Priority or Response Mode would hand testers a different template than the source.
+CL: Delete "Copy of AI_QA_TEST_TPL_20261122_MxOvDrill" after the check.
+X: Derivation: Events Make a Copy retention (SC15, updates (o), (w)) applied under CLAR-BT-002; not re-observed in Templates.
+
+
+@@ Broadcast Template wizard - Tokens stay unresolved in templates: the rows below contain the Tokens stay unresolved in templates test cases (CLAR-BT-003: a template keeps its tokens as text; they are applied when an Event is created from it)
+
+## High | Functional | Verify the default Title, Subtitle and Message tokens stay unresolved after Category and Priority are chosen
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TokDefault (synthetic; not saved)
+C: Workspace Settings > Templates > Broadcasts; new wizard, no prior interaction
+I: Category = Operational (Priority default Normal)
+U: Cancel the wizard; nothing is saved.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_TokDefault" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Read "Title", "Subtitle", "Message" and "Priority".
+E: 1. "Title" and "Subtitle" still read "[category] Alert".
+E: 2. "Message" still holds its five lines with the unresolved tokens "[priority]", "[category]" and "[Workspace Name]" ("This is a [priority] [category] notification from [Workspace Name]." and "[Workspace Name]").
+E: 3. "Priority" shows "Normal".
+Src: D2, CLAR-BT-003 | sec 12
+AE: 1=D2; 2=D2; 3=D6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field values are readable from the inputs after the Category is chosen; selectors still need inspection.
+SR: A template that resolved its tokens early would send fixed text to every Event created from it.
+CL: Cancel the wizard; no template saved.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md D2 (build 5.0.0.1199, 2026-11-22). Supersedes the Round 6 reading of TC-BTPL-050..052 (see their Clarification lines).
+
+## High | Lifecycle | Verify a saved template keeps its tokens unresolved after reopening
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TokSaved (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; newly created template
+I: Category = Operational; Title and Subtitle = [category] Alert; Message = default text with tokens; Email Address = {EM}
+U: Nothing is sent; Cleanup: delete only this template.
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_TokSaved" into "Template Name".
+S: Click "Next" on the "Info" step.
+S: Select "Operational" from "Category".
+S: Click "Next" on "Details".
+S: Type "{EM}" in "Email Address" and press Enter.
+S: Click "Next" on "Recipients".
+S: Read Title, Subtitle and Message in the Event Details section of "Review".
+S: Click "Save" on "Review".
+S: Click the row body of "AI_QA_TEST_TPL_20261122_TokSaved" to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read "Title", "Subtitle" and "Message".
+E: 1. "Review" shows Title "[category] Alert", Subtitle "[category] Alert" and the Message with "[priority]", "[category]" and "[Workspace Name]" unresolved.
+E: 2. After Save and reopening, "Title", "Subtitle" and "Message" hold the same unresolved token text.
+Src: D2, D3, CLAR-BT-003 | sec 12
+AE: 1=D2,D3; 2=D2
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Review text and the reopened fields are readable; no notification is sent; selectors still need inspection.
+SR: Tokens are the purpose of a template; losing them on Save would break every Event built from it.
+CL: Delete the template "AI_QA_TEST_TPL_20261122_TokSaved" (QA-owned) after the check.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md D2 (TOKPROBE: saved with Operational and Email qa-btpl-recipient@example.test, build 1199).
+
+## High | Lifecycle | Verify Make a Copy keeps the tokens unresolved
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TokCopy (synthetic; created and saved in this case)
+C: Workspace Settings > Templates > Broadcasts; saved template with the default token text
+I: Quick Actions > Make a Copy
+U: Nothing is sent; Cleanup: delete the copy and the source (QA-owned).
+S: @newtpl
+S: Type "AI_QA_TEST_TPL_20261122_TokCopy" into "Template Name".
+S: @r0
+S: Type "{EM}" in "Email Address" and press Enter.
+S: Click "Next" on "Recipients".
+S: Click "Save" on "Review".
+S: Open "Quick Actions" for "AI_QA_TEST_TPL_20261122_TokCopy".
+S: Click "Make a Copy".
+S: Click the row body of the new copy to open "Edit Broadcast Template".
+S: Click "Next" on the "Info" step and read "Title", "Subtitle" and "Message".
+E: 1. The copy's "Title", "Subtitle" and "Message" hold the same unresolved token text as the source ("[category] Alert" and the Message with "[priority]", "[category]" and "[Workspace Name]").
+Src: D2, L11, CLAR-BT-003 | sec 12
+AE: 1=D2,L11
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The copied field values are readable on Edit; selectors still need inspection.
+SR: A copy that resolved tokens would differ from its source.
+CL: Delete the copy and "AI_QA_TEST_TPL_20261122_TokCopy" (QA-owned) after the check.
+X: Derivation: copy retention (Events SC15) and the observed token text applied together; the copy of a token template was not opened in the probe.
+
+## High | Functional | Verify choosing a template in a new Broadcast Event shows its tokens unresolved in the editor
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TokEvent (saved with the default token text; prepared by the QA owner or created as in the saved-template case)
+C: Alert Center > Broadcast Events; new Broadcast Event wizard; stop before saving or sending
+I: Template = AI_QA_TEST_TPL_20261122_TokEvent
+U: Nothing is sent or saved; Cancel the wizard.
+S: @newev
+S: Open "Broadcast Template".
+S: Select "AI_QA_TEST_TPL_20261122_TokEvent".
+S: Read "Title", "Subtitle" and "Message" on "Details".
+E: 1. "Title" and "Subtitle" read "[category] Alert" and "Message" holds "[priority]", "[category]" and "[Workspace Name]" as typed text in the editor.
+Src: D2, CLAR-BT-003 | sec 12
+AE: 1=D2
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The editor values are readable after the template is selected; no notification is sent; selectors still need inspection.
+SR: The Event editor must start from the template text, tokens included.
+CL: Cancel the wizard; no event created.
+X: Evidence: probe D2 (template TOKPROBE selected in a new Event on build 1199, wizard cancelled).
+
+## High | Functional | Verify an Event created from a template applies the tokens
+R: Broadcast Template; AI_QA_TEST_TPL_20261122_TokEvent (saved with Category Operational and the default token text); the Broadcast Event Draft created in this case (its Title comes from the template)
+C: Alert Center > Broadcast Events; new Broadcast Event from the template; one Email Address recipient; no Send
+I: Template = AI_QA_TEST_TPL_20261122_TokEvent; Email Address = {EM}
+U: Only a Draft is saved; nothing is sent; Cleanup: delete the Draft (QA-owned).
+S: @newev
+S: Open "Broadcast Template".
+S: Select "AI_QA_TEST_TPL_20261122_TokEvent".
+S: Click "Next" on "Details".
+S: Type "{EM}" in "Email Address" and press Enter.
+S: Click "Save as Draft".
+S: Open the Draft row and read its Title, Subtitle and Message.
+E: 1. NEEDS CLARIFICATION: Q-053 - the QA lead states that tokens are applied when the Event item is created (CLAR-BT-003), so the Draft should show "Operational Alert" and "This is a Normal Operational notification from <workspace name>."; the stage at which the Event resolves tokens (Review, Save as Draft, Send) was not probed (Events Review showed them unresolved).
+Src: CLAR-BT-003, D2 | sec 12
+AE: 1=CLAR-BT-003
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The Draft text is readable; the stage and the exact resolved text need confirmation.
+SR: Tokens are the reason templates exist; Events built from them must show the applied text.
+Q: Q-053
+CL: Delete the Draft created in this case (QA-owned).
+X: Statement: CLAR-BT-003 (QA lead 2026-11-22). Not probed: no Event Draft was created in the probe round.
+
+
+@@ Broadcast Template list - Layout and toolbar: the rows below contain the Layout and toolbar test cases (probed on build 1199, 2026-11-22)
+
+## High | UI | Verify the Broadcast Templates list shows its search field, Filter button, New Broadcast Template button, Show/Hide Columns icon and column headers
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; no row selected
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Read the toolbar and the table header
+E: 1. The toolbar shows the search field "Search by name or description", the "Filter" button and the "New Broadcast Template" (+) button.
+E: 2. The table header shows "Name", "Description" and "Created" and the Show/Hide Columns icon.
+Src: L1, CLAR-BT-001 | sec 12
+AE: 1=L1; 2=L1
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L1 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | UI | Verify a 600-character Template Name leaves Description and Created reachable by horizontal scroll
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; existing template AI_QA_TEST_TPL_BIS_C_20261117 with a 600-character Name
+I: Template = AI_QA_TEST_TPL_BIS_C_20261117 (600-character Name)
+U: Cleanup: None - read-only.
+S: @tpl
+S: Compare the width of the table with the width of the window (scroll width greater than client width)
+S: Scroll the table horizontally to the right
+E: 1. The table becomes wider than the window and scrolls horizontally.
+E: 2. The "Description" and "Created" values of that row are reachable by scrolling and the toolbar and the paginator stay inside the window.
+Src: L1, CLAR-BT-001 | sec 12
+AE: 1=L1; 2=L1
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Layout claim: confirm with a measured scroll width or a full-scale screenshot, otherwise NOT TESTED.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L1 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Low | UI | Verify the overflow menu of the list offers Favorite
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the three-dot overflow menu in the page header
+E: 1. The menu offers "Favorite". The toggle itself is covered by TC-BTPL-210.
+Src: L1, CLAR-BT-001 | sec 12
+AE: 1=L1
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Favorite was not toggled in the probe (it changes the user's favorites).
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L1 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+
+@@ Broadcast Template list - Search behaviour: the rows below contain the Search behaviour test cases (probed on build 1199, 2026-11-22)
+
+## Medium | UI | Verify the search field placeholder reads Search by name or description
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Read the placeholder of the search field
+E: 1. The placeholder reads "Search by name or description".
+Src: L1, CLAR-BT-001 | sec 12
+AE: 1=L1
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L1 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | Filter | Verify search matches text inside a Name, not only its start
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; existing templates "Copy of AI_QA_TEST_QA_Broadcast_A_20261026_1354_Q (3)", "(5)" and "(7)"
+I: Search text = of AI_QA
+U: Cleanup: None - read-only.
+S: @tpl
+S: Type "of AI_QA" into the search field
+S: Wait until the list finishes loading
+E: 1. Only templates whose Name or Description contains "of AI_QA" are listed, including the three "Copy of AI_QA_TEST_QA_Broadcast_A_20261026_1354_Q" copies (3 rows at the time of the probe).
+E: 2. The paginator shows "1 - 3 of 3".
+Src: L5, CLAR-BT-001 | sec 12
+AE: 1=L5; 2=L5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Counts are as of 2026-11-22; compare the matching rule, not the exact count.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | Filter | Verify search matches text that exists only in the Description
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; existing template "Vu Template - Test Replacement Token" with Description "Replacement Token"
+I: Search text = Replacement Token
+U: Cleanup: None - read-only.
+S: @tpl
+S: Type "Replacement Token" into the search field
+S: Wait until the list finishes loading
+E: 1. "Vu Template - Test Replacement Token" is listed and the paginator shows "1 - 1 of 1".
+Src: L5, CLAR-BT-001 | sec 12
+AE: 1=L5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Name does not contain the searched text, so the match is on the Description.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Filter | Verify a search issued from a later page returns to page 1
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 5; more than 20 templates
+I: Page size = 5; search text = copy
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click "Next page" three times until the paginator shows "16 - 20"
+S: Type "copy" into the search field
+E: 1. The list shows the first page of the results ("1 - 5 of 8" at the time of the probe), not page 4.
+Src: L5, CLAR-BT-001 | sec 12
+AE: 1=L5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Restore the page size to 10 afterwards.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5 (build 5.0.0.1199, 2026-11-22). Restore page size 10 and clear the search.
+CL: None - read-only
+
+## Medium | Functional | Verify search keeps the current sort and page size
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Sort = Name ascending; page size = 5; search text = copy
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click the "Name" header once
+S: Type "copy" into the search field
+E: 1. The "Name" header still shows the ascending indicator and the paginator still uses 5 rows per page ("1 - 5 of 8").
+Src: L5, CLAR-BT-001 | sec 12
+AE: 1=L5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Restore sort Created descending and page size 10 afterwards.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5 (build 5.0.0.1199, 2026-11-22). Restore sort and page size.
+CL: None - read-only
+
+## High | UI | Verify a search with no match shows the No results found empty state
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = ZZQ_NO_TEMPLATE_9876
+U: Cleanup: None - read-only.
+S: @tpl
+S: Type "ZZQ_NO_TEMPLATE_9876" into the search field
+S: Wait until the list finishes loading
+E: 1. The list shows "No results found" and "Try adjusting your search or filter options to find what you're looking for." with a "Clear Filters" button.
+E: 2. The paginator shows "0 of 0".
+Src: L5, CLAR-BT-001 | sec 12
+AE: 1=L5; 2=L5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: This is the no-match state; the empty-workspace state is covered by TC-BTPL-004.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify Clear Filters in the empty state clears the search and keeps sort and page size
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 5; Name sort ascending
+I: Search text = ZZQ_NO_TEMPLATE_9876
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click the "Name" header once
+S: Type "ZZQ_NO_TEMPLATE_9876" into the search field
+S: Click "Clear Filters"
+E: 1. The search field is empty and the list shows "1 - 5 of 94" (all templates).
+E: 2. The "Name" header still shows the ascending indicator and the page size is still 5.
+Src: L5, CLAR-BT-001 | sec 12
+AE: 1=L5; 2=L5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Restore sort Created descending and page size 10 afterwards.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5 (build 5.0.0.1199, 2026-11-22). Restore sort and page size.
+CL: None - read-only
+
+## Medium | Functional | Verify the Clear icon of the search field clears only the search text
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = vu; Created = 2026/11/17 to 2026/11/17
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 17 November 2026
+S: Choose 17 November 2026 again as the end date
+S: Type "vu" into the search field
+S: Click the Clear icon in the search field
+E: 1. The search field is empty, the Created filter 2026/11/17 stays applied and the list shows the two templates created that day.
+Src: L5, L6, CLAR-BT-001 | sec 12
+AE: 1=L5, L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5, L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+## Low | Functional | Verify a search text with an apostrophe returns a result state without an error
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = it's
+U: Cleanup: None - read-only.
+S: @tpl
+S: Type "it's" into the search field
+S: Wait until the list finishes loading
+E: 1. The list finishes loading and shows either matching templates or the "No results found" state; no error is displayed and the search field stays usable.
+Src: L5, CLAR-BT-001 | sec 12
+AE: 1=L5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Events bug 163543 (apostrophe search never returns) is a different list; this case checks the template list only.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify the search text is not remembered after reloading the page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = copy
+U: Cleanup: None - read-only.
+S: @tpl
+S: Type "copy" into the search field
+S: Reload the page
+E: 1. After the reload the search field is empty and the list shows all templates ("1 - 10 of 94").
+Src: L2, CLAR-BT-001 | sec 12
+AE: 1=L2
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L2 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Filter | Verify the search also matches the Description when the Description column is hidden
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; existing template "Vu Template - Test Replacement Token"
+I: Search text = Replacement Token; Description column hidden
+U: Restore the Description column.
+S: @tpl
+S: Open Show/Hide Columns, untick "Description" and click "OK"
+S: Type "Replacement Token" into the search field
+E: 1. NEEDS CLARIFICATION: Q-049 - it is not known whether the search still matches a hidden Description column.
+Src: L5, L8, CLAR-BT-001 | sec 12
+AE: 1=L5, L8
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection. The expected result is not approved.
+Q: Q-049
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5, L8 (build 5.0.0.1199, 2026-11-22). Restore the Description column afterwards.
+CL: Restore the Description column.
+
+## Medium | Filter | Verify the search text and the date filter are applied together
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; existing copies created 2026/11/13
+I: Search text = copy; Created start date = 2026/11/13
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 13 November 2026
+S: Type "copy" into the search field
+E: 1. Only templates whose Name or Description contains "copy" AND that were created on or after 2026/11/13 are listed (3 rows at the time of the probe).
+E: 2. The toolbar shows "1 filter applied" (the search is not counted as a filter).
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6; 2=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+
+@@ Broadcast Template list - Sorting: the rows below contain the Sorting test cases (probed on build 1199, 2026-11-22)
+
+## High | Functional | Verify the first click on the Name header sorts ascending without regard to case
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Name" header once
+S: Read the first ten Names
+E: 1. The "Name" header shows the ascending indicator and the Names run in ascending order ignoring case, with names starting with digits before letters.
+Src: L3, CLAR-BT-001 | sec 12
+AE: 1=L3
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Compare the ordering rule; names differ per workspace.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## High | Functional | Verify the second click on the Name header sorts descending without regard to case
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Name" header twice
+S: Read the first ten Names
+E: 1. The "Name" header shows the descending indicator and the Names run in descending order ignoring case (for example "vu test upload pdf" before "Vu Test Recipient").
+Src: L3, CLAR-BT-001 | sec 12
+AE: 1=L3
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## Medium | Functional | Verify the third click on the Name header returns to ascending, with no unsorted state
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Name" header three times
+S: Read the header indicator and the first Name
+E: 1. The "Name" header shows the ascending indicator again and the list is in ascending order; no state without a sort indicator appears.
+Src: L3, CLAR-BT-001 | sec 12
+AE: 1=L3
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## High | Functional | Verify the Description header sorts blank Descriptions first when ascending and last when descending
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Description" header once and read the first rows
+S: Click the "Description" header again and read the first rows
+E: 1. Ascending: rows with a blank Description are listed first, then the Descriptions in ascending order ignoring case.
+E: 2. Descending: rows with a Description come first in descending order and the blank Descriptions are last.
+Src: L3, CLAR-BT-001 | sec 12
+AE: 1=L3; 2=L3
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## High | Functional | Verify the Created header sorts oldest first when ascending and newest first when descending
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Created" header once and read the first Created values
+S: Click the "Created" header again and read the first Created values
+E: 1. Ascending: the oldest Created dates come first (2026/09/02 at the time of the probe).
+E: 2. Descending: the newest Created dates come first (the list starts with the most recently created template).
+Src: L3, CLAR-BT-001 | sec 12
+AE: 1=L3; 2=L3
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3 (build 5.0.0.1199, 2026-11-22). Leave sort Created descending.
+CL: None - read-only
+
+## Medium | Functional | Verify sorting another column makes it ascending and clears the previous indicator
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Name" header twice
+S: Click the "Description" header once
+E: 1. Only the "Description" header shows an indicator and it is ascending; the "Name" header has no indicator.
+Src: L3, CLAR-BT-001 | sec 12
+AE: 1=L3
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## Medium | Functional | Verify the sort order is remembered after reloading the page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Sort = Name ascending
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Name" header once
+S: Reload the page
+E: 1. After the reload the "Name" header still shows the ascending indicator and the list is still in Name order.
+Src: L2, CLAR-BT-001 | sec 12
+AE: 1=L2
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Remembered per user; restore sort Created descending afterwards.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L2 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## Medium | Functional | Verify sorting keeps the current page number
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 5
+I: Page size = 5; page = 3
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click "Next page" twice (paginator "11 - 15")
+S: Click the "Name" header once
+E: 1. The paginator still shows "11 - 15 of 94" and the rows are the 11th to 15th templates of the new order.
+Src: L4, CLAR-BT-001 | sec 12
+AE: 1=L4
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Observed behaviour; whether the page should reset is Q-048.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L4 (build 5.0.0.1199, 2026-11-22). Restore sort and page size.
+CL: None - read-only
+
+## Medium | Functional | Verify sorting clears the row selection
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: One row selected
+U: Cleanup: None - read-only.
+S: @tpl
+S: Tick the checkbox of the first row
+S: Click the "Name" header
+E: 1. No row is selected and the toolbar shows the search field and "New Broadcast Template" again.
+Src: L4, L9, CLAR-BT-001 | sec 12
+AE: 1=L4, L9
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L4, L9 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## Medium | Functional | Verify the sort order continues across pages
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 10
+I: Sort = Name descending
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Name" header twice
+S: Read the last Name of page 1
+S: Click "Next page"
+S: Read the first Name of page 2
+E: 1. The first Name of page 2 follows the last Name of page 1 in descending order (the sort covers all templates, not only the visible page).
+Src: L3, L7, CLAR-BT-001 | sec 12
+AE: 1=L3, L7
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Derived from the observed sort rule and paging.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3, L7 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending.
+CL: None - read-only
+
+## Medium | Functional | Verify sorting applies to the search results
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = copy; sort = Name ascending
+U: Cleanup: None - read-only.
+S: @tpl
+S: Type "copy" into the search field
+S: Click the "Name" header once
+E: 1. The 8 matching templates are listed in ascending Name order and the paginator still shows the result count.
+Src: L3, L5, CLAR-BT-001 | sec 12
+AE: 1=L3, L5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Derived from L3 and L5.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3, L5 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending and clear the search.
+CL: None - read-only
+
+## Low | UI | Verify the order of templates created on the same day
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; existing templates "vu list count" and "ban test template", both created 2026/11/17
+I: Sort = Created descending
+U: Cleanup: None - read-only.
+S: @tpl
+S: Read the order of "vu list count" and "ban test template"
+E: 1. NEEDS CLARIFICATION: Q-046 - on the observed list "vu list count" comes before "ban test template" (not Name order), so same-day ties appear to follow the full creation time, which the list does not show. TC-BTPL-202 expects Name ascending for identical Created values.
+Src: L3, CLAR-BT-001 | sec 12
+AE: 1=L3
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection. The expected result is not approved.
+Q: Q-046
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3 (build 5.0.0.1199, 2026-11-22). Q-046 asks whether the tie rule is defined.
+CL: None - read-only
+
+## Medium | Functional | Verify the sort stays when the sorted column is hidden
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Sort = Created descending; Created column hidden
+U: Restore the Created column.
+S: @tpl
+S: Open Show/Hide Columns, untick "Created" and click "OK"
+S: Read the order of the rows
+E: 1. NEEDS CLARIFICATION: Q-049 - it is not known whether the list keeps ordering by the hidden Created column or falls back to another order.
+Src: L8, CLAR-BT-001 | sec 12
+AE: 1=L8
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection. The expected result is not approved.
+Q: Q-049
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L8 (build 5.0.0.1199, 2026-11-22). Restore the Created column afterwards.
+CL: Restore the Created column.
+
+
+@@ Broadcast Template list - Paging: the rows below contain the Paging test cases (probed on build 1199, 2026-11-22)
+
+## High | UI | Verify the items per page list offers 5, 10, 25, 50, 100 and 250
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list
+E: 1. The list offers exactly 5, 10, 25, 50, 100 and 250.
+Src: L7, CLAR-BT-001 | sec 12
+AE: 1=L7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L7 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | UI | Verify the default items per page is 10 for a user who never changed it
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; a user profile that never changed the page size
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Read the items per page value and the paginator label
+E: 1. NEEDS CLARIFICATION: Q-050 - the page size is remembered per user, so the factory default could not be read on the used QA account. The used account showed 10 and "1 - 10 of 94".
+Src: L2, L7, CLAR-BT-001 | sec 12
+AE: 1=L2, L7
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection. The expected result is not approved.
+Q: Q-050
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L2, L7 (build 5.0.0.1199, 2026-11-22). Use a new user or profile (rule default-values-fresh-item).
+CL: None - read-only
+
+## High | Functional | Verify Next page and Previous page move by the page size and update the range label
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 10
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Next page" and read the paginator
+S: Click "Next page" and read the paginator
+S: Click "Previous page" and read the paginator
+E: 1. After the first Next the label reads "11 - 20 of 94", after the second "21 - 30 of 94", after Previous "11 - 20 of 94", each page showing 10 rows.
+Src: L7, CLAR-BT-001 | sec 12
+AE: 1=L7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L7 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | Functional | Verify Last page shows the remaining rows and First page returns to the start
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 10; 94 templates
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Last page" and read the paginator and the number of rows
+S: Click "First page" and read the paginator
+E: 1. Last page: the label reads "91 - 94 of 94" and 4 rows are shown (the remainder).
+E: 2. First page: the label reads "1 - 10 of 94" and 10 rows are shown.
+Src: L7, CLAR-BT-001 | sec 12
+AE: 1=L7; 2=L7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Total and remainder depend on the number of templates at run time.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L7 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | UI | Verify First page and Previous page are disabled on page 1 and Next page and Last page on the last page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Read the state of the four paging buttons on page 1
+S: Click "Last page" and read the state of the four paging buttons
+E: 1. On page 1 "First page" and "Previous page" are disabled and "Next page" and "Last page" are enabled.
+E: 2. On the last page "Next page" and "Last page" are disabled and "First page" and "Previous page" are enabled.
+Src: L7, CLAR-BT-001 | sec 12
+AE: 1=L7; 2=L7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L7 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify changing the page size from a later page returns to page 1
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 10
+I: Page = 3; new page size = 25
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Next page" twice (paginator "21 - 30")
+S: Open the items per page list and select "25"
+E: 1. The paginator shows "1 - 25 of 94" and the first row is the first template of the current order.
+Src: L7, CLAR-BT-001 | sec 12
+AE: 1=L7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Restore page size 10 afterwards.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L7 (build 5.0.0.1199, 2026-11-22). Restore page size 10.
+CL: None - read-only
+
+## Medium | Functional | Verify the page size is remembered after reloading the page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Page size = 5
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Reload the page
+E: 1. After the reload the page size is still 5 ("1 - 5 of 94").
+Src: L2, CLAR-BT-001 | sec 12
+AE: 1=L2
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Restore page size 10 afterwards.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L2 (build 5.0.0.1199, 2026-11-22). Restore page size 10.
+CL: None - read-only
+
+## Medium | Functional | Verify a page size larger than the number of templates shows all templates on one page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; 94 templates
+I: Page size = 250
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "250"
+E: 1. The paginator shows "1 - 94 of 94", all templates are listed and "Next page" and "Last page" are disabled.
+Src: L7, CLAR-BT-001 | sec 12
+AE: 1=L7
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Derived from the observed label rule; 250 was not selected in the probe.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L7 (build 5.0.0.1199, 2026-11-22). Restore page size 10.
+CL: None - read-only
+
+## Medium | Functional | Verify paging works inside a filtered result
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 5
+I: Search text = copy (8 results); page size = 5
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Type "copy" into the search field
+S: Click "Next page"
+E: 1. The label reads "1 - 5 of 8" first and "6 - 8 of 8" after Next page, with 3 rows on the second page.
+Src: L5, L7, CLAR-BT-001 | sec 12
+AE: 1=L5, L7
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Derived from L5 (first page observed) and L7.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5, L7 (build 5.0.0.1199, 2026-11-22). Restore page size 10 and clear the search.
+CL: None - read-only
+
+## Low | Functional | Verify changing the page clears the row selection
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Header checkbox selected
+U: Cleanup: None - read-only.
+S: @tpl
+S: Tick the header checkbox
+S: Click "Next page"
+E: 1. No row is selected on the next page and the toolbar shows the search field and "New Broadcast Template".
+Src: L9, CLAR-BT-001 | sec 12
+AE: 1=L9
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L9 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+
+@@ Broadcast Template list - Created date filter: the rows below contain the Created date filter test cases (probed on build 1199, 2026-11-22)
+
+## High | UI | Verify the Filter panel shows the Created group with Start date, End date and a calendar
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+E: 1. The panel titled "Filters" shows the group "Created" with "Start date" and "End date" fields and a calendar icon.
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify the date fields accept dates only from the calendar
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Typed text = 2026/11/17
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field
+S: Type "2026/11/17"
+E: 1. The calendar opens; the typed text is not entered in the field and no filter is applied until a day is chosen in the calendar.
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | Filter | Verify one chosen day lists only the templates created that day
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; existing templates "ban test template" and "vu list count" created 2026/11/17
+I: Created = 2026/11/17 to 2026/11/17
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 17 November 2026
+S: Choose 17 November 2026 again
+E: 1. The list shows "ban test template" and "vu list count" only ("1 - 2 of 2" at the time of the probe), each with Created 2026/11/17.
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+## High | Filter | Verify a Start date alone lists templates created on or after that day
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; templates created 2026/11/17 and 2026/11/18
+I: Created start = 2026/11/17
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 17 November 2026
+E: 1. Only templates created on or after 2026/11/17 are listed ("1 - 4 of 4" at the time of the probe, before any later template is created).
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+## Medium | Filter | Verify the range includes both the start day and the end day
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; two templates created 2026/11/16 and two created 2026/11/17
+I: Created = 2026/11/16 to 2026/11/17
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 16 November 2026
+S: Choose 17 November 2026 as the end date
+E: 1. The list shows the two templates created on 2026/11/16 and the two created on 2026/11/17 (4 rows).
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Single-day and start-only results were observed; this combined range is derived.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+## Medium | Functional | Verify choosing an earlier day after a start day moves the Start date and leaves the End date empty
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Start = 2026/11/17, then 2026/11/16
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 17 November 2026
+S: Choose 16 November 2026
+E: 1. "Start date" shows 2026/11/16 and "End date" stays empty; the list shows the templates created on or after 2026/11/16 (6 rows at the time of the probe). TC-BTPL-201 expects a different result for an End date earlier than the Start date; see Q-047.
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Observed on the calendar flow only.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+## Medium | UI | Verify the filter indicators after a Created range is applied
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Created = 2026/11/17 to 2026/11/17
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 17 November 2026
+S: Choose 17 November 2026 again
+E: 1. The panel title reads "Filters (1)" with "Clear All"; the group reads "Created (1)" with "Clear"; the toolbar reads "1 filter applied".
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+## Medium | Functional | Verify Clear All removes the date filter and the search text
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = vu; Created = 2026/11/17
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 17 November 2026
+S: Type "vu" into the search field
+S: Click "Clear All" in the Filters panel
+E: 1. The search field is empty, the date fields are empty, the toolbar no longer shows "1 filter applied" and the list shows "1 - 10 of 94".
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify the Clear link of the Created group removes only the date filter
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = vu; Created = 2026/11/17
+U: Clear All afterwards.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 17 November 2026
+S: Type "vu" into the search field
+S: Click "Clear" next to "Created (1)"
+E: 1. NEEDS CLARIFICATION: Q-051 - the Clear link of the Created group was not exercised in the probe; it is expected to remove the date filter and keep the search text.
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection. The expected result is not approved.
+Q: Q-051
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22).
+CL: Clear All afterwards.
+
+## Medium | Functional | Verify applying a date filter from a later page returns to page 1
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 5
+I: Page = 2; Created start = 2026/11/13
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click "Next page"
+S: Click "Filter"
+S: Click the "Start date" field and choose 13 November 2026
+E: 1. The paginator shows "1 - 5 of 9" (the first page of the filtered list).
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Result count as of 2026-11-22.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Restore page size 10 and Clear All.
+CL: None - read-only
+
+## Medium | Filter | Verify a Created range with no templates shows the No results found state
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; earliest template created 2026/09/02
+I: Created = 2026/09/01 to 2026/09/01
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 1 September 2026
+S: Choose 1 September 2026 again
+E: 1. The list shows "No results found" with "Clear Filters" and the paginator shows "0 of 0".
+Src: L5, L6, CLAR-BT-001 | sec 12
+AE: 1=L5, L6
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Derived from the empty state observed for a search with no match; no template exists before 2026/09/02.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5, L6 (build 5.0.0.1199, 2026-11-22). Clear All afterwards.
+CL: None - read-only
+
+## Low | Functional | Verify the date filter is not remembered after reloading the page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Created start = 2026/11/16
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Filter"
+S: Click the "Start date" field and choose 16 November 2026
+S: Reload the page
+E: 1. After the reload no filter is applied and the list shows "1 - 10 of 94".
+Src: L2, CLAR-BT-001 | sec 12
+AE: 1=L2
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L2 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify the date filter keeps the current sort and page size
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Sort = Name ascending; Created start = 2026/11/13
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the "Name" header once
+S: Click "Filter"
+S: Click the "Start date" field and choose 13 November 2026
+E: 1. The "Name" header still shows the ascending indicator and the 9 filtered templates are listed in ascending Name order.
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending and Clear All.
+CL: None - read-only
+
+
+@@ Broadcast Template list - Columns and selection: the rows below contain the Columns and selection test cases (probed on build 1199, 2026-11-22)
+
+## Medium | UI | Verify Show/Hide Columns shows Select All, the three columns, Cancel and OK
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the Show/Hide Columns icon
+E: 1. The panel lists "Select All", "Name", "Description" and "Created" (all ticked) and the buttons "Cancel" and "OK".
+Src: L8, CLAR-BT-001 | sec 12
+AE: 1=L8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: TC-BTPL-216 covers the column set; this case adds Select All and the buttons.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L8 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify unticking Description and Created and choosing OK leaves only the Name column
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Description and Created unticked
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the Show/Hide Columns icon
+S: Untick "Description"
+S: Untick "Created"
+S: Click "OK"
+E: 1. The table shows only the "Name" column.
+Src: L8, CLAR-BT-001 | sec 12
+AE: 1=L8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L8 (build 5.0.0.1199, 2026-11-22). Restore all columns.
+CL: None - read-only
+
+## Medium | Validation | Verify OK is disabled while every column is unticked
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: All columns unticked
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the Show/Hide Columns icon
+S: Untick "Select All"
+E: 1. All columns are unticked and the "OK" button is disabled; no message is shown.
+Src: L8, CLAR-BT-001 | sec 12
+AE: 1=L8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Refines TC-BTPL-217 (at least one column stays visible).
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L8 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | UI | Verify Select All toggles every column and shows a partial state
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the Show/Hide Columns icon
+S: Untick "Created"
+S: Read "Select All"
+S: Tick "Select All"
+E: 1. After unticking "Created" "Select All" shows the partial (indeterminate) state; after ticking "Select All" all three columns are ticked.
+Src: L8, CLAR-BT-001 | sec 12
+AE: 1=L8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L8 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | Functional | Verify Cancel in Show/Hide Columns discards the changes
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Created unticked, then Cancel
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the Show/Hide Columns icon
+S: Untick "Created"
+S: Click "Cancel"
+E: 1. The panel closes and the table still shows "Name", "Description" and "Created".
+Src: L8, CLAR-BT-001 | sec 12
+AE: 1=L8
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection. The expected result is not approved.
+Q: Q-051
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L8 (build 5.0.0.1199, 2026-11-22). Cancel with no changes was observed; the discard of a change was not.
+CL: None - read-only
+
+## Medium | Functional | Verify hidden columns stay hidden after reloading the page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Description and Created unticked
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click the Show/Hide Columns icon
+S: Untick "Description" and "Created" and click "OK"
+S: Reload the page
+E: 1. After the reload the table still shows only the "Name" column.
+Src: L8, CLAR-BT-001 | sec 12
+AE: 1=L8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Remembered per user; restore all columns afterwards.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L8 (build 5.0.0.1199, 2026-11-22). Restore all columns.
+CL: None - read-only
+
+## High | Functional | Verify the header checkbox selects every row of the current page
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; page size 10
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Tick the header checkbox
+E: 1. All 10 rows of the page are ticked and the toolbar reads "10 items selected".
+Src: L9, CLAR-BT-001 | sec 12
+AE: 1=L9
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L9 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | UI | Verify one selected row shows the Edit Broadcast Template, Make a Copy and Delete actions
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: One row ticked
+U: Cleanup: None - read-only.
+S: @tpl
+S: Tick the checkbox of the first row
+E: 1. The toolbar reads "1 item selected" and shows "Edit Broadcast Template", "Make a Copy" and "Delete"; the search field and "New Broadcast Template" are hidden.
+Src: L9, CLAR-BT-001 | sec 12
+AE: 1=L9
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Refines TC-BTPL-006, which lists Edit and Delete only.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L9 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | UI | Verify two or more selected rows show the count and no action buttons
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Two rows ticked
+U: Cleanup: None - read-only.
+S: @tpl
+S: Tick the checkbox of the first row
+S: Tick the checkbox of the second row
+E: 1. The toolbar reads "2 items selected" and no "Edit Broadcast Template", "Make a Copy" or "Delete" action is offered (no bulk delete).
+Src: L9, CLAR-BT-001 | sec 12
+AE: 1=L9
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Refines TC-BTPL-009.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L9 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## Medium | UI | Verify unticking every row restores the search field and New Broadcast Template
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: One row ticked, then unticked
+U: Cleanup: None - read-only.
+S: @tpl
+S: Tick the checkbox of the first row
+S: Untick the same checkbox
+E: 1. The toolbar shows the search field and "New Broadcast Template" again and no "item selected" text.
+Src: L9, CLAR-BT-001 | sec 12
+AE: 1=L9
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L9 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+
+@@ Broadcast Template list - Row actions: the rows below contain the Row actions test cases (probed on build 1199, 2026-11-22)
+
+## High | UI | Verify the row Quick Actions menu lists Edit Broadcast Template, Make a Copy and Delete
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: None
+U: Cleanup: None - read-only.
+S: @tpl
+S: Click "Quick Actions" on the first row
+E: 1. The menu lists "Edit Broadcast Template", "Make a Copy" and "Delete" (Delete in red). Refines TC-BTPL-021, which lists the first two only.
+Src: L10, CLAR-BT-001 | sec 12
+AE: 1=L10
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L10 (build 5.0.0.1199, 2026-11-22).
+CL: None - read-only
+
+## High | Lifecycle | Verify Make a Copy of a template never copied before names the copy with the suffix (1)
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; template AI_QA_TEST_TPL_20261122_CopyName (new, never copied)
+I: Source Name = AI_QA_TEST_TPL_20261122_CopyName
+U: Cleanup: None - read-only.
+S: @tpl
+S: Create or select the QA-owned template "AI_QA_TEST_TPL_20261122_CopyName"
+S: Click "Quick Actions" on it
+S: Click "Make a Copy"
+E: 1. A new row "Copy of AI_QA_TEST_TPL_20261122_CopyName (1)" is created at once, with no dialog, and is listed first under the default Created descending order. TC-BTPL-023 and TC-BTPL-203 expect the first copy without a suffix; see Q-052.
+Src: L11, CLAR-BT-001 | sec 12
+AE: 1=L11
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Observed on a never copied template; existing copies in this workspace carry (3), (5), (7).
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L11 (build 5.0.0.1199, 2026-11-22). Delete the copy and the source (QA-owned).
+CL: None - read-only
+
+
+@@ Broadcast Template list - Combined controls: the rows below contain the Combined controls test cases (search, date filter, sort, paging and columns crossed, probed on build 1199, 2026-11-22)
+
+## High | Functional | Verify search, date filter, sort and page size work together
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts; three copies created 2026/11/13
+I: Search text = copy; Created start = 2026/11/13; sort = Name descending; page size = 5
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click the "Name" header twice
+S: Click "Filter"
+S: Click the "Start date" field and choose 13 November 2026
+S: Type "copy" into the search field
+E: 1. The list shows the three copies "Copy of AI_QA_TEST_TPL ... (7)", "(5)" and "(3)" in descending Name order, the paginator shows "1 - 3 of 3" and the toolbar shows "1 filter applied".
+Src: L3, L5, L6, L7, CLAR-BT-001 | sec 12
+AE: 1=L3, L5, L6, L7
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+SR: Core behaviour of the Broadcast Templates list, used by every template management task.
+Q: Single controls were observed; the four-way combination is derived.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L3, L5, L6, L7 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending, page size 10, then Clear All.
+CL: None - read-only
+
+## Medium | Functional | Verify Clear All keeps the sort and the page size
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Sort = Name ascending; page size = 5; Created start = 2026/11/13
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click the "Name" header once
+S: Click "Filter"
+S: Click the "Start date" field and choose 13 November 2026
+S: Click "Clear All"
+E: 1. The filter is removed ("1 - 5 of 94") and the "Name" header still shows the ascending indicator with page size 5.
+Src: L6, CLAR-BT-001 | sec 12
+AE: 1=L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L6 (build 5.0.0.1199, 2026-11-22). Restore sort Created descending and page size 10.
+CL: None - read-only
+
+## Medium | Functional | Verify a reload resets the search and the date filter but keeps sort, page size and columns
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Sort = Name ascending; page size = 5; Created start = 2026/11/16; search text = copy
+U: Cleanup: None - read-only.
+S: @tpl
+S: Open the items per page list and select "5"
+S: Click the "Name" header once
+S: Click "Filter"
+S: Click the "Start date" field and choose 16 November 2026
+S: Type "copy" into the search field
+S: Reload the page
+E: 1. After the reload the search field is empty and no filter is applied, while the "Name" ascending sort and page size 5 remain.
+Src: L2, CLAR-BT-001 | sec 12
+AE: 1=L2
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Restore sort Created descending and page size 10.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L2 (build 5.0.0.1199, 2026-11-22). Restore sort and page size.
+CL: None - read-only
+
+## Medium | Functional | Verify the result counter follows the search and the date filter
+R: Broadcast Templates list (existing QA workspace templates; nothing is created unless the case says so)
+C: Workspace Settings > Templates > Broadcasts
+I: Search text = copy; Created start = 2026/11/13
+U: Cleanup: None - read-only.
+S: @tpl
+S: Type "copy" into the search field and read the paginator
+S: Click "Filter"
+S: Click the "Start date" field and choose 13 November 2026
+S: Read the paginator
+E: 1. After the search alone the paginator shows "1 - 8 of 8" (page size 10); after adding the date filter it shows "1 - 3 of 3".
+Src: L5, L6, CLAR-BT-001 | sec 12
+AE: 1=L5, L6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The visible result can be read from the list DOM without a notification Send; selectors still need inspection.
+Q: Counts as of 2026-11-22.
+X: Evidence: Reports\Broadcast_Templates_List_And_Dialog_Probe_20261122.md L5, L6 (build 5.0.0.1199, 2026-11-22). Clear All.
+CL: None - read-only
+
+

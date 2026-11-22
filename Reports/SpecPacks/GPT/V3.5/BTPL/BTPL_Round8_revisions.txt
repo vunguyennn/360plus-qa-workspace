@@ -1,0 +1,106 @@
+# Round 8 revisions (Claude, 2026-11-22). Evidence: Reports/Broadcast_Templates_List_And_Dialog_Probe_20261122.md (UI probe, build 5.0.0.1199).
+# CLAR-BT-001: observed build behaviour is the Expected Result. CLAR-BT-003 (QA lead 2026-11-22): a template keeps its tokens as text; they are applied when an Event is created from it.
+
+### TC-BTPL-050 | resolved
+Z: resolves to the workspace Name => stays unresolved on Review
+E: 1. The "Review" Title value contains the inserted text "[Workspace Name]" unresolved; the workspace Name is not substituted.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22). SUPERSEDED 2026-11-22: the earlier Expected Result said the Review value resolves the token (R18, B15); a template keeps its tokens.
+
+### TC-BTPL-051 | resolved
+Z: resolves to the selected Category => stays unresolved on Review
+E: 1. The "Review" Subtitle value contains the inserted text "[Category]" unresolved; the selected Category "Operational" is not substituted.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22). SUPERSEDED 2026-11-22: the earlier Expected Result said the Review value resolves the token (R18, B15); a template keeps its tokens.
+
+### TC-BTPL-052 | resolved
+Z: resolves to the selected Priority => stays unresolved on Review
+E: 1. The "Review" Message value contains the inserted text "[Priority]" unresolved; the selected Priority is not substituted.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22). SUPERSEDED 2026-11-22: the earlier Expected Result said the Review value resolves the token (R18, B15); a template keeps its tokens.
+
+### TC-BTPL-023 | resolved
+Z: Copy of AI_QA_TEST_TPL_20261112_CopySource => Copy of AI_QA_TEST_TPL_20261112_CopySource (1)
+N: Clarification: CLAR-BT-001 + probe L11 (build 5.0.0.1199): the first copy of a never copied template is named "Copy of <Name> (1)" and is created at once without a dialog. SUPERSEDED 2026-11-22: the earlier name had no suffix. Second and third copy names stay under Q-052 (TC-BTPL-203).
+
+### TC-BTPL-203 | keep
+E: 1. NEEDS CLARIFICATION: Q-052 - the first copy of a never copied template was observed as "Copy of <Name> (1)" (probe L11), so the sequence is expected to be "(1)", "(2)", "(3)"; the second and third copy names were not probed and existing copies in the workspace carry (3), (5), (7).
+N: Clarification: probe L11 contradicts the earlier Expected Result (first copy without suffix). Kept as Need Verification until Q-052 is answered.
+
+### TC-BTPL-202 | keep
+E: 1. NEEDS CLARIFICATION: Q-046 - on the observed list two templates created on the same day ("vu list count" before "ban test template", 2026/11/17) are not in Name order, so ties seem to follow the full creation time, which the list does not show. Name ascending as the tie-break is not confirmed.
+N: Clarification: probe L3 (build 5.0.0.1199). Kept as Need Verification until Q-046 is answered; see TC-BTPL-348.
+
+### TC-BTPL-201 | keep
+E: 1. NEEDS CLARIFICATION: Q-047 - on the calendar flow, choosing an earlier day after a Start date moved the Start date to the earlier day and left End date empty (TC-BTPL-365); how an End date earlier than the Start date can arise, and whether it is reset to the Start date, was not reproduced.
+N: Clarification: probe L6 (build 5.0.0.1199). Kept as Need Verification until Q-047 is answered.
+
+### TC-BTPL-006 | resolved
+Z: exposes Edit and Delete toolbar actions => exposes Edit Broadcast Template, Make a Copy and Delete toolbar actions
+E: 1. The toolbar reads "1 item selected" and offers "Edit Broadcast Template", "Make a Copy" and "Delete" for exactly one selected template.
+E: 2. The selection checkbox selects the template without opening "Edit Broadcast Template".
+N: Clarification: probe L9 (build 5.0.0.1199, 2026-11-22): the single-row toolbar also offers Make a Copy.
+
+### TC-BTPL-009 | resolved
+Z: Edit and Delete are unavailable => Edit Broadcast Template, Make a Copy and Delete are unavailable
+E: 1. The toolbar reads "2 items selected" and offers no "Edit Broadcast Template", "Make a Copy" or "Delete" action for the two selected templates (no bulk action).
+E: 2. The two rows remain selected without opening the Edit dialog.
+N: Clarification: probe L9 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-021 | resolved
+Z: exposes Edit Broadcast Template and Make a Copy => exposes Edit Broadcast Template, Make a Copy and Delete
+E: 1. The menu contains "Edit Broadcast Template", "Make a Copy" and "Delete" (Delete in red).
+N: Clarification: probe L10 (build 5.0.0.1199, 2026-11-22): Quick Actions also contains Delete.
+
+### TC-BTPL-217 | resolved
+E: 1. With every column unticked in Show/Hide Columns the "OK" button is disabled, so the list cannot enter a zero-column state; at least one of "Name", "Description" or "Created" stays visible.
+N: Clarification: probe L8 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-260 | resolved
+E: 1. Pressing Esc while the question-row menu is open closes the whole "New Broadcast Template" dialog and nothing is saved (the template count is unchanged).
+Z: Open Question(s): Q-044 => Open Question(s): Q-044 (answered by probe D10)
+N: Clarification: CLAR-BT-001 + probe D10 (build 5.0.0.1199, 2026-11-22). Whether the behaviour is intended stays a product question.
+
+### TC-BTPL-261 | resolved
+E: 1. "Details" shows "Provide the details of your broadcast event template" and the labels "Content", "Title", "Subtitle", "Message", "Upload PDF", "Category", "Priority", "Delivery", "Send alerts via", "Activity & Push Notification", "Email", "SMS" and "Response Mode"; no "PDF Attachement (optional)" label is shown.
+E: 2. "Recipients" shows "Add recipients", "Search and add users, AD groups, security roles, smartphones, mobile numbers, or email addresses.", the fields "User or AD Group", "Security Role", "Smartphone", "Mobile Number" and "Email Address", "Search and add predefined recipient lists." with "Recipient List", and "No selected recipients" while the table is empty.
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D4, D5)
+Z: Legacy value: the wording comes from the Events baseline case BASE-572 and was not independently verified in the template dialog. => Observed in the template dialog (probe D4, D5, build 5.0.0.1199, 2026-11-22); differs from the Events baseline BASE-572.
+N: Clarification: CLAR-BT-001 + probe D4, D5 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-262 | resolved
+E: 1. The instruction above the Review sections reads "Please review the details below before sending or scheduling this broadcast."
+Z: Open Question(s): Q-041 => Open Question(s): Q-041 (answered by probe D3)
+N: Clarification: CLAR-BT-001 + probe D3 (build 5.0.0.1199, 2026-11-22): the wording is the same as in the Event dialog.
+
+### TC-BTPL-266 | resolved
+E: 1. The "Review" Event Details show Title "AA[Category]ZZ", Subtitle "BB[Workspace Name]YY" and Message "CC[Priority]XX" with the tokens unresolved.
+Z: Open Question(s): Q-040 => Open Question(s): Q-040 (answered by probe D2)
+Z: Conflict: do not run together with TC-BTPL-050..052 until Q-040 is answered. => Q-040 answered 2026-11-22 (probe D2): TC-BTPL-050..052 were revised to the same unresolved-token expectation.
+N: Clarification: CLAR-BT-003 + probe D2 (build 5.0.0.1199, 2026-11-22).
+
+### TC-BTPL-287 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D9)
+Z: Legacy value: Events baseline case BASE-431; Edit and Remove are also used by TC-BTPL-093 and TC-BTPL-094, but the menu inventory was not independently verified. => Observed in the template dialog (probe D9, build 5.0.0.1199, 2026-11-22): the menu lists Edit and Remove.
+N: Clarification: CLAR-BT-001 + probe D9. The menu lists "Edit" and "Remove".
+E: 1. The menu lists "Edit" and "Remove".
+
+### TC-BTPL-288 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D9)
+Z: Legacy value: Events baseline case BASE-075, not independently verified. => Observed in the template dialog (probe D9, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe D9.
+E: 1. The Quick Actions column header contains no "Quick Action" text.
+
+### TC-BTPL-296 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D7)
+Z: Legacy value: Events baseline case BASE-549 (bug 162487 cited there; state not re-read), not independently verified in the template dialog. => Observed in the template dialog (probe D7, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe D7.
+E: 1. The placeholder reads "Search by Question".
+
+### TC-BTPL-297 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D5)
+Z: Legacy value: Events baseline case BASE-554 (read in a fresh wizard, rule default-values-fresh-item), not independently verified in the template dialog. => Observed in the template dialog (probe D5, fresh new template wizard, build 5.0.0.1199, 2026-11-22).
+N: Clarification: CLAR-BT-001 + probe D5.
+E: 1. Both "Include all workspace users" and "Include all workspace smartphones" are unchecked.
+
+### TC-BTPL-298 | resolved
+Z: Open Question(s): Q-045 => Open Question(s): Q-045 (answered for this case by probe D5)
+N: Clarification: CLAR-BT-001 + probe D5 (build 5.0.0.1199): the User or AD Group and Security Role fields are present and enabled while Include all workspace users is unchecked.
+E: 1. The "User or AD Group" and "Security Role" search fields are enabled while "Include all workspace users" is unchecked.

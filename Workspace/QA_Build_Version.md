@@ -68,3 +68,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 | 2026-11-21 ICT | 5.0.0.1199 | Codex (Avatar > About) | Broadcast Events Wizard and time read-only/cancel probe; no notifications authorized |
 
 - 2026-11-22: 5.0.0.1199 (Avatar > About; Broadcast Events continuation).
+- 2026-11-22: 5.0.0.1199 (Avatar > About; Broadcast Templates list and dialog probe).
