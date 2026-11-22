@@ -462,3 +462,14 @@ QA lead 2026-11-22: observed behavior on the current build is Expected (BA settl
 - Cases resolved from observation: Priority is required (no blank Priority once Category is chosen), Sent Date of a Scheduled event (scheduled delivery time), whitespace-only comment (dash in Details).
 - Not touched: Activity items (OQ-58/59/61) because opening an item or Mark All as Read changes unread state of the shared account; Scheduled-Delete fixture; export content.
 - UI restored: Today range, empty search, page 1, recipients unticked.
+
+## Update 2026-11-22 (c) — Scheduled fixture probes and Activity item click (build 1199)
+
+User authorized (2026-11-22): own Scheduled fixture, one Activity item click, push of the three commits (pushed). QA lead: observed behavior is Expected, within the observed variant.
+- Fixture: AI_QA_TEST_SCHED_20261122_OQ, Test / Drill, Low, Standard Response, Email only to the approved recipient, Review Total 1, scheduled 2026/11/30 10:00 AM Atlantic. No notification sent. Both it and its copy were deleted at the end (ledger updated).
+- OQ-11: Scheduled Quick Actions = Edit, Make a Copy, History, Cancel, Delete; Delete shows the same Confirm as Draft; Cancel kept it; Delete removed it immediately. A Scheduled row click opens the Edit wizard (Cancel and Next, no Save as Draft). Wait-past-schedule no-send check not run.
+- OQ-10: Edit to Administrative / Critical / None kept the schedule; row updated; Review Total stayed 1; History kept one Event Scheduled row showing Category Test / Drill, Priority Low, Response Mode None (mixed snapshot, observed); saved Message kept the earlier resolved wording (Low Test / Drill). Not re-opened after save.
+- OQ-04: Make a Copy of a Scheduled event created a Draft with the same Title, fields, Email-only channels and recipient; original stayed Scheduled.
+- OQ-59: clicking an existing Respond to Broadcast Activity item opened an in-panel detail view (title, message, Category, Priority, response questions); the item lost its unread dot and the bell badge dropped 4 to 3. No response submitted.
+- Sent Date of the new Scheduled row showed the scheduled delivery time (2026/11/30 10:00 AM), consistent with OQ-39.
+- Added cases 629-633; case for Activity click updated. Still NOT TESTED: no-send after deleting a Scheduled event (needs waiting), dynamic recipients at send time (OQ-06), Activity items of other types, Mark All as Read, OQ-61 realtime.
