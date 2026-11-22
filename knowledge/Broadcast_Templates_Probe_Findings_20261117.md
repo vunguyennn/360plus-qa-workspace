@@ -19,3 +19,10 @@ CONFIRMS 4 · NEW 6 · DIFFERS 2
 
 ## CONFIRMS
 - Active Event has `Send Follow-Up` with a Broadcast Template field; Draft row opens Edit; Template wizard steps Info/Details/(Questionnaire)/Recipients/Review.
+
+## Knowledge delta 2026-11-22 (Round 7: shared dialog with Broadcast Events; no UI run, writing round)
+SOURCE: QA lead chat 2026-11-22 (CLAR-BT-002) + Events Spec Pack updates (e)-(w), build 1199. Spec Pack section 11 of `Reports\SpecPacks\Broadcast_Templates_SpecPack.md`.
+- NEW (QA LEAD STATEMENT, not re-observed): the Settings > Templates > Broadcasts dialog and the Alert Center Broadcast Event dialog are one component. Template-only parts: Info step, final Save, no Save as Draft, no Send/Schedule. Events behaviour of the shared steps (Details, Questionnaire, Recipients, Review) is used as the template Expected Result with Basis "Documented + QA derived" (59 cases TC-BTPL-258..316).
+- CONFIRMS: Events Spec Pack 2.2 uses the id prefix `settings-broadcast-event-dialog-`, and ADO bugs 162844 / 162846 are filed for both "Broadcast Template / Broadcast Event List > Questionnaire Mode", which agrees with a shared component.
+- DIFFERS (open, Q-040): Events Review shows inserted tokens literally (AA[Category]ZZ), while Template R18/B15 and TC-BTPL-050..052 expect Review to resolve them. SUPERSEDED: none yet; the three cases are kept as is until the QA lead decides.
+- Still unproven for templates: duplicate Single select options after Save (Q-042), questionnaire limits (Q-043), Esc with a row menu open (Q-044), Review instruction text (Q-041), and the shared-component assumption itself (Q-045).

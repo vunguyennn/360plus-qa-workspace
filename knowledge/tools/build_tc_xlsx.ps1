@@ -63,6 +63,7 @@ foreach ($l in $lines) {
   if ($l -match '^(TOKEN|MACRO):') { continue }
   if ($l -match '^PREFIX:\s*(\S+)') { $prefix = $Matches[1]; continue }
   if ($l -match '^SPEC:\s*(.+)$') { $spec = $Matches[1].Trim(); continue }
+  if ($l -match '^START:\s*(\d+)') { $n = [int]$Matches[1] - 1; continue }   # first case number (for add-on suites merged into an existing workbook)
   if ($l -match '^@@\s*(.+)$') { Flush; $grp = $Matches[1].Trim(); [void]$rows.Add(@($grp, '', '', '', '', '', '', '', '', '')); continue }
   if ($l -match '^##\s*(\w+)\s*\|\s*([\w-]+)\s*\|\s*(.+)$') {
     Flush; $n++

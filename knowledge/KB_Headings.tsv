@@ -494,6 +494,7 @@ knowledge/Broadcast_Templates_Probe_Findings_20261117.md	5	Knowledge delta
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	8	DIFFERS
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	12	NEW
 knowledge/Broadcast_Templates_Probe_Findings_20261117.md	20	CONFIRMS
+knowledge/Broadcast_Templates_Probe_Findings_20261117.md	23	Knowledge delta 2026-11-22 (Round 7: shared dialog with Broadcast Events; no UI run, writing round)
 knowledge/case-studies/CS-001-active-bug-duplication.md	3	Context
 knowledge/case-studies/CS-001-active-bug-duplication.md	6	Original Goal
 knowledge/case-studies/CS-001-active-bug-duplication.md	9	Observed Problem
@@ -1385,6 +1386,8 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	237	8. Coverage checklist
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	241	9. Test case candidates
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	263	10. QA knowledge
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	275	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	282	11. Shared dialog with Broadcast Events (added 2026-11-22, Round 7)
+Reports/SpecPacks/Broadcast_Templates_SpecPack.md	305	Open questions added in Round 7
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open
