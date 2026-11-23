@@ -70,3 +70,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-22: 5.0.0.1199 (Avatar > About; Broadcast Events continuation).
 - 2026-11-22: 5.0.0.1199 (Avatar > About; Broadcast Templates list and dialog probe).
 - 2026-11-23: 5.0.0.1204 (Avatar > About; retest bug 163946 Operational Log Previous Revisions; account Vu Nguyen Testing User 23).
+- 2026-11-23: 5.0.0.1208 (Avatar > About; retest tasks/bugs 163897, 163946, 164020, 164021; account Vu Nguyen Testing User 23).
