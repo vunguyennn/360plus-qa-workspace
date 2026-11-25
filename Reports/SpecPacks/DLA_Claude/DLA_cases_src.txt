@@ -2595,3 +2595,620 @@ AR: Toolbar icons, paginator range and menu items are DOM reads.
 SR: Priority Low; same toolbar content as desktop for this user.
 CL: None - read-only.
 X: Observed on 5.0.0.1211 in the phone-width layout with the restricted QA user (pack 2O); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). N is the Active total of {DB} at the time (7964 on 2026-11-25). The files themselves are covered by the export cases for this user.
+
+@@ Device Log - List controls: the rows below contain the paging, search, filter chip, Date Range and Clear test cases and their crossings (desktop first, then the phone-width layout)
+
+## Medium | Functional | Verify the first view of a device Log shows 20 rows per page and offers the page sizes 5, 10, 20, 25, 50, 100 and 250
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: None.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Read the "Items per page" value and the paginator range.
+S: Click the "Items per page" selector.
+E: 1. After step 5 "Items per page" reads "20" and the range reads "1 - 20 of N" (for example "1 - 20 of 7964").
+E: 2. After step 6 the list offers 5, 10, 20, 25, 50, 100 and 250.
+Src: U19, P36 | sec 2, sec 2P
+AE: 1=P36; 2=P36
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator text and option list are DOM reads.
+SR: Priority Medium; the default page size and the offered sizes.
+CL: None - read-only.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Not a brand-new item: the page size is remembered per device and account, so the default was read on a device whose size had not been changed (default-values-fresh-item).
+
+## Medium | Functional | Verify choosing the page size 10 lists 10 rows and then the list no longer offers 20
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 10.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the "Items per page" selector and choose "10".
+S: Click the "Items per page" selector again.
+E: 1. After step 5 the range reads "1 - 10 of N" and 10 rows are listed.
+E: 2. NEEDS CLARIFICATION: Q-017 - after step 6 the selector lists 5, 10, 25, 50, 100 and 250 and no longer 20 (observed); confirm whether 20 should stay selectable.
+Src: U19, P36 | sec 2, sec 2P
+AE: 1=P36; 2=P36,Q-017
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Range and options are DOM reads.
+SR: Priority Medium; page size choice and the missing default option.
+Q: Q-017
+CL: The page size cannot be set back to 20 (Q-017).
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Defect candidate kept as a question: the default 20 is offered only while it is the selected size.
+
+## Medium | Functional | Verify the chosen page size is kept after a reload and after changing a filter
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 10; Direction = Outgoing.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the "Items per page" selector and choose "10".
+S: Refresh the browser tab (F5).
+S: @filter
+S: Click the "Outgoing" chip in the Direction group.
+E: 1. After step 6 "Items per page" still reads "10".
+E: 2. After step 8 "Items per page" still reads "10" and the range reads "1 - 10 of M".
+Src: U19, P36 | sec 2, sec 2P
+AE: 1=P36; 2=P36
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator text is a DOM read.
+SR: Priority Medium; the page size is remembered per device and account.
+CL: None.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Functional | Verify the paginator buttons and ranges: first and previous disabled on page 1, next and last disabled on the last page
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 10.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the "Items per page" selector and choose "10".
+S: Read the paginator range and the state of the four navigation buttons.
+S: Click the next-page button of the paginator.
+S: Click the last-page button.
+S: Click the previous-page button.
+S: Click the first-page button.
+E: 1. After step 6 the range reads "1 - 10 of N" with first and previous disabled and next and last enabled.
+E: 2. After step 7 the range reads "11 - 20 of N".
+E: 3. After step 8 the range reads "(N - 3) - N of N" (for N = 7964: "7961 - 7964 of 7964"), next and last are disabled and first and previous enabled.
+E: 4. After step 9 the range reads "7951 - 7960 of 7964" (the page before the last).
+E: 5. After step 10 the range reads "1 - 10 of N" with first and previous disabled again.
+Src: U19, P37 | sec 2, sec 2P
+AE: 1=P37; 2=P37; 3=P37; 4=P37; 5=P37
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Range text and button states are DOM reads.
+SR: Priority Medium; basic paging controls.
+CL: None.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Functional | Verify a new search typed on page 2 returns the results from page 1
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 10; page 2; Search = boot.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the "Items per page" selector and choose "10".
+S: Click the next-page button of the paginator.
+S: Type "boot" into "Search".
+E: 1. After step 6 the range reads "11 - 20 of N".
+E: 2. After step 7 the range reads "1 - 5 of 5" (page 1 of the results) and all four paginator buttons are disabled.
+Src: U19, P38 | sec 2, sec 2P
+AE: 1=P37; 2=P38
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Range text and button states are DOM reads.
+SR: Priority High; search must not keep a stale page number.
+CL: Clear the search.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify changing a filter chip from page 2 returns to page 1 and keeps the page size
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 10; page 2; Direction = Outgoing.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the "Items per page" selector and choose "10".
+S: Click the next-page button of the paginator.
+S: @filter
+S: Click the "Outgoing" chip in the Direction group.
+E: 1. After step 6 the range reads "11 - 20 of N".
+E: 2. After step 8 the range reads "1 - 10 of M" (for example "1 - 10 of 326") and "Items per page" still reads "10".
+Src: U19, P38 | sec 2, sec 2P
+AE: 1=P37; 2=P38
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Range text is a DOM read.
+SR: Priority Medium; a filter change resets the page.
+CL: Clear the Direction chip.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Filter | Verify search ignores letter case and spaces around the text and matches part of the text
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Search = boot, BOOT, Boot Comp, "  boot  ".
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Type "boot" into "Search" and read the result count.
+S: Replace the text with "BOOT" and read the result count.
+S: Replace the text with "Boot Comp" and read the result count.
+S: Replace the text with "  boot  " (a space before and after) and read the result count.
+E: 1. After step 5 the range reads "1 - 5 of 5" (rows "Device Boot Completed.").
+E: 2. After steps 6, 7 and 8 the range reads the same value as after step 5 and the same rows are listed.
+Src: B11, B12, P38 | sec 3, sec 2P
+AE: 1=P38; 2=P38
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Result counts are DOM reads.
+SR: Priority High; search matching rules.
+CL: Clear the search.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify search matches the Description, the Type and the time of Created but not the date
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Type chip IP; Search = IP, 6:59, 2026/11/04.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "IP" chip in the Type group.
+S: Read the result count A, then click "Clear" in the Type group.
+S: Type "IP" into "Search" and read the result count B.
+S: Replace the text with "6:59" and read the result count.
+S: Replace the text with "2026/11/04" and read the result count.
+E: 1. After step 8 the count B equals the count A read in step 7 (for example 7947).
+E: 2. After step 9 only rows whose Created time contains 6:59 are listed (for example 7 rows).
+E: 3. After step 10 the grid shows "No results found" because the date is not searched.
+Src: B11, P39 | sec 3, sec 2P
+AE: 1=P39; 2=P39; 3=P39
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Result counts and row times are DOM reads.
+SR: Priority Medium; which columns the search covers.
+CL: Clear the search.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The Created time is shown in the user time zone; the date is shown only in the group header.
+
+## Medium | Filter | Verify a search without a match shows No results found and clearing the search restores the list
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 10; Search = zzzqqq.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the "Items per page" selector and choose "10".
+S: Type "zzzqqq" into "Search".
+S: Click the clear (X) icon in the "Search" box.
+E: 1. After step 6 the grid shows "No results found", the line "Try adjusting your search or filter options to find what you're looking for." and a "Clear Filters" button; no paginator is shown.
+E: 2. After step 7 the list returns with the range "1 - 10 of N" (page 1, page size kept).
+Src: S14, P38 | sec 2A, sec 2P
+AE: 1=S14,P38; 2=P38
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Empty state text and range are DOM reads.
+SR: Priority Medium; empty and restore states of the search.
+CL: None.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify a reload clears the search, the chips and the Date Range and keeps only the Status default
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: IP, Outgoing, Search = queue, then reload.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "IP" chip in the Type group.
+S: Click the "Outgoing" chip in the Direction group.
+S: Type "queue" into "Search".
+S: Refresh the browser tab (F5).
+E: 1. After step 9 "Search" is empty.
+E: 2. After step 9 the filter button reads "1 filter applied" and only "Active" is selected; the Type and Direction groups have no chip selected and Date Range shows "Start date - End date".
+E: 3. After step 9 the list shows all Active rows (for example "1 - 10 of 7964") with the page size unchanged.
+Src: L3, L14, P40 | sec 4, sec 2P
+AE: 1=P40; 2=P40; 3=P40
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field values and chip states are DOM reads.
+SR: Priority Medium; search and filters are not remembered, only the page size is.
+CL: None.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Filter | Verify the Type group allows several chips and combines them with OR
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Type = IP, then IP + Alerts.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "IP" chip in the Type group. Read the result count A.
+S: Click the "Alerts" chip in the Type group. Read the result count B.
+E: 1. After step 6 "IP" is selected and the count A is shown (for example "of 7947").
+E: 2. After step 7 "IP" and "Alerts" are both selected and the count B is larger than A (for example "of 7963", 16 more rows).
+Src: L14, P41 | sec 4, sec 2P
+AE: 1=P41; 2=P41
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Chip states and counts are DOM reads.
+SR: Priority High; multi select inside the Type group (more than 2 chips, rule ui-filter-chips).
+CL: Clear the Type group.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Filter | Verify the Direction group is single select and each choice narrows the list
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Direction = Incoming, then Outgoing.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "Incoming" chip in the Direction group. Read the result count C.
+S: Click the "Outgoing" chip in the Direction group. Read the result count D.
+E: 1. After step 6 only "Incoming" is selected and the count C is shown (for example "of 7622").
+E: 2. After step 7 only "Outgoing" is selected ("Incoming" is no longer selected) and the count D is shown (for example "of 326").
+Src: L14, A9, P41 | sec 1B, sec 4, sec 2P
+AE: 1=P41; 2=A9,P41
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Chip states and counts are DOM reads.
+SR: Priority High; two chips in a group mean single select (rule ui-filter-chips).
+CL: Clear the Direction group.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Filter | Verify Type and Direction combine with AND and the Status default stays applied
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Type = IP + Alerts; Direction = Incoming, then Outgoing.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "IP" chip in the Type group.
+S: Click the "Alerts" chip in the Type group.
+S: Click the "Incoming" chip in the Direction group. Read the result count C.
+S: Click the "Outgoing" chip in the Direction group. Read the result count D.
+E: 1. After step 8 the filter button reads "4 filters applied" and the count C is shown (for example "of 7622").
+E: 2. After step 9 the filter button reads "4 filters applied" and the count D is shown (for example "of 325").
+E: 3. The sum of C and D is not larger than the count with the two Type chips only (for example 7963); the remaining rows have no direction.
+Src: L14, P41 | sec 4, sec 2P
+AE: 1=P41; 2=P41; 3=P41
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counts and the button label are DOM reads.
+SR: Priority High; groups combine with AND.
+CL: Clear the chips.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify the filter count on the button and in the panel counts the selected chips and the Date Range
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: IP + Alerts + Outgoing + Date Range 2026/11/04 (one day).
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Read the filter button label, the panel header and the group headers.
+S: Click the "IP" chip in the Type group.
+S: Click the "Alerts" chip in the Type group.
+S: Click the "Outgoing" chip in the Direction group.
+S: Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.
+E: 1. After step 6 the button reads "1 filter applied", the panel header "Filters (1)" and the Status group "Status (1)".
+E: 2. After step 8 the button reads "3 filters applied", the panel "Filters (3)" and the Type group "Type (2)".
+E: 3. After step 9 the button reads "4 filters applied" and the Direction group "Direction (1)".
+E: 4. After step 10 the button reads "5 filters applied" and the group "Date Range (1)".
+Src: L14, 161939, P41 | sec 4, sec 7, sec 2P
+AE: 1=P41,S7; 2=P41; 3=P41; 4=P41
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Labels and counts are DOM reads.
+SR: Priority Medium; count indicator rules (past defect 161939).
+CL: Click "Clear All".
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify the Clear link of one group removes only that group
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: IP + Alerts + Outgoing, then Clear in Direction.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "IP" chip in the Type group.
+S: Click the "Alerts" chip in the Type group.
+S: Click the "Outgoing" chip in the Direction group.
+S: Click "Clear" next to "Direction (1)".
+E: 1. After step 9 no Direction chip is selected, "Type (2)" and "Status (1)" are unchanged and the button reads "3 filters applied".
+E: 2. After step 9 the list count equals the count with the two Type chips only (for example "of 7963").
+Src: L14, P41 | sec 4, sec 2P
+AE: 1=P41; 2=P41
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Group counts and list count are DOM reads.
+SR: Priority Medium; per-group Clear.
+CL: Click "Clear All".
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Filter | Verify a one-day Date Range lists only the logs of that day and shows Date Range (1)
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Date Range = 2026/11/04 - 2026/11/04.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.
+E: 1. The Date Range field reads "2026/11/04 - 2026/11/04" and the group reads "Date Range (1)" with a "Clear" link.
+E: 2. The button reads "2 filters applied" (Status and Date Range).
+E: 3. Only logs of 2026/11/04 are listed (one date header "2026/11/04") and the count is smaller than the total (for example "of 1858").
+Src: B14, S12, P42 | sec 3, sec 2A, sec 2P
+AE: 1=P42; 2=P42; 3=P42
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field text, labels and date headers are DOM reads.
+SR: Priority High; Date Range selection.
+CL: Click "Clear" in the Date Range group.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The range text reads yyyy/MM/dd.
+
+## Low | Filter | Verify typing a date into the Date Range fields is ignored and the dates are chosen in the calendar
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Typed text 2026/11/04.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "Start date" field and type "2026/11/04".
+S: Press Tab and type "2026/11/04" in the "End date" field, then press Enter.
+E: 1. After step 7 both fields still show the placeholder "Start date - End date" and the list is unchanged.
+E: 2. The button still reads "1 filter applied".
+Src: S12, P42 | sec 2A, sec 2P
+AE: 1=P42; 2=P42
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field values and the button label are DOM reads.
+SR: Priority Low; input rules of the Date Range field.
+CL: None.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Filter | Verify Date Range, Direction and Type combine and removing one group widens the list again
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: IP + Alerts + Outgoing + 2026/11/04; then Clear in Direction.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "IP" chip in the Type group.
+S: Click the "Alerts" chip in the Type group.
+S: Click the "Outgoing" chip in the Direction group.
+S: Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.
+S: Click "Clear" next to "Direction (1)".
+E: 1. After step 9 the grid shows "No results found" and the button reads "5 filters applied" (the outgoing logs are not dated 2026/11/04).
+E: 2. After step 10 the button reads "4 filters applied" and the list shows the logs of 2026/11/04 with the two Type chips (for example "of 1858").
+Src: L14, P42 | sec 4, sec 2P
+AE: 1=P42; 2=P42
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Empty state, labels and counts are DOM reads.
+SR: Priority High; crossing of three groups.
+CL: Click "Clear All".
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The day 2026/11/04 has no outgoing log on {DB}; pick a day without outgoing logs if the data changes.
+
+## High | Filter | Verify search combines with a one-day Date Range
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Date Range = 2026/11/04; Search = boot, queue, shutdown.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.
+S: Type "boot" into "Search" and read the range.
+S: Replace the text with "queue" and read the result.
+S: Replace the text with "shutdown" and read the range.
+E: 1. After step 7 the range reads "1 - 5 of 5".
+E: 2. After step 8 the grid shows "No results found" (the queue logs are not dated 2026/11/04).
+E: 3. After step 9 the range reads "1 - 3 of 3".
+Src: B11, P43 | sec 3, sec 2P
+AE: 1=P43; 2=P43; 3=P43
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and the empty state are DOM reads.
+SR: Priority High; search narrows the Date Range result.
+CL: Clear the search and the Date Range.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The counts are examples of 2026-11-25.
+
+## High | Filter | Verify search combines with the Direction chip
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Direction = Outgoing; Search = queue, boot.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: @filter
+S: Click the "Outgoing" chip in the Direction group.
+S: Type "queue" into "Search" and read the range.
+S: Replace the text with "boot" and read the result.
+E: 1. After step 7 the range reads "1 - 3 of 3" (the same value as the search without the chip).
+E: 2. After step 8 the grid shows "No results found" (the boot logs have no direction).
+Src: B11, P43 | sec 3, sec 2P
+AE: 1=P43; 2=P43
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and the empty state are DOM reads.
+SR: Priority High; search and chips are combined with AND.
+CL: Clear the search and the chip.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify Clear All removes the chips, the Status default and the Date Range and keeps the page size
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: IP + Outgoing + 2026/11/04, then Clear All; Items per page = 10.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the "Items per page" selector and choose "10".
+S: @filter
+S: Click the "IP" chip in the Type group.
+S: Click the "Outgoing" chip in the Direction group.
+S: Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.
+S: Click "Clear All" in the Filters panel.
+E: 1. After step 10 no chip is selected in any group (Status included) and Date Range shows "Start date - End date".
+E: 2. After step 10 the button reads "Filter" and the list shows all logs, Active and Archived (for example "1 - 10 of 7964").
+E: 3. "Items per page" still reads "10".
+Src: L14, 161974, P44 | sec 4, sec 7, sec 2P
+AE: 1=P44; 2=P44,R4; 3=P44
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Chip states, label and range are DOM reads.
+SR: Priority Medium; Clear All semantics (past defect 161974).
+CL: Click the "Active" chip to restore the default.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Low | UI | Verify the column headers cannot be sorted and no status cards are shown above the list
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25; the counts in the Expected Result are examples read on that day, compare with the value read in the step).
+C: {PRIV} Device Log default view (Status = Active).
+I: Click the headers Created and Description.
+U: Cleanup: None - read-only; the chosen page size stays for this device (pack 2P).
+S: @nav DB
+S: Click the header "Created".
+S: Click the header "Description".
+E: 1. After steps 5 and 6 the order of the rows does not change (newest first, grouped under date headers) and no sort arrow appears.
+E: 2. The headers Direction, Type, Created and Description are plain text, not buttons.
+E: 3. No status card row is shown above the list.
+Src: U3, P45 | sec 2, sec 2P
+AE: 1=P45; 2=P45; 3=P45
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row order and header elements are DOM reads.
+SR: Priority Low; sort and header cards do not exist on this list.
+CL: None - read-only.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify on mobile the search ignores letter case, restarts at page 1 and keeps the page size
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Search = boot; page 2 before.
+U: Cleanup: None - read-only.
+S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log) in the mobile layout: browser responsive (phone) mode at about 430 px width.
+S: Tap the next-page button below the list and read the range.
+S: Type "boot" into "Search" and read the range.
+S: Clear the text in "Search" and read the range.
+E: 1. After step 2 the range reads "6 - 10 of N" (page size 5 in the probe).
+E: 2. After step 3 the range reads "1 - 5 of 5" and all paginator buttons are disabled.
+E: 3. After step 4 the range reads "1 - 5 of N" (page 1, the same page size).
+Src: B11, P46 | sec 3, sec 2P
+AE: 1=P46; 2=P46; 3=P46
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges are DOM reads in the phone-width layout.
+SR: Priority Medium; search and paging on the phone-width layout.
+CL: None - read-only.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The page size of the probe (5) was the remembered size of the device; with another size the numbers follow it.
+
+## Medium | Functional | Verify on mobile the paginator buttons and ranges follow the same rules as on desktop
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: None.
+U: Cleanup: None - read-only.
+S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log) in the mobile layout: browser responsive (phone) mode at about 430 px width.
+S: Read the range and the state of the four paginator buttons under the list.
+S: Tap the next-page button.
+S: Tap the last-page button.
+E: 1. After step 2 the range starts at "1 - " with first and previous disabled and next and last enabled.
+E: 2. After step 3 the range starts at the next page (for example "6 - 10 of 7964" with 5 rows per page).
+E: 3. After step 4 the range reads "(N - 3) - N of N" (for example "7961 - 7964 of 7964"), next and last are disabled.
+Src: U19, P46 | sec 2, sec 2P
+AE: 1=P46; 2=P46; 3=P46
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and button states are DOM reads.
+SR: Priority Medium; paging on the phone-width layout.
+CL: None - read-only.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify on mobile the Type chips combine with OR, the Direction chips are single select and the chip row shows only the Status
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Type = Alerts, then IP; Direction = Outgoing, then Incoming.
+U: Cleanup: Clear the chips.
+S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log) in the mobile layout: browser responsive (phone) mode at about 430 px width.
+S: Tap the filter icon at the top right.
+S: Tap the "Alerts" chip and read the range, then tap the "IP" chip and read the range.
+S: Tap the "Outgoing" chip and read the range, then tap the "Incoming" chip and read the range.
+S: Tap outside the panel to close it.
+E: 1. After step 3 "Alerts" gives "of 16" and "Alerts" with "IP" gives "of 7963" (OR inside the Type group).
+E: 2. After step 4 only the last Direction chip stays selected (single select) and the ranges follow the desktop values (for example "of 326" for Outgoing, "of 7622" for Incoming).
+E: 3. After step 5 the chip row under the search shows only "Status: Active" (no Type or Direction chip).
+Src: L14, P33, P46 | sec 4, sec 2N, sec 2P
+AE: 1=P46; 2=P46; 3=P46
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Range, chip states and the chip row text are DOM reads.
+SR: Priority Medium; filter crossing on the phone-width layout.
+CL: Clear the chips.
+X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).

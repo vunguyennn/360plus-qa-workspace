@@ -35,6 +35,7 @@ Status legend: **ANSWERED-OBS** = answered by observation (pack section 2D/2E), 
 | Q-014 | Members > Add Users permission table location. | TC-DLA-068 | P14: table appears after a Role is chosen; Archive before Delete (Delete last). | ANSWERED-OBS |
 | Q-015 | Reports > Logs for a privileged user: archived entries included? | TC-DLA-091 | P5: yes, shown in regular style, no Status column. | ANSWERED-OBS |
 | Q-016 | Layout/theme baselines (Dark Mode contrast, Light Theme search bar, dialog border, count spacing, empty-state centring). | TC-DLA-099 to 103 | No baseline in the pack; Figma not exported. | OPEN |
+| Q-017 | The page size 20 (default) is offered in "Items per page" only while it is the selected size; after choosing another size it cannot be selected again (options 5, 10, 25, 50, 100, 250). Intended? | TC-DLA-116 | P36 (5.0.0.1211): reproduced after choosing 10, 25 and 5; the size is remembered per device and account. | OPEN (defect candidate, observed text kept in the case) |
 
 ## Counts after round 3
 
@@ -51,4 +52,15 @@ Status legend: **ANSWERED-OBS** = answered by observation (pack section 2D/2E), 
 
 ## Still open
 
-Q-003 (mobile), Q-006 bulk maximum, Q-016 (layout baselines). Not run: the restricted-user exposure cases TC-DLA-052, 084, 090 (Critical) need a sign-in as a user with Devices Archive = None after a privileged archive.
+Q-002 (toast icons, kept requirement), Q-006 bulk maximum, Q-016 (layout baselines), Q-017 (page size 20 not selectable again). Q-003 (mobile) is answered by the phone-width probe (pack 2N). TC-DLA-052, 084 and 090 were run as a restricted user on 2026-11-25 (pack 2I).
+
+## Counts after round 5 (2026-11-25, build 5.0.0.1211)
+
+| Metric | Count |
+|---|---:|
+| Active cases | 139 (Critical 3, High 53, Medium 63, Low 20) |
+| Group header rows | 18 |
+| Planned smoke | 56 |
+| Needs clarification / NEED VERIFICATION | 7 (TC-017, 099 to 103 layout, 116 page size) |
+| Ready for preparation / Setup pending | 132 / 7 (053, 063, 047, 092 to 095 need roles or a log source; the mobile case 096 to 098 are ready) |
+| Validator | `knowledge\tools\check_tc_xlsx.ps1`: 39/39 PASS |
