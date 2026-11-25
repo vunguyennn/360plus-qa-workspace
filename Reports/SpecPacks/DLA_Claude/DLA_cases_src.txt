@@ -9,13 +9,13 @@ MACRO: @mlog = Open the Log tab of device "{DA}" (Manage > Devices > {DA} > Log)
 
 ## Medium | UI | Verify the Device Log grid header set for a privileged user is Direction, Type, Created, Description
 R: Device; {DA} (owner-prepared, existing system logs).
-C: {PRIV} Device Log default view (Status = Active).
+C: {PRIV} Device Log default view (Status = Active) at desktop width (1280 px or wider).
 I: None.
 U: Cleanup: None - read-only.
 S: @nav DA
 E: 1. The grid header shows the columns Direction, Type, Created and Description in this order.
-Src: U3, S2 | sec 2, sec 2A
-AE: 1=U3,S2
+Src: U3, S2, A13, P50 | sec 1B, sec 2, sec 2A, sec 2R
+AE: 1=U3,S2,A13,P50
 Ph: 1
 B: O
 DS: Defined
@@ -23,6 +23,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Header texts are static and readable from the table header row; no testid on headers, so locate by header text.
 CL: None - read-only
+X: Bug 161681 (A13): the column header row may stay on desktop only; it is not shown below 1280 px (P50, cases 145 and 146). Observed on 5.0.0.1211.
 
 ## High | UI | Verify the privileged Device Log grid has no Status column when Active and Archived rows are listed together
 R: Device; {DA}; one log row archived for this test (To be prepared in step 5).
@@ -37,17 +38,17 @@ S: Click "Clear" in the Status group of the Filters panel.
 S: Look at the grid header and at the row recorded in step 5.
 E: 1. The grid header is Direction, Type, Created, Description; no "Status" column is present.
 E: 2. The row recorded in step 5 is listed together with the Active rows, has no Status value or badge, and differs only by its italic grey text style.
-Src: R3, U4, B1, C1, F2, D9, CLAR-002 | sec 1, sec 2, sec 2B, sec 2C, sec 2D, sec 3
-AE: 1=S2,F2,C1,D9; 2=F2,C1,D9
+Src: R3, A13, 161681, F2, D9, P2 | sec 1, sec 1B, sec 2B, sec 2D, sec 2R
+AE: 1=A13,161681,P2; 2=A13,F2,P2
 Ph: 1
-B: O
+B: D
 DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Column presence and cell text are deterministic DOM checks once one archived row exists.
 SR: Priority High; privileged users must still be able to tell archived records apart (R3); the build does it by text style only, with no Status column.
 CL: Restore the archived row (row menu > Restore); audit rows remain.
-X: Requirement 160257 (U4, B1) describes a Status column; builds 1156 and 1160 have none (C1, D9, 2D). CLAR-002: build declared final by QA lead, deviation kept, no bug filed. Expected result follows the build (corrected 2026-11-25 after QA lead review). Re-observed on 5.0.0.1211 (P2): Status cleared, 9 of 9 rows, header Direction, Type, Created, Description, archived row in italic grey with no Status value.
+X: The Status column and the status chips are removed on every screen size by BA direction (bug 161681: Gregory Herboek 2026-09-14 approved by Dave Novak, updated by Logan Herrera 2026-10-02; pack A13). This supersedes the earlier reading of requirement 160257 (U4) as a deviation (CLAR-002). Observed on 5.0.0.1156, 1160 and 1211.
 
 ## Medium | UI | Verify an Archived row is visually distinguished from Active rows (italic grey text)
 R: Device; {DA}; one log archived in step 5 (To be prepared).
@@ -61,16 +62,18 @@ S: @filter
 S: Click the "Archived" chip in the Status group.
 E: 1. The row recorded in step 5 is listed in the Archived view.
 E: 2. Its cell text is rendered in italic, grey (secondary) style, different from the regular style of Active rows.
-Src: R3, F2, F14 | sec 1, sec 2B
-AE: 1=R3,F2; 2=F2,F14
+E: 3. NEEDS CLARIFICATION: Q-018 - bug 161681 asks for "accessible" secondary gray italics; the observed colour rgb(122, 124, 133) on the white row measures 4.16:1, below the WCAG AA 4.5:1 for normal text; confirm the accepted contrast.
+Src: R3, F2, F14, A13, 161681, P53 | sec 1, sec 1B, sec 2B, sec 2R
+AE: 1=R3,F2; 2=F2,F14,A13; 3=A13,P53,Q-018
 Ph: 1
-B: O
-DS: Defined
+B: NV
+DS: Needs clarification
 Rd: Ready for preparation
 AS: Partial
 AR: Italic style is checkable via computed style; "grey" needs a colour value or visual review because no design baseline is supplied.
 CL: Restore the archived row; audit rows remain.
-X: Re-read on 5.0.0.1211 (P18): the archived row (device 99813) in the Archived view has computed style italic and colour rgb(122, 124, 133), the Active rows are regular.
+X: Re-read on 5.0.0.1211 (P18, P53): the archived row (device 99813) has computed style italic and colour rgb(122, 124, 133) for the time and the Description; the Active rows are regular (rgba(0, 0, 0, 0.87)). The contrast question is kept open (defect candidate).
+Q: Q-018
 
 ## Medium | UI | Verify the Device Log top toolbar has Pause and Export only and no Show/Hide Column button
 R: Device; {DA} (existing logs).
@@ -2350,10 +2353,10 @@ U: Cleanup: None - read-only.
 S: @mlog
 E: 1. The card shows Search, a Pause icon and an Export icon, and a "Status: Active" chip under the search row.
 E: 2. The filter icon at the top right carries the badge "1".
-E: 3. There is no column header row; logs are grouped under date headers (for example "2026/11/16") and each row shows a checkbox, the time and the Description (long text is cut and the list scrolls sideways).
+E: 3. There is no column header row; logs are grouped under date headers (for example "2026/11/16") and each single-line row shows a checkbox, the Direction arrow and the Type text when the log has them, the time and the Description (long text is cut and the list scrolls sideways at about 390 px); no Status column, chip or value is shown in the rows.
 E: 4. The paginator below the list shows the page size "20", the range "1 - 9 of 9" and the page navigation buttons.
-Src: U19, P34 | sec 2, sec 2N
-AE: 1=P34; 2=P34; 3=P34; 4=P34
+Src: U19, A13, 161681, P34, P51 | sec 1B, sec 2, sec 2N, sec 2R
+AE: 1=P34; 2=P34; 3=A13,P34,P51; 4=P34
 Ph: 3
 B: O
 DS: Defined
@@ -3352,3 +3355,121 @@ AR: Paginator totals and the empty state are DOM reads after the refresh.
 SR: Priority Medium; Undo must not leave a stored archive.
 CL: None - restored by the case.
 X: Observed on 5.0.0.1211 on {DA} (pack 2Q): the change was read again after a full refresh of the browser tab; the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+@@ Device Log - Layout by screen width (bug 161681): the rows below contain the screen-width test cases (header row switch, compact rows, tablet width, no Status column or chip, archived row contrast)
+
+## Medium | UI | Verify the column header row is shown from a viewport width of 1280 px and has no Status column
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log default view (Status = Active), desktop width.
+I: Viewport width = 1280 px.
+U: Cleanup: None - read-only.
+S: Set the browser viewport width to 1280 px (browser responsive mode) and open the Log tab of device "{DA}" (Manage > Devices > {DA} > Log).
+E: 1. A column header row reads "Direction", "Type", "Created", "Description" in this order.
+E: 2. The header has no "Status" column and no row shows a status chip or value.
+Src: A13, 161681, P50 | sec 1B, sec 2R
+AE: 1=A13,P50; 2=A13,P50
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The header row is a DOM read at the given width.
+SR: Priority Medium; the header row may stay on desktop only (bug 161681).
+CL: None - read-only.
+X: Observed on 5.0.0.1211 with a frame of the given inner width (pack 2R); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Bug 161681 (A13) gives the direction; its QA note named 960 px, the build switches at 1280 px.
+
+## Medium | UI | Verify no column header row is shown below a viewport width of 1280 px
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log default view (Status = Active), compact layout.
+I: Viewport width = 1278 px, then 1024 px and 960 px.
+U: Cleanup: None - read-only.
+S: Set the browser viewport width to 1278 px (browser responsive mode) and open the Log tab of device "{DA}" (Manage > Devices > {DA} > Log).
+S: Set the viewport width to 1024 px and look at the list.
+S: Set the viewport width to 960 px and look at the list.
+E: 1. After steps 1, 2 and 3 no column header row is shown; the list starts with a date heading (for example "2026/11/16").
+E: 2. Each row is a single flat line with a checkbox, the Direction arrow and the Type text when the log has them, the time and the Description.
+Src: A13, 161681, P50, P51 | sec 1B, sec 2R
+AE: 1=A13,P50; 2=A13,P51
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The header row and the row content are DOM reads at each width.
+SR: Priority Medium; the compact treatment of bug 161681 applies below the switch width (the QA note said 960 px; the build shows the header row only from 1280 px).
+CL: None - read-only.
+X: Observed on 5.0.0.1211 with a frame of the given inner width (pack 2R); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Bug 161681 (A13) gives the direction; its QA note named 960 px, the build switches at 1280 px. Header row absent at inner widths 1278, 1216, 1153, 1024, 961, 960, 957, 956, 765 and 387; present at 1280, 1281 and 1707.
+
+## High | UI | Verify no Status column, status chip or status value is shown in any row at phone, tablet and desktop widths
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status filter cleared so Active and Archived rows are listed.
+I: Widths 390 px, 768 px, 1280 px; one Archived row.
+U: Cleanup: Restore the archived row through row menu > Restore.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row and record its Description, then click "Archive".
+S: @filter
+S: Click "Clear" in the Status group and close the panel.
+S: Set the viewport width to 390 px and look at the recorded row and the Active rows.
+S: Set the viewport width to 768 px and look at the same rows.
+S: Set the viewport width to 1280 px and look at the same rows and the header row.
+E: 1. After steps 8, 9 and 10 no row shows a Status column, a status chip or the words "Active" or "Archived".
+E: 2. The recorded row differs from the Active rows only by its italic grey text.
+E: 3. After step 10 the header row (if shown) has no "Status" column.
+Src: A13, 161681, F2, P2, P51 | sec 1B, sec 2B, sec 2R
+AE: 1=A13,P51; 2=A13,F2; 3=A13,P50
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row text, computed style and the header are DOM reads at each width.
+SR: Priority High; bug 161681 removes the Status column and the chips on all screen sizes.
+CL: Restore the archived row.
+X: Observed on 5.0.0.1211 with a frame of the given inner width (pack 2R); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Bug 161681 (A13) gives the direction; its QA note named 960 px, the build switches at 1280 px.
+
+## High | UI | Verify the Device Log at a tablet portrait width shows Created and Description on single flat rows without sideways scrolling and hides the left menu
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log default view (Status = Active), tablet portrait width.
+I: Viewport width = 768 px.
+U: Cleanup: None - read-only.
+S: Set the browser viewport width to 768 px (browser responsive mode) and open the Log tab of device "{DA}" (Manage > Devices > {DA} > Log).
+S: Look at the page edges and the list.
+E: 1. The left navigation menu is hidden and the menu icon is shown at the top left.
+E: 2. The list has date headings and single flat rows, each with a checkbox, the time and the Description (long Description is cut with "...").
+E: 3. The list does not scroll sideways and the Created time and the Description are visible without scrolling.
+E: 4. No column header row and no Status column are shown.
+Src: A13, 161681, P51, P52 | sec 1B, sec 2R
+AE: 1=P52; 2=P51; 3=P51; 4=A13,P50
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Layout facts are DOM reads and a screenshot at the given width.
+SR: Priority High; the core of bug 161681 (tablet usability: time and Description visible).
+CL: None - read-only.
+X: Observed on 5.0.0.1211 with a frame of the given inner width (pack 2R); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Bug 161681 (A13) gives the direction; its QA note named 960 px, the build switches at 1280 px. Real iPad Safari was not tried; a frame of the same width was used.
+
+## Medium | UI | Verify an Archived row keeps the checkbox and the row action button at normal contrast
+R: Device; {DA}; one log archived in step 5 (To be prepared).
+C: {PRIV} Device Log, Status = Archived view, desktop width.
+I: Status chip = Archived.
+U: Cleanup: Restore the archived row through row menu > Restore.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row and record its Description, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Compare the checkbox and the row action button of the recorded row with those of an Active row.
+E: 1. The checkbox of the Archived row has the same outline colour as the checkbox of an Active row.
+E: 2. The row action button of the Archived row keeps its normal dark colour; only the time and the Description are grey italic.
+Src: A13, 161681, P53 | sec 1B, sec 2R
+AE: 1=A13,P53; 2=A13,P53
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Computed colours of the checkbox and the button are DOM reads.
+SR: Priority Medium; bug 161681 keeps checkboxes and Archive/Restore actions at normal contrast.
+CL: Restore the archived row.
+X: Observed on 5.0.0.1211 with a frame of the given inner width (pack 2R); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Bug 161681 (A13) gives the direction; its QA note named 960 px, the build switches at 1280 px. Measured: checkbox outline rgba(0, 0, 0, 0.54) on both rows; row action button rgb(68, 71, 78) on the Archived row.

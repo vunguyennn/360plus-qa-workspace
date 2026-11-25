@@ -19,7 +19,7 @@ Status legend: **ANSWERED-OBS** = answered by observation (pack section 2D/2E), 
 
 | Q | Question | Affected cases | Answer | Status |
 |---|---|---|---|---|
-| Q-001 | Status column (Active/Archived) for privileged users is required (U4, B1) but absent on the build. | TC-DLA-002 | C1, D9, CLAR-002; still absent on 1160 views used in 2E. | ANSWERED-CLAR (CLAR-002: build final, no Status column; TC-DLA-002 now expects no Status column, 1211 P2) |
+| Q-001 | Status column (Active/Archived) for privileged users is required (U4, B1) but absent on the build. | TC-DLA-002 | C1, D9, CLAR-002; still absent on 1160 views used in 2E. | ANSWERED-ADO (bug 161681, pack A13: the Status column and the status chips are removed on all screen sizes by BA direction; TC-DLA-002 expects no Status column; observed on 1211, P2) |
 | Q-002 | Toast should show standard Archive/Restore icons (R13); build shows only the Undo icon. | TC-DLA-017 | C5, D9, P2, P3, CLAR-002. | KEPT-REQ (NEED VERIFICATION) |
 | Q-003 | Mobile: which client/viewport; snackbar text "[#] Device Log Entries Archived" vs desktop; separate Restore snackbar? | TC-DLA-096, 097, 098 | P15: window could not be resized to mobile width; may be the native app. | ANSWERED-OBS + CLAR-004 (phone-width layout probed on 1211, pack 2N P27-P34; native app not covered) |
 | Q-004 | Category/Module value of Archive/Restore audit rows. | TC-DLA-078 | P4: Record Management has no Category/Module column (column picker included). Event Name answered (D8). | ANSWERED-OBS |
@@ -36,6 +36,7 @@ Status legend: **ANSWERED-OBS** = answered by observation (pack section 2D/2E), 
 | Q-015 | Reports > Logs for a privileged user: archived entries included? | TC-DLA-091 | P5: yes, shown in regular style, no Status column. | ANSWERED-OBS |
 | Q-016 | Layout/theme baselines (Dark Mode contrast, Light Theme search bar, dialog border, count spacing, empty-state centring). | TC-DLA-099 to 103 | No baseline in the pack; Figma not exported. | OPEN |
 | Q-017 | The page size 20 (default) is offered in "Items per page" only while it is the selected size; after choosing another size it cannot be selected again (options 5, 10, 25, 50, 100, 250). Intended? | TC-DLA-116 | P36 (5.0.0.1211): reproduced after choosing 10, 25 and 5; the size is remembered per device and account. | OPEN (defect candidate, observed text kept in the case) |
+| Q-018 | Bug 161681 asks for accessible secondary gray italics for archived rows; the observed colour rgb(122, 124, 133) on white measures 4.16:1 (WCAG AA for normal text is 4.5:1). Which contrast is accepted? | TC-DLA-003 | P53 (5.0.0.1211): measured on device 99813; no numeric target in the ticket. | OPEN (defect candidate, observed colour kept in the case) |
 
 ## Counts after round 3
 
@@ -58,9 +59,9 @@ Q-002 (toast icons, kept requirement), Q-006 bulk maximum, Q-016 (layout baselin
 
 | Metric | Count |
 |---|---:|
-| Active cases | 139 (Critical 3, High 53, Medium 63, Low 20) |
-| Group header rows | 18 |
-| Planned smoke | 56 |
-| Needs clarification / NEED VERIFICATION | 7 (TC-017, 099 to 103 layout, 116 page size) |
+| Active cases | 149 (Critical 3, High 59, Medium 67, Low 20) |
+| Group header rows | 20 |
+| Planned smoke | 62 |
+| Needs clarification / NEED VERIFICATION | 8 (TC-003 contrast, 017, 099 to 103 layout, 116 page size) |
 | Ready for preparation / Setup pending | 132 / 7 (053, 063, 047, 092 to 095 need roles or a log source; the mobile case 096 to 098 are ready) |
 | Validator | `knowledge\tools\check_tc_xlsx.ps1`: 39/39 PASS |

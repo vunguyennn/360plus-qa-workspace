@@ -145,6 +145,7 @@ knowledge/Archive_Device_Log_UI_Notes.md	37	Design reference
 knowledge/Archive_Device_Log_UI_Notes.md	40	Test cases
 knowledge/Archive_Device_Log_UI_Notes.md	43	Observed findings 2026-11-17 (builds 5.0.0.1156 and 5.0.0.1160)
 knowledge/Archive_Device_Log_UI_Notes.md	58	Knowledge delta 2026-11-25 (TC-DLA round 4, build 5.0.0.1211; SOURCE: Archive_Device_Log_SpecPack.md 2F, status OBSERVED)
+knowledge/Archive_Device_Log_UI_Notes.md	63	Knowledge delta 2026-11-25 (ADO bug 161681 read live; SOURCE: Archive_Device_Log_SpecPack.md A13 and 2R, status OBSERVED + APPROVED-BY-BA direction in the ticket)
 knowledge/Audit_Log_Format.md	1	Audit Logs > Record Management > Broadcast Events: expected row format
 knowledge/Audit_Log_Format.md	19	Observed on build 5.0.0.942 (email link response, events 2319/2320)
 knowledge/Audit_Log_Format.md	25	ADO expectations (from the ADO digest, 2026-10-29; states re-read on ADO the same day)
@@ -1311,24 +1312,36 @@ Reports/Route_Round4_Run_20261120.md	88	Update (QA lead, 2026-11-20)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	71	2. UI inventory (tu mo ta task; doi chieu UI that o 2A-2C)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	94	2A. UI scan 2026-11-17, build 5.0.0.1156 (chi doc; tag [UI 5.0.0.1156])
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	127	2B. Full flow Archive/Restore, 2026-11-17, build 5.0.0.1156 (UI that, co thay doi trang thai)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	160	2C. Doi chieu voi ADO (comment + revision), 2026-11-17 (build 5.0.0.1156)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	173	2D. UI vong 2, 2026-11-17 (build la final theo Vu Nguyen; tag [UI 5.0.0.1156], chua doc lai so build trong luc test)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	191	2E. UI vong 3 (open-question probe), 2026-11-17, build 5.0.0.1160 (tag [UI 5.0.0.1160])
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	215	3. Behavior (hanh dong -> ket qua)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	242	4. Business logic and rules
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	262	5. UX / layout (chua do; ADO bug da dong lien quan)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	274	6. Open questions (gui BA)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	289	7. Known bugs / exclusions (45 bug, tat ca Closed, doc live 2026-11-17, lan doi cuoi 2026-09-20)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	341	8. Coverage checklist
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	344	9. Test case candidates
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	347	10. QA knowledge
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	358	Ghi chu nguon
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	362	Nhat ky xac nhan (2026-11-17)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	375	Defaults verification 2026-11-19 (rule default-values-fresh-item)
-Reports/SpecPacks/Archive_Device_Log_SpecPack.md	380	2F. UI round 4 (review of TC-DLA after QA lead feedback), 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	72	2. UI inventory (tu mo ta task; doi chieu UI that o 2A-2C)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	95	2A. UI scan 2026-11-17, build 5.0.0.1156 (chi doc; tag [UI 5.0.0.1156])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	128	2B. Full flow Archive/Restore, 2026-11-17, build 5.0.0.1156 (UI that, co thay doi trang thai)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	161	2C. Doi chieu voi ADO (comment + revision), 2026-11-17 (build 5.0.0.1156)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	174	2D. UI vong 2, 2026-11-17 (build la final theo Vu Nguyen; tag [UI 5.0.0.1156], chua doc lai so build trong luc test)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	192	2E. UI vong 3 (open-question probe), 2026-11-17, build 5.0.0.1160 (tag [UI 5.0.0.1160])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	216	3. Behavior (hanh dong -> ket qua)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	243	4. Business logic and rules
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	263	5. UX / layout (chua do; ADO bug da dong lien quan)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	275	6. Open questions (gui BA)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	290	7. Known bugs / exclusions (46 bug, tat ca Closed, doc live 2026-11-17; bug 161681 them 2026-11-25)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	343	8. Coverage checklist
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	346	9. Test case candidates
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	349	10. QA knowledge
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	360	Ghi chu nguon
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	364	Nhat ky xac nhan (2026-11-17)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	377	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	382	2F. UI round 4 (review of TC-DLA after QA lead feedback), 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	398	2G. UI round 5, user without Archive Records, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	409	2H. Export probe as user without Archive Records, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	418	2I. Archived entry seen by a user without Archive Records, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	430	2J. Role lookup for TC-DLA-054, 2026-11-25, build 5.0.0.1211 (read-only)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	433	2K. Role created for TC-DLA-054, 2026-11-25, build 5.0.0.1211
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	436	2L. TC-DLA-054 probe with the role AI_QA_TEST_DLA_CustomNo, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	445	2M. Re-read of nine cases on build 5.0.0.1211, privileged account, 2026-11-25 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	462	2N. Mobile layout probe, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	478	2O. Mobile layout as a user without Archive Records, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	485	2P. List controls: paging, search, filter chips, Date Range, Clear (crossings), 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	504	2Q. Saved state after a full refresh, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	515	2R. Bug 161681 (PLUS-5794) doc live tren ADO va probe layout theo do rong, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	1	Broadcast Events - review of the current cases and plan for a complete suite
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	5	1. Review of the current cases
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	33	2. Target structure
@@ -1453,8 +1466,9 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	362	Question status after the 
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	380	13. Blank workspace probe 2026-11-22 (Round 9, build 5.0.0.1199)
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	397	14. Probe of open Need Verification cases 2026-11-22 (Round 10, build 5.0.0.1199)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	39	Counts after round 3
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	52	Still open
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	41	Counts after round 3
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	54	Still open
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	58	Counts after round 5 (2026-11-25, build 5.0.0.1211)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)
