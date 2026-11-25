@@ -1253,14 +1253,14 @@ E: 2. The Filters panel shows no Status group.
 Src: B22, R6, 161980, CLAR-001, D2 | sec 1, sec 2D, sec 3, sec 6 Q1
 AE: 1=B22,CLAR-001; 2=R6,CLAR-001
 Ph: 5
-B: DQ
+B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
 AR: Deterministic presence checks.
 SR: Priority High; Custom/No must not grant archive access (past defect 161980 "still error").
 CL: None - read-only
-X: Derivation: B22 says Custom + No has no action; CLAR-001 (QA lead, 2026-11-17): Custom + No gives the same result as None (tester-reported, BA not confirmed).
+X: Observed on 5.0.0.1211 (P17) with the QA user after the QA lead assigned the role AI_QA_TEST_DLA_CustomNo (Devices Archive = Custom, Device Log Entries = No): Log of Vu CP02 S25 shows no row or header checkbox, no row action button, toolbar Pause and Export only, filter button "Filter" and a Filters panel with Type, Direction and Date Range only (no Status group); 1 - 20 of 7964. Same result as Archive = None (CLAR-001). Not isolated: the same user may still hold the earlier None role, so the check shows the same outcome, not that Custom + No alone produces it.
 
 ## Medium | Permission | Verify a predefined role shows Devices Archive = All and the cell is disabled
 R: Security role; Site Custom Admin (predefined role with system description, existing).

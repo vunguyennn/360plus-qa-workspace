@@ -430,3 +430,12 @@ The QA lead named "Vu Project - Archive None" as the role to use. Settings > Sec
 
 ### 2K. Role created for TC-DLA-054, 2026-11-25, build 5.0.0.1211
 At the QA lead's request the Site Custom Security Role "AI_QA_TEST_DLA_CustomNo" was created (Settings > Security Policies > Security Roles > + > Site Custom Security Role). Title and Assigned to were required for Save (Save stayed disabled until a site was ticked); Assigned to = "00 Vu Site 12/06/2023" only. Devices row: View All, Edit None, Create unticked, Command None, Actions All, Archive = Custom; the Archive Records dialog (Cancel, unchanged) shows Device Log Entries = No. After Save the role is listed as Enabled and reopening shows Devices Archive = Custom and Device Log Entries = No. The role is not assigned to any user; the QA lead assigns it to a test user and signs in for TC-DLA-054.
+
+### 2L. TC-DLA-054 probe with the role AI_QA_TEST_DLA_CustomNo, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+The QA lead assigned the role from 2K to the restricted QA user and signed in. After the change the user's sidebar also lists Sites qaweb360plus and Subsites Plural under Spaces (View ticked in the role), so the new role is active.
+
+| ID | Observation | Used by |
+|---|---|---|
+| P17 | Log of Vu CP02 S25 (id 125373): columns Direction, Type, Created, Description; no checkboxes, no row action button; toolbar Pause and Export; filter button "Filter"; Filters panel = Type, Direction, Date Range, no Status group; 1 - 20 of 7964. Same result as Archive = None. | TC-DLA-054 (Observed) |
+
+Limit: the user may still hold the earlier Archive = None role next to the new one, so P17 shows the same outcome as None; it does not prove that Custom + No alone gives it. The QA lead's earlier statement (CLAR-001, tester-reported) is now matched by the build.
