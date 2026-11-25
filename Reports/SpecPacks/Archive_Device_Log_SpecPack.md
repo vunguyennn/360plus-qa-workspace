@@ -392,3 +392,14 @@ Account: "Vu Nguyen Testing User 23", Devices Archive = All (has Archive Records
 | P8 | Date Range group, once a range is set: "Date Range (1)" and a "Clear" link; Clear blanks the field and lists all rows; range text reads yyyy/MM/dd. Devices list keeps its own Status filter between visits (Inactive stayed applied; cleared afterwards). | TC-DLA-088, 089 |
 
 Corrections to the case suite from this round: TC-DLA-002 (no Status column), TC-DLA-053 (step references 7 and 8, not 8 and 9), TC-DLA-087 (compare values, not format), TC-DLA-088 (use the Date Range "Clear" link), TC-DLA-021 (existing Inactive device). Not re-probed: {NONE} cases (051, 052, 054, 083-085, 090: need an Archive = None account), export downloads, mobile, theme and layout.
+
+### 2G. UI round 5, user without Archive Records, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Account: QA user shown as "Vu Nguyen@appvity.com"; the QA lead reported Devices Archive = None (the role is not visible to this user: no Settings menu). Read-only; nothing changed, no file downloaded. The Devices list shows 6 devices (Vu CP02 S25 and Vu Dummy Phone 23 among them, not 99813).
+
+| ID | Observation | Used by |
+|---|---|---|
+| P9 | Log tab of Vu CP02 S25 (id 125373): columns Direction, Type, Created, Description; no row or header checkbox, no row action button; toolbar Pause and Export; filter button reads "Filter" (no default Status filter); Filters panel = Type, Direction, Date Range, no Status group; 1 - 20 of 7963. | TC-DLA-051 (Observed), TC-DLA-052 partial |
+| P10 | Export icon menu for this user: CSV and Excel (same two items). Files not downloaded. | TC-DLA-079 |
+| P11 | Reports > Logs for this user: "No filters selected" until a device is chosen; no archived data available to compare. | TC-DLA-090 not run |
+
+Still not run for this user: 052, 084, 090 (need an Archived log made by the privileged account first), 083 and 085 (need downloaded export files), 054 (Custom role, Device Log Entries = No).

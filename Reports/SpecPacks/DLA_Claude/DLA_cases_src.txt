@@ -1183,13 +1183,14 @@ E: 3. The Filters panel shows Type, Direction and Date Range and no Status group
 Src: R6, B2, U2, U4, U7, U11, D1, CLAR-001 | sec 1, sec 2, sec 2D, sec 3
 AE: 1=B2,U4,D1; 2=B2,U2,U7,D1; 3=B2,U11,D1
 Ph: 5
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Yes
 AR: Deterministic presence checks once the restricted account exists.
 SR: Priority High; permission isolation of archive controls.
 CL: None - read-only
+X: Observed on 5.0.0.1211 (P9) with a QA user reported by the QA lead as Devices Archive = None (role not visible to that user): Log of Vu CP02 S25 shows columns Direction, Type, Created, Description, no checkboxes, no row action button, toolbar Pause and Export only; the filter button reads "Filter" (no default Status filter) and the Filters panel has Type, Direction and Date Range only. Items per page 20, total 7963.
 
 ## Critical | Permission | Verify a user with Devices Archive = None cannot see an entry archived by a privileged user
 R: Device; {DB}; one log archived by the privileged account in step 3 (To be prepared).
@@ -1214,6 +1215,7 @@ AS: Partial
 AR: Needs two accounts and a sign-out/sign-in hand-off.
 SR: Priority Critical; exposure of archived evidence to unauthorised users is the main risk of the story (R1, R6).
 CL: Privileged account restores the log; audit rows remain.
+X: Partially observed on 5.0.0.1211 (P9): the restricted user sees 7963 logs on Vu CP02 S25, equal to the Active total read by the privileged account on 2026-11-17 (D4), with no Archived entry present at that time. The case itself (archive by the privileged account, then read as the restricted user) is not yet run: it needs a switch of accounts.
 
 ## High | Permission | Verify a Custom role with Device Log Entries = Yes can view, archive and restore
 R: Security role; AI_QA_TEST_DLA_CustomYes (Site Custom Security Role, Devices Archive = Custom, Device Log Entries = Yes; To be prepared by QA owner).
