@@ -2528,3 +2528,70 @@ AR: Tap the icon immediately; the snackbar closes after a few seconds.
 SR: Priority High; undo of a bulk archive on mobile (past defect 162130).
 CL: None - restored by the case.
 X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Permission | Verify a user with Devices Archive = None sees no checkboxes, no Archive or Restore button and no row action button in the mobile layout
+R: Device; {DB} (existing logs).
+C: {NONE} Device Log in the mobile layout (phone width, about 430 px).
+I: None.
+U: Cleanup: None - read-only.
+S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log) in the mobile layout: browser responsive (phone) mode at about 430 px width.
+S: Tap the Description of the first row.
+S: Look for checkboxes, toolbar buttons and row buttons in the list.
+E: 1. No row checkbox is shown.
+E: 2. Tapping a row selects nothing and no selection counter or toolbar button appears.
+E: 3. No "Archive" or "Restore" button and no row action (more_vert) button is present in the page (0 buttons).
+Src: R6, B2, U2, U7, P35 | sec 1, sec 2, sec 2O
+AE: 1=R6,P35; 2=B2,P35; 3=U7,P35
+Ph: 5
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counts of checkboxes and buttons are DOM reads.
+SR: Priority High; archive controls must stay hidden for users without Archive Records on mobile too (R6, B2).
+CL: None - read-only.
+X: Observed on 5.0.0.1211 in the phone-width layout with the restricted QA user (pack 2O); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify the mobile filter panel of a user with Devices Archive = None has no Status group and no Status chip
+R: Device; {DB} (existing logs).
+C: {NONE} Device Log in the mobile layout (phone width, about 430 px).
+I: None.
+U: Cleanup: None - read-only.
+S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log) in the mobile layout: browser responsive (phone) mode at about 430 px width.
+S: Look under the search row and at the filter icon at the top right.
+S: Tap the filter icon at the top right.
+E: 1. No "Status:" chip is shown under the search row and the filter icon has no badge.
+E: 2. The panel slides in with the header "Filters" (no count) and the groups Type (Alerts, IP, Email, SMS, Activity), Direction (Incoming, Outgoing) and Date Range.
+E: 3. The panel has no Status group and no "Clear All" link.
+Src: B2, D1, P35 | sec 2D, sec 2O, sec 3
+AE: 1=B2,P35; 2=D1,P35; 3=B2,P35
+Ph: 5
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Panel groups and chip text are DOM reads.
+SR: Priority Medium; the Status filter is only for users with Archive Records (U11).
+CL: None - read-only.
+X: Observed on 5.0.0.1211 in the phone-width layout with the restricted QA user (pack 2O); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Low | UI | Verify the mobile Device Log of a user with Devices Archive = None shows Search, Pause, Export with CSV and Excel and the Active total
+R: Device; {DB} (existing logs).
+C: {NONE} Device Log in the mobile layout (phone width, about 430 px).
+I: None.
+U: Cleanup: None - read-only (no file is downloaded).
+S: Open the Log tab of device "{DB}" (Manage > Devices > {DB} > Log) in the mobile layout: browser responsive (phone) mode at about 430 px width.
+S: Tap the Export icon in the card header.
+E: 1. The card header shows Search, a Pause icon and an Export icon, and the paginator shows the page size 20 and a range "1 - 20 of N".
+E: 2. The Export menu lists "CSV" and "Excel".
+Src: B15, P35 | sec 2D, sec 2O, sec 3
+AE: 1=P35; 2=P35,P10
+Ph: 5
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Toolbar icons, paginator range and menu items are DOM reads.
+SR: Priority Low; same toolbar content as desktop for this user.
+CL: None - read-only.
+X: Observed on 5.0.0.1211 in the phone-width layout with the restricted QA user (pack 2O); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). N is the Active total of {DB} at the time (7964 on 2026-11-25). The files themselves are covered by the export cases for this user.
