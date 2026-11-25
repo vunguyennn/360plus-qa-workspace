@@ -403,3 +403,12 @@ Account: QA user shown as "Vu Nguyen@appvity.com"; the QA lead reported Devices 
 | P11 | Reports > Logs for this user: "No filters selected" until a device is chosen; no archived data available to compare. | TC-DLA-090 not run |
 
 Still not run for this user: 052, 084, 090 (need an Archived log made by the privileged account first), 083 and 085 (need downloaded export files), 054 (Custom role, Device Log Entries = No).
+
+### 2H. Export probe as user without Archive Records, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Same restricted account as 2G, device Vu CP02 S25 (id 125373), default view, no filter, no row selected. The QA lead allowed the two downloads; both files were read from an isolated copy and deleted afterwards.
+
+| ID | Observation | Used by |
+|---|---|---|
+| P12 | CSV (UTF-16): header Direction, Type, Created, Description; 7963 data rows (equals the paginator total); no "Archived" text; Created "2026/11/04 10:48:51 PM" format yyyy/MM/dd hh:mm:ss AM/PM; rows oldest first (grid is newest first). Excel: sheet "Logs"; lines "Testing", "Workspace Name: QA web 360plus", "Report/List Name: Device Log", "Date Range:" (blank), "Export Date/Time: 2026/11/25 05:21 AM", then header Direction, Type, Created, Description and 7963 data rows; no "Archived" text. The grid row 10:48:51 PM under header 2026/11/04 equals the last CSV and Excel row. | TC-DLA-083, 085 (Observed), 086, 087 |
+
+Note: D3 ("2026-11-02 11:15:56 PM", dashes) differs from P12 (slashes); D3 was read on another account and is SUPERSEDED for the date format. Both files contain only Active rows because no log of Vu CP02 S25 was archived at that time, so the exclusion of Archived entries (TC-DLA-084) is still not proven.

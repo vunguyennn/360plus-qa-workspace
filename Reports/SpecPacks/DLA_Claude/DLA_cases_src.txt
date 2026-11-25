@@ -1890,13 +1890,14 @@ E: 1. The header is Direction, Type, Created, Description (no Status column).
 Src: B15, L12, 161604, D3 | sec 2D, sec 3, sec 4, sec 7
 AE: 1=B15,L12,161604,D3
 Ph: 5
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Scriptable once the restricted account exists.
 SR: Priority High; the Status column reveals archive metadata to unauthorised users (past defect 161604).
 CL: Delete the file.
+X: Observed on 5.0.0.1211 (P12) with the restricted QA user on Vu CP02 S25: devices-logs.csv (UTF-16) header Direction, Type, Created, Description; 7963 data rows, equal to the Log paginator total; no "Archived" text in the file. Rows run oldest first.
 
 ## Critical | Export | Verify an export by a user with Devices Archive = None excludes Archived entries
 R: Device; {DB}; one log archived by the privileged account (To be prepared).
@@ -1934,12 +1935,13 @@ E: 1. The column header row is Direction, Type, Created, Description (no Status)
 Src: B15, L12, D3 | sec 2D, sec 3, sec 4
 AE: 1=B15,D3
 Ph: 5
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Scriptable workbook check.
 CL: Delete the file.
+X: Observed on 5.0.0.1211 (P12): sheet "Logs"; header row Direction, Type, Created, Description; 7963 data rows; no "Archived" text. Above the header: a first line "Testing", then "Workspace Name: QA web 360plus", "Report/List Name: Device Log", "Date Range:" (blank) and "Export Date/Time: 2026/11/25 05:21 AM".
 
 ## Low | Export | Verify the Excel export layout: sheet "Logs" with an information block above the header
 R: Device; {DB}; file devices-logs.xlsx.
@@ -1950,7 +1952,7 @@ S: @nav DB
 S: Click the Export icon, then click "Excel".
 S: Open the downloaded file.
 E: 1. The workbook has a sheet "Logs".
-E: 2. Above the column header the sheet shows an information block with workspace, report "Device Log", Date Range and export time.
+E: 2. Above the column header the sheet shows an information block with the workspace name, report "Device Log", Date Range and export date/time.
 Src: D3 | sec 2D
 AE: 1=D3; 2=D3
 Ph: 3
@@ -1960,7 +1962,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Workbook structure is parseable.
 CL: Delete the file.
-X: Re-verify on current build.
+X: Observed on 5.0.0.1211 (P12, restricted user): the block holds a first line "Testing" (meaning not identified), "Workspace Name", "Report/List Name: Device Log", "Date Range:" and "Export Date/Time". Privileged account not re-observed this round.
 
 ## Medium | Time-Format | Verify the Created column in CSV and Excel exports contains date and time in the app format
 R: Device; {DB}; files devices-logs.csv and devices-logs.xlsx.
@@ -1972,7 +1974,7 @@ S: Record the Created value of the first row in the grid.
 S: Click the Export icon, then click "CSV".
 S: Click the Export icon, then click "Excel".
 S: Open both files and find the first data row.
-E: 1. Created in both files contains date and time (for example "2026-11-02 11:15:56 PM").
+E: 1. Created in both files contains date and time (for example "2026/11/04 10:48:51 PM").
 E: 2. The date and time equal the group-header date and the row time of the same row in the grid.
 Src: B18, 161929, D3 | sec 2D, sec 3, sec 7
 AE: 1=B18,161929,D3; 2=161929
@@ -1983,7 +1985,7 @@ Rd: Ready for preparation
 AS: Partial
 AR: Scriptable comparison; download approval.
 CL: Delete both files.
-X: Observed on 5.0.0.1211 (P6): the grid shows only the time in the Created column (for example "4:03:51 AM") and the date as a group header (for example "2026/11/16"); the export shows "2026-11-02 11:15:56 PM" (P7 earlier, D3). The two formats differ in separator, so only the date and time values are compared. Export files were not re-downloaded in this round.
+X: Observed on 5.0.0.1211 (P6, P12): the grid shows the time only (for example "10:48:51 PM") under a date group header "2026/11/04"; CSV and Excel hold "2026/11/04 10:48:51 PM" (yyyy/MM/dd hh:mm:ss AM/PM) for the same row, so date and time match. Earlier note D3 ("2026-11-02 11:15:56 PM", dashes) came from another account and is superseded for this user. Exports list oldest first, the grid newest first.
 
 ## Low | Filter | Verify the Date Range field is blank after the Date Range filter is cleared
 R: Device; {DB} (existing logs).
