@@ -1,0 +1,273 @@
+# Spec Pack: Settings > Templates > Broadcasts (Broadcast Template list + New/Edit wizard + Copy/Delete)
+
+| Field | Value |
+|---|---|
+| Owner | Claude (draft for QA review) |
+| Reviewer | Vu Nguyen |
+| Date | 2026-11-12 |
+| Build (Avatar > About) | NOT READ. This draft is built from ADO requirements only; no UI session was run. Read the build before any test or filing and log it in Workspace\QA_Build_Version.md |
+| Environment | https://qaweb360plus.360awareqa.com/ (page path from bug reports: /aware/workspace-settings/templates/broadcasts) |
+| Account / role used | Not applicable (no UI session). Tests need a Workspace Admin in a Reach-licensed workspace |
+| Approved recipient | Vu Nguyen (QA owner); label only, address stays in the workspace Account fixtures. Template tests need no send; any event created from a template is Pre-send only unless the Review Total Selected equals 1 |
+| Related ADO items | Story 161008 (PLUS-5047). Tasks 161009 (mockup), 161010 + 161244 BE (Create/Edit), 161011 + 161245 BE (List), 161750 + 161762 BE (smartphone recipients), 162086 (row click opens edit), 162822 (REST API). About 76 child/related bugs, section 7 |
+| Status | DRAFT v1 (needs review). Every row is `[REQ ...]` or `[GUESS]`; nothing in this pack was observed on a build |
+| Suggested ID prefix | TC-BTPL- |
+| Attached files | None. Figma links in ADO comments are not exported (ChatGPT cannot open links); see section 5 |
+
+**Tags:** `[REQ ADO nnn]` from the work item description or a comment of that item (newest comment treated as a decision only where it is written as one) · `[REQ digest nnn]` from knowledge\ADO_Digest (machine-extracted, source attachment not re-read) · `[BUG nnn]` expected result of a closed bug, used as a rule only where no task text exists · `[GUESS]` assumption, matching Open question in section 6. No `[UI ...]` tag exists in this pack.
+Sources read this session: ADO work items 161008, 161009, 161010, 161011, 161244, 161245, 161750, 161762, 162086, 162822 and their comments; expected results of 76 Broadcast Template bugs; knowledge\Broadcast_Events_161037; ADO_Digest Rules_08 and Gaps_Index; the 2026-10-23 User Guide extract; CS-011. Task 162822 text is "Attached file" (the TXT attachment was not read). Task 161011 text is cut off in ADO at the Quick Actions Menu ("Edit Broadcast Te...").
+
+---
+
+## 1. Requirement baseline
+| ID | Statement | Source | Tag |
+|---|---|---|---|
+| R1 | Workspace Admin in a workspace where 360 Reach is licensed can create and manage reusable Broadcast Templates so authorized users can send consistent, approved communications. Applies to Plus, Track, Collect, Protect, AFP | 161008 | REQ |
+| R2 | Access point: Workspace Settings > Templates > Broadcasts tab, placed alphabetically with the other Templates tabs | 161011 | REQ |
+| R3 | List: view all broadcast templates; keyword search by Name or Description; favorite the list; filter by Created date (Start date - End date); edit an existing template; create a copy of an existing template | 161011, 161245 | REQ |
+| R4 | List columns: Name (text), Description (text, blank if not defined), Created (date). The "Availability" column was removed by the product owner (comment 2026-08-19) although the description table still lists it | 161011 comment 12374517 | REQ |
+| R5 | Toolbar with no row selected: New Broadcast Template (opens the "New Broadcast Template" dialog). Single row selected: Edit (opens "Edit Broadcast Template") and Delete (opens the confirm-delete dialog). Quick Actions menu has Edit Broadcast Template (rest of the text is cut off in ADO) | 161011 | REQ |
+| R6 | Bulk select is enabled so several templates can be selected | BUG 161666 | BUG |
+| R7 | Copy action label is "Make a Copy" | BUG 162027 | BUG |
+| R8 | Selecting (clicking) a row opens the template for editing | 162086 | REQ |
+| R9 | Created column uses the configured Workspace Date Format | BUG 161849 | BUG |
+| R10 | Created Date filter returns only items matching the selected date or range, including a single specific date | BUG 161839, 161918 | BUG |
+| R11 | Empty list shows the "No Broadcast Templates" empty state with an icon | BUG 161651 | BUG |
+| R12 | Dialog title is "New Broadcast Template" when creating and "Edit Broadcast Template" when editing. Steps: Info, Details, Questionnaire (only when Response Mode = Questionnaire), Recipients, Review. Buttons: Cancel (closes without saving), Back (not on first step), Next (not on last step), Save (last step only) | 161010 | REQ |
+| R13 | Esc closes the New/Edit dialog | BUG 162092 | BUG |
+| R14 | After all steps were completed once, the user can jump to Step 3 or Step 4 by clicking the steppers | BUG 162069 | BUG |
+| R15 | Info: Template Name* is unique within the workspace. A duplicate shows the helper text "The Template Name is already in use." and Next stays disabled | 161010, BUG 161667 | REQ |
+| R16 | Template Name is trimmed (leading and trailing spaces) before the duplicate check, for both the new name and the stored names | BUG 162417, 162525 | BUG |
+| R17 | Info: Description is optional. Default Template checkbox: when selected this template becomes the default and the previous default is removed automatically (only one default). When a Broadcast Event is created, the default template is preselected. The Default value must persist after Save | 161010, BUG 162381 | REQ |
+| R18 | Details > Content: Title*, Subtitle*, Message* each with token insert ([Workspace Name], [Category], [Priority]). Defaults: Title and Subtitle `[category] Alert`; Message `Attention:` / `This is a [priority] [category] notification from [Workspace Name].` / `Please review this information and follow any provided instructions.` / `Additional updates will be provided as information becomes available.` / `[Workspace Name]`. Each default line starts on a new line, left-aligned | 161010, BUG 161661 | REQ |
+| R19 | Optional PDF attachment: label "PDF Attachment (optional)" below the Message; Upload PDF button allows 1 PDF and is enabled only while none is uploaded; uploaded PDF shows as a chip with remove. PDF is sent with the broadcast as a hyperlink | 161010, BUG 161944 | REQ |
+| R20 | The PDF is saved with the template and stays available after reopening, including when the file name contains the ° character; a copy of the template keeps the original PDF | BUG 163190, 162863 | BUG |
+| R21 | Category* options: Emergency, Urgent Advisory, Operational, Administrative, Test / Drill; default None. Priority* options: Critical, High, Normal, Low; default follows Category (Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low) and the user can override | 161010 | REQ |
+| R22 | Details > Delivery: label "Send alerts via" with switches Activity & Push Notification, Email, SMS, all On by default | 161010, BUG 162009 | REQ |
+| R23 | When all delivery switches are off: show "Enable at least one delivery channel." below Send alerts via; disable Next and Back; block stepper navigation; Cancel stays available | 161010, 161244 (comments 2026-10-13) | REQ |
+| R24 | Response Mode (replaces the old Response Required): None, Standard Response, Questionnaire; default Standard Response. The Response Due time was removed | 161010 comments 2026-08-11, 2026-09-28 | REQ |
+| R25 | Questionnaire step is visible only when Response Mode = Questionnaire (no skipped Questionnaire stepper for None or Standard Response). Questions can be added, edited, removed and reordered (drag) | 161010, BUG 162462 | REQ |
+| R26 | Question table columns: Order (drag handle), Question, Answer Type (Short text, Single select, Multi-select, each a chip), Required (Yes or No), Display Rule (Always displayed or conditional on a previous answer), Quick Actions (Edit, Remove, no extra "Quick Action" text) | 161010, BUG 162458, 162945 | REQ |
+| R27 | Add Question stays disabled until a question text is entered; in a Display Rule, Save Question stays disabled until an answer is selected; the question editor shows the previous question's answers; Questionnaire step has no Save as Draft button; any question can be dragged to any valid position including the end | BUG 162457, 162471, 162844, 162547, 162846 | BUG |
+| R28 | Questions are copied into Broadcast Events created from the template; editing them in the event does not change the template | 161010 | REQ |
+| R29 | Recipients: Recipient List multi-select populates default recipients; the user can still add recipients without modifying the lists. The dropdown stays selectable when All Smartphones and All Users are selected | 161010 comment 12507091, BUG 162287, 162484 | REQ |
+| R30 | Recipient search fields: User or AD Group, Security Role, Smartphone, Mobile Number (+1 555-555-5555 format hint), Email Address. A selected match is added to the table | 161010, 161750 | REQ |
+| R31 | Include all workspace users (checkbox, default unchecked): adds an "All Workspace Users" row, removing it removes the row. While checked, User or AD Group, Security Role and Smartphone search are disabled; Mobile Number and Email Address stay available. Include all workspace smartphones (checkbox, default unchecked) adds an "All Workspace Smartphones" row. "Add all active workspace users / active smartphones" | 161010, 161750, comment 12344265 | REQ |
+| R32 | Unchecking Include all workspace users clears the selected-recipient count and its row; removing the All Workspace Users row unchecks the checkbox | BUG 162007, 161668 | BUG |
+| R33 | Next is disabled on the Recipients step until at least one recipient is selected | BUG 161662, 162006 | BUG |
+| R34 | Recipients table columns: checkbox, Name, Type (User, AD Group, Security Role, Mobile Number, Email Address; smartphone type per UI), Contact/Identifier, Count, Quick Actions (Remove). Header "Selected recipients (X)", helper "These recipients will receive the broadcast.", button Remove Selected | 161010 | REQ |
+| R35 | Contact/Identifier of a smartphone is the Device Name. For a Security Role it equals the role name. Smartphone list is sorted A-Z; smartphone marker icon and color match the original device. Recipients stay in the order they were added (also after save and reopen); Security Role names are unique, without Project/Subsite name, and unchanged after reopen. User avatar or initials avatar is shown (AD Group has an initial avatar) | 161750 comment 12494034, BUG 162039, 162588, 162029, 162031, 162097, 162655, 162497, 162542, 162599, 161978, 162152, 162589 | REQ |
+| R36 | Count column shows the current numeric membership for AD Groups, Security Roles and All Workspace Users; counts load automatically (no refresh action); the Count header has an info icon "Group counts reflect current membership and are recalculated when the template is used."; membership is resolved again when the template is used to create an event | 161009 comment 12374669 (Gregory Herboek), 12374511 (Chuck Corcoran) | REQ |
+| R37 | Counting rules: each smartphone adds 1 to Mobile App (Push) whether signed in or not; a Mobile Number adds 1 SMS; an Email Address adds 1 Email; a User with both email and mobile adds 1 Email and 1 SMS; members of AD Group / Security Role / All Users are resolved and counted by email and mobile; All Workspace Smartphones counts active smartphones only | 161010 comment 12494032, BUG 162549, 162503 | REQ |
+| R38 | Review > Event Details (left): Template Name, Title, Subtitle, Message (line breaks preserved), Category, Priority, Response Mode, Response Due, Attachment; back icon at the top right of the section returns to Details | 161010, BUG 161742 | REQ |
+| R39 | Review > Recipients & Delivery Channels (right of Event Details): Total Selected, Mobile App (Push), Email, SMS counts; only enabled channels are shown; Email and SMS counts are computed from the recipients list | 161010, BUG 161977, 161740 | REQ |
+| R40 | Estimated Reach (%) = recipients with at least one enabled and usable channel / Total selected x 100, each recipient counted once; green at 100% else amber; when below 100% show "[X] recipients will not receive this broadcast" and a View Recipients button listing them. Product kept Estimated Reach in templates ("No Change to Templates", 2026-08-12) | 161010, comment 12343543 | REQ |
+| R41 | Save on the last step saves the template; Save always saves even with no edits; the new template appears in the grid | 161010, BUG 162151, 161657 | REQ |
+| R42 | Dynamic recipients (All Users, AD Group, Security Role) are resolved at the time the Broadcast Event is created from the template, not frozen at save | 161010 comments 12343543, 12344265 | REQ |
+| R43 | Using templates in Broadcast Events: the Broadcast Template select lists active templates and a "No Template Selected" option; selecting a template overrides Details, delivery, recipients and questionnaire; "No Template Selected" restores the defaults (Title, Subtitle, Message, Delivery); a template with a PDF can be sent; Follow-Up with another template updates Title, Category, Priority, Delivery Channels but keeps Response Mode | 161040 (via Broadcast spec pack R9), BUG 162337, 162520, 162958, 162590, 162576, 162594 | REQ |
+| R44 | Audit log for template create/edit/delete: Entity Type "Broadcasts Template", Entity Name = the template name, exactly one record per create | BUG 162067, 162153, 162172 | BUG |
+| R45 | A WPA user can open a Broadcast Template normally according to their permissions (no redirect to User Profile) | BUG 162126 | BUG |
+| R46 | Template content is translated when French is selected (labels, options, tooltips, recipient types, token labels, default template content, pagination); Dark Mode keeps "Include all workspace users" and helper text readable | BUG 162223, 162127 | BUG |
+| R47 | REST API (digest of the 162822 TXT): list uses GetList with skip default 0 and top default 10 (range 1-100), default order created descending, name/description/created sortable, search by template name; PATCH modifies (no PUT), recipients through dedicated operations; Copy duplicates recipients, uses a unique "Copy N" name and is not default; SetDefault clears the previous default; recipient batches are validated before save (invalid item saves nothing; duplicates rejected) | 162822 via ADO_Digest B034-REC-01, B034-TPL-01, B034-TPL-02 | REQ digest |
+
+## 2. UI inventory
+data-testid values were not captured (no UI session). Labels are copied from the requirement text; confirm exact wording on the build.
+
+| ID | Control (label) | Type | Default state | Visible when / Enabled when | Tag |
+|---|---|---|---|---|---|
+| U1 | Broadcasts (tab under Workspace Settings > Templates) | Tab | Not selected | Reach licensed and enabled for the workspace | [REQ 161008, 161011] |
+| U2 | Search box (Name or Description) | Text w/ search | Empty | Always | [REQ 161011] |
+| U3 | Favorite (list) | Toggle (location not stated) | Not favorite | Always | [REQ 161011] |
+| U4 | Created date filter (Start date, End date) | Filter panel | No filter | Always | [REQ 161011] |
+| U5 | Show/Hide Columns menu | Menu | Name, Description, Created shown | Always | [GUESS: from bug 162035; not in task text] |
+| U6 | Grid: Name, Description, Created | Table | Sorted per Q5 | Rows selectable (bulk) | [REQ 161011, BUG 161666] |
+| U7 | New Broadcast Template | Toolbar button | Enabled | No row selected | [REQ 161011] |
+| U8 | Edit | Toolbar button | Hidden | Exactly 1 row selected | [REQ 161011] |
+| U9 | Delete | Toolbar button | Hidden | Exactly 1 row selected (multi-select: Q4) | [REQ 161011] |
+| U10 | Quick Actions menu: Edit Broadcast Template, Make a Copy | Row menu | Closed | Per row | [REQ 161011, BUG 162027] |
+| U11 | Empty state "No Broadcast Templates" | Icon + text | Hidden | List has no templates | [BUG 161651] |
+| U12 | Dialog "New Broadcast Template" / "Edit Broadcast Template" | Dialog | Closed | Esc closes | [REQ 161010, BUG 162092] |
+| U13 | Stepper: Info, Details, Questionnaire, Recipients, Review | Stepper | Info active | Questionnaire only when Response Mode = Questionnaire | [REQ 161010] |
+| U14 | Template Name* (placeholder "Template Name*") | Text | Empty | Info step | [REQ 161010] |
+| U15 | Description (placeholder "Description") | Text | Empty | Info step | [REQ 161010] |
+| U16 | Default Template | Checkbox | Unchecked | Info step | [REQ 161010] |
+| U17 | Content subhead; Title*, Subtitle*, Message* with token insert | Text w/ token | Defaults in R18 | Details step | [REQ 161010] |
+| U18 | PDF Attachment (optional) / Upload PDF / uploaded PDF chip with remove | Label, button, chip | No PDF | Upload PDF enabled only while no PDF | [REQ 161010] |
+| U19 | Category* | Single select | None | Details step | [REQ 161010] |
+| U20 | Priority* | Single select | By Category, overridable | Details step | [REQ 161010] |
+| U21 | Delivery subhead; Send alerts via; Activity & Push Notification, Email, SMS | Switches | All On | Details step | [REQ 161010] |
+| U22 | Helper "Enable at least one delivery channel." | Text | Hidden | All three switches off | [REQ 161010] |
+| U23 | Response Mode | Single select | Standard Response | Details step | [REQ 161010] |
+| U24 | Questionnaire: Add Question, question table (Order, Question, Answer Type, Required, Display Rule, Quick Actions), Add/Edit Question dialog | Stepper content | Empty | Response Mode = Questionnaire | [REQ 161010] |
+| U25 | Recipient List | Multi select | None | Recipients step | [REQ 161010] |
+| U26 | User or AD Group search | Text w/ search | Empty | Enabled when Include all workspace users is unchecked | [REQ 161010] |
+| U27 | Security Role search | Text w/ search | Empty | Enabled when Include all workspace users is unchecked | [REQ 161010] |
+| U28 | Smartphone search ("Search Smartphones") | Text w/ search | Empty | Enabled when Include all workspace users is unchecked (as written in 161750) | [REQ 161750] |
+| U29 | Mobile Number (+1 555-555-5555) | Text w/ search | Empty | Always | [REQ 161010] |
+| U30 | Email Address (user@company.com) | Text w/ search | Empty | Always | [REQ 161010] |
+| U31 | Include all workspace users | Checkbox | Unchecked | Recipients step | [REQ 161010] |
+| U32 | Include all workspace smartphones | Checkbox | Unchecked | Recipients step | [REQ 161010] |
+| U33 | Selected recipients (X) / "These recipients will receive the broadcast." / Remove Selected | Label, button | X = 0 | Recipients step | [REQ 161010] |
+| U34 | Recipients table: checkbox, Name, Type, Contact/Identifier, Count (info icon), Quick Actions (Remove) | Table | Empty | Recipients step | [REQ 161010, 161009] |
+| U35 | Review: Event Details section with back icon | Section, button | n/a | Review step | [REQ 161010] |
+| U36 | Review: Recipients & Delivery Channels (Total Selected, Push, Email, SMS) | Section | n/a | Enabled channels only | [REQ 161010] |
+| U37 | Review: Estimated Reach % + progress bar + "[X] recipients will not receive this broadcast" + View Recipients | Section | Green at 100% else amber | Message and View Recipients only below 100% | [REQ 161010] |
+| U38 | Cancel / Back / Next / Save | Buttons | Cancel always; Back not on step 1; Next not on last; Save last step only | See R12, R23, R33 | [REQ 161010] |
+| U39 | Delete confirm dialog | Dialog | Closed | Delete clicked | [REQ 161011] (text not specified: Q7) |
+
+## 3. Behavior
+| ID | Action | Precondition | Result | Error / empty / loading state | Req link | Tag |
+|---|---|---|---|---|---|---|
+| B1 | Open Workspace Settings > Templates > Broadcasts | Reach licensed, Workspace Admin | Tab shows the list, Name / Description / Created | Empty: "No Broadcast Templates" with icon | R2, R4, R11 | [REQ] |
+| B2 | Open the tab in a workspace without Reach, or as a user without rights | No Reach / non-admin | Tab not available; role matrix not documented | Q1 | R1 | [GUESS] |
+| B3 | Type a keyword in search | Templates with distinct names and descriptions | List shows templates whose Name or Description matches | Case and surrounding spaces: Q2. API text says name only (Q3) | R3 | [REQ 161011, BUG 162993] |
+| B4 | Set Created Start and End date | Templates created on different dates | Only templates created in the range are listed; one specific date works | Boundary inclusion: Q6 | R10 | [REQ] |
+| B5 | Check Created column against Workspace Date Format | Date format changed in workspace settings | Created uses the configured format | | R9 | [BUG 161849] |
+| B6 | Select no row / one row / several rows | List with 3+ rows | None: New only. One: Edit and Delete. Several: bulk select works; actions per Q4 | | R5, R6 | [REQ] |
+| B7 | Click a row | Any template | Edit dialog opens | | R8 | [REQ 162086] |
+| B8 | Quick Actions > Make a Copy | Template with PDF, recipients, questions | Copy created with unique "Copy N" name, not default, with recipients and the PDF; where the copy opens (Info step or list): Q8 | | R7, R20, R47 | [REQ digest, BUG 162863] |
+| B9 | Delete one template, confirm | Template created in this run | Template removed from the list; Cancel in the dialog keeps it | Deleting the default template: Q9; template already used by events: Q10 | R5 | [REQ] |
+| B10 | New Broadcast Template, leave Info empty | Dialog open | Next disabled until Template Name is entered | | R15 | [REQ] |
+| B11 | Enter an existing name; then the same name with leading/trailing spaces | Existing template | Helper "The Template Name is already in use."; Next disabled both times | Case-insensitive match: Q2 | R15, R16 | [REQ, BUG 162417, 162525] |
+| B12 | Tick Default Template on template B while A is default; Save; reopen A and B | Two templates | B default, A no longer default; setting persists | | R17 | [REQ, BUG 162381] |
+| B13 | Open Details with defaults | New dialog | Title and Subtitle `[category] Alert`; default Message in 5 lines; Category None; Priority empty or default per Q11; 3 switches On; Response Mode Standard Response | | R18, R21, R22, R24 | [REQ] |
+| B14 | Choose each Category | Details step | Priority sets to the mapped value; user can override | Change Category after override: Q11 | R21 | [REQ] |
+| B15 | Insert each token in Title, Subtitle, Message | Details step | Token inserted; on Review/use the token resolves to Workspace Name / Category / Priority values | | R18 | [REQ] |
+| B16 | Upload a PDF; try to upload a second; remove it; upload again | Details step | One PDF only; Upload PDF disabled while chip shown; remove re-enables it | Non-PDF, zero byte, large file: Q12 | R19 | [REQ] |
+| B17 | Switch all three delivery channels off | Details step | Helper shown; Next and Back disabled; stepper navigation blocked; Cancel works. Turning one back on restores navigation | | R23 | [REQ] |
+| B18 | Choose Response Mode None, Standard Response, Questionnaire | Details step | Questionnaire step appears only for Questionnaire | Switch back and forth with questions already added: Q13 | R24, R25 | [REQ] |
+| B19 | Add Question | Questionnaire step | Button disabled until text entered; type chip shows Short text / Single select / Multi-select | Select type without options: Q14 | R26, R27 | [REQ] |
+| B20 | Add a conditional Display Rule | 2+ questions | Rule uses an earlier question; Save Question disabled until an answer is selected | Remove/reorder a question that a rule depends on: Q15 | R26, R27 | [REQ] |
+| B21 | Edit, Remove, drag a question to first and last position | 3+ questions | Edit shows existing answers; Remove deletes; order persists after Save and reopen | | R26, R27 | [REQ] |
+| B22 | Recipients step with no recipient | Details completed | Next disabled | | R33 | [REQ] |
+| B23 | Search and add a User, an AD Group, a Security Role, a Smartphone | Fixtures per section 10 | Each adds a row with the right Type, Contact/Identifier (smartphone = Device Name), avatar, Count | Invalid or empty search: no match message not specified | R30, R34, R35 | [REQ] |
+| B24 | Add Mobile Number and Email Address, valid and invalid | Recipients step | Valid values add rows | Invalid format message: Q16 | R30 | [REQ] |
+| B25 | Select two Recipient Lists, then add one more recipient manually | Two active lists | Lists populate rows; manual add leaves lists unchanged | Inactive list in dropdown: Q17 | R29 | [REQ] |
+| B26 | Tick Include all workspace users | Recipients step | All Workspace Users row added; User/AD Group, Security Role, Smartphone search disabled; Mobile and Email stay enabled; Recipient List dropdown still selectable | | R29, R31 | [REQ] |
+| B27 | Untick Include all workspace users, and separately Remove the row | After B26 | Row and count gone; checkbox unticks when the row is removed | | R32 | [REQ, BUG 162007, 161668] |
+| B28 | Tick Include all workspace smartphones | Recipients step | All Workspace Smartphones row; name and badge both "All Workspace Smartphones"; count only active smartphones | | R31, R37 | [REQ, BUG 162882, 162503] |
+| B29 | Replace recipients with All Users + All Devices, Save | Existing template | Saves successfully | | R41 | [BUG 162879] |
+| B30 | Select rows, Remove Selected; row Quick Action Remove | 3+ recipients | Selected rows removed; "Selected recipients (X)" updates | | R34 | [REQ] |
+| B31 | Reopen the template after saving recipients of mixed types | Template with User, Security Role, Smartphone | Same order as added; Security Role name unchanged | | R35 | [BUG 162655, 162599] |
+| B32 | Review step | Template with known recipients | Details and counts match what was entered; Email/SMS counts follow R37; disabled channels hidden | | R38, R39 | [REQ] |
+| B33 | Review with at least one recipient lacking an enabled channel | e.g. Mobile Number only with SMS off | Estimated Reach below 100%, amber, "[X] recipients will not receive this broadcast", View Recipients opens the list | Exact thresholds: formula only | R40 | [REQ] |
+| B34 | Click Save on Review | All steps valid | Dialog closes, template shown in grid, one audit record | Save with no edit on an existing template still saves | R41, R44 | [REQ] |
+| B35 | Click Cancel, or press Esc, mid-wizard | Data entered | Dialog closes; nothing saved; no confirm dialog is specified (Q18) | | R12, R13 | [REQ] |
+| B36 | Click steppers after finishing all steps | New dialog | Jump to Step 3 or 4 works | | R14 | [BUG 162069] |
+| B37 | Create a Broadcast Event, pick the template in Details | Template with recipients, PDF, questions | Fields, channels, recipients and questions load; Review total includes the template recipients (CS-011) | Event limited to Pre-send; never click Send unless Total Selected = 1 | R43 | [REQ, BUG 162958] |
+| B38 | Create an event with "No Template Selected" after choosing a template | Same | Defaults for Title, Subtitle, Message, Delivery return | | R43 | [BUG 162520] |
+| B39 | Edit a template, then open an event created from it earlier | Existing event/draft | Event keeps its own copy of questions; effect of template edits on existing drafts: Q19 | | R28, R42 | [REQ] |
+| B40 | Create, edit, delete a template, then open Audit Logs > Record Management | Audit access | One record per action; Entity Type "Broadcasts Template"; Entity Name = template name | | R44 | [BUG] |
+| B41 | Switch the interface to French; Dark Mode | Language and theme changed | Template screens translated; contrast readable | Restore language and theme after | R46 | [BUG] |
+| B42 | Change user language/permission to a WPA user and open a template | WPA user fixture | Template opens, no redirect | Q1 for the allowed actions | R45 | [BUG 162126] |
+
+## 4. Business logic and rules
+| ID | Rule | Roles / permissions | Limits / formula / format | Related screens | Source | Tag |
+|---|---|---|---|---|---|---|
+| L1 | A template name is unique per workspace after trimming leading and trailing spaces | Workspace Admin | Case and Unicode handling unknown (Q2); length limit unknown (Q20) | Broadcast Events > Create | 161010, BUG 162417, 162525 | [REQ] |
+| L2 | Only one default template per organization; setting a new default clears the old one | Workspace Admin | n/a | Broadcast Events: default preselected | 161010, digest B034-TPL-02 | [REQ] |
+| L3 | Priority default = f(Category): Emergency Critical, Urgent Advisory High, Operational Normal, Administrative Low, Test / Drill Low | Any | n/a | Same mapping as Broadcast Events | 161010 | [REQ] |
+| L4 | All channels off blocks Next/Back/stepper; Cancel stays | Any | Helper text exact | Template and event wizard | 161010 | [REQ] |
+| L5 | Estimated Reach = recipients with at least one enabled and usable channel / Total selected x 100; unique recipients; green 100%, amber below | Any | Whole number or decimal not specified | Review | 161010 | [REQ] |
+| L6 | Channel counts: smartphone +1 Push (signed in or not); Mobile Number +1 SMS; Email Address +1 Email; User with both +1 Email and +1 SMS; group/role/all-users members resolved | Any | Count shown per row is current membership, recalculated on Review and when the template is used | Review, Recipients table | 161010 comments, BUG 162549 | [REQ] |
+| L7 | AD Group / Security Role / All Workspace Users are dynamic: resolved and deduplicated when the Broadcast Event is created, not when the template is saved | n/a | Example from product: 1,000 users at save, 1,005 at use, event uses 1,005 | Broadcast Events > Recipients, Review | comments 12343543, 12344265 | [REQ] |
+| L8 | Include all workspace users disables User/AD Group, Security Role and Smartphone search; Mobile and Email stay | n/a | n/a | Recipients step | 161010, 161750, comment 12344265 | [REQ] |
+| L9 | Response Mode default Standard Response; Questionnaire adds a question step; questions are copied to events and independent after creation | n/a | Answer types Short text, Single select, Multi-select; Required default off (User Guide) | Broadcast Events > Questionnaire | 161010, User Guide extract | [REQ] |
+| L10 | Inactive or deleted users/smartphones: bug 162999 asked to hide them from the template Recipients list, but the newest decision in the digest keeps the template presentation unchanged for this release and excludes inactive/deleted recipients when the Event is created or sent | n/a | | Template Recipients, Event Review | Gaps_Index B033-GAP-03, digest B168-RECIPIENT-RESOLUTION | [REQ digest] CONFLICT, Q21 |
+| L11 | A template can add recipients to an event: with one chosen recipient the Review total can rise (22 observed on an older build) | n/a | Total must equal the intended recipients before any Send | Broadcast Events > Review | CS-011, Broadcast_Event_UI_Notes | [UI old] |
+| L12 | Template list REST paging and ordering (skip 0, top 1-100 default 10; default order created desc; search template name) | Organization Admin per digest | See R47 | API only | 162822 | [REQ digest] |
+
+## 5. UX / layout
+No measured values exist. The Figma design (PLUS-5047 Settings > Templates > Broadcasts) is linked in ADO comments but was not exported to the workspace, so it is a design clarification and not a rule. Layout behaviours that earlier closed bugs expected (verify only with a measured or full-scale check): Message replacement icon at the top-right of the Message field (161658); no unnecessary whitespace at the top of the dialog (161744); no extra gaps between Template Name, Description and Default Template (161945); Smart Search inside the dialog boundaries (161654); no redundant vertical scrollbar in the Filter panel (161656) or Show/Hide Columns (162035); Delete icon of answer options centered with the answer field (162545).
+
+| ID | Item | Measured value or Figma ref | Viewport | Tag |
+|---|---|---|---|---|
+| X1 | Dialog top whitespace, field gaps, Message icon position | Not measured | Not set | NOT TESTED until measured |
+
+## 6. Open questions (send to BA)
+| ID | Question | Why it matters | Asked to / date | Answer |
+|---|---|---|---|---|
+| Q1 | Which roles can see and edit Settings > Templates > Broadcasts (Workspace Admin, users granted Broadcast Event Management, WPA)? What does a user without rights see? | B2, B42, permission cases | not asked | |
+| Q2 | Is the duplicate-name check and the search case-insensitive? Is Unicode normalized? | B3, B11, L1 | not asked | |
+| Q3 | Search: UI intent is Name or Description (161011, bug 162993) but the API text says name only. Which is canonical? | B3 | not asked (digest B038-GAP-03) | |
+| Q4 | What do the toolbar and bulk actions do when several rows are selected (bulk delete only?) | B6, U9 | not asked | |
+| Q5 | Default sort order of the list: alphabetical, or created descending as in the API? | U6, B1 | not asked | |
+| Q6 | Is the Created end date inclusive? What if only Start or only End is set? | B4 | not asked | |
+| Q7 | Wording of the Delete confirm dialog; is a "Type Delete" confirmation needed? | U39, B9 | not asked | |
+| Q8 | After Make a Copy, what opens (the Info step as for events, or the list)? What exact name does the copy get? | B8 | not asked | |
+| Q9 | Can the default template be deleted? What becomes the default then? | B9, L2 | not asked | |
+| Q10 | What happens to events or drafts that used a template when the template is deleted or edited? | B9, B39 | not asked | |
+| Q11 | If the user overrides Priority and then changes Category, does Priority reset? What is Priority when Category is None? | B13, B14 | not asked | |
+| Q12 | PDF: allowed types, maximum size, zero byte, error text | B16 | not asked | |
+| Q13 | Switching Response Mode away from Questionnaire and back: are the questions kept? | B18 | not asked | |
+| Q14 | Single/Multi-select question with no or one option: allowed? Limits on questions and options? | B19 | not asked | |
+| Q15 | Removing or reordering a question that another question's Display Rule depends on | B20 | not asked | |
+| Q16 | Error text and rules for invalid Mobile Number / Email Address; maximum recipients | B24 | not asked | |
+| Q17 | Are inactive Recipient Lists shown in the Recipient List dropdown? | B25 | not asked | |
+| Q18 | Is there an "unsaved changes" confirmation on Cancel/Esc? | B35 | not asked | |
+| Q19 | Do template edits change drafts or Scheduled events already created from it? | B39 | not asked | |
+| Q20 | Length limits for Template Name, Description, Title, Subtitle, Message | Boundary cases | not asked | |
+| Q21 | Inactive users and smartphones in the template Recipients list: bug 162999 vs the digest decision to keep the presentation. Which behaviour is expected on the current build? | L10 | not asked | |
+| Q22 | Subtitle is marked required in the template (Subtitle*) but is optional in the Broadcast Event editor. Which is intended? | U17, validation cases | not asked (digest B036-GAP-01) | |
+| Q23 | Review still lists Response Due although the Response Due time was removed on 2026-08-11. Is the field shown in the template Review? | U35, B32 | not asked | |
+| Q24 | Smartphone search is "Enabled when Include all workspace users is unchecked" (161750). Should it follow Include all workspace smartphones instead? | U28, B26 | not asked | |
+| Q25 | The Availability column was removed on 2026-08-19 but the description table still lists it. Confirm it must not appear. Also the description says "favorite the File template list": confirm where Favorite lives for this list | R4, U3 | partly answered (column removed); favorite not asked | |
+| Q26 | If a user is both inside All Workspace Users and added individually, are they deduplicated in the Review counts and in the event? (Asked in ADO on 2026-08-12; the answer covers resolving at creation, not this exact case) | L6, L7 | not asked directly | |
+| Q27 | Step numbers: bug titles call Details Step 2, Recipients Step 3, Review Step 4, but with the Questionnaire step Recipients and Review shift by one. Confirm the step list for each Response Mode | U13 | not asked | |
+
+## 7. Known bugs / exclusions
+States come from the local ADO raw store (checked 2026-11-12). Exclude no scenario unless the user approves. Bugs below are regression sources, not exclusions.
+
+| ADO ID | State (date checked) | Scenario | Exclude from tests? |
+|---|---|---|---|
+| 162999 | Closed in raw store 2026-11-12; the knowledge snapshot of 2026-10-23 and the Broadcast Events spec pack call it Active/New | Inactive users and smartphones in the template Recipients list; re-read the state before testing L10 | No (state conflict) |
+| 162587 | New per knowledge snapshot 2026-10-23, not re-read | Count column pushed out of view when the recipient name is too long (Edit > Recipients) | Only if the user approves excluding the exact scenario |
+| 161657, 161662, 162006, 161667, 162417, 162525 | Closed | Created template missing from grid; Next enabled with no recipient or duplicate name | No |
+| 161668, 162007, 162879, 162882, 162484, 162287 | Closed | Include all workspace users / smartphones behaviours, Recipient List multi-select | No |
+| 162549, 162503, 161977, 162039, 162588, 162599, 162655, 162097, 162542, 162497 | Closed | Counts, identifier, order and Security Role display | No |
+| 162151, 162381, 162863, 163190, 162069, 162092, 162126 | Closed | Save without changes, default value saved, copy keeps PDF, ° in PDF file name, stepper navigation, Esc, WPA redirect | No |
+| 162457, 162462, 162471, 162844, 162846, 162945, 162547, 162458 | Closed | Questionnaire step defects | No |
+| 161839, 161918, 161849, 161666, 162027, 161651 | Closed | List filter, date format, bulk select, copy label, empty state | No |
+| 162067, 162153, 162172 | Closed | Audit log entity type, name, duplicate records | No |
+| 162337, 162520, 162576, 162590, 162594, 162958 | Closed | Template use inside Broadcast Events | No |
+| 162223, 162127 | Closed | French translation, Dark Mode contrast | No |
+| 162993 | Closed (PLUS-6148) | Search does not match description keywords | No |
+| Cosmetic, closed | Closed | 161654, 161656, 161658, 161661, 161742, 161744, 161944, 161945, 161978, 162009, 162029, 162030, 162031, 162035, 162152, 162545, 162589, 161736, 161740 | No |
+
+## 8. Coverage checklist
+List: Display, Empty state, Search (valid / no match / Name vs Description), Created filter (range / single date / boundary), Favorite, Sort, Bulk select, Date format, Row click, Quick Actions, Make a Copy, Delete confirm and cancel · Info: required, duplicate, trim, Default Template · Details: defaults, tokens, PDF (add / remove / second / re-add), Category to Priority, channels all off, Response Mode · Questionnaire: add / edit / remove / reorder / rules / required · Recipients: each search type, Recipient List, Include-all x2, Remove, counts, order, avatars, inactive · Review: fields, counts, Estimated Reach (100% and below), View Recipients, back icon · Save then reopen · Cancel and Esc · Audit log · Use in Broadcast Events (select / No Template / default preselect / Follow-Up) · Language and Dark Mode · Permission/role.
+This list only prompts the search for evidence; it creates no case without a matching row in sections 1-5.
+
+## 9. Test case candidates
+| TC ID | Title | Links | Type | Priority |
+|---|---|---|---|---|
+| TC-BTPL-001 | List columns, toolbar states, empty state | R2-R5, R11, B1, B6 | Manual | High |
+| TC-BTPL-002 | Search by Name and by Description | R3, B3 | Manual | High |
+| TC-BTPL-003 | Created date filter range and single date | R10, B4 | Manual | High |
+| TC-BTPL-004 | Make a Copy keeps recipients, questions and PDF | R7, R20, B8 | Manual | High |
+| TC-BTPL-005 | Delete with cancel and confirm | R5, B9 | Manual | High |
+| TC-BTPL-006 | Duplicate name with leading/trailing spaces | R15, R16, B11 | Manual | Critical |
+| TC-BTPL-007 | Default Template swaps and persists | R17, B12 | Manual | Critical |
+| TC-BTPL-008 | Details defaults, tokens and Category to Priority | R18, R21, B13-B15 | Manual | High |
+| TC-BTPL-009 | PDF add, remove, re-add, ° in file name | R19, R20, B16 | Manual | High |
+| TC-BTPL-010 | All channels off blocks navigation | R23, B17 | Manual | Critical |
+| TC-BTPL-011 | Questionnaire step visibility and question table | R24-R27, B18-B21 | Manual | High |
+| TC-BTPL-012 | Recipients step: each search type and Next gating | R30, R33, B22-B24 | Manual | Critical |
+| TC-BTPL-013 | Include-all checkboxes and disabled searches | R31, R32, B26-B28 | Manual | Critical |
+| TC-BTPL-014 | Recipient counts and order after save and reopen | R35-R37, B31 | Manual | High |
+| TC-BTPL-015 | Review fields, channel counts and Estimated Reach | R38-R40, B32, B33 | Manual | Critical |
+| TC-BTPL-016 | Save, no-change Save, Cancel and Esc | R41, B34, B35 | Manual | High |
+| TC-BTPL-017 | Audit log for create, edit, delete | R44, B40 | Manual | Medium |
+| TC-BTPL-018 | Template applied in a new Broadcast Event (Pre-send) | R43, B37, B38 | Semi | Critical |
+
+## 10. QA knowledge
+| ID | Kind | Content | Source / date |
+|---|---|---|---|
+| K1 | Risk area | Recipient handling has the most closed bugs of any area in this feature (recipient types, counts, order, avatars, Include-all); the exact share was not counted | ADO bug list, 2026-11-12 |
+| K2 | Past defect | Template recipients inflate the Review total in an event (22 on a 1-recipient test; 18 with template "Vu Template - Test Replacement Token"); recipient and questionnaire lists once failed to load when a template was selected (162958); a template with a PDF failed to send with a 403 (162590) | CS-011, Broadcast_Event_UI_Notes, ADO |
+| K3 | Test data / naming | Prefix `AI_QA_TEST_TPL_<run>_`, for example `AI_QA_TEST_TPL_20261112_Dup`. Needed fixtures: 1 active user with email and mobile, 1 active user with email only, 1 AD Group, 1 Security Role, 1 active and 1 inactive smartphone, 1 active Recipient List, one small PDF and one PDF whose name contains the ° character | proposed |
+| K4 | Approved recipient | Vu Nguyen (QA owner), label only; at most one; check Total Selected = 1 first. Template tests themselves do not send | test-data-safety |
+| K5 | Environment / setup | Reach-licensed QA workspace, Workspace Admin account, a second non-admin and a WPA account for permission cases (does not exist in this pack, confirm which fixtures exist in the workspace Account folder), language and theme can be changed. Read the build in Avatar > About first | proposed |
+| K6 | Cleanup | Delete only templates created in this run. Default Template is a shared workspace setting: record the previous default before any test and restore it afterwards. Restore language and theme. Preserve failure evidence before cleanup | test-data-safety |
+| K7 | Out of scope | Sending Broadcasts and email/SMS delivery rendering (tasks 161992, 161994, Broadcast E2E); REST API contract tests (162822 attachment not read); performance of very large lists | proposed |
+| K8 | Existing coverage | The team workbook of 203 cases for this area exists (knowledge\Test_Cases\TC_BROADCAST-SETTINGS-AUTO.md, IDs BROADCAST-SETTINGS-AUTO-NNN, open questions OQ-01..22). Check it before writing new cases to avoid duplicates; it also covers Recipient Lists and Broadcast Event Management | knowledge\Test_Cases\README.md |
