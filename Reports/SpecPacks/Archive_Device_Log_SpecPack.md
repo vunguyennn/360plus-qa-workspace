@@ -525,3 +525,24 @@ Final state of {DA}: 9 Active, 0 Archived. Cross-user persistence (another accou
 | P53 | Hang Archived (desktop): chu nghieng, mau rgb(122, 124, 133) tren nen trang, ca gio Created va Description; contrast 4,16:1 (WCAG AA cho chu thuong la 4,5:1). Checkbox o hang Archived giu vien rgba(0,0,0,0.54) giong hang Active; nut menu hang giu mau rgb(68, 71, 78). Hang Active: chu rgba(0,0,0,0.87). | TC-DLA-003, 149 |
 
 Chua thu: iPhone va iPad that (Safari), xoay man hinh that, dark mode; dung khung cung origin thay cho thiet bi that. Du lieu: 99813 archive va restore 1 log, cuoi 9 Active 0 Archived.
+
+### 2S. Archive and Restore combinations, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Privileged account. Devices: 99813 ({DA}, 9 Active; 4 IP rows with an outgoing arrow, 5 system rows), 125373 ({DB}, 7964 Active; Email 1, SMS 0, Activity 0), the Archived device "Vu Test Archive Share - Archived 2026/11/24" (id 140812, 5 logs) and the Deleted device "Vu CP00 iPhone 16 Pro - Deleted 09/29/2026" (id 121089, 9198 logs). Every change was made in the UI (row menu, toolbar, Confirm dialog); every row was restored; final state 9 Active / 0 Archived on 99813, 7964 / 0 on 125373, 5 / 0 on 140812 and 9198 / 0 on 121089. CLAR-004 applies.
+
+| ID | Observation | Case |
+|---|---|---|
+| P54 | Type = IP (4 rows): Archive from the row menu gives "1 - 3 of 3", button "2 filters applied"; the Archived view keeps the IP chip ("1 - 1 of 1"); Restore there gives "No results found"; Active + IP back to "1 - 4 of 4". Direction = Outgoing behaves the same (4 rows; Restore with the toolbar showed "1 archived log entry will be restored."). | TC-DLA-150, 151 |
+| P55 | Date Range 2026/11/16 (2 logs): single Archive "1 - 1 of 1", Archived view keeps the range ("1 - 1 of 1"), Restore and Active "1 - 2 of 2". Header checkbox in the range: "2 item(s) selected", Confirm archive "2 active log entries will be archived."; Archived "1 - 2 of 2"; Confirm restore "2 archived log entries will be restored.". | TC-DLA-152, 153 |
+| P56 | Header checkbox on the whole list (9 rows, one page): "9 item(s) selected", Confirm archive "9 active log entries will be archived."; Active list empty ("No results found"); Archived "1 - 9 of 9", 9 italic rows; restore all with the header checkbox. | TC-DLA-154 |
+| P57 | Shift + click (row 1 then Shift + row 4) in the Archived list: "4 item(s) selected", rows 1 to 4 ticked, Confirm restore "4 archived log entries will be restored."; Archived 5 left, Active 4. Shift range of rows 1 to 3 in the Active list: "3 item(s) selected", Confirm archive "3 active log entries will be archived.", Active "1 - 1 of 1" (4 before). | TC-DLA-155, 156 |
+| P58 | Size 5, page 2 "6 - 10 of 7964": Archive the first row: "6 - 10 of 7963", page 2 kept and refilled by the next log; Archived "1 - 1 of 1"; Restore: total 7964. | TC-DLA-157 |
+| P59 | Last page "7961 - 7964 of 7964" (4 rows): Archive the last row: "7961 - 7963 of 7963" (3 rows, same page); Archived "1 - 1 of 1"; Restore: 7964. | TC-DLA-158 |
+| P60 | Email chip (1 log, Type text "MAIL"): Archive leaves "No results found"; Archived view shows it; Restore brings it back. SMS and Activity chips: no logs on {DB}. | TC-DLA-159 |
+| P61 | Archived device 140812: state badge "Archived", 5 logs, row action present; Archive: toast "Device log archived.", Active "1 - 4 of 4"; Archived view "1 - 1 of 1"; Restore: Active "1 - 5 of 5". The Devices list keeps its Status filter between visits (cleared with Clear All: 1832 devices). | TC-DLA-160 |
+| P62 | Deleted device 121089: badge "Deleted", 9198 logs, row action present; Archive: toast "Device log archived.", "of 9197"; Archived "1 - 1 of 1"; Restore: "of 9198". | TC-DLA-161 |
+| P63 | With one log of 99813 archived, 125373 still shows 7964 Active and an empty Archived view. | TC-DLA-162 |
+| P64 | Restore from an Archived list narrowed by the search "Activated" (2 rows, "Device Activated" and "deactivated" match): the list still showed 2 rows 5 seconds after the Restore and 1 row after 11 seconds (without a search it refreshed in about 3 seconds). | TC-DLA-163 |
+| P65 | Two tabs, same account: row archived in tab B; in tab A (not refreshed) Archive on the same row gives no toast and no message, the list stays "1 - 9 of 9" with the row regular; after F5 it is gone. | TC-DLA-164 |
+| P66 | Two tabs: rows 1 and 2 archived in tab B; in tab A rows 2 and 3 ticked: Confirm archive "2 active log entries will be archived.", then the toast "2 device log entries archived." and Active "1 - 6 of 6"; Archived 3 rows. | TC-DLA-165 |
+
+Still not covered: an Archive or Restore that fails on the server (400, 404, network loss), the bulk maximum (Q-006), two different accounts at the same time (the two-tab probe used one account), Select All over several pages or with 100 or 250 rows (not tried on shared data), SMS and Activity logs (none exist on the devices used).

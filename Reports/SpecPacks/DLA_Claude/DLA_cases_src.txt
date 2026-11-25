@@ -3473,3 +3473,469 @@ AR: Computed colours of the checkbox and the button are DOM reads.
 SR: Priority Medium; bug 161681 keeps checkboxes and Archive/Restore actions at normal contrast.
 CL: Restore the archived row.
 X: Observed on 5.0.0.1211 with a frame of the given inner width (pack 2R); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Bug 161681 (A13) gives the direction; its QA note named 960 px, the build switches at 1280 px. Measured: checkbox outline rgba(0, 0, 0, 0.54) on both rows; row action button rgb(68, 71, 78) on the Archived row.
+
+@@ Device Log - Archive and Restore combinations: the rows below contain the combination test cases (filters, Date Range, Select All, Shift range, paging, log Type, device state, other device, search, two tabs)
+
+## High | Lifecycle | Verify Archive and Restore from a list filtered by the Type chip IP keep the chip and move the row correctly
+R: Device; {DA} (9 existing logs, all Active before the case; 4 of them IP/outgoing).
+C: {PRIV} Device Log default view (Status = Active).
+I: Type = IP; row action = Archive, then Restore.
+U: Cleanup: None - every row is restored by the case.
+S: @nav DA
+S: @filter
+S: Click the "IP" chip in the Type group.
+S: Read the paginator range.
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. After step 7 the filter button reads "2 filters applied" and the range reads "1 - 4 of 4" (N rows).
+E: 2. After step 8 the range reads "1 - 3 of 3" (N - 1) and the recorded row is not listed.
+E: 3. After step 9 the "IP" chip is still selected and the Archived list shows "1 - 1 of 1", the recorded row in italic grey.
+E: 4. After step 10 the Archived list shows "No results found".
+E: 5. After step 11 the range reads "1 - 4 of 4" and the recorded row is listed again.
+Src: R2, L4, P54 | sec 1, sec 4, sec 2S
+AE: 1=P54; 2=P54,L4; 3=P54; 4=P54; 5=P54
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and chip states are DOM reads.
+SR: Priority High; Archive and Restore under an applied Type filter.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Lifecycle | Verify Archive and Restore from a list filtered by the Direction chip Outgoing keep the chip and move the row correctly
+R: Device; {DA} (9 existing logs, all Active before the case; 4 of them IP/outgoing).
+C: {PRIV} Device Log default view (Status = Active).
+I: Direction = Outgoing; row action = Archive, then bulk Restore with the toolbar.
+U: Cleanup: None - every row is restored by the case.
+S: @nav DA
+S: @filter
+S: Click the "Outgoing" chip in the Direction group.
+S: Read the paginator range.
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Click the "Archived" chip in the Status group.
+S: Tick the checkbox of the recorded row, click the Restore toolbar button, then click "Restore" in the "Confirm restore" dialog.
+S: Click the "Active" chip in the Status group.
+E: 1. After step 7 the range reads "1 - 4 of 4" (N rows) and the filter button reads "2 filters applied".
+E: 2. After step 8 the range reads "1 - 3 of 3" (N - 1).
+E: 3. After step 9 "Outgoing" is still selected and the Archived list shows "1 - 1 of 1".
+E: 4. After step 10 the dialog reads "1 archived log entry will be restored." and, once confirmed, the Archived list shows "No results found".
+E: 5. After step 11 the range reads "1 - 4 of 4".
+Src: R2, L4, P54 | sec 1, sec 4, sec 2S
+AE: 1=P54; 2=P54; 3=P54; 4=P54,F11; 5=P54
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges, chip states and dialog text are DOM reads.
+SR: Priority Medium; Archive and Restore under an applied Direction filter.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Lifecycle | Verify Archive and Restore of a single row inside a one-day Date Range
+R: Device; {DA} (9 existing logs, all Active before the case; 4 of them IP/outgoing).
+C: {PRIV} Device Log default view (Status = Active).
+I: Date Range = 2026/11/16 (two logs); row action = Archive, then Restore.
+U: Cleanup: None - every row is restored by the case.
+S: @nav DA
+S: @filter
+S: Click the calendar icon of the Date Range field, then click the day 2026/11/16 as start date and click it again as end date.
+S: Read the paginator range.
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. After step 7 the range reads "1 - 2 of 2" and the filter button reads "2 filters applied".
+E: 2. After step 8 the range reads "1 - 1 of 1" and the recorded row is not listed.
+E: 3. After step 9 the Date Range is kept and the Archived list shows "1 - 1 of 1", the recorded row.
+E: 4. After step 10 the Archived list shows "No results found".
+E: 5. After step 11 the range reads "1 - 2 of 2".
+Src: R2, B14, P55 | sec 1, sec 3, sec 2S
+AE: 1=P55; 2=P55; 3=P55; 4=P55; 5=P55
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and the kept Date Range are DOM reads.
+SR: Priority High; Archive and Restore under an applied Date Range.
+CL: Click "Clear" in the Date Range group.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The day 2026/11/16 holds 2 logs of {DA}; use a day with at least 2 logs if the data changes.
+
+## High | Lifecycle | Verify Select All inside a one-day Date Range archives and restores exactly the logs of that day
+R: Device; {DA} (9 existing logs, all Active before the case; 4 of them IP/outgoing).
+C: {PRIV} Device Log default view (Status = Active).
+I: Date Range = 2026/11/16; header checkbox = ticked; dialog action = Archive, then Restore.
+U: Cleanup: None - every row is restored by the case.
+S: @nav DA
+S: @filter
+S: Click the calendar icon of the Date Range field, then click the day 2026/11/16 as start date and click it again as end date.
+S: Tick the header checkbox (Bulk Select).
+S: Click the Archive toolbar button.
+S: Click "Archive" in the "Confirm archive" dialog.
+S: Click the "Archived" chip in the Status group.
+S: Tick the header checkbox (Bulk Select).
+S: Click the Restore toolbar button.
+S: Click "Restore" in the "Confirm restore" dialog.
+E: 1. After step 7 the counter reads "2 item(s) selected".
+E: 2. After step 8 the dialog reads "2 active log entries will be archived.".
+E: 3. After step 9 the Active list of that day shows "No results found" and the logs of other days are not affected (clear the Date Range to check the total N - 2).
+E: 4. After step 10 the Archived list shows "1 - 2 of 2".
+E: 5. After step 12 the dialog reads "2 archived log entries will be restored." and after step 13 the Archived list shows "No results found".
+Src: R2, R15, F15, P55 | sec 1, sec 2B, sec 2S
+AE: 1=P55; 2=P55,R15; 3=P55; 4=P55; 5=P55,R15
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counter, dialog text and ranges are DOM reads.
+SR: Priority High; Select All must respect the applied Date Range.
+CL: Click "Clear" in the Date Range group.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Lifecycle | Verify Select All archives every row of the list and Select All in the Archived list restores them all
+R: Device; {DA} (9 existing logs, all Active before the case; 4 of them IP/outgoing).
+C: {PRIV} Device Log default view (Status = Active).
+I: Header checkbox = ticked (all 9 rows of one page); dialog action = Archive, then Restore.
+U: Cleanup: None - every row is restored by the case.
+S: @nav DA
+S: Read the paginator total N.
+S: Tick the header checkbox (Bulk Select) and click the Archive toolbar button.
+S: Click "Archive" in the "Confirm archive" dialog.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Tick the header checkbox (Bulk Select) and click the Restore toolbar button.
+S: Click "Restore" in the "Confirm restore" dialog.
+E: 1. After step 6 the counter read "N item(s) selected" and the dialog reads "N active log entries will be archived." (for example 9).
+E: 2. After step 7 the Active list shows "No results found".
+E: 3. After step 9 the Archived list shows "1 - N of N" and every row is in italic grey.
+E: 4. After step 10 the dialog reads "N archived log entries will be restored."; after step 11 the Archived list shows "No results found" and the Active list shows "1 - N of N" again.
+Src: R2, R15, F15, P56 | sec 1, sec 2B, sec 2S
+AE: 1=P56,R15; 2=P56; 3=P56,F2; 4=P56
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counter, dialog text and ranges are DOM reads.
+SR: Priority High; Select All followed by Archive and Restore.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). One page holds all 9 rows of {DA}; Select All covers the rows of the current page only (D5).
+
+## Medium | Lifecycle | Verify Shift + click selects a range of Archived rows and Restore restores only that range
+R: Device; {DA}; all 9 logs archived in step 5 (To be prepared).
+C: {PRIV} Device Log default view (Status = Active).
+I: Rows 1 to 4 selected with Shift + click; dialog action = Restore.
+U: Cleanup: None - every row is restored by the case.
+S: @nav DA
+S: Tick the header checkbox (Bulk Select), click the Archive toolbar button, then click "Archive" in the "Confirm archive" dialog.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Tick the checkbox of row 1.
+S: Hold Shift and click the checkbox of row 4.
+S: Click the Restore toolbar button.
+S: Click "Restore" in the "Confirm restore" dialog.
+S: Click the "Active" chip in the Status group.
+E: 1. After step 9 the counter reads "4 item(s) selected" and rows 1, 2, 3 and 4 are ticked.
+E: 2. After step 10 the dialog reads "4 archived log entries will be restored.".
+E: 3. After step 11 the Archived list shows "1 - 5 of 5".
+E: 4. After step 12 the Active list shows "1 - 4 of 4" with the four restored rows.
+Src: R23, A4, B5, P57 | sec 1, sec 1B, sec 3, sec 2S
+AE: 1=R23,P57; 2=P57,R15; 3=P57; 4=P57
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ticked rows, counter and dialog text are DOM reads.
+SR: Priority Medium; range selection followed by a bulk action.
+CL: Restore the remaining five rows with Select All in the Archived list.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Lifecycle | Verify Shift + click selects a range of Active rows and Archive archives only that range
+R: Device; {DA} (9 existing logs, all Active before the case; 4 of them IP/outgoing).
+C: {PRIV} Device Log default view (Status = Active).
+I: Rows 1 to 3 selected with Shift + click; dialog action = Archive.
+U: Cleanup: Restore the three archived rows with Select All in the Archived list.
+S: @nav DA
+S: Tick the checkbox of row 1.
+S: Hold Shift and click the checkbox of row 3.
+S: Click the Archive toolbar button.
+S: Click "Archive" in the "Confirm archive" dialog.
+E: 1. After step 6 the counter reads "3 item(s) selected" and rows 1, 2 and 3 are ticked.
+E: 2. After step 7 the dialog reads "3 active log entries will be archived.".
+E: 3. After step 8 the Active list shows "1 - 6 of 6" (N - 3) and the three rows are listed in the Archived view.
+Src: R23, A4, B4, P57 | sec 1, sec 1B, sec 3, sec 2S
+AE: 1=R23,P57; 2=P57,R15; 3=P57
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ticked rows, counter, dialog text and ranges are DOM reads.
+SR: Priority Medium; range selection followed by Archive.
+CL: Restore the three rows.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Lifecycle | Verify Archive and Restore on page 2 keep the page and refill it from the next row
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 5; page 2; row action = Archive, then Restore.
+U: Cleanup: None - every row is restored by the case; the page size stays as chosen (Q-017).
+S: @nav DB
+S: Click the "Items per page" selector and choose "5".
+S: Click the next-page button of the paginator.
+S: Read the paginator range and record the Description of the first row.
+S: Click the row action button (more_vert) on the first row, click "Archive".
+S: Read the paginator range.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. After step 6 the range reads "6 - 10 of N" (for example "6 - 10 of 7964").
+E: 2. After step 9 the range reads "6 - 10 of N - 1" (page 2 is kept), the recorded row is no longer listed and the next log has moved up.
+E: 3. After step 11 the Archived list shows "1 - 1 of 1" with the recorded row.
+E: 4. After step 13 the Active total reads N again.
+Src: R2, U19, P58 | sec 1, sec 2, sec 2S
+AE: 1=P58; 2=P58; 3=P58; 4=P58
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and row texts are DOM reads.
+SR: Priority High; paging after an Archive on a later page.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Lifecycle | Verify Archive on the last page shortens the last page and Restore brings the row back
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25).
+C: {PRIV} Device Log default view (Status = Active).
+I: Items per page = 5; last page; row action = Archive, then Restore.
+U: Cleanup: None - every row is restored by the case; the page size stays as chosen (Q-017).
+S: @nav DB
+S: Click the "Items per page" selector and choose "5".
+S: Click the last-page button of the paginator.
+S: Read the paginator range and the number of rows.
+S: Click the row action button (more_vert) on the last row of the page, then click "Archive".
+S: Read the paginator range and the number of rows.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the only row, then click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. After step 7 the range reads "(N - 3) - N of N" with 4 rows (for example "7961 - 7964 of 7964").
+E: 2. After step 9 the range reads "(N - 3) - (N - 1) of N - 1" with 3 rows (for example "7961 - 7963 of 7963"); the list stays on the last page.
+E: 3. After step 11 the Archived list shows "1 - 1 of 1".
+E: 4. After step 13 the Active total reads N again.
+Src: R2, U19, P59 | sec 1, sec 2, sec 2S
+AE: 1=P59; 2=P59; 3=P59; 4=P59
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and row counts are DOM reads.
+SR: Priority Medium; the last page after an Archive.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Lifecycle | Verify an Email log can be archived and restored like a system log
+R: Device; {DB} (about 7,964 Active logs on 2026-11-25).
+C: {PRIV} Device Log default view (Status = Active).
+I: Type = Email (one log); row action = Archive, then Restore.
+U: Cleanup: None - every row is restored by the case; the page size stays as chosen (Q-017).
+S: @nav DB
+S: @filter
+S: Click the "Email" chip in the Type group.
+S: Read the paginator range and the Type text of the row.
+S: Click the row action button (more_vert) on the first row, click "Archive".
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the only row, then click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. After step 7 the range reads "1 - 1 of 1" and the Type text reads "MAIL".
+E: 2. After step 8 the Email list shows "No results found".
+E: 3. After step 9 the Archived list (Email chip kept) shows "1 - 1 of 1" with the same row.
+E: 4. After step 11 the range reads "1 - 1 of 1" again.
+Src: R2, R3, P60 | sec 1, sec 2S
+AE: 1=P60; 2=P60; 3=P60; 4=P60
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges and the Type text are DOM reads.
+SR: Priority Medium; a log of another Type than IP and system.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). {DB} holds one Email log, no SMS and no Activity log on 2026-11-25; the row text shows an email address, do not copy it into reports.
+
+## High | Lifecycle | Verify a log of an Archived device can be archived and restored
+R: Device; "Vu Test Archive Share - Archived 2026/11/24" (device in state Archived, 5 logs; device id 140812 on the QA workspace).
+C: {PRIV} Device Log of the Archived device.
+I: Row action = Archive, then Restore.
+U: Cleanup: Clear the Devices list filter ("Clear All"); the row is restored by the case.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the filter button, then click the "Archived" chip in the Status group.
+S: Click the device "Vu Test Archive Share - Archived 2026/11/24".
+S: Click the "Log" tab.
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. After step 5 the device state badge reads "Archived" and the Log lists 5 rows.
+E: 2. After step 6 the toast "Device log archived." appears and the Active list shows "1 - 4 of 4".
+E: 3. After step 7 the Archived list shows "1 - 1 of 1" with the recorded row.
+E: 4. After step 8 the Archived list shows "No results found"; after step 9 the Active list shows "1 - 5 of 5".
+E: 5. The device state stays Archived.
+Src: R21, A2, L7, P61 | sec 1, sec 1B, sec 4, sec 2S
+AE: 1=P61; 2=R21,R13,P61; 3=R21,P61; 4=R21,P61; 5=A2,P61
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Badge, toast, ranges and the device state are DOM reads.
+SR: Priority High; Archive and Restore apply to every device state (R21).
+CL: Clear the Devices list filter.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The device list keeps its Status filter between visits.
+
+## High | Lifecycle | Verify a log of a Deleted device can be archived and restored
+R: Device; "Vu CP00 iPhone 16 Pro - Deleted 09/29/2026" (device in state Deleted with logs; device id 121089 on the QA workspace).
+C: {PRIV} Device Log of the Deleted device.
+I: Row action = Archive, then Restore.
+U: Cleanup: Clear the Devices list filter ("Clear All"); the row is restored by the case.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the filter button, then click the "Deleted" chip in the Status group.
+S: Click the device "Vu CP00 iPhone 16 Pro - Deleted 09/29/2026".
+S: Click the "Log" tab.
+S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Click the "Active" chip in the Status group.
+E: 1. After step 5 the device state badge reads "Deleted" and the Log lists rows with the row action button.
+E: 2. After step 6 the toast "Device log archived." appears and the Active total decreases by 1 (for example "of 9198" to "of 9197").
+E: 3. After step 7 the Archived list shows "1 - 1 of 1" with the recorded row.
+E: 4. After step 9 the Active total is back to N.
+Src: R21, A2, L7, P62 | sec 1, sec 1B, sec 4, sec 2S
+AE: 1=P62; 2=R21,R13,P62; 3=R21,P62; 4=R21,P62
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Badge, toast and totals are DOM reads.
+SR: Priority High; Archive and Restore apply to every device state (R21).
+CL: Clear the Devices list filter.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Data | Verify archiving a log on one device does not change another device
+R: Devices; {DA} and {DB}.
+C: {PRIV} Device Log default view (Status = Active).
+I: Row action = Archive on {DA}; then read {DB}.
+U: Cleanup: Restore the row on {DA}.
+S: @nav DA
+S: Click the row action button (more_vert) on the first row and click "Archive".
+S: Click "Manage", then "Devices", then the device "{DB}", then the "Log" tab.
+S: Read the paginator total.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. After step 7 the {DB} total equals the value read on {DB} before this case (for example "of 7964").
+E: 2. After step 9 the Archived list of {DB} shows "No results found".
+Src: R1, P63 | sec 1, sec 2S
+AE: 1=P63; 2=P63
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Totals and the empty state are DOM reads.
+SR: Priority Medium; the Archive state belongs to the log entry of one device.
+CL: Restore the row on {DA}.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Functional | Verify Restore from an Archived list narrowed by a search refreshes the list within about 10 seconds
+R: Device; {DA}; two logs archived in step 5 (To be prepared).
+C: {PRIV} Device Log default view (Status = Active).
+I: Search = Activated; row action = Restore.
+U: Cleanup: Restore the remaining row.
+S: @nav DA
+S: Tick the checkboxes of the first two rows, click the Archive toolbar button, then click "Archive" in the "Confirm archive" dialog.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Type "Activated" into "Search".
+S: Click the row action button (more_vert) on the first row, then click "Restore".
+S: Wait 5 seconds and read the range, then wait 6 more seconds and read the range again.
+E: 1. After step 8 the Archived list shows 2 rows (the words "Device Activated" and "deactivated" both match).
+E: 2. At the first reading of step 10 the list may still show both rows.
+E: 3. At the second reading of step 10 (about 11 seconds after the Restore) the list shows "1 - 1 of 1" and the restored row is gone from it.
+Src: B5, B12, P64 | sec 3, sec 2S
+AE: 1=P64; 2=P64; 3=P64
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Ranges are DOM reads with a wait; the refresh time was longer than without a search.
+SR: Priority Medium; the list must catch up after a Restore under a search.
+CL: Restore the remaining row and clear the search.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Without a search the list refreshed in about 3 seconds; with the search it still showed 2 rows after 5 seconds and 1 row after 11 seconds.
+
+## Medium | Lifecycle | Verify a single Archive of a row already archived in another tab gives no message and the list catches up after a refresh
+R: Device; {DA} open in two browser tabs (A and B) of the same account.
+C: {PRIV} Device Log default view (Status = Active).
+I: Row action = Archive in tab B, then Archive on the same row in tab A.
+U: Cleanup: Restore the archived row.
+S: In browser tab A open Manage > Devices > {DA} > Log (all 9 rows Active).
+S: In browser tab B open the same Log tab.
+S: In tab B click the row action button (more_vert) on the first row and click "Archive".
+S: In tab A (not refreshed) click the row action button on the same first row and click "Archive".
+S: Wait 6 seconds and look at tab A.
+S: Refresh tab A (F5).
+E: 1. After step 5 no toast and no error message appear in tab A, and the row is still listed as Active (regular style, "1 - 9 of 9").
+E: 2. After step 6 tab A lists "1 - 8 of 8" without the archived row (the Status filter is back to Active).
+E: 3. NEEDS CLARIFICATION: Q-019 - the silent no-op and the stale row in tab A (observed); confirm the expected feedback.
+Src: R2, P65 | sec 1, sec 2S
+AE: 1=P65; 2=P65; 3=P65,Q-019
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Absence of a toast and the list contents are DOM reads.
+SR: Priority Medium; two sessions of one account act on the same log.
+Q: Q-019
+CL: Restore the archived row.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Defect candidate kept as a question: no feedback for an Archive of an already archived row.
+
+## Medium | Lifecycle | Verify a bulk Archive that includes a row already archived in another tab shows the stale dialog text and the toast count
+R: Device; {DA} open in two browser tabs (A and B) of the same account.
+C: {PRIV} Device Log default view (Status = Active).
+I: Rows 1 and 2 archived in tab B; rows 2 and 3 ticked in tab A.
+U: Cleanup: Restore the three archived rows with Select All in the Archived list.
+S: In browser tab A open Manage > Devices > {DA} > Log (all 9 rows Active).
+S: In browser tab B open the same Log tab.
+S: In tab B archive the first two rows through the row action button (more_vert) > "Archive".
+S: In tab A (not refreshed) tick the checkboxes of row 2 and row 3.
+S: In tab A click the Archive toolbar button and read the dialog.
+S: In tab A click "Archive" in the "Confirm archive" dialog and read the toast.
+E: 1. After step 5 the dialog reads "2 active log entries will be archived." (the list of tab A is stale).
+E: 2. After step 6 the toast reads "2 device log entries archived." and tab A lists "1 - 6 of 6"; the Archived view lists 3 rows.
+E: 3. NEEDS CLARIFICATION: Q-020 - requirement R13 says the count equals the entries really changed; here one of the two selected rows had already been archived in tab B.
+Src: R13, R15, P66 | sec 1, sec 2S
+AE: 1=P66; 2=P66; 3=P66,R13,Q-020
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog text, toast text and ranges are DOM reads in two tabs.
+SR: Priority Medium; stale selections in two sessions.
+Q: Q-020
+CL: Restore the three archived rows.
+X: Observed on 5.0.0.1211 (pack 2S); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Defect candidate kept as a question: the toast count follows the selection, not the rows that really changed.
