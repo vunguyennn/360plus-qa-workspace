@@ -11,7 +11,7 @@ $tok = @{
   '{DA}'   = '00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset'
   '{DB}'   = 'Vu CP02 S25'
   '{PRIV}' = 'Signed in with the privileged QA account (Devices > Archive = All).'
-  '{NONE}' = 'Signed in as a QA user whose only role is AI_QA_TEST_DLA_ArchiveNone (Site Custom Security Role, Devices > Archive = None; To be prepared by QA owner).'
+  '{NONE}' = 'Signed in as a QA user without Archive Records (Devices > Archive = None; the QA lead''s restricted account, shown as Vu Nguyen@appvity.com, probed on 5.0.0.1211).'
 }
 # Per-suite tokens/macros in the source file:  TOKEN: {X} = value   and   MACRO: @name = step 1 || step 2 || ...
 $userMacro = @{}

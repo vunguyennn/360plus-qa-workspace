@@ -478,7 +478,7 @@ AE: 1=R21,R13; 2=R21,R13; 3=R21,A2
 Ph: 6
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
 AR: Needs an Inactive device with logs; then the same deterministic checks as the Active device.
 CL: Log restored in step 8; device state unchanged; audit rows remain.
@@ -1185,7 +1185,7 @@ AE: 1=B2,U4,D1; 2=B2,U2,U7,D1; 3=B2,U11,D1
 Ph: 5
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
 AR: Deterministic presence checks once the restricted account exists.
 SR: Priority High; permission isolation of archive controls.
@@ -1210,7 +1210,7 @@ AE: 1=R6; 2=R1,R6
 Ph: 5
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
 AR: Needs two accounts and a sign-out/sign-in hand-off.
 SR: Priority Critical; exposure of archived evidence to unauthorised users is the main risk of the story (R1, R6).
@@ -1242,7 +1242,7 @@ SR: Priority High; custom permission is the configurable access path (B22, past 
 CL: Log restored; role kept for reuse or deleted by owner; audit rows remain.
 
 ## High | Permission | Verify a Custom role with Device Log Entries = No behaves like Archive = None
-R: Security role; AI_QA_TEST_DLA_CustomNo (Site Custom Security Role, Devices Archive = Custom, Device Log Entries = No; To be prepared by QA owner).
+R: Security role; AI_QA_TEST_DLA_CustomNo (Site Custom Security Role assigned to 00 Vu Site 12/06/2023, Devices Archive = Custom, Device Log Entries = No; created 2026-11-25 and assigned to the restricted QA user by the QA lead).
 C: Signed in as a QA user whose only role is AI_QA_TEST_DLA_CustomNo; device {DB}.
 I: None.
 U: QA owner creates the role and assigns it; Cleanup: None - read-only.
@@ -1892,7 +1892,7 @@ AE: 1=B15,L12,161604,D3
 Ph: 5
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
 AR: Scriptable once the restricted account exists.
 SR: Priority High; the Status column reveals archive metadata to unauthorised users (past defect 161604).
@@ -1917,7 +1917,7 @@ AE: 1=R9,L12; 2=R9
 Ph: 5
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
 AR: Two accounts and file parsing.
 SR: Priority Critical; sanitized export leaking archived entries is a data exposure (R9).
@@ -1938,7 +1938,7 @@ AE: 1=B15,D3
 Ph: 5
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
 AR: Scriptable workbook check.
 CL: Delete the file.
@@ -2052,7 +2052,7 @@ AE: 1=R8,L13
 Ph: 5
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
 AR: Two accounts; report filters testids not captured.
 SR: Priority Critical; cross-module exposure of archived evidence (R8).
