@@ -54,3 +54,8 @@ SOURCE: Spec Pack `Reports/SpecPacks/Archive_Device_Log_SpecPack.md` sections 2A
 - NEW: Create or Delete cascade Archive to All; Edit alone does not. New Site Custom role Devices defaults: View All, Edit None, Command None, Actions All, Archive None.
 - NEW: Members > Add Users shows the permission table only after a Role is chosen; order View, Edit, Create, Command, Actions, Archive, Delete.
 - Test suite: `Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Test_Cases_DLA.xlsx` (TC-DLA-, 103 cases).
+
+## Knowledge delta 2026-11-25 (TC-DLA round 4, build 5.0.0.1211; SOURCE: Archive_Device_Log_SpecPack.md 2F, status OBSERVED)
+- CONFIRMS: no Status column in the Device Log grid for a user with Archive Records; archived rows are italic grey only (P2). Tooltips "Bulk Select" / "Log Select" (P1). Mixed bulk Archive dialog wording and Undo reverts only the changed row (P3, P4).
+- NEW: mixed bulk Archive gives toast "Device log archived." (one changed entry). Grid shows only the time in Created; the date is a group header yyyy/MM/dd, while exports use "yyyy-MM-dd hh:mm:ss AM/PM" (P6). Date Range group has its own "Clear" link once a range is set (P8). Inactive device logs archive/restore normally (P7).
+- DIFFERS: the TC-DLA-002 expectation "grid has a Status column" (from requirement 160257) is SUPERSEDED 2026-11-25 by the build behaviour per CLAR-002; also TC-DLA-087 "export format matches grid format" SUPERSEDED (values compared, formats differ).

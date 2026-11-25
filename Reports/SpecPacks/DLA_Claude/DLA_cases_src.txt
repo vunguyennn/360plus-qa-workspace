@@ -46,7 +46,7 @@ AS: Yes
 AR: Column presence and cell text are deterministic DOM checks once one archived row exists.
 SR: Priority High; privileged users must still be able to tell archived records apart (R3); the build does it by text style only, with no Status column.
 CL: Restore the archived row (row menu > Restore); audit rows remain.
-X: Requirement 160257 (U4, B1) describes a Status column; builds 1156 and 1160 have none (C1, D9, 2D). CLAR-002: build declared final by QA lead, deviation kept, no bug filed. Expected result follows the build (corrected 2026-11-25 after QA lead review). Re-verify on current build.
+X: Requirement 160257 (U4, B1) describes a Status column; builds 1156 and 1160 have none (C1, D9, 2D). CLAR-002: build declared final by QA lead, deviation kept, no bug filed. Expected result follows the build (corrected 2026-11-25 after QA lead review). Re-observed on 5.0.0.1211 (P2): Status cleared, 9 of 9 rows, header Direction, Type, Created, Description, archived row in italic grey with no Status value.
 
 ## Medium | UI | Verify an Archived row is visually distinguished from Active rows (italic grey text)
 R: Device; {DA}; one log archived in step 5 (To be prepared).
@@ -147,12 +147,13 @@ E: 2. Hovering a row checkbox shows the tooltip "Log Select".
 Src: 161633, S3, X6 | sec 2A, sec 5, sec 7
 AE: 1=161633,X6; 2=161633,S3
 Ph: 1
-B: D
+B: O
 DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Tooltip text can be read after hover; stable strings.
 CL: None - read-only
+X: Observed on 5.0.0.1211 (P1): header checkbox tooltip "Bulk Select", row checkbox tooltip "Log Select".
 
 @@ Device Log - Selection and toolbar: the rows below contain the Selection and toolbar test cases (selection counter, Archive/Restore toolbar buttons by row status, Select All, Shift range)
 
@@ -457,13 +458,13 @@ SR: Priority High; archive must not alter evidence content (R1, R2), data-integr
 CL: Restore the archived log; audit rows remain.
 
 ## Medium | Lifecycle | Verify a log of an Inactive device can be archived and restored
-R: Device; AI_QA_TEST_DLA_InactiveDevice (owner-prepared device in Inactive state with at least one log; To be prepared).
+R: Device; "Vu Dummy Phone 23" (existing Inactive device with logs, device id 126887 on the QA workspace).
 C: {PRIV} Device Log of the Inactive device.
 I: Row action = Archive, then Restore.
-U: QA owner provides an Inactive device with logs; Cleanup: log restored in step 8.
+U: Cleanup: log restored in step 8.
 S: Click "Manage" in the application navigation.
 S: Click "Devices".
-S: Click the device "AI_QA_TEST_DLA_InactiveDevice".
+S: Type "Vu Dummy Phone 23" into the Devices search and click the device "Vu Dummy Phone 23" in the Devices list.
 S: Click the "Log" tab.
 S: Click the row action button (more_vert) on the first row, record its Description, then click "Archive".
 S: @filter
@@ -475,12 +476,13 @@ E: 3. The device state stays Inactive (archive state of the log is independent o
 Src: R21, A2, L7 | sec 1, sec 1B, sec 4
 AE: 1=R21,R13; 2=R21,R13; 3=R21,A2
 Ph: 6
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Needs an Inactive device with logs; then the same deterministic checks as the Active device.
 CL: Log restored in step 8; device state unchanged; audit rows remain.
+X: Observed on 5.0.0.1211 (P7): archive toast "Device log archived.", row left the Active view, Archived view listed it, Restore toast "Device log restored."; the device badge stayed Inactive. Original fixture AI_QA_TEST_DLA_InactiveDevice does not exist (device search returned 0).
 
 @@ Device Log - Bulk Archive: the rows below contain the Bulk Archive test cases (Confirm archive dialog, Cancel, confirm, mixed selection wording, toast count, Bulk Select reset)
 
@@ -640,14 +642,14 @@ E: 2. Both recorded rows are listed in the Archived view.
 Src: R13, R14, L4 | sec 1, sec 4
 AE: 1=R13,A1; 2=L4
 Ph: 2
-B: DQ
+B: O
 DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Toast text and Archived view membership are deterministic.
 SR: Priority High; the count must equal entries actually changed (R13).
 CL: Restore both logs; audit rows remain.
-X: Derivation: R13 says the count equals entries actually changed; one changed entry uses the single-entry text, as observed for mixed Restore (F12).
+X: Observed on 5.0.0.1211 (P3): Confirm archive for 1 Archived + 1 Active read "1 active log entry will be archived." and "1 log entry is already archived and will not be affected."; after Archive one toast "Device log archived." and both rows were Archived (italic grey).
 
 ## Medium | UI | Verify selecting one row and clicking the Archive toolbar button opens Confirm archive immediately
 R: Device; {DA}; first Active row (existing log).
@@ -861,13 +863,14 @@ E: 2. The row that was Active before step 9 is not listed in the Archived view (
 Src: R14, B7 | sec 1, sec 3
 AE: 1=R14; 2=R14
 Ph: 6
-B: D
+B: O
 DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Deterministic membership check.
 SR: Priority High; a wrong Undo scope would change entries the user did not act on.
 CL: Restore the pre-archived log; audit rows remain.
+X: Observed on 5.0.0.1211 (P4): after confirm, Undo on the toast returned the previously Active row to Active (regular text); the pre-archived row stayed Archived (italic grey).
 
 ## Medium | Lifecycle | Verify no Undo remains after the Archive toast closes
 R: Device; {DA}; first Active row (existing log).
@@ -917,6 +920,7 @@ AS: Yes
 AR: Status chip testids exist (device-logs-status-chip-active/archived); deterministic.
 SR: Priority High; the default must hide Archived entries (R5).
 CL: Restore the archived log; audit rows remain.
+X: Observed on 5.0.0.1211 (P5): the Log tab of Vu Dummy Phone 23, first opened in this session, showed "1 filter applied" with Active selected; a new device with logs could not be created, so this is not a brand-new item (default-values-fresh-item).
 
 ## Medium | Filter | Verify the Status group is single select (choosing Archived deselects Active)
 R: Device; {DA} (existing logs).
@@ -1967,7 +1971,7 @@ S: Click the Export icon, then click "CSV".
 S: Click the Export icon, then click "Excel".
 S: Open both files and find the first data row.
 E: 1. Created in both files contains date and time (for example "2026-11-02 11:15:56 PM").
-E: 2. The date/time format matches the Created value shown in the grid for the same row.
+E: 2. The date and time equal the group-header date and the row time of the same row in the grid.
 Src: B18, 161929, D3 | sec 2D, sec 3, sec 7
 AE: 1=B18,161929,D3; 2=161929
 Ph: 3
@@ -1977,6 +1981,7 @@ Rd: Ready for preparation
 AS: Partial
 AR: Scriptable comparison; download approval.
 CL: Delete both files.
+X: Observed on 5.0.0.1211 (P6): the grid shows only the time in the Created column (for example "4:03:51 AM") and the date as a group header (for example "2026/11/16"); the export shows "2026-11-02 11:15:56 PM" (P7 earlier, D3). The two formats differ in separator, so only the date and time values are compared. Export files were not re-downloaded in this round.
 
 ## Low | Filter | Verify the Date Range field is blank after the Date Range filter is cleared
 R: Device; {DB} (existing logs).
@@ -1986,7 +1991,7 @@ U: Cleanup: None.
 S: @nav DB
 S: @filter
 S: Pick a start and end date in "Start date - End date".
-S: Clear the Date Range filter (Clear All in the Filters panel).
+S: Click "Clear" next to "Date Range" in the Filters panel.
 E: 1. The Date Range field shows the placeholder "Start date - End date" (blank).
 Src: B17, 161934 | sec 3, sec 7
 AE: 1=B17,161934
@@ -1997,6 +2002,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: date-filter testids exist.
 CL: None
+X: Observed on 5.0.0.1211 (P8): once a range is set the group shows "Date Range (1)" and a "Clear" link; Clear blanks the field to "Start date - End date" and lists all rows again. The range text reads yyyy/MM/dd.
 
 ## Medium | Export | Verify an Excel export after clearing the Date Range has a blank Date Range and all rows of the remaining filters
 R: Device; {DA}; file devices-logs.xlsx.

@@ -19,7 +19,7 @@ Status legend: **ANSWERED-OBS** = answered by observation (pack section 2D/2E), 
 
 | Q | Question | Affected cases | Answer | Status |
 |---|---|---|---|---|
-| Q-001 | Status column (Active/Archived) for privileged users is required (U4, B1) but absent on the build. | TC-DLA-002 | C1, D9, CLAR-002; still absent on 1160 views used in 2E. | KEPT-REQ (NEED VERIFICATION) |
+| Q-001 | Status column (Active/Archived) for privileged users is required (U4, B1) but absent on the build. | TC-DLA-002 | C1, D9, CLAR-002; still absent on 1160 views used in 2E. | ANSWERED-CLAR (CLAR-002: build final, no Status column; TC-DLA-002 now expects no Status column, 1211 P2) |
 | Q-002 | Toast should show standard Archive/Restore icons (R13); build shows only the Undo icon. | TC-DLA-017 | C5, D9, P2, P3, CLAR-002. | KEPT-REQ (NEED VERIFICATION) |
 | Q-003 | Mobile: which client/viewport; snackbar text "[#] Device Log Entries Archived" vs desktop; separate Restore snackbar? | TC-DLA-096, 097, 098 | P15: window could not be resized to mobile width; may be the native app. | OPEN |
 | Q-004 | Category/Module value of Archive/Restore audit rows. | TC-DLA-078 | P4: Record Management has no Category/Module column (column picker included). Event Name answered (D8). | ANSWERED-OBS |

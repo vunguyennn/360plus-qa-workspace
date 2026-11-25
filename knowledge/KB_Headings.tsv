@@ -144,6 +144,7 @@ knowledge/Archive_Device_Log_UI_Notes.md	34	Known pitfalls
 knowledge/Archive_Device_Log_UI_Notes.md	37	Design reference
 knowledge/Archive_Device_Log_UI_Notes.md	40	Test cases
 knowledge/Archive_Device_Log_UI_Notes.md	43	Observed findings 2026-11-17 (builds 5.0.0.1156 and 5.0.0.1160)
+knowledge/Archive_Device_Log_UI_Notes.md	58	Knowledge delta 2026-11-25 (TC-DLA round 4, build 5.0.0.1211; SOURCE: Archive_Device_Log_SpecPack.md 2F, status OBSERVED)
 knowledge/Audit_Log_Format.md	1	Audit Logs > Record Management > Broadcast Events: expected row format
 knowledge/Audit_Log_Format.md	19	Observed on build 5.0.0.942 (email link response, events 2319/2320)
 knowledge/Audit_Log_Format.md	25	ADO expectations (from the ADO digest, 2026-10-29; states re-read on ADO the same day)
@@ -992,6 +993,20 @@ knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	60	Commi
 knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	63	Rules for writing these test cases (mandatory; Codex's AGENTS.md does NOT list them)
 knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	76	Authoring workflow (from skill qa-testcase-author, adapted to this suite)
 knowledge/session-state/HANDOFF_2026-11-21_Broadcast_Events_to_Codex.md	85	Mistakes to avoid (made in this work)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	1	Handoff 2026-11-23 - Claude Code -> Codex: how this workspace works and where work stands
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	6	1. What this workspace is
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	19	2. How I (Claude Code) work: the loop to copy
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	31	3. Differences between Claude Code config and Codex config (read this)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	44	4. Non-negotiables (short form; full text in the rule files)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	54	5. Folder map
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	67	6. Where work stands (as of 2026-11-23, build 5.0.0.1208)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	70	6.1 Operational Log close-readiness (latest task, DONE, report committed)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	74	6.2 Broadcast Events test-case suite (source of truth = txt, workbook generated)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	77	6.3 Broadcast Templates suite (TC-BTPL, V3.5 format)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	80	6.4 Other open items
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	83	6.5 Working tree at handoff time (NOT part of any finished unit; do not stage blindly)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	86	7. Mistakes already made (do not repeat; see `knowledge\Mistake_Log.md`)
+knowledge/session-state/HANDOFF_2026-11-23_to_Codex.md	93	8. First 5 minutes for Codex
 knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	1	Plan v2: 360 Plus knowledge digest (2026-11-13)
 knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	5	Current state (measured 2026-11-13)
 knowledge/session-state/KB_Digest_Plan_v2_2026-11-13.md	14	Phases
@@ -1015,6 +1030,7 @@ knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	33	Phase C —
 knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	42	Phase D — Close the loop
 knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	49	Decisions needed from user
 knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	55	Next action
+knowledge/session-state/PROMPT_Codex_2026-11-23.md	1	Prompt to paste into Codex (start of a session in F:\Claude)
 knowledge/session-state/README.md	5	When to write (milestones only)
 knowledge/session-state/README.md	8	What to store (no secrets, no screenshots, no credentials/tokens/response links)
 knowledge/session-state/README.md	11	Resume procedure
@@ -1249,6 +1265,19 @@ Reports/Retest_163946_Previous_Revisions_20261119.md	1	Retest Bug 163946 (PLUS-6
 Reports/Retest_163946_Previous_Revisions_20261119.md	28	Update 2026-11-19 (build 5.0.0.1182): new bugs and full-case round
 Reports/Retest_163946_Previous_Revisions_20261119.md	51	Update 2 (build 5.0.0.1183, drift from 1182 at about 03:34 CST): remaining cases
 Reports/Retest_163946_Previous_Revisions_20261119.md	66	Update 3: bug 163971 (extra Previous Revision row)
+Reports/Retest_163946_Previous_Revisions_20261123.md	1	Retest Bug 163946 (PLUS-6425) Log > Toggle for Show Revision, round 2
+Reports/Retest_163992_20261123/Retest_163992_Summary.md	5	Summary
+Reports/Retest_163992_20261123/Retest_163992_Summary.md	11	Existing bugs checked
+Reports/Retest_163992_20261123/Retest_163992_Summary.md	17	Test cases
+Reports/Retest_163992_20261123/Retest_163992_Summary.md	25	Blocker
+Reports/Retest_163992_20261123/Retest_163992_Summary.md	29	Data and changes
+Reports/Retest_163992_20261123/Retest_163992_Summary.md	33	Coverage gaps
+Reports/Retest_Close_Readiness_163897_163946_164020_164021_20261123.md	1	Close-readiness retest: task 163897, bugs 163946, 164020, 164021
+Reports/Retest_Close_Readiness_163897_163946_164020_164021_20261123.md	9	163897 Task: Create/Edit: text field box easier to click into
+Reports/Retest_Close_Readiness_163897_163946_164020_164021_20261123.md	19	163946 Bug: Log > Toggle for Show Revision (round 3, build 1208)
+Reports/Retest_Close_Readiness_163897_163946_164020_164021_20261123.md	33	164020 Bug: Collect Name / Collect Type missing in Previous Revisions
+Reports/Retest_Close_Readiness_163897_163946_164020_164021_20261123.md	42	164021 Bug: Date & Time and character encoding in CSV and Excel exports
+Reports/Retest_Close_Readiness_163897_163946_164020_164021_20261123.md	53	Summary
 Reports/Route_Dry_Run_20261119.md	1	TC-ROUTE dry run on the QA site (2026-11-19)
 Reports/Route_Dry_Run_20261119.md	5	Summary
 Reports/Route_Dry_Run_20261119.md	12	Test cases that were wrong or needed a fix (all revised in Round3 and re-run)
@@ -1299,6 +1328,7 @@ Reports/SpecPacks/Archive_Device_Log_SpecPack.md	347	10. QA knowledge
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	358	Ghi chu nguon
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	362	Nhat ky xac nhan (2026-11-17)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	375	Defaults verification 2026-11-19 (rule default-values-fresh-item)
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	380	2F. UI round 4 (review of TC-DLA after QA lead feedback), 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	1	Broadcast Events - review of the current cases and plan for a complete suite
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	5	1. Review of the current cases
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	33	2. Target structure

@@ -376,3 +376,19 @@ De trong (de ChatGPT sinh sau khi review pack).
 Read in a new Site Custom Security Role dialog (cancelled), build 5.0.0.1183.
 - CONFIRMS: Devices row of a new custom role: View All, Edit None, Create unticked, Command None, Actions All, Archive None (bug 161559 expected "No"/default None for Custom).
 - NOT re-verified on a fresh item: Device Log Status filter default = Active (bug 161923) - needs a new device with log entries; the previous reading came from an existing device.
+
+### 2F. UI round 4 (review of TC-DLA after QA lead feedback), 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Account: "Vu Nguyen Testing User 23", Devices Archive = All (has Archive Records). Devices: 99813 ({DA}, 9 Active logs before and after) and 126887 "Vu Dummy Phone 23" (Inactive, 6 logs). Every Archive was restored in the same session; final state 9 Active / 0 Archived on 99813 and 6 Active / 0 Archived on 126887. Observed, not BA-approved.
+
+| ID | Observation | Used by |
+|---|---|---|
+| P1 | Header checkbox tooltip "Bulk Select"; row checkbox tooltip "Log Select". | TC-DLA-007 (now Observed) |
+| P2 | Status filter cleared, 9 of 9: header Direction, Type, Created, Description; no Status column; archived row in italic grey; no badge. Confirms C1/D9 on 1211. | TC-DLA-002 corrected |
+| P3 | Mixed selection (1 Archived + 1 Active), toolbar Archive: Confirm archive "1 active log entry will be archived." / "1 log entry is already archived and will not be affected."; after confirm one toast "Device log archived."; both rows Archived. Both toolbar buttons (Archive and Restore) were shown for the mixed selection. | TC-DLA-026, 028 |
+| P4 | Mixed bulk Archive then Undo on the toast: the Active row returned to Active, the pre-archived row stayed Archived. | TC-DLA-037 |
+| P5 | Log tab of device 126887 (first opened this session): "1 filter applied", Status = Active. Status filter cleared on 99813 did not carry over to 126887. | TC-DLA-039 (not a brand-new item) |
+| P6 | Grid Created column shows only the time ("4:03:51 AM"); the date is a group header ("2026/11/16"). Export Created is "2026-11-02 11:15:56 PM" (D3). | TC-DLA-087 |
+| P7 | Inactive device 126887: Archive toast "Device log archived.", row left Active, appeared in Archived view; Restore toast "Device log restored."; device badge stayed Inactive. "AI_QA_TEST_DLA_InactiveDevice" does not exist (device search: 0). | TC-DLA-021 |
+| P8 | Date Range group, once a range is set: "Date Range (1)" and a "Clear" link; Clear blanks the field and lists all rows; range text reads yyyy/MM/dd. Devices list keeps its own Status filter between visits (Inactive stayed applied; cleared afterwards). | TC-DLA-088, 089 |
+
+Corrections to the case suite from this round: TC-DLA-002 (no Status column), TC-DLA-053 (step references 7 and 8, not 8 and 9), TC-DLA-087 (compare values, not format), TC-DLA-088 (use the Date Range "Clear" link), TC-DLA-021 (existing Inactive device). Not re-probed: {NONE} cases (051, 052, 054, 083-085, 090: need an Archive = None account), export downloads, mobile, theme and layout.
