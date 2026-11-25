@@ -23,7 +23,7 @@ AS: Yes
 AR: Header texts are static and readable from the table header row; no testid on headers, so locate by header text.
 CL: None - read-only
 
-## High | UI | Verify the privileged Device Log grid shows a Status column with Active and Archived values
+## High | UI | Verify the privileged Device Log grid has no Status column when Active and Archived rows are listed together
 R: Device; {DA}; one log row archived for this test (To be prepared in step 5).
 C: {PRIV} Device Log, Status filter cleared so Active and Archived rows are both listed.
 I: Status filter = cleared.
@@ -34,20 +34,19 @@ S: Click "Archive" in the row menu.
 S: @filter
 S: Click "Clear" in the Status group of the Filters panel.
 S: Look at the grid header and at the row recorded in step 5.
-E: 1. The grid header contains a "Status" column.
-E: 2. The row recorded in step 5 shows Status "Archived"; the other rows show Status "Active".
+E: 1. The grid header is Direction, Type, Created, Description; no "Status" column is present.
+E: 2. The row recorded in step 5 is listed together with the Active rows, has no Status value or badge, and differs only by its italic grey text style.
 Src: R3, U4, B1, C1, F2, D9, CLAR-002 | sec 1, sec 2, sec 2B, sec 2C, sec 2D, sec 3
-AE: 1=U4,B1,Q-001; 2=R3,U4,Q-001
+AE: 1=S2,F2,C1,D9; 2=F2,C1,D9
 Ph: 1
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Column presence and cell text are deterministic DOM checks once one archived row exists.
-SR: Priority High; the Status column is the requirement's way for privileged users to identify archived records (R3), and builds 1156 lacked it.
+SR: Priority High; privileged users must still be able to tell archived records apart (R3); the build does it by text style only, with no Status column.
 CL: Restore the archived row (row menu > Restore); audit rows remain.
-Q: Q-001
-X: Discrepancy: requirement 160257 (U4, B1) is the target; build 5.0.0.1156 showed no Status column (C1, D9). CLAR-002: build declared final by QA lead, deviation kept, no bug filed. Re-verify on current build.
+X: Requirement 160257 (U4, B1) describes a Status column; builds 1156 and 1160 have none (C1, D9, 2D). CLAR-002: build declared final by QA lead, deviation kept, no bug filed. Expected result follows the build (corrected 2026-11-25 after QA lead review). Re-verify on current build.
 
 ## Medium | UI | Verify an Archived row is visually distinguished from Active rows (italic grey text)
 R: Device; {DA}; one log archived in step 5 (To be prepared).
@@ -1223,8 +1222,8 @@ S: @filter
 S: Click the "Archived" chip in the Status group.
 S: Click the row action button (more_vert) on the recorded row, then click "Restore".
 E: 1. Row checkboxes, the row action menu and the Status filter group are available.
-E: 2. Step 5 shows the toast "Device log archived." and step 8 lists the recorded row in the Archived view.
-E: 3. Step 9 shows the toast "Device log restored.".
+E: 2. Step 5 shows the toast "Device log archived." and step 7 lists the recorded row in the Archived view.
+E: 3. Step 8 shows the toast "Device log restored.".
 Src: R19, B22, 161980 | sec 1, sec 3, sec 7
 AE: 1=R19,B22; 2=R3,B22; 3=R3,B22
 Ph: 5
