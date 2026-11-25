@@ -456,3 +456,19 @@ Account "Vu Nguyen Testing User 23" (Devices Archive = All). Device 99813 for th
 | P26 | Export icon menu: CSV, Excel. | TC-DLA-079 |
 
 Also re-read: Devices Edit = All leaves Archive None, Create and Delete unticked, Command None (TC-DLA-066); Edit options are All, Config Templates Only, None. No case carries "Re-verify on current build" any more.
+
+### 2N. Mobile layout probe, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+**Method (QA lead's instruction: switch the site to its responsive/mobile layout and probe).** The Chrome window could not be resized (the inner width stayed 1707 px after resize_window). The Device Log page of device 99813 ({DA}) was therefore loaded inside a same-origin frame 430 px wide (inner width 427 px) on top of the signed-in page, so the app's own phone-width layout applied. Account: privileged (Devices Archive = All). **CLAR-004** (QA lead, 2026-11-25): what is observed on the site is BA-approved, so these readings are Expected Results. Not covered: the native mobile app, a real touch device, dark mode, a user without Archive Records in this layout.
+
+| ID | Observation | Used by |
+|---|---|---|
+| P27 | Ticking one row: toolbar text "1 selected" and a blue "Archive" button; two rows: "2 selected". No "Common." prefix, no "item(s)". Pause and Export icons stay. | TC-DLA-096 |
+| P28 | Two Active rows ticked, tap Archive: no confirmation dialog; one snackbar "2 device log entries archived." with a restore icon at its right end; the rows leave the Active list. | TC-DLA-097, 105 |
+| P29 | One row ticked, Archive: snackbar "Device log archived."; tapping the snackbar icon restores the row (list 1 - 9 of 9, row regular), no error. | TC-DLA-098 |
+| P30 | Bulk Archive of two rows, tap the snackbar icon: both rows return to Active (regular), no error. | TC-DLA-111 |
+| P31 | Archived view: chip "Status: Archived", rows italic grey, paginator "1 - 2 of 2"; two rows ticked: "2 selected" and a blue "Restore" button; tap: no dialog, snackbar "2 device log entries restored." (icon = archive), then "No results found" with the help line and a "Clear Filters" button, Export icon greyed. | TC-DLA-106, 107, 109 |
+| P32 | "Clear Filters" in the empty state: no Status chip, filter icon without badge, 1 - 9 of 9. | TC-DLA-109 |
+| P33 | Filter icon opens a slide-in panel: "Filters (1)", "Clear All", Type (Alerts, IP, Email, SMS, Activity), Direction (Incoming, Outgoing), Status (1) with "Clear" (Active selected, Archived), Date Range; tapping Archived selects only Archived; tapping the dimmed area closes the panel; the chip under the search then reads "Status: Archived". | TC-DLA-108 |
+| P34 | Layout: top bar with menu, logo, search, help, notifications, messages, K-AI and avatar icons; breadcrumb; filter icon with badge "1" and a "more" icon; tab strip scrolls (Overview ... Files); card with Search, Pause, Export; chip "Status: Active"; no column header row; date group headers; rows with checkbox, time, Description (cut, list scrolls sideways); paginator under the list (page size 20, range, navigation). No row action button exists (0 "Device logs action menu" buttons in the DOM, also at the far right). Row checkboxes show the tooltip "Log Select". | TC-DLA-104, 110 |
+
+Differences from the desktop flow, accepted by CLAR-004: no Confirm archive or Confirm restore dialog on the toolbar buttons; counter text "N selected"; snackbar text equals the desktop text; no row action menu. Q-003 (mobile text) is answered by P28; bug 162110 text "1 Select" and the older B23 text "[#] Device Log Entries Archived" are superseded by the observed text. Final state of {DA}: 9 Active, 0 Archived (every archive was undone or restored).

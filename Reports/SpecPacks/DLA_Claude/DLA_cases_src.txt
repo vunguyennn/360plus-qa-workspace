@@ -3,6 +3,7 @@
 # Note keys: Src AE Ph B DS Rd AS AR SR CL Q X Sc
 PREFIX: TC-DLA-
 SPEC: Archive_Device_Log_SpecPack.md
+MACRO: @mlog = Open the Log tab of device "{DA}" (Manage > Devices > {DA} > Log) in the mobile layout: browser responsive (phone) mode at about 430 px width.
 
 @@ Device Log - Grid inventory: the rows below contain the Device Log grid inventory test cases (columns, Archived row styling, toolbar, row action menus, select tooltips)
 
@@ -2169,68 +2170,74 @@ CL: Clear the Date Range.
 
 @@ Device Log - Mobile: the rows below contain the Mobile test cases (selection counter, archive snackbar, snackbar Restore)
 
-## Low | UI | Verify the mobile selection counter reads "1 Select" / "2 Select"
-R: Device; {DA} (existing logs).
-C: {PRIV} Device Log on mobile (Q-003: mobile client or viewport To be confirmed).
+## Low | UI | Verify the mobile selection counter reads "1 selected" and "2 selected"
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
 I: Select one row, then a second row.
-U: Cleanup: Unselect rows.
-S: Open the Log tab of device "{DA}" on mobile.
-S: Select one log row.
-S: Select a second log row.
-E: 1. The counter reads "1 Select" after step 2 and "2 Select" after step 3, without a "Common." prefix.
-Src: X7, 162110 | sec 5, sec 7
-AE: 1=162110,X7
+U: Cleanup: Untick the rows.
+S: @mlog
+S: Tick the checkbox of the first row.
+S: Tick the checkbox of the second row.
+E: 1. After step 2 the toolbar reads "1 selected" and shows an "Archive" button.
+E: 2. After step 3 the toolbar reads "2 selected".
+E: 3. The text has no "Common." prefix.
+Src: X7, 162110, P27 | sec 2N, sec 5, sec 7
+AE: 1=P27,162110; 2=P27; 3=P27,162110
 Ph: 3
-B: D
+B: O
 DS: Defined
-Rd: Setup pending
-AS: Not Assessed
-AR: Mobile client/viewport not defined (Q-003).
-CL: Unselect rows.
-Q: Q-003
+Rd: Ready for preparation
+AS: Yes
+AR: Counter text is a DOM text read in the phone-width layout.
+SR: Priority Low; text-only check of the selection counter (past defect 162110).
+CL: Untick the rows.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Bug 162110 expected "1 Select"; the build shows "1 selected" and that is the accepted text.
 
-## Medium | Notification | Verify the mobile archive snackbar text and Restore icon
-R: Device; {DA}; one log archived on mobile in step 3.
-C: {PRIV} Device Log on mobile.
-I: Select one row; Archive.
-U: Cleanup: Restore the log.
-S: Open the Log tab of device "{DA}" on mobile.
-S: Select one log row.
-S: Tap Archive.
-E: 1. A snackbar shows "1 Device Log Entries Archived" with a Restore icon (162128).
-E: 2. NEEDS CLARIFICATION: Q-003 - mobile text "[#] Device Log Entries Archived" differs from desktop "[#] device log entries archived." (R13); which one is the target, and is there a separate mobile Restore snackbar?
-Src: B23, U18, 162128, R13 | sec 1, sec 2, sec 3, sec 7
-AE: 1=162128,B23; 2=Q-003
+## Medium | Notification | Verify the mobile bulk Archive snackbar reads "2 device log entries archived." with a restore icon
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Ticked rows = 2 Active.
+U: Cleanup: Restore both rows (snackbar icon or Archived view).
+S: @mlog
+S: Tick the checkboxes of the first two rows.
+S: Tap "Archive" in the toolbar.
+E: 1. One snackbar reads "2 device log entries archived." and has a restore icon at its right end.
+E: 2. The wording is the same as on the desktop ([#] device log entries archived.).
+Src: B23, 162128, P28 | sec 2N, sec 3, sec 7
+AE: 1=P28,162128; 2=P28,R13
 Ph: 3
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: Not Assessed
-AR: Mobile client not defined.
-CL: Restore the log; audit rows remain.
-Q: Q-003
-
-## Medium | Functional | Verify the Restore icon on the mobile snackbar restores the archived entries without error
-R: Device; {DA}; one log archived on mobile.
-C: {PRIV} Device Log on mobile.
-I: Select one row; Archive; tap Restore on the snackbar.
-U: Cleanup: None - restored.
-S: Open the Log tab of device "{DA}" on mobile.
-S: Select one log row and record its Description.
-S: Tap Archive.
-S: Tap the Restore icon on the snackbar.
-E: 1. No error (no 400 message) is shown.
-E: 2. The recorded row is listed again in the Active view.
-Src: B23, 162130 | sec 3, sec 7
-AE: 1=162130; 2=162130
-Ph: 3
-B: D
+B: O
 DS: Defined
-Rd: Setup pending
-AS: Not Assessed
-AR: Mobile client not defined (Q-003).
-CL: None; audit rows remain.
-Q: Q-003
+Rd: Ready for preparation
+AS: Yes
+AR: Snackbar text is a DOM text read; it lasts a few seconds, so read it right after the tap.
+SR: Priority Medium; mobile confirmation message (past defect 162128).
+CL: Restore both rows.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The older text "[#] Device Log Entries Archived" (B23) is superseded by the observed text (Q-003 answered).
+
+## Medium | Functional | Verify the restore icon on the mobile snackbar restores a single archived row without error
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Ticked rows = 1 Active; then the snackbar restore icon.
+U: Cleanup: None - the row is restored by the case.
+S: @mlog
+S: Tick the checkbox of the first row and record its Description.
+S: Tap "Archive" in the toolbar.
+S: Tap the restore icon on the snackbar.
+E: 1. The snackbar after step 3 reads "Device log archived.".
+E: 2. After step 4 no error message appears.
+E: 3. The recorded row is listed again in the Active list in regular (not italic) style and the paginator total is unchanged.
+Src: B23, 162130, P29 | sec 2N, sec 3, sec 7
+AE: 1=P29; 2=P29,162130; 3=P29
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The snackbar closes after a few seconds, so tap the icon immediately.
+SR: Priority Medium; restore from the snackbar (past defect 162130, error 400).
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
 
 @@ Device Log - Theme and layout: the rows below contain the Theme and layout test cases (Dark Mode dialogs, Light Theme search bar, dialog border, filter count spacing, empty state layout)
 
@@ -2332,3 +2339,192 @@ AS: Partial
 AR: Bounding boxes measurable once a tolerance is agreed.
 CL: None
 Q: Q-016
+
+@@ Device Log - Mobile layout (phone width): the rows below contain the mobile layout test cases (layout inventory, Archive and Restore without confirmation, snackbars and undo, filter panel, Archived list, empty state, no row action button)
+
+## Medium | UI | Verify the mobile Device Log layout: date groups, rows with checkbox, Search, Pause, Export, Status chip and paginator
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: None.
+U: Cleanup: None - read-only.
+S: @mlog
+E: 1. The card shows Search, a Pause icon and an Export icon, and a "Status: Active" chip under the search row.
+E: 2. The filter icon at the top right carries the badge "1".
+E: 3. There is no column header row; logs are grouped under date headers (for example "2026/11/16") and each row shows a checkbox, the time and the Description (long text is cut and the list scrolls sideways).
+E: 4. The paginator below the list shows the page size "20", the range "1 - 9 of 9" and the page navigation buttons.
+Src: U19, P34 | sec 2, sec 2N
+AE: 1=P34; 2=P34; 3=P34; 4=P34
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Static inventory read from the DOM and a phone-width screenshot.
+SR: Priority Medium; static inventory of the phone-width layout.
+CL: None - read-only.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Lifecycle | Verify tapping Archive for two selected rows archives them on mobile without a confirmation dialog
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Ticked rows = 2 Active.
+U: Cleanup: Restore both rows.
+S: @mlog
+S: Read the paginator range and record the Descriptions of the first two rows.
+S: Tick the checkboxes of the first two rows.
+S: Tap "Archive" in the toolbar.
+E: 1. No confirmation dialog appears.
+E: 2. The two recorded rows are no longer listed in the Active list.
+E: 3. The selection counter and the "Archive" button are gone.
+Src: B4, R15, P28 | sec 2N, sec 3
+AE: 1=P28; 2=P28; 3=P28
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog absence and the list change are DOM checks.
+SR: Priority High; on mobile the bulk action runs without the Confirm archive dialog seen on desktop.
+CL: Restore both rows.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Differs from the desktop toolbar flow (Confirm archive dialog, R15); the observed mobile behaviour is the accepted one.
+
+## High | Lifecycle | Verify tapping Restore for two selected Archived rows restores them on mobile with the snackbar "2 device log entries restored."
+R: Device; {DA}; two logs archived in step 2 (To be prepared).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Ticked rows = 2 Archived.
+U: Cleanup: None - both rows restored by the case.
+S: @mlog
+S: Tick the checkboxes of the first two rows and tap "Archive" in the toolbar.
+S: Open the filter panel (filter icon at the top right) and tap the "Archived" chip, then tap outside the panel to close it.
+S: Tick the checkboxes of both Archived rows.
+S: Tap "Restore" in the toolbar.
+E: 1. After step 4 the toolbar reads "2 selected" and shows a "Restore" button.
+E: 2. After step 5 no confirmation dialog appears and one snackbar reads "2 device log entries restored.".
+E: 3. The Archived list shows "No results found".
+Src: B5, R13, P31 | sec 2N, sec 3
+AE: 1=P31; 2=P31,R13; 3=P31
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Button text, dialog absence and snackbar text are DOM reads.
+SR: Priority High; bulk restore on the phone-width layout.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | UI | Verify the Archived list on mobile shows the chip "Status: Archived", italic grey rows and the paginator range
+R: Device; {DA}; two logs archived in step 2 (To be prepared).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Status chip = Archived.
+U: Cleanup: Restore both rows.
+S: @mlog
+S: Tick the checkboxes of the first two rows and tap "Archive" in the toolbar.
+S: Open the filter panel (filter icon at the top right) and tap the "Archived" chip, then tap outside the panel to close it.
+E: 1. The chip under the search row reads "Status: Archived".
+E: 2. The two archived rows are listed in italic grey text and the paginator reads "1 - 2 of 2".
+Src: F2, P31 | sec 2B, sec 2N
+AE: 1=P31; 2=F2,P31
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Chip text and computed style are DOM reads.
+SR: Priority Medium; archived records are told apart by style on mobile too.
+CL: Restore both rows.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Filter | Verify the mobile filter panel groups, the single-select Status chips and the chip under the search
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Status chip = Archived.
+U: Cleanup: Set the Status chip back to Active.
+S: @mlog
+S: Tap the filter icon at the top right.
+S: Tap the "Archived" chip in the Status group.
+S: Tap outside the panel to close it.
+E: 1. After step 2 a panel slides in with the header "Filters (1)", the link "Clear All" and the groups Type (Alerts, IP, Email, SMS, Activity), Direction (Incoming, Outgoing), Status (Active, Archived) and Date Range.
+E: 2. In the Status group "Active" is selected and the group shows "(1)" with a "Clear" link.
+E: 3. After step 3 only "Archived" is selected.
+E: 4. After step 4 the chip under the search reads "Status: Archived".
+Src: L14, S11, P33 | sec 2A, sec 2N, sec 4
+AE: 1=P33; 2=S11,P33; 3=L14,P33; 4=P33
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Panel content and chip states are DOM reads.
+SR: Priority Medium; filter behaviour on the phone-width layout.
+CL: Set Status back to Active.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Low | UI | Verify the empty Archived list on mobile shows the No results state and Clear Filters removes the Status filter
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Status chip = Archived (no archived log).
+U: Cleanup: None.
+S: @mlog
+S: Tap the filter icon at the top right.
+S: Tap the "Archived" chip in the Status group, then tap outside the panel to close it.
+S: Tap "Clear Filters" in the empty state.
+E: 1. After step 3 the list shows "No results found", the line "Try adjusting your search or filter options to find what you're looking for." and a "Clear Filters" button; the Export icon is greyed out.
+E: 2. After step 4 no Status chip is shown under the search, the filter icon has no badge and the paginator reads "1 - 9 of 9".
+Src: S14, P13, P31, P32 | sec 2A, sec 2E, sec 2N
+AE: 1=S14,P31; 2=P13,P32
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Empty-state text and paginator are DOM reads.
+SR: Priority Low; empty state on the phone-width layout.
+CL: None.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). The 1 - 9 of 9 total is the Active count of {DA} at the time of the probe.
+
+## Medium | UI | Verify the mobile Device Log rows have no row action button and Archive is available only through the selection toolbar
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: None.
+U: Cleanup: None - read-only.
+S: @mlog
+S: Scroll the list to the right end.
+S: Look at the end of each row.
+E: 1. No row action (more_vert) button is shown on any row, also at the right end of the list.
+E: 2. After ticking a row the toolbar shows the "Archive" button (see the selection counter case).
+Src: U7, C2, P34 | sec 2, sec 2C, sec 2N
+AE: 1=P34; 2=P27
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Absence of the row action button is a DOM count (0 buttons).
+SR: Priority Medium; the Quick Action menu of desktop is not present on the phone-width layout.
+CL: None - read-only.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004). Differs from desktop (row menu with Archive or Restore); the observed mobile behaviour is the accepted one.
+
+## High | Lifecycle | Verify the restore icon on the mobile snackbar undoes a bulk Archive of two rows without error
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log in the mobile layout (phone width, about 430 px).
+I: Ticked rows = 2 Active; then the snackbar restore icon.
+U: Cleanup: None - rows restored by the case.
+S: @mlog
+S: Tick the checkboxes of the first two rows and record their Descriptions.
+S: Tap "Archive" in the toolbar.
+S: Tap the restore icon on the snackbar.
+E: 1. After step 3 the snackbar reads "2 device log entries archived.".
+E: 2. After step 4 no error message appears.
+E: 3. Both recorded rows are listed again in the Active list in regular style and the paginator total is unchanged.
+Src: R14, 162130, P30 | sec 2N, sec 3
+AE: 1=P28; 2=P30,162130; 3=P30,R14
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Tap the icon immediately; the snackbar closes after a few seconds.
+SR: Priority High; undo of a bulk archive on mobile (past defect 162130).
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 in the phone-width layout of the web app (pack 2N); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
