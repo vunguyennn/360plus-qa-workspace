@@ -69,7 +69,7 @@ Rd: Ready for preparation
 AS: Partial
 AR: Italic style is checkable via computed style; "grey" needs a colour value or visual review because no design baseline is supplied.
 CL: Restore the archived row; audit rows remain.
-X: Re-verify on current build (observed on 5.0.0.1156).
+X: Re-read on 5.0.0.1211 (P18): the archived row (device 99813) in the Archived view has computed style italic and colour rgb(122, 124, 133), the Active rows are regular.
 
 ## Medium | UI | Verify the Device Log top toolbar has Pause and Export only and no Show/Hide Column button
 R: Device; {DA} (existing logs).
@@ -227,7 +227,7 @@ AS: Yes
 AR: Deterministic button presence check.
 SR: Priority High; mixed selection drives the "will not be affected" logic of both bulk actions.
 CL: Restore the archived log; audit rows remain.
-X: Re-verify on current build (observed on 5.0.0.1156).
+X: Re-read on 5.0.0.1211 (P19): ticking one Archived and one Active row shows "2 item(s) selected" with both the Archive and the Restore toolbar buttons.
 
 ## Medium | Functional | Verify Select All selects only the rows of the current page
 R: Device; {DB} (owner-prepared device with more than one page of logs).
@@ -1005,7 +1005,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Static inventory; Status and Date Range have testids.
 CL: None - read-only
-X: Static inventory: one exact set-level assertion. Re-verify on current build.
+X: Re-read on 5.0.0.1211 (P20): Filters panel groups Type (Alerts, IP, Email, SMS, Activity), Direction (Incoming, Outgoing), Status (Active, Archived), Date Range ("Start date - End date"); Status sits below Direction.
 
 ## Medium | Filter | Verify Clear All removes all filters including Status and lists Active and Archived rows
 R: Device; {DA}; one log archived in step 5 (To be prepared).
@@ -1050,7 +1050,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: no-data testids exist; deterministic.
 CL: None - read-only
-X: Re-verify on current build.
+X: Re-read on 5.0.0.1211 (P21): Status = Archived with no archived log shows "No results found", the line "Try adjusting your search or filter options to find what you're looking for." and the "Clear Filters" button; no paginator; the Export icon is greyed out.
 
 ## Low | Filter | Verify the "Clear Filters" button of the empty state removes all filters and lists Active and Archived rows
 R: Device; {DA} with 0 Archived logs (state at start).
@@ -1341,7 +1341,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Count of tbl-select-archive elements = 1.
 CL: None - read-only
-X: Re-verify on current build.
+X: Re-read on 5.0.0.1211 (P22): in the New Site Custom Security Role dialog the Archive column has 24 cells and exactly 1 selector (Devices); all other rows show "-".
 
 ## High | Functional | Verify a new custom role has Devices Archive = None with options All, Custom, None
 R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
@@ -1406,7 +1406,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Deterministic cell text.
 CL: Cancel - nothing saved
-X: Re-verify on current build.
+X: Re-read on 5.0.0.1211 (P23): after Cancel in the Archive Records dialog the Devices Archive cell shows "Custom" (seen while creating AI_QA_TEST_DLA_CustomNo).
 
 ## High | Functional | Verify Device Log Entries = Yes is kept after saving the role and reopening the dialog
 R: Security role; AI_QA_TEST_DLA_Role02 (synthetic; To be prepared by this test).
@@ -1493,7 +1493,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Deterministic.
 CL: Cancel - nothing saved
-X: Answered from pack (Q-010 / D6): observed, BA not confirmed. Re-verify on current build.
+X: Re-read on 5.0.0.1211 (P24): ticking Create shows Edit All, Actions All, Archive All; Delete is ticked and disabled; Command stays None. Observed, BA not confirmed (Q-010).
 
 ## Medium | Functional | Verify changing only Devices Edit leaves Devices Archive at None
 R: Security role; AI_QA_TEST_DLA_Role01 (synthetic; not saved).
@@ -1533,7 +1533,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: customize-role-btn-save testid.
 CL: Cancel - nothing saved
-X: Re-verify on current build.
+X: Re-read on 5.0.0.1211 (P25): with Title empty Save is disabled and the field shows "Title is required." after it loses focus; Title carries the required marker (*). With a Title but no site in Assigned to, Save also stayed disabled (pack 2K).
 
 ## Medium | UI | Verify the Members > Add Users permission table appears after choosing a Role and places Archive before Delete
 R: Team; New SVTeam (existing team, Members Plural tab).
@@ -1807,7 +1807,7 @@ Rd: Ready for preparation
 AS: Yes
 AR: Deterministic menu read.
 CL: None
-X: Re-verify on current build.
+X: Re-read on 5.0.0.1211 (P26): the Export icon opens a menu with CSV and Excel for the privileged account (and for the restricted user, P10).
 
 ## High | Export | Verify a privileged CSV export with Status cleared contains a Status column and the Archived entry
 R: Device; {DB}; one log archived in step 5 (To be prepared); file devices-logs.csv.

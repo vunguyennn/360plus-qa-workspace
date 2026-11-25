@@ -439,3 +439,20 @@ The QA lead assigned the role from 2K to the restricted QA user and signed in. A
 | P17 | Log of Vu CP02 S25 (id 125373): columns Direction, Type, Created, Description; no checkboxes, no row action button; toolbar Pause and Export; filter button "Filter"; Filters panel = Type, Direction, Date Range, no Status group; 1 - 20 of 7964. Same result as Archive = None. | TC-DLA-054 (Observed) |
 
 Limit: the user may still hold the earlier Archive = None role next to the new one, so P17 shows the same outcome as None; it does not prove that Custom + No alone gives it. The QA lead's earlier statement (CLAR-001, tester-reported) is now matched by the build.
+
+### 2M. Re-read of nine cases on build 5.0.0.1211, privileged account, 2026-11-25 (tag [UI 5.0.0.1211])
+Account "Vu Nguyen Testing User 23" (Devices Archive = All). Device 99813 for the Log checks; Security Roles only through the New Site Custom Security Role dialog (Cancel, nothing saved). One log was archived and restored on 99813 (final 9 Active, 0 Archived).
+
+| ID | Observation | Case |
+|---|---|---|
+| P18 | Archived row in the Archived view: italic, rgb(122, 124, 133); Active rows regular. | TC-DLA-003 |
+| P19 | One Archived + one Active ticked: "2 item(s) selected", Archive and Restore toolbar buttons both shown. | TC-DLA-010 |
+| P20 | Filters panel: Type (5 chips), Direction (2), Status (Active, Archived) below Direction, Date Range. | TC-DLA-043 |
+| P21 | Empty Archived view: "No results found", help line, "Clear Filters"; no paginator; Export icon disabled. | TC-DLA-045 |
+| P22 | Archive column: 24 cells, 1 selector (Devices). | TC-DLA-058 |
+| P23 | Cancel in the Archive Records dialog keeps "Custom". | TC-DLA-061 |
+| P24 | Create ticked: Edit All, Actions All, Archive All, Delete ticked and disabled, Command None. | TC-DLA-065 |
+| P25 | Empty Title: Save disabled, "Title is required." | TC-DLA-067 |
+| P26 | Export icon menu: CSV, Excel. | TC-DLA-079 |
+
+Also re-read: Devices Edit = All leaves Archive None, Create and Delete unticked, Command None (TC-DLA-066); Edit options are All, Config Templates Only, None. No case carries "Re-verify on current build" any more.
