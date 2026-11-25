@@ -1208,14 +1208,14 @@ E: 2. No row with the recorded Description and Created value is listed.
 Src: R1, R6, A7, B2 | sec 1, sec 1B, sec 3
 AE: 1=R6; 2=R1,R6
 Ph: 5
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Needs two accounts and a sign-out/sign-in hand-off.
 SR: Priority Critical; exposure of archived evidence to unauthorised users is the main risk of the story (R1, R6).
 CL: Privileged account restores the log; audit rows remain.
-X: Partially observed on 5.0.0.1211 (P9): the restricted user sees 7963 logs on Vu CP02 S25, equal to the Active total read by the privileged account on 2026-11-17 (D4), with no Archived entry present at that time. The case itself (archive by the privileged account, then read as the restricted user) is not yet run: it needs a switch of accounts.
+X: Observed on 5.0.0.1211 (P13, P14): privileged account archived the log "Device Shutdown Initiated." (Created 6:59:15 PM EST, 2026/11/04) on Vu CP02 S25 (total 7963 to 7962 Active). The restricted user then saw 1 - 20 of 7962 (N - 1), and the Description search "Device Shutdown Initiated" listed 2 rows, none at 7:59:15 PM AST. Times differ by user time zone (EST vs AST).
 
 ## High | Permission | Verify a Custom role with Device Log Entries = Yes can view, archive and restore
 R: Security role; AI_QA_TEST_DLA_CustomYes (Site Custom Security Role, Devices Archive = Custom, Device Log Entries = Yes; To be prepared by QA owner).
@@ -1915,13 +1915,14 @@ E: 2. The data row count equals the restricted user's paginator total.
 Src: R9, L12, B15 | sec 1, sec 3, sec 4
 AE: 1=R9,L12; 2=R9
 Ph: 5
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Two accounts and file parsing.
 SR: Priority Critical; sanitized export leaking archived entries is a data exposure (R9).
 CL: Privileged account restores the log; delete the file.
+X: Observed on 5.0.0.1211 (P15): devices-logs.csv of the restricted user after the archive has 7962 data rows (equal to the paginator total), no row at 2026/11/04 07:59:15 PM with the archived Description, and no "Archived" text; 2 rows with "Device Shutdown Initiated" remain.
 
 ## Medium | Export | Verify an Excel export by a user with Devices Archive = None has no Status column
 R: Device; {DB}; file devices-logs.xlsx.
@@ -2049,13 +2050,14 @@ E: 1. No row with the recorded Message/Description and date-time is listed.
 Src: R8, L13 | sec 1, sec 4
 AE: 1=R8,L13
 Ph: 5
-B: D
+B: O
 DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Two accounts; report filters testids not captured.
 SR: Priority Critical; cross-module exposure of archived evidence (R8).
 CL: Privileged account restores the log; audit rows remain.
+X: Observed on 5.0.0.1211 (P16): Reports > Logs for the restricted user, Device Select = Vu CP02 S25, no Date Range: 1 - 10 of 7962; the list skips the archived 7:59:15 PM AST entry; the search "Device Shutdown Initiated" returned 2 rows (5:29:37 AM and 1:49:07 AM), not the archived one. Device Select was cleared afterwards.
 
 ## Medium | Permission | Verify Reports > Logs lists an Archived entry for a privileged user without a Status marker
 R: Device; {DA}; one log archived in step 5 (To be prepared).

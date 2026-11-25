@@ -412,3 +412,15 @@ Same restricted account as 2G, device Vu CP02 S25 (id 125373), default view, no 
 | P12 | CSV (UTF-16): header Direction, Type, Created, Description; 7963 data rows (equals the paginator total); no "Archived" text; Created "2026/11/04 10:48:51 PM" format yyyy/MM/dd hh:mm:ss AM/PM; rows oldest first (grid is newest first). Excel: sheet "Logs"; lines "Testing", "Workspace Name: QA web 360plus", "Report/List Name: Device Log", "Date Range:" (blank), "Export Date/Time: 2026/11/25 05:21 AM", then header Direction, Type, Created, Description and 7963 data rows; no "Archived" text. The grid row 10:48:51 PM under header 2026/11/04 equals the last CSV and Excel row. | TC-DLA-083, 085 (Observed), 086, 087 |
 
 Note: D3 ("2026-11-02 11:15:56 PM", dashes) differs from P12 (slashes); D3 was read on another account and is SUPERSEDED for the date format. Both files contain only Active rows because no log of Vu CP02 S25 was archived at that time, so the exclusion of Archived entries (TC-DLA-084) is still not proven.
+
+### 2I. Archived entry seen by a user without Archive Records, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Sequence: privileged account (Vu Nguyen Testing User 23) archived one log on Vu CP02 S25 (id 125373); the restricted user (shown as Vu Nguyen@appvity.com, Devices Archive = None per the QA lead) then read it. The privileged account restores the log afterwards (see ledger).
+
+| ID | Observation | Used by |
+|---|---|---|
+| P13 | Archive of "Device Shutdown Initiated." (2026/11/04, 6:59:15 PM EST = 7:59:15 PM AST) from the row menu: toast "Device log archived."; privileged total 7963 to 7962 in the Active view. | TC-DLA-052 |
+| P14 | Restricted user, same device: 1 - 20 of 7962; the grid goes from Device Boot Completed 10:11:20 PM straight to the fused row at 7:59:15 PM (the archived row is absent). Description search "Device Shutdown Initiated": 2 rows (5:29:37 AM, 1:49:07 AM). | TC-DLA-052 |
+| P15 | Restricted user CSV export: 7962 data rows, header Direction, Type, Created, Description, no row for the archived entry, no "Archived" text. File deleted after reading. | TC-DLA-084 |
+| P16 | Restricted user Reports > Logs, Device Select = Vu CP02 S25: 1 - 10 of 7962; the archived entry is absent; search returns 2 rows. Device Select cleared afterwards. | TC-DLA-090 |
+
+R6, R8 and R9 are now observed for the restricted user on this device. Still not run: TC-DLA-054 (Custom role, Device Log Entries = No) and the mobile and theme cases.
