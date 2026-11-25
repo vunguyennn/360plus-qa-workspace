@@ -498,3 +498,14 @@ Rule `tc-option-combinations` item 7 (list pages: cross the controls). Account: 
 | P46 | Phone-width layout (frame, see 2N): Next gives "6 - 10 of 7964" with size 5, Last "7961 - 7964 of 7964"; search "boot" "1 - 5 of 5" from page 2 with all buttons disabled, cleared "1 - 5 of 7964"; chips Alerts 16, Alerts + IP 7963, Outgoing 326, Incoming 7622 (single select), all off 7964; the chip row under the search shows only "Status: Active". | TC-DLA-137 to 139 |
 
 Side effects: the page size of device 125373 for the privileged account is now 5 and cannot be set back to 20 through the UI (Q-017); no other state changed (filters and Date Range reset by reload or Clear All; the mobile frame was removed).
+
+### 2Q. Saved state after a full refresh, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Privileged account, device 99813 ({DA}, 9 Active before and after). Each change was made in the UI (row menu, toolbar, Confirm dialog), then the page was loaded again (full navigation to the same address) and the Active list and the Archived list were read. After every refresh the Status filter is back to Active (P40). CLAR-004 applies.
+
+| ID | Observation | Used by |
+|---|---|---|
+| P47 | Single Archive (row menu): Active "1 - 8 of 8" after the refresh, the row is not listed; Archived view "1 - 1 of 1" with that row. Bulk Archive of two rows (toolbar, Confirm archive "2 active log entries will be archived."): after the refresh Active "1 - 6 of 6", Archived "1 - 3 of 3" (the earlier row plus both). | TC-DLA-140, 141 |
+| P48 | Bulk Restore of the three archived rows (Confirm restore "3 archived log entries will be restored."): after the refresh Active "1 - 9 of 9", Archived view empty. Single Restore (row menu in the Archived view): after the refresh Active "1 - 9 of 9", Archived empty. | TC-DLA-142, 143 |
+| P49 | Single Archive, then the restore (Undo) icon on the toast "Device log archived.": the list returned to "1 - 9 of 9"; after the refresh Active "1 - 9 of 9" and the Archived view empty. | TC-DLA-144 |
+
+Final state of {DA}: 9 Active, 0 Archived. Cross-user persistence (another account no longer sees an archived log) was already read in 2I (TC-DLA-052, 084, 090).

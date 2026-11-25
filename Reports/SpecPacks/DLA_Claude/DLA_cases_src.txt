@@ -3212,3 +3212,143 @@ AR: Range, chip states and the chip row text are DOM reads.
 SR: Priority Medium; filter crossing on the phone-width layout.
 CL: Clear the chips.
 X: Observed on 5.0.0.1211 on {DB} (pack 2P); the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+@@ Device Log - Saved state: the rows below contain the persistence test cases (Archive, Restore and Undo are read again after a full refresh)
+
+## High | Lifecycle | Verify a single Archive is saved: after a refresh the row is gone from the Active list and listed in the Archived list
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log default view (Status = Active).
+I: Row action = Archive; then refresh.
+U: Cleanup: Restore the archived row through row menu > Restore.
+S: @nav DA
+S: Read the paginator total N and record the Description of the first row.
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Refresh the browser tab (F5).
+S: Read the paginator total of the Active list.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. After step 8 the paginator total reads N - 1 and the recorded row is not listed (the Status filter is back to Active).
+E: 2. After step 10 the Archived list shows exactly the recorded row ("1 - 1 of 1") in italic grey style.
+Src: R2, F1, P47 | sec 1, sec 2B, sec 2Q
+AE: 1=R2,P47; 2=R2,P47
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator totals and row texts are DOM reads after the refresh.
+SR: Priority High; the Archive state is stored, not only shown in the open page.
+CL: Restore the archived row.
+X: Observed on 5.0.0.1211 on {DA} (pack 2Q): the change was read again after a full refresh of the browser tab; the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Lifecycle | Verify a bulk Archive of two rows is saved: after a refresh both rows are gone from the Active list and listed in the Archived list
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log default view (Status = Active).
+I: Ticked rows = 2; dialog action = Archive; then refresh.
+U: Cleanup: Restore both rows.
+S: @nav DA
+S: Read the paginator total N and record the Descriptions of the first two rows.
+S: Tick the checkboxes of the first two rows.
+S: Click the Archive toolbar button, then click "Archive" in the "Confirm archive" dialog.
+S: Refresh the browser tab (F5).
+S: Read the paginator total of the Active list.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. After step 9 the paginator total reads N - 2 and neither recorded row is listed.
+E: 2. After step 11 the Archived list shows exactly the two recorded rows ("1 - 2 of 2").
+Src: R2, F10, P47 | sec 1, sec 2B, sec 2Q
+AE: 1=R2,P47; 2=R2,P47
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator totals and row texts are DOM reads after the refresh.
+SR: Priority High; the bulk Archive state is stored.
+CL: Restore both rows.
+X: Observed on 5.0.0.1211 on {DA} (pack 2Q): the change was read again after a full refresh of the browser tab; the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Lifecycle | Verify a single Restore is saved: after a refresh the row is back in the Active list and the Archived list is empty
+R: Device; {DA}; one log archived in step 6 (To be prepared).
+C: {PRIV} Device Log default view (Status = Active).
+I: Row action = Archive, then Restore; then refresh.
+U: Cleanup: None - the row is restored by the case.
+S: @nav DA
+S: Read the paginator total N and record the Description of the first row.
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Click the row action button (more_vert) on the recorded row, then click "Restore".
+S: Refresh the browser tab (F5).
+S: Read the paginator total of the Active list.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. After step 11 the paginator total reads N and the recorded row is listed again in regular (not italic) style.
+E: 2. After step 13 the Archived list shows "No results found".
+Src: R2, F4, P48 | sec 1, sec 2B, sec 2Q
+AE: 1=R2,P48; 2=R2,P48
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator totals and the empty state are DOM reads after the refresh.
+SR: Priority High; the Restore state is stored.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 on {DA} (pack 2Q): the change was read again after a full refresh of the browser tab; the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## High | Lifecycle | Verify a bulk Restore of three Archived rows is saved: after a refresh all three are back in the Active list
+R: Device; {DA}; three logs archived in step 5 (To be prepared).
+C: {PRIV} Device Log default view (Status = Active).
+I: Ticked rows = 3 Archived (header checkbox); dialog action = Restore; then refresh.
+U: Cleanup: None - the rows are restored by the case.
+S: @nav DA
+S: Read the paginator total N, tick the checkboxes of the first three rows and click the Archive toolbar button, then click "Archive" in the "Confirm archive" dialog.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+S: Tick the header checkbox, click the Restore toolbar button, then click "Restore" in the "Confirm restore" dialog.
+S: Refresh the browser tab (F5).
+S: Read the paginator total of the Active list.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. After step 8 the Confirm restore dialog reads "3 archived log entries will be restored.".
+E: 2. After step 10 the Active paginator total reads N.
+E: 3. After step 12 the Archived list shows "No results found".
+Src: R2, F15, P48 | sec 1, sec 2B, sec 2Q
+AE: 1=R2,P48; 2=R2,P48
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator totals, dialog text and the empty state are DOM reads.
+SR: Priority High; the bulk Restore state is stored.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 on {DA} (pack 2Q): the change was read again after a full refresh of the browser tab; the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
+
+## Medium | Lifecycle | Verify Undo on the Archive toast leaves nothing archived after a refresh
+R: Device; {DA} (existing logs, all Active before the case).
+C: {PRIV} Device Log default view (Status = Active).
+I: Row action = Archive, then the snackbar restore icon; then refresh.
+U: Cleanup: None - the row is restored by the case.
+S: @nav DA
+S: Read the paginator total N and record the Description of the first row.
+S: Click the row action button (more_vert) on the first row, then click "Archive".
+S: Click the restore (Undo) icon on the toast before it closes.
+S: Refresh the browser tab (F5).
+S: Read the paginator total of the Active list.
+S: @filter
+S: Click the "Archived" chip in the Status group.
+E: 1. After step 9 the paginator total reads N and the recorded row is listed in regular style.
+E: 2. After step 11 the Archived list shows "No results found".
+Src: R14, B7, P49 | sec 1, sec 3, sec 2Q
+AE: 1=R14,P49; 2=R14,P49
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator totals and the empty state are DOM reads after the refresh.
+SR: Priority Medium; Undo must not leave a stored archive.
+CL: None - restored by the case.
+X: Observed on 5.0.0.1211 on {DA} (pack 2Q): the change was read again after a full refresh of the browser tab; the QA lead confirmed on 2026-11-25 that what is observed on the site is BA-approved (CLAR-004).
