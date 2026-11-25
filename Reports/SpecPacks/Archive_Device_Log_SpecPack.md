@@ -424,3 +424,6 @@ Sequence: privileged account (Vu Nguyen Testing User 23) archived one log on Vu 
 | P16 | Restricted user Reports > Logs, Device Select = Vu CP02 S25: 1 - 10 of 7962; the archived entry is absent; search returns 2 rows. Device Select cleared afterwards. | TC-DLA-090 |
 
 R6, R8 and R9 are now observed for the restricted user on this device. Still not run: TC-DLA-054 (Custom role, Device Log Entries = No) and the mobile and theme cases.
+
+### 2J. Role lookup for TC-DLA-054, 2026-11-25, build 5.0.0.1211 (read-only)
+The QA lead named "Vu Project - Archive None" as the role to use. Settings > Security Policies > Security Roles shows it under Project Singular Feg Security Roles, assigned to "00 Vu Project 06/25/2024", with the Devices row set to Archive = None (not Custom). It is therefore an Archive = None role, the same case as TC-DLA-051/052/083-085/090, not a Custom role with Device Log Entries = No. The search "Archive" also lists Site Archive (Devices Archive = All), Site Archive 2, Subsite Archive, Team Archive and Project Archive None; only Site Archive was opened. No role with Devices Archive = Custom and Device Log Entries = No was found, so TC-DLA-054 stays Setup pending. Not verified: that the restricted account used in 2G-2I gets its None from this role (role assignment is per site, project and team).
