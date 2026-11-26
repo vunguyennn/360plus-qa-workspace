@@ -14,28 +14,28 @@ knowledge/360Plus_Impacted_Areas_Map.md	61	Projects tabs: Warrants, Files, Targe
 knowledge/360Plus_Impacted_Areas_Map.md	72	Spaces: Sites, Subsites, Teams (Manage > Spaces; detail pages)
 knowledge/360Plus_Impacted_Areas_Map.md	75	Manage Devices (Manage > Devices; device detail)
 knowledge/360Plus_Impacted_Areas_Map.md	78	Workspace Settings > General > Devices (Move without archiving, Require Fixed Asset ID)
-knowledge/360Plus_Impacted_Areas_Map.md	81	Map (Cesium 2D/3D)
-knowledge/360Plus_Impacted_Areas_Map.md	84	Collects
-knowledge/360Plus_Impacted_Areas_Map.md	87	Reports and Analytics (Reports; Project > Reports)
-knowledge/360Plus_Impacted_Areas_Map.md	90	Interactive Dashboards (Dashboards)
-knowledge/360Plus_Impacted_Areas_Map.md	93	Workspace Settings (Settings)
-knowledge/360Plus_Impacted_Areas_Map.md	96	Navigation, Favorites and Smart Search (shell)
-knowledge/360Plus_Impacted_Areas_Map.md	99	Audit Logs (Audit View Page, Record Management)
-knowledge/360Plus_Impacted_Areas_Map.md	102	Push-to-Talk (Zello) and Chat
-knowledge/360Plus_Impacted_Areas_Map.md	105	Portal and Reach licence (separate login)
-knowledge/360Plus_Impacted_Areas_Map.md	108	Security Roles and Members (Settings > Security Roles; Project/Subsite/Team Members)
-knowledge/360Plus_Impacted_Areas_Map.md	111	Home and Chat
-knowledge/360Plus_Impacted_Areas_Map.md	114	Activity panel and Notifications (header bell; Preferences)
-knowledge/360Plus_Impacted_Areas_Map.md	118	Settings tree and user Preferences (VERIFIED-UI 5.0.0.1172, 2026-11-19)
-knowledge/360Plus_Impacted_Areas_Map.md	127	UI check of the SEED rows (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; screens opened, nothing changed)
-knowledge/360Plus_Impacted_Areas_Map.md	139	Second UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; dialog cancelled, nothing saved)
-knowledge/360Plus_Impacted_Areas_Map.md	149	Third UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only) and digest comparison
-knowledge/360Plus_Impacted_Areas_Map.md	155	Fourth UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19; QA lead allowed creating and editing a test role)
-knowledge/360Plus_Impacted_Areas_Map.md	160	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
-knowledge/360Plus_Impacted_Areas_Map.md	170	3. Scope differences to remember
-knowledge/360Plus_Impacted_Areas_Map.md	174	4. How to use
-knowledge/360Plus_Impacted_Areas_Map.md	180	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
-knowledge/360Plus_Impacted_Areas_Map.md	183	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
+knowledge/360Plus_Impacted_Areas_Map.md	82	Map (Cesium 2D/3D)
+knowledge/360Plus_Impacted_Areas_Map.md	85	Collects
+knowledge/360Plus_Impacted_Areas_Map.md	88	Reports and Analytics (Reports; Project > Reports)
+knowledge/360Plus_Impacted_Areas_Map.md	91	Interactive Dashboards (Dashboards)
+knowledge/360Plus_Impacted_Areas_Map.md	94	Workspace Settings (Settings)
+knowledge/360Plus_Impacted_Areas_Map.md	97	Navigation, Favorites and Smart Search (shell)
+knowledge/360Plus_Impacted_Areas_Map.md	100	Audit Logs (Audit View Page, Record Management)
+knowledge/360Plus_Impacted_Areas_Map.md	103	Push-to-Talk (Zello) and Chat
+knowledge/360Plus_Impacted_Areas_Map.md	106	Portal and Reach licence (separate login)
+knowledge/360Plus_Impacted_Areas_Map.md	109	Security Roles and Members (Settings > Security Roles; Project/Subsite/Team Members)
+knowledge/360Plus_Impacted_Areas_Map.md	112	Home and Chat
+knowledge/360Plus_Impacted_Areas_Map.md	115	Activity panel and Notifications (header bell; Preferences)
+knowledge/360Plus_Impacted_Areas_Map.md	119	Settings tree and user Preferences (VERIFIED-UI 5.0.0.1172, 2026-11-19)
+knowledge/360Plus_Impacted_Areas_Map.md	128	UI check of the SEED rows (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; screens opened, nothing changed)
+knowledge/360Plus_Impacted_Areas_Map.md	140	Second UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; dialog cancelled, nothing saved)
+knowledge/360Plus_Impacted_Areas_Map.md	150	Third UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only) and digest comparison
+knowledge/360Plus_Impacted_Areas_Map.md	156	Fourth UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19; QA lead allowed creating and editing a test role)
+knowledge/360Plus_Impacted_Areas_Map.md	161	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
+knowledge/360Plus_Impacted_Areas_Map.md	171	3. Scope differences to remember
+knowledge/360Plus_Impacted_Areas_Map.md	175	4. How to use
+knowledge/360Plus_Impacted_Areas_Map.md	181	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
+knowledge/360Plus_Impacted_Areas_Map.md	184	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -134,7 +134,7 @@ knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
 knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
 knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
 knowledge/Alert_Center_UI_Notes.md	31	Settings > General > Alerts (probe 2026-11-26, build 5.0.0.1215, read-only, no Save)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:32 by knowledge\tools\sync_antigravity.ps1; do not edit)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:34 by knowledge\tools\sync_antigravity.ps1; do not edit)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	5	1. WORKSPACE INSTRUCTIONS (GEMINI.md)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	7	F:\Claude - 360 Plus QA workspace (Antigravity)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	12	Defaults
@@ -1742,14 +1742,22 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	142	5. UX / layout (chưa đo)
 Reports/SpecPacks/Devices_Settings_SpecPack.md	145	6. Open questions (gửi BA)
 Reports/SpecPacks/Devices_Settings_SpecPack.md	165	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
 Reports/SpecPacks/Devices_Settings_SpecPack.md	180	8. Coverage checklist
-Reports/SpecPacks/Devices_Settings_SpecPack.md	193	9. Test case candidates (nhóm theo impacted area; ~48 case, số chỉ là gợi ý)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	207	10. QA knowledge
-Reports/SpecPacks/Devices_Settings_SpecPack.md	220	Phụ lục P — Kết quả probe (2026-11-26, build 5.0.0.1220)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	266	Knowledge delta (rule specpack-findings-vs-knowledge)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	274	Bổ sung mục 9 sau vòng 4 (case mới từ probe tạo/Move thật)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	280	Bổ sung mục 9 sau vòng 5
-Reports/SpecPacks/Devices_Settings_SpecPack.md	285	Bổ sung mục 9 sau vòng 6
-Reports/SpecPacks/Devices_Settings_SpecPack.md	290	Ghi chú build và kiểm tra bug trùng (B37)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	195	9. Test case candidates (nhóm theo impacted area; ~48 case, số chỉ là gợi ý)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	209	10. QA knowledge
+Reports/SpecPacks/Devices_Settings_SpecPack.md	222	Phụ lục P — Kết quả probe (2026-11-26, build 5.0.0.1220)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	268	Knowledge delta (rule specpack-findings-vs-knowledge)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	276	Bổ sung mục 9 sau vòng 4 (case mới từ probe tạo/Move thật)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	282	Bổ sung mục 9 sau vòng 5
+Reports/SpecPacks/Devices_Settings_SpecPack.md	287	Bổ sung mục 9 sau vòng 6
+Reports/SpecPacks/Devices_Settings_SpecPack.md	292	Ghi chú build và kiểm tra bug trùng (B37)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	296	Vòng 7 (2026-11-26, build 5.0.0.1223): probe nốt các mục còn thiếu
+Reports/SpecPacks/Devices_Settings_SpecPack.md	299	Hành vi mới (B38-B52)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	318	Move thật theo loại device (B50)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	332	Còn NOT PROBED sau vòng 7
+Reports/SpecPacks/Devices_Settings_SpecPack.md	340	Open questions mới
+Reports/SpecPacks/Devices_Settings_SpecPack.md	350	Test case candidates bổ sung (vòng 7)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	361	Đã đổi trong môi trường (vòng 7)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	369	Knowledge delta (vòng 7)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open

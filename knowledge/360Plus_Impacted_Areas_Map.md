@@ -77,6 +77,7 @@ Source `Manage_Devices_UI_Notes.md`. Touches: Command tab and queue, Config > Fe
 
 ### Workspace Settings > General > Devices (Move without archiving, Require Fixed Asset ID)
 Source `Reports\SpecPacks\Devices_Settings_SpecPack.md`, build 5.0.0.1220. Touches: Manage > Devices New Device dialogs (Fixed Asset ID required, Next gated), Device Details (helper text, Save), device list columns Fixed Asset ID and Target Singular and exports, Move Device dialog (radio without archiving only when On), Naming Convention (Rename Device When Moved, Default Name Part), Audit Logs Record Management (Edit Record Settings/Device), Security Roles Devices Move, REST create/edit (143331 New), Portal Targets dependency, workspace types (SRA vs Plus; Q1 of the pack).
+Round 7 (build 1223, 2026-11-26) adds: Security Roles > Devices > Actions > Custom has Forward, Live Links, **Move**, Share (Move independent of Edit); export CSV/Excel/JSON (34 columns, CSV UTF-16); Smart Search does not index Fixed Asset ID; archived device menu (Merge, Delete); bulk Move has no Device Name (Rename Device When Moved only in single Move); Receiver archive-Move hangs (bug 164073 needs a correction).
 
 ### Map (Cesium 2D/3D)
 Source `Map_UI_Notes.md`, `Routes_Map_Elements_UI_Notes.md`. Touches: Collects (pin, thumbnail), tree filter, Annotations and Sticky Notes, bookmarks, units (imperial/metric), RF layers (RF workspace), Go Invisible (role), playback, Routes and Map Elements, breadcrumbs. Record 2D or 3D for every result.

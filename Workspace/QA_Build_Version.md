@@ -103,3 +103,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-26 shared QA About: 5.0.0.1220; Project Files read-only and live ADO Target date-format comparison P43–P46.
 - 2026-11-26: 5.0.0.1223 (Claude, Avatar > About, QA URL; read after Devices Spec Pack probes that started on 1220; transition time unknown, user says the site was rebuilt during the session).
 - 2026-11-26: bulk archive Move hang reproduced on 5.0.0.1223 (4th attempt); live ADO WIQL found no duplicate; not filed.
+- 2026-11-26: Devices Spec Pack round 7 ran on 5.0.0.1223 (Avatar > About re-read mid-round, unchanged). Move-with-archive hang re-checked: Receiver (single and bulk) hangs, 2 Cameras complete; bug 164073 text (bulk) needs a correction, not edited yet.
