@@ -35,3 +35,9 @@ Re-read state right before testing or filing; check duplicates against live ADO 
 ## Design reference (Figma exports, saved 2026-11-13)
 - Device Log archive: `Figma\Device_Log_Archive_PLUS-5011\` (task 160256). Archive / Move & Archive warning dialogs: `Figma\Device_Archive_Warning_PLUS-4429\` (157781). UTP TI/LBS overview cards: `Figma\UTP_Device_Integration_PLUS-3594\` (154969).
 Mockup = design intent: a mismatch is DESIGN_CLARIFICATION unless a written requirement says otherwise (`Visual_Design_Policy.md`); layout claims still need measurement. Index: `Figma_Mockup_Index.md`.
+
+## Settings > General > Devices (Spec Pack 2026-11-26, build 5.0.0.1220; SOURCE `Reports\SpecPacks\Devices_Settings_SpecPack.md`)
+- OBSERVED: two switches, "Allow device move without archiving" (default On per ADO 139816, blank On) and "Require Fixed Asset ID" (default Off per ADO 142708; QA shows On = team-set). Blank workspace (Cameras + Trackers only, Targets apparently off) has no Require switch and no Fixed Asset ID field in New Tracker. One Save/Cancel pair for the panel; form stays dirty after toggling back; no unsaved-changes guard when opening another panel or leaving.
+- OBSERVED: each Save writes Audit > Record Management "Edit Record", Entity Type Settings, Entity Name Device, "Field(s) Changed: Allow device move without archiving: true => false".
+- OBSERVED Move dialog (switch On): two radios, "Archive the device as part of the move process" preselected, warning text ends "Type Archive below to continue." SUPERSEDED-CANDIDATE: the Archive/Move dialog note above says typing CONFIRM; keyword needs BA confirmation (Q9 of the pack), not edited yet.
+- NOT PROBED: Move dialog with switch Off, Require Save on a Targets workspace, Security Roles, REST (143331 still New).

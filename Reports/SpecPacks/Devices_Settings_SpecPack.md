@@ -1,0 +1,218 @@
+# Spec Pack: Workspace Settings > General > Devices ("Allow device move without archiving" + "Require Fixed Asset ID")
+
+> Template v2. Pack gồm: baseline requirement từ ADO (2 story + task/bug con), **quét UI thật trên build 5.0.0.1220 (2026-11-26): QA URL chỉ đọc, blank workspace có CRUD Save và khôi phục**, và **bản đồ impacted areas** (mục 2B). Mục nào chưa probe được ghi `NOT PROBED` kèm lý do.
+> Không ghi mật khẩu, token, cookie, response link hay đường dẫn `Account\`.
+
+| Field | Value |
+|---|---|
+| Owner | Claude (ADO + quét UI + Save probe trên blank) |
+| Reviewer | Vu Nguyen |
+| Date | 2026-11-26 |
+| Build (Avatar > About) | QA URL 5.0.0.1220; blank workspace 5.0.0.1220 (cả hai đọc cùng ngày, đã ghi `Workspace\QA_Build_Version.md`) |
+| Environment | https://qaweb360plus.360awareqa.com/ (workspace dùng chung, chỉ đọc) và blank https://vublankv40.360awareqa.com/ (Save probe, đã khôi phục) |
+| Account / role used | "Vu Nguyen Testing' User 23" (đọc được Settings > General) |
+| Related ADO items | Story 139815 (KMI-P120 Move w/ Archive only) + Task 139816/139822 + Bug 140633, 140737, 141081, 141138, 148847; Story 142707 (KMI-P550 Fixed Asset ID Mandatory) + Task 142708/142715, 142709/142716, 143299 + Bug 142735, 142738, 142739, 142755, 142762, 142778, 142783, 142792, 142837, 142770, 143331, 146120, 146179, 146180; liên quan 140362 (Device Fixed Asset ID), 157134 |
+| Status | Draft, chờ Vu Nguyen review. Còn NOT PROBED: Save của "Require Fixed Asset ID" (blank không có switch này), Move dialog khi switch Off, export, Security Roles, REST API, loại workspace khác, ngôn ngữ |
+| Suggested ID prefix | TC-DEVSET- |
+| Attached files | Không có (screenshot chỉ xem; số liệu DOM ghi ở phụ lục P) |
+
+**Tags:** `[UI 5.0.0.1220]` đã thấy trên build này · `[REQ ADO nnn]` có trong requirement/bug (ghi `title-only` nếu chỉ có tiêu đề) · `[GUESS]` suy đoán, cần BA xác nhận.
+**ADO state** lấy từ index đồng bộ gần nhất (`ado_item_index.sh`), **chưa đọc lại live** hôm nay: đọc lại trước khi lọc, retest hoặc báo bug.
+**Scope:** story 139815 áp dụng Plus, Track, Protect, Collect, AFP, SRA; story 142707 áp dụng Plus, Track, Protect, Collect, AFP và ghi "không áp dụng cho SRA" (xem Q1). QA chỉ test 360 Plus; sản phẩm khác ngoài phạm vi.
+
+---
+
+## 1. Requirement baseline
+| ID | Statement | Source | Tag |
+|---|---|---|---|
+| R1 | Workspace admin có thể bỏ lựa chọn "Move without archiving" để user luôn phải archive khi move device. | Story 139815 | [REQ ADO 139815] |
+| R2 | Ở Settings > General có expansion panel "Devices", xếp theo alphabet. | Task 139816 UI/UX | [REQ ADO 139816] |
+| R3 | Switch "Allow device move without archiving", mặc định **On**. | Task 139816/139822 | [REQ ADO 139816] |
+| R4 | Switch Off: dialog Move Device ẩn radio "Move without archiving" (chỉ còn archive); Switch On: dialog có cả hai lựa chọn. | Bug 141081, 140633, 141138 (Expected theo title) | [REQ ADO 141081] title-only |
+| R5 | Bật/tắt switch Move phải ghi vào Audit log. | Bug 140737 | [REQ ADO 140737] |
+| R6 | Move device có archive: device mới (bản sao) Active. | Task 139818/139824 (PLUS-1138) | [REQ ADO 139818] title-only |
+| R7 | Admin có thể bắt buộc nhập Fixed Asset ID. Không áp dụng cho SRA. Áp dụng Plus, Track, Protect, Collect, AFP. | Story 142707 | [REQ ADO 142707] |
+| R8 | Switch "Require Fixed Asset ID" (component Switch), mặc định **Off**. | Task 142708/142715 | [REQ ADO 142708] |
+| R9 | Bật switch rồi Save phải lưu được (workspace mới cũng vậy). | Bug 142735, 142778 | [REQ ADO 142735] |
+| R10 | Switch On: Create/Edit Device bắt buộc Fixed Asset ID: nút Next xám khi để trống (create), helper text "Fixed Asset ID is required." ở Device Details, nút Save bật lại khi sửa Fixed Asset ID và field khác. | Task 142709/142716; Bug 142755, 142738, 142762 | [REQ ADO 142738, 142755, 142762] |
+| R11 | Switch On + tạo Camera mà chưa nhập Fixed Asset ID: phần Credentials xám. | Bug 142837 | [REQ ADO 142837] |
+| R12 | Switch "Require Fixed Asset ID" ẩn khi Portal tắt Targets; Targets tắt thì Create Device không bị chặn bởi Fixed Asset ID. | Bug 142739, 142783, 142792 | [REQ ADO 142739] |
+| R13 | Sensor Kit không có Fixed Asset ID nên không áp dụng. | Bug 142770, 143331 | [REQ ADO 142770] |
+| R14 | REST API create/edit device cũng phải tuân theo Require Fixed Asset ID. | Task 143299; Bug 143331 (New) | [REQ ADO 143299] |
+| R15 | Fixed Asset ID tối đa 50 ký tự (Create Device). | Bug 140836 | [REQ ADO 140836] |
+| R16 | Cột Fixed Asset ID và Target Name chỉ hiện khi Portal bật Targets; ẩn ở SRA, Collect, panther khi không có Targets. | Bug 140841, 140873, 141274 | [REQ ADO 140841] title-only |
+
+## 2. UI inventory (Settings > General > Devices) — quét DOM thật
+| ID | Control (label) | Type | data-testid | Default / state đã thấy | Visible / Enabled when | Tag |
+|---|---|---|---|---|---|---|
+| U1 | Panel "Devices" + subtitle "Asset requirements and device movement behavior" | mat-expansion-panel | workspace-settings-general-devices-panel | Đóng khi vào trang; thứ 3 trong danh sách (Alerts, Date & Time, **Devices**, Encryption Key, Media Player, Naming Convention, Phone Numbers, SMS, Units of Measure); accordion: mở panel khác thì panel này đóng | Luôn | [UI 5.0.0.1220] |
+| U2 | Switch "Allow device move without archiving" | mat-slide-toggle | workspace-settings-general-devices-move-toggle | QA: On (team-set). Blank: On (đọc trước Save đầu tiên) | Luôn; enabled | [UI 5.0.0.1220] |
+| U3 | Switch "Require Fixed Asset ID" | mat-slide-toggle | workspace-settings-general-devices-fixed-asset-toggle | QA: On (team-set, không phải default). **Blank: không có switch này** | Có ở QA; vắng ở blank (xem B12, Q6) | [UI 5.0.0.1220] |
+| U4 | Cancel | button | workspace-settings-general-devices-cancel-button | Chỉ có khi form dirty | Dirty | [UI 5.0.0.1220] |
+| U5 | Save | button | workspace-settings-general-devices-save-button | Chỉ có khi form dirty; enabled ở mọi tổ hợp đã thử | Dirty | [UI 5.0.0.1220] |
+| U6 | Chuỗi i18n | `/assets/i18n/settings/general/en.json` khóa `devices` | — | Chỉ 4 chuỗi: devices, description, allowDeviceMoveWithoutArchiving, requireFixedAssetId. **Không có helper text, tooltip, thông báo lỗi hay thông báo Save** | — | [UI 5.0.0.1220] |
+| U7 | Dialog Move Device (bề mặt tiêu thụ) | mat-dialog | move-device-options (radio group), move-device-option (x2), move-device-option-tooltip, move-device-archive-name-input, archive-device-confirm-keyword-input, move-device-cancel-archive, move-device-next-button, move-device-name-input, move-device-cancel-access | Hai bước "1 Archive", "2 Access". Switch On: hai radio "Move the device without archiving" và "Archive the device as part of the move process"; **radio Archive được chọn sẵn**. Next disabled lúc mới mở | Mở từ Device > Overview > Access > menu ⋮ > Move | [UI 5.0.0.1220] |
+| U8 | Dialog New Smartphone (bề mặt tiêu thụ, switch Require On) | mat-dialog | input "Fixed Asset ID*" | Required, maxlength 50, đặt giữa Email và Marker Color; Next disabled khi để trống (Device Name cũng trống nên chưa tách riêng) | Tạo device | [UI 5.0.0.1220] |
+
+## 2B. Impacted areas (mọi nơi hiển thị hoặc dùng setting này)
+| ID | Surface | Setting nào ảnh hưởng, hiển thị gì | Probe status | Bug liên quan | Nhóm TC |
+|---|---|---|---|---|---|
+| S1 | Settings > General > Devices (panel) | Hai switch, Cancel/Save | **Đã quét** (QA chỉ đọc; blank Save) | 142735, 142778, 146120 | A |
+| S2 | Manage > Devices > New Device (Camera, Emitter, Receiver, Smartphone, Smartwatch, Tracker/LBS) | Require: field "Fixed Asset ID*" bắt buộc, Next xám | **Đã quét** Smartphone trên QA (Require On); Tracker trên blank (không có field). Camera, Emitter, Receiver, Smartwatch: NOT PROBED (cùng dialog, chưa mở) | 142755, 142783, 142792, 142837, 142770, 140957 | B |
+| S3 | Device Details > card "Device Details" (sửa Fixed Asset ID, helper text, nút Save) | Require: helper "Fixed Asset ID is required." | Chỉ thấy nhãn "Fixed Asset ID" và "Target Singular" (đọc). Chế độ sửa, helper text, Save: NOT PROBED (sửa device dùng chung) | 142738, 142762, 141229 | C |
+| S4 | Manage > Devices list: cột Fixed Asset ID, Target Singular; export CSV/Excel/JSON | Cột có ở QA (Targets bật) | Cột đã thấy trên QA; blank không thấy cột (0 device). Export: NOT PROBED | 140867, 140881, 140913, 140841, 140873, 141274 | D |
+| S5 | Move Device dialog (Device > Overview > Access > Move) và Move nhiều device | Move: có/không radio "without archiving" | Switch On **đã quét** (U7). Switch Off: NOT PROBED (blank 0 device, QA dùng chung và không được đổi). Move nhiều device từ list, Move sang workspace khác: NOT PROBED | 141081, 141138, 140633, 148847, 141146, 141173, 140972, 141233, 141069 | E |
+| S6 | Settings > General > Naming Convention ("Rename Device When Moved", "Default Name Part", Fixed Asset ID làm tên mặc định) | Require/Targets quyết định Fixed Asset ID có trong lựa chọn; Move dialog đổi tên khi move | Chỉ đọc i18n khóa `namingConvention`. Hành vi: NOT PROBED | 141135, 141136, 141150, 141279, 142463, 157134 | F |
+| S7 | Reports & Analytics > Audit Logs > Record Management | Mỗi Save ghi "Edit Record" | **Đã quét** trên blank (B9) | 140737 | G |
+| S8 | Settings > Security Policies > Security Roles > Devices (Move, Edit, Archive) | Quyền Move độc lập Edit; title bug 141081 nhắc "Default and Custom Roles" | NOT PROBED (chưa mở Security Roles trong pack này; vùng 158591/158592 đã Closed) | 141081, 158496, 158591, 158592, 159664 | H |
+| S9 | Device Archive, Move & Archive, Archived/Deleted devices (field Fixed Asset ID xám, cột hiển thị) | Move: archive bản cũ, bản mới Active | NOT PROBED (archive đổi dữ liệu thật) | 139818, 141229, 141231, 140626, 137627 | E |
+| S10 | REST API create/edit device | Require áp dụng cho API | NOT PROBED (ngoài phạm vi UI; 143331 còn New) | 143299, 143331 | I |
+| S11 | Loại workspace: Plus, Track, Protect, Collect, AFP, SRA, panther | Toggle Require ẩn/hiện, cột Fixed Asset ID, Move dialog | Blank là workspace chỉ có Camera + Tracker/LBS (không phải Plus đầy đủ): NOT PROBED cho SRA, Protect, Collect, AFP | 146120, 146179, 146180, 141097, 140873, 140874, 141136 | J |
+| S12 | Portal > Targets (phụ thuộc) | Targets tắt thì toggle Require ẩn, cột Fixed Asset ID/Target Name ẩn | NOT PROBED (Portal đổi cấu hình môi trường). Suy luận từ blank: Targets nhiều khả năng đang tắt `[GUESS]` | 142739, 142783, 142792, 142463, 142578 | J |
+| S13 | Smart Search, Map, Alert Detail > Device Info, Reports > Device Detail (có hiển thị Fixed Asset ID hay không) | Chưa biết | NOT PROBED, `[GUESS]` | — | K |
+| S14 | Ngôn ngữ (French, Arabic) của panel, dialog Move, helper text | Chuỗi dịch | NOT PROBED (cần đổi ngôn ngữ user) | — | K |
+| S15 | Role truy cập Settings > General (user không có quyền) | Ai thấy panel Devices | NOT PROBED | — | H |
+
+## 3. Behavior (hành động → kết quả)
+| ID | Action | Precondition | Result | Tag |
+|---|---|---|---|---|
+| B1 | Mở Settings > General | Bất kỳ | Tất cả panel đóng; mở "Devices" thì thấy 1 hoặc 2 switch tuỳ workspace | [UI 5.0.0.1220] |
+| B2 | Đổi một switch (chưa Save) | Form sạch | Hiện Cancel + Save (enabled); switch đổi ngay | [UI 5.0.0.1220] |
+| B3 | Đổi switch rồi đổi về giá trị đã lưu | Form dirty | Form **vẫn dirty**, Save vẫn enabled (không so với giá trị đã lưu) | [UI 5.0.0.1220] |
+| B4 | Cancel khi dirty | Có đổi | Cả hai switch về giá trị đã lưu (QA: On, On), Cancel/Save biến mất, panel vẫn mở | [UI 5.0.0.1220] |
+| B5 | Mở panel khác (Encryption Key) khi Devices dirty | Dirty | Devices tự đóng, không có cảnh báo; mở lại Devices: giá trị dirty còn đó và Cancel/Save còn trong DOM | [UI 5.0.0.1220] — Q4 |
+| B6 | Rời sang Settings > Customize khi dirty rồi quay lại General | Dirty | Chuyển trang ngay, **không có hộp thoại unsaved changes**; quay lại: mọi panel đóng, giá trị về giá trị đã lưu (thay đổi bị bỏ im lặng) | [UI 5.0.0.1220] — Q4 |
+| B7 | Save (blank, Move On → Off) | Dirty | Form về sạch (Cancel/Save biến mất), switch Off. Không bắt được toast/snackbar bằng DOM trong 3,2 s (chưa xác nhận bằng mắt) | [UI 5.0.0.1220] — Q5 |
+| B8 | Tải lại trang sau Save | Đã Save Off | Switch Off giữ nguyên (đã lưu server). Ghi chú môi trường: tải lại trực tiếp URL `/aware/workspace-settings/general` lần đầu OK, lần hai kẹt màn splash (không có panel sau ~25 s); vào từ gốc rồi bấm Settings thì bình thường | [UI 5.0.0.1220] |
+| B9 | Xem Audit sau 2 lần Save | Reports > Record Management | 2 dòng **Edit Record**: Entity Type "Settings", Entity Name "Device", Additional Information "Field(s) Changed: Allow device move without archiving: true => false" và "false => true"; Event Description "Log entry for each time a user edits an existing record." | [UI 5.0.0.1220] |
+| B10 | Mở Move Device (QA, Move On) | Device Active có Access project | Dialog hai bước, hai radio, radio Archive chọn sẵn, có Archive Name, câu cảnh báo "Have all records been uploaded from this device? Archiving or moving it now may cause historical data to be assigned to a different device instance. Type Archive below to continue.", Next disabled | [UI 5.0.0.1220] — Q9 |
+| B11 | Mở New Smartphone (QA, Require On) | — | "Fixed Asset ID*" bắt buộc, maxlength 50, Next disabled khi form trống | [UI 5.0.0.1220] |
+| B12 | Mở Settings > General > Devices trên blank | Workspace blank (Cameras + Trackers, 0 device) | **Chỉ có switch Move (On)**; không có "Require Fixed Asset ID"; New Tracker không có Fixed Asset ID (có Device Name*, Model, IMEI*) | [UI 5.0.0.1220] — Q6 |
+| B13 | Danh sách Devices (QA) | Targets bật | Cột "Fixed Asset ID" và "Target Singular" có mặt; Device Details có "Target Singular" và "Fixed Asset ID" | [UI 5.0.0.1220] |
+
+## 3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
+Hai switch là setting singleton nên: Create = bật lần đầu + Save, Update = đổi giá trị + Save, Delete = tắt + Save (về trạng thái không áp dụng), Read = hiển thị panel và mọi nơi tiêu thụ.
+
+| Operation | Switch "Allow device move without archiving" | Switch "Require Fixed Asset ID" | Kiểm tra sau Save | Status |
+|---|---|---|---|---|
+| **Create** (bật lần đầu) | Mặc định đã On; không có bước Create riêng | Off → On + Save | Reload, Create/Edit Device, list, Audit, role khác | Move: n/a (default On). Require: **NOT PROBED** (QA dùng chung, blank không có switch) |
+| **Update** (đổi giá trị) | On → Off + Save, rồi Off → On + Save | Đổi khi có dữ liệu cũ thiếu Fixed Asset ID | Reload: giữ đúng (B8). Audit: 2 dòng Edit Record (B9). Move dialog: NOT PROBED | Move: **Đã probe blank** (Save, reload, Audit). Require: **NOT PROBED** |
+| **Delete** (tắt) | Off + Save = chỉ cho archive | On → Off + Save | Move dialog ẩn radio (R4) | Move: **NOT PROBED** phần dialog. Require: **NOT PROBED** |
+| **Read** | Panel, Move dialog (On, B10), Audit (B9) | Panel (QA), New Device (U8), cột list | Mọi bề mặt S1-S15 | Một phần: xem bảng 2B |
+| **Update không đổi** | Toggle Off rồi On về giá trị đã lưu | Tương tự | Form vẫn dirty (B3); Save ghi 1 dòng Audit "true => true"? | B3 đã thấy; ghi Audit khi giá trị không đổi: NOT PROBED |
+| **Failure path** | Save lỗi server (mất mạng, 4xx/5xx), nhiều admin sửa cùng lúc | Giống Move; thêm lỗi 142735 (không Save được) và 142778 (workspace mới) | Form giữ dirty, thông báo lỗi, giá trị cũ còn | **NOT PROBED** (không có chuỗi lỗi trong i18n, Q5) |
+| **Cancel** (đối chứng) | Cancel khi dirty | Cancel | Về giá trị đã lưu | **Đã probe** (B4) |
+
+## 4. Business logic and rules
+| ID | Rule | Source | Tag |
+|---|---|---|---|
+| L1 | Move without archiving chỉ được phép khi switch Move On. Off = mọi lần move đều archive bản cũ và tạo bản mới Active. | R1, R4, R6 | [REQ ADO 139815] |
+| L2 | Require Fixed Asset ID On: không tạo/sửa device nếu Fixed Asset ID trống ở các loại device có field này. | R10 | [REQ ADO 142707] |
+| L3 | Sensor Kit không có Fixed Asset ID: Require không áp dụng. | R13 | [REQ ADO 142770] |
+| L4 | Targets tắt: toggle Require ẩn và không chặn tạo device. | R12 | [REQ ADO 142739, 142783] |
+| L5 | Mỗi Save ghi Audit (Edit Record, Entity Settings/Device, trường đổi true/false). | R5, B9 | [REQ ADO 140737] [UI 5.0.0.1220] |
+| L6 | Hai switch lưu cùng một Save (cùng nút Save của panel). | B2 | [UI 5.0.0.1220] |
+| L7 | Form dirty không so sánh với giá trị đã lưu; không có guard khi mở panel khác hoặc rời trang. | B3, B5, B6 | [UI 5.0.0.1220] — Q4 |
+| L8 | Giá trị trên QA (cả hai On) là team-set, không phải default. Default chuẩn: Move On (R3 + blank), Require Off (R8, chưa đọc được trên workspace mới). | R3, R8, U2, U3 | [REQ ADO 139816, 142708] |
+
+## 5. UX / layout (chưa đo)
+Không đo layout trong pack này (khoảng cách switch, căn Cancel/Save, màu switch theo theme): `NOT TESTED`, cần đo toàn kích thước nếu viết case giao diện. Bug 148847 (font size và màu trong Move dialog khi bật/tắt switch) đã Closed: dùng làm tham chiếu khi đo.
+
+## 6. Open questions (gửi BA)
+| ID | Câu hỏi | Liên quan | Owner / ngày | Trả lời |
+|---|---|---|---|---|
+| Q1 | Story 142707 ghi "không áp dụng cho SRA" nhưng bug 146120/146179/146180 (Closed) kỳ vọng SRA có toggle Require khi Portal bật Targets. Quy tắc hiện hành cho SRA là gì? | R7, S11 | BA, 2026-11-26 | |
+| Q2 | Bật Require khi đã có device cũ thiếu Fixed Asset ID: device cũ có bị chặn sửa (Save không bật nếu không nhập), hay chỉ áp dụng device mới? | R10, S3 | BA | |
+| Q3 | Switch Move Off: dialog chỉ còn lựa chọn Archive (ẩn radio hay chỉ còn một radio disabled)? Move nhiều device từ list và API cũng bị chặn move-không-archive? | R4, S5 | BA | |
+| Q4 | Có cần cảnh báo unsaved changes khi mở panel khác hoặc rời Settings? (UI hiện bỏ im lặng, giống Alerts Q6.) | B5, B6 | BA | |
+| Q5 | Save thành công/thất bại có thông báo gì (toast), nội dung? Không bắt được toast và i18n không có chuỗi lỗi. | B7, mục 3B failure | BA | |
+| Q6 | Workspace mới: switch Require ẩn vì Portal Targets tắt? Default Off thật sự hiển thị thế nào (chưa đọc được trên workspace mới)? | U3, B12, S12 | BA | |
+| Q7 | Portal tắt Targets rồi bật lại: giá trị Require đã lưu được giữ hay reset? Khi switch bị ẩn (Targets tắt) và giá trị lưu là On, Create Device có bị chặn không (142792)? | S12 | BA | |
+| Q8 | Fixed Asset ID: có duy nhất trong workspace không? Chuỗi toàn khoảng trắng có tính là trống? Ký tự đặc biệt/Unicode được phép? | R10, R15 | BA | |
+| Q9 | Câu trong Move dialog "Type Archive below to continue." khác ghi chú cũ trong knowledge (gõ CONFIRM). Từ khóa đúng là gì? | B10 | BA | |
+| Q10 | Một lần Save đổi cả hai switch ghi 1 hay 2 dòng Audit? Save không đổi giá trị có ghi Audit không? | B9, mục 3B | BA | |
+| Q11 | Role nào thấy và sửa được panel Devices (Workspace Admin, Site Admin, custom role)? | S15 | BA | |
+
+## 7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
+| Bug | Title (rút gọn) | State | Ghi chú |
+|---|---|---|---|
+| 143331 | REST API, Targets tắt/Sensor Kit: nhập Fixed Asset ID vẫn tạo/sửa được | **New** | Duy nhất còn mở trong phạm vi; loại khỏi case UI, ghi vào nhóm I |
+| 142735 | Require bật > Save không lưu được | Closed (Verified) | Case Save regression |
+| 142778 | Workspace mới bật Require > Save không chạy | Closed | Case Save trên workspace mới |
+| 142738, 142755, 142762 | Helper text, Next xám, Save bật khi sửa Fixed Asset ID | Closed | Case Create/Edit |
+| 142739, 142783, 142792 | Targets tắt: ẩn toggle, Create không bị chặn | Closed | Case phụ thuộc Targets |
+| 142770, 142837 | Sensor Kit; Camera: Credentials xám | Closed | Case theo loại device |
+| 146120, 146179, 146180 | SRA: toggle Require, New Device dialog, Device Details | Closed | Q1 |
+| 140633, 140737, 141081, 141138, 148847 | Move dialog theo toggle; Audit; font/màu | Closed | Case Move/Audit |
+| 140841, 140873, 141274, 141097 | Cột và field Fixed Asset ID theo workspace | Closed | Case list/loại workspace |
+| 141135, 141136, 141150, 157134 | Rename device khi move, Default Device Naming | Closed | Case Naming Convention |
+Tìm bằng khóa "Fixed Asset", "Device Move", "Settings > General > Devices"; chưa quét hết bug title không chứa các cụm này.
+
+## 8. Coverage checklist
+| Mục | Trạng thái |
+|---|---|
+| Hai switch: mặc định, Save, Cancel, reload | Move: đã probe (blank). Require: NOT PROBED |
+| Dirty state, guard, mở panel khác | Đã probe |
+| Giới hạn/ký tự Fixed Asset ID | Chỉ biết maxlength 50 (U8); biên 1/50/51 ký tự, Unicode: NOT PROBED |
+| Move dialog theo switch | On đã quét; Off NOT PROBED |
+| Create Device theo loại | Smartphone (On) và Tracker (blank); loại khác NOT PROBED |
+| Edit Device và Device Details | NOT PROBED |
+| Audit | Đã probe (Move) |
+| Security Roles, REST API, export, ngôn ngữ, loại workspace | NOT PROBED |
+| Layout | NOT TESTED |
+
+## 9. Test case candidates (nhóm theo impacted area; ~48 case, số chỉ là gợi ý)
+| Nhóm | Case | Liên quan | Loại | Priority |
+|---|---|---|---|---|
+| A. Panel và Save | 001 Panel Devices ở vị trí alphabet, mặc định đóng; 002 chuỗi nhãn và subtitle; 003 **Save Move On → Off, reload, đọc lại**; 004 **Save Move Off → On, reload**; 005 **Save Require Off → On, reload** (Q6, cần workspace có Targets); 006 **Save Require On → Off, reload**; 007 Save cả hai switch trong một lần; 008 Cancel khôi phục cả hai; 009 đổi rồi đổi về giá trị cũ vẫn dirty (B3); 010 Save lỗi server (Q5); 011 hai admin sửa đồng thời | S1, B2-B8 | Manual | High |
+| A2 | 012 mở panel khác khi dirty (Q4); 013 rời trang khi dirty (Q4); 014 Save workspace mới bật Require (142778); 015 role không có quyền Settings (Q11) | B5, B6, S15 | Manual | Medium |
+| B. Create Device | 016 Require On: Smartphone bắt buộc Fixed Asset ID (Next xám) rồi **Save tạo device**; 017 Require Off: tạo không cần Fixed Asset ID rồi Save; 018-021 lặp lại cho Camera, Emitter, Receiver, Smartwatch, Tracker; 022 Fixed Asset ID biên 1/50/51 ký tự; 023 chỉ khoảng trắng (Q8); 024 Unicode/ký tự đặc biệt; 025 Camera thiếu Fixed Asset ID: Credentials xám (142837); 026 Sensor Kit không áp dụng (142770); 027 trùng Fixed Asset ID (Q8) | S2 | Manual | High |
+| C. Edit/Device Details | 028 Require On: xoá Fixed Asset ID, helper "Fixed Asset ID is required.", Save disabled; 029 sửa Fixed Asset ID + field khác rồi **Save**, reload; 030 device cũ thiếu Fixed Asset ID khi Require bật (Q2); 031 device Archived/Shared: Fixed Asset ID xám (141229) | S3, S9 | Manual | High |
+| D. List và export | 032 cột Fixed Asset ID và Target Singular khi Targets bật; 033 Targets tắt: cột ẩn (blank); 034 export CSV/Excel/JSON chứa Fixed Asset ID (140867, 140881) | S4 | Manual | Medium |
+| E. Move | 035 Move On: có hai radio, mặc định Archive; 036 **Save Move Off rồi mở Move: radio ẩn** (Q3); 037 Move có archive: bản cũ Archived, bản mới Active; 038 Move không archive khi On, device giữ nguyên; 039 Move nhiều device từ list theo switch; 040 Move sang workspace khác; 041 từ khóa cảnh báo (Q9); 042 đổi tên khi move (Naming Convention) | S5, S6, S9 | Manual | High |
+| F. Naming Convention | 043 Default Name Part có Fixed Asset ID khi Require/Targets bật; 044 Rename Device When Moved với Fixed Asset ID | S6 | Manual | Medium |
+| G. Audit | 045 Edit Record cho Move (đã thấy, lặp lại sau Save); 046 Edit Record cho Require (NOT PROBED); 047 Save không đổi giá trị (Q10) | S7 | Manual | Medium |
+| H. Role | 048 custom role Move độc lập Edit (158592); 049 role không có quyền Settings thấy gì | S8, S15 | Manual | Medium |
+| I-K. Khác | REST API tuân Require (143331 New); SRA/Collect/Protect/AFP theo loại workspace (Q1); French/Arabic; Smart Search/Map/Alert Detail hiển thị Fixed Asset ID | S10, S11, S13, S14 | Manual/API | Medium |
+
+## 10. QA knowledge
+| ID | Loại | Nội dung |
+|---|---|---|
+| K1 | Dữ liệu | Giá trị trên QA (Move On, Require On) là team-set. Đừng gọi là default. Default chuẩn: Move On (ADO + blank), Require Off (ADO, chưa đọc trên workspace mới). |
+| K2 | Môi trường | Blank workspace không có switch Require và không có Fixed Asset ID khi tạo Tracker (Targets nhiều khả năng tắt). Muốn test Require phải dùng workspace có Targets: QA dùng chung (cần go-ahead, đổi switch ảnh hưởng tester khác) hoặc workspace riêng. |
+| K3 | Môi trường | Blank workspace có 0 device, chỉ Camera và Tracker/LBS, nên không mở được Move dialog ở đó; phải tạo device `AI_QA_TEST_` và xử lý dọn (archive/xoá). |
+| K4 | Thao tác | Mỗi Save ghi Audit nên số dòng Audit tăng theo số lần probe: ghi ledger. |
+| K5 | Khôi phục | Sau Save probe luôn đưa lại giá trị gốc rồi đọc lại sau reload. Tải lại trực tiếp URL settings có lúc kẹt splash: vào từ gốc rồi bấm Settings. |
+| K6 | Thao tác | Output công cụ trình duyệt chặn chuỗi có `=`: dùng `:` khi in kết quả JS. |
+| K7 | Phạm vi | Chỉ Plus; Fixed Asset ID không áp dụng SRA theo story (Q1). |
+
+---
+
+## Phụ lục P — Kết quả probe (2026-11-26, build 5.0.0.1220)
+| ID | Kết quả | Liên quan |
+|---|---|---|
+| P1 | QA: Avatar > About "Version 5.0.0.1220"; blank: cùng 5.0.0.1220 | Header |
+| P2 | QA Settings > General có 9 panel, thứ tự Alerts, Date & Time, Devices, Encryption Key, Media Player, Naming Convention, Phone Numbers, SMS, Units of Measure | U1 |
+| P3 | QA Devices panel: 2 mat-slide-toggle (testid U2, U3), cả hai On, enabled; không có input, helper hay hint khác | U2, U3 |
+| P4 | i18n `/assets/i18n/settings/general/en.json` khóa `devices` có đúng 4 chuỗi (U6) | U6 |
+| P5 | QA đổi Move (On → Off, cục bộ): Cancel + Save xuất hiện; đổi lại On: vẫn có Save; đổi Require Off: Save còn enabled | B2, B3 |
+| P6 | QA Cancel: cả hai switch về On; panel vẫn mở | B4 |
+| P7 | QA mở Encryption Key khi dirty: Devices đóng, mở lại thì giữ giá trị dirty | B5 |
+| P8 | QA qua Customize rồi về General khi dirty: không dialog, panel đóng, giá trị đã lưu (On, On) | B6 |
+| P9 | QA Manage > Devices: 1832 thiết bị, thẻ Cameras 55, Emitters 69, Receivers 25, Smartphones 1214, Smartwatches 125, Trackers 344; cột Fixed Asset ID và Target Singular | B13 |
+| P10 | QA New Device menu: Camera, Emitter, Receiver, Smartphone, Smartwatch, Tracker / LBS | S2 |
+| P11 | QA New Smartphone: Device Name*, App Name*, Device Mobile Number, Email, Fixed Asset ID* (maxlength 50), Marker Color*, Marker Icon*; Cancel/Next (Next disabled) | U8, B11 |
+| P12 | QA device 140806 > Overview > Access > ⋮: "Move" và "Share"; Move mở dialog U7 (Cancel, không Next) | U7, B10 |
+| P13 | Blank: Dashboards 0; Settings > General > Devices chỉ có Move (On) | B12 |
+| P14 | Blank Manage > Devices: 0 device, thẻ All Devices, Cameras, Trackers; New menu: Camera, Tracker / LBS; New Tracker: Device Name*, Model, IMEI*, Marker (không Fixed Asset ID); đã Cancel | B12, S2 |
+| P15 | Blank **Save #1**: Move On → Off, form sạch, reload thấy Off | B7, B8 |
+| P16 | Blank Record Management: 2 dòng Edit Record (Settings / Device) "Allow device move without archiving: true => false" và "false => true" | B9 |
+| P17 | Blank **Save #2** (khôi phục): Off → On; sau reload (vào từ gốc rồi Settings) thấy On | 3B |
+| P18 | Môi trường: reload trực tiếp URL settings kẹt splash ở lần hai (blank), tab QA từng trả 403 cho deep link ở phiên khác | B8 |
+
+**Đã đổi trong môi trường:** chỉ blank, 2 lần Save (Move On → Off → On), đã khôi phục và xác nhận; 2 dòng Audit còn lại. QA không Save gì, không tạo device.
+
+## Knowledge delta (rule specpack-findings-vs-knowledge)
+- CONFIRMS: Move dialog có warning "Have all records been uploaded..." và bước Archive (knowledge `Manage_Devices_UI_Notes.md`, Archive and Move). Mặc định Move On đúng ADO 139816.
+- NEW: (1) Settings > General > Devices có 2 switch và testid; Require không có trên workspace blank; (2) form dirty không so sánh giá trị đã lưu, không guard khi rời; (3) Audit Edit Record cho Settings/Device với trường đổi; (4) radio Archive được chọn sẵn trong Move dialog khi switch Move On; (5) reload trực tiếp URL settings đôi khi kẹt splash.
+- DIFFERS: câu cảnh báo Move dialog nay là "Type Archive below to continue." trong khi ghi chú cũ nói gõ CONFIRM (cần BA xác nhận từ khóa, Q9). Chưa sửa ghi chú cũ cho tới khi BA trả lời.

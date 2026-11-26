@@ -74,3 +74,22 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-25: 5.0.0.1211 (Avatar > About; TC-DLA probe round 4, Device Log Archive, account Vu Nguyen Testing User 23).
 - 2026-11-26: 5.0.0.1215 (Avatar > About; Spec Pack Settings > General > Alerts probe, account Vu Nguyen Testing User 23).
 - 2026-11-26: 5.0.0.1219 (Avatar > About on blank workspace vublankv40; Alerts settings CRUD probe; QA URL showed 5.0.0.1215 earlier the same day).
+
+- 2026-11-26: 5.0.0.1219 (Codex, Avatar > About; Date & Time Spec Pack, blank and QA; Save/reload on blank).
+
+- 2026-11-26: 5.0.0.1219 (Codex, Avatar > About on blank; Date & Time impacted-area probe, restored after Save).
+
+- 2026-11-26: blank workspace vublankv40.360awareqa.com About showed 5.0.0.1219; Excel export bug 164066. 
+
+- 2026-11-26: 5.0.0.1219 (Claude, Avatar > About, QA URL; TC-PROJECT-NOTES-042 run).
+
+- 2026-11-26 blank workspace About: 5.0.0.1219; Broadcast History and Smart Search probe.
+
+- 2026-11-26 blank About after reload: 5.0.0.1220; previous session About 5.0.0.1219, transition time unknown. Prior User/Widget observations require 1220 retest.
+
+- 2026-11-26: 5.0.0.1220 (Claude, Avatar > About, QA URL; Workspace Settings > General > Devices Spec Pack probe).
+
+- 2026-11-26 blank workspace About before and after User Detail/dashboard retest: 5.0.0.1220.
+- 2026-11-26 blank workspace About: 5.0.0.1220 (Devices Spec Pack probe).
+
+- 2026-11-26 shared QA About: 5.0.0.1220; read-only Date & Time downstream probe P30–P33.

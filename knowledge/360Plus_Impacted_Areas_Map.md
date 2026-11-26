@@ -75,6 +75,9 @@ Source `Spaces_Site_Subsite_Team_UI_Notes.md`. Touches: custom names (Settings >
 ### Manage Devices (Manage > Devices; device detail)
 Source `Manage_Devices_UI_Notes.md`. Touches: Command tab and queue, Config > Features (Notes, Activity, SOS countdown, Automatic Collects), Device Log and Archive (see above), Archive and Move dialogs, Collects destination (project/subsite), Forward/Share filter, Device Forward report, SRA smartphone sections hidden, Security Roles Devices (Config Template Only, Archive Records), Rules C2 action (Devices), Map markers (default device icon), Dashboards widgets, hardware-only cases BLOCKED (PR500/510, Landguard, RTMP).
 
+### Workspace Settings > General > Devices (Move without archiving, Require Fixed Asset ID)
+Source `Reports\SpecPacks\Devices_Settings_SpecPack.md`, build 5.0.0.1220. Touches: Manage > Devices New Device dialogs (Fixed Asset ID required, Next gated), Device Details (helper text, Save), device list columns Fixed Asset ID and Target Singular and exports, Move Device dialog (radio without archiving only when On), Naming Convention (Rename Device When Moved, Default Name Part), Audit Logs Record Management (Edit Record Settings/Device), Security Roles Devices Move, REST create/edit (143331 New), Portal Targets dependency, workspace types (SRA vs Plus; Q1 of the pack).
+
 ### Map (Cesium 2D/3D)
 Source `Map_UI_Notes.md`, `Routes_Map_Elements_UI_Notes.md`. Touches: Collects (pin, thumbnail), tree filter, Annotations and Sticky Notes, bookmarks, units (imperial/metric), RF layers (RF workspace), Go Invisible (role), playback, Routes and Map Elements, breadcrumbs. Record 2D or 3D for every result.
 
@@ -156,6 +159,7 @@ Each card is a surface of the functions in sec 2: Recipient Lists (Broadcast), T
 
 ### Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
 - Date Format, Time Format, user Time Zone, Respect DST: Broadcast, Projects, Warrants, Operational Log, Alerts, Reports, exports, emails, rule tokens.
+- OBSERVED UI 5.0.0.1219, 2026-11-26: Date Format đổi Broadcast Templates > Created và input Created date range sau Save/reload; Record Management ghi thay đổi Date Format và DST. Một tổ hợp trên blank; chi tiết và giới hạn: Reports/SpecPacks/Date_Time_SpecPack.md.
 - User Preferences > Filter (remember filter): every filter panel.
 - Access Control custom names: labels in Projects, Spaces, Warrants, Targets, Offline Maps, Export modal.
 - Exports & Downloads hash/password: Files, Collects, report exports, Export Project Data.
