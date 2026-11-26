@@ -59,6 +59,7 @@ Save the list as `<PREFIX>\..._Open_Questions_<PREFIX>.md`.
 ## Phase 5 - Close
 - Add the findings to the module knowledge note as a "Knowledge delta" (NEW/DIFFERS/CONFIRMS, rule specpack-findings-vs-knowledge). Then run `kb_find.sh --build`.
 - Commit and push the batch. Stage only its files and never include downloads, log content or credentials.
+- Last step, without asking (user rule 2026-11-25): publish the workbook over the module's R5.0 file in `F:\Test Case Knowledge` with `powershell -File knowledge\tools\publish_tc_r50.ps1 -Source <repo workbook> -Target "<R5.0 file>" -Note "<N cases, what changed>" -Check` (checks, MD5 copy, `manual_kb_sync.sh`, commit and push of the sync state). It stops if the user edited the target since the last sync: report that, do not force. One line in the reply.
 - Reply in Vietnamese, result first:
   - counts and the file links;
   - a Q table (answered and how; still open and why);

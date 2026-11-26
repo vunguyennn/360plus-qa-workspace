@@ -1,4 +1,4 @@
-# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:29 by knowledge\tools\sync_antigravity.ps1; do not edit)
+# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:32 by knowledge\tools\sync_antigravity.ps1; do not edit)
 Sections: 1 workspace instructions (GEMINI.md) Â· 2 rules Â· 3 skills (SKILL.md; reference/script files are read from .agent\skills\<name>\ on demand) Â· 4 workflows Â· 5 decisions Â· 6 case study index. Knowledge notes (22 MB) are NOT inlined: use INDEX.md + kb_find.sh.
 
 
@@ -295,6 +295,7 @@ The user adds files here by hand (tester checklists, open-question answers, requ
 - Detect changes only: `bash knowledge/tools/manual_kb_sync.sh` (md5 per file; prints NEW/CHANGED/REMOVED names, extracts text of changed docx/txt/md into `knowledge/Manual_Knowledge/src/`). `--check` detects without extracting. preflight runs it.
 - Read ONLY the listed changed `src/*.txt`; fold them into the matching note (or create one) with SOURCE label and file date, add an INDEX row, run `kb_find.sh --build`, commit + push the batch.
 - Answering questions: use the notes (`Broadcast_Manual_Decisions.md`, `Favorites_SmartSearch_Manual_Notes.md`, `Project_Tabs_Manual_Test_Knowledge.md`) via `kb_find.sh <kw>` / `--body <kw>` (searches src too), then `sed -n` the hit. Never open the docx or re-read unchanged files; docx images are not extracted (open the docx only if the user asks about a screenshot).
+- Publishing our workbook into the folder (R5.0 overwrite after a finished batch): only with `knowledge/tools/publish_tc_r50.ps1` (existing `*R5.0*.xlsx` only, refuses when the user edited the target since the last sync, MD5-verified copy, backup in `Workspace\Backup\R50`, sync + commit + push of the state).
 - Newest file wins when versions conflict (e.g. Open Questions v1..v5, Task 161040 "final" text); state the conflict. The two SpecPack .md copies equal `Reports\SpecPacks\`; do not duplicate.
 
 
@@ -933,6 +934,7 @@ Save the list as `<PREFIX>\..._Open_Questions_<PREFIX>.md`.
 ## Phase 5 - Close
 - Add the findings to the module knowledge note as a "Knowledge delta" (NEW/DIFFERS/CONFIRMS, rule specpack-findings-vs-knowledge). Then run `kb_find.sh --build`.
 - Commit and push the batch. Stage only its files and never include downloads, log content or credentials.
+- Last step, without asking (user rule 2026-11-25): publish the workbook over the module's R5.0 file in `F:\Test Case Knowledge` with `powershell -File knowledge\tools\publish_tc_r50.ps1 -Source <repo workbook> -Target "<R5.0 file>" -Note "<N cases, what changed>" -Check` (checks, MD5 copy, `manual_kb_sync.sh`, commit and push of the sync state). It stops if the user edited the target since the last sync: report that, do not force. One line in the reply.
 - Reply in Vietnamese, result first:
   - counts and the file links;
   - a Q table (answered and how; still open and why);
