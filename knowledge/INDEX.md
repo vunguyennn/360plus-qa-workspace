@@ -22,6 +22,7 @@
 | New build / smoke test | skill qa-build-smoke | qa-core (Build drift) | CS-012 |
 | User says "chay preflight" (start of a QA session) | run knowledge\tools\preflight.ps1; UNREVIEWED -> skill qa-kb-review; then build check in browser; "preflight_brief" = one line only. No scheduler/hook by choice (Codex runs at irregular times) | qa-core | CS-016 |
 | Long task / resume after compaction | - (session-state\README.md) | token-optimization | CS-009 |
+| Run the workspace from Antigravity / refresh its mirror | knowledge\antigravity\START_PROMPT.md (paste prompt, setup), `knowledge\tools\sync_antigravity.ps1` (.claude -> .agent + FULL_PROMPT_BUNDLE.md); entry file GEMINI.md | rule 00-03 in .agent\rules | - |
 | Compare UI with Figma / mockup (FAIL vs DESIGN_CLARIFICATION) | read knowledge\Visual_Design_Policy.md | qa-core (layout needs measurement) | CS-004 |
 
 ## Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)

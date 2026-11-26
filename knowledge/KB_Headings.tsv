@@ -134,6 +134,141 @@ knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
 knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
 knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
 knowledge/Alert_Center_UI_Notes.md	31	Settings > General > Alerts (probe 2026-11-26, build 5.0.0.1215, read-only, no Save)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:08 by knowledge\tools\sync_antigravity.ps1; do not edit)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	5	1. WORKSPACE INSTRUCTIONS (GEMINI.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	7	F:\Claude - 360 Plus QA workspace (Antigravity)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	12	Defaults
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	21	Workflow
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	24	Critical rules (full text in `.agent\rules\`, all always-on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	35	Rules (`.agent\rules\`, loaded as always-on; do not re-read)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	38	Skills (`.agent\skills\<name>\SKILL.md`, load on demand)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	42	Knowledge (load on demand - do not bulk-read)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	51	User preferences (full list: rule 01 and `knowledge\Decisions.md`; do not re-ask)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	58	2. RULES (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	61	RULE FILE: 00-antigravity-tool-mapping.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	63	Rule 00 - Tool mapping for Antigravity (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	86	Differences to verify in the first session (do not assume)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	93	RULE FILE: 01-user-preferences-and-decisions.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	95	Rule 01 - User preferences and settled decisions (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	99	Style
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	103	Scope
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	109	ADO bugs
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	115	Sending
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	119	Test cases
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	125	Environment and knowledge
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	135	RULE FILE: 02-commit-cadence.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	137	Rule 02 - Commit cadence (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	149	RULE FILE: 03-case-studies-digest.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	151	Rule 03 - Case study digest (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	181	RULE FILE: ado-old-ticket-lookup.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	183	Rule — Old ADO ticket lookup (summary; always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	191	RULE FILE: azure-devops-bugs.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	193	Rule — Azure DevOps Bugs (summary; always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	208	RULE FILE: blank-workspace.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	210	Rule — Blank workspace (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	223	RULE FILE: browser-execution.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	225	Rule — Browser Execution
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	230	Mandatory
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	239	Prohibited
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	242	On failure
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	248	RULE FILE: default-values-fresh-item.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	250	Rule — Default values need a fresh item (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	262	RULE FILE: impacted-areas.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	264	Rule — Impacted areas (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	277	RULE FILE: kb-cheap-lookup.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	279	Rule — Cheap knowledge lookup (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	290	RULE FILE: manual-knowledge-folder.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	292	Rule — Manual knowledge folder `F:\Test Case Knowledge` (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	301	RULE FILE: qa-core.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	303	Rule — QA Core (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	318	Verification gates (added 2026-10-29, CS-010, CS-012)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	324	RULE FILE: specpack-findings-vs-knowledge.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	326	Rule — Spec Pack findings vs knowledge (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	342	RULE FILE: tc-option-combinations.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	344	Rule — Option-combination coverage when writing test cases (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	360	RULE FILE: test-data-safety.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	362	Rule — Test Data Safety
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	367	Mandatory
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	374	Prohibited
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	379	Templates add recipients (added 2026-10-29, CS-011)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	384	RULE FILE: token-optimization.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	386	Rule — Token Optimization (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	401	RULE FILE: ui-filter-chips.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	403	Rule — Filter chips (summary; always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	410	3. SKILLS (load the matching one before acting)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	413	SKILL: ado-sync  (.agent\skills\ado-sync\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	420	ADO sync without MCP (the browser tool (Antigravity browser, see rule 00-antigravity-tool-mapping), read-only REST)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	424	Preconditions (once per session)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	430	A. Normal batch (newest changed/new items)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	436	B. BACKFILL batch (only when the user asks)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	441	C. Knowledge (after a run of batches)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	447	D. Digest and review (F:\Claude)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	450	Pitfalls (seen 2026-11-10)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	461	SKILL: qa-ado-old-ticket-lookup  (.agent\skills\qa-ado-old-ticket-lookup\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	468	Old ADO ticket lookup (token-cheap)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	485	SKILL: qa-azure-bug-filing  (.agent\skills\qa-azure-bug-filing\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	492	QA Azure DevOps Bug Filing
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	496	Create
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	502	Evidence upload (verified technique)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	507	Annotate evidence (user rule 2026-11-20, before every upload)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	510	Verify (mandatory)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	515	Fast technique (2026-10-29)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	521	SKILL: qa-broadcast-e2e  (.agent\skills\qa-broadcast-e2e\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	528	QA Broadcast E2E
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	543	Additions (2026-10-29)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	553	SKILL: qa-build-smoke  (.agent\skills\qa-build-smoke\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	560	QA Build Smoke
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	576	SKILL: qa-chrome-troubleshooting  (.agent\skills\qa-chrome-troubleshooting\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	583	QA Browser Troubleshooting (Antigravity)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	596	SKILL: qa-kb-review  (.agent\skills\qa-kb-review\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	603	QA Knowledge Review (ADO digest refresh)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	621	SKILL: qa-report-generator  (.agent\skills\qa-report-generator\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	628	QA Report Generator
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	632	Steps
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	640	results.json schema
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	658	SKILL: qa-resolved-bug-retest  (.agent\skills\qa-resolved-bug-retest\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	665	QA Resolved Bug Retest
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	679	SKILL: qa-specpack-author  (.agent\skills\qa-specpack-author\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	686	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	691	Non-negotiables
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	698	Steps
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	715	Pitfalls
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	723	SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	730	QA Story Regression
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	734	Procedure
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	750	SKILL: qa-task-acceptance  (.agent\skills\qa-task-acceptance\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	757	QA Task Acceptance
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	767	SKILL: qa-testcase-author  (.agent\skills\qa-testcase-author\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	774	QA Test-case Author (write -> question -> probe -> revise)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	782	Phase 0 - Intake (tokens: read once)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	787	Phase 1 - Author (new suite)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	796	Phase 2 - Open Questions
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	805	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	818	Phase 4 - Revise and re-validate
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	827	Phase 5 - Close
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	836	Reference runs
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	840	Option-combination matrix (added 2026-11-20, CS-019)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	847	4. WORKFLOWS
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	850	WORKFLOW: /preflight
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	856	Workflow /preflight ("chạy preflight")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	866	WORKFLOW: /preflight-brief
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	872	Workflow /preflight-brief ("chạy preflight_brief")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	877	WORKFLOW: /qa-testcase-writer
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	883	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	904	5. DECISIONS (knowledge\Decisions.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	906	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	932	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	934	Case Study Index
+knowledge/antigravity/overrides/rules/browser-execution.md	1	Rule — Browser Execution
+knowledge/antigravity/overrides/rules/browser-execution.md	6	Mandatory
+knowledge/antigravity/overrides/rules/browser-execution.md	15	Prohibited
+knowledge/antigravity/overrides/rules/browser-execution.md	18	On failure
+knowledge/antigravity/overrides/skills/qa-chrome-troubleshooting/SKILL.md	6	QA Browser Troubleshooting (Antigravity)
+knowledge/antigravity/START_PROMPT.md	1	Antigravity: how to start (F:\Claude)
+knowledge/antigravity/START_PROMPT.md	3	Setup (once)
+knowledge/antigravity/START_PROMPT.md	9	Keep in sync
+knowledge/antigravity/START_PROMPT.md	14	Prompt to paste at the start of a session
+knowledge/antigravity/START_PROMPT.md	37	Known differences from Claude Code (verify in the first session)
 knowledge/Archive_Device_Log_UI_Notes.md	1	Archive Device Log UI notes
 knowledge/Archive_Device_Log_UI_Notes.md	3	Scope and entry path
 knowledge/Archive_Device_Log_UI_Notes.md	6	Sources
@@ -735,14 +870,14 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	27	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	57	Reference, lookup tools and maintenance
-knowledge/INDEX.md	87	Locations
-knowledge/INDEX.md	91	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	94	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	97	Source labels used in this knowledge base
-knowledge/INDEX.md	100	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	111	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	28	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+knowledge/INDEX.md	58	Reference, lookup tools and maintenance
+knowledge/INDEX.md	88	Locations
+knowledge/INDEX.md	92	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	95	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	98	Source labels used in this knowledge base
+knowledge/INDEX.md	101	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	112	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1500,49 +1635,60 @@ Reports/SpecPacks/Date_Time_SpecPack.md	129	Kiểm lại User Detail và Dashboa
 Reports/SpecPacks/Date_Time_SpecPack.md	142	Khảo sát workspace QA dùng chung — 2026-11-26
 Reports/SpecPacks/Date_Time_SpecPack.md	153	Khảo sát bổ sung QA dùng chung — Dashboard, Project, Collect (2026-11-26)
 Reports/SpecPacks/Date_Time_SpecPack.md	163	Project có Rules, Warrants và Targets — QA 2026-11-26
-Reports/SpecPacks/Date_Time_SpecPack.md	173	1. Requirement baseline
-Reports/SpecPacks/Date_Time_SpecPack.md	190	2. UI inventory
-Reports/SpecPacks/Date_Time_SpecPack.md	201	2B. Impacted areas
-Reports/SpecPacks/Date_Time_SpecPack.md	228	3. Behavior
-Reports/SpecPacks/Date_Time_SpecPack.md	237	3B. CRUD matrix
-Reports/SpecPacks/Date_Time_SpecPack.md	249	4. Business logic
-Reports/SpecPacks/Date_Time_SpecPack.md	258	5. UX / layout
-Reports/SpecPacks/Date_Time_SpecPack.md	263	6. Open questions
-Reports/SpecPacks/Date_Time_SpecPack.md	279	7. Known bugs / exclusions
-Reports/SpecPacks/Date_Time_SpecPack.md	353	8. Coverage checklist
-Reports/SpecPacks/Date_Time_SpecPack.md	363	9. Test case candidates theo impacted area
-Reports/SpecPacks/Date_Time_SpecPack.md	388	9B. Bổ sung test case candidates từ probe 1219
-Reports/SpecPacks/Date_Time_SpecPack.md	401	10. QA knowledge
-Reports/SpecPacks/Date_Time_SpecPack.md	412	Phụ lục P — Probe
-Reports/SpecPacks/Date_Time_SpecPack.md	419	Knowledge delta lịch sử — trước probe 1219
-Reports/SpecPacks/Date_Time_SpecPack.md	428	Knowledge delta — probe 1219
-Reports/SpecPacks/Date_Time_SpecPack.md	434	Tự kiểm checklist Part 1 — 2026-11-26
-Reports/SpecPacks/Date_Time_SpecPack.md	444	Knowledge delta bổ sung — History và subscription
-Reports/SpecPacks/Date_Time_SpecPack.md	448	Knowledge delta — dashboard probe 1219
-Reports/SpecPacks/Date_Time_SpecPack.md	453	Knowledge delta — export Broadcast 1219
-Reports/SpecPacks/Date_Time_SpecPack.md	458	Knowledge delta — Excel thực tế
-Reports/SpecPacks/Date_Time_SpecPack.md	463	ADO filing — Excel Sent Date serial (2026-11-26)
-Reports/SpecPacks/Date_Time_SpecPack.md	467	Knowledge delta — Broadcast History, 2026-11-26
-Reports/SpecPacks/Date_Time_SpecPack.md	473	Knowledge delta — User Detail / Dashboard, 2026-11-26
-Reports/SpecPacks/Date_Time_SpecPack.md	478	Knowledge delta — kiểm lại build 1220
-Reports/SpecPacks/Date_Time_SpecPack.md	483	Knowledge delta — khảo sát QA dùng chung 1220
-Reports/SpecPacks/Date_Time_SpecPack.md	488	Knowledge delta — QA dashboard / Project / Collect bổ sung
-Reports/SpecPacks/Date_Time_SpecPack.md	493	Knowledge delta — Project Rules, Warrants, Targets 1220
+Reports/SpecPacks/Date_Time_SpecPack.md	174	Target có Date of Birth và Files — QA 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	185	Đối chiếu Target DOB / Files với ADO và Project Files — 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	197	Probe YYYY-MM-DD trên blank — 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	208	Tìm đường vào Project trên blank — tiếp nối 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	214	1. Requirement baseline
+Reports/SpecPacks/Date_Time_SpecPack.md	231	2. UI inventory
+Reports/SpecPacks/Date_Time_SpecPack.md	242	2B. Impacted areas
+Reports/SpecPacks/Date_Time_SpecPack.md	269	3. Behavior
+Reports/SpecPacks/Date_Time_SpecPack.md	278	3B. CRUD matrix
+Reports/SpecPacks/Date_Time_SpecPack.md	290	4. Business logic
+Reports/SpecPacks/Date_Time_SpecPack.md	299	5. UX / layout
+Reports/SpecPacks/Date_Time_SpecPack.md	304	6. Open questions
+Reports/SpecPacks/Date_Time_SpecPack.md	320	7. Known bugs / exclusions
+Reports/SpecPacks/Date_Time_SpecPack.md	394	8. Coverage checklist
+Reports/SpecPacks/Date_Time_SpecPack.md	404	9. Test case candidates theo impacted area
+Reports/SpecPacks/Date_Time_SpecPack.md	429	9B. Bổ sung test case candidates từ probe 1219
+Reports/SpecPacks/Date_Time_SpecPack.md	442	10. QA knowledge
+Reports/SpecPacks/Date_Time_SpecPack.md	453	Phụ lục P — Probe
+Reports/SpecPacks/Date_Time_SpecPack.md	460	Knowledge delta lịch sử — trước probe 1219
+Reports/SpecPacks/Date_Time_SpecPack.md	469	Knowledge delta — probe 1219
+Reports/SpecPacks/Date_Time_SpecPack.md	475	Tự kiểm checklist Part 1 — 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	485	Knowledge delta bổ sung — History và subscription
+Reports/SpecPacks/Date_Time_SpecPack.md	489	Knowledge delta — dashboard probe 1219
+Reports/SpecPacks/Date_Time_SpecPack.md	494	Knowledge delta — export Broadcast 1219
+Reports/SpecPacks/Date_Time_SpecPack.md	499	Knowledge delta — Excel thực tế
+Reports/SpecPacks/Date_Time_SpecPack.md	504	ADO filing — Excel Sent Date serial (2026-11-26)
+Reports/SpecPacks/Date_Time_SpecPack.md	508	Knowledge delta — Broadcast History, 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	514	Knowledge delta — User Detail / Dashboard, 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	519	Knowledge delta — kiểm lại build 1220
+Reports/SpecPacks/Date_Time_SpecPack.md	524	Knowledge delta — khảo sát QA dùng chung 1220
+Reports/SpecPacks/Date_Time_SpecPack.md	529	Knowledge delta — QA dashboard / Project / Collect bổ sung
+Reports/SpecPacks/Date_Time_SpecPack.md	534	Knowledge delta — Project Rules, Warrants, Targets 1220
+Reports/SpecPacks/Date_Time_SpecPack.md	539	Knowledge delta — Target DOB và Files, 2026-11-26
+Reports/SpecPacks/Date_Time_SpecPack.md	544	Knowledge delta — đối chiếu Target và Project Files
+Reports/SpecPacks/Date_Time_SpecPack.md	549	Knowledge delta — YYYY-MM-DD trên blank
 Reports/SpecPacks/Devices_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > General > Devices ("Allow device move without archiving" + "Require Fixed Asset ID")
 Reports/SpecPacks/Devices_Settings_SpecPack.md	25	1. Requirement baseline
 Reports/SpecPacks/Devices_Settings_SpecPack.md	45	2. UI inventory (Settings > General > Devices) — quét DOM thật
 Reports/SpecPacks/Devices_Settings_SpecPack.md	57	2B. Impacted areas (mọi nơi hiển thị hoặc dùng setting này)
 Reports/SpecPacks/Devices_Settings_SpecPack.md	76	3. Behavior (hành động → kết quả)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	98	3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	111	4. Business logic and rules
-Reports/SpecPacks/Devices_Settings_SpecPack.md	123	5. UX / layout (chưa đo)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	126	6. Open questions (gửi BA)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	141	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	156	8. Coverage checklist
-Reports/SpecPacks/Devices_Settings_SpecPack.md	169	9. Test case candidates (nhóm theo impacted area; ~48 case, số chỉ là gợi ý)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	183	10. QA knowledge
-Reports/SpecPacks/Devices_Settings_SpecPack.md	196	Phụ lục P — Kết quả probe (2026-11-26, build 5.0.0.1220)
-Reports/SpecPacks/Devices_Settings_SpecPack.md	227	Knowledge delta (rule specpack-findings-vs-knowledge)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	117	3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	130	4. Business logic and rules
+Reports/SpecPacks/Devices_Settings_SpecPack.md	142	5. UX / layout (chưa đo)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	145	6. Open questions (gửi BA)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	165	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	180	8. Coverage checklist
+Reports/SpecPacks/Devices_Settings_SpecPack.md	193	9. Test case candidates (nhóm theo impacted area; ~48 case, số chỉ là gợi ý)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	207	10. QA knowledge
+Reports/SpecPacks/Devices_Settings_SpecPack.md	220	Phụ lục P — Kết quả probe (2026-11-26, build 5.0.0.1220)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	266	Knowledge delta (rule specpack-findings-vs-knowledge)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	274	Bổ sung mục 9 sau vòng 4 (case mới từ probe tạo/Move thật)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	280	Bổ sung mục 9 sau vòng 5
+Reports/SpecPacks/Devices_Settings_SpecPack.md	285	Bổ sung mục 9 sau vòng 6
+Reports/SpecPacks/Devices_Settings_SpecPack.md	290	Ghi chú build và kiểm tra bug trùng (B37)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
