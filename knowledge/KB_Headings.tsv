@@ -134,7 +134,7 @@ knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
 knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
 knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
 knowledge/Alert_Center_UI_Notes.md	31	Settings > General > Alerts (probe 2026-11-26, build 5.0.0.1215, read-only, no Save)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:08 by knowledge\tools\sync_antigravity.ps1; do not edit)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:23 by knowledge\tools\sync_antigravity.ps1; do not edit)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	5	1. WORKSPACE INSTRUCTIONS (GEMINI.md)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	7	F:\Claude - 360 Plus QA workspace (Antigravity)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	12	Defaults
@@ -248,17 +248,19 @@ knowledge/antigravity/FULL_PROMPT_BUNDLE.md	818	Phase 4 - Revise and re-validate
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	827	Phase 5 - Close
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	836	Reference runs
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	840	Option-combination matrix (added 2026-11-20, CS-019)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	847	4. WORKFLOWS
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	850	WORKFLOW: /preflight
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	856	Workflow /preflight ("chạy preflight")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	866	WORKFLOW: /preflight-brief
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	872	Workflow /preflight-brief ("chạy preflight_brief")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	877	WORKFLOW: /qa-testcase-writer
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	883	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	904	5. DECISIONS (knowledge\Decisions.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	906	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	932	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	934	Case Study Index
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	847	SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	854	QA Test Case Run
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	870	4. WORKFLOWS
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	873	WORKFLOW: /preflight
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	879	Workflow /preflight ("chạy preflight")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	889	WORKFLOW: /preflight-brief
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	895	Workflow /preflight-brief ("chạy preflight_brief")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	900	WORKFLOW: /qa-testcase-writer
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	906	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	927	5. DECISIONS (knowledge\Decisions.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	929	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	955	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	957	Case Study Index
 knowledge/antigravity/overrides/rules/browser-execution.md	1	Rule — Browser Execution
 knowledge/antigravity/overrides/rules/browser-execution.md	6	Mandatory
 knowledge/antigravity/overrides/rules/browser-execution.md	15	Prohibited
@@ -906,14 +908,14 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	29	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	59	Reference, lookup tools and maintenance
-knowledge/INDEX.md	89	Locations
-knowledge/INDEX.md	93	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	96	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	99	Source labels used in this knowledge base
-knowledge/INDEX.md	102	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	113	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	30	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+knowledge/INDEX.md	60	Reference, lookup tools and maintenance
+knowledge/INDEX.md	90	Locations
+knowledge/INDEX.md	94	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	97	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	100	Source labels used in this knowledge base
+knowledge/INDEX.md	103	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	114	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -2220,6 +2222,7 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/skills/qa-resolved-bug-retest/references/resolved-bug-retest-rule.md	6	Mandatory
 .claude/skills/qa-resolved-bug-retest/references/resolved-bug-retest-rule.md	14	Prohibited
 .claude/skills/qa-resolved-bug-retest/SKILL.md	6	QA Resolved Bug Retest
+.claude/skills/qa-role-permission-probe/SKILL.md	6	QA Role / Permission Probe
 .claude/skills/qa-specpack-author/SKILL.md	6	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
 .claude/skills/qa-specpack-author/SKILL.md	11	Non-negotiables
 .claude/skills/qa-specpack-author/SKILL.md	18	Steps
