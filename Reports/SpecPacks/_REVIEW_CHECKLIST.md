@@ -29,6 +29,8 @@ Part 1 dùng trước khi đưa Spec Pack cho ChatGPT. Part 2 dùng khi review w
 - [ ] Result is observable and measurable (message text, count, navigation target, field value), not "works correctly".
 - [ ] Error, empty and loading states described.
 - [ ] Save then reopen, cancel, and effect on other screens covered.
+- [ ] CRUD matrix (section 3B) present when the function allows CRUD: Create, Read, Update, Delete each have real Save cases (not Cancel only), plus Save-failure and reload/reopen.
+- [ ] Impacted-areas table (section 2B) lists every surface with a probe status or NOT PROBED reason.
 
 ## E. Business logic
 - [ ] Roles/permissions stated per rule.

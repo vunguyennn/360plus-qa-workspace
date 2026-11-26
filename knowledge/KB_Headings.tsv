@@ -131,6 +131,7 @@ knowledge/Alert_Center_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
 knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
 knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
 knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
+knowledge/Alert_Center_UI_Notes.md	31	Settings > General > Alerts (probe 2026-11-26, build 5.0.0.1215, read-only, no Save)
 knowledge/Archive_Device_Log_UI_Notes.md	1	Archive Device Log UI notes
 knowledge/Archive_Device_Log_UI_Notes.md	3	Scope and entry path
 knowledge/Archive_Device_Log_UI_Notes.md	6	Sources
@@ -1309,6 +1310,21 @@ Reports/Route_Round4_Run_20261120.md	75	Test data (this run)
 Reports/Route_Round4_Run_20261120.md	79	Answers from the QA lead and the last probe (2026-11-20, CLAR-ROUTE-002)
 Reports/Route_Round4_Run_20261120.md	84	NOT TESTED (still)
 Reports/Route_Round4_Run_20261120.md	88	Update (QA lead, 2026-11-20)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > General > Alerts (additional status for Action Alerts, "Review")
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	25	1. Requirement baseline
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	46	2. UI inventory (Settings > General > Alerts) — quét DOM thật
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	60	2B. Impacted areas (mọi nơi hiển thị hoặc dùng setting này)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	86	3. Behavior (hành động → kết quả) — đã quan sát trên QA, KHÔNG Save
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	104	3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	121	4. Business logic and rules
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	133	5. UX / layout (chưa đo)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	139	6. Open questions (gửi BA)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	157	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	188	8. Coverage checklist
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	198	9. Test case candidates (nhóm theo impacted area; ~65 case; số thứ tự chỉ là gợi ý, ID thật cấp khi viết workbook, nhóm A tới TC-024 nên các nhóm sau lệch số)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	216	10. QA knowledge
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	229	Phụ lục P — Kết quả probe UI (2026-11-26, build 5.0.0.1215, QA URL, chỉ đọc, không Save)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	249	Knowledge delta (rule specpack-findings-vs-knowledge)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
@@ -1342,6 +1358,7 @@ Reports/SpecPacks/Archive_Device_Log_SpecPack.md	478	2O. Mobile layout as a user
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	485	2P. List controls: paging, search, filter chips, Date Range, Clear (crossings), 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	504	2Q. Saved state after a full refresh, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	515	2R. Bug 161681 (PLUS-5794) doc live tren ADO va probe layout theo do rong, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
+Reports/SpecPacks/Archive_Device_Log_SpecPack.md	529	2S. Archive and Restore combinations, 2026-11-25, build 5.0.0.1211 (tag [UI 5.0.0.1211])
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	1	Broadcast Events - review of the current cases and plan for a complete suite
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	5	1. Review of the current cases
 Reports/SpecPacks/Broadcast_Events_Full_Suite_Plan_20261120.md	33	2. Target structure
@@ -1466,9 +1483,9 @@ Reports/SpecPacks/Broadcast_Templates_SpecPack.md	362	Question status after the 
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	380	13. Blank workspace probe 2026-11-22 (Round 9, build 5.0.0.1199)
 Reports/SpecPacks/Broadcast_Templates_SpecPack.md	397	14. Probe of open Need Verification cases 2026-11-22 (Round 10, build 5.0.0.1199)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	41	Counts after round 3
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	54	Still open
-Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	58	Counts after round 5 (2026-11-25, build 5.0.0.1211)
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
+Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	60	Counts after round 5 (2026-11-25, build 5.0.0.1211)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)
@@ -1738,26 +1755,27 @@ Reports/SpecPacks/_REVIEW_CHECKLIST.md	7	A. Header and traceability
 Reports/SpecPacks/_REVIEW_CHECKLIST.md	15	B. Requirements
 Reports/SpecPacks/_REVIEW_CHECKLIST.md	20	C. UI inventory
 Reports/SpecPacks/_REVIEW_CHECKLIST.md	27	D. Behavior
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	33	E. Business logic
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	39	F. UX / layout
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	42	G. Open questions and bugs
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	46	H. QA knowledge
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	52	Part 2 — Generated workbook (after ChatGPT)
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	56	I. Structure (validator)
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	64	J. Semantics (sample at least 10-15 cases, all Critical)
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	74	K. Reply and counts
-Reports/SpecPacks/_REVIEW_CHECKLIST.md	79	L. Revision run
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	35	E. Business logic
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	41	F. UX / layout
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	44	G. Open questions and bugs
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	48	H. QA knowledge
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	54	Part 2 — Generated workbook (after ChatGPT)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	58	I. Structure (validator)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	66	J. Semantics (sample at least 10-15 cases, all Critical)
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	76	K. Reply and counts
+Reports/SpecPacks/_REVIEW_CHECKLIST.md	81	L. Revision run
 Reports/SpecPacks/_TEMPLATE_SpecPack.md	1	Spec Pack: <Screen / Function name>
 Reports/SpecPacks/_TEMPLATE_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/_TEMPLATE_SpecPack.md	31	2. UI inventory (mọi control trên màn hình)
 Reports/SpecPacks/_TEMPLATE_SpecPack.md	38	3. Behavior (hành động → kết quả)
-Reports/SpecPacks/_TEMPLATE_SpecPack.md	43	4. Business logic and rules
-Reports/SpecPacks/_TEMPLATE_SpecPack.md	48	5. UX / layout (chỉ ghi khi đã đo hoặc có Figma baseline)
-Reports/SpecPacks/_TEMPLATE_SpecPack.md	53	6. Open questions (gửi BA)
-Reports/SpecPacks/_TEMPLATE_SpecPack.md	60	7. Known bugs / exclusions
-Reports/SpecPacks/_TEMPLATE_SpecPack.md	64	8. Coverage checklist (đánh dấu cho từng control/chức năng)
-Reports/SpecPacks/_TEMPLATE_SpecPack.md	69	9. Test case candidates (tùy chọn)
-Reports/SpecPacks/_TEMPLATE_SpecPack.md	73	10. QA knowledge (dùng cho coverage, priority, test data, readiness; không phải Expected Result)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	43	3B. CRUD matrix (bắt buộc nếu function cho phép Create/Read/Update/Delete; user rule 2026-11-26)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	54	4. Business logic and rules
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	59	5. UX / layout (chỉ ghi khi đã đo hoặc có Figma baseline)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	64	6. Open questions (gửi BA)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	71	7. Known bugs / exclusions
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	75	8. Coverage checklist (đánh dấu cho từng control/chức năng)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	80	9. Test case candidates (tùy chọn)
+Reports/SpecPacks/_TEMPLATE_SpecPack.md	84	10. QA knowledge (dùng cho coverage, priority, test data, readiness; không phải Expected Result)
 Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	1	Exploratory test plan: Story 162329 (PLUS-6013) Route Enhancements
 Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	6	0. Before each session
 Reports/Story_162329_Route_Regression/Exploratory_Plan_162329.md	13	1. Inputs needed from you (blockers)
@@ -1956,6 +1974,10 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/skills/qa-resolved-bug-retest/references/resolved-bug-retest-rule.md	6	Mandatory
 .claude/skills/qa-resolved-bug-retest/references/resolved-bug-retest-rule.md	14	Prohibited
 .claude/skills/qa-resolved-bug-retest/SKILL.md	6	QA Resolved Bug Retest
+.claude/skills/qa-specpack-author/SKILL.md	6	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
+.claude/skills/qa-specpack-author/SKILL.md	11	Non-negotiables
+.claude/skills/qa-specpack-author/SKILL.md	18	Steps
+.claude/skills/qa-specpack-author/SKILL.md	35	Pitfalls
 .claude/skills/qa-story-regression/references/active-bug-exclusion.md	6	Mandatory (before executing any test)
 .claude/skills/qa-story-regression/references/active-bug-exclusion.md	15	Prohibited
 .claude/skills/qa-story-regression/references/requirements-analysis.md	6	Source priority

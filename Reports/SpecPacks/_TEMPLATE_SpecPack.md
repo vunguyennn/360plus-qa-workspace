@@ -40,6 +40,17 @@ Screenshot đính kèm: đặt tên file theo ID (ví dụ `U1-U8_List.png`) đ�
 |---|---|---|---|---|---|---|
 | B1 | Click <Save> | | | | R1 | [UI] |
 
+## 3B. CRUD matrix (bắt buộc nếu function cho phép Create/Read/Update/Delete; user rule 2026-11-26)
+| Thao tác | Cách thực hiện | Kỳ vọng (UI, list, reopen, surface khác) | Probe status |
+|---|---|---|---|
+| Create + **Save** | | | |
+| Read (list, detail, reopen, surface khác) | | | |
+| Update + **Save** (từng field, từng option) | | | |
+| Delete / disable + **Save** | | | |
+| Save thất bại (validation, server, trùng, quá dài) | | | |
+| Cancel / đóng không Save (đối chứng) | | | |
+Cancel-only không đủ coverage: mỗi hàng Save cần case chạy thật, reload và mở lại. Setting singleton: Create = bật lần đầu + Save, Update = đổi + Save, Delete = tắt + Save.
+
 ## 4. Business logic and rules
 | ID | Rule (condition → expected) | Roles / permissions | Limits / formula / format | Related screens | Source | Tag |
 |---|---|---|---|---|---|---|
