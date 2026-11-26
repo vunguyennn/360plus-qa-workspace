@@ -93,3 +93,13 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-26 blank workspace About: 5.0.0.1220 (Devices Spec Pack probe).
 
 - 2026-11-26 shared QA About: 5.0.0.1220; read-only Date & Time downstream probe P30–P33.
+
+- 2026-11-26 shared QA About: 5.0.0.1220; read-only Dashboard/Project/Collect probe P34–P36.
+
+- 2026-11-26 shared QA About after Project Rules/Warrants/Targets read-only probe: 5.0.0.1220 (P37–P40).
+
+- 2026-11-26 shared QA About: 5.0.0.1220; Target DOB and Files read-only probe P41–P42.
+
+- 2026-11-26 shared QA About: 5.0.0.1220; Project Files read-only and live ADO Target date-format comparison P43–P46.
+- 2026-11-26: 5.0.0.1223 (Claude, Avatar > About, QA URL; read after Devices Spec Pack probes that started on 1220; transition time unknown, user says the site was rebuilt during the session).
+- 2026-11-26: bulk archive Move hang reproduced on 5.0.0.1223 (4th attempt); live ADO WIQL found no duplicate; not filed.
