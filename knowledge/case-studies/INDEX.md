@@ -17,3 +17,7 @@ Bug states in these files are dated snapshots — re-verify in ADO.
 | CS-018 | Defaults read on a worn-in list | Create a new AI_QA_TEST_ item and read defaults there; never copy from old views | default-values-fresh-item |
 | CS-019 | Broadcast Events Category/Priority/Response Mode gaps | Cover every option value x action with default and override; no fixed macro value; test case = write, not run | tc-option-combinations |
 | CS-020 | Empty states and factory defaults need a blank workspace | Use https://vublankv40.360awareqa.com/ for empty/first-use cases; delete what you create; state the environment | blank-workspace |
+| CS-021 | Spec Pack needs full CRUD with real Save | Create/Read/Update/Delete with Save, reload, audit, consumers; restore originals; not Cancel-only | qa-specpack-author |
+| CS-022 | Test case request = write, not run | Write/revise stays in files; run only on explicit run/probe wording; ask once if unclear | tc-option-combinations (6), qa-testcase-run |
+| CS-023 | Multi-round probe found bulk Move hang (164073) | One round per surface; repeat on newest build; live duplicate search; annotated evidence; ledger leftovers | azure-devops-bugs, qa-specpack-author |
+| CS-024 | Closed bug symptom returns (138276) | Open exported files, read closing comment, comment on the original with annotated evidence, state unchanged | azure-devops-bugs, qa-testcase-run |

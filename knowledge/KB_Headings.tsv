@@ -830,6 +830,42 @@ knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	15	Improved Ap
 knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	18	Permanent Rule
 knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	21	Verification Checklist
 knowledge/case-studies/CS-020-blank-workspace-for-empty-states.md	24	Sources
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	1	Case Study - A Spec Pack needs the full CRUD set with real Save, not only Cancel (CS-021)
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	3	Context
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	9	Root Cause
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	12	Incorrect Approach
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	15	Improved Approach
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	18	Permanent Rule
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	21	Verification Checklist
+knowledge/case-studies/CS-021-crud-needs-real-save-cases.md	24	Sources
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	1	Case Study - "Test case" request means write the workbook, not run the UI (CS-022)
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	3	Context
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	9	Root Cause
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	12	Incorrect Approach
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	15	Improved Approach
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	18	Permanent Rule
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	21	Verification Checklist
+knowledge/case-studies/CS-022-test-case-request-means-write-not-run.md	24	Sources
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	1	Case Study - Multi-round probing found the bulk Move hang; confirm on a new build, then check duplicates (CS-023)
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	3	Context
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	9	Root Cause of the success
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	12	Incorrect Approach
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	15	Improved Approach
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	22	Permanent Rule
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	25	Verification Checklist
+knowledge/case-studies/CS-023-multi-round-probe-finds-hang.md	28	Sources
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	1	Case Study - A Closed bug's symptom returns: comment on the original, annotated (CS-024)
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	3	Context
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	6	Observed Problem (verified)
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	9	Root Cause
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	12	Incorrect Approach
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	15	Improved Approach
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	22	Permanent Rule
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	25	Verification Checklist
+knowledge/case-studies/CS-024-regression-of-closed-bug-comment-on-original.md	28	Sources
 knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
 knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
 knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)
@@ -870,14 +906,14 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	28	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	58	Reference, lookup tools and maintenance
-knowledge/INDEX.md	88	Locations
-knowledge/INDEX.md	92	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	95	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	98	Source labels used in this knowledge base
-knowledge/INDEX.md	101	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	112	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	29	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+knowledge/INDEX.md	59	Reference, lookup tools and maintenance
+knowledge/INDEX.md	89	Locations
+knowledge/INDEX.md	93	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	96	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	99	Source labels used in this knowledge base
+knowledge/INDEX.md	102	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	113	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -2206,3 +2242,4 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/skills/qa-testcase-author/SKILL.md	59	Phase 5 - Close
 .claude/skills/qa-testcase-author/SKILL.md	68	Reference runs
 .claude/skills/qa-testcase-author/SKILL.md	72	Option-combination matrix (added 2026-11-20, CS-019)
+.claude/skills/qa-testcase-run/SKILL.md	6	QA Test Case Run

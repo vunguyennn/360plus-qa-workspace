@@ -8,7 +8,8 @@
 | Broadcast / SMS / Email / Activity / audit | qa-broadcast-e2e | test-data-safety, browser-execution | CS-006, CS-007, CS-011, CS-013 |
 | Create or fix Azure DevOps bugs | qa-azure-bug-filing (references\ado-rest-snippets.md) | azure-devops-bugs | CS-002, CS-012, CS-014 |
 | Chrome not connecting | qa-chrome-troubleshooting | browser-execution | CS-003 |
-| Write test cases only | - (template test-case) | qa-core | - |
+| Write test cases only | - (template test-case; qa-testcase-author for a suite) | qa-core, tc-option-combinations | CS-019, CS-022 |
+| Run existing test cases in the UI ("chạy TC-...", suite, @smoke) | qa-testcase-run | qa-core, test-data-safety | CS-021, CS-022, CS-024 |
 | Create reports | qa-report-generator | qa-core | CS-008 |
 | UI/dialog layout checks | - | qa-core | CS-004 |
 | Filter panels / filter chips | read knowledge\UI_Filter_Chips.md (full rule) | ui-filter-chips (summary) | - |
