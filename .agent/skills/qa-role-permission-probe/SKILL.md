@@ -5,7 +5,7 @@ description: Probe what a 360 Plus user sees and can do under a given Security R
 
 # QA Role / Permission Probe
 
-Origin: TC-DLA packs 2G-2L in `Reports\SpecPacks\Archive_Device_Log_SpecPack.md`: six commits to find the role, create it, get it assigned and read the result. Rules: `test-data-safety`, `impacted-areas`, `browser-execution`, `specpack-findings-vs-knowledge`.
+Lesson: `knowledge\case-studies\CS-025`. Origin: TC-DLA packs 2G-2L in `Reports\SpecPacks\Archive_Device_Log_SpecPack.md`: six commits to find the role, create it, get it assigned and read the result. Rules: `test-data-safety`, `impacted-areas`, `browser-execution`, `specpack-findings-vs-knowledge`.
 
 1. **Define the check** - role, permission cell and expected surfaces from the case/story (Devices Archive = None/Custom, Device Log Entries = No, Create Devices, Main Menu access...). One row per surface in `knowledge\Role_Action_Matrix.md` style: Action | role | P/F/NT | account label. Read the rules first: `ADO_Digest\Rules_02_Security_Roles_and_Permissions.md` (grep the permission), `Workspace_Settings_UI_Notes.md`.
 2. **Find the role, read-only** - privileged account: Settings > Security Policies > Security Roles, search by name. Read the cell values (open the dialog, Cancel, change nothing). Roles are per scope (Site, Subsite, Project, Team) and assigned per scope: a role named "... None" may be Archive = None, not Custom + No (2J). State what the role really contains, not what the name or the tester says; a tester-reported role is `CLARIFICATION` until you read it.

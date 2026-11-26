@@ -1,4 +1,4 @@
-# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:32 by knowledge\tools\sync_antigravity.ps1; do not edit)
+# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:34 by knowledge\tools\sync_antigravity.ps1; do not edit)
 Sections: 1 workspace instructions (GEMINI.md) Â· 2 rules Â· 3 skills (SKILL.md; reference/script files are read from .agent\skills\<name>\ on demand) Â· 4 workflows Â· 5 decisions Â· 6 case study index. Knowledge notes (22 MB) are NOT inlined: use INDEX.md + kb_find.sh.
 
 
@@ -768,7 +768,7 @@ description: Probe what a 360 Plus user sees and can do under a given Security R
 
 # QA Role / Permission Probe
 
-Origin: TC-DLA packs 2G-2L in `Reports\SpecPacks\Archive_Device_Log_SpecPack.md`: six commits to find the role, create it, get it assigned and read the result. Rules: `test-data-safety`, `impacted-areas`, `browser-execution`, `specpack-findings-vs-knowledge`.
+Lesson: `knowledge\case-studies\CS-025`. Origin: TC-DLA packs 2G-2L in `Reports\SpecPacks\Archive_Device_Log_SpecPack.md`: six commits to find the role, create it, get it assigned and read the result. Rules: `test-data-safety`, `impacted-areas`, `browser-execution`, `specpack-findings-vs-knowledge`.
 
 1. **Define the check** - role, permission cell and expected surfaces from the case/story (Devices Archive = None/Custom, Device Log Entries = No, Create Devices, Main Menu access...). One row per surface in `knowledge\Role_Action_Matrix.md` style: Action | role | P/F/NT | account label. Read the rules first: `ADO_Digest\Rules_02_Security_Roles_and_Permissions.md` (grep the permission), `Workspace_Settings_UI_Notes.md`.
 2. **Find the role, read-only** - privileged account: Settings > Security Policies > Security Roles, search by name. Read the cell values (open the dialog, Cancel, change nothing). Roles are per scope (Site, Subsite, Project, Team) and assigned per scope: a role named "... None" may be Archive = None, not Custom + No (2J). State what the role really contains, not what the name or the tester says; a tester-reported role is `CLARIFICATION` until you read it.
@@ -1114,4 +1114,5 @@ Bug states in these files are dated snapshots — re-verify in ADO.
 | CS-022 | Test case request = write, not run | Write/revise stays in files; run only on explicit run/probe wording; ask once if unclear | tc-option-combinations (6), qa-testcase-run |
 | CS-023 | Multi-round probe found bulk Move hang (164073) | One round per surface; repeat on newest build; live duplicate search; annotated evidence; ledger leftovers | azure-devops-bugs, qa-specpack-author |
 | CS-024 | Closed bug symptom returns (138276) | Open exported files, read closing comment, comment on the original with annotated evidence, state unchanged | azure-devops-bugs, qa-testcase-run |
+| CS-025 | Role probe: stacked roles and an accidental device command | Read the real role cells, state that another role may mask the result, screenshot before device toolbar clicks, ledger side effects | qa-role-permission-probe, test-data-safety |
 

@@ -13,7 +13,7 @@
 | Probe/test that Saves a shared setting or changes remembered view state (Settings, switches, labels, Include Header, page size) | - (rule settings-probe-restore) | settings-probe-restore, test-data-safety, blank-workspace | CS-021 |
 | Finished a test-case workbook batch: overwrite the R5.0 file in F:\Test Case Knowledge + sync (no asking) | `knowledge\tools\publish_tc_r50.ps1 -Source <repo xlsx> -Target "<R5.0 file>" -Note "<N cases>" -Check` | manual-knowledge-folder | - |
 | Run existing test cases in the UI ("chạy TC-...", suite, @smoke) | qa-testcase-run | qa-core, test-data-safety | CS-021, CS-022, CS-024 |
-| Test as a restricted user / role permission ("role không có ...", tạo custom role, ai thấy gì) | qa-role-permission-probe (matrix: Role_Action_Matrix.md) | test-data-safety, impacted-areas | - |
+| Test as a restricted user / role permission ("role không có ...", tạo custom role, ai thấy gì) | qa-role-permission-probe (matrix: Role_Action_Matrix.md) | test-data-safety, impacted-areas | CS-025 |
 | Create reports | qa-report-generator | qa-core | CS-008 |
 | UI/dialog layout checks, responsive/mobile width | qa-ui-layout-probe (knowledge\Responsive_Breakpoints.md) | qa-core | CS-004 |
 | Filter panels / filter chips | read knowledge\UI_Filter_Chips.md (full rule) | ui-filter-chips (summary) | - |

@@ -21,3 +21,4 @@ Bug states in these files are dated snapshots — re-verify in ADO.
 | CS-022 | Test case request = write, not run | Write/revise stays in files; run only on explicit run/probe wording; ask once if unclear | tc-option-combinations (6), qa-testcase-run |
 | CS-023 | Multi-round probe found bulk Move hang (164073) | One round per surface; repeat on newest build; live duplicate search; annotated evidence; ledger leftovers | azure-devops-bugs, qa-specpack-author |
 | CS-024 | Closed bug symptom returns (138276) | Open exported files, read closing comment, comment on the original with annotated evidence, state unchanged | azure-devops-bugs, qa-testcase-run |
+| CS-025 | Role probe: stacked roles and an accidental device command | Read the real role cells, state that another role may mask the result, screenshot before device toolbar clicks, ledger side effects | qa-role-permission-probe, test-data-safety |
