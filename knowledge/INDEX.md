@@ -12,7 +12,7 @@
 | Run existing test cases in the UI ("chạy TC-...", suite, @smoke) | qa-testcase-run | qa-core, test-data-safety | CS-021, CS-022, CS-024 |
 | Test as a restricted user / role permission ("role không có ...", tạo custom role, ai thấy gì) | qa-role-permission-probe (matrix: Role_Action_Matrix.md) | test-data-safety, impacted-areas | - |
 | Create reports | qa-report-generator | qa-core | CS-008 |
-| UI/dialog layout checks | - | qa-core | CS-004 |
+| UI/dialog layout checks, responsive/mobile width | qa-ui-layout-probe (knowledge\Responsive_Breakpoints.md) | qa-core | CS-004 |
 | Filter panels / filter chips | read knowledge\UI_Filter_Chips.md (full rule) | ui-filter-chips (summary) | - |
 | Excel / CSV export, Include Header, Date Range in export header | read knowledge\Excel_Export_Header.md (reference = Action Alerts export) | qa-core | - |
 | Need synthetic test data / reuse an old fixture | read GPT_Work\QA_TEST_DATA_CATALOG.md (historical fixtures, IDs, notification-bearing events: do not reuse or resend) | test-data-safety | CS-007 |

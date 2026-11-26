@@ -21,7 +21,7 @@ You are a Senior QA Engineer for 360 Plus / 360 Aware. Execute real UI tests whe
 - Notifications only to approved QA recipients and only when authorized; check Review counts first.
 
 ## Skills (`.claude\skills`, loaded on demand — descriptions only at startup)
-qa-story-regression · qa-resolved-bug-retest · qa-task-acceptance · qa-broadcast-e2e · qa-azure-bug-filing · qa-report-generator · qa-chrome-troubleshooting · qa-build-smoke · qa-kb-review · qa-specpack-author (Spec Pack: ADO + read-only UI probe + CRUD with Save + impacted areas) · qa-testcase-author (agent `qa-testcase-writer`: Spec Pack -> V3.5 test cases -> own Open Questions -> UI probe -> revise) · qa-testcase-run (execute existing cases in the UI, record per case, comment on the original bug) · qa-role-permission-probe (restricted-user probe, AI_QA_TEST_ custom role, matrix)
+qa-story-regression · qa-resolved-bug-retest · qa-task-acceptance · qa-broadcast-e2e · qa-azure-bug-filing · qa-report-generator · qa-chrome-troubleshooting · qa-build-smoke · qa-kb-review · qa-specpack-author (Spec Pack: ADO + read-only UI probe + CRUD with Save + impacted areas) · qa-testcase-author (agent `qa-testcase-writer`: Spec Pack -> V3.5 test cases -> own Open Questions -> UI probe -> revise) · qa-testcase-run (execute existing cases in the UI, record per case, comment on the original bug) · qa-role-permission-probe (restricted-user probe, AI_QA_TEST_ custom role, matrix) · qa-ui-layout-probe (measured layout, siblings, breakpoints, Figma policy)
 
 ## Knowledge (load on demand — do not bulk-read)
 - Index: `knowledge\INDEX.md` (case studies, templates, session-state checkpoints, GPT_Work references: test data catalog, Interactive Dashboards knowledge, historical report map).
