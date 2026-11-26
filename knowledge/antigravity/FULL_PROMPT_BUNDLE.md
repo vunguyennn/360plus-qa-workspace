@@ -1,4 +1,4 @@
-# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:26 by knowledge\tools\sync_antigravity.ps1; do not edit)
+# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:27 by knowledge\tools\sync_antigravity.ps1; do not edit)
 Sections: 1 workspace instructions (GEMINI.md) Â· 2 rules Â· 3 skills (SKILL.md; reference/script files are read from .agent\skills\<name>\ on demand) Â· 4 workflows Â· 5 decisions Â· 6 case study index. Knowledge notes (22 MB) are NOT inlined: use INDEX.md + kb_find.sh.
 
 
@@ -591,6 +591,30 @@ Do not change the integration or its settings; diagnose and tell the user the ex
 6. Tool output replaced by a blocked notice (query string / cookie data) → re-run returning only booleans/counts or text with `= ? &` and URLs stripped.
 7. Native dialogs freeze the page: ask the user to dismiss them; avoid triggering them.
 Lesson: `knowledge\case-studies\CS-003-browser-connection.md`.
+
+
+## SKILL: qa-export-verify  (.agent\skills\qa-export-verify\SKILL.md)
+
+---
+name: qa-export-verify
+description: Verify a 360 Plus export or download (Excel, CSV, PDF, Word, ZIP package, Export Project Data) against the UI and the spec - get approval for the download, read the file from an isolated copy, compare header block, column names/order, row count, formats, date range and content field by field, check the Include Header setting and restore it, test every format and scope (filtered, selected rows, All, same-title items). Use for "kiểm tra export", "file Excel/CSV đúng chưa", "Include Header", "Date Range trong export", "export nhiều note trùng tên", "Export Project Data", "so với sample", or any case whose Expected is a downloaded file.
+---
+
+# QA Export Verify
+
+Origin: CS-010 (audit sample compared column by column), `knowledge\Excel_Export_Header.md` (reference = Action Alerts export), `Export_Project_Data_UI_Notes.md`, TC-DLA pack 2H (P12), TC-PROJECT-NOTES-042 (CS-024), bugs 163174, 163946. Rules: `qa-core` (spec before PASS), `test-data-safety`, `browser-execution`.
+
+1. **Spec and sample first** - find the requirement/sample before downloading: user sample (copy to `Requirements\Samples\` and add a README row first), `Excel_Export_Header.md`, `Audit_Log_Format.md`, task AC, team case (`tc_lookup.ps1`). No written rule = the file is OBSERVED, not PASS; Expected stays `NEEDS CLARIFICATION`. A file that exists is not a file that is correct (CS-010).
+2. **Matrix before clicking** - list formats (Excel, CSV, PDF, Word, JSON, KML, XML, ZIP) x scope (default view, filter/search applied, Date Range preset/custom/All, rows selected, one item, many items, same-title items, empty list, large list) x header setting (Include Header Off/On, each toggle) x account (privileged, restricted: item list of the Export menu can differ). Pairwise is fine; every format at least once. Untested cells are NOT TESTED in the report.
+3. **Approval and safety** - downloads need the user's go-ahead (state filename pattern, source, expected size); never trigger a send as a side effect. Include Header and similar settings are shared workspace settings: record the original (Settings > Customize > Reports > Exports), change only if the case needs it, restore and re-read at the end. Contents may hold real emails, Note text, device data: do not copy them into reports or ADO; quote only the minimum.
+4. **Capture the UI truth at the same moment** - same filter, same sort, build (Avatar > About): row count/paginator total, first and last visible row, column headers on screen, selected count, Date Range label. Row count in the file must equal it (checked 2026-10-22: data rows = UI count for the same filter).
+5. **Download and isolate** - note Chrome's download (name, size, time). Copy to its own new empty folder under the scratchpad; never open a file in place, never run macros/scripts from it. Browser download via Activity flow (Export Project Data, hash/password setting) counts as delivery behaviour: record whether it downloaded directly or appeared in Activity (TC-EPD-060, candidate regression of 161747).
+6. **Read the file** - Excel/xlsx: `knowledge\tools\Compare-ExcelExport.ps1 -Path <copy> -ExpectedRows <UI count> -ExpectedColumns <names>` (Excel COM, read-only; do not parse sheet XML, shared strings scramble). CSV from Broadcast is UTF-16 LE (decode before comparing). ZIP: list entries and count them, open each entry, compare names (same-title items must not overwrite each other: CS-024), never judge by file size. PDF/Word: open and read the text/rendering of the items, check the marker of each item is present.
+7. **Compare field by field** - header block (Include Header On: merged row 1 with Custom Text, Workspace Name, Report/List Name, Date Range, Export Date/Time; Off: row 1 = headings; each toggle controls only its own line; Report/List Name value per list), column names and order vs the UI and the sample, row count, date/time format (workspace format, e.g. `yyyy/MM/dd hh:mm:ss AM/PM`), Date Range value per preset (`Excel_Export_Header.md` table; All and non-dated lists print an empty value), sort order (file order may differ from the grid: state it), ID/Status/Name values for 3-5 sample rows matched to the UI rows, special characters/Unicode/long text, empty cells, trailing empty row, excluded data (Archived, other scope, restricted rows). A difference from the reference function = candidate defect; a difference with no written rule = NEEDS CLARIFICATION.
+8. **Verdict per cell** - PASS only when file read and compared; FAIL with measured Actual/Expected and evidence (file excerpt screenshot, annotated before upload); a failed Closed/Resolved fix is a comment on the original bug (CS-024); new bugs only when the user asks (`qa-azure-bug-filing`). Never judge from the toast "Export successful".
+9. **Clean up** - delete the downloaded files and your isolated copies (keep only what is needed as evidence, no private data), restore settings, remove Activity items you created if the app allows, ledger line, report `Reports\<name>_Export_<yyyymmdd>.md` (build, URL, account, setting values, table format x scope x result), commit and push. Quote counts only from the saved report.
+
+Related: rule `ui-filter-chips` for filters applied before export; CS-010, CS-024.
 
 
 ## SKILL: qa-kb-review  (.agent\skills\qa-kb-review\SKILL.md)

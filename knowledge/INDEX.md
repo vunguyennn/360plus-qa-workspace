@@ -14,7 +14,7 @@
 | Create reports | qa-report-generator | qa-core | CS-008 |
 | UI/dialog layout checks, responsive/mobile width | qa-ui-layout-probe (knowledge\Responsive_Breakpoints.md) | qa-core | CS-004 |
 | Filter panels / filter chips | read knowledge\UI_Filter_Chips.md (full rule) | ui-filter-chips (summary) | - |
-| Excel / CSV export, Include Header, Date Range in export header | read knowledge\Excel_Export_Header.md (reference = Action Alerts export) | qa-core | - |
+| Excel / CSV / PDF / ZIP export, Include Header, Date Range in export header | qa-export-verify (reference knowledge\Excel_Export_Header.md = Action Alerts export; tool Compare-ExcelExport.ps1) | qa-core, test-data-safety | CS-010, CS-024 |
 | Need synthetic test data / reuse an old fixture | read GPT_Work\QA_TEST_DATA_CATALOG.md (historical fixtures, IDs, notification-bearing events: do not reuse or resend) | test-data-safety | CS-007 |
 | Build changed or filing bugs after a long session | - | qa-core (Build drift) | CS-012 |
 | Start of a QA session | run knowledge\tools\preflight.ps1; read Decisions.md and Open_BA_Questions.md only if relevant | qa-core | CS-012 |
