@@ -73,3 +73,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-23: 5.0.0.1208 (Avatar > About; retest tasks/bugs 163897, 163946, 164020, 164021; account Vu Nguyen Testing User 23).
 - 2026-11-25: 5.0.0.1211 (Avatar > About; TC-DLA probe round 4, Device Log Archive, account Vu Nguyen Testing User 23).
 - 2026-11-26: 5.0.0.1215 (Avatar > About; Spec Pack Settings > General > Alerts probe, account Vu Nguyen Testing User 23).
+- 2026-11-26: 5.0.0.1219 (Avatar > About on blank workspace vublankv40; Alerts settings CRUD probe; QA URL showed 5.0.0.1215 earlier the same day).

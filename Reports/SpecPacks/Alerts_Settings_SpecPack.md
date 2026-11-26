@@ -1,6 +1,6 @@
 # Spec Pack: Workspace Settings > General > Alerts (additional status for Action Alerts, "Review")
 
-> Template v2. Pack này gồm: baseline requirement từ ADO (story 154633 + task/bug con), **quét UI thật (chỉ đọc, không Save) trên build 5.0.0.1215, 2026-11-26** (mục 2, 3, P1-P12) và **bản đồ impacted areas** (mục 2B) cho mọi nơi hiển thị hoặc dùng setting này. Mục nào chưa probe được ghi `NOT PROBED` kèm lý do, không bịa.
+> Template v2. Pack này gồm: baseline requirement từ ADO (story 154633 + task/bug con), **quét UI thật trên build 5.0.0.1215 (vòng 1, chỉ đọc) và default + CRUD Save trên blank workspace build 5.0.0.1219 (vòng 2), 2026-11-26** (mục 2, 3, P1-P12) và **bản đồ impacted areas** (mục 2B) cho mọi nơi hiển thị hoặc dùng setting này. Mục nào chưa probe được ghi `NOT PROBED` kèm lý do, không bịa.
 > Không ghi mật khẩu, token, cookie, response link hay đường dẫn `Account\`.
 
 | Field | Value |
@@ -8,11 +8,11 @@
 | Owner | Claude (đọc ADO + quét UI chỉ đọc) |
 | Reviewer | Vu Nguyen |
 | Date | 2026-11-26 |
-| Build (Avatar > About) | 5.0.0.1215 (đọc 2026-11-26, đã ghi `Workspace\QA_Build_Version.md`) |
-| Environment | https://qaweb360plus.360awareqa.com/ (workspace dùng chung). Workspace blank https://vublankv40.360awareqa.com/ **chưa probe**: trang đăng nhập hiện ra, Claude không đăng nhập (xem Q-defaults ở mục 6 và mục "Việc cần user") |
+| Build (Avatar > About) | QA URL 5.0.0.1215 (vòng 1, chỉ đọc + 1 Save khôi phục); blank workspace 5.0.0.1219 (vòng 2, CRUD). Đã ghi `Workspace\QA_Build_Version.md`. Hai workspace khác build: ghi rõ khi viết case |
+| Environment | https://qaweb360plus.360awareqa.com/ (workspace dùng chung) và workspace blank https://vublankv40.360awareqa.com/ (mục 3B, P15-P28; user đăng nhập sẵn theo yêu cầu 2026-11-26) |
 | Account / role used | "Vu Nguyen Testing' User 23" (đọc được Settings > General, Security Roles) |
 | Related ADO items | Story 154633 (PLUS-3451, Active); Task 154634 + BE 154648 (PLUS-3452 Settings > General > Alerts > Review); Task 154637 + BE 154651 (PLUS-3467 Review Status Support); Task 154649 (PLUS-3465 Security Roles Action Alerts BE); Task 155021 (PLUS-3621 Requirement Changes); Task 153704; 25 bug ở mục 7 |
-| Status | Draft, chờ Vu Nguyen review. Save/default chưa probe (cần workspace blank, xem mục 6) |
+| Status | Draft, chờ Vu Nguyen review. Default và CRUD Save đã probe trên blank (build 1219). Còn NOT PROBED: export, Project tab, Activity, Smart Search, email/SMS, Dashboards, audit, ngôn ngữ, loại workspace khác |
 | Suggested ID prefix | TC-ALSET- |
 | Attached files | Không có (screenshot chỉ xem, chưa lưu file; số liệu DOM ghi trong mục P) |
 
@@ -48,8 +48,8 @@
 |---|---|---|---|---|---|---|
 | U1 | Panel "Alerts" + subtitle "Additional status for action alerts and alert thresholds", icon chuông | mat-expansion-panel (accordion) | (header, không có testid) | Đóng khi vào trang; là panel đầu tiên; mở panel khác thì panel này đóng (accordion, một panel mở một lúc) | Luôn | [UI 5.0.0.1215] |
 | U2 | Form | form | workspace-settings-general-alerts-review-form | — | Khi panel mở | [UI 5.0.0.1215] |
-| U3 | Switch "Add an additional status for action alerts" | mat-slide-toggle | workspace-settings-general-alerts-review-enable-toggle | Workspace QA: **On** (giá trị do team đặt, không phải factory default). Default Off theo R3 chưa đọc trên workspace blank | Luôn | [UI 5.0.0.1215] |
-| U4 | "Status Label*" | input text, required | workspace-settings-general-alerts-review-status-label-input | Workspace QA: "Statut de l'examen" (do team nhập). Không có thuộc tính maxlength | Chỉ khi U3 On (Off thì bị gỡ khỏi DOM, không chỉ ẩn) | [UI 5.0.0.1215] |
+| U3 | Switch "Add an additional status for action alerts" | mat-slide-toggle | workspace-settings-general-alerts-review-enable-toggle | **Factory default = Off** (đọc trên blank, build 1219, trước khi chạm). Workspace QA: On (team đặt) | Luôn | [UI 5.0.0.1219] [UI 5.0.0.1215] |
+| U4 | "Status Label*" | input text, required | workspace-settings-general-alerts-review-status-label-input | **Default khi bật lần đầu = rỗng** (không phải "Review"), Save disabled tới khi nhập. Không có thuộc tính maxlength; server lưu được 300 ký tự. QA: "Statut de l'examen" (team nhập) | Chỉ khi U3 On (Off thì bị gỡ khỏi DOM) | [UI 5.0.0.1219] |
 | U5 | Lỗi "Status Label is required." | mat-error | — | Hiện khi U4 rỗng và đã blur | U3 On | [UI 5.0.0.1215] |
 | U6 | Cancel | button | workspace-settings-general-alerts-review-cancel-button | Không hiện khi form sạch | Hiện khi form dirty; enabled | [UI 5.0.0.1215] |
 | U7 | Save | button | workspace-settings-general-alerts-review-save-button | Không hiện khi form sạch | Hiện khi dirty; **disabled** khi U4 rỗng và U3 On; enabled ở mọi giá trị còn lại | [UI 5.0.0.1215] |
@@ -62,13 +62,13 @@ Nguồn: `360Plus_Impacted_Areas_Map.md` (Alerts, Workspace Settings, Home and C
 
 | # | Surface | Setting ảnh hưởng gì | Probe 2026-11-26 (build 1215) | Bug liên quan (đều Closed theo index) | Nhóm TC |
 |---|---|---|---|---|---|
-| S1 | Settings > General > Alerts (panel) | Switch, Status Label, Save/Cancel | **Đã quét** (P1-P9); Save **chưa** | 154813 | A |
+| S1 | Settings > General > Alerts (panel) | Switch, Status Label, Save/Cancel | **Đã quét** (P1-P9) và **CRUD Save đã probe** (P15-P21) | 154813 | A |
 | S2 | Settings > General (các panel khác, điều hướng) | Dirty state giữa các panel và các trang Settings | **Đã quét** (P6, P7) | 64464 (cũ, Cancel/Save của panel khác) | B |
-| S3 | Alert Center > Action Alerts: card header status | Card hiện "Statut de l'examen" giữa Assigned và Resolved, có count | **Đã quét** (P10) | 155017, 155013, 155031 | C |
+| S3 | Alert Center > Action Alerts: card header status | Card hiện "Statut de l'examen" giữa Assigned và Resolved, có count | **Đã quét** (P10) + label mới cập nhật ngay sau Save (P18); Off còn 4 card (P24); label dài bị cắt "…" (P19) | 155017, 155013, 155031 | C |
 | S4 | Alert Center > Action Alerts: cột Status, chip, Filters panel, tìm kiếm | Chip status thêm màu amber, lọc theo status | Card đã thấy; cột/chip/Filters **NOT PROBED** (không đổi status alert dùng chung) | 154846, 154848, 155013 | C |
 | S5 | Alert Detail toolbar + dialog | Tooltip "Ready for <label>", dialog tiêu đề "Ready for <label>", ô "Resolution Message", Submit disabled khi trống | **Đã quét** (P11) tới Cancel; **chưa Submit** (đổi dữ liệu chung) | 154837, 154870, 154830, 154995, 154820 | D |
-| S6 | Home > Recent Alerts (filter Status) | Chip "Statut de l'examen" giữa Assigned và Resolved | **Đã quét** (P12) | 154838, 154839 | E |
-| S7 | Security Roles (Site/Subsite/Team/Project) > Action Alert | Dòng quyền "Unassigned, Assigned, Statut de l'examen" dùng label tùy chỉnh; editor có checkbox status | Dòng tóm tắt **đã thấy** (P13); editor/tạo role/lưu **NOT PROBED** | 154854, 154822, 154845, 154956 | F |
+| S6 | Home > Recent Alerts (filter Status) | Chip "Statut de l'examen" giữa Assigned và Resolved | **Đã quét** (P12). Trên blank filter bị disabled vì chưa có alert (P25) | 154838, 154839 | E |
+| S7 | Security Roles (Site/Subsite/Team/Project) > Action Alert | Dòng quyền "Unassigned, Assigned, Statut de l'examen" dùng label tùy chỉnh; editor có checkbox status | Dòng tóm tắt **đã thấy** (P13, P22); Off: chỉ Unassigned, Assigned, Resolved (P24). Editor checkbox/tạo role/lưu role **NOT PROBED** | 154854, 154822, 154845, 154956 | F |
 | S8 | Export Action Alerts (Excel/CSV) | Cột Status phải là label tùy chỉnh | **NOT PROBED** (cần tải file; xin go-ahead) | 161930 (comment "vẫn còn trên 5.0.0.315", state Closed) | G |
 | S9 | Project > Alerts tab (Action Alerts của project) | Header filter, chip màu | **NOT PROBED** | 154848, 155045 | H |
 | S10 | Project > Overview > Action Alert widget | Icon màu status thêm | **NOT PROBED** | 154849 | H |
@@ -97,26 +97,26 @@ Nguồn: `360Plus_Impacted_Areas_Map.md` (Alerts, Workspace Settings, Home and C
 | B9 | Mở panel khác khi Alerts dirty | Alerts dirty | Alerts tự đóng (accordion); Cancel/Save biến mất; **không có cảnh báo**. Mở lại Alerts: giá trị dirty còn đó (switch Off), Cancel/Save hiện lại | — | [UI 5.0.0.1215] — Q6 |
 | B10 | Rời sang Settings > Customize khi dirty | Alerts dirty | Chuyển trang ngay, **không có hộp thoại unsaved changes**; quay lại General thì thấy giá trị đã lưu (switch On, label cũ): thay đổi bị bỏ im lặng | — | [UI 5.0.0.1215] — Q6 |
 | B11 | Reload trang | Form sạch | Panel đóng lại; giá trị đã lưu hiển thị khi mở | — | [UI 5.0.0.1215] |
-| B12 | Save (switch On + label hợp lệ) | — | **NOT PROBED** (đổi setting workspace dùng chung). Toast/snackbar, cập nhật tức thì các surface S3-S7: chưa biết | R4 | NOT PROBED |
-| B13 | Save (switch Off, label trống) | Bug 154813 | **NOT PROBED**; kỳ vọng Save được | R10 | [REQ ADO 154813] |
+| B12 | Save (switch On + label hợp lệ) | — | Save bar biến mất, không có snackbar/toast/dialog; 2 POST PatchOrgSetting 204; card, tooltip, Security Roles cập nhật ngay không reload (xem mục 3B) | R4 | [UI 5.0.0.1219] [UI 5.0.0.1215] |
+| B13 | Save (switch Off, label trống) | Bug 154813 | Save được, không lỗi (bug 154813 không tái hiện) | R10 | [UI 5.0.0.1219] |
 | B14 | Đổi label rồi xem các surface (card, Home chip, tooltip, dialog, Security Roles) | Label đang dùng | Cả 5 nơi dùng đúng label đã lưu "Statut de l'examen" (P10-P13); đổi label mới chưa thử | R13 | [UI 5.0.0.1215] |
 
 ## 3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
 Function này là **setting singleton** của workspace: không có danh sách bản ghi, không có nút Create/Delete riêng. CRUD ánh xạ như sau. Mỗi ô **Save** phải có case chạy thật (Save, reload, mở lại, kiểm các surface), không chỉ Cancel.
 
-| Thao tác | Ánh xạ trong function | Cách thực hiện | Kỳ vọng | Trạng thái probe |
-|---|---|---|---|---|
-| **Create** (bật lần đầu) | Switch Off → On, nhập Status Label, **Save** | Workspace chưa từng bật (blank) | Setting được tạo; status thêm xuất hiện ở S3-S7; snackbar (Q12); label mặc định (Q1) | NOT PROBED (cần blank workspace hoặc go-ahead) |
-| **Read** | Mở panel, reload, mở lại sau Save, xem ở S3-S8 | Chỉ xem | Giá trị đã lưu hiển thị đúng ở mọi surface | **Đã probe** (P1, P10-P13) |
-| **Update** label | Đổi Status Label, **Save** | Switch On | Label mới hiện ở card, Home chip, tooltip/dialog, Security Roles, export; dữ liệu cũ (Q5) | NOT PROBED |
-| **Update** switch | On → Off, **Save** (label có giá trị hoặc rỗng, 154813) | — | Status thêm biến mất; alert Review bị ẩn (L6); Save được khi label rỗng | NOT PROBED |
-| **Update** switch | Off → On, **Save** lần nữa (re-enable) | Sau tắt | Label cũ được giữ hay phải nhập lại (Q4); alert Review cũ trở lại? | NOT PROBED |
-| **Update không đổi** | Save khi không đổi gì | — | Không lỗi, không tạo audit thừa (Q8) | NOT PROBED |
-| **Delete** (tắt) | Switch On → Off + **Save** (xóa status thêm) | Có alert đang ở status thêm / không có | Alert đang Review xử lý ra sao (Q4); role giữ quyền Review? | NOT PROBED |
-| Save thất bại | Label quá dài / server lỗi | — | Thông báo lỗi, form giữ dữ liệu, không lưu nửa vời (Q2, Q12) | NOT PROBED |
-| Cancel (đối chứng) | Cancel khi dirty | — | Khôi phục giá trị đã lưu | **Đã probe** (B8) |
+| Thao tác | Ánh xạ trong function | Kết quả thật (blank 5.0.0.1219 trừ khi ghi khác) | Trạng thái |
+|---|---|---|---|
+| **Create** (bật lần đầu) | Switch Off → On, nhập Status Label, **Save** | Bật On: label **rỗng**, Save disabled. Nhập "AI_QA_TEST_Review" + Save → Save bar biến mất, form tái tạo ở trạng thái pristine, **không có snackbar/toast/dialog** (MutationObserver 3,5 s). Mỗi Save gọi 2 request `POST /v2/web/odata/SEPAGlobalSettings/SE.PatchOrgSetting` (khóa `EnableAlertsReview`, `AlertReviewStatusLabel`), đều 204, rồi GET lại 2 khóa. Reload: giữ On + label. Action Alerts hiện card thứ 4 giữa Assigned và Resolved | **Đã probe** (P15-P17) |
+| **Read** | Mở panel, reload, xem ở S3-S8 | Giá trị đã lưu hiển thị đúng sau reload. Card, tooltip, Security Roles dùng label | **Đã probe** (P1, P10-P13, P21-P23) |
+| **Update** label | Đổi Status Label + **Save** | QA 1215: "Statut de l'examen" → "AI_QA_TEST_Review": card đổi **ngay** không cần reload, tooltip "Ready for AI_QA_TEST_Review"; aria-label của nút toolbar vẫn là "Review" cố định. Blank: đổi sang "AI_QA_TEST_Review2" OK. **Khoảng trắng "   " được Save (204)**. **300 ký tự được Save và đọc lại đủ 300** (không giới hạn). Card header cắt bằng dấu "…" khi dài | **Đã probe** (P18, P19, P22) |
+| **Update** switch | On → Off + **Save** (label có giá trị, hoặc rỗng) | Off + Save OK, Cancel/Save biến mất. Off khi label đã xóa trắng (Save bar enabled) cũng Save được: **bug 154813 không tái hiện trên 1219**. Off: card header chỉ còn 4 (All, Unassigned, Assigned, Resolved); Security Roles Site Admin "Unassigned, Assigned, Resolved" | **Đã probe** (P20, P24) |
+| **Update** switch | Off → On, **Save** lần nữa (re-enable) | Server **giữ label cũ** (300 x) khi tắt rồi bật lại, kể cả sau Off với label trống: bật On sau reload hiện lại label cũ, Save enabled | **Đã probe** (P20) |
+| **Update không đổi** | Toggle Off rồi On về đúng giá trị đã lưu | Form vẫn **dirty** (Save enabled) dù giá trị trùng giá trị đã lưu; Save → OK (204), không lỗi | **Đã probe** (P21) |
+| **Delete** (tắt) | Switch On → Off + **Save** | Như Update switch. Không có dữ liệu alert để thử "alert đang Review" (blank không có alert): Q4 vẫn mở. Khóa vẫn tồn tại, label cũ không bị xóa (không có thao tác xóa thật) | **Đã probe** (không có alert Review) |
+| Save thất bại | Label rỗng khi On | Chặn phía client (Save disabled). Server không từ chối khoảng trắng hay 300 ký tự. Lỗi server (4xx/5xx, mất mạng): **NOT PROBED** | Một phần |
+| Cancel (đối chứng) | Cancel khi dirty | Khôi phục giá trị đã lưu | **Đã probe** (B8) |
 
-Điều kiện chạy Save: ghi giá trị gốc (switch On, "Statut de l'examen" trên QA 2026-11-26), Save, kiểm, rồi **Save lại giá trị gốc** và đọc lại. Ưu tiên workspace blank để Create/Delete đúng nghĩa.
+Quy trình đã chạy: QA 1215 ghi giá trị gốc (On, "Statut de l'examen") → Update label → Save → kiểm card/tooltip → **Save lại giá trị gốc, reload, đọc lại đúng**. Blank 1219: Create → Update ×3 → Off → On → Off+label trống → Save không đổi → Off. Trạng thái cuối blank: **Off** (có residue: label "AI_QA_TEST_Review" còn lưu trên server, ghi trong `Workspace\Test_Data_Ledger.md`).
 
 ## 4. Business logic and rules
 | ID | Rule | Roles | Limits / format | Related screens | Source | Tag |
@@ -139,10 +139,10 @@ Function này là **setting singleton** của workspace: không có danh sách b
 ## 6. Open questions (gửi BA)
 | ID | Question | Why it matters (ảnh hưởng) | Asked to / date | Answer |
 |---|---|---|---|---|
-| Q1 | Khi bật switch lần đầu, Status Label có giá trị mặc định ("Review") hay để trống? | Default value, B13 trên workspace blank; i18n có khóa `review: "Review"` | BA, 2026-11-26 | |
-| Q2 | Status Label: tối đa bao nhiêu ký tự? Chuỗi chỉ có khoảng trắng có hợp lệ không, có trim không? Có được trùng tên status hệ thống (Unassigned, Assigned, Resolved) hoặc ký tự đặc biệt/HTML không? UI hiện không giới hạn và chấp nhận "   " | Boundary, invalid input, layout (X1), có thể là defect | BA | |
+| Q1 | Khi bật switch lần đầu, Status Label có giá trị mặc định ("Review") hay để trống? | Default value, B13 trên workspace blank; i18n có khóa `review: "Review"` | BA, 2026-11-26 | OBSERVED 1219: để trống, Save disabled tới khi nhập. Cần BA xác nhận có đúng ý |
+| Q2 | Status Label: tối đa bao nhiêu ký tự? Chuỗi chỉ có khoảng trắng có hợp lệ không, có trim không? Có được trùng tên status hệ thống (Unassigned, Assigned, Resolved) hoặc ký tự đặc biệt/HTML không? UI hiện không giới hạn và chấp nhận "   " | Boundary, invalid input, layout (X1), có thể là defect | BA | OBSERVED 1219: server lưu "   " và 300 ký tự (204, đọc lại đủ); card cắt bằng "…". Chưa thử trùng tên status hệ thống |
 | Q3 | Subtitle "…and alert thresholds": có control threshold nào thuộc panel này không (hiện không có)? | Thiếu requirement hoặc text thừa | BA | |
-| Q4 | Tắt switch khi đang có alert ở status thêm: alert đó mang status gì khi bật lại, role có còn quyền, alert có resolve được không? | Dữ liệu mồ côi, L6 | BA | |
+| Q4 | Tắt switch khi đang có alert ở status thêm: alert đó mang status gì khi bật lại, role có còn quyền, alert có resolve được không? | Dữ liệu mồ côi, L6 | BA | MỘT PHẦN 1219: tắt rồi bật lại, server giữ label cũ. Alert đang Review: blank không có alert nên chưa biết |
 | Q5 | Đổi tên label: History, comment, email/SMS đã gửi, export cũ dùng tên mới hay tên lúc xảy ra? | L7, S8, S15 | BA | |
 | Q6 | Có cần cảnh báo unsaved changes khi mở panel khác hoặc rời trang Settings không? (UI hiện bỏ im lặng) | B9, B10 | BA | |
 | Q7 | Role nào xem/sửa được Settings > General > Alerts (Main Menu & Toolbars)? Setting áp mọi user của workspace? | Permission, L1, S20 | BA | |
@@ -150,9 +150,9 @@ Function này là **setting singleton** của workspace: không có danh sách b
 | Q9 | Label do user nhập có bị dịch theo ngôn ngữ giao diện không? Chữ cố định "Ready for…", "Resolution Message" dịch thế nào? | S18 | BA | |
 | Q10 | Email/SMS/push và Activity của alert có hiển thị status label không? Dùng label tùy chỉnh hay "Review"? | S11, S15 | BA | |
 | Q11 | Widget Alerts của Interactive Dashboards có đếm/hiển thị status thêm không? | S16 | BA | |
-| Q12 | Thông báo sau Save thành công/thất bại (snackbar text, lỗi server khi label quá dài)? | B12 | BA / probe blank | |
+| Q12 | Thông báo sau Save thành công/thất bại (snackbar text, lỗi server khi label quá dài)? | B12 | BA / probe blank | OBSERVED 1219: không có snackbar/toast sau Save thành công (chỉ Save bar biến mất); lỗi server NOT PROBED |
 | Q13 | Hai admin sửa cùng lúc: ghi đè hay cảnh báo? | Concurrency | BA | |
-| Q-defaults | Default thật (switch Off, panel đóng, label mặc định, Save/Cancel ẩn) trên workspace chưa chạm: cần probe ở workspace blank sau khi user đăng nhập | Rule default-values-fresh-item; R3 | User / Claude | Chưa probe |
+| Q-defaults | Default thật trên workspace chưa chạm | R3 | Claude 2026-11-26 | ANSWERED-OBS (blank 1219): switch Off, panel đóng, label không có, Save/Cancel ẩn |
 
 ## 7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
 Không thấy bug Active/New nào theo từ khóa "Alert" + "Review" + "status label". Story 154633 còn **Active** (đổi lần cuối 2025-11-05). Mọi bug dưới đây **Closed** (Verified): dùng làm regression candidate, **không** loại trừ kịch bản nào (chưa có exclusion được duyệt).
@@ -188,12 +188,12 @@ Không thấy bug Active/New nào theo từ khóa "Alert" + "Review" + "status l
 ## 8. Coverage checklist
 | Control / function | Display | Default | Valid | Invalid | Boundary | Required | Role | Empty | Error | Save→reopen | Cancel | Other screens |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Panel Alerts | P | Q-defaults | — | — | — | — | Q7 | — | — | P | P | S3-S13 |
-| Switch | P | Q-defaults | P (UI) | — | — | — | Q7 | — | — | NP | P | S3-S13 |
-| Status Label | P | Q1 | P (UI) | Q2 | Q2 | P | Q7 | P | P | NP | P | S3-S8 |
-| Save | P | — | NP | NP | NP | P | Q7 | — | Q12 | NP | — | — |
+| Panel Alerts | P | P | — | — | — | — | Q7 | — | — | P | P | S3-S13 |
+| Switch | P | P (Off) | P | — | — | — | Q7 | — | — | P | P | S3-S13 |
+| Status Label | P | P (rỗng) | P | P (whitespace, 300) | P (300 ok, giới hạn BA Q2) | P | Q7 | P | P | P | P | S3-S8 |
+| Save | P | — | P | P | P | P | Q7 | — | NP (lỗi server) | P | — | — |
 | Cancel | P | — | — | — | — | — | — | — | — | — | P | — |
-P = đã quan sát lần này · NP = NOT PROBED (cần Save trên setting chung hoặc workspace blank) · Q = chờ BA/probe.
+P = đã quan sát lần này · NP = NOT PROBED · Q = chờ BA/probe.
 
 ## 9. Test case candidates (nhóm theo impacted area; ~65 case; số thứ tự chỉ là gợi ý, ID thật cấp khi viết workbook, nhóm A tới TC-024 nên các nhóm sau lệch số)
 Mỗi nhóm phải có case Save thật (Create/Update/Delete theo mục 3B) ở mọi surface nơi setting đổi dữ liệu hiển thị, không chỉ Cancel.
@@ -244,9 +244,34 @@ Không có dữ liệu nào bị đổi: mọi chỉnh sửa form đều hủy (
 | P11 | Alert Detail (Assigned): toolbar có Add Comment, nút Edit-note tooltip "Ready for Statut de l'examen", Resolve (dấu tích xanh), More; dialog "Ready for Statut de l'examen" với "Resolution Message", Cancel, Submit (disabled khi trống); đã Cancel | S5 |
 | P12 | Home > Recent Alerts > Filter: nhóm Status = Unassigned, Assigned, Statut de l'examen, Resolved; nhóm Type (Info Alerts, Action Alerts); nhóm Trigger | S6 |
 | P13 | Security Roles (role "Vu Action Alert - Review - Alert Center"): dòng tóm tắt "Action Alert: Unassigned, Assigned, Statut de l'examen" | S7 |
-| P14 | Workspace blank: trang đăng nhập (idsrv), chưa đọc được | Q-defaults |
+| P14 | Workspace blank lần đầu hiện trang đăng nhập (idsrv); sau khi user đăng nhập thì probe được (P15+) | Q-defaults |
 
 ## Knowledge delta (rule specpack-findings-vs-knowledge)
 - NEW: Alerts panel có 3 data-testid + form; Save disabled khi label trống; khoảng trắng và chuỗi rất dài được chấp nhận phía client; không có unsaved-changes guard (mở panel khác hoặc rời trang đều bỏ im lặng); card header, Home chip, tooltip/dialog "Ready for", Security Roles đều dùng label tùy chỉnh.
 - CONFIRMS: `Settings_Dependency_Map` dòng "Settings > General > Alert (Review Alert name)" nay có phạm vi đo thật (card header, Home filter, Detail, Security Roles).
 - DIFFERS: không có.
+
+## Phụ lục P2 — Probe vòng 2 (2026-11-26): default và CRUD Save
+Môi trường: blank workspace https://vublankv40.360awareqa.com/ (build 5.0.0.1219, user đã đăng nhập) và QA URL (build 5.0.0.1215). Dữ liệu đã đổi và đã khôi phục: xem `Workspace\Test_Data_Ledger.md` (QA khôi phục đúng giá trị gốc, blank kết thúc ở Off, còn residue label).
+
+| ID | Quan sát | Anchor |
+|---|---|---|
+| P15 | Default chưa chạm (blank): panel Alerts đóng, switch **Off**, không có field label, không có Save/Cancel | U3, Q-defaults |
+| P16 | Bật On lần đầu (chưa Save): label **rỗng**, Save disabled, không hiện lỗi cho tới khi blur | U4, Q1 |
+| P17 | **Create**: label "AI_QA_TEST_Review" + Save: không snackbar/toast/dialog, Save bar ẩn, form pristine. Request: 2 `POST SEPAGlobalSettings/SE.PatchOrgSetting` (204) và GET lại `GetOrgSettingByKey` với khóa `EnableAlertsReview` và `AlertReviewStatusLabel`. Reload: giữ On + label | 3B |
+| P18 | **Update label** (QA 1215): card header đổi sang "AI_QA_TEST_Review" ngay, tooltip nút toolbar "Ready for AI_QA_TEST_Review"; aria-label nút vẫn "Review" (cố định, không theo label: a11y/i18n candidate, Q9) | S3, S5 |
+| P19 | **Update** label "   " và 300 x được Save (6 POST, 204); reload: label dài đọc lại đủ 300; card header cắt "xxxxxxxxxxxxxxxx…" (dấu …) | Q2, X1 |
+| P20 | **Update switch**: Off + Save; bật lại: server giữ label cũ (300 x), kể cả sau Off với label trống; **bug 154813 không tái hiện** (Off + label trống Save OK) | R10, Q4 |
+| P21 | Off rồi On về đúng giá trị đã lưu: form vẫn dirty (Save enabled); Save không lỗi | 3B |
+| P22 | Security Roles (Site Admin, blank) khi On: "Action Alert: Unassigned, Assigned, AI_QA_TEST_Review, Resolved" | S7 |
+| P23 | Khôi phục QA: Save lại "Statut de l'examen"; reload đọc lại đúng (On, "Statut de l'examen") | K5 |
+| P24 | **Delete/Off** (blank): Action Alerts còn 4 card (All, Unassigned, Assigned, Resolved); Security Roles "Unassigned, Assigned, Resolved" | S3, S7 |
+| P25 | Home > Recent Alerts trên blank: nút Filter **disabled** (chưa có alert), không xem được chip | S6 |
+| P26 | Blank Action Alerts: empty state "No action alerts"; tiêu đề trang "Today" + Month/Quarter/Year/All khi On; "All Action Alerts" không có bộ chọn khoảng ngày khi Off (chưa rõ do setting hay do trạng thái, **không kết luận**) | S3 |
+| P27 | Build: QA URL 1215, blank 1219 (khác build trong cùng ngày) | K5 |
+| P28 | Không probe: Export (tải file), Project tab, Activity, Smart Search, email/SMS, Dashboards, Audit, ngôn ngữ, loại workspace khác, tạo/sửa role, lỗi server khi Save | 2B |
+
+## Knowledge delta bổ sung (vòng 2)
+- NEW: default Off; bật lần đầu label rỗng; Save = 2 POST PatchOrgSetting (khóa `EnableAlertsReview`, `AlertReviewStatusLabel`); không có snackbar; label không bị server giới hạn tới 300 ký tự và chấp nhận khoảng trắng; tắt không xóa label (server giữ); Off + label trống Save được; form dirty dù trở về giá trị cũ; aria-label nút toolbar cố định "Review".
+- CONFIRMS: card/tooltip/Security Roles dùng label ngay sau Save (không cần reload).
+- DIFFERS: không có (bug 154813 đã Closed, không tái hiện trên 1219).
