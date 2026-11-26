@@ -10,6 +10,8 @@
 | Word | FAIL | ZIP holds ONE file `AI_QA_TEST_NOTES_042_DupTitle.docx`; content = MARKER_A only; MARKER_B lost |
 
 Expected (TC): both Note contents retained, not overwritten. Network: export built client-side (GetNoteCompression for both ids 8630/8631 returned 200), the loss happens when files are named by Title.
-Same symptom as Closed bug 138276 (2023-09-19, "Select 2 note duplicate title > Export word or PDF > Open file only show 1 file") -> regression of a Closed bug. Per rule: comment on 138276 / new bug only when the user asks. NOT filed.
+Same symptom as Closed bug 138276 (2023-09-19, "Select 2 note duplicate title > Export word or PDF > Open file only show 1 file") -> regression of a Closed bug. User asked (2026-11-26): COMMENT posted on 138276 (annotated evidence x2, build 1219, state unchanged: Closed, Fixed and verified). No new bug.
 Evidence: Reports/Evidence_NOTES042_20261126/export_pdf.zip, export_word.zip (not annotated yet).
 Not tested: different titles (control), 3+ same-title notes, Operational Log notes, subsite/role scope.
+
+ADO comment on 138276 verified after save: 1 comment, 2 inline images (HTTP 200, image type), State/Reason/Priority/Severity/Tags unchanged. Annotated files: list_2_selected_annotated.png, pdf_page1_annotated_crop.png (crop of pdf_page1_annotated.png; original render pdf_page1_original.png).
