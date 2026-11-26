@@ -321,6 +321,23 @@ Trigger: any request to test, retest, verify or report QA results for 360 Plus /
 - Ask first on costly ambiguity (which build, which bugs to create, what a word means); on cheap ambiguity pick a sensible default and state the assumption.
 
 
+## RULE FILE: settings-probe-restore.md
+
+# Rule — Settings probe: record, Save, verify, restore, re-read (always on)
+
+**Trigger:** any probe, test or retest that Saves a shared setting or a remembered view state: Settings (General, Customize, Security Roles, Devices, Alerts, Date & Time, Exports/Include Header, Retention), switches and labels, workspace-level defaults, list page size / sort / filters / column choice, Reports device selection.
+1. **Before the first change** read and write down every value the probe can touch (screen, field, value, build, date, account, environment URL). Prefer the blank workspace for destructive CRUD (rule `blank-workspace`); on the QA URL ask for the go-ahead if it was not given. Never edit predefined roles or other testers' settings; keep each probe to the fields the case needs.
+2. **Change and Save for real** (CRUD matrix, CS-021), then verify on every consumer surface: reload, reopen, the list/dialog that consumes it, Audit (a Save can write one Edit Record per field, so a restore adds lines you cannot remove: list them), email/export when the setting feeds them.
+3. **Restore by Save, not by looking:** setting the control back leaves the form dirty and Cancel/navigating away discards silently (Devices B3, B6). Click Save, reload from the root URL, **re-read every recorded value** and compare it with the list from step 1. A restore not re-read is not a restore.
+4. **Know what cannot be restored:** values the server keeps (Alerts: the last label survives Off), audit lines, counters, created/archived copies, sent commands (an accidental ToggleCameraView). Record them in the ledger as RESIDUE with the reason; never claim "unchanged". Original values can be non-English or team-set (the QA label was "Statut de l'examen", not the factory text): restore the exact recorded string.
+5. **Remembered UI state** (page size, sort, filters, panel open, Reports Device Select, Time Format): note it before the probe; put it back at the end and say which value the user's view had, never call a remembered value the factory default (rules `default-values-fresh-item`, `blank-workspace`).
+6. **Always restore, even on failure:** if a step breaks or the probe is stopped, restore first, report second. Preserve failure evidence before the restore (rule `test-data-safety`).
+7. **Ledger line per probe** in `Workspace\Test_Data_Ledger.md`: build, environment, setting, original, probe values, RESTORED + how it was re-read, or KEPT / RESIDUE with the owner and the pending decision. The final answer says "restored and re-read" or lists what was not.
+8. Shared effects: a changed Date/Time Format, retention, Include Header or role affects every tester at once; do it in the shortest window, restore immediately after the case, and do not run sends or exports of others in between.
+
+Related: [[test-data-safety]], [[blank-workspace]], [[default-values-fresh-item]], CS-021. Origin: Alerts and Devices Settings Spec Packs 2026-11-26 (Status Label restore on build 1215, residue label on blank 1219, Devices switches Off/Off then On/On with 2 audit lines each Save), Excel_Export_Header (Include Header originally Off, Custom Text "Testing").
+
+
 ## RULE FILE: specpack-findings-vs-knowledge.md
 
 # Rule — Spec Pack findings vs knowledge (always on)
@@ -795,7 +812,7 @@ Project rules apply: qa-core, impacted-areas, default-values-fresh-item, blank-w
    - Local-only behavior without saving: toggle, clear, whitespace, 1/50/51/255/256 characters, special and Unicode characters, Cancel, open another panel while dirty, leave the page while dirty (unsaved-changes guard), reload. Then confirm the saved value is unchanged.
    - Downstream surfaces: open each impacted surface and read it (list, filter panel, detail toolbar, dialogs up to Cancel, Home widget, role editor, export menu). Never Submit/Save on shared data in this step.
    - Navigate with in-app menus; direct deep links can return 403 on QA (seen 2026-11-26) and the SPA first shows raw i18n keys until loaded, so wait.
-6. **Save/CRUD probe** (needed for full coverage): Save changes shared data, so get a go-ahead or use the blank workspace. Record original values first, run Create/Update/Delete/failure paths, check every downstream surface, **restore the originals and re-read them**, log in `Workspace\Test_Data_Ledger.md`. If not yet allowed, the CRUD matrix keeps those rows `NOT PROBED` and the final answer asks for the go-ahead or the blank-workspace sign-in.
+6. **Save/CRUD probe** (needed for full coverage): Save changes shared data, so get a go-ahead or use the blank workspace. Record original values first, run Create/Update/Delete/failure paths, check every downstream surface, **restore the originals and re-read them** (rule `settings-probe-restore`), log in `Workspace\Test_Data_Ledger.md`. If not yet allowed, the CRUD matrix keeps those rows `NOT PROBED` and the final answer asks for the go-ahead or the blank-workspace sign-in.
 7. **Write the pack** from the template: header, 1 requirements, 2 UI inventory, 2B impacted areas, 3 behavior, 3B CRUD matrix, 4 rules, 5 layout (measured only), 6 open questions (every [GUESS] has one), 7 known bugs (state and check date), 8 coverage checklist, 9 test-case candidates grouped by impacted area, 10 QA knowledge (K1-K7), appendix P with probe results and anchors, Knowledge delta (CONFIRMS / NEW / DIFFERS).
 8. **Check** with `Reports\SpecPacks\_REVIEW_CHECKLIST.md` Part 1: tags on every row, cited ADO ids exist, Open question per guess, no credentials, CRUD matrix present, every impacted surface has a probe status.
 9. **Knowledge**: fold NEW/DIFFERS into the module note and maps (rule specpack-findings-vs-knowledge), run `kb_find.sh --build`, commit and push the batch, stage only its files.

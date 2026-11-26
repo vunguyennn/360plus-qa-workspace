@@ -134,7 +134,7 @@ knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
 knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
 knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
 knowledge/Alert_Center_UI_Notes.md	31	Settings > General > Alerts (probe 2026-11-26, build 5.0.0.1215, read-only, no Save)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:27 by knowledge\tools\sync_antigravity.ps1; do not edit)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:29 by knowledge\tools\sync_antigravity.ps1; do not edit)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	5	1. WORKSPACE INSTRUCTIONS (GEMINI.md)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	7	F:\Claude - 360 Plus QA workspace (Antigravity)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	12	Defaults
@@ -216,57 +216,63 @@ knowledge/antigravity/FULL_PROMPT_BUNDLE.md	515	Fast technique (2026-10-29)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	521	SKILL: qa-broadcast-e2e  (.agent\skills\qa-broadcast-e2e\SKILL.md)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	528	QA Broadcast E2E
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	543	Additions (2026-10-29)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	553	SKILL: qa-build-smoke  (.agent\skills\qa-build-smoke\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	560	QA Build Smoke
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	576	SKILL: qa-chrome-troubleshooting  (.agent\skills\qa-chrome-troubleshooting\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	583	QA Browser Troubleshooting (Antigravity)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	596	SKILL: qa-export-verify  (.agent\skills\qa-export-verify\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	603	QA Export Verify
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	620	SKILL: qa-kb-review  (.agent\skills\qa-kb-review\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	627	QA Knowledge Review (ADO digest refresh)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	645	SKILL: qa-report-generator  (.agent\skills\qa-report-generator\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	652	QA Report Generator
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	656	Steps
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	664	results.json schema
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	682	SKILL: qa-resolved-bug-retest  (.agent\skills\qa-resolved-bug-retest\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	689	QA Resolved Bug Retest
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	703	SKILL: qa-role-permission-probe  (.agent\skills\qa-role-permission-probe\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	710	QA Role / Permission Probe
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	727	SKILL: qa-specpack-author  (.agent\skills\qa-specpack-author\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	734	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	739	Non-negotiables
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	746	Steps
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	763	Pitfalls
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	771	SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	778	QA Story Regression
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	782	Procedure
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	798	SKILL: qa-task-acceptance  (.agent\skills\qa-task-acceptance\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	805	QA Task Acceptance
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	815	SKILL: qa-testcase-author  (.agent\skills\qa-testcase-author\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	822	QA Test-case Author (write -> question -> probe -> revise)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	830	Phase 0 - Intake (tokens: read once)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	835	Phase 1 - Author (new suite)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	844	Phase 2 - Open Questions
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	853	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	866	Phase 4 - Revise and re-validate
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	875	Phase 5 - Close
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	884	Reference runs
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	888	Option-combination matrix (added 2026-11-20, CS-019)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	895	SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	902	QA Test Case Run
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	918	SKILL: qa-ui-layout-probe  (.agent\skills\qa-ui-layout-probe\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	925	QA UI Layout Probe
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	947	4. WORKFLOWS
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	950	WORKFLOW: /preflight
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	956	Workflow /preflight ("chạy preflight")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	966	WORKFLOW: /preflight-brief
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	972	Workflow /preflight-brief ("chạy preflight_brief")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	977	WORKFLOW: /qa-testcase-writer
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	983	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1004	5. DECISIONS (knowledge\Decisions.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1006	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1032	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1034	Case Study Index
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	553	SKILL: qa-bug-triage  (.agent\skills\qa-bug-triage\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	560	QA Bug Triage (read-only)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	566	Mode A - match failures/candidates to existing bugs
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	577	Mode B - review a story's / feature's bug list
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	583	Mode C - audit bugs we filed against the rules
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	587	Always
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	594	SKILL: qa-build-smoke  (.agent\skills\qa-build-smoke\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	601	QA Build Smoke
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	617	SKILL: qa-chrome-troubleshooting  (.agent\skills\qa-chrome-troubleshooting\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	624	QA Browser Troubleshooting (Antigravity)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	637	SKILL: qa-export-verify  (.agent\skills\qa-export-verify\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	644	QA Export Verify
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	661	SKILL: qa-kb-review  (.agent\skills\qa-kb-review\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	668	QA Knowledge Review (ADO digest refresh)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	686	SKILL: qa-report-generator  (.agent\skills\qa-report-generator\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	693	QA Report Generator
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	697	Steps
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	705	results.json schema
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	723	SKILL: qa-resolved-bug-retest  (.agent\skills\qa-resolved-bug-retest\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	730	QA Resolved Bug Retest
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	744	SKILL: qa-role-permission-probe  (.agent\skills\qa-role-permission-probe\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	751	QA Role / Permission Probe
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	768	SKILL: qa-specpack-author  (.agent\skills\qa-specpack-author\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	775	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	780	Non-negotiables
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	787	Steps
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	804	Pitfalls
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	812	SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	819	QA Story Regression
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	823	Procedure
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	839	SKILL: qa-task-acceptance  (.agent\skills\qa-task-acceptance\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	846	QA Task Acceptance
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	856	SKILL: qa-testcase-author  (.agent\skills\qa-testcase-author\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	863	QA Test-case Author (write -> question -> probe -> revise)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	871	Phase 0 - Intake (tokens: read once)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	876	Phase 1 - Author (new suite)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	885	Phase 2 - Open Questions
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	894	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	907	Phase 4 - Revise and re-validate
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	916	Phase 5 - Close
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	925	Reference runs
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	929	Option-combination matrix (added 2026-11-20, CS-019)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	936	SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	943	QA Test Case Run
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	959	SKILL: qa-ui-layout-probe  (.agent\skills\qa-ui-layout-probe\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	966	QA UI Layout Probe
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	988	4. WORKFLOWS
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	991	WORKFLOW: /preflight
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	997	Workflow /preflight ("chạy preflight")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1007	WORKFLOW: /preflight-brief
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1013	Workflow /preflight-brief ("chạy preflight_brief")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1018	WORKFLOW: /qa-testcase-writer
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1024	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1045	5. DECISIONS (knowledge\Decisions.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1047	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1073	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1075	Case Study Index
 knowledge/antigravity/overrides/rules/browser-execution.md	1	Rule — Browser Execution
 knowledge/antigravity/overrides/rules/browser-execution.md	6	Mandatory
 knowledge/antigravity/overrides/rules/browser-execution.md	15	Prohibited
@@ -914,14 +920,14 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	31	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	61	Reference, lookup tools and maintenance
-knowledge/INDEX.md	91	Locations
-knowledge/INDEX.md	95	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	98	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	101	Source labels used in this knowledge base
-knowledge/INDEX.md	104	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	115	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	32	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+knowledge/INDEX.md	62	Reference, lookup tools and maintenance
+knowledge/INDEX.md	92	Locations
+knowledge/INDEX.md	96	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	99	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	102	Source labels used in this knowledge base
+knowledge/INDEX.md	105	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	116	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -2163,6 +2169,7 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/rules/manual-knowledge-folder.md	1	Rule — Manual knowledge folder `F:\Test Case Knowledge` (always on)
 .claude/rules/qa-core.md	1	Rule — QA Core (always on)
 .claude/rules/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)
+.claude/rules/settings-probe-restore.md	1	Rule — Settings probe: record, Save, verify, restore, re-read (always on)
 .claude/rules/specpack-findings-vs-knowledge.md	1	Rule — Spec Pack findings vs knowledge (always on)
 .claude/rules/tc-option-combinations.md	1	Rule — Option-combination coverage when writing test cases (always on)
 .claude/rules/test-data-safety.md	1	Rule — Test Data Safety

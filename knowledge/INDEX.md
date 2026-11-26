@@ -10,6 +10,7 @@
 | Create or fix Azure DevOps bugs | qa-azure-bug-filing (references\ado-rest-snippets.md) | azure-devops-bugs | CS-002, CS-012, CS-014 |
 | Chrome not connecting | qa-chrome-troubleshooting | browser-execution | CS-003 |
 | Write test cases only | - (template test-case; qa-testcase-author for a suite) | qa-core, tc-option-combinations | CS-019, CS-022 |
+| Probe/test that Saves a shared setting or changes remembered view state (Settings, switches, labels, Include Header, page size) | - (rule settings-probe-restore) | settings-probe-restore, test-data-safety, blank-workspace | CS-021 |
 | Run existing test cases in the UI ("chạy TC-...", suite, @smoke) | qa-testcase-run | qa-core, test-data-safety | CS-021, CS-022, CS-024 |
 | Test as a restricted user / role permission ("role không có ...", tạo custom role, ai thấy gì) | qa-role-permission-probe (matrix: Role_Action_Matrix.md) | test-data-safety, impacted-areas | - |
 | Create reports | qa-report-generator | qa-core | CS-008 |
