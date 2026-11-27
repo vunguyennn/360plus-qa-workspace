@@ -12,7 +12,7 @@
 | Environment | https://qaweb360plus.360awareqa.com/ (workspace dùng chung, chỉ đọc) và blank https://vublankv40.360awareqa.com/ (Save probe, đã khôi phục) |
 | Account / role used | "Vu Nguyen Testing' User 23" (đọc được Settings > General) |
 | Related ADO items | Story 139815 (KMI-P120 Move w/ Archive only) + Task 139816/139822 + Bug 140633, 140737, 141081, 141138, 148847; Story 142707 (KMI-P550 Fixed Asset ID Mandatory) + Task 142708/142715, 142709/142716, 143299 + Bug 142735, 142738, 142739, 142755, 142762, 142778, 142783, 142792, 142837, 142770, 143331, 146120, 146179, 146180; liên quan 140362 (Device Fixed Asset ID), 157134 |
-| Status | Draft, chờ Vu Nguyen review. Vòng 2 (user cho phép đổi trên QA rồi khôi phục): đã Save cả hai switch trên QA, đọc Create Device, Device Details, Move dialog, Audit khi Off, rồi khôi phục. **Vòng 7 (2026-11-26, user cho phép làm hết trừ REST API, French/Arabic, layout, môi trường khác): đã probe export CSV/Excel/JSON, đọc Security Roles, biên Fixed Asset ID, Camera IP/RTMPS, sửa device khi Require Off, Save không đổi, Merge/Delete của Archived, bulk Move, Smart Search; xem mục "Vòng 7" cuối file.** Còn NOT PROBED: REST API, ngôn ngữ, layout, loại workspace khác, Portal > Targets, restricted user thật, failure path, Map/Alert Detail/Reports (thiếu dữ liệu) |
+| Status | Draft, chờ Vu Nguyen review. **Vòng 8 (2026-11-27, build 1224, bỏ Emitter/Receiver theo user): đã probe toast khi Save, Date Format và Archive Name, Naming Part 3, Move đơn Smartwatch/Smartphone, Merge, workspace SRA/Track/Collect/AFP/Protect (chỉ đọc), i18n fr/ar, Alert Detail; open questions đã có Expected OBSERVED (mục Vòng 8 cuối file).** Vòng 2 (user cho phép đổi trên QA rồi khôi phục): đã Save cả hai switch trên QA, đọc Create Device, Device Details, Move dialog, Audit khi Off, rồi khôi phục. **Vòng 7 (2026-11-26, user cho phép làm hết trừ REST API, French/Arabic, layout, môi trường khác): đã probe export CSV/Excel/JSON, đọc Security Roles, biên Fixed Asset ID, Camera IP/RTMPS, sửa device khi Require Off, Save không đổi, Merge/Delete của Archived, bulk Move, Smart Search; xem mục "Vòng 7" cuối file.** Còn NOT PROBED: REST API, ngôn ngữ, layout, loại workspace khác, Portal > Targets, restricted user thật, failure path, Map/Alert Detail/Reports (thiếu dữ liệu) |
 | Suggested ID prefix | TC-DEVSET- |
 | Attached files | Không có (screenshot chỉ xem; số liệu DOM ghi ở phụ lục P) |
 
@@ -183,7 +183,7 @@ Tìm bằng khóa "Fixed Asset", "Device Move", "Settings > General > Devices"; 
 | Hai switch: mặc định, Save, Cancel, reload | Move: đã probe (blank + QA). Require: đã probe Save và reload trên QA; default Off trên workspace mới NOT PROBED (Q6) |
 | Dirty state, guard, mở panel khác | Đã probe |
 | Giới hạn/ký tự Fixed Asset ID | maxlength 50 cắt cứng (B22); vòng 7: 1 ký tự OK, Unicode/ký tự đặc biệt OK, khoảng trắng bị server 400 mà UI im lặng, trùng giữa hai device Active được chấp nhận (B38-B41). Trùng khi tạo mới: NOT PROBED |
-| Move dialog theo switch | On và Off đã quét (B10, B16); Move thật chưa chạy |
+| Move dialog theo switch | On và Off đã quét (B10, B16, bulk B54); Move thật đã chạy (vòng 4-8: B29-B37, B50, B56, B57); chỉ Receiver treo khi archive (bug 164073), Emitter chưa kết luận |
 | Create Device theo loại | Smartphone: tạo thật khi Require On và Off (B19, B20); Tracker (blank, chỉ mở dialog); Camera (RTMP, vòng 4; IP và RTMPS vòng 7, B49), Emitter, Receiver, Smartwatch, Tracker trên QA: đã tạo ở vòng 4 |
 | Edit Device và Device Details | Require On: helper và Save disabled đã quét (B17); Save sửa device: đã chạy (B38-B42); Require Off: xoá Fixed Asset ID rồi Save được (B42) |
 | Audit | Đã probe cả hai switch (Move trên blank và QA, Require trên QA) |
@@ -370,3 +370,90 @@ Nhận xét: lần treo trước (bug 164073) đều có Receiver trong lựa ch
 - NEW: B38-B49, B51, B52 (biên Fixed Asset ID, export, Naming Convention, Security Roles Device Actions, menu Archived, Smart Search, Save không đổi, wizard Camera).
 - DIFFERS: B37 (bulk Move có archive treo) → **SUPERSEDED 2026-11-26 vòng 7**: treo gắn với Receiver (đơn lẻ cũng treo), không phải bulk; 2 Camera bulk xong bình thường. Giữ nguyên ghi chú cũ, thêm đính chính.
 - CONFIRMS: Move Off chỉ còn đường archive trong dialog bulk (có "Type Archive"); radio Archive chọn sẵn khi On.
+
+## Vòng 8 (2026-11-27, build 5.0.0.1224): probe nốt phần còn lại, bỏ Emitter và Receiver, thử trả lời open questions bằng UI
+User yêu cầu (2026-11-27): làm tất cả probe còn thiếu, **loại Emitter và Receiver** (ít người dùng), tự thử các open question trên site rồi lấy Expected. Build đọc Avatar > About lúc bắt đầu và giữa chừng: **5.0.0.1224** (QA và QASRA đều 1224). Tag `[UI 1224]`. Các Expected dưới đây là **OBSERVED** (thấy trên UI), chưa phải APPROVED-BY-BA: viết case thì ghi "Observed 1224, cần BA xác nhận" (rule specpack-findings-vs-knowledge, mục 5).
+
+### Hành vi mới (B53-B67)
+| # | Hành động | Kết quả | Tag |
+|---|---|---|---|
+| B53 | Save Move On → Off (QA) và chụp liên tiếp | Nút Save hiện spinner khoảng 1 giây, panel hiện thanh loading ngang, rồi form sạch (Cancel/Save biến mất), giá trị giữ. **Không thấy toast** trong 4 ảnh chụp cách nhau 1-2 giây (Q5) | [UI 1224] |
+| B54 | Bulk Move 2 Camera khi Move **Off** | Dialog "Move 2 selected devices" **chỉ có đường archive**: "Archive the devices as part of the move process", cảnh báo, "Type Archive", Next disabled; không có radio "without archiving" (Q3, bulk). Thanh hàng loạt: icon Move Device, icon `#`, menu "..." chỉ có **Delete** | [UI 1224] |
+| B55 | Tạo Smartwatch mới (Require On) với Fixed Asset ID **trùng** device Active khác | Next enabled, Save được, device Active; **không kiểm tra duy nhất khi tạo mới** (Q8) | [UI 1224] |
+| B56 | Move **có archive đơn lẻ Smartwatch** (switch On) | Hoàn tất dưới 5 giây, dialog đóng. Archive Name mặc định `<tên> - Archived 2026/11/26`; Access tên mặc định `<project>_Smartwatch`. Kết quả: bản cũ Archived, bản mới Active, Fixed Asset ID sao chép. **Không treo** (đối chứng B50 Receiver) | [UI 1224] |
+| B57 | Move **có archive đơn lẻ Smartphone** (Fixed Asset ID 50 ký tự) | Tên mặc định ở Access **trùng tên hiện tại của chính device** nhưng Save vẫn **enabled** (không tính trùng với bản sắp archive). Hoàn tất; bản mới có trạng thái "Archiving in progress" khoảng 15-30 giây rồi Active; bản cũ Archived. Không treo | [UI 1224] |
+| B58 | Merge bản Archived `WCHDUP - Archived` sang Smartwatch Active test | Picker liệt kê **mọi device của workspace** (có cả device team thật, có ô Search); Merge enabled khi chọn radio. Bấm Merge: dialog đóng, **không xác nhận, không toast**; bản Archived **vẫn còn** sau reload, không đổi gì nhìn thấy (device không có dữ liệu). Mục đích Merge chưa xác định được (cần device có history) | [UI 1224] |
+| B59 | Q14: đổi Date Format của workspace YYYY/MM/DD → MM/DD/YYYY rồi mở Move dialog | Archive Name mặc định đổi thành `... - Archived 11/26/2026`. **Định dạng ngày trong Archive Name theo Date Format của workspace tại lúc mở dialog.** Đã khôi phục YYYY/MM/DD (2 dòng Audit "Date Format") | [UI 1224] |
+| B60 | Naming Convention Part 3 = Fixed Asset ID (Save) rồi mở Move không archive | "Default Device Naming" hiển thị `Project/Subsite_Model_Fixed Asset ID`; tên mặc định ở bước Access của Move = `<project>_Smartwatch_<giá trị Fixed Asset ID>`. Part 3 có 6 tuỳ chọn (Not Used, Fixed Asset ID, IMEI/Serial, Model, Project/Subsite, Target Singular). Đã khôi phục Not Used (2 dòng Audit entity "Naming Convention") | [UI 1224] |
+| B61 | Alert Detail (Action Alert, camera VMS) và popup Map | Device Info chỉ có Device Name (link) và Device Type "VMS"; popup map: tên, địa chỉ, toạ độ, mã. **Không có dòng Fixed Asset ID**; camera này có Fixed Asset ID trống nên chưa kết luận được cho device có giá trị. Không có device có Fixed Asset ID + vị trí + alert. Reports > History: 0 dữ liệu, không thấy cột Fixed Asset ID trong tiêu đề | [UI 1224] |
+| B62 | i18n panel Devices (GET chỉ đọc `/assets/i18n/settings/general/{fr,ar}.json`) | fr: "Dispositifs" / "Exigences relatives aux actifs et comportement de déplacement des appareils" / "Autoriser le déplacement de l'appareil sans archivage" / "Exiger un ID d'immobilisation". ar: có cả 4 chuỗi. Ngôn ngữ chọn ở Avatar > Preferences (Arabic, English, French (CA)) báo "Change will take effect on next Sign In": không xem được dạng hiển thị nếu không đăng nhập lại (không được đăng nhập thay user); đã Cancel, vẫn English | [UI 1224] |
+| B63 | **QASRA Workspace** (https://qasra.360awareqa.com/, 1224), chỉ đọc | Settings > General chỉ có Date & Time, **Devices**, Media Player, Phone Numbers, SMS, Units of Measure (không Alerts, Encryption Key, Naming Convention). Panel Devices có **cả hai switch: Move On, Require Fixed Asset ID Off**. Manage > Devices (289): thẻ chỉ Smartphones 237 và Smartwatches 52; New menu chỉ Smartphone, Smartwatch; list có cột Fixed Asset ID và Target Singular. New Smartphone: "Fixed Asset ID" không dấu `*` (Require Off). Menu avatar của SRA không có "Switch Workspaces" | [UI 1224] |
+| B64 | QA 360 Track (qa360track, tiêu đề "360° Track 4.6"), chỉ đọc | Panel Devices: Move On, Require **Off** (có switch) | [UI 1224] |
+| B65 | QA 360 Collect (qa360collect), chỉ đọc | Panel Devices: Move On, Require **On**. List 139 device, cột Fixed Asset ID và "Targets"; device `AI_QA_TEST_DEVSET_CAM_COLLECT` (Move sang từ Plus) **mang theo Fixed Asset ID** `AI_QA_TEST_FAID_CAM_1126` | [UI 1224] |
+| B66 | QA 360 AFP (qa360afp), chỉ đọc | Panel Devices: Move On, Require **Off** | [UI 1224] |
+| B67 | QA 360 Protect (qa360protect), chỉ đọc | Panel Devices: Move On, Require **On** | [UI 1224] |
+
+Bảng giá trị theo workspace (đọc 2026-11-27, đều không đổi): Plus QA: Move On, Require On (team-set); QASRA: On/Off; Track: On/Off; AFP: On/Off; Collect: On/On; Protect: On/On; Blank v40: chỉ Move On, không có Require. Move luôn On. Require Off ở các workspace chưa ai bật, nhưng không chứng minh được đó là default thật (có thể team-set).
+
+### Open questions: kết quả thử trên site và Expected đề xuất (OBSERVED 1224, cần BA xác nhận)
+| Q | Kết quả thử | Expected để viết case | Trạng thái |
+|---|---|---|---|
+| Q1 SRA có Require không | B63: SRA **có** switch Require (Off) và field Fixed Asset ID trong New Smartphone/Smartwatch, cột Fixed Asset ID trong list | SRA có switch Require, default Off; cột Fixed Asset ID hiển thị khi Targets bật. Khớp bug 146120/146179/146180 (Closed). Text story 142707 "không áp dụng cho SRA" lỗi thời | OBSERVED, BA xác nhận lời văn story |
+| Q2 device cũ thiếu Fixed Asset ID khi Require On | B21 (vòng 3): Save bị disable mọi chỉnh sửa tới khi nhập Fixed Asset ID | Giữ hành vi này (khớp R10) | OBSERVED |
+| Q3 Move Off với bulk | B54: bulk chỉ có đường archive, giống đơn lẻ (B16). API: không thử | Switch Off: Move đơn và bulk đều không có radio "without archiving", bắt buộc archive và gõ "Archive" | OBSERVED (UI); API NOT PROBED |
+| Q4 cảnh báo unsaved | B5, B6: không guard | Hiện không cảnh báo (bỏ im lặng). Guard là yêu cầu mới nếu BA muốn | OBSERVED |
+| Q5 toast khi Save | B53: không toast; spinner trên Save + loading bar panel, rồi form sạch | Save thành công: Save hiện spinner, form về sạch, giá trị lưu, không toast. Save thất bại: NOT PROBED | OBSERVED |
+| Q6 Require trên workspace mới | Blank v40 không có switch; SRA, Track, AFP có switch Off; Collect, Protect On | Switch Require xuất hiện khi workspace có Targets, giá trị ban đầu Off. Chưa tạo được workspace mới để đọc | PARTIAL |
+| Q7 Portal Targets tắt rồi bật | Portal đổi môi trường dùng chung | NOT PROBED | NOT PROBED |
+| Q8 duy nhất, khoảng trắng, ký tự | B39-B41, B55: không duy nhất (sửa và tạo mới), Unicode và ký tự đặc biệt giữ nguyên, tối đa 50, chuỗi toàn khoảng trắng bị server 400 mà UI im lặng | Fixed Asset ID **không duy nhất**; chấp nhận Unicode; cắt 50 ký tự; khoảng trắng: đề xuất Expected "Fixed Asset ID is required" (hiện FAIL: UI im lặng) | OBSERVED + ứng viên bug (B40) |
+| Q9 từ khoá Archive, trùng tên | B30, B57: phân biệt hoa thường; tên trùng device khác làm Save disabled không báo lỗi; tên trùng **chính device đang move** thì Save enabled | Như quan sát. Thông báo lỗi khi trùng tên: không có (NEEDS CLARIFICATION nếu BA muốn có lỗi) | OBSERVED |
+| Q10 Save không đổi | B48: POST 204, không dòng Audit | Save không đổi: không ghi Audit | OBSERVED |
+| Q11 role thấy panel | Cần user bị giới hạn thật (QA lead gán role) | NOT PROBED | NOT PROBED |
+| Q12 Archived không Restore, Merge | B31, B46, B58: không Restore ở đâu; Merge không xác nhận, không đổi gì khi device không có dữ liệu | Archive một chiều (không Restore); tác dụng Merge cần device có history | PARTIAL |
+| Q13 Move sang workspace khác | B33, B35, B65: device rời nguồn (không archive) hoặc để lại bản Archived (có archive); Fixed Asset ID mang sang AFP và **Collect** (đều có cột); sang workspace không Targets (v34) không kiểm được | Fixed Asset ID giữ khi workspace đích hiển thị field; đích không Targets: chưa biết | PARTIAL |
+| Q14 định dạng ngày Archive Name | B59: theo Date Format của workspace lúc mở dialog (thử trực tiếp) | Archive Name = `<tên> - Archived <ngày theo Date Format workspace>`; đổi Date Format giữa hai lần Move cho định dạng khác nhau là đúng thiết kế | **ĐÃ TRẢ LỜI** |
+| Q15 SRA không có trong dropdown Move | B63: SRA có user riêng (menu không có Switch Workspaces); dropdown Move của Plus không liệt kê SRA | SRA không là đích Move từ Plus (quan sát); Collect/AFP là đích hợp lệ và mang Fixed Asset ID | OBSERVED, thiết kế chưa rõ |
+| Q16, Q19 treo Receiver/Emitter | **User loại Emitter và Receiver khỏi probe vòng 8**: không chạy lại. Vòng 8 xác nhận Smartwatch, Smartphone đơn lẻ có archive xong bình thường (B56, B57) | Move có archive của mọi loại device phải hoàn tất; Receiver treo vẫn là bug 164073 (cần bổ sung comment, chưa làm, chờ user yêu cầu) | Giữ nguyên |
+| Q17 khoảng trắng | Xem Q8 | Như Q8 | OBSERVED + ứng viên bug |
+| Q18 Smart Search theo Fixed Asset ID | B47: không tìm ra | Smart Search hiện **không** tìm theo Fixed Asset ID (case ghi là hành vi hiện tại, Priority Low) | OBSERVED |
+| Q20 export | Không chạy lại vòng 8 | CSV UTF-16 và "Smartwatchs": chưa có kết luận | Giữ nguyên |
+| Q21 bulk không Device Name | B52 | Bulk Move không đổi tên dù Rename Device When Moved On | OBSERVED |
+| Q22 Target bị xoá | B52, vòng 7 Smartwatch | Move sang project không có Target đặt Target về None, không cảnh báo | OBSERVED |
+
+### Còn NOT PROBED sau vòng 8
+- **Emitter và Receiver**: user loại khỏi phạm vi (2026-11-27); B50 lần 6, 7, 8 giữ nguyên, không kết luận cho Emitter.
+- **REST API** (143299, 143331): không thử bằng script (rule browser-execution).
+- **Hiển thị tiếng Pháp/Ả Rập**: cần đăng nhập lại (không được đăng nhập thay user); đã có chuỗi i18n (B62).
+- **Layout**: NOT TESTED (không đo).
+- **Portal > Targets** (Q7, phần workspace mới của Q6): đổi cấu hình môi trường dùng chung, chưa thử.
+- **User bị giới hạn quyền thật** (Q11, Security Roles Move): cần QA lead gán role.
+- **Failure path Save**: không dựng được lỗi server bằng UI.
+- **Map, Alert Detail, Reports > History có Fixed Asset ID**: device test không có vị trí/alert/history; device có sẵn không có Fixed Asset ID (B61).
+- **Workspace đích không Targets**: Fixed Asset ID có mang sang hay không (Vu Blank v34 không có cột).
+- Merge với device có dữ liệu.
+
+### Test case candidates bổ sung (vòng 8)
+| Nhóm | Case | Liên quan | Loại | Priority |
+|---|---|---|---|---|
+| A3. Save UX | Save thành công không toast: spinner trên Save, loading bar panel, form sạch | B53 | Manual | Medium |
+| B4. Fixed Asset ID trùng | Tạo mới với giá trị trùng device Active: chấp nhận (Observed); sửa trùng: chấp nhận | B41, B55 | Manual | Medium |
+| E7. Move đơn có archive | Smartwatch, Smartphone, Camera: hoàn tất, bản cũ Archived, bản mới Active (có "Archiving in progress" tạm), không treo | B56, B57 | Manual | High |
+| E8. Archive Name | Tên theo Date Format workspace: YYYY/MM/DD và MM/DD/YYYY (đổi setting dùng chung, khôi phục bằng Save) | B59 | Manual | Medium |
+| F2. Naming Convention | Part 3 = Fixed Asset ID cho tên mặc định `<project>_<Model>_<Fixed Asset ID>` khi Move (khôi phục sau case) | B60 | Manual | Medium |
+| J2. Loại workspace | SRA (switch Require Off, chỉ Smartphone/Smartwatch), Track, AFP (Off), Collect, Protect (On): đọc panel Devices và dialog New Device | B63-B67 | Manual | High |
+| E9. Bulk Move khi Off | Chỉ có đường archive, gõ Archive, không radio | B54 | Manual | High |
+| E10. Merge | Merge Archived sang device khác: không xác nhận, không toast (Observed, tác dụng cần BA) | B58 | Manual | Low |
+
+### Đã đổi trong môi trường (vòng 8) và khôi phục
+- **Settings QA (Devices):** Move On → Off → On (2 Save, 21:14 và 21:18). Sau reload đọc lại: **Move On, Require On** (đúng giá trị gốc). Audit +2 dòng Edit Record "Allow device move without archiving" (đã đọc lại).
+- **Date & Time:** Date Format YYYY/MM/DD → MM/DD/YYYY → YYYY/MM/DD (2 Save, 21:22-21:24). Sau reload đọc lại: YYYY/MM/DD, 12-hour. Audit +2 dòng "Date Format" (RESIDUE, không xoá được).
+- **Naming Convention:** Part 3 Not Used → Fixed Asset ID → Not Used (2 Save, 21:24-21:25). Sau reload đọc lại: Part 1 Project/Subsite, Part 2 Model, Part 3 Not Used. Audit +2 dòng entity "Naming Convention" (RESIDUE). Trong khoảng 1 phút Part 3 = Fixed Asset ID, tên mặc định của Move đổi với mọi tester.
+- **Device test mới (QA):** `AI_QA_TEST_DEVSET_WCHDUP_20261127` (tạo với Fixed Asset ID trùng, Move có archive thành `... - Archived 2026/11/26`, Merge thử); `AI_QA_TEST_ROUTE_DEFAULTS_20261119_Smartwatch` (Active, bản mới sinh ra); Smartphone `AI_QA_TEST_ROUTE_DEFAULTS_20261119_Smartphone` Move có archive: bản cũ `... - Archived 2026/11/26` (Archived), bản mới cùng tên (Active). Không xoá: chờ user quyết định Delete hay Archive.
+- **Không đổi:** Avatar > Preferences > Language (Cancel, vẫn English); các workspace QASRA, Track, Collect, AFP, Protect chỉ đọc; New Smartphone ở QASRA đã Cancel; Alert Detail và Reports chỉ đọc.
+- Audit Record Management đã đọc lại: 6 dòng Edit Record của vòng 8 (Move x2, Date Format x2, Naming Convention x2).
+- **Hiện còn trên QA:** 18 device `AI_QA_TEST_DEVSET*` (5 Active: WCH_TGT, CAMIP, CAMRTMPS, RCV, EMT; 13 Archived), 3 device `AI_QA_TEST_ROUTE_DEFAULTS_20261119_*`, project `AI_QA_TEST_DEVSET_DEST_20261126`; QA 360 Collect `AI_QA_TEST_DEVSET_CAM_COLLECT`, QA 360 AFP `AI_QA_TEST_DEVSET_SPH_AFP`, Vu Blank v34 `22_Aventech`. **Dọn dẹp chưa làm: chờ user quyết định Delete hay Archive.**
+
+### Knowledge delta (vòng 8)
+- NEW: B53-B67 (không toast, trùng Fixed Asset ID khi tạo, Move đơn Smartwatch/Smartphone không treo, Merge không xác nhận, Archive Name theo Date Format, Naming Part 3, giá trị Devices theo workspace, SRA có switch Require, i18n fr/ar).
+- DIFFERS: Story 142707 ("không áp dụng cho SRA") → UI 1224 cho thấy SRA có switch Require và field Fixed Asset ID (khớp bug Closed 146120, 146179, 146180). Ghi chú Q14 (nghi định dạng ngày đổi do phiên khác) → **SUPERSEDED 2026-11-27**: định dạng theo Date Format của workspace.
+- CONFIRMS: Move Off chỉ còn đường archive trong dialog bulk; Fixed Asset ID không duy nhất; Smart Search không tìm theo Fixed Asset ID.

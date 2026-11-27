@@ -104,3 +104,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-26: 5.0.0.1223 (Claude, Avatar > About, QA URL; read after Devices Spec Pack probes that started on 1220; transition time unknown, user says the site was rebuilt during the session).
 - 2026-11-26: bulk archive Move hang reproduced on 5.0.0.1223 (4th attempt); live ADO WIQL found no duplicate; not filed.
 - 2026-11-26: Devices Spec Pack round 7 ran on 5.0.0.1223 (Avatar > About re-read mid-round, unchanged). Move-with-archive hang re-checked: Receiver (single and bulk) hangs, 2 Cameras complete; bug 164073 text (bulk) needs a correction, not edited yet.
+- 2026-11-27: 5.0.0.1224 (Claude, Avatar > About, QA URL; start of Devices Spec Pack round 8 probes, previous 1223).
+- 2026-11-27: Devices Spec Pack round 8 ran on 5.0.0.1224 (Avatar > About read at start and again mid-session on QA and on QASRA, unchanged).
