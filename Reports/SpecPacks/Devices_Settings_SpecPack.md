@@ -503,3 +503,38 @@ Giải thích bổ sung: bản Archived dùng Merge (B58) chỉ không thấy th
 ### Knowledge delta (vòng 8c)
 - NEW: Portal Targets gồm Enable Targets, Target Name, Display SCRIMM; Require chỉ hiện khi Targets On, default Off; Targets Off ẩn switch, field, cột nhưng giữ giá trị lưu; Merge chuyển Log và Collects, hoàn tác được; picker Merge chỉ có device Active; Vu Blank v40 không nằm trong Switch Workspaces.
 - CONFIRMS: R12 (Targets tắt thì ẩn toggle và không chặn tạo device), R16 (cột ẩn khi Targets Off).
+
+### Vòng 8d (2026-11-27, build 1224): các case cần Save thật (tạo, Archive, Delete) để viết test case "tạo thật"
+User yêu cầu: những gì cần Save thật thì làm luôn. Mọi bản ghi do mình tạo (`AI_QA_TEST_DEVSET_*`); Delete chỉ trên device test của mình. Tag `[UI 1224]`.
+
+| # | Môi trường, điều kiện | Hành động thật | Kết quả | Tag |
+|---|---|---|---|---|
+| B76 | Vu Blank v40, Targets **On**, Require **Off** (Portal bật Targets) | Tạo project `AI_QA_TEST_DEVSET_V40_PROJ` (Team, Name, Status Active, Number, Office, Start date chọn trên lịch; team duy nhất có sẵn của task khác). Tạo Camera RTMP `AI_QA_TEST_DEVSET_V40_CAM_REQOFF` (Serial bắt buộc) **không nhập** Fixed Asset ID, Save | Ô "Fixed Asset ID" có mặt, **không dấu `*`**; Next enabled; Save được: device Active, All Devices 1, Cameras 1 | [UI 1224] |
+| B77 | v40, Targets **On**, Require **On** (đã Save On) | New Tracker `AI_QA_TEST_DEVSET_V40_TRK_REQON`: Model Aventech, IMEI synthetic; thiếu Fixed Asset ID, rồi nhập `AI_QA_TEST_FAID_V40_TRK_1127`, Access chọn project, Save | "Fixed Asset ID\*" bắt buộc; **Next disabled khi thiếu**; có giá trị thì Next enabled và Save được; Tracker Active; list hiện cột Fixed Asset ID và cột "Target Name" (tên cấu hình Target Name của workspace v40) | [UI 1224] |
+| B78 | v40, Portal Targets **Off**, Require **lưu On** | Tải lại v40, New Tracker `AI_QA_TEST_DEVSET_V40_TRK_TGTOFF` (không có field Fixed Asset ID), Save | **Không bị chặn**: Next enabled, tạo thành công, Active; list không có cột Fixed Asset ID/Target Name | [UI 1224] |
+| B79 | QASRA (Require **Off**) | New Smartphone `AI_QA_TEST_DEVSET_SRA_SPH_REQOFF` không Fixed Asset ID; Access: SRA chỉ có project của team (không có project `AI_QA_TEST_`), chọn "Bi Project 2" (tiêu đề cột "Project Singular"); Save | Tạo được; Active, cột Fixed Asset ID trống. Lưu ý thẻ trạng thái: bấm thẻ "Smartwatches" làm list bị lọc (0 kết quả) cho tới khi bấm thẻ "All Devices" | [UI 1224] |
+| B80 | QASRA: **Delete thật** device Active của mình (menu More Options: Send New Invite Code, Send App Update, Archive, Merge, Delete) | Delete > hộp "Confirm: You are deleting device `<tên>`. Project Singular Bi Project 2" (Cancel, Delete) > Delete | **Xoá mềm**: device vẫn nằm trong list với tên `<tên> - Deleted 11/27/2026` và trạng thái đỏ **Deleted**; số thẻ không giảm | [UI 1224] |
+| B81 | QA 360 Collect (Require **On**) | New Smartphone `AI_QA_TEST_DEVSET_COL_SPH_REQON`, Fixed Asset ID `AI_QA_TEST_FAID_COL_1127`, Access "00 Vu Project" (tiêu đề cột "Subsite 123 & Project"), Save | "Fixed Asset ID\*" bắt buộc, Next disabled khi chỉ có tên; tạo được; Active; Collect chỉ có Camera và Smartphone trong menu New; App Name mặc định "360° Collect" | [UI 1224] |
+| B82 | Collect: **Archive thật** (More Options > Archive) device của mình | Hộp **"Archive and New Copy"**, 3 bước: Confirm (câu "Archiving device X locks all tracking data and collected media. This device is currently assigned to the following Subsites 123 and Projects", cảnh báo "Have all records been uploaded...", gõ `Archive`), Details (Archive Name mặc định `<tên> - Archived 26-11-2026`), Access (project hiện tại **chọn sẵn và bị khoá xám**, nút **"Archive and Create Copy"**) | Sau khoảng 10 giây: bản mới `<tên>` "Archiving in progress" rồi Active, bản cũ `<tên> - Archived 26-11-2026` Archived; **Fixed Asset ID sao chép sang bản mới**. Archive Name theo Date Format của workspace (Collect DD-MM-YYYY; QA YYYY/MM/DD; v34 và QASRA MM/DD/YYYY): củng cố Q14. Khác Move có archive ở chỗ **không đổi được project** | [UI 1224] |
+| B83 | Collect: **Delete thật** bản Archived và bản Active mới của mình | Delete đơn lẻ: Confirm "You are deleting device `<tên>`. Project 00 Vu Project" | Xoá mềm: `<tên> - Archived 26-11-2026 - Deleted 11/27/2026` (Deleted) và `<tên> - Deleted 11/27/2026`; **hậu tố "Deleted" luôn dạng MM/DD/YYYY** dù Archive Name dùng DD-MM-YYYY (định dạng ngày không nhất quán trong tên) | [UI 1224] |
+| B84 | v40: bulk **Delete** (chọn cả 3 device test, menu "..." hàng loạt) | Hộp "To delete 3 selected items, type Delete, then click Delete", Delete disabled tới khi gõ `Delete` | 2 Tracker hiện `... - Deleted 11/27/2026` trạng thái Deleted; **Camera không còn trong list** (All Devices 2, Cameras 0), khác Tracker; chưa rõ do loại device hay hiển thị. Delete bulk cần gõ "Delete" (Delete đơn lẻ chỉ Confirm) | [UI 1224] |
+
+Không tạo thật (cùng dialog, giá trị đã đọc ở B64, B66, B67): Protect (Require On), Track và AFP (Require Off); Emitter, Receiver bị loại theo user.
+
+### Test case "tạo thật" nên có (từ vòng 8d)
+| Nhóm | Case | Liên quan | Priority |
+|---|---|---|---|
+| B5. Create thật theo điều kiện | Targets On + Require Off: tạo Camera không Fixed Asset ID (B76); Targets On + Require On: tạo Tracker có Fixed Asset ID, thiếu thì Next disabled (B77); Targets Off + Require lưu On: tạo Tracker không bị chặn (B78); QASRA (Off) tạo Smartphone không Fixed Asset ID (B79); Collect (On) tạo Smartphone có Fixed Asset ID (B81) | B76-B81 | High |
+| E11. Archive thật | Hộp Archive and New Copy (3 bước), tên Archive theo Date Format, project bị khoá, Fixed Asset ID sao chép sang bản mới (B82) | B82 | High |
+| E12. Delete thật | Delete đơn lẻ (Confirm có tên và project), Delete bulk (gõ "Delete"), xoá mềm: tên đổi, trạng thái Deleted, định dạng ngày MM/DD/YYYY (B80, B83, B84) | B80, B83, B84 | Medium |
+
+### Đã đổi môi trường (vòng 8d) và khôi phục
+- **Portal, Vu Blank v40 Targets:** Off (gốc) → On → Off → On → Off (4 Save nữa, cộng 4 Save ở vòng 8c). Đọc lại sau reload: **Off**.
+- **Vu Blank v40, Require:** Off (gốc) → On → Off (2 Save). Đọc lại sau reload (khi Targets còn On): **Off** (đóng RESIDUE chưa đọc lại ở vòng 8c).
+- **Tạo:** project `AI_QA_TEST_DEVSET_V40_PROJ` (v40, **còn lại**, thuộc team `AI_QA_TEST_DateTime_Team_20261126` của task khác; chưa thử xoá project); 3 device v40 (Camera, 2 Tracker) đã Delete; Smartphone SRA, 2 Smartphone Collect đã Delete (đều là xoá mềm, còn trong list với trạng thái Deleted).
+- **Không đổi:** QA web 360plus (không đổi Settings, Targets), device user (iPhone 140806) không đụng thêm.
+- **RESIDUE:** thêm dòng Audit Edit Record (Require x2 trên v40); Portal Audit (Targets x4 trên v40 vòng 8d); các device ở trạng thái Deleted vẫn nằm trong list và đếm theo thẻ (SRA: 1, Collect: 2, v40: 2); project v40.
+
+### Knowledge delta (vòng 8d)
+- NEW: Archive and New Copy (3 bước, project khoá, tên theo Date Format), Delete là xoá mềm (tên `- Deleted MM/DD/YYYY`, trạng thái Deleted), bulk Delete cần gõ "Delete", Camera biến mất khỏi list khi Delete bulk, tạo thật theo từng điều kiện Targets và Require.
+- CONFIRMS: R10 (Fixed Asset ID bắt buộc khi Require On, Next khóa), R12 (Targets Off không chặn tạo device).
