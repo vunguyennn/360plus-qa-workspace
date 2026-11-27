@@ -891,6 +891,9 @@ knowledge/case-studies/CS-025-role-probe-confound-and-side-effect.md	17	Improved
 knowledge/case-studies/CS-025-role-probe-confound-and-side-effect.md	20	Permanent Rule
 knowledge/case-studies/CS-025-role-probe-confound-and-side-effect.md	23	Verification Checklist
 knowledge/case-studies/CS-025-role-probe-confound-and-side-effect.md	26	Sources
+knowledge/CLAUDE_Reference.md	1	CLAUDE.md reference (moved out of `F:\Claude\CLAUDE.md`, load on demand)
+knowledge/CLAUDE_Reference.md	3	Skills (`.claude\skills`, loaded on demand — descriptions only at startup)
+knowledge/CLAUDE_Reference.md	6	Knowledge (load on demand — do not bulk-read)
 knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
 knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
 knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)
