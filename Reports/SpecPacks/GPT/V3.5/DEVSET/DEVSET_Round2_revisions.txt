@@ -1,0 +1,55 @@
+# Round 2 revisions (Claude, 2026-11-28). Evidence: Devices_Settings_SpecPack.md (B anchors, builds 1220-1224) and live probes on build 5.0.0.1232 (Plus Archive and New Copy, Plus Delete, Receiver Move with Archive).
+# CLAR-DEVSET-001 (user 2026-11-28): the Expected Result is the current behaviour of the site. Observed, not BA-approved.
+
+### TC-DEVSET-035 | resolved
+E: 1. The "Fixed Asset ID" field of the device shows the helper text "Fixed Asset ID is required." and "Save" stays disabled while Fixed Asset ID is empty, although only "Carrier" was changed; Save becomes available only after a Fixed Asset ID is entered.
+N: Clarification: CLAR-DEVSET-001, Q-002 (observed 5.0.0.1220, B21; policy for legacy devices still BA-open).
+
+### TC-DEVSET-015 | resolved
+E: 1. After step 6 the page opens Settings > General without any unsaved-changes dialog. After step 7 the "Allow device move without archiving" switch shows its persisted value (On); the unsaved Off change was discarded silently.
+N: Clarification: CLAR-DEVSET-001, Q-004 (observed 5.0.0.1220, B5, B6, L7; whether a guard is wanted is BA-open).
+
+### TC-DEVSET-016 | resolved
+E: 1. After "Save" the button shows a spinner for about one second and the panel shows a loading bar; then "Cancel" and "Save" disappear, the switch keeps Off. No toast or snackbar message appears.
+N: Clarification: CLAR-DEVSET-001, Q-005 (observed 5.0.0.1224, B53; failure feedback not observed, see Q-023).
+
+### TC-DEVSET-033 | resolved
+E: 1. The device "AI_QA_TEST_DEVSET_WCH_DUP_17" is created and shows Status Active with the same Fixed Asset ID value as the other Active device; no uniqueness error appears.
+N: Clarification: CLAR-DEVSET-001, Q-008 (observed 5.0.0.1224, B55; uniqueness policy BA-open).
+
+### TC-DEVSET-040 | resolved
+E: 1. "Save" is accepted and after reload both Active devices show the same Fixed Asset ID "AI_QA_TEST_FAID_DUP_24"; no uniqueness error appears.
+N: Clarification: CLAR-DEVSET-001, Q-008 (observed 5.0.0.1223, B41; uniqueness policy BA-open).
+
+### TC-DEVSET-053 | resolved
+E: 1. After step 8 "Next" is disabled for "archive"; after step 9 "Next" is enabled for "Archive" (the confirmation word is case-sensitive).
+N: Clarification: CLAR-DEVSET-001, Q-009 (observed 5.0.0.1220, B30).
+
+### TC-DEVSET-077 | resolved
+E: 1. "Save" is enabled and the request succeeds, but Record Management shows no new "Edit Record" line for this Save (the switch value did not change from the persisted one).
+N: Clarification: CLAR-DEVSET-001, Q-010 (observed 5.0.0.1223, B48; L5 wording conflict BA-open; a Save that changes a value writes one Edit Record per changed field, B14).
+
+### TC-DEVSET-097 | resolved
+E: 1. Smart Search shows "No results found" for a Fixed Asset ID value; searching the device name returns the device.
+N: Clarification: CLAR-DEVSET-001, Q-018 (observed 5.0.0.1223, B47; search by Fixed Asset ID not supported on this build).
+
+### TC-DEVSET-065 | resolved
+E: 1. The "Move 2 selected devices" dialog has no "Device Name" field; after "Save" both devices keep their original names although "Rename Device When Moved" is On.
+N: Clarification: CLAR-DEVSET-001, Q-021 (observed 5.0.0.1223, B52; the single-device Move does show an editable Device Name).
+
+### TC-DEVSET-066 | resolved
+E: 1. In the bulk dialog "Target Singular" offers only "None" for a destination project without Targets; after "Save" the moved devices show no Target Singular and no warning appeared.
+N: Clarification: CLAR-DEVSET-001, Q-022 (observed 5.0.0.1223, B52, B36; warning requirement BA-open).
+
+### TC-DEVSET-095 | resolved
+E: 1. After the confirmation "Delete" the device stays in the list with Status "Deleted" and the name "AI_QA_TEST_DEVSET_DELETE_64 - Deleted MM/DD/YYYY" (for example "- Deleted 11/28/2026"); the All Devices count and the type card count do not decrease. A Camera is the exception: it disappears from the list (see Note).
+N: Clarification: CLAR-DEVSET-001, Q-027. Observed on Plus (QA, build 5.0.0.1232) for a Smartwatch: "AI_QA_TEST_DEVSET_WCH_TGT - Deleted 11/28/2026", Status Deleted, count unchanged; also SRA, Collect, v40 Trackers (B80, B83, B84). Camera on QA 1232 and v40 disappears from the list after Delete (the cause, device type or display, is BA-open); use a non-Camera device for this case.
+
+### TC-DEVSET-038 | keep
+E: 1. NEEDS CLARIFICATION: Q-017. Observed 5.0.0.1223 (B40): "Save" stays enabled, the server answers 400, no error or toast appears, the form returns to a clean state and a reload shows the previous value. The approved feedback is missing; the silent failure is a defect candidate (not yet in ADO).
+
+### TC-DEVSET-047 | keep
+E: 1. The CSV is UTF-16 with 34 columns, Fixed Asset ID in column 4. NEEDS CLARIFICATION: Q-020, Q-029. Observed 5.0.0.1223 (B43): Device Type of a Smartwatch is "Smartwatchs" while the UI shows "Smartwatches"; the approved export label and encoding are missing.
+
+### TC-DEVSET-054 | keep
+E: 1. NEEDS CLARIFICATION: Q-028. Observed (B30): for a name equal to another device, "Save" is disabled and no error label appears; for the device's own current name "Save" stays enabled (B57). The approved message is missing.

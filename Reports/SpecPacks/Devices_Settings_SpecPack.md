@@ -538,3 +538,17 @@ Không tạo thật (cùng dialog, giá trị đã đọc ở B64, B66, B67): Pr
 ### Knowledge delta (vòng 8d)
 - NEW: Archive and New Copy (3 bước, project khoá, tên theo Date Format), Delete là xoá mềm (tên `- Deleted MM/DD/YYYY`, trạng thái Deleted), bulk Delete cần gõ "Delete", Camera biến mất khỏi list khi Delete bulk, tạo thật theo từng điều kiện Targets và Require.
 - CONFIRMS: R10 (Fixed Asset ID bắt buộc khi Require On, Next khóa), R12 (Targets Off không chặn tạo device).
+
+## Vòng 9 (2026-11-28, build 5.0.0.1232): Q-030, Q-027 trên Plus, Receiver Move với Archive
+Môi trường QA https://qaweb360plus.360awareqa.com/, build đọc ở Avatar > About 5.0.0.1232 (trước đó 1224). User cho phép Archive, Save, Delete thật.
+
+| ID | Thao tác | Kết quả | Nguồn |
+|---|---|---|---|
+| B85 | Plus: row menu > More Options > **Archive** trên Camera Active `AI_QA_TEST_DEVSET_CAMRTMPS_20261126` | Hộp **"Archive and New Copy"** 3 bước: Confirm (gõ `Archive`, Next disabled tới khi gõ), Details (Archive Name mặc định `<tên> - Archived 2026/11/28`, theo Date Format của QA), Access (danh sách project, project hiện tại **chọn sẵn và khoá**, nút **"Archive and Create Copy"** enabled). Sau khoảng 10 giây: bản mới `<tên>` Active, bản cũ `<tên> - Archived 2026/11/28` Archived, All Devices 7 thành 8. Giống Collect (B82). Trả lời Q-030 | [UI 1232] |
+| B86 | Plus: menu hàng của device **Archived** (Camera) | Chỉ **Tags** và **More Options > Delete** (không có Merge như B31, không có Reports); chưa rõ do loại device hay đổi build | [UI 1232] |
+| B87 | Plus: **Delete thật** bản Archived của Camera (Confirm "You are deleting device ...", Delete) | Camera **biến mất khỏi list** (All Devices 8 thành 7, Cameras 8 thành 7), không có dòng Deleted. Khớp Camera ở v40 (B84) | [UI 1232] |
+| B88 | Plus: **Delete thật** Smartwatch Active `AI_QA_TEST_DEVSET_WCH_TGT` | **Xoá mềm**: dòng còn trong list tên `AI_QA_TEST_DEVSET_WCH_TGT - Deleted 11/28/2026`, Status **Deleted** (đỏ), Fixed Asset ID còn, số thẻ Smartwatches giữ 6. Trả lời Q-027 cho Plus; Camera là ngoại lệ | [UI 1232] |
+| B89 | Plus: Move **Receiver đơn lẻ** `AI_QA_TEST_DEVSET_RCV_20261126` với Archive (bước Access: project hiện tại, Device Name mặc định `..._Receiver`), Save | Dialog **treo**: spinner, Cancel và Save disabled, 63 giây không đóng. Sau reload: Receiver **không đổi** (Active, cùng project), **không có bản Archived, không có device mới**. Tái hiện lỗi 164073 cho Receiver đơn lẻ trên 1232 | [UI 1232] |
+| B90 | ADO 164073 | Đã comment (2 ảnh annotated, build 1232): hang không riêng bulk mà do Receiver; không đổi field nào (State New, Found In 1223) | [ADO 2026-11-28] |
+
+**Đã đổi trong môi trường:** QA (không đổi setting): 1 Archive (CAMRTMPS), 2 Delete (Camera archived, Smartwatch WCH_TGT). Receiver RCV vẫn Active (move không hoàn tất). Residue: bản Camera Active mới `AI_QA_TEST_DEVSET_CAMRTMPS_20261126`, các bản Archived còn lại.
