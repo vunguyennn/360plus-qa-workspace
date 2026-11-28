@@ -59,3 +59,12 @@ Tổng 24 câu (15 nhóm A + 9 nhóm B), mỗi Q một lần.
 1. Q-030 (Plus Archive and New Copy): được mở dialog Archive trên device Plus rồi Cancel (đọc, không lưu) không? Q-027 trên QA URL: có cho tạo device `AI_QA_TEST_` rồi Delete không?
 2. Q-017 và Q-028 là ứng viên lỗi (UI im lặng). Báo bug mới hay chờ BA?
 3. Q-016: bổ sung comment vào bug 164073 về Receiver?
+
+## Cập nhật 2026-11-28 (build 5.0.0.1232, QA URL; user cho phép Archive, Save, Delete)
+| Q | Kết quả mới | Trạng thái |
+|---|---|---|
+| Q-030 | Plus có hộp **Archive and New Copy** (Confirm gõ `Archive`, Details Archive Name `<tên> - Archived 2026/11/28`, Access với project hiện tại chọn sẵn và khoá, nút "Archive and Create Copy"). Sau khoảng 10 giây: bản mới Active, bản cũ Archived. Giống Collect. (B85) | ANSWERED-OBS |
+| Q-027 | Plus: Smartwatch Delete là **xoá mềm** (`... - Deleted 11/28/2026`, Status Deleted, số thẻ giữ nguyên). **Camera biến mất khỏi list** sau Delete (cùng hành vi v40). (B87, B88) | ANSWERED-OBS (Camera: nguyên nhân OPEN) |
+| Q-016 | Move có archive **Receiver đơn lẻ** treo 63 giây trên 1232, sau reload device không đổi, không có bản Archived. Đã comment vào bug 164073 (2 ảnh annotated), không đổi field. (B89, B90) | KEPT-REQ |
+
+Workbook: `Devices_Settings_Test_Cases_V3_5_Round2.xlsx` (14 case sửa, 97 case, validator 39/39 PASS, Need Verification 4). Revisions: `DEVSET_Round2_revisions.txt`.
