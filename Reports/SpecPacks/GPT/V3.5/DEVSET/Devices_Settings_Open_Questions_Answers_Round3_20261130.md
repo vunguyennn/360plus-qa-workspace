@@ -61,3 +61,9 @@
   - **164112** Move có archive: kiểm tra tên trùng phụ thuộc list đang tải, server nhận hai thiết bị Active cùng tên. Parent 139815, Related 152225.
   - Cả hai: State New, assign Vu Nguyen, Sprint 256 - 1123, Found In 5.0.0.1238, Priority 2, Severity 3 - Medium, tag Vu Nguyen, ảnh annotated nhúng inline (3 và 2 ảnh, HTTP 200). Evidence: `Reports\Evidence_DEVSET_20261130\`.
   - Ghi chú trung thực trong 164112: ảnh dialog dùng tên Receiver Active làm tên trùng (hủy, không Save); ảnh kết quả là của ca Camera.
+
+## Cập nhật Round 4 (2026-11-30): probe list Devices, thêm TC-DEVSET-101..109
+- Probe chỉ đọc trên QA build 1238 (Spec Pack Vòng 10, B98-B104): search list không khớp Fixed Asset ID, column chooser (ẩn/hiện, nhớ qua reload), sort hai trạng thái không phân biệt hoa thường, panel Filter không có nhóm Fixed Asset ID.
+- Workbook `Devices_Settings_Test_Cases_V3_5_Round4.xlsx`: 109 case (100 cũ giữ nguyên + 9 mới: 101-103 search, 104-106 column chooser, 107-108 sort, 109 filter panel), validator 39/39 PASS.
+- **Q-031** (BA): search list và Smart Search có cần tìm theo Fixed Asset ID không? **Q-032** (BA): có cần nhóm lọc Fixed Asset ID trong panel Filter không? Expected của 101, 103, 106, 109 ghi hành vi hiện tại kèm NEEDS CLARIFICATION.
+- 101, 102, 107, 108 cần fixture synthetic (Setup pending, chưa tạo); 103-106, 109 chỉ đọc hoặc chỉ đổi cột được nhớ (đã khôi phục).

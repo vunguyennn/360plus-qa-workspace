@@ -1,0 +1,214 @@
+﻿# Add-on source for TC-DEVSET-101.. (Claude, 2026-11-30). Built by knowledge/tools/build_tc_xlsx.ps1 (START: 101), merged by merge_tc_xlsx.ps1.
+# Evidence: Spec Pack Vòng 10 (B98-B104), QA build 5.0.0.1238. CLAR-DEVSET-001: Expected = current behaviour, observed not BA-approved.
+PREFIX: TC-DEVSET-
+SPEC: Devices_Settings_SpecPack.md
+START: 101
+MACRO: @list = Click "Manage" in the application navigation. || Click "Devices". || Click the "All Devices" card above the list.
+
+@@ Devices list - Search: the rows below contain the Devices list Search test cases (list search box and Fixed Asset ID)
+
+## Medium | Filter | Verify the Devices list search box returns no results for a Fixed Asset ID value
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (synthetic; To be prepared)
+C: Targets On; Active synthetic device has Fixed Asset ID AI_QA_TEST_FAID_LIST_101 (its name differs from the Fixed Asset ID).
+I: Search text = AI_QA_TEST_FAID_LIST_101.
+U: QA-owned synthetic device To be prepared; Cleanup: clear the search box.
+S: @list
+S: Click the "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial" input.
+S: Type "AI_QA_TEST_FAID_LIST_101".
+E: 1. The list shows the empty state "No results found" with the text "Try adjusting your search or filter options to find what you're looking for." and a "Clear Filters" button.
+E: 2. Each device-type card (All Devices, Cameras, Emitters, Receivers, Smartphones, Smartwatches, Trackers) shows 0 and the export button is disabled.
+E: 3. NEEDS CLARIFICATION: Q-031 (whether the list search must also match Fixed Asset ID).
+Src: B99, B98, B47 | Vòng 10 (B98, B99), Q-018
+AE: 1=B99; 2=B99; 3=Q-031
+Ph: 3
+B: O
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Exact-value search on a prepared device gives a deterministic empty state and card counts.
+Sc: Direct impact
+Q: Q-031
+CL: Clear the search box; no data changed.
+
+## Medium | Filter | Verify the Devices list search box finds a device by name and shows its Fixed Asset ID
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (synthetic; To be prepared)
+C: Targets On; Active synthetic device named AI_QA_TEST_DEVSET_LISTSEARCH_101 has Fixed Asset ID AI_QA_TEST_FAID_LIST_101; the Fixed Asset ID column is shown.
+I: Search text = AI_QA_TEST_DEVSET_LISTSEARCH_101.
+U: Same prepared device as the previous case; Cleanup: clear the search box.
+S: @list
+S: Click the "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial" input.
+S: Type "AI_QA_TEST_DEVSET_LISTSEARCH_101".
+E: 1. The list shows the rows whose Device Name contains the search text; the row of the prepared device shows "AI_QA_TEST_FAID_LIST_101" in the "Fixed Asset ID" column.
+E: 2. The device-type cards recount to the matching rows only (the All Devices card equals the number of listed rows).
+Src: B99 | Vòng 10 (B99)
+AE: 1=B99; 2=B99
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Name match on a prepared device and the card counts are readable from the list DOM.
+CL: Clear the search box; no data changed.
+
+## Low | UI | Verify the Devices list search box placeholder names the searchable fields
+R: Not applicable - read-only UI
+C: Manage > Devices.
+I: None.
+U: Read-only inspection; Cleanup: None.
+S: @list
+S: Read the placeholder of the list search input above the grid.
+E: 1. The placeholder reads "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial"; it does not name Fixed Asset ID.
+E: 2. NEEDS CLARIFICATION: Q-031 (whether Fixed Asset ID must be added to the searchable fields and the placeholder).
+Src: B98 | Vòng 10 (B98)
+AE: 1=B98; 2=Q-031
+Ph: 3
+B: O
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: The placeholder text is a static attribute read directly from the input.
+Q: Q-031
+CL: None - read-only.
+
+@@ Devices list - Column chooser: the rows below contain the Devices list Column chooser test cases (Fixed Asset ID column visibility and persistence)
+
+## Medium | UI | Verify the column chooser lists Fixed Asset ID and Target Singular as selectable columns
+R: Not applicable - read-only UI
+C: Manage > Devices; Targets On. The tick state of each column is the user's remembered choice, not a default.
+I: None.
+U: Read-only inspection (do not change any tick); Cleanup: Cancel the menu.
+S: @list
+S: Click the column chooser icon at the right end of the grid header.
+S: Read the entries of the menu and note which ones are ticked.
+S: Click "Cancel".
+E: 1. The menu offers "Select All", "Cancel" and "OK", and one tick box per column in the order Device Name, Device Type, Status, Fixed Asset ID, Target Singular, Device Template, Home Screen, App Name.
+E: 2. "Fixed Asset ID" and "Target Singular" are each a separate selectable entry (37 entries in the 5.0.0.1238 QA list).
+Src: B100 | Vòng 10 (B100)
+AE: 1=B100; 2=B100
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu entry labels and order are deterministic DOM text.
+CL: None - read-only (Cancel).
+
+## High | UI | Verify unticking Fixed Asset ID in the column chooser hides only that column and ticking it restores it
+R: Not applicable - remembered view state of the tester
+C: Manage > Devices; Fixed Asset ID and Target Singular ticked (record the original ticks before the case).
+I: Fixed Asset ID = unticked, then ticked again.
+U: Changes only the remembered column choice; Cleanup: tick Fixed Asset ID again, click "OK", reload and re-read the ticks.
+S: @list
+S: Click the column chooser icon at the right end of the grid header.
+S: Untick "Fixed Asset ID" and click "OK".
+S: Read the grid header.
+S: Click the column chooser icon, tick "Fixed Asset ID" and click "OK".
+S: Read the grid header.
+E: 1. After the first "OK" the "Fixed Asset ID" header and its cells are no longer shown; "Target Singular" and the other ticked columns are still shown.
+E: 2. After the second "OK" the "Fixed Asset ID" column is shown again, and no column is left unticked in the chooser.
+Src: B101 | Vòng 10 (B101)
+AE: 1=B101; 2=B101
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header labels are deterministic DOM text after each OK.
+SR: Priority High; the column chooser is the user-controlled way to show or hide the Fixed Asset ID field in the list.
+CL: Tick Fixed Asset ID again and click OK; reload and re-read that no entry is unticked.
+
+## Medium | Functional | Verify the hidden Fixed Asset ID column choice survives a page reload
+R: Not applicable - remembered view state of the tester
+C: Manage > Devices; Fixed Asset ID ticked at the start (record the original ticks).
+I: Fixed Asset ID = unticked, then page reload.
+U: Changes only the remembered column choice; Cleanup: tick Fixed Asset ID again, click "OK", reload and re-read.
+S: @list
+S: Click the column chooser icon, untick "Fixed Asset ID" and click "OK".
+S: Reload the page (navigate to Manage > Devices again) and wait until the list is loaded.
+S: Read the grid header.
+S: Click the column chooser icon, tick "Fixed Asset ID" and click "OK".
+E: 1. After the reload the "Fixed Asset ID" column is still hidden and the other column ticks and the items per page are unchanged.
+E: 2. NEEDS CLARIFICATION: whether the choice must also follow the user to another browser or device (only the same browser reload was observed; storage appears to be browser-side).
+Src: B101 | Vòng 10 (B101)
+AE: 1=B101; 2=B101
+Ph: 3
+B: O
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Reload and header read are deterministic when the loaded list is awaited.
+CL: Tick Fixed Asset ID again, click OK, reload and re-read that every column is ticked.
+
+@@ Devices list - Sort: the rows below contain the Devices list Sort test cases (Fixed Asset ID column)
+
+## Medium | Functional | Verify sorting the Fixed Asset ID column toggles ascending and descending and sorts one column at a time
+R: Device; AI_QA_TEST_DEVSET_SORT_A_101 (with Fixed Asset ID AI_QA_TEST_FAID_SORT_A) and AI_QA_TEST_DEVSET_SORT_B_101 (no Fixed Asset ID) (synthetic; To be prepared)
+C: Targets On; the list is searched by "AI_QA_TEST_DEVSET_SORT" so exactly these two devices are listed; the Device Name column is the active sort (remembered, record it).
+I: Sort = Fixed Asset ID header clicked three times.
+U: Two QA-owned synthetic devices To be prepared; Cleanup: click the Device Name header until ascending, clear the search box.
+S: @list
+S: Click the search input and type "AI_QA_TEST_DEVSET_SORT".
+S: Click the "Fixed Asset ID" header once and wait about 5 seconds; record the row order.
+S: Click the "Fixed Asset ID" header again and wait about 5 seconds; record the row order.
+S: Click the "Fixed Asset ID" header a third time and wait about 5 seconds; record the row order.
+E: 1. After the first click the header shows ascending and the device without a Fixed Asset ID is listed before the device with "AI_QA_TEST_FAID_SORT_A".
+E: 2. After the second click the header shows descending and the device with "AI_QA_TEST_FAID_SORT_A" is listed first; after the third click the sort is ascending again (two states, no unsorted step).
+E: 3. The Device Name header no longer shows a sort indicator while Fixed Asset ID is sorted.
+Src: B102 | Vòng 10 (B102)
+AE: 1=B102; 2=B102; 3=B102
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: The header aria-sort value and the row order are readable once the 3 to 5 second reload settles.
+CL: Click the Device Name header until it shows ascending; clear the search box.
+
+## Low | Functional | Verify Fixed Asset ID sorting ignores letter case
+R: Device; three synthetic devices AI_QA_TEST_DEVSET_SORTCASE_C1/C2/C3_101 with Fixed Asset ID AI_QA_TEST_FAID_SORT_c, AI_QA_TEST_FAID_SORT_B and AI_QA_TEST_FAID_SORT_A (synthetic; To be prepared)
+C: Targets On; the list is searched by "AI_QA_TEST_DEVSET_SORTCASE" so exactly these three devices are listed.
+I: Sort = Fixed Asset ID descending.
+U: Three QA-owned synthetic devices To be prepared; Cleanup: click the Device Name header until ascending, clear the search box.
+S: @list
+S: Click the search input and type "AI_QA_TEST_DEVSET_SORTCASE".
+S: Click the "Fixed Asset ID" header until it shows descending and wait about 5 seconds.
+S: Read the Fixed Asset ID values from the first row down.
+E: 1. The values are listed AI_QA_TEST_FAID_SORT_c, AI_QA_TEST_FAID_SORT_B, AI_QA_TEST_FAID_SORT_A (alphabetical, letter case ignored).
+Src: B103 | Vòng 10 (B103)
+AE: 1=B103
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Three prepared values give a deterministic descending order once the sort settles.
+Sc: Edge
+X: Derivation: on the shared 1222-row Smartphones list (5.0.0.1238) the descending order placed "TT" between "Vu Fixed Asset" and "Track Moto" and kept "Test 123", "Test", "test" together (B103); the prepared values apply the same rule. Values starting with a digit were not seen in that sample.
+CL: Click the Device Name header until ascending; clear the search box.
+
+@@ Devices list - Filter panel: the rows below contain the Devices list Filter panel test cases (groups offered and Fixed Asset ID)
+
+## Low | UI | Verify the Devices Filters panel offers no Fixed Asset ID group
+R: Not applicable - read-only UI
+C: Manage > Devices; Smartphones card selected; Targets On.
+I: None.
+U: Read-only inspection; Cleanup: close the panel.
+S: @list
+S: Click the "Smartphones" card above the list.
+S: Click "Filter" at the top right of the Devices screen.
+S: Read the group titles and the chips of each group.
+S: Click "Filter" again to close the panel.
+E: 1. The Filters panel shows the groups Created (date range), Last Reported ("Less than...", "More than..."), Status (Active, Inactive, Archived, Deleted), Shared & Forwarded (Forwarded, Shared) and Assignment (Assigned, Unassigned).
+E: 2. No group filters by Fixed Asset ID or Target Singular.
+E: 3. NEEDS CLARIFICATION: Q-032 (whether a Fixed Asset ID filter is required; the panel of the other device-type cards was not compared).
+Src: B104 | Vòng 10 (B104)
+AE: 1=B104; 2=B104; 3=Q-032
+Ph: 3
+B: O
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Group titles and chip labels are static text in the Filters panel.
+Q: Q-032
+CL: Close the panel; no filter applied.
+
