@@ -2391,5 +2391,14 @@ Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend 
 .claude/skills/qa-testcase-author/SKILL.md	59	Phase 5 - Close
 .claude/skills/qa-testcase-author/SKILL.md	69	Reference runs
 .claude/skills/qa-testcase-author/SKILL.md	73	Option-combination matrix (added 2026-11-20, CS-019)
+.claude/skills/qa-testcase-review/SKILL.md	6	QA Test-case Review (coverage + real CRUD + clear Expected Results)
+.claude/skills/qa-testcase-review/SKILL.md	11	Phase 0 - Intake (read once, cheap)
+.claude/skills/qa-testcase-review/SKILL.md	20	Phase 1 - Impacted areas (every surface has cases)
+.claude/skills/qa-testcase-review/SKILL.md	29	Phase 2 - CRUD is real (Save, not Cancel)
+.claude/skills/qa-testcase-review/SKILL.md	48	Phase 3 - Expected Results are clear
+.claude/skills/qa-testcase-review/SKILL.md	57	Phase 4 - Other completeness checks
+.claude/skills/qa-testcase-review/SKILL.md	67	Phase 5 - Report
+.claude/skills/qa-testcase-review/SKILL.md	78	Reply (Vietnamese, result first)
+.claude/skills/qa-testcase-review/SKILL.md	81	Pitfalls
 .claude/skills/qa-testcase-run/SKILL.md	6	QA Test Case Run
 .claude/skills/qa-ui-layout-probe/SKILL.md	6	QA UI Layout Probe
