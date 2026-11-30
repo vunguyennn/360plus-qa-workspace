@@ -104,9 +104,9 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed); 
 |---|---|---|---|
 | Create + **Save** | Workspace chưa có key (blank): nhập 64 hex, Save | Save có spinner (R7), không toast; reload đúng key; Edit Record "None -> key" trong Audit; template Workspace Default lưu được sau đó | **Đã probe** blank 1238 (B15, B18, B21). Forward Device dùng key: NOT PROBED |
 | Read | Mở panel; reload; mở lại; xem S2-S5, S7 | Hiển thị đúng key đã lưu mọi nơi; key hiện chữ rõ trên panel (Q7) | Panel và S2-S5 đã đọc (1238); S6-S9 NOT PROBED |
-| Update + **Save** | Đổi sang key 64 hex khác, Save; thử 65+ ký tự | Reload đúng giá trị; forward "Workspace Default" đã có dùng key mới hay giữ key cũ (Q9) | **NOT PROBED** (cần go-ahead; nếu làm trên QA phải ghi key gốc, Save lại key gốc, đọc lại, ghi ledger theo rule settings-probe-restore) |
-| Delete / xóa key | Không có nút Xóa; xóa trống làm mất Save | Không xóa được key (B2) | UI đã đọc; có cho xóa không là Q3 |
-| Save thất bại | Server lỗi, mất mạng, nhiều admin cùng sửa | Form giữ dirty, có thông báo | **NOT PROBED** (không có chuỗi lỗi trong i18n) |
+| Update + **Save** | Đổi sang key 64 hex khác, Save; thử 65 và 1000 ký tự | Reload đúng giá trị; mỗi Save thêm 1 dòng Audit (cũ -> mới); forward "Workspace Default" đã có dùng key mới hay giữ key cũ (Q5) | **Đã probe** blank 1238 (B16, B17, B21): 64, 65, 1000 đều lưu được. Tác động lên forward đang chạy NOT PROBED |
+| Delete / xóa key | Không có nút Xóa; xóa trống làm mất Save | **Không xóa được key** qua UI (B2). Hệ quả: blank workspace không thể trở lại "chưa có key" (RESIDUE) | UI đã đọc; có cho xóa không là Q3 |
+| Save thất bại | Server lỗi, mất mạng, nhiều admin cùng sửa | Form giữ dirty, có thông báo | **NOT PROBED** (không giả lập được lỗi server; i18n không có chuỗi lỗi). Chỉ thấy lỗi của template (B14) |
 | Cancel đối chứng | B7, B8, B9 | Giá trị trở về key đã lưu | Đã probe (1238) |
 Save mỗi hàng cần case chạy thật, reload và mở lại; Cancel-only không đủ.
 
