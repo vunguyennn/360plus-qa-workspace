@@ -111,3 +111,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-30: 5.0.0.1238 (Claude, Avatar > About, QA URL; unchanged; Devices open questions Round 3 probes, account Vu Nguyen Testing User 23).
 - 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, QA URL; previous 1238 read earlier the same day; changed between the Devices list probe, Spec Pack Vong 10, and the fixture run; account Vu Nguyen Testing User 23).
 - 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, QA URL; unchanged; rerun of TC-DEVSET-101, 107, 108).
+- 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, QA URL; previous read in this session 1238; Encryption Key Spec Pack round 3 read-only probe, account Vu Nguyen Testing User 23).

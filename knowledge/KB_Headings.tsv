@@ -1796,14 +1796,15 @@ Reports/SpecPacks/Encryption_Key_SpecPack.md	88	Vòng 2: blank workspace https:/
 Reports/SpecPacks/Encryption_Key_SpecPack.md	102	3B. CRUD matrix
 Reports/SpecPacks/Encryption_Key_SpecPack.md	113	4. Business logic and rules
 Reports/SpecPacks/Encryption_Key_SpecPack.md	123	5. UX / layout
-Reports/SpecPacks/Encryption_Key_SpecPack.md	126	6. Open questions (gửi BA)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	142	7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	159	8. Coverage checklist
-Reports/SpecPacks/Encryption_Key_SpecPack.md	162	9. Test case candidates
-Reports/SpecPacks/Encryption_Key_SpecPack.md	188	10. QA knowledge
-Reports/SpecPacks/Encryption_Key_SpecPack.md	199	Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	213	Vòng 2 — probe blank (2026-11-30, build 1238, Save thật)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	224	Knowledge delta
+Reports/SpecPacks/Encryption_Key_SpecPack.md	135	6. Open questions (gửi BA)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	152	7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	169	8. Coverage checklist
+Reports/SpecPacks/Encryption_Key_SpecPack.md	172	9. Test case candidates
+Reports/SpecPacks/Encryption_Key_SpecPack.md	198	10. QA knowledge
+Reports/SpecPacks/Encryption_Key_SpecPack.md	209	Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	223	Vòng 2 — probe blank (2026-11-30, build 1238, Save thật)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	234	Vòng 3 — probe QA chỉ đọc (2026-11-30, build 5.0.0.1240; build đổi từ 1238 trong ngày, các kết quả vòng 1 ghi 1238 chưa chạy lại)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	244	Knowledge delta
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)
@@ -1850,6 +1851,7 @@ Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	48	Cần bạn
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	57	Cập nhật 2026-11-30 (sau yêu cầu: sửa workbook + tạo bug)
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	65	Cập nhật Round 4 (2026-11-30): probe list Devices, thêm TC-DEVSET-101..109
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	71	Cập nhật Round 4b (2026-11-30, build 1240): fixture và Expected thật cho 101, 102, 107, 108
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	1	Answers — Open Questions Devices Settings (V3.5)
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	8	Tóm tắt
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	19	A. Câu hỏi gắn với test case
@@ -2201,6 +2203,7 @@ Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	102	5. 
 Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	114	6. Data
 Reports/Task_163581_Timezone/UTC_Locations_Results_Alberta_2026-11-10.md	118	7. Filing (2026-11-10, on the user's request)
 Reports/Task_163871_Add_Entry_Labels_20261117.md	1	Task 163871 (PLUS-6418) Save -> Add Entry : acceptance test
+Reports/TC-DEVSET_101_107_108_Run_20261130.md	1	Run: TC-DEVSET-101, 107, 108 (steps with "clear any text already in the box") — 2026-11-30
 Reports/TC-PROJECT-NOTES-042_Retest_20261126.md	1	TC-PROJECT-NOTES-042 — Export multiple Notes with the same Title (run 2026-11-26)
 Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	1	Rule — Azure DevOps Bugs (authoritative)
 Workspace/backup_2026-10-29/startup/azure-devops-bugs.md	8	Prohibited
