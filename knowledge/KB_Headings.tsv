@@ -39,6 +39,7 @@ knowledge/360Plus_Impacted_Areas_Map.md	185	Broadcast Event dialog shared with B
 knowledge/360Plus_Impacted_Areas_Map.md	189	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
 knowledge/360Plus_Impacted_Areas_Map.md	196	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
 knowledge/360Plus_Impacted_Areas_Map.md	199	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	202	Date & Time Spec Pack revision 2026-11-30
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -53,6 +54,7 @@ knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md
 knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	10	Date và Time
 knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	19	Probe Date & Time — OBSERVED UI 5.0.0.1219, 2026-11-26
 knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	30	Các cấu hình cần ghi lại khi test
+knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	62	Spec Pack revision 2026-11-30 (SOURCE: Date_Time_SpecPack.md)
 knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	1	Dashboards và framework điều khiển widget
 knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	9	Layout và availability
@@ -1737,6 +1739,12 @@ Reports/SpecPacks/Date_Time_SpecPack.md	534	Knowledge delta — Project Rules, W
 Reports/SpecPacks/Date_Time_SpecPack.md	539	Knowledge delta — Target DOB và Files, 2026-11-26
 Reports/SpecPacks/Date_Time_SpecPack.md	544	Knowledge delta — đối chiếu Target và Project Files
 Reports/SpecPacks/Date_Time_SpecPack.md	549	Knowledge delta — YYYY-MM-DD trên blank
+Reports/SpecPacks/Date_Time_SpecPack.md	554	Revision control — handoff 2026-11-30
+Reports/SpecPacks/Date_Time_SpecPack.md	556	Coverage worklist status
+Reports/SpecPacks/Date_Time_SpecPack.md	572	Structure worklist status
+Reports/SpecPacks/Date_Time_SpecPack.md	585	Appendix P — canonical anchor index
+Reports/SpecPacks/Date_Time_SpecPack.md	598	Knowledge delta — authoritative revision 2026-11-30
+Reports/SpecPacks/Date_Time_SpecPack.md	605	Open questions formalized
 Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	1	Handoff cho Codex: hoàn thiện Spec Pack Settings > General > Date & Time
 Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	8	1. Kết luận review
 Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	12	2. Danh sách việc (giữ nguyên ID khi báo cáo)
@@ -1879,6 +1887,14 @@ Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.m
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	53	Knowledge delta
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	58	Cần quyết định
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	63	Cập nhật 2026-11-28 (build 5.0.0.1232, QA URL; user cho phép Archive, Save, Delete)
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	1	Review test case TC-DEVSET Round 6 (2026-11-30)
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	10	1. Số liệu
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	17	2. Impacted areas
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	38	3. CRUD theo object
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	60	4. Findings
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	83	5. Case đề xuất bổ sung (để đưa vào `qa-testcase-author`, ID nối tiếp từ 114)
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	98	6. Open question mới phát sinh từ review
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	105	7. Đối chiếu với knowledge
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	1	GPT Rules V3: 360 Plus Test Case Writer
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	9	Contents
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	22	0. Team workflow
@@ -2098,16 +2114,17 @@ Reports/SpecPacks/Naming_Convention_SpecPack.md	66	2B. Impacted areas
 Reports/SpecPacks/Naming_Convention_SpecPack.md	84	3. Behavior
 Reports/SpecPacks/Naming_Convention_SpecPack.md	106	3A. Kết quả probe vòng 2 (v40, build 1240, 2026-11-30, user cho phép)
 Reports/SpecPacks/Naming_Convention_SpecPack.md	123	3C. Kết quả vòng 3 trên QA (build **5.0.0.1243**, 2026-11-30, user cho phép Save trên QA)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	135	3B. CRUD matrix (setting singleton)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	145	4. Business logic and rules
-Reports/SpecPacks/Naming_Convention_SpecPack.md	155	5. UX / layout
-Reports/SpecPacks/Naming_Convention_SpecPack.md	158	6. Open questions
-Reports/SpecPacks/Naming_Convention_SpecPack.md	178	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	189	8. Coverage checklist
-Reports/SpecPacks/Naming_Convention_SpecPack.md	192	9. Test case candidates
-Reports/SpecPacks/Naming_Convention_SpecPack.md	205	10. QA knowledge
-Reports/SpecPacks/Naming_Convention_SpecPack.md	216	Appendix P. Probe log (2026-11-30, build 1240)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	227	Knowledge delta
+Reports/SpecPacks/Naming_Convention_SpecPack.md	135	3D. Kết quả vòng 4 trên QA (build 5.0.0.1243, 2026-11-30 tối, user "tiếp tục làm những việc còn lại", chỉ 360 Plus)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	144	3B. CRUD matrix (setting singleton)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	154	4. Business logic and rules
+Reports/SpecPacks/Naming_Convention_SpecPack.md	164	5. UX / layout
+Reports/SpecPacks/Naming_Convention_SpecPack.md	167	6. Open questions
+Reports/SpecPacks/Naming_Convention_SpecPack.md	188	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	199	8. Coverage checklist
+Reports/SpecPacks/Naming_Convention_SpecPack.md	202	9. Test case candidates
+Reports/SpecPacks/Naming_Convention_SpecPack.md	215	10. QA knowledge
+Reports/SpecPacks/Naming_Convention_SpecPack.md	226	Appendix P. Probe log (2026-11-30, build 1240)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	237	Knowledge delta
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
