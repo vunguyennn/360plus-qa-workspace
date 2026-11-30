@@ -119,3 +119,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, QA URL; unchanged; Naming Convention Spec Pack probe, account Vu Nguyen Testing User 23; also read-only v41 and Save probe on v40).
 - 2026-11-30: 5.0.0.1243 (Claude, Avatar > About, QA URL; CHANGED from 1240 earlier today; Naming Convention Spec Pack round 3 Fixed Asset ID/Target probe, account Vu Nguyen Testing User 23).
 - 2026-11-30: 5.0.0.1246 (Claude, Avatar > About, Vu Blank v40 https://vublankv40.360awareqa.com/; Naming Convention Spec Pack round 5, account Vu Nguyen Testing User 23).
+- 2026-11-30: 5.0.0.1246 (Claude, Avatar > About, QA URL; CHANGED from 1243; re-check before filing bugs 164125-164128, Found In 5.0.0.1246).

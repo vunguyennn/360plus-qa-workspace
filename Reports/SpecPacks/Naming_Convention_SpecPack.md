@@ -184,16 +184,16 @@ Chưa đo. Pack Encryption Key P21 đo panel Naming Convention cùng x 344-1674 
 | Q5 | Đổi rồi đổi lại giá trị gốc: Save/Cancel có nên ẩn (form sạch)? | B3 | BA | |
 | Q6 | Save thành công có cần toast? (Devices panel cũng không có toast) | B13 | BA | |
 | Q7 | Có cần cảnh báo unsaved changes khi rời trang/mở panel khác? | B14, B15 | BA | |
-| Q8 | Save đổi Part kèm switch Unique thì Default Device Naming không cập nhật (B20). Lúc đó Move dùng preview cũ hay Part mới? | B12, B20, R12 | QA + Dev | Thu hẹp vòng 2: không do IMEI/Serial mà do Save kèm switch Unique. Ứng viên lỗi; chưa tạo bug (chờ user) |
+| Q8 | Save đổi Part kèm switch Unique thì Default Device Naming không cập nhật (B20). Lúc đó Move dùng preview cũ hay Part mới? | B12, B20, R12 | QA + Dev | Thu hẹp vòng 2: không do IMEI/Serial mà do Save kèm switch Unique. Ứng viên lỗi; chưa tạo bug (chờ user) **Bug 164125 (New, 2026-11-30, tái hiện trên 1246)** |
 | Q9 | Rename Off rồi On lại sau reload: Part cũ còn không? | CRUD Delete | QA | OBSERVED vòng 2 (B21): còn (Part lưu ẩn, Audit vẫn ghi khi đổi Part lúc Rename Off). BA xác nhận ý đồ |
 | Q10 | Fixed Asset ID có trong lựa chọn chỉ khi Portal Targets bật, hay theo Require Fixed Asset ID? (v41 thiếu cả hai) | L4, S9, S10 | BA | OBSERVED vòng 4 (B39): theo Portal Targets, không theo Require. BA xác nhận |
 | Q17 | Move bỏ Target (Alpha → None) không ghi Audit gỡ Target, và bước Access không điền sẵn Target hiện tại (B41). Đúng thiết kế? | R9, nhóm G | BA | |
-| Q18 | Sửa tên map element sang tên đang dùng khi Unique Map On: server trả 400 nhưng UI không báo và hiện như đã lưu (B47). Expected: chặn phía client và báo câu như Route ("The Name is already in use.") | R3, nhóm H | BA + Dev | Ứng viên lỗi, chưa tạo bug |
+| Q18 | Sửa tên map element sang tên đang dùng khi Unique Map On: server trả 400 nhưng UI không báo và hiện như đã lưu (B47). Expected: chặn phía client và báo câu như Route ("The Name is already in use.") | R3, nhóm H | BA + Dev | Ứng viên lỗi, chưa tạo bug **Bug 164128 (New, 2026-11-30, tái hiện trên 1246)** |
 | Q11 | i18n giữ khóa "Target ID" nhưng UI hiện tên Target của Portal ("Target Singular" trên QA). Đúng theo 141787? | U13 | BA | |
 | Q12 | Đổi U3 từ Off sang On khi đã có tên trùng: dữ liệu cũ xử lý thế nào (134538 New)? | Nhóm F | BA | |
-| Q13 | Câu báo trùng tên không thống nhất: New Tracker "Device Name is already in use.", New Camera và Move "The Device Name is already in use.", Route "The Name is already in use."; Device Details và New POI chỉ tô đỏ, không có câu (B23, B24, B29, B30). Chuẩn là gì? | Nhóm F, H | BA | |
+| Q13 | Câu báo trùng tên không thống nhất: New Tracker "Device Name is already in use.", New Camera và Move "The Device Name is already in use.", Route "The Name is already in use."; Device Details và New POI chỉ tô đỏ, không có câu (B23, B24, B29, B30). Chuẩn là gì? | Nhóm F, H | BA | **Bug 164126 (New, 2026-11-30): trên 1246 New POI và Device Details (Smartphone, QA) đã có câu báo; còn New Geofence không có câu, và chữ Tracker khác Camera/Move/Details** |
 | Q15 | Move: người dùng sửa tay Device Name rồi đổi Target thì tên tay bị ghi đè (B36). Có nên giữ tên tay? | R5, nhóm G | BA | |
-| Q16 | Audit ghi Target là khoá thô `targetID` (giá trị mới) và "Target Name" (giá trị cũ), Project/Subsite là "Project/Subsite Singular" (B37). Nhãn đúng phải là tên hiển thị (Target Singular / Project/Subsite)? Ứng viên lỗi | R9, nhóm E | BA + Dev | |
+| Q16 | Audit ghi Target là khoá thô `targetID` (giá trị mới) và "Target Name" (giá trị cũ), Project/Subsite là "Project/Subsite Singular" (B37). Nhãn đúng phải là tên hiển thị (Target Singular / Project/Subsite)? Ứng viên lỗi | R9, nhóm E | BA + Dev | **Bug 164127 (New, 2026-11-30, tái hiện trên QA 1246)** |
 | Q14 | Device đã trùng sẵn (tạo khi Off) sửa sang biến thể chữ thường của tên trùng thì không bị chặn khi On (B24a, giống bug 134538 New): đúng không? Map element có phải so với tên device (comment 134353 "across all Device and Map Element Types"; quan sát: không so, B28, B30)? | Q1, nhóm F, H | BA | |
 
 ## 7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
