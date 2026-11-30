@@ -129,18 +129,18 @@ Display ✔ · Default (blank Off) ✔ · Save then reload ✔ · Cancel ✔ · 
 | TC ID | Title | Links | Type | Priority |
 |---|---|---|---|---|
 | TC-MEDIA-001 | Panel Media Player hiển thị tiêu đề, mô tả, vị trí alphabet, đóng mặc định | U1, R2, B1 | Auto | Medium |
-| TC-MEDIA-002 | Workspace mới: Ultra Low Latency mặc định Off | U2, R4, L1 | Manual (blank) | High |
+| TC-MEDIA-002 | Workspace mới: Ultra Low Latency mặc định Off | U2, R4, L1 | Auto (cần workspace mới hoặc blank chưa đổi) | High |
 | TC-MEDIA-003 | Toggle hiện Save/Cancel, chưa lưu khi chưa Save | B2, B3, L4 | Auto | High |
 | TC-MEDIA-004 | Cancel trả về giá trị đã lưu | B5 | Auto | Medium |
 | TC-MEDIA-005 | Save Off → On, reload giữ On | B8, CRUD Create | Auto | High @smoke |
 | TC-MEDIA-006 | Save On → Off, reload giữ Off | B9, CRUD Delete | Auto | High @smoke |
-| TC-MEDIA-007 | Mỗi Save ghi Audit "Ultra Low Latency: Off => On" / "On => Off" | L5, R5, B11 | Manual | High |
+| TC-MEDIA-007 | Mỗi Save ghi Audit "Ultra Low Latency: Off => On" / "On => Off" | L5, R5, B11 | Auto (UI Audit) | High |
 | TC-MEDIA-008 | Toggle về giá trị cũ rồi Save (không đổi) | B4, B12, Q1 | Manual | Low (NEEDS CLARIFICATION) |
 | TC-MEDIA-009 | Dirty rồi rời panel/trang | B6, B7, Q2 | Manual | Low (NEEDS CLARIFICATION) |
-| TC-MEDIA-010 | On: camera RTMP/RTMPS xem được bằng WebRTC (Chrome) | R7, R8, S3 | Manual (cần camera live) | High |
-| TC-MEDIA-011 | Off: camera/collect phát bằng HLS | R7, S3, S6 | Manual | High |
-| TC-MEDIA-012 | Firefox: luôn HLS dù On | R6, S9 | Manual | Medium |
-| TC-MEDIA-013 | Live Link stream theo giá trị switch | S7 | Manual | Medium |
+| TC-MEDIA-010 | On: camera RTMP/RTMPS xem được bằng WebRTC (Chrome) | R7, R8, S3 | Manual (cần device/camera live; ngoài phạm vi automation) | High |
+| TC-MEDIA-011 | Off: camera/collect phát bằng HLS | R7, S3, S6 | Manual (cần device; ngoài phạm vi automation) | High |
+| TC-MEDIA-012 | Firefox: luôn HLS dù On | R6, S9 | Manual (cần stream live; ngoài phạm vi automation) | Medium |
+| TC-MEDIA-013 | Live Link stream theo giá trị switch | S7 | Manual (cần device; ngoài phạm vi automation) | Medium |
 | TC-MEDIA-014 | Role không có quyền Settings không sửa được | S10, Q7 | Manual | Medium |
 | TC-MEDIA-015 | Panel có trên SRA/Track/Collect/AFP và giá trị độc lập theo workspace | S11, L1 | Manual | Low |
 
@@ -152,7 +152,7 @@ Display ✔ · Default (blank Off) ✔ · Save then reload ✔ · Cancel ✔ · 
 | K3 | Test data | Camera QA "Vu Camera RTMPS Stream" (17603) hiện không có stream ("Waiting for stream to start.") | UI 1240, 2026-11-30 |
 | K5 | Environment | QA giá trị hiện tại **On** (team đặt); blank **Off** (= default theo 103378). Restore QA về On nếu có probe Save trên QA. | UI 1240 |
 | K6 | Cleanup | Blank đã Save lại Off, reload đọc lại Off. RESIDUE: 3 dòng Audit Media Player trên blank (không xoá được) | ledger 2026-11-30 |
-| K7 | Out of scope | Đo độ trễ, Wowza server | — |
+| K7 | Out of scope | Đo độ trễ, Wowza server. **Automation chỉ test được UI, không có device** (user 2026-11-30): automation phủ panel, Save/Cancel, reload, Audit (TC-MEDIA-001..009, 014, 015); các case player S3-S9 (TC-MEDIA-010..013) để Manual, cần device/stream live | user chat 2026-11-30 |
 
 ## Appendix P. Probe log (2026-11-30, build 1240)
 | ID | Kết quả | Anchor |
