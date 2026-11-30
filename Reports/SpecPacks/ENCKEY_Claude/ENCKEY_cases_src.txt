@@ -1,0 +1,1153 @@
+# Source for TC-ENCKEY suite (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1
+# Header: ## Priority | Type | Title ; R/C/I/U = Test Data fields ; S = step ; E = expected
+# Note keys: Src AE Ph B DS Rd AS AR SR CL Q X Sc
+# Q-### = Spec Pack section 6 Q1..Q15 (Q-001 = Q1, ...). Keys below are synthetic test values, not workspace keys.
+PREFIX: TC-ENCKEY-
+SPEC: Encryption_Key_SpecPack.md
+TOKEN: {ISO} = Isolated test workspace that already has a saved Encryption Key (for example the blank test workspace "vublankv40"); never Save the key on the shared QA workspace, other testers' Remote Server forwards use it
+TOKEN: {NOKEY} = Test workspace where no Encryption Key was ever saved (for example "vublankv41", kept keyless on purpose); a saved key cannot be cleared in the UI, so never Save a key there
+TOKEN: {REST} = Before step 1 note the key shown in "AES256 Encryption Key"; at the end type it back, click "Save", reload the page and confirm the field shows the noted key. Audit lines written by the Saves cannot be removed. Do not paste keys into tickets or chat.
+TOKEN: {K64} = 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+TOKEN: {K64L} = fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210
+TOKEN: {K64M} = 0123456789abcdef0123456789ABCDEF0123456789abcdef0123456789ABCDEF
+TOKEN: {K63} = 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDE
+TOKEN: {K65} = 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0
+TOKEN: {K63G} = 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEG
+TOKEN: {K1000} = 1000 characters: "0123456789ABCDEF" repeated 62 times followed by "01234567" (synthetic)
+TOKEN: {SRV} = Server "192.0.2.1" (documentation-only TEST-NET address, no real receiver), Port "9999", Maintain Connection "No", Format "XML"
+TOKEN: {FDEV} = AI_QA_TEST_ENCKEY_FWD_TRK
+TOKEN: {NDEV} = AI_QA_TEST_ENCKEY_NOKEY_TRK
+MACRO: @ek = Click "Settings" in the application navigation. || Click "General" in the Settings menu. || Click the "Encryption Key" panel header ("Manage encryption key for Device Forward") to expand it.
+MACRO: @tpl = Click "Settings" in the application navigation. || Click "Templates" in the Settings menu. || Click "Device Forward" ("Manage templates for device forward").
+MACRO: @newtpl = @tpl || Click the "+" (New Device Forward Template) button.
+MACRO: @rs = Select "Remote Server" in "Delivery Method". || Type "192.0.2.1" into "Server". || Type "9999" into "Port". || Select "No" in "Maintain Connection". || Select "XML" in "Format".
+MACRO: @rep = Click "Reports" in the application navigation. || Click "Device Forward" in the Reports & Analytics menu.
+MACRO: @aud = Click "Reports" in the application navigation. || Click "Record Management" under "Audit Logs".
+
+@@ Encryption Key panel - Display: the rows below contain the Display test cases (panel position and texts, expanded content with a saved key, empty state on a keyless workspace)
+
+## Medium | UI | Verify the General page lists the Encryption Key panel 4th with its title and description, collapsed on arrival
+R: Not applicable - read-only UI.
+C: QA workspace, Settings > General.
+I: None.
+U: Cleanup: None - read-only.
+S: Click "Settings" in the application navigation.
+S: Click "General" in the Settings menu.
+S: Look at the panel list without clicking any panel.
+E: 1. Nine panels are listed in this order: Alerts, Date & Time, Devices, Encryption Key, Media Player, Naming Convention, Phone Numbers, SMS, Units of Measure (Encryption Key is 4th).
+E: 2. The Encryption Key panel shows the title "Encryption Key" and the description "Manage encryption key for Device Forward".
+E: 3. The Encryption Key panel is collapsed.
+Src: U1, R2, P1 | sec 1, sec 2, Appendix P
+AE: 1=U1,R2,P1; 2=U1,U8; 3=U1
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Panel order and header texts are static DOM text; panel testid workspace-settings-general-encryption-key-panel is listed (U1).
+CL: None - read-only
+X: Observed on 5.0.0.1238 and 5.0.0.1240 (QA).
+
+## High | UI | Verify the expanded panel shows the saved key in the "AES256 Encryption Key *" field with no Cancel or Save button
+R: Not applicable - read-only UI.
+C: QA workspace, Settings > General; the workspace has a saved key (team-set value); panel not edited in this visit.
+I: None.
+U: Cleanup: None - read-only. Do not copy the key anywhere.
+S: @ek
+S: Look at the content of the Encryption Key panel.
+E: 1. The panel contains one text field labelled "AES256 Encryption Key *" that shows the saved key value.
+E: 2. No "Cancel" and no "Save" button is shown in the panel.
+E: 3. The key is shown as plain readable characters, not masked. NEEDS CLARIFICATION: Q-007 (is plain-text display of the key intended for every admin?).
+Src: U2, U3, U4, U5, R1, R3, B1, Q7 | sec 1, sec 2, sec 3, sec 6
+AE: 1=U3,R3,B1; 2=U4,U5,B1; 3=U3,B1,Q-007
+Ph: 1
+B: O
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Input and button testids are listed (U3-U5); button absence is a DOM count; masking is the input type attribute.
+SR: Priority High; this is the only place the workspace-wide AES256 key is read and edited, and plain-text exposure of a secret is a security risk.
+CL: None - read-only
+Q: Q-007
+X: Observed on 5.0.0.1238 (QA key has 67 hex characters, team-set value, not a default).
+
+## Medium | Functional | Verify a workspace with no saved key shows an empty field with no error and no Cancel or Save button
+R: Workspace; {NOKEY} (To be prepared).
+C: Settings > General of that workspace; no key ever saved.
+I: None.
+U: Workspace owner provides the keyless workspace. Cleanup: None - read-only; do not type in the field.
+S: Open the keyless test workspace in the browser.
+S: @ek
+S: Look at the "AES256 Encryption Key *" field without typing.
+E: 1. The "AES256 Encryption Key *" field is empty.
+E: 2. No error text is shown under the field.
+E: 3. No "Cancel" and no "Save" button is shown.
+Src: B13, U3, P11, B30 | sec 3, Appendix P
+AE: 1=B13,P11; 2=B13; 3=B13
+Ph: 1
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: DOM checks are deterministic, but automation needs a workspace that never had a key; once a key is saved the state cannot be restored.
+CL: None - read-only
+X: Observed on blank v40 (5.0.0.1238, before its first key) and new workspace v41 (5.0.0.1240).
+
+@@ Encryption Key panel - Validation: the rows below contain the Validation test cases (64 hex accepted, case variants, below 64, above 64, non-hex characters, whitespace and prefix, empty value, pasted line break)
+
+## High | Validation | Verify typing 64 uppercase hexadecimal characters shows Cancel and an enabled Save with no helper text
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Key = {K64} (synthetic, 64 characters).
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type the Input key into "AES256 Encryption Key *".
+S: Look at the field and the panel buttons.
+S: Click "Cancel".
+E: 1. "Cancel" is shown and "Save" is shown and enabled.
+E: 2. No helper text and no error text are shown under the field.
+Src: L1, B4, R7, U4, U5 | sec 2, sec 3, sec 4
+AE: 1=L1,B4,U4,U5; 2=B4,L3
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Typing a literal and reading button state is deterministic; Save testid workspace-settings-general-encryption-key-save-button is listed.
+SR: Priority High; the exact 64-hex value is the main valid input of the panel; Save must be available for it.
+CL: Cancel; nothing saved
+X: Observed on 5.0.0.1238.
+
+## Medium | Validation | Verify lowercase and mixed-case 64-character hexadecimal keys enable Save
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Key A = {K64L} (lowercase); Key B = {K64M} (mixed case).
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type Key A into "AES256 Encryption Key *".
+S: Look at the "Save" button.
+S: Select all text in the field and type Key B.
+S: Look at the "Save" button.
+S: Click "Cancel".
+E: 1. With Key A, "Save" is enabled and no helper text is shown.
+E: 2. With Key B, "Save" is enabled and no helper text is shown.
+Src: L2, B4 | sec 3, sec 4
+AE: 1=L2,B4; 2=L2,B4
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Two literal inputs and a button state; no external dependency.
+CL: Cancel; nothing saved
+X: Observed on 5.0.0.1238.
+
+## High | Validation | Verify a 63-character hexadecimal key keeps Save disabled
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Key = {K63} (63 characters).
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type the Input key into "AES256 Encryption Key *".
+S: Look at the field and the panel buttons.
+S: Click "Cancel".
+E: 1. "Cancel" is shown and "Save" is disabled.
+E: 2. The helper text "Key must be 64 hexadecimal characters." is shown under the field. NEEDS CLARIFICATION: Q-001 (build 5.0.0.1238 shows no helper text for short hex; Task 139193 asks for it on a wrong number of characters).
+Src: L1, L3, B3, R4, Q1 | sec 1, sec 3, sec 4, sec 6
+AE: 1=L1,B3; 2=R4,B3,Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Literal input and DOM state of button and mat-hint; deterministic.
+SR: Priority High; a key one character short is the most likely input mistake for a 64-hex AES256 key and must not be saved.
+CL: Cancel; nothing saved
+Q: Q-001
+X: Requirement (R4) is kept as the target for the helper text; observed build shows none (KEPT-REQ). One character ("A") gives the same result as 63 characters (B3).
+
+## Medium | Validation | Verify keys longer than 64 hexadecimal characters (65 and 1000) enable Save
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Key A = {K65}; Key B = {K1000}.
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type Key A into "AES256 Encryption Key *".
+S: Look at the "Save" button.
+S: Select all text in the field and paste Key B.
+S: Look at the "Save" button.
+S: Click "Cancel".
+E: 1. The field has no maximum length: Key A (65) and Key B (1000) are kept in full in the field.
+E: 2. Whether "Save" must be disabled above 64 characters: NEEDS CLARIFICATION: Q-002 (build 5.0.0.1238 enables Save for 65 and 1000 characters; the helper text says 64).
+Src: U3, L1, B4, Q2 | sec 2, sec 3, sec 4, sec 6
+AE: 1=U3,B4; 2=L1,B4,Q-002
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Field length and button state are deterministic DOM reads.
+CL: Cancel; nothing saved
+Q: Q-002
+X: Saving keys of 65 and 1000 characters is covered by TC-ENCKEY-020.
+
+## High | Validation | Verify a 64-character value ending with the non-hex letter "G" shows the helper text and disables Save
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Key = {K63G} (63 hex + "G").
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type the Input key into "AES256 Encryption Key *".
+S: Look at the field and the panel buttons.
+S: Click "Cancel".
+E: 1. The helper text "Key must be 64 hexadecimal characters." is shown under the field.
+E: 2. "Save" is disabled.
+Src: R5, R4, B5, U7, 139251, 139256 | sec 1, sec 2, sec 3, sec 7
+AE: 1=R4,R5,U7,B5; 2=R5,B5
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Literal input; hint text and button state are DOM reads.
+SR: Priority High; a non-hex key is unusable for AES256; regression of bugs 139251 and 139256 (Closed).
+CL: Cancel; nothing saved
+X: Observed on 5.0.0.1238 matches the requirement.
+
+## Medium | Validation | Verify special and non-Latin characters show the helper text and disable Save
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Value A = "!@#$"; Value B = "é中"; Value C = "ZZZ".
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type Value A into the field and look at the field and "Save".
+S: Select all text in the field and type Value B; look at the field and "Save".
+S: Select all text in the field and type Value C; look at the field and "Save".
+S: Click "Cancel".
+E: 1. For each of Value A, B and C the helper text "Key must be 64 hexadecimal characters." is shown.
+E: 2. For each of Value A, B and C "Save" is disabled.
+Src: R5, B5, U7 | sec 1, sec 2, sec 3
+AE: 1=R5,B5,U7; 2=R5,B5
+Ph: 6
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Three literal inputs and the same two DOM reads.
+CL: Cancel; nothing saved
+X: The three values share one processing path (non-hex); grouped as one rejection rule.
+
+## Medium | Validation | Verify spaces, a "0x" prefix and a hyphen are not trimmed and are rejected as non-hex
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Value A = " " + {K64} (leading space); Value B = "0x" + first 62 characters of {K64}; Value C = first 32 characters of {K64} + "-" + last 32 characters of {K64}.
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type Value A into the field and look at the field and "Save".
+S: Select all text in the field and type Value B; look at the field and "Save".
+S: Select all text in the field and type Value C; look at the field and "Save".
+S: Click "Cancel".
+E: 1. The field keeps the space, the "0x" and the hyphen as typed (no automatic trim).
+E: 2. For each value the helper text "Key must be 64 hexadecimal characters." is shown and "Save" is disabled.
+Src: B5, R5, U7 | sec 1, sec 2, sec 3
+AE: 1=B5; 2=R5,B5,U7
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Literal inputs and DOM reads; input value comparison shows whether trimming happened.
+CL: Cancel; nothing saved
+X: Observed on 5.0.0.1238.
+
+## Medium | Validation | Verify clearing the field shows the required error and removes the Cancel and Save buttons
+R: Not applicable - field cleared and restored by reload, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Field value = empty.
+U: Cleanup: reload the page (Cancel is not available in this state); nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Click outside the field.
+S: Look at the field and the panel buttons.
+S: Reload the page and expand the Encryption Key panel again.
+E: 1. The error "AES256 Encryption Key is required." is shown under the field.
+E: 2. Neither "Cancel" nor "Save" is shown while the field is empty.
+E: 3. After reload the field shows the saved key again.
+E: 4. Whether an admin can remove a saved key: NEEDS CLARIFICATION: Q-003 (no Delete control; empty value cannot be saved or cancelled).
+Src: U6, B2, R3, B9, Q3 | sec 2, sec 3, sec 3B, sec 6
+AE: 1=U6,R3,B2; 2=B2; 3=B9; 4=Q-003
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Error text and button absence are DOM reads; reload is scriptable.
+CL: Reload; nothing saved
+Q: Q-003
+X: CRUD Delete row of the pack: the key cannot be deleted through the UI on 5.0.0.1238.
+
+## Low | Validation | Verify a pasted key with a trailing line break is accepted without the line break
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Clipboard text = {K64} followed by one line break (prepare it in a text editor and copy it).
+U: Cleanup: Click "Cancel"; nothing saved.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Paste the clipboard text into the field.
+S: Look at the field and the "Save" button.
+S: Click "Cancel".
+E: 1. The field contains the 64 characters without the line break.
+E: 2. No helper text is shown and "Save" is enabled.
+Src: B6 | sec 3
+AE: 1=B6; 2=B6,L1
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Clipboard paste with a line break needs a paste event; the resulting value is a DOM read.
+CL: Cancel; nothing saved
+X: Observed on 5.0.0.1238 (single-line input drops the line break).
+
+@@ Encryption Key panel - Edit and Cancel: the rows below contain the Edit and Cancel test cases (Cancel restores the saved key, Cancel on a keyless workspace, leaving the panel or page while unsaved)
+
+## High | Functional | Verify Cancel after editing restores the saved key and removes the Cancel and Save buttons
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Text appended = "ABC".
+U: Cleanup: Cancel is the action under test; nothing saved.
+S: @ek
+S: Note the first and last 6 characters of the saved key shown in the field.
+S: Click at the end of the text in "AES256 Encryption Key *" and type "ABC".
+S: Click "Cancel".
+S: Look at the field, the buttons and the panel.
+E: 1. The field shows the saved key again (same first and last 6 characters, no "ABC").
+E: 2. "Cancel" and "Save" are no longer shown.
+E: 3. The Encryption Key panel stays expanded.
+Src: R6, B7, 139299 | sec 1, sec 3, sec 7
+AE: 1=R6,B7; 2=B7; 3=B7
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Value comparison before and after Cancel; Cancel testid workspace-settings-general-encryption-key-cancel-button is listed.
+SR: Priority High; Cancel is the only safe way to leave an edit of the workspace key; regression of bug 139299 (Closed).
+CL: Cancel; nothing saved
+X: Observed on 5.0.0.1238.
+
+## Medium | Functional | Verify Cancel on a keyless workspace returns the field to empty
+R: Workspace; {NOKEY} (To be prepared).
+C: Settings > General of that workspace; no key saved.
+I: Typed value = "ABC".
+U: Workspace owner provides the keyless workspace. Cleanup: Cancel; do not click Save.
+S: Open the keyless test workspace in the browser.
+S: @ek
+S: Type "ABC" into "AES256 Encryption Key *".
+S: Click "Cancel".
+S: Look at the field and the panel buttons.
+E: 1. The field is empty again.
+E: 2. "Cancel" and "Save" are no longer shown.
+Src: R6, 139299, B13 | sec 1, sec 3, sec 7
+AE: 1=R6; 2=R6,B7
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Deterministic DOM reads, but needs a keyless workspace that must never be saved.
+CL: Cancel; nothing saved
+X: Derivation: R6 (bug 139299) states Cancel returns to the saved value, blank when blank; button removal follows the clean-form state seen in B7. Not yet run on a keyless workspace.
+
+## Medium | Functional | Verify opening another panel while the key is edited closes the Encryption Key panel and keeps the edit
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Text appended = "ABC".
+U: Cleanup: Click "Cancel" at the end; nothing saved.
+S: @ek
+S: Click at the end of the text in "AES256 Encryption Key *" and type "ABC".
+S: Click the "Media Player" panel header.
+S: Look at the Encryption Key panel and at any dialog.
+S: Click the "Encryption Key" panel header.
+S: Look at the field and the buttons.
+S: Click "Cancel".
+E: 1. The Encryption Key panel collapses when Media Player opens.
+E: 2. After reopening, the field still ends with "ABC" and "Cancel" and "Save" are shown.
+E: 3. Whether a warning about unsaved changes must appear: NEEDS CLARIFICATION: Q-004 (none is shown on 5.0.0.1238).
+Src: B8, Q4 | sec 3, sec 6
+AE: 1=B8; 2=B8; 3=Q-004
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Panel expanded state and field value are DOM reads.
+CL: Cancel; nothing saved
+Q: Q-004
+
+## Medium | Functional | Verify leaving Settings > General while the key is edited discards the edit
+R: Not applicable - field edited, nothing saved.
+C: QA workspace, Settings > General, Encryption Key panel with the saved key.
+I: Text appended = "ABC".
+U: Cleanup: none needed; the edit is discarded by navigation.
+S: @ek
+S: Click at the end of the text in "AES256 Encryption Key *" and type "ABC".
+S: Click "Customize" in the Settings menu.
+S: Click "General" in the Settings menu.
+S: Click the "Encryption Key" panel header.
+S: Look at the field.
+E: 1. The field shows the saved key without "ABC".
+E: 2. Whether a warning about unsaved changes must appear when leaving the page: NEEDS CLARIFICATION: Q-004 (none is shown on 5.0.0.1238).
+Src: B9, Q4 | sec 3, sec 6
+AE: 1=B9; 2=Q-004
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: In-app navigation and a value read; deterministic.
+CL: None - edit discarded, nothing saved
+Q: Q-004
+
+@@ Encryption Key panel - Create, Update and Save: the rows below contain the Save test cases (first key on a keyless workspace, update to another key, keys above 64 characters, Save feedback, audit of each Save)
+
+## Critical | Functional | Verify the first key saved on a keyless workspace is kept after reload
+R: Workspace; disposable test workspace with no saved key (To be prepared; it keeps a key afterwards).
+C: Settings > General of that workspace; no key saved.
+I: Key = {K64}.
+U: Workspace owner provides a disposable workspace and accepts that the key cannot be removed afterwards. Cleanup: none possible for the key (residue); record it in the test data ledger.
+S: Open the disposable test workspace in the browser.
+S: @ek
+S: Type the Input key into "AES256 Encryption Key *".
+S: Click "Save".
+S: Wait until the Save spinner disappears.
+S: Press F5 to reload the browser tab.
+S: Click the "Encryption Key" panel header.
+E: 1. During saving the "Save" button shows a loading spinner.
+E: 2. After saving, "Cancel" and "Save" are no longer shown.
+E: 3. After reload the field shows exactly the Input key (64 characters, same text).
+Src: R7, B15, 139275, 139720 | sec 1, sec 3, sec 3B, sec 7
+AE: 1=R7,B15; 2=B15; 3=R7,B15
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Save and reload are scriptable; each run consumes a keyless workspace, so automation needs a fresh workspace per run.
+SR: Priority Critical; without a saved key every Remote Server forward with "AES256 Workspace Default" is blocked (R8); regression of bugs 139275 and 139720.
+CL: Residue: the workspace keeps the key; audit lines remain
+X: Do not run on {NOKEY} when that workspace is reserved for keyless cases. Observed on blank v40, 5.0.0.1238.
+
+## Medium | Functional | Verify the feedback shown after a successful Save
+R: Workspace; {ISO}.
+C: Settings > General, Encryption Key panel with the saved key.
+I: Key = {K64L}.
+U: {REST}
+S: Open the isolated test workspace in the browser.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and type the Input key.
+S: Click "Save".
+S: Look at the screen until the spinner disappears.
+E: 1. Whether a success toast or message must be shown: NEEDS CLARIFICATION: Q-006 (5.0.0.1238 shows only the spinner, no toast; the i18n files hold no success or error string).
+Src: B15, U8, Q6 | sec 2, sec 3, sec 6
+AE: 1=B15,U8,Q-006
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: A toast element can be awaited in the DOM once its text is defined.
+CL: Restore the noted key with Save and reload (see Test Data)
+Q: Q-006
+
+## Critical | Functional | Verify updating the key to another 64-character value is saved and shown after reload
+R: Workspace; {ISO}.
+C: Settings > General, Encryption Key panel with the saved key.
+I: New key = {K64L} (lowercase).
+U: {REST}
+S: Open the isolated test workspace in the browser.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and delete it.
+S: Type the New key into the field.
+S: Click "Save".
+S: Wait until the Save spinner disappears.
+S: Press F5 to reload the browser tab.
+S: Click the "Encryption Key" panel header.
+E: 1. After saving, "Cancel" and "Save" are no longer shown.
+E: 2. After reload the field shows exactly the New key, in lowercase.
+Src: R7, B16 | sec 1, sec 3, sec 3B
+AE: 1=B16; 2=R7,B16
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Type, Save, reload and compare are deterministic in an isolated workspace.
+SR: Priority Critical; a wrong stored key breaks every forward that uses "AES256 Workspace Default" for the whole workspace.
+CL: Restore the noted key with Save and reload (see Test Data)
+X: Observed on blank v40, 5.0.0.1238.
+
+## Medium | Functional | Verify saving keys of 65 and 1000 characters
+R: Workspace; {ISO}.
+C: Settings > General, Encryption Key panel with the saved key.
+I: Key A = {K65}; Key B = {K1000}.
+U: {REST}
+S: Open the isolated test workspace in the browser.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and type Key A.
+S: Click "Save" and wait until the spinner disappears.
+S: Reload the page, expand the Encryption Key panel and look at the field.
+S: Select all text in the field and paste Key B.
+S: Click "Save" and wait until the spinner disappears.
+S: Reload the page, expand the Encryption Key panel and look at the field.
+E: 1. Whether keys longer than 64 characters must be rejected: NEEDS CLARIFICATION: Q-002 (5.0.0.1238 saves both and shows 65 and 1000 characters after reload; AES256 needs exactly 64 hex).
+Src: B17, L1, Q2 | sec 3, sec 4, sec 6
+AE: 1=B17,L1,Q-002
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Save and reload with literal values; deterministic.
+CL: Restore the noted key with Save and reload (see Test Data)
+Q: Q-002
+X: Defect candidate (key length vs AES256); not an approved result.
+
+## High | Functional | Verify each key Save writes one Edit Record line in Audit Logs > Record Management
+R: Workspace; {ISO}.
+C: Settings > General, Encryption Key panel with the saved key.
+I: New key = {K64M}.
+U: {REST}
+S: Open the isolated test workspace in the browser.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and type the New key.
+S: Click "Save" and wait until the spinner disappears.
+S: @aud
+S: Look at the newest row of the list.
+E: 1. The newest row has Event Name "Edit Record", Entity Type "Settings", Entity Name "Encryption Key" and Username of the signed-in tester.
+E: 2. Additional Information starts with "Field(s) Changed: AES256 Encryption Key:".
+E: 3. Whether the old and new key may be shown in clear text in Additional Information: NEEDS CLARIFICATION: Q-010 (5.0.0.1238 shows both full keys, including a 1000-character key).
+Src: B21, S8, Q10 | sec 2B, sec 3, sec 6
+AE: 1=B21,S8; 2=B21; 3=B21,Q-010
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Audit list row texts are DOM reads after one Save.
+SR: Priority High; the audit is the only history of key changes, and logging the full key exposes the secret to anyone with audit access.
+CL: Restore the noted key with Save and reload; the two audit lines remain
+Q: Q-010
+Sc: Direct impact
+X: The first key saved on a workspace is logged as "None -> <key>" (B21).
+
+@@ Device Forward template - Template Encryption: the rows below contain the Template Encryption test cases (list columns, Encryption options, Custom key validation, Save with Custom, Save with Workspace Default with and without a workspace key)
+
+## Medium | UI | Verify the Device Forward template list has Encryption and Encryption Key columns, blank for Email and Web Service templates
+R: Not applicable - read-only UI.
+C: QA workspace, Settings > Templates > Device Forward; templates of Email, Web Service and Remote Server delivery exist (team data).
+I: None.
+U: Cleanup: None - read-only.
+S: @tpl
+S: Look at the column headers.
+S: Look at the Encryption and Encryption Key cells of an Email and a Web Service template row.
+E: 1. The list has the columns "Encryption" and "Encryption Key".
+E: 2. Email and Web Service template rows have both cells empty.
+Src: S2, R12, 156713, 156721, P17 | sec 1, sec 2B, Appendix P
+AE: 1=S2,R12; 2=R12,P17
+Ph: 3
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header and cell texts of the template grid are DOM reads.
+CL: None - read-only
+Sc: Direct impact
+X: QA on 5.0.0.1240: 14 templates (7 Email, 3 Web Service, 4 Remote Server, all Remote Server with Encryption "None").
+
+## High | UI | Verify the template dialog offers None, AES256 Custom and AES256 Workspace Default for Remote Server and shows a key field only for Custom
+R: Template; AI_QA_TEST_ENCKEY_TPL_UI (synthetic; not saved).
+C: Settings > Templates > Device Forward, New Device Forward Template dialog.
+I: Name = AI_QA_TEST_ENCKEY_TPL_UI; Delivery Method = Remote Server.
+U: Cleanup: click "Cancel"; nothing saved.
+S: @newtpl
+S: Type "AI_QA_TEST_ENCKEY_TPL_UI" into "Name".
+S: Click "Detail".
+S: Select "Remote Server" in "Delivery Method".
+S: Look at the "Encryption" field and open its list.
+S: Select "AES256 Custom" and look at the fields.
+S: Select "AES256 Workspace Default" and look at the fields.
+S: Click "Cancel".
+E: 1. "Encryption" shows "None" by default.
+E: 2. The Encryption list has exactly: None, AES256 Custom, AES256 Workspace Default.
+E: 3. With "AES256 Custom" an "Encryption Key" field is shown; with "AES256 Workspace Default" or "None" no key field is shown.
+Src: B10, B11, R12, S3 | sec 1, sec 2B, sec 3
+AE: 1=B10; 2=B11,S3; 3=B11,R12
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Select options and conditional field are DOM reads; Cancel leaves no data.
+SR: Priority High; the choice decides whether the workspace key or a template key encrypts forwarded data.
+CL: Cancel; nothing saved
+Sc: Direct impact
+X: Static inventory: one exact set-level assertion for the three Encryption options. Observed on 5.0.0.1238.
+
+## High | Validation | Verify the template Custom key requires 64 characters before Save is enabled
+R: Template; AI_QA_TEST_ENCKEY_TPL_VAL (synthetic; not saved).
+C: New Device Forward Template dialog, Remote Server, AES256 Custom.
+I: Name = AI_QA_TEST_ENCKEY_TPL_VAL; {SRV}; Key values: empty, {K63}, {K64}.
+U: Cleanup: click "Cancel"; nothing saved.
+S: @newtpl
+S: Type "AI_QA_TEST_ENCKEY_TPL_VAL" into "Name".
+S: Click "Detail".
+S: @rs
+S: Select "AES256 Custom" in "Encryption".
+S: Click into "Encryption Key" and then outside it; look at the field and "Save".
+S: Type {K63} into "Encryption Key" and look at "Save".
+S: Select all text in "Encryption Key", type {K64} and look at "Save".
+S: Click "Cancel".
+E: 1. With an empty key the error "Encryption Key is required." is shown and "Save" is disabled.
+E: 2. With 63 characters "Save" is disabled.
+E: 3. With 64 hexadecimal characters "Save" is enabled.
+Src: B19, R12, 156733 | sec 1, sec 3
+AE: 1=B19,R12; 2=B19; 3=B19
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Literal inputs and button state; deterministic.
+SR: Priority High; a missing or short key on a template would create forwards that cannot be decrypted.
+CL: Cancel; nothing saved
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1238.
+
+## High | Validation | Verify the template Custom key rejects a 64-character value containing a non-hex character
+R: Template; AI_QA_TEST_ENCKEY_TPL_HEX (synthetic; not saved).
+C: New Device Forward Template dialog, Remote Server, AES256 Custom.
+I: Name = AI_QA_TEST_ENCKEY_TPL_HEX; {SRV}; Key = {K63G}.
+U: Cleanup: click "Cancel"; nothing saved.
+S: @newtpl
+S: Type "AI_QA_TEST_ENCKEY_TPL_HEX" into "Name".
+S: Click "Detail".
+S: @rs
+S: Select "AES256 Custom" in "Encryption".
+S: Type the Input key into "Encryption Key".
+S: Look at the field and the "Save" button.
+S: Click "Cancel".
+E: 1. "Save" is disabled for the non-hex key. NEEDS CLARIFICATION: Q-012 (R12 and bug 156736 require an invalid key to disable Save; 5.0.0.1238 enables Save with no helper text, unlike the panel).
+Src: R12, B19, 156736, Q12 | sec 1, sec 3, sec 6, sec 7
+AE: 1=R12,B19,Q-012
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Literal input and button state; deterministic.
+SR: Priority High; a non-hex AES256 key cannot encrypt, and the panel already rejects it, so the template is the weaker entry point.
+CL: Cancel; nothing saved
+Q: Q-012
+Sc: Direct impact
+X: Requirement kept as target (KEPT-REQ); observed build deviates.
+
+## Critical | Functional | Verify a template saved with AES256 Custom shows its encryption in the template list
+R: Template; AI_QA_TEST_ENCKEY_TPL_CUSTOM (synthetic; created by this case).
+C: {ISO}, Settings > Templates > Device Forward.
+I: Name = AI_QA_TEST_ENCKEY_TPL_CUSTOM; {SRV}; Encryption = AES256 Custom; Key = {K64}.
+U: Cleanup: delete the template from the list (row actions, "Delete", confirm "Delete").
+S: Open the isolated test workspace in the browser.
+S: @newtpl
+S: Type "AI_QA_TEST_ENCKEY_TPL_CUSTOM" into "Name".
+S: Click "Detail".
+S: @rs
+S: Select "AES256 Custom" in "Encryption".
+S: Type the Input key into "Encryption Key".
+S: Click "Save".
+S: Find the row "AI_QA_TEST_ENCKEY_TPL_CUSTOM" in the list.
+E: 1. The row is listed with Delivery Method "Remote Server" and Encryption "AES256 Custom".
+E: 2. The Encryption Key cell shows the Input key as plain text. NEEDS CLARIFICATION: Q-007 (should the key be masked in the list?).
+Src: B20, R12, S2, Q7 | sec 2B, sec 3, sec 6
+AE: 1=B20,R12; 2=B20,Q-007
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Create, list read and delete are UI-only and deterministic in an isolated workspace.
+SR: Priority Critical; the template stores the AES key used for forwarded data; wrong storage or display breaks or exposes encryption.
+CL: Delete AI_QA_TEST_ENCKEY_TPL_CUSTOM; audit Create Record remains
+Q: Q-007
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1238.
+
+## Critical | Functional | Verify a template saved with AES256 Workspace Default on a workspace with a key shows no key in the list
+R: Template; AI_QA_TEST_ENCKEY_TPL_WSDEF (synthetic; created by this case).
+C: {ISO}, Settings > Templates > Device Forward; the workspace has a saved key.
+I: Name = AI_QA_TEST_ENCKEY_TPL_WSDEF; {SRV}; Encryption = AES256 Workspace Default.
+U: Cleanup: delete the template from the list (row actions, "Delete", confirm "Delete").
+S: Open the isolated test workspace in the browser.
+S: @newtpl
+S: Type "AI_QA_TEST_ENCKEY_TPL_WSDEF" into "Name".
+S: Click "Detail".
+S: @rs
+S: Select "AES256 Workspace Default" in "Encryption".
+S: Click "Save".
+S: Find the row "AI_QA_TEST_ENCKEY_TPL_WSDEF" in the list.
+E: 1. The template is saved without an error dialog.
+E: 2. The row shows Encryption "AES256 Workspace Default".
+E: 3. The Encryption Key cell of the row is empty (the workspace key is not shown).
+Src: B18, R12, 156737 | sec 1, sec 3
+AE: 1=B18,R12; 2=B18; 3=B18
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Create, list read and delete in an isolated workspace; deterministic.
+SR: Priority Critical; main path that ties templates to the workspace key; regression of bug 156737.
+CL: Delete AI_QA_TEST_ENCKEY_TPL_WSDEF; audit Create Record remains
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1238.
+
+## Critical | Validation | Verify a template with AES256 Workspace Default cannot be saved while the workspace has no key
+R: Template; AI_QA_TEST_ENCKEY_TPL_NOKEY (synthetic; must not be created).
+C: {NOKEY}, Settings > Templates > Device Forward.
+I: Name = AI_QA_TEST_ENCKEY_TPL_NOKEY; {SRV}; Encryption = AES256 Workspace Default.
+U: Workspace owner provides the keyless workspace. Cleanup: click "OK", then "Cancel"; nothing saved.
+S: Open the keyless test workspace in the browser.
+S: @newtpl
+S: Type "AI_QA_TEST_ENCKEY_TPL_NOKEY" into "Name".
+S: Click "Detail".
+S: @rs
+S: Select "AES256 Workspace Default" in "Encryption".
+S: Click "Save".
+S: Read the dialog, click "OK" and then "Cancel".
+S: Look at the template list.
+E: 1. The template is not saved: no row "AI_QA_TEST_ENCKEY_TPL_NOKEY" is in the list.
+E: 2. An error dialog titled "Error" is shown with an "OK" button.
+E: 3. The dialog message tells the user that the workspace has no Encryption Key. NEEDS CLARIFICATION: Q-011 (5.0.0.1238 shows "Key must be 64 hexadecimal characters.").
+Src: R12, R8, B14, 156737, Q11 | sec 1, sec 3, sec 6, sec 7
+AE: 1=R12,B14; 2=B14; 3=B14,Q-011
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Deterministic dialog and list checks, but needs a workspace that never had a key.
+SR: Priority Critical; a template with Workspace Default and no key would produce forwards that cannot be encrypted; regression of bug 156737.
+CL: OK and Cancel; nothing saved
+Q: Q-011
+Sc: Direct impact
+X: E1 and E2 observed on blank v40 before its first key (5.0.0.1238); only the wording is open.
+
+@@ Device Forward dialog - Forward Encryption: the rows below contain the Forward Encryption test cases (Remote Server fields, Custom key validation, Activate with Workspace Default and Custom with and without a workspace key, None, Deactivate, audit)
+
+## High | UI | Verify the Forward Device dialog shows the Remote Server fields and the three Encryption options
+R: Device; {FDEV} (Tracker, Iridium Extreme; To be prepared in the isolated workspace).
+C: {ISO}, Manage > Devices; device Active, no forward on.
+I: Delivery Method = Remote Server.
+U: Cleanup: click "Cancel"; nothing activated.
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{FDEV}".
+S: Click "Device Forward".
+S: Select "Remote Server" in "Delivery Method".
+S: Open the "Encryption" list and look at it; press Escape.
+S: Open the "Format" list and look at it; press Escape.
+S: Click "Cancel".
+E: 1. The dialog title is "Device Forward {FDEV}" with tabs "Forward 1" to "Forward 5", all switched off.
+E: 2. With Remote Server the fields are: Device Forward Template, Delivery Method, Server, Port, Maintain Connection, Encryption, Format, Frequency.
+E: 3. "Encryption" shows "None" by default and the list has exactly: None, AES256 Custom, AES256 Workspace Default.
+E: 4. The buttons are "Save As Template", "Cancel" and "Activate Forward 1".
+Src: B23, S4, R8 | sec 2B, sec 3
+AE: 1=B23; 2=B23; 3=B23,B11; 4=B23
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Field labels, options and buttons are DOM reads; Cancel leaves no forward.
+SR: Priority High; this dialog is where the workspace key is consumed for Remote Server forwards.
+CL: Cancel; nothing activated
+Sc: Direct impact
+X: Static inventory: one set-level assertion. Format list observed: XML, Cursor on Target TAK, JSON, CSV. Observed on blank v40, 5.0.0.1240.
+
+## High | Validation | Verify the Forward Device Custom key keeps Activate disabled when empty or shorter than 64 characters
+R: Device; {FDEV} (To be prepared in the isolated workspace).
+C: {ISO}, Device Forward dialog of the device, Forward 1, Remote Server.
+I: {SRV}; Encryption = AES256 Custom; Key values: empty, {K63}, {K64}.
+U: Cleanup: click "Cancel"; nothing activated.
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{FDEV}" and click "Device Forward".
+S: @rs
+S: Select "AES256 Custom" in "Encryption".
+S: Click into "Encryption Key" and then outside it; look at the field and "Activate Forward 1".
+S: Type {K63} into "Encryption Key" and look at "Activate Forward 1".
+S: Select all text in "Encryption Key", type {K64} and look at "Activate Forward 1".
+S: Click "Cancel".
+E: 1. With an empty key the error "Encryption Key is required." is shown and "Activate Forward 1" is disabled.
+E: 2. With 63 characters "Activate Forward 1" is disabled.
+E: 3. With 64 hexadecimal characters "Activate Forward 1" is enabled.
+Src: R9, B24, 139301, 139802 | sec 1, sec 3, sec 7
+AE: 1=R9,B24; 2=R9,B24; 3=B24
+Ph: 3
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Literal inputs and button state; deterministic.
+SR: Priority High; regression of bugs 139301 and 139802 (Activate with an empty or short key).
+CL: Cancel; nothing activated
+Sc: Direct impact
+
+## High | Validation | Verify the Forward Device Custom key rejects a 64-character value containing a non-hex character
+R: Device; {FDEV} (To be prepared in the isolated workspace).
+C: {ISO}, Device Forward dialog of the device, Forward 2, Remote Server.
+I: {SRV} with Port "9998"; Encryption = AES256 Custom; Key = {K63G}.
+U: Cleanup: if the forward is activated, click "Deactivate Forward 2"; then "Close".
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{FDEV}" and click "Device Forward".
+S: Click the "Forward 2" tab.
+S: @rs
+S: Select all text in "Port" and type "9998".
+S: Select "AES256 Custom" in "Encryption".
+S: Type the Input key into "Encryption Key".
+S: Look at the field and "Activate Forward 2".
+E: 1. "Activate Forward 2" is disabled and the key is flagged as invalid. NEEDS CLARIFICATION: Q-014 (5.0.0.1240 enables Activate with no helper text, and activating stores the non-hex key; R9 only states the 64-character rule).
+Src: R9, B24, B26, Q12, Q14 | sec 1, sec 3, sec 6
+AE: 1=B24,B26,Q-014
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Literal input and button state; deterministic.
+SR: Priority High; on 5.0.0.1240 the server stores and activates a forward with a key AES256 cannot use.
+CL: Deactivate Forward 2 if it was activated; Close
+Q: Q-014, Q-012
+Sc: Direct impact
+X: Defect candidate, not an approved result.
+
+## Critical | Functional | Verify a Remote Server forward with AES256 Workspace Default activates when the workspace has a key
+R: Device; {FDEV} (To be prepared in the isolated workspace).
+C: {ISO}, Device Forward dialog of the device, Forward 1 off; the workspace has a saved key.
+I: {SRV}; Encryption = AES256 Workspace Default.
+U: Cleanup: click "Deactivate Forward 1", then "Close".
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{FDEV}" and click "Device Forward".
+S: @rs
+S: Select "AES256 Workspace Default" in "Encryption".
+S: Click "Activate Forward 1".
+S: Look at the Forward 1 tab and the buttons.
+E: 1. No error dialog is shown.
+E: 2. The "Forward 1" tab switch is on.
+E: 3. The buttons change to "Close" and "Deactivate Forward 1".
+Src: R8, B25, 139298 | sec 1, sec 3
+AE: 1=R8,B25; 2=B25; 3=B25
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Activate and tab state are DOM reads in an isolated workspace; the server address is a no-receiver test address.
+SR: Priority Critical; main consumer of the workspace key; a block here stops encrypted forwarding for all devices.
+CL: Deactivate Forward 1; audit Create Record remains
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1240. Whether the running forward picks up a later key change is Q-005 (Not covered).
+
+## Critical | Validation | Verify a Remote Server forward with AES256 Workspace Default is blocked when the workspace has no key
+R: Device; {NDEV} (Tracker, Iridium Extreme; To be prepared in the keyless workspace, which needs a Site and Subsite first).
+C: {NOKEY}, Device Forward dialog of the device, Forward 1 off.
+I: {SRV}; Encryption = AES256 Workspace Default.
+U: Workspace owner provides the keyless workspace and the device. Cleanup: click "OK", then "Cancel"; nothing activated.
+S: Open the keyless test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{NDEV}" and click "Device Forward".
+S: @rs
+S: Select "AES256 Workspace Default" in "Encryption".
+S: Click "Activate Forward 1".
+S: Read the dialog and click "OK".
+S: Look at the Forward 1 tab and the buttons.
+E: 1. An error dialog titled "Error" with an "OK" button is shown.
+E: 2. After "OK" the "Forward 1" switch is still off and "Activate Forward 1" is still shown.
+E: 3. The dialog message tells the user that the workspace has no Encryption Key. NEEDS CLARIFICATION: Q-011 (5.0.0.1240 shows "Key must be 64 hexadecimal characters."; no warning is shown before Activate).
+Src: R8, B30, 139298, Q11 | sec 1, sec 3, sec 6, sec 7
+AE: 1=R8,B30; 2=R8,B30; 3=B30,Q-011
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Deterministic dialog and tab checks, but needs a keyless workspace with a device.
+SR: Priority Critical; without this block a forward would run with no key; regression of bug 139298.
+CL: OK and Cancel; nothing activated
+Q: Q-011
+Sc: Direct impact
+X: E1 and E2 observed on new workspace v41, 5.0.0.1240 (evidence Reports\SpecPacks\Evidence_EncKey_20261130\B30_v41_NoKey_WorkspaceDefault_Activate_Error.jpg).
+
+## High | Functional | Verify a forward with AES256 Custom activates when the workspace has no key
+R: Device; {NDEV} (To be prepared in the keyless workspace).
+C: {NOKEY}, Device Forward dialog of the device, Forward 1 off.
+I: {SRV}; Encryption = AES256 Custom; Key = {K64}.
+U: Workspace owner provides the keyless workspace and the device. Cleanup: click "Deactivate Forward 1", then "Close".
+S: Open the keyless test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{NDEV}" and click "Device Forward".
+S: @rs
+S: Select "AES256 Custom" in "Encryption".
+S: Type the Input key into "Encryption Key".
+S: Click "Activate Forward 1".
+E: 1. No error dialog is shown.
+E: 2. The "Forward 1" switch is on and "Deactivate Forward 1" is shown.
+Src: R8, B31, 139316 | sec 1, sec 3, sec 7
+AE: 1=R8,B31; 2=B31
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Deterministic, but needs a keyless workspace with a device.
+SR: Priority High; a missing workspace key must not block forwards that carry their own key (bug 139316).
+CL: Deactivate Forward 1
+Sc: Direct impact
+
+## Medium | Functional | Verify a forward with Encryption None activates when the workspace has no key
+R: Device; {NDEV} (To be prepared in the keyless workspace).
+C: {NOKEY}, Device Forward dialog of the device, Forward 2 off.
+I: {SRV} with Port "9998"; Encryption = None (default).
+U: Workspace owner provides the keyless workspace and the device. Cleanup: click "Deactivate Forward 2", then "Close".
+S: Open the keyless test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{NDEV}" and click "Device Forward".
+S: Click the "Forward 2" tab.
+S: @rs
+S: Select all text in "Port" and type "9998".
+S: Click "Activate Forward 2".
+E: 1. No error dialog is shown.
+E: 2. The "Forward 2" switch is on and "Deactivate Forward 2" is shown.
+Src: R8, B32, 139316 | sec 1, sec 3
+AE: 1=R8,B32; 2=B32
+Ph: 4
+B: D
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Deterministic, but needs a keyless workspace with a device.
+CL: Deactivate Forward 2
+Sc: Direct impact
+
+## Critical | Functional | Verify a forward with a valid AES256 Custom key activates and keeps the key after reopening
+R: Device; {FDEV} (To be prepared in the isolated workspace).
+C: {ISO}, Device Forward dialog of the device, Forward 3 off.
+I: {SRV} with Port "9997"; Encryption = AES256 Custom; Key = {K64L}.
+U: Cleanup: reopen the dialog, click "Deactivate Forward 3", then "Close".
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{FDEV}" and click "Device Forward".
+S: Click the "Forward 3" tab.
+S: @rs
+S: Select all text in "Port" and type "9997".
+S: Select "AES256 Custom" in "Encryption".
+S: Type the Input key into "Encryption Key" and click "Activate Forward 3".
+S: Click "Close", reload the page, open "Device Forward" for "{FDEV}" again and click the "Forward 3" tab.
+E: 1. After Activate the "Forward 3" switch is on with no error dialog.
+E: 2. After reopening, Forward 3 shows Encryption "AES256 Custom" and "Encryption Key" equals the Input key.
+Src: R9, B27, B26 | sec 1, sec 3
+AE: 1=R9,B27; 2=B26,B27
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Activate, reload and value comparison; deterministic in an isolated workspace.
+SR: Priority Critical; per-forward keys must be stored exactly or forwarded data cannot be decrypted.
+CL: Deactivate Forward 3
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1240.
+
+## Medium | Functional | Verify Deactivate turns a forward off without confirmation and keeps its encryption settings
+R: Device; {FDEV} (To be prepared in the isolated workspace) with Forward 1 active (AES256 Workspace Default).
+C: {ISO}, Device Forward dialog of the device.
+I: None.
+U: Prepare Forward 1 as in TC-ENCKEY-032. Cleanup: click "Close"; the forward stays off.
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{FDEV}" and click "Device Forward".
+S: Click "Deactivate Forward 1".
+S: Look at the screen, the Forward 1 tab and the fields.
+E: 1. No confirmation dialog is shown.
+E: 2. The "Forward 1" switch is off and "Activate Forward 1" is shown again.
+E: 3. Server, Port and Encryption "AES256 Workspace Default" are still filled in.
+Src: B29 | sec 3
+AE: 1=B29; 2=B29; 3=B29
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Deterministic DOM reads after one click.
+CL: Close; forward stays off
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1240.
+
+## Medium | Functional | Verify the audit line of an activated forward does not contain the key
+R: Device; {FDEV} (To be prepared in the isolated workspace).
+C: {ISO}; a forward with AES256 Custom was activated in this session (for example TC-ENCKEY-036).
+I: None.
+U: Cleanup: None - read-only.
+S: Open the isolated test workspace in the browser.
+S: @aud
+S: Find the newest row with Entity Type "Device Forward".
+S: Look at its Additional Information.
+E: 1. The row has Event Name "Create Record", Entity Type "Device Forward" and Entity Name "{FDEV}".
+E: 2. Additional Information does not contain the Custom key.
+Src: B28 | sec 3
+AE: 1=B28; 2=B28
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Audit row texts are DOM reads.
+CL: None - read-only
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1240 (Additional Information empty). Compare TC-ENCKEY-021, where the panel audit shows the key.
+
+@@ Device Forward report - Report Encryption: the rows below contain the Report Encryption test cases (Encryption value per active forward, blank for Email, no key column, Encryption header not sortable)
+
+## High | Functional | Verify the Device Forward report shows the Encryption value of each active Remote Server forward and no key column
+R: Device; {FDEV} (To be prepared in the isolated workspace) with Forward 1 active (AES256 Workspace Default) and Forward 3 active (AES256 Custom).
+C: {ISO}, Reports > Device Forward.
+I: None.
+U: Prepare the two forwards as in TC-ENCKEY-032 and TC-ENCKEY-036. Cleanup: deactivate both forwards afterwards.
+S: Open the isolated test workspace in the browser.
+S: @rep
+S: Look at the column headers.
+S: Look at the rows of "{FDEV}".
+E: 1. One row per active forward of "{FDEV}" is listed: one with Encryption "AES256 Workspace Default" and one with Encryption "AES256 Custom".
+E: 2. The report has an "Encryption" column and no column that shows an encryption key.
+Src: R13, B28, S5, 158368, 158396 | sec 1, sec 2B, sec 3
+AE: 1=R13,B28; 2=S5,B28
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Report rows and headers are DOM reads.
+SR: Priority High; the report is how admins check which forwards are encrypted; regression of bugs 158368 and 158396.
+CL: Deactivate the prepared forwards
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1240.
+
+## Medium | Functional | Verify the Device Forward report leaves Encryption empty for an Email forward
+R: Device; "Na new 179" (Smartphone, existing QA row with an Email forward; team data).
+C: QA workspace, Reports > Device Forward.
+I: None.
+U: Cleanup: None - read-only. If the row no longer exists, use any Email forward row.
+S: @rep
+S: Find the row of "Na new 179".
+S: Look at its Delivery Method and Encryption cells.
+E: 1. Delivery Method is "Email" and the Encryption cell is empty.
+Src: S5, R12, P18 | sec 1, sec 2B, Appendix P
+AE: 1=S5,P18
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Read-only cell values on an existing row.
+CL: None - read-only
+Sc: Direct impact
+X: Observed on QA, 5.0.0.1240 (TestIncomingGG Remote Server row shows "None").
+
+## Medium | Functional | Verify the Encryption column of the Device Forward report cannot be sorted
+R: Not applicable - read-only UI.
+C: QA workspace, Reports > Device Forward with at least 2 rows.
+I: None.
+U: Cleanup: None - read-only.
+S: @rep
+S: Note the order of the Device Name values.
+S: Click the "Encryption" column header three times, looking at the list after each click.
+E: 1. The row order does not change and no sort arrow is shown on "Encryption".
+Src: R13, P18, 158396 | sec 1, Appendix P
+AE: 1=R13,P18
+Ph: 4
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header has no aria-sort; order comparison before and after clicks.
+CL: None - read-only
+Sc: Direct impact
+
+@@ Encryption Key panel - Layout: the rows below contain the Layout test cases (field and button alignment compared with the other General panels)
+
+## Low | UI | Verify the key field and the Cancel and Save buttons align with the other General panels
+R: Not applicable - field edited and cancelled, nothing saved.
+C: QA workspace, Settings > General, desktop browser window about 1700 px wide.
+I: Text appended = "A".
+U: Cleanup: Click "Cancel" in each panel; nothing saved.
+S: @ek
+S: Click at the end of the text in "AES256 Encryption Key *" and type "A".
+S: Look at the field and the "Cancel" and "Save" buttons.
+S: Click "Cancel".
+S: Click the "Devices" panel header and switch any one switch to make the form dirty.
+S: Look at the "Cancel" and "Save" buttons of the Devices panel.
+S: Click "Cancel" in the Devices panel.
+E: 1. The left edge of the key field is in line with the panel header icon, and the right edge of "Save" is in line with the right edge of the field.
+E: 2. "Cancel" and "Save" have the same size and horizontal position as in the Devices panel.
+Src: sec5 | sec 5, Appendix P
+AE: 1=sec5,P20; 2=sec5,P21
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Bounding boxes can be compared in code; visual review needs a full-scale screenshot.
+CL: Cancel in both panels; nothing saved
+X: Measured on QA 5.0.0.1240 (field x 360-1658, Cancel 1514-1578, Save 1594-1658, 16 px gap, 24 px to panel bottom; same in Devices). Responsive widths are not covered.
+
+@@ Encryption Key panel - Workspace types: the rows below contain the Workspace type test cases (panel absent on SRA workspaces)
+
+## Low | UI | Verify an SRA workspace has no Encryption Key panel in Settings > General
+R: Not applicable - read-only UI.
+C: QASRA workspace (SRA type), Settings > General.
+I: None.
+U: QA lead provides access to the QASRA workspace. Cleanup: None - read-only.
+S: Open the QASRA workspace in the browser.
+S: Click "Settings" in the application navigation.
+S: Click "General" in the Settings menu.
+S: Look at the panel list.
+E: 1. No panel titled "Encryption Key" is listed.
+Src: L6, S10 | sec 2B, sec 4
+AE: 1=L6,S10
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Panel titles are DOM text.
+CL: None - read-only
+Sc: Direct impact
+X: Observed in the Devices Spec Pack (B63, 5.0.0.1224). AFP, Track and Protect workspaces are not covered.
