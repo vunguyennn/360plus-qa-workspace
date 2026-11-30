@@ -67,3 +67,8 @@
 - Workbook `Devices_Settings_Test_Cases_V3_5_Round4.xlsx`: 109 case (100 cũ giữ nguyên + 9 mới: 101-103 search, 104-106 column chooser, 107-108 sort, 109 filter panel), validator 39/39 PASS.
 - **Q-031** (BA): search list và Smart Search có cần tìm theo Fixed Asset ID không? **Q-032** (BA): có cần nhóm lọc Fixed Asset ID trong panel Filter không? Expected của 101, 103, 106, 109 ghi hành vi hiện tại kèm NEEDS CLARIFICATION.
 - 101, 102, 107, 108 cần fixture synthetic (Setup pending, chưa tạo); 103-106, 109 chỉ đọc hoặc chỉ đổi cột được nhớ (đã khôi phục).
+
+## Cập nhật Round 4b (2026-11-30, build 1240): fixture và Expected thật cho 101, 102, 107, 108
+- Đã tạo 6 Smartphone synthetic (ledger: KEPT làm fixture) và chạy 4 case; Expected viết lại theo kết quả thật (Spec Pack B105-B109). 101 vẫn NEEDS CLARIFICATION (Q-031); 102, 107, 108 Defined, Ready for preparation.
+- Fixture 107 không có thiết bị trống Fixed Asset ID vì Require On không cho tạo; blank được ghi trong Note (B102). Fixture 108 phải sửa `CASE_A` thành `CASE_a` vì bộ `A, B, c` không phân biệt được ASCII với không phân biệt hoa thường.
+- Build đổi 1238 sang 1240 giữa vòng 10 và vòng 10b; các quan sát cũ khớp khi so được.

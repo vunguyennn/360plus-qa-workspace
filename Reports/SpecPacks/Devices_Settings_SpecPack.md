@@ -588,3 +588,17 @@ Trạng thái người dùng lúc đầu (giá trị được nhớ, **không ph
 **Open questions mới:** Q-031 (search list và Smart Search có cần tìm theo Fixed Asset ID?), Q-032 (có cần nhóm lọc Fixed Asset ID trong panel Filter?). Cả hai: BA.
 
 **Đã đổi trong môi trường (vòng 10):** chỉ UI state, đã khôi phục: cột Fixed Asset ID ẩn rồi hiện lại (đọc lại 0 mục bỏ chọn), thẻ All Devices rồi về Smartphones, search đã xoá, sort FAID rồi về Device Name tăng (hai dòng đầu giống ban đầu). Không Save dữ liệu nào.
+
+### Vòng 10b (2026-11-30, build **5.0.0.1240** đọc ở Avatar > About lúc 23:47; trước đó vòng 10 chạy lúc 1238): tạo fixture synthetic và chạy 101, 102, 107, 108
+
+Build đổi từ 1238 lên 1240 giữa vòng 10 và vòng 10b. Các quan sát B98-B104 là 1238; B105-B109 là 1240 (cùng kết quả với phần đã đọc ở 1238 khi so được).
+
+| ID | Thao tác | Kết quả | Nguồn |
+|---|---|---|---|
+| B105 | Tạo 6 Smartphone bằng New Device > Smartphone (wizard Details + Access, Access chọn project `AI_QA_TEST_DEVSET_DEST_20261126`, dùng "Save and Create Another"): `AI_QA_TEST_DEVSET_LISTSEARCH_101` (FAID `AI_QA_TEST_FAID_LIST_101`), `AI_QA_TEST_DEVSET_SORT_A_101` (`..._SORT_A`), `AI_QA_TEST_DEVSET_SORT_B_101` (`..._SORT_B`), `AI_QA_TEST_DEVSET_CASESORT_C1_101` (`..._CASE_c`), `..._C2_101` (`..._CASE_B`), `..._C3_101` (`..._CASE_A`, sửa thành `..._CASE_a` sau) | Mỗi lần Save: toast "New Smartphone Enrolled"; thẻ Smartphones 1222 thành 1228, All Devices 1859 thành 1865; trạng thái **Active**. Form New Smartphone có Device Name*, App Name*, Fixed Asset ID* (bắt buộc vì Require On), nên **không tạo được thiết bị không có Fixed Asset ID**. Chạy 101 (kết quả cùng B99): All Devices và 6 thẻ = 0, "No results found", Clear Filters, export disabled, pager 0 of 0 (sau 5 đến 9 giây tải; lúc đang tải thẻ cũng hiện 0 và grid là skeleton) | [UI 1240] |
+| B106 | TC-102: search `AI_QA_TEST_DEVSET_LISTSEARCH_101` trên thẻ All Devices | 1 dòng (1 - 1 of 1): Smartphones, Active, Fixed Asset ID `AI_QA_TEST_FAID_LIST_101`; thẻ All Devices = 1, Smartphones = 1, các thẻ khác 0 | [UI 1240] |
+| B107 | TC-107: search `AI_QA_TEST_DEVSET_SORT_`, bấm header Fixed Asset ID 3 lần (chờ 6 s mỗi lần) | Trước khi bấm: Device Name ascending (A rồi B). Click 1: Fixed Asset ID ascending, SORT_A trên SORT_B. Click 2: descending, SORT_B trên SORT_A. Click 3: ascending, SORT_A trên SORT_B. Device Name `aria-sort` = none suốt thời gian sort FAID | [UI 1240] |
+| B108 | TC-108: bộ giá trị đầu `A, B, c` (ascending A, B, c; descending c, B, A) **không phân biệt** thứ tự ASCII với không phân biệt hoa thường; sửa FAID của C3 thành `AI_QA_TEST_FAID_CASE_a` (Device Details > Fixed Asset ID > Save, đọc lại sau reload), search `AI_QA_TEST_DEVSET_CASESORT` | Ascending: `CASE_a`, `CASE_B`, `CASE_c`. Descending: `CASE_c`, `CASE_B`, `CASE_a`. Sort theo chữ **không phân biệt hoa thường** (ASCII sẽ cho B đứng trước a) | [UI 1240] |
+| B109 | Sau khi Save device, mở lại URL Manage > Devices (tải lại trang) | Ô search **giữ nguyên chữ đã gõ** (`AI_QA_TEST_DEVSET_CASESORT`, gõ thêm thì bị nối vào) và sort Fixed Asset ID **vẫn ascending** từ lần trước: search và sort là trạng thái được nhớ theo user/trình duyệt, không phải mặc định. Các bước của 101, 102, 107, 108 đã thêm "xoá chữ có sẵn" | [UI 1240] |
+
+**Đã đổi trong môi trường (vòng 10b):** tạo 6 Smartphone Active (KEPT làm fixture, xem ledger), sửa 1 Fixed Asset ID (C3 từ `CASE_A` thành `CASE_a`). UI state đã khôi phục và đọc lại: thẻ Smartphones, 25 mỗi trang, sort Device Name ascending, search rỗng.

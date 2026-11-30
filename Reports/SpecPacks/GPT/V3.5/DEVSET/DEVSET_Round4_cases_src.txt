@@ -1,5 +1,5 @@
 ﻿# Add-on source for TC-DEVSET-101.. (Claude, 2026-11-30). Built by knowledge/tools/build_tc_xlsx.ps1 (START: 101), merged by merge_tc_xlsx.ps1.
-# Evidence: Spec Pack Vòng 10 (B98-B104), QA build 5.0.0.1238. CLAR-DEVSET-001: Expected = current behaviour, observed not BA-approved.
+# Evidence: Spec Pack Vòng 10 (B98-B104, build 1238) and Vòng 10b (B105-B108, fixture runs of 101, 102, 107, 108 on build 1240). CLAR-DEVSET-001: Expected = current behaviour, observed not BA-approved.
 PREFIX: TC-DEVSET-
 SPEC: Devices_Settings_SpecPack.md
 START: 101
@@ -8,46 +8,48 @@ MACRO: @list = Click "Manage" in the application navigation. || Click "Devices".
 @@ Devices list - Search: the rows below contain the Devices list Search test cases (list search box and Fixed Asset ID)
 
 ## Medium | Filter | Verify the Devices list search box returns no results for a Fixed Asset ID value
-R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (synthetic; To be prepared)
-C: Targets On; Active synthetic device has Fixed Asset ID AI_QA_TEST_FAID_LIST_101 (its name differs from the Fixed Asset ID).
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (Smartphone, project AI_QA_TEST_DEVSET_DEST_20261126, created 2026-11-30 on 5.0.0.1240)
+C: Targets On; the Active Smartphone has Fixed Asset ID AI_QA_TEST_FAID_LIST_101 (its name differs from the Fixed Asset ID).
 I: Search text = AI_QA_TEST_FAID_LIST_101.
-U: QA-owned synthetic device To be prepared; Cleanup: clear the search box.
+U: Fixture exists in the QA workspace (kept, see Test_Data_Ledger); Cleanup: clear the search box.
 S: @list
-S: Click the "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial" input.
+S: Click the "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial" input and clear any text already in it (the box keeps its text after a reload).
 S: Type "AI_QA_TEST_FAID_LIST_101".
-E: 1. The list shows the empty state "No results found" with the text "Try adjusting your search or filter options to find what you're looking for." and a "Clear Filters" button.
-E: 2. Each device-type card (All Devices, Cameras, Emitters, Receivers, Smartphones, Smartwatches, Trackers) shows 0 and the export button is disabled.
+E: 1. Observed on build 5.0.0.1240 with the prepared device: after the list finishes loading (about 5 to 9 seconds) the grid is replaced by the empty state "No results found" with the text "Try adjusting your search or filter options to find what you're looking for." and a "Clear Filters" button; the pager reads "0 of 0".
+E: 2. Each device-type card (All Devices, Cameras, Emitters, Receivers, Smartphones, Smartwatches, Trackers) shows 0 and the export (download) button is disabled, although the device exists and is found by its name (TC-DEVSET-102).
 E: 3. NEEDS CLARIFICATION: Q-031 (whether the list search must also match Fixed Asset ID).
-Src: B99, B98, B47 | Vòng 10 (B98, B99), Q-018
-AE: 1=B99; 2=B99; 3=Q-031
+Src: B99, B105, B98, B47 | Vòng 10 (B98, B99), Vòng 10b (B105), Q-018
+AE: 1=B99,B105; 2=B99,B105; 3=Q-031
 Ph: 3
 B: O
 DS: Needs clarification
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
-AR: Exact-value search on a prepared device gives a deterministic empty state and card counts.
+AR: Exact-value search on the existing fixture gives a deterministic empty state and card counts once loading ends.
 Sc: Direct impact
 Q: Q-031
+X: Observation provenance: run on the fixture on build 5.0.0.1240 (Spec Pack B105) and earlier on 5.0.0.1238 (B99); both gave the same result. Not BA-approved. While loading, the grid shows skeleton rows and the cards show 0: wait for "No results found".
 CL: Clear the search box; no data changed.
 
 ## Medium | Filter | Verify the Devices list search box finds a device by name and shows its Fixed Asset ID
-R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (synthetic; To be prepared)
-C: Targets On; Active synthetic device named AI_QA_TEST_DEVSET_LISTSEARCH_101 has Fixed Asset ID AI_QA_TEST_FAID_LIST_101; the Fixed Asset ID column is shown.
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (Smartphone, project AI_QA_TEST_DEVSET_DEST_20261126, created 2026-11-30 on 5.0.0.1240)
+C: Targets On; the Active Smartphone named AI_QA_TEST_DEVSET_LISTSEARCH_101 has Fixed Asset ID AI_QA_TEST_FAID_LIST_101; the Fixed Asset ID column is shown.
 I: Search text = AI_QA_TEST_DEVSET_LISTSEARCH_101.
-U: Same prepared device as the previous case; Cleanup: clear the search box.
+U: Same fixture as the previous case (kept, see Test_Data_Ledger); Cleanup: clear the search box.
 S: @list
-S: Click the "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial" input.
+S: Click the "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial" input and clear any text already in it (the box keeps its text after a reload).
 S: Type "AI_QA_TEST_DEVSET_LISTSEARCH_101".
-E: 1. The list shows the rows whose Device Name contains the search text; the row of the prepared device shows "AI_QA_TEST_FAID_LIST_101" in the "Fixed Asset ID" column.
-E: 2. The device-type cards recount to the matching rows only (the All Devices card equals the number of listed rows).
-Src: B99 | Vòng 10 (B99)
-AE: 1=B99; 2=B99
+E: 1. Observed on build 5.0.0.1240: exactly one row is listed (pager "1 - 1 of 1"): "AI_QA_TEST_DEVSET_LISTSEARCH_101", Device Type "Smartphones", Status "Active", Fixed Asset ID "AI_QA_TEST_FAID_LIST_101".
+E: 2. The device-type cards recount to the matching row only: All Devices = 1 and Smartphones = 1; Cameras, Emitters, Receivers, Smartwatches and Trackers = 0.
+Src: B99, B106 | Vòng 10 (B99), Vòng 10b (B106)
+AE: 1=B99,B106; 2=B99,B106
 Ph: 3
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
-AR: Name match on a prepared device and the card counts are readable from the list DOM.
+AR: Name match on the existing fixture and the card counts are readable from the list DOM once loading ends.
+X: Observation provenance: run on the fixture on build 5.0.0.1240 (Spec Pack B106); the same name search gave 4 rows on the older Camera fixture on 5.0.0.1238 (B99).
 CL: Clear the search box; no data changed.
 
 ## Low | UI | Verify the Devices list search box placeholder names the searchable fields
@@ -142,48 +144,52 @@ CL: Tick Fixed Asset ID again, click OK, reload and re-read that every column is
 @@ Devices list - Sort: the rows below contain the Devices list Sort test cases (Fixed Asset ID column)
 
 ## Medium | Functional | Verify sorting the Fixed Asset ID column toggles ascending and descending and sorts one column at a time
-R: Device; AI_QA_TEST_DEVSET_SORT_A_101 (with Fixed Asset ID AI_QA_TEST_FAID_SORT_A) and AI_QA_TEST_DEVSET_SORT_B_101 (no Fixed Asset ID) (synthetic; To be prepared)
-C: Targets On; the list is searched by "AI_QA_TEST_DEVSET_SORT" so exactly these two devices are listed; the Device Name column is the active sort (remembered, record it).
+R: Device; AI_QA_TEST_DEVSET_SORT_A_101 (Fixed Asset ID AI_QA_TEST_FAID_SORT_A) and AI_QA_TEST_DEVSET_SORT_B_101 (Fixed Asset ID AI_QA_TEST_FAID_SORT_B), both Smartphones in project AI_QA_TEST_DEVSET_DEST_20261126, created 2026-11-30 on 5.0.0.1240
+C: Targets On, Require Fixed Asset ID On (a device without a Fixed Asset ID cannot be created, so both fixtures have a value); the list is searched by "AI_QA_TEST_DEVSET_SORT_" so exactly these two devices are listed; the Device Name column is the active sort (remembered, record it).
 I: Sort = Fixed Asset ID header clicked three times.
-U: Two QA-owned synthetic devices To be prepared; Cleanup: click the Device Name header until ascending, clear the search box.
+U: Fixtures exist in the QA workspace (kept, see Test_Data_Ledger); Cleanup: click the Device Name header until ascending, clear the search box.
 S: @list
-S: Click the search input and type "AI_QA_TEST_DEVSET_SORT".
+S: Click the search input, clear any text already in it (the box keeps its text after a reload) and type "AI_QA_TEST_DEVSET_SORT_".
 S: Click the "Fixed Asset ID" header once and wait about 5 seconds; record the row order.
 S: Click the "Fixed Asset ID" header again and wait about 5 seconds; record the row order.
 S: Click the "Fixed Asset ID" header a third time and wait about 5 seconds; record the row order.
-E: 1. After the first click the header shows ascending and the device without a Fixed Asset ID is listed before the device with "AI_QA_TEST_FAID_SORT_A".
-E: 2. After the second click the header shows descending and the device with "AI_QA_TEST_FAID_SORT_A" is listed first; after the third click the sort is ascending again (two states, no unsorted step).
-E: 3. The Device Name header no longer shows a sort indicator while Fixed Asset ID is sorted.
-Src: B102 | Vòng 10 (B102)
-AE: 1=B102; 2=B102; 3=B102
+E: 1. Observed on build 5.0.0.1240: before the first click the Device Name header is ascending (AI_QA_TEST_DEVSET_SORT_A_101 above AI_QA_TEST_DEVSET_SORT_B_101); after the first click the Fixed Asset ID header is ascending and AI_QA_TEST_FAID_SORT_A is listed above AI_QA_TEST_FAID_SORT_B.
+E: 2. After the second click the header is descending and AI_QA_TEST_FAID_SORT_B is listed above AI_QA_TEST_FAID_SORT_A; after the third click the header is ascending again (two states, no unsorted step).
+E: 3. While Fixed Asset ID is sorted the Device Name header has no sort indicator (only one column is sorted at a time).
+Src: B107, B102 | Vòng 10b (B107), Vòng 10 (B102)
+AE: 1=B107,B102; 2=B107,B102; 3=B107,B102
 Ph: 3
 B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
-AR: The header aria-sort value and the row order are readable once the 3 to 5 second reload settles.
+AR: The header sort state and the row order are readable once the 5 to 6 second reload settles.
+X: Observation provenance: run on the fixtures on build 5.0.0.1240 (Spec Pack B107). Blank Fixed Asset ID values are not asserted here (cannot be created while Require is On); on legacy rows they were listed first when ascending (B102, 5.0.0.1238).
 CL: Click the Device Name header until it shows ascending; clear the search box.
 
 ## Low | Functional | Verify Fixed Asset ID sorting ignores letter case
-R: Device; three synthetic devices AI_QA_TEST_DEVSET_SORTCASE_C1/C2/C3_101 with Fixed Asset ID AI_QA_TEST_FAID_SORT_c, AI_QA_TEST_FAID_SORT_B and AI_QA_TEST_FAID_SORT_A (synthetic; To be prepared)
-C: Targets On; the list is searched by "AI_QA_TEST_DEVSET_SORTCASE" so exactly these three devices are listed.
-I: Sort = Fixed Asset ID descending.
-U: Three QA-owned synthetic devices To be prepared; Cleanup: click the Device Name header until ascending, clear the search box.
+R: Device; AI_QA_TEST_DEVSET_CASESORT_C1_101 (Fixed Asset ID AI_QA_TEST_FAID_CASE_c), AI_QA_TEST_DEVSET_CASESORT_C2_101 (AI_QA_TEST_FAID_CASE_B) and AI_QA_TEST_DEVSET_CASESORT_C3_101 (AI_QA_TEST_FAID_CASE_a), all Smartphones in project AI_QA_TEST_DEVSET_DEST_20261126, created 2026-11-30 on 5.0.0.1240
+C: Targets On; the list is searched by "AI_QA_TEST_DEVSET_CASESORT" so exactly these three devices are listed. The values mix a lower-case "a" with an upper-case "B" so that a case-sensitive (ASCII) order, which would put "B" before "a", differs from a case-insensitive order.
+I: Sort = Fixed Asset ID descending, then ascending.
+U: Fixtures exist in the QA workspace (kept, see Test_Data_Ledger); Cleanup: click the Device Name header until ascending, clear the search box.
 S: @list
-S: Click the search input and type "AI_QA_TEST_DEVSET_SORTCASE".
-S: Click the "Fixed Asset ID" header until it shows descending and wait about 5 seconds.
+S: Click the search input, clear any text already in it (the box keeps its text after a reload) and type "AI_QA_TEST_DEVSET_CASESORT".
+S: Click the "Fixed Asset ID" header until it shows descending and wait about 6 seconds.
 S: Read the Fixed Asset ID values from the first row down.
-E: 1. The values are listed AI_QA_TEST_FAID_SORT_c, AI_QA_TEST_FAID_SORT_B, AI_QA_TEST_FAID_SORT_A (alphabetical, letter case ignored).
-Src: B103 | Vòng 10 (B103)
-AE: 1=B103
+S: Click the "Fixed Asset ID" header once more (ascending) and wait about 6 seconds.
+S: Read the Fixed Asset ID values from the first row down.
+E: 1. Observed on build 5.0.0.1240: descending lists AI_QA_TEST_FAID_CASE_c, AI_QA_TEST_FAID_CASE_B, AI_QA_TEST_FAID_CASE_a.
+E: 2. Ascending lists AI_QA_TEST_FAID_CASE_a, AI_QA_TEST_FAID_CASE_B, AI_QA_TEST_FAID_CASE_c: letter case is ignored (a case-sensitive order would list "B" first).
+Src: B108, B103 | Vòng 10b (B108), Vòng 10 (B103)
+AE: 1=B108,B103; 2=B108,B103
 Ph: 6
-B: DQ
+B: O
 DS: Defined
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Yes
-AR: Three prepared values give a deterministic descending order once the sort settles.
+AR: Three existing values give a deterministic order once the sort settles.
 Sc: Edge
-X: Derivation: on the shared 1222-row Smartphones list (5.0.0.1238) the descending order placed "TT" between "Vu Fixed Asset" and "Track Moto" and kept "Test 123", "Test", "test" together (B103); the prepared values apply the same rule. Values starting with a digit were not seen in that sample.
+X: Observation provenance: run on the fixtures on build 5.0.0.1240 (Spec Pack B108). The first fixture set (values A, B, c) could not tell the two orders apart, so C3 was edited to "a" and the edit was re-read after reload. Values starting with a digit were not tested.
 CL: Click the Device Name header until ascending; clear the search box.
 
 @@ Devices list - Filter panel: the rows below contain the Devices list Filter panel test cases (groups offered and Fixed Asset ID)
