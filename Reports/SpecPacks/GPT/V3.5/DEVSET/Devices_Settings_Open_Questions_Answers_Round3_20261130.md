@@ -53,3 +53,11 @@
 4. Có cập nhật Expected của TC-DEVSET-054, 038, 099, 047, 100 theo mục gợi ý trên không?
 
 **Execution:** đã chạy trên QA build 1238; không dùng blank workspace v40 (trang v40 đang ở màn Sign In, không đăng nhập hộ).
+
+## Cập nhật 2026-11-30 (sau yêu cầu: sửa workbook + tạo bug)
+- **Workbook:** `Devices_Settings_Test_Cases_V3_5_Round3.xlsx` (100 case, validator 39/39 PASS). Sửa Expected 5 case, ID giữ nguyên, vẫn Need Verification: TC-DEVSET-038, 047, 054 (thêm bước search để cả hai thiết bị nằm trong list), 099, 100. Revisions: `DEVSET_Round3_revisions.txt`. Chưa thêm case mới cho Q-023 (Save settings thất bại) và Q-024 (Save hai tab) vì công cụ revise chỉ sửa case có sẵn. Không publish R5.0 (chưa có file R5.0 của Devices trong `F:\Test Case Knowledge`).
+- **Bug ADO (đã tra trùng New/Active/Resolved/Closed, không trùng; tra lại sau khi tạo cũng không có bug mới nào khác):**
+  - **164111** Fixed Asset ID toàn dấu cách: Save trả 400, không thông báo. Parent 142707, Related 142738.
+  - **164112** Move có archive: kiểm tra tên trùng phụ thuộc list đang tải, server nhận hai thiết bị Active cùng tên. Parent 139815, Related 152225.
+  - Cả hai: State New, assign Vu Nguyen, Sprint 256 - 1123, Found In 5.0.0.1238, Priority 2, Severity 3 - Medium, tag Vu Nguyen, ảnh annotated nhúng inline (3 và 2 ảnh, HTTP 200). Evidence: `Reports\Evidence_DEVSET_20261130\`.
+  - Ghi chú trung thực trong 164112: ảnh dialog dùng tên Receiver Active làm tên trùng (hủy, không Save); ảnh kết quả là của ca Camera.

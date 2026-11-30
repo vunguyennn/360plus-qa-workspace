@@ -1,0 +1,31 @@
+# Round 3 revisions (Claude, 2026-11-30). Evidence: live probes on QA build 5.0.0.1238 (Devices_Settings_Open_Questions_Answers_Round3_20261130.md; Spec Pack B91-B97).
+# CLAR-DEVSET-001 (user 2026-11-28): the Expected Result is the current behaviour of the site. Observed, not BA-approved.
+# Base workbook: Devices_Settings_Test_Cases_V3_5_Revised_Reviewer.xlsx (reviewer file, 100 cases).
+
+### TC-DEVSET-038 | keep
+E: 1. On build 5.0.0.1238 (Camera, Require Fixed Asset ID On), "Save" stays enabled for three spaces and the save request (PATCH of the Camera) is rejected with HTTP 400.
+E: 2. No validation error or toast appears; "Save" and "Cancel" disappear as after a successful save and the Fixed Asset ID field still shows the three spaces. After reload the original Fixed Asset ID returns.
+E: 3. NEEDS CLARIFICATION: Q-017 (required user-visible validation or failure message). The silent rejection is a defect candidate, reported as ADO Bug 164111 (State New).
+N: Clarification: Q-017 re-observed on 5.0.0.1238 (Spec Pack B91); Bug 164111 filed 2026-11-30; the field keeps showing the rejected spaces until reload.
+
+### TC-DEVSET-047 | keep
+E: 1. Observed on build 5.0.0.1238: the Smartwatch Device Type reads "Smartwatchs" in the CSV, Excel and JSON exports (6 Smartwatch rows in the exported list), while the Devices UI uses "Smartwatches"; "Cameras", "Emitters", "Receivers" and "Smartphones" match the UI.
+E: 2. NEEDS CLARIFICATION: Q-020 (which spelling is the approved export label?).
+N: Clarification: Q-020 re-observed on 5.0.0.1238 in all three export formats (Spec Pack B92). Only the CSV is opened by these steps; Excel and JSON were observed in the probe.
+
+### TC-DEVSET-054 | keep
+Z: Click "Devices". => Click "Devices", then type "AI_QA_TEST_DEVSET_MOVE_DUP" in the search box so both fixtures are in the list.
+E: 1. Observed on build 5.0.0.1238: when the existing device AI_QA_TEST_DEVSET_MOVE_DUP_EXIST_36 is in the loaded Devices list (search by the common prefix), the Device Name field is invalid and "Save" is disabled; no visible error message is displayed.
+E: 2. Observed on build 5.0.0.1238 (not run by these steps): when the existing device is not in the loaded list (list filtered to the source device only), "Save" is enabled for the same name and a real Save completes, leaving two Active devices with the same name (ADO Bug 164112, State New).
+E: 3. NEEDS CLARIFICATION: Q-028 (required message text; whether the duplicate check must cover every device of the workspace).
+N: Clarification: Q-028 DIFFERS from B30 (Spec Pack B97, 5.0.0.1238): the duplicate-name check uses the devices loaded in the list. Bug 164112 filed 2026-11-30. Branch 2 needs a separate prepared case with owner approval (a real Save creates a duplicate-named Active device that cannot be renamed back).
+
+### TC-DEVSET-099 | keep
+E: 1. Observed on Plus build 5.0.0.1238 (QA): after the Camera Delete (More Options > Delete > confirm), the Camera disappears from the Devices list (All Devices and Cameras counts each drop by one) and is not listed when the Status filter "Deleted" is selected, unlike the Smartwatch soft-delete (row "... - Deleted MM/DD/YYYY", Status Deleted).
+E: 2. NEEDS CLARIFICATION: Q-027 (whether this is the intended Camera lifecycle state or a list/filter visibility effect).
+N: Clarification: Q-027 re-observed on 5.0.0.1238 with a new RTMPS Camera (Spec Pack B96). The Camera row menu More Options offers Archive, Delete Metadata and Delete.
+
+### TC-DEVSET-100 | keep
+E: 1. Observed on build 5.0.0.1238: the Devices CSV file is UTF-16 little-endian without a byte order mark (the first bytes are 44 00 for the letter D), 34 columns with Fixed Asset ID in column 4; the same list exported as JSON and Excel has the same 18 rows.
+E: 2. NEEDS CLARIFICATION: Q-029 (whether UTF-16 without BOM is the required/approved CSV encoding).
+N: Clarification: Q-029 re-observed on 5.0.0.1238 (Spec Pack B92).
