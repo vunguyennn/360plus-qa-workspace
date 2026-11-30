@@ -108,3 +108,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-27: Devices Spec Pack round 8 ran on 5.0.0.1224 (Avatar > About read at start and again mid-session on QA and on QASRA, unchanged).
 - 2026-11-28: 5.0.0.1232 (Claude, Avatar > About, QA URL; previous 1224; Devices open-question probes Q-030 Archive dialog, Q-027 Delete on Plus).
 - 2026-11-30: 5.0.0.1238 (Claude, Avatar > About, QA URL; previous 1232; Encryption Key Spec Pack probe, account Vu Nguyen Testing User 23).
+- 2026-11-30: 5.0.0.1238 (Claude, Avatar > About, QA URL; unchanged; Devices open questions Round 3 probes, account Vu Nguyen Testing User 23).

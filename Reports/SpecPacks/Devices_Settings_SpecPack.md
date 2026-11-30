@@ -552,3 +552,19 @@ Môi trường QA https://qaweb360plus.360awareqa.com/, build đọc ở Avatar 
 | B90 | ADO 164073 | Đã comment (2 ảnh annotated, build 1232): hang không riêng bulk mà do Receiver; không đổi field nào (State New, Found In 1223) | [ADO 2026-11-28] |
 
 **Đã đổi trong môi trường:** QA (không đổi setting): 1 Archive (CAMRTMPS), 2 Delete (Camera archived, Smartwatch WCH_TGT). Receiver RCV vẫn Active (move không hoàn tất). Residue: bản Camera Active mới `AI_QA_TEST_DEVSET_CAMRTMPS_20261126`, các bản Archived còn lại.
+
+## Vòng 9 (2026-11-30, build 5.0.0.1238, QA): trả lời 10 câu Open Questions của reviewer
+
+Chi tiết từng câu: `Reports\SpecPacks\GPT\V3.5\DEVSET\Devices_Settings_Open_Questions_Answers_Round3_20261130.md`.
+
+| ID | Thao tác | Kết quả | Nguồn |
+|---|---|---|---|
+| B91 | Camera `AI_QA_TEST_DEVSET_CAMIP_20261126`, Require On: Fixed Asset ID thành 3 dấu cách, Save | Save enabled, `PATCH SEVMSCameras(23152)` **400**, không toast/lỗi, Save/Cancel biến mất nhưng ô **vẫn hiện 3 dấu cách** tới khi reload; reload về `AI_QA_TEST_FAID_CAMIP_1126`. Bổ sung B40 (khác: ô không quay về giá trị cũ ngay). Q-017 | [UI 1238] |
+| B92 | Export Devices CSV, Excel, JSON của list `AI_QA_TEST_DEVSET` (18 dòng) | Smartwatch ghi `Smartwatchs` ở cả 3 file (UI `Smartwatches`); CSV UTF-16LE **không BOM**, 13,798 byte, 34 cột, Fixed Asset ID cột 4, Target Singular cột 5; JSON 18 đối tượng. Q-020, Q-029 | [UI 1238] |
+| B93 | Settings > Devices: gạt Move Off, chặn request `SE.PatchOrgSetting` phía client (giả lập lỗi mạng, trình duyệt báo 504), Save | Save disabled + spinner + loading bar hơn 35 giây, không thông báo; Cancel enabled, khôi phục On; reload On/On. Giả lập, không phải lỗi server thật. Q-023 | [UI 1238, giả lập] |
+| B94 | Hai tab cùng account trên Settings > Devices: tab A Move Off + Save; tab B (hiển thị cũ On/On) Require Off + Save | Không cảnh báo xung đột; server Move Off + Require Off (merge theo field, không ghi đè); đã khôi phục On/On bằng Save và đọc lại. Q-024 | [UI 1238] |
+| B95 | Smartphone thật có vị trí, Overview | Không có dòng Fixed Asset ID; Map popup, Alert Detail, Reports History chưa probe. Q-026 vẫn OPEN | [UI 1238] |
+| B96 | Tạo Camera RTMPS `AI_QA_TEST_DEVSET_DEL_20261130` rồi Delete | Biến mất khỏi list (19 thành 18, Cameras 8 thành 7), không thấy cả khi lọc Status = Deleted; More Options của Camera: Archive, Delete Metadata, Delete. Q-027 | [UI 1238] |
+| B97 | Move có archive CAMIP, bước Access, tên = tên Camera Active khác | Thiết bị trùng **có trong list đang tải**: ô tên ng-invalid, Save disabled, không thông báo. Thiết bị trùng **không có trong list** (lọc chỉ CAMIP): Save enabled; Save thật: `ArchiveCamera` 200, `MoveEntitySecurityGroupByWorkspace` 200, kết quả hai Camera Active cùng tên. Kiểm tra trùng ở dialog dựa vào list đang tải, server không chặn. Đổi hiểu biết B30. Q-028 | [UI 1238] |
+
+**Đã đổi trong môi trường (vòng 9):** QA Settings > Devices (Move/Require) đổi rồi khôi phục On/On; Camera DEL tạo rồi xoá; Move có archive CAMIP (RESIDUE: Camera Active mới tên `AI_QA_TEST_DEVSET_CAMRTMPS_20261126` trùng tên Camera RTMPS Active, bản cũ `… CAMIP_20261126 - Archived 2026/11/29`). NOT PROBED: Q-011 (cần non-admin), Q-025 (cần endpoint IP), Q-026 (Map popup, Alert Detail, History), blank workspace v40 (đang ở Sign In).

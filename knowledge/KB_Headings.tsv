@@ -1779,6 +1779,7 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	524	Test case "tạo thật" nên
 Reports/SpecPacks/Devices_Settings_SpecPack.md	531	Đã đổi môi trường (vòng 8d) và khôi phục
 Reports/SpecPacks/Devices_Settings_SpecPack.md	538	Knowledge delta (vòng 8d)
 Reports/SpecPacks/Devices_Settings_SpecPack.md	542	Vòng 9 (2026-11-28, build 5.0.0.1232): Q-030, Q-027 trên Plus, Receiver Move với Archive
+Reports/SpecPacks/Devices_Settings_SpecPack.md	556	Vòng 9 (2026-11-30, build 5.0.0.1238, QA): trả lời 10 câu Open Questions của reviewer
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
@@ -1837,6 +1838,12 @@ Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	31	Add
 Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	46	Addendum 2: role and export (user authorized download, 2026-11-17)
 Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	57	Addendum 3: privileged account (2026-11-17)
 Reports/SpecPacks/GPT/V3.5/BTPL/BTPL_Round7_Open_Questions.md	1	TC-BTPL Round 7 - Open Questions (2026-11-22)
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	1	Answers Round 3 — Open Questions Devices Settings (360 Plus only)
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	7	Tóm tắt
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	15	Bảng trả lời
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	30	Gợi ý sửa Expected (CHƯA sửa workbook, chờ bạn duyệt)
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	38	Dữ liệu đã chạm và dọn
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	48	Cần bạn
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	1	Answers — Open Questions Devices Settings (V3.5)
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	8	Tóm tắt
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	19	A. Câu hỏi gắn với test case
