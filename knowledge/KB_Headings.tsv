@@ -1790,7 +1790,8 @@ Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	60	Counts after round 5 (2026-11-25, build 5.0.0.1211)
 Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	3	Open Questions: TC-ENCKEY (Workspace Settings > General > Encryption Key)
-Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	27	Not covered (no case written)
+Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	31	Summary of the answer round
+Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	37	Not covered (no case written)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	1	Spec Pack: Workspace Settings > General > Encryption Key
 Reports/SpecPacks/Encryption_Key_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Encryption_Key_SpecPack.md	25	1. Requirement baseline
@@ -1813,6 +1814,7 @@ Reports/SpecPacks/Encryption_Key_SpecPack.md	250	Vòng 2 — probe blank (2026-1
 Reports/SpecPacks/Encryption_Key_SpecPack.md	261	Vòng 3 — probe QA chỉ đọc (2026-11-30, build 5.0.0.1240; build đổi từ 1238 trong ngày, các kết quả vòng 1 ghi 1238 chưa chạy lại)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	271	Vòng 4 — Forward Device thật trên blank (2026-11-30, build 5.0.0.1240, Vu cho phép)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	282	Knowledge delta
+Reports/SpecPacks/Encryption_Key_SpecPack.md	292	Answer round for Q1-Q15 (2026-11-30, QA author; not BA-approved)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)

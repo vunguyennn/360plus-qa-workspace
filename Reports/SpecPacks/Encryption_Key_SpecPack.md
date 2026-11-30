@@ -288,3 +288,10 @@ Môi trường sau vòng 4: forward đều tắt, thiết bị đã Delete (vẫ
 - NEW (vòng 3): QA không có template/forward AES256 nào (cả 4 template Remote Server và forward Remote Server duy nhất là None); tab Setup (153940) thuộc key thiết bị Landguard RF, không phải key workspace (Q13); số đo layout panel (mục 5).
 - NEW (vòng 2): Create/Update lưu thật (64, 65, 1000 ký tự), spinner không toast; xóa key không được; audit ghi key cũ và mới dạng rõ; Error dialog khi lưu template Workspace Default lúc chưa có key; template Custom bật Save với key >= 64 ký tự dù không hex; cột Encryption Key hiện key rõ.
 - DIFFERS: R4 (helper cho sai số ký tự) vs hành vi thực (Q1); "64 hexadecimal" vs chấp nhận 65+ và server lưu 1000 ký tự (Q2); bug 156736 (Closed) vs dialog template bật Save với key không hex (Q12); chưa lập bug, theo quy tắc chỉ báo khi user yêu cầu.
+
+## Answer round for Q1-Q15 (2026-11-30, QA author; not BA-approved)
+Full table: `Reports\SpecPacks\ENCKEY_Claude\360Plus_Encryption_Key_Open_Questions_ENCKEY.md`.
+- From ADO requirements: Q1 (helper text for every wrong length, task 139193 / bug 139256), Q2 (exactly 64 hex), Q3 (key required, cannot be removed; Cancel visibility when empty still open), Q7 (Text Field, plain text by design), Q8 (export prompt uses its own Zip Password, out of scope, tasks 131532/131533), Q11 (error dialog and block required, wording not specified), Q12 (template Save disabled for an invalid key, bug 156736), Q13 (device key, Devices suite), Q14 (Forward Activate disabled for a non-hex key, derived).
+- From observation, consistent with the other General panels: Q4 (no unsaved-changes guard), Q6 (spinner, no toast), Q9 (Site Custom role table has no Settings/Encryption row; "Report - Device Forwards" is a role permission; probed read-only on QA 5.0.0.1240).
+- Still open: Q3 (Cancel when empty), Q5, Q9 (AFP/Track/Protect), Q10 (security).
+- Defect candidates on the current build: Q1, Q2, Q12, Q14, plus Q10 (security). None filed.

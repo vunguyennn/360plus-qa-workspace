@@ -2,37 +2,47 @@ ID prefix: TC-ENCKEY-
 
 # Open Questions: TC-ENCKEY (Workspace Settings > General > Encryption Key)
 
-Spec Pack: `Reports\SpecPacks\Encryption_Key_SpecPack.md` (sections 1-10, Appendix P1-P27). Builds observed: 5.0.0.1238 and 5.0.0.1240. Workbook: `TC-ENCKEY_Encryption_Key_Test_Cases_R1.xlsx` (43 cases). Date: 2026-11-30.
-Status values: ANSWERED-OBS (answered by an observation in the pack), ANSWERED-CLAR (answered in chat by the QA lead), KEPT-REQ (the requirement stays the target while the build deviates), OPEN.
-No question has a BA answer yet. Q-### numbers follow the pack's Q1-Q15.
+Spec Pack: `Reports\SpecPacks\Encryption_Key_SpecPack.md` (sections 1-10, Appendix P1-P27). Builds observed: 5.0.0.1238 and 5.0.0.1240. Workbook: `TC-ENCKEY_Encryption_Key_Test_Cases_R1.xlsx` (43 cases).
+Round 1 created 2026-11-30. Answer round 2026-11-30: QA author answered from ADO text (descriptions, repro and expected results of the linked items), probes and sibling Settings packs. These answers are not BA-approved: a CLAR in chat is needed before an answer replaces NEEDS CLARIFICATION in the workbook.
+Status values:
+- ANSWERED-REQ: an ADO requirement or bug expected result gives the target.
+- ANSWERED-OBS: observed, and consistent with the other General panels; no requirement exists.
+- KEPT-REQ: the requirement is the target and the build deviates.
+- OPEN: no source answers it, so BA must decide.
 
-| Q | Question | Affected cases | Status |
-|---|---|---|---|
-| Q-001 | On the panel, 1 or 63 hex characters keep Save disabled but show no helper text. Task 139193 asks for "Key must be 64 hexadecimal characters." when the number of characters is wrong. Should the helper text show for short hex? | 006 | KEPT-REQ (R4 is the target) |
-| Q-002 | The panel enables Save for keys longer than 64 hex characters (65, 128, 1000), and the server saves them. AES256 needs exactly 64 hex. Should anything above 64 be rejected? | 007, 020 | OPEN |
-| Q-003 | Emptying the field removes Cancel and Save, so a key can be neither cleared nor cancelled. Can an admin remove a saved key? If yes, how; if no, what message should show? | 011 | OPEN |
-| Q-004 | No unsaved-changes warning is shown when you open another panel or leave the page while the key is edited. Is a warning required? | 015, 016 | OPEN |
-| Q-005 | A forward with "AES256 Workspace Default" is running and the panel key is then changed. Does that forward use the new key or keep the key it started with? | Not covered (needs a receiver that decrypts) | OPEN |
-| Q-006 | After Save there is only a spinner: no toast, and no success or error strings in i18n. Should a success or failure message be shown? | 018 | OPEN |
-| Q-007 | The key is shown in plain text on the panel and in the Device Forward template list (Custom key). Is that intended for every admin, or should it be masked? | 002, 026 | OPEN |
-| Q-008 | Do "Prompt for Hashing and Encryption" (Collects Download and Reports/Lists Exports, tasks 131532/131533) use this key? | Not covered | OPEN |
-| Q-009 | Which Security Role permissions control viewing and editing this panel? Do AFP, Track and Protect workspaces have the panel? | Not covered (043 covers SRA only) | OPEN |
-| Q-010 | Audit Logs > Record Management shows the old and new key in full, in clear text, for each Save (even 1000 characters). Is that intended? | 021 | OPEN (defect candidate) |
-| Q-011 | Without a workspace key, both saving a Workspace Default template and Activating a Workspace Default forward show "Key must be 64 hexadecimal characters.", and no warning appears before the click. Should the message say the workspace has no Encryption Key? | 028, 033 | OPEN (block itself observed and expected per R8/R12) |
-| Q-012 | The template dialog (AES256 Custom) enables Save for 64 characters or more even with non-hex characters, and shows no hint. R12 and bug 156736 require an invalid key to disable Save. | 025, 031 | KEPT-REQ (R12 is the target) |
-| Q-013 | Is the device Setup tab (task 153940, a key on Landguard RF devices) related to this workspace key, or does it belong to the Devices suite? | Not covered | OPEN |
-| Q-014 | The Forward Device dialog enables Activate for a Custom key of 64 characters or more with non-hex characters ("G", space, "0x"), and the server stores and activates that key. Is this a defect? | 031 | OPEN (defect candidate) |
-| Q-015 | The permanent-delete dialog for a Subsite reads "To delete , type Delete" with no Subsite name. This is outside Encryption Key scope. | None (Spaces suite) | OPEN |
+| Q | Question | Affected cases | Proposed answer | Evidence | Status |
+|---|---|---|---|---|---|
+| Q-001 | Short hex (1 or 63 characters): should the helper text show? | 006 | **Yes.** The helper text "Key must be 64 hexadecimal characters." must show for any value that is not exactly 64 hex characters, including short hex. Build 5.0.0.1238 shows nothing (defect candidate, possible regression of 139256). | Task 139193: "Helper Text (Wrong number of characters entered)". Bug 139256 title: "Display the helper text when text is not 64 hexadecimal characters" (Closed Verified). | ANSWERED-REQ (KEPT-REQ vs build) |
+| Q-002 | Keys longer than 64 characters? | 007, 020 | **Reject.** Only exactly 64 hex characters are valid: show the helper text and disable Save for 65 or more. The build accepts and saves 65 and 1000 (defect candidate). | Same helper text and bug 139256 ("not 64 hexadecimal characters"); bug 156736 Expected for the template ("until a valid Encryption Key is entered", "not 64 hexadecimal characters"). AES-256 needs a 256-bit key = 64 hex. | ANSWERED-REQ (KEPT-REQ vs build) |
+| Q-003 | Can an admin remove a saved key? | 011 | **No.** The field is required ("AES256 Encryption Key *"), so an empty value must not be saved and the required error is correct. Open point: Cancel disappears when the field is empty. R6 (bug 139299) says Cancel restores the saved value, so Cancel should stay visible. That Cancel part needs a BA yes. | Task 139193 label with "*"; R6 / 139299; B2. | ANSWERED-REQ for no-delete; Cancel-visibility OPEN |
+| Q-004 | Unsaved-changes warning? | 015, 016 | **No warning.** The edit is discarded silently, the same as every other General panel (Alerts B10, Devices B5/B6, Media Player B6/B7). A guard would be a new requirement. | Sibling packs; no requirement asks for a guard. | ANSWERED-OBS |
+| Q-005 | Key change while a "Workspace Default" forward runs? | Not covered | **No source.** Needs a BA/Dev answer and a receiver that decrypts. | — | OPEN |
+| Q-006 | Toast after Save? | 018 | **No toast.** The spinner on Save is the only feedback, the same as the other General panels (Devices round 8, Media Player). | Bug 139720 asks only for loading on Save; i18n has no toast string; sibling packs. | ANSWERED-OBS |
+| Q-007 | Plain-text key on the panel and in the template list? | 002, 026 | **Plain text is by design.** The task specifies a "Text Field" (not a password field), and the template list has a dedicated "Encryption Key" column (bugs 156713/156721). Masking would be a security improvement, not a defect against the spec. | Task 139193 Component: Text Field; R12. | ANSWERED-REQ |
+| Q-008 | Does "Prompt for Hashing and Encryption" use this key? | Not covered | **No.** That dialog has its own "Zip Password *" text field per download/export, plus SHA-256 Hashing and Encryption switches. It does not use the workspace AES256 key, so it is out of scope. | Tasks 131532, 131533 description. | ANSWERED-REQ |
+| Q-009 | Security Roles for the panel; AFP/Track/Protect? | Not covered | **No role permission covers it.** Security Roles are Site Custom roles, and their permission table (Sites, Subsites, Devices, Map Elements, Collects, Files, Rules, Dashboards, Members, Main Menu, Report - ...) has no Settings or Encryption row. Workspace Settings access comes from the workspace admin (User Management "Configure workspace admins"); whether a non-admin can open it is not probed. "Report - Device Forwards" is a role permission, so it controls who sees the report. AFP/Track/Protect are still unknown. | Probe QA 5.0.0.1240, Settings > Security Policies > Security Roles, role "Site Custom Admin" expanded read-only. | ANSWERED-OBS (roles); workspace types OPEN |
+| Q-010 | Audit shows old and new key in clear? | 021 | **Recommend masking (security).** Every Settings audit line uses "Field(s) Changed: <field>: <old> => <new>" (Media Player L5, Devices B9), so this follows the generic audit format. No requirement says secrets must be masked. Treat it as a security defect candidate for BA/Dev. | Sibling packs; B21. | OPEN (BA/Dev decision) |
+| Q-011 | Message when the workspace has no key? | 028, 033 | **Keep the blocking error dialog; drop the exact-wording assertion.** The bugs require "an error dialog" / "display error message" and blocking, but give no text. The current text "Key must be 64 hexadecimal characters." meets the documented expectation. A clearer wording is a suggestion only. | Bug 156737 Expected, bug 139298 repro; B14, B30. | ANSWERED-REQ |
+| Q-012 | Template dialog accepts a non-hex key of 64+ characters? | 025, 031 | **Must disable Save.** Bug 156736 Expected: "The Save button should be grayed out (disabled) until a valid Encryption Key is entered". The build enables Save (defect candidate, possible regression of 156736). | Bug 156736 (Closed Verified). | ANSWERED-REQ (KEPT-REQ vs build) |
+| Q-013 | Device Setup tab part of this suite? | Not covered | **No.** Task 153940 concerns the device's own encryptionKey (Landguard RF, SETargets hasEncryptionKey), not the workspace key. It belongs to the Devices suite. | Task 153940 description. | ANSWERED-REQ |
+| Q-014 | Forward Device Custom key with non-hex characters? | 031 | **Must disable Activate.** For consistency with the panel (R5, 139251), the template (156736) and the length rule for Forward (139301, 139802), a valid Custom key is 64 hex characters. A non-hex key of 64+ characters must not activate. The build activates and stores it (defect candidate). | Derived from R5, 156736, 139802 (no Forward-specific text for non-hex). | ANSWERED-REQ (derived; BA confirm) |
+| Q-015 | Subsite delete dialog without name? | None | **Out of scope.** Report it in the Spaces suite (defect candidate: the name is missing in "To delete , type Delete"). | B33. | Out of scope |
+
+## Summary of the answer round
+- ANSWERED-REQ: Q-001, Q-002, Q-003 (no delete), Q-007, Q-008, Q-011, Q-012, Q-013, Q-014.
+- ANSWERED-OBS: Q-004, Q-006, Q-009 (roles).
+- Still OPEN: Q-003 (Cancel stays visible when empty?), Q-005, Q-009 (workspace types), Q-010.
+- Defect candidates against the requirement on 5.0.0.1238/1240: Q-001, Q-002, Q-012, Q-014. Q-010 is a security finding. None is filed: filing only when the user asks.
 
 ## Not covered (no case written)
 | Scenario | Reason | What unblocks it |
 |---|---|---|
-| Key change while a forward is running (Q-005) | Needs a receiver that decrypts the forwarded data | BA answer plus a test receiver |
-| Security Roles for the panel (Q-009, S9) | No documented role rule | BA answer plus a restricted test account |
+| Key change while a forward is running (Q-005) | Needs a receiver that decrypts | BA answer plus a test receiver |
+| Non-admin access to Settings (Q-009) | Needs a restricted account | Account from the QA lead |
 | Template Export columns (S6) | Download approval not given | User approval (skill qa-export-verify) |
-| Device Setup tab, Landguard RF (S7, Q-013) | Device-level key, no such device on QA | BA scope decision |
+| Device Setup tab, Landguard RF (S7, Q-013) | Devices suite scope | — |
 | AFP, Track, Protect workspaces (S10) | No such workspace available | Workspace access |
 | Save failure from the server (3B) | Cannot simulate a server error safely | Dev-provided fault injection |
 | fr/ar rendering (S12) | Dropped by the QA lead on 2026-11-30 | None |
-| Hashing/Encryption prompt in exports (S13, Q-008) | Relation to this key unknown | BA answer |
+| Hashing/Encryption prompt in exports (S13, Q-008) | Answered: separate Zip Password, out of scope | — |
 | Responsive layout | Only a desktop width was measured | A layout probe at other widths |
