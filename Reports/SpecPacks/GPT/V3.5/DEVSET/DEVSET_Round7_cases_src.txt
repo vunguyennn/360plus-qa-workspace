@@ -1,0 +1,424 @@
+# Add-on source for TC-DEVSET-114..130 (Claude, 2026-11-30). Built by knowledge/tools/build_tc_xlsx.ps1 (START: 114), merged by merge_tc_xlsx.ps1 onto Round 6 revised.
+# Origin: review DEVSET_TC_Review_20261130.md (RV-001, RV-002, RV-003, RV-004, RV-008, RV-010, RV-018). Evidence: Spec Pack B20, B28, B46, B53, B61-B68, B71 and Q5/Q11/Q13. No new probe.
+# Shared QA workspaces keep team-set values: the cases assert the presence of controls; switch values on SRA/Track/AFP/Collect/Protect are quoted as observed 2026-11-27, not as defaults.
+PREFIX: TC-DEVSET-
+SPEC: Devices_Settings_SpecPack.md
+START: 114
+MACRO: @set = Click "Settings" in the application navigation. || Click "General". || Click "Devices" to expand the panel.
+MACRO: @dev = Click "Manage" in the application navigation. || Click "Devices".
+
+@@ Devices Settings - Workspace types: the rows below contain the workspace-type test cases (SRA, Track, AFP, Collect, Protect: Devices panel, New Device and list)
+
+## Medium | UI | Verify the QASRA General settings list contains the Devices panel among its six panels
+R: Not applicable - read-only UI (QASRA Workspace)
+C: QASRA Workspace signed in with its own SRA user (SRA has no Switch Workspaces; the QA lead signs in); build read in Avatar > About.
+I: None.
+U: Read-only; Cleanup: None.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+E: 1. The General panels are exactly Date & Time, Devices, Media Player, Phone Numbers, SMS, Units of Measure (no Alerts, Encryption Key or Naming Convention).
+Src: B63 | Vòng 8 (B63)
+AE: 1=B63
+Ph: 1
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Static panel title set on the SRA workspace; needs the SRA account session.
+Sc: Direct impact
+X: Composite rationale: static panel inventory is one set-level assertion. Observation provenance: read-only probe on build 5.0.0.1224 (2026-11-27). Review RV-001.
+CL: None - read-only
+
+## High | UI | Verify the QASRA Devices panel shows both the Move switch and the Require Fixed Asset ID switch
+R: Not applicable - read-only UI (QASRA Workspace)
+C: QASRA Workspace, SRA user signed in by the QA lead; Portal Targets On for QASRA (the list shows Fixed Asset ID). Observed values on 2026-11-27: Move On, Require Off (team-set values may differ: record them, do not change them).
+I: None.
+U: Read-only; Cleanup: None.
+S: @set
+E: 1. The panel shows the switches "Allow device move without archiving" and "Require Fixed Asset ID".
+Src: B63, Q1 | Vòng 8 (B63, Q1)
+AE: 1=B63,Q1
+Ph: 1
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Presence of two labelled switches is deterministic DOM text on the SRA workspace.
+SR: Regression of bug 146120 (SRA had no Require switch); story 142707 text "not for SRA" is superseded by the observed UI (Q1 DIFFERS).
+Sc: Direct impact
+X: Clarification: Q1 answered by observation B63 (build 5.0.0.1224): SRA has the Require switch, matching Closed bugs 146120/146179/146180. Observed, not BA-approved. Review RV-001.
+CL: None - read-only
+
+## High | UI | Verify QASRA New Device offers only Smartphone and Smartwatch and New Smartphone shows Fixed Asset ID
+R: Not applicable - read-only UI (QASRA Workspace, wizard cancelled)
+C: QASRA Workspace, SRA user signed in by the QA lead; Require Fixed Asset ID Off on QASRA (read it in the Devices panel before the case).
+I: None; the wizard is cancelled.
+U: No record is created; Cleanup: click Cancel in the wizard.
+S: @dev
+S: Open the "New Device" menu.
+S: Click "Smartphone".
+S: Click "Cancel".
+E: 1. The "New Device" menu lists exactly "Smartphone" and "Smartwatch".
+E: 2. The New Smartphone dialog has a "Fixed Asset ID" field without the required mark "*".
+Src: B63 | Vòng 8 (B63)
+AE: 1=B63; 2=B63
+Ph: 2
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Menu entries and the field label are deterministic; the wizard is cancelled.
+SR: Regression of bug 146179 (SRA New Device dialog without Fixed Asset ID).
+Sc: Direct impact
+X: Composite rationale: E2 is the dialog state reached from the menu in E1; both are read without saving. Review RV-001.
+CL: Cancel the wizard
+
+## Medium | UI | Verify the QASRA Devices list shows the Fixed Asset ID and Target Singular columns
+R: Not applicable - read-only UI (QASRA Workspace)
+C: QASRA Workspace, SRA user signed in by the QA lead; Portal Targets On.
+I: None.
+U: Read-only; Cleanup: None.
+S: @dev
+E: 1. The device-type cards are only "Smartphones" and "Smartwatches" (plus "All Devices") and the grid header contains "Fixed Asset ID" and "Target Singular".
+Src: B63, R16 | Vòng 8 (B63); sec 1 (R16)
+AE: 1=B63,R16
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Card titles and header texts are deterministic.
+Sc: Direct impact
+X: Regression area of bugs 140841/140873/141274 (columns per workspace type). Review RV-001.
+CL: None - read-only
+
+## Medium | UI | Verify the Devices panel of the Track, AFP, Collect and Protect workspaces shows both switches
+R: Not applicable - read-only UI (QA 360 Track, QA 360 AFP, QA 360 Collect, QA 360 Protect)
+C: Each workspace opened with Switch Workspaces from the QA account; record the switch values (observed 2026-11-27: Track On/Off, AFP On/Off, Collect On/On, Protect On/On, team-set) and do not change them.
+I: Workspaces in order: QA 360 Track, QA 360 AFP, QA 360 Collect, QA 360 Protect.
+U: Read-only; Cleanup: switch back to the QA web 360plus workspace.
+S: Click the avatar and click "Switch Workspaces".
+S: Click "QA 360 Track".
+S: @set
+S: Repeat steps 1-5 for "QA 360 AFP", "QA 360 Collect" and "QA 360 Protect".
+E: 1. On each of the four workspaces the Devices panel shows "Allow device move without archiving" and "Require Fixed Asset ID".
+Src: B64, B65, B66, B67, R7 | Vòng 8 (B64-B67); sec 1 (R7)
+AE: 1=B64,B65,B66,B67,R7
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Same two switch labels read on four workspaces after a workspace switch.
+Sc: Direct impact
+X: Composite rationale: one presence check repeated per workspace type (R7 lists Plus, Track, Protect, Collect, AFP). Values are team-set, so the case asserts presence only. Review RV-001.
+CL: Switch back to QA web 360plus
+
+## Medium | Data | Verify a Camera moved from Plus to QA 360 Collect keeps its Fixed Asset ID
+R: Camera; AI_QA_TEST_DEVSET_CAM_COLLECT (existing fixture moved from Plus on 2026-11-26, kept)
+C: QA 360 Collect opened with Switch Workspaces; Targets On there (list shows Fixed Asset ID and Targets).
+I: List search text = AI_QA_TEST_DEVSET_CAM_COLLECT.
+U: Read-only; Cleanup: switch back to QA web 360plus.
+S: Click the avatar and click "Switch Workspaces".
+S: Click "QA 360 Collect".
+S: @dev
+S: Type "AI_QA_TEST_DEVSET_CAM_COLLECT" into the Devices list search box.
+E: 1. The row "AI_QA_TEST_DEVSET_CAM_COLLECT" shows Fixed Asset ID "AI_QA_TEST_FAID_CAM_1126".
+Src: B65, Q13 | Vòng 8 (B65, Q13)
+AE: 1=B65,Q13
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: One list cell read on another workspace.
+Sc: Direct impact
+X: Clarification: Q13 observed: Fixed Asset ID is carried to Collect and AFP (B35, B65). Review RV-001.
+CL: Switch back to QA web 360plus
+
+@@ Devices Settings - Localization: the rows below contain the French and Arabic display test cases of the Devices panel
+
+## Medium | UI | Verify the Devices panel title, subtitle and switch labels in French
+R: Not applicable - display language of the test user
+C: QA account; Avatar > Preferences > Language = French (CA). The change takes effect at the next sign-in, so the user signs out and signs in again (Claude does not sign in).
+I: Language = French (CA).
+U: Cleanup: set Language back to English and sign in again; re-read that the panel title is "Devices".
+S: Click the avatar and click "Preferences".
+S: Select "French (CA)" in "Language" and click "Save".
+S: Sign out and sign in again with the same account.
+S: @set
+E: 1. The panel title is "Dispositifs" and its subtitle is "Exigences relatives aux actifs et comportement de déplacement des appareils".
+E: 2. The switches are labelled "Autoriser le déplacement de l'appareil sans archivage" and "Exiger un ID d'immobilisation".
+Src: B62 | Vòng 8 (B62)
+AE: 1=B62; 2=B62
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Labels are deterministic text once the language is active; needs a sign-in in French.
+Sc: Edge
+X: Observation provenance: the strings come from the fr i18n file read on build 5.0.0.1224 (B62); the rendered panel was not seen (sign-in needed). Review RV-002.
+CL: Language back to English, sign in again, re-read
+
+## Low | UI | Verify the Devices panel in Arabic uses right-to-left layout
+R: Not applicable - display language of the test user
+C: QA account; Avatar > Preferences > Language = Arabic; takes effect at the next sign-in (the user signs in).
+I: Language = Arabic.
+U: Cleanup: set Language back to English and sign in again; re-read that the panel title is "Devices".
+S: Click the avatar and click "Preferences".
+S: Select "Arabic" in "Language" and click "Save".
+S: Sign out and sign in again with the same account.
+S: @set
+E: 1. The panel shows the four Arabic strings of the ar i18n file for the title, subtitle and the two switch labels.
+E: 2. NEEDS CLARIFICATION: Q-R02 (whether the panel is mirrored right-to-left and on which side the switches are placed).
+Src: B62 | Vòng 8 (B62)
+AE: 1=B62; 2=Q-R02
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: String presence is checkable; the expected layout direction is not defined.
+Sc: Edge
+Q: Q-R02
+X: The Arabic texts were not copied into the Spec Pack (B62 only says the four strings exist). Review RV-002.
+CL: Language back to English, sign in again, re-read
+
+@@ Devices Settings - Map, Alert Detail and Reports: the rows below contain the display test cases of Fixed Asset ID outside the Devices pages
+
+## Medium | UI | Verify Alert Detail Device Info for a device that has a Fixed Asset ID
+R: Device with a Fixed Asset ID and an Action Alert (To be prepared; none exists on QA, B61)
+C: QA workspace, Targets On; an Action Alert raised by a device whose Fixed Asset ID is filled.
+I: None.
+U: Read-only; Cleanup: None.
+S: Click "Alert Center" in the application navigation.
+S: Click the prepared Action Alert.
+S: Read the "Device Info" card.
+E: 1. "Device Info" shows the device name as a link and its Device Type.
+E: 2. NEEDS CLARIFICATION: Q-R01 (whether a "Fixed Asset ID" line is shown in Device Info).
+Src: B61 | Vòng 8 (B61)
+AE: 1=B61; 2=Q-R01
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Card text is readable; the Fixed Asset ID rule is undefined and the fixture needs an alert from a device.
+Sc: Direct impact
+Q: Q-R01
+X: B61 saw only a VMS camera with an empty Fixed Asset ID. Review RV-003.
+CL: None - read-only
+
+## Low | UI | Verify the Map popup of a device that has a Fixed Asset ID
+R: Device with a Fixed Asset ID and a known location (To be prepared; none exists on QA, B61)
+C: QA workspace, Targets On; device with a position on the Map.
+I: None.
+U: Read-only; Cleanup: close the popup.
+S: Click "Map" in the application navigation.
+S: Click the marker of the prepared device.
+E: 1. The popup shows the device name, address, coordinates and code.
+E: 2. NEEDS CLARIFICATION: Q-R01 (whether the popup shows the Fixed Asset ID).
+Src: B61 | Vòng 8 (B61)
+AE: 1=B61; 2=Q-R01
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Popup text is readable; needs a positioned device.
+Sc: Direct impact
+Q: Q-R01
+X: Review RV-003.
+CL: Close the popup
+
+## Low | UI | Verify the Reports History of a device that has a Fixed Asset ID
+R: Device with a Fixed Asset ID and history data (To be prepared; B61 had 0 rows)
+C: QA workspace, Targets On.
+I: None.
+U: Read-only; Cleanup: None.
+S: Click "Reports & Analytics" in the application navigation.
+S: Open the History report of the prepared device.
+E: 1. NEEDS CLARIFICATION: Q-R01 (whether a Fixed Asset ID column or header line is part of the report).
+Src: B61 | Vòng 8 (B61)
+AE: 1=Q-R01
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Report header is readable once data exists; the rule is undefined.
+Sc: Direct impact
+Q: Q-R01
+X: Review RV-003.
+CL: None - read-only
+
+@@ Devices Settings - Save failure: the rows below contain the failed Save test case of the Devices panel
+
+## Medium | Validation | Verify a Devices Save that fails keeps the saved Move value
+R: Workspace setting; Allow device move without archiving
+C: Isolated workspace (blank workspace Vu Blank v40 has the Move switch); saved Move = On (record it); browser developer tools open.
+I: Network = Offline during the Save; Move On -> Off.
+U: Cleanup: Network back Online, reload, re-read Move = On (no Save happened).
+S: @set
+S: Click "Allow device move without archiving" to switch it Off.
+S: Set the developer tools network throttling to "Offline".
+S: Click "Save".
+S: Set the network throttling back to "No throttling".
+S: Reload the page and click "Devices" to expand the panel.
+E: 1. NEEDS CLARIFICATION: Q-005 (message and form state right after the failed Save).
+E: 2. After the reload the Move switch shows On, the value saved before the case.
+Src: B53, Q5, 3B | Vòng 8 (B53, Q5); sec 3B (Failure path)
+AE: 1=Q5; 2=3B
+Ph: 6
+B: DQ
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs network throttling in the developer tools; not a UI-only automation step.
+Sc: Edge
+Q: Q-005
+X: Derivation: a Save request that never reaches the server cannot change the stored value, so the reload shows the previous value (E2). Two admins saving at the same time are not covered (needs two admin sessions). Review RV-004.
+CL: Network Online, reload, re-read Move = On
+
+@@ Devices Settings - Security Roles enforcement: the rows below contain the role enforcement test case for the device Move action
+
+## High | Permission | Verify a user whose role has Device Actions Move = No cannot move a device
+R: Security Role AI_QA_TEST_DEVSET_ROLE_NOMOVE (To be prepared by the QA lead) and a test user with only that role; any Active "AI_QA_TEST_DEVSET" test device
+C: Role: Devices View = All, Edit = All, Actions = Custom with Device Actions > Move = No; the QA lead assigns it and the test user signs in.
+I: None.
+U: Cleanup: the QA lead removes the role assignment and deletes the role.
+S: @dev
+S: Click an Active "AI_QA_TEST_DEVSET" device.
+S: Click "Overview".
+S: Open the "..." menu in the "Access" card.
+E: 1. NEEDS CLARIFICATION: Q-R05 (whether "Move" is hidden, disabled or rejected on Save for this user).
+Src: B68, U-082 | Vòng 8 (B68); TC-DEVSET-082
+AE: 1=Q-R05
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Menu content is readable; needs a second account with a custom role.
+SR: A user without Move permission must not relocate or archive devices.
+Sc: Direct impact
+Q: Q-R05
+X: TC-DEVSET-082 only checks that the draft role can be configured; this case checks the effect. Skill qa-role-permission-probe. Review RV-008.
+CL: QA lead removes the role
+
+@@ Devices Settings - Create Device - Require Off: the rows below contain the Require Off create test cases for Smartwatch, Tracker and Camera
+
+## High | Functional | Verify a Smartwatch can be saved without Fixed Asset ID when Require is Off
+R: Device; AI_QA_TEST_DEVSET_WCH_REQOFF_127 (synthetic; To be prepared)
+C: Targets On; Require Off (record and restore with Save, reload, re-read); project AI_QA_TEST_DEVSET_SOURCE_20261127.
+I: Device Name = AI_QA_TEST_DEVSET_WCH_REQOFF_127; Fixed Asset ID = empty; Project = AI_QA_TEST_DEVSET_SOURCE_20261127.
+U: Owner-approved synthetic device; Cleanup: archive or delete AI_QA_TEST_DEVSET_WCH_REQOFF_127 with owner approval.
+S: @dev
+S: Open the "New Device" menu.
+S: Click "Smartwatch".
+S: Type "AI_QA_TEST_DEVSET_WCH_REQOFF_127" into "Device Name".
+S: Click "Next".
+S: Select the project radio option "AI_QA_TEST_DEVSET_SOURCE_20261127" in "Access".
+S: Click "Save".
+S: Click the device "AI_QA_TEST_DEVSET_WCH_REQOFF_127" in the Devices list, click "Overview" and expand "Device Details".
+E: 1. "Next" is enabled with "Fixed Asset ID" left empty.
+E: 2. The device "AI_QA_TEST_DEVSET_WCH_REQOFF_127" is Active and "Device Details" shows an empty "Fixed Asset ID".
+Src: R8, R10, B20 | sec 1 (R8, R10); Phụ lục / sec 3 (B20)
+AE: 1=R10,B20; 2=R8,B20
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Wizard button state and saved field are deterministic.
+SR: Require Off must not block device types other than Smartphone (option coverage).
+X: Derivation: R10 makes Fixed Asset ID mandatory only when Require is On; with Require Off the field is optional, as observed for Smartphone (B20). Review RV-010.
+CL: Owner archives or deletes the device
+
+## High | Functional | Verify a Tracker can be saved without Fixed Asset ID when Require is Off
+R: Device; AI_QA_TEST_DEVSET_TRK_REQOFF_128 (synthetic; To be prepared)
+C: Targets On; Require Off (record and restore with Save, reload, re-read); project AI_QA_TEST_DEVSET_SOURCE_20261127.
+I: Device Name = AI_QA_TEST_DEVSET_TRK_REQOFF_128; IMEI = 490154203237534 (synthetic); Model = Aventech; Fixed Asset ID = empty.
+U: Owner-approved synthetic device; Cleanup: archive or delete AI_QA_TEST_DEVSET_TRK_REQOFF_128 with owner approval.
+S: @dev
+S: Open the "New Device" menu.
+S: Click "Tracker / LBS".
+S: Type "AI_QA_TEST_DEVSET_TRK_REQOFF_128" into "Device Name".
+S: Type "490154203237534" into "IMEI".
+S: Select "Aventech" in "Model".
+S: Click "Next".
+S: Select the project radio option "AI_QA_TEST_DEVSET_SOURCE_20261127" in "Access".
+S: Click "Save".
+S: Click the device "AI_QA_TEST_DEVSET_TRK_REQOFF_128" in the Devices list, click "Overview" and expand "Device Details".
+E: 1. "Next" is enabled with Device Name, IMEI and Model filled and "Fixed Asset ID" empty.
+E: 2. The device "AI_QA_TEST_DEVSET_TRK_REQOFF_128" is Active and "Device Details" shows an empty "Fixed Asset ID".
+Src: R8, R10, B28 | sec 1 (R8, R10); sec 3 (B28)
+AE: 1=R10,B28; 2=R8
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Wizard button state and saved field are deterministic.
+SR: Require Off must not block Tracker creation; Model and IMEI stay mandatory (B28).
+X: Derivation: as TC-DEVSET-127; IMEI and Model remain required (B28, TC-DEVSET-022). Review RV-010.
+CL: Owner archives or deletes the device
+
+## High | Functional | Verify an RTMP Camera can be saved without Fixed Asset ID when Require is Off
+R: Camera; AI_QA_TEST_DEVSET_CAM_REQOFF_129 (synthetic; To be prepared)
+C: Targets On; Require Off (record and restore with Save, reload, re-read); project AI_QA_TEST_DEVSET_SOURCE_20261127.
+I: Device Name = AI_QA_TEST_DEVSET_CAM_REQOFF_129; Stream Source Type = RTMP Stream; Serial Number = QADEVSETCAM129; Fixed Asset ID = empty.
+U: Owner-approved synthetic device; Cleanup: archive or delete AI_QA_TEST_DEVSET_CAM_REQOFF_129 with owner approval.
+S: @dev
+S: Open the "New Device" menu.
+S: Click "Camera".
+S: Type "AI_QA_TEST_DEVSET_CAM_REQOFF_129" into "Device Name".
+S: Select "RTMP Stream" in "Stream Source Type".
+S: Type "QADEVSETCAM129" into "Serial Number".
+S: Click "Next" to open "Credentials".
+S: Click "Next" to open "Access".
+S: Select the project radio option "AI_QA_TEST_DEVSET_SOURCE_20261127".
+S: Click "Save".
+S: Click the device "AI_QA_TEST_DEVSET_CAM_REQOFF_129" in the Devices list, click "Overview" and expand "Device Details".
+E: 1. "Credentials" opens with "Fixed Asset ID" empty (the step is not greyed out).
+E: 2. The Camera "AI_QA_TEST_DEVSET_CAM_REQOFF_129" is Active and "Device Details" shows an empty "Fixed Asset ID".
+Src: R8, R11, B20 | sec 1 (R8, R11); sec 3 (B20)
+AE: 1=R11; 2=R8
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Step availability and saved field are deterministic.
+SR: Require Off must not grey out Camera Credentials (inverse of R11, bug 142837).
+X: Derivation: R11 greys Credentials only when Require is On and Fixed Asset ID is empty. Review RV-010.
+CL: Owner archives or deletes the device
+
+@@ Devices Settings - Archive and Merge - Delete Archived: the rows below contain the real Delete of an Archived device
+
+## Medium | Lifecycle | Verify deleting an Archived device after confirmation
+R: Device; AI_QA_TEST_DEVSET_ARCH_DEL_130 (synthetic Archived device; To be prepared by a Move with archive)
+C: QA-owned Archived device in project AI_QA_TEST_DEVSET_SOURCE_20261127; owner approval for Delete.
+I: Delete target = AI_QA_TEST_DEVSET_ARCH_DEL_130.
+U: Isolated synthetic device only; Cleanup: none beyond the Delete (record the result in the ledger).
+S: @dev
+S: Open the row action menu for "AI_QA_TEST_DEVSET_ARCH_DEL_130".
+S: Click "More Options".
+S: Click "Delete".
+S: Click "Delete" in the confirmation dialog.
+S: Reload the page and type "AI_QA_TEST_DEVSET_ARCH_DEL_130" into the Devices list search box.
+E: 1. The confirmation reads "You are deleting device AI_QA_TEST_DEVSET_ARCH_DEL_130. Project Singular Feg: AI_QA_TEST_DEVSET_SOURCE_20261127".
+E: 2. NEEDS CLARIFICATION: Q-R06 (after the Delete, whether the Archived device disappears like a Camera, TC-DEVSET-099, or stays with Status "Deleted" like a Smartwatch, TC-DEVSET-095).
+Src: B46, B87 | Vòng 7 (B46); Vòng 8 (B87)
+AE: 1=B46; 2=Q-R06
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Dialog text is deterministic; the outcome differs by device type and is not defined for Archived devices.
+Sc: Direct impact
+Q: Q-R06
+X: TC-DEVSET-091 stops at the dialog; this case confirms the Delete. Review RV-018.
+CL: Record the Delete result in the ledger

@@ -1800,6 +1800,7 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	556	Vòng 9 (2026-11-30, build 5.
 Reports/SpecPacks/Devices_Settings_SpecPack.md	572	Vòng 10 (2026-11-30, build 5.0.0.1238 đọc trước đó cùng ngày, chưa đọc lại Avatar > About trong vòng này; QA): list Devices, Fixed Asset ID trong search, sort, cột, filter (chỉ đọc)
 Reports/SpecPacks/Devices_Settings_SpecPack.md	592	Vòng 10b (2026-11-30, build **5.0.0.1240** đọc ở Avatar > About lúc 23:47; trước đó vòng 10 chạy lúc 1238): tạo fixture synthetic và chạy 101, 102, 107, 108
 Reports/SpecPacks/Devices_Settings_SpecPack.md	606	Vòng 11 (2026-11-30, build **5.0.0.1240**, QA, Avatar > About đọc đầu vòng): đo lại 10 case Expected chưa ổn định
+Reports/SpecPacks/Devices_Settings_SpecPack.md	626	Vòng 12 (2026-11-30): câu hỏi mới từ review test case (không probe)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
@@ -1887,6 +1888,9 @@ Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.m
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	53	Knowledge delta
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	58	Cần quyết định
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	63	Cập nhật 2026-11-28 (build 5.0.0.1232, QA URL; user cho phép Archive, Save, Delete)
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_Round7_Open_Questions_and_Exclusions.md	1	TC-DEVSET Round 7: open questions and not-covered register (2026-11-30)
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_Round7_Open_Questions_and_Exclusions.md	5	Open questions added in Round 7
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_Round7_Open_Questions_and_Exclusions.md	16	Not covered (stated exclusions)
 Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	1	Review test case TC-DEVSET Round 6 (2026-11-30)
 Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	10	1. Số liệu
 Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_TC_Review_20261130.md	17	2. Impacted areas

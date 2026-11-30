@@ -1,0 +1,110 @@
+# Round 7 revisions (Claude, 2026-11-30) from review DEVSET_TC_Review_20261130.md (skill qa-testcase-review). Files only, no new probe.
+# Base workbook: Devices_Settings_Test_Cases_V3_5_Round6.xlsx (113 cases). New cases 114-130 come from DEVSET_Round7_cases_src.txt (merge_tc_xlsx.ps1).
+# RV-005 (084 missing steps) was withdrawn: 084 already has steps 7-9.
+
+### TC-DEVSET-004 | resolved
+Z: New QA workspace with Targets enabled for the first time; To be prepared. => A workspace whose Portal Targets has never been enabled, prepared by the QA lead (Vu Blank v40 no longer qualifies: Targets was enabled there on 2026-11-27, Spec Pack B71); Setup pending.
+N: Review RV-019 (2026-11-30): fixture named; the default must be read on a workspace where Targets is enabled for the first time (rule default-values-fresh-item).
+
+### TC-DEVSET-007 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case.
+
+### TC-DEVSET-008 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case.
+
+### TC-DEVSET-009 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case.
+
+### TC-DEVSET-010 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case.
+
+### TC-DEVSET-011 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case.
+
+### TC-DEVSET-016 | resolved
+E: 1. During Save, the Save button displays a spinner and the Devices panel displays a horizontal loading indicator.
+E: 2. After the operation, the Move switch remains Off and Cancel/Save disappear (the form is clean).
+E: 3. No toast or snackbar appears after the Save.
+N: Review RV-012 (2026-11-30): E3 rewritten as a checkable outcome; observed on build 5.0.0.1224 (B53). Any future success message text is Q-005.
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case.
+
+### TC-DEVSET-074 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case. The restore Save writes one more Edit Record row (residue, cannot be removed).
+
+### TC-DEVSET-075 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case. The restore Save writes one more Edit Record row (residue, cannot be removed).
+
+### TC-DEVSET-076 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): after the restore Save, reload from the root URL, reopen Settings > General > Devices and re-read both switches against the values recorded before the case. The restore Save writes two more Edit Record rows (residue, cannot be removed).
+
+### TC-DEVSET-077 | resolved
+N: Restore check (review RV-011, rule settings-probe-restore): reload from the root URL, reopen Settings > General > Devices and re-read Require = On.
+
+### TC-DEVSET-018 | resolved
+Z: 9. Click "Save". => 9. Click "Save".\n10. Click the device "AI_QA_TEST_DEVSET_SPH_REQON_02" in the Devices list.\n11. Click "Overview" and expand "Device Details".
+E: 1. The Devices list contains "AI_QA_TEST_DEVSET_SPH_REQON_02" as Active and its Fixed Asset ID column shows "AI_QA_TEST_FAID_SPH_02".
+E: 2. "Device Details" shows Device Name "AI_QA_TEST_DEVSET_SPH_REQON_02" and Fixed Asset ID "AI_QA_TEST_FAID_SPH_02".
+N: Review RV-009 (2026-11-30): steps 10-11 and E2 re-read the saved values on the device page (same anchors as E1).
+
+### TC-DEVSET-019 | resolved
+Z: 8. Click "Save". => 8. Click "Save".\n9. Click the device "AI_QA_TEST_DEVSET_SPH_REQOFF_03" in the Devices list.\n10. Click "Overview" and expand "Device Details".
+E: 1. The device "AI_QA_TEST_DEVSET_SPH_REQOFF_03" is Active and its Fixed Asset ID column is blank.
+E: 2. "Device Details" shows Device Name "AI_QA_TEST_DEVSET_SPH_REQOFF_03" and an empty "Fixed Asset ID" field.
+N: Review RV-009 (2026-11-30): steps 9-10 and E2 re-read the saved values on the device page (same anchors as E1).
+
+### TC-DEVSET-021 | resolved
+Z: 9. Click "Save". => 9. Click "Save".\n10. Click the device "AI_QA_TEST_DEVSET_WCH_REQON_05" in the Devices list.\n11. Click "Overview" and expand "Device Details".
+E: 1. The Devices list displays "AI_QA_TEST_DEVSET_WCH_REQON_05" as Active with Fixed Asset ID "AI_QA_TEST_FAID_WCH_05".
+E: 2. "Device Details" shows Device Name "AI_QA_TEST_DEVSET_WCH_REQON_05" and Fixed Asset ID "AI_QA_TEST_FAID_WCH_05".
+N: Review RV-009 (2026-11-30): steps 10-11 and E2 re-read the saved values on the device page (same anchors as E1).
+
+### TC-DEVSET-023 | resolved
+Z: 11. Click "Save". => 11. Click "Save".\n12. Click the device "AI_QA_TEST_DEVSET_TRK_REQON_07" in the Devices list.\n13. Click "Overview" and expand "Device Details".
+E: 1. The Tracker appears in Devices as Active and its Fixed Asset ID is "AI_QA_TEST_FAID_TRK_07".
+E: 2. "Device Details" shows Device Name "AI_QA_TEST_DEVSET_TRK_REQON_07", IMEI "490154203237526" and Fixed Asset ID "AI_QA_TEST_FAID_TRK_07".
+N: Review RV-009 (2026-11-30): steps 12-13 and E2 re-read the saved values on the device page (same anchors as E1).
+
+### TC-DEVSET-026 | resolved
+Z: 12. Click "Save". => 12. Click "Save".\n13. Click the device "AI_QA_TEST_DEVSET_CAM_RTMP_10" in the Devices list.\n14. Click "Overview" and expand "Device Details".
+E: 1. The Cameras list shows "AI_QA_TEST_DEVSET_CAM_RTMP_10" as Active and its Fixed Asset ID value is "AI_QA_TEST_FAID_CAM_10".
+E: 2. "Device Details" shows Device Name "AI_QA_TEST_DEVSET_CAM_RTMP_10" and Fixed Asset ID "AI_QA_TEST_FAID_CAM_10".
+N: Review RV-009 (2026-11-30): steps 13-14 and E2 re-read the saved values on the device page (same anchors as E1).
+
+### TC-DEVSET-033 | resolved
+Z: 9. Click "Save". => 9. Click "Save".\n10. Click the device "AI_QA_TEST_DEVSET_WCH_DUP_17" in the Devices list.\n11. Click "Overview" and expand "Device Details".
+E: 1. The Smartwatch wizard accepts Fixed Asset ID "AI_QA_TEST_FAID_SHARED_17" even though another Active test Smartwatch already uses that value.
+E: 2. Next is enabled when all documented required inputs are provided, and Save creates a new Active Smartwatch with the same Fixed Asset ID.
+E: 3. "Device Details" of "AI_QA_TEST_DEVSET_WCH_DUP_17" shows Fixed Asset ID "AI_QA_TEST_FAID_SHARED_17".
+N: Review RV-009 (2026-11-30): steps 10-11 and E3 re-read the saved value on the device page (same anchors as E2).
+
+### TC-DEVSET-063 | resolved
+Z: 11. Click "Devices". => 11. Click "Devices".\n12. Type "AI_QA_TEST_DEVSET_BULK_ARC" into the Devices list search box.
+E: 1. Exactly four rows are listed: two with Status "Archived" in project "AI_QA_TEST_DEVSET_SOURCE_20261127" and two with Status "Active" in project "AI_QA_TEST_DEVSET_DEST_20261127".
+N: Review RV-014 (2026-11-30): E1 rewritten as a countable result. The names of the Archived rows in bulk Move are not stated in the pack (bulk has no Archive Name field, B32), so the case counts rows by Status and project.
+
+### TC-DEVSET-091 | resolved
+E: 1. The confirmation reads "You are deleting device AI_QA_TEST_DEVSET_ARCH_DEL_60. Project Singular Feg: AI_QA_TEST_DEVSET_SOURCE_20261127" ("Project Singular Feg" is the project label of the QA workspace).
+N: Review RV-006 (2026-11-30): exact confirmation text from Spec Pack B46 (build 5.0.0.1223). The real Delete of an Archived device is TC-DEVSET-130.
+
+### TC-DEVSET-095 | resolved
+Z: expected date suffix format = MM/DD/YYYY. => expected date suffix format = MM/DD/YYYY; record the number on the "Smartwatches" card before step 3.
+E: 1. A single-device Delete confirmation identifies the selected test Smartwatch.
+E: 2. After confirming Delete, the Smartwatch remains in the Devices list with status "Deleted" and the name "AI_QA_TEST_DEVSET_DELETE_64 - Deleted <run date as MM/DD/YYYY>" (for a run on 2026-11-30: "AI_QA_TEST_DEVSET_DELETE_64 - Deleted 11/30/2026").
+E: 3. The number on the "Smartwatches" card after step 6 equals the number recorded before step 3.
+N: Review RV-013 (2026-11-30): E2 and E3 rewritten with literal values. The Deleted suffix uses MM/DD/YYYY (B87, TC-DEVSET-099 "Deleted 11/28/2026") while Archive Name follows the workspace Date Format YYYY/MM/DD (B30, TC-DEVSET-069): Q-R04.
+
+### TC-DEVSET-098 | resolved
+E: 1. The "Archive and New Copy" flow uses Confirm, Details, and Access; the current project is selected and disabled in Access.
+E: 2. The original test Smartphone shows Status "Archived" and the name "AI_QA_TEST_DEVSET_ARCH_COPY_98 - Archived <run date as YYYY/MM/DD>" (for a run on 2026-11-30: "AI_QA_TEST_DEVSET_ARCH_COPY_98 - Archived 2026/11/30").
+E: 3. A new test Smartphone is present with status "Active" in the same project after the archive transition.
+N: Review RV-007 (2026-11-30): E2 uses the Archive Name pattern "<name> - Archived <date>" observed in B30 and TC-DEVSET-069 (workspace Date Format YYYY/MM/DD).
+
+### TC-DEVSET-104 | resolved
+E: 1. The menu offers "Select All", "Cancel" and "OK", and one tick box per column in the order Device Name, Device Type, Status, Fixed Asset ID, Target Singular, Device Template, Home Screen, App Name.
+E: 2. "Fixed Asset ID" and "Target Singular" are each a separate tick box entry.
+N: Review RV-017 (2026-11-30): the total entry count (37 on 5.0.0.1238) was removed from E2 because it depends on the build and the data.
+
+### TC-DEVSET-113 | resolved
+Z: Automation Suitability: Yes => Automation Suitability: No
+Z: Automation rationale: The save request and its status are visible in the network log; the header text is deterministic after the reload. => Automation rationale: Needs the browser developer tools Network panel, which the UI-only automation does not use; the UI-visible part (column kept after reload) is TC-DEVSET-106. Manual.
+N: Review RV-016 (2026-11-30): marked Manual (automation team tests the web UI only).

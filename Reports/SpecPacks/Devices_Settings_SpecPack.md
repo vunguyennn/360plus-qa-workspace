@@ -622,3 +622,14 @@ TC-101 chạy PASS trên 1240 cùng ngày (Reports/TC-DEVSET_101_107_108_Run_202
 **Đã đổi trong môi trường (vòng 11):** Camera `AI_QA_TEST_DEVSET_DELETE_CAM_99` tạo rồi Delete (không còn). Save 400 trên Camera 23152 không đổi dữ liệu. Cột Fixed Asset ID ẩn rồi hiện lại (server lưu, đã đọc lại 37/37). UI list khôi phục và đọc lại: search rỗng, thẻ Smartphones, Device Name ascending, 25 mỗi trang (1 - 25 of 1228). Một tab Chrome bị treo sau export, đã đóng và mở lại.
 
 **Sau vòng 11:** viết thêm TC-DEVSET-110..113 (Round6) từ B111, B114, B116. Câu hỏi mới **Q-033**: lựa chọn cột có theo user sang trình duyệt/máy khác không (lưu server, chưa probe trình duyệt thứ hai).
+
+## Vòng 12 (2026-11-30): câu hỏi mới từ review test case (không probe)
+Nguồn: `GPT\V3.5\DEVSET\DEVSET_TC_Review_20261130.md` và `DEVSET_Round7_Open_Questions_and_Exclusions.md`. Workbook Round 7 có 130 case.
+| Q | Câu hỏi | Case | Trạng thái |
+|---|---|---|---|
+| Q-R01 | Map popup, Alert Detail > Device Info, Reports History có hiện Fixed Asset ID khi device có giá trị không (B61 chưa kết luận)? | 122-124 | OPEN |
+| Q-R02 | Tiếng Ả Rập: panel Devices có đảo phải-sang-trái (RTL) không? | 121 | OPEN |
+| Q-R03 | SRA/Track/AFP/Collect/Protect có nằm trong suite không? | 114-119 | Tạm đưa vào (case chỉ đọc); chờ user xác nhận |
+| Q-R04 | Hậu tố Deleted dùng MM/DD/YYYY (095, 099) trong khi Archive Name theo Date Format của workspace YYYY/MM/DD (B30, 069): có chủ ý không? | 095 | OPEN (BA) |
+| Q-R05 | User có role Device Actions > Move = No: Move bị ẩn, disabled hay bị từ chối khi Save? | 126 | OPEN |
+| Q-R06 | Delete device Archived: biến mất (giống Camera) hay giữ Status "Deleted" (giống Smartwatch)? | 130 | OPEN |
