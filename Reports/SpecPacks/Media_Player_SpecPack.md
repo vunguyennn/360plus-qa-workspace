@@ -112,6 +112,10 @@ Chưa so sánh với panel anh em / Figma: layout chưa đánh giá PASS/FAIL.
 | Q5 | Thông báo khi Save thành công/thất bại: có toast không? (không thấy toast) | B8 | BA | |
 | Q6 | Đổi switch có áp dụng ngay cho stream đang mở (người khác đang xem) hay chỉ khi mở lại player? | S3-S8 | BA/Dev | |
 | Q7 | Role nào được xem/sửa panel này; role chỉ đọc thấy switch disabled hay ẩn? | S10 | BA | |
+| Q8 | Tester manual nhìn vào đâu để biết player đang dùng WebRTC hay HLS? | S3-S9 (TC-MEDIA-018..020) | BA/Dev, 2026-11-30 | |
+| Q9 | Player của Live Link (stream chia sẻ) có theo switch này không? | S7 (TC-MEDIA-021) | BA/Dev, 2026-11-30 | |
+
+Workbook Round 1: `Reports\SpecPacks\MEDIA_Claude\TC-MEDIA_Media_Player_Test_Cases_R1.xlsx` (25 case); Q trong workbook đánh số Q-001..Q-009 = Q1..Q9 ở đây (`MEDIA_Claude\Open_Questions_TC-MEDIA.md`).
 
 ## 7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
 | ADO ID | State | Scenario | Exclude? |
@@ -152,7 +156,7 @@ Display ✔ · Default (blank Off) ✔ · Save then reload ✔ · Cancel ✔ · 
 | K3 | Test data | Camera QA "Vu Camera RTMPS Stream" (17603) hiện không có stream ("Waiting for stream to start.") | UI 1240, 2026-11-30 |
 | K5 | Environment | QA giá trị hiện tại **On** (team đặt); blank **Off** (= default theo 103378). Restore QA về On nếu có probe Save trên QA. | UI 1240 |
 | K6 | Cleanup | Blank đã Save lại Off, reload đọc lại Off. RESIDUE: 3 dòng Audit Media Player trên blank (không xoá được) | ledger 2026-11-30 |
-| K7 | Out of scope | Đo độ trễ, Wowza server. **Automation chỉ test được UI, không có device** (user 2026-11-30): automation phủ panel, Save/Cancel, reload, Audit (TC-MEDIA-001..009, 014, 015); các case player S3-S9 (TC-MEDIA-010..013) để Manual, cần device/stream live | user chat 2026-11-30 |
+| K7 | Out of scope | Đo độ trễ, Wowza server. **Automation chỉ test được UI, không có device** (user 2026-11-30): theo workbook R1: automation phủ panel, Save/Cancel, reload, Audit, role, workspace (TC-MEDIA-001..016, 023..025); các case player S3-S9 (TC-MEDIA-017..022) để Manual, cần device/stream live (bảng mục 9 là danh sách ứng viên cũ, số ID không trùng workbook) | user chat 2026-11-30 |
 
 ## Appendix P. Probe log (2026-11-30, build 1240)
 | ID | Kết quả | Anchor |

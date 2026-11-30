@@ -2057,6 +2057,7 @@ Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	230	Ste
 Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	238	Step 8. Example decisions and team prompt
 Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	255	9. V3.2 amendments (override earlier steps where they conflict)
 Reports/SpecPacks/GPT/_archive/V3.2/Project_Instructions_V3.2.md	1	Project Instructions V3.2 - 360 Plus Test Case Authoring
+Reports/SpecPacks/MEDIA_Claude/Open_Questions_TC-MEDIA.md	1	Open Questions TC-MEDIA (Media Player), Round 1
 Reports/SpecPacks/Media_Player_SpecPack.md	1	Spec Pack: Workspace Settings > General > Media Player
 Reports/SpecPacks/Media_Player_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Media_Player_SpecPack.md	26	1. Requirement baseline
@@ -2067,12 +2068,12 @@ Reports/SpecPacks/Media_Player_SpecPack.md	79	3B. CRUD matrix (setting singleton
 Reports/SpecPacks/Media_Player_SpecPack.md	90	4. Business logic and rules
 Reports/SpecPacks/Media_Player_SpecPack.md	99	5. UX / layout
 Reports/SpecPacks/Media_Player_SpecPack.md	105	6. Open questions
-Reports/SpecPacks/Media_Player_SpecPack.md	116	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
-Reports/SpecPacks/Media_Player_SpecPack.md	125	8. Coverage checklist
-Reports/SpecPacks/Media_Player_SpecPack.md	128	9. Test case candidates
-Reports/SpecPacks/Media_Player_SpecPack.md	147	10. QA knowledge
-Reports/SpecPacks/Media_Player_SpecPack.md	157	Appendix P. Probe log (2026-11-30, build 1240)
-Reports/SpecPacks/Media_Player_SpecPack.md	166	Knowledge delta
+Reports/SpecPacks/Media_Player_SpecPack.md	120	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
+Reports/SpecPacks/Media_Player_SpecPack.md	129	8. Coverage checklist
+Reports/SpecPacks/Media_Player_SpecPack.md	132	9. Test case candidates
+Reports/SpecPacks/Media_Player_SpecPack.md	151	10. QA knowledge
+Reports/SpecPacks/Media_Player_SpecPack.md	161	Appendix P. Probe log (2026-11-30, build 1240)
+Reports/SpecPacks/Media_Player_SpecPack.md	170	Knowledge delta
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
