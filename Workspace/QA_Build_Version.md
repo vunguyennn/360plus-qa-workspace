@@ -113,3 +113,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, QA URL; unchanged; rerun of TC-DEVSET-101, 107, 108).
 - 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, QA URL; unchanged; Media Player probe, account Vu Nguyen Testing User 23).
 - 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, QA URL; previous read in this session 1238; Encryption Key Spec Pack round 3 read-only probe, account Vu Nguyen Testing User 23).
+- 2026-11-30: 5.0.0.1240 (Claude, Avatar > About, Vu Blank v40 https://vublankv40.360awareqa.com/; Encryption Key Spec Pack round 4 Forward Device probe, account Vu Nguyen Testing User 23).

@@ -37,7 +37,7 @@ knowledge/360Plus_Impacted_Areas_Map.md	176	4. How to use
 knowledge/360Plus_Impacted_Areas_Map.md	182	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
 knowledge/360Plus_Impacted_Areas_Map.md	185	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
 knowledge/360Plus_Impacted_Areas_Map.md	189	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	194	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	195	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -1794,18 +1794,20 @@ Reports/SpecPacks/Encryption_Key_SpecPack.md	43	2. UI inventory (panel, QA 1238)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	55	2B. Impacted areas (rule impacted-areas)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	72	3. Behavior (probe cục bộ, không Save, giá trị đã lưu được khôi phục)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	88	Vòng 2: blank workspace https://vublankv40.360awareqa.com/ (build 1238, Save thật)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	102	3B. CRUD matrix
-Reports/SpecPacks/Encryption_Key_SpecPack.md	113	4. Business logic and rules
-Reports/SpecPacks/Encryption_Key_SpecPack.md	123	5. UX / layout
-Reports/SpecPacks/Encryption_Key_SpecPack.md	135	6. Open questions (gửi BA)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	152	7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	169	8. Coverage checklist
-Reports/SpecPacks/Encryption_Key_SpecPack.md	172	9. Test case candidates
-Reports/SpecPacks/Encryption_Key_SpecPack.md	198	10. QA knowledge
-Reports/SpecPacks/Encryption_Key_SpecPack.md	209	Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	223	Vòng 2 — probe blank (2026-11-30, build 1238, Save thật)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	234	Vòng 3 — probe QA chỉ đọc (2026-11-30, build 5.0.0.1240; build đổi từ 1238 trong ngày, các kết quả vòng 1 ghi 1238 chưa chạy lại)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	244	Knowledge delta
+Reports/SpecPacks/Encryption_Key_SpecPack.md	102	Vòng 4: Forward Device thật trên blank (build 5.0.0.1240, workspace đã có key 64 hex từ vòng 2)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	115	3B. CRUD matrix
+Reports/SpecPacks/Encryption_Key_SpecPack.md	126	4. Business logic and rules
+Reports/SpecPacks/Encryption_Key_SpecPack.md	136	5. UX / layout
+Reports/SpecPacks/Encryption_Key_SpecPack.md	148	6. Open questions (gửi BA)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	166	7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	183	8. Coverage checklist
+Reports/SpecPacks/Encryption_Key_SpecPack.md	186	9. Test case candidates
+Reports/SpecPacks/Encryption_Key_SpecPack.md	214	10. QA knowledge
+Reports/SpecPacks/Encryption_Key_SpecPack.md	225	Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	239	Vòng 2 — probe blank (2026-11-30, build 1238, Save thật)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	250	Vòng 3 — probe QA chỉ đọc (2026-11-30, build 5.0.0.1240; build đổi từ 1238 trong ngày, các kết quả vòng 1 ghi 1238 chưa chạy lại)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	260	Vòng 4 — Forward Device thật trên blank (2026-11-30, build 5.0.0.1240, Vu cho phép)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	271	Knowledge delta
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)
