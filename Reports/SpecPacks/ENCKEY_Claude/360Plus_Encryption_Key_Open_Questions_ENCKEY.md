@@ -28,6 +28,12 @@ Status values:
 | Q-014 | Forward Device Custom key with non-hex characters? | 031 | **Must disable Activate.** For consistency with the panel (R5, 139251), the template (156736) and the length rule for Forward (139301, 139802), a valid Custom key is 64 hex characters. A non-hex key of 64+ characters must not activate. The build activates and stores it (defect candidate). | Derived from R5, 156736, 139802 (no Forward-specific text for non-hex). | ANSWERED-REQ (derived; BA confirm) |
 | Q-015 | Subsite delete dialog without name? | None | **Out of scope.** Report it in the Spaces suite (defect candidate: the name is missing in "To delete , type Delete"). | B33. | Out of scope |
 
+## CLAR-ENCKEY-001 (2026-11-30)
+In chat, the QA lead said there is no need to wait for BA ("không cần đợi BA, update workbook R2 luôn"), so the answers above are accepted. The ANSWERED rows count as ANSWERED-CLAR. Workbook `TC-ENCKEY_Encryption_Key_Test_Cases_R2.xlsx` keeps every ID; R1 is kept unchanged.
+- Revised in R2 (13 cases): 002, 006, 007, 011 (partly), 015, 016, 018, 020, 025, 026, 028, 031, 033.
+- Expected results now follow the requirement even where the build deviates: 006, 007, 020, 025, 031. These are defect candidates and are not filed.
+- Still Need Verification (2): 011 (Q-003, whether Cancel stays visible when the field is empty) and 021 (Q-010, keys shown in clear in the audit).
+
 ## Summary of the answer round
 - ANSWERED-REQ: Q-001, Q-002, Q-003 (no delete), Q-007, Q-008, Q-011, Q-012, Q-013, Q-014.
 - ANSWERED-OBS: Q-004, Q-006, Q-009 (roles).

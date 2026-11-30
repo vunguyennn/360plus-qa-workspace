@@ -57,19 +57,18 @@ S: @ek
 S: Look at the content of the Encryption Key panel.
 E: 1. The panel contains one text field labelled "AES256 Encryption Key *" that shows the saved key value.
 E: 2. No "Cancel" and no "Save" button is shown in the panel.
-E: 3. The key is shown as plain readable characters, not masked. NEEDS CLARIFICATION: Q-007 (is plain-text display of the key intended for every admin?).
+E: 3. The key is shown as plain readable characters, not masked.
 Src: U2, U3, U4, U5, R1, R3, B1, Q7 | sec 1, sec 2, sec 3, sec 6
-AE: 1=U3,R3,B1; 2=U4,U5,B1; 3=U3,B1,Q-007
+AE: 1=U3,R3,B1; 2=U4,U5,B1; 3=U3,B1,R1,CLAR-ENCKEY-001
 Ph: 1
-B: O
-DS: Needs clarification
+B: D
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Input and button testids are listed (U3-U5); button absence is a DOM count; masking is the input type attribute.
 SR: Priority High; this is the only place the workspace-wide AES256 key is read and edited, and plain-text exposure of a secret is a security risk.
 CL: None - read-only
-Q: Q-007
-X: Observed on 5.0.0.1238 (QA key has 67 hex characters, team-set value, not a default).
+X: Observed on 5.0.0.1238 (QA key has 67 hex characters, team-set value, not a default). Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-007: plain text is by design (Task 139193 Component: Text Field).
 
 ## Medium | Functional | Verify a workspace with no saved key shows an empty field with no error and no Cancel or Save button
 R: Workspace; {NOKEY} (To be prepared).
@@ -155,21 +154,20 @@ S: Type the Input key into "AES256 Encryption Key *".
 S: Look at the field and the panel buttons.
 S: Click "Cancel".
 E: 1. "Cancel" is shown and "Save" is disabled.
-E: 2. The helper text "Key must be 64 hexadecimal characters." is shown under the field. NEEDS CLARIFICATION: Q-001 (build 5.0.0.1238 shows no helper text for short hex; Task 139193 asks for it on a wrong number of characters).
+E: 2. The helper text "Key must be 64 hexadecimal characters." is shown under the field.
 Src: L1, L3, B3, R4, Q1 | sec 1, sec 3, sec 4, sec 6
-AE: 1=L1,B3; 2=R4,B3,Q-001
+AE: 1=L1,B3; 2=R4,139256,CLAR-ENCKEY-001
 Ph: 2
-B: NV
-DS: Needs clarification
+B: D
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Literal input and DOM state of button and mat-hint; deterministic.
 SR: Priority High; a key one character short is the most likely input mistake for a 64-hex AES256 key and must not be saved.
 CL: Cancel; nothing saved
-Q: Q-001
-X: Requirement (R4) is kept as the target for the helper text; observed build shows none (KEPT-REQ). One character ("A") gives the same result as 63 characters (B3).
+X: Requirement (R4) is kept as the target for the helper text; observed build shows none (KEPT-REQ). One character ("A") gives the same result as 63 characters (B3). Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-001: the helper text shows for any value that is not exactly 64 hex characters (Task 139193, bug 139256). Build 5.0.0.1238 shows no helper text for short hex: defect candidate, not filed.
 
-## Medium | Validation | Verify keys longer than 64 hexadecimal characters (65 and 1000) enable Save
+## Medium | Validation | Verify keys longer than 64 hexadecimal characters (65 and 1000) show the helper text and keep Save disabled
 R: Not applicable - field edited and cancelled, nothing saved.
 C: QA workspace, Settings > General, Encryption Key panel with the saved key.
 I: Key A = {K65}; Key B = {K1000}.
@@ -182,18 +180,17 @@ S: Select all text in the field and paste Key B.
 S: Look at the "Save" button.
 S: Click "Cancel".
 E: 1. The field has no maximum length: Key A (65) and Key B (1000) are kept in full in the field.
-E: 2. Whether "Save" must be disabled above 64 characters: NEEDS CLARIFICATION: Q-002 (build 5.0.0.1238 enables Save for 65 and 1000 characters; the helper text says 64).
+E: 2. For Key A and for Key B the helper text "Key must be 64 hexadecimal characters." is shown and "Save" is disabled.
 Src: U3, L1, B4, Q2 | sec 2, sec 3, sec 4, sec 6
-AE: 1=U3,B4; 2=L1,B4,Q-002
+AE: 1=U3,B4; 2=R4,139256,CLAR-ENCKEY-001
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Field length and button state are deterministic DOM reads.
 CL: Cancel; nothing saved
-Q: Q-002
-X: Saving keys of 65 and 1000 characters is covered by TC-ENCKEY-020.
+X: Saving keys of 65 and 1000 characters is covered by TC-ENCKEY-020. Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-002: only exactly 64 hex characters are valid. Derivation: the helper text and bug 139256 define a valid key as 64 hexadecimal characters, and AES-256 uses a 256-bit key (64 hex). Build 5.0.0.1238 enables Save for 65 and 1000: defect candidate, not filed.
 
 ## High | Validation | Verify a 64-character value ending with the non-hex letter "G" shows the helper text and disables Save
 R: Not applicable - field edited and cancelled, nothing saved.
@@ -267,7 +264,7 @@ AR: Literal inputs and DOM reads; input value comparison shows whether trimming 
 CL: Cancel; nothing saved
 X: Observed on 5.0.0.1238.
 
-## Medium | Validation | Verify clearing the field shows the required error and removes the Cancel and Save buttons
+## Medium | Validation | Verify clearing the field shows the required error, hides Save and offers no way to remove the key
 R: Not applicable - field cleared and restored by reload, nothing saved.
 C: QA workspace, Settings > General, Encryption Key panel with the saved key.
 I: Field value = empty.
@@ -278,11 +275,12 @@ S: Click outside the field.
 S: Look at the field and the panel buttons.
 S: Reload the page and expand the Encryption Key panel again.
 E: 1. The error "AES256 Encryption Key is required." is shown under the field.
-E: 2. Neither "Cancel" nor "Save" is shown while the field is empty.
+E: 2. "Save" is not shown while the field is empty.
 E: 3. After reload the field shows the saved key again.
-E: 4. Whether an admin can remove a saved key: NEEDS CLARIFICATION: Q-003 (no Delete control; empty value cannot be saved or cancelled).
+E: 4. There is no control to remove the saved key, and an empty key cannot be saved.
+E: 5. Whether "Cancel" must stay visible to restore the saved key while the field is empty: NEEDS CLARIFICATION: Q-003 (5.0.0.1238 hides Cancel; R6 says Cancel restores the saved value).
 Src: U6, B2, R3, B9, Q3 | sec 2, sec 3, sec 3B, sec 6
-AE: 1=U6,R3,B2; 2=B2; 3=B9; 4=Q-003
+AE: 1=U6,R3,B2; 2=B2; 3=B9; 4=R3,B2,CLAR-ENCKEY-001; 5=R6,B2,Q-003
 Ph: 6
 B: NV
 DS: Needs clarification
@@ -291,7 +289,7 @@ AS: Yes
 AR: Error text and button absence are DOM reads; reload is scriptable.
 CL: Reload; nothing saved
 Q: Q-003
-X: CRUD Delete row of the pack: the key cannot be deleted through the UI on 5.0.0.1238.
+X: CRUD Delete row of the pack: the key cannot be deleted through the UI on 5.0.0.1238. Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-003 in part: the key is required and cannot be removed; whether Cancel stays visible on an empty field is still open.
 
 ## Low | Validation | Verify a pasted key with a trailing line break is accepted without the line break
 R: Not applicable - field edited and cancelled, nothing saved.
@@ -380,17 +378,17 @@ S: Look at the field and the buttons.
 S: Click "Cancel".
 E: 1. The Encryption Key panel collapses when Media Player opens.
 E: 2. After reopening, the field still ends with "ABC" and "Cancel" and "Save" are shown.
-E: 3. Whether a warning about unsaved changes must appear: NEEDS CLARIFICATION: Q-004 (none is shown on 5.0.0.1238).
+E: 3. No unsaved-changes warning or dialog is shown.
 Src: B8, Q4 | sec 3, sec 6
-AE: 1=B8; 2=B8; 3=Q-004
+AE: 1=B8; 2=B8; 3=B8,CLAR-ENCKEY-001
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Panel expanded state and field value are DOM reads.
 CL: Cancel; nothing saved
-Q: Q-004
+X: Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-004: no unsaved-changes guard, same as the other General panels (Alerts, Devices, Media Player).
 
 ## Medium | Functional | Verify leaving Settings > General while the key is edited discards the edit
 R: Not applicable - field edited, nothing saved.
@@ -404,17 +402,17 @@ S: Click "General" in the Settings menu.
 S: Click the "Encryption Key" panel header.
 S: Look at the field.
 E: 1. The field shows the saved key without "ABC".
-E: 2. Whether a warning about unsaved changes must appear when leaving the page: NEEDS CLARIFICATION: Q-004 (none is shown on 5.0.0.1238).
+E: 2. No unsaved-changes warning or dialog is shown before the page changes.
 Src: B9, Q4 | sec 3, sec 6
-AE: 1=B9; 2=Q-004
+AE: 1=B9; 2=B9,CLAR-ENCKEY-001
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: In-app navigation and a value read; deterministic.
 CL: None - edit discarded, nothing saved
-Q: Q-004
+X: Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-004: no unsaved-changes guard, same as the other General panels (Alerts, Devices, Media Player).
 
 @@ Encryption Key panel - Create, Update and Save: the rows below contain the Save test cases (first key on a keyless workspace, update to another key, keys above 64 characters, Save feedback, audit of each Save)
 
@@ -445,7 +443,7 @@ SR: Priority Critical; without a saved key every Remote Server forward with "AES
 CL: Residue: the workspace keeps the key; audit lines remain
 X: Do not run on {NOKEY} when that workspace is reserved for keyless cases. Observed on blank v40, 5.0.0.1238.
 
-## Medium | Functional | Verify the feedback shown after a successful Save
+## Medium | Functional | Verify a successful Save shows only the loading spinner and no toast
 R: Workspace; {ISO}.
 C: Settings > General, Encryption Key panel with the saved key.
 I: Key = {K64L}.
@@ -455,17 +453,17 @@ S: @ek
 S: Select all text in "AES256 Encryption Key *" and type the Input key.
 S: Click "Save".
 S: Look at the screen until the spinner disappears.
-E: 1. Whether a success toast or message must be shown: NEEDS CLARIFICATION: Q-006 (5.0.0.1238 shows only the spinner, no toast; the i18n files hold no success or error string).
+E: 1. Only the loading spinner on "Save" is shown; no toast or success message appears, and afterwards "Cancel" and "Save" are no longer shown.
 Src: B15, U8, Q6 | sec 2, sec 3, sec 6
-AE: 1=B15,U8,Q-006
+AE: 1=R7,B15,CLAR-ENCKEY-001
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Setup pending
 AS: Yes
 AR: A toast element can be awaited in the DOM once its text is defined.
 CL: Restore the noted key with Save and reload (see Test Data)
-Q: Q-006
+X: Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-006: the spinner is the only feedback, no toast, same as the other General panels.
 
 ## Critical | Functional | Verify updating the key to another 64-character value is saved and shown after reload
 R: Workspace; {ISO}.
@@ -494,7 +492,7 @@ SR: Priority Critical; a wrong stored key breaks every forward that uses "AES256
 CL: Restore the noted key with Save and reload (see Test Data)
 X: Observed on blank v40, 5.0.0.1238.
 
-## Medium | Functional | Verify saving keys of 65 and 1000 characters
+## Medium | Functional | Verify keys of 65 and 1000 characters cannot be saved
 R: Workspace; {ISO}.
 C: Settings > General, Encryption Key panel with the saved key.
 I: Key A = {K65}; Key B = {K1000}.
@@ -507,18 +505,17 @@ S: Reload the page, expand the Encryption Key panel and look at the field.
 S: Select all text in the field and paste Key B.
 S: Click "Save" and wait until the spinner disappears.
 S: Reload the page, expand the Encryption Key panel and look at the field.
-E: 1. Whether keys longer than 64 characters must be rejected: NEEDS CLARIFICATION: Q-002 (5.0.0.1238 saves both and shows 65 and 1000 characters after reload; AES256 needs exactly 64 hex).
+E: 1. For Key A and for Key B "Save" stays disabled, and after each reload the field still shows the noted key.
 Src: B17, L1, Q2 | sec 3, sec 4, sec 6
-AE: 1=B17,L1,Q-002
+AE: 1=L1,R4,139256,CLAR-ENCKEY-001
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Setup pending
 AS: Yes
 AR: Save and reload with literal values; deterministic.
 CL: Restore the noted key with Save and reload (see Test Data)
-Q: Q-002
-X: Defect candidate (key length vs AES256); not an approved result.
+X: Defect candidate (key length vs AES256); not an approved result. Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-002: only exactly 64 hex characters are valid. Derivation: see TC-ENCKEY-007. Build 5.0.0.1238 saves 65 and 1000 characters: defect candidate, not filed.
 
 ## High | Functional | Verify each key Save writes one Edit Record line in Audit Logs > Record Management
 R: Workspace; {ISO}.
@@ -644,20 +641,19 @@ S: Select "AES256 Custom" in "Encryption".
 S: Type the Input key into "Encryption Key".
 S: Look at the field and the "Save" button.
 S: Click "Cancel".
-E: 1. "Save" is disabled for the non-hex key. NEEDS CLARIFICATION: Q-012 (R12 and bug 156736 require an invalid key to disable Save; 5.0.0.1238 enables Save with no helper text, unlike the panel).
+E: 1. "Save" is disabled for the non-hex key.
 Src: R12, B19, 156736, Q12 | sec 1, sec 3, sec 6, sec 7
-AE: 1=R12,B19,Q-012
+AE: 1=R12,156736,CLAR-ENCKEY-001
 Ph: 3
-B: NV
-DS: Needs clarification
+B: D
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
 AR: Literal input and button state; deterministic.
 SR: Priority High; a non-hex AES256 key cannot encrypt, and the panel already rejects it, so the template is the weaker entry point.
 CL: Cancel; nothing saved
-Q: Q-012
 Sc: Direct impact
-X: Requirement kept as target (KEPT-REQ); observed build deviates.
+X: Requirement kept as target (KEPT-REQ); observed build deviates. Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-012: bug 156736 Expected "The Save button should be grayed out (disabled) until a valid Encryption Key is entered". Build 5.0.0.1238 enables Save: defect candidate (possible regression of 156736), not filed.
 
 ## Critical | Functional | Verify a template saved with AES256 Custom shows its encryption in the template list
 R: Template; AI_QA_TEST_ENCKEY_TPL_CUSTOM (synthetic; created by this case).
@@ -674,20 +670,19 @@ S: Type the Input key into "Encryption Key".
 S: Click "Save".
 S: Find the row "AI_QA_TEST_ENCKEY_TPL_CUSTOM" in the list.
 E: 1. The row is listed with Delivery Method "Remote Server" and Encryption "AES256 Custom".
-E: 2. The Encryption Key cell shows the Input key as plain text. NEEDS CLARIFICATION: Q-007 (should the key be masked in the list?).
+E: 2. The Encryption Key cell shows the Input key as plain text.
 Src: B20, R12, S2, Q7 | sec 2B, sec 3, sec 6
-AE: 1=B20,R12; 2=B20,Q-007
+AE: 1=B20,R12; 2=B20,R12,CLAR-ENCKEY-001
 Ph: 3
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Setup pending
 AS: Yes
 AR: Create, list read and delete are UI-only and deterministic in an isolated workspace.
 SR: Priority Critical; the template stores the AES key used for forwarded data; wrong storage or display breaks or exposes encryption.
 CL: Delete AI_QA_TEST_ENCKEY_TPL_CUSTOM; audit Create Record remains
-Q: Q-007
 Sc: Direct impact
-X: Observed on blank v40, 5.0.0.1238.
+X: Observed on blank v40, 5.0.0.1238. Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-007: plain text is by design (the list has a dedicated Encryption Key column, R12).
 
 ## Critical | Functional | Verify a template saved with AES256 Workspace Default on a workspace with a key shows no key in the list
 R: Template; AI_QA_TEST_ENCKEY_TPL_WSDEF (synthetic; created by this case).
@@ -734,20 +729,18 @@ S: Read the dialog, click "OK" and then "Cancel".
 S: Look at the template list.
 E: 1. The template is not saved: no row "AI_QA_TEST_ENCKEY_TPL_NOKEY" is in the list.
 E: 2. An error dialog titled "Error" is shown with an "OK" button.
-E: 3. The dialog message tells the user that the workspace has no Encryption Key. NEEDS CLARIFICATION: Q-011 (5.0.0.1238 shows "Key must be 64 hexadecimal characters.").
 Src: R12, R8, B14, 156737, Q11 | sec 1, sec 3, sec 6, sec 7
-AE: 1=R12,B14; 2=B14; 3=B14,Q-011
+AE: 1=R12,B14,156737; 2=B14,156737,CLAR-ENCKEY-001
 Ph: 3
-B: NV
-DS: Needs clarification
+B: D
+DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Deterministic dialog and list checks, but needs a workspace that never had a key.
 SR: Priority Critical; a template with Workspace Default and no key would produce forwards that cannot be encrypted; regression of bug 156737.
 CL: OK and Cancel; nothing saved
-Q: Q-011
 Sc: Direct impact
-X: E1 and E2 observed on blank v40 before its first key (5.0.0.1238); only the wording is open.
+X: E1 and E2 observed on blank v40 before its first key (5.0.0.1238); only the wording is open. Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-011: the requirement is an error dialog plus block (bug 156737); no wording is specified, so the message text is not asserted (current text "Key must be 64 hexadecimal characters.").
 
 @@ Device Forward dialog - Forward Encryption: the rows below contain the Forward Encryption test cases (Remote Server fields, Custom key validation, Activate with Workspace Default and Custom with and without a workspace key, None, Deactivate, audit)
 
@@ -827,20 +820,19 @@ S: Select all text in "Port" and type "9998".
 S: Select "AES256 Custom" in "Encryption".
 S: Type the Input key into "Encryption Key".
 S: Look at the field and "Activate Forward 2".
-E: 1. "Activate Forward 2" is disabled and the key is flagged as invalid. NEEDS CLARIFICATION: Q-014 (5.0.0.1240 enables Activate with no helper text, and activating stores the non-hex key; R9 only states the 64-character rule).
+E: 1. "Activate Forward 2" is disabled for the non-hex key.
 Src: R9, B24, B26, Q12, Q14 | sec 1, sec 3, sec 6
-AE: 1=B24,B26,Q-014
+AE: 1=R5,156736,139802,CLAR-ENCKEY-001
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Setup pending
 AS: Yes
 AR: Literal input and button state; deterministic.
 SR: Priority High; on 5.0.0.1240 the server stores and activates a forward with a key AES256 cannot use.
 CL: Deactivate Forward 2 if it was activated; Close
-Q: Q-014, Q-012
 Sc: Direct impact
-X: Defect candidate, not an approved result.
+X: Defect candidate, not an approved result. Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-014: a non-hex Custom key must not activate. Derivation: the panel (R5, bug 139251) and the template (bug 156736) reject non-hex keys and bug 139802 sets the 64-character rule for Forward; the same valid-key rule applies to the Forward Custom key. Build 5.0.0.1240 activates and stores it: defect candidate, not filed.
 
 ## Critical | Functional | Verify a Remote Server forward with AES256 Workspace Default activates when the workspace has a key
 R: Device; {FDEV} (To be prepared in the isolated workspace).
@@ -887,20 +879,18 @@ S: Read the dialog and click "OK".
 S: Look at the Forward 1 tab and the buttons.
 E: 1. An error dialog titled "Error" with an "OK" button is shown.
 E: 2. After "OK" the "Forward 1" switch is still off and "Activate Forward 1" is still shown.
-E: 3. The dialog message tells the user that the workspace has no Encryption Key. NEEDS CLARIFICATION: Q-011 (5.0.0.1240 shows "Key must be 64 hexadecimal characters."; no warning is shown before Activate).
 Src: R8, B30, 139298, Q11 | sec 1, sec 3, sec 6, sec 7
-AE: 1=R8,B30; 2=R8,B30; 3=B30,Q-011
+AE: 1=R8,B30,139298; 2=R8,B30,CLAR-ENCKEY-001
 Ph: 4
-B: NV
-DS: Needs clarification
+B: D
+DS: Defined
 Rd: Setup pending
 AS: Partial
 AR: Deterministic dialog and tab checks, but needs a keyless workspace with a device.
 SR: Priority Critical; without this block a forward would run with no key; regression of bug 139298.
 CL: OK and Cancel; nothing activated
-Q: Q-011
 Sc: Direct impact
-X: E1 and E2 observed on new workspace v41, 5.0.0.1240 (evidence Reports\SpecPacks\Evidence_EncKey_20261130\B30_v41_NoKey_WorkspaceDefault_Activate_Error.jpg).
+X: E1 and E2 observed on new workspace v41, 5.0.0.1240 (evidence Reports\SpecPacks\Evidence_EncKey_20261130\B30_v41_NoKey_WorkspaceDefault_Activate_Error.jpg). Clarification: CLAR-ENCKEY-001 (2026-11-30, QA lead in chat: no need to wait for BA; the QA answers in 360Plus_Encryption_Key_Open_Questions_ENCKEY.md are accepted) answers Q-011: error dialog plus block is the requirement (bug 139298); the message text is not asserted.
 
 ## High | Functional | Verify a forward with AES256 Custom activates when the workspace has no key
 R: Device; {NDEV} (To be prepared in the keyless workspace).
