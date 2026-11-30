@@ -11,7 +11,7 @@
 | Environment | QA https://qaweb360plus.360awareqa.com/ (chỉ đọc + đổi cục bộ rồi Cancel), workspace mới https://vublankv41.360awareqa.com/ (chỉ đọc, mặc định nhà máy), workspace trống https://vublankv40.360awareqa.com/ (5 lần Save thật, đã khôi phục và đọc lại) |
 | Account / role used | "Vu Nguyen Testing User 23" (Audit ghi username tài khoản QA mặc định) |
 | Related ADO items | Story 134351, 134354, 139874; Task 134352, 134353, 139875, 140386, 134357, 134359, 160002, 162659; Bug 134386, 134389, 134390, 134394, 134401, 134442, 134470, 134538 (New), 140955, 141014, 141022, 141060, 141064, 141135, 141176, 141228, 141344, 141345, 141382, 141624, 141787, 141789, 142463, 142919, 148315, 151835, 152134, 153301, 157134, 158103, 161534, 163670; ADO Test Case 140356-140359 (Design) |
-| Status | Draft vòng 2 (2026-11-30, probe v40: Q8 thu hẹp, Q2, Q9, Create/Edit device, Move, Map Elements POI/Route). Chờ Vu Nguyen review. Còn NOT PROBED: Geofence/Overlay, Main Map Control Panel, Reports, role hạn chế, workspace Track/Collect/AFP/Protect, case Fixed Asset ID/Target (cần QA) |
+| Status | Draft vòng 3 (2026-11-30): vòng 2 probe v40 (Q8, Q2, Q9, Create/Edit device, Move, POI/Route); vòng 3 Fixed Asset ID/Target trên QA build 1243 (B32-B38). Chờ Vu Nguyen review. Còn NOT PROBED: Geofence/Overlay, Main Map Control Panel, Reports, role hạn chế, workspace Track/Collect/AFP/Protect; Move thật có Target, Q10 (phụ thuộc Require Fixed Asset ID) |
 | Suggested ID prefix | TC-NAMCONV- |
 | Attached files | `Reports\SpecPacks\Evidence_NamingConv_20261130\`: B12_v40_DefaultDeviceNaming_empty_after_IMEI_part3.jpg, R2_B23_EditName_duplicate_no_message.jpg, R2_POI_duplicate_no_message.png |
 
@@ -70,7 +70,7 @@ Chuỗi i18n gốc (`/assets/i18n/settings/general/en.json`, khóa `namingConven
 | S2 | Audit Logs > Record Management | Edit Record, Entity Type Settings, Entity Name "Naming Convention", một dòng mỗi field | **Đã probe** v40 1240 (11 dòng) | 134389, 134390, 141344, 151835 | E |
 | S3 | Manage > Devices > New Device (mọi loại) | Kiểm tra tên trùng theo U3 | **Đã probe vòng 2** v40 1240 (Tracker tạo thật, Camera tới bước nhập tên): B22, B23 | 134386, 153301 | F |
 | S4 | Device detail > Overview > Device Details > Device Name | Kiểm tra trùng theo U3 | **Đã probe vòng 2** (B24: trùng thì không có câu báo; device đã trùng sẵn sửa được) | 134401, 134442, 134538 (New) | F |
-| S5 | Move Device (đơn) > bước Access > Device Name | Tên mặc định theo Part 1-3 khi U4 On; tên hiện tại khi Off; kiểm tra trùng | **Đã probe vòng 2** v40 1240 (B25-B27, Move thật 1 lần). Fixed Asset ID/Target: [UI 1224] B18, chưa probe lại (v40 không có Targets) | 140955, 141228, 141345, 142919, 148315, 161534, 162659 | G |
+| S5 | Move Device (đơn) > bước Access > Device Name | Tên mặc định theo Part 1-3 khi U4 On; tên hiện tại khi Off; kiểm tra trùng | **Đã probe vòng 2** v40 1240 (B25-B27, Move thật 1 lần). Fixed Asset ID/Target: **đã probe vòng 3 trên QA 1243** (B32-B36, chỉ tới bước Access, không Move thật) | 140955, 141228, 141345, 142919, 148315, 161534, 162659 | G |
 | S6 | Bulk Move | Không có Device Name (Rename chỉ ở Move đơn) | [UI 1223] pack Devices vòng 7 | — | G |
 | S7 | Map Elements Create/Edit (Geofence, POI, Route, Overlay, ...) | Kiểm tra trùng theo U10 | **Đã probe vòng 2**: POI tạo thật (B28, B29), Route tới bước Details (B30). Geofence, Overlay, Edit: NOT PROBED | 134386, 134394, 163670 | H |
 | S8 | Main Map > Control Panel | Hiển thị map element khi trùng tên | NOT PROBED | 134470 | H |
@@ -120,6 +120,18 @@ Chuỗi i18n gốc (`/assets/i18n/settings/general/en.json`, khóa `namingConven
 | B30 | New Route (khác loại) tên trùng POI khi On | — | "The Name is already in use.", Next disabled (cả chữ thường). Tên trùng tên device: hợp lệ | R3, R4, Q1 | [UI 1240] |
 | B31 | Audit vòng 2 | — | 22 dòng Edit Record "Naming Convention" (mỗi field một dòng); thêm Create Record/Assign to Project (POI), Delete Record Permanent (POI, Project), Delete Record Partial (Tracker) | R9 | [UI 1240] |
 
+### 3C. Kết quả vòng 3 trên QA (build **5.0.0.1243**, 2026-11-30, user cho phép Save trên QA)
+Build QA đổi từ 1240 (vòng 1) sang 1243. Gốc đọc lại trước khi đổi: Unique Device On, Rename On, Part Project/Subsite | Model | Not Used, Unique Map Element Off; Settings > Devices: Move without archiving On, Require Fixed Asset ID On; Portal Targets bật. Setting bị đổi trong 15:20:43-15:24:42 (giờ máy), 3 lần Save, chỉ đổi Part. Device fixture: Smartphone `AI_QA_TEST_DEVSET_LISTSEARCH_101` (id 141867, Fixed Asset ID `AI_QA_TEST_FAID_LIST_101`, project AI_QA_TEST_DEVSET_DEST_20261126). Move chỉ mở tới bước Access rồi Cancel, **không Move thật**.
+| ID | Action | Precondition | Result | Req | Tag |
+|---|---|---|---|---|---|
+| B32 | Save Part = Target Singular, Fixed Asset ID, Not Used | QA | Preview `Target Singular_Fixed Asset ID` sau Save | R7, R12 | [UI 1243] |
+| B33 | Move (không archive) bước Access, Target = None | B32 | Device Name = `AI_QA_TEST_FAID_LIST_101` (bỏ phần Target khi None) | R13 | [UI 1243] |
+| B34 | Đổi project đích sang "00 Vu Project 06/25/2024", chọn Target "Alpha", rồi "Nguyễn-Zoë 2", rồi None | B32 | `Alpha_AI_QA_TEST_FAID_LIST_101`; `Nguyễn-Zoë 2_AI_QA_TEST_FAID_LIST_101` (giữ Unicode, khoảng trắng); None: về `AI_QA_TEST_FAID_LIST_101`. Đúng định dạng `[Target Name]_[Fixed Asset ID]` của task 162659 (RCMP) | R13, 162659 | [UI 1243] |
+| B35 | Save Part = Fixed Asset ID, Target Singular, Project/Subsite; mở Move | QA | Preview `Fixed Asset ID_Target Singular_Project/Subsite`. Ban đầu: `AI_QA_TEST_FAID_LIST_101_AI_QA_TEST_DEVSET_DEST_20261126`; đổi project: `AI_QA_TEST_FAID_LIST_101_00 Vu Project 06/25/2024`; chọn Alpha: `AI_QA_TEST_FAID_LIST_101_Alpha_00 Vu Project 06/25/2024` (đúng thứ tự Part) | R13, 161534 | [UI 1243] |
+| B36 | Sửa tay Device Name (`AI_QA_TEST_NAMCONV_MANUAL`) rồi đổi Target | B35 | Tên sửa tay **bị ghi đè** bằng tên mặc định (`AI_QA_TEST_FAID_LIST_101_00 Vu Project 06/25/2024`) | R5 ("vẫn sửa tay được"), Q15 | [UI 1243] |
+| B37 | Audit QA (8 dòng Edit Record "Naming Convention") | B32, B35, khôi phục | Nhãn không khớp UI: Target ghi giá trị mới là khoá thô **`targetID`** ("Project/Subsite Singular -> targetID", "Fixed Asset ID -> targetID") nhưng giá trị cũ là "Target Name" ("Target Name -> Model"); Project/Subsite ghi "Project/Subsite Singular". UI hiện "Target Singular" và "Project/Subsite" | R9, Q16 | [UI 1243] |
+| B38 | Khôi phục | — | Save Project/Subsite, Model, Not Used; reload từ gốc: On, On, Off; preview `Project/Subsite_Model`. Ô tìm của Manage > Devices được nhớ giữa các lần vào trang: đã xoá về rỗng (Smartphones, 25/trang, như cũ) | — | [UI 1243] |
+
 ## 3B. CRUD matrix (setting singleton)
 | Thao tác | Cách thực hiện | Kỳ vọng | Probe status |
 |---|---|---|---|
@@ -159,6 +171,8 @@ Chưa đo. Pack Encryption Key P21 đo panel Naming Convention cùng x 344-1674 
 | Q11 | i18n giữ khóa "Target ID" nhưng UI hiện tên Target của Portal ("Target Singular" trên QA). Đúng theo 141787? | U13 | BA | |
 | Q12 | Đổi U3 từ Off sang On khi đã có tên trùng: dữ liệu cũ xử lý thế nào (134538 New)? | Nhóm F | BA | |
 | Q13 | Câu báo trùng tên không thống nhất: New Tracker "Device Name is already in use.", New Camera và Move "The Device Name is already in use.", Route "The Name is already in use."; Device Details và New POI chỉ tô đỏ, không có câu (B23, B24, B29, B30). Chuẩn là gì? | Nhóm F, H | BA | |
+| Q15 | Move: người dùng sửa tay Device Name rồi đổi Target thì tên tay bị ghi đè (B36). Có nên giữ tên tay? | R5, nhóm G | BA | |
+| Q16 | Audit ghi Target là khoá thô `targetID` (giá trị mới) và "Target Name" (giá trị cũ), Project/Subsite là "Project/Subsite Singular" (B37). Nhãn đúng phải là tên hiển thị (Target Singular / Project/Subsite)? Ứng viên lỗi | R9, nhóm E | BA + Dev | |
 | Q14 | Device đã trùng sẵn (tạo khi Off) sửa sang biến thể chữ thường của tên trùng thì không bị chặn khi On (B24a, giống bug 134538 New): đúng không? Map element có phải so với tên device (comment 134353 "across all Device and Map Element Types"; quan sát: không so, B28, B30)? | Q1, nhóm F, H | BA | |
 
 ## 7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
@@ -213,6 +227,7 @@ Display ✓ · Default (v41 mới, v40) ✓ · Valid input ✓ · Invalid input 
 ## Knowledge delta
 - CONFIRMS: mặc định switch (R2, R3, R5) trên workspace mới; Audit một dòng mỗi field (cùng mẫu Devices B14); lựa chọn Part 6 giá trị trên QA (Devices B44/B60).
 - NEW: hiện/ẩn theo Part (B6-B8, preview ẩn khi Part 1 Not Used), chọn trùng được, Save/Cancel chỉ khi dirty và không tự sạch, không có guard unsaved, Save lưu được Rename On không có Part, workspace không Targets chỉ có 4 lựa chọn, ứng viên lỗi B12. Vòng 2: nguyên nhân B12 là Save kèm switch Unique làm preview không cập nhật (B20; giả thuyết IMEI/Serial bị loại), Part lưu ẩn khi Rename Off (B21), kiểm tra trùng không phân biệt hoa thường và có trim (B23), câu báo trùng không thống nhất hoặc thiếu (Q13), device đã trùng sửa sang biến thể không bị chặn (B24a), Move cập nhật tên theo project đích (B25), Rename On + Part 1 Not Used thì Move giữ tên (B26), map element không so với tên device (B28, B30).
+- NEW vòng 3 (QA 1243): tên Move theo Target và Fixed Asset ID đúng thứ tự Part, Target None bị bỏ khỏi tên (B33-B35); sửa tay rồi đổi Target thì tên tay bị ghi đè (B36, Q15); Audit ghi khoá thô `targetID` và nhãn "Project/Subsite Singular" (B37, Q16). CONFIRMS: 161534, 162659 đã sửa trên 1243.
 - CONFIRMS vòng 2: Unique Off cho trùng (R1, R3, bug 153301, 163670), Unique On chặn khác loại (R2, R3), Rename Off giữ tên khi Move (R15, 142919), Move kiểm tra trùng (141228).
 - DIFFERS: không có.
 - File: pack này, `knowledge\360Plus_Impacted_Areas_Map.md` (mục Naming Convention), `Workspace\Test_Data_Ledger.md`, `Workspace\QA_Build_Version.md`.
