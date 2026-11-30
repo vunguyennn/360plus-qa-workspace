@@ -1737,6 +1737,13 @@ Reports/SpecPacks/Date_Time_SpecPack.md	534	Knowledge delta — Project Rules, W
 Reports/SpecPacks/Date_Time_SpecPack.md	539	Knowledge delta — Target DOB và Files, 2026-11-26
 Reports/SpecPacks/Date_Time_SpecPack.md	544	Knowledge delta — đối chiếu Target và Project Files
 Reports/SpecPacks/Date_Time_SpecPack.md	549	Knowledge delta — YYYY-MM-DD trên blank
+Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	1	Handoff cho Codex: hoàn thiện Spec Pack Settings > General > Date & Time
+Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	8	1. Kết luận review
+Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	12	2. Danh sách việc (giữ nguyên ID khi báo cáo)
+Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	14	A. Coverage (cần probe)
+Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	30	B. Cấu trúc / nhất quán (sửa file, không cần browser)
+Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	43	3. Prompt dán cho Codex
+Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	87	4. Ghi chú cho người dùng
 Reports/SpecPacks/Devices_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > General > Devices ("Allow device move without archiving" + "Require Fixed Asset ID")
 Reports/SpecPacks/Devices_Settings_SpecPack.md	25	1. Requirement baseline
 Reports/SpecPacks/Devices_Settings_SpecPack.md	45	2. UI inventory (Settings > General > Devices) — quét DOM thật
@@ -2089,16 +2096,17 @@ Reports/SpecPacks/Naming_Convention_SpecPack.md	27	1. Requirement baseline
 Reports/SpecPacks/Naming_Convention_SpecPack.md	47	2. UI inventory
 Reports/SpecPacks/Naming_Convention_SpecPack.md	66	2B. Impacted areas
 Reports/SpecPacks/Naming_Convention_SpecPack.md	84	3. Behavior
-Reports/SpecPacks/Naming_Convention_SpecPack.md	106	3B. CRUD matrix (setting singleton)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	116	4. Business logic and rules
-Reports/SpecPacks/Naming_Convention_SpecPack.md	126	5. UX / layout
-Reports/SpecPacks/Naming_Convention_SpecPack.md	129	6. Open questions
-Reports/SpecPacks/Naming_Convention_SpecPack.md	145	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	156	8. Coverage checklist
-Reports/SpecPacks/Naming_Convention_SpecPack.md	159	9. Test case candidates
-Reports/SpecPacks/Naming_Convention_SpecPack.md	172	10. QA knowledge
-Reports/SpecPacks/Naming_Convention_SpecPack.md	183	Appendix P. Probe log (2026-11-30, build 1240)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	193	Knowledge delta
+Reports/SpecPacks/Naming_Convention_SpecPack.md	106	3A. Kết quả probe vòng 2 (v40, build 1240, 2026-11-30, user cho phép)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	123	3B. CRUD matrix (setting singleton)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	133	4. Business logic and rules
+Reports/SpecPacks/Naming_Convention_SpecPack.md	143	5. UX / layout
+Reports/SpecPacks/Naming_Convention_SpecPack.md	146	6. Open questions
+Reports/SpecPacks/Naming_Convention_SpecPack.md	164	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	175	8. Coverage checklist
+Reports/SpecPacks/Naming_Convention_SpecPack.md	178	9. Test case candidates
+Reports/SpecPacks/Naming_Convention_SpecPack.md	191	10. QA knowledge
+Reports/SpecPacks/Naming_Convention_SpecPack.md	202	Appendix P. Probe log (2026-11-30, build 1240)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	213	Knowledge delta
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
