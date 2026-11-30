@@ -72,3 +72,9 @@
 - Đã tạo 6 Smartphone synthetic (ledger: KEPT làm fixture) và chạy 4 case; Expected viết lại theo kết quả thật (Spec Pack B105-B109). 101 vẫn NEEDS CLARIFICATION (Q-031); 102, 107, 108 Defined, Ready for preparation.
 - Fixture 107 không có thiết bị trống Fixed Asset ID vì Require On không cho tạo; blank được ghi trong Note (B102). Fixture 108 phải sửa `CASE_A` thành `CASE_a` vì bộ `A, B, c` không phân biệt được ASCII với không phân biệt hoa thường.
 - Build đổi 1238 sang 1240 giữa vòng 10 và vòng 10b; các quan sát cũ khớp khi so được.
+
+## Cập nhật Round 5 (2026-11-30, build 1240): Expected theo site cho 10 case chưa ổn định
+- Workbook `Devices_Settings_Test_Cases_V3_5_Round5.xlsx` (revisions `DEVSET_Round5_revisions.txt`): 9 case chuyển Defined + Ready for preparation (038, 047, 054, 099, 100, 101, 103, 106, 109); 081 giữ Needs clarification (cần phiên non-admin). Validator 39/39 PASS.
+- Câu hỏi cho BA vẫn mở nhưng không chặn Expected nữa: Q-011, Q-017, Q-020, Q-027, Q-029, Q-031, Q-032. Q-028 trả lời bằng quan sát (B111).
+- DIFFERS: 054 trên 1240 hiện "The Device Name is already in use." và chặn cả tên ngoài list (Bug 164112 không tái hiện; chưa đọc lại state ADO). 106: cột lưu server (SEFilterStorages), không phải trình duyệt.
+- Defect candidate vẫn nằm trong Expected (theo CLAR-DEVSET-001): 038 (Bug 164111), 047 (`Smartwatchs`, chưa có bug). Khi dev sửa, Expected phải đổi.

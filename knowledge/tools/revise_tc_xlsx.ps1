@@ -6,7 +6,7 @@ rev.txt blocks:
   E: 1. ...
   E: 2. ...
   N: <line added to Note before "Execution: Not Run">
-  Z: <old text> => <new text>   (optional, repeatable: replace text in name, test data, steps, expected result and note; E: lines are optional when only Z: is needed)
+  Z: <old text> => <new text>   (a literal \n in <new text> becomes a line break; optional, repeatable: replace text in name, test data, steps, expected result and note; E: lines are optional when only Z: is needed)
 #>
 param([Parameter(Mandatory)][string]$In, [Parameter(Mandatory)][string]$Out, [Parameter(Mandatory)][string]$Rev)
 $ErrorActionPreference = 'Stop'
@@ -15,7 +15,7 @@ foreach ($l in (Get-Content -LiteralPath $Rev -Encoding UTF8)) {
   if ($l -match '^###\s+(TC-[A-Z0-9-]+)\s*\|\s*(resolved|keep)') { $cur = @{ Mode = $Matches[2]; E = @(); N = @(); Z = @() }; $revs[$Matches[1]] = $cur; continue }
   if (-not $cur) { continue }
   if ($l -match '^E:\s*(.*)$') { $cur.E += $Matches[1] } elseif ($l -match '^N:\s*(.*)$') { $cur.N += $Matches[1] }
-  elseif ($l -match '^Z:\s*(.*?)\s*=>\s*(.*)$') { $cur.Z += , @($Matches[1], $Matches[2]) }   # text replacement in name, data, steps, expected, note (applied in order)
+  elseif ($l -match '^Z:\s*(.*?)\s*=>\s*(.*)$') { $cur.Z += , @($Matches[1], $Matches[2].Replace('\n', "`n")) }   # "\n" in the new text inserts a line break (new step lines)   # text replacement in name, data, steps, expected, note (applied in order)
 }
 Copy-Item -LiteralPath $In -Destination $Out -Force
 $xl = New-Object -ComObject Excel.Application; $xl.Visible = $false; $xl.DisplayAlerts = $false

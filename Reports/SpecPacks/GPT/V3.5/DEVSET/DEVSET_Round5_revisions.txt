@@ -1,0 +1,90 @@
+# Round 5 revisions (Claude, 2026-11-30). Live probes on QA build 5.0.0.1240 (Spec Pack "Vòng 11", B110-B116).
+# CLAR-DEVSET-001 (user 2026-11-28, repeated 2026-11-30 "test trên site expected rồi update"): the Expected Result is the current behaviour of the site.
+# Requirement questions (Q-xxx) stay open for BA in the Note; they no longer block the Expected Result. Known defects are named in the Note.
+# Base workbook: Devices_Settings_Test_Cases_V3_5_Round4.xlsx (109 cases).
+
+### TC-DEVSET-038 | resolved
+Z: Verify whitespace-only Fixed Asset ID error handling is clarified for an unsuccessful edit => Verify a whitespace-only Fixed Asset ID is rejected without a message and the saved value returns after reload
+Z: Device; AI_QA_TEST_DEVSET_EDIT_SPACES_22 (synthetic; To be prepared) => Camera; AI_QA_TEST_DEVSET_CAMRTMPS_20261126 (id 23152, Fixed Asset ID AI_QA_TEST_FAID_CAMIP_1126, project AI_QA_TEST_DEVSET_DEST_20261126; existing fixture, kept)
+Z: Active QA-owned device; Require On; a valid Fixed Asset ID is initially saved. => Active Camera; Settings > General > Devices "Require Fixed Asset ID" On; Fixed Asset ID AI_QA_TEST_FAID_CAMIP_1126 saved. A second Active Camera has the same Device Name but no Fixed Asset ID.
+Z: Use only synthetic record; observed build returned HTTP 400 without visible error; expected feedback unresolved. => Existing fixture; the rejected Save leaves the data unchanged (no cleanup).
+Z: Click "Devices". => Click "Devices", click the "All Devices" card and type "AI_QA_TEST_DEVSET_CAM" in the list search box (clear any text already in it).
+Z: Click the device named "AI_QA_TEST_DEVSET_EDIT_SPACES_22". => Click the Active device named "AI_QA_TEST_DEVSET_CAMRTMPS_20261126" whose Fixed Asset ID column shows "AI_QA_TEST_FAID_CAMIP_1126".
+Z: Click "Fixed Asset ID" in "Device Details". => Expand "Device Details" and click "Fixed Asset ID".
+Z: Reload the page using the browser Refresh control. => Reload the page using the browser Refresh control, expand "Device Details" and read "Fixed Asset ID".
+Z: Readiness: Setup pending => Readiness: Ready for preparation
+E: 1. With three spaces in "Fixed Asset ID" the field shows no validation error and "Save" stays enabled.
+E: 2. After "Save" no error message or toast appears; "Save" and "Cancel" disappear as after a successful save and the field still shows the three spaces.
+E: 3. After the reload "Fixed Asset ID" shows "AI_QA_TEST_FAID_CAMIP_1126" again (the three spaces were not saved).
+N: Clarification: observed on build 5.0.0.1240 on 2026-11-30 (Spec Pack B110): the Save sends PATCH SEVMSCameras(23152), answered HTTP 400. Expected = current site behaviour (CLAR-DEVSET-001). Known defect: ADO Bug 164111 (silent rejection, filed 2026-11-30); when it is fixed this Expected must be replaced by the fixed behaviour. Q-017 (required message text) stays open for BA.
+
+### TC-DEVSET-047 | resolved
+Z: Verify exported Smartwatch device-type wording is reconciled with the Devices UI => Verify the Device Type wording of Smartwatch rows in the Devices CSV export
+Z: Device; AI_QA_TEST_DEVSET_EXPORT_WCH_29 (synthetic; To be prepared) => Devices whose names start with AI_QA_TEST_DEVSET_ (existing fixtures, including 6 Smartwatch rows named AI_QA_TEST_DEVSET_WCH...)
+Z: Targets On; test Smartwatch included in the Devices list and exported rows. => Targets On; the list is filtered by the search text AI_QA_TEST_DEVSET_ on the "All Devices" card.
+Z: QA-owned synthetic Smartwatch and approved CSV viewer; no device changes; Cleanup: None - read-only export. => Existing fixtures and a text viewer that reads UTF-16; no device changes; Cleanup: delete the downloaded file and clear the search box.
+Z: Click "Devices". => Click "Devices", click the "All Devices" card and type "AI_QA_TEST_DEVSET_" in the list search box (clear any text already in it); wait until the list has loaded.
+Z: Readiness: Setup pending => Readiness: Ready for preparation
+E: 1. The file devices.csv is downloaded with one data row per device of the filtered list (the number on the "All Devices" card).
+E: 2. Column 2 "Device Type" reads "Smartwatchs" on every Smartwatch row, while the Devices card and list show "Smartwatches"; the values "Cameras", "Emitters", "Receivers" and "Smartphones" match the UI.
+N: Clarification: re-observed on build 5.0.0.1240 on 2026-11-30 (Spec Pack B115): 25 rows, Smartwatchs x6, Cameras x8, Smartphones x9, Emitters x1, Receivers x1. Expected = current site behaviour (CLAR-DEVSET-001); the spelling difference is a defect candidate (no ADO bug filed). Q-020 (approved label) stays open for BA. Excel and JSON were not opened in this round.
+
+### TC-DEVSET-054 | resolved
+Z: Verify duplicate destination name validation in Move with Archive is clarified => Verify Move with Archive rejects a Device Name already used by another Active device
+Z: Click the device named "AI_QA_TEST_DEVSET_MOVE_DUP_SRC_36". => Click the Active Camera named "AI_QA_TEST_DEVSET_CAMRTMPS_20261126" whose Fixed Asset ID column shows "AI_QA_TEST_FAID_CAMIP_1126".
+Z: Click "Devices", then type "AI_QA_TEST_DEVSET_MOVE_DUP" in the search box so both fixtures are in the list. => Click "Devices", click the "All Devices" card and type "AI_QA_TEST_DEVSET_" in the list search box (clear any text already in it).
+Z: Open the "..." menu in the "Access" card. => Expand the "Access" card and open the "..." menu of the project row.
+Z: Replace "Device Name" with "AI_QA_TEST_DEVSET_MOVE_DUP_EXIST_36". => Replace "Device Name" with "AI_QA_TEST_DEVSET_EMT_20261126" and press Tab.\n11. Click "Cancel".
+Z: Devices; AI_QA_TEST_DEVSET_MOVE_DUP_SRC_36 and AI_QA_TEST_DEVSET_MOVE_DUP_EXIST_36 (synthetic; To be prepared) => Camera AI_QA_TEST_DEVSET_CAMRTMPS_20261126 (id 23152) and Emitter AI_QA_TEST_DEVSET_EMT_20261126 (Active); existing fixtures, kept
+Z: owner-prepared destination AI_QA_TEST_DEVSET_DEST_20261127 already contains Active device with new name AI_QA_TEST_DEVSET_MOVE_DUP_EXIST_36 => the workspace already has the Active Emitter AI_QA_TEST_DEVSET_EMT_20261126; the Camera stays in its project AI_QA_TEST_DEVSET_DEST_20261126
+Z: QA-owned synthetic source and destination devices; no Move Save; uniqueness message not approved. => Existing fixtures; no Move Save (Cancel); Cleanup: clear the search box.
+Z: AI_QA_TEST_DEVSET_DEST_20261127 => AI_QA_TEST_DEVSET_DEST_20261126
+Z: AI_QA_TEST_DEVSET_MOVE_DUP_EXIST_36 => AI_QA_TEST_DEVSET_EMT_20261126
+Z: Readiness: Setup pending => Readiness: Ready for preparation
+E: 1. The "Device Name" field turns invalid and shows "The Device Name is already in use." under it; "Save" is disabled.
+N: Clarification: DIFFERS from build 5.0.0.1238 (B97): on build 5.0.0.1240 (2026-11-30, Spec Pack B111) the message "The Device Name is already in use." is shown, and the name of an Active Smartphone that was not in the loaded list ("00 Bi Project 3D_3ba14b1d36c2410d91fb09992d4a0751_Smartphone", list filtered to AI_QA_TEST_DEVSET_) was also rejected with the same message; an unused name (AI_QA_TEST_DEVSET_UNIQUE_CHECK_1130) gave no message and enabled Save. The Bug 164112 scenario did not reproduce on 1240 (bug state in ADO not re-read). Expected = current site behaviour (CLAR-DEVSET-001); Q-028 answered by observation, message text not BA-approved.
+
+### TC-DEVSET-081 | keep
+N: Not probed on build 5.0.0.1240 (2026-11-30): the probe needs a non-admin session signed in by the QA lead (Claude never signs in). Q-011 stays open.
+
+### TC-DEVSET-099 | resolved
+Z: Verify Plus Camera deletion list behavior after single-device Delete is clarified => Verify a deleted Camera leaves the Devices list and is not shown under the Deleted status filter
+Z: Owner-approved Active test Camera in Plus project AI_QA_TEST_DEVSET_SOURCE_20261127. => Active test Camera created right before the run in project AI_QA_TEST_DEVSET_DEST_20261126.
+Z: Isolated QA-owned Camera only; must obtain explicit owner approval before irreversible Delete; do not touch non-test devices. => Setup: New Device (+) > Camera, Device Name AI_QA_TEST_DEVSET_DELETE_CAM_99, Stream Source Type "RTMPS Stream", Serial Number AI_QA_TEST_SN_DEL_99, Fixed Asset ID AI_QA_TEST_FAID_DEL_99, Next, Next, select project AI_QA_TEST_DEVSET_DEST_20261126, Save. Delete only this Camera; the Delete cannot be undone.
+Z: AI_QA_TEST_DEVSET_DELETE_CAM_99 (synthetic; To be prepared) => AI_QA_TEST_DEVSET_DELETE_CAM_99 (created by the setup)
+Z: Click "Devices". => Click "Devices", click the "All Devices" card and type "AI_QA_TEST_DEVSET_" in the list search box (clear any text already in it); read the "All Devices" and "Cameras" counts.
+Z: Click "Delete" in the confirmation dialog. => Click "Delete" in the confirmation dialog ("You are deleting device AI_QA_TEST_DEVSET_DELETE_CAM_99.") and wait until the list has loaded.\n7. Click "Filter", click "Deleted" in the "Status" group and read the list.\n8. Click "Deleted" again, click "Filter" to close the panel and clear the search box.
+Z: Readiness: Not executable => Readiness: Ready for preparation
+E: 1. After the Delete the Camera is no longer listed and the "All Devices" and "Cameras" counts each drop by one.
+E: 2. With the Status filter "Deleted" the Camera is not listed (no "AI_QA_TEST_DEVSET_DELETE_CAM_99 - Deleted ..." row), whereas the deleted Smartwatch fixture is listed as "AI_QA_TEST_DEVSET_WCH_TGT - Deleted 11/28/2026" with Status Deleted.
+N: Clarification: re-observed on build 5.0.0.1240 on 2026-11-30 (Spec Pack B112): counts 26 to 25 and 9 to 8, request DELETE SEVMSCameras(23166) answered 204, Status "Deleted" showed only the Smartwatch row. Expected = current site behaviour (CLAR-DEVSET-001). Q-027 (whether this hard delete is the intended Camera lifecycle) stays open for BA.
+
+### TC-DEVSET-100 | resolved
+Z: Verify Devices CSV export encoding follows the confirmed output standard => Verify the encoding and column layout of the Devices CSV export
+Z: Device; AI_QA_TEST_DEVSET_EXPORT_ENC_100 (synthetic; To be prepared) => Devices whose names start with AI_QA_TEST_DEVSET_ (existing fixtures)
+Z: QA-owned Active device is included in filtered Devices list in Targets-enabled Plus workspace. => Targets On; the list is filtered by the search text AI_QA_TEST_DEVSET_ on the "All Devices" card.
+Z: Prepare the synthetic Device and an approved encoding-aware viewer; read-only export, no changes. => Existing fixtures and a viewer that shows the encoding and the first bytes; read-only export; Cleanup: delete the downloaded file and clear the search box.
+Z: Click "Devices". => Click "Devices", click the "All Devices" card and type "AI_QA_TEST_DEVSET_" in the list search box (clear any text already in it); wait until the list has loaded.
+Z: Readiness: Setup pending => Readiness: Ready for preparation
+E: 1. devices.csv is UTF-16 little-endian without a byte order mark: the first bytes are 44 00 65 00 ("De" of "Device Name").
+E: 2. The file is comma-separated with 34 columns starting "Device Name", "Device Type", "Status", "Fixed Asset ID", "Target Singular", "Device Template", and has one data row per device of the filtered list.
+N: Clarification: re-observed on build 5.0.0.1240 on 2026-11-30 (Spec Pack B115): 18,784 bytes, 34 columns, 25 data rows. Expected = current site behaviour (CLAR-DEVSET-001). Q-029 (approved encoding) stays open for BA. Excel and JSON row parity was observed on 5.0.0.1238 only (B92) and is no longer asserted here.
+
+### TC-DEVSET-101 | resolved
+E: 1. Observed on build 5.0.0.1240 with the prepared device: after the list finishes loading (about 5 to 9 seconds) the grid is replaced by the empty state "No results found" with the text "Try adjusting your search or filter options to find what you're looking for." and a "Clear Filters" button; the pager reads "0 of 0".
+E: 2. Each device-type card (All Devices, Cameras, Emitters, Receivers, Smartphones, Smartwatches, Trackers) shows 0 and the export (download) button is disabled, although the device exists and is found by its name (TC-DEVSET-102).
+N: Clarification: executed PASS on build 5.0.0.1240 on 2026-11-30 (Reports/TC-DEVSET_101_107_108_Run_20261130.md). Expected = current site behaviour (CLAR-DEVSET-001); Q-031 (whether the list search must also match Fixed Asset ID) stays open for BA as a requirement question.
+
+### TC-DEVSET-103 | resolved
+E: 1. The placeholder reads "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial"; it does not name Fixed Asset ID.
+N: Clarification: re-read on build 5.0.0.1240 on 2026-11-30 (Spec Pack B113), unchanged. Expected = current site behaviour (CLAR-DEVSET-001); Q-031 stays open for BA.
+
+### TC-DEVSET-106 | resolved
+E: 1. After the reload the "Fixed Asset ID" column is still hidden and the other column ticks and the items per page are unchanged.
+E: 2. After step 7 the "Fixed Asset ID" column is shown again and the column chooser has every column ticked.
+N: Clarification: re-observed on build 5.0.0.1240 on 2026-11-30 (Spec Pack B114). DIFFERS from the earlier "browser-side" assumption: "OK" in the column chooser sends POST SEFilterStorages/SE.AddUpdateFilterStorage (200) and no localStorage key changes, so the choice is stored on the server for the user. Another browser or device was not exercised. Expected = current site behaviour (CLAR-DEVSET-001).
+
+### TC-DEVSET-109 | resolved
+E: 1. The Filters panel shows the groups Created (date range), Last Reported ("Less than...", "More than..."), Status (Active, Inactive, Archived, Deleted), Shared & Forwarded (Forwarded, Shared) and Assignment (Assigned, Unassigned).
+E: 2. No group filters by Fixed Asset ID or Target Singular.
+N: Clarification: re-observed on build 5.0.0.1240 on 2026-11-30 (Spec Pack B116): the Cameras, Emitters, Receivers, Smartphones and Smartwatches cards show the same five groups; the "All Devices" and "Trackers" cards add a sixth group "Tracker Models" ("Select a tracker"); no card has a Fixed Asset ID group. The device-type cards are multi-select (a click adds the card to the selection). Expected = current site behaviour (CLAR-DEVSET-001); Q-032 (whether a Fixed Asset ID filter is required) stays open for BA.
