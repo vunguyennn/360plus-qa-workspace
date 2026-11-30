@@ -1,0 +1,200 @@
+# Spec Pack: Workspace Settings > General > Encryption Key
+
+> Template v2. Không ghi key, mật khẩu, token. Giá trị key đang lưu trên QA chỉ được mô tả bằng độ dài và loại ký tự, không chép lại.
+
+| Field | Value |
+|---|---|
+| Owner | Claude (QA) |
+| Reviewer | Vu Nguyen |
+| Date | 2026-11-30 |
+| Build (Avatar > About) | 5.0.0.1238 (đọc đầu phiên, ghi vào `Workspace\QA_Build_Version.md`) |
+| Environment | https://qaweb360plus.360awareqa.com/ (QA, workspace dùng chung). Workspace trống https://vublankv40.360awareqa.com/ hiện ở trang Sign In, **chưa probe** |
+| Account / role used | "Vu Nguyen Testing User 23" |
+| Related ADO items | Task 139193 (FE) + 139195 (BE) "KMI-15806 Workspace Settings > General > Encryption Key", parent Story 139062 "KMI-15760 Device Forward > Remote Server". Bug 139251, 139256, 139275, 139298, 139299, 139301, 139316, 139720, 139802, 139803, 163645. Task 153940 (PLUS-3185). Bug template/report: 156713-156894, 158368, 158396 |
+| Status | Draft, chờ Vu Nguyen review. Phần Save/CRUD **NOT PROBED** (xem mục 3B) |
+| Suggested ID prefix | TC-ENCKEY- |
+| Attached files | Không có (probe bằng DOM text, không lưu ảnh) |
+
+Tag: `[UI <build>]` đã thấy · `[REQ ADO nnn]` có trong ADO · `[GUESS]` suy đoán cần BA.
+Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed); **đọc lại live trước khi loại trừ hoặc báo bug**.
+
+## 0. Scope
+- Panel **Encryption Key** trong Settings > General, các surface dùng key này (Device Forward Remote Server: template, dialog Forward Device, report). Workspace types: QA (Plus) đã quét; SRA/QASRA không có panel (theo pack Devices B63, [UI 1224]); AFP, Track, Protect chưa quét.
+- Ngoài phạm vi: nội dung và giải mã dữ liệu forward phía server, "Exports & Downloads" (mật khẩu file, tính năng khác, xem Q8).
+
+## 1. Requirement baseline
+| ID | Statement | Source | Tag |
+|---|---|---|---|
+| R1 | Cho phép đặt khóa AES256 mặc định cho workspace. | Task 139193 | [REQ ADO 139193] |
+| R2 | Component Expansion Panel, label "Encryption Key", đặt theo thứ tự alphabet (lưu ý các panel General hiện chưa theo alphabet). | Task 139193 | [REQ ADO 139193] |
+| R3 | Component Text Field, label "AES256 Encryption Key *" (bắt buộc). | Task 139193 | [REQ ADO 139193] |
+| R4 | Helper text khi nhập sai số ký tự: "Key must be 64 hexadecimal characters." | Task 139193 | [REQ ADO 139193] |
+| R5 | Không hiện/enable Save khi giá trị không phải hex; hiện helper text khi không phải 64 ký tự hex. | Bug 139251, 139256 | [REQ ADO 139251] |
+| R6 | Nhập giá trị rồi Cancel phải trả về giá trị đã lưu (blank thì về blank). | Bug 139299 | [REQ ADO 139299] |
+| R7 | Nhập đủ 64 ký tự rồi Save phải lưu được, nút Save có trạng thái loading khi đang lưu. | Bug 139275, 139720 | [REQ ADO 139275] |
+| R8 | Workspace chưa có key: Forward Remote Server với "AES256 Workspace Default" không được kích hoạt, phải báo lỗi; với "AES256 Custom"/"None" thì không báo lỗi. | Bug 139298, 139316 | [REQ ADO 139298] |
+| R9 | Forward Remote Server "AES256 Custom": Activate bị disable khi key trống hoặc ít hơn 64 ký tự hex. | Bug 139301, 139802 | [REQ ADO 139301] |
+| R10 | Chọn Encryption khác phải đủ giá trị "Every Fix" và "10 Seconds" ở Frequency. | Bug 139803 | [REQ ADO 139803] |
+| R11 | Mô tả panel tiếng Pháp phải dịch "Device Forward" (thành "transfert de périphériques"). | Bug 163645 | [REQ ADO 163645] |
+| R12 | Template Device Forward: cột Encryption và Encryption Key; Encryption bắt buộc với Remote Server; không lưu được "AES256 Workspace Default" khi workspace chưa có key; key không hợp lệ phải disable Save; cột Encryption/Maintain Connection trống với Email/Web Service. | Bug 156713, 156721, 156723, 156733, 156736, 156737 | [REQ ADO 156737] |
+| R13 | Report Device Forward: cột Encryption đúng giá trị, không sort được. | Bug 158368, 158396 | [REQ ADO 158396] |
+| R14 | Thiết bị dùng Encryption Key phải luôn hiện tab Setup (kể cả Landguard RF). | Task 153940 | [REQ ADO 153940] |
+
+## 2. UI inventory (panel, QA 1238)
+| ID | Control (label) | Type | data-testid | Default state | Visible when / Enabled when | Tag |
+|---|---|---|---|---|---|---|
+| U1 | Panel "Encryption Key" + mô tả "Manage encryption key for Device Forward" | mat-expansion-panel | workspace-settings-general-encryption-key-panel | Đóng khi vào trang; thứ 4 trong 9 panel (Alerts, Date & Time, Devices, Encryption Key, Media Player, Naming Convention, Phone Numbers, SMS, Units of Measure). Accordion: mở panel khác thì panel này đóng | Luôn (QA/Plus); SRA/QASRA không có | [UI 1238] |
+| U2 | Form | form, autocomplete off | workspace-settings-general-encryption-key-form | | | [UI 1238] |
+| U3 | "AES256 Encryption Key *" | input type=text (không mask), required, **không có maxlength** | workspace-settings-general-encryption-key-input | Hiển thị giá trị đã lưu bằng chữ rõ (workspace QA có key 67 ký tự hex, team-set, không phải mặc định) | Luôn sửa được | [UI 1238] |
+| U4 | Cancel | button | workspace-settings-general-encryption-key-cancel-button | Không có trong DOM khi form sạch | Có khi dirty và không rỗng | [UI 1238] |
+| U5 | Save | button | workspace-settings-general-encryption-key-save-button | Không có trong DOM khi form sạch | Có khi dirty; **enable chỉ khi giá trị >= 64 ký tự và toàn hex** (B4) | [UI 1238] |
+| U6 | Lỗi bắt buộc "AES256 Encryption Key is required." | mat-error | | | Khi xóa trống (khi đó Cancel và Save đều biến mất khỏi DOM) | [UI 1238] |
+| U7 | Helper text "Key must be 64 hexadecimal characters." | mat-hint | | | Khi giá trị **có ký tự không phải hex** (mọi độ dài); **không hiện** với chuỗi hex ngắn (1, 63 ký tự) | [UI 1238] |
+| U8 | Chuỗi i18n | `/assets/i18n/settings/general/{en,fr,ar}.json` khóa `encryptionKey` | | 4 chuỗi: tiêu đề, description, aes256EncryptionKey, hint. fr: "Clé de cryptage" / "Gérer la clé de chiffrement pour le transfert de périphériques" (đã sửa, bug 163645) / "Clé de cryptage AES256" / "La clé doit comporter 64 caractères hexadécimaux." ; ar có đủ 4 chuỗi. Không có chuỗi toast thành công/lỗi | | [UI 1238] |
+
+## 2B. Impacted areas (rule impacted-areas)
+| ID | Surface | Hiển thị / dùng key thế nào | Probe status | Bug liên quan | Nhóm test case |
+|---|---|---|---|---|---|
+| S1 | Settings > General > Encryption Key (panel) | Nhập, lưu, hiển thị key | Đã quét chỉ đọc + nhập cục bộ (QA 1238). Save **NOT PROBED** | 139251, 139256, 139275, 139299, 139720, 163645 | A |
+| S2 | Settings > Templates > Device Forward (list) | Cột Encryption và Encryption Key; 14 template, trang 1 (5 dòng) toàn Email/Web Service nên hai cột trống | Đã quét trang 1 (1238). 9 template còn lại **NOT PROBED** (chưa xem Remote Server thực) | 156713, 156721, 156723, 156772 | B |
+| S3 | Settings > Templates > Device Forward > New (dialog Detail) | Remote Server: Server, Port, Maintain Connection, **Encryption** (mặc định None; None / AES256 Custom / AES256 Workspace Default), Format, Frequency (mặc định 1 Minute). AES256 Custom thêm "Encryption Key" bắt buộc ("Encryption Key is required."); Workspace Default không có field | Đã quét tới Cancel, không tạo template (danh sách vẫn 14). Save **NOT PROBED** | 156733, 156736, 156737, 156765, 156769, 156866, 156894 | C |
+| S4 | Manage > Devices > Quick Actions > Device Forward (dialog) | Cùng 3 lựa chọn Encryption khi chọn Remote Server; Custom có field key; Activate disable khi Server/Port/Maintain Connection trống | Đã quét tới Cancel (thiết bị Smartphone active). Activate/lưu **NOT PROBED** | 139298, 139301, 139316, 139802, 139803 | D |
+| S5 | Reports & Analytics > Device Forward (report) | Cột Encryption (không có cột key); 2 dòng | Đã quét header. Giá trị cột và sort **NOT PROBED** | 158368, 158396 | E |
+| S6 | Export template Device Forward (nút Export ở S2) | Cột Encryption/Frequency/Delivery trong file | **NOT PROBED**: cần duyệt tải file (skill qa-export-verify) | 156758 | F |
+| S7 | Device detail > tab Setup (PLUS-3185) | Phải hiện Setup khi thiết bị có encryptionKey (trường key của thiết bị, khác key workspace?) | **NOT PROBED**: cần thiết bị có key | 153940 | G |
+| S8 | Reports > Audit Logs (Edit Record) | Save panel có ghi audit không | **NOT PROBED**: chỉ biết sau Save | — | H |
+| S9 | Security Roles (quyền sửa panel) | Ai xem/sửa Encryption Key | **NOT PROBED**: cần role Custom (skill qa-role-permission-probe) | — | I |
+| S10 | Workspace types: SRA/QASRA (không có panel), AFP/Track/Protect | Panel có hay không | QASRA đã biết không có (pack Devices B63, 1224). Các loại khác **NOT PROBED** | 139298 (workspace vuafp) | J |
+| S11 | Workspace trống (chưa có key) | Trạng thái ban đầu, Create lần đầu, forward với Workspace Default | **NOT PROBED**: vublankv40 đang ở Sign In, cần user đăng nhập | 139298, 139316, 156737 | K |
+| S12 | Localization fr/ar | Chuỗi panel | Đã đọc chuỗi (U8). Hiển thị thật cần đổi ngôn ngữ: **NOT PROBED** | 163645 | L |
+| S13 | Collects > Download, Reports/Lists > Exports "Prompt for Hashing and Encryption" | Tính năng mã hóa khác (task 131532/131533) | **NOT PROBED**, chưa rõ có dùng key này không (Q8) | 131532, 131533 | — |
+
+## 3. Behavior (probe cục bộ, không Save, giá trị đã lưu được khôi phục)
+| ID | Action | Precondition | Result | Error / empty / loading | Req link | Tag |
+|---|---|---|---|---|---|---|
+| B1 | Mở panel | Workspace có key đã lưu | Hiện key đã lưu bằng chữ rõ trong ô text; không có nút Cancel/Save | — | R1, R3 | [UI 1238] |
+| B2 | Xóa hết ký tự | Có key | Lỗi "AES256 Encryption Key is required."; Cancel và Save đều **biến mất** (không thể Cancel) | Ô đỏ | R3 | [UI 1238] — Q3 |
+| B3 | Nhập 1 và 63 ký tự hex | Dirty | Cancel hiện; Save **disable**; **không có helper text** | Không báo lỗi gì | R4 | [UI 1238] — Q1 |
+| B4 | Nhập 64, 65, 128, 256, 1000 ký tự hex (hoa, thường, lẫn) | Dirty | Save **enable** ở mọi độ dài >= 64; không có giới hạn trên | — | R7 | [UI 1238] — Q2 |
+| B5 | Nhập ký tự không hex: "G" cuối (63 hoặc 100+1), "!@#$", "é中", khoảng trắng đầu/cuối hoặc giữa, "0x" đầu, dấu "-" giữa, "ZZZ" | Dirty | Hiện "Key must be 64 hexadecimal characters."; Save disable. Không tự trim khoảng trắng | — | R4, R5 | [UI 1238] |
+| B6 | Nhập xuống dòng ở cuối | Dirty | Ô input bỏ ký tự xuống dòng, coi như hex hợp lệ | — | | [UI 1238] |
+| B7 | Cancel khi dirty (nhập "ABC") | Dirty | Giá trị trở lại đúng key đã lưu (so khớp), form render lại, Cancel/Save biến mất, panel vẫn mở | — | R6 | [UI 1238] |
+| B8 | Dirty rồi mở panel khác (Media Player) | Dirty | Panel Encryption Key tự đóng, **không cảnh báo**; mở lại vẫn giữ giá trị dirty, Cancel/Save còn | — | | [UI 1238] — Q4 |
+| B9 | Dirty rồi chuyển menu Settings sang Customize (trong app) | Dirty | **Không có dialog cảnh báo**; quay lại General: panel đóng, giá trị là key đã lưu (dirty bị bỏ) | — | | [UI 1238] — Q4 |
+| B10 | Mở dialog New Device Forward Template > Detail > Remote Server | Đã nhập tên | Server, Port, Maintain Connection, Format báo "is required"; Encryption mặc định None; Frequency 1 Minute | — | R12 | [UI 1238] |
+| B11 | Chọn Encryption = AES256 Custom (template và dialog Forward Device) | | Hiện ô "Encryption Key" (template: "Encryption Key is required."); không hiện khi Workspace Default hoặc None | — | R8, R9 | [UI 1238] |
+| B12 | Chọn "AES256 Workspace Default" khi **workspace có key** | | Không có helper text nào về key workspace; không hiện ô key | — | R8 | [UI 1238] — Q5 |
+
+## 3B. CRUD matrix
+| Thao tác | Cách thực hiện | Kỳ vọng (UI, reopen, surface khác) | Probe status |
+|---|---|---|---|
+| Create + **Save** | Workspace chưa có key (blank): nhập 64 hex, Save | Save có loading (R7); sau reload ô hiện đúng key; Forward Workspace Default dùng được; audit; toast (QA chưa bắt được toast ở panel khác, Q6) | **NOT PROBED**: cần blank workspace (sign-in) hoặc go-ahead Save trên QA |
+| Read | Mở panel; reload; mở lại; xem S2-S5, S7 | Hiển thị đúng key đã lưu mọi nơi; key hiện chữ rõ trên panel (Q7) | Panel và S2-S5 đã đọc (1238); S6-S9 NOT PROBED |
+| Update + **Save** | Đổi sang key 64 hex khác, Save; thử 65+ ký tự | Reload đúng giá trị; forward "Workspace Default" đã có dùng key mới hay giữ key cũ (Q9) | **NOT PROBED** (cần go-ahead; nếu làm trên QA phải ghi key gốc, Save lại key gốc, đọc lại, ghi ledger theo rule settings-probe-restore) |
+| Delete / xóa key | Không có nút Xóa; xóa trống làm mất Save | Không xóa được key (B2) | UI đã đọc; có cho xóa không là Q3 |
+| Save thất bại | Server lỗi, mất mạng, nhiều admin cùng sửa | Form giữ dirty, có thông báo | **NOT PROBED** (không có chuỗi lỗi trong i18n) |
+| Cancel đối chứng | B7, B8, B9 | Giá trị trở về key đã lưu | Đã probe (1238) |
+Save mỗi hàng cần case chạy thật, reload và mở lại; Cancel-only không đủ.
+
+## 4. Business logic and rules
+| ID | Rule | Roles | Limits / format | Related | Source | Tag |
+|---|---|---|---|---|---|---|
+| L1 | Save enable khi giá trị >= 64 ký tự và /^[0-9A-Fa-f]+$/ | Admin (chưa probe role) | Không có giới hạn trên (1000 ký tự vẫn enable); khác văn bản "64 hexadecimal characters" | S1 | UI | [UI 1238] — Q1, Q2 |
+| L2 | Hex hoa, thường, lẫn đều hợp lệ | | | S1 | UI | [UI 1238] |
+| L3 | Helper text chỉ hiện khi có ký tự không hex, không hiện khi ngắn | | | S1 | UI vs R4 | [UI 1238] — Q1 |
+| L4 | Encryption có 3 giá trị: None (mặc định), AES256 Custom (key riêng 1 forward/template), AES256 Workspace Default (dùng key panel này) | | Custom hiện ô key bắt buộc | S3, S4 | UI + ADO 139298/156737 | [UI 1238] |
+| L5 | Workspace chưa có key thì không được forward/lưu template với Workspace Default | | | S3, S4, S11 | Bug 139298, 156737 | [REQ ADO 156737] |
+| L6 | Panel không có ở SRA/QASRA | | | S10 | Pack Devices B63 | [UI 1224] |
+
+## 5. UX / layout
+Không đo trong vòng này. **NOT TESTED** (ví dụ căn lề ô key, icon helper lệch của bug 156866 ở dialog template, phải đo theo skill qa-ui-layout-probe).
+
+## 6. Open questions (gửi BA)
+| ID | Question | Why it matters | Asked to / date | Answer |
+|---|---|---|---|---|
+| Q1 | Helper text "Key must be 64 hexadecimal characters" chỉ hiện khi có ký tự không hex, không hiện khi hex nhưng quá ngắn (1, 63 ký tự) dù Save bị disable. Task 139193 ghi helper text cho "Wrong number of characters entered". Đây là đúng hay lỗi? | B3, L3, TC helper text | BA | |
+| Q2 | Save enable cho key dài hơn 64 ký tự hex (65, 128, 1000; key đã lưu trên QA dài 67). Có chấp nhận key > 64 không, giới hạn trên là bao nhiêu? AES256 cần đúng 64 hex. | B4, L1, TC boundary | BA | |
+| Q3 | Xóa trống làm mất Cancel và Save (không thể Cancel, không thể xóa key). Có cho xóa key về trống không? Nếu không, thông báo mong đợi là gì? | B2, mục 3B Delete | BA | |
+| Q4 | Dirty rồi mở panel khác hoặc rời trang: không có cảnh báo, giá trị bị bỏ khi rời trang. Có cần dialog cảnh báo thay đổi chưa lưu? | B8, B9 | BA | |
+| Q5 | "AES256 Workspace Default" khi workspace có key: kỳ vọng dùng key panel tại thời điểm Activate (key đổi sau đó có ảnh hưởng forward cũ không)? | B12, Update | BA | |
+| Q6 | Save thành công/thất bại có toast nào, nội dung gì (i18n không có chuỗi)? | 3B Create/Update/failure | BA | |
+| Q7 | Key hiển thị chữ rõ (không mask) cho mọi admin: chủ ý hay cần che? Cột "Encryption Key" ở danh sách template cũng vậy? | S1, S2, quyền xem | BA | |
+| Q8 | "Prompt for Hashing and Encryption" ở Collects Download và Reports/Lists Exports (task 131532/131533) có dùng key này không? | S13 | BA | |
+| Q9 | Ai được xem/sửa panel (Security Roles)? SRA/AFP/Track/Protect có panel không? | S9, S10 | BA | |
+| Q10 | Hành vi audit: Save key có ghi Edit Record, có ghi giá trị key vào audit không (rủi ro lộ key)? | S8 | BA | |
+
+## 7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
+| ADO ID | State | Scenario | Exclude? |
+|---|---|---|---|
+| 139251 | Closed (Verified) | Không hiện Save khi không hex | Không (đã sửa; B5 xác nhận trên 1238) |
+| 139256 | Closed (Verified) | Helper text khi không phải 64 hex | Không (xem Q1) |
+| 139275 | Closed (Verified) | Không Save được key | Không, regression Save |
+| 139298 | Closed (Verified) | Workspace chưa có key, Forward Workspace Default | Không (S11) |
+| 139299 | Closed (Verified) | Cancel không về blank | Không (B7 trên 1238 OK với key có giá trị) |
+| 139301, 139802 | Closed (Verified) | Activate khi key Custom trống/ngắn | Không |
+| 139316 | Closed (Verified) | Không Activate được khi workspace chưa có key | Không |
+| 139720 | Closed (Verified) | Save loading | Không |
+| 139803 | Closed (Verified) | Thiếu Every Fix/10 Seconds | Không |
+| 163645 | Closed | fr chưa dịch Device Forward | Không (chuỗi fr đã sửa, U8) |
+| 156713-156894 | Closed | Template Device Forward (cột, bắt buộc, Save, Workspace Default, helper icon) | Không |
+| 158368, 158396 | Closed | Report Device Forward cột Encryption | Không |
+Không có bug Active nào trong index cho panel này; chưa query ADO live.
+
+## 8. Coverage checklist
+Display ✔ · Default (workspace chưa có key) NOT PROBED · Valid input (B4) ✔ · Invalid input (B5) ✔ · Boundary (1/63/64/65/128/1000) ✔ · Required (B2) ✔ · Permission NOT PROBED · Empty state ✔ (B2) · Error state (Save lỗi) NOT PROBED · Loading (Save) NOT PROBED · Save then reopen NOT PROBED · Cancel ✔ · Effect on other screens ✔ đọc, Save NOT PROBED · Time zone N/A · Notification N/A · Export NOT PROBED.
+
+## 9. Test case candidates
+| TC ID | Title | Links | Type | Priority |
+|---|---|---|---|---|
+| TC-ENCKEY-001 | Panel vị trí, label, mô tả, accordion | R2, U1 | Auto | High |
+| TC-ENCKEY-002 | Display key đã lưu, reload, mở lại | R1, B1 | Manual | High |
+| TC-ENCKEY-003 | Create: blank workspace nhập 64 hex, Save, reload (S11) | R7, 3B | Manual | Critical |
+| TC-ENCKEY-004 | Update: đổi key, Save, reload, đọc lại, restore | 3B | Manual | Critical |
+| TC-ENCKEY-005 | Boundary 1, 63, 64, 65, 128 hex (Save enable/disable, hint) | L1, Q1, Q2 | Auto | High |
+| TC-ENCKEY-006 | Ký tự không hex: G, ký tự đặc biệt, unicode, khoảng trắng, 0x | B5 | Auto | High |
+| TC-ENCKEY-007 | Chữ hoa, thường, lẫn | L2 | Auto | Medium |
+| TC-ENCKEY-008 | Xóa trống: lỗi required, Cancel/Save biến mất | B2, Q3 | Manual | Medium |
+| TC-ENCKEY-009 | Cancel khi dirty (có key; blank) | R6, B7 | Manual | High |
+| TC-ENCKEY-010 | Dirty rồi mở panel khác và rời trang | B8, B9, Q4 | Manual | Medium |
+| TC-ENCKEY-011 | Save lỗi server (giả lập) giữ dirty | 3B failure | Manual | Medium |
+| TC-ENCKEY-012 | Template Remote Server: 3 Encryption, Custom bắt buộc key, Workspace Default khi chưa có key | S3, R12 | Manual | Critical |
+| TC-ENCKEY-013 | Template list: cột Encryption/Encryption Key với Remote Server, Email, Web Service | S2 | Manual | High |
+| TC-ENCKEY-014 | Forward Device: Activate với Custom/Workspace Default/None, khi workspace có và không có key | S4, R8, R9 | Manual | Critical |
+| TC-ENCKEY-015 | Report Device Forward: cột Encryption, sort | S5, R13 | Manual | Medium |
+| TC-ENCKEY-016 | Export template: cột Encryption | S6 | Semi | Medium |
+| TC-ENCKEY-017 | Device Setup tab với encryptionKey | S7, R14 | Manual | Medium |
+| TC-ENCKEY-018 | Audit log sau Save | S8, Q10 | Manual | Medium |
+| TC-ENCKEY-019 | Security Roles: quyền xem/sửa panel | S9, Q9 | Manual | Medium |
+| TC-ENCKEY-020 | Localization fr/ar (panel + hint) | S12, R11 | Manual | Low |
+| TC-ENCKEY-021 | Workspace types: SRA/QASRA không có panel | S10, L6 | Manual | Low |
+| TC-ENCKEY-022 | UI layout panel và dialog (đo) | mục 5 | Manual | Low |
+
+## 10. QA knowledge
+| ID | Kind | Content | Source / date |
+|---|---|---|---|
+| K1 | Risk area | Forward Remote Server phụ thuộc key workspace: lỗi cũ nằm ở Forward/Template hơn là ở panel (14 bug template, 5 bug forward) | ADO |
+| K2 | Past defect | Validation hex/Cancel/Save loading đã sửa 2023; template 2026-01 loạt lỗi Encryption | ADO 139251-139720, 156713-156894 |
+| K3 | Test data | Chỉ tạo template/thiết bị tên `AI_QA_TEST_ENCKEY_<run>`; key test phải là hex ngẫu nhiên riêng, không dùng key thật của workspace | rule test-data-safety |
+| K4 | Approved recipient | Không cần gửi tin nhắn cho pack này | — |
+| K5 | Environment | QA có key team-set (67 hex): KHÔNG ghi đè khi chưa ghi gốc và khôi phục; blank workspace cần user đăng nhập | 2026-11-30 |
+| K6 | Cleanup | Template/forward test phải xóa, key phải Save lại giá trị gốc và đọc lại | rule settings-probe-restore |
+| K7 | Out of scope | Giải mã phía server, Exports & Downloads (mật khẩu file) | |
+
+## Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
+| ID | Nội dung | Liên kết |
+|---|---|---|
+| P1 | 9 panel General theo thứ tự trên; Encryption Key thứ 4, accordion | U1 |
+| P2 | Ô key: type text, required, không maxlength, giá trị đã lưu 67 ký tự hex hiển thị chữ rõ | U3 |
+| P3 | Ma trận nhập: rỗng, 1, 63, 64, 65, 128, 256, 1000 hex; 64 + G; khoảng trắng; ký tự đặc biệt; unicode; 0x; dấu -; hoa/thường/lẫn; xuống dòng; kết quả ở L1-L3, B2-B6 | B2-B6 |
+| P4 | Cancel khôi phục đúng key đã lưu (so khớp); dirty + mở panel khác giữ dirty; chuyển trang không cảnh báo và quay lại thấy key đã lưu | B7-B9 |
+| P5 | Template Device Forward: 14 template, trang 1 gồm 5 dòng không có Remote Server; dialog Remote Server và 3 Encryption; Cancel, danh sách vẫn 14 | S2, S3 |
+| P6 | Forward Device dialog (smartphone active) Remote Server, 3 Encryption; Cancel | S4 |
+| P7 | Report Device Forward: cột Encryption, không cột key; 2 dòng | S5 |
+| P8 | i18n en/fr/ar có khóa encryptionKey | U8 |
+| P9 | Blank workspace: trang Sign In, dừng | S11 |
+Môi trường sau probe: không Save, không tạo template/forward nào; key workspace QA đã đọc lại bằng nhau với giá trị ban đầu sau khi Cancel và sau khi rời trang rồi quay lại.
+
+## Knowledge delta
+- CONFIRMS: panel đặt thứ 4 trong 9 panel và accordion (pack Devices U1, B5); SRA/QASRA không có panel (Devices B63).
+- NEW: quy tắc Save (>=64 hex, không giới hạn trên), helper chỉ khi có ký tự không hex, key hiện chữ rõ, xóa trống mất Cancel/Save, không cảnh báo khi rời trang, 3 giá trị Encryption ở template và dialog Forward, report không có cột key, bản fr đã sửa.
+- DIFFERS: R4 (helper cho sai số ký tự) vs hành vi thực (Q1); "64 hexadecimal" vs chấp nhận 65+ (Q2).

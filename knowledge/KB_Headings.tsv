@@ -36,6 +36,7 @@ knowledge/360Plus_Impacted_Areas_Map.md	172	3. Scope differences to remember
 knowledge/360Plus_Impacted_Areas_Map.md	176	4. How to use
 knowledge/360Plus_Impacted_Areas_Map.md	182	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
 knowledge/360Plus_Impacted_Areas_Map.md	185	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
+knowledge/360Plus_Impacted_Areas_Map.md	189	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -1768,10 +1769,36 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	423	Còn NOT PROBED sau vòng 8
 Reports/SpecPacks/Devices_Settings_SpecPack.md	435	Test case candidates bổ sung (vòng 8)
 Reports/SpecPacks/Devices_Settings_SpecPack.md	447	Đã đổi trong môi trường (vòng 8) và khôi phục
 Reports/SpecPacks/Devices_Settings_SpecPack.md	456	Knowledge delta (vòng 8)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	461	Vòng 8b (2026-11-27, build 1224): chạy tiếp các open question chưa có Expected
+Reports/SpecPacks/Devices_Settings_SpecPack.md	474	Vòng 8c (2026-11-27, build 1224): Q6, Q7 (Portal > Targets) và Q12 (Merge) theo yêu cầu user
+Reports/SpecPacks/Devices_Settings_SpecPack.md	487	Expected cho Q6, Q7, Q12 (OBSERVED 1224)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	494	Đã đổi môi trường (vòng 8c) và khôi phục
+Reports/SpecPacks/Devices_Settings_SpecPack.md	503	Knowledge delta (vòng 8c)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	507	Vòng 8d (2026-11-27, build 1224): các case cần Save thật (tạo, Archive, Delete) để viết test case "tạo thật"
+Reports/SpecPacks/Devices_Settings_SpecPack.md	524	Test case "tạo thật" nên có (từ vòng 8d)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	531	Đã đổi môi trường (vòng 8d) và khôi phục
+Reports/SpecPacks/Devices_Settings_SpecPack.md	538	Knowledge delta (vòng 8d)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	542	Vòng 9 (2026-11-28, build 5.0.0.1232): Q-030, Q-027 trên Plus, Receiver Move với Archive
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	60	Counts after round 5 (2026-11-25, build 5.0.0.1211)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	1	Spec Pack: Workspace Settings > General > Encryption Key
+Reports/SpecPacks/Encryption_Key_SpecPack.md	21	0. Scope
+Reports/SpecPacks/Encryption_Key_SpecPack.md	25	1. Requirement baseline
+Reports/SpecPacks/Encryption_Key_SpecPack.md	43	2. UI inventory (panel, QA 1238)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	55	2B. Impacted areas (rule impacted-areas)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	72	3. Behavior (probe cục bộ, không Save, giá trị đã lưu được khôi phục)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	88	3B. CRUD matrix
+Reports/SpecPacks/Encryption_Key_SpecPack.md	99	4. Business logic and rules
+Reports/SpecPacks/Encryption_Key_SpecPack.md	109	5. UX / layout
+Reports/SpecPacks/Encryption_Key_SpecPack.md	112	6. Open questions (gửi BA)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	126	7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	143	8. Coverage checklist
+Reports/SpecPacks/Encryption_Key_SpecPack.md	146	9. Test case candidates
+Reports/SpecPacks/Encryption_Key_SpecPack.md	172	10. QA knowledge
+Reports/SpecPacks/Encryption_Key_SpecPack.md	183	Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	197	Knowledge delta
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)
@@ -1810,6 +1837,13 @@ Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	31	Add
 Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	46	Addendum 2: role and export (user authorized download, 2026-11-17)
 Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	57	Addendum 3: privileged account (2026-11-17)
 Reports/SpecPacks/GPT/V3.5/BTPL/BTPL_Round7_Open_Questions.md	1	TC-BTPL Round 7 - Open Questions (2026-11-22)
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	1	Answers — Open Questions Devices Settings (V3.5)
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	8	Tóm tắt
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	19	A. Câu hỏi gắn với test case
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	39	B. Câu hỏi cho scenario chưa phủ
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	53	Knowledge delta
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	58	Cần quyết định
+Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	63	Cập nhật 2026-11-28 (build 5.0.0.1232, QA URL; user cho phép Archive, Save, Delete)
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	1	GPT Rules V3: 360 Plus Test Case Writer
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	9	Contents
 Reports/SpecPacks/GPT/V3.5/GPT_Rules_V3_5.md	22	0. Team workflow
