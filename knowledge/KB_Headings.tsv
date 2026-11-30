@@ -38,8 +38,9 @@ knowledge/360Plus_Impacted_Areas_Map.md	182	Broadcast Events surfaces (added 202
 knowledge/360Plus_Impacted_Areas_Map.md	185	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
 knowledge/360Plus_Impacted_Areas_Map.md	189	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
 knowledge/360Plus_Impacted_Areas_Map.md	196	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	199	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	202	Date & Time Spec Pack revision 2026-11-30
+knowledge/360Plus_Impacted_Areas_Map.md	199	Phone Numbers (Settings > General, select "Country Code Default *") (OBSERVED 5.0.0.1246, 2026-11-30, pack Reports\SpecPacks\Phone_Numbers_Settings_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	202	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	205	Date & Time Spec Pack revision 2026-11-30
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -2142,6 +2143,22 @@ Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	108	6. Open questions (BA / UI
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	136	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	139	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > General > Phone Numbers
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	21	0. Scope
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	26	1. Requirement baseline
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	41	2. UI inventory
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	53	2B. Impacted areas
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	74	3. Behavior
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	93	3B. CRUD matrix
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	106	4. Business logic and rules
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	115	5. UX / layout
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	118	6. Open questions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	130	7. Known bugs / exclusions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	141	8. Coverage checklist
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	144	9. Test case candidates
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	173	10. QA knowledge
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	184	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	203	Knowledge delta
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)

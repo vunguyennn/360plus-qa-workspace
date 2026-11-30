@@ -1,0 +1,207 @@
+# Spec Pack: Workspace Settings > General > Phone Numbers
+
+> Template v2. Không ghi mật khẩu, token, cookie, số điện thoại thật hay địa chỉ IP.
+
+| Field | Value |
+|---|---|
+| Owner | Claude (QA) |
+| Reviewer | Vu Nguyen |
+| Date | 2026-11-30 |
+| Build (Avatar > About) | 5.0.0.1246 trên cả QA và blank (ghi trong `Workspace\QA_Build_Version.md`) |
+| Environment | QA https://qaweb360plus.360awareqa.com/ (chỉ đọc, mở dropdown rồi Escape) và workspace trống https://vublankv40.360awareqa.com/ (Save thật 3 lần, đã khôi phục United States +1 và đọc lại sau reload) |
+| Account / role used | "Vu Nguyen Testing User 23" (Audit ghi username tài khoản QA mặc định) |
+| Related ADO items | Story 129843 "KMI-12735 Phone Number Fields > Country Code Default"; Task 129844 (Impacted Areas), 129845 (Settings > General > Phone Numbers); Bug con 129925, 130044, 130053, 130080, 130081, 130096, 130113, 130117, 130123, 130240; bug sau: 152902, 153179, 157085, 157153 (task), 103434, 129582, 129588, 149520 |
+| Status | Draft vòng 1, chờ Vu Nguyen review. NOT PROBED: Rules/Warrant/Share Live Link/Sensor Kit/Smartphone/Smartwatch/Create Account page với giá trị khác +1, role không có quyền Settings, các loại workspace khác |
+| Suggested ID prefix | TC-PHONE- |
+| Attached files | Không (ảnh chỉ trong phiên) |
+
+Tag: `[UI 1246]` đã thấy · `[REQ ADO nnn]` có trong ADO · `[GUESS]` suy đoán cần BA.
+Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại live trước khi loại trừ hoặc báo bug**.
+
+## 0. Scope
+- Panel **Phone Numbers** (một select "Country Code Default *") trong Settings > General, và mọi ô số điện thoại MỚI lấy mã quốc gia mặc định từ setting này (danh sách impacted areas của Task 129844).
+- Workspace types: pack Devices B63 thấy panel Phone Numbers trên QASRA (build 1224) [UI 1224]; Track/Collect/Protect/AFP chưa xem.
+- Ngoài phạm vi: kiểm tra hợp lệ của số (thuộc Settings > General > SMS "Phone Number Validation"), gửi SMS thật, độ dài 50 ký tự (đã có báo cáo riêng `Reports\Phone_Number_50char_Impacted_Areas_Retest_20261120.md`).
+
+## 1. Requirement baseline
+| ID | Statement | Source | Tag |
+|---|---|---|---|
+| R1 | Cho phép đổi mã quốc gia mặc định cho mọi ô số điện thoại. | Task 129845 | [REQ ADO 129845] |
+| R2 | Component Expansion Panel, nhãn "Phone Numbers". | Task 129845 | [REQ ADO 129845] |
+| R3 | Select List, nhãn "Country Code Default*", danh sách giống Manage User > Mobile. | Task 129845 | [REQ ADO 129845] |
+| R4 | Default: United States +1. | Task 129845; bug 129925 (default trống), 130044 (default Canada) | [REQ ADO 129845] |
+| R5 | Ô hiển thị **chỉ mã số** (ví dụ "+1"), không hiện tên nước, kể cả khi nhiều nước trùng mã (khách on-premise như AFP biết mình ở nước nào). | Comment PO 2023-02-02 trên 129845 | [REQ ADO 129845] |
+| R6 | Số điện thoại **mới** mặc định theo setting tại: Manage User > Phone; New User > Mobile; New Sensor Kit > Phone Number; New Smartphone / Smartwatch / Tracker > Device Mobile Number; Share Live Link > Recipients > Mobile Number; Rules > Recipients > Mobile Number; Warrant > Mobile Number (Warrant được PO xác nhận 2023-02-01). | Task 129844 + comment | [REQ ADO 129844] |
+| R7 | Đổi setting phải ghi Audit ở All Events và Record Management. | Bug 130113, 130117 | [REQ ADO 130113] |
+| R8 | Tracker > Setup tab > Phone number: mã quốc gia **không** lấy theo setting. | Bug 130240 (Closed Verified 2023) | [REQ ADO 130240] — mâu thuẫn với R6 và quan sát B9, xem Q1 |
+| R9 | Đổi mã quốc gia không được hiện icon loading thừa. | Bug 152902 | [REQ ADO 152902] |
+| R10 | Trang Create Account: ô Mobile phải theo setting Phone Numbers và SMS. | Bug 153179 (Closed, comment "Not fixed – this is a known issue") | [REQ ADO 153179] |
+| R11 | Lưu số không được làm đổi mã quốc gia (ví dụ +1 thành +43 lấy từ 2 chữ số đầu của số). | Bug 157085, task 157153 (khách Toronto, SMS Eagle) | [REQ ADO 157085] |
+
+## 2. UI inventory
+| ID | Control (label) | Type | data-testid | Default state | Visible / Enabled when | Tag |
+|---|---|---|---|---|---|---|
+| U1 | Panel "Phone Numbers", mô tả "Configure the default country code for workspace" | mat-expansion-panel | workspace-settings-general-phone-numbers-panel | Đóng khi vào trang; thứ 7 trong 9 panel (Alerts, Date & Time, Devices, Encryption Key, Media Player, Naming Convention, **Phone Numbers**, SMS, Units of Measure) | Luôn | [UI 1246] |
+| U2 | "Country Code Default *" | mat-select (không có ô tìm kiếm) | workspace-settings-general-phone-numbers-country-select | QA: "+1" (United States, giá trị team đặt). Blank: "+1" (United States, chưa ai đổi trong ledger) | Luôn enable; `aria-required` = false dù nhãn có dấu * | [UI 1246] |
+| U3 | Danh sách quốc gia | mat-option, mỗi dòng "Tên nước" + span `kmi-phone-number-dial-code` "+mã" | (không có testid) | 243 mục, tên không trùng; xếp A-Z nhưng **"Åland Islands" nằm cuối sau Zimbabwe** | Khi mở select | [UI 1246] |
+| U4 | Mã dùng chung | — | — | +1 x5 (Canada, Dominican Republic, Jamaica, Puerto Rico, United States), +44 x4, +61 x3, +590 x3, +599/+358/+39/+7/+262/+212/+47 x2 | — | [UI 1246] |
+| U5 | Cancel | button | workspace-settings-general-phone-numbers-cancel-button | Ẩn | Chỉ hiện khi chọn nước khác giá trị đã lưu | [UI 1246] |
+| U6 | Save | button | workspace-settings-general-phone-numbers-save-button | Ẩn | Như U5; disabled trong lúc lưu | [UI 1246] |
+| U7 | i18n | `/assets/i18n/settings/general/en.json` khóa `phoneNumbers.phoneNumbers` "Phone Numbers", `.description`, `.countryCodeDefault` "Country Code Default *"; fr "Les numéros de téléphone", "Code pays par défaut *" | — | — | — | [UI 1246] |
+| U8 | Thông báo | Không có toast thành công/thất bại, không có helper text, không tooltip | — | — | — | [UI 1246] |
+
+## 2B. Impacted areas
+| ID | Surface | Hiển thị / dùng gì | Probe status | Bug liên quan | Nhóm TC |
+|---|---|---|---|---|---|
+| S1 | Settings > General > Phone Numbers | Select + Save/Cancel | **Đã probe** QA (chỉ đọc) + blank (Save) 1246 | 129925, 130044, 152902 | A |
+| S2 | Manage > Users > Invite User (New User) > Mobile | Mã mặc định của ô Mobile mới | **Đã probe** blank: setting Vietnam → "+84"; setting Canada → "+1" và dropdown chọn **Canada** (B8, B12) | 130080, 130123 | B |
+| S3 | User overview / Profile > Mobile, Phone (số đã có) | Giữ mã đã lưu của số | **Đã probe** blank: setting +84 nhưng Profile vẫn "+1" của số đã lưu (B10) | 103434 (New), 157153, 129588 | B |
+| S4 | Manage > Devices > New Tracker > Device Mobile Number | Mã mặc định | **Đã probe** blank: chọn Model "Geonautics T4+" → "+84" (B9) — trái R8, Q1 | 130081, 130240, 157085 | C |
+| S5 | New Smartphone / Smartwatch > Device Mobile Number | Mã mặc định | NOT PROBED: blank chỉ có Camera / Tracker / LBS trong menu New Device; QA giá trị +1 nên không phân biệt được | 130081, 152135 | C |
+| S6 | New Sensor Kit > Phone Number | Mã mặc định | NOT PROBED: không thấy loại Sensor Kit trên blank | 78326 (cũ) | C |
+| S7 | Device Details > Overview > Device Phone Number (sửa) | Giữ mã đã lưu khi Save | NOT PROBED (cần device active có số; blank chỉ có 5 device Deleted của pack khác) | 157085, 148810 | C |
+| S8 | Share Live Link > Recipients > Mobile Number | Mã mặc định của chip | NOT PROBED: blank không có device active / Live Link; QA +1 không phân biệt | 130053, 130123, 35088 | D |
+| S9 | Project > Rules > New Rule > Recipients > Mobile Number | Mã mặc định | NOT PROBED: stepper tuyến tính, phải cấu hình Trigger mới tới bước 4 (đã mở New Rule rồi Cancel) | 130096, 129582 | D |
+| S10 | Project > Warrants > Mobile Number | Mã mặc định | NOT PROBED | 129844 comment | D |
+| S11 | Trang Create Account (đăng ký từ lời mời) > Mobile | Theo setting Phone Numbers + SMS | NOT PROBED (trang công khai, cần lời mời) | 153179 | B |
+| S12 | Import (User template có cột Country code; Import room) | Mã khi file thiếu mã | NOT PROBED | 77271, 149520 | E |
+| S13 | Audit Logs > All Events và Record Management | Edit Record, Entity Type Settings, Entity Name "Phone Numbers", "Field(s) Changed: Phone Numbers: United States => Vietnam" (tên nước, không phải mã) | **Đã probe** blank: 3 lần Save = 3 dòng ở mỗi trang (B13) | 130113, 130117 | A |
+| S14 | Settings > General > SMS (Phone Number Validation Strict/Warning) | Kiểm hợp lệ số theo mã đã chọn | NOT PROBED (ngoài phạm vi pack, chỉ ghi phụ thuộc) | 148113, 129582, 129588, 161184 | E |
+| S15 | Security Roles: user không có quyền Settings | Ai thấy/sửa panel | NOT PROBED | — | F |
+| S16 | Workspace types (SRA, Track, Collect, Protect, AFP) | Panel có mặt không | Một phần: QASRA có panel (pack Devices B63, build 1224) [UI 1224]; loại khác NOT PROBED | — | F |
+| S17 | Localization fr / ar | Nhãn panel | Chỉ đọc file i18n fr (U7); UI fr/ar NOT PROBED | — | F |
+
+## 3. Behavior
+| ID | Action | Precondition | Result | Req | Tag |
+|---|---|---|---|---|---|
+| B1 | Mở panel | — | Hiện select với giá trị đã lưu dạng "+mã"; không có nút | R2, R5 | [UI 1246] |
+| B2 | Mở select | — | 243 nước, mục đã lưu có dấu tick; không ô tìm kiếm; Escape đóng không đổi gì, không gửi request | R3 | [UI 1246] |
+| B3 | Chọn nước khác | — | Ô hiện mã mới ("+84"), hiện Cancel + Save; không tự lưu | — | [UI 1246] |
+| B4 | Cancel | B3 | Trở về giá trị đã lưu (kể cả khi đổi United States → Canada cùng +1: sau Cancel dropdown chọn lại United States), nút ẩn | — | [UI 1246] |
+| B5 | Save | B3 | POST `SEPAGlobalSettings/SE.PatchOrgSetting` = 204, rồi GET `GetOrgSettingByKey(Key='PhoneNumbers')`; spinner trong panel ~0.5 s, Save disabled khi đang lưu; nút ẩn; **không toast** | R1 | [UI 1246] |
+| B6 | Reload sau Save | B5 Vietnam | "+84", dropdown chọn Vietnam | R1 | [UI 1246] |
+| B7 | Save nước trùng mã | Lưu Canada | Sau reload ô hiện "+1" và dropdown chọn **Canada** (lưu theo nước, không chỉ mã) | R5 | [UI 1246] |
+| B8 | New User > Mobile | Setting Vietnam | Ô Mobile mới "+84", helper "Select country code and enter mobile number." | R6 | [UI 1246] |
+| B9 | New Tracker > Device Mobile Number | Setting Vietnam; chọn Model Geonautics T4+ (chưa lưu) | "+84" | R6 vs R8 | [UI 1246] |
+| B10 | Profile > Mobile, Phone (số đã lưu) | Setting Vietnam | Vẫn "+1" của số đã có | R6 (chỉ số mới) | [UI 1246] |
+| B11 | Đóng panel / mở panel SMS khi đang dirty | B3 | Không hỏi; mở lại Phone Numbers vẫn giữ giá trị chưa lưu và nút Cancel/Save | — | [UI 1246] |
+| B12 | Rời trang (Customize) khi đang dirty | B3 | **Không có cảnh báo unsaved changes**, chuyển trang luôn; giá trị chưa lưu bị bỏ (reload thấy United States) | — | [UI 1246], Q4 |
+| B13 | Audit | B5 | Mỗi Save một dòng Edit Record ở All Events và Record Management, ghi tên nước cũ => mới | R7 | [UI 1246] |
+| B14 | Khôi phục Canada → United States | Canada đã lưu | Chọn trong cùng form Canada → Vietnam → United States rồi Save: một dòng audit "Canada => United States" | — | [UI 1246] |
+| B15 | Lỗi Save (server, mất mạng) | — | NOT PROBED: không có thông điệp lỗi trong i18n cho panel này | — | [GUESS], Q3 |
+
+## 3B. CRUD matrix
+Setting singleton: Create = lần đầu có giá trị (factory), Update = đổi + Save, Delete = không có (không xóa/để trống được).
+
+| Thao tác | Cách thực hiện | Kỳ vọng | Probe status |
+|---|---|---|---|
+| Create (giá trị mặc định workspace mới) | Đọc trên workspace mới | United States +1 (R4) | Một phần: blank (chưa đổi trong ledger) = United States +1 [UI 1246]; workspace tạo mới hoàn toàn NOT PROBED |
+| Read (panel, reload, surface khác) | Mở panel, reload, New User, New Tracker, Profile, Audit | Như B6-B10, B13 | **Đã probe** blank |
+| Update + **Save** | US → Vietnam; Vietnam → Canada; Canada → US | Lưu, reload đúng nước, audit mỗi lần | **Đã probe** blank (3 lần Save) |
+| Update nước trùng mã + Save | US → Canada (+1 → +1) | Lưu Canada, reload chọn Canada | **Đã probe** (B7) |
+| Delete / để trống | Không có lựa chọn rỗng | Không xóa được (select bắt buộc) | Đã xem: không có mục rỗng [UI 1246] |
+| Save thất bại | Lỗi server / mất mạng / phiên hết hạn | Q3 | NOT PROBED |
+| Cancel / đóng không Save (đối chứng) | B4, B11, B12 | Giá trị lưu không đổi | **Đã probe** |
+
+## 4. Business logic and rules
+| ID | Rule | Roles | Limits / format | Related | Source | Tag |
+|---|---|---|---|---|---|---|
+| L1 | Setting áp dụng cho **số mới** (ô trống); số đã lưu giữ mã của chính nó. | Admin Settings | — | S2-S10 | 129844, B8, B10 | [REQ ADO 129844] [UI 1246] |
+| L2 | Lưu theo **nước** (Canada khác United States dù cùng +1); ô chỉ hiện mã. | — | 243 nước | S1, S2 | R5, B7 | [UI 1246] |
+| L3 | Audit ghi tên nước, nhãn field "Phone Numbers". | — | — | S13 | B13 | [UI 1246] |
+| L4 | Tracker có dùng setting không: R8 nói không, build 1246 dùng. | — | — | S4 | 130240, B9 | [GUESS] Q1 |
+| L5 | Sắp xếp danh sách: theo tên A-Z (Åland Islands ở cuối là sắp xếp theo mã ký tự). | — | — | U3 | B2 | [GUESS] Q2 |
+
+## 5. UX / layout
+Không đo trong vòng này. Pack Encryption Key P21 đã đo: panel Phone Numbers x 344-1674, field x 360-1658, đồng nhất với các panel khác [UI 1240].
+
+## 6. Open questions
+| ID | Question | Ảnh hưởng | Asked to / date | Answer |
+|---|---|---|---|---|
+| Q1 | New Tracker > Device Mobile Number lấy mã theo setting (B9) trong khi bug 130240 (2023) yêu cầu tracker **không** lấy theo setting. Hành vi nào đúng ở R5.0? Áp dụng cho cả LBS/UTP? | R8, S4, L4 | BA, 2026-11-30 | |
+| Q2 | "Åland Islands" nằm cuối danh sách (sau Zimbabwe). Có cần sắp xếp theo locale (đứng sau Afghanistan) không? Cùng danh sách dùng ở New User > Mobile. | U3, L5 | BA | |
+| Q3 | Save không có toast thành công; khi Save lỗi (server/mất mạng) panel phải hiện gì? | B5, B15 | BA | |
+| Q4 | Rời trang khi có thay đổi chưa lưu không có cảnh báo (B12). Có yêu cầu guard không (các panel General khác cũng vậy)? | B11, B12 | BA | |
+| Q5 | Nhãn có dấu * nhưng `aria-required` = false. Có cần cho chọn rỗng / thông báo required không, hay * chỉ là hình thức? | U2 | BA | |
+| Q6 | Mã trùng nhiều nước (+1 x5, +44 x4...): chỉ hiện "+1" làm user không biết đang chọn nước nào. R5 (2023) giữ nguyên quyết định này? | R5, U4 | BA | |
+| Q7 | Trang Create Account có theo setting không (153179 đóng với ghi chú "known issue")? | R10, S11 | BA | |
+| Q8 | Workspace mới tạo hoàn toàn có default United States +1 trên mọi workspace type? | R4, CRUD Create | BA / probe khi có workspace mới | |
+
+## 7. Known bugs / exclusions
+| ADO ID | State (index sync, đọc lại live trước khi dùng) | Scenario | Exclude? |
+|---|---|---|---|
+| 103434 | New (Investigation Complete) | User overview: nhập số trùng đầu với mã quốc gia → Save → số bị nhảy vào mã | Không (chưa duyệt) |
+| 152902 | Closed (Verified) | Đổi mã trong Settings > Phone Number hiện loading icon | Không |
+| 153179 | Closed (comment "known issue") | Create Account > Mobile không theo setting Phone Numbers và SMS | Không, Q7 |
+| 157085 / 157153 | Closed | Lưu số làm đổi mã quốc gia (+1 → +43) | Không |
+| 130240 | Closed (Verified, 2023) | Tracker Setup tab không lấy setting | Không, Q1 |
+| 129925, 130044, 130053, 130080, 130081, 130096, 130113, 130117, 130123 | Closed (2023) | Default trống/Canada, chip undefined, không tạo được user, device/rule không áp default, audit thiếu, chip sai mã | Không, dùng làm regression |
+| 129582, 129588, 161184 | Closed | SMS Strict + đổi mã: số sai vẫn nhận / Save không xám; 400 thay vì dialog | Không |
+
+## 8. Coverage checklist
+Display ✔ · Default (blank United States) ✔ một phần · Valid input (chọn nước) ✔ · Invalid/empty ✘ (không có lựa chọn rỗng, Q5) · Required ✔ (không xóa được) · Permission/role ✘ · Empty state — · Error state ✘ (Q3) · Loading ✔ (spinner ~0.5 s) · Save then reopen ✔ · Cancel ✔ · Dirty + navigate ✔ (không guard) · Effect on other screens ✔ 3/12 (New User, Tracker, Profile) · Audit ✔ · Localization ✘ (chỉ i18n file) · Workspace types ✘ (một phần SRA).
+
+## 9. Test case candidates
+| TC ID | Title | Links | Type | Priority |
+|---|---|---|---|---|
+| A-01 | Panel Phone Numbers: nhãn, mô tả, vị trí thứ 7, select hiện "+mã", không có nút khi chưa đổi | U1-U2, U5-U6 | Auto | High |
+| A-02 | Danh sách 243 nước, mỗi dòng tên + mã, nước đã lưu có tick, thứ tự A-Z (Åland theo Q2) | U3, Q2 | Auto | Medium |
+| A-03 | Chọn nước khác hiện Cancel/Save; Cancel trả về giá trị lưu | B3, B4 | Auto | High |
+| A-04 | Save đổi nước (US → Vietnam), reload và mở lại panel vẫn Vietnam +84 | B5, B6 | Auto | Critical |
+| A-05 | Save nước trùng mã (US → Canada): reload chọn đúng Canada; Cancel từ Canada về US chọn lại US | B4, B7, L2 | Auto | High |
+| A-06 | Audit: mỗi Save một dòng Edit Record ở All Events và Record Management, "Phone Numbers: <cũ> => <mới>" | B13, R7 | Auto | High |
+| A-07 | Dirty rồi đóng panel / mở panel khác / rời trang: giá trị lưu không đổi (kỳ vọng guard theo Q4) | B11, B12 | Auto | Medium |
+| A-08 | Save lỗi (chặn request) hiện thông báo theo Q3 và không đổi giá trị | B15 | Manual | Medium |
+| A-09 | Workspace mới: default United States +1 | R4, Q8 | Manual | High |
+| B-01 | New User > Mobile lấy mã theo setting (Vietnam → +84), dropdown chọn đúng nước (Canada) | B8, R6 | Auto | Critical |
+| B-02 | Số đã lưu (Profile, User overview) giữ mã của nó khi setting đổi | B10, L1 | Auto | High |
+| B-03 | Tạo user với Mobile dùng mã mặc định khác +1, Save, mở lại: mã không bị đổi (157085, 103434) | R11 | Auto | High |
+| B-04 | Create Account page > Mobile theo setting | R10, Q7 | Manual | Medium |
+| C-01 | New Tracker > Device Mobile Number theo Q1 | B9, R8 | Auto | High |
+| C-02 | New Smartphone / Smartwatch > Device Mobile Number lấy mã theo setting | R6, S5 | Auto | High |
+| C-03 | New Sensor Kit > Phone Number lấy mã theo setting | R6, S6 | Auto | Medium |
+| C-04 | Device Details > sửa Device Phone Number rồi Save: mã giữ nguyên | R11, S7 | Auto | High |
+| D-01 | Share Live Link > Mobile Number: chip mới lấy mã theo setting, hiển thị đúng mã | R6, S8 | Auto | High |
+| D-02 | Rules > Recipients > Mobile Number lấy mã theo setting | R6, S9 | Auto | High |
+| D-03 | Warrant > Mobile Number lấy mã theo setting | R6, S10 | Auto | Medium |
+| E-01 | SMS Validation Strict + mã mặc định khác +1: số hợp lệ của nước đó được nhận, số sai bị chặn | S14 | Auto | Medium |
+| E-02 | Import user thiếu cột mã: kỳ vọng theo BA | S12 | Manual | Low |
+| F-01 | Role không có quyền Settings không thấy/không sửa được panel | S15 | Manual | Medium |
+| F-02 | Panel có mặt trên SRA/Track/Collect/Protect/AFP | S16 | Manual | Medium |
+| F-03 | Nhãn fr/ar hiển thị đúng | S17 | Auto | Low |
+
+## 10. QA knowledge
+| ID | Kind | Content | Source / date |
+|---|---|---|---|
+| K1 | Risk area | Mã trùng nhiều nước (+1, +44, +61): UI chỉ hiện mã nên dễ lưu sai nước mà không thấy; bug 157085 đổi mã khi Save; số trùng đầu với mã (103434) | ADO, probe 2026-11-30 |
+| K2 | Past defect | 2023: default trống/Canada, nhiều surface không áp default, audit thiếu. 2025-2026: loading icon, Create Account, mã đổi khi Save (khách Toronto). Báo cáo 50 ký tự 2026-11-20: Settings > Phone Numbers không có ô nhập số | ADO, `Reports\Phone_Number_50char_Impacted_Areas_Retest_20261120.md` |
+| K3 | Test data | Không cần record; nếu tạo user/device thì tên `AI_QA_TEST_PHONE_<run>` | — |
+| K4 | Approved recipient | Không gửi SMS trong pack này | — |
+| K5 | Environment | Save chỉ làm trên blank vublankv40 (setting toàn workspace, ảnh hưởng mọi tester ở QA). Blank chỉ có New Device Camera/Tracker/LBS, không có device active, không có rule | probe 2026-11-30 |
+| K6 | Cleanup | Khôi phục United States +1 bằng Save, reload, mở dropdown kiểm tick United States. Lưu ý: đổi Canada → United States trong một lần chọn vẫn hiện Save (re-check 2026-11-30) | B4, B14 |
+| K7 | Out of scope | Số hợp lệ/độ dài (SMS pack), gửi SMS, đo layout | — |
+
+## Appendix P: probe log (2026-11-30, build 5.0.0.1246)
+| # | Bước | Kết quả | Dùng ở |
+|---|---|---|---|
+| P1 | QA: mở panel, đọc testid, mở dropdown, đếm option, Escape | 1 select, 243 nước, chọn United States, không request ghi | U1-U4 |
+| P2 | QA: reload, đọc request khi mở panel | GET `GetOrgSettingByKey(Key='PhoneNumbers')` | B5 |
+| P3 | QA: đọc i18n en/fr | U7 | U7 |
+| P4 | Blank: giá trị gốc United States +1 | Ghi ledger trước khi đổi | CRUD |
+| P5 | Blank: chọn Vietnam → Cancel | Về +1, nút ẩn | B4 |
+| P6 | Blank: chọn Vietnam → Save | PatchOrgSetting 204, không toast; reload +84 Vietnam | B5, B6 |
+| P7 | Blank: Invite User > Mobile (+84) rồi Cancel | B8 | S2 |
+| P8 | Blank: New Tracker, Model Geonautics T4+ (+84) rồi Cancel | B9 | S4 |
+| P9 | Blank: Profile Mobile/Phone (+1 số đã có) | B10 | S3 |
+| P10 | Blank: New Rule mở rồi Cancel (không tới bước Recipients) | S9 NOT PROBED | S9 |
+| P11 | Blank: Save Canada, reload chọn Canada; Invite User > Mobile chọn Canada rồi Cancel | B7 | S2 |
+| P12 | Blank: chọn United States khi Canada đang lưu | Lần đầu không hiện Save. **Re-check**: click của tôi không chọn được United States (tick vẫn ở Canada). Lặp lại US → Canada hiện Save bình thường; rút lại, không phải lỗi | K6 |
+| P13 | Blank: Canada → Vietnam → United States trong form, Save; reload, tick United States | Khôi phục xong | B14 |
+| P14 | Blank: dirty + đóng panel / mở SMS / rời sang Customize | B11, B12 | |
+| P15 | Blank: Audit All Events và Record Management | 3 dòng mỗi trang (9:23, 9:28, 9:30 AM) | B13 |
+
+## Knowledge delta
+- CONFIRMS: 2 (default United States +1 R4; audit ghi ở cả hai trang R7).
+- NEW: 6 (lưu theo nước không chỉ mã B7; số đã lưu giữ mã L1; không toast B5; không guard rời trang B12; danh sách 243 nước với Åland cuối U3; New User chọn đúng nước trùng mã B8).
+- DIFFERS: 1 (bug 130240 "tracker không lấy setting" vs New Tracker lấy setting trên 1246, Q1; không đổi rule hay test-case Expected nào).
+- File: `knowledge\360Plus_Impacted_Areas_Map.md` (mục Phone Numbers), `Workspace\Test_Data_Ledger.md`, `Workspace\QA_Build_Version.md`.
