@@ -132,17 +132,17 @@ S: Click the "Ultra Low Latency" switch once.
 S: Click the "Ultra Low Latency" switch again.
 S: Look at the switch and the panel buttons.
 E: 1. The switch shows the saved value recorded before step 1.
-E: 2. NEEDS CLARIFICATION: Q-001 - whether "Cancel" and "Save" should disappear when the value equals the saved value (observed on 5.0.0.1240: both stay shown).
-Src: B4, Q1 | sec 3, sec 6
-AE: 1=B4; 2=B4,Q-001
+E: 2. "Cancel" and "Save" stay shown and "Save" stays enabled.
+Src: B4, P6 | sec 3, sec 2E
+AE: 1=B4,P6; 2=B4,P6
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
-AR: Button presence is a DOM check; the expected state waits for Q-001.
-Q: Q-001
+AR: Button presence is a DOM check after two clicks; no Save is made.
 CL: Cancel; nothing saved.
+X: Clarification: Q-001 answered by observation (ANSWERED-OBS) on 5.0.0.1240 twice (QA and blank, 2026-11-30): the form stays changed after toggling back; same as the Devices panel. Not BA-approved.
 
 ## Low | Functional | Verify an unsaved change is kept when another General panel is opened and Media Player is reopened
 R: Not applicable - setting not saved.
@@ -254,9 +254,10 @@ S: Click the "Ultra Low Latency" switch once.
 S: Click "Save".
 S: Look at the screen for 5 seconds after the click.
 E: 1. A short loading indicator is shown on the Save action, then the buttons disappear.
-E: 2. NEEDS CLARIFICATION: Q-005 - whether a success message (toast) is required after Save (observed on 5.0.0.1240: no toast within 3 seconds).
-Src: B8, Q5 | sec 3, sec 6
-AE: 1=B8; 2=B8,Q-005
+E: 2. No success message (toast) appears within 5 seconds after the click.
+E: 3. NEEDS CLARIFICATION: Q-005 - whether a success message is required after Save (absence observed on 5.0.0.1240 for 7 Saves; missing feedback may be a defect).
+Src: B8, P7, Q5 | sec 3, sec 2E, sec 6
+AE: 1=B8,P7; 2=P7; 3=P7,Q-005
 Ph: 6
 B: NV
 DS: Needs clarification
@@ -290,7 +291,7 @@ AS: Partial
 AR: Offline mode can be simulated by automation (network emulation); the expected message waits for Q-005.
 Q: Q-005
 CL: Confirm the recorded value after reload; Save it back if it changed.
-X: Not probed on 5.0.0.1240 (pack sec 3B, failure path NOT PROBED).
+X: Not probed on 5.0.0.1240: an in-tab request block was tried on 2026-11-30 but the result was not reliable (the first blocked request still reached the server), so no failure behaviour is recorded (pack P9).
 
 @@ Media Player panel - Audit: the rows below contain the Audit test cases (Edit Record per Save, On/Off wording, one line per Save, Save without change)
 
@@ -356,18 +357,17 @@ S: Click the switch so it shows Off, then click "Save".
 S: @aud
 S: Count the new rows since step 1.
 E: 1. Four new "Edit Record" rows for Media Player are listed, reading in time order "Off => On", "On => Off", "Off => On", "On => Off".
-E: 2. NEEDS CLARIFICATION: Q-004 - on 5.0.0.1240 the first Off to On Save left no row while later Saves did (3 rows for 4 Saves); a re-probe must confirm before this is treated as a defect.
-Src: R5, B11, Q4 | sec 1, sec 3, sec 6
-AE: 1=R5,104824; 2=B11,Q-004
+E: 2. The row count increases by exactly 4 (one row per Save).
+Src: R5, B11, P8, 104824 | sec 1, sec 3, sec 2E, sec 7
+AE: 1=R5,104824,P8; 2=R5,P8
 Ph: 6
-B: NV
-DS: Needs clarification
+B: D
+DS: Defined
 Rd: Setup pending
 AS: Yes
 AR: Row count before and after is deterministic when no other session edits the workspace.
-Q: Q-004
 CL: Final value equals the start value (Off); confirm after reload; the audit lines remain.
-X: R5 is the target (every edit is audited); the observed gap is kept as Q-004 (KEPT-REQ), not as an expected result.
+X: Clarification: Q-004 answered by re-probe (ANSWERED-OBS) on 5.0.0.1240, 2026-11-30: 6 value-changing Saves wrote 6 rows; the single missing row of the first probe (B11) was not reproduced, and another session was editing the same workspace at that time. Expected follows R5 (every edit audited).
 Sc: Direct impact
 
 ## Low | Functional | Verify Save after toggling back to the saved value writes no audit row
@@ -382,17 +382,17 @@ S: Click "Save".
 S: @aud
 S: Count the new rows since step 1.
 E: 1. The switch keeps the saved value after Save.
-E: 2. NEEDS CLARIFICATION: Q-001 - whether a Save without a value change should write an audit row.
-Src: B12, Q1 | sec 3, sec 3B, sec 6
-AE: 1=B12; 2=B12,Q-001
+E: 2. No new "Media Player" audit row is listed (row count unchanged).
+Src: B12, P6 | sec 3, sec 3B, sec 2E
+AE: 1=P6; 2=P6
 Ph: 6
-B: NV
-DS: Needs clarification
+B: O
+DS: Defined
 Rd: Setup pending
 AS: Yes
-AR: Audit row count is deterministic; the expectation waits for Q-001.
-Q: Q-001
-CL: None if the value did not change; confirm after reload.
+AR: Audit row count is deterministic when no other session edits the workspace.
+CL: None; the value did not change; confirm after reload.
+X: Clarification: Q-001 answered by observation (ANSWERED-OBS) on 5.0.0.1240, 2026-11-30: the Save still sends the setting to the server (HTTP 204) but no audit row is written (same as Devices panel B48). Not BA-approved.
 Sc: Direct impact
 
 @@ Media Player - Live player (device): the rows below contain the Live player test cases (WebRTC with the switch On, HLS with the switch Off, RTMP camera, Firefox, Live Link, change while a stream is open); Manual only, they need a device or live stream

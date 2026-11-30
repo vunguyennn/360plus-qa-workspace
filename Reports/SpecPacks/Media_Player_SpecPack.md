@@ -115,6 +115,8 @@ Chưa so sánh với panel anh em / Figma: layout chưa đánh giá PASS/FAIL.
 | Q8 | Tester manual nhìn vào đâu để biết player đang dùng WebRTC hay HLS? | S3-S9 (TC-MEDIA-018..020) | BA/Dev, 2026-11-30 | |
 | Q9 | Player của Live Link (stream chia sẻ) có theo switch này không? | S7 (TC-MEDIA-021) | BA/Dev, 2026-11-30 | |
 
+**Trả lời vòng probe 2 (2026-11-30, blank, build 1240, mục 2E):** Q1 ANSWERED-OBS (P6) · Q2 giữ OPEN, hành vi đã quan sát (B6, B7), cảnh báo chưa lưu cần BA · Q4 ANSWERED-OBS (P8: 6/6 Save có dòng Audit, B11 không lặp lại) · Q5 phần thành công ANSWERED-OBS không toast (P7), có cần toast hay không vẫn hỏi BA; phần lỗi NOT PROBED (P9).
+
 Workbook Round 1: `Reports\SpecPacks\MEDIA_Claude\TC-MEDIA_Media_Player_Test_Cases_R1.xlsx` (25 case); Q trong workbook đánh số Q-001..Q-009 = Q1..Q9 ở đây (`MEDIA_Claude\Open_Questions_TC-MEDIA.md`).
 
 ## 7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
@@ -166,6 +168,16 @@ Display ✔ · Default (blank Off) ✔ · Save then reload ✔ · Cancel ✔ · 
 | P3 | QA Audit 30 ngày: 0 dòng Latency/WebRTC | B13 |
 | P4 | Blank: Off (default), 4 lần Save đổi giá trị, cuối cùng Off, reload đọc lại Off | B8-B11 |
 | P5 | Blank Audit "Media Player": 3 dòng (On=>Off 1:35, Off=>On 1:36, On=>Off 1:36 AM giờ workspace) | B11 |
+
+## 2E. Probe vòng 2: trả lời Q1, Q2, Q4, Q5 (2026-11-30, blank vublankv40, build 5.0.0.1240)
+| ID | Hành động | Kết quả | Q |
+|---|---|---|---|
+| P6 | Off → bấm 2 lần (về Off) → Save | Sau 2 lần bấm vẫn hiện Cancel + Save. Save gửi POST SE.PatchOrgSetting key enableWebRTC value false → 204, rồi GET lại setting. Audit **không** có dòng mới | Q1 |
+| P7 | Theo dõi overlay (MutationObserver) suốt 7 lần Save | **0 toast** cho Save thành công (đếm cả lần P6) | Q5 |
+| P8 | 4 lần Save liên tiếp (Off→On→Off→On→Off), cách 5 s, rồi đếm Audit | 4 dòng lúc 2:43 AM; tổng vòng này 6 lần Save đổi giá trị (gồm P9 và lần khôi phục) = **6 dòng**. Lần thiếu dòng ở B11 **không lặp lại**. Cùng lúc một phiên khác của cùng tài khoản sửa Naming Convention trên blank (2:45 AM, không phải Claude) | Q4 |
+| P9 | Mô phỏng lỗi Save bằng cách chặn request trong tab | **Không tin cậy**: lần 1 (abort) request vẫn tới server và lưu On (UI vẫn hiện Off sau Cancel); lần 2 (đổi đường dẫn) treo, nút Save disabled + spinner > 13 s, không ghi được kết quả. Không kết luận gì về hành vi lỗi; Q5 phần lỗi NOT PROBED | Q5 |
+| P10 | Khôi phục: Save On → Off lúc 2:45 AM, reload, đọc lại | **Off** (giống giá trị gốc) | — |
+| P11 | Q2 không probe lại; giữ kết quả B6, B7 (QA, cùng build): không cảnh báo, thay đổi bị mất | Đây là ứng viên lỗi (mất dữ liệu không báo), không đưa vào Expected; chờ BA | Q2 |
 
 ## Knowledge delta
 - CONFIRMS: nhãn "Ultra Low Latency" và default Off (Task 103378); Audit dùng On/Off (Bug 104824); panel thứ 5/9 (pack Alerts/Devices).
