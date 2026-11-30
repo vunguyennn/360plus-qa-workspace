@@ -78,3 +78,8 @@
 - Câu hỏi cho BA vẫn mở nhưng không chặn Expected nữa: Q-011, Q-017, Q-020, Q-027, Q-029, Q-031, Q-032. Q-028 trả lời bằng quan sát (B111).
 - DIFFERS: 054 trên 1240 hiện "The Device Name is already in use." và chặn cả tên ngoài list (Bug 164112 không tái hiện; chưa đọc lại state ADO). 106: cột lưu server (SEFilterStorages), không phải trình duyệt.
 - Defect candidate vẫn nằm trong Expected (theo CLAR-DEVSET-001): 038 (Bug 164111), 047 (`Smartwatchs`, chưa có bug). Khi dev sửa, Expected phải đổi.
+
+## Cập nhật Round 6 (2026-11-30, build 1240): thêm TC-DEVSET-110..113 từ quan sát Vòng 11
+- Workbook `Devices_Settings_Test_Cases_V3_5_Round6.xlsx` (src `DEVSET_Round6_cases_src.txt`): 113 case, validator 39/39 PASS, smoke 57.
+- 110 thẻ loại thiết bị chọn được nhiều thẻ (B116); 111 nhóm Tracker Models chỉ ở All Devices và Trackers (B116); 112 Move with Archive chặn tên trùng của thiết bị ngoài list đã tải (B111, comment ADO 164112); 113 OK của column chooser lưu lên server qua SEFilterStorages (B114).
+- **Q-033 (mới, BA):** lựa chọn cột của list Devices có phải theo user sang trình duyệt/máy khác không? Chưa probe (cần trình duyệt thứ hai đăng nhập cùng user). Ảnh hưởng TC-DEVSET-113 (Note), TC-DEVSET-106.

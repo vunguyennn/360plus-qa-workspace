@@ -620,3 +620,5 @@ User yêu cầu "test trên site expected rồi update" cho TC-DEVSET-038, 047, 
 TC-101 chạy PASS trên 1240 cùng ngày (Reports/TC-DEVSET_101_107_108_Run_20261130.md), không chạy lại. TC-081 không probe: cần phiên user không phải Workspace Admin do QA lead đăng nhập.
 
 **Đã đổi trong môi trường (vòng 11):** Camera `AI_QA_TEST_DEVSET_DELETE_CAM_99` tạo rồi Delete (không còn). Save 400 trên Camera 23152 không đổi dữ liệu. Cột Fixed Asset ID ẩn rồi hiện lại (server lưu, đã đọc lại 37/37). UI list khôi phục và đọc lại: search rỗng, thẻ Smartphones, Device Name ascending, 25 mỗi trang (1 - 25 of 1228). Một tab Chrome bị treo sau export, đã đóng và mở lại.
+
+**Sau vòng 11:** viết thêm TC-DEVSET-110..113 (Round6) từ B111, B114, B116. Câu hỏi mới **Q-033**: lựa chọn cột có theo user sang trình duyệt/máy khác không (lưu server, chưa probe trình duyệt thứ hai).

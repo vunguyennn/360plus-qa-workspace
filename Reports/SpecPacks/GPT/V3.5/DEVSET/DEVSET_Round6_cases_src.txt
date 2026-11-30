@@ -1,0 +1,115 @@
+# Add-on source for TC-DEVSET-110.. (Claude, 2026-11-30). Built by knowledge/tools/build_tc_xlsx.ps1 (START: 110), merged by merge_tc_xlsx.ps1 onto Round5.
+# Evidence: Spec Pack Vòng 11 (B111, B114, B116, build 5.0.0.1240) and the ADO 164112 retest comment of 2026-11-30 (build 5.0.0.1240). CLAR-DEVSET-001: Expected = current behaviour, observed not BA-approved.
+PREFIX: TC-DEVSET-
+SPEC: Devices_Settings_SpecPack.md
+START: 110
+MACRO: @list = Click "Manage" in the application navigation. || Click "Devices". || Click the "All Devices" card above the list.
+
+@@ Devices list - Device-type cards: the rows below contain the Devices list device-type card test cases (card selection and the Filters panel per card)
+
+## Medium | UI | Verify the device-type cards can be selected together and All Devices returns to a single selection
+R: Not applicable - remembered view state of the tester (device-type cards above the Devices list)
+C: Manage > Devices; Targets On; record which card is selected before the case (the selection is remembered).
+I: Cards clicked in order: Cameras, Smartwatches, All Devices.
+U: Read-only list view; Cleanup: click the card that was selected before the case.
+S: @list
+S: Click the "Cameras" card.
+S: Click the "Smartwatches" card.
+S: Click the "All Devices" card.
+E: 1. After step 4 only the "Cameras" card is shown as selected; the "All Devices" card is no longer selected.
+E: 2. After step 5 the "Cameras" and "Smartwatches" cards are both shown as selected at the same time.
+E: 3. After step 6 only the "All Devices" card is shown as selected.
+Src: B116 | Vòng 11 (B116)
+AE: 1=B116; 2=B116; 3=B116
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The selected state of each card is a deterministic class/visual state after each click.
+Sc: Direct impact
+X: Observation provenance: probe on build 5.0.0.1240 (Spec Pack B116): clicks added cards to the selection (up to Cameras, Emitters, Smartwatches and Trackers together), and All Devices replaced the selection. Not BA-approved. The list rows and card counts while two cards are selected were not read (NOT PROBED). Card positions shift when the Filters panel is open: locate cards by label, not by position.
+CL: Click the card that was selected before the case.
+
+## Low | UI | Verify the Filters panel adds the Tracker Models group only on the All Devices and Trackers cards
+R: Not applicable - read-only UI (Filters panel of the Devices list)
+C: Manage > Devices; Targets On; record which card is selected before the case.
+I: Cards = All Devices, Trackers, Cameras (one card selected at a time).
+U: Read-only; Cleanup: close the panel and click the card that was selected before the case.
+S: @list
+S: Click "Filter" at the top right of the Devices screen and read the group titles of the panel.
+S: Click the "Trackers" card and read the group titles of the panel.
+S: Click the "All Devices" card, then click the "Cameras" card and read the group titles of the panel.
+S: Click "Filter" again to close the panel.
+E: 1. With "All Devices" selected the panel shows the groups Created, Last Reported, Status, Shared & Forwarded, Assignment and Tracker Models (a "Select a tracker" picker).
+E: 2. With only "Trackers" selected the panel shows the same six groups, including Tracker Models.
+E: 3. With only "Cameras" selected the panel shows Created, Last Reported, Status, Shared & Forwarded and Assignment, without Tracker Models.
+Src: B116, B104 | Vòng 11 (B116), Vòng 10 (B104)
+AE: 1=B116; 2=B116; 3=B116,B104
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Group titles of the panel are deterministic DOM text per selected card.
+Sc: Direct impact
+X: Observation provenance: probe on build 5.0.0.1240 (Spec Pack B116); the Emitters, Receivers, Smartphones and Smartwatches cards show the same five groups as Cameras. Not BA-approved. Click "All Devices" before each single card because the cards are multi-select (TC-DEVSET-110).
+CL: Close the panel; click the card that was selected before the case.
+
+@@ Devices - Move with Archive duplicate name: the rows below contain the Move with Archive duplicate Device Name test cases (device outside the loaded list)
+
+## High | Validation | Verify Move with Archive rejects the name of an Active device that is not in the loaded Devices list
+R: Camera AI_QA_TEST_DEVSET_CAMRTMPS_20261126 (id 23152, Fixed Asset ID AI_QA_TEST_FAID_CAMIP_1126) and Emitter AI_QA_TEST_DEVSET_EMT_20261126 (Active); existing fixtures, kept
+C: Move On; Require Fixed Asset ID On; the list is filtered so the Emitter is not in the loaded list (4 rows named AI_QA_TEST_DEVSET_CAMRTMPS_20261126).
+I: Search text = AI_QA_TEST_DEVSET_CAMRTMPS; Archive = Archive; Device Name = AI_QA_TEST_DEVSET_EMT_20261126, then AI_QA_TEST_DEVSET_UNIQUE_CHECK_1130 (unused).
+U: Existing fixtures; no Move Save (Cancel); Cleanup: clear the search box.
+S: @list
+S: Click the "Search by device name, target singular, app version, app name, invite code, model, phone number, tag or serial" input, clear any text already in it and type "AI_QA_TEST_DEVSET_CAMRTMPS"; wait until the list has loaded.
+S: Click the Active Camera named "AI_QA_TEST_DEVSET_CAMRTMPS_20261126" whose Fixed Asset ID column shows "AI_QA_TEST_FAID_CAMIP_1126".
+S: Expand the "Access" card and open the "..." menu of the project row.
+S: Click "Move".
+S: Type "Archive" into "Type Archive" and click "Next".
+S: Replace "Device Name" with "AI_QA_TEST_DEVSET_EMT_20261126" and press Tab.
+S: Replace "Device Name" with "AI_QA_TEST_DEVSET_UNIQUE_CHECK_1130" and press Tab.
+S: Click "Cancel".
+E: 1. After step 9 the "Device Name" field turns invalid and shows "The Device Name is already in use." under it, and "Save" is disabled, although the Emitter is not in the loaded list.
+E: 2. After step 10 no message is shown and "Save" is enabled.
+Src: B111, B97 | Vòng 11 (B111), Vòng 9 (B97); ADO Bug 164112 comment 2026-11-30
+AE: 1=B111; 2=B111
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field error text and the Save disabled state are deterministic once the field loses focus.
+SR: Priority High; the duplicate-name check protects the Require Unique Device Names rule during a Move.
+Sc: Direct impact
+X: Observation provenance: build 5.0.0.1240 (Spec Pack B111 and the ADO 164112 retest on 2026-11-30, annotated evidence in Reports/Evidence_DEVSET_20261130). On build 5.0.0.1238 Save was enabled in this situation (Bug 164112, State New). Not BA-approved. The server-side acceptance of a duplicate name (a real Move Save) is not covered: the Save cannot be undone.
+CL: Cancel the dialog; clear the search box.
+
+@@ Devices list - Column choice storage: the rows below contain the Devices list column choice storage test cases (where the column chooser saves the choice)
+
+## Medium | Functional | Verify OK in the column chooser saves the column choice to the user's server-side settings
+R: Not applicable - remembered view state of the tester
+C: Manage > Devices; every column ticked at the start (record the original ticks); the browser developer tools Network panel is open.
+I: Fixed Asset ID = unticked, then ticked again.
+U: Changes only the remembered column choice; Cleanup: tick Fixed Asset ID again, click "OK", reload and re-read the ticks.
+S: @list
+S: Click the column chooser icon at the right end of the grid header, untick "Fixed Asset ID" and click "OK".
+S: Read the requests listed in the Network panel for that click.
+S: Click the column chooser icon, tick "Fixed Asset ID" and click "OK".
+S: Reload the page, wait until the list has loaded and read the grid header.
+E: 1. The "OK" of step 4 sends one request to "SEFilterStorages/SE.AddUpdateFilterStorage" that is answered with status 200.
+E: 2. After step 7 the "Fixed Asset ID" column is shown and the column chooser has every column ticked.
+Src: B114 | Vòng 11 (B114)
+AE: 1=B114; 2=B114
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The save request and its status are visible in the network log; the header text is deterministic after the reload.
+Sc: Edge
+Q: Q-033
+X: Observation provenance: build 5.0.0.1240 (Spec Pack B114): the browser local storage (grid_settings keys) did not change on OK, and the hidden column stayed hidden after a reload (TC-DEVSET-106). Not BA-approved. Open question Q-033: must the choice follow the user to another browser or device? Not probed (needs a second browser signed in as the same user).
+CL: Tick Fixed Asset ID again, click "OK", reload and re-read the ticks.
