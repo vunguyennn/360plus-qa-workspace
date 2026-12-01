@@ -125,3 +125,13 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-01: 5.0.0.1246 (Claude, Avatar > About, QA URL; unchanged; Phone Numbers Spec Pack round 2 probe on Devices, account Vu Nguyen Testing User 23).
 - 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Broadcast Event partial regression; account Vu Nguyen (Test)).
 - 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; continued Broadcast regression; Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Broadcast email E2E; Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; SMS and Questionnaire regression; Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Push, follow-up, export regression; Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; follow-up destination and audit baseline verification; Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Questionnaire, Activity audit and recipient export; Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Broadcast role regression, Chrome profile QA, Vu Nguyen Operator).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; no-Broadcast role observation, Chrome profile QA, Vu Nguyen).
+- 2026-12-01: 5.0.0.1248 (Claude, Avatar > About, qaweb360plus.360awareqa.com; Alerts Settings Spec Pack round 3 re-probe; Vu Nguyen Testing' User 23).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Questionnaire authoring and History export; Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; export CSV, Questionnaire draft and measured dialogs; Vu Nguyen (Test)).

@@ -1525,19 +1525,21 @@ Reports/SpecPacks/Alerts_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > 
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	25	1. Requirement baseline
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	46	2. UI inventory (Settings > General > Alerts) — quét DOM thật
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	60	2B. Impacted areas (mọi nơi hiển thị hoặc dùng setting này)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	86	3. Behavior (hành động → kết quả) — đã quan sát trên QA, KHÔNG Save
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	104	3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	121	4. Business logic and rules
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	133	5. UX / layout (chưa đo)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	139	6. Open questions (gửi BA)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	157	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	188	8. Coverage checklist
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	198	9. Test case candidates (nhóm theo impacted area; ~65 case; số thứ tự chỉ là gợi ý, ID thật cấp khi viết workbook, nhóm A tới TC-024 nên các nhóm sau lệch số)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	216	10. QA knowledge
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	229	Phụ lục P — Kết quả probe UI (2026-11-26, build 5.0.0.1215, QA URL, chỉ đọc, không Save)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	249	Knowledge delta (rule specpack-findings-vs-knowledge)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	254	Phụ lục P2 — Probe vòng 2 (2026-11-26): default và CRUD Save
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	274	Knowledge delta bổ sung (vòng 2)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	88	3. Behavior (hành động → kết quả) — đã quan sát trên QA, KHÔNG Save
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	106	3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	124	4. Business logic and rules
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	136	5. UX / layout (chưa đo)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	142	6. Open questions (gửi BA)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	164	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	195	8. Coverage checklist
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	209	9. Test case candidates (nhóm theo impacted area; ~65 case; số thứ tự chỉ là gợi ý, ID thật cấp khi viết workbook, nhóm A tới TC-024 nên các nhóm sau lệch số)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	233	10. QA knowledge
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	246	Phụ lục P — Kết quả probe UI (2026-11-26, build 5.0.0.1215, QA URL, chỉ đọc, không Save)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	266	Knowledge delta (rule specpack-findings-vs-knowledge)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	271	Phụ lục P2 — Probe vòng 2 (2026-11-26): default và CRUD Save
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	291	Knowledge delta bổ sung (vòng 2)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	296	Phụ lục P3 — Probe vòng 3 (2026-12-01, build 5.0.0.1248, QA URL): bundle scan, surface scan, save rồi đổi setting
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	316	Knowledge delta bổ sung (vòng 3)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
