@@ -36,3 +36,6 @@ Scope change by the user (2026-12-01): automation cannot check device or live st
 | Q-005 | Success: ANSWERED-OBS no toast (also 0 toasts on 1250, pack P16); need for a toast and failure behaviour OPEN | 013, 014 |
 | Q-007 | OPEN | 020 |
 | Q-006, Q-008, Q-009 | OUT OF SCOPE for this suite (live player, no device); kept in the Spec Pack | none |
+
+## Round 3 - user edit (2026-12-01 16:00)
+The user edited the R3 workbook (library copy and knowledge digest follow this version). Expected-result lines "NEEDS CLARIFICATION" were removed from TC-MEDIA-008 and 009 (Q-002), 013 and 014 (Q-005); TC-MEDIA-020 now states one definite expected result (Q-007): a user whose role does not allow editing Settings cannot change "Ultra Low Latency". Treat Q-002, Q-005 and Q-007 as decided by the user for this suite (no warning, toast or error wording asserted). The Note blocks of those cases still list the Open Question and "Needs clarification" status; the workbook was not changed further. Validator: 38 PASS, 1 FAIL (C15 on 020).

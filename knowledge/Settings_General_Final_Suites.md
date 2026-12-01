@@ -1,4 +1,4 @@
-# Workspace Settings > General: Encryption Key and Alerts (final suites + Spec Packs)
+# Workspace Settings > General: Encryption Key, Alerts and Media Player (final suites + Spec Packs)
 
 SOURCE: user finalized both suites on 2026-12-01 ("đã chốt"; workbook edits saved 14:38 ALSET and 15:36 ENCKEY). Status of expected results: OBSERVED on QA/blank builds, ANSWERED-OBS where the Open Questions file says so, NOT BA-approved unless stated. Bug states come from the ADO index at the last sync; re-read ADO live before filing or excluding.
 
@@ -23,8 +23,20 @@ SOURCE: user finalized both suites on 2026-12-01 ("đã chốt"; workbook edits 
 - 24 questions in the Open Questions file, most OPEN; Q-009 out of scope, Q-021 dropped. Workbook check: `check_tc_xlsx.ps1` reports 38 PASS, 1 FAIL (C15: Expected not numbered from 1 in 010, 011, 012, 013, 024, 025, 026, 046, 056; seen on the finalized file, not changed).
 - Shared-setting rule: probes Save and restore the label (settings-probe-restore); the blank workspace keeps a residue label after Off.
 
+## Media Player (TC-MEDIA R3, 21 cases: 5 High, 11 Medium, 5 Low; 5 smoke)
+- SOURCE: user edited the R3 workbook on 2026-12-01 16:00 (after Claude's R3 of 15:55). Scope = Settings > General > Media Player UI only, because automation cannot check device or live streams (user 2026-12-01). Expected results OBSERVED on build 5.0.0.1240/1250, not BA-approved.
+- Where: Spec Pack `Reports\SpecPacks\Media_Player_SpecPack.md` (probe rounds on 1240, refresh on 1250 in section 2F, bundle-scan surfaces S12-S19) · workbook `Reports\SpecPacks\MEDIA_Claude\TC-MEDIA_Media_Player_Test_Cases_R3.xlsx` · library copy `Test Cases\Media_Player_Test_Cases_MEDIA.xlsx` · digest `Test_Cases\TC_MEDIA.md` (`tc_lookup.ps1 TC-MEDIA-013`) · Open Questions `Reports\SpecPacks\MEDIA_Claude\Open_Questions_TC-MEDIA.md` (R3 section, old to new ID map) · published R5.0 `F:\Test Case Knowledge\Settings - General - Media Player\Media_Player_Test_Cases_R5.0.xlsx`.
+- Observed rules: one switch "Ultra Low Latency" (default Off on a fresh workspace, QA shows team-set On); Save/Cancel appear only when the form is dirty and toggling back keeps them; no toast on Save; no unsaved-changes warning when opening another panel or leaving the page; each value-changing Save writes one Edit Record "Ultra Low Latency: Off => On / On => Off" (Entity Type Settings, Entity Name Media Player; 2/2 on 1250); a Save with no change writes no audit row; a recorded collect plays mp4 (vg-player) whatever the switch says.
+- **User edit 2026-12-01 16:00 (decision):** the "NEEDS CLARIFICATION" expected lines were removed from TC-MEDIA-008 and 009 (Q-002 unsaved-changes warning), 013 (Q-005 success message) and 014 (Q-005 failure message), and TC-MEDIA-020 got one definite expected: a user whose role does not allow editing Settings cannot change "Ultra Low Latency" (Q-007). So no warning, toast or error wording is asserted for these cases. The Note blocks still say Basis Need Verification, Design status Needs clarification and Open Question Q-002/Q-005/Q-007 (5 cases): left as the user saved them; `check_tc_xlsx.ps1` now gives 38 PASS, 1 FAIL (C15, 020 expected not numbered from 1).
+- Out of scope / not covered: live player surfaces (Collects, Collect View, Camera Overview, Dashboards, Map/C2, Home widgets: Spec Pack S12-S18, manual, need a live stream), other workspace types, Emitter/Receiver/Sensor Kit, fr/ar, Save failure behaviour (probe P9 unreliable). Q-006, Q-008, Q-009 stay only in the Spec Pack.
+- Blank workspace vublankv40: Media Player RESIDUE = Audit lines from probes (cannot be removed); value restored to Off and re-read.
+
 ## Knowledge delta (this batch)
 - Added: this note, digests `TC_ENCKEY.md` (48) and `TC_ALSET.md` (94) in `Test_Cases` (cases.tsv +142), README suite rows.
 - The spec packs carry their own Knowledge delta sections (CONFIRMS/NEW/DIFFERS); Alerts settings probe summary also in `Alert_Center_UI_Notes.md`, Encryption Key surfaces in `360Plus_Impacted_Areas_Map.md`.
 
 Related: [[specpack-findings-vs-knowledge]], [[impacted-areas]], [[settings-probe-restore]].
+
+## Knowledge delta (Media Player batch, 2026-12-01)
+- Added: section "Media Player" above, digest `TC_MEDIA.md` (21 cases, cases.tsv +21), library copy `Test Cases\Media_Player_Test_Cases_MEDIA.xlsx`, README row, INDEX row. Spec Pack Knowledge delta: CONFIRMS 6, NEW 3, DIFFERS 0 (in the pack itself); impacted-areas map has the refresh line.
+- User decision recorded: Q-002 / Q-005 / Q-007 expected-result lines removed or made definite in the workbook (see section above).

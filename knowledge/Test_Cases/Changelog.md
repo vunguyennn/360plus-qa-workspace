@@ -1,5 +1,14 @@
 # Test_Cases changelog (newest first)
 
+## 2026-12-01 16:03 - delta (UNREVIEWED)
+
+Files: added 1 [Media_Player_Test_Cases_MEDIA.xlsx], edited 0 [], removed 0 []. Total cases 6225.
+Cases added (21): TC-MEDIA-001, TC-MEDIA-002, TC-MEDIA-003, TC-MEDIA-004, TC-MEDIA-005, TC-MEDIA-006, TC-MEDIA-007, TC-MEDIA-008, TC-MEDIA-009, TC-MEDIA-010, TC-MEDIA-011, TC-MEDIA-012, TC-MEDIA-013, TC-MEDIA-014, TC-MEDIA-015, TC-MEDIA-016, TC-MEDIA-017, TC-MEDIA-018, TC-MEDIA-019, TC-MEDIA-020, TC-MEDIA-021
+Cases changed (0): 
+Cases removed (0): 
+Read only these: `tc_lookup.ps1 <IDs> -Part name` (list) or `-Part exp` (expected). Then update Observations/Open_BA_Questions if a tester note or expected result changed; run `build_tc_digest.ps1 -MarkReviewed`.
+Duplicate IDs: 88 dong trung trong file map element test case.xlsx (6 ID: TC-ME-114, TC-ME-116, TC-ME-117, TC-ME-118, TC-ME-147, TC-ME-152)
+
 ## 2026-12-01 15:41 - delta (UNREVIEWED)
 
 Files: added 2 [Alerts_Settings_Test_Cases_ALSET.xlsx, Encryption_Key_Test_Cases_ENCKEY.xlsx], edited 0 [], removed 0 []. Total cases 6204.

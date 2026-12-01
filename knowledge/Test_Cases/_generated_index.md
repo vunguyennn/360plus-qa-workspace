@@ -17,6 +17,7 @@
 | [map element test case](TC_ME.md) | `TC-ME` | 238 | 0 | 7 | map element test case.xlsx |
 | [Map_Annotate_Pen_Enhanced_Automation_Test_Cases](TC_PEN-ANNOTATE-AUTO.md) | `PEN-ANNOTATE-AUTO` | 26 | 11 | 2 | Map_Annotate_Pen_Enhanced_Automation_Test_Cases.xlsx |
 | [Map_Cesium_Bookmarks_RF_Playback_Automation_Test_Cases](TC_MAP-AUTO.md) | `MAP-AUTO` | 44 | 15 | 4 | Map_Cesium_Bookmarks_RF_Playback_Automation_Test_Cases.xlsx |
+| [Media_Player_Test_Cases_MEDIA](TC_MEDIA.md) | `TC-MEDIA` | 21 | 0 | 3 | Media_Player_Test_Cases_MEDIA.xlsx |
 | [Operational_Log_Automation_Test_Cases](TC_OPERATIONAL-LOG-AUTO.md) | `OPERATIONAL-LOG-AUTO` | 48 | 16 | 5 | Operational_Log_Automation_Test_Cases.xlsx |
 | [Portal_Global_Settings_Workspaces_Reports_Automation_Test_Cases](TC_PORTAL-AUTO.md) | `PORTAL-AUTO` | 43 | 19 | 4 | Portal_Global_Settings_Workspaces_Reports_Automation_Test_Cases.xlsx |
 | [Project_List_and_Create_Project_Test_Cases](TC_PROJECT.md) | `TC-PROJECT` | 289 | 65 | 34 | Project_List_and_Create_Project_Test_Cases (4).md |

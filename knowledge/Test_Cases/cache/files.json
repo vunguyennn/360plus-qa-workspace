@@ -144,6 +144,11 @@
                                                            "digest":  "TC_IMPROVED-NAV-AUTO.md",
                                                            "cases":  45
                                                        },
+    "Media_Player_Test_Cases_MEDIA.xlsx":  {
+                                               "key":  "18715|639317126152895934",
+                                               "digest":  "TC_MEDIA.md",
+                                               "cases":  21
+                                           },
     "Subsite_Grid_Automation_Test_Cases.xlsx":  {
                                                     "key":  "49942|639288711721972125",
                                                     "digest":  "TC_SUBSITE-AUTO.md",

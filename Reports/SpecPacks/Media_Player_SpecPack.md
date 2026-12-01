@@ -11,7 +11,7 @@
 | Environment | QA https://qaweb360plus.360awareqa.com/ (chỉ đọc + toggle cục bộ rồi Cancel) và workspace trống https://vublankv40.360awareqa.com/ (Save thật, đã khôi phục Off và đọc lại sau reload) |
 | Account / role used | "Vu Nguyen Testing User 23" (Audit ghi username tài khoản QA mặc định) |
 | Related ADO items | Story 102530 "KMI-11032 Settings > General > Media Player"; Task 102531 (FE), 102532 (BE), 103378 (Change Requests); Bug 102572, 104824, 158885; nền WebRTC: Story 96974, Task 101670/101671, Bug 102618, 102647, 161084, 161115 |
-| Status | Làm mới 2026-12-01 trên build 1250: quét bundle tìm mọi surface dùng cờ WebRTC (mục 2F), đọc lại panel + CRUD Save trên blank + Audit, ADO đọc live. Còn NOT PROBED: tác động lên player (QA và blank không có nguồn stream live), role không có quyền Settings. Workspace type khác 360 Plus và Emitter/Receiver/Sensor Kit, fr/ar: OUT OF SCOPE (user rule 2026-12-01) |
+| Status | **Suite TC-MEDIA R3 (21 case, phạm vi Settings) do user chỉnh 2026-12-01 16:00 và đã vào knowledge (`Settings_General_Final_Suites.md`).** Làm mới 2026-12-01 trên build 1250: quét bundle tìm mọi surface dùng cờ WebRTC (mục 2F), đọc lại panel + CRUD Save trên blank + Audit, ADO đọc live. Còn NOT PROBED: tác động lên player (QA và blank không có nguồn stream live), role không có quyền Settings. Workspace type khác 360 Plus và Emitter/Receiver/Sensor Kit, fr/ar: OUT OF SCOPE (user rule 2026-12-01) |
 | Suggested ID prefix | TC-MEDIA- |
 | Attached files | Ảnh panel QA (chỉ trong phiên, chưa lưu vào Evidence) |
 

@@ -1255,11 +1255,13 @@ knowledge/session-state/README.md	5	When to write (milestones only)
 knowledge/session-state/README.md	8	What to store (no secrets, no screenshots, no credentials/tokens/response links)
 knowledge/session-state/README.md	11	Resume procedure
 knowledge/Settings_Dependency_Map.md	1	Settings dependency map (setting -> effect -> modules)
-knowledge/Settings_General_Final_Suites.md	1	Workspace Settings > General: Encryption Key and Alerts (final suites + Spec Packs)
+knowledge/Settings_General_Final_Suites.md	1	Workspace Settings > General: Encryption Key, Alerts and Media Player (final suites + Spec Packs)
 knowledge/Settings_General_Final_Suites.md	5	Where things live
 knowledge/Settings_General_Final_Suites.md	14	Encryption Key (TC-ENCKEY R3, 48 cases: 8 Critical, 15 High, 21 Medium, 4 Low)
 knowledge/Settings_General_Final_Suites.md	20	Alerts (TC-ALSET Rev3, 94 cases: 31 High, 63 Medium)
-knowledge/Settings_General_Final_Suites.md	26	Knowledge delta (this batch)
+knowledge/Settings_General_Final_Suites.md	26	Media Player (TC-MEDIA R3, 21 cases: 5 High, 11 Medium, 5 Low; 5 smoke)
+knowledge/Settings_General_Final_Suites.md	34	Knowledge delta (this batch)
+knowledge/Settings_General_Final_Suites.md	40	Knowledge delta (Media Player batch, 2026-12-01)
 knowledge/Shell_UI_REST_API_Notes.md	1	Shell UI (Help, Resources, Create Account, misc) and REST API R5.0 notes
 knowledge/Shell_UI_REST_API_Notes.md	3	Scope and entry path
 knowledge/Shell_UI_REST_API_Notes.md	6	Sources
@@ -2160,6 +2162,8 @@ Reports/SpecPacks/GPT/_archive/V3.2/GPT_Skill_Generate_TestCases_V3.2.md	255	9. 
 Reports/SpecPacks/GPT/_archive/V3.2/Project_Instructions_V3.2.md	1	Project Instructions V3.2 - 360 Plus Test Case Authoring
 Reports/SpecPacks/MEDIA_Claude/Open_Questions_TC-MEDIA.md	1	Open Questions TC-MEDIA (Media Player), Round 1
 Reports/SpecPacks/MEDIA_Claude/Open_Questions_TC-MEDIA.md	19	Round 2 (2026-11-30)
+Reports/SpecPacks/MEDIA_Claude/Open_Questions_TC-MEDIA.md	23	Round 3 (2026-12-01)
+Reports/SpecPacks/MEDIA_Claude/Open_Questions_TC-MEDIA.md	40	Round 3 - user edit (2026-12-01 16:00)
 Reports/SpecPacks/Media_Player_SpecPack.md	1	Spec Pack: Workspace Settings > General > Media Player
 Reports/SpecPacks/Media_Player_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Media_Player_SpecPack.md	26	1. Requirement baseline
