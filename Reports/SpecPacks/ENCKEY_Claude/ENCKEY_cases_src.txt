@@ -1,7 +1,7 @@
 # Source for TC-ENCKEY suite (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1
 # Header: ## Priority | Type | Title ; R/C/I/U = Test Data fields ; S = step ; E = expected
 # Note keys: Src AE Ph B DS Rd AS AR SR CL Q X Sc
-# Q-### = Spec Pack section 6 Q1..Q15 (Q-001 = Q1, ...). Keys below are synthetic test values, not workspace keys.
+# Q-### = Spec Pack section 6 Q1..Q16 (Q-001 = Q1, ...). R3 (2026-12-01): 043 retired (SRA workspace case, out of scope); 044-049 added from Spec Pack round 6; START: 44 keeps IDs 001-042 unchanged. Keys below are synthetic test values, not workspace keys.
 PREFIX: TC-ENCKEY-
 SPEC: Encryption_Key_SpecPack.md
 TOKEN: {ISO} = Isolated test workspace that already has a saved Encryption Key (for example the blank test workspace "vublankv40"); never Save the key on the shared QA workspace, other testers' Remote Server forwards use it
@@ -17,6 +17,10 @@ TOKEN: {K1000} = 1000 characters: "0123456789ABCDEF" repeated 62 times followed 
 TOKEN: {SRV} = Server "192.0.2.1" (documentation-only TEST-NET address, no real receiver), Port "9999", Maintain Connection "No", Format "XML"
 TOKEN: {FDEV} = AI_QA_TEST_ENCKEY_FWD_TRK
 TOKEN: {NDEV} = AI_QA_TEST_ENCKEY_NOKEY_TRK
+TOKEN: {PDEV} = AI_QA_TEST_ENCKEY_PERSIST_TRK (Tracker, model Landguard B30, which has a device Encryption Key field; created in the isolated workspace)
+TOKEN: {DK32} = 1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d (synthetic device key, 32 characters)
+TOKEN: {KC} = c0ffee1234567890c0ffee1234567890c0ffee1234567890c0ffee1234567890 (synthetic Custom key, 64 hex characters, different from the workspace key)
+TOKEN: {K10000} = 10000 characters: "0123456789ABCDEF" repeated 625 times (synthetic)
 MACRO: @ek = Click "Settings" in the application navigation. || Click "General" in the Settings menu. || Click the "Encryption Key" panel header ("Manage encryption key for Device Forward") to expand it.
 MACRO: @tpl = Click "Settings" in the application navigation. || Click "Templates" in the Settings menu. || Click "Device Forward" ("Manage templates for device forward").
 MACRO: @newtpl = @tpl || Click the "+" (New Device Forward Template) button.
@@ -857,7 +861,7 @@ B: D
 DS: Defined
 Rd: Setup pending
 AS: Yes
-AR: Activate and tab state are DOM reads in an isolated workspace; the server address is a no-receiver test address.
+AR: Activate and tab state are DOM reads in an isolated workspace; the server address is a no-receiver test address. Click Activate once and wait 3 to 6 seconds: the dialog updates late and a second click deactivates the forward (observed 5.0.0.1250).
 SR: Priority Critical; main consumer of the workspace key; a block here stops encrypted forwarding for all devices.
 CL: Deactivate Forward 1; audit Create Record remains
 Sc: Direct impact
@@ -886,7 +890,7 @@ B: D
 DS: Defined
 Rd: Setup pending
 AS: Partial
-AR: Deterministic dialog and tab checks, but needs a keyless workspace with a device.
+AR: Deterministic dialog and tab checks, but needs a keyless workspace with a device. Click Activate once and wait 3 to 6 seconds: the dialog updates late and a second click deactivates the forward (observed 5.0.0.1250).
 SR: Priority Critical; without this block a forward would run with no key; regression of bug 139298.
 CL: OK and Cancel; nothing activated
 Sc: Direct impact
@@ -914,7 +918,7 @@ B: D
 DS: Defined
 Rd: Setup pending
 AS: Partial
-AR: Deterministic, but needs a keyless workspace with a device.
+AR: Deterministic, but needs a keyless workspace with a device. Click Activate once and wait 3 to 6 seconds: the dialog updates late and a second click deactivates the forward (observed 5.0.0.1250).
 SR: Priority High; a missing workspace key must not block forwards that carry their own key (bug 139316).
 CL: Deactivate Forward 1
 Sc: Direct impact
@@ -941,7 +945,7 @@ B: D
 DS: Defined
 Rd: Setup pending
 AS: Partial
-AR: Deterministic, but needs a keyless workspace with a device.
+AR: Deterministic, but needs a keyless workspace with a device. Click Activate once and wait 3 to 6 seconds: the dialog updates late and a second click deactivates the forward (observed 5.0.0.1250).
 CL: Deactivate Forward 2
 Sc: Direct impact
 
@@ -969,7 +973,7 @@ B: O
 DS: Defined
 Rd: Setup pending
 AS: Yes
-AR: Activate, reload and value comparison; deterministic in an isolated workspace.
+AR: Activate, reload and value comparison; deterministic in an isolated workspace. Click Activate once and wait 3 to 6 seconds: the dialog updates late and a second click deactivates the forward (observed 5.0.0.1250).
 SR: Priority Critical; per-forward keys must be stored exactly or forwarded data cannot be decrypted.
 CL: Deactivate Forward 3
 Sc: Direct impact
@@ -1118,26 +1122,192 @@ AR: Bounding boxes can be compared in code; visual review needs a full-scale scr
 CL: Cancel in both panels; nothing saved
 X: Measured on QA 5.0.0.1240 (field x 360-1658, Cancel 1514-1578, Save 1594-1658, 16 px gap, 24 px to panel bottom; same in Devices). Responsive widths are not covered.
 
-@@ Encryption Key panel - Workspace types: the rows below contain the Workspace type test cases (panel absent on SRA workspaces)
+START: 44
 
-## Low | UI | Verify an SRA workspace has no Encryption Key panel in Settings > General
-R: Not applicable - read-only UI.
-C: QASRA workspace (SRA type), Settings > General.
-I: None.
-U: QA lead provides access to the QASRA workspace. Cleanup: None - read-only.
-S: Open the QASRA workspace in the browser.
-S: Click "Settings" in the application navigation.
-S: Click "General" in the Settings menu.
-S: Look at the panel list.
-E: 1. No panel titled "Encryption Key" is listed.
-Src: L6, S10 | sec 2B, sec 4
-AE: 1=L6,S10
-Ph: 3
-B: O
+@@ Encryption Key change - Forwards and templates saved before a key change: the rows below contain the persistence test cases (a forward or template saved under one workspace key keeps its encryption setting after the workspace key is changed)
+
+## High | Functional | Verify forwards activated before a workspace key change keep their Encryption setting and stay active after the key changes
+R: Device; {PDEV} (Tracker, Landguard B30; To be prepared in the isolated workspace). Forward 1 and Forward 2 are created by this case.
+C: {ISO} with a saved key (Key A); {PDEV} has no active forward.
+I: Forward 1 = {SRV}, Encryption = AES256 Workspace Default; Forward 2 = Server "192.0.2.1", Port "9998", Maintain Connection "No", Format "XML", Encryption = AES256 Custom, Encryption Key = {KC}; New workspace key = {K64L}.
+U: {REST} Cleanup: click "Deactivate Forward 1" and "Deactivate Forward 2", then "Close".
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the row actions button "..." of "{PDEV}" and click "Device Forward".
+S: @rs
+S: Select "AES256 Workspace Default" in "Encryption".
+S: Click "Activate Forward 1" once and wait until the button reads "Deactivate Forward 1" (the dialog can take 3 to 6 seconds to update).
+S: Click the "Forward 2" tab.
+S: @rs
+S: Select all text in "Port" and type "9998".
+S: Select "AES256 Custom" in "Encryption" and type the Forward 2 key into "Encryption Key".
+S: Click "Activate Forward 2" once and wait until the button reads "Deactivate Forward 2", then click "Close".
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and type the New workspace key.
+S: Click "Save" and wait until the spinner disappears, then reload the browser tab.
+S: Click "Manage", click "Devices", click the row actions button "..." of "{PDEV}" and click "Device Forward".
+S: Look at the "Forward 1" tab, then at the "Forward 2" tab.
+S: @rep
+S: Look at the rows of "{PDEV}".
+E: 1. After the reload the Encryption Key panel shows the New workspace key.
+E: 2. Forward 1 still shows the button "Deactivate Forward 1", Encryption "AES256 Workspace Default" and no key field.
+E: 3. Forward 2 still shows the button "Deactivate Forward 2", Encryption "AES256 Custom" and the same Encryption Key as before the change.
+E: 4. The Device Forward report lists two rows for "{PDEV}": Port 9999 with Encryption "AES256 Workspace Default" and Port 9998 with Encryption "AES256 Custom".
+E: 5. Which key the running "AES256 Workspace Default" forward encrypts with after the change: NEEDS CLARIFICATION: Q-005 (not observable in the UI; it needs a receiver that decrypts).
+Src: S4, S5, B37, B38, B39, P30 | sec 2B, sec 3, sec 3B, sec 6
+AE: 1=B38,B39; 2=B38,B39; 3=B38,B39; 4=B39,P30; 5=Q-005
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Panel value, button text and report rows are DOM reads; the encryption actually used is not visible without a receiver.
+SR: Priority High; changing the workspace key is the normal key rotation, and a forward that silently changes or stops would break delivery.
+CL: Deactivate both forwards and delete {PDEV}; restore Key A with Save and reload (see Test Data); audit lines remain
+Q: Q-005
+Sc: Direct impact
+X: Observed on blank v40, 5.0.0.1250 with the key changed A -> B -> A (B37-B39): Forward 1 (activated while the key was B) stayed Active after the change to A, Forward 2 kept its own key. The UI updates 3 to 6 seconds after each click and a second click on "Activate Forward n" deactivates it again (an operator slip in round 6, not a defect).
+
+## Medium | Functional | Verify a template saved with AES256 Workspace Default is unchanged in the list and dialog after the workspace key changes
+R: Template; AI_QA_TEST_ENCKEY_TPL_PERSIST (synthetic; created by this case).
+C: {ISO}, Settings > Templates > Device Forward; the workspace has a saved key (Key A).
+I: Name = AI_QA_TEST_ENCKEY_TPL_PERSIST; {SRV}; Encryption = AES256 Workspace Default; New workspace key = {K64L}.
+U: {REST} Cleanup: delete the template from the list (row actions, "Delete", confirm "Delete").
+S: Open the isolated test workspace in the browser.
+S: @newtpl
+S: Type "AI_QA_TEST_ENCKEY_TPL_PERSIST" into "Name".
+S: Click "Detail".
+S: @rs
+S: Select "AES256 Workspace Default" in "Encryption".
+S: Click "Save".
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and type the New workspace key.
+S: Click "Save" and wait until the spinner disappears, then reload the browser tab.
+S: @tpl
+S: Find the row "AI_QA_TEST_ENCKEY_TPL_PERSIST" in the list, then open the template and look at the "Encryption" field.
+S: Click "Cancel" in the template dialog.
+E: 1. The row shows Encryption "AES256 Workspace Default" and an empty Encryption Key cell.
+E: 2. The template dialog shows Encryption "AES256 Workspace Default" and no key field.
+Src: S2, S3, B18, B39 | sec 2B, sec 3, sec 3B
+AE: 1=B18,B39; 2=B18,B39
+Ph: 4
+B: DQ
 DS: Defined
 Rd: Setup pending
 AS: Yes
-AR: Panel titles are DOM text.
-CL: None - read-only
+AR: Create, key Save, list read and delete in an isolated workspace; deterministic.
+CL: Delete AI_QA_TEST_ENCKEY_TPL_PERSIST; restore Key A with Save and reload; audit lines remain
 Sc: Direct impact
-X: Observed in the Devices Spec Pack (B63, 5.0.0.1224). AFP, Track and Protect workspaces are not covered.
+X: Derivation: a Workspace Default template stores only the label and shows no key (B18), and a forward keeps the label after the key changes (B39). The template after a key change was not probed in round 6 (pack section 2B, S2 and S3 rows), so this result is derived, not observed. The variant "same key in other letter case" is not covered (no observed behaviour).
+
+@@ Device key - New Tracker and Setup tab: the rows below contain the device key test cases (a device-level Encryption Key that is separate from the workspace key; related to task 153940 and Q-013)
+
+## Medium | UI | Verify the New Tracker dialog shows Encryption Key and Passphrase for Landguard B30 and not for Landguard B60 RF
+R: Not applicable - dialog opened and cancelled, nothing saved.
+C: QA workspace or {ISO}, Manage > Devices.
+I: Model = "Landguard B30", then "Landguard B60 RF".
+U: Cleanup: click "Cancel"; nothing saved.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the "+" (New Device) button and click "Tracker / LBS".
+S: Click "Model", type "Landguard B30" and select it.
+S: Look at the fields of the dialog.
+S: Click "Model", select "Landguard B60 RF" (type "Landguard B60" to find it).
+S: Look at the fields of the dialog.
+S: Click "Cancel".
+E: 1. For "Landguard B30" the dialog shows Serial, Encryption Key, Passphrase and IMEI; Encryption Key and Passphrase are empty and not marked required.
+E: 2. For "Landguard B60 RF" the dialog shows Serial and no Encryption Key or Passphrase field.
+Src: S14, B34, P29, 153940 | sec 2B, sec 3, Appendix P
+AE: 1=S14,B34; 2=S14,P29
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field labels are DOM text of the dialog; the model is chosen from a search list.
+CL: Cancel; nothing saved
+Sc: Related suite
+X: Observed on QA and blank v40, 5.0.0.1250. The same two fields appear for B301, B34, B341, B40, B41, B42, B421, B422, B441, B71, B71R and B801; B601, B62, B621, B631R and B63R (RF) have only Serial. Whether the key needs a format or length is Q-016.
+
+## Medium | Functional | Verify a tracker saved with a device Encryption Key shows the Setup tab with the key as typed
+R: Device; {PDEV} (Tracker, Landguard B30; created by this case).
+C: {ISO}, Manage > Devices; project "AI_QA_TEST_DEVSET_V40_PROJ" exists.
+I: Name = {PDEV}; Model = "Landguard B30"; Serial = "AIQAENCKEYPERSIST1"; Encryption Key = {DK32}; IMEI = "AIQAENCKEYPERSIST1"; project = AI_QA_TEST_DEVSET_V40_PROJ.
+U: Cleanup: open the row actions of {PDEV}, "More Options", "Delete", confirm "Delete" (the row stays as Deleted).
+S: Open the isolated test workspace in the browser.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the "+" (New Device) button and click "Tracker / LBS".
+S: Type the Name, select the Model, then type Serial, Encryption Key and IMEI.
+S: Click "Next", select the project and click "Save".
+S: Click the row "{PDEV}" in the device list.
+S: Look at the tabs of the device.
+S: Click the "Setup" tab.
+S: Look at the "Encryption Key" and "Passphrase" fields.
+E: 1. The device page shows the tabs Overview, Command, Config, Log and Setup.
+E: 2. In the Setup tab "Encryption Key" shows the typed key exactly as entered, in clear text; "Passphrase" is empty.
+E: 3. Whether the device key needs a format or length and whether it should be masked: NEEDS CLARIFICATION: Q-016.
+Src: S7, S14, B35, B36, P30, 153940 | sec 2B, sec 3, sec 6
+AE: 1=B36; 2=B36; 3=Q-016
+Ph: 3
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Tab names and field values are DOM reads after one create.
+CL: Delete {PDEV}; the Deleted row and audit lines remain
+Q: Q-016
+Sc: Related suite
+X: Observed on blank v40, 5.0.0.1250. This key belongs to the device (task 153940), is not the workspace key and is not changed by the Encryption Key panel; devices on QA without a key (Tracker 106554, Smartphone 107349) have no Setup tab (P19). Q-013 puts the device Setup tab in the Devices suite, so these two cases can move there.
+
+@@ Security Roles - Permission table: the rows below contain the Security Roles test cases (no role permission controls the Encryption Key panel)
+
+## Low | UI | Verify the Site Custom Security Role permission table has no row for Settings or Encryption Key
+R: Role; "Site Custom Admin" (existing; read-only).
+C: QA workspace, Settings > Security Policies > Security Roles.
+I: None.
+U: Cleanup: collapse the role; nothing saved.
+S: Click "Settings" in the application navigation.
+S: Click "Security Policies".
+S: Click "Security Roles".
+S: Click the role "Site Custom Admin" to expand it.
+S: Read the names of the permission rows.
+S: Collapse the role.
+E: 1. The permission rows are Sites, Subsites, Devices, Map Elements, Collects, Files, Rules, Dashboards, Members, Main Menu and the "Report - ..." rows (for example "Report - Device Forwards").
+E: 2. No row is named Settings or Encryption Key.
+Src: S9, Q9 | sec 2B, sec 6
+AE: 1=S9,Q-009; 2=S9,Q-009
+Ph: 5
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Permission row names are DOM text of the expanded role.
+CL: Collapse the role; nothing saved
+Sc: Direct impact
+X: Read-only on QA 5.0.0.1240 (answer round). It does not show what a restricted user can do in Settings > General: that needs an account from the QA lead (Not covered).
+
+@@ Encryption Key panel - Key length limit: the rows below contain the key length test cases (a very long key)
+
+## Low | Functional | Verify a 10000-character key cannot be saved
+R: Workspace; {ISO}.
+C: Settings > General, Encryption Key panel with the saved key.
+I: Key = {K10000}.
+U: {REST}
+S: Open the isolated test workspace in the browser.
+S: @ek
+S: Select all text in "AES256 Encryption Key *" and paste the Key.
+S: Click "Save" and wait until the spinner disappears.
+S: Reload the page, expand the Encryption Key panel and look at the field.
+E: 1. "Save" stays disabled and after the reload the field still shows the noted key.
+Src: B41, L1, Q2 | sec 3, sec 4, sec 6
+AE: 1=L1,R4,139256,CLAR-ENCKEY-001
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Save and reload with a literal value; deterministic.
+CL: Restore the noted key with Save and reload (see Test Data); audit lines remain
+X: Defect candidate (key length vs AES256); not an approved result. Derivation: see TC-ENCKEY-007 and TC-ENCKEY-020 (only exactly 64 hex characters are valid, CLAR-ENCKEY-001). Build 5.0.0.1250 saves a 10000-character key and shows it after reload (B41, P31): defect candidate, not filed. The server limit was not found.
