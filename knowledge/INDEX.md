@@ -38,6 +38,7 @@
 | Interactive Dashboards (160260 / PLUS-4884) | Interactive_Dashboards_UI_Notes.md | INTERACTIVE-DASHBOARDS | GPT_Work\PLUS-4884_Interactive_Dashboards_Knowledge.md |
 | Manage > Devices | Manage_Devices_UI_Notes.md | MANAGE-DEVICES, ARCHIVE-DEVICE-LOG | - |
 | Alert Center | Alert_Center_UI_Notes.md | ALERT-CENTER | - |
+| Settings > General > Encryption Key and Alerts (final suites + Spec Packs) | Settings_General_Final_Suites.md | ENCKEY, ALSET | - |
 | Map, Routes, Map Elements, Pen, ANZCTC | Map_UI_Notes.md, Routes_Map_Elements_UI_Notes.md | MAP, ROUTE-ENH, PEN-ANNOTATE, ANZCTC-ICONS | - |
 | Projects tabs | Projects_Tabs_UI_Notes.md, Project_Tabs_Manual_Test_Knowledge.md (tester checklist) | PROJECTS-TABS | - |
 | Favorites, Smart Search | Favorites_SmartSearch_Manual_Notes.md | - | Improved_Navigation_UI_Notes.md |

@@ -16,7 +16,7 @@ Trigger: any request to test, retest, verify or report QA results for 360 Plus /
 - Source priority: written requirements/task/AC > ADO comments > build behavior. No written rule = ask for BA confirmation, do not invent expected results.
 - Scope: reviewing bugs ≠ testing; test cases ≠ filing bugs; testing ≠ closing tasks or changing ADO states; analysis ≠ modifying QA data.
 - Verification: every figure in a summary matches the saved report; every claimed file/ticket is checked to exist.
-- Procedures are skills (load on demand): qa-story-regression, qa-resolved-bug-retest, qa-task-acceptance, qa-broadcast-e2e, qa-azure-bug-filing, qa-report-generator, qa-chrome-troubleshooting, qa-build-smoke, qa-kb-review.
+- Procedures are skills (load on demand): qa-story-regression, qa-resolved-bug-retest, qa-task-acceptance, qa-broadcast-e2e, qa-azure-bug-filing, qa-report-generator, qa-chrome-troubleshooting, qa-build-smoke, qa-kb-review, qa-testcase-review.
 
 ## Verification gates (added 2026-10-29, CS-010, CS-012)
 - Spec before PASS: when a sample, spec or requirement exists (xlsx example, Figma, task AC), compare column by column / field by field before PASS. "A record exists" is not "the format is correct". Mark untested channels or variants (SMS, push, questionnaire) NOT TESTED. Store any sample/spec the user gives in `Requirements\Samples\` first (downloads get lost).

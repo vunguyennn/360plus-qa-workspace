@@ -4,6 +4,11 @@
                                                     "digest":  "TC_SUBSITE-DETAILS-AUTO.md",
                                                     "cases":  1193
                                                 },
+    "Encryption_Key_Test_Cases_ENCKEY.xlsx":  {
+                                                  "key":  "33288|639317112647047738",
+                                                  "digest":  "TC_ENCKEY.md",
+                                                  "cases":  48
+                                              },
     "User test case.xlsx":  {
                                 "key":  "19451|639288711846844241",
                                 "digest":  "TC_USR.md",
@@ -19,6 +24,11 @@
                                                                                    "digest":  "TC_PROJECTS-TABS-AUTO.md",
                                                                                    "cases":  70
                                                                                },
+    "Alerts_Settings_Test_Cases_ALSET.xlsx":  {
+                                                  "key":  "49551|639317112647361450",
+                                                  "digest":  "TC_ALSET.md",
+                                                  "cases":  94
+                                              },
     "Project_List_and_Create_Project_Test_Cases (4).md":  {
                                                               "key":  "346776|639288711330752655",
                                                               "digest":  "TC_PROJECT.md",
@@ -40,9 +50,9 @@
                                                      "cases":  13
                                                  },
     "Broadcast_Events_Automation_Test_Cases.xlsx":  {
-                                                        "key":  "58861|639295442303578908",
+                                                        "key":  "171069|639309346207681751",
                                                         "digest":  "TC_BROADCAST-EVENTS-AUTO.md",
-                                                        "cases":  196
+                                                        "cases":  633
                                                     },
     "Export_Project_Data_Automation_Test_Cases.xlsx":  {
                                                            "key":  "28860|639288796124564044",

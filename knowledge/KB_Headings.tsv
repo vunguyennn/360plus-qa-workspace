@@ -140,7 +140,7 @@ knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
 knowledge/Alert_Center_UI_Notes.md	20	Bug state, VERIFIED-ADO 2026-11-13 (title-keyword match, not exhaustive)
 knowledge/Alert_Center_UI_Notes.md	26	Pitfalls
 knowledge/Alert_Center_UI_Notes.md	31	Settings > General > Alerts (probe 2026-11-26, build 5.0.0.1215, read-only, no Save)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:34 by knowledge\tools\sync_antigravity.ps1; do not edit)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1	FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-12-01 15:35 by knowledge\tools\sync_antigravity.ps1; do not edit)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	5	1. WORKSPACE INSTRUCTIONS (GEMINI.md)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	7	F:\Claude - 360 Plus QA workspace (Antigravity)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	12	Defaults
@@ -249,38 +249,48 @@ knowledge/antigravity/FULL_PROMPT_BUNDLE.md	769	QA Role / Permission Probe
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	786	SKILL: qa-specpack-author  (.agent\skills\qa-specpack-author\SKILL.md)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	793	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	798	Non-negotiables
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	805	Steps
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	822	Pitfalls
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	830	SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	837	QA Story Regression
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	841	Procedure
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	857	SKILL: qa-task-acceptance  (.agent\skills\qa-task-acceptance\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	864	QA Task Acceptance
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	874	SKILL: qa-testcase-author  (.agent\skills\qa-testcase-author\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	881	QA Test-case Author (write -> question -> probe -> revise)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	889	Phase 0 - Intake (tokens: read once)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	894	Phase 1 - Author (new suite)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	903	Phase 2 - Open Questions
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	912	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	925	Phase 4 - Revise and re-validate
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	934	Phase 5 - Close
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	944	Reference runs
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	948	Option-combination matrix (added 2026-11-20, CS-019)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	955	SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	962	QA Test Case Run
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	978	SKILL: qa-ui-layout-probe  (.agent\skills\qa-ui-layout-probe\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	985	QA UI Layout Probe
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1007	4. WORKFLOWS
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1010	WORKFLOW: /preflight
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1016	Workflow /preflight ("chạy preflight")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1026	WORKFLOW: /preflight-brief
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1032	Workflow /preflight-brief ("chạy preflight_brief")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1037	WORKFLOW: /qa-testcase-writer
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1043	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1064	5. DECISIONS (knowledge\Decisions.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1066	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1092	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1094	Case Study Index
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	810	Steps
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	829	Pitfalls
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	841	SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	848	QA Story Regression
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	852	Procedure
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	868	SKILL: qa-task-acceptance  (.agent\skills\qa-task-acceptance\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	875	QA Task Acceptance
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	885	SKILL: qa-testcase-author  (.agent\skills\qa-testcase-author\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	892	QA Test-case Author (write -> question -> probe -> revise)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	900	Phase 0 - Intake (tokens: read once)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	905	Phase 1 - Author (new suite)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	914	Phase 2 - Open Questions
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	923	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	936	Phase 4 - Revise and re-validate
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	945	Phase 5 - Close
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	955	Reference runs
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	959	Option-combination matrix (added 2026-11-20, CS-019)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	966	SKILL: qa-testcase-review  (.agent\skills\qa-testcase-review\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	973	QA Test-case Review (coverage + real CRUD + clear Expected Results)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	978	Phase 0 - Intake (read once, cheap)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	987	Phase 1 - Impacted areas (every surface has cases)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	996	Phase 2 - CRUD is real (Save, not Cancel)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1015	Phase 3 - Expected Results are clear
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1024	Phase 4 - Other completeness checks
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1034	Phase 5 - Report
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1045	Reply (Vietnamese, result first)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1048	Pitfalls
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1056	SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1063	QA Test Case Run
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1079	SKILL: qa-ui-layout-probe  (.agent\skills\qa-ui-layout-probe\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1086	QA UI Layout Probe
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1108	4. WORKFLOWS
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1111	WORKFLOW: /preflight
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1117	Workflow /preflight ("chạy preflight")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1127	WORKFLOW: /preflight-brief
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1133	Workflow /preflight-brief ("chạy preflight_brief")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1138	WORKFLOW: /qa-testcase-writer
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1144	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1165	5. DECISIONS (knowledge\Decisions.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1167	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1197	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1199	Case Study Index
 knowledge/antigravity/overrides/rules/browser-execution.md	1	Rule — Browser Execution
 knowledge/antigravity/overrides/rules/browser-execution.md	6	Mandatory
 knowledge/antigravity/overrides/rules/browser-execution.md	15	Prohibited
@@ -941,13 +951,13 @@ knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
 knowledge/INDEX.md	33	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	63	Reference, lookup tools and maintenance
-knowledge/INDEX.md	93	Locations
-knowledge/INDEX.md	97	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	100	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	103	Source labels used in this knowledge base
-knowledge/INDEX.md	106	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	117	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	64	Reference, lookup tools and maintenance
+knowledge/INDEX.md	94	Locations
+knowledge/INDEX.md	98	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	101	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	104	Source labels used in this knowledge base
+knowledge/INDEX.md	107	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	118	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1245,6 +1255,11 @@ knowledge/session-state/README.md	5	When to write (milestones only)
 knowledge/session-state/README.md	8	What to store (no secrets, no screenshots, no credentials/tokens/response links)
 knowledge/session-state/README.md	11	Resume procedure
 knowledge/Settings_Dependency_Map.md	1	Settings dependency map (setting -> effect -> modules)
+knowledge/Settings_General_Final_Suites.md	1	Workspace Settings > General: Encryption Key and Alerts (final suites + Spec Packs)
+knowledge/Settings_General_Final_Suites.md	5	Where things live
+knowledge/Settings_General_Final_Suites.md	14	Encryption Key (TC-ENCKEY R3, 48 cases: 8 Critical, 15 High, 21 Medium, 4 Low)
+knowledge/Settings_General_Final_Suites.md	20	Alerts (TC-ALSET Rev3, 94 cases: 31 High, 63 Medium)
+knowledge/Settings_General_Final_Suites.md	26	Knowledge delta (this batch)
 knowledge/Shell_UI_REST_API_Notes.md	1	Shell UI (Help, Resources, Create Account, misc) and REST API R5.0 notes
 knowledge/Shell_UI_REST_API_Notes.md	3	Scope and entry path
 knowledge/Shell_UI_REST_API_Notes.md	6	Sources
@@ -1375,6 +1390,7 @@ Reports/Claude_Code_QA_Tools_Recommendations.md	101	9. Installation priority
 Reports/Claude_Code_QA_Tools_Recommendations.md	107	10. Step-by-step setup plan (nothing executed yet)
 Reports/Claude_Code_QA_Tools_Recommendations.md	130	11. Open questions for you
 Reports/Claude_Code_QA_Tools_Recommendations.md	137	Sources
+Reports/Device_Settings_Export_20261201.md	1	Device Settings downstream export observation — 2026-12-01
 Reports/Export_Project_Data_Real_Export_Probe_20261119.md	1	Export Project Data: real export probe, 2026-11-19 (build 5.0.0.1172)
 Reports/Export_Project_Data_Real_Export_Probe_20261119.md	5	What was done
 Reports/Export_Project_Data_Real_Export_Probe_20261119.md	11	Results
@@ -1819,42 +1835,56 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	572	Vòng 10 (2026-11-30, build 5
 Reports/SpecPacks/Devices_Settings_SpecPack.md	592	Vòng 10b (2026-11-30, build **5.0.0.1240** đọc ở Avatar > About lúc 23:47; trước đó vòng 10 chạy lúc 1238): tạo fixture synthetic và chạy 101, 102, 107, 108
 Reports/SpecPacks/Devices_Settings_SpecPack.md	606	Vòng 11 (2026-11-30, build **5.0.0.1240**, QA, Avatar > About đọc đầu vòng): đo lại 10 case Expected chưa ổn định
 Reports/SpecPacks/Devices_Settings_SpecPack.md	626	Vòng 12 (2026-11-30): câu hỏi mới từ review test case (không probe)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	637	Refresh 2026-12-01 — build 5.0.0.1250 (partial)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	641	Require Fixed Asset ID: persisted-record probe
+Reports/SpecPacks/Devices_Settings_SpecPack.md	650	Bundle and surface coverage
+Reports/SpecPacks/Devices_Settings_SpecPack.md	656	Require Fixed Asset ID A/B continuation — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack.md	667	Downstream follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack.md	678	Downstream observations — 2026-12-01 (continued)
+Reports/SpecPacks/Devices_Settings_SpecPack.md	690	Synthetic-location follow-up — 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	1	Device Settings Spec Pack refresh — partial, 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	5	Scope from current qa-specpack-author skill
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	8	Live ADO read, 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	11	Pending required work
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	17	Browser diagnosis
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	20	Resume update — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	26	Resume update — build 5.0.0.1250, workspace vublankv40
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	35	Current-build downstream and persisted-record probe — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	43	Require Fixed Asset ID continuation — 2026-12-01
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	60	Counts after round 5 (2026-11-25, build 5.0.0.1211)
 Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	3	Open Questions: TC-ENCKEY (Workspace Settings > General > Encryption Key)
-Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	31	CLAR-ENCKEY-001 (2026-11-30)
-Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	37	Summary of the answer round
-Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	43	Not covered (no case written)
+Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	32	CLAR-ENCKEY-001 (2026-11-30)
+Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	38	Summary of the answer round
+Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	44	Not covered (no case written)
+Reports/SpecPacks/ENCKEY_Claude/360Plus_Encryption_Key_Open_Questions_ENCKEY.md	54	R3 changes (2026-12-01, from Spec Pack round 6, build 5.0.0.1250)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	1	Spec Pack: Workspace Settings > General > Encryption Key
 Reports/SpecPacks/Encryption_Key_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Encryption_Key_SpecPack.md	25	1. Requirement baseline
 Reports/SpecPacks/Encryption_Key_SpecPack.md	43	2. UI inventory (panel, QA 1238)
 Reports/SpecPacks/Encryption_Key_SpecPack.md	55	2B. Impacted areas (rule impacted-areas)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	72	3. Behavior (probe cục bộ, không Save, giá trị đã lưu được khôi phục)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	88	Vòng 2: blank workspace https://vublankv40.360awareqa.com/ (build 1238, Save thật)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	102	Vòng 4: Forward Device thật trên blank (build 5.0.0.1240, workspace đã có key 64 hex từ vòng 2)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	115	Vòng 5: workspace mới chưa có key https://vublankv41.360awareqa.com/ (build 5.0.0.1240, Vu tạo cho vòng này)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	125	3B. CRUD matrix
-Reports/SpecPacks/Encryption_Key_SpecPack.md	136	4. Business logic and rules
-Reports/SpecPacks/Encryption_Key_SpecPack.md	146	5. UX / layout
-Reports/SpecPacks/Encryption_Key_SpecPack.md	158	6. Open questions (gửi BA)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	177	7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	194	8. Coverage checklist
-Reports/SpecPacks/Encryption_Key_SpecPack.md	197	9. Test case candidates
-Reports/SpecPacks/Encryption_Key_SpecPack.md	225	10. QA knowledge
-Reports/SpecPacks/Encryption_Key_SpecPack.md	236	Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	250	Vòng 2 — probe blank (2026-11-30, build 1238, Save thật)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	261	Vòng 3 — probe QA chỉ đọc (2026-11-30, build 5.0.0.1240; build đổi từ 1238 trong ngày, các kết quả vòng 1 ghi 1238 chưa chạy lại)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	271	Vòng 4 — Forward Device thật trên blank (2026-11-30, build 5.0.0.1240, Vu cho phép)
-Reports/SpecPacks/Encryption_Key_SpecPack.md	282	Knowledge delta
-Reports/SpecPacks/Encryption_Key_SpecPack.md	292	Answer round for Q1-Q15 (2026-11-30, QA author; not BA-approved)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	74	3. Behavior (probe cục bộ, không Save, giá trị đã lưu được khôi phục)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	90	Vòng 2: blank workspace https://vublankv40.360awareqa.com/ (build 1238, Save thật)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	104	Vòng 4: Forward Device thật trên blank (build 5.0.0.1240, workspace đã có key 64 hex từ vòng 2)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	117	Vòng 5: workspace mới chưa có key https://vublankv41.360awareqa.com/ (build 5.0.0.1240, Vu tạo cho vòng này)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	127	Vòng 6: blank v40, build 5.0.0.1250 (2026-12-01; skill mới: bundle scan, save rồi đổi setting, thử 3 cách trước NOT PROBED)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	141	3B. CRUD matrix
+Reports/SpecPacks/Encryption_Key_SpecPack.md	152	4. Business logic and rules
+Reports/SpecPacks/Encryption_Key_SpecPack.md	162	5. UX / layout
+Reports/SpecPacks/Encryption_Key_SpecPack.md	174	6. Open questions (gửi BA)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	194	7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	211	8. Coverage checklist
+Reports/SpecPacks/Encryption_Key_SpecPack.md	214	9. Test case candidates
+Reports/SpecPacks/Encryption_Key_SpecPack.md	246	10. QA knowledge
+Reports/SpecPacks/Encryption_Key_SpecPack.md	257	Appendix P — Probe (2026-11-30, build 1238, QA, chỉ đọc + nhập cục bộ)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	271	Vòng 2 — probe blank (2026-11-30, build 1238, Save thật)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	282	Vòng 3 — probe QA chỉ đọc (2026-11-30, build 5.0.0.1240; build đổi từ 1238 trong ngày, các kết quả vòng 1 ghi 1238 chưa chạy lại)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	292	Vòng 4 — Forward Device thật trên blank (2026-11-30, build 5.0.0.1240, Vu cho phép)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	303	Vòng 6 — rà soát theo skill đã sửa (2026-12-01, build 5.0.0.1250)
+Reports/SpecPacks/Encryption_Key_SpecPack.md	312	Knowledge delta
+Reports/SpecPacks/Encryption_Key_SpecPack.md	323	Answer round for Q1-Q15 (2026-11-30, QA author; not BA-approved)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	3	Open Questions — Export Project Data (Story 160235)
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	28	Counts
 Reports/SpecPacks/EPD_Claude/360Plus_Export_Project_Data_Open_Questions_EPD.md	43	Round 2 answers — UI probe 2026-11-17, build 5.0.0.1160 (CLAR-EPD-001; Spec Pack section 2A, P1-P11)

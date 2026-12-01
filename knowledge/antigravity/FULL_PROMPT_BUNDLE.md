@@ -1,4 +1,4 @@
-# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-11-26 17:34 by knowledge\tools\sync_antigravity.ps1; do not edit)
+# FULL PROMPT BUNDLE - F:\Claude QA workspace (generated 2026-12-01 15:35 by knowledge\tools\sync_antigravity.ps1; do not edit)
 Sections: 1 workspace instructions (GEMINI.md) Â· 2 rules Â· 3 skills (SKILL.md; reference/script files are read from .agent\skills\<name>\ on demand) Â· 4 workflows Â· 5 decisions Â· 6 case study index. Knowledge notes (22 MB) are NOT inlined: use INDEX.md + kb_find.sh.
 
 
@@ -314,7 +314,7 @@ Trigger: any request to test, retest, verify or report QA results for 360 Plus /
 - Source priority: written requirements/task/AC > ADO comments > build behavior. No written rule = ask for BA confirmation, do not invent expected results.
 - Scope: reviewing bugs ≠ testing; test cases ≠ filing bugs; testing ≠ closing tasks or changing ADO states; analysis ≠ modifying QA data.
 - Verification: every figure in a summary matches the saved report; every claimed file/ticket is checked to exist.
-- Procedures are skills (load on demand): qa-story-regression, qa-resolved-bug-retest, qa-task-acceptance, qa-broadcast-e2e, qa-azure-bug-filing, qa-report-generator, qa-chrome-troubleshooting, qa-build-smoke, qa-kb-review.
+- Procedures are skills (load on demand): qa-story-regression, qa-resolved-bug-retest, qa-task-acceptance, qa-broadcast-e2e, qa-azure-bug-filing, qa-report-generator, qa-chrome-troubleshooting, qa-build-smoke, qa-kb-review, qa-testcase-review.
 
 ## Verification gates (added 2026-10-29, CS-010, CS-012)
 - Spec before PASS: when a sample, spec or requirement exists (xlsx example, Figma, task AC), compare column by column / field by field before PASS. "A record exists" is not "the format is correct". Mark untested channels or variants (SMS, push, questionnaire) NOT TESTED. Store any sample/spec the user gives in `Requirements\Samples\` first (downloads get lost).
@@ -801,9 +801,14 @@ Project rules apply: qa-core, impacted-areas, default-values-fresh-item, blank-w
 3. Never invent: unknown behavior = `[GUESS]` plus an Open question; `NOT PROBED` with a reason is allowed, silent gaps are not. Source priority: requirement/AC > ADO comments > build behavior. Observed is not BA-approved.
 4. Defaults come from a fresh or untouched item (rule default-values-fresh-item, workspace https://vublankv40.360awareqa.com/ via rule blank-workspace). A value read in the shared QA workspace is "team-set value", not the factory default; say so.
 5. No credentials, tokens, cookies, response links or `Account\` text in the pack. Never type passwords; if a sign-in page shows, stop that environment, note it, ask the user to sign in.
+6. **Scan the app for surfaces BEFORE writing the scope (user correction 2026-12-01, Phone Numbers pack).** The story/task list of impacted areas is only a starting point. For a function with a shared component (phone number/country code, date picker, tags, recipients picker, file upload, map picker), find every screen that uses it from the app bundle (step 5b) and give each a row in 2B. Phone Numbers missed Broadcast Events Recipients for 3 rounds because the pack relied on Task 129844's list.
+7. **Persisted values need the "save, then change the setting/source" probe (same correction).** For every surface that stores a value derived from a setting, default or lookup (default country code, default unit, default format, naming rule), probe at least: (a) create and Save under value A, (b) change the setting to value B and Save, (c) reopen the saved record: does it keep A, follow B, or lose information (for example a country that shares a code)? (d) a NEW item shows B. Do it for each surface, in rounds of one setting value each (A, B, a value that shares the code/format with A), in a short window, then restore and re-read. Create test records as `AI_QA_TEST_`, avoid sends (Draft, Save but Don't Activate, no invitation email) and delete them before leaving.
+8. **Do not stop at the first blocker, and do not ask for what you can try (same correction).** When a form is blocked (all options of a trigger disabled, a required field, a wizard step), try another option or path (another trigger/type, the blank workspace, a fixture) at least 3 different ways before writing NOT PROBED; the NOT PROBED reason must name what was tried. Ask the user only for things that need a person (passwords, sign-in, role assignment, real sends, a destructive action outside the AI_QA_TEST_ data).
+
+9. **Standing scope exclusions (user rule 2026-12-01, applies to every Spec Pack).** Probe **360 Plus only**: do not probe other workspace types or products (Track, Collect, Protect, AFP, SRA and other workspaces outside 360 Plus; the QA URL and the blank workspace https://vublankv40.360awareqa.com/ are 360 Plus and stay allowed). Do not probe the device types **Emitter, Receiver and Sensor Kit** (New Device menu, device lists, Sensor Kit details/credentials, device-type chunks found by the bundle scan). In 2B list them as `OUT OF SCOPE (user rule 2026-12-01)`, not NOT PROBED, and do not write test-case candidates for them; do not ask the user about them again. Also do not probe the **fr/ar (localized) UI**: no language switch, no localization rows or candidates (reading the static en.json for exact English labels in step 5 is still fine); list "Localization" as `OUT OF SCOPE (user rule 2026-12-01)`. Camera, Smartphone, Smartwatch and Tracker/LBS devices are still in scope.
 
 ## Steps
-1. **Scope** (one line): feature path, workspace types, what is out of scope. Ask once only if the feature name is ambiguous.
+1. **Scope** (one line): feature path, what is out of scope (always the standing exclusions of non-negotiable 9, plus anything the user adds). Ask once only if the feature name is ambiguous.
 2. **Knowledge lookup, cheap**: `bash knowledge/tools/kb_find.sh "<kw>"` then `--body "<kw>"`; impacted-areas map row (`kb_find.sh --body "<function>"`, `sed -n` the section); `Settings_Dependency_Map.md` grep. Never bulk-read.
 3. **ADO baseline**: `bash knowledge/tools/ado_item_index.sh --grep "<kw>"` (several keywords, `awk -F'\t' '$1>NNNNNN'` to drop old ids), then `powershell -NoProfile -File knowledge/tools/kb_lookup.ps1 <id>` for the story, its tasks and each bug (head only). Collect: requirements R, UI/UX text, comments that decide behavior, child bug list with state. Index state is as of the last sync: say so, re-read live before any filing or exclusion.
 4. **Build**: read Avatar > About (user menu > About, dialog text), append to `Workspace\QA_Build_Version.md`.
@@ -812,9 +817,11 @@ Project rules apply: qa-core, impacted-areas, default-values-fresh-item, blank-w
    - i18n strings: `fetch('/assets/i18n/<module>/<sub>/en.json')` gives exact labels, messages and hidden keys (static asset, read-only).
    - Local-only behavior without saving: toggle, clear, whitespace, 1/50/51/255/256 characters, special and Unicode characters, Cancel, open another panel while dirty, leave the page while dirty (unsaved-changes guard), reload. Then confirm the saved value is unchanged.
    - Downstream surfaces: open each impacted surface and read it (list, filter panel, detail toolbar, dialogs up to Cancel, Home widget, role editor, export menu). Never Submit/Save on shared data in this step.
+   - **5b Surface scan from the bundle (read-only GET of static JS):** in the signed-in tab, collect the loaded `.js` URLs (`performance.getEntriesByType('resource')`), find the shared component's selector in its chunk (`selectors:[["kmi-..."]]`, for example `kmi-phone-number`), then breadth-first fetch the `chunk-XXXXXXXX.js` names referenced by each file (cap about 1200) and list every chunk containing the quoted selector with the component selectors declared in it (`selectors:[["app-..."`, `"se-..."`, `"ts-..."`). Map each to a screen by name, open it, and add a 2B row. A chunk that also holds a whole settings module only proves the module, not the component. Do not print URLs or tokens.
    - Navigate with in-app menus; direct deep links can return 403 on QA (seen 2026-11-26) and the SPA first shows raw i18n keys until loaded, so wait.
 6. **Save/CRUD probe** (needed for full coverage): Save changes shared data, so get a go-ahead or use the blank workspace. Record original values first, run Create/Update/Delete/failure paths, check every downstream surface, **restore the originals and re-read them** (rule `settings-probe-restore`), log in `Workspace\Test_Data_Ledger.md`. If not yet allowed, the CRUD matrix keeps those rows `NOT PROBED` and the final answer asks for the go-ahead or the blank-workspace sign-in.
 7. **Write the pack** from the template: header, 1 requirements, 2 UI inventory, 2B impacted areas, 3 behavior, 3B CRUD matrix, 4 rules, 5 layout (measured only), 6 open questions (every [GUESS] has one), 7 known bugs (state and check date), 8 coverage checklist, 9 test-case candidates grouped by impacted area, 10 QA knowledge (K1-K7), appendix P with probe results and anchors, Knowledge delta (CONFIRMS / NEW / DIFFERS).
+7b. In the coverage checklist add two lines: "Surfaces found by bundle scan vs probed" and "Saved-then-setting-changed probed per surface (A, B, shared-code C)".
 8. **Check** with `Reports\SpecPacks\_REVIEW_CHECKLIST.md` Part 1: tags on every row, cited ADO ids exist, Open question per guess, no credentials, CRUD matrix present, every impacted surface has a probe status.
 9. **Knowledge**: fold NEW/DIFFERS into the module note and maps (rule specpack-findings-vs-knowledge), run `kb_find.sh --build`, commit and push the batch, stage only its files.
 10. **Reply in Vietnamese, result first**: pack path, counts (requirements, UI rows, surfaces probed vs NOT PROBED, bugs, open questions, candidates), what was changed in the environment (nothing, or restored values), what needs the user (sign-in to blank workspace, Save go-ahead, BA answers).
@@ -825,6 +832,10 @@ Project rules apply: qa-core, impacted-areas, default-values-fresh-item, blank-w
 - Writing Cancel and no-Save cases (user correction 2026-11-26).
 - Treating a Closed bug as proof of the current build; re-read live.
 - Forgetting to restore a setting changed for a probe.
+- Probing only the default of a new item and never the saved item after the setting changes (Phone Numbers: saved numbers keep their code, a "+1" number loses its country, the Canada selection reverts to United States on reopen).
+- Writing NOT PROBED after one failed attempt (Phone Numbers Rules: SOS and Check-in were locked, the Route trigger worked).
+- Ending a round with "which one do you want me to try next?" for steps that need no person; do them, then list what truly needs the user.
+- UI habits seen on 360 Plus: a mobile-number input commits to a recipient chip on Tab (Enter and comma do not); a Next button needs a blur first (click a neutral title, then Next); a panel can show a progress bar for 10+ seconds before its select exists, wait and poll before the JS step; if a tab reports zero size, open a new tab.
 
 
 ## SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
@@ -950,6 +961,96 @@ Save the list as `<PREFIX>\..._Open_Questions_<PREFIX>.md`.
 - Every value gets default and override cases; no fixed value for a tested dimension in `@PRE` macros; sends are pairwise and counted in the Test Data sheet.
 - Mark undefined behaviour NEEDS CLARIFICATION with an OQ (examples in BROADCAST-EVENTS-AUTO OQ-16..21).
 - "Viết / update test case" never starts Phase 3. Run the UI only when the user asks ("chạy", "test thật", "lấy answer"). Reference: BROADCAST-EVENTS-AUTO sheet "Category Priority Response Mode".
+
+
+## SKILL: qa-testcase-review  (.agent\skills\qa-testcase-review\SKILL.md)
+
+---
+name: qa-testcase-review
+description: Review a 360 Plus test-case workbook (team/GPT/Claude, V3.5 format) for completeness and quality - every impacted area covered, full CRUD with real Save/Create/Delete (not Cancel-only) plus reload, reopen, downstream surfaces, audit and restore, failure paths, option combinations, defaults from a fresh item, and clear measurable Expected Results - then write a review report with BLOCKER/MAJOR/MINOR findings and the list of missing cases. Use for "review test case", "review file test case", "test case đủ chưa", "check coverage của TC-<PREFIX>", "thiếu case nào", "expected result rõ chưa", "rà soát workbook GPT".
+---
+
+# QA Test-case Review (coverage + real CRUD + clear Expected Results)
+
+Review = read files and write a report. Do **not** edit the workbook, open the browser, create QA data or file bugs. Fixing the workbook is a separate request (skill `qa-testcase-author`, revision mode); offer it at the end.
+Rules that define "complete": impacted-areas, specpack-crud-save-coverage (memory), settings-probe-restore, default-values-fresh-item, blank-workspace, tc-option-combinations, test-data-safety, GPT V3.5 R2.3 / R3 / R4.1 (`Reports\SpecPacks\GPT\V3.5\GPT_Rules_V3_5.md`, read only the needed section with `sed -n`), checklist Part 2 (`Reports\SpecPacks\_REVIEW_CHECKLIST.md`).
+
+## Phase 0 - Intake (read once, cheap)
+1. Workbook path (often in `Downloads` or `Reports\SpecPacks\GPT\V3.5\<PREFIX>\`). Never edit it; work on the dump.
+2. Find its sources: Spec Pack `Reports\SpecPacks\<Feature>_SpecPack.md`, open-question files in the same folder, the impacted-areas map row (`bash knowledge/tools/kb_find.sh --body "<function>"`, then `sed -n` the section of `knowledge\360Plus_Impacted_Areas_Map.md`), the story's bug list (pack section 7, or `ado_item_index.sh --grep "<kw>"`). No Spec Pack: say so; the review falls back to the map + bug titles and marks the result "partial (no pack)".
+3. Run the tools (scratchpad output):
+   - `powershell -NoProfile -File knowledge\tools\check_tc_xlsx.ps1 -Path <wb.xlsx>` (structure, 39 checks).
+   - `powershell -NoProfile -File knowledge\tools\dump_tc_xlsx.ps1 -Xlsx <wb.xlsx> -Out <scratch>\wb.txt`
+   - `powershell -NoProfile -File knowledge\tools\tc_review_scan.ps1 -Dump <scratch>\wb.txt -SpecPack <pack.md> -Out <scratch>\scan.md`
+   The scan gives: CRUD x mode counts, 2B surfaces -> candidate cases (LIKELY MISSING), 3B CRUD rows -> candidates, flags per case (CRUD-CANCEL-ONLY, COMMIT-NO-PERSIST-CHECK, COMMIT-CLEANUP-NONE, DEFAULT-NOT-FRESH, VAGUE/WEAK-EXPECTED, NO-EXPECTED). **Every hint must be confirmed by reading the case in the dump** (`grep -n -A40 "### TC-X-NNN" wb.txt`); a keyword match is not coverage.
+
+## Phase 1 - Impacted areas (every surface has cases)
+Build the surface list as the union of: Spec Pack 2B rows, the impacted-areas map row, bug titles of the story/feature (each bug area = a surface; CS-017: 46 bugs in 11 areas), and the standard list: config screen, other panels / dirty guard, lists (columns, filters, search, sort, paging), detail pages, dialogs, Home widgets, Activity / notification bell, Smart Search / Recently Visited, export (Excel/CSV/PDF), emails / SMS / push, Audit Logs, Security Roles (allowed and denied user), workspace types (Plus, Track, Protect, Collect, SRA, Subsite), localization (French, Arabic RTL), time zone / date format, REST/API if the pack names it.
+For each surface give one verdict:
+- **COVERED**: at least one case that acts on or reads the surface after the function changed, with a definite Expected Result.
+- **PARTIAL**: only read-only / inventory, or only one of several states (On but not Off, one role, one workspace type).
+- **MISSING**: no case. MAJOR (BLOCKER when the surface has bugs in the story history).
+- **OUT (justified)**: the workbook or pack states why (no device for automation, needs another account) and marks it NOT TESTED / Manual. A silent gap is never OUT.
+Also report surfaces found in the map or bugs but absent from the pack 2B: that is a Spec Pack gap (fix the pack first, skill `qa-specpack-author`).
+
+## Phase 2 - CRUD is real (Save, not Cancel)
+Identify every object the function creates or changes (records, settings, list views, templates, rules). Singleton setting: Create = first enable + Save, Update = change + Save, Delete = disable + Save, Read = view + every downstream surface. For each object fill this matrix with case IDs:
+
+| Op | Needed cases (each with a real commit click) |
+|---|---|
+| Create | create with required fields only; with all fields; each option/type value; synthetic name `AI_QA_TEST_<PREFIX>_...`; result in list + detail + downstream surface |
+| Read | reload from root URL, reopen detail, list/search/filter shows it, other users or roles see it as the rule says, export shows it |
+| Update | each editable field and each option value (default and override), switch On->Off and Off->On, save without change, save twice, edit after reload |
+| Delete / archive / disable | confirm dialog text, item gone from list, archived/deleted view, references elsewhere (widgets, search, reports), undo/restore if offered |
+| Failure | required empty, max length (at/over), invalid format, duplicate name, server/permission error, double click Save; nothing saved after a failure |
+| Cancel (control only) | Cancel / Esc / navigate away while dirty: nothing saved, unsaved-changes guard |
+
+A real CRUD case must have all of:
+1. A step that clicks the real commit control (`Save`, `Create`, `Delete`, `Confirm`, `Submit`, `Send`, `Archive`, `Move`). Cancel-only for an operation the function allows = **MAJOR** ("CRUD-CANCEL-ONLY").
+2. An Expected Result for the saved state, then a persistence check: reload or reopen from the root URL and the exact value re-read. Missing = MAJOR (COMMIT-NO-PERSIST-CHECK).
+3. At least one case per operation that checks a downstream surface (list, Home widget, email, export) and one that checks Audit Logs when the pack says the action is audited.
+4. Test Data with literal values, the account/role, the environment (QA URL or blank workspace https://vublankv40.360awareqa.com/ for destructive or empty-state cases), and Cleanup: delete the `AI_QA_TEST_` item, or for a shared setting "restore by Save + reload + re-read the recorded value" (rule settings-probe-restore). "Cleanup: None" on a commit case = MAJOR.
+5. Sends: one approved recipient, Review count checked, every surface asserted (list, Details, History, email); count of sends stated (test-data-safety, tc-option-combinations 3-4, 8).
+
+## Phase 3 - Expected Results are clear
+Read every Critical/High case and at least 15 others (all of them for suites under 60 cases). Each numbered Expected line must name an observable thing **and** its exact value: label text in quotes, count, field value, order, state (enabled/disabled, On/Off), navigation target, message text, file column. Findings:
+- Vague words: works, correctly, properly, as expected, successfully, appropriate, consistent, normal, displayed (without what), updated (without to what), "đúng", "bình thường", "thành công". MAJOR on Critical/High, MINOR otherwise.
+- Several independent outcomes in one case (split), or the verification hidden in a step ("verify it works").
+- Value not traceable to a pack anchor or requirement (R2.3): invented label, limit, message, default. MAJOR.
+- An unknown made definite: [GUESS], open question or defect candidate (silent data loss, contradiction, requirement vs build) written as Expected. It must be `NEEDS CLARIFICATION: Q-###` + `NEED VERIFICATION`. MAJOR.
+- A default read from a used view: Test Data must name a newly created item or the blank workspace (rule default-values-fresh-item). MAJOR.
+- Observed-only values labelled as approved (Basis "Documented" without a REQ/CLAR). MINOR.
+
+## Phase 4 - Other completeness checks
+- Option combinations (rule tc-option-combinations): list the dimensions (Category, Priority, Response Mode, channel, role, state, type) x actions (Draft, Save, Send, Schedule, Copy, filter, sort); each value has a case with default and with override; no value fixed in a shared precondition.
+- List pages: date range x search x filters x status cards x sort x paging, page size kept, reset to page 1 (rule tc-option-combinations 7).
+- Boundaries: below/at/above for every documented limit; whitespace, Unicode, special characters.
+- Roles: allowed role, denied role (menu hidden, deep link, read-only), per Security Role row the pack lists.
+- Defects history: every Active/Resolved bug of the story has a regression case or a stated exclusion.
+- Automation labels: device, live stream, player or mobile app cases are Manual (memory automation-ui-only-no-device).
+- Duplicates (same steps and outcome) and orphan cases (no pack anchor).
+- Structure: validator FAIL items, IDs, smoke tags vs priority.
+
+## Phase 5 - Report
+Write `<workbook folder or Reports\SpecPacks\GPT\V3.5\<PREFIX>\>\<PREFIX>_TC_Review_<yyyymmdd>.md`:
+1. Header: workbook name, case count, Spec Pack and build, reviewer date, verdict **READY / READY WITH FIXES / NOT READY** (NOT READY if any BLOCKER, or a MISSING surface with bug history, or Cancel-only CRUD for a main operation).
+2. Counts: validator result, CRUD x mode table, surfaces COVERED / PARTIAL / MISSING / OUT, vague Expected count, NEEDS CLARIFICATION count.
+3. Impacted areas table: surface, source (2B / map / bug id), cases, verdict, what is missing.
+4. CRUD matrix per object: operation, cases, real commit Y/N, persistence Y/N, downstream Y/N, cleanup Y/N, verdict.
+5. Findings table: ID (RV-###), severity, case ID or surface, problem, fix proposal (rewrite of the Expected line with the exact value from the pack anchor, or "NEEDS CLARIFICATION: Q-###").
+6. Missing cases: proposed titles ready for `qa-testcase-author` (`## Priority | Type | Verify ...`, group, surface, pack anchor, CRUD op).
+7. Open questions created by the review (a missing value that the pack does not give).
+Figures in the reply must equal the report. Commit + push the report (and nothing else unrelated), stage only its files.
+
+## Reply (Vietnamese, result first)
+Verdict, counts (cases, BLOCKER/MAJOR/MINOR, surfaces missing, CRUD gaps, vague Expected), the report link, the 3-5 most important gaps, and one line offering to fix them with `qa-testcase-author` (revision keeps IDs and appends new ones after the highest).
+
+## Pitfalls
+- Trusting the scan: a surface name in the text is not a case for that surface; a "Save" step on another screen is not a CRUD case for this object.
+- Counting Cancel, read-only inventory or "Save button is enabled" as Save coverage.
+- Accepting a list/setting value as a default when the Test Data does not name a fresh item.
+- Reviewing only the config screen group (the main miss of earlier suites, CS-017).
+- Editing the workbook during review, or opening the browser to "check" an expected value: that is a probe, ask first.
 
 
 ## SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
@@ -1087,6 +1188,10 @@ Add a row whenever the user answers a question that could come back.
 | 2026-10-29 | Agent configuration edits | The user allowed edits to rules, case studies, skills and tools on 2026-10-29; default is still not to edit AGENTS.md, agents\rules or skills unless asked | memory export 2026-11-03 |
 | 2026-11-03 | Move to Codex | Codex becomes the main agent: AGENTS.md + agents\rules + skills in F:\AI-Workspace\CodexHome\skills; Claude Code config kept for rollback until the checks in Reports\Migrate_to_Codex\Migration_Flow.md section 7 pass twice | user request 2026-11-03 |
 | 2026-11-03 | Sign-in usernames | 360 Plus: ntranhoang.vu@gmail.com; Outlook: vunguyen@appvity.com. Reuse saved sessions; the user enters passwords. No passwords in code, logs or knowledge. | user instruction 2026-11-03 |
+
+- 2026-12-01: User prefers QA regression reports as HTML files for future reports (unless a task specifies another format).
+- 2026-12-01: User requests QA regression reports in Vietnamese HTML (unless a future task specifies otherwise).
+- 2026-12-01: User confirmed Vu Nguyen (Test) signs in on 3 apps; Review showing 3 Push destinations for this user is expected, not a defect (Broadcast regression). Verify actual destination count at each send.
 
 
 # 6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)

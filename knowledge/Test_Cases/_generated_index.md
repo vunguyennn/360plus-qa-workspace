@@ -1,13 +1,15 @@
 | Suite | ID prefix | Cases | Critical | Groups | Source file |
 |---|---|---|---|---|---|
 | [Alert_Center_Info_Action_Alerts_Automation_Test_Cases](TC_ALERT-CENTER-AUTO.md) | `ALERT-CENTER-AUTO` | 30 | 15 | 5 | Alert_Center_Info_Action_Alerts_Automation_Test_Cases.xlsx |
+| [Alerts_Settings_Test_Cases_ALSET](TC_ALSET.md) | `TC-ALSET` | 94 | 0 | 12 | Alerts_Settings_Test_Cases_ALSET.xlsx |
 | [ANZCTC_Icon_Set_Automation_Test_Cases](TC_ANZCTC-ICONS-AUTO.md) | `ANZCTC-ICONS-AUTO` | 238 | 11 | 4 | ANZCTC_Icon_Set_Automation_Test_Cases.xlsx |
 | [Archive_Device_Log_Automation_Test_Cases](TC_ARCHIVE-DEVICE-LOG-AUTO.md) | `ARCHIVE-DEVICE-LOG-AUTO` | 42 | 17 | 5 | Archive_Device_Log_Automation_Test_Cases.xlsx |
 | [Audit_Logs_Broadcast_Events_Automation_Test_Cases](TC_AUDIT-BROADCAST-AUTO.md) | `AUDIT-BROADCAST-AUTO` | 15 | 7 | 3 | Audit_Logs_Broadcast_Events_Automation_Test_Cases.xlsx |
 | [Audit_Logs_View_Page_Automation_Test_Cases](TC_AUDIT-VIEW-PAGE-AUTO.md) | `AUDIT-VIEW-PAGE-AUTO` | 18 | 7 | 2 | Audit_Logs_View_Page_Automation_Test_Cases.xlsx |
 | [Broadcast_Event_Response_Automation_Test_Cases](TC_BROADCAST-RESPONSE-AUTO.md) | `BROADCAST-RESPONSE-AUTO` | 27 | 12 | 4 | Broadcast_Event_Response_Automation_Test_Cases.xlsx |
-| [Broadcast_Events_Automation_Test_Cases](TC_BROADCAST-EVENTS-AUTO.md) | `BROADCAST-EVENTS-AUTO` | 196 | 49 | 10 | Broadcast_Events_Automation_Test_Cases.xlsx |
+| [Broadcast_Events_Automation_Test_Cases](TC_BROADCAST-EVENTS-AUTO.md) | `BROADCAST-EVENTS-AUTO` | 633 | 81 | 12 | Broadcast_Events_Automation_Test_Cases.xlsx |
 | [Broadcast_Settings_Automation_Test_Cases](TC_BROADCAST-SETTINGS-AUTO.md) | `BROADCAST-SETTINGS-AUTO` | 203 | 54 | 11 | Broadcast_Settings_Automation_Test_Cases.xlsx |
+| [Encryption_Key_Test_Cases_ENCKEY](TC_ENCKEY.md) | `TC-ENCKEY` | 48 | 8 | 3 | Encryption_Key_Test_Cases_ENCKEY.xlsx |
 | [Export_Project_Data_Automation_Test_Cases](TC_EXPORT-PROJECT-DATA-AUTO.md) | `EXPORT-PROJECT-DATA-AUTO` | 48 | 19 | 4 | Export_Project_Data_Automation_Test_Cases.xlsx |
 | [Improved_Navigation_Automation_Test_Cases](TC_IMPROVED-NAV-AUTO.md) | `IMPROVED-NAV-AUTO` | 45 | 13 | 2 | Improved_Navigation_Automation_Test_Cases.xlsx |
 | [Interactive_Dashboards_Automation_Test_Cases](TC_INTERACTIVE-DASHBOARDS-AUTO.md) | `INTERACTIVE-DASHBOARDS-AUTO` | 147 | 42 | 6 | Interactive_Dashboards_Automation_Test_Cases.xlsx |
