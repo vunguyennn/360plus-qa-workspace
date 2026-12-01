@@ -117,6 +117,9 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | B43 | Tab Setup của Tracker sau khi đổi setting sang Vietnam | Tracker tạo lúc US | "Phone Num" vẫn "+1 2025550203" | L1, R8 | [UI 1246 QA] |
 | B44 | Share Live Link > Mobile Number | Setting US | Mã "+1". Gõ "2025550211,2025550212": Tab không tạo chip (chữ vẫn trong ô, Recipients trống, Share disabled); **Enter** tạo 2 chip "+12025550211" và "+12025550212" và Share bật. Không bấm Share | R6 | [UI 1246 QA] |
 | B45 | Xoá thiết bị test: danh sách > chọn > "..." > Delete > gõ Delete | 3 thiết bị | Trạng thái Deleted, tên thêm hậu tố "- Deleted 12/01/2026" (bản ghi vẫn còn) | — | [UI 1246 QA] |
+| B46 | Settings > General > SMS: ô "Enter a mobile phone number to receive confirmation SMS" (mã + số + nút Test) | Setting US rồi Vietnam | Mã "+1" rồi "+84" theo setting. Phone Number Validation trên QA = **Warning** (giải thích cảnh báo "Invalid mobile number" ở B31/B37). Không bấm Test; không ghi lại giá trị Twilio/gateway | R6, S14 | [UI 1246 QA] |
+| B47 | Settings > Templates > Broadcasts > New: Info, Details, Recipients, Review | Setting US; số 2025550301 + Tab | Mobile Number mặc định "+1"; Tab tạo chip; Review: Total Selected 1, Push 0, Email 0, SMS 1, Estimated Reach 100%; Save; mở lại: bảng Recipients "+12025550301", Mobile Number, Count 1 | R6 | [UI 1246 QA] |
+| B48 | Template đã lưu sau khi đổi setting sang Vietnam | Chip +12025550301 | Giữ nguyên "+12025550301" | L1 | [UI 1246 QA] |
 | B29 | Setting: Save một nước thuộc mã dùng chung ngoài +1, reload | Jersey (+44), Christmas Island (+61), Saint Martin (+590), từng lần Save rồi reload | Ô hiện "+44" / "+61" / "+590" và dropdown tick đúng nước đã lưu (Jersey, Christmas Island, Saint Martin), không rơi về nước đầu bảng (United Kingdom, Australia, Guadeloupe) | R5, L2 | [UI 1246 QA] |
 | B28 | User Mobile "+1": nước được chọn khi mở lại | U2 lưu khi setting US; U3 lưu khi setting Canada (cùng mã +1); mở lại khi setting Canada | Cả hai tick **United States +1**: số lưu chỉ giữ mã, không giữ nước đã chọn; chọn Canada trong form rồi Save không giữ được Canada (Q11) | L2 | [UI 1246 QA] |
 | B21 | New Rule > Recipients > Mobile Number | Setting Vietnam; trigger Route | "+84"; trigger đã có rule dùng điều kiện (SOS, Check-in...) bị khoá "Conditions in use are disabled", route đã dùng cũng bị khoá | R6 | [UI 1246 QA] |
@@ -283,6 +286,14 @@ Display ✔ · Default (blank United States) ✔ một phần · Valid input (ch
 | P56 | Setting Vietnam: tab Setup Tracker 142525; khôi phục US, reload, tick | Vẫn "+1 2025550203"; setting đã khôi phục | B43 |
 | P57 | Share Live Link trên Smartphone 142523: mã mặc định; gõ 2 số, Tab, rồi Enter; Cancel (không Share) | "+1"; Tab không tạo chip; Enter tạo 2 chip | B44 |
 | P58 | Xoá 3 thiết bị R4 bằng bulk Delete (gõ Delete) | Deleted; ô tìm kiếm danh sách trả lại "OFF_1201" | B45, cleanup |
+| P59 | Quét bundle lần 2 (GET tĩnh, 1391 chunk, hàng đợi hết): chunk dùng component số điện thoại = Create Account, Sensor Kit, Profile (avatar), form New User, form tạo Smartphone/Smartwatch/Tracker, Device Details, Device Setup, Worker info, recipients picker, Broadcast (recipients, template recipients, smartphone), Settings Phone Numbers, SMS | Không còn surface ngoài danh sách đã có | S19 |
+| P60 | Settings > General > SMS (setting US): đọc ô số xác nhận, mã và Phone Number Validation (không ghi Twilio/gateway, không bấm Test) | Mã "+1", validation "Warning" | B46 |
+| P61 | Setting Vietnam: ô số xác nhận SMS | "+84" | B46 |
+| P62 | Settings > Templates > Broadcasts > New: Info, Details (Category Emergency), Recipients | Mobile Number "+1" | B47 |
+| P63 | Template AI_QA_TEST_PHONE_TPL_R5: số 2025550301 + Tab; Review; Save | Chip; Total Selected 1, SMS 1; template lưu | B47 |
+| P64 | Mở lại template: bảng Recipients | "+12025550301" Mobile Number Count 1 | B47 |
+| P65 | Setting Vietnam: mở lại template | Vẫn "+12025550301" | B48 |
+| P66 | Xoá template (row menu > Delete, confirm nêu đúng tên); khôi phục US, reload, tick | Đã xoá; setting khôi phục | cleanup |
 | P35 | Xoá Warrant, Rule, Draft, U1, U2, U3 (mỗi cái đúng bản của tôi); khôi phục United States Save, reload, tick | Dọn xong | cleanup |
 
 ## Knowledge delta

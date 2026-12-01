@@ -28,3 +28,7 @@ Definite cases (Basis Observed in source): 056, 057, 059, 060, 062-065, 067-075.
 ## Round 4 additions (cases 076-084)
 
 Workbook: `Reports\SpecPacks\GPT\V3.5\PHONE\TC_PHONE_Test_Cases_Build_5_0_0_1246_Round4.xlsx` (84 cases). Source: `PHONE_cases_src_r4.txt`. No new open question; all 9 new cases are definite (Basis Observed in source, pack anchors B41-B45, P52-P58). TC-PHONE-022 received a Note line with the observation that a created Tracker always has a Setup phone (the number is required at creation) and keeps it when the default changes (B41, B43).
+
+## Round 5 additions (cases 085-090)
+
+Workbook: `Reports\SpecPacks\GPT\V3.5\PHONE\TC_PHONE_Test_Cases_Build_5_0_0_1246_Round5.xlsx` (90 cases). Source: `PHONE_cases_src_r5.txt`. No new open question; all 6 new cases are definite (Basis Observed in source, pack anchors B46-B48, P59-P66). Round 5 also records that the second bundle scan (1391 chunks, queue empty) found no phone surface beyond the pack list, and that the SMS panel validation is "Warning" on QA (the cause of the "Invalid mobile number" warning, Q-014 stays open for the per-country rule).

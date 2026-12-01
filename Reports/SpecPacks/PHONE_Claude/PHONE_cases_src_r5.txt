@@ -1,0 +1,162 @@
+# Source for TC-PHONE Round 5 add-on cases 085-090 (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1 then merged by merge_tc_xlsx.ps1
+# Base: TC_PHONE_Test_Cases_Build_5_0_0_1246_Round4.xlsx (cases 001-084). Evidence: pack behaviors B46-B48 and probes P60-P66 (QA, 2026-12-01, build 5.0.0.1246).
+PREFIX: TC-PHONE-
+SPEC: Phone_Numbers_Settings_SpecPack.md
+START: 85
+
+@@ Settings > General > SMS - Confirmation number: the rows below contain the SMS panel test cases (the country code of the confirmation-SMS number follows the workspace default; the Test button is never clicked)
+
+## Medium | Functional | Verify the SMS panel confirmation number uses +1 when the workspace default is United States
+R: Not applicable - read-only panel check.
+C: Settings > General > SMS; workspace Country Code Default = United States (+1).
+I: None; inspect the code of the confirmation-SMS number only.
+U: Never click "Test" (it sends an SMS). Cleanup: collapse the panel.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+S: Expand "SMS".
+S: Find the field "Enter a mobile phone number to receive confirmation SMS" and inspect its country code.
+S: Do not click "Test".
+E: 1. The country code shows +1.
+Src: R6, B46, S14, P60 | sec 3, App P5
+AE: 1=B46
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read; no SMS is sent.
+CL: None - read-only; the panel is collapsed.
+X: The panel also holds gateway and account values that must not be copied into any record.
+Sc: Direct impact
+
+## Medium | Functional | Verify the SMS panel confirmation number uses +84 when the workspace default is Vietnam
+R: Not applicable - read-only panel check.
+C: Settings > General > SMS; workspace Country Code Default = Vietnam (+84), saved before this case.
+I: None; inspect the code of the confirmation-SMS number only.
+U: QA owner authorizes the setting change in the isolated blank workspace. Never click "Test". Cleanup: restore Country Code Default = United States (+1) and verify the United States option is selected after reload.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+S: Expand "Phone Numbers", open the "Country Code Default *" selector, select "Vietnam" and click "Save".
+S: Reload the browser tab and expand "SMS".
+S: Find the field "Enter a mobile phone number to receive confirmation SMS" and inspect its country code.
+S: Do not click "Test".
+E: 1. The country code shows +84.
+Src: R6, B46, S14, P61 | sec 3, App P5
+AE: 1=B46
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read once the default is Vietnam; no SMS is sent.
+CL: Restore Country Code Default = United States (+1) and re-read it after reload.
+Sc: Direct impact
+
+@@ Broadcast Templates - Recipients Mobile Number: the rows below contain the Broadcast Template test cases (default code, saved recipient kept after the default changes, Review counts, recipients table)
+
+## Medium | Functional | Verify the New Broadcast Template recipient Mobile Number uses +1 when the workspace default is United States
+R: Not applicable - read-only wizard check (the template is never saved).
+C: Settings > Templates > Broadcasts > New Broadcast Template > Recipients; workspace Country Code Default = United States (+1).
+I: Template Name = AI_QA_TEST_PHONE_TplDefault-001 (synthetic, never saved); Category = Emergency.
+U: Do not save the template. Cleanup: click "Cancel" in the wizard.
+S: Click "Settings" in the application navigation.
+S: Click "Templates".
+S: Click "Broadcasts".
+S: Click the add (+) button.
+S: Enter "AI_QA_TEST_PHONE_TplDefault-001" in "Template Name" and click "Next".
+S: In "Details" select the Category "Emergency" and click "Next" to open "Recipients".
+S: Inspect "Mobile Number".
+S: Click "Cancel".
+E: 1. The Recipients Mobile Number code shows +1.
+Src: R6, B47, S18, P62 | sec 3, App P5
+AE: 1=B47
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read; the wizard is cancelled and no template is saved.
+CL: None - the template is never saved; Cancel the wizard.
+Sc: Direct impact
+
+## High | Regression | Verify a saved Broadcast Template recipient keeps its +1 number after the workspace default changes to Vietnam
+R: Broadcast template; AI_QA_TEST_PHONE_TplKeep-001 (synthetic; To be prepared by the case with one Mobile Number recipient +1 2025550301).
+C: Settings > Templates > Broadcasts; workspace Country Code Default = United States (+1) when the template is saved, then changed to Vietnam (+84).
+I: Template Name = AI_QA_TEST_PHONE_TplKeep-001; Category = Emergency; Mobile Number = 2025550301 (synthetic; keep the code +1); key = Tab; Country Code Default = Vietnam (+84), then United States (+1) for restoration.
+U: QA owner authorizes the setting change in the isolated blank workspace and the case-owned template. Never use the template to send. Cleanup: restore Country Code Default = United States (+1) and verify the United States option is selected after reload; delete only AI_QA_TEST_PHONE_TplKeep-001 (row menu > Delete > Delete).
+S: Click "Settings" in the application navigation.
+S: Click "Templates".
+S: Click "Broadcasts".
+S: Click the add (+) button.
+S: Enter "AI_QA_TEST_PHONE_TplKeep-001" in "Template Name" and click "Next".
+S: In "Details" select the Category "Emergency" and click "Next" to open "Recipients".
+S: Click the "Mobile Number" entry field, type "2025550301" and press Tab.
+S: Click "Next" to open "Review" and click "Save".
+S: Click "General" in the Settings menu, expand "Phone Numbers", open the "Country Code Default *" selector, select "Vietnam" and click "Save".
+S: Click "Templates", click "Broadcasts", search for "AI_QA_TEST_PHONE_TplKeep-001" and open it.
+S: Click the "Recipients" step and inspect the recipients table.
+S: Click "Cancel".
+E: 1. The recipients table lists one row with Name +12025550301, Type Mobile Number and Contact / Identifier +12025550301; the number is not changed to +84.
+Src: R6, L1, B47, B48, S18, P63, P64 | sec 3, sec 4, App P5
+AE: 1=L1,B48
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: The table row is a deterministic read; the flow needs a case-owned template and two setting changes.
+SR: Priority High; changing the workspace default must not rewrite a recipient saved in a template.
+CL: Restore the default to United States (+1) and re-read it after reload; delete only the case-owned template; two Phone Numbers audit entries remain.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Broadcast Template Review step counts one mobile recipient as one SMS recipient
+R: Not applicable - read-only wizard check (the template is never saved).
+C: Settings > Templates > Broadcasts > New Broadcast Template > Review; workspace Country Code Default = United States (+1); delivery switches as offered by default (Activity & Push Notification, Email and SMS on).
+I: Template Name = AI_QA_TEST_PHONE_TplReview-001 (synthetic, never saved); Category = Emergency; Mobile Number = 2025550302 (synthetic); key = Tab.
+U: Do not save the template. Cleanup: click "Cancel" in the wizard.
+S: Click "Settings" in the application navigation.
+S: Click "Templates".
+S: Click "Broadcasts".
+S: Click the add (+) button.
+S: Enter "AI_QA_TEST_PHONE_TplReview-001" in "Template Name" and click "Next".
+S: In "Details" select the Category "Emergency" and click "Next" to open "Recipients".
+S: Click the "Mobile Number" entry field, type "2025550302" and press Tab.
+S: Click "Next" to open "Review".
+S: Read "Total Selected", "Mobile App (Push)", "Email" and "SMS" in the "Recipients & Delivery Channels" card.
+S: Click "Cancel".
+E: 1. Total Selected is 1.
+E: 2. Mobile App (Push) is 0, Email is 0 and SMS is 1; Estimated Reach is 100%.
+Src: R6, B47, S18, P63 | sec 3, App P5
+AE: 1=B47; 2=B47
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The counts are deterministic reads; the wizard is cancelled and no template is saved.
+CL: None - the template is never saved; Cancel the wizard.
+Sc: Direct impact
+
+## Medium | Functional | Verify a saved Broadcast Template lists a mobile recipient as Name, Type, Contact and Count
+R: Broadcast template; AI_QA_TEST_PHONE_TplTable-001 (synthetic; To be prepared with one Mobile Number recipient +1 2025550303).
+C: Settings > Templates > Broadcasts; workspace Country Code Default = United States (+1).
+I: None; inspect only.
+U: QA owner prepares and owns the synthetic template. Cleanup: delete only AI_QA_TEST_PHONE_TplTable-001 (row menu > Delete > Delete).
+S: Click "Settings" in the application navigation.
+S: Click "Templates".
+S: Click "Broadcasts".
+S: Search for "AI_QA_TEST_PHONE_TplTable-001" and open it.
+S: Click the "Recipients" step.
+S: Inspect the recipients table.
+S: Click "Cancel".
+E: 1. The table lists one row with Name +12025550303, Type Mobile Number, Contact / Identifier +12025550303 and Count 1.
+Src: R6, B47, S18, P64 | sec 3, App P5
+AE: 1=B47
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Table cells are deterministic reads once the owner-prepared template exists.
+CL: Delete only the case-owned template.
+Sc: Direct impact

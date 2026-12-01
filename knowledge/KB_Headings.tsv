@@ -1352,6 +1352,9 @@ Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	28	NOT TESTED t
 Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	29	Observations (not defects yet): Escape closes the whole create wizard when a question-row menu is open; VoIP mobile number needs two Enters ("Warning - Invalid mobile number, type is VoIP"); one transient /oauth <-> /initial-landing loop (~40 s) not reproduced; email body shows an "Additional Info" label with no value.
 Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	32	Addendum - follow-up / complete / cancel flows (2026-10-30 ~4:17-4:26 EST)
 Reports/Broadcast_Regression_1016/Regression_161037_build1016.md	50	Build per case (added 2026-11-03)
+Reports/Broadcast_Regression_20261201/ADO_Bug_Drafts_20261201.md	1	Broadcast audit Session ID — ADO bug drafts
+Reports/Broadcast_Regression_20261201/ADO_Bug_Drafts_20261201.md	5	Draft 1 — Email
+Reports/Broadcast_Regression_20261201/ADO_Bug_Drafts_20261201.md	23	Draft 2 — SMS
 Reports/Broadcast_Regression_20261201/summary.md	1	Broadcast Event regression — partial
 Reports/Broadcast_Regression_20261201/summary.md	17	Existing bugs
 Reports/Broadcast_Regression_20261201/summary.md	20	Data and observations
@@ -2229,23 +2232,24 @@ Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3
 Reports/SpecPacks/PHONE_Claude/PHONE_Open_Questions_Round2.md	1	TC-PHONE Round 2 - Open Questions (added cases 037-055)
 Reports/SpecPacks/PHONE_Claude/PHONE_Open_Questions_Round2.md	16	Round 3 additions (cases 056-075)
 Reports/SpecPacks/PHONE_Claude/PHONE_Open_Questions_Round2.md	28	Round 4 additions (cases 076-084)
+Reports/SpecPacks/PHONE_Claude/PHONE_Open_Questions_Round2.md	32	Round 5 additions (cases 085-090)
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > General > Phone Numbers
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	41	2. UI inventory
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	53	2B. Impacted areas
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	76	3. Behavior
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	124	3B. CRUD matrix
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	137	4. Business logic and rules
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	146	5. UX / layout
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	149	6. Open questions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	168	7. Known bugs / exclusions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	179	8. Coverage checklist
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	182	9. Test case candidates
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	208	10. QA knowledge
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	219	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	238	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	288	Knowledge delta
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	127	3B. CRUD matrix
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	140	4. Business logic and rules
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	149	5. UX / layout
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	152	6. Open questions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	171	7. Known bugs / exclusions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	182	8. Coverage checklist
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	185	9. Test case candidates
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	211	10. QA knowledge
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	222	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	241	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	299	Knowledge delta
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
