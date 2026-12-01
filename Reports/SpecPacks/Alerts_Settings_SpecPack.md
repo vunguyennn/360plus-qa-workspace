@@ -161,6 +161,16 @@ Quy trình đã chạy: QA 1215 ghi giá trị gốc (On, "Statut de l'examen") 
 | Q16 | Label dài làm chip trạng thái ở tiêu đề Alert Detail bị cắt (128 px, chữ 179 px) và card Action Alerts cắt khi mở Filter: có cần tooltip hoặc giới hạn độ dài? | S3, S5, X1 | BA / Figma | OBSERVED 1248 (P32, P30) |
 | Q17 | Smart Search không trả bản ghi alert nào (tìm theo tên, trigger, label). Đây là phạm vi mong muốn (chỉ trang và lệnh) hay thiếu? Bug 154839 nhắc Smart Search hiện alert Review | S12 | BA | OBSERVED 1248 (P40) |
 
+### 6b. Danh sách gửi BA đã chốt (2026-12-01, đánh số Q-0xx theo workbook TC-ALSET; đối chiếu với Q1-Q17 ở trên)
+Q-001 = Q1 · Q-002 = Q2 · Q-003 = Q3 · Q-004 = Q4 (cập nhật: Off thì alert Review giữ status nhưng không mở được, redirect về Profile không có thông báo; hỏi thêm role có giữ quyền khi bật lại; role editor khi Off chưa mở) · Q-005 = Q5 · Q-006 = Q6 · Q-007 = Q7 · Q-008 = Q8 · Q-010 = Q10 · Q-011 = Q11 · Q-012 = Q12 · Q-013 = Q13 · Q-014 = Q14 · Q-015 = Q15 · Q-016 = Q16 · Q-017 = Q17 · Q-009 = Q9 (OUT OF SCOPE, không tạo case).
+Câu bổ sung vòng probe mới:
+| ID | Câu hỏi | Tình trạng |
+|---|---|---|
+| Q-018 | Click All Statuses có bỏ toàn bộ lựa chọn status card không? | **OBSERVED 1248 (P59)**: các card status chọn được nhiều cái cùng lúc (Unassigned + Assigned cùng sáng); click All Statuses bỏ chọn hết và chỉ All sáng. Hành vi này khớp mục tiêu bug 154846; BA chỉ cần xác nhận đây là thiết kế |
+| Q-019 | Resolution Message chỉ có khoảng trắng có được phép Submit không? | OBSERVED 1248 (P54): Submit enabled với "   " (không bấm Submit) |
+| Q-020 | Giờ trong Rule Title/Message của alert ghi theo múi giờ thiết bị (UTC-4) còn cột Date and Time theo workspace (EST, file export cũng EST): có phải thiết kế chủ đích không? | **Đã sửa câu hỏi**: bản nháp "file EST, UI UTC-4" sai vì UTC-4 nằm trong text của Rule Title/Message, không phải cột Date and Time. Chưa đối chiếu từng ô Date and Time giữa UI và file cho cùng alert |
+| Q-021 | (Đề xuất: đồng bộ giữa nhiều tab) | **BỎ**: dựa trên việc click ở tab nền không đổi switch (P58), đó là giới hạn của công cụ, không phải hành vi app. Concurrency đã có Q-013 |
+
 ## 7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
 Không thấy bug Active/New nào theo từ khóa "Alert" + "Review" + "status label". Story 154633 còn **Active** (đổi lần cuối 2025-11-05). Mọi bug dưới đây **Closed** (Verified): dùng làm regression candidate, **không** loại trừ kịch bản nào (chưa có exclusion được duyệt).
 
@@ -371,3 +381,15 @@ Dữ liệu thật đổi trên alert test do QA tạo trước đó: `Note Subm
 
 ## Knowledge delta bổ sung (vòng 3e)
 - NEW: Submit "Ready for" lưu Resolution Message thành comment + dòng History, ở lại Detail; chỉ khoảng trắng đủ để bật Submit (cần BA, liên quan Q2); khi Off, alert đang Review không mở được (redirect về Profile, không có thông báo) nên không resolve được; Resolve từ Review hiện "Resolution Message" dưới tiêu đề.
+
+## Phụ lục P8 — Đồng bộ danh sách BA và probe All Statuses (2026-12-01, build 5.0.0.1248)
+Chỉ đọc (không Save, không đổi dữ liệu). Thời điểm probe trang đã sang tháng Dec 2026 nên count = 0, nhưng hành vi chọn card không phụ thuộc count.
+
+| ID | Quan sát | Anchor |
+|---|---|---|
+| P59 | Action Alerts: chọn card Unassigned rồi Assigned: **cả hai cùng sáng (chọn nhiều)**; click All Statuses: Unassigned và Assigned bỏ chọn, chỉ All sáng | Q-018, 154846 |
+| P60 | Hiệu chỉnh P58: dòng "click ở tab nền không đổi switch" là giới hạn công cụ (tab không active), không dùng làm quan sát về app; câu Q-021 đã bỏ. Hiệu chỉnh Q-020: UTC-4 là giờ thiết bị trong text Rule Title/Message | Q-020, Q-021 |
+
+## Knowledge delta bổ sung (vòng 3f)
+- NEW: card status Action Alerts là multi-select và All Statuses reset toàn bộ.
+- Hiệu chỉnh: bỏ P58 khỏi danh sách quan sát về app; Q-020 viết lại (6b).
