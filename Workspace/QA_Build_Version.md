@@ -121,3 +121,7 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-11-30: 5.0.0.1246 (Claude, Avatar > About, Vu Blank v40 https://vublankv40.360awareqa.com/; Naming Convention Spec Pack round 5, account Vu Nguyen Testing User 23).
 - 2026-11-30: 5.0.0.1246 (Claude, Avatar > About, QA URL; CHANGED from 1243; re-check before filing bugs 164125-164128, Found In 5.0.0.1246).
 - 2026-11-30: 5.0.0.1246 (Claude, Avatar > About, QA URL; unchanged; Phone Numbers Spec Pack probe, account Vu Nguyen Testing User 23).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Broadcast Event regression; account Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Claude, Avatar > About, QA URL; unchanged; Phone Numbers Spec Pack round 2 probe on Devices, account Vu Nguyen Testing User 23).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Broadcast Event partial regression; account Vu Nguyen (Test)).
+- 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; continued Broadcast regression; Vu Nguyen (Test)).
