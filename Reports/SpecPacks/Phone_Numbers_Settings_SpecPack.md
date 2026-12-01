@@ -11,7 +11,7 @@
 | Environment | QA https://qaweb360plus.360awareqa.com/ (chỉ đọc, mở dropdown rồi Escape) và workspace trống https://vublankv40.360awareqa.com/ (Save thật 3 lần, đã khôi phục United States +1 và đọc lại sau reload) |
 | Account / role used | "Vu Nguyen Testing User 23" (Audit ghi username tài khoản QA mặc định) |
 | Related ADO items | Story 129843 "KMI-12735 Phone Number Fields > Country Code Default"; Task 129844 (Impacted Areas), 129845 (Settings > General > Phone Numbers); Bug con 129925, 130044, 130053, 130080, 130081, 130096, 130113, 130117, 130123, 130240; bug sau: 152902, 153179, 157085, 157153 (task), 103434, 129582, 129588, 149520 |
-| Status | Draft vòng 2 (2026-12-01), chờ Vu Nguyen review. Vòng 2 đã probe thêm trên QA: S5 Smartphone/Smartwatch, S7 Device Details, S8 Share Live Link, S10 Warrant. NOT PROBED: S9 Rules (bị chặn), Sensor Kit/Emitter/Receiver (user bỏ qua), Create Account page, Import, role không có quyền Settings, các loại workspace khác, fr/ar UI, Save lỗi |
+| Status | Draft vòng 2 (2026-12-01), chờ Vu Nguyen review. Vòng 2 đã probe thêm trên QA: S5 Smartphone/Smartwatch, S7 Device Details, S8 Share Live Link, S10 Warrant. S9 Rules probe lần 2 qua trigger Route. NOT PROBED: Sensor Kit/Emitter/Receiver (user bỏ qua), Create Account page, Import, role không có quyền Settings, các loại workspace khác, fr/ar UI, Save lỗi |
 | Suggested ID prefix | TC-PHONE- |
 | Attached files | Không (ảnh chỉ trong phiên) |
 
@@ -61,7 +61,7 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | S6 | New Sensor Kit > Phone Number | Mã mặc định | NOT PROBED: không thấy loại Sensor Kit trên blank | 78326 (cũ) | C |
 | S7 | Device Details > Overview > Device Mobile Number (sửa) | Giữ mã đã lưu khi Save | **Đã probe** QA (2026-12-01) trên fixture 141867 `AI_QA_TEST_DEVSET_LISTSEARCH_101`: số trống hiện mã mặc định theo setting (+84); nhập số, Save, reload: "+84 + số" giữ; đổi setting về +1: vẫn "+84" (B17, B18). Phụ: Save số tự điền Carrier (B19) | 157085, 148810 | C |
 | S8 | Share Live Link > Recipients > Mobile Number | Mã mặc định của ô | **Đã probe** QA (2026-12-01): mở từ Device Details > Device Map > nút Share Live Link; setting Vietnam → ô Mobile Number "+84"; Cancel (không tạo link) (B20) | 130053, 130123, 35088 | D |
-| S9 | Project > Rules > New Rule > Recipients > Mobile Number | Mã mặc định | NOT PROBED (2026-12-01): trên QA project "00 Vu Web Plus Project 02/03/23 &" trigger SOS và Check-in đều hiện "Conditions in use are disabled" với All devices và device 1212, nên không qua được bước Trigger tới bước 4 Recipients. Cần project/device chưa có rule hoặc xoá rule (không làm) | 130096, 129582 | D |
+| S9 | Project > Rules > New Rule > Recipients > Mobile Number | Mã mặc định | **Đã probe** QA (2026-12-01, lần 2): project "00 Vu Web Plus Project 02/03/23 &" đã có rule cho SOS, Check-in, Collect, Geofence, FEMA, Device Specific, Note Submitted nên các trigger đó hiện "Conditions in use are disabled" (lần 1 bị chặn). Dùng trigger Route (All devices, Enter Route, route GA-FL Border) qua được Trigger > Alert > bước 4 Recipients: Mobile Number "+84" khi setting Vietnam; Cancel, không lưu rule (B21) | 130096, 129582 | D |
 | S10 | Project > Warrants > Mobile Number | Mã mặc định | **Đã probe** QA (2026-12-01): New Warrant, điền Name + Target Singular + Warrant Days + Warrant Number rồi Next sang tab Recipients; setting Vietnam → "+84"; Cancel (không tạo warrant) (B20) | 129844 comment | D |
 | S11 | Trang Create Account (đăng ký từ lời mời) > Mobile | Theo setting Phone Numbers + SMS | NOT PROBED (trang công khai, cần lời mời) | 153179 | B |
 | S12 | Import (User template có cột Country code; Import room) | Mã khi file thiếu mã | NOT PROBED | 77271, 149520 | E |
@@ -94,6 +94,7 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | B18 | Device Details: số đã lưu "+84 900000001", rồi đổi setting về United States | Save số, reload, đổi setting | Giữ "+84" và số; mã đã lưu không bị đổi theo setting | R11, L1 | [UI 1246 QA] |
 | B19 | Device Details: Save số "+84" | Carrier trống | Sau Save Carrier tự thành "Mobile Mobifone" (hệ thống tự điền theo số). Phải xoá tay để khôi phục | — | [UI 1246 QA], Q9 |
 | B20 | Share Live Link và New Warrant > Recipients > Mobile Number | Setting Vietnam | "+84" ở cả hai | R6 | [UI 1246 QA] |
+| B21 | New Rule > Recipients > Mobile Number | Setting Vietnam; trigger Route | "+84"; trigger đã có rule dùng điều kiện (SOS, Check-in...) bị khoá "Conditions in use are disabled", route đã dùng cũng bị khoá | R6 | [UI 1246 QA] |
 
 ## 3B. CRUD matrix
 Setting singleton: Create = lần đầu có giá trị (factory), Update = đổi + Save, Delete = không có (không xóa/để trống được).
@@ -145,7 +146,7 @@ Không đo trong vòng này. Pack Encryption Key P21 đã đo: panel Phone Numbe
 | 129582, 129588, 161184 | Closed | SMS Strict + đổi mã: số sai vẫn nhận / Save không xám; 400 thay vì dialog | Không |
 
 ## 8. Coverage checklist
-Display ✔ · Default (blank United States) ✔ một phần · Valid input (chọn nước) ✔ · Invalid/empty ✘ (không có lựa chọn rỗng, Q5) · Required ✔ (không xóa được) · Permission/role ✘ · Empty state — · Error state ✘ (Q3) · Loading ✔ (spinner ~0.5 s) · Save then reopen ✔ · Cancel ✔ · Dirty + navigate ✔ (không guard) · Effect on other screens ✔ 8/12 (New User, Tracker, Profile, Smartphone, Smartwatch, Device Details, Share Live Link, Warrant; Rules bị chặn; Create Account, Import, SMS Validation chưa) · Audit ✔ · Localization ✘ (chỉ i18n file) · Workspace types ✘ (một phần SRA).
+Display ✔ · Default (blank United States) ✔ một phần · Valid input (chọn nước) ✔ · Invalid/empty ✘ (không có lựa chọn rỗng, Q5) · Required ✔ (không xóa được) · Permission/role ✘ · Empty state — · Error state ✘ (Q3) · Loading ✔ (spinner ~0.5 s) · Save then reopen ✔ · Cancel ✔ · Dirty + navigate ✔ (không guard) · Effect on other screens ✔ 9/12 (New User, Tracker, Profile, Smartphone, Smartwatch, Device Details, Share Live Link, Warrant, Rules; Create Account, Import, SMS Validation chưa) · Audit ✔ · Localization ✘ (chỉ i18n file) · Workspace types ✘ (một phần SRA).
 
 ## 9. Test case candidates
 | TC ID | Title | Links | Type | Priority |
@@ -218,9 +219,12 @@ Display ✔ · Default (blank United States) ✔ một phần · Valid input (ch
 | P22 | QA: khôi phục United States, Save, reload, mở dropdown | Tick United States, "+1", không nút | cleanup |
 | P23 | Fixture 141867 với setting +1: vẫn "+84 + số"; xoá số và Carrier, Save, reload | Số trống hiện "+1", Carrier trống | B18, cleanup |
 
+| P24 | QA lần 2 (user: project "00 Vu Web Plus Project 02/03/23" là của user, được thử tất cả): Vietnam Save 21:14 (reload đọc "+84"); New Rule trigger Route, All devices, Enter Route, route GA-FL Border, Next tới Recipients; Cancel (danh sách vẫn 11 rule) | Mobile Number "+84" | S9, B21 |
+| P25 | QA: khôi phục United States, Save 21:17; reload, mở dropdown | "+1", tick United States, không có Save | cleanup |
+
 ## Knowledge delta
 - CONFIRMS: 2 (default United States +1 R4; audit ghi ở cả hai trang R7).
 - NEW: 6 (lưu theo nước không chỉ mã B7; số đã lưu giữ mã L1; không toast B5; không guard rời trang B12; danh sách 243 nước với Åland cuối U3; New User chọn đúng nước trùng mã B8).
 - DIFFERS: 1 (bug 130240 "tracker không lấy setting" vs New Tracker lấy setting trên 1246, Q1; không đổi rule hay test-case Expected nào).
-- Vòng 2 (2026-12-01): CONFIRMS 1 (R6 mã mặc định ở Smartphone, Smartwatch, Share Live Link, Warrant); NEW 3 (Device Details giữ mã đã lưu khi setting đổi B18; số trống hiện mã mặc định B17; Save số tự điền Carrier B19, Q9); DIFFERS 0.
+- Vòng 2 (2026-12-01): CONFIRMS 1 (R6 mã mặc định ở Smartphone, Smartwatch, Share Live Link, Warrant, Rules Recipients); NEW 3 (Device Details giữ mã đã lưu khi setting đổi B18; số trống hiện mã mặc định B17; Save số tự điền Carrier B19, Q9); DIFFERS 0.
 - File: `knowledge\360Plus_Impacted_Areas_Map.md` (mục Phone Numbers), `Workspace\Test_Data_Ledger.md`, `Workspace\QA_Build_Version.md`.
