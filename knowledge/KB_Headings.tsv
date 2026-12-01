@@ -27,21 +27,21 @@ knowledge/360Plus_Impacted_Areas_Map.md	110	Security Roles and Members (Settings
 knowledge/360Plus_Impacted_Areas_Map.md	113	Home and Chat
 knowledge/360Plus_Impacted_Areas_Map.md	116	Activity panel and Notifications (header bell; Preferences)
 knowledge/360Plus_Impacted_Areas_Map.md	120	Settings tree and user Preferences (VERIFIED-UI 5.0.0.1172, 2026-11-19)
-knowledge/360Plus_Impacted_Areas_Map.md	129	UI check of the SEED rows (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; screens opened, nothing changed)
-knowledge/360Plus_Impacted_Areas_Map.md	141	Second UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; dialog cancelled, nothing saved)
-knowledge/360Plus_Impacted_Areas_Map.md	151	Third UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only) and digest comparison
-knowledge/360Plus_Impacted_Areas_Map.md	157	Fourth UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19; QA lead allowed creating and editing a test role)
-knowledge/360Plus_Impacted_Areas_Map.md	162	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
-knowledge/360Plus_Impacted_Areas_Map.md	172	3. Scope differences to remember
-knowledge/360Plus_Impacted_Areas_Map.md	176	4. How to use
-knowledge/360Plus_Impacted_Areas_Map.md	182	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
-knowledge/360Plus_Impacted_Areas_Map.md	185	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
-knowledge/360Plus_Impacted_Areas_Map.md	189	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	196	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	200	Phone Numbers (Settings > General, select "Country Code Default *") (OBSERVED 5.0.0.1246, 2026-11-30, pack Reports\SpecPacks\Phone_Numbers_Settings_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	203	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	206	Date & Time Spec Pack revision 2026-11-30
-knowledge/360Plus_Impacted_Areas_Map.md	212	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
+knowledge/360Plus_Impacted_Areas_Map.md	130	UI check of the SEED rows (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; screens opened, nothing changed)
+knowledge/360Plus_Impacted_Areas_Map.md	142	Second UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; dialog cancelled, nothing saved)
+knowledge/360Plus_Impacted_Areas_Map.md	152	Third UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only) and digest comparison
+knowledge/360Plus_Impacted_Areas_Map.md	158	Fourth UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19; QA lead allowed creating and editing a test role)
+knowledge/360Plus_Impacted_Areas_Map.md	163	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
+knowledge/360Plus_Impacted_Areas_Map.md	173	3. Scope differences to remember
+knowledge/360Plus_Impacted_Areas_Map.md	177	4. How to use
+knowledge/360Plus_Impacted_Areas_Map.md	183	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
+knowledge/360Plus_Impacted_Areas_Map.md	186	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
+knowledge/360Plus_Impacted_Areas_Map.md	190	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	197	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	201	Phone Numbers (Settings > General, select "Country Code Default *") (OBSERVED 5.0.0.1246, 2026-11-30, pack Reports\SpecPacks\Phone_Numbers_Settings_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	204	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	207	Date & Time Spec Pack revision 2026-11-30
+knowledge/360Plus_Impacted_Areas_Map.md	213	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -953,13 +953,13 @@ knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
 knowledge/INDEX.md	33	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	64	Reference, lookup tools and maintenance
-knowledge/INDEX.md	94	Locations
-knowledge/INDEX.md	98	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	101	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	104	Source labels used in this knowledge base
-knowledge/INDEX.md	107	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	118	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	65	Reference, lookup tools and maintenance
+knowledge/INDEX.md	95	Locations
+knowledge/INDEX.md	99	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	102	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	105	Source labels used in this knowledge base
+knowledge/INDEX.md	108	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	119	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1131,6 +1131,10 @@ knowledge/Quality_Report.md	3	Created / verified
 knowledge/Quality_Report.md	8	Checks
 knowledge/Quality_Report.md	19	Limitations / source gaps
 knowledge/Quality_Report.md	29	Phase 1 update 2026-10-21
+knowledge/Recipient_Lists_UI_Notes.md	1	Settings > Customize > Recipient Lists: QA notes
+knowledge/Recipient_Lists_UI_Notes.md	5	Rules and behaviour (OBSERVED)
+knowledge/Recipient_Lists_UI_Notes.md	14	DIFFERS
+knowledge/Recipient_Lists_UI_Notes.md	17	Not probed
 knowledge/Reports_Analytics_UI_Notes.md	1	Reports & Analytics — QA notes (Chat, Device Forward, Split View, breadcrumbs, exports)
 knowledge/Reports_Analytics_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
 knowledge/Reports_Analytics_UI_Notes.md	13	Tester notes from the suite (unverified)
@@ -2250,6 +2254,22 @@ Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	211	10. QA knowledge
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	222	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	241	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	299	Knowledge delta
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	1	Spec Pack: Workspace Settings > Customize > Recipient Lists
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	21	0. Scope
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	26	1. Requirement baseline
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	43	2. UI inventory
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	80	2B. Impacted areas (rule impacted-areas, bundle scan bước 5b)
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	100	3. Behavior (hành động -> kết quả), build 1250
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	144	3B. CRUD matrix
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	154	4. Business logic and rules
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	167	5. UX / layout
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	170	6. Open questions (gửi BA)
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	190	7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	209	8. Coverage checklist
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	214	9. Test case candidates
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	239	10. QA knowledge
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	250	Appendix P: probe results (2026-12-01, build 5.0.0.1250, QA)
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	262	Knowledge delta
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
