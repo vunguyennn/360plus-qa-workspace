@@ -2,6 +2,7 @@
 # Header: ## Priority | Type | Title ; R/C/I/U = Test Data fields ; S = step ; E = expected
 # Note keys: Src AE Ph B DS Rd AS AR SR CL Q X Sc
 # Automation scope (user 2026-11-30, pack K7): automation tests the web UI only and has no device; player cases are Manual.
+# R3 (2026-12-01, build 5.0.0.1250 pack refresh): scope = Settings > General > Media Player UI only (user 2026-12-01: automation cannot check device/live streams). Retired from R2: live-player group (old 017-022) and SRA panel case (old 024, out of scope). Added: expand/collapse, reload with unsaved change, Cancel writes no audit row. IDs are renumbered; old to new mapping is in the Open Questions file.
 PREFIX: TC-MEDIA-
 SPEC: Media_Player_SpecPack.md
 TOKEN: {ISO} = Isolated test workspace (for example the blank test workspace "vublankv40"); the switch is workspace-wide, so do not Save it on the shared QA workspace while others test streams.
@@ -53,6 +54,33 @@ AS: Yes
 AR: Switch testid workspace-settings-general-media-player-webrtc-toggle and button testids are listed (U2-U4); absence of buttons is a deterministic DOM count.
 CL: None - read-only
 X: Label "Ultra Low Latency" replaces the old "Enable WebRTC" (Task 103378, R3 superseded). Observed on 5.0.0.1240.
+## Low | UI | Verify clicking the Media Player header expands and collapses the panel and only one General panel stays open
+R: Not applicable - read-only UI.
+C: QA workspace, Settings > General, all panels collapsed on arrival.
+I: None.
+U: Cleanup: None - read-only.
+S: Click "Settings" in the application navigation.
+S: Click "General" in the Settings menu.
+S: Click the "Media Player" panel header.
+S: Look at the Media Player panel.
+S: Click the "Media Player" panel header again.
+S: Look at the Media Player panel.
+S: Click the "Media Player" panel header, then click the "Naming Convention" panel header.
+S: Look at the Media Player and Naming Convention panels.
+E: 1. After step 5 the Media Player panel is expanded and shows the "Ultra Low Latency" switch.
+E: 2. After step 7 the Media Player panel is collapsed and the switch is not shown.
+E: 3. After step 9 the Media Player panel is collapsed and only the Naming Convention panel is expanded.
+Src: U1, R2, B2, B6 | sec 1, sec 2, sec 3
+AE: 1=U1,B2; 2=U1,R2; 3=B6
+Ph: 1
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Panel expanded class and switch visibility are DOM checks after each header click; no Save is made.
+CL: None - read-only.
+X: Derivation: Task 102531 (R2) specifies an Expansion Panel, whose header click toggles it; expand (B2) and the accordion close when another panel opens (B6) were observed on 5.0.0.1240; collapse by a second click on the same header was not probed separately (not a clarification: standard expansion-panel behaviour).
+Sc: Direct impact
 
 @@ Media Player panel - Default value: the rows below contain the Default value test cases (switch state on a workspace where Media Player was never saved)
 
@@ -193,6 +221,30 @@ AR: In-app navigation and switch state are deterministic; the warning expectatio
 Q: Q-002
 CL: None; nothing saved.
 X: Silent loss of an unsaved change is a defect candidate, kept open as Q-002, not an approved result.
+
+## Medium | Functional | Verify reloading the page with an unsaved change shows the saved value
+R: Not applicable - setting not saved.
+C: Settings > General > Media Player, saved value recorded before step 1.
+I: Switch = opposite of the saved value; browser reload (F5) without Save.
+U: Cleanup: None; the unsaved change is discarded by the reload.
+S: @mp
+S: Click the "Ultra Low Latency" switch once.
+S: Reload the browser tab (F5).
+S: @mp
+S: Look at the switch and the panel buttons.
+E: 1. The switch shows the saved value recorded before step 1.
+E: 2. No "Cancel" and no "Save" button is shown.
+Src: B3, L4 | sec 3, sec 4
+AE: 1=B3,L4; 2=B3,L4
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Reload and switch state are UI actions and a DOM check; no Save is made, so the shared setting is not changed.
+CL: None; nothing saved.
+X: Derivation: a change is saved only by "Save" (L4) and the toggle sends no save request (B3, observed 5.0.0.1240), so a reload reads the saved value from the server. Reload with an unsaved change was not probed separately.
+Sc: Direct impact
 
 @@ Media Player panel - Save: the rows below contain the Save test cases (Save Off to On, Save On to Off, Save feedback, Save failure)
 
@@ -395,158 +447,31 @@ CL: None; the value did not change; confirm after reload.
 X: Clarification: Q-001 answered by observation (ANSWERED-OBS) on 5.0.0.1240, 2026-11-30: the Save still sends the setting to the server (HTTP 204) but no audit row is written (same as Devices panel B48). Not BA-approved.
 Sc: Direct impact
 
-@@ Media Player - Live player (device): the rows below contain the Live player test cases (WebRTC with the switch On, HLS with the switch Off, RTMP camera, Firefox, Live Link, change while a stream is open); Manual only, they need a device or live stream
 
-## High | Functional | Verify an RTMP camera stream plays when "Ultra Low Latency" is On
-R: Camera; an RTMP camera with a live source in the isolated workspace (To be prepared).
-C: {ISO} Saved value On; Chrome.
-I: None.
-U: Needs a device: camera with a live RTMP source. Out of scope for automation (UI only, no device). {REST}
-S: Click "Manage" in the application navigation.
-S: Click "Devices".
-S: Click the prepared RTMP camera in the Devices list.
-S: Wait until the Overview player starts.
-E: 1. The live video of the camera plays in the Overview player; no "Waiting for stream to start." or "Unable to connect. Try refreshing the page." message stays shown.
-Src: R8, 158885, S3 | sec 1, sec 2B, sec 7
-AE: 1=R8,158885
+## Medium | Functional | Verify Cancel after changing the switch writes no audit row
+R: Setting; Media Player "Ultra Low Latency" in the isolated workspace.
+C: {ISO} Count the "Media Player" audit rows before step 1.
+I: Switch clicked once, then Cancel.
+U: Cleanup: None; Cancel discards the change.
+S: @mp
+S: Click the "Ultra Low Latency" switch once.
+S: Click "Cancel".
+S: @aud
+S: Count the new rows since step 1.
+E: 1. No new "Media Player" audit row is listed (row count unchanged).
+Src: B3, B5, R5 | sec 3, sec 1
+AE: 1=B3,B5,R5
 Ph: 4
-B: D
+B: DQ
 DS: Defined
 Rd: Setup pending
-AS: No
-AR: Needs a live camera source and visual judgement of playback; the automation team has no device (pack K7).
-SR: Priority High; bug 158885 showed RTMP cameras could not be viewed after enabling Ultra Low Latency; that blocks live monitoring.
-CL: Restore the recorded switch value; no camera data is changed.
+AS: Yes
+AR: Audit row count before and after is deterministic when no other session edits the workspace.
+CL: None; nothing saved.
+X: Derivation: R5 audits each Edit, Cancel saves nothing (B3 no request, B5 restore), so no Edit Record is expected; not probed directly in the audit grid.
 Sc: Direct impact
 
-## High | Functional | Verify Device overview and Collect detail both play a live stream by WebRTC when the switch is On
-R: Device; a smartphone running the 360 Collect app streaming video in the isolated workspace (To be prepared).
-C: {ISO} Saved value On; Chrome.
-I: None.
-U: Needs a device streaming live video. Out of scope for automation. {REST}
-S: Start a video stream from the prepared smartphone.
-S: Click "Manage" in the application navigation.
-S: Click "Devices".
-S: Click the prepared smartphone in the Devices list.
-S: Look at the stream player on the Overview tab.
-S: Open the Collect of this stream from the device's Collects tab.
-S: Look at the stream player of the Collect detail.
-E: 1. The Overview player plays the stream by WebRTC.
-E: 2. The Collect detail player plays the same stream by WebRTC.
-E: 3. NEEDS CLARIFICATION: Q-008 - which visible indicator tells a tester that the player uses WebRTC rather than HLS.
-Src: R1, R7, 102618, S5, S6 | sec 1, sec 2B, sec 7
-AE: 1=R7,102618; 2=R7,102618; 3=Q-008
-Ph: 4
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: No
-AR: Needs a live stream from a device and a way to see the player type; not available to automation.
-Q: Q-008
-SR: Priority High; bug 102618 found Device overview and Collect detail using different players with the switch On.
-CL: Stop the stream; restore the recorded switch value.
-Sc: Direct impact
-
-## High | Functional | Verify Device overview and Collect detail both play a live stream by HLS when the switch is Off
-R: Device; a smartphone running the 360 Collect app streaming video in the isolated workspace (To be prepared).
-C: {ISO} Saved value Off; Chrome.
-I: None.
-U: Needs a device streaming live video. Out of scope for automation. {REST}
-S: Start a video stream from the prepared smartphone.
-S: Click "Manage" in the application navigation.
-S: Click "Devices".
-S: Click the prepared smartphone in the Devices list.
-S: Look at the stream player on the Overview tab.
-S: Open the Collect of this stream from the device's Collects tab.
-S: Look at the stream player of the Collect detail.
-E: 1. The Overview player plays the stream by HLS.
-E: 2. The Collect detail player plays the same stream by HLS.
-E: 3. NEEDS CLARIFICATION: Q-008 - which visible indicator tells a tester that the player uses HLS rather than WebRTC.
-Src: R1, R7, 102647, S5, S6 | sec 1, sec 2B, sec 7
-AE: 1=R7,102647; 2=R7,102647; 3=Q-008
-Ph: 4
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: No
-AR: Needs a live stream from a device; not available to automation.
-Q: Q-008
-SR: Priority High; Off is the documented fallback (R1) and bug 102647 found Collect detail still on WebRTC with the switch Off.
-CL: Stop the stream; restore the recorded switch value.
-Sc: Direct impact
-
-## Medium | Functional | Verify Firefox plays a live stream by HLS even when the switch is On
-R: Device or camera with a live stream in the isolated workspace (To be prepared).
-C: {ISO} Saved value On; Firefox.
-I: None.
-U: Needs a live stream and Firefox. Out of scope for automation. {REST}
-S: Open the isolated workspace in Firefox.
-S: Click "Manage" in the application navigation.
-S: Click "Devices".
-S: Click the prepared device in the Devices list.
-S: Look at the stream player on the Overview tab.
-E: 1. The stream plays by HLS in Firefox.
-E: 2. NEEDS CLARIFICATION: Q-008 - visible indicator of the player type.
-Src: R6, 101670, S9 | sec 1, sec 2B
-AE: 1=R6,101670; 2=Q-008
-Ph: 4
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: No
-AR: Needs a live stream and a second browser; not available to automation.
-Q: Q-008
-CL: Restore the recorded switch value.
-Sc: Direct impact
-
-## Medium | Functional | Verify a shared Live Link stream follows the Media Player setting
-R: Device with a live stream and a Live Link to it in the isolated workspace (To be prepared).
-C: {ISO} Saved value On.
-I: None.
-U: Needs a device stream and an approved Live Link recipient; no Send in this case unless the QA lead approves one recipient. Out of scope for automation. {REST}
-S: Click "Manage" in the application navigation.
-S: Click "Live Links".
-S: Open the prepared Live Link of the streaming device.
-S: Look at the stream player.
-E: 1. NEEDS CLARIFICATION: Q-009 - whether the Live Link player follows "Ultra Low Latency" (WebRTC when On, HLS when Off).
-Src: S7, Q-009 | sec 2B, sec 6
-AE: 1=S7,Q-009
-Ph: 4
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: No
-AR: Needs a live stream and a Live Link; not available to automation.
-Q: Q-009
-CL: Restore the recorded switch value; expire the prepared Live Link if it was created for this case.
-Sc: Direct impact
-
-## Low | Functional | Verify what happens to an open live stream when the switch is changed and saved
-R: Device with a live stream in the isolated workspace (To be prepared).
-C: {ISO} Two browser windows: window A shows the device Overview player; window B shows Settings > General.
-I: Switch = opposite of the saved value, Save in window B.
-U: Needs a live stream. Out of scope for automation. {REST}
-S: In window A, open the device Overview and wait until the stream plays.
-S: In window B, click "Settings" in the application navigation.
-S: Click "General" in the Settings menu.
-S: Click the "Media Player" panel header.
-S: Click the "Ultra Low Latency" switch once.
-S: Click "Save".
-S: Look at the player in window A for 30 seconds.
-E: 1. NEEDS CLARIFICATION: Q-006 - whether the player in window A switches immediately or only after the player is reopened.
-Src: Q6 | sec 2B, sec 6
-AE: 1=Q-006
-Ph: 6
-B: NV
-DS: Needs clarification
-Rd: Setup pending
-AS: No
-AR: Needs a live stream and judgement of the player; not available to automation.
-Q: Q-006
-CL: Restore the recorded switch value.
-Sc: Direct impact
-
-@@ Media Player - Access and workspaces: the rows below contain the Access and workspaces test cases (role without Settings rights, panel on SRA workspace, value kept per workspace)
+@@ Media Player - Access and workspaces: the rows below contain the Access and workspaces test cases (role without Settings rights, value kept per workspace)
 
 ## Medium | Permission | Verify a user whose role does not allow editing Settings cannot change "Ultra Low Latency"
 R: User; restricted QA account prepared by the QA lead (To be prepared).
@@ -567,28 +492,6 @@ AS: Partial
 AR: UI-only check once a restricted account exists; the expected state waits for Q-007.
 Q: Q-007
 CL: None - read-only.
-
-## Low | UI | Verify the Media Player panel is present on an SRA workspace
-R: Not applicable - read-only UI.
-C: SRA workspace "QASRA", Settings > General.
-I: None.
-U: Access to the SRA workspace. Cleanup: None - read-only.
-S: Open the SRA workspace in the browser.
-S: Click "Settings" in the application navigation.
-S: Click "General" in the Settings menu.
-S: Look at the panel list.
-E: 1. A "Media Player" panel is listed.
-E: 2. Clicking its header shows the "Ultra Low Latency" switch.
-Src: S11, U1 | sec 0, sec 2B
-AE: 1=S11; 2=S11,U2
-Ph: 3
-B: O
-DS: Defined
-Rd: Setup pending
-AS: Yes
-AR: Panel presence is a DOM check in another workspace URL.
-CL: None - read-only.
-X: Observed on QASRA build 1224 (Devices Spec Pack B63); the switch state there was not read. Re-verify on current build. Track, Collect and AFP workspaces are not covered (no access listed in the pack).
 
 ## Medium | Functional | Verify a Save in one workspace does not change "Ultra Low Latency" in another workspace
 R: Setting; Media Player in the isolated workspace and in the QA workspace.

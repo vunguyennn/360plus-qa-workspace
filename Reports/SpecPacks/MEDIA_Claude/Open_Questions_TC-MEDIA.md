@@ -19,3 +19,20 @@ Q-003 (pack Q3, per-camera WebRTC switch mentioned in bug 161084) has no case of
 ## Round 2 (2026-11-30)
 Probe on the blank workspace, build 5.0.0.1240, pack section 2E (P6-P11). Workbook `TC-MEDIA_Media_Player_Test_Cases_R2.xlsx`, IDs kept.
 Revised: TC-MEDIA-006 (Defined, observed), 011 (no-toast observed, need still Q-005), 012 (note: failure not probed), 015 (Defined, R5), 016 (Defined, observed). Unchanged: 007, 008 (Q-002 kept).
+
+## Round 3 (2026-12-01)
+Scope change by the user (2026-12-01): automation cannot check device or live streams, so the suite covers **Settings > General > Media Player UI only** (switch, Save/Cancel, persistence, Audit, role, per-workspace value). Spec Pack refreshed on build 5.0.0.1250 (section 2F). Workbook `TC-MEDIA_Media_Player_Test_Cases_R3.xlsx`: 21 cases, validator 39/39. No UI probe ran for this round (test case request = write only).
+
+**Retired from R2 (not rewritten):** live-player group, old 017-022 (RTMP camera, WebRTC, HLS, Firefox, Live Link, change during an open stream) and old 024 (SRA workspace panel; other workspace types are out of scope by user rule 2026-12-01). They stay in R2 for history; the Spec Pack keeps the player surfaces S12-S18 as NOT PROBED / manual.
+**Added (3, derived from observed behaviour, Basis DQ):** 003 expand/collapse and accordion, 010 reload with an unsaved change shows the saved value, 019 Cancel writes no audit row.
+
+**IDs are renumbered.** Old to new: 001-002 -> 001-002; (new 003); old 003 -> 004; old 004-008 -> 005-009; (new 010); old 009-012 -> 011-014; old 013-016 -> 015-018; (new 019); old 023 -> 020; old 025 -> 021.
+
+| Q | Status in R3 | Affected cases (R3 IDs) |
+|---|---|---|
+| Q-001 | ANSWERED-OBS (unchanged) | 007, 018 |
+| Q-002 | OPEN for BA (unchanged) | 008, 009 |
+| Q-004 | ANSWERED-OBS (unchanged); 1250 re-check: 2 of 2 Saves audited (pack P17) | 017 |
+| Q-005 | Success: ANSWERED-OBS no toast (also 0 toasts on 1250, pack P16); need for a toast and failure behaviour OPEN | 013, 014 |
+| Q-007 | OPEN | 020 |
+| Q-006, Q-008, Q-009 | OUT OF SCOPE for this suite (live player, no device); kept in the Spec Pack | none |
