@@ -2151,18 +2151,18 @@ Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	41	2. UI inventory
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	53	2B. Impacted areas
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	74	3. Behavior
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	102	3B. CRUD matrix
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	115	4. Business logic and rules
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	124	5. UX / layout
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	127	6. Open questions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	141	7. Known bugs / exclusions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	152	8. Coverage checklist
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	155	9. Test case candidates
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	184	10. QA knowledge
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	195	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	214	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	235	Knowledge delta
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	76	3. Behavior
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	108	3B. CRUD matrix
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	121	4. Business logic and rules
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	130	5. UX / layout
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	133	6. Open questions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	148	7. Known bugs / exclusions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	159	8. Coverage checklist
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	162	9. Test case candidates
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	191	10. QA knowledge
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	202	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	221	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	248	Knowledge delta
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
