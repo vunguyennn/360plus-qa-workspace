@@ -23,3 +23,8 @@ Export file content (needs download approval), role/permission behaviour (needs 
 - Two smartphones plus user plus email save without error (bug 162356 path). Smartphone "A50 Protect (FB)" shows an empty Count.
 - Blank workspace (factory): empty state "No recipient lists / New Recipient List", Search and Export disabled, page size 10, no sort, Include all off, Role picker 5 options, Smartphone 0, All Workspace Users Count 1; Created and the date filter use the workspace format (MM/dd/yyyy there, yyyy/MM/dd on QA). After saving, the "All Workspace Smartphones" row is labelled "All Devices" on reopen or copy (Q17).
 - Favorites bar, Smart Search > Show Favorites and Home > Recently Visited all show "Recipient Lists" (bug 162275 path fixed); sub-path text omits "Customize".
+
+## Round 3 additions (OBSERVED 5.0.0.1250, QA, 2026-12-01)
+- Name limit: 500 characters saves, 501 returns HTTP 400 with no message. Renaming a list used by a Template updates the name in the Template; Deactivating it changes nothing in the Template or its Review (Q23).
+- Template row for an "All Devices 315" list shows Count 1725 while Review says Total Selected 315 (Q22).
+- Security Role picker lists 20 roles and does not load more on scroll; typing searches the rest (fuzzy). User or AD Group picker: 32 users with empty query, typing "group" finds AD Groups; AD Group "AD Group 10" Count 3, Contact becomes a GUID after save and reopen (Q24).

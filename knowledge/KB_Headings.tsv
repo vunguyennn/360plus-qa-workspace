@@ -1136,6 +1136,7 @@ knowledge/Recipient_Lists_UI_Notes.md	5	Rules and behaviour (OBSERVED)
 knowledge/Recipient_Lists_UI_Notes.md	14	DIFFERS
 knowledge/Recipient_Lists_UI_Notes.md	17	Not probed
 knowledge/Recipient_Lists_UI_Notes.md	20	Round 2 additions (OBSERVED 5.0.0.1250, QA + blank workspace, 2026-12-01)
+knowledge/Recipient_Lists_UI_Notes.md	27	Round 3 additions (OBSERVED 5.0.0.1250, QA, 2026-12-01)
 knowledge/Reports_Analytics_UI_Notes.md	1	Reports & Analytics — QA notes (Chat, Device Forward, Split View, breadcrumbs, exports)
 knowledge/Reports_Analytics_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
 knowledge/Reports_Analytics_UI_Notes.md	13	Tester notes from the suite (unverified)
@@ -2261,16 +2262,16 @@ Reports/SpecPacks/Recipient_Lists_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Recipient_Lists_SpecPack.md	43	2. UI inventory
 Reports/SpecPacks/Recipient_Lists_SpecPack.md	80	2B. Impacted areas (rule impacted-areas, bundle scan bước 5b)
 Reports/SpecPacks/Recipient_Lists_SpecPack.md	100	3. Behavior (hành động -> kết quả), build 1250
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	156	3B. CRUD matrix
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	166	4. Business logic and rules
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	181	5. UX / layout
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	184	6. Open questions (gửi BA)
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	209	7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	228	8. Coverage checklist
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	233	9. Test case candidates
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	258	10. QA knowledge
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	269	Appendix P: probe results (2026-12-01, build 5.0.0.1250, QA)
-Reports/SpecPacks/Recipient_Lists_SpecPack.md	282	Knowledge delta
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	162	3B. CRUD matrix
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	172	4. Business logic and rules
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	187	5. UX / layout
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	190	6. Open questions (gửi BA)
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	218	7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	237	8. Coverage checklist
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	242	9. Test case candidates
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	267	10. QA knowledge
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	278	Appendix P: probe results (2026-12-01, build 5.0.0.1250, QA)
+Reports/SpecPacks/Recipient_Lists_SpecPack.md	292	Knowledge delta
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
