@@ -20,6 +20,7 @@ Workspace Settings > Customize > Reports > Exports (`/aware/workspace-settings/c
 - Read files with Excel COM (`$ws.Cells.Item(1,1).Text`); parsing the sheet XML by hand scrambles shared/inline strings.
 
 ## Date Range value (reference = Action Alerts)
+> SUPERSEDED 2026-12-01 (build 5.0.0.1248, Alerts_Settings_SpecPack P43): Action Alerts export Month now prints `Date Range: 2026/11/01 12:00 AM - 2026/11/30 11:59 PM` (workspace format yyyy/MM/dd hh:mm AM/PM, end 11:59 PM, not 22:59); Action Alerts CSV is UTF-8 with the column headings in row 1 (no header block). Table below is the build 907 observation.
 Format `dd/MM/yyyy HH:mm - dd/MM/yyyy HH:mm`, workspace time (EST).
 | UI preset | Header value |
 |---|---|

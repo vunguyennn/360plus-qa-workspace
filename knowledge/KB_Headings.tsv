@@ -915,9 +915,9 @@ knowledge/Excel_Export_Header.md	5	Setting
 knowledge/Excel_Export_Header.md	11	Toggle to header-line mapping (verified 2026-10-22, Action Alerts export)
 knowledge/Excel_Export_Header.md	17	File layout when ON
 knowledge/Excel_Export_Header.md	22	Date Range value (reference = Action Alerts)
-knowledge/Excel_Export_Header.md	38	Report/List Name values
-knowledge/Excel_Export_Header.md	41	UI notes (not export bugs, unreported)
-knowledge/Excel_Export_Header.md	45	How to test an export quickly
+knowledge/Excel_Export_Header.md	39	Report/List Name values
+knowledge/Excel_Export_Header.md	42	UI notes (not export bugs, unreported)
+knowledge/Excel_Export_Header.md	46	How to test an export quickly
 knowledge/Export_Project_Data_UI_Notes.md	1	Export Project Data (story 160235) — QA notes
 knowledge/Export_Project_Data_UI_Notes.md	5	Rules (SOURCE, ADO)
 knowledge/Export_Project_Data_UI_Notes.md	12	Tester notes (unverified)
@@ -1540,6 +1540,8 @@ Reports/SpecPacks/Alerts_Settings_SpecPack.md	271	Phụ lục P2 — Probe vòng
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	291	Knowledge delta bổ sung (vòng 2)
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	296	Phụ lục P3 — Probe vòng 3 (2026-12-01, build 5.0.0.1248, QA URL): bundle scan, surface scan, save rồi đổi setting
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	316	Knowledge delta bổ sung (vòng 3)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	321	Phụ lục P4 — Probe vòng 3b (2026-12-01, build 5.0.0.1248): Export, Info Alerts, Insights, Dashboards
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	330	Knowledge delta bổ sung (vòng 3b)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
