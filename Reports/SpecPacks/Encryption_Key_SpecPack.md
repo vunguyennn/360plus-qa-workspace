@@ -6,12 +6,12 @@
 |---|---|
 | Owner | Claude (QA) |
 | Reviewer | Vu Nguyen |
-| Date | 2026-11-30 |
-| Build (Avatar > About) | Vòng 1-2: 5.0.0.1238. Vòng 3: 5.0.0.1240 (build QA đổi trong ngày; đọc lại khi kết thúc vòng 3). Đều ghi trong `Workspace\QA_Build_Version.md` |
+| Date | 2026-11-30 (vòng 1-5); 2026-12-01 (vòng 6, rà soát theo skill qa-specpack-author đã sửa) |
+| Build (Avatar > About) | Vòng 1-2: 5.0.0.1238. Vòng 3-5: 5.0.0.1240. **Vòng 6 (2026-12-01): 5.0.0.1250** (đọc ở Avatar > About trên blank v40; các kết quả ghi 1238/1240 chưa chạy lại toàn bộ). Đều ghi trong `Workspace\QA_Build_Version.md` |
 | Environment | https://qaweb360plus.360awareqa.com/ (QA, workspace dùng chung, chỉ đọc + nhập cục bộ) và workspace trống https://vublankv40.360awareqa.com/ (vòng 2, 2026-11-30, build 1238, Save thật; **blank hiện đã có key, xem K5 và RESIDUE**) |
 | Account / role used | "Vu Nguyen Testing User 23" |
 | Related ADO items | Task 139193 (FE) + 139195 (BE) "KMI-15806 Workspace Settings > General > Encryption Key", parent Story 139062 "KMI-15760 Device Forward > Remote Server". Bug 139251, 139256, 139275, 139298, 139299, 139301, 139316, 139720, 139802, 139803, 163645. Task 153940 (PLUS-3185). Bug template/report: 156713-156894, 158368, 158396 |
-| Status | Draft, chờ Vu Nguyen review. Vòng 1: QA chỉ đọc. Vòng 2: Save/CRUD thật trên blank (mục 3B, B13-B21). Vòng 3 (QA, chỉ đọc): đủ 14 template, giá trị và sort report, tab Setup, layout đo (P17-P21). Vòng 4 (blank 1240, Vu cho phép): Forward Device Activate thật với Workspace Default và Custom (B23-B29). Vòng 5 (workspace mới vublankv41 chưa có key, 1240): Forward Device khi chưa có key (B30-B32). Còn NOT PROBED: đổi key khi forward đang chạy (Q5), Security Roles, export, workspace types khác, Save lỗi server, tab Setup trên Landguard RF có key. fr/ar: bỏ theo yêu cầu Vu (2026-11-30) |
+| Status | Draft, chờ Vu Nguyen review. Vòng 1: QA chỉ đọc. Vòng 2: Save/CRUD thật trên blank (mục 3B, B13-B21). Vòng 3 (QA, chỉ đọc): đủ 14 template, giá trị và sort report, tab Setup, layout đo (P17-P21). Vòng 4 (blank 1240, Vu cho phép): Forward Device Activate thật với Workspace Default và Custom (B23-B29). Vòng 5 (workspace mới vublankv41 chưa có key, 1240): Forward Device khi chưa có key (B30-B32). Vòng 6 (blank v40, 1250, theo skill mới): quét bundle tìm mọi surface dùng key (P28), New Tracker và tab Setup Landguard (key thiết bị, B34-B36), probe "save rồi đổi key workspace" A -> B -> A (B37-B40), thử lỗi Save bằng key 10000 ký tự (B41). Còn NOT PROBED: Security Roles bằng user thật, export, Save lỗi server (không giả lập được), Cancel khi workspace chưa có key. **OUT OF SCOPE (user rule 2026-12-01)**: workspace type ngoài 360 Plus (SRA/QASRA, AFP, Track, Protect), localization fr/ar, thiết bị Emitter/Receiver/Sensor Kit |
 | Suggested ID prefix | TC-ENCKEY- |
 | Attached files | Không có (probe bằng DOM text, không lưu ảnh) |
 
@@ -19,8 +19,8 @@ Tag: `[UI <build>]` đã thấy · `[REQ ADO nnn]` có trong ADO · `[GUESS]` su
 Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed); **đọc lại live trước khi loại trừ hoặc báo bug**.
 
 ## 0. Scope
-- Panel **Encryption Key** trong Settings > General, các surface dùng key này (Device Forward Remote Server: template, dialog Forward Device, report). Workspace types: QA (Plus) đã quét; SRA/QASRA không có panel (theo pack Devices B63, [UI 1224]); AFP, Track, Protect chưa quét.
-- Ngoài phạm vi: nội dung và giải mã dữ liệu forward phía server, "Exports & Downloads" (mật khẩu file, tính năng khác, xem Q8).
+- Panel **Encryption Key** trong Settings > General, các surface dùng key này (Device Forward Remote Server: template, dialog Forward Device, report). Chỉ 360 Plus (QA và blank). Workspace type khác (SRA/QASRA, AFP, Track, Protect): **OUT OF SCOPE (user rule 2026-12-01)**, không probe, không viết case.
+- Ngoài phạm vi: localization fr/ar và thiết bị Emitter/Receiver/Sensor Kit (user rule 2026-12-01), nội dung và giải mã dữ liệu forward phía server, "Exports & Downloads" (mật khẩu file, tính năng khác, xem Q8).
 
 ## 1. Requirement baseline
 | ID | Statement | Source | Tag |
@@ -35,7 +35,7 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed); 
 | R8 | Workspace chưa có key: Forward Remote Server với "AES256 Workspace Default" không được kích hoạt, phải báo lỗi; với "AES256 Custom"/"None" thì không báo lỗi. | Bug 139298, 139316 | [REQ ADO 139298] |
 | R9 | Forward Remote Server "AES256 Custom": Activate bị disable khi key trống hoặc ít hơn 64 ký tự hex. | Bug 139301, 139802 | [REQ ADO 139301] |
 | R10 | Chọn Encryption khác phải đủ giá trị "Every Fix" và "10 Seconds" ở Frequency. | Bug 139803 | [REQ ADO 139803] |
-| R11 | Mô tả panel tiếng Pháp phải dịch "Device Forward" (thành "transfert de périphériques"). | Bug 163645 | [REQ ADO 163645] |
+| R11 | ~~Mô tả panel tiếng Pháp phải dịch "Device Forward"~~ **OUT OF SCOPE (user rule 2026-12-01, localization)**; giữ làm tham chiếu, không viết case. | Bug 163645 | [REQ ADO 163645] |
 | R12 | Template Device Forward: cột Encryption và Encryption Key; Encryption bắt buộc với Remote Server; không lưu được "AES256 Workspace Default" khi workspace chưa có key; key không hợp lệ phải disable Save; cột Encryption/Maintain Connection trống với Email/Web Service. | Bug 156713, 156721, 156723, 156733, 156736, 156737 | [REQ ADO 156737] |
 | R13 | Report Device Forward: cột Encryption đúng giá trị, không sort được. | Bug 158368, 158396 | [REQ ADO 158396] |
 | R14 | Thiết bị dùng Encryption Key phải luôn hiện tab Setup (kể cả Landguard RF). | Task 153940 | [REQ ADO 153940] |
@@ -50,7 +50,7 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed); 
 | U5 | Save | button | workspace-settings-general-encryption-key-save-button | Không có trong DOM khi form sạch | Có khi dirty; **enable chỉ khi giá trị >= 64 ký tự và toàn hex** (B4) | [UI 1238] |
 | U6 | Lỗi bắt buộc "AES256 Encryption Key is required." | mat-error | | | Khi xóa trống (khi đó Cancel và Save đều biến mất khỏi DOM) | [UI 1238] |
 | U7 | Helper text "Key must be 64 hexadecimal characters." | mat-hint | | | Khi giá trị **có ký tự không phải hex** (mọi độ dài); **không hiện** với chuỗi hex ngắn (1, 63 ký tự) | [UI 1238] |
-| U8 | Chuỗi i18n | `/assets/i18n/settings/general/{en,fr,ar}.json` khóa `encryptionKey` | | 4 chuỗi: tiêu đề, description, aes256EncryptionKey, hint. fr: "Clé de cryptage" / "Gérer la clé de chiffrement pour le transfert de périphériques" (đã sửa, bug 163645) / "Clé de cryptage AES256" / "La clé doit comporter 64 caractères hexadécimaux." ; ar có đủ 4 chuỗi. Không có chuỗi toast thành công/lỗi | | [UI 1238] |
+| U8 | Chuỗi i18n (chỉ đọc en.json lấy nhãn chính xác; fr/ar OUT OF SCOPE) | `/assets/i18n/settings/general/en.json` khóa `encryptionKey` | | 4 chuỗi: tiêu đề, description, aes256EncryptionKey, hint. Không có chuỗi toast thành công/lỗi | | [UI 1238] |
 
 ## 2B. Impacted areas (rule impacted-areas)
 | ID | Surface | Hiển thị / dùng key thế nào | Probe status | Bug liên quan | Nhóm test case |
@@ -58,16 +58,18 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed); 
 | S1 | Settings > General > Encryption Key (panel) | Nhập, lưu, hiển thị key | Đã quét (QA 1238) + Create/Update/Save thật trên blank 1238 (B13-B17) | 139251, 139256, 139275, 139299, 139720, 163645 | A |
 | S2 | Settings > Templates > Device Forward (list) | Cột Encryption và Encryption Key; 14 template: 7 Email, 3 Web Service, 4 Remote Server. Cả 4 Remote Server có Encryption = "None", cột Encryption Key trống; Email/Web Service để trống 2 cột. QA **không có template AES256 Custom hay Workspace Default** (dữ liệu Custom/Default chỉ thấy trên blank, B18-B20) | Đã quét đủ 14 template qua các trang, page size không đổi (QA 1240, vòng 3, P17) | 156713, 156721, 156723, 156772 | B |
 | S3 | Settings > Templates > Device Forward > New (dialog Detail) | Remote Server: Server, Port, Maintain Connection, **Encryption** (mặc định None; None / AES256 Custom / AES256 Workspace Default), Format, Frequency (mặc định 1 Minute). AES256 Custom thêm "Encryption Key" bắt buộc ("Encryption Key is required."); Workspace Default không có field | QA: quét tới Cancel. Blank 1238: Save thật 2 template (B18-B20), đã xóa, list về 0 | 156733, 156736, 156737, 156765, 156769, 156866, 156894 | C |
-| S4 | Manage > Devices > Quick Actions > Device Forward (dialog) | Cùng 3 lựa chọn Encryption khi chọn Remote Server; Custom có field key; Activate disable khi Server/Port/Maintain Connection trống | QA: quét tới Cancel. **Blank 1240 (vòng 4): Activate thật** 3 forward trên Tracker `AI_QA_TEST_ENCKEY_FWD_TRK` (Workspace Default; Custom key không hex; Custom 64 hex), reopen, report, audit, Deactivate (B23-B29). Trường hợp workspace **chưa có key** vẫn NOT PROBED (không còn workspace nào chưa có key) | 139298, 139301, 139316, 139802, 139803 | D |
+| S4 | Manage > Devices > Quick Actions > Device Forward (dialog) | Cùng 3 lựa chọn Encryption khi chọn Remote Server; Custom có field key; Activate disable khi Server/Port/Maintain Connection trống | QA: quét tới Cancel. **Blank 1240 (vòng 4): Activate thật** 3 forward trên Tracker `AI_QA_TEST_ENCKEY_FWD_TRK` (Workspace Default; Custom key không hex; Custom 64 hex), reopen, report, audit, Deactivate (B23-B29). Workspace **chưa có key**: đã probe vòng 5 (v41, B30-B32). **Vòng 6 (blank 1250): save rồi đổi key workspace A -> B -> A, forward đang Active (B37-B39)** | 139298, 139301, 139316, 139802, 139803 | D |
 | S5 | Reports & Analytics > Device Forward (report) | Cột Encryption (không có cột key); 2 dòng: TestIncomingGG (Tracker, Remote Server) = "None", Na new 179 (Smartphone, Email) = trống. Header Encryption **không sort được** (không có aria-sort, click 3 lần thứ tự không đổi), các cột khác có aria-sort; khớp R13 | Đã quét giá trị và sort (QA 1240, vòng 3, P18). Giá trị AES256 Custom / Workspace Default trên report **NOT PROBED** (QA không có forward dùng 2 loại này) | 158368, 158396 | E |
 | S6 | Export template Device Forward (nút Export ở S2) | Cột Encryption/Frequency/Delivery trong file | **NOT PROBED**: cần duyệt tải file (skill qa-export-verify) | 156758 | F |
-| S7 | Device detail > tab Setup (PLUS-3185) | Task 153940 nói về **key riêng của thiết bị** (Landguard RF tracker, `isLandguardRfTracker`; SETargets trả trường `encryptionKey`, group `hasEncryptionKey`), **không phải** key của panel workspace. Tracker TestIncomingGG có tab Overview/Command/Config/Log; Smartphone Na new 179 có Overview/Command/Config/Log/Collects/Files; không có Setup và không có chữ "encrypt" ở Overview/Config | Đã đọc 2 thiết bị (QA 1240, vòng 3, P19). Tab Setup trên Landguard RF có key **NOT PROBED**: QA không có thiết bị loại này (task nhắc thiết bị "Summit" ở workspace devicetesting). Đề nghị tách khỏi suite panel (Q13) | 153940 | G |
+| S7 | Device detail > tab Setup (PLUS-3185) | Task 153940: **key riêng của thiết bị** (Landguard RF), **không phải** key panel workspace. Bundle: tab Setup hiện khi `hasEncryptionKey` hoặc model 30198 (`se-setup-device`, `app-device-setup`). QA: Tracker 106554 và Smartphone 107349 không có Setup. **Blank 1250 (vòng 6)**: Tracker Landguard B30 tạo với Encryption Key 32 hex -> có tab Setup, ô Encryption Key hiện **chữ rõ** đúng giá trị đã nhập, độc lập với key workspace (B34-B36) | Đã probe (QA 1240 P19; blank 1250 P29). Model 30198 (RF) chưa xác định: B60/B62/B63R RF không có ô Encryption Key khi tạo. Đề nghị suite Devices giữ, không thuộc suite panel (Q13) | 153940 | G |
 | S8 | Reports > Audit Logs > Record Management | Mỗi Save key ghi 1 "Edit Record", entity "Settings > Encryption Key", Additional Information chứa key cũ và key mới **ở dạng rõ, đủ độ dài** (B21); tạo template ghi "Create Record" không có key | Đã quét trên blank (1238) | — | H |
-| S9 | Security Roles (quyền sửa panel) | Ai xem/sửa Encryption Key | **NOT PROBED**: cần role Custom (skill qa-role-permission-probe) | — | I |
-| S10 | Workspace types: SRA/QASRA (không có panel), AFP/Track/Protect | Panel có hay không | QASRA đã biết không có (pack Devices B63, 1224). Các loại khác **NOT PROBED** | 139298 (workspace vuafp) | J |
+| S9 | Security Roles (quyền sửa panel) | Ai xem/sửa Encryption Key | Đọc chỉ-đọc (QA 1240, answer round): role Site Custom Admin không có dòng Settings/Encryption; "Report - Device Forwards" là quyền role riêng. **Chưa probe bằng user bị giới hạn**: đã thử đọc bảng role, còn thiếu user thật; cần QA lead gán role Custom (skill qa-role-permission-probe), việc cần người | — | I |
+| S10 | Workspace type khác (SRA/QASRA, AFP, Track, Protect) | Panel có hay không | **OUT OF SCOPE (user rule 2026-12-01)**: chỉ 360 Plus. Ghi chú cũ (QASRA không có panel, pack Devices B63) giữ làm tham chiếu | 139298 | — |
 | S11 | Workspace trống (chưa có key) | Trạng thái ban đầu (B13), Create lần đầu (B15), template Workspace Default khi chưa có key (B18) | Đã quét trên blank (1238). Forward Device khi chưa có key: **đã probe** trên workspace mới https://vublankv41.360awareqa.com/ (1240, vòng 5, B30-B32); v41 vẫn chưa có key sau probe | 139298, 139316, 156737 | K |
-| S12 | Localization fr/ar | Chuỗi panel | Đã đọc chuỗi (U8). Hiển thị thật: **bỏ khỏi phạm vi theo yêu cầu Vu Nguyen 2026-11-30** (không test hiển thị fr/ar) | 163645 | L |
-| S13 | Collects > Download, Reports/Lists > Exports "Prompt for Hashing and Encryption" | Tính năng mã hóa khác (task 131532/131533) | **NOT PROBED**, chưa rõ có dùng key này không (Q8) | 131532, 131533 | — |
+| S12 | Localization fr/ar | Chuỗi panel | **OUT OF SCOPE (user rule 2026-12-01)**: không probe hiển thị, không viết case | 163645 | — |
+| S13 | Collects > Download, Reports/Lists > Exports "Prompt for Hashing and Encryption" | Tính năng mã hóa khác (task 131532/131533) | **NOT PROBED**: bundle scan (P28) không thấy chunk export dùng `encryptionKeyDeviceForward`; answer round: dùng Zip Password riêng (Q8). Cần duyệt tải file mới xác nhận bằng file (qa-export-verify) | 131532, 131533 | — |
+| S14 | Manage > Devices > New Tracker / LBS (dialog Details) — **surface mới từ bundle scan (vòng 6)** | Model Landguard B30, B301, B34, B341, B40, B41, B42, B421, B422, B441, B71, B71R, B801 có ô **Encryption Key** và **Passphrase** (không bắt buộc, không maxlength, không hint, rỗng mặc định, autocomplete off); Landguard B60/B601/B62/B621/B631R/B63R RF chỉ có Serial. Key này là key thiết bị (S7), không lấy key workspace | Đã probe: QA 1250 (dialog tới Cancel), blank 1250 (tạo Landguard B30 có key 32 hex, Save được, B34-B36). Chưa thử giá trị không hex/độ dài khác | 153940 | M |
+| S15 | Bundle scan: chunk `ts-list-device-forwarding`, `ts-dialog-device-forwarding`, `app-forward-device`, báo cáo `device-forwards`, `app-encryption-key` (module General) | Chỉ các surface đã ở S1-S5, S7, S14. Cài đặt workspace có trường `encryptionKeyDeviceForward` (hằng `AES256Key`); không có chunk Home/Activity/Smart Search/Dashboard dùng key | Đã quét 1300 chunk (QA 1250, P28) | — | — |
 
 ## 3. Behavior (probe cục bộ, không Save, giá trị đã lưu được khôi phục)
 | ID | Action | Precondition | Result | Error / empty / loading | Req link | Tag |
@@ -122,14 +124,28 @@ Trước khi làm: panel Encryption Key rỗng, không nút (chưa có key); 0 t
 | B32 | Forward 2: Remote Server, Encryption mặc định **None**, Activate | Chưa có key | Activate thành công, không lỗi. Deactivate cả 2 sau đó (không xác nhận) | 139316 | R8 | [UI 1240 v41] |
 | B33 | Dọn dẹp: Delete thiết bị; Delete Subsite | | Thiết bị: Confirm có tên thiết bị và Subsite, thành "Deleted 11/30/2026". Subsite: dialog **xóa vĩnh viễn** "To delete , type Delete, then click Permanently Delete" (**thiếu tên Subsite** trong câu); đã Cancel, chờ Vu quyết | — | | [UI 1240 v41] — Q15 |
 
+### Vòng 6: blank v40, build 5.0.0.1250 (2026-12-01; skill mới: bundle scan, save rồi đổi setting, thử 3 cách trước NOT PROBED)
+Dữ liệu: Tracker `AI_QA_TEST_ENCKEY_PERSIST_TRK` (Landguard B30, Serial/IMEI AIQAENCKEYPERSIST1, project AI_QA_TEST_DEVSET_V40_PROJ, key thiết bị 32 hex), 2 forward tới 192.0.2.1 (TEST-NET): Forward 1 :9999 AES256 Workspace Default, Forward 2 :9998 AES256 Custom (key riêng Kc 64 hex). Key workspace gốc A (64 hex chữ hoa, không ghi ở đây) -> B (64 hex chữ thường) -> A.
+
+| ID | Action | Precondition | Observed | Bug | Requirement | Tag |
+|---|---|---|---|---|---|---|
+| B34 | New Tracker, model Landguard B30 | Dialog Details | Ô Serial, **Encryption Key**, Passphrase, IMEI. Ô key rỗng mặc định, không required, không hint; Next bật với key 32 hex. Landguard B60 RF: chỉ Serial | 153940 | R14 | [UI 1250] — Q16 |
+| B35 | Save tracker Landguard B30 có key thiết bị | Access: chọn project | Tạo được, trạng thái Active | | R14 | [UI 1250 blank] |
+| B36 | Mở device detail | Tracker B35 | Tab **Setup** có (Overview/Command/Config/Log/Setup); ô Encryption Key hiện đúng key 32 hex đã nhập, chữ rõ, cùng Passphrase, IMEI, Offscreen Arrow. Không liên hệ với key workspace | 153940 | R14 | [UI 1250 blank] |
+| B37 | **(c)** Save Forward 1 Workspace Default và Forward 2 Custom Kc khi workspace key = A, reload | Key = A | Forward 2 lưu Kc (64). Forward 1: đúng 1 click Activate (bấm đôi làm Deactivate: UI render chậm vài giây, ghi nhận hành vi UI, không phải lỗi key) | | R8, R9 | [UI 1250 blank] |
+| B38 | **(b)** Đổi key workspace A -> B, Save, reload; reopen Forward 1/2 (Forward 1 đã Activate lại dưới B) | Có forward | Panel hiện B sau reload. Forward 2: vẫn Active, Encryption Custom, key vẫn Kc. Không có chỗ nào trên dialog thể hiện key workspace | 139298 | Q5 | [UI 1250 blank] — Q5 |
+| B39 | **(d)** Đổi B -> A, Save (khôi phục), reload; reopen forward, Report Device Forward | Forward 1 Active dưới B | Panel đọc lại đúng A. Forward 1 **vẫn Active**, Encryption = "AES256 Workspace Default", không lưu key; Forward 2 Custom giữ Kc. Report 2 dòng: Workspace Default (9999) và Custom (9998). **Server dùng key nào để mã hóa forward đang chạy không quan sát được từ UI** (cần máy nhận, Q5) | | Q5, R13 | [UI 1250 blank] — Q5 |
+| B40 | Cleanup | | Deactivate Forward 1 và 2 (đọc lại: cả hai "Activate Forward n"); Delete thiết bị (Confirm nêu đúng tên và project) -> "Deleted 12/01/2026" | | | [UI 1250 blank] |
+| B41 | Save key **10000** ký tự hex (thử giới hạn server) | Có key A | Save enable, **server nhận**, không dialog lỗi; reload: giữ nguyên 10000 ký tự. Không đo được giới hạn trên; không có đường lỗi Save khả thi qua UI (đã thử: 65, 1000, 10000 ký tự; mất mạng/lỗi server không giả lập được từ tool) | | R7 | [UI 1250 blank] — Q2 |
+
 ## 3B. CRUD matrix
 | Thao tác | Cách thực hiện | Kỳ vọng (UI, reopen, surface khác) | Probe status |
 |---|---|---|---|
 | Create + **Save** | Workspace chưa có key (blank): nhập 64 hex, Save | Save có spinner (R7), không toast; reload đúng key; Edit Record "None -> key" trong Audit; template Workspace Default lưu được sau đó | **Đã probe** blank 1238 (B15, B18, B21). Forward Device dùng key (Workspace Default và Custom): **đã probe** blank 1240 (B25-B27) |
 | Read | Mở panel; reload; mở lại; xem S2-S5, S7 | Hiển thị đúng key đã lưu mọi nơi; key hiện chữ rõ trên panel (Q7) | Panel và S2-S5 đã đọc (1238); S6-S9 NOT PROBED |
-| Update + **Save** | Đổi sang key 64 hex khác, Save; thử 65 và 1000 ký tự | Reload đúng giá trị; mỗi Save thêm 1 dòng Audit (cũ -> mới); forward "Workspace Default" đã có dùng key mới hay giữ key cũ (Q5) | **Đã probe** blank 1238 (B16, B17, B21): 64, 65, 1000 đều lưu được. Tác động lên forward đang chạy NOT PROBED (cần đổi key lúc forward active và có máy nhận để giải mã; Q5) |
+| Update + **Save** | Đổi sang key 64 hex khác, Save; thử 65 và 1000 ký tự | Reload đúng giá trị; mỗi Save thêm 1 dòng Audit (cũ -> mới); forward "Workspace Default" đã có dùng key mới hay giữ key cũ (Q5) | **Đã probe** blank 1238 (B16, B17, B21): 64, 65, 1000 đều lưu được; blank 1250: 10000 ký tự lưu được (B41); A -> B -> A lưu và đọc lại đúng (B38, B39). Forward đang Active giữ cấu hình, Workspace Default không lưu key, Custom giữ Kc (B38-B39). **Server dùng key nào khi mã hóa: không quan sát được** (cần máy nhận giải mã, Q5) |
 | Delete / xóa key | Không có nút Xóa; xóa trống làm mất Save | **Không xóa được key** qua UI (B2). Hệ quả: blank workspace không thể trở lại "chưa có key" (RESIDUE) | UI đã đọc; có cho xóa không là Q3 |
-| Save thất bại | Server lỗi, mất mạng, nhiều admin cùng sửa | Form giữ dirty, có thông báo | **NOT PROBED** (không giả lập được lỗi server; i18n không có chuỗi lỗi). Chỉ thấy lỗi của template (B14) |
+| Save thất bại | Server lỗi, mất mạng, nhiều admin cùng sửa | Form giữ dirty, có thông báo | **NOT PROBED**, đã thử: (1) key 65/1000/10000 ký tự (server nhận hết, B17, B41), (2) ký tự không hex (chặn ở client, B5), (3) Workspace Default khi chưa có key (lỗi dialog Error, B14/B30, đây là lỗi của template/forward chứ không phải của panel). Mất mạng và lỗi 5xx không giả lập được bằng tool; cần Dev bật lỗi hoặc môi trường test |
 | Cancel đối chứng | B7, B8, B9 | Giá trị trở về key đã lưu | Đã probe (1238) |
 Save mỗi hàng cần case chạy thật, reload và mở lại; Cancel-only không đủ.
 
@@ -172,7 +188,8 @@ Chưa đo (**NOT TESTED**): responsive/mobile width, dialog template và dialog 
 | Q12 | Dialog template (AES256 Custom) bật Save với key >= 64 ký tự dù có ký tự không hex (G, khoảng trắng) và không hint; panel thì chặn. Có cần cùng quy tắc? (bug 156736 Closed nói "Invalid Encryption Key Does Not Disable Save Button") | B19, S3 | BA | |
 | Q14 | Forward Device chấp nhận và **kích hoạt** forward AES256 Custom với key không phải hex (64 ký tự có G, khoảng trắng, "0x"); server không chặn (B24, B26). Đây là lỗi (key AES256 không dùng được) hay cho phép? Nếu là lỗi thì liên quan bug 139802 (Closed) hay bug mới? | B24, B26, S4 | BA | |
 | Q15 | Dialog xóa vĩnh viễn Subsite ghi "To delete , type Delete" (trống tên Subsite). Ngoài phạm vi Encryption Key; chuyển sang pack Spaces nếu cần | B33 | BA | |
-| Q13 | Tab Setup theo key của thiết bị (task 153940, Landguard RF) có liên quan đến Encryption Key của workspace không? Nếu không, test case thuộc suite Devices, không thuộc suite này | S7, TC-ENCKEY-017 | BA | |
+| Q13 | Tab Setup theo key của thiết bị (task 153940, Landguard RF) có liên quan đến Encryption Key của workspace không? Nếu không, test case thuộc suite Devices, không thuộc suite này. **Vòng 6: không liên quan** (key thiết bị nhập ở New Tracker, hiện chữ rõ ở Setup, độc lập key workspace); chờ BA xác nhận | S7, S14, TC-ENCKEY-017 | BA | Observed 1250 (B34-B36), chưa BA duyệt |
+| Q16 | New Tracker (Landguard B30...) có ô Encryption Key và Passphrase không bắt buộc, không validation, hiện chữ rõ ở Setup. Key thiết bị có định dạng/độ dài bắt buộc (hex 32/64?) và có che không? Tại sao model RF (B60/B62/B63R) không có ô này dù task 153940 nói Landguard RF? | S14, S7 | BA | |
 
 ## 7. Known bugs / exclusions (state theo index ADO sync gần nhất, chưa đọc live)
 | ADO ID | State | Scenario | Exclude? |
@@ -192,7 +209,7 @@ Chưa đo (**NOT TESTED**): responsive/mobile width, dialog template và dialog 
 Không có bug Active nào trong index cho panel này; chưa query ADO live.
 
 ## 8. Coverage checklist
-Display ✔ · Default (workspace chưa có key) ✔ blank (B13) · Valid input (B4) ✔ · Invalid input (B5) ✔ · Boundary (1/63/64/65/128/1000) ✔ · Required (B2) ✔ · Permission NOT PROBED · Empty state ✔ (B2) · Error state (Save lỗi server) NOT PROBED · Loading (Save) ✔ spinner (B15) · Save then reopen ✔ (B15-B17) · Cancel ✔ · Effect on other screens ✔ template list/dialog, report, audit; Forward Device Activate NOT PROBED · Layout ✔ desktop đo (mục 5), responsive NOT TESTED · Localization hiển thị: bỏ theo yêu cầu · Time zone N/A · Notification N/A · Export NOT PROBED.
+**Surfaces found by bundle scan vs probed (vòng 6): 1300 chunk quét; surface dùng key = panel, template list/dialog, Forward Device dialog, report Device Forwards, New Tracker + tab Setup (key thiết bị); 7/7 đã probe, S6 export và S9 role thật NOT PROBED (cần người), không surface Home/Activity/Smart Search.** · **Saved-then-setting-changed probed per surface (A, B, shared C): Forward Device (Workspace Default và Custom) A -> B -> A đã probe (B37-B39); template Workspace Default sau khi đổi key và biến thể C (cùng key khác chữ hoa/thường) NOT PROBED: chưa tạo template trong vòng 6; Forward Device là đại diện vì cả hai chỉ lưu nhãn "Workspace Default" không lưu key (B18, B39). Việc cần làm tiếp, không cần người**. · Display ✔ · Default (workspace chưa có key) ✔ blank (B13) · Valid input (B4) ✔ · Invalid input (B5) ✔ · Boundary (1/63/64/65/128/1000) ✔ · Required (B2) ✔ · Permission NOT PROBED · Empty state ✔ (B2) · Error state (Save lỗi server) NOT PROBED · Loading (Save) ✔ spinner (B15) · Save then reopen ✔ (B15-B17) · Cancel ✔ · Effect on other screens ✔ template list/dialog, report, audit, Forward Device Activate (B25-B27, B37-B39), New Tracker/Setup (B34-B36) · Layout ✔ desktop đo (mục 5), responsive NOT TESTED · Localization OUT OF SCOPE (user rule 2026-12-01) · Time zone N/A · Notification N/A · Export NOT PROBED · Workspace type khác OUT OF SCOPE.
 
 ## 9. Test case candidates
 | TC ID | Title | Links | Type | Priority |
@@ -216,11 +233,15 @@ Display ✔ · Default (workspace chưa có key) ✔ blank (B13) · Valid input 
 | TC-ENCKEY-017 | Device Setup tab với encryptionKey của thiết bị (Landguard RF; chờ Q13, có thể chuyển sang suite Devices) | S7, R14, Q13 | Manual | Low |
 | TC-ENCKEY-018 | Audit log sau Save | S8, Q10 | Manual | Medium |
 | TC-ENCKEY-019 | Security Roles: quyền xem/sửa panel | S9, Q9 | Manual | Medium |
-| TC-ENCKEY-020 | ~~Localization fr/ar (panel + hint)~~ bỏ theo yêu cầu Vu 2026-11-30 (chỉ giữ kiểm tra chuỗi i18n nếu cần) | S12, R11 | — | — |
-| TC-ENCKEY-021 | Workspace types: SRA/QASRA không có panel | S10, L6 | Manual | Low |
+| TC-ENCKEY-020 | ~~Localization fr/ar~~ **OUT OF SCOPE (user rule 2026-12-01)**, bỏ case | S12, R11 | — | — |
+| TC-ENCKEY-021 | ~~Workspace types: SRA/QASRA không có panel~~ **OUT OF SCOPE (user rule 2026-12-01)**, bỏ case | S10, L6 | — | — |
 | TC-ENCKEY-022 | UI layout panel và dialog (đo) | mục 5 | Manual | Low |
 | TC-ENCKEY-023 | Forward Device Custom: key không hex >= 64 ký tự (G, khoảng trắng, 0x) có bị chặn không (chờ Q14) | B24, B26, Q14 | Manual | High |
 | TC-ENCKEY-024 | Forward Device: Deactivate giữ cấu hình, report mất dòng; Audit Create Record không chứa key | B28, B29 | Manual | Medium |
+| TC-ENCKEY-025 | Save rồi đổi key workspace A -> B -> A: forward Workspace Default giữ nhãn và Active, Custom giữ key riêng, report đúng, reopen (chờ Q5 cho kỳ vọng mã hóa) | B37-B39, 3B Update | Manual | High |
+| TC-ENCKEY-026 | Template Workspace Default lưu trước, đổi key workspace, mở lại list/dialog: nhãn không đổi, cột key trống; biến thể C: cùng key khác chữ hoa/thường vẫn Save được và ghi 1 Edit Record | S2, S3, S8 | Manual | Medium |
+| TC-ENCKEY-027 | New Tracker Landguard B30 (và model có ô key): Encryption Key + Passphrase, Save, tab Setup hiện đúng; model RF không có ô; key thiết bị không phải key workspace (chờ Q13, Q16; có thể chuyển suite Devices) | S7, S14, B34-B36 | Manual | Medium |
+| TC-ENCKEY-028 | Save key 10000 ký tự: server nhận, reload giữ nguyên (chờ Q2 cho giới hạn) | B41, Q2 | Manual | Low |
 
 ## 10. QA knowledge
 | ID | Kind | Content | Source / date |
@@ -279,7 +300,17 @@ Môi trường sau vòng 3: không Save. Danh sách Devices bị đổi tạm (s
 | P27 | Deactivate cả 3, report trống; Delete thiết bị (dialog Confirm có tên thiết bị và project), thiết bị thành "Deleted 11/30/2026" | B29 |
 Môi trường sau vòng 4: forward đều tắt, thiết bị đã Delete (vẫn hiện dòng Deleted như 2 tracker cũ). Thẻ All Devices trả về như cũ. RESIDUE: 3 dòng Create Record Device Forward trong Audit (cùng các dòng Deactivate/Delete nếu hệ thống ghi), và dòng thiết bị Deleted.
 
+### Vòng 6 — rà soát theo skill đã sửa (2026-12-01, build 5.0.0.1250)
+| ID | Nội dung | Liên kết |
+|---|---|---|
+| P28 | Quét bundle (tab QA đã đăng nhập, GET chunk tĩnh, 1300 chunk): chunk có `encryptionKey/AES256`: `app-forward-device`, `ts-dialog-device-forwarding`, `ts-list-device-forwarding`, báo cáo device-forwards, `app-encryption-key` (module General, chỉ chứng minh module), create-tracker (`requireEncryptionKey`), `se-setup-device`/`app-device-setup` (Setup, model 30198), cài đặt workspace `encryptionKeyDeviceForward` (`AES256Key`). Không có chunk Home/Activity/Smart Search/Dashboard | S15, S14 |
+| P29 | New Tracker trên QA 1250 (tới Cancel) và blank 1250: ô Encryption Key và Passphrase theo model (Landguard B30, B301, B34, B341, B40, B41, B42, B421, B422, B441, B71, B71R, B801), RF không có | S14, B34 |
+| P30 | Blank 1250: tạo Tracker Landguard B30 + 2 forward, đổi key workspace A -> B -> A, report, cleanup | B35-B40 |
+| P31 | Save key 10000 ký tự, reload, khôi phục A, đọc lại bằng so khớp chuỗi | B41 |
+Môi trường sau vòng 6: key workspace blank v40 = A (đọc lại bằng nhau, 64 hex); 2 forward Deactivate, Tracker Delete (hiện "Deleted 12/01/2026"). RESIDUE: dòng thiết bị Deleted, Audit giữ thêm 4 Edit Record key (B, A, 10000 ký tự, A, key cũ/mới dạng rõ) và các dòng Create Record Device Forward/Tracker, không xóa được. Tab QA: không Save, New Tracker đã Cancel.
+
 ## Knowledge delta
+- NEW (vòng 6): surface mới New Tracker + Setup với key thiết bị (S14, S7); bundle không có surface Home/Activity/Smart Search; server nhận key 10000 ký tự; đổi key workspace không đổi cấu hình forward đã lưu (Workspace Default không lưu key, Custom giữ key riêng); UI Device Forward render chậm vài giây, bấm đôi Activate làm Deactivate. CONFIRMS: B15-B17 (Update lưu được), 153940 (Setup theo key thiết bị). Đã chuyển OUT OF SCOPE: SRA/AFP/Track/Protect, fr/ar.
 - CONFIRMS: panel đặt thứ 4 trong 9 panel và accordion (pack Devices U1, B5); SRA/QASRA không có panel (Devices B63).
 - NEW: quy tắc Save (>=64 hex, không giới hạn trên), helper chỉ khi có ký tự không hex, key hiện chữ rõ, xóa trống mất Cancel/Save, không cảnh báo khi rời trang, 3 giá trị Encryption ở template và dialog Forward, report không có cột key, bản fr đã sửa.
 - CONFIRMS (vòng 3): report Device Forward cột Encryption không sort được (R13, bug 158396); Email/Web Service để trống cột Encryption (R12); layout panel giống các panel General khác.
