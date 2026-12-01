@@ -357,3 +357,17 @@ Một chu kỳ Off/On: Save Off ~22:39, Save On (label không đổi) ~22:41, đ
 
 ## Knowledge delta bổ sung (vòng 3d)
 - NEW: Info Alerts (Alert Center, Project, Detail) không bị ảnh hưởng bởi switch; Project > Action Alerts ẩn alert Review khi Off (count All giảm 477 → 471); widget Overview của project theo recipient nên cần tài khoản recipient để thấy alert Review.
+
+## Phụ lục P7 — Probe vòng 3e (2026-12-01, build 5.0.0.1248): Submit "Ready for", Resolve alert Review, Off
+Dữ liệu thật đổi trên alert test do QA tạo trước đó: `Note Submitted ... AI_QA_TEST_20261025_R2_STANDARD_B` (ID trang alert 37502503, 1 trong 8 alert `AI_QA_TEST` ở status Assigned). **Trạng thái cuối: Resolved, không hoàn tác được** (Assigned → Review → Resolved). Alert Review Nov 30 của người khác không đụng tới.
+
+| ID | Quan sát | Anchor |
+|---|---|---|
+| P54 | **Submit "Ready for"** (On, alert Assigned): nút edit-note trên toolbar mở dialog "Ready for Statut de l'examen" với "Resolution Message*"; **chỉ khoảng trắng "   " làm Submit enabled** (không bấm), text thật thì enabled. Submit: snackbar "Ready for Statut de l'examen"; chip chuyển "Statut de l'…" (cắt); toolbar còn Add Comment, Resolve, More (nút Ready for biến mất); **ở lại trang Detail** (không về list; role có đủ status); không có dòng "Resolution Message" dưới tiêu đề (R17 khớp). Resolution Message lưu thành comment của "Vu Nguyen Testing' User 23" (tab Comments) và dòng History "<user> Statut de l'examen Action Alert <ngày giờ> <message>" | S5, S5b, R5, R17 |
+| P55 | Sau Submit, Action Alerts (All range) tìm theo asset: 1 dòng, Status "Statut de l'examen"; card Review = 1 trong kết quả lọc | S3, S4 |
+| P56 | **Off (Save 23:31) rồi mở lại alert đang Review bằng điều hướng trong app (Back về /alerts/<id>)**: không mở được detail, **bị chuyển thẳng về trang Profile của user (Manage > Users), không có thông báo**. Cùng alert, khi On thì mở được. Vì vậy **không thể Resolve alert Review khi Off bằng UI**; alert chỉ hiện lại sau khi bật On (Q4: alert giữ status Review, bị chặn truy cập khi Off, không mất dữ liệu). Bấm Resolve qua trang cũ đã mở trước khi Off: không thử (trang không giữ được sau khi đổi setting) | Q4, L6, R12 |
+| P57 | **Resolve từ Review (On, Save On 23:32 trước đó)**: nút Resolve Alert mở dialog "Resolve" với "Resolution Message*"; Submit → chip "Resolved" xanh, **dòng "Resolution Message: <text>" hiện dưới tiêu đề** (khác Review), toolbar chỉ còn Add Comment và More; ở lại trang Detail | S5, R8, R17 |
+| P58 | Thử bật Off từ tab thứ hai: click không đổi switch (tab nền, đọc lại vẫn On, không có Save/audit); làm lại ở tab chính thì Off lưu đúng | quy trình |
+
+## Knowledge delta bổ sung (vòng 3e)
+- NEW: Submit "Ready for" lưu Resolution Message thành comment + dòng History, ở lại Detail; chỉ khoảng trắng đủ để bật Submit (cần BA, liên quan Q2); khi Off, alert đang Review không mở được (redirect về Profile, không có thông báo) nên không resolve được; Resolve từ Review hiện "Resolution Message" dưới tiêu đề.
