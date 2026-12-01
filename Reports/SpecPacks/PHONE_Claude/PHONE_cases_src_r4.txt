@@ -1,0 +1,246 @@
+# Source for TC-PHONE Round 4 add-on cases 076-084 (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1 then merged by merge_tc_xlsx.ps1
+# Base: TC_PHONE_Test_Cases_Build_5_0_0_1246_Round3.xlsx (cases 001-075). Evidence: pack behaviors B40-B44 and probes P52-P59 (QA, 2026-12-01, build 5.0.0.1246).
+PREFIX: TC-PHONE-
+SPEC: Phone_Numbers_Settings_SpecPack.md
+START: 76
+TOKEN: {PROJ4} = Project; AI_QA_TEST_DEVSET_DEST_20261126 (existing QA test project from the Spec Pack).
+
+@@ Devices - Create with a Device Mobile Number: the rows below contain the creation test cases (Smartphone, Smartwatch, Tracker; the number saved at creation is shown in the list and in Device Details)
+
+## High | Functional | Verify a new Smartphone created with a Device Mobile Number shows the number in the list and in Device Details
+R: Device; AI_QA_TEST_PHONE_NewPhone-001 (synthetic Smartphone; created by the case). {PROJ4}
+C: Manage > Devices > New Smartphone; workspace Country Code Default = United States (+1).
+I: Device Name = AI_QA_TEST_PHONE_NewPhone-001; App Name and Device Template = the defaults offered; Device Mobile Number = 2025550201 (synthetic; not used by another device; keep the code +1); Fixed Asset ID = AI_QA_TEST_FAID_NewPhone-001; Access = AI_QA_TEST_DEVSET_DEST_20261126.
+U: QA owner authorizes creating the synthetic Smartphone. Cleanup: select the device in the list > "..." > Delete > type Delete (the device becomes status Deleted).
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the add (+) button and click "Smartphone".
+S: Enter "AI_QA_TEST_PHONE_NewPhone-001" in "Device Name".
+S: Enter "2025550201" in "Device Mobile Number" (keep the code +1).
+S: Enter "AI_QA_TEST_FAID_NewPhone-001" in "Fixed Asset ID" and click "Next".
+S: In the "Access" tab search for "AI_QA_TEST_DEVSET_DEST", select the matching project and click "Save".
+S: Search the Devices list for "AI_QA_TEST_PHONE_NewPhone-001" and read the Device Mobile Number cell of the row.
+S: Open the device, expand "Device Details" and inspect "Device Mobile Number" (after a reload of the browser tab).
+E: 1. The Devices list cell shows +12025550201.
+E: 2. Device Details shows the code +1 and the number 2025550201 after the reload.
+Src: R6, B42, S5, P52, P53 | sec 3, App P4
+AE: 1=B42; 2=B42
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The cell and the field values are deterministic reads; creating the device needs a case-owned record and a cleanup deletion.
+SR: Priority High; a number entered at creation must be stored with its code and shown the same way afterwards.
+CL: Delete only the case-owned device (status becomes Deleted); the audit entries remain.
+Sc: Direct impact
+
+## High | Functional | Verify a new Smartwatch created with a Device Mobile Number shows the number in the list and in Device Details
+R: Device; AI_QA_TEST_PHONE_NewWatch-001 (synthetic Smartwatch; created by the case). {PROJ4}
+C: Manage > Devices > New Smartwatch; workspace Country Code Default = United States (+1).
+I: Device Name = AI_QA_TEST_PHONE_NewWatch-001; App Name and Device Template = the defaults offered; Device Mobile Number = 2025550202 (synthetic; not used by another device; keep the code +1); Fixed Asset ID = AI_QA_TEST_FAID_NewWatch-001; Access = AI_QA_TEST_DEVSET_DEST_20261126.
+U: QA owner authorizes creating the synthetic Smartwatch. Cleanup: select the device in the list > "..." > Delete > type Delete (the device becomes status Deleted).
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the add (+) button and click "Smartwatch".
+S: Enter "AI_QA_TEST_PHONE_NewWatch-001" in "Device Name".
+S: Enter "2025550202" in "Device Mobile Number" (keep the code +1).
+S: Enter "AI_QA_TEST_FAID_NewWatch-001" in "Fixed Asset ID" and click "Next".
+S: In the "Access" tab search for "AI_QA_TEST_DEVSET_DEST", select the matching project and click "Save".
+S: Search the Devices list for "AI_QA_TEST_PHONE_NewWatch-001" and read the Device Mobile Number cell of the row.
+S: Open the device, expand "Device Details" and inspect "Device Mobile Number" (after a reload of the browser tab).
+E: 1. The Devices list cell shows +12025550202.
+E: 2. Device Details shows the code +1 and the number 2025550202 after the reload.
+Src: R6, B42, S5, P52, P53 | sec 3, App P4
+AE: 1=B42; 2=B42
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The cell and the field values are deterministic reads; creating the device needs a case-owned record and a cleanup deletion.
+SR: Priority High; a number entered at creation must be stored with its code and shown the same way afterwards.
+CL: Delete only the case-owned device (status becomes Deleted); the audit entries remain.
+Sc: Direct impact
+
+## High | Functional | Verify a new Tracker created with a Device Mobile Number shows the number in the list and in Device Details
+R: Device; AI_QA_TEST_PHONE_NewTracker-001 (synthetic Tracker; created by the case). {PROJ4}
+C: Manage > Devices > New Tracker / LBS; workspace Country Code Default = United States (+1).
+I: Device Name = AI_QA_TEST_PHONE_NewTracker-001; Model = Geonautics T4+; Serial = AIQAR4TRK001 (synthetic; shown after the Model is selected); Device Mobile Number = 2025550203 (synthetic; not used by another device; keep the code +1); Fixed Asset ID = AI_QA_TEST_FAID_NewTracker-001; Access = AI_QA_TEST_DEVSET_DEST_20261126.
+U: QA owner authorizes creating the synthetic Tracker. Cleanup: select the device in the list > "..." > Delete > type Delete (the device becomes status Deleted).
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the add (+) button and click "Tracker / LBS".
+S: Enter "AI_QA_TEST_PHONE_NewTracker-001" in "Device Name".
+S: Select the model "Geonautics T4+" in "Model".
+S: Enter "AIQAR4TRK001" in "Serial" and "2025550203" in "Device Mobile Number" (keep the code +1).
+S: Scroll to "Fixed Asset ID", enter "AI_QA_TEST_FAID_NewTracker-001" and click "Next".
+S: In the "Access" tab search for "AI_QA_TEST_DEVSET_DEST", select the matching project and click "Save".
+S: Search the Devices list for "AI_QA_TEST_PHONE_NewTracker-001" and read the Device Mobile Number cell of the row.
+S: Open the device, expand "Device Details" and inspect "Device Mobile Number" (after a reload of the browser tab).
+E: 1. The Devices list cell shows +12025550203.
+E: 2. Device Details shows the code +1 and the number 2025550203 after the reload.
+Src: R6, B41, S4, P54, P55 | sec 3, App P4
+AE: 1=B41; 2=B41
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The cell and the field values are deterministic reads; creating the device needs a case-owned record and a cleanup deletion.
+SR: Priority High; a number entered at creation must be stored with its code and shown the same way afterwards.
+CL: Delete only the case-owned device (status becomes Deleted); the audit entries remain.
+Sc: Direct impact
+
+## High | Functional | Verify the Tracker Setup tab shows the saved Phone number and its country code
+R: Device; AI_QA_TEST_PHONE_NewTracker-002 (synthetic Tracker; To be prepared with Device Mobile Number +1 2025550204).
+C: Manage > Devices > the Tracker > Setup tab; workspace Country Code Default = United States (+1).
+I: None; inspect only.
+U: QA owner prepares and owns the synthetic Tracker. Cleanup: select the device in the list > "..." > Delete > type Delete.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Search for and open "AI_QA_TEST_PHONE_NewTracker-002".
+S: Click the "Setup" tab.
+S: Inspect the "Phone Num" field in the "General" section.
+E: 1. The "Phone Num" field shows the code +1 and the number 2025550204 (the number saved when the Tracker was created).
+Src: R6, R8, B41, S4, P55 | sec 3, App P4
+AE: 1=B41
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Field values are deterministic reads once the owner-prepared Tracker exists.
+SR: Priority High; the Tracker Setup tab must show the same phone as the Device Details panel.
+CL: Delete only the case-owned Tracker.
+X: The Phone Num field is marked required (*); a Tracker is created with a Device Mobile Number, so the Setup field is never empty on a created Tracker (bug 130240 reads "Setup not filled from the workspace default").
+Sc: Direct impact
+
+## High | Regression | Verify a saved Tracker Setup phone keeps +1 after the workspace default changes to Vietnam
+R: Device; AI_QA_TEST_PHONE_NewTracker-003 (synthetic Tracker; To be prepared with Device Mobile Number +1 2025550205).
+C: Manage > Devices > the Tracker > Setup tab; workspace Country Code Default = United States (+1) when the Tracker is saved, then changed to Vietnam (+84).
+I: Country Code Default = Vietnam (+84), then United States (+1) for restoration.
+U: QA owner prepares and owns the synthetic Tracker and authorizes the setting change in the isolated blank workspace. Cleanup: restore Country Code Default = United States (+1) and verify the United States option is selected after reload; delete only the case-owned Tracker (select the device > "..." > Delete > type Delete).
+S: Click "Settings" in the application navigation.
+S: Click "General".
+S: Expand "Phone Numbers".
+S: Open the "Country Code Default *" selector, select "Vietnam" and click "Save".
+S: Click "Manage" in the application navigation and click "Devices".
+S: Search for and open "AI_QA_TEST_PHONE_NewTracker-003".
+S: Click the "Setup" tab.
+S: Inspect the "Phone Num" field in the "General" section.
+E: 1. The "Phone Num" field still shows +1 and 2025550205; it does not change to +84.
+Src: R6, R8, L1, B41, B43, S4, P55, P56 | sec 3, sec 4, App P4
+AE: 1=L1,B43
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The field value is a deterministic read once the owner-prepared Tracker exists; the setting change affects every tester, so it belongs in the isolated workspace.
+SR: Priority High; changing the workspace default must not rewrite the saved phone of an existing Tracker.
+CL: Restore the default to United States (+1) and re-read it after reload; delete only the case-owned Tracker; two Phone Numbers audit entries remain.
+Sc: Direct impact
+
+@@ Share Live Link - Mobile Number: the rows below contain the Share Live Link recipient test cases (default code, chip creation with Enter, no chip with Tab, Share state); nothing is shared
+
+## Medium | Functional | Verify the Share Live Link Mobile Number uses +1 when the workspace default is United States
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack).
+C: Manage > Devices > the fixture > Overview > Device Map; workspace Country Code Default = United States (+1).
+I: None; inspect the Mobile Number code only.
+U: Never click "Share". Cleanup: click "Cancel" on the dialog.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Search for and open "AI_QA_TEST_DEVSET_LISTSEARCH_101".
+S: Click the "Share Live Link" button on the Device Map.
+S: Inspect the "Mobile Number" code in the "Recipients" tab.
+S: Click "Cancel".
+E: 1. The Mobile Number code shows +1.
+Src: R6, B44, S8, P57 | sec 3, App P4
+AE: 1=B44
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read; the dialog is cancelled and nothing is shared.
+CL: None - read-only; Cancel the dialog.
+Sc: Direct impact
+
+## Medium | Functional | Verify pressing Enter converts comma-separated Mobile Numbers in Share Live Link into recipient chips
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack).
+C: Manage > Devices > the fixture > Overview > Device Map > Share Live Link; workspace Country Code Default = United States (+1); no recipient has been entered.
+I: Mobile Number = 2025550211,2025550212 (synthetic; two numbers separated by a comma); key = Enter.
+U: Never click "Share". Cleanup: click "Cancel" on the dialog.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Search for and open "AI_QA_TEST_DEVSET_LISTSEARCH_101".
+S: Click the "Share Live Link" button on the Device Map.
+S: Click the "Mobile Number" entry field and type "2025550211,2025550212".
+S: Press Enter.
+S: Inspect the "Recipients" box.
+S: Click "Cancel".
+E: 1. Two recipient chips are created: +12025550211 and +12025550212.
+Src: R6, B44, S8, P57 | sec 3, App P4
+AE: 1=B44
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Chip text is a deterministic read; the dialog is cancelled and nothing is shared.
+CL: None - read-only; Cancel the dialog.
+X: In Broadcast Events and Warrant the same field commits a chip with Tab, not Enter (TC-PHONE-033 to 035).
+Sc: Direct impact
+
+## Medium | Functional | Verify pressing Tab does not convert Mobile Numbers in Share Live Link into recipient chips
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack).
+C: Manage > Devices > the fixture > Overview > Device Map > Share Live Link; workspace Country Code Default = United States (+1); no recipient has been entered.
+I: Mobile Number = 2025550211,2025550212 (synthetic); key = Tab.
+U: Never click "Share". Cleanup: click "Cancel" on the dialog.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Search for and open "AI_QA_TEST_DEVSET_LISTSEARCH_101".
+S: Click the "Share Live Link" button on the Device Map.
+S: Click the "Mobile Number" entry field and type "2025550211,2025550212".
+S: Press Tab.
+S: Inspect the "Recipients" box and the state of "Share".
+S: Click "Cancel".
+E: 1. No recipient chip is created and the "Recipients" box stays empty.
+E: 2. The typed text remains in the Mobile Number field and "Share" stays disabled.
+Src: R6, B44, S8, P57 | sec 3, App P4
+AE: 1=B44; 2=B44
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Chip absence and button state are deterministic reads; the dialog is cancelled and nothing is shared.
+CL: None - read-only; Cancel the dialog.
+Sc: Direct impact
+
+## Medium | Functional | Verify Share stays disabled until a recipient chip exists in Share Live Link
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack).
+C: Manage > Devices > the fixture > Overview > Device Map > Share Live Link; no recipient has been entered.
+I: Mobile Number = 2025550211 (synthetic); key = Enter.
+U: Never click "Share". Cleanup: click "Cancel" on the dialog.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Search for and open "AI_QA_TEST_DEVSET_LISTSEARCH_101".
+S: Click the "Share Live Link" button on the Device Map.
+S: Inspect the state of "Share".
+S: Click the "Mobile Number" entry field, type "2025550211" and press Enter.
+S: Inspect the state of "Share".
+S: Click "Cancel" without sharing.
+E: 1. "Share" is disabled while no recipient chip exists.
+E: 2. "Share" is enabled after the chip +12025550211 is created.
+Src: R6, B44, S8, P57 | sec 3, App P4
+AE: 1=B44; 2=B44
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Button state is a deterministic read; the dialog is cancelled and nothing is shared.
+CL: None - read-only; Cancel the dialog.
+Sc: Direct impact

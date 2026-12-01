@@ -112,6 +112,11 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | B37 | Device Details: đổi riêng mã (số giữ nguyên) | +1 → +44, số 2025550177 | Save **bật**; reload giữ "+44 2025550177" (khác User > Profile B30); cảnh báo "Invalid mobile number" cũng hiện | R6 | [UI 1246 QA], Q13 |
 | B38 | Setting Canada: nước được tick | Canada +1 | New Smartphone và Broadcast Recipients tick **Canada** (không phải United States) | R5, L2 | [UI 1246 QA] |
 | B39 | Setting Jersey: nước được tick | Jersey +44 | New Smartphone và New User tick **Jersey** (không phải United Kingdom) | R5, L2 | [UI 1246 QA] |
+| B41 | New Tracker > Device Mobile Number và tab Setup | Setting US; Model Geonautics T4+ (ô Serial*, Device Mobile Number* hiện sau khi chọn Model); số 2025550203 | Tạo được (cần chọn project ở tab Access). Danh sách hiện "+12025550203"; Device Details "+1 2025550203"; tab Setup > General "Phone Num*" "+1 2025550203" | R6, R8 | [UI 1246 QA] |
+| B42 | New Smartphone, New Smartwatch với Device Mobile Number | Setting US; số 2025550201 / 2025550202; Fixed Asset ID và project bắt buộc | Danh sách "+12025550201" / "+12025550202"; sau reload Device Details "+1" và số | R6 | [UI 1246 QA] |
+| B43 | Tab Setup của Tracker sau khi đổi setting sang Vietnam | Tracker tạo lúc US | "Phone Num" vẫn "+1 2025550203" | L1, R8 | [UI 1246 QA] |
+| B44 | Share Live Link > Mobile Number | Setting US | Mã "+1". Gõ "2025550211,2025550212": Tab không tạo chip (chữ vẫn trong ô, Recipients trống, Share disabled); **Enter** tạo 2 chip "+12025550211" và "+12025550212" và Share bật. Không bấm Share | R6 | [UI 1246 QA] |
+| B45 | Xoá thiết bị test: danh sách > chọn > "..." > Delete > gõ Delete | 3 thiết bị | Trạng thái Deleted, tên thêm hậu tố "- Deleted 12/01/2026" (bản ghi vẫn còn) | — | [UI 1246 QA] |
 | B29 | Setting: Save một nước thuộc mã dùng chung ngoài +1, reload | Jersey (+44), Christmas Island (+61), Saint Martin (+590), từng lần Save rồi reload | Ô hiện "+44" / "+61" / "+590" và dropdown tick đúng nước đã lưu (Jersey, Christmas Island, Saint Martin), không rơi về nước đầu bảng (United Kingdom, Australia, Guadeloupe) | R5, L2 | [UI 1246 QA] |
 | B28 | User Mobile "+1": nước được chọn khi mở lại | U2 lưu khi setting US; U3 lưu khi setting Canada (cùng mã +1); mở lại khi setting Canada | Cả hai tick **United States +1**: số lưu chỉ giữ mã, không giữ nước đã chọn; chọn Canada trong form rồi Save không giữ được Canada (Q11) | L2 | [UI 1246 QA] |
 | B21 | New Rule > Recipients > Mobile Number | Setting Vietnam; trigger Route | "+84"; trigger đã có rule dùng điều kiện (SOS, Check-in...) bị khoá "Conditions in use are disabled", route đã dùng cũng bị khoá | R6 | [UI 1246 QA] |
@@ -271,6 +276,13 @@ Display ✔ · Default (blank United States) ✔ một phần · Valid input (ch
 | P49 | Device Details: xoá số, Save, reload | Trống, mã +1, Carrier trống | cleanup |
 | P50 | Setting Canada: New Smartphone, Broadcast Recipients, mở dropdown (Cancel) | Tick Canada +1 | B38 |
 | P51 | Setting Jersey: New Smartphone, New User (Cancel); khôi phục United States, reload, tick | Tick Jersey +44; khôi phục xong | B39, cleanup |
+| P52 | QA vòng 4 (user: probe Tracker, Live Link và tạo mới device), setting US: tạo Smartphone AI_QA_TEST_PHONE_R4_Smartphone, số 2025550201, project AI_QA_TEST_DEVSET_DEST_20261126 | Danh sách "+12025550201"; reload Device Details "+1 2025550201" | B42 |
+| P53 | Tạo Smartwatch AI_QA_TEST_PHONE_R4_Smartwatch, số 2025550202 | Danh sách "+12025550202"; reload "+1 2025550202"; dropdown tick United States | B42 |
+| P54 | Tạo Tracker AI_QA_TEST_PHONE_R4_Tracker (Model Geonautics T4+, Serial AIQAR4TRK001, số 2025550203) | Danh sách "+12025550203" | B41 |
+| P55 | Tracker 142525: Device Details và tab Setup | Cả hai "+1 2025550203" | B41 |
+| P56 | Setting Vietnam: tab Setup Tracker 142525; khôi phục US, reload, tick | Vẫn "+1 2025550203"; setting đã khôi phục | B43 |
+| P57 | Share Live Link trên Smartphone 142523: mã mặc định; gõ 2 số, Tab, rồi Enter; Cancel (không Share) | "+1"; Tab không tạo chip; Enter tạo 2 chip | B44 |
+| P58 | Xoá 3 thiết bị R4 bằng bulk Delete (gõ Delete) | Deleted; ô tìm kiếm danh sách trả lại "OFF_1201" | B45, cleanup |
 | P35 | Xoá Warrant, Rule, Draft, U1, U2, U3 (mỗi cái đúng bản của tôi); khôi phục United States Save, reload, tick | Dọn xong | cleanup |
 
 ## Knowledge delta

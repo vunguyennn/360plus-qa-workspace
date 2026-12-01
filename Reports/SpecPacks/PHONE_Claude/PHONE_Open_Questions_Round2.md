@@ -24,3 +24,7 @@ Workbook: `Reports\SpecPacks\GPT\V3.5\PHONE\TC_PHONE_Test_Cases_Build_5_0_0_1246
 | Q-015 | Users search with "+1 2025550199" (space between code and number) shows "No results found" while "+12025550199" matches. Should the search ignore the space? | TC-PHONE-066 | OPEN |
 
 Definite cases (Basis Observed in source): 056, 057, 059, 060, 062-065, 067-075. Cases 058, 061, 066 carry NEEDS CLARIFICATION.
+
+## Round 4 additions (cases 076-084)
+
+Workbook: `Reports\SpecPacks\GPT\V3.5\PHONE\TC_PHONE_Test_Cases_Build_5_0_0_1246_Round4.xlsx` (84 cases). Source: `PHONE_cases_src_r4.txt`. No new open question; all 9 new cases are definite (Basis Observed in source, pack anchors B41-B45, P52-P58). TC-PHONE-022 received a Note line with the observation that a created Tracker always has a Setup phone (the number is required at creation) and keeps it when the default changes (B41, B43).

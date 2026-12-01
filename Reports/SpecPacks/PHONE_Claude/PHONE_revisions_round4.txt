@@ -1,0 +1,2 @@
+### TC-PHONE-022 | resolved
+N: Observation 5.0.0.1246 (QA, 2026-12-01, pack P55 and P56, B41 and B43): a created Tracker shows its own saved phone in the Setup tab (+1 2025550203) and keeps it after the default changes to Vietnam; Phone Num is required, so an empty Setup field to compare with the default cannot be produced on a created Tracker.
