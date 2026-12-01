@@ -1530,22 +1530,28 @@ Reports/SpecPacks/Alerts_Settings_SpecPack.md	106	3B. CRUD matrix (bắt buộc 
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	124	4. Business logic and rules
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	136	5. UX / layout (chưa đo)
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	142	6. Open questions (gửi BA)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	164	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	195	8. Coverage checklist
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	209	9. Test case candidates (nhóm theo impacted area; ~65 case; số thứ tự chỉ là gợi ý, ID thật cấp khi viết workbook, nhóm A tới TC-024 nên các nhóm sau lệch số)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	234	10. QA knowledge
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	247	Phụ lục P — Kết quả probe UI (2026-11-26, build 5.0.0.1215, QA URL, chỉ đọc, không Save)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	267	Knowledge delta (rule specpack-findings-vs-knowledge)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	272	Phụ lục P2 — Probe vòng 2 (2026-11-26): default và CRUD Save
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	292	Knowledge delta bổ sung (vòng 2)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	297	Phụ lục P3 — Probe vòng 3 (2026-12-01, build 5.0.0.1248, QA URL): bundle scan, surface scan, save rồi đổi setting
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	317	Knowledge delta bổ sung (vòng 3)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	322	Phụ lục P4 — Probe vòng 3b (2026-12-01, build 5.0.0.1248): Export, Info Alerts, Insights, Dashboards
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	331	Knowledge delta bổ sung (vòng 3b)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	335	Phụ lục P5 — Probe vòng 3c (2026-12-01, build 5.0.0.1248): dashboard riêng và widget Alerts
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	344	Knowledge delta bổ sung (vòng 3c)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	347	Phụ lục P6 — Probe vòng 3d (2026-12-01, build 5.0.0.1248): Project Overview và Info Alerts khi Off
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	358	Knowledge delta bổ sung (vòng 3d)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	164	6b. Danh sách gửi BA đã chốt (2026-12-01, đánh số Q-0xx theo workbook TC-ALSET; đối chiếu với Q1-Q17 ở trên)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	174	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	205	8. Coverage checklist
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	219	9. Test case candidates (nhóm theo impacted area; ~65 case; số thứ tự chỉ là gợi ý, ID thật cấp khi viết workbook, nhóm A tới TC-024 nên các nhóm sau lệch số)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	244	10. QA knowledge
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	257	Phụ lục P — Kết quả probe UI (2026-11-26, build 5.0.0.1215, QA URL, chỉ đọc, không Save)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	277	Knowledge delta (rule specpack-findings-vs-knowledge)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	282	Phụ lục P2 — Probe vòng 2 (2026-11-26): default và CRUD Save
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	302	Knowledge delta bổ sung (vòng 2)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	307	Phụ lục P3 — Probe vòng 3 (2026-12-01, build 5.0.0.1248, QA URL): bundle scan, surface scan, save rồi đổi setting
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	327	Knowledge delta bổ sung (vòng 3)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	332	Phụ lục P4 — Probe vòng 3b (2026-12-01, build 5.0.0.1248): Export, Info Alerts, Insights, Dashboards
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	341	Knowledge delta bổ sung (vòng 3b)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	345	Phụ lục P5 — Probe vòng 3c (2026-12-01, build 5.0.0.1248): dashboard riêng và widget Alerts
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	354	Knowledge delta bổ sung (vòng 3c)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	357	Phụ lục P6 — Probe vòng 3d (2026-12-01, build 5.0.0.1248): Project Overview và Info Alerts khi Off
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	368	Knowledge delta bổ sung (vòng 3d)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	371	Phụ lục P7 — Probe vòng 3e (2026-12-01, build 5.0.0.1248): Submit "Ready for", Resolve alert Review, Off
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	382	Knowledge delta bổ sung (vòng 3e)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	385	Phụ lục P8 — Đồng bộ danh sách BA và probe All Statuses (2026-12-01, build 5.0.0.1248)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	393	Knowledge delta bổ sung (vòng 3f)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	397	Phụ lục P9 — Đồng bộ workbook Rev3 (2026-12-01)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
@@ -1813,6 +1819,11 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	572	Vòng 10 (2026-11-30, build 5
 Reports/SpecPacks/Devices_Settings_SpecPack.md	592	Vòng 10b (2026-11-30, build **5.0.0.1240** đọc ở Avatar > About lúc 23:47; trước đó vòng 10 chạy lúc 1238): tạo fixture synthetic và chạy 101, 102, 107, 108
 Reports/SpecPacks/Devices_Settings_SpecPack.md	606	Vòng 11 (2026-11-30, build **5.0.0.1240**, QA, Avatar > About đọc đầu vòng): đo lại 10 case Expected chưa ổn định
 Reports/SpecPacks/Devices_Settings_SpecPack.md	626	Vòng 12 (2026-11-30): câu hỏi mới từ review test case (không probe)
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	1	Device Settings Spec Pack refresh — partial, 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	5	Scope from current qa-specpack-author skill
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	8	Live ADO read, 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	11	Pending required work
+Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	17	Browser diagnosis
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	3	Open Questions and answers — Archive Device Log Records (Story 160252)
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	43	Counts after round 3
 Reports/SpecPacks/DLA_Claude/360Plus_Device_Log_Archive_Open_Questions_DLA.md	56	Still open
@@ -1881,6 +1892,16 @@ Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	25	Tes
 Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	31	Addendum: restricted user (signed in by the user, 2026-11-17)
 Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	46	Addendum 2: role and export (user authorized download, 2026-11-17)
 Reports/SpecPacks/GPT/Pilot/DLA_Open_Questions_UI_Conclusions_20261117.md	57	Addendum 3: privileged account (2026-11-17)
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_Rev3_Open_Questions.md	1	TC-ALSET open questions after Rev3 (2026-12-01)
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	1	Review: Alerts_Settings_Test_Cases_TC-ALSET_Rev2_Final2.xlsx
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	10	1. Counts
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	21	2. Impacted areas
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	48	3. CRUD matrix (singleton setting and the objects the cases touch)
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	61	4. Checked against the build (probes, not only the pack)
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	64	5. Findings
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	85	6. Missing cases (titles ready for `qa-testcase-author`)
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	101	7. Open questions created by the review (team, not BA)
+Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	108	8. Applied in Rev3 (2026-12-01)
 Reports/SpecPacks/GPT/V3.5/BTPL/BTPL_Round7_Open_Questions.md	1	TC-BTPL Round 7 - Open Questions (2026-11-22)
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	1	Answers Round 3 — Open Questions Devices Settings (360 Plus only)
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	7	Tóm tắt
@@ -1900,6 +1921,7 @@ Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.m
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	53	Knowledge delta
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	58	Cần quyết định
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_V3_5.md	63	Cập nhật 2026-11-28 (build 5.0.0.1232, QA URL; user cho phép Archive, Save, Delete)
+Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_Round7_Focused_Review_20261201.md	1	Device Settings test case review — Round 7
 Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_Round7_Open_Questions_and_Exclusions.md	1	TC-DEVSET Round 7: open questions and not-covered register (2026-11-30)
 Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_Round7_Open_Questions_and_Exclusions.md	5	Open questions added in Round 7
 Reports/SpecPacks/GPT/V3.5/DEVSET/DEVSET_Round7_Open_Questions_and_Exclusions.md	16	Not covered (stated exclusions)
@@ -2343,6 +2365,13 @@ Workspace/backup_2026-10-29/startup/ui-filter-chips.md	1	Rule — Filter chips (
 Workspace/backup_2026-10-29/startup/ui-filter-chips.md	5	Selection mode (per filter group)
 Workspace/backup_2026-10-29/startup/ui-filter-chips.md	11	Behavior to check
 Workspace/backup_2026-10-29/startup/ui-filter-chips.md	16	UI state
+Workspace/devset_review_scan.md	1	tc_review_scan 2026-12-01 13:46
+Workspace/devset_review_scan.md	5	1. CRUD x mode (case counts)
+Workspace/devset_review_scan.md	15	2. Impacted areas (Spec Pack 2B) -> candidate cases
+Workspace/devset_review_scan.md	34	3. CRUD matrix (Spec Pack 3B) -> candidate cases
+Workspace/devset_review_scan.md	44	4. Flagged cases
+Workspace/devset_review_scan.md	98	5. Vague Expected Result lines
+Workspace/devset_review_scan.md	105	6. All cases (op / mode / persist)
 Workspace/QA_Build_Version.md	1	QA Build Version Log — https://qaweb360plus.360awareqa.com/
 Workspace/Run_Log.md	1	Run log (one line per task; lets us measure whether token optimization works)
 Workspace/Test_Data_Ledger.md	1	Test data ledger (mine only; never touch other testers' records)

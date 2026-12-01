@@ -1,0 +1,1591 @@
+
+### TC-ALSET-004 | resolved
+Z: Fresh isolated workspace where the Alerts setting has never been changed; factory-default snapshot. => Blank workspace v41 vublankv41.360awareqa.com (Alerts setting never saved: read the panel first; v40 is not valid, it keeps a saved Off and a residue label); factory-default snapshot.
+N: Rev3 RV-003: workspace named (rules blank-workspace, default-values-fresh-item).
+
+### TC-ALSET-005 | resolved
+Z: Isolated QA workspace; Alerts setting is Off and has never been enabled. => Blank workspace v41 vublankv41.360awareqa.com (Alerts setting never saved: read the panel first; v40 is not valid, it keeps a saved Off and a residue label); switch Off.
+N: Rev3 RV-003.
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+
+### TC-ALSET-006 | keep
+Z: Fresh isolated workspace => Blank workspace v41 vublankv41.360awareqa.com (Alerts setting never saved: read the panel first; v40 is not valid, it keeps a saved Off and a residue label)
+N: Rev3 RV-003.
+
+### TC-ALSET-007 | resolved
+Z: Fresh isolated workspace => Blank workspace v41 vublankv41.360awareqa.com (Alerts setting never saved: read the panel first; v40 is not valid, it keeps a saved Off and a residue label)
+N: Rev3 RV-003.
+
+### TC-ALSET-008 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+
+### TC-ALSET-009 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+
+### TC-ALSET-010 | keep
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+
+### TC-ALSET-011 | keep
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-012 | keep
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+
+### TC-ALSET-013 | keep
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+
+### TC-ALSET-014 | resolved
+Z: Fresh isolated workspace => Blank workspace v41 vublankv41.360awareqa.com (Alerts setting never saved: read the panel first; v40 is not valid, it keeps a saved Off and a residue label)
+N: Rev3 RV-003.
+C: Restore by Save: switch Off, reload, re-read Off. RESIDUE: the label AI_QA_TEST_Review stays stored on the server after Off; list the Saves and the residue in Workspace\Test_Data_Ledger.md (rule settings-probe-restore).
+N: Rev3 RV-007.
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-015 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+C: Restore by Save: label back to AI_QA_TEST_Review, reload, re-read the recorded value; list the Saves in Workspace\Test_Data_Ledger.md.
+N: Rev3 RV-007.
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-016 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+C: Restore by Save: switch On with label AI_QA_TEST_Review, reload, re-read both values; list the Saves in Workspace\Test_Data_Ledger.md.
+N: Rev3 RV-007.
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-017 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+C: Restore by Save: type AI_QA_TEST_Review, switch On, Save, reload, re-read both values; list the Saves in Workspace\Test_Data_Ledger.md.
+N: Rev3 RV-007.
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-018 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-019 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+Z: Click "Save". => Click "Save".\n8. Reload the browser tab and open the "Alerts" panel.
+E: 1. The form is dirty and Save is enabled after the switch is toggled Off and back On to the saved value.
+E: 2. Save completes and the form returns to the pristine state.
+E: 3. After the reload the switch is On and the Status Label is AI_QA_TEST_Review.
+N: Rev3: persistence check added.
+
+### TC-ALSET-020 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+
+### TC-ALSET-021 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+
+### TC-ALSET-022 | resolved
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+Z: Observe the Alerts panel and any save notification. => Observe the Alerts panel and any save notification.\n7. Reload the browser tab, open the "Alerts" panel and inspect the Status Label.
+E: 1. The form returns to a pristine state and the Save and Cancel controls disappear after Save.
+E: 2. No success snackbar, toast, or dialog is displayed after Save on the probed build.
+E: 3. After the reload the Status Label shows AI_QA_TEST_Review_Updated.
+N: Rev3: persistence check added.
+
+### TC-ALSET-023 | keep
+Z: Click "Action Alerts". => Click "Action Alerts" and press the "<" arrow of the Month range once (Nov 2026).
+Z: Open AI_QA_TEST_Alerts_Review_001 and note its additional status. => Note the five status card counts (All Statuses, Unassigned, Assigned, the additional status, Resolved), then click the "Statut de l'examen" card and open the FX-R alert.
+Z: Click "Alert Center" and then "Action Alerts". => Click "Alert Center" and then "Action Alerts"; press the "<" arrow of the Month range once (Nov 2026, the same period as step 2).
+E: 1. With the setting Off, the additional-status card is absent and the FX-R alert is not listed (Nov 2026).
+E: 2. All Statuses with the setting Off equals the All Statuses recorded in step 3 minus the additional-status card count recorded in step 3, and equals Unassigned + Assigned + Resolved.
+E: 3. After the setting is restored to On with "Statut de l'examen", the card and the FX-R alert are listed again and the counts equal those recorded in step 3.
+E: 4. NEEDS CLARIFICATION: Q-004 - on build 5.0.0.1248, returning to the existing alert detail while Off redirected to Manage > Users (Profile) without a message; BA must confirm whether this redirect is intended and whether the role retains the status permission after re-enabling.
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-004: relational counts. Snapshot 2026-12-01 (not asserted): 90 -> 89.
+K: The FX-R alert is in the additional status; setting On with label Statut de l'examen; the Nov 2026 list is used for every count.
+U: Workspace owner authorizes the Off/On Saves on the QA workspace (window of about 3 minutes); FX-R is only read; restore On with "Statut de l'examen" by Save, reload and re-read (rule settings-probe-restore).
+C: Restore On with "Statut de l'examen" by Save, reload, re-read both values; list the Saves in Workspace\Test_Data_Ledger.md; no alert is changed.
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+
+### TC-ALSET-024 | keep
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+
+### TC-ALSET-025 | keep
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+Z: Workspace owner prepares an isolated workspace and authorizes => Workspace owner authorizes
+
+### TC-ALSET-026 | keep
+Z: Isolated QA workspace => Blank workspace v40 vublankv40.360awareqa.com
+Z: Isolated workspace => Blank workspace v40 vublankv40.360awareqa.com
+N: Rev3 RV-003: label-changing case runs on a blank workspace; label constant AI_QA_TEST_Review (the shared QA label "Statut de l'examen" is never edited here).
+
+### TC-ALSET-027 | resolved
+Z: Workspace setting On; Status Label = Statut de l'examen; Action Alerts date range = Month, November 2026. => Workspace setting On; Status Label = Statut de l'examen; Action Alerts date range = Month.
+E: 1. The status cards, in this order, are All Statuses, Unassigned, Assigned, "Statut de l'examen" and Resolved.
+E: 2. The "Statut de l'examen" card is positioned between Assigned and Resolved.
+E: 3. Unassigned + Assigned + "Statut de l'examen" + Resolved equals All Statuses.
+N: Rev3 RV-004: relational counts. Snapshot 2026-11 (not asserted): 90 = 80 + 7 + 1 + 2.
+
+### TC-ALSET-028 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", press the "<" arrow of the Month range once (Nov 2026) and click the "Statut de l'examen" card.
+U: Existing Review alert FX-R (see Note); read-only, nothing is changed.
+Z: The Status cell displays AI_QA_TEST_Review. => The Status cell displays "Statut de l'examen".
+Z: uses the semantic amber status color => uses the amber status colour (record the computed colour at first execution)
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-001, RV-002, RV-011.
+
+### TC-ALSET-029 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+U: The tester creates the role AI_QA_TEST_ALSET_Role_Unassigned_Assigned (Action Alert = Unassigned and Assigned only) and the QA lead assigns it to a test user who signs in; delete the role afterwards (expand it > Delete) and record it in Workspace\Test_Data_Ledger.md.
+N: Rev3 RV-001.
+Z: AI_QA_TEST_Alerts_Unassigned_Assigned_Role (synthetic; To be prepared) => AI_QA_TEST_ALSET_Role_Unassigned_Assigned (created by the tester)
+
+### TC-ALSET-030 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z:  and All Statuses clears the selection => 
+K: Additional status On with label Statut de l'examen; the Nov 2026 list contains the FX-R alert and rows of other statuses.
+I: Status card = Statut de l'examen.
+U: Read-only; fixture FX-R (see Note).
+E: 1. Selecting the "Statut de l'examen" card highlights it and filters the Action Alerts list to the rows whose Status is "Statut de l'examen" (1 row for Nov 2026 on 2026-12-01).
+N: Rev3 RV-002, RV-013: the All Statuses behaviour is asserted in TC-ALSET-082.
+Z: Click "Action Alerts". => Click "Action Alerts" and press the "<" arrow of the Month range once (Nov 2026).
+Z: Action Alerts; AI_QA_TEST_Alerts_Review_001 and AI_QA_TEST_Alerts_Assigned_001 (synthetic; To be prepared) => Action Alerts; FX-R and the other alerts of Nov 2026 (existing, read only)
+
+### TC-ALSET-031 | resolved
+U: Record the On-state card counts first, switch the setting Off (Settings > General > Alerts > Save), run the case, restore On with "Statut de l'examen" by Save, reload and re-read (rule settings-probe-restore).
+E: 1. With the setting Off, the status cards are All Statuses, Unassigned, Assigned and Resolved.
+E: 2. The additional-status card is absent.
+E: 3. All Statuses equals Unassigned + Assigned + Resolved and equals the On-state All Statuses minus the On-state additional-status card count.
+N: Rev3 RV-004. Snapshot 2026-12-01 (not asserted): 90 -> 89.
+
+### TC-ALSET-032 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All", type "AI_QA_TEST" in the list search and press Enter.
+U: Fixture FX-A (see Note); read-only hover, the alert is not changed.
+N: Fixtures: FX-A = an AI_QA_TEST_ Note Submitted alert in status Assigned (Action Alerts > date range "All" > list search "AI_QA_TEST"; 7 existed on 2026-12-01). Ready for and Resolve cannot be reversed: every used alert is consumed and recorded in Workspace\Test_Data_Ledger.md. Rev3 RV-001.
+N: Rev3 RV-001, RV-002.
+Z: uses the semantic amber status color => uses the amber status colour
+
+### TC-ALSET-033 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All", type "AI_QA_TEST" in the list search and press Enter.
+U: Fixture FX-A (see Note); the dialog is cancelled, the alert is not changed.
+N: Fixtures: FX-A = an AI_QA_TEST_ Note Submitted alert in status Assigned (Action Alerts > date range "All" > list search "AI_QA_TEST"; 7 existed on 2026-12-01). Ready for and Resolve cannot be reversed: every used alert is consumed and recorded in Workspace\Test_Data_Ledger.md. Rev3 RV-001.
+N: Rev3 RV-001, RV-002.
+
+### TC-ALSET-034 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All", type "AI_QA_TEST" in the list search and press Enter.
+K: Alert from fixture FX-A is Assigned; additional status On with label Statut de l'examen; signed in with the privileged QA account.
+U: Fixture FX-A is consumed: Assigned -> Review is not reversible. Record the asset name of this alert as FX-A1 in Workspace\Test_Data_Ledger.md; cases TC-ALSET-078, 079 and 041 continue on FX-A1.
+C: Alert consumed (not restorable): record FX-A1 in Workspace\Test_Data_Ledger.md; do not reuse it.
+N: Fixtures: FX-A = an AI_QA_TEST_ Note Submitted alert in status Assigned (Action Alerts > date range "All" > list search "AI_QA_TEST"; 7 existed on 2026-12-01). Ready for and Resolve cannot be reversed: every used alert is consumed and recorded in Workspace\Test_Data_Ledger.md. Rev3 RV-001.
+N: Run order on FX-A1: 034, then 078 and 079, then 041. Rev3 RV-001, RV-002, RV-005, RV-007.
+Z: Click "Submit". => Click "Submit".\n7. Click "Alert Center", then "Action Alerts", find the same alert by its asset name (date range "All") and open it again.
+E: 1. The alert transitions from Assigned to Statut de l'examen after the Resolution Message is submitted.
+E: 2. A success snackbar displays "Ready for Statut de l'examen".
+E: 3. The application remains on the same Alert Detail page after the transition when the role has access to the destination status.
+E: 4. Reopened from the list, the alert still has the status "Statut de l'examen".
+N: Rev3: persistence check added.
+
+### TC-ALSET-035 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: after reload => after the alert is reopened
+K: Review alert FX-R (see Note); setting On with label Statut de l'examen.
+U: Read-only; fixture FX-R (see Note).
+S: 1. Click "Alert Center" in the application navigation.
+S: 2. Click "Action Alerts" and press the "<" arrow of the Month range once (Nov 2026).
+S: 3. Click the "Statut de l'examen" card and open the listed alert (FX-R).
+S: 4. Inspect the area beneath the alert title.
+S: 5. Click "Alert Center", then "Action Alerts" and open FX-R again the same way (do not reload the alert page: a fresh load of an alert URL lands on the user profile).
+S: 6. Inspect the area beneath the alert title again.
+E: 1. No "Resolution Message" line is displayed beneath the alert title while the alert is in the additional status.
+E: 2. The same absence holds after the alert is reopened from the list.
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-009.
+
+### TC-ALSET-036 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All", type "AI_QA_TEST" in the list search and press Enter.
+U: Fixture FX-A (see Note); read-only toolbar inspection.
+N: Fixtures: FX-A = an AI_QA_TEST_ Note Submitted alert in status Assigned (Action Alerts > date range "All" > list search "AI_QA_TEST"; 7 existed on 2026-12-01). Ready for and Resolve cannot be reversed: every used alert is consumed and recorded in Workspace\Test_Data_Ledger.md. Rev3 RV-001.
+N: Rev3 RV-001, RV-002.
+
+### TC-ALSET-037 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All" and click the "Unassigned" card.
+U: Read-only; fixture FX-U (see Note).
+N: Fixtures: FX-U, FX-S, FX-I = any alert whose Status is Unassigned, any Resolved alert, any Info Alert (Action Alerts, date range "All", click the card). Read-only. Rev3 RV-001.
+N: Rev3 RV-001.
+
+### TC-ALSET-038 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All" and click the "Resolved" card.
+U: Read-only; fixture FX-S (see Note).
+N: Fixtures: FX-U, FX-S, FX-I = any alert whose Status is Unassigned, any Resolved alert, any Info Alert (Action Alerts, date range "All", click the card). Read-only. Rev3 RV-001.
+N: Rev3 RV-001.
+
+### TC-ALSET-039 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All" and click the "Resolved" card.
+U: Read-only; fixture FX-S (see Note).
+N: Fixtures: FX-U, FX-S, FX-I = any alert whose Status is Unassigned, any Resolved alert, any Info Alert (Action Alerts, date range "All", click the card). Read-only. Rev3 RV-001.
+N: Rev3 RV-001.
+
+### TC-ALSET-040 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All", type "AI_QA_TEST" in the list search and press Enter.
+U: Fixture FX-A2 (another Assigned AI_QA_TEST_ alert) is consumed by the transition. The tester creates the role AI_QA_TEST_ALSET_Role_Unassigned_Assigned (Action Alert = Unassigned and Assigned only, Settings > Security Policies > Security Roles > +) and the QA lead assigns it to a test user who signs in.
+C: Alert FX-A2 consumed (record it in Workspace\Test_Data_Ledger.md); delete the role AI_QA_TEST_ALSET_Role_Unassigned_Assigned (expand it > Delete) and restore the test user's role.
+N: Fixtures: FX-A = an AI_QA_TEST_ Note Submitted alert in status Assigned (Action Alerts > date range "All" > list search "AI_QA_TEST"; 7 existed on 2026-12-01). Ready for and Resolve cannot be reversed: every used alert is consumed and recorded in Workspace\Test_Data_Ledger.md. Rev3 RV-001.
+N: Rev3 RV-001, RV-002, RV-007.
+
+### TC-ALSET-041 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+K: FX-A1: the alert that TC-ALSET-034 moved to the additional status (status "Statut de l'examen"); setting On; signed in with the privileged QA account (Resolve Alert observed with this account on 2026-12-01).
+U: Uses FX-A1; Resolve is not reversible: record it in Workspace\Test_Data_Ledger.md.
+C: Alert consumed (not restorable): FX-A1 is now Resolved; record it in Workspace\Test_Data_Ledger.md.
+S: 1. Click "Alert Center" in the application navigation.
+S: 2. Click "Action Alerts", select the date range "All", type the asset name recorded as FX-A1 in the list search and press Enter.
+S: 3. Open FX-A1 (its Status is "Statut de l'examen").
+S: 4. Click "Resolve Alert" in the Alert Detail toolbar.
+S: 5. Type "AI_QA_TEST_Resolve_Review_001" into "Resolution Message*".
+S: 6. Click "Submit".
+E: 1. The Alert Detail toolbar displays "Resolve Alert" for the alert in "Statut de l'examen".
+E: 2. The dialog title is "Resolve" and the Resolution Message field is required.
+E: 3. After Submit the alert status is Resolved and the line "Resolution Message: AI_QA_TEST_Resolve_Review_001" is displayed beneath the title.
+E: 4. The user remains on Alert Detail; the toolbar contains Add Comment and More.
+E: 5. Add Comment is displayed in the active style without reloading the page (regression of bug 154870).
+N: Run order on FX-A1: 034, 078, 079, then 041. Rev3 RV-001, RV-005, RV-007.
+Z: FX-R (existing Review alert; read only) => FX-A1 (the alert that TC-ALSET-034 moved to Review)
+
+### TC-ALSET-042 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Readiness: Setup pending => Readiness: Setup blocked (needs a workspace that never enabled the setting and also has Action Alerts; v40 and v41 have none)
+N: Fixtures: FX-U, FX-S, FX-I = any alert whose Status is Unassigned, any Resolved alert, any Info Alert (Action Alerts, date range "All", click the card). Read-only. Rev3 RV-001.
+N: Rev3 RV-001, RV-003.
+
+### TC-ALSET-043 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Readiness: Setup pending => Readiness: Setup blocked (needs a workspace that never enabled the setting and also has Info Alerts; v40 and v41 have none)
+N: Fixtures: FX-U, FX-S, FX-I = any alert whose Status is Unassigned, any Resolved alert, any Info Alert (Action Alerts, date range "All", click the card). Read-only. Rev3 RV-001.
+N: Rev3 RV-001, RV-003.
+
+### TC-ALSET-044 | resolved
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+
+### TC-ALSET-046 | keep
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+E: 1. NEEDS CLARIFICATION: Q-022 - with the setting On, Home Recent Alerts did not list the FX-R Review alert (P35) nor an alert moved to Review by TC-ALSET-034 (P61), so "not displayed when Off" cannot be asserted until BA states which alerts Home Recent Alerts lists.
+Z: Basis: Documented + Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: Q IDs: Q-022
+N: Rev3 RV-006: the case could not fail.
+K: FX-R is in the additional status; the workspace setting is Off during the observation.
+U: Read-only; fixture FX-R (see Note); the workspace owner switches the setting Off for the observation, then restores On by Save and re-reads.
+
+### TC-ALSET-047 | resolved
+K: Blank workspace v40 (setting On, label AI_QA_TEST_Review saved by TC-ALSET-014/015); the role "Site Admin" exists there (observed P22).
+S: 1. Click "Settings" in the application navigation.
+S: 2. Click "Security Policies".
+S: 3. Click "Security Roles".
+S: 4. Expand the role "Site Admin".
+S: 5. Inspect its Action Alert row.
+N: Rev3 RV-012.
+
+### TC-ALSET-048 | resolved
+K: Blank workspace v40 with the setting Off (read after the Off Save of TC-ALSET-016).
+S: 1. Click "Settings" in the application navigation.
+S: 2. Click "Security Policies".
+S: 3. Click "Security Roles".
+S: 4. Expand the role "Site Admin".
+S: 5. Inspect its Action Alert row.
+N: Rev3 RV-012.
+
+### TC-ALSET-049 | resolved
+K: Blank workspace v40; setting On with label AI_QA_TEST_Review; the tester creates the role AI_QA_TEST_ALSET_Role_Site.
+U: The tester creates the role AI_QA_TEST_ALSET_Role_Site on Settings > Security Policies > Security Roles (+ button, scope Site) and deletes it afterwards (expand it > Delete); no existing role is modified.
+C: Delete the role AI_QA_TEST_ALSET_Role_Site (expand it > Delete) and confirm it is gone from the list; record it in Workspace\Test_Data_Ledger.md.
+S: 1. Click "Settings" in the application navigation.
+S: 2. Click "Security Policies".
+S: 3. Click "Security Roles".
+S: 4. In Site Custom Security Roles, expand the role "AI_QA_TEST_ALSET_Role_Site" (create it with the + button first if it does not exist).
+S: 5. Open the "Action Alert" dropdown of the role.
+S: 6. Tick "AI_QA_TEST_Review".
+S: 7. Click "Save" (the Save control appears once the role is changed).
+S: 8. Reload the page, return to Security Roles and expand the same role.
+S: 9. Open the "Action Alert" dropdown again.
+N: Rev3 RV-001, RV-012: the scope section title is verified for Site only ("Site Custom Security Roles"); confirm the other titles at first execution.
+Z: AI_QA_TEST_Alerts_Site_Role (synthetic; To be prepared) => AI_QA_TEST_ALSET_Role_Site (created by the tester)
+
+### TC-ALSET-050 | resolved
+K: Blank workspace v40; setting On with label AI_QA_TEST_Review; the tester creates the role AI_QA_TEST_ALSET_Role_Subsite.
+U: The tester creates the role AI_QA_TEST_ALSET_Role_Subsite on Settings > Security Policies > Security Roles (+ button, scope Subsite) and deletes it afterwards (expand it > Delete); no existing role is modified.
+C: Delete the role AI_QA_TEST_ALSET_Role_Subsite (expand it > Delete) and confirm it is gone from the list; record it in Workspace\Test_Data_Ledger.md.
+S: 1. Click "Settings" in the application navigation.
+S: 2. Click "Security Policies".
+S: 3. Click "Security Roles".
+S: 4. In the section of the Subsite scope, expand the role "AI_QA_TEST_ALSET_Role_Subsite" (create it with the + button first if it does not exist).
+S: 5. Open the "Action Alert" dropdown of the role.
+S: 6. Tick "AI_QA_TEST_Review".
+S: 7. Click "Save" (the Save control appears once the role is changed).
+S: 8. Reload the page, return to Security Roles and expand the same role.
+S: 9. Open the "Action Alert" dropdown again.
+N: Rev3 RV-001, RV-012: the scope section title is verified for Site only ("Site Custom Security Roles"); confirm the other titles at first execution.
+Z: AI_QA_TEST_Alerts_Subsite_Role (synthetic; To be prepared) => AI_QA_TEST_ALSET_Role_Subsite (created by the tester)
+
+### TC-ALSET-051 | resolved
+K: Blank workspace v40; setting On with label AI_QA_TEST_Review; the tester creates the role AI_QA_TEST_ALSET_Role_Team.
+U: The tester creates the role AI_QA_TEST_ALSET_Role_Team on Settings > Security Policies > Security Roles (+ button, scope Team) and deletes it afterwards (expand it > Delete); no existing role is modified.
+C: Delete the role AI_QA_TEST_ALSET_Role_Team (expand it > Delete) and confirm it is gone from the list; record it in Workspace\Test_Data_Ledger.md.
+S: 1. Click "Settings" in the application navigation.
+S: 2. Click "Security Policies".
+S: 3. Click "Security Roles".
+S: 4. In the section of the Team scope, expand the role "AI_QA_TEST_ALSET_Role_Team" (create it with the + button first if it does not exist).
+S: 5. Open the "Action Alert" dropdown of the role.
+S: 6. Tick "AI_QA_TEST_Review".
+S: 7. Click "Save" (the Save control appears once the role is changed).
+S: 8. Reload the page, return to Security Roles and expand the same role.
+S: 9. Open the "Action Alert" dropdown again.
+N: Rev3 RV-001, RV-012: the scope section title is verified for Site only ("Site Custom Security Roles"); confirm the other titles at first execution.
+Z: AI_QA_TEST_Alerts_Team_Role (synthetic; To be prepared) => AI_QA_TEST_ALSET_Role_Team (created by the tester)
+
+### TC-ALSET-052 | resolved
+K: Blank workspace v40; setting On with label AI_QA_TEST_Review; the tester creates the role AI_QA_TEST_ALSET_Role_Project.
+U: The tester creates the role AI_QA_TEST_ALSET_Role_Project on Settings > Security Policies > Security Roles (+ button, scope Project) and deletes it afterwards (expand it > Delete); no existing role is modified.
+C: Delete the role AI_QA_TEST_ALSET_Role_Project (expand it > Delete) and confirm it is gone from the list; record it in Workspace\Test_Data_Ledger.md.
+S: 1. Click "Settings" in the application navigation.
+S: 2. Click "Security Policies".
+S: 3. Click "Security Roles".
+S: 4. In the section of the Project scope, expand the role "AI_QA_TEST_ALSET_Role_Project" (create it with the + button first if it does not exist).
+S: 5. Open the "Action Alert" dropdown of the role.
+S: 6. Tick "AI_QA_TEST_Review".
+S: 7. Click "Save" (the Save control appears once the role is changed).
+S: 8. Reload the page, return to Security Roles and expand the same role.
+S: 9. Open the "Action Alert" dropdown again.
+N: Rev3 RV-001, RV-012: the scope section title is verified for Site only ("Site Custom Security Roles"); confirm the other titles at first execution.
+Z: AI_QA_TEST_Alerts_Project_Role (synthetic; To be prepared) => AI_QA_TEST_ALSET_Role_Project (created by the tester)
+
+### TC-ALSET-053 | resolved
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+Z: Open the project named AI_QA_TEST_Alerts_Project. => Open the project "00 Vu Web Plus Project 02/03/23 &".
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Click the "Statut de l'examen" card.
+Z: Inspect its status chip. => Inspect the Status chip of the first listed row.
+E: 1. The Action Alerts tab of the project shows the "Statut de l'examen" card between Assigned and Resolved.
+E: 2. Selecting the card lists only rows whose Status chip shows "Statut de l'examen" in the amber chip colour (record the computed colour at first execution).
+E: 3. Unassigned + Assigned + "Statut de l'examen" + Resolved equals All Statuses.
+N: Rev3 RV-008, RV-012: Expected now verifies the chip named in the title. Snapshot 2026-12-01 (not asserted): All 477 = 396 + 61 + 6 + 14.
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+
+### TC-ALSET-054 | resolved
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+N: Rev3 RV-001, RV-012: the Overview widget lists alerts the signed-in user is a recipient of; the probe account is not a recipient of any alert in the additional status (2026-12-01), so a recipient account or an alert created for the probe account is required. NOT TESTED until then.
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+Z: 00 Vu Web Plus Project 02/03/23 & (synthetic; To be prepared) => 00 Vu Web Plus Project 02/03/23 & (existing project; the signed-in user must be a recipient of its alerts)
+
+### TC-ALSET-055 | resolved
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+U: The tester creates the role AI_QA_TEST_ALSET_Role_Unassigned_Assigned (Action Alert = Unassigned and Assigned only) and the QA lead assigns it to a test user who signs in; delete the role afterwards (expand it > Delete) and record it in Workspace\Test_Data_Ledger.md.
+N: Rev3 RV-001.
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+Z: 00 Vu Web Plus Project 02/03/23 &_Unassigned_Assigned_Role (synthetic; To be prepared) => AI_QA_TEST_ALSET_Role_Unassigned_Assigned (created by the tester)
+Z: Project; 00 Vu Web Plus Project 02/03/23 & (synthetic; To be prepared) => Project; 00 Vu Web Plus Project 02/03/23 & (existing, read only)
+
+### TC-ALSET-056 | keep
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+E: 1. NEEDS CLARIFICATION: Q-022 - the Activity panel did not list the FX-R Review alert with the setting On (P39), so the amber icon cannot be asserted until BA states which alerts Activity lists.
+Z: Basis: Documented => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: Q IDs: Q-022
+N: Rev3 RV-006, RV-011.
+U: Read-only; fixture FX-R (see Note).
+
+### TC-ALSET-057 | keep
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+E: 1. NEEDS CLARIFICATION: Q-022 - the Activity panel never listed the FX-R Review alert with the setting On (P39), so "hidden when Off" cannot be asserted until BA states which alerts Activity lists.
+Z: Basis: Documented => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: Q IDs: Q-022
+N: Rev3 RV-006.
+U: Read-only; the workspace owner switches the setting Off for the observation, then restores On by Save and re-reads.
+
+### TC-ALSET-058 | keep
+Z: Ready for AI_QA_TEST_Review => Ready for Statut de l'examen
+Z: Status Label = AI_QA_TEST_Review => Status Label = Statut de l'examen
+Z: label = AI_QA_TEST_Review => label = Statut de l'examen
+Z: with label AI_QA_TEST_Review => with label Statut de l'examen
+Z: in AI_QA_TEST_Review => in Statut de l'examen
+Z: Status card = AI_QA_TEST_Review => Status card = Statut de l'examen
+Z: label: AI_QA_TEST_Review => label: Statut de l'examen
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+N: Q IDs: Q-010, Q-022
+N: Rev3 RV-006: Activity did not list the FX-R alert (P39).
+U: Read-only; fixture FX-R (see Note).
+
+### TC-ALSET-059 | keep
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+E: 1. NEEDS CLARIFICATION: Q-017 - Smart Search returned no alert records for the tested queries even with the setting On (P40), so "not returned when Off" cannot be asserted.
+Z: Basis: Documented => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: Q IDs: Q-017
+N: Rev3 RV-006: the case could not fail; same open question as TC-ALSET-066.
+
+### TC-ALSET-060 | resolved
+S: 1. Click "Settings" in the application navigation.
+S: 2. Click "Security Policies".
+S: 3. Click "Security Roles".
+S: 4. Expand the role "Vu Action Alert - Review".
+S: 5. Open the "Action Alert" dropdown.
+S: 6. Inspect the selected and disabled options.
+N: Rev3 RV-012.
+
+### TC-ALSET-061 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Alert Center" and then "Action Alerts". => Click "Alert Center" and then "Action Alerts"; press the "<" arrow of the Month range once and click the "Statut de l'examen" card.
+U: FX-R is only read. The label change is a real Save on the QA workspace authorized by the workspace owner (window of about 3 minutes); restore "Statut de l'examen" by Save, reload and re-read.
+C: Restore "Statut de l'examen" by Save, reload, re-read; list the Saves in Workspace\Test_Data_Ledger.md; the audit lines of the Saves remain (RESIDUE).
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-001, RV-007.
+Z: Click "Action Alerts". => Click "Action Alerts", press the "<" arrow of the Month range once (Nov 2026) and click the "Statut de l'examen" card.
+
+### TC-ALSET-062 | keep
+E: 1. Observed on 5.0.0.1248: while the setting is On, the selected "Statut de l'examen" filter stays applied after the page is reloaded.
+E: 2. Observed on 5.0.0.1248: after the setting is Off, the chip "Statut de l'examen" is absent from the Status group but the Home Recent Alerts list is still filtered by it and no chip is available to clear it.
+E: 3. NEEDS CLARIFICATION: Q-014 - BA must confirm whether disabling the setting should clear the persisted filter value.
+N: Rev3 RV-016: defect candidate DC-1; the case result stays NEED VERIFICATION until Q-014 is answered.
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-063 | keep
+E: 1. Observed on 5.0.0.1248: immediately after a hard reload of Home, the Status group does not include "Statut de l'examen".
+E: 2. Observed on 5.0.0.1248: after visiting Action Alerts and returning to Home, "Statut de l'examen" appears in the Status group.
+E: 3. NEEDS CLARIFICATION: Q-015 - BA must confirm whether the missing chip after hard reload is intended or a configuration-loading defect.
+N: Rev3 RV-016: defect candidate DC-2; the case result stays NEED VERIFICATION until Q-015 is answered.
+Z: Reload the page. => Reload the browser tab.
+
+### TC-ALSET-064 | keep
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", press the "<" arrow of the Month range once (Nov 2026) and click the "Statut de l'examen" card.
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-001, RV-011.
+U: Read-only; fixture FX-R (see Note).
+
+### TC-ALSET-067 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: AI_QA_TEST_ALERTS_WIDGET_20261201 => AI_QA_TEST_ALSET_WIDGET_<yyyymmdd> (the dashboard created for this run)
+Z: Time = Last 7 Days => Time = a range that covers 2026/11/30 (Last 7 Days until 2026-12-07, Custom range afterwards)
+U: The tester creates the personal Interactive Dashboard AI_QA_TEST_ALSET_WIDGET_<yyyymmdd> (Dashboards > + > name > Interactive Dashboard > Personal > Save > Edit Mode > 1 Column > Alerts widget > Save) and deletes it afterwards (row menu > Delete); FX-R is read-only.
+Z: Last 7 Days => the range that covers 2026/11/30
+Z: displays the semantic amber status icon => displays the amber status icon (record the computed colour at first execution)
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-001, RV-011.
+Z: (the dashboard created for this run) (synthetic; To be prepared) => (the dashboard created for this run)
+
+### TC-ALSET-068 | keep
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: AI_QA_TEST_ALERTS_WIDGET_20261201 => AI_QA_TEST_ALSET_WIDGET_<yyyymmdd> (the dashboard created for this run)
+Z: Time = Last 7 Days => Time = a range that covers 2026/11/30 (Last 7 Days until 2026-12-07, Custom range afterwards)
+U: The tester creates the personal Interactive Dashboard AI_QA_TEST_ALSET_WIDGET_<yyyymmdd> (Dashboards > + > name > Interactive Dashboard > Personal > Save > Edit Mode > 1 Column > Alerts widget > Save) and deletes it afterwards (row menu > Delete); FX-R is read-only. Workspace owner authorizes the Off/On Save; restore On with "Statut de l'examen" by Save and re-read.
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-001.
+Z: (the dashboard created for this run) (synthetic; To be prepared) => (the dashboard created for this run)
+
+### TC-ALSET-069 | resolved
+Z: AI_QA_TEST_ALERTS_WIDGET_20261201 => AI_QA_TEST_ALSET_WIDGET_<yyyymmdd> (the dashboard created for this run)
+U: The tester creates the personal Interactive Dashboard AI_QA_TEST_ALSET_WIDGET_<yyyymmdd> (Dashboards > + > name > Interactive Dashboard > Personal > Save > Edit Mode > 1 Column > Alerts widget > Save) and deletes it afterwards (row menu > Delete); FX-R is read-only.
+N: Rev3 RV-001.
+Z: Navigate to another application page. => Navigate to another application screen.
+Z: (the dashboard created for this run) (synthetic; To be prepared) => (the dashboard created for this run)
+
+### TC-ALSET-070 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-001.
+Z: Click "Action Alerts". => Click "Action Alerts" and press the "<" arrow of the Month range once (Nov 2026).
+Z: Open the export menu on the Action Alerts page. => Open the export menu on the Action Alerts screen.
+
+### TC-ALSET-071 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts" and press the "<" arrow of the Month range once (Nov 2026).
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-001.
+Z: Open the export menu on the Action Alerts page. => Open the export menu on the Action Alerts screen.
+
+### TC-ALSET-072 | keep
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", press the "<" arrow of the Month range once (Nov 2026) and click the "Statut de l'examen" card.
+E: 1. For the same alert, the exported "Date and Time" value is compared with the "Date and Time" value shown in the Action Alerts list and with the date and time in the Rule Title text; record all three.
+E: 2. NEEDS CLARIFICATION: Q-020 - the Rule Title / message text carries the device time zone (UTC-4: 02:07 AM) while the Date and Time column and the export file use the workspace zone (EST: 01:07 AM) on build 5.0.0.1248; BA must confirm that this is intended.
+N: Fixtures: FX-R = the existing Review alert (Alert Center > Action Alerts > Month range "<" once = Nov 2026 > card "Statut de l'examen" = 1 row on 2026-12-01; Check-in, rule "Check in", device "SV TCL CP00 Check rule", assignee SV - WPA roles). Read-only. Rev3 RV-001.
+N: Rev3 RV-014: corrected premise (the UTC-4 text is device time inside the Rule Title, not the Date and Time column).
+
+### TC-ALSET-073 | resolved
+K: Workspace setting On; Action Alerts and Insights & KPIs use the same period.
+Z: Click "Insights & KPIs" in the application navigation. => Click "Alert Center" and then "Insights & KPIs".
+E: 1. The Action Alerts count on Insights & KPIs equals All Statuses on Alert Center > Action Alerts for the same period, which includes the alert in the additional status.
+N: Rev3 RV-004, RV-012. Snapshot 2026-11 (not asserted): 90.
+
+### TC-ALSET-074 | resolved
+U: Record the Info Alerts count with the setting On first (Alert Center > Info Alerts, same period), switch the setting Off, run the case, restore On by Save and re-read.
+E: 1. The Info Alerts count with the setting Off equals the count recorded with the setting On for the same period.
+E: 2. Info Alert Detail loads with breadcrumb "Alert Center > Info Alerts > <alert title>".
+E: 3. The detail displays the "Info Alert" chip and the Add Comment, Person Details and Quick Actions toolbar actions.
+N: Rev3 RV-004. Snapshot 2026-12-01 (not asserted): 167 (Nov 2026).
+
+### TC-ALSET-075 | resolved
+U: Record the Project Info Alerts count with the setting On first, switch the setting Off, run the case, restore On by Save and re-read.
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+E: 1. The Project Info Alerts count with the setting Off equals the count recorded with the setting On.
+N: Rev3 RV-004, RV-012. Snapshot 2026-12-01 (not asserted): 4619.
+
+### TC-ALSET-077 | keep
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+U: Fixture FX-A (see Note); the Submit button is only inspected, never clicked; Cancel the dialog.
+N: Fixtures: FX-A = an AI_QA_TEST_ Note Submitted alert in status Assigned (Action Alerts > date range "All" > list search "AI_QA_TEST"; 7 existed on 2026-12-01). Ready for and Resolve cannot be reversed: every used alert is consumed and recorded in Workspace\Test_Data_Ledger.md. Rev3 RV-001.
+N: Rev3 RV-001.
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All", type "AI_QA_TEST" in the list search and press Enter.
+
+### TC-ALSET-078 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+Z: Click "Action Alerts". => Click "Action Alerts", select the date range "All", type "AI_QA_TEST" in the list search and press Enter.
+K: FX-A1: the alert that TC-ALSET-034 moved to the additional status; setting On; Status Label = Statut de l'examen.
+U: Read-only; run after TC-ALSET-034 on FX-A1.
+C: None - read-only (FX-A1 is already consumed by TC-ALSET-034).
+S: 1. Click "Alert Center" in the application navigation.
+S: 2. Click "Action Alerts", select the date range "All", type the asset name recorded as FX-A1 in the list search and press Enter.
+S: 3. Open FX-A1 (its Status is "Statut de l'examen").
+S: 4. Click the "Comments" tab.
+S: 5. Locate the submitted message.
+N: Rev3 RV-005: no second Submit; the Submit happens once in TC-ALSET-034.
+
+### TC-ALSET-079 | resolved
+Z: Search/name value = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert: Check-in, rule "Check in", device "SV TCL CP00 Check rule", Date and Time 2026/11/30 01:07 AM).
+Z: Alert name = AI_QA_TEST_Alerts_Review_001. => Fixture FX-R (existing Review alert, see Note).
+Z: Open the row named AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Open AI_QA_TEST_Alerts_Assigned_001 => Open an Assigned alert from fixture FX-A
+Z: Locate the row named AI_QA_TEST_Alerts_Review_001 => Locate the FX-R row
+Z: Open the row named AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open AI_QA_TEST_Alerts_Review_001 and click "History" => Open the FX-R alert and click "History"
+Z: Open AI_QA_TEST_Alerts_Review_001 => Open the FX-R alert
+Z: Open the row named AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open AI_QA_TEST_Alerts_Unassigned_001 => Open an Unassigned alert (fixture FX-U)
+Z: Open the row named AI_QA_TEST_Alerts_Resolved_001 => Open a Resolved alert (fixture FX-S)
+Z: Open AI_QA_TEST_InfoAlert_001 => Open any Info Alert row (fixture FX-I)
+Z: Locate the item named AI_QA_TEST_Alerts_Review_001 in the recent alert items. => Locate FX-R in the recent alert items.
+Z: Locate the Activity item for AI_QA_TEST_Alerts_Review_001 => Locate the Activity item for FX-R
+Z: Locate the item for AI_QA_TEST_Alerts_Review_001 and inspect => Locate the item for FX-R and inspect
+Z: Locate AI_QA_TEST_Alerts_Review_001. => Locate the FX-R row.
+Z: AI_QA_TEST_Alerts_Review_001 => FX-R
+Z: AI_QA_TEST_Alerts_Assigned_001 => FX-A
+Z: AI_QA_TEST_Alerts_Unassigned_001 => FX-U
+Z: AI_QA_TEST_Alerts_Resolved_001 => FX-S
+Z: AI_QA_TEST_InfoAlert_001 => FX-I
+Z: AI_QA_TEST_Alerts_Project => 00 Vu Web Plus Project 02/03/23 &
+Z: FX-R (synthetic; To be prepared) => FX-R (existing Review alert; read only)
+Z: FX-A (synthetic; To be prepared) => FX-A (existing AI_QA_TEST_ alert in Assigned)
+Z: FX-U (synthetic; To be prepared) => FX-U (existing Unassigned alert; read only)
+Z: FX-S (synthetic; To be prepared) => FX-S (existing Resolved alert; read only)
+Z: FX-I (synthetic; To be prepared) => FX-I (existing Info Alert; read only)
+K: FX-A1: the alert that TC-ALSET-034 moved to the additional status; setting On; Status Label = Statut de l'examen.
+U: Read-only; run after TC-ALSET-034 on FX-A1.
+C: None - read-only (FX-A1 is already consumed by TC-ALSET-034).
+S: 1. Click "Alert Center" in the application navigation.
+S: 2. Click "Action Alerts", select the date range "All", type the asset name recorded as FX-A1 in the list search and press Enter.
+S: 3. Open FX-A1 (its Status is "Statut de l'examen").
+S: 4. Click the "History" tab.
+S: 5. Locate the status transition entry.
+N: Rev3 RV-005: no second Submit; the Submit happens once in TC-ALSET-034.
+
+### TC-ALSET-080 | resolved
+U: Record the On-state card counts first, switch the setting Off, run the case, restore On by Save and re-read.
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+E: 1. The "Statut de l'examen" card is absent while the setting is Off.
+E: 2. All equals Unassigned + Assigned + Resolved and equals the On-state All minus the On-state additional-status card count; the alerts in the additional status are neither counted nor listed.
+N: Rev3 RV-004, RV-012. Snapshot 2026-12-01 (not asserted): 477 -> 471.
+
+### TC-ALSET-081 | resolved
+Z: Click "Projects" in the application navigation. => Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).
+Z: Open "Project 4.7". => Open "SV Project 4.7" (or any project whose "Statut de l'examen" card shows 0).
+E: 1. The "Statut de l'examen" card is displayed even when its count is 0.
+E: 2. Unassigned + Assigned + "Statut de l'examen" + Resolved equals All.
+N: Rev3 RV-004, RV-012. Snapshot 2026-12-01 (not asserted): All 57 = 50 + 7 + 0 + 0.
+
+### TC-ALSET-082 | resolved
+Z: Verify the list behavior after selecting All Statuses => Verify the status cards are multi-select and All Statuses clears the selection
+S: 1. Click "Alert Center" in the application navigation.
+S: 2. Click "Action Alerts" and press the "<" arrow of the Month range once (Nov 2026).
+S: 3. Click the "Unassigned" card.
+S: 4. Click the "Assigned" card.
+S: 5. Inspect which cards are highlighted and the list.
+S: 6. Click the "All Statuses" card.
+S: 7. Inspect which cards are highlighted and the list again.
+E: 1. After steps 3 and 4 both the "Unassigned" and the "Assigned" cards are highlighted (multi-select; observed on 5.0.0.1248, P59).
+E: 2. After step 6 only the "All Statuses" card is highlighted; the "Unassigned" and "Assigned" highlights are removed (observed, P59).
+E: 3. After step 6 the list shows rows of every status again and its total equals the All Statuses card (requirement of bug 154846).
+K: Workspace setting On; Status Label = Statut de l'examen; the Nov 2026 list has alerts in Unassigned and Assigned.
+U: Read-only.
+N: Clarification: Q-018 answered by observation P59 (build 5.0.0.1248, 2026-12-01): cards are multi-select and All Statuses clears all selections; observed, not BA-approved. Rev3 RV-013.
+Z: Action Alerts; AI_QA_TEST_Alerts_Review_001 and AI_QA_TEST_Alerts_Assigned_001 (synthetic; To be prepared) => Action Alerts; the alerts of Nov 2026 (existing, read only)

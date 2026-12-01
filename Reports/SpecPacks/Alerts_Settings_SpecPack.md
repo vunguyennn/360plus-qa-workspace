@@ -393,3 +393,19 @@ Chỉ đọc (không Save, không đổi dữ liệu). Thời điểm probe tran
 ## Knowledge delta bổ sung (vòng 3f)
 - NEW: card status Action Alerts là multi-select và All Statuses reset toàn bộ.
 - Hiệu chỉnh: bỏ P58 khỏi danh sách quan sát về app; Q-020 viết lại (6b).
+
+## Phụ lục P9 — Đồng bộ workbook Rev3 (2026-12-01)
+Không probe thêm. Quan sát P61 lấy từ vòng 3e (đã làm nhưng chưa ghi) và dùng làm anchor cho Q-022.
+
+| ID | Quan sát | Anchor |
+|---|---|---|
+| P61 | Home > Recent Alerts với filter "Statut de l'examen" (On) không liệt kê alert Review Check-in Nov 30 (P35) và **cũng không liệt kê alert AI_QA_TEST vừa chuyển sang Review ở vòng 3e** (danh sách vẫn bắt đầu từ Sep 8, Jul 5…). Activity panel cũng không có alert Review (P39). Phạm vi alert mà Home Recent Alerts và Activity liệt kê chưa rõ (theo recipient hay theo cách khác) | S6, S11, Q-022 |
+
+Câu hỏi mới của vòng này (bổ sung mục 6b):
+| ID | Câu hỏi | Tình trạng |
+|---|---|---|
+| Q-022 | Home Recent Alerts và Activity liệt kê những alert nào (theo recipient, theo project, theo thời gian)? Alert Review không xuất hiện kể cả khi switch On, nên "ẩn khi Off" (bug 154839/154890) không kiểm được | OPEN (P35, P39, P61) |
+| Q-023 | Expected chính xác của các bug role 154995, 154820, 154845, 154956, 155017, 155138, 154944: pack chỉ có tiêu đề bug | OPEN: đọc text Expected trong ADO trước khi viết case |
+| Q-024 | Rule option (Auto-assignee, Task List, Alert section) có đổi hành vi khi alert ở status thêm không? (bundle scan không thấy chunk Rule nào dùng setting) | OPEN |
+
+Workbook: `Reports\SpecPacks\GPT\V3.5\ALSET\Alerts_Settings_Test_Cases_TC-ALSET_Rev3.xlsx` (94 case = 83 sửa theo review + 11 case mới 084-094), review `ALSET_TC_Review_20261201.md`.

@@ -1,0 +1,284 @@
+# Add-on source for TC-ALSET-084..094 (Claude, 2026-12-01). Built by knowledge/tools/build_tc_xlsx.ps1 (START: 84), merged by merge_tc_xlsx.ps1 onto the Rev3 revised workbook.
+# Origin: review ALSET_TC_Review_20261201.md (RV-010, RV-015, missing cases M1-M7, M8-M12). Evidence: Spec Pack P13, P17, P18, P22, P24, P36, P43, P51, P56 and Q-004, Q-007, Q-010, Q-017. No new probe.
+# Scope exclusions (user rule 2026-12-01): localization (fr/ar), other workspace types and Emitter/Receiver/Sensor Kit are OUT OF SCOPE and have no cases.
+PREFIX: TC-ALSET-
+SPEC: Alerts_Settings_SpecPack.md
+START: 84
+MACRO: @alerts = Click "Settings" in the application navigation. || Click "General". || Click the "Alerts" expansion panel.
+MACRO: @acts = Click "Alert Center" in the application navigation. || Click "Action Alerts".
+
+@@ Workspace Settings > General > Alerts - Downstream surfaces after Save and Off/On: the rows below contain the downstream test cases added in Rev3 (card, Security Roles summary, role permission, Off redirect, export)
+
+## Medium | Functional | Verify the first Save of the additional status adds the card between Assigned and Resolved and the label in the Security Roles summary without reload
+R: Workspace setting; Alerts additional-status configuration (blank workspace v40)
+C: Blank workspace vublankv40.360awareqa.com ; switch Off (read it first and record the original switch and label).
+I: Status Label = AI_QA_TEST_Review.
+U: Workspace owner authorizes the setting change on the blank workspace; restore by Save (switch Off), reload and re-read Off; the label stays stored (RESIDUE).
+S: @alerts
+S: Turn On "Add an additional status for action alerts".
+S: Type "AI_QA_TEST_Review" into "Status Label*".
+S: Click "Save".
+S: @acts
+S: Inspect the status cards without reloading the browser tab.
+S: Click "Settings" in the application navigation.
+S: Click "Security Policies".
+S: Click "Security Roles".
+S: Expand the role "Site Admin" and inspect its Action Alert row.
+E: 1. Without a reload, Action Alerts shows the cards All Statuses, Unassigned, Assigned, "AI_QA_TEST_Review" and Resolved, with "AI_QA_TEST_Review" between Assigned and Resolved.
+E: 2. The Action Alert row of the role "Site Admin" reads "Unassigned, Assigned, AI_QA_TEST_Review, Resolved".
+Src: R4,P17,P22,P26 | Rev3 (P17, P22, P26)
+AE: 1=P17,P26; 2=P22
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Card titles and the role summary are deterministic UI text after a Save on the blank workspace.
+Sc: Direct impact
+X: Review RV-003 (Create has no downstream case) / missing case M1. Observed 5.0.0.1219 (P17, P22); re-read the build in Avatar > About.
+CL: Restore by Save: switch Off, reload, re-read Off; list the Saves and the label residue in Workspace\Test_Data_Ledger.md
+
+## Medium | Functional | Verify changing the Status Label updates the Action Alerts card and the Security Roles summary immediately and after reload
+R: Workspace setting; Alerts additional-status configuration (blank workspace v40)
+C: Blank workspace vublankv40.360awareqa.com ; switch On with the saved label AI_QA_TEST_Review.
+I: New Status Label = AI_QA_TEST_Review_Updated.
+U: Workspace owner authorizes the setting change on the blank workspace; restore the original label by Save, reload and re-read.
+S: @alerts
+S: Replace "Status Label*" with "AI_QA_TEST_Review_Updated".
+S: Click "Save".
+S: @acts
+S: Inspect the status cards without reloading the browser tab.
+S: Click "Settings" in the application navigation.
+S: Click "Security Policies".
+S: Click "Security Roles".
+S: Expand the role "Site Admin" and inspect its Action Alert row.
+S: Reload the page and repeat the two inspections.
+E: 1. Without a reload the Action Alerts card between Assigned and Resolved is titled "AI_QA_TEST_Review_Updated".
+E: 2. The Action Alert row of the role "Site Admin" reads "Unassigned, Assigned, AI_QA_TEST_Review_Updated, Resolved".
+E: 3. After the reload both surfaces still show "AI_QA_TEST_Review_Updated".
+Src: R4,P18,P22,P23 | Rev3 (P18, P22, P23)
+AE: 1=P18; 2=P22; 3=P23
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Card title and role summary text are deterministic after the Save.
+Sc: Direct impact
+X: Review RV-003 / missing case M2. The tooltip "Ready for <label>" and the dialog title are asserted in TC-ALSET-032 and 033; History in TC-ALSET-061; Home chip in TC-ALSET-044 (blank workspaces have no alerts, P25).
+CL: Restore the original label by Save, reload, re-read; list the Saves in Workspace\Test_Data_Ledger.md
+
+## Medium | Permission | Verify turning the switch Off and On keeps the additional-status permission of an existing role
+R: Security Role; "Vu Action Alert - Review" (existing role on the QA workspace, read only)
+C: QA workspace; setting On with label "Statut de l'examen"; the role "Vu Action Alert - Review" has the Action Alert row "Unassigned, Assigned, Statut de l'examen".
+I: Switch = Off, then On with the original label.
+U: Workspace owner authorizes the Off/On Saves on the QA workspace (window of about 3 minutes); the role is only read; restore On with "Statut de l'examen" by Save, reload and re-read.
+S: Click "Settings" in the application navigation.
+S: Click "Security Policies".
+S: Click "Security Roles".
+S: Expand the role "Vu Action Alert - Review" and read its Action Alert row.
+S: Click "General", open the "Alerts" panel, turn Off the switch and click "Save".
+S: Open "Security Roles" again, expand the same role and read its Action Alert row.
+S: Click "General", open the "Alerts" panel, turn On the switch and click "Save".
+S: Open "Security Roles" again, expand the same role and read its Action Alert row.
+E: 1. Before the Off Save the row reads "Unassigned, Assigned, Statut de l'examen".
+E: 2. NEEDS CLARIFICATION: Q-004 - whether the role keeps the additional-status permission after Off and On, and what its row shows while Off, was not observed.
+Src: R15,P13,P24,Q4 | Rev3 (P13, P24, Q4)
+AE: 1=P13; 2=Q4
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: Row text is readable; the retention rule after Off/On is not defined.
+Sc: Direct impact
+Q: Q-004
+X: Review missing case M3 (Q-004 second half).
+CL: Restore On with "Statut de l'examen" by Save, reload, re-read; list the Saves in Workspace\Test_Data_Ledger.md
+
+## Medium | Navigation | Verify opening an alert in the additional status while the setting is Off
+R: Action Alert; FX-R (existing Review alert, read only)
+C: QA workspace; setting On with label "Statut de l'examen"; FX-R is the alert of Alert Center > Action Alerts > Month range "<" once (Nov 2026) > card "Statut de l'examen" (1 row on 2026-12-01).
+I: Switch = Off, then On with the original label.
+U: Workspace owner authorizes the Off/On Saves on the QA workspace (window of about 3 minutes); the alert is only opened; restore On with "Statut de l'examen" by Save, reload and re-read.
+S: @acts
+S: Press the "<" arrow of the Month range once, click the "Statut de l'examen" card and open the listed alert (FX-R).
+S: Click "Settings" in the application navigation, then "General".
+S: Open the "Alerts" panel, turn Off the switch and click "Save".
+S: Click the browser Back button until the Alert Detail address of FX-R is shown again (the alert page must not be reloaded).
+S: Inspect the page that is displayed.
+E: 1. Observed on 5.0.0.1248 (P56): the Alert Detail of FX-R is not displayed; the application shows the user's Profile page (Manage > Users) without a message.
+E: 2. NEEDS CLARIFICATION: Q-004 - BA must confirm whether this redirect without a message is intended.
+Src: L6,P56,Q4 | Rev3 (P56, Q4)
+AE: 1=P56; 2=Q4
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The destination page is deterministic; the intended behaviour is not defined.
+Sc: Direct impact
+Q: Q-004
+X: Review missing case M4. Resolving such an alert while Off is therefore not possible from the UI (P56).
+CL: Restore On with "Statut de l'examen" by Save, reload, re-read; list the Saves in Workspace\Test_Data_Ledger.md
+
+## Medium | Data | Verify the Action Alerts export with the setting Off lists no row of the additional status
+R: Export file; Action Alerts export (Excel)
+C: QA workspace; the setting is switched Off for this case; Nov 2026 list (Month range "<" once); download approved by the QA lead for this run.
+I: Export format = Excel; list state = All Statuses.
+U: Record the On-state All Statuses count of Nov 2026 first; switch the setting Off, run the case, restore On with "Statut de l'examen" by Save and re-read; delete the downloaded file and any copy.
+S: @acts
+S: Press the "<" arrow of the Month range once (Nov 2026) and note the All Statuses card count and the list total.
+S: Click "Settings" in the application navigation, then "General", open the "Alerts" panel, turn Off the switch and click "Save".
+S: Open "Alert Center" > "Action Alerts" and press the "<" arrow of the Month range once.
+S: Open the export menu and select "Excel".
+S: Open the downloaded "action-alerts.xlsx" from an isolated copy in a spreadsheet viewer.
+E: 1. The "Status" column of the file contains only Unassigned, Assigned and Resolved.
+E: 2. The number of data rows equals the list total shown in the Action Alerts footer for the same period with the setting Off.
+Src: R14,P36,P43 | Rev3 (P36, P43)
+AE: 1=P36,P43; 2=P43
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: File reading needs a spreadsheet viewer; the row count relation is deterministic.
+Sc: Direct impact
+X: Derivation: the export lists the rows of the list (Excel_Export_Header.md: data rows equal the UI count for the same filter) and the list hides alerts in the additional status when Off (P36, P51). Export with the setting Off was not run; observed On only (P43). Review missing case M5.
+CL: Restore On by Save and re-read; delete the downloaded file and the copy
+
+## Medium | Export | Verify the Action Alerts export columns, their order and the row count in Excel and CSV
+R: Export file; Action Alerts export (Excel and CSV)
+C: QA workspace; setting On; Nov 2026 list; download approved by the QA lead for this run.
+I: Export formats = Excel, then CSV; list state = All Statuses.
+U: Read-only for product data; delete the downloaded files and any copy.
+S: @acts
+S: Press the "<" arrow of the Month range once (Nov 2026) and note the list total in the footer.
+S: Open the export menu and select "Excel"; open "action-alerts.xlsx" from an isolated copy.
+S: Open the export menu and select "CSV"; open "action-alerts.csv" from an isolated copy in a UTF-8 viewer.
+E: 1. The Excel sheet "Action Alert List" has the headings, in this order: Status, Trigger Condition, Rule Name, Rule Title, Rule SubTitle, Date and Time, Assignee, Device, Speed, Address, Latitude, Longitude, MGRS, Altitude, Heading, Accuracy, Last Fix, Device Status, Recipient Emails, Message, Day, Recipient Names, Recipient Mobile Numbers, Boundary Shape, Trigger, Boundary Coordinates, Boundary Radius.
+E: 2. The CSV file is UTF-8 and its first row holds the same 27 headings.
+E: 3. In both files the number of data rows equals the list total noted in step 2.
+Src: P43 | Rev3 (P43)
+AE: 1=P43; 2=P43; 3=P43
+Ph: 4
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Headings and encoding are deterministic; file reading needs a viewer.
+Sc: Direct impact
+X: Derivation for E3: data rows equal the UI count (Excel_Export_Header.md, build 907); P43 exported one filtered row only, so the full-list row count is a derived expectation. Review missing case M6.
+CL: Delete the downloaded files and the copies
+
+## Medium | Export | Verify the Excel export header block when Include Header is On
+R: Export file; Action Alerts export (Excel)
+C: QA workspace; Settings > Customize > Reports > Exports shows Include Header On with Custom Text "Testing" and the five switches On (read it first, do not change it); Nov 2026 list; download approved by the QA lead for this run.
+I: Export format = Excel.
+U: Read-only for settings and product data; delete the downloaded file and the copy.
+S: @acts
+S: Press the "<" arrow of the Month range once (Nov 2026).
+S: Open the export menu and select "Excel".
+S: Open "action-alerts.xlsx" from an isolated copy and read the merged first row.
+E: 1. The merged first row contains the lines: "Testing", "Workspace Name: QA web 360plus", "Report/List Name: Action Alert List", "Date Range: 2026/11/01 12:00 AM - 2026/11/30 11:59 PM" and "Export Date/Time: <export date and time in yyyy/MM/dd hh:mm AM/PM>".
+E: 2. The column headings are in row 2 and the data starts in row 3.
+Src: P43 | Rev3 (P43)
+AE: 1=P43; 2=P43
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Header text is deterministic; file reading needs a viewer.
+Sc: Direct impact
+X: Observed 5.0.0.1248. Supersedes the date format of Excel_Export_Header.md (build 907). Include Header Off was not run. Review missing case M7.
+CL: Delete the downloaded file and the copy
+
+@@ Workspace Settings > General > Alerts - Open items: the rows below hold the NEEDS CLARIFICATION and NOT TESTED placeholders added in Rev3 (role regressions, Settings permission, messages, rule flow)
+
+## Medium | Permission | Verify the role regressions of the story after the setting changes (bugs 154995, 154820, 154845, 154956, 155017, 155138, 154944)
+R: Security Roles; test roles created by the tester (AI_QA_TEST_ALSET_Role_*)
+C: QA workspace; setting On; roles with Action Alert = Unassigned only, Unassigned and Assigned only, Assigned only, and a custom Site role.
+I: One role per scenario of the listed bugs.
+U: The tester creates the roles and deletes them afterwards (expand the role > Delete); the QA lead assigns each role to a test user who signs in. Read the Expected text of every bug in ADO before execution.
+S: Click "Settings" in the application navigation.
+S: Click "Security Policies".
+S: Click "Security Roles".
+S: Create the roles named in Test Data with the "+" button and tick only the listed statuses in the Action Alert dropdown.
+S: Sign in with each role through the QA lead and open Alert Center > Action Alerts and an alert detail.
+E: 1. NEEDS CLARIFICATION: Q-023 - the fixed behaviour of these bugs is known only from their titles (Spec Pack section 7); the Expected text of 154995, 154820, 154845, 154956, 155017, 155138 and 154944 must be copied from ADO before the case is made definite.
+Src: Q23 | Rev3 (section 7)
+AE: 1=Q23
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs several accounts and a person to sign in.
+Sc: Direct impact
+Q: Q-023
+X: Review RV-010 / missing case M8-M10. Bug 154870 (Add Comment after Resolve) is asserted in TC-ALSET-041.
+CL: Delete the test roles; record them in Workspace\Test_Data_Ledger.md
+
+## Medium | Permission | Verify who can view and change Settings > General > Alerts
+R: Security Role without access to Settings > General (to be created by the tester)
+C: QA workspace; a test user whose role has no Settings > General access, signed in by the QA lead.
+I: None.
+U: Read-only; Cleanup: delete the test role.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+E: 1. NEEDS CLARIFICATION: Q-007 - which roles can view or change the Alerts panel (Main Menu & Toolbars) was not probed.
+Src: Q7 | Rev3 (Q7)
+AE: 1=Q7
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs another account and a person to sign in.
+Sc: Direct impact
+Q: Q-007
+X: Review RV-015 / missing case M12 (NOT TESTED placeholder). Out of scope by user rule 2026-12-01: localization (fr/ar), other workspace types, Emitter/Receiver/Sensor Kit.
+CL: Delete the test role
+
+## Medium | Notification | Verify the status text in the email, SMS and push messages of an alert in the additional status
+R: Notification; Action Alert in the additional status (NOT TESTED: needs an approved send)
+C: QA workspace; an alert whose rule sends to one approved QA recipient.
+I: None.
+U: No send without the QA lead's approval for one approved recipient; read the Review counts first (rule test-data-safety).
+S: Move an alert raised by a rule with one approved recipient to the additional status with "Ready for".
+S: Read the email, SMS and push message received by the approved recipient.
+E: 1. NEEDS CLARIFICATION: Q-010 - whether the messages carry the custom status label or a fixed text was not probed.
+Src: Q10 | Rev3 (Q10)
+AE: 1=Q10
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs a real send and a mailbox, SMS and device.
+Sc: Direct impact
+Q: Q-010
+X: Review RV-015 / missing case M12 (NOT TESTED placeholder).
+CL: None - the alert is consumed; record it in Workspace\Test_Data_Ledger.md
+
+## Medium | Functional | Verify an alert raised by a rule moves to the additional status and keeps its rule options
+R: Action Alert raised by a rule (NOT TESTED: rule options not probed)
+C: QA workspace; a rule with an Alert section, an Auto-assignee and a Task List.
+I: None.
+U: The tester creates the rule only after the QA lead's approval; delete it afterwards.
+S: Raise an alert with the rule and let it be assigned.
+S: Move the alert to the additional status with "Ready for" and open its Task List.
+E: 1. NEEDS CLARIFICATION: Q-024 - whether the rule options (Auto-assignee, Task List) behave differently once an alert is in the additional status was not probed; the bundle scan found no rule screen using the setting (S21).
+Src: Q24 | Rev3 (S21)
+AE: 1=Q24
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs a rule and a device event.
+Sc: Direct impact
+Q: Q-024
+X: Review RV-015 / missing case M12 (NOT TESTED placeholder).
+CL: Delete the test rule; record the consumed alert in Workspace\Test_Data_Ledger.md
