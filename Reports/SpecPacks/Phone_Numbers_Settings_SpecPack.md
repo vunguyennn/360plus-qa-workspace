@@ -141,6 +141,7 @@ Không đo trong vòng này. Pack Encryption Key P21 đã đo: panel Phone Numbe
 | Q6 | Mã trùng nhiều nước (+1 x5, +44 x4...): chỉ hiện "+1" làm user không biết đang chọn nước nào. R5 (2023) giữ nguyên quyết định này? | R5, U4 | BA | |
 | Q7 | Trang Create Account có theo setting không (153179 đóng với ghi chú "known issue")? | R10, S11 | BA | |
 | Q8 | Workspace mới tạo hoàn toàn có default United States +1 trên mọi workspace type? | R4, CRUD Create | BA / probe khi có workspace mới | |
+| Q12 | Mã dùng chung ngoài +1 (+44: Guernsey, Isle of Man, Jersey, United Kingdom; +61: Australia, Christmas Island, Cocos Islands; +590: Guadeloupe, Saint Barthélemy, Saint Martin): Save một nước (ví dụ Jersey) rồi reload thì dropdown phải tick đúng nước đã lưu như +1 Canada (B7)? Chưa probe vì lệnh Save bị hệ thống chặn ngày 2026-12-01 | B7, L2, U4 | BA, 2026-12-01 | |
 | Q11 | Số "+1" lưu không giữ nước (Canada mở lại thành United States, B28). Đây có phải hành vi mong muốn khi setting lưu theo nước (L2) nhưng số chỉ lưu mã? Có ảnh hưởng validation SMS theo nước (Canada khác US)? | B28, L2 | BA, 2026-12-01 | |
 | Q10 | Import users: số không có mã quốc gia (ví dụ "900000003") được lưu thành "+900000003", không dùng Country Code Default. Hành vi này đúng hay import phải áp mã mặc định / báo lỗi? | S12, B23 | BA, 2026-12-01 | |
 | Q9 | Lưu Device Mobile Number tự điền Carrier (B19, ví dụ "Mobile Mobifone" cho +84). Đây là hành vi mong muốn (tra cứu carrier theo số) hay thay đổi ngoài ý muốn của Save? | B19, S7 | BA, 2026-12-01 | |

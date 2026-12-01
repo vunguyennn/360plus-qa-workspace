@@ -1,0 +1,511 @@
+# Source for TC-PHONE add-on cases 037-055 (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1 then merged by merge_tc_xlsx.ps1
+# Baseline: TC_PHONE_Test_Cases_Build_5_0_0_1246.xlsx (cases 001-036, unchanged except the TC-PHONE-028 label fix).
+# Header: ## Priority | Type | Title ; R/C/I/U = Test Data fields ; S = step ; E = expected
+# Note keys: Src AE Ph B DS Rd AS AR SR CL Q X Sc
+PREFIX: TC-PHONE-
+SPEC: Phone_Numbers_Settings_SpecPack.md
+START: 37
+TOKEN: {PROJ} = Project; 00 Vu Web Plus Project 02/03/23 & (existing QA project from the Spec Pack).
+TOKEN: {WSET} = Setup / dependencies and cleanup:
+MACRO: @setvn = Click "Settings" in the application navigation. || Click "General". || Expand "Phone Numbers". || Open the "Country Code Default *" selector and select "Vietnam". || Click "Save". || Wait until the Save and Cancel buttons disappear.
+MACRO: @setus = Click "Settings" in the application navigation. || Click "General". || Expand "Phone Numbers". || Open the "Country Code Default *" selector and select "United States". || Click "Save". || Wait until the Save and Cancel buttons disappear.
+
+@@ Saved recipients - Value kept after the default changes: the rows below contain the saved Warrant, Rule and Broadcast Draft recipient test cases (a saved +84 recipient keeps its code when the workspace default changes to United States +1)
+
+## High | Regression | Verify a saved Warrant recipient keeps its +84 number after the workspace default changes to United States
+R: {PROJ} Warrant; AI_QA_TEST_PHONE_Warrant-002 (synthetic; To be prepared). Target; AI_QA_TEST_PHONE_Target-001 (synthetic; To be prepared).
+C: Project > Warrants; workspace Country Code Default = United States (+1) before the case starts; the Warrant is saved while the default is Vietnam (+84).
+I: Name = AI_QA_TEST_PHONE_Warrant-002; Target mode = Singular; Target = AI_QA_TEST_PHONE_Target-001; Warrant Days = 2 (synthetic); Warrant Number = AIQAPHONE2 (synthetic); Mobile Number = 900000013 (synthetic); key = Tab.
+U: QA owner authorizes the setting change and prepares a target accepted by the Singular target mode. Cleanup: Delete only AI_QA_TEST_PHONE_Warrant-002 (row menu > Delete Warrant); restore Country Code Default = United States (+1), reload and verify the United States option is selected.
+S: @setvn
+S: Open project "00 Vu Web Plus Project 02/03/23 &" from the project list.
+S: Click "Warrants".
+S: Click "New Warrant".
+S: Enter "AI_QA_TEST_PHONE_Warrant-002" in "Name".
+S: Select the documented "Singular" target mode and select "AI_QA_TEST_PHONE_Target-001" as the target.
+S: Enter "2" in "Warrant Days" and "AIQAPHONE2" in "Warrant Number".
+S: Click "Next" to open "Recipients".
+S: Click the "Mobile Number" entry field, type "900000013" and press Tab.
+S: Click "Save".
+S: @setus
+S: Open project "00 Vu Web Plus Project 02/03/23 &" from the project list.
+S: Click "Warrants".
+S: Open "AI_QA_TEST_PHONE_Warrant-002" and click the "Recipients" tab.
+S: Inspect the recipient chip.
+E: 1. The saved recipient chip is still +84900000013 although the workspace default is now United States (+1).
+Src: R6, L1, B27, S10, P32, P33 | sec 3, sec 4, App P2
+AE: 1=L1,B27
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The chip text is a deterministic UI read once the case-owned Warrant and target exist; the two setting changes make it a lifecycle flow.
+SR: Priority High; changing the workspace default must not rewrite a recipient saved earlier.
+CL: Delete only the case-owned Warrant; restore the default to United States (+1) and re-read it after reload; two Phone Numbers audit entries remain.
+Sc: Direct impact
+
+## High | Regression | Verify a saved Rule recipient keeps its +84 number after the workspace default changes to United States
+R: {PROJ} Rule; AI_QA_TEST_PHONE_Rule-001 (synthetic; To be prepared). Route; GA-FL Border (existing QA route from the Spec Pack).
+C: Project > Rules; workspace Country Code Default = United States (+1) before the case starts; the Rule is saved while the default is Vietnam (+84).
+I: Name = AI_QA_TEST_PHONE_Rule-001; Trigger = Route; device scope = All devices; condition = Enter Route; Route = GA-FL Border; Mobile Number = 900000014 (synthetic); key = Tab; save option = Save but Don't Activate.
+U: QA owner authorizes the setting change. The Rule is never activated. Cleanup: Delete only AI_QA_TEST_PHONE_Rule-001 (row menu > Delete); restore Country Code Default = United States (+1), reload and verify the United States option is selected.
+S: @setvn
+S: Open project "00 Vu Web Plus Project 02/03/23 &" from the project list.
+S: Click "Rules".
+S: Click "New Rule".
+S: Enter "AI_QA_TEST_PHONE_Rule-001" in "Name" and click "Next".
+S: Select "Route" in the Trigger step, select "All devices", select "Enter Route" and select route "GA-FL Border".
+S: Click "Next" to open the "Alert" step, then click "Next" to open step 4, "Recipients".
+S: Click the "Mobile Number" entry field, type "900000014" and press Tab.
+S: Click "Save but Don't Activate".
+S: @setus
+S: Open project "00 Vu Web Plus Project 02/03/23 &" from the project list.
+S: Click "Rules".
+S: Open "AI_QA_TEST_PHONE_Rule-001" and open step 4, "Recipients".
+S: Inspect the recipient chip.
+E: 1. The saved recipient chip is still +84900000014 although the workspace default is now United States (+1).
+Src: R6, L1, B27, S9, P32, P33 | sec 3, sec 4, App P2
+AE: 1=L1,B27
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The chip text is deterministic once the inactive Rule exists; the Route trigger path and two setting changes make the flow long.
+SR: Priority High; changing the workspace default must not rewrite a recipient saved earlier.
+CL: Delete only the case-owned Rule; restore the default to United States (+1) and re-read it after reload; two Phone Numbers audit entries remain.
+Sc: Direct impact
+
+## High | Regression | Verify a saved Broadcast Draft recipient keeps its +84 number after the workspace default changes to United States
+R: Broadcast draft; AI_QA_TEST_PHONE_Draft-001 (synthetic; To be prepared).
+C: Broadcast Events > Create; workspace Country Code Default = United States (+1) before the case starts; the draft is saved while the default is Vietnam (+84).
+I: Category and Priority = any valid pair; Mobile Number = 900000012 (synthetic); key = Tab; action = Save as Draft.
+U: QA owner authorizes the setting change and a case-owned draft. Do not send. Cleanup: Delete only the case-owned draft (row menu > Delete); restore Country Code Default = United States (+1), reload and verify the United States option is selected.
+S: @setvn
+S: Click "Broadcast Events" in the application navigation.
+S: Click "Create".
+S: Select a Category and a Priority and click "Next" to open "Recipients".
+S: Click the "Mobile Number" entry field, type "900000012" and press Tab.
+S: Click "Save as Draft".
+S: @setus
+S: Click "Broadcast Events" in the application navigation.
+S: Open the saved draft from the list and open "Recipients".
+S: Inspect the row in the recipients table.
+E: 1. The recipients table lists one row with Name +84900000012, Type Mobile Number and Contact / Identifier +84900000012 although the workspace default is now United States (+1).
+Src: R6, L1, B25, S18, P32, P33 | sec 3, sec 4, App P2
+AE: 1=L1,B25
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The recipients table is a deterministic read once the draft exists; the case-owned draft cannot be sent and the deletion path is the row menu.
+SR: Priority High; changing the workspace default must not rewrite a recipient saved earlier.
+CL: Delete only the case-owned draft; restore the default to United States (+1) and re-read it after reload; two Phone Numbers audit entries remain.
+Sc: Direct impact
+
+@@ Mobile Number defaults - United States +1: the rows below contain the United States default test cases per form (new items follow the default after it changes from Vietnam to United States +1)
+
+## Medium | Functional | Verify New Smartphone Device Mobile Number uses +1 after the workspace default changes from Vietnam to United States
+R: Not applicable - read-only creation form check.
+C: Manage > Devices > New Smartphone; workspace Country Code Default was changed from Vietnam (+84) to United States (+1) and saved before this case.
+I: None; inspect Device Mobile Number only.
+U: Do not enter data or save. Cleanup: Cancel the New Smartphone dialog; confirm the default is United States (+1).
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the add (+) button and click "Smartphone".
+S: Inspect "Device Mobile Number".
+S: Click "Cancel".
+E: 1. The Device Mobile Number code shows +1.
+Src: R6, B16, S5, P16, P33 | sec 3, sec 4, App P2
+AE: 1=R6,B16
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read once the default is United States (+1).
+CL: None - read-only; Cancel the dialog.
+Sc: Direct impact
+
+## Medium | Functional | Verify New Smartwatch Device Mobile Number uses +1 after the workspace default changes from Vietnam to United States
+R: Not applicable - read-only creation form check.
+C: Manage > Devices > New Smartwatch; workspace Country Code Default was changed from Vietnam (+84) to United States (+1) and saved before this case.
+I: None; inspect Device Mobile Number only.
+U: Do not enter data or save. Cleanup: Cancel the New Smartwatch dialog; confirm the default is United States (+1).
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the add (+) button and click "Smartwatch".
+S: Inspect "Device Mobile Number".
+S: Click "Cancel".
+E: 1. The Device Mobile Number code shows +1.
+Src: R6, B16, S5, P16, P33 | sec 3, sec 4, App P2
+AE: 1=R6,B16
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read once the default is United States (+1).
+CL: None - read-only; Cancel the dialog.
+Sc: Direct impact
+
+## Medium | Functional | Verify New User Mobile uses +1 after the workspace default changes from Vietnam to United States
+R: Not applicable - read-only creation form check.
+C: Manage > Users > Invite User (New User); workspace Country Code Default was changed from Vietnam (+84) to United States (+1) and saved before this case.
+I: None; inspect Mobile only.
+U: Do not enter data or save, and do not send an invitation. Cleanup: Cancel the New User dialog; confirm the default is United States (+1).
+S: Click "Manage" in the application navigation.
+S: Click "Users".
+S: Click the "Invite User" (+) button.
+S: Inspect "Mobile".
+S: Click "Cancel".
+E: 1. The Mobile code shows +1.
+Src: R6, B8, S2, P33 | sec 3, sec 4, App P2
+AE: 1=R6,B8
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read once the default is United States (+1).
+CL: None - read-only; Cancel the dialog.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Broadcast Events recipient Mobile Number uses +1 after the workspace default changes from Vietnam to United States
+R: Not applicable - read-only pre-send form check.
+C: Broadcast Events > Create > Recipients; workspace Country Code Default was changed from Vietnam (+84) to United States (+1) and saved before this case; no recipient has been entered.
+I: None; inspect Mobile Number only.
+U: Stop before entering a recipient or dispatching a Broadcast Event. Cleanup: Cancel the Create dialog.
+S: Click "Broadcast Events" in the application navigation.
+S: Click "Create".
+S: Select a Category and a Priority and click "Next" to open "Recipients".
+S: Inspect "Mobile Number".
+S: Click "Cancel".
+E: 1. The Recipients Mobile Number code shows +1.
+Src: R6, B25, S18, P33 | sec 3, sec 4, App P2
+AE: 1=R6,B25
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The code prefix is a single deterministic UI read once the default is United States (+1).
+CL: None - read-only; Cancel the dialog.
+Sc: Direct impact
+
+## Medium | Functional | Verify the New Warrant recipient Mobile Number uses +1 after the workspace default changes from Vietnam to United States
+R: {PROJ} Warrant; AI_QA_TEST_PHONE_Warrant-003 (synthetic; To be prepared, never saved). Target; AI_QA_TEST_PHONE_Target-001 (synthetic; To be prepared).
+C: Project > Warrants > New Warrant; workspace Country Code Default was changed from Vietnam (+84) to United States (+1) and saved before this case.
+I: Name = AI_QA_TEST_PHONE_Warrant-003; Target mode = Singular; Target = AI_QA_TEST_PHONE_Target-001; Warrant Days = 2 (synthetic); Warrant Number = AIQAPHONE3 (synthetic).
+U: Do not save the Warrant. Cleanup: Cancel the New Warrant wizard.
+S: Open project "00 Vu Web Plus Project 02/03/23 &" from the project list.
+S: Click "Warrants".
+S: Click "New Warrant".
+S: Enter "AI_QA_TEST_PHONE_Warrant-003" in "Name".
+S: Select the documented "Singular" target mode and select "AI_QA_TEST_PHONE_Target-001" as the target.
+S: Enter "2" in "Warrant Days" and "AIQAPHONE3" in "Warrant Number".
+S: Click "Next" to open "Recipients".
+S: Inspect "Mobile Number".
+S: Click "Cancel" without saving the Warrant.
+E: 1. The Recipients Mobile Number code shows +1.
+Src: R6, B27, S10, P33 | sec 3, sec 4, App P2
+AE: 1=R6,B27
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The prefix read is deterministic; a target accepted by the Singular mode must be prepared first.
+CL: None - the Warrant is never saved; Cancel the wizard.
+Sc: Direct impact
+
+## Medium | Functional | Verify the New Rule recipient Mobile Number uses +1 after the workspace default changes from Vietnam to United States
+R: {PROJ} Route; GA-FL Border (existing QA route from the Spec Pack).
+C: Project > Rules > New Rule; workspace Country Code Default was changed from Vietnam (+84) to United States (+1) and saved before this case; use the Route trigger path that reached Recipients in the probe.
+I: Name = AI_QA_TEST_PHONE_Rule-002 (synthetic, never saved); Trigger = Route; device scope = All devices; condition = Enter Route; Route = GA-FL Border.
+U: Do not save or activate the Rule. Cleanup: Cancel the New Rule wizard.
+S: Open project "00 Vu Web Plus Project 02/03/23 &" from the project list.
+S: Click "Rules".
+S: Click "New Rule".
+S: Enter "AI_QA_TEST_PHONE_Rule-002" in "Name" and click "Next".
+S: Select "Route" in the Trigger step, select "All devices", select "Enter Route" and select route "GA-FL Border".
+S: Click "Next" to open the "Alert" step, then click "Next" to open step 4, "Recipients".
+S: Inspect "Mobile Number".
+S: Click "Cancel" without saving or activating the Rule.
+E: 1. The Recipients Mobile Number code shows +1.
+Src: R6, B21, S9, P33 | sec 3, sec 4, App P2
+AE: 1=R6,B21
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: The prefix read is deterministic; the Route trigger path is long and the route lock rule ("Previously used routes are disabled") can change which route is selectable.
+CL: None - the Rule is never saved; Cancel the wizard.
+X: Triggers already used by existing Rules show "Conditions in use are disabled" in this project (P21, P24); the Route trigger was the one that stayed available on 5.0.0.1246.
+Sc: Direct impact
+
+@@ Shared dial codes - Country kept on Save: the rows below contain the Save and reload test cases for dial codes shared by several countries (+44, +61, +590); the +1 case is TC-PHONE-010
+
+## Medium | Functional | Verify Save preserves Jersey when four countries share +44
+R: Not applicable - settings form only.
+C: Isolated blank 360 Plus workspace; Country Code Default = United States (+1).
+I: Jersey (+44); then United States (+1) for restoration.
+U: QA owner authorizes setting changes in the isolated blank workspace. Cleanup: Restore United States (+1), reload and verify the United States option is selected.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+S: Expand "Phone Numbers".
+S: Open the "Country Code Default *" selector and select "Jersey" (the +44 group lists Guernsey, Isle of Man, Jersey and United Kingdom).
+S: Click "Save".
+S: Reload the browser tab.
+S: Expand "Phone Numbers" and inspect the saved value.
+S: Open the selector and inspect the selected country.
+S: Select "United States", click "Save" to restore the setting, reload and verify United States is selected.
+E: 1. After the reload the Country Code Default shows +44.
+E: 2. NEEDS CLARIFICATION: Q-012 - which of Guernsey, Isle of Man, Jersey or United Kingdom must be selected after the reload; the build kept Canada (not United States) for the shared +1 (B7, TC-PHONE-010) but this case was not probed for +44.
+Src: R5, L2, B7, U3, U4 | sec 2, sec 3, sec 4
+AE: 1=U4,B7; 2=L2,B7,Q-012
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Saved value and selected option are deterministic UI reads in the isolated workspace.
+Q: Q-012
+CL: Restore United States (+1) and re-read it after reload; Phone Numbers audit entries remain.
+Sc: Direct impact
+
+## Medium | Functional | Verify Save preserves Christmas Island when three countries share +61
+R: Not applicable - settings form only.
+C: Isolated blank 360 Plus workspace; Country Code Default = United States (+1).
+I: Christmas Island (+61); then United States (+1) for restoration.
+U: QA owner authorizes setting changes in the isolated blank workspace. Cleanup: Restore United States (+1), reload and verify the United States option is selected.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+S: Expand "Phone Numbers".
+S: Open the "Country Code Default *" selector and select "Christmas Island" (the +61 group lists Australia, Christmas Island and Cocos Islands).
+S: Click "Save".
+S: Reload the browser tab.
+S: Expand "Phone Numbers" and inspect the saved value.
+S: Open the selector and inspect the selected country.
+S: Select "United States", click "Save" to restore the setting, reload and verify United States is selected.
+E: 1. After the reload the Country Code Default shows +61.
+E: 2. NEEDS CLARIFICATION: Q-012 - which of Australia, Christmas Island or Cocos Islands must be selected after the reload; observed for the shared +1 only.
+Src: R5, L2, B7, U3, U4 | sec 2, sec 3, sec 4
+AE: 1=U4,B7; 2=L2,B7,Q-012
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Saved value and selected option are deterministic UI reads in the isolated workspace.
+Q: Q-012
+CL: Restore United States (+1) and re-read it after reload; Phone Numbers audit entries remain.
+Sc: Direct impact
+
+## Medium | Functional | Verify Save preserves Saint Martin when three countries share +590
+R: Not applicable - settings form only.
+C: Isolated blank 360 Plus workspace; Country Code Default = United States (+1).
+I: Saint Martin (+590); then United States (+1) for restoration.
+U: QA owner authorizes setting changes in the isolated blank workspace. Cleanup: Restore United States (+1), reload and verify the United States option is selected.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+S: Expand "Phone Numbers".
+S: Open the "Country Code Default *" selector and select "Saint Martin" (the +590 group lists Guadeloupe, Saint Barthélemy and Saint Martin).
+S: Click "Save".
+S: Reload the browser tab.
+S: Expand "Phone Numbers" and inspect the saved value.
+S: Open the selector and inspect the selected country.
+S: Select "United States", click "Save" to restore the setting, reload and verify United States is selected.
+E: 1. After the reload the Country Code Default shows +590.
+E: 2. NEEDS CLARIFICATION: Q-012 - which of Guadeloupe, Saint Barthélemy or Saint Martin must be selected after the reload; observed for the shared +1 only.
+Src: R5, L2, B7, U3, U4 | sec 2, sec 3, sec 4
+AE: 1=U4,B7; 2=L2,B7,Q-012
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Saved value and selected option are deterministic UI reads in the isolated workspace.
+Q: Q-012
+CL: Restore United States (+1) and re-read it after reload; Phone Numbers audit entries remain.
+Sc: Direct impact
+
+@@ Manage Users - Import: the rows below contain the Import Users test cases for the Mobile column (a number with and without a leading country code)
+
+## Medium | Functional | Verify an imported Mobile that starts with the country code is stored as +number
+R: User; AI_QA_TEST_PHONE_Import-001 (synthetic; To be prepared by import). Import file; AI_QA_TEST_PHONE_import.xlsx (To be prepared from the downloaded users.xlsx template).
+C: Manage > Users > Import > Import Data; workspace Country Code Default = Vietnam (+84).
+I: Name = AI_QA_TEST_PHONE_Import-001; Email = the QA owner's approved recipient mailbox alias (To be prepared; Import sends an invitation email to this address); Mobile = 84900000002 (synthetic; text format).
+U: Import creates a user and sends one invitation email, so use only the approved recipient mailbox. Cleanup: Delete only AI_QA_TEST_PHONE_Import-001 (select the row > bulk delete > type Delete); delete the local import file.
+S: Click "Manage" in the application navigation.
+S: Click "Users".
+S: Click "Import" and click "Download Template".
+S: Fill row 2 of the downloaded users.xlsx with the Input values and save the file as "AI_QA_TEST_PHONE_import.xlsx" (Mobile column as text).
+S: Click "Import" and click "Import Data" and choose the saved file.
+S: Wait for "Data validation is completed." and click "Import" in the "Bulk Import" dialog.
+S: Search for "AI_QA_TEST_PHONE_Import-001" and inspect the "Mobile" column.
+E: 1. The Mobile column shows +84900000002.
+Src: R6, B22, B23, S12, P26, P27 | sec 2B, sec 3, App P2
+AE: 1=B23,S12
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The Mobile column text is deterministic; the case needs a prepared import file, an approved recipient mailbox for the invitation and a cleanup deletion.
+CL: Delete only the case-owned user and the local import file; one invitation email remains in the approved recipient mailbox.
+Sc: Direct impact
+
+## Medium | Functional | Verify the imported Mobile of a number without a country code follows the approved rule
+R: User; AI_QA_TEST_PHONE_Import-002 (synthetic; To be prepared by import). Import file; AI_QA_TEST_PHONE_import.xlsx (To be prepared from the downloaded users.xlsx template).
+C: Manage > Users > Import > Import Data; workspace Country Code Default = Vietnam (+84).
+I: Name = AI_QA_TEST_PHONE_Import-002; Email = the QA owner's approved recipient mailbox alias (To be prepared; Import sends an invitation email to this address); Mobile = 900000003 (synthetic; text format).
+U: Import creates a user and sends one invitation email, so use only the approved recipient mailbox. Cleanup: Delete only AI_QA_TEST_PHONE_Import-002 (select the row > bulk delete > type Delete); delete the local import file.
+S: Click "Manage" in the application navigation.
+S: Click "Users".
+S: Click "Import" and click "Download Template".
+S: Fill row 2 of the downloaded users.xlsx with the Input values and save the file as "AI_QA_TEST_PHONE_import.xlsx" (Mobile column as text).
+S: Click "Import" and click "Import Data" and choose the saved file.
+S: Wait for "Data validation is completed." and click "Import" in the "Bulk Import" dialog.
+S: Search for "AI_QA_TEST_PHONE_Import-002" and inspect the "Mobile" column.
+E: 1. The import completes without a validation error.
+E: 2. NEEDS CLARIFICATION: Q-010 - the build shows +900000003 (a plus sign added to the digits, no Country Code Default applied); BA must confirm whether the import should apply the workspace default (+84), report an error or keep +number.
+Src: R6, B23, S12, P27 | sec 2B, sec 3, App P2
+AE: 1=B23; 2=B23,Q-010
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The Mobile column text is deterministic; the intended import rule is unresolved.
+Q: Q-010
+CL: Delete only the case-owned user and the local import file; one invitation email remains in the approved recipient mailbox.
+Sc: Direct impact
+
+@@ Broadcast Events - Draft recipients: the rows below contain the saved Draft recipient test cases (list count and recipients table before the default changes)
+
+## Medium | Functional | Verify a Draft with one Mobile Number recipient shows Recipients 1 in the Broadcast list
+R: Broadcast draft; AI_QA_TEST_PHONE_Draft-002 (synthetic; To be prepared).
+C: Broadcast Events > Create > Recipients; workspace Country Code Default = Vietnam (+84).
+I: Category and Priority = any valid pair; Mobile Number = 900000012 (synthetic); key = Tab; action = Save as Draft.
+U: QA owner authorizes a case-owned draft. Do not send. Cleanup: Delete only the case-owned draft (row menu > Delete).
+S: Click "Broadcast Events" in the application navigation.
+S: Click "Create".
+S: Select a Category and a Priority and click "Next" to open "Recipients".
+S: Click the "Mobile Number" entry field, type "900000012" and press Tab.
+S: Click "Save as Draft".
+S: In the Broadcast list locate the saved draft and read its Status and Recipients values.
+E: 1. The draft is listed with Status Draft and Recipients 1.
+Src: B25, S18, P32 | sec 3, App P2
+AE: 1=B25
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Status and count are deterministic list cells once the draft exists; the draft must be case-owned and deleted.
+CL: Delete only the case-owned draft; nothing is sent.
+Sc: Direct impact
+
+## Medium | Functional | Verify a saved Draft recipients table shows the mobile recipient as Name, Type and Contact
+R: Broadcast draft; AI_QA_TEST_PHONE_Draft-003 (synthetic; To be prepared).
+C: Broadcast Events > Create > Recipients; workspace Country Code Default = Vietnam (+84).
+I: Category and Priority = any valid pair; Mobile Number = 900000012 (synthetic); key = Tab; action = Save as Draft.
+U: QA owner authorizes a case-owned draft. Do not send. Cleanup: Delete only the case-owned draft (row menu > Delete).
+S: Click "Broadcast Events" in the application navigation.
+S: Click "Create".
+S: Select a Category and a Priority and click "Next" to open "Recipients".
+S: Click the "Mobile Number" entry field, type "900000012" and press Tab.
+S: Click "Save as Draft".
+S: Open the saved draft from the list and open "Recipients".
+S: Inspect the row in the recipients table.
+E: 1. The recipients table lists one row with Name +84900000012, Type Mobile Number, Contact / Identifier +84900000012 and Count 1.
+Src: B25, S18, P32 | sec 3, App P2
+AE: 1=B25
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Table cells are deterministic once the draft exists; the draft must be case-owned and deleted.
+CL: Delete only the case-owned draft; nothing is sent.
+Sc: Direct impact
+
+@@ Phone Numbers settings - Audit restore: the rows below contain the Audit test case for restoring the default (a second Save creates its own entry)
+
+## Medium | Functional | Verify restoring the default creates a separate Record Management entry with the old and new country
+R: Not applicable - settings form and read-only audit check.
+C: Isolated blank 360 Plus workspace; Country Code Default = United States (+1).
+I: Canada (+1), then United States (+1) for restoration.
+U: QA owner authorizes setting changes in the isolated blank workspace. Cleanup: Restore United States (+1), reload and verify the United States option is selected; the Audit entries remain.
+S: Click "Settings" in the application navigation.
+S: Click "General".
+S: Expand "Phone Numbers".
+S: Open the "Country Code Default *" selector, select "Canada" and click "Save".
+S: Open the selector, select "United States" and click "Save".
+S: Click "Reports" in the application navigation.
+S: Click "Audit Logs".
+S: Click "Record Management".
+S: Locate the two newest "Phone Numbers" entries (Entity Type "Settings", Entity Name "Phone Numbers") and read "Field(s) Changed" of each.
+E: 1. Two separate Edit Record entries exist, one per Save.
+E: 2. The newer entry reads "Phone Numbers: Canada => United States" and the older entry reads "Phone Numbers: United States => Canada".
+Src: R7, L3, B13, B14, S13, P13, P15 | sec 3, sec 4, App P
+AE: 1=R7,B13; 2=L3,B14
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Entry text is deterministic; audit rows cannot be removed, so the case adds permanent entries and belongs in the isolated workspace.
+CL: Restore the default and re-read it; the audit entries remain permanently.
+Sc: Direct impact
+
+@@ Manage Users and Devices - Saved values display and clearing: the rows below contain the Users list and Device Details test cases (list Mobile column, clearing a saved device number)
+
+## Medium | Functional | Verify the Users list Mobile column shows a saved number with its country code prefix
+R: User; AI_QA_TEST_PHONE_UserList-001 (synthetic; To be prepared).
+C: Manage > Users; the user was created with Mobile +84 900000011 (synthetic) while the workspace default was Vietnam (+84); no invitation email was sent.
+I: Search text = AI_QA_TEST_PHONE_UserList-001.
+U: QA owner prepares and owns the synthetic user (Invite User without "Send invitation email"). Cleanup: Delete only AI_QA_TEST_PHONE_UserList-001 (select the row > bulk delete > type Delete).
+S: Click "Manage" in the application navigation.
+S: Click "Users".
+S: Enter "AI_QA_TEST_PHONE_UserList-001" in the search box.
+S: Read the "Mobile" cell of the matching row.
+E: 1. The Mobile cell shows +84900000011.
+Src: R6, B26, S2, S3, P32 | sec 3, App P2
+AE: 1=B26
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The cell text is deterministic once the synthetic user exists.
+CL: Delete only the case-owned user.
+Sc: Direct impact
+
+## Medium | Functional | Verify clearing a saved Device Mobile Number leaves an empty field that shows the current default code
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack; Device Mobile Number = +84 900000001 saved by the case).
+C: Manage > Devices > the fixture > Overview > Device Details; workspace Country Code Default = United States (+1).
+I: Device Mobile Number = 900000001 with code +84 (synthetic) saved first, then cleared.
+U: QA owner authorizes editing the fixture. Cleanup: the field is cleared and saved at the end of the case; clear the Carrier value if the build fills it automatically after the first Save (see TC-PHONE-028).
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Search for and open "AI_QA_TEST_DEVSET_LISTSEARCH_101".
+S: Expand "Device Details".
+S: Select code +84, type "900000001" in "Device Mobile Number" and click "Save".
+S: Reload the page, expand "Device Details", clear the number text, clear "Carrier" if it is filled, and click "Save".
+S: Reload the page, expand "Device Details" and inspect "Device Mobile Number".
+E: 1. The number text is empty and the code shows +1 (the current default), not +84.
+Src: R6, L1, B17, S7, P19, P23 | sec 3, sec 4, App P2
+AE: 1=B17,L1
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The code and text are deterministic reads after the two Saves; the fixture is shared and must be restored.
+CL: Number and Carrier cleared and saved; two device edit audit entries remain.
+Sc: Direct impact
