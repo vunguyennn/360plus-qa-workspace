@@ -16,3 +16,10 @@ Source: Spec Pack `Reports\SpecPacks\Recipient_Lists_SpecPack.md` (story 162082;
 
 ## Not probed
 Export file content (needs download approval), role/permission behaviour (needs a restricted account), REST API (ADO 162821 doc only), Event Draft/Details/History using a list.
+
+## Round 2 additions (OBSERVED 5.0.0.1250, QA + blank workspace, 2026-12-01)
+- Event Draft follows the list live (Count 4 -> 3 after a smartphone was removed from the list); after the list is deleted the Draft shows "Unknown Recipient List" 0, Review says "All 0 recipients will receive", and the Send or Schedule step still offers "Send Broadcast Now" (not clicked) (Q18). The Draft row in the Event list shows Recipients 0.
+- Edit: Name and Description save; renaming to another list's name is blocked, keeping the own name is allowed. Copy suffix: "Copy of X (1)", copy of copy "Copy of Copy of X (1) (1)", copy of X again "(2)".
+- Two smartphones plus user plus email save without error (bug 162356 path). Smartphone "A50 Protect (FB)" shows an empty Count.
+- Blank workspace (factory): empty state "No recipient lists / New Recipient List", Search and Export disabled, page size 10, no sort, Include all off, Role picker 5 options, Smartphone 0, All Workspace Users Count 1; Created and the date filter use the workspace format (MM/dd/yyyy there, yyyy/MM/dd on QA). After saving, the "All Workspace Smartphones" row is labelled "All Devices" on reopen or copy (Q17).
+- Favorites bar, Smart Search > Show Favorites and Home > Recently Visited all show "Recipient Lists" (bug 162275 path fixed); sub-path text omits "Customize".

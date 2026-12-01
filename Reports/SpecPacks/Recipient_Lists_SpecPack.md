@@ -8,10 +8,10 @@
 | Reviewer | Vu Nguyen |
 | Date | 2026-12-01 |
 | Build (Avatar > About) | 5.0.0.1250 (đọc 2026-12-01 trước khi probe, ghi trong `Workspace\QA_Build_Version.md`) |
-| Environment | QA https://qaweb360plus.360awareqa.com/ (shared). Workspace trống https://vublankv40.360awareqa.com/ KHÔNG dùng lần này: mọi Save là record `AI_QA_TEST_` do chính run này tạo và xóa (rule test-data-safety); default đọc trên QA là "giá trị team đã dùng", không phải factory default (xem K5) |
+| Environment | QA https://qaweb360plus.360awareqa.com/ (shared). Vòng 2 dùng thêm workspace trống https://vublankv40.360awareqa.com/ (build 1250, đã đăng nhập sẵn; chỉ tạo và xóa `AI_QA_TEST_`, trả về rỗng). Mọi Save là record `AI_QA_TEST_` do chính run này tạo và xóa (rule test-data-safety); giá trị đọc trên QA là "team-set", factory default lấy từ workspace trống (xem K5) |
 | Account / role used | Tài khoản QA mặc định, workspace admin (Audit ghi "workspace admin views a page") |
 | Related ADO items | Story 162082 (PLUS-5884); Task 162083 (List), 162084 (Create/Edit), 162085 (Mockup), 162090 / 162091 (BE twins), 162821 (REST API); Bug con 162269, 162273, 162274, 162275, 162276, 162280, 162285, 162286, 162356, 162359, 162944; bug liên quan 162287, 162484, 162647, 162799, 162920, 162929, 162950, 163164, 163818 |
-| Status | Draft vòng 1 (2026-12-01), chờ Vu Nguyen review |
+| Status | Draft vòng 2 (2026-12-01), chờ Vu Nguyen review. Vòng 2: Draft Event dùng list, Edit Name/Description, nhiều Smartphone, Copy suffix, Smart Search/Home, workspace trống (empty state, mặc định) |
 | Suggested ID prefix | TC-RECIP- |
 | Attached files | Không (ảnh chỉ trong phiên). Figma PLUS-5884 được link trong ADO nhưng chưa export vào workspace (design clarification, không phải rule) |
 
@@ -55,9 +55,9 @@ Nguồn: DOM + i18n `settings/customize/recipient-lists/en.json` (đọc tĩnh) 
 | U8 | Bảng: checkbox header (chọn dòng trang hiện tại), cột Name, Description, Status (chip Active xanh / Inactive vàng), Created (yyyy/MM/dd), Quick Actions (...) | table | `recipient-list-id-cell`, `recipient-list-dynamic-column-cell`, `column-table-base-text`, `column-table-base-status`, `recipient-list-indicators-cell` | không có chỉ báo sort khi chưa chọn cột | click vào ô Name mở Edit | [UI 1250] |
 | U9 | Header khi chọn đúng 1 dòng: Edit Recipient List, Copy Recipient List, Deactivate/Activate, Delete | buttons | (header) | ẩn | 1 dòng; chọn 2 dòng: không còn action nào, Export cũng ẩn | [UI 1250] |
 | U10 | Quick Actions mỗi dòng: Edit Recipient List, Copy Recipient List, Deactivate (Activate nếu Inactive), Delete Recipient List | menu | `recipient-list-edit-button`, `recipient-list-copy-button`, `recipient-list-delete-button` | | mỗi dòng | [UI 1250] |
-| U11 | Paginator Items per page 5, 10, 25, 50, 100, 250 (mặc định đang là 25), First/Prev/Next/Last, "1 - 25 of 30" | paginator | `recipient-list-paginator`, `paginator-page-size`, `paginator-range` | 25 (team-set value, chưa đọc trên workspace trống) | luôn | [UI 1250] |
+| U11 | Paginator Items per page 5, 10, 25, 50, 100, 250, First/Prev/Next/Last, "1 - 25 of 30" | paginator | `recipient-list-paginator`, `paginator-page-size`, `paginator-range` | 10 trên workspace trống (factory); 25 trên QA là team-set | luôn | [UI 1250] |
 | U12 | Empty state "No results found / Try adjusting your search or filter options to find what you're looking for. / Clear Filters" | state | `workspace-settings-recipient-list-toolbar-no-value` | | search/filter không có kết quả | [UI 1250] |
-| U13 | Empty state không có list nào ("No recipient lists / Get started by creating a new recipient list.") | state | | | workspace chưa có list (chưa thấy, i18n có key) | [UI 1250] (i18n only) |
+| U13 | Empty state không có list nào: icon, "No recipient lists", "Get started by creating a new recipient list.", nút "+ New Recipient List"; ô Search bị tắt, Export tắt, "0 of 0" | state | `workspace-settings-recipient-list-toolbar-no-value` | | workspace chưa có list (đọc trên workspace trống) | [UI 1250] |
 | U14 | Dialog title "New Recipient List" / "Edit Recipient List" | dialog | `settings-broadcast-event-dialog-title` | | | [UI 1250] |
 | U15 | Stepper Info, Recipients | stepper | `settings-broadcast-event-dialog-stepper` | | | [UI 1250] |
 | U16 | Recipient List Name* | text input (không maxlength, không placeholder text) | `workspace-settings-export-templates-dialog-name-input` | rỗng, required | | [UI 1250] |
@@ -87,8 +87,8 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | S3 | Dialog New/Edit/Copy | Xem U14-U29 | PROBED (Create, Edit x2, Copy, lỗi Save) | 162269, 162274, 162356, 162359, 162944 | G5-G9 |
 | S4 | Activate/Deactivate | Confirm, chip Status, picker | PROBED (đổi trạng thái thật, đọc lại) | | G10 |
 | S5 | Delete (confirm, list đang được Template dùng) | Xem B30-B32 | PROBED (xóa thật, đọc Template sau đó) | | G11 |
-| S6 | Favorites, Recently Visited, Smart Search | Nhãn "Recipient Lists" trên thanh Favorites; Smart Search Recently Visited ghi "Workspace Settings > Recipient Lists" | PROBED (Favorite rồi Unfavorite, 13 bookmark trước/sau). Smart Search > Favorites và Home > Recently Visited: NOT PROBED (chỉ xem thanh Favorites và Smart Search Recently Visited) | 162275 | G12 |
-| S7 | Broadcast Event > Create > Recipients (ô "Recipient List" multi-select checkbox) + Review | Chỉ list Active; dòng "Recipient List" Count = số recipient; Review: Total Selected, Email/SMS/Push, Estimated Reach | PROBED tới Review rồi Cancel (không Save Draft). Event Details, History, Follow-up recipients, Draft/Schedule lưu list: NOT PROBED (cần lưu Draft; đã thử: đi tới Review và Cancel; chưa tạo Draft vì Draft là record Event dùng chung, chờ go-ahead) | 162799, 162920, 162929, 162647, 163818 | G13 |
+| S6 | Favorites, Recently Visited, Smart Search | Thanh Favorites, Smart Search > Show Favorites, Smart Search Recently Visited và Home > Recently Visited đều ghi "Recipient Lists" (đường dẫn con "Workspace Settings > Recipient Lists", không có "Customize") | PROBED (Favorite rồi Unfavorite 2 lần, 13 bookmark trước/sau; toast "Favorite has been added") | 162275 | G12 |
+| S7 | Broadcast Event > Create > Recipients (ô "Recipient List" multi-select checkbox) + Review + Draft | Chỉ list Active; dòng "Recipient List" Count = số recipient hiện tại; Review: Total Selected, Email/SMS/Push, Estimated Reach; Draft lưu tham chiếu list | PROBED với Draft thật: lưu Draft, mở lại, list đổi 4 -> 3 recipient thì Draft/Review đổi theo, list bị xóa thì "Unknown Recipient List" 0 và vẫn tới được "Send Broadcast Now" (đã KHÔNG bấm); History của Draft: 1 dòng "Draft Saved", breadcrumb "Event History". Chưa probe: Schedule/Send thật và Follow-up (cần gửi, ngoài phạm vi) | 162799, 162920, 162929, 162647, 163818 | G13 |
 | S8 | Settings > Templates > Broadcasts > Create/Edit > Recipients | Dòng list 1 hàng, Count; Review Total | PROBED với Save thật: Count theo list live, list bị xóa -> "Unknown Recipient List" | 162287, 162484, 163818 | G14 |
 | S9 | Export CSV/Excel/JSON của list | Menu có 3 định dạng | NOT PROBED nội dung file: cần cho phép tải file (user chưa duyệt) | 162273, 162285, 162286 (fr, out of scope) | G15 |
 | S10 | Audit Logs > Record Management | Có dòng "View Page / Page: Recipient Lists"; KHÔNG có dòng Create/Edit/Delete Record cho Recipient List dù Template thì có (Create/Delete Record "Broadcast Template") | PROBED (đọc 100 dòng mới nhất sau 9 thao tác) | | G16 |
@@ -140,13 +140,25 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | B38 | Chọn list "Ashley Recipients" (2 recipient) trong Event | | 1 dòng "Recipient List", Count 2; Review: Total Selected 2, Email 2, Push 0, SMS 0, Estimated Reach 100% | | R11 | [UI 1250] |
 | B39 | Favorite màn | | Thanh Favorites thêm "Recipient Lists" (đúng tên); Unfavorite bỏ lại; 13 bookmark trước và sau | | R13 | [UI 1250] |
 | B40 | Smart Search "Recipient" | | Recently Visited: "Recipient Lists - Workspace Settings > Recipient Lists" (không có "Customize" trong đường dẫn); không có kết quả record theo tên list | Q15 | R13 | [UI 1250] |
+| B41 | Tạo list có 2 Smartphone + User + Email, Save (bug 162356) | | Save thành công không lỗi 500; list hiện ngay ở đầu bảng; mở lại đủ 4 dòng; dòng Smartphone "A50 Protect (FB)" có Count trống (dòng kia Count 1) | Q21 | R13 | [UI 1250] |
+| B42 | Edit: đổi Name sang tên list khác / giữ tên của chính nó | | Tên list khác: helper "already in use" + Next disabled; tên chính nó: Next enabled; đổi Name + Description rồi Save: lưu, mở lại đúng | | R6 | [UI 1250] |
+| B43 | Copy một list, Copy của bản copy, Copy lại bản gốc | | "Copy of X (1)", "Copy of Copy of X (1) (1)", rồi "Copy of X (2)" (suffix tăng 1 mỗi lần, copy của copy thêm "(1)" cuối) | Q6 | R3 | [UI 1250] |
+| B44 | Event Create > Recipients > Save as Draft với list 4 recipient | | Draft vào list Event (Status Draft); cột Recipients của dòng Draft = 0; mở Edit: dòng "Recipient List" Count 4, Review Total Selected 4, Push 2, Email 2 | Q19 | R11 | [UI 1250] |
+| B45 | Sau khi list đổi từ 4 xuống 3 recipient (bỏ 1 smartphone), mở lại Draft | | Dòng list Count 3, Review Total Selected 3, Push 1, Email 2: Draft theo list live | Q9 | R11 | [UI 1250] |
+| B46 | Xóa list, mở lại Draft | Draft dùng list | Dòng "Unknown Recipient List" Count 0; Review Total Selected 0 nhưng vẫn ghi "All 0 recipients will receive this broadcast", Estimated Reach 100%; Next vẫn bật; bước Send or Schedule vẫn có "Send Broadcast Now" bật (không bấm) | Q1, Q18 | R11 | [UI 1250] |
+| B47 | History của Draft | | 1 dòng "Draft Saved", breadcrumb "Alert Center > Broadcast Events > Event History" | | R13 | [UI 1250] |
+| B48 | Smart Search > Show Favorites, Home > Recently Visited sau khi Favorite màn | | Cả hai ghi "Recipient Lists" (không còn "Settings"/"Customize" sai như bug 162275) | | R13 | [UI 1250] |
+| B49 | Workspace trống: mở màn | 0 list | Empty state (U13); Search disabled; Export disabled; page size 10; không có chỉ báo sort | | R2 | [UI 1250] |
+| B50 | Workspace trống: tạo list đầu tiên chỉ bằng Include all users + smartphones | | Mặc định hai checkbox Off; picker Role 5 mục, Smartphone 0 mục; dòng All Workspace Users Count 1, All Workspace Smartphones Count 0; Save thành công, Status Active, Created "12/01/2026" (định dạng của workspace) | | R8 | [UI 1250] |
+| B51 | Mở lại/copy list đã lưu có Include all smartphones | | Dòng Type đổi thành "All Devices" (trước khi lưu là "All Workspace Smartphones"); checkbox vẫn tick | Q17 | R8 | [UI 1250] |
+| B52 | Filter Created trên workspace trống | | Nhập "12/01/2026" (MM/dd/yyyy theo workspace) lọc đúng 2 dòng; trên QA định dạng yyyy/MM/dd: định dạng ngày của Created và ô filter theo Date & Time của workspace | Q20 | R2 | [UI 1250] |
 
 ## 3B. CRUD matrix
 | Thao tác | Cách thực hiện | Kỳ vọng (UI, list, reopen, surface khác) | Probe status |
 |---|---|---|---|
 | Create + **Save** | New, Name+Description, bước 2 thêm User, Security Role, Mobile, Email (có thể thêm Smartphone và Include all), Save | Dialog đóng, list thêm dòng ĐẦU bảng ngay (không F5), Status Active, Created = hôm nay, total +1; mở lại: đủ recipient | PROBED (AI_QA_TEST_RL_SPEC_A, total 29 -> 30). Quan sát khác: sau Save + mở lại thứ tự dòng và Contact của role đổi (B21) |
 | Read (list, reopen, surface khác) | Mở lại Edit; mở Event/Template Recipients, Review | Giá trị giữ; Count list trên Template/Event = số recipient hiện tại | PROBED (B35-B38) |
-| Update + **Save** | Edit: xóa 1 recipient (mobile), thêm Include all users, Save; mở lại; bỏ Include all users, Save | Thay đổi lưu; mở lại thấy dòng All Workspace Users + picker bị tắt; bỏ tick lưu không lỗi UI (162274, request chưa đọc mã trạng thái) | PROBED. Đổi Name/Description bằng Edit: NOT PROBED (chỉ đổi recipient; Name/Description có thể thử vòng sau; đã thử: đổi Name ở Copy dialog không Save) |
+| Update + **Save** | Edit: xóa 1 recipient (mobile), thêm Include all users, Save; mở lại; bỏ Include all users, Save | Thay đổi lưu; mở lại thấy dòng All Workspace Users + picker bị tắt; bỏ tick lưu không lỗi UI (162274, request chưa đọc mã trạng thái) | PROBED. Vòng 2: đổi Name + Description, Save; list nhảy về đầu bảng với tên mới, mở lại giữ Name, Description, 4 recipient; đổi tên trùng list khác bị chặn, giữ nguyên tên của chính nó thì không; Save bật khi chỉ đổi Name/Description |
 | Delete / disable + **Save** | Deactivate rồi Activate; Delete từ Quick Actions; copy bị xóa | Chip đổi; list ẩn khỏi picker khi Inactive; Delete xóa hẳn | PROBED. Delete hàng loạt: không có. Delete khi list đang dùng: B34-B35 |
 | Save thất bại (validation, server, trùng, quá dài) | Name 501 ký tự; Name 3 dấu cách; Name trùng; mobile/email sai | Mong đợi: thông báo lỗi hoặc chặn Next | PROBED: trùng chặn Next kèm helper; 501 và dấu cách: 400 không thông báo (B13, B15); mobile/email sai: cảnh báo nhưng không thêm dòng |
 | Cancel / đóng không Save | Cancel khi dirty ở cả hai bước | Không lưu, không hỏi | PROBED (B31) |
@@ -163,6 +175,8 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | L7 | Số recipient của dòng Security Role đọc 0 khi role không có user; ý nghĩa Count của role chưa rõ (tại thời điểm tạo broadcast?) | | | | ADO 162084 | [GUESS] Q7 |
 | L8 | Sort phía server, nhớ theo user, không có trạng thái bỏ sort; filter ngày không nhớ | | | S2 | B6, B7 | [UI 1250] |
 | L9 | Không có bản ghi Audit Create/Edit/Delete cho Recipient List | | | S10 | Appendix P | [UI 1250] (Q4) |
+| L10 | Event Draft và Template cùng tham chiếu list live (Count, Review đổi theo); list bị xóa thành "Unknown Recipient List" 0 và Event vẫn gửi được tới bước Send | | | S7, S8 | B44-B46 | [UI 1250] (Q1, Q9, Q18) |
+| L11 | Created và ô filter ngày theo định dạng Date & Time của workspace (yyyy/MM/dd trên QA, MM/dd/yyyy trên blank) | | | S2 | B52 | [UI 1250] |
 
 ## 5. UX / layout
 Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clarification). Bug 162276 (thanh cuộn dọc dư trong Filter panel): ảnh chụp không thấy thanh cuộn nhưng chưa đo; NOT TESTED. Layout dialog (căn lề nút, kích thước) cần probe riêng bằng skill qa-ui-layout-probe.
@@ -185,6 +199,11 @@ Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clari
 | Q13 | Picker Security Role chỉ đề xuất 20 role và Smartphone 100 mục: đủ hay phải tìm (lazy load)? | U21, U22 | chưa hỏi | |
 | Q14 | Quyền: ai xem/sửa màn này (Security Roles không có dòng riêng; API ghi Organization Admin)? | S11 | chưa hỏi | |
 | Q15 | Đường dẫn Recently Visited "Workspace Settings > Recipient Lists" thiếu "Customize" có đúng không; Smart Search có tìm record list theo tên không? | B40 | chưa hỏi | |
+| Q17 | Dòng Include all smartphones có nhãn "All Workspace Smartphones" lúc tạo nhưng "All Devices" khi mở lại hoặc copy: nhãn nào đúng? | B51 | chưa hỏi | |
+| Q18 | Event Draft có list bị xóa (0 recipient) vẫn cho "Send Broadcast Now" và Review ghi "All 0 recipients will receive": có phải chặn gửi không? | B46 | chưa hỏi | |
+| Q19 | Cột Recipients của dòng Draft hiển thị 0 dù Review ghi 4: đúng không? | B44 | chưa hỏi | |
+| Q20 | Định dạng ngày nhập ở filter Created có phải luôn theo workspace (B7: "12/01/2026" bị hiểu thành 2012/01/20 trên QA)? | B7, B52 | chưa hỏi | |
+| Q21 | Dòng Smartphone "A50 Protect (FB)" có Count trống thay vì 1: do dữ liệu smartphone hay lỗi hiển thị? | B41 | chưa hỏi | |
 | Q16 | Cảnh báo "Warning - Invalid mobile number." có chặn thêm không (hiện không thêm dòng)? Format hợp lệ theo quốc gia? | B24 | chưa hỏi | |
 
 ## 7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)
@@ -193,11 +212,11 @@ Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clari
 | 162269 | Closed (index) | Tên trùng không có helper | Không; B12 retest trên 1250: helper hiện |
 | 162273 | Closed | Thiếu Export | Không; menu Export có (nội dung file NOT PROBED) |
 | 162274 | Closed | Lỗi khi bỏ tick Include all | Không; Appendix P: lưu không lỗi UI (mã request chưa đọc) |
-| 162275 | Closed | Tên/icon trong Favorites, Recently Visited | Không; thanh Favorites đúng tên, Recently Visited còn thiếu "Customize" (Q15) |
+| 162275 | Closed | Tên/icon trong Favorites, Recently Visited | Không; B48: Favorites, Smart Search, Home đúng tên "Recipient Lists"; đường dẫn con thiếu "Customize" (Q15) |
 | 162276 | Closed | Thanh cuộn dọc dư ở Filter panel | Không; NOT TESTED (chưa đo) |
 | 162280, 162286 | Closed | fr: nhãn và file export chưa dịch | OUT OF SCOPE (fr/ar) |
 | 162285 | Closed | JSON export có dấu nháy thừa | Không; NOT PROBED (chờ cho phép tải) |
-| 162356 | Closed | Save lỗi 500 với nhiều Smartphone; list chỉ hiện sau F5 | Không; Create: list hiện ngay. Nhiều Smartphone: NOT PROBED |
+| 162356 | Closed | Save lỗi 500 với nhiều Smartphone; list chỉ hiện sau F5 | Không; vòng 2 (B41): 2 Smartphone Save không lỗi, list hiện ngay |
 | 162359 | Closed | PLUS-6033 Create/Edit Issues (chưa đọc nội dung chi tiết) | Không |
 | 162944 | Closed | Bước 2 thiếu trường chọn recipient | Không; đủ trường trên 1250 |
 | 162287, 162484 | Closed | Template Step 4: dropdown Recipient List multi-select, chọn được khi All Smartphones + All Users | Không |
@@ -207,9 +226,9 @@ Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clari
 | 162821 | Closed (batch 168) | Task REST API (tài liệu) | |
 
 ## 8. Coverage checklist
-Display PROBED · Default value: Status mới là Active (B Create), Include all Off, sort/page size là giá trị team-set, chưa đọc trên workspace trống · Valid input PROBED · Invalid input PROBED (trùng, rỗng, khoảng trắng, 501, mobile, email) · Boundary: 500 NOT SAVED-PROBED (chỉ 501 và dấu cách), Description không giới hạn client · Required vs optional PROBED · Permission/role NOT PROBED (S11) · Empty state: "No results" PROBED, "No recipient lists" chỉ i18n (cần workspace trống) · Error state PROBED (400 không thông báo) · Loading state: có progress bar khi mở dropdown · Save then reopen PROBED · Cancel without saving PROBED · Effect on other screens PROBED (S7, S8, S10), Event Details/History NOT PROBED · Time zone/date: định dạng yyyy/MM/dd theo Date & Time workspace chưa đối chiếu · Notification/export: export NOT PROBED, không gửi.
-- Surfaces found by bundle scan vs probed: bundle scan ra 8 nhóm surface (màn list, dialog New/Edit, card Customize, Event Create/Review, Template Create/Edit, Favorites/Smart Search/breadcrumb) cộng Audit (đọc DOM) và REST (tài liệu). Trạng thái: PROBED S1-S5, S8, S10; PROBED MỘT PHẦN S6 (thiếu Smart Search > Favorites, Home > Recently Visited) và S7 (tới Review, chưa Draft); NOT PROBED S9 (export file), S11 (role), S12 (API), S13 (không có bằng chứng surface); S14 OUT OF SCOPE.
-- Saved-then-setting-changed (A, B, C) per surface: ở đây "setting" là nội dung list mà Template/Event tham chiếu. Template PROBED: A = Save template với list 1 recipient; B = thêm 1 email vào list, Save; mở lại Template: Count 2 (theo live); C = xóa list: Template hiện "Unknown Recipient List". Event/Draft/Schedule: NOT PROBED (chưa lưu Draft; vòng sau cần Draft `AI_QA_TEST_` dùng list rồi sửa/xóa list).
+Display PROBED · Default value đọc trên workspace trống (item mới): Status Active, Include all Off, page size 10, không sort (B49-B50); trên QA 25 là team-set · Valid input PROBED · Invalid input PROBED (trùng, rỗng, khoảng trắng, 501, mobile, email) · Boundary: 500 NOT SAVED-PROBED (chỉ 501 và dấu cách), Description không giới hạn client · Required vs optional PROBED · Permission/role NOT PROBED (S11) · Empty state: "No results" và "No recipient lists" PROBED (workspace trống) · Error state PROBED (400 không thông báo) · Loading state: có progress bar khi mở dropdown · Save then reopen PROBED · Cancel without saving PROBED · Effect on other screens PROBED (S7, S8, S10), Event Draft/History PROBED (B44-B47), Schedule/Send NOT PROBED (cần gửi) · Time zone/date: định dạng yyyy/MM/dd theo Date & Time workspace chưa đối chiếu · Notification/export: export NOT PROBED, không gửi.
+- Surfaces found by bundle scan vs probed: bundle scan ra 8 nhóm surface (màn list, dialog New/Edit, card Customize, Event Create/Review, Template Create/Edit, Favorites/Smart Search/breadcrumb) cộng Audit (đọc DOM) và REST (tài liệu). Trạng thái: PROBED S1-S8, S10; NOT PROBED S9 (export file), S11 (role), S12 (API), S13 (không có bằng chứng surface); S14 OUT OF SCOPE.
+- Saved-then-setting-changed (A, B, C) per surface: ở đây "setting" là nội dung list mà Template/Event tham chiếu. Template PROBED: A = Save template với list 1 recipient; B = thêm 1 email vào list, Save; mở lại Template: Count 2 (theo live); C = xóa list: Template hiện "Unknown Recipient List". Event Draft PROBED với cùng chuỗi A, B, C (B44-B46: Count 4, đổi 3, xóa Unknown 0). Schedule và Send thật: NOT PROBED (cần gửi).
 
 ## 9. Test case candidates
 | TC ID | Title | Links | Type | Priority |
@@ -243,8 +262,8 @@ Cần thêm test data trước G13-G14: list `AI_QA_TEST_` có 2+ recipient.
 | K2 | Past defect | 162269 (trùng tên), 162274 (bỏ Include all), 162356 (Save 500), 162287/162484 (picker Template), 163818 (list bung), 162799 (breadcrumb History) | ADO |
 | K3 | Test data / naming | `AI_QA_TEST_RL_<case>`; list có sẵn do Claude tạo: `AI_QA_TEST_163818_SEND1` (1 email = người nhận được duyệt), `AI_QA_TEST_RL_CLARIFY_20261117` (Inactive); không đụng list của người khác | ledger |
 | K4 | Approved recipient | 1 người nhận duyệt (đã nằm trong `AI_QA_TEST_163818_SEND1`); mọi case gửi đi chỉ gửi tới người này | rule test-data-safety |
-| K5 | Environment / setup | QA 5.0.0.1250, 29 list ban đầu, page size 25 và sort "không chọn" là giá trị team-set; workspace trống chưa dùng (cần cho "No recipient lists", factory sort/page size) | probe |
-| K6 | Cleanup | Đã xóa list SPEC_A, bản copy, 2 template `AI_QA_TEST_RL_SPEC_TPL(2)`; list SEND1 khôi phục về 1 member; tổng 29 = ban đầu; sort list nhớ: không chọn -> Created giảm dần (RESIDUE, cùng thứ tự nhìn); Audit page size trả 10; Favorite bật rồi tắt | `Workspace\Test_Data_Ledger.md` |
+| K5 | Environment / setup | QA 5.0.0.1250, 29 list ban đầu, page size 25 là team-set. Workspace trống https://vublankv40.360awareqa.com/ (1250): 0 list, page size 10, không sort, Role picker 5, Smartphone 0, All Users Count 1, định dạng ngày MM/dd/yyyy | probe vòng 2 |
+| K6 | Cleanup | Vòng 2: đã xóa list R2b, 3 bản copy, Draft `AI_QA_TEST_RL_R2 draft`, 2 list blank; blank về 0 list; Favorite bật rồi tắt (13 bookmark). Vòng 1: đã xóa list SPEC_A, bản copy, 2 template `AI_QA_TEST_RL_SPEC_TPL(2)`; list SEND1 khôi phục về 1 member; tổng 29 = ban đầu; sort list nhớ: không chọn -> Created giảm dần (RESIDUE, cùng thứ tự nhìn); Audit page size trả 10; Favorite bật rồi tắt | `Workspace\Test_Data_Ledger.md` |
 | K7 | Out of scope | Track/Collect/Protect/AFP; Emitter/Receiver/Sensor Kit; fr/ar; gửi broadcast thật | user rule 2026-12-01 |
 
 ## Appendix P: probe results (2026-12-01, build 5.0.0.1250, QA)
@@ -257,9 +276,10 @@ Cần thêm test data trước G13-G14: list `AI_QA_TEST_` có 2+ recipient.
 - Audit (100 dòng mới nhất): Template Create/Delete Record có; Recipient List chỉ có "View Page / Page: Recipient Lists".
 - Event Create tới Review: list "Ashley Recipients": Count 2, Total Selected 2, Email 2.
 - Sort nhớ: Description tăng dần sau reload; khôi phục bằng Created giảm dần.
+- Vòng 2: list R2 (2 Smartphone, User, Email) Save OK; đổi tên R2b + Description; Copy x3 ("(1)", "Copy of Copy ... (1) (1)", "(2)"), đã xóa; Draft Event dùng R2b (Count 4 -> 3 -> Unknown 0), Send Now vẫn bật (không bấm), History "Draft Saved", Draft đã xóa; Show Favorites và Home Recently Visited ghi "Recipient Lists"; blank: empty state, mặc định, tạo/copy/xóa list với Include all, nhãn "All Devices" sau khi lưu.
 - Ảnh chụp chỉ trong phiên; không lưu file.
 
 ## Knowledge delta
-- CONFIRMS (6): inactive list không hiện trong picker (Templates pack Q17, 2026-11-22); duplicate name helper (162269); Export có CSV/Excel/JSON (162273); list hiện ngay sau Save (162356); Favorite đúng tên (162275); Template/Event hiện 1 dòng "Recipient List" với Count (163818 retest 2026-11-17).
-- NEW (8): Delete list đang dùng thành công và Template hiện "Unknown Recipient List" 0; Save 400 (501 ký tự, khoảng trắng) đóng dialog không thông báo; Name toàn dấu cách qua được Next; không có Audit Create/Edit/Delete cho Recipient List; Deactivate/Activate confirm không có tên; Copy kế thừa Inactive và dialog "New Recipient List"; sort nhớ không có trạng thái none, filter ngày không nhớ; Include all không xóa dòng riêng lẻ.
+- CONFIRMS (9, thêm vòng 2: Favorites/Smart Search/Home đúng tên (162275); 2 Smartphone Save OK (162356); breadcrumb History "Event History" (162799)); gốc vòng 1 (6): inactive list không hiện trong picker (Templates pack Q17, 2026-11-22); duplicate name helper (162269); Export có CSV/Excel/JSON (162273); list hiện ngay sau Save (162356); Favorite đúng tên (162275); Template/Event hiện 1 dòng "Recipient List" với Count (163818 retest 2026-11-17).
+- NEW (13, thêm vòng 2: Draft theo list live và còn gửi được khi list bị xóa; nhãn "All Devices" sau khi lưu; Created và filter theo định dạng ngày workspace; Copy suffix "(2)" và "(1) (1)"; Count trống của một Smartphone); gốc vòng 1 (8): Delete list đang dùng thành công và Template hiện "Unknown Recipient List" 0; Save 400 (501 ký tự, khoảng trắng) đóng dialog không thông báo; Name toàn dấu cách qua được Next; không có Audit Create/Edit/Delete cho Recipient List; Deactivate/Activate confirm không có tên; Copy kế thừa Inactive và dialog "New Recipient List"; sort nhớ không có trạng thái none, filter ngày không nhớ; Include all không xóa dòng riêng lẻ.
 - DIFFERS (1): `Broadcast_Templates_Clarification_Probe_20261117.md` Q-017.2 (Template giữ snapshot member, build 1160) bị thay bằng B36: Template theo list live (build 1250); cần BA (Q9). Ghi vào note module, không sửa test case workbook.
