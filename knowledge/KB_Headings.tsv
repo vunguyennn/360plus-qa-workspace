@@ -1533,15 +1533,19 @@ Reports/SpecPacks/Alerts_Settings_SpecPack.md	142	6. Open questions (gửi BA)
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	164	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	195	8. Coverage checklist
 Reports/SpecPacks/Alerts_Settings_SpecPack.md	209	9. Test case candidates (nhóm theo impacted area; ~65 case; số thứ tự chỉ là gợi ý, ID thật cấp khi viết workbook, nhóm A tới TC-024 nên các nhóm sau lệch số)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	233	10. QA knowledge
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	246	Phụ lục P — Kết quả probe UI (2026-11-26, build 5.0.0.1215, QA URL, chỉ đọc, không Save)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	266	Knowledge delta (rule specpack-findings-vs-knowledge)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	271	Phụ lục P2 — Probe vòng 2 (2026-11-26): default và CRUD Save
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	291	Knowledge delta bổ sung (vòng 2)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	296	Phụ lục P3 — Probe vòng 3 (2026-12-01, build 5.0.0.1248, QA URL): bundle scan, surface scan, save rồi đổi setting
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	316	Knowledge delta bổ sung (vòng 3)
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	321	Phụ lục P4 — Probe vòng 3b (2026-12-01, build 5.0.0.1248): Export, Info Alerts, Insights, Dashboards
-Reports/SpecPacks/Alerts_Settings_SpecPack.md	330	Knowledge delta bổ sung (vòng 3b)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	234	10. QA knowledge
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	247	Phụ lục P — Kết quả probe UI (2026-11-26, build 5.0.0.1215, QA URL, chỉ đọc, không Save)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	267	Knowledge delta (rule specpack-findings-vs-knowledge)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	272	Phụ lục P2 — Probe vòng 2 (2026-11-26): default và CRUD Save
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	292	Knowledge delta bổ sung (vòng 2)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	297	Phụ lục P3 — Probe vòng 3 (2026-12-01, build 5.0.0.1248, QA URL): bundle scan, surface scan, save rồi đổi setting
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	317	Knowledge delta bổ sung (vòng 3)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	322	Phụ lục P4 — Probe vòng 3b (2026-12-01, build 5.0.0.1248): Export, Info Alerts, Insights, Dashboards
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	331	Knowledge delta bổ sung (vòng 3b)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	335	Phụ lục P5 — Probe vòng 3c (2026-12-01, build 5.0.0.1248): dashboard riêng và widget Alerts
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	344	Knowledge delta bổ sung (vòng 3c)
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	347	Phụ lục P6 — Probe vòng 3d (2026-12-01, build 5.0.0.1248): Project Overview và Info Alerts khi Off
+Reports/SpecPacks/Alerts_Settings_SpecPack.md	358	Knowledge delta bổ sung (vòng 3d)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	1	Spec Pack: Manage > Devices > [Device] > Log > Archive Device Log Records (Story 160252, PLUS-5011 R5.0)
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Archive_Device_Log_SpecPack.md	53	1B. Adjustments / quyet dinh cua BA (tu comment va revision ADO, da xac minh 2026-11-17)
@@ -2150,23 +2154,24 @@ Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	108	6. Open questions (BA / UI
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	136	7. Known bugs (all 46 Closed as of ADO read 2026-11-19; regression candidates, not exclusions)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	139	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
+Reports/SpecPacks/PHONE_Claude/PHONE_Open_Questions_Round2.md	1	TC-PHONE Round 2 - Open Questions (added cases 037-055)
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > General > Phone Numbers
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	41	2. UI inventory
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	53	2B. Impacted areas
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	76	3. Behavior
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	108	3B. CRUD matrix
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	121	4. Business logic and rules
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	130	5. UX / layout
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	133	6. Open questions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	148	7. Known bugs / exclusions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	159	8. Coverage checklist
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	162	9. Test case candidates
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	188	10. QA knowledge
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	199	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	218	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	245	Knowledge delta
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	109	3B. CRUD matrix
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	122	4. Business logic and rules
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	131	5. UX / layout
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	134	6. Open questions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	150	7. Known bugs / exclusions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	161	8. Coverage checklist
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	164	9. Test case candidates
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	190	10. QA knowledge
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	201	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	220	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	251	Knowledge delta
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)

@@ -1,0 +1,15 @@
+### TC-PHONE-046 | resolved
+E: 1. After the reload the Country Code Default shows +44.
+E: 2. The selector marks Jersey as the selected country, not Guernsey, Isle of Man or United Kingdom.
+Z: Open Question(s): Q-012 => Open Question(s): Q-012 (answered by probe P36)
+N: Clarification: Q-012 answered by QA probe on 5.0.0.1246 (QA, 2026-12-01, pack P36, B29): Jersey was saved, the reload showed +44 and ticked Jersey; the saved country is kept for the shared dial code +44 as it is for +1 (B7).
+### TC-PHONE-047 | resolved
+E: 1. After the reload the Country Code Default shows +61.
+E: 2. The selector marks Christmas Island as the selected country, not Australia or Cocos Islands.
+Z: Open Question(s): Q-012 => Open Question(s): Q-012 (answered by probe P37)
+N: Clarification: Q-012 answered by QA probe on 5.0.0.1246 (QA, 2026-12-01, pack P37, B29): Christmas Island was saved, the reload showed +61 and ticked Christmas Island; the saved country is kept for the shared dial code +61.
+### TC-PHONE-048 | resolved
+E: 1. After the reload the Country Code Default shows +590.
+E: 2. The selector marks Saint Martin as the selected country, not Guadeloupe or Saint Barthélemy.
+Z: Open Question(s): Q-012 => Open Question(s): Q-012 (answered by probe P38)
+N: Clarification: Q-012 answered by QA probe on 5.0.0.1246 (QA, 2026-12-01, pack P38, B29): Saint Martin was saved, the reload showed +590 and ticked Saint Martin; the saved country is kept for the shared dial code +590.

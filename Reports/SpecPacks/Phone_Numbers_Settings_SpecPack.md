@@ -102,6 +102,7 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | B25 | Broadcast Events > Create > Recipients > Mobile Number | Setting US rồi Vietnam | "+1" rồi "+84". Gõ số rồi **Tab** mới thành chip ("+84900000012"); Enter và dấu phẩy không thêm chip. Draft lưu 1 recipient, mở lại sau khi setting về +1 vẫn "+84900000012" (Type Mobile Number) | R6 | [UI 1246 QA] |
 | B26 | User > Profile > Mobile, Phone sau khi đổi setting | U1 tạo khi setting Vietnam, Mobile "+84 900000011"; setting về US | Mobile giữ "+84 900000011"; ô Phone (trống) hiện "+1" theo setting hiện tại | L1 | [UI 1246 QA] |
 | B27 | Warrant và Rule: chip recipient đã lưu rồi đổi setting | Chip "+84900000013" (Warrant) và "+84900000014" (Rule, Save but Don't Activate); setting về US | Chip giữ nguyên; ô Mobile Number mới hiện "+1" | L1 | [UI 1246 QA] |
+| B29 | Setting: Save một nước thuộc mã dùng chung ngoài +1, reload | Jersey (+44), Christmas Island (+61), Saint Martin (+590), từng lần Save rồi reload | Ô hiện "+44" / "+61" / "+590" và dropdown tick đúng nước đã lưu (Jersey, Christmas Island, Saint Martin), không rơi về nước đầu bảng (United Kingdom, Australia, Guadeloupe) | R5, L2 | [UI 1246 QA] |
 | B28 | User Mobile "+1": nước được chọn khi mở lại | U2 lưu khi setting US; U3 lưu khi setting Canada (cùng mã +1); mở lại khi setting Canada | Cả hai tick **United States +1**: số lưu chỉ giữ mã, không giữ nước đã chọn; chọn Canada trong form rồi Save không giữ được Canada (Q11) | L2 | [UI 1246 QA] |
 | B21 | New Rule > Recipients > Mobile Number | Setting Vietnam; trigger Route | "+84"; trigger đã có rule dùng điều kiện (SOS, Check-in...) bị khoá "Conditions in use are disabled", route đã dùng cũng bị khoá | R6 | [UI 1246 QA] |
 
@@ -141,7 +142,7 @@ Không đo trong vòng này. Pack Encryption Key P21 đã đo: panel Phone Numbe
 | Q6 | Mã trùng nhiều nước (+1 x5, +44 x4...): chỉ hiện "+1" làm user không biết đang chọn nước nào. R5 (2023) giữ nguyên quyết định này? | R5, U4 | BA | |
 | Q7 | Trang Create Account có theo setting không (153179 đóng với ghi chú "known issue")? | R10, S11 | BA | |
 | Q8 | Workspace mới tạo hoàn toàn có default United States +1 trên mọi workspace type? | R4, CRUD Create | BA / probe khi có workspace mới | |
-| Q12 | Mã dùng chung ngoài +1 (+44: Guernsey, Isle of Man, Jersey, United Kingdom; +61: Australia, Christmas Island, Cocos Islands; +590: Guadeloupe, Saint Barthélemy, Saint Martin): Save một nước (ví dụ Jersey) rồi reload thì dropdown phải tick đúng nước đã lưu như +1 Canada (B7)? Chưa probe vì lệnh Save bị hệ thống chặn ngày 2026-12-01 | B7, L2, U4 | BA, 2026-12-01 | |
+| Q12 | Mã dùng chung ngoài +1 (+44: Guernsey, Isle of Man, Jersey, United Kingdom; +61: Australia, Christmas Island, Cocos Islands; +590: Guadeloupe, Saint Barthélemy, Saint Martin): Save một nước (ví dụ Jersey) rồi reload thì dropdown phải tick đúng nước đã lưu như +1 Canada (B7)? Lần đầu lệnh Save bị hệ thống chặn; sau khi user cho phép (2026-12-01) đã probe. | B7, L2, U4 | BA, 2026-12-01 | ANSWERED-OBS 2026-12-01 (B29, P36-P39): Jersey, Christmas Island, Saint Martin đều được giữ sau reload; BA chỉ cần xác nhận đó là mong muốn |
 | Q11 | Số "+1" lưu không giữ nước (Canada mở lại thành United States, B28). Đây có phải hành vi mong muốn khi setting lưu theo nước (L2) nhưng số chỉ lưu mã? Có ảnh hưởng validation SMS theo nước (Canada khác US)? | B28, L2 | BA, 2026-12-01 | |
 | Q10 | Import users: số không có mã quốc gia (ví dụ "900000003") được lưu thành "+900000003", không dùng Country Code Default. Hành vi này đúng hay import phải áp mã mặc định / báo lỗi? | S12, B23 | BA, 2026-12-01 | |
 | Q9 | Lưu Device Mobile Number tự điền Carrier (B19, ví dụ "Mobile Mobifone" cho +84). Đây là hành vi mong muốn (tra cứu carrier theo số) hay thay đổi ngoài ý muốn của Save? | B19, S7 | BA, 2026-12-01 | |
@@ -241,6 +242,10 @@ Display ✔ · Default (blank United States) ✔ một phần · Valid input (ch
 | P32 | Vòng 1 setting Vietnam (21:38): tạo U1 (Invite User, AD off, không gửi mail, Mobile mặc định "+84" + 900000011); Broadcast Draft recipient 900000012; Warrant (chip 900000013, Save); Rule Route (chip 900000014, Save but Don't Activate) | Tất cả lưu "+84..." | B25-B27 |
 | P33 | Vòng 2 setting United States (21:42): mở lại Warrant, Rule, Draft, U1; U2 tạo với "+1 2025550123" | Chip và Mobile giữ "+84..."; ô mới "+1" | B26, B27 |
 | P34 | Vòng 3 setting Canada: U2 mở lại tick United States; U3 tạo (Canada) rồi mở lại tick United States | Nước không được lưu | B28 |
+| P36 | QA (user đồng ý chạy probe, 2026-12-01): Save Jersey, reload, mở dropdown | "+44", tick Jersey | B29, Q12 |
+| P37 | QA: Save Christmas Island, reload, mở dropdown | "+61", tick Christmas Island | B29, Q12 |
+| P38 | QA: Save Saint Martin, reload, mở dropdown | "+590", tick Saint Martin | B29, Q12 |
+| P39 | QA: Save United States (khôi phục), reload, mở dropdown | "+1", tick United States, không Save | cleanup |
 | P35 | Xoá Warrant, Rule, Draft, U1, U2, U3 (mỗi cái đúng bản của tôi); khôi phục United States Save, reload, tick | Dọn xong | cleanup |
 
 ## Knowledge delta
