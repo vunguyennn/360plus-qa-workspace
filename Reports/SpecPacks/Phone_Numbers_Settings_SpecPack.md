@@ -11,7 +11,7 @@
 | Environment | QA https://qaweb360plus.360awareqa.com/ (chỉ đọc, mở dropdown rồi Escape) và workspace trống https://vublankv40.360awareqa.com/ (Save thật 3 lần, đã khôi phục United States +1 và đọc lại sau reload) |
 | Account / role used | "Vu Nguyen Testing User 23" (Audit ghi username tài khoản QA mặc định) |
 | Related ADO items | Story 129843 "KMI-12735 Phone Number Fields > Country Code Default"; Task 129844 (Impacted Areas), 129845 (Settings > General > Phone Numbers); Bug con 129925, 130044, 130053, 130080, 130081, 130096, 130113, 130117, 130123, 130240; bug sau: 152902, 153179, 157085, 157153 (task), 103434, 129582, 129588, 149520 |
-| Status | Draft vòng 2 (2026-12-01), chờ Vu Nguyen review. Vòng 2 đã probe thêm trên QA: S5 Smartphone/Smartwatch, S7 Device Details, S8 Share Live Link, S10 Warrant. S9 Rules probe lần 2 qua trigger Route. NOT PROBED: Sensor Kit/Emitter/Receiver (user bỏ qua), Create Account page, Import, role không có quyền Settings, các loại workspace khác, fr/ar UI, Save lỗi |
+| Status | Draft vòng 2 (2026-12-01), chờ Vu Nguyen review. Vòng 2 đã probe thêm trên QA: S5 Smartphone/Smartwatch, S7 Device Details, S8 Share Live Link, S10 Warrant. S9 Rules probe lần 2 qua trigger Route. NOT PROBED: Sensor Kit/Emitter/Receiver (user bỏ qua), Create Account page có ô Mobile (welcome-page từ lời mời không có Mobile, cần mật khẩu), Import room, workspace tạo mới hoàn toàn. Lần 3 đã probe thêm S12 Import và một phần S11. User loại khỏi phạm vi: role không có quyền Settings (S15), workspace types khác (S16), fr/ar UI (S17), Save lỗi (B15) |
 | Suggested ID prefix | TC-PHONE- |
 | Attached files | Không (ảnh chỉ trong phiên) |
 
@@ -63,8 +63,8 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | S8 | Share Live Link > Recipients > Mobile Number | Mã mặc định của ô | **Đã probe** QA (2026-12-01): mở từ Device Details > Device Map > nút Share Live Link; setting Vietnam → ô Mobile Number "+84"; Cancel (không tạo link) (B20) | 130053, 130123, 35088 | D |
 | S9 | Project > Rules > New Rule > Recipients > Mobile Number | Mã mặc định | **Đã probe** QA (2026-12-01, lần 2): project "00 Vu Web Plus Project 02/03/23 &" đã có rule cho SOS, Check-in, Collect, Geofence, FEMA, Device Specific, Note Submitted nên các trigger đó hiện "Conditions in use are disabled" (lần 1 bị chặn). Dùng trigger Route (All devices, Enter Route, route GA-FL Border) qua được Trigger > Alert > bước 4 Recipients: Mobile Number "+84" khi setting Vietnam; Cancel, không lưu rule (B21) | 130096, 129582 | D |
 | S10 | Project > Warrants > Mobile Number | Mã mặc định | **Đã probe** QA (2026-12-01): New Warrant, điền Name + Target Singular + Warrant Days + Warrant Number rồi Next sang tab Recipients; setting Vietnam → "+84"; Cancel (không tạo warrant) (B20) | 129844 comment | D |
-| S11 | Trang Create Account (đăng ký từ lời mời) > Mobile | Theo setting Phone Numbers + SMS | NOT PROBED (trang công khai, cần lời mời) | 153179 | B |
-| S12 | Import (User template có cột Country code; Import room) | Mã khi file thiếu mã | NOT PROBED | 77271, 149520 | E |
+| S11 | Trang Create Account / welcome-page (đăng ký từ lời mời) > Mobile | Theo setting Phone Numbers + SMS | **Một phần** (2026-12-01): lời mời sinh ra từ Import (S12) tới Outlook của recipient được duyệt; trang welcome-page chỉ có Email (điền sẵn) và Create Password, **không có ô Mobile**, nên không thấy mã nào. Đi tiếp cần nhập mật khẩu (AI không nhập). Trang Create Account có ô Mobile của bug 153179 không tới được từ lời mời này: NOT PROBED (B24) | 153179 | B |
+| S12 | Import users (Manage > Users > Import > Import Data, Download Template) | Mã khi file thiếu mã | **Đã probe** QA (2026-12-01), setting Vietnam +84: template `users.xlsx` chỉ có 5 cột Name (Required), Email (Required), Title, Mobile và Phone (ghi "including country code, Example: 15712221212"), **không có cột Country code riêng**. Dòng Mobile "84900000002" thành "+84900000002"; dòng Mobile "900000003" (không mã) thành "+900000003": import không áp mã mặc định của setting, chỉ thêm "+" vào chuỗi số, không báo lỗi validation (B22, B23). "Import room" (77271, 149520): NOT PROBED | 77271, 149520 | E |
 | S13 | Audit Logs > All Events và Record Management | Edit Record, Entity Type Settings, Entity Name "Phone Numbers", "Field(s) Changed: Phone Numbers: United States => Vietnam" (tên nước, không phải mã) | **Đã probe** blank: 3 lần Save = 3 dòng ở mỗi trang (B13) | 130113, 130117 | A |
 | S14 | Settings > General > SMS (Phone Number Validation Strict/Warning) | Kiểm hợp lệ số theo mã đã chọn | NOT PROBED (ngoài phạm vi pack, chỉ ghi phụ thuộc) | 148113, 129582, 129588, 161184 | E |
 | S15 | Security Roles: user không có quyền Settings | Ai thấy/sửa panel | NOT PROBED | — | F |
@@ -94,6 +94,9 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | B18 | Device Details: số đã lưu "+84 900000001", rồi đổi setting về United States | Save số, reload, đổi setting | Giữ "+84" và số; mã đã lưu không bị đổi theo setting | R11, L1 | [UI 1246 QA] |
 | B19 | Device Details: Save số "+84" | Carrier trống | Sau Save Carrier tự thành "Mobile Mobifone" (hệ thống tự điền theo số). Phải xoá tay để khôi phục | — | [UI 1246 QA], Q9 |
 | B20 | Share Live Link và New Warrant > Recipients > Mobile Number | Setting Vietnam | "+84" ở cả hai | R6 | [UI 1246 QA] |
+| B22 | Manage > Users > Import: template và cột số | Download Template | users.xlsx 6.8 KB: Name (Required), Email (Required), Title, Mobile (including country code), Phone (including country code); không có cột Country code | R6 | [UI 1246 QA] |
+| B23 | Import dòng số có và không có mã, setting Vietnam | Mobile "84900000002" và "900000003" | List Mobile hiện "+84900000002" và "+900000003": setting Phone Numbers không dùng khi import (số không mã không nhận +84); Bulk Import báo "Data validation is completed", tổng user 336 thành 338; mỗi user nhận email "You have been invited to 360° Plus 2" | R6 | [UI 1246 QA], Q10 |
+| B24 | Welcome-page từ email mời (Accept Invite) | User tạo bằng Import | Chỉ Email (readonly) + Create Password + Sign In; không có ô Mobile | R10 | [UI 1246 QA], Q7 |
 | B21 | New Rule > Recipients > Mobile Number | Setting Vietnam; trigger Route | "+84"; trigger đã có rule dùng điều kiện (SOS, Check-in...) bị khoá "Conditions in use are disabled", route đã dùng cũng bị khoá | R6 | [UI 1246 QA] |
 
 ## 3B. CRUD matrix
@@ -132,6 +135,7 @@ Không đo trong vòng này. Pack Encryption Key P21 đã đo: panel Phone Numbe
 | Q6 | Mã trùng nhiều nước (+1 x5, +44 x4...): chỉ hiện "+1" làm user không biết đang chọn nước nào. R5 (2023) giữ nguyên quyết định này? | R5, U4 | BA | |
 | Q7 | Trang Create Account có theo setting không (153179 đóng với ghi chú "known issue")? | R10, S11 | BA | |
 | Q8 | Workspace mới tạo hoàn toàn có default United States +1 trên mọi workspace type? | R4, CRUD Create | BA / probe khi có workspace mới | |
+| Q10 | Import users: số không có mã quốc gia (ví dụ "900000003") được lưu thành "+900000003", không dùng Country Code Default. Hành vi này đúng hay import phải áp mã mặc định / báo lỗi? | S12, B23 | BA, 2026-12-01 | |
 | Q9 | Lưu Device Mobile Number tự điền Carrier (B19, ví dụ "Mobile Mobifone" cho +84). Đây là hành vi mong muốn (tra cứu carrier theo số) hay thay đổi ngoài ý muốn của Save? | B19, S7 | BA, 2026-12-01 | |
 
 ## 7. Known bugs / exclusions
@@ -146,7 +150,7 @@ Không đo trong vòng này. Pack Encryption Key P21 đã đo: panel Phone Numbe
 | 129582, 129588, 161184 | Closed | SMS Strict + đổi mã: số sai vẫn nhận / Save không xám; 400 thay vì dialog | Không |
 
 ## 8. Coverage checklist
-Display ✔ · Default (blank United States) ✔ một phần · Valid input (chọn nước) ✔ · Invalid/empty ✘ (không có lựa chọn rỗng, Q5) · Required ✔ (không xóa được) · Permission/role ✘ · Empty state — · Error state ✘ (Q3) · Loading ✔ (spinner ~0.5 s) · Save then reopen ✔ · Cancel ✔ · Dirty + navigate ✔ (không guard) · Effect on other screens ✔ 9/12 (New User, Tracker, Profile, Smartphone, Smartwatch, Device Details, Share Live Link, Warrant, Rules; Create Account, Import, SMS Validation chưa) · Audit ✔ · Localization ✘ (chỉ i18n file) · Workspace types ✘ (một phần SRA).
+Display ✔ · Default (blank United States) ✔ một phần · Valid input (chọn nước) ✔ · Invalid/empty ✘ (không có lựa chọn rỗng, Q5) · Required ✔ (không xóa được) · Permission/role ✘ · Empty state — · Error state ✘ (Q3) · Loading ✔ (spinner ~0.5 s) · Save then reopen ✔ · Cancel ✔ · Dirty + navigate ✔ (không guard) · Effect on other screens ✔ 9/12 (New User, Tracker, Profile, Smartphone, Smartwatch, Device Details, Share Live Link, Warrant, Rules; Import probe; Create Account một phần; SMS Validation ngoài phạm vi) · Audit ✔ · Localization ✘ (chỉ i18n file) · Workspace types ✘ (một phần SRA).
 
 ## 9. Test case candidates
 | TC ID | Title | Links | Type | Priority |
@@ -222,9 +226,16 @@ Display ✔ · Default (blank United States) ✔ một phần · Valid input (ch
 | P24 | QA lần 2 (user: project "00 Vu Web Plus Project 02/03/23" là của user, được thử tất cả): Vietnam Save 21:14 (reload đọc "+84"); New Rule trigger Route, All devices, Enter Route, route GA-FL Border, Next tới Recipients; Cancel (danh sách vẫn 11 rule) | Mobile Number "+84" | S9, B21 |
 | P25 | QA: khôi phục United States, Save 21:17; reload, mở dropdown | "+1", tick United States, không có Save | cleanup |
 
+| P26 | QA lần 3 (user: probe tất cả phần còn lại, trừ S15, S16, S17, B15): Download Template, đọc từ bản copy riêng (users.xlsx 6.8 KB) | 5 cột, không cột Country code | S12, B22 |
+| P27 | QA: Vietnam Save; upload `AI_QA_TEST_PHONE_import.xlsx` (2 dòng, email vunguyen+aiqaphone1/2@appvity.com) qua Import Data, Import | 2 user tạo, Mobile "+84900000002" và "+900000003" | S12, B23 |
+| P28 | Outlook của recipient được duyệt: 2 email mời 9:27 PM; mở thư của _B, Accept Invite | welcome-page chỉ Email + Create Password; không nhập mật khẩu | S11, B24 |
+| P29 | Xoá 2 user bằng Bulk delete (gõ Delete); search cho 0 kết quả | Đã xoá | cleanup |
+| P30 | QA: khôi phục United States, Save; reload, dropdown | "+1", tick United States, không Save | cleanup |
+
 ## Knowledge delta
 - CONFIRMS: 2 (default United States +1 R4; audit ghi ở cả hai trang R7).
 - NEW: 6 (lưu theo nước không chỉ mã B7; số đã lưu giữ mã L1; không toast B5; không guard rời trang B12; danh sách 243 nước với Åland cuối U3; New User chọn đúng nước trùng mã B8).
 - DIFFERS: 1 (bug 130240 "tracker không lấy setting" vs New Tracker lấy setting trên 1246, Q1; không đổi rule hay test-case Expected nào).
 - Vòng 2 (2026-12-01): CONFIRMS 1 (R6 mã mặc định ở Smartphone, Smartwatch, Share Live Link, Warrant, Rules Recipients); NEW 3 (Device Details giữ mã đã lưu khi setting đổi B18; số trống hiện mã mặc định B17; Save số tự điền Carrier B19, Q9); DIFFERS 0.
+- Vòng 3 (2026-12-01): CONFIRMS 0; NEW 3 (template import không có cột Country code B22; import không áp mã mặc định, số không mã thành "+số" B23, Q10; welcome-page từ lời mời không có ô Mobile B24); DIFFERS 1 (pack/map ghi "User template có cột Country code", template build 1246 chỉ có Mobile và Phone "including country code"; đã sửa S12).
 - File: `knowledge\360Plus_Impacted_Areas_Map.md` (mục Phone Numbers), `Workspace\Test_Data_Ledger.md`, `Workspace\QA_Build_Version.md`.
