@@ -157,3 +157,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-01: 5.0.0.1250 — Device Settings follow-up Map and Reports; QA, Avatar > About.
 - 2026-12-01: 5.0.0.1250 — Media Player Spec Pack refresh; QA, Avatar > About.
 - 2026-12-01: 5.0.0.1250 — Device Settings camera popup follow-up; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings naming and spaces continuation; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Date & Time Spec Pack continuation (skill 2026-12-01); vublankv40, Avatar > About.

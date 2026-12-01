@@ -65,3 +65,8 @@ Integrations gồm cấu hình và test kết nối với dịch vụ ngoài. Kh
 - DIFFERS: U6 provenance corrected to collected at P22 with selector not recorded; R13 is a DST supplement to R1.
 - SUPERSEDES: Wording implying full CRUD or full impacted-surface coverage; pack remains PARTIAL.
 
+
+## Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, UI 5.0.0.1250, blank)
+- OBSERVED: Time Format and Default Time Zone Saves produce no audit line; Date Format (entity Date Format, lowercase values) and DST (entity Date & Time) do. Audit Date/Time shows UTC-5 (user zone) while workspace zone was UTC, Kathmandu or Sydney.
+- OBSERVED: Broadcast list Sent Date same clock time under workspace UTC and Sydney+DST (Q16). User Preferences > Time Zone change shows Change will take effect on next Sign In.
+- OBSERVED: KML Network Link Expiry and Stops report Hour filter follow Workspace Time Format. Leaving the panel dirty gives no warning and discards. Open: Q16-Q19.

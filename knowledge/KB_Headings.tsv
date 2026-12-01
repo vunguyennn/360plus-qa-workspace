@@ -41,6 +41,7 @@ knowledge/360Plus_Impacted_Areas_Map.md	196	Media Player (Settings > General, sw
 knowledge/360Plus_Impacted_Areas_Map.md	200	Phone Numbers (Settings > General, select "Country Code Default *") (OBSERVED 5.0.0.1246, 2026-11-30, pack Reports\SpecPacks\Phone_Numbers_Settings_SpecPack.md)
 knowledge/360Plus_Impacted_Areas_Map.md	203	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
 knowledge/360Plus_Impacted_Areas_Map.md	206	Date & Time Spec Pack revision 2026-11-30
+knowledge/360Plus_Impacted_Areas_Map.md	212	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -56,6 +57,7 @@ knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md
 knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	19	Probe Date & Time — OBSERVED UI 5.0.0.1219, 2026-11-26
 knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	30	Các cấu hình cần ghi lại khi test
 knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	62	Spec Pack revision 2026-11-30 (SOURCE: Date_Time_SpecPack.md)
+knowledge/360Plus_User_Guide/2026-10-23/03_Settings_DateTime_and_Dependencies.md	69	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, UI 5.0.0.1250, blank)
 knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	1	Dashboards và framework điều khiển widget
 knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/04_Interactive_Dashboards.md	9	Layout và availability
@@ -1781,6 +1783,14 @@ Reports/SpecPacks/Date_Time_SpecPack.md	572	Structure worklist status
 Reports/SpecPacks/Date_Time_SpecPack.md	585	Appendix P — canonical anchor index
 Reports/SpecPacks/Date_Time_SpecPack.md	598	Knowledge delta — authoritative revision 2026-11-30
 Reports/SpecPacks/Date_Time_SpecPack.md	605	Open questions formalized
+Reports/SpecPacks/Date_Time_SpecPack.md	614	Revision 2026-12-01 — đọc ADO scope trước, probe tiếp trên blank (build 5.0.0.1250)
+Reports/SpecPacks/Date_Time_SpecPack.md	619	D1. Setting này áp dụng cho mục nào (theo ADO)
+Reports/SpecPacks/Date_Time_SpecPack.md	629	D2. Probe 2026-12-01 (P49–P60), blank 1250
+Reports/SpecPacks/Date_Time_SpecPack.md	648	D3. Trạng thái A1–A12 sau 2026-12-01
+Reports/SpecPacks/Date_Time_SpecPack.md	664	D4. Open questions mới
+Reports/SpecPacks/Date_Time_SpecPack.md	672	D5. Test-case candidates bổ sung (nhóm theo vị trí 162854/162988)
+Reports/SpecPacks/Date_Time_SpecPack.md	675	D6. Settings đã đổi và restore (rule settings-probe-restore)
+Reports/SpecPacks/Date_Time_SpecPack.md	678	D7. Knowledge delta 2026-12-01
 Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	1	Handoff cho Codex: hoàn thiện Spec Pack Settings > General > Date & Time
 Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	8	1. Kết luận review
 Reports/SpecPacks/Date_Time_SpecPack_Codex_Handoff_20261130.md	12	2. Danh sách việc (giữ nguyên ID khi báo cáo)

@@ -208,3 +208,8 @@ Surfaces: the panel; Audit Record Management (Edit Record, Entity Name "Naming C
 - NEW: Timezone audit and user/workspace timezone dimensions tracked.
 - DIFFERS: U6 provenance corrected; R13 is a DST supplement to R1.
 
+
+## Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
+- CONFIRMS: Date Format and DST Saves write audit lines; Projects/Users/Devices lists follow Date Format; Broadcast Sent Date follows Date and Time Format.
+- NEW: Saves of Time Format and Default Time Zone write NO audit line (Date Format entity is "Date Format", DST entity is "Date & Time"); audit Date/Time shows the signed-in user's zone (UTC-5) not the workspace Default Time Zone; Broadcast Sent Date did not change between workspace UTC and Sydney; user Time Zone change takes effect only on next sign-in; no unsaved-changes guard and Save/Cancel hide when value returns to original; KML Expiry and Reports Hour filters follow Time Format (12h 1-12 + AM/PM, 24h 00-23). ADO scope map (task 162854 35-location inventory, 162855, 162988, 161482, 160856/160859) is in pack section D1.
+- DIFFERS: none (hypothesis A5 gained evidence; OBSERVED, not approved; Q12, Q16, Q19 open).

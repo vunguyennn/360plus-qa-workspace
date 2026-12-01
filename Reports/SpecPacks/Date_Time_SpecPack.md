@@ -610,3 +610,70 @@ Các dòng là nhóm ứng viên, chưa phải test case. Save phải khôi ph�
 | Q14 | Does a DST transition at the boundary render preview/timestamps correctly? | NEEDS CLARIFICATION; A9 not probed |
 | Q15 | What are factory defaults on a genuinely new workspace? | NEEDS CLARIFICATION; no new workspace created |
 
+
+## Revision 2026-12-01 — đọc ADO scope trước, probe tiếp trên blank (build 5.0.0.1250)
+
+Ngày 2026-12-01 · Environment: blank https://vublankv40.360awareqa.com/ · build 5.0.0.1250 (Avatar > About) · Owner: Vu Nguyen · Reviewer: user · Status: Draft, vẫn PARTIAL.
+Theo user (2026-12-01): đọc task/story trước khi probe. Nguồn: dossier `Sources\162854`, `162855`, `162988`, `161479`, `161481`, `161482`, `160856`, `160859` (ADO_Knowledge). Skill qa-specpack-author 2026-12-01: scope **360 Plus only**. A7 (SRA/Collect/Protect/Track/AFP) và S17 (Localization fr/ar) là `OUT OF SCOPE (user rule 2026-12-01)`, không phải NOT PROBED.
+
+### D1. Setting này áp dụng cho mục nào (theo ADO)
+| Nguồn | Áp dụng | Ngoại lệ |
+|---|---|---|
+| 161479/161481 Date Format | Hiển thị và nhập ngày toàn app: Collects Map/Split/Detail Created, Action Alerts, Project Controller Created, Project Files Recent File Date, Map Elements Uploaded/Created, PDF Form Detail Date Added, Target Files, Playback From/To, Reports | Giá trị gốc không đổi, chỉ trình bày |
+| 161482 Date Format trong Reports | Alerts, Common Stops, Events, History, LBS, Live Links, Logs, Stops, RF Survey + Project Reports List, on-screen và export | Time/seconds/TZ giữ nguyên |
+| 162854 Time Format ngoài Reports (35 vị trí "Affected Location Inventory") | Collects grid/map/detail, Chat, Device Popup Breadcrumbs, Project Overview (Alerts, Files, Collects), Project > Device > Collects, Info/Action Alerts, Files Date Added, PDF Form Info Panel, Notes Upload New Collect, Targets Files, Rules `[DATETIME]` token, Alert Center + Alert Detail (Last Known Location, Comments, History, Device Log, FEMA, Attachments), Device Overview Latest Collects/Last Report/Last Location tooltip/Command/Log/Files, Tracker Battery Last IP, Map Elements Files, Sticky Notes, KML Network Links Expiry, FEMA IPAWS List/Detail/Export, Playback, Broadcast Event List Sent Date, Activity panel | Toolbar clock, preview trong User Preferences, date-only, duration, raw payload, nội dung PDF/document, filename máy đọc, FEMA Reference, FEMA IPAWS Create/Edit Effective/Onset/Expires (chờ xác nhận 24h) |
+| 162855 Time Format trong Reports & Analytics | 15 report + Audit Logs (All Events, Access Control, Login, Record Management, Sharing & Downloads) + Report Subscriptions + Project Reports List, display và export (CSV, Excel, JSON, XML, KML) | machine-readable, schema |
+| 162988 Time-entry filters | Hour/Minute filter của Common Stops, History, LBS, Stops, Alerts, Events, Logs: 12h = 1–12 + AM/PM, 24h = 00–23; saved filter không bị lệch giờ | Cần Eng xác nhận 0–23 có bắt buộc kỹ thuật |
+| 160856/160859 Default Time Zone + DST | **Chỉ** email/SMS alert dùng timezone + DST workspace (định dạng `hh:mm (UTC offset) abbreviation`); Device Forward giữ UTC (Product trả lời 2026-07-30: giữ nguyên) | Story không nêu UI nào khác phải theo Default Time Zone → Q16 |
+
+### D2. Probe 2026-12-01 (P49–P60), blank 1250
+Giá trị gốc đọc trước khi đổi: Date Format MM/DD/YYYY, Time Format 12-hour, Default Time Zone (UTC) Coordinated Universal Time, Respect DST Off (khớp baseline 2026-11-26).
+| ID | Bề mặt / hành động | Kết quả | Tag |
+|---|---|---|---|
+| P49 | Save RIÊNG Time Format 12→24h, reload, mở lại panel | Giữ 24-hour sau reload; preview `09:07:21`; **không có dòng audit** (tìm "Time Format" 0 kết quả) | [UI 5.0.0.1250] [REQ ADO 162853] |
+| P50 | Save RIÊNG từng Date Format: DD/MM, YYYY/MM/DD, MM-DD-YYYY, DD-MM-YYYY, YYYY-MM-DD (rồi MM/DD khi restore); mỗi lần đọc Manage > Projects (Start Date, Created) | Cả 6 option đổi đúng: 26/11/2026, 2026/11/26, 11-26-2026, 26-11-2026, 2026-11-26, 11/26/2026. Mỗi Save = 1 dòng audit Entity "Date Format" (`mm/dd/yyyy` sang `dd/mm/yyyy`…, giá trị chữ thường) | [UI 5.0.0.1250] [REQ ADO 161481] |
+| P51 | Save RIÊNG Default Time Zone: Kathmandu (offset lẻ), rồi Sydney (vùng có DST) | Preview `14:58:53 (UTC+5.45) Nepal Standard Time` khớp UTC 09:13:53 + 5:45; Sydney DST Off `UTC+10.00 AUS Eastern Standard Time`; **không có dòng audit cho Timezone** | [UI 5.0.0.1250] [REQ ADO 160857] |
+| P52 | Sydney + bật DST rồi Save | Preview `20:14 (UTC+11.00) Australian Eastern Daylight Time` (+1h so với DST Off); audit 1 dòng Entity "**Date & Time**" `Respect Daylight Saving Time: false → true` (khác Entity "Date Format" ở P50) | [UI 5.0.0.1250] [REQ ADO 160858] |
+| P53 | Audit Logs > Record Management, cột Date/Time | Save lúc 09:10–09:16 UTC hiển thị `04:10`–`4:16 AM` = **UTC-5**, không đổi khi workspace là UTC, Kathmandu hay Sydney; đổi theo Date Format (`01-12-2026 04:11` và `12/01/2026 4:16 AM`) và Time Format. User Preferences của account: Time Zone (UTC-05:00) Eastern Time, DST tự động On, Set time zone automatically Off → giả thuyết A5: audit theo User Time Zone, KHÔNG theo Workspace Default Time Zone (chưa tách khỏi "EST cố định", xem P56) | [UI 5.0.0.1250] OBSERVED |
+| P54 | Alert Center > Broadcast Events, All, cột Sent Date của `AI_QA_TEST_LIST_SPEC_A` (record 2) | Sydney + DST On + 24h + DD-MM-YYYY: `19-11-2026 21:47`. UTC + 12h + MM/DD/YYYY: `11/19/2026 9:47 PM` = cùng 21:47 → Sent Date **không đổi theo Default Time Zone** (UTC và Sydney lệch 11h); Date/Time Format thì theo | [UI 5.0.0.1250] OBSERVED |
+| P55 | User Preferences > Date & Time, preview | `01-12-2026, 4:13 AM (UTC-5.00) Eastern Standard Time`: ngày theo Date Format workspace (DD-MM), giờ giữ 12h khi workspace 24h (đúng ngoại lệ 162854; panel không có toggle "Use a 24-hour clock", chỉ "Display clock in toolbar") | [UI 5.0.0.1250] [REQ ADO 162854] |
+| P56 | Đổi Time Zone của chính account (gõ Kathmandu), chưa Save | Banner đỏ "Change will take effect on next Sign In." Hủy bằng Cancel, Eastern còn nguyên. Không Save vì hiệu lực chỉ sau đăng nhập lại mà tôi không được đăng nhập thay user → phần tách user TZ khỏi EST cố định = NOT PROBED, cần user đăng xuất/đăng nhập | [UI 5.0.0.1250] |
+| P57 | Manage > Users list Last Session/Created; Devices list Created; Projects list | Date-only theo Date Format. Tên thiết bị đã xóa có hậu tố `- Deleted 12/01/2026` cố định MM/DD/YYYY nằm trong tên (không đổi theo format) → Q17 | [UI 5.0.0.1250] |
+| P58 | KML Network Link > New > Expiry (dialog, Cancel) | 12h: Hour 1–12 + nút AM/PM; 24h: 00–23, không AM/PM | [UI 5.0.0.1250] [REQ ADO 162854] |
+| P59 | Reports > Stops > Filter > Time Hour | 12h: 1–12 + AM/PM; 24h: 00–23 (162988). Query và saved filter chưa kiểm | [UI 5.0.0.1250] [REQ ADO 162988] |
+| P60 | A2: (a) đổi rồi đổi lại; (b) rời trang khi dirty; (c) preview khi gõ tìm timezone | (a) Nút Save/Cancel **biến mất** khi giá trị trở lại gốc → "Save không đổi" không thực hiện được qua UI; (b) bấm Customize khi dirty: **không có cảnh báo**, thay đổi bị bỏ im lặng (đọc lại giá trị cũ); (c) khi đang gõ chữ tìm (chưa chọn) preview nhảy sang timezone khác (UTC, rồi Central Standard Time) → OBSERVED, Q18 | [UI 5.0.0.1250] |
+
+Surface trống trên blank (chỉ xác nhận trạng thái rỗng, KHÔNG suy ra tác động): Device Overview/Log/Command/Latest Collects (thiết bị đều Deleted, "No log", "No command queue"), Collects, KML Network Links list, Broadcast "Today".
+
+### D3. Trạng thái A1–A12 sau 2026-12-01
+| ID | Trạng thái | Ghi chú |
+|---|---|---|
+| A1 | DONE (blank) | Save riêng 6 Date Format, Time Format, Timezone lẻ (Kathmandu) và có DST (Sydney), DST Off→On→Off; downstream: Projects list, Users, Devices, audit, Broadcast list, KML, Reports filter. Chưa đọc Broadcast Templates Created. |
+| A2 | PARTIAL | Save không đổi = không thể (nút ẩn); rời trang dirty = không guard. NOT PROBED: lỗi server/offline và hai tab cùng Save (rủi ro ghi đè cài đặt dùng chung, chưa làm). |
+| A3 | DONE | Date Format và DST có audit (Entity khác nhau); Time Format và Timezone không có audit; Q19. |
+| A4 | PARTIAL | Đọc User Preferences; đổi TZ user cần sign-in lại (P56) → cần user. |
+| A5 | PARTIAL | Audit lệch workspace TZ, khớp UTC-5 của user; chưa phân biệt user TZ với EST cố định (Q12). |
+| A6 | NOT PROBED lần này | QA shared chưa Save; blank có Project/Team nhưng chưa mở Overview/Files/Targets. Việc tiếp theo. |
+| A7 | OUT OF SCOPE | Standing rule 2026-12-01: chỉ 360 Plus. |
+| A8 | PARTIAL | Giữ nguyên (role hạn chế cần user). |
+| A9 | PARTIAL | Sydney DST Off/On cho thấy +1h đúng ở thời điểm hiện tại; biên chuyển mùa NOT PROBED (không đổi được ngày hệ thống). |
+| A10 | DONE | Q15 giữ NEEDS CLARIFICATION. |
+| A11 | DONE | Giữ NOT PROBED: email/SMS/push (cần go-ahead gửi), `[DATETIME]` token, Device Forward UTC; Localization = OUT OF SCOPE; Mobile ngoài phạm vi web. |
+| A12 | NOT PROBED | Chưa đo getBoundingClientRect. |
+
+### D4. Open questions mới
+| ID | Câu hỏi | Trạng thái |
+|---|---|---|
+| Q16 | Story 160856/160859 chỉ nêu email/SMS dùng Default Time Zone. UI (Broadcast Sent Date P54, audit P53) hiển thị giờ không theo workspace TZ: thiết kế (theo User TZ) hay lỗi? Task 162854 ghi "Default Time Zone and DST continue to apply". | NEEDS CLARIFICATION (BA) |
+| Q17 | Hậu tố ngày trong tên thiết bị đã xóa (`- Deleted MM/DD/YYYY`) có phải theo Workspace Date Format không? | NEEDS CLARIFICATION |
+| Q18 | Preview Date and Time đổi timezone khi người dùng đang gõ chữ tìm (chưa chọn option) có đúng thiết kế không? | NEEDS CLARIFICATION |
+| Q19 | Đổi Time Format và Default Time Zone có cần ghi Audit như Date Format và DST không? Entity Name "Date Format" so với "Date & Time" (bug 152593 yêu cầu "Date & time")? Giá trị audit chữ thường (`mm/dd/yyyy`) có chấp nhận không? | NEEDS CLARIFICATION |
+
+### D5. Test-case candidates bổ sung (nhóm theo vị trí 162854/162988)
+C29 Save riêng từng Date Format (6) rồi Projects/Users/Devices/Broadcast list theo format · C30 Save Time Format 12↔24 rồi audit Date/Time, KML Expiry, Stops/Alerts/Events/… Hour filter, Report Subscriptions Start Time · C31 Timezone lẻ (Kathmandu) và có DST (Sydney) Save, reload, preview · C32 DST Off→On Save, audit Entity "Date & Time" · C33 Audit không có dòng cho Time Format/Timezone (Q19) · C34 Đổi rồi đổi lại thì Save/Cancel ẩn · C35 Rời trang khi dirty (không guard, OQ) · C36 User Preferences preview theo Date Format workspace, giữ giờ cá nhân (ngoại lệ) · C37 Sent Date/Audit theo user TZ không theo Default Time Zone (Q16).
+
+### D6. Settings đã đổi và restore (rule settings-probe-restore)
+Blank: Save lần lượt Time Format 24h; Date Format x5 (DD/MM, YYYY/MM/DD, MM-DD, DD-MM, YYYY-MM-DD) rồi lặp lại 3 lần (YYYY/MM/DD, MM-DD, DD-MM) để đọc downstream; Kathmandu; Sydney; DST On; restore 3 trường (UTC, DST Off, MM/DD/YYYY, 12h); Time Format 24h rồi 12h. Đọc lại sau reload: MM/DD/YYYY, 12-hour, (UTC) Coordinated Universal Time, DST Off = giá trị gốc. RESIDUE: 11 dòng audit (270 → 281): 8 Date Format, 1 DST true, 2 khi restore (DST false, Date Format sang mm/dd/yyyy); Time Format và Timezone không sinh dòng. User Preferences không đổi (Cancel). Không gửi, không export, không tạo dữ liệu.
+
+### D7. Knowledge delta 2026-12-01
+CONFIRMS 3 (Date Format và DST có audit; preview cập nhật theo field; Users/Broadcast list theo format) · NEW 8 (Time Format/Timezone không audit; audit theo UTC-5 không theo workspace TZ; Sent Date không theo workspace TZ; User TZ đổi cần sign-in lại; không guard rời trang dirty; Save/Cancel ẩn khi pristine; KML/Stops Hour theo Time Format; Entity "Date Format" khác "Date & Time") · DIFFERS 0.
