@@ -343,3 +343,17 @@ Tạo dashboard `AI_QA_TEST_ALERTS_WIDGET_20261201` (New Dashboard: Details, Lay
 
 ## Knowledge delta bổ sung (vòng 3c)
 - NEW: widget Alerts của Interactive Dashboards hiển thị alert Review và lọc theo label khi On; khi Off vẫn hiển thị alert Review (không nhất quán với Action Alerts list); bộ lọc widget không được nhớ.
+
+## Phụ lục P6 — Probe vòng 3d (2026-12-01, build 5.0.0.1248): Project Overview và Info Alerts khi Off
+Một chu kỳ Off/On: Save Off ~22:39, Save On (label không đổi) ~22:41, đọc lại sau reload: On, "Statut de l'examen". Xem ledger. Không tạo/xóa record.
+
+| ID | Quan sát | Anchor |
+|---|---|---|
+| P49 | **Info Alerts (Alert Center), Off**: Nov 2026 = 167 (bằng khi On), card theo trigger như cũ, danh sách giống; Info Alert Detail tải được, breadcrumb "Alert Center > Info Alerts > Missed Check-in Alert", chip "Info Alert", toolbar Add Comment / Person Details / Quick Actions, tab Comments, History, Device Log, không có text status: **không khác khi On** | S13, R11 |
+| P50 | **Project > Alerts > Info Alerts, Off** (project "00 Vu Web Plus Project 02/03/23 &"): 4619 mục; On cũng 4619: không đổi | S9, S13 |
+| P51 | **Project > Alerts > Action Alerts, Off**: card Review biến mất, All 471 = 396 + 61 + 14 (alert Review không đếm, không liệt kê). On: All 477 = 396 + 61 + 6 + 14 (đọc lại sau khôi phục) | S9, Q4 |
+| P52 | **Project > Overview**: widget Info Alerts và Action Alerts ghi "Info alerts / Action alerts you are a recipient of will appear here"; ở 3 project đã mở (00 Vu Web Plus Project, SV Project 4.7; On và Off) hiện "No info alerts / No action alerts" vì tài khoản probe không phải recipient. Alert Review Nov 30 có recipient SV - WPA roles, nên **icon màu của widget không xem được bằng tài khoản này**. NOT PROBED: cần user là recipient (đăng nhập tài khoản đó, user tự làm) hoặc tạo alert mà tài khoản probe là recipient | S10 |
+| P53 | Project 4.7 (Action Alerts, On): All 57 = 50 + 7 + 0 + 0, card Review có mặt với count 0 (project không có alert Review) | S9 |
+
+## Knowledge delta bổ sung (vòng 3d)
+- NEW: Info Alerts (Alert Center, Project, Detail) không bị ảnh hưởng bởi switch; Project > Action Alerts ẩn alert Review khi Off (count All giảm 477 → 471); widget Overview của project theo recipient nên cần tài khoản recipient để thấy alert Review.
