@@ -1,0 +1,66 @@
+# TC-RECIP: Open Questions, Not covered and counts
+
+Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 124 cases, 16 group rows, validator 39/39 PASS) | Execution: Not Run.
+Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed values (build 1250) but no BA answer, so each affected case keeps `NEEDS CLARIFICATION` and ends its Note with `NEED VERIFICATION: do not treat as confirmed bug.`
+
+## Open Questions
+
+| Q | Question | Affected cases | Status |
+|---|---|---|---|
+| Q-001 | May a list used by a Template or Event be deleted, and what then happens to the Template/Draft ("Unknown Recipient List", 0)? | 084, 093, 101 | OPEN (observed: delete succeeds, Template/Draft show Unknown Recipient List 0) |
+| Q-002 | A Save the server rejects (HTTP 400) closes the dialog with no message: expected error handling? | 035 | OPEN |
+| Q-003 | Name made of spaces; Description maximum length: intended rules? | 032, 036 | OPEN |
+| Q-004 | Must Create, Edit and Delete of a Recipient List be written to Audit Logs? | 123 | OPEN (observed: not recorded) |
+| Q-005 | Should the Deactivate/Activate confirmation name the list? | 081 | OPEN |
+| Q-006 | Copy: dialog title, status of the copy (Inactive kept), "draft", suffix (1)/(2)/(1) (1), persisted only on Save? | 073, 075, 076, 077 | OPEN |
+| Q-007 | Meaning of Count for a Security Role row (0 for a role without users; Contact empty after reopen)? | 044 | OPEN |
+| Q-008 | Order of the rows in the recipients table after reopen? | 060 | OPEN |
+| Q-009 | Do Template and Draft follow the list live or keep a snapshot (build 1160 snapshot, build 1250 live)? | 092, 104 | OPEN |
+| Q-011 | Search text "%": ignored or wildcard? Should Description be searchable? | 014 | OPEN |
+| Q-012 | Default sort and a way to return to "no sort" (the sort is remembered per user)? | 017 | OPEN |
+| Q-013 | Security Role picker lists 20 roles without lazy loading: intended? | 051 | OPEN |
+| Q-015 | Recently Visited sub-path omits "Customize": intended? | 087 | OPEN |
+| Q-016 | Does the mobile "Warning - Invalid mobile number." block adding; valid formats per country? | 050 | OPEN |
+| Q-017 | Row label "All Workspace Smartphones" becomes "All Devices" after Save and reopen/copy: which is right? | 064 | OPEN |
+| Q-018 | A Draft whose list was deleted still reaches "Send Broadcast Now" with "All 0 recipients": should sending be blocked? | 093 | OPEN |
+| Q-019 | Recipients cell of a Draft row shows 0 while Review shows the real total: intended? | 094 | OPEN |
+| Q-020 | Created column and Created filter follow the workspace date format; typed 12/01/2026 was read as 2012/01/20: intended input format? | 021, 062 | OPEN |
+| Q-021 | Count cell empty for the smartphone "A50 Protect (FB)": data or display issue? | 046 | OPEN |
+| Q-022 | Template list row Count 1725 vs Review 315 for an "All Devices" list: what does the row Count mean? | 109 | OPEN |
+| Q-023 | An Inactive list already inside a Template or Draft: still counted and sent? | 106 | OPEN |
+| Q-024 | Contact of an AD Group row becomes a GUID after reopen: intended? | 065 | OPEN |
+| Q-025 | Excel/CSV change " to ' in Name/Description; Created is text with a trailing space; CSV is UTF-16 without header block: intended? | 113, 116, 117 | OPEN |
+| Q-026 | A sent event stores its recipients expanded (no list reference); meaning of "0 of 1" in the list vs "1 of 1" in History? | 097, 098 | OPEN (asserted only as observed) |
+| Q-027 | A Scheduled event whose list was deleted still fires and reports "Event Sent 0 of 0": should it fail or warn? | 101 | OPEN |
+| Q-010 | UI Filter has only Created while the API GetList also filters Status: add Status filter? | none | OPEN, no case written |
+| Q-014 | Who may view and edit the screen (no Security Role row; API says Organization Admin)? | none | OPEN, Not covered |
+
+## Not covered
+
+| Source / atom | Scenario | Reason | What unblocks it |
+|---|---|---|---|
+| Spec Pack S11, Q-014 | Restricted Security Role (view, edit, delete rights on Recipient Lists) | No documented permission row and no restricted account | BA answer for Q-014 and an account assigned a custom role |
+| Spec Pack S12, R12 | REST API SERecipientListTemplates (Create, PATCH, Delete cascade, CopyTemplate, Add/RemoveRecipients, bug 163164 "active" not Boolean) | The pack was not probed over REST (rule: no REST as a UI substitute) | An API test round with a token supplied by the QA lead |
+| Spec Pack 5 | Layout and alignment of the list and dialog, Figma comparison, bug 162276 (extra scrollbar in Filter) | No measured values; Figma not exported to the workspace | Figma export and a measured probe (skill qa-ui-layout-probe) |
+| Spec Pack B7, U7 | Show/Hide Columns behaviour (only the menu inventory was observed) | Behaviour not probed | A probe round |
+| Spec Pack S9 | Export in French, bugs 162280 and 162286; fr/ar UI | OUT OF SCOPE (user rule 2026-12-01) | None |
+| Spec Pack S14 | Track, Collect, Protect and AFP workspaces named in story 162082; Emitter, Receiver, Sensor Kit | OUT OF SCOPE (user rule 2026-12-01) | None |
+| Spec Pack S6 | Email arrival at the recipient mailbox for the Send Now and Schedule cases | Delivery was not verified (mailbox not reachable in the probe) | Access to the approved recipient mailbox |
+| Spec Pack B68 | Sending a Follow-Up | Only the dialog was probed; a second send was not approved | Owner approval for one more send |
+
+## Counts
+
+| Metric | Count |
+|---|---:|
+| Total cards = active cards | 124 |
+| Critical / High / Medium / Low | 8 / 53 / 56 / 7 |
+| Smoke cards (Critical + High, tagged @smoke) | 61 |
+| Defined / Needs clarification (NEED VERIFICATION) | 100 / 24 |
+| Ready for preparation / Setup pending | 66 / 58 |
+| Planned smoke / execution-ready smoke | 61 / 24 (the other 37 need synthetic data, a setting change or a send) |
+| Real sends planned | 2 (Send Now, Schedule; both to the single approved recipient with a Review count check) plus 1 Schedule case that sends nothing (list deleted) |
+| Downloads planned | Export cases (13) each download 1 to 3 files; the QA owner approves every download |
+
+Cases by group: Screen frame 6, Empty state and defaults 3, Search 5, Sort/filter/paging 12, Create dialog 12, Recipients step 19, Create and Save 7, Edit and Save 7, Copy 5, Activate/Deactivate/Delete 7, Favorites and Smart Search 3, Event Recipient List 8, Event Send and Schedule 6, Template recipients 8, Export 13, Audit 3 (rows of the group counts above include the case added for Q-024).
+
+Authoring note: cases quote values observed on QA build 5.0.0.1250 with the Spec Pack anchor; observed is not BA-approved. Test-case writing did not run the product.

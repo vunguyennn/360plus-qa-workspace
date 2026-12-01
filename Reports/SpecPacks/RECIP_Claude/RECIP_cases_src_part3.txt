@@ -1,0 +1,736 @@
+
+@@ Recipient Lists - Create and Save: the rows below contain the Create with Save test cases (list appears at once, recipients kept on reopen, several smartphones, Include all)
+
+## Critical | Functional | Verify a list created with a Name, Description and Email is listed first at once as Active with today's Created date
+R: List AI_QA_TEST_RL_CRT-001 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace; the paginator total is noted before the case.
+I: Recipient List Name = AI_QA_TEST_RL_CRT-001; Description = create probe; Email Address = ai_qa_test_rl_crt@example.com; key = Enter.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_CRT-001 (row menu > Delete Recipient List > Delete).
+S: @rl
+S: Note the paginator total.
+S: @new
+S: Type "AI_QA_TEST_RL_CRT-001" into "Recipient List Name" and "create probe" into "Description".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_crt@example.com" and press Enter.
+S: Click "Save".
+S: Look at the grid without reloading the screen.
+E: 1. The dialog closes and "AI_QA_TEST_RL_CRT-001" with Description "create probe" appears in the grid at once, without a page reload.
+E: 2. Its Status chip is "Active" and its Created value is today's date in the workspace date format.
+E: 3. The paginator total is one higher than before.
+Src: R2, R4, R10, R13, 162356 | sec 1, sec 3, sec 3B
+AE: 1=R13,162356; 2=R4,B50; 3=R2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Grid row, chip and paginator are deterministic DOM reads; the synthetic list is created and deleted.
+SR: Priority Critical; creating a list is the core function and bug 162356 (list only visible after F5) is a regression target.
+CL: Delete AI_QA_TEST_RL_CRT-001.
+X: Derivation: Active as the initial Status is observed (pack B50, CRUD matrix); the requirement lists Status Active or inactive but not the initial value.
+Sc: Core
+
+## Critical | Functional | Verify a saved list keeps all its recipient types when reopened
+R: List AI_QA_TEST_RL_CRT-002 (synthetic; To be prepared); User "Vu #1", Security Role "Vu Chat Role" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_CRT-002; User = Vu #1; Security Role = Vu Chat Role; Mobile Number = 2025550123; Email Address = ai_qa_test_rl_crt2@example.com.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_CRT-002.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CRT-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "User or AD Group", type "Vu #1" and select "Vu #1".
+S: Click "Security Role", type "Vu Chat Role" and select "Vu Chat Role".
+S: Click the phone number input of "Mobile Number", type "2025550123" and press Tab.
+S: Click "Email Address", type "ai_qa_test_rl_crt2@example.com" and press Enter.
+S: Click "Save".
+S: Press F5 to reload the page and open Settings > Customize > Recipient Lists again.
+S: Click the Name cell of "AI_QA_TEST_RL_CRT-002" and click "Next".
+E: 1. The table shows four rows: "Vu #1" (User), "Vu Chat Role" (Security Role), "+12025550123" (Mobile Number) and "ai_qa_test_rl_crt2@example.com" (Email Address).
+Src: R2, R7, R9, 3B | sec 1, sec 3, sec 3B
+AE: 1=R7,R9
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Reopened rows are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority Critical; losing a recipient type on Save would silently drop people from every broadcast.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_CRT-002.
+X: Derivation: the saved recipients are the entered ones (R7, R9); the order of the rows after reopen is Q-008 and is not asserted.
+Q: Q-008
+Sc: Core
+
+## High | Functional | Verify a list with two Smartphones, a User and an Email is saved without an error
+R: List AI_QA_TEST_RL_CRT-003 (synthetic; To be prepared); Smartphones "A50 Plus (FB)" and "A50 Protect (FB)", User "Vu #4" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_CRT-003; Smartphone = A50 Plus (FB) and A50 Protect (FB); User = Vu #4; Email Address = ai_qa_test_rl_crt3@example.com.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_CRT-003.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CRT-003" into "Recipient List Name".
+S: Click "Next".
+S: Click "Smartphone" and select "A50 Plus (FB)".
+S: Click "Smartphone" and select "A50 Protect (FB)".
+S: Click "User or AD Group", type "Vu #4" and select "Vu #4".
+S: Click "Email Address", type "ai_qa_test_rl_crt3@example.com" and press Enter.
+S: Click "Save".
+E: 1. The dialog closes without an error message and "AI_QA_TEST_RL_CRT-003" is listed first without a page reload.
+E: 2. Reopening the list shows four rows: both smartphones, "Vu #4" and the email.
+Src: R7, R13, B41, 162356 | sec 1, sec 3, sec 7
+AE: 1=R13,162356,B41; 2=R7,B41
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; bug 162356 (Error 500 with several Smartphones) is a regression target.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_CRT-003.
+X: Derivation: requirement R13 (162356) states no error and an immediate row; the reopened rows are the entered recipients.
+Sc: Core
+
+## High | Functional | Verify the first list created on the blank workspace is Active and shows the Created date in the workspace date format
+R: {BLANK}; list AI_QA_TEST_RL_FIRST-001 (synthetic; To be prepared); no list exists before the case.
+C: Settings > Customize > Recipient Lists on the blank workspace showing "No recipient lists".
+I: Recipient List Name = AI_QA_TEST_RL_FIRST-001; "Include all workspace users" ticked.
+U: QA owner allows one synthetic list on the blank workspace. Cleanup: Delete AI_QA_TEST_RL_FIRST-001 so the workspace is empty again.
+S: Click "Settings" in the application navigation.
+S: Click "Customize".
+S: Click "Recipient Lists".
+S: Click "+ New Recipient List".
+S: Type "AI_QA_TEST_RL_FIRST-001" into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace users".
+S: Click "Save".
+S: Read the new row.
+E: 1. The empty state is replaced by one row "AI_QA_TEST_RL_FIRST-001" with Status "Active".
+E: 2. The Created value is today's date in the MM/dd/yyyy format of the blank workspace.
+E: 3. The Export button is enabled.
+Src: R2, R4, B49, B50 | sec 1, sec 3
+AE: 1=R4,B50; 2=B50,L11; 3=B49
+Ph: 2
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Row, date and button state are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; the first-item flow starts from the empty state and sets the Active default.
+CL: Delete AI_QA_TEST_RL_FIRST-001 and confirm "No recipient lists" is shown again.
+X: Observed on 5.0.0.1250 (pack B50); the date format follows the workspace (Q-020).
+Q: Q-020
+Sc: Core
+
+## High | Functional | Verify a saved list with "Include all workspace users" shows the All Workspace Users row and disabled fields when reopened
+R: List AI_QA_TEST_RL_ALL-001 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_ALL-001; "Include all workspace users" ticked.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_ALL-001.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ALL-001" into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace users".
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_ALL-001" and click "Next".
+E: 1. The table shows the row "All Workspace Users", the checkbox "Include all workspace users" is ticked and "User or AD Group" and "Security Role" are disabled.
+Src: R8, B26 | sec 1, sec 3
+AE: 1=R8,B26
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Row and states are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; a saved "all users" list reaches the whole workspace.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_ALL-001.
+X: Derivation: the saved state mirrors the entered one (R8).
+Sc: Core
+
+## High | Functional | Verify the Include all smartphones row label after a list with it is saved and reopened
+R: List AI_QA_TEST_RL_ALL-002 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_ALL-002; "Include all workspace smartphones" ticked.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_ALL-002.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ALL-002" into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace smartphones" and read the Type of the new row.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_ALL-002" and click "Next".
+S: Read the Type of the row and the state of the checkbox "Include all workspace smartphones".
+E: 1. Before saving the row Type is "All Workspace Smartphones".
+E: 2. After reopening the checkbox "Include all workspace smartphones" is ticked.
+E: 3. NEEDS CLARIFICATION: Q-017 (observed on 5.0.0.1250: after reopen or copy the row Type reads "All Devices"; the intended label is not stated).
+Src: R8, U26, B27, B51 | sec 1, sec 3
+AE: 1=R8,B27; 2=R8,B51; 3=Q-017
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Labels are deterministic DOM reads once the intended label is defined.
+SR: Priority High; a label that changes after Save can mislead the list owner about who is included.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_ALL-002.
+Q: Q-017
+Sc: Core
+
+## Medium | Functional | Verify the Contact value of a saved AD Group row after reopen
+R: List AI_QA_TEST_RL_CRT-004 (synthetic; To be prepared); AD Group "AD Group 10" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_CRT-004; User or AD Group = AD Group 10.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_CRT-004.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CRT-004" into "Recipient List Name".
+S: Click "Next".
+S: Click "User or AD Group", type "group" and select "AD Group 10".
+S: Read the Contact / Identifier cell of the row, then click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_CRT-004" and click "Next".
+S: Read the Contact / Identifier cell of the row.
+E: 1. NEEDS CLARIFICATION: Q-024 (observed on 5.0.0.1250: before saving the Contact shows "AD Group 10", after reopen it shows a GUID; the task lists a group identifier but does not say which form is shown).
+Src: R9, B58 | sec 1, sec 3
+AE: 1=Q-024
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The cell is a deterministic read once the intended form is defined.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_CRT-004.
+Q: Q-024
+Sc: Core
+
+@@ Recipient Lists - Edit and Save: the rows below contain the Edit with Save test cases (Name, Description, recipients, Include all, duplicate Name, Save state)
+
+## High | Functional | Verify an edited Name and Description are saved and shown after reopen
+R: List AI_QA_TEST_RL_EDT-001 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace; AI_QA_TEST_RL_EDT-001 exists with one Email recipient.
+I: New Name = AI_QA_TEST_RL_EDT-001b; New Description = edited.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_EDT-001b.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EDT-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_edt@example.com" and press Enter.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-001".
+S: Replace the Name with "AI_QA_TEST_RL_EDT-001b" and type "edited" into "Description".
+S: Click "Next" and click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-001b".
+E: 1. The grid shows "AI_QA_TEST_RL_EDT-001b" with Description "edited".
+E: 2. The Edit dialog shows the same Name and Description and, after "Next", the Email recipient.
+Src: R2, R5, B42 | sec 1, sec 3, sec 3B
+AE: 1=R2,B42; 2=R2,B42
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Grid and dialog values are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; editing is a documented capability and must persist.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_EDT-001b.
+X: Derivation: the requirement allows editing a created list (R2); the saved values equal the edited ones.
+Sc: Core
+
+## High | Validation | Verify renaming a list to the Name of another list is blocked
+R: Lists AI_QA_TEST_RL_EDT-002 (synthetic; To be prepared) and "Vu List" (existing).
+C: Edit Recipient List dialog of AI_QA_TEST_RL_EDT-002 on the QA workspace.
+I: New Name = Vu List.
+U: QA owner allows one synthetic list. Cleanup: Click "Cancel", then delete AI_QA_TEST_RL_EDT-002.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EDT-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_edt2@example.com" and press Enter.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-002".
+S: Replace the Name with "Vu List" and click the "Description" field.
+E: 1. The helper text "The Recipient List Name is already in use." is shown and "Next" is disabled.
+Src: R6, B42 | sec 1, sec 3
+AE: 1=R6,B42
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Helper text and button state are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; the unique-name rule must hold on Edit as on Create.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_EDT-002.
+X: Derivation: the duplicate rule is documented for the dialog (R6); Edit uses the same dialog and the same check was observed (B42).
+Sc: Core
+
+## Medium | Validation | Verify keeping the own Name in Edit does not raise the duplicate message
+R: List AI_QA_TEST_RL_EDT-003 (synthetic; To be prepared).
+C: Edit Recipient List dialog of AI_QA_TEST_RL_EDT-003 on the QA workspace.
+I: Name = AI_QA_TEST_RL_EDT-003 (unchanged); Description = unchanged text typed.
+U: QA owner allows one synthetic list. Cleanup: Click "Cancel", then delete AI_QA_TEST_RL_EDT-003.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EDT-003" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_edt3@example.com" and press Enter.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-003".
+S: Click the "Description" field and type "same name".
+E: 1. No duplicate message is shown and "Next" is enabled.
+Src: R6, B42 | sec 1, sec 3
+AE: 1=R6,B42
+Ph: 6
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Helper text and button state are deterministic DOM reads; creation and deletion make it a flow.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_EDT-003.
+X: Observed on 5.0.0.1250 (pack B42); the check excludes the list being edited (the API supports it through entityId, pack R12).
+Sc: Core
+
+## High | Functional | Verify a recipient removed in Edit is gone after Save and reopen
+R: List AI_QA_TEST_RL_EDT-004 (synthetic; To be prepared) with two Email recipients.
+C: Edit Recipient List dialog of AI_QA_TEST_RL_EDT-004 on the QA workspace.
+I: Emails = ai_qa_test_rl_edt4a@example.com and ai_qa_test_rl_edt4b@example.com; remove the first.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_EDT-004.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EDT-004" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_edt4a@example.com" and press Enter.
+S: Click "Email Address", type "ai_qa_test_rl_edt4b@example.com" and press Enter.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-004" and click "Next".
+S: Tick the row "ai_qa_test_rl_edt4a@example.com", click "Remove selected" and click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-004" and click "Next".
+E: 1. The table shows only the row "ai_qa_test_rl_edt4b@example.com".
+Src: R2, R9, 3B | sec 1, sec 3B
+AE: 1=R2,R9
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; a removed recipient that stays would still receive broadcasts.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_EDT-004.
+X: Derivation: Edit and Remove are documented (R2, R9); the reopened table equals the saved one.
+Sc: Core
+
+## High | Functional | Verify "Include all workspace users" added in Edit is saved and shown on reopen
+R: List AI_QA_TEST_RL_EDT-005 (synthetic; To be prepared) with one Email recipient.
+C: Edit Recipient List dialog of AI_QA_TEST_RL_EDT-005 on the QA workspace.
+I: Tick "Include all workspace users".
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_EDT-005.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EDT-005" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_edt5@example.com" and press Enter.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-005" and click "Next".
+S: Tick "Include all workspace users" and click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-005" and click "Next".
+E: 1. The table shows the rows "All Workspace Users" and "ai_qa_test_rl_edt5@example.com", the checkbox is ticked and "User or AD Group" and "Security Role" are disabled.
+Src: R8, 3B | sec 1, sec 3, sec 3B
+AE: 1=R8
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows and states are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; adding "all users" in Edit widens the audience of every later broadcast.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_EDT-005.
+X: Derivation: the saved state mirrors the edited one (R8).
+Sc: Core
+
+## High | Regression | Verify unticking "Include all workspace users" in Edit saves without an error
+R: List AI_QA_TEST_RL_EDT-006 (synthetic; To be prepared) with "Include all workspace users" saved.
+C: Edit Recipient List dialog of AI_QA_TEST_RL_EDT-006 on the QA workspace.
+I: Untick "Include all workspace users".
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_EDT-006.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EDT-006" into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace users" and click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-006" and click "Next".
+S: Untick "Include all workspace users" and add the email "ai_qa_test_rl_edt6@example.com" with Enter.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-006" and click "Next".
+E: 1. Saving shows no error and the dialog closes.
+E: 2. The reopened table shows only the row "ai_qa_test_rl_edt6@example.com" and "Include all workspace users" is unticked.
+Src: R8, R13, 162274, 3B | sec 1, sec 3B, sec 7
+AE: 1=R13,162274; 2=R8,162274
+Ph: 2
+B: DR
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Dialog state and rows are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; bug 162274 (the remove request failed on unticking Include all) is a regression target.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_EDT-006.
+X: The HTTP status of the remove request was not read in the probe; only the absence of an error in the UI is asserted.
+Sc: Core
+
+## Medium | Functional | Verify Save is disabled in Edit until something is changed
+R: List AI_QA_TEST_RL_EDT-007 (synthetic; To be prepared).
+C: Edit Recipient List dialog, Recipients step, of AI_QA_TEST_RL_EDT-007 on the QA workspace.
+I: None before the check; then tick "Include all workspace smartphones".
+U: QA owner allows one synthetic list. Cleanup: Click "Cancel", then delete AI_QA_TEST_RL_EDT-007.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EDT-007" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_edt7@example.com" and press Enter.
+S: Click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_EDT-007" and click "Next".
+S: Look at "Save".
+S: Tick "Include all workspace smartphones" and look at "Save".
+E: 1. "Save" is disabled before any change.
+E: 2. "Save" is enabled after the checkbox is ticked.
+Src: R10, 3B | sec 1, sec 3B
+AE: 1=R10; 2=R10
+Ph: 6
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Button state is a deterministic DOM read; creation and deletion make it a flow.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_EDT-007.
+X: Observed on 5.0.0.1250 (pack 3B probe); no requirement states the state of Save before a change.
+Sc: Core
+
+@@ Recipient Lists - Copy: the rows below contain the Copy test cases (dialog content, status of the copy, suffix of the copy name, Cancel)
+
+## High | Functional | Verify Copy opens the dialog with "Copy of <Name> (1)", the Description and the recipients of the source
+R: List AI_QA_TEST_RL_CPY-001 (synthetic; To be prepared) with Description "copy source" and one Email recipient.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_CPY-001; Description = copy source; Email Address = ai_qa_test_rl_cpy@example.com.
+U: QA owner allows synthetic lists. Cleanup: Delete AI_QA_TEST_RL_CPY-001 and its copy.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CPY-001" into "Recipient List Name" and "copy source" into "Description".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_cpy@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_CPY-001" and click "Copy Recipient List".
+S: Read the dialog and click "Next".
+E: 1. The dialog shows the Name "Copy of AI_QA_TEST_RL_CPY-001 (1)" and the Description "copy source".
+E: 2. The Recipients step shows the row "ai_qa_test_rl_cpy@example.com" and "Save" is enabled.
+Src: R3, B32 | sec 1, sec 3
+AE: 1=R3,B32; 2=R3,B32
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Dialog values are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; Copy is a documented quick action and must carry the recipients.
+CL: Click "Cancel", then delete AI_QA_TEST_RL_CPY-001.
+X: Derivation: the requirement prepends "Copy of" to the name (R3); the suffix "(1)" and the carried recipients are observed (B32, B43).
+Q: Q-006
+Sc: Core
+
+## Medium | Functional | Verify Save in the Copy dialog creates the copy as a new list at the top
+R: List AI_QA_TEST_RL_CPY-002 (synthetic; To be prepared) with one Email recipient.
+C: Copy dialog of AI_QA_TEST_RL_CPY-002 on the QA workspace.
+I: Name = Copy of AI_QA_TEST_RL_CPY-002 (1) (unchanged).
+U: QA owner allows synthetic lists. Cleanup: Delete AI_QA_TEST_RL_CPY-002 and its copy.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CPY-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_cpy2@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_CPY-002" and click "Copy Recipient List".
+S: Click "Next" and click "Save".
+E: 1. The grid lists both "AI_QA_TEST_RL_CPY-002" and "Copy of AI_QA_TEST_RL_CPY-002 (1)" and the paginator total is two higher than before the case.
+Src: R3, B32 | sec 1, sec 3
+AE: 1=R3,B32
+Ph: 2
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows and total are deterministic DOM reads; creation and deletion make it a flow.
+CL: Delete both lists.
+Sc: Core
+
+## Medium | Functional | Verify Cancel in the Copy dialog creates no list
+R: List AI_QA_TEST_RL_CPY-003 (synthetic; To be prepared).
+C: Copy dialog of AI_QA_TEST_RL_CPY-003 on the QA workspace.
+I: None.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_CPY-003.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CPY-003" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_cpy3@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_CPY-003" and click "Copy Recipient List".
+S: Click "Cancel".
+E: 1. No list named "Copy of AI_QA_TEST_RL_CPY-003 (1)" exists and the paginator total is one higher than before the case (only the source).
+Src: R3, B32 | sec 1, sec 3
+AE: 1=R3,B32
+Ph: 6
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows and total are deterministic DOM reads; creation and deletion make it a flow.
+CL: Delete AI_QA_TEST_RL_CPY-003.
+X: Observed on 5.0.0.1250: the copy is created only on Save (pack B32); Q-006 asks the intended behaviour.
+Q: Q-006
+Sc: Core
+
+## Medium | Functional | Verify the copy of an Inactive list is saved with the same Inactive status
+R: List AI_QA_TEST_RL_CPY-004 (synthetic; Inactive after the case steps; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_CPY-004; Deactivate it; Copy it and Save.
+U: QA owner allows synthetic lists. Cleanup: Delete AI_QA_TEST_RL_CPY-004 and its copy.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CPY-004" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_cpy4@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_CPY-004", click "Deactivate" and click "Make Inactive".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_CPY-004", click "Copy Recipient List", click "Next" and click "Save".
+S: Read the Status chip of "Copy of AI_QA_TEST_RL_CPY-004 (1)".
+E: 1. NEEDS CLARIFICATION: Q-006 (observed on 5.0.0.1250: the copy of an Inactive list is Inactive; the task says the copy opens "as a draft" and the intended status is not stated).
+Src: R3, B32 | sec 1, sec 3
+AE: 1=Q-006
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The chip is a deterministic read once the intended status is defined.
+CL: Delete both lists.
+Q: Q-006
+Sc: Core
+
+## Medium | Functional | Verify the suffix of repeated copies of a list
+R: List AI_QA_TEST_RL_CPY-005 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Copy AI_QA_TEST_RL_CPY-005 twice, then copy the first copy.
+U: QA owner allows synthetic lists. Cleanup: Delete AI_QA_TEST_RL_CPY-005 and every copy.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_CPY-005" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_cpy5@example.com" and press Enter.
+S: Click "Save".
+S: Copy "AI_QA_TEST_RL_CPY-005" with its Quick Actions, click "Next", read the Name in the dialog before clicking "Save".
+S: Copy "AI_QA_TEST_RL_CPY-005" again, click "Next", read the Name in the dialog before clicking "Save".
+S: Copy "Copy of AI_QA_TEST_RL_CPY-005 (1)", click "Next", read the Name in the dialog before clicking "Save".
+E: 1. NEEDS CLARIFICATION: Q-006 (observed on 5.0.0.1250: the names are "Copy of AI_QA_TEST_RL_CPY-005 (1)", "Copy of AI_QA_TEST_RL_CPY-005 (2)" and "Copy of Copy of AI_QA_TEST_RL_CPY-005 (1) (1)"; the intended naming is not stated).
+Src: R3, B43 | sec 1, sec 3
+AE: 1=Q-006
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Names are deterministic reads once the naming is defined.
+CL: Delete all four lists.
+Q: Q-006
+Sc: Core
+
+@@ Recipient Lists - Activate, Deactivate and Delete: the rows below contain the status change and delete test cases (confirmation texts, Cancel, effect on pickers, list in use)
+
+## High | Functional | Verify Cancel in the "Make Inactive?" confirmation keeps the list Active
+R: List AI_QA_TEST_RL_ACT-001 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_ACT-001.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_ACT-001.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ACT-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_act@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_ACT-001" and click "Deactivate".
+S: Read the confirmation and click "Cancel".
+E: 1. The confirmation dialog is titled "Confirm", reads "Make Inactive?" and offers "Cancel" and "Make Inactive".
+E: 2. After "Cancel" the Status chip of "AI_QA_TEST_RL_ACT-001" is still "Active".
+Src: R2, R4, U30, B33 | sec 1, sec 2, sec 3
+AE: 1=U30,B33; 2=R2,B33
+Ph: 2
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Dialog text and chip are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; a status change must not happen without confirmation.
+CL: Delete AI_QA_TEST_RL_ACT-001.
+Sc: Core
+
+## High | Functional | Verify Deactivate sets the Status to Inactive and the row menu then offers Activate
+R: List AI_QA_TEST_RL_ACT-002 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_ACT-002.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_ACT-002.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ACT-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_act2@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_ACT-002", click "Deactivate" and click "Make Inactive".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_ACT-002".
+E: 1. The Status chip of "AI_QA_TEST_RL_ACT-002" is "Inactive".
+E: 2. The row menu offers "Activate" and does not offer "Deactivate".
+Src: R2, R4, B33 | sec 1, sec 3
+AE: 1=R4,B33; 2=R4,B33
+Ph: 2
+B: DR
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Chip and menu are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; the status decides whether the list can be chosen for a broadcast.
+CL: Delete AI_QA_TEST_RL_ACT-002.
+Sc: Core
+
+## High | Functional | Verify Activate sets an Inactive list back to Active
+R: List AI_QA_TEST_RL_ACT-003 (synthetic; Inactive after the case steps; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_ACT-003.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_ACT-003.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ACT-003" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_act3@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_ACT-003", click "Deactivate" and click "Make Inactive".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_ACT-003" and click "Activate".
+S: Read the confirmation and click "Make Active".
+E: 1. The confirmation dialog reads "Make Active?" and offers "Cancel" and "Make Active".
+E: 2. The Status chip of "AI_QA_TEST_RL_ACT-003" is "Active" again.
+Src: R2, R4, U30, B33 | sec 1, sec 2, sec 3
+AE: 1=U30,B33; 2=R4,B33
+Ph: 2
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Dialog text and chip are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; reactivation makes the list selectable for broadcasts again.
+CL: Delete AI_QA_TEST_RL_ACT-003.
+Sc: Core
+
+## Medium | Functional | Verify the Deactivate confirmation names the list
+R: List AI_QA_TEST_RL_ACT-004 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_ACT-004.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_ACT-004.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ACT-004" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_act4@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_ACT-004" and click "Deactivate".
+S: Read the confirmation text and click "Cancel".
+E: 1. NEEDS CLARIFICATION: Q-005 (observed on 5.0.0.1250: the text is "Make Inactive?" without the list name; the screen text resource defines "Make {{recipient}} Inactive?").
+Src: U30, B33, Q-005 | sec 2, sec 3, sec 6
+AE: 1=Q-005
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Dialog text is a deterministic read once the intended text is defined.
+CL: Delete AI_QA_TEST_RL_ACT-004.
+Q: Q-005
+Sc: Core
+
+## High | Functional | Verify the Delete confirmation names the list and Cancel keeps it
+R: List AI_QA_TEST_RL_DEL-001 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Name = AI_QA_TEST_RL_DEL-001.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_DEL-001.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DEL-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_del@example.com" and press Enter.
+S: Click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_DEL-001" and click "Delete Recipient List".
+S: Read the confirmation and click "Cancel".
+E: 1. The confirmation reads "Delete selected recipient list AI_QA_TEST_RL_DEL-001?" and offers "Cancel" and "Delete".
+E: 2. After "Cancel" the list "AI_QA_TEST_RL_DEL-001" is still listed.
+Src: R2, R3, U31, B34 | sec 1, sec 2, sec 3
+AE: 1=U31; 2=R3
+Ph: 2
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Dialog text and row are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority High; deletion is permanent and must be confirmed with the right name.
+CL: Delete AI_QA_TEST_RL_DEL-001.
+Sc: Core
+
+## Critical | Functional | Verify deleting a list that nothing uses removes it and lowers the total by one
+R: List AI_QA_TEST_RL_DEL-002 (synthetic; To be prepared); not used by any Template or Event.
+C: Settings > Customize > Recipient Lists on the QA workspace; the paginator total is noted.
+I: Name = AI_QA_TEST_RL_DEL-002.
+U: QA owner allows one synthetic list. Cleanup: None - the list is deleted by the case.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DEL-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_del2@example.com" and press Enter.
+S: Click "Save".
+S: Note the paginator total.
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_DEL-002", click "Delete Recipient List" and click "Delete".
+S: Type "AI_QA_TEST_RL_DEL-002" into "Search by name".
+E: 1. The search shows "No results found" and, after clearing the search, the paginator total is one lower than the noted total.
+Src: R2, R3, B34 | sec 1, sec 3, sec 3B
+AE: 1=R2,B34
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Search result and total are deterministic DOM reads; creation and deletion make it a flow.
+SR: Priority Critical; Delete is destructive and must remove exactly the chosen list.
+CL: None - the case deletes its own list.
+X: Derivation: the requirement allows deleting a list that is not in use elsewhere (R2); the removal and the total follow.
+Sc: Core
+
+## Critical | Lifecycle | Verify deleting a list that a Broadcast Template uses
+R: List AI_QA_TEST_RL_DEL-003 (synthetic; To be prepared); Template AI_QA_TEST_RL_TPL (synthetic; To be prepared) using the list.
+C: Settings > Templates > Broadcasts on the QA workspace.
+I: Template Name = AI_QA_TEST_RL_TPL; Recipient List = AI_QA_TEST_RL_DEL-003.
+U: QA owner allows one synthetic list and one synthetic Template. Cleanup: Delete the Template AI_QA_TEST_RL_TPL; delete AI_QA_TEST_RL_DEL-003 if it still exists.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DEL-003" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_del3@example.com" and press Enter.
+S: Click "Save".
+S: @tplnew
+S: Click "Recipient List", type "AI_QA_TEST_RL_DEL-003" and tick it in the options.
+S: Click "Next" and click "Save".
+S: @rl
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_DEL-003", click "Delete Recipient List" and click "Delete".
+S: Click "Settings" in the application navigation, click "Templates", click "Broadcasts" and click the Name cell of "AI_QA_TEST_RL_TPL".
+S: Click "Next" twice to open the "Recipients" step.
+E: 1. NEEDS CLARIFICATION: Q-001 (the task allows deleting a list only when it is not in use elsewhere; observed on 5.0.0.1250: the delete succeeds without a message and the Template then shows one row "Unknown Recipient List" with Count 0).
+Src: R2, B34, B35, Q-001 | sec 1, sec 3, sec 6
+AE: 1=Q-001
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The Template row is a deterministic read once the intended behaviour is defined.
+SR: Priority Critical; deleting a list that is in use leaves a Template with a dead reference and can silently remove its audience.
+CL: Click "Cancel" in the Template dialog, then delete the Template AI_QA_TEST_RL_TPL.
+Q: Q-001
+Sc: Direct impact

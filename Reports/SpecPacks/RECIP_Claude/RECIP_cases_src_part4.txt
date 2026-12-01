@@ -1,0 +1,1004 @@
+
+MACRO: @mksend = Click "Settings" in the application navigation. || Click "Customize". || Click "Recipient Lists". || Click the "Quick Actions" (...) button of "AI_QA_TEST_163818_SEND1" and click "Copy Recipient List". || Replace the Name with "AI_QA_TEST_RL_SEND". || Click "Next". || Check that the table shows exactly one row of Type "Email Address". || Click "Save".
+MACRO: @evcancel = Click the "Quick Actions" (...) button of the event row and click "Cancel". || Select "No Follow-up", type "probe cleanup" into "Cancel Reason" and click "Cancel Broadcast".
+
+@@ Recipient Lists - Favorites and Smart Search: the rows below contain the Favorite, Smart Search and Home Recently Visited test cases (name shown for the screen)
+
+## Medium | Navigation | Verify Favorite adds "Recipient Lists" to the Favorites bar and Unfavorite removes it
+R: Not applicable - read-only UI apart from the Favorite toggle.
+C: Settings > Customize > Recipient Lists on the QA workspace; the screen is not a favorite.
+I: None.
+U: Cleanup: Unfavorite the screen so the Favorites bar returns to its original entries.
+S: @rl
+S: Click the "More Actions" menu button and click "Favorite".
+S: Read the Favorites bar at the top.
+S: Click the "More Actions" menu button and click "Unfavorite".
+E: 1. After "Favorite" the toast "Favorite has been added" appears and the Favorites bar shows an entry named "Recipient Lists".
+E: 2. After "Unfavorite" the entry is gone.
+Src: R13, B39, 162275 | sec 1, sec 3, sec 7
+AE: 1=R13,162275; 2=B39
+Ph: 4
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Bar entries and toast are deterministic DOM reads.
+CL: Unfavorite the screen and check that the number of Favorites bar entries is the same as before.
+Sc: Direct impact
+
+## Medium | Navigation | Verify Smart Search "Show Favorites" lists the favorite as "Recipient Lists"
+R: Not applicable - read-only UI apart from the Favorite toggle.
+C: Settings > Customize > Recipient Lists on the QA workspace, marked as Favorite.
+I: Smart Search filter = Show Favorites.
+U: Cleanup: Unfavorite the screen.
+S: @rl
+S: Click the "More Actions" menu button and click "Favorite".
+S: Click the Smart Search field at the top ("Search or run a command...").
+S: Click the filter "Show Favorites".
+S: Look for the Recipient Lists entry.
+E: 1. The Show Favorites results contain an entry named "Recipient Lists" (not "Settings" or "Customize").
+Src: R13, B48, 162275 | sec 1, sec 3, sec 7
+AE: 1=R13,162275
+Ph: 4
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Result entries are deterministic DOM reads.
+CL: Unfavorite the screen.
+Sc: Direct impact
+
+## Medium | Navigation | Verify Smart Search Recently Visited and the Home Recently Visited widget name the screen "Recipient Lists"
+R: Not applicable - read-only UI.
+C: The tester has just opened Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: None - read-only.
+S: @rl
+S: Click the Smart Search field at the top and read the "Recently Visited" entries.
+S: Press Esc, click "Home" in the application navigation and read the "Recently Visited" widget.
+E: 1. Smart Search Recently Visited and the Home widget both contain an entry named "Recipient Lists" (not "Customize") with the sub-path "Workspace Settings > Recipient Lists".
+E: 2. NEEDS CLARIFICATION: Q-015 (the sub-path omits "Customize"; whether that is intended is not stated).
+Src: R13, B40, B48, 162275, Q-015 | sec 1, sec 3, sec 6
+AE: 1=R13,162275,B48; 2=Q-015
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Entries are deterministic DOM reads once the intended sub-path is defined.
+CL: None - read-only.
+Q: Q-015
+Sc: Direct impact
+
+@@ Broadcast Event - Recipient List in Create and Draft: the rows below contain the Recipient List field, Review counts, Draft and History test cases of the Broadcast Event wizard
+
+## Critical | Functional | Verify choosing a Recipient List in the Event wizard adds one "Recipient List" row with the list's recipient Count
+R: List "Ashley Recipients" (existing; two recipients).
+C: Alert Center > Broadcast Events > New Broadcast Event, Recipients step, on the QA workspace.
+I: Recipient List = Ashley Recipients.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @evnew
+S: Click the "Recipient List" field and type "Ashley".
+S: Tick "Ashley Recipients" in the options.
+S: Read the recipients table, then click "Next" and read the Review step.
+S: Click "Cancel".
+E: 1. The table shows one row "Ashley Recipients" with Type "Recipient List" and Count 2; the list is not expanded into its members.
+E: 2. The Review step shows Total Selected 2, Email 2, Mobile App (Push) 0, SMS 0 and the text "All 2 recipients will receive this broadcast".
+Src: R11, B37, B38 | sec 1, sec 3
+AE: 1=R11,B38; 2=R11,B38
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row and Review counts are deterministic DOM reads; nothing is saved or sent.
+SR: Priority Critical; the Review counts decide who receives a broadcast and are checked before any send.
+CL: Click "Cancel"; nothing is saved.
+Sc: Direct impact
+
+## Critical | Functional | Verify the Review step splits a list's recipients by channel
+R: List AI_QA_TEST_RL_EVT-001 (synthetic; To be prepared) with Smartphones "A50 Plus (FB)" and "A50 Protect (FB)", User "Vu #4" and Email ai_qa_test_rl_evt@example.com.
+C: Settings > Customize > Recipient Lists on the QA workspace, then the Event wizard Review step.
+I: Recipient List = AI_QA_TEST_RL_EVT-001.
+U: QA owner allows one synthetic list. Cleanup: Cancel the wizard (nothing is saved); delete AI_QA_TEST_RL_EVT-001.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EVT-001" into "Recipient List Name" and click "Next".
+S: Click "Smartphone" and select "A50 Plus (FB)", then select "A50 Protect (FB)".
+S: Click "User or AD Group", type "Vu #4" and select "Vu #4".
+S: Click "Email Address", type "ai_qa_test_rl_evt@example.com" and press Enter.
+S: Click "Save".
+S: @evnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_EVT-001" and tick it.
+S: Click "Next" and read the Review step.
+S: Click "Cancel".
+E: 1. The Review step shows Total Selected 4, Mobile App (Push) 2, Email 2 and SMS 0.
+Src: R11, B44 | sec 1, sec 3
+AE: 1=R11,B44
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Review counts are deterministic DOM reads; the list is created and deleted.
+SR: Priority Critical; wrong channel counts would hide who is really reached.
+CL: Delete AI_QA_TEST_RL_EVT-001.
+Sc: Direct impact
+
+## High | Functional | Verify an Inactive list is not offered in the Event Recipient List field
+R: List AI_QA_TEST_RL_EVT-002 (synthetic; made Inactive by the case; To be prepared).
+C: Settings > Customize > Recipient Lists, then the Event wizard Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_EVT-002; Recipient List search = AI_QA_TEST_RL_EVT-002.
+U: QA owner allows one synthetic list. Cleanup: Cancel the wizard; delete AI_QA_TEST_RL_EVT-002.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EVT-002" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_evt2@example.com" and press Enter.
+S: Click "Save".
+S: @evnew
+S: Click the "Recipient List" field and type "AI_QA_TEST_RL_EVT-002".
+S: Note whether the option is listed, then click "Cancel".
+S: @rl
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_EVT-002", click "Deactivate" and click "Make Inactive".
+S: @evnew
+S: Click the "Recipient List" field and type "AI_QA_TEST_RL_EVT-002".
+E: 1. While the list is Active the option "AI_QA_TEST_RL_EVT-002" is listed.
+E: 2. After Deactivate the field lists no option "AI_QA_TEST_RL_EVT-002".
+Src: L2, B37 | sec 3, sec 4
+AE: 1=B37; 2=L2,B37
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Option lists are deterministic DOM reads; the list is created, deactivated and deleted.
+SR: Priority High; an Inactive list must not be chosen for a new broadcast.
+CL: Cancel the wizard and delete AI_QA_TEST_RL_EVT-002.
+X: Observed on 5.0.0.1250 and in the Templates pack (Q17, 2026-11-22).
+Sc: Direct impact
+
+## High | Lifecycle | Verify a Draft saved with a list shows the list and its Count when reopened
+R: List AI_QA_TEST_RL_DRF-001 (synthetic; two Email recipients; To be prepared); Draft "AI_QA_TEST_RL_EVT" (synthetic).
+C: Alert Center > Broadcast Events on the QA workspace.
+I: Recipient List = AI_QA_TEST_RL_DRF-001; Emails = ai_qa_test_rl_drf1@example.com and ai_qa_test_rl_drf2@example.com.
+U: QA owner allows one synthetic list and one Draft. Cleanup: Delete the Draft and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DRF-001" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_drf1@example.com" and press Enter, then type "ai_qa_test_rl_drf2@example.com" and press Enter.
+S: Click "Save".
+S: @evnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_DRF-001" and tick it.
+S: Click "Save as Draft".
+S: Click the "Quick Actions" (...) button of the Draft "AI_QA_TEST_RL_EVT" and click "Edit".
+S: Click "Next" to open the "Recipients" step and then "Next" to open "Review".
+E: 1. The Recipients step shows one row "AI_QA_TEST_RL_DRF-001" with Type "Recipient List" and Count 2.
+E: 2. The Review step shows Total Selected 2 and Email 2.
+Src: R11, B44 | sec 1, sec 3
+AE: 1=R11,B44; 2=R11,B44
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows and counts are deterministic DOM reads; the list and Draft are created and deleted.
+SR: Priority High; a Draft must keep the audience that was chosen.
+CL: Click "Cancel", delete the Draft "AI_QA_TEST_RL_EVT" (row menu > Delete) and delete AI_QA_TEST_RL_DRF-001.
+Sc: Direct impact
+
+## High | Lifecycle | Verify a saved Draft after the list gains a recipient
+R: List AI_QA_TEST_RL_DRF-002 (synthetic; one Email recipient; To be prepared); Draft "AI_QA_TEST_RL_EVT" using it.
+C: Alert Center > Broadcast Events on the QA workspace.
+I: Add the Email ai_qa_test_rl_drf2b@example.com to the list after the Draft is saved.
+U: QA owner allows one synthetic list and one Draft. Cleanup: Delete the Draft and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DRF-002" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_drf2a@example.com" and press Enter, then click "Save".
+S: @evnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_DRF-002", tick it and click "Save as Draft".
+S: @rl
+S: Click the Name cell of "AI_QA_TEST_RL_DRF-002", click "Next", add the Email "ai_qa_test_rl_drf2b@example.com" with Enter and click "Save".
+S: Click "Alert Center", click "Broadcast Events", open the Draft "AI_QA_TEST_RL_EVT" with "Edit" and click "Next" twice.
+E: 1. NEEDS CLARIFICATION: Q-009 (observed on 5.0.0.1250: the Draft shows the list with Count 2 and Review Total Selected 2, i.e. it follows the list live; whether a Draft must keep its audience or follow the list is not stated).
+Src: R11, B45, Q-009 | sec 1, sec 3, sec 6
+AE: 1=Q-009
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Counts are deterministic once the intended behaviour is defined.
+SR: Priority High; an audience that changes after the Draft was checked can reach people nobody reviewed.
+CL: Delete the Draft and the list.
+Q: Q-009
+Sc: Direct impact
+
+## High | Lifecycle | Verify a Draft whose list was deleted
+R: List AI_QA_TEST_RL_DRF-003 (synthetic; To be prepared); Draft "AI_QA_TEST_RL_EVT" using it.
+C: Alert Center > Broadcast Events on the QA workspace.
+I: Delete the list after the Draft is saved.
+U: QA owner allows one synthetic list and one Draft. Cleanup: Delete the Draft.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DRF-003" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_drf3@example.com" and press Enter, then click "Save".
+S: @evnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_DRF-003", tick it and click "Save as Draft".
+S: @rl
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_DRF-003", click "Delete Recipient List" and click "Delete".
+S: Click "Alert Center", click "Broadcast Events", open the Draft "AI_QA_TEST_RL_EVT" with "Edit" and click "Next" to open the "Recipients" step.
+S: Click "Next" to open "Review" and click "Next" to open "Send or Schedule"; do not click "Send Broadcast Now".
+E: 1. NEEDS CLARIFICATION: Q-001, Q-018 (observed on 5.0.0.1250: the Recipients step shows "Unknown Recipient List" with Count 0, Review shows Total Selected 0 with the text "All 0 recipients will receive this broadcast", "Next" stays enabled and "Send Broadcast Now" is enabled; the intended handling is not stated).
+Src: R11, B46, Q-001, Q-018 | sec 1, sec 3, sec 6
+AE: 1=Q-001,Q-018
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Texts and button states are deterministic once the intended handling is defined.
+SR: Priority High; an audience that silently becomes empty can end in a broadcast that reaches nobody.
+CL: Delete the Draft "AI_QA_TEST_RL_EVT".
+Q: Q-001
+X: The case ends on the Send step and never sends.
+Sc: Direct impact
+
+## Medium | Data | Verify the Recipients column of a Draft Event row
+R: List AI_QA_TEST_RL_DRF-004 (synthetic; two Email recipients; To be prepared); Draft "AI_QA_TEST_RL_EVT" using it.
+C: Alert Center > Broadcast Events on the QA workspace.
+I: None.
+U: QA owner allows one synthetic list and one Draft. Cleanup: Delete the Draft and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DRF-004" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_drf4a@example.com" and press Enter, then type "ai_qa_test_rl_drf4b@example.com" and press Enter.
+S: Click "Save".
+S: @evnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_DRF-004", tick it and click "Save as Draft".
+S: Read the "Recipients" cell of the Draft row.
+E: 1. NEEDS CLARIFICATION: Q-019 (observed on 5.0.0.1250: the Recipients cell of the Draft row shows 0 while Review shows Total Selected 2).
+Src: R11, B44, Q-019 | sec 1, sec 3, sec 6
+AE: 1=Q-019
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: The cell is a deterministic read once the intended value is defined.
+CL: Delete the Draft and the list.
+Q: Q-019
+Sc: Direct impact
+
+## Medium | Navigation | Verify the History of a Draft shows one "Draft Saved" row under the "Event History" breadcrumb
+R: List AI_QA_TEST_RL_DRF-005 (synthetic; To be prepared); Draft "AI_QA_TEST_RL_EVT" using it.
+C: Alert Center > Broadcast Events on the QA workspace.
+I: None.
+U: QA owner allows one synthetic list and one Draft. Cleanup: Delete the Draft and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DRF-005" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_drf5@example.com" and press Enter, then click "Save".
+S: @evnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_DRF-005", tick it and click "Save as Draft".
+S: Click the "Quick Actions" (...) button of the Draft "AI_QA_TEST_RL_EVT" and click "History".
+E: 1. The history grid shows exactly one row with the event "Draft Saved" and the breadcrumb reads Alert Center > Broadcast Events > Event History.
+Src: R13, B47, 162799 | sec 1, sec 3, sec 7
+AE: 1=R13,B47,162799
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Grid row and breadcrumb are deterministic DOM reads; the list and Draft are created and deleted.
+CL: Delete the Draft and the list.
+X: Bug 162799 (wrong breadcrumb in History) is Closed; the check is a regression read.
+Sc: Direct impact
+
+@@ Broadcast Event - Send and Schedule through a Recipient List: the rows below contain the real Send Now, Schedule and sent-event test cases (one approved recipient, count check before sending)
+
+## Critical | Notification | Verify Send Now through a Recipient List reaches only the single approved recipient
+R: List AI_QA_TEST_RL_SEND (copy of AI_QA_TEST_163818_SEND1; one Email recipient = the approved QA recipient; To be prepared); Event "AI_QA_TEST_RL_EVT" (synthetic).
+C: Alert Center > Broadcast Events on the QA workspace.
+I: Recipient List = AI_QA_TEST_RL_SEND; Send Now.
+U: QA owner approves exactly one send to the approved recipient (send count for this case: 1). Cleanup: Cancel the event with "No Follow-up" (a sent event cannot be deleted); delete AI_QA_TEST_RL_SEND.
+S: @mksend
+S: @evnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_SEND" and tick it.
+S: Click "Next" and read the Review step.
+S: Check that Total Selected is 1 and Email is 1; stop if it is higher.
+S: Click "Next" to open "Send or Schedule", keep "Send Now" selected and click "Send Broadcast Now".
+S: Read the Status and the Recipients cell of the new row, then open the event with its Title.
+E: 1. The Review step shows Total Selected 1, Email 1, Mobile App (Push) 0, SMS 0 before the send.
+E: 2. After the send the event is "Active" and its Recipients cell reads "0 of 1".
+E: 3. The event details list one recipient row (the approved recipient) with Response "No Response"; the list itself is not shown as a row.
+Src: R11, B67 | sec 1, sec 3
+AE: 1=R11,B67; 2=B67; 3=B67
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: A real send to one approved recipient needs an owner decision and cannot be repeated freely; the recipient count is read before sending.
+SR: Priority Critical; a send through a list is the main outcome of the feature and the count check protects other recipients.
+CL: Cancel the event with "No Follow-up" (sent events cannot be deleted); delete AI_QA_TEST_RL_SEND.
+X: Delivery of the email to the recipient mailbox is not asserted (not verified in the Spec Pack).
+Sc: Direct impact
+
+## High | Lifecycle | Verify the History of a sent event shows "Event Sent" with "1 of 1"
+R: The event "AI_QA_TEST_RL_EVT" sent by the Send Now case.
+C: Alert Center > Broadcast Events on the QA workspace.
+I: None.
+U: Cleanup: None - read-only; the event stays Canceled after the previous case.
+S: Click "Alert Center" in the application navigation.
+S: Click "Broadcast Events".
+S: Click the "Quick Actions" (...) button of the event "AI_QA_TEST_RL_EVT" and click "History".
+E: 1. The history grid shows a row "Event Sent" with Recipients "1 of 1".
+Src: R11, B67 | sec 1, sec 3
+AE: 1=R11,B67
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Grid row is a deterministic DOM read once the sent event exists.
+SR: Priority High; the History is the audit trail of what was sent.
+CL: None - read-only.
+Q: Q-026
+Sc: Direct impact
+
+## High | Lifecycle | Verify a sent event keeps its recipients after its list is deleted
+R: List AI_QA_TEST_RL_SEND and the event "AI_QA_TEST_RL_EVT" sent by the Send Now case.
+C: Alert Center > Broadcast Events on the QA workspace.
+I: Delete the list AI_QA_TEST_RL_SEND.
+U: QA owner approves the cleanup. Cleanup: the list is deleted by the case.
+S: @rl
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_SEND", click "Delete Recipient List" and click "Delete".
+S: Click "Alert Center", click "Broadcast Events" and click the Title of the event "AI_QA_TEST_RL_EVT".
+E: 1. The event details still list the same single recipient row with Response "No Response".
+Src: R11, B67 | sec 1, sec 3
+AE: 1=R11,B67
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Recipient rows are deterministic DOM reads once the sent event exists.
+SR: Priority High; a delete must not rewrite the recipients of an event that already went out.
+CL: None - the case deletes its own list.
+Q: Q-026
+Sc: Direct impact
+
+## Medium | Functional | Verify the Send Follow-Up dialog of the sent event offers only "All original recipients"
+R: The event "AI_QA_TEST_RL_EVT" sent by the Send Now case (Active).
+C: Alert Center > Broadcast Events on the QA workspace.
+I: None.
+U: Cleanup: Click "Cancel"; nothing is sent.
+S: Click "Alert Center" in the application navigation.
+S: Click "Broadcast Events".
+S: Click the "Quick Actions" (...) button of the event "AI_QA_TEST_RL_EVT" and click "Send Follow-Up".
+S: Read the "Recipients" field of the dialog and click "Cancel".
+E: 1. The "Recipients" field reads "All original recipients (1)" and offers no Recipient List choice.
+Src: R11, B68 | sec 1, sec 3
+AE: 1=R11,B68
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Field text is a deterministic DOM read; nothing is sent.
+CL: Click "Cancel"; nothing is sent.
+Sc: Direct impact
+
+## High | Notification | Verify a scheduled event through a list fires at the scheduled time
+R: List AI_QA_TEST_RL_SEND (copy of AI_QA_TEST_163818_SEND1; one Email recipient = the approved QA recipient; To be prepared); Event "AI_QA_TEST_RL_SCHED".
+C: Alert Center > Broadcast Events on the QA workspace; the workspace clock is read in the toolbar.
+I: Recipient List = AI_QA_TEST_RL_SEND; Schedule for Later = today, 10 minutes after the workspace clock, time zone "(UTC-05:00) Eastern Time (US & Canada)".
+U: QA owner approves exactly one scheduled send to the approved recipient (send count for this case: 1). Cleanup: Cancel the event with "No Follow-up"; delete AI_QA_TEST_RL_SEND.
+S: @mksend
+S: Click "Alert Center" in the application navigation, click "Broadcast Events" and click "+" (New Broadcast Event).
+S: Enter "AI_QA_TEST_RL_SCHED" in "Title", enter "Recipient List probe, no action needed" in "Message", select "Test / Drill" in "Category" and "Low" in "Priority", then click "Next".
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_SEND" and tick it.
+S: Click "Next", check that Total Selected is 1, then click "Next".
+S: Select "Schedule for Later", pick today's date in the calendar, type the time 10 minutes after the clock and click "Schedule Broadcast".
+S: Read the Status of the new row.
+S: Wait until the scheduled time, reload the list and read the Status and the History.
+E: 1. Before the time the event is "Scheduled" with the Sent Date equal to the scheduled time.
+E: 2. At the scheduled time the event becomes "Active" and its History shows "Event Scheduled" and then "Event Sent" with Recipients "1 of 1".
+Src: R11, B69 | sec 1, sec 3
+AE: 1=B69; 2=B69
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: A real scheduled send to one approved recipient needs an owner decision and waiting for the clock.
+SR: Priority High; scheduled sends run unattended so the audience must be right at fire time.
+CL: Cancel the event with "No Follow-up"; delete AI_QA_TEST_RL_SEND.
+Sc: Direct impact
+
+## Critical | Notification | Verify a scheduled event whose list is deleted before the fire time
+R: List AI_QA_TEST_RL_SEND (copy of AI_QA_TEST_163818_SEND1; to be deleted by the case); Event "AI_QA_TEST_RL_SCHED2".
+C: Alert Center > Broadcast Events on the QA workspace; the workspace clock is read in the toolbar.
+I: Schedule for Later = today, 10 minutes after the clock; the list is deleted before that time.
+U: QA owner approves the case; no recipient is reached when the list is deleted (send count for this case: 0 expected). Cleanup: Cancel the event with "No Follow-up".
+S: @mksend
+S: Click "Alert Center" in the application navigation, click "Broadcast Events" and click "+" (New Broadcast Event).
+S: Enter "AI_QA_TEST_RL_SCHED2" in "Title", enter "Recipient List probe, no action needed" in "Message", select "Test / Drill" in "Category" and "Low" in "Priority", then click "Next".
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_SEND" and tick it.
+S: Click "Next", check that Total Selected is 1, then click "Next".
+S: Select "Schedule for Later", pick today's date in the calendar, type the time 10 minutes after the clock and click "Schedule Broadcast".
+S: @rl
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_SEND", click "Delete Recipient List" and click "Delete".
+S: Click "Alert Center", click "Broadcast Events", open the scheduled event with "Edit" and click "Next" to open the "Recipients" step, then click "Cancel".
+S: Wait until the scheduled time, reload the list and read the Status, the Recipients cell and the History.
+E: 1. After the list is deleted the Recipients step shows "Unknown Recipient List" with Count 0.
+E: 2. NEEDS CLARIFICATION: Q-027 (observed on 5.0.0.1250: at the scheduled time the event becomes "Active" with Recipients "0 of 0" and the History reads "Event Sent" with "0 of 0" without any error; the intended handling of a deleted list is not stated).
+Src: R11, B69, Q-001, Q-027 | sec 1, sec 3, sec 6
+AE: 1=B69,Q-001; 2=Q-027
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs the clock and a defined intended result.
+SR: Priority Critical; an unattended send with an emptied audience reports success while nobody is reached.
+CL: Cancel the event with "No Follow-up" (a sent event cannot be deleted).
+Q: Q-027
+Sc: Direct impact
+
+@@ Broadcast Template - Template Recipients: the rows below contain the Template Recipients step, Review counts, Save, live follow, rename and picker test cases
+
+## High | Functional | Verify choosing a list in the Template wizard adds one row with the list's Count and the Review shows the same total
+R: List AI_QA_TEST_RL_TPL-001 (synthetic; two Email recipients; To be prepared); Template "AI_QA_TEST_RL_TPL" (synthetic).
+C: Settings > Templates > Broadcasts on the QA workspace.
+I: Recipient List = AI_QA_TEST_RL_TPL-001.
+U: QA owner allows one synthetic list and one Template. Cleanup: Cancel the wizard (nothing is saved); delete AI_QA_TEST_RL_TPL-001.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_TPL-001" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_tpl1@example.com" and press Enter, then type "ai_qa_test_rl_tpl2@example.com" and press Enter.
+S: Click "Save".
+S: @tplnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_TPL-001" and tick it.
+S: Read the table, click "Next" and read the Review step.
+S: Click "Cancel".
+E: 1. The table shows one row "AI_QA_TEST_RL_TPL-001" with Type "Recipient List" and Count 2.
+E: 2. The Review step shows Total Selected 2 and Email 2.
+Src: R11, B54, B56 | sec 1, sec 3
+AE: 1=R11,B54; 2=R11,B56
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Row and Review counts are deterministic DOM reads; the list is created and deleted.
+SR: Priority High; a Template with a list is the default audience of every event created from it.
+CL: Delete AI_QA_TEST_RL_TPL-001.
+Sc: Direct impact
+
+## High | Lifecycle | Verify a saved Template keeps the list when reopened
+R: List AI_QA_TEST_RL_TPL-002 (synthetic; To be prepared); Template "AI_QA_TEST_RL_TPL".
+C: Settings > Templates > Broadcasts on the QA workspace.
+I: Recipient List = AI_QA_TEST_RL_TPL-002.
+U: QA owner allows one synthetic list and one Template. Cleanup: Delete the Template and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_TPL-002" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_tpl3@example.com" and press Enter, then click "Save".
+S: @tplnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_TPL-002", tick it, click "Next" and click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_TPL" and click "Next" twice to open the "Recipients" step.
+E: 1. The Recipients step shows one row "AI_QA_TEST_RL_TPL-002" with Type "Recipient List" and Count 1.
+Src: R11, B35, B36 | sec 1, sec 3
+AE: 1=R11,B36
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Row is a deterministic DOM read; the list and Template are created and deleted.
+SR: Priority High; a Template that loses its list changes the default audience.
+CL: Click "Cancel"; delete the Template with the macro steps and delete AI_QA_TEST_RL_TPL-002.
+Sc: Direct impact
+
+## High | Lifecycle | Verify a saved Template after the list gains a recipient
+R: List AI_QA_TEST_RL_TPL-003 (synthetic; one Email recipient; To be prepared); Template "AI_QA_TEST_RL_TPL" using it.
+C: Settings > Templates > Broadcasts on the QA workspace.
+I: Add the Email ai_qa_test_rl_tpl4b@example.com to the list after the Template is saved.
+U: QA owner allows one synthetic list and one Template. Cleanup: Delete the Template and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_TPL-003" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_tpl4a@example.com" and press Enter, then click "Save".
+S: @tplnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_TPL-003", tick it, click "Next" and click "Save".
+S: @rl
+S: Click the Name cell of "AI_QA_TEST_RL_TPL-003", click "Next", add the Email "ai_qa_test_rl_tpl4b@example.com" with Enter and click "Save".
+S: Click "Settings", click "Templates", click "Broadcasts", open "AI_QA_TEST_RL_TPL" and click "Next" three times to reach "Review".
+E: 1. NEEDS CLARIFICATION: Q-009 (observed on 5.0.0.1250: the Template shows the list with Count 2 and Review Total Selected 2, i.e. it follows the list live; an earlier probe on build 1160 showed a snapshot; the intended behaviour is not stated).
+Src: R11, B36, Q-009 | sec 1, sec 3, sec 6
+AE: 1=Q-009
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Counts are deterministic once the intended behaviour is defined.
+SR: Priority High; a Template audience that changes after it was reviewed can reach people nobody checked.
+CL: Delete the Template and the list.
+Q: Q-009
+Sc: Direct impact
+
+## Medium | Lifecycle | Verify renaming a list updates its name in a saved Template
+R: List AI_QA_TEST_RL_TPL-004 (synthetic; To be prepared); Template "AI_QA_TEST_RL_TPL" using it.
+C: Settings > Templates > Broadcasts on the QA workspace.
+I: New list Name = AI_QA_TEST_RL_TPL-004b.
+U: QA owner allows one synthetic list and one Template. Cleanup: Delete the Template and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_TPL-004" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_tpl5@example.com" and press Enter, then click "Save".
+S: @tplnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_TPL-004", tick it, click "Next" and click "Save".
+S: @rl
+S: Click the Name cell of "AI_QA_TEST_RL_TPL-004", replace the Name with "AI_QA_TEST_RL_TPL-004b", click "Next" and click "Save".
+S: Click "Settings", click "Templates", click "Broadcasts", open "AI_QA_TEST_RL_TPL" and click "Next" twice to open the "Recipients" step.
+E: 1. The Recipients step shows the row "AI_QA_TEST_RL_TPL-004b" with Type "Recipient List".
+Src: R11, B54 | sec 1, sec 3
+AE: 1=R11,B54
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Row is a deterministic DOM read; the list and Template are created and deleted.
+CL: Delete the Template and the list.
+Sc: Direct impact
+
+## Medium | Lifecycle | Verify Deactivating a list used by a saved Template
+R: List AI_QA_TEST_RL_TPL-005 (synthetic; To be prepared); Template "AI_QA_TEST_RL_TPL" using it.
+C: Settings > Templates > Broadcasts on the QA workspace.
+I: Deactivate the list after the Template is saved.
+U: QA owner allows one synthetic list and one Template. Cleanup: Delete the Template and the list.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_TPL-005" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_tpl6@example.com" and press Enter, then click "Save".
+S: @tplnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_TPL-005", tick it, click "Next" and click "Save".
+S: @rl
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_TPL-005", click "Deactivate" and click "Make Inactive".
+S: Click "Settings", click "Templates", click "Broadcasts", open "AI_QA_TEST_RL_TPL" and click "Next" three times to reach "Review".
+E: 1. NEEDS CLARIFICATION: Q-023 (observed on 5.0.0.1250: the Template keeps the list row and Review Total Selected 1; whether an Inactive list should still count is not stated).
+Src: R11, R4, B55, Q-023 | sec 1, sec 3, sec 6
+AE: 1=Q-023
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Counts are deterministic once the intended behaviour is defined.
+CL: Delete the Template and the list.
+Q: Q-023
+Sc: Direct impact
+
+## High | Functional | Verify an Inactive list is not offered in the Template Recipient List field
+R: List "Test recipient 1123" (existing; Inactive).
+C: Settings > Templates > Broadcasts, New Broadcast Template, Recipients step, on the QA workspace.
+I: Recipient List search = Test recipient 1123.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @tplnew
+S: Click the "Recipient List" field and type "Test recipient 1123".
+S: Click "Cancel".
+E: 1. The field lists no option "Test recipient 1123".
+Src: L2, B37 | sec 3, sec 4
+AE: 1=L2,B37
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Option list is a deterministic DOM read.
+SR: Priority High; an Inactive list must not become the audience of a Template.
+CL: Click "Cancel"; nothing is saved.
+X: Observed on 5.0.0.1250 and in the Templates pack (Q17, 2026-11-22).
+Sc: Direct impact
+
+## High | Regression | Verify the Recipient List field stays selectable when "Include all workspace users" and "Include all workspace smartphones" are ticked in the Template
+R: List "Ashley Recipients" (existing).
+C: Settings > Templates > Broadcasts, New Broadcast Template, Recipients step, on the QA workspace.
+I: Tick both "Include all" checkboxes; Recipient List = Ashley Recipients.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @tplnew
+S: Tick "Include all workspace users" and tick "Include all workspace smartphones".
+S: Click the "Recipient List" field, type "Ashley" and tick "Ashley Recipients".
+S: Click "Cancel".
+E: 1. The field opens and the option "Ashley Recipients" can be ticked; the table shows the row "Ashley Recipients" next to "All Workspace Users" and "All Workspace Smartphones".
+Src: R13, 162287, 162484 | sec 1, sec 7
+AE: 1=R13,162287,162484
+Ph: 4
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field state and rows are deterministic DOM reads; nothing is saved.
+SR: Priority High; bugs 162287 and 162484 (field not selectable) are regression targets.
+CL: Click "Cancel"; nothing is saved.
+Sc: Direct impact
+
+## Medium | Data | Verify the Count of a Template row for a list with "Include all workspace smartphones"
+R: List AI_QA_TEST_RL_TPL-006 (synthetic; "Include all workspace smartphones" only; To be prepared).
+C: Settings > Templates > Broadcasts, New Broadcast Template, Recipients step, on the QA workspace.
+I: Recipient List = AI_QA_TEST_RL_TPL-006.
+U: QA owner allows one synthetic list. Cleanup: Click "Cancel"; delete AI_QA_TEST_RL_TPL-006.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_TPL-006" into "Recipient List Name" and click "Next".
+S: Tick "Include all workspace smartphones" and read the Count of the "All Workspace Smartphones" row, then click "Save".
+S: @tplnew
+S: Click the "Recipient List" field, type "AI_QA_TEST_RL_TPL-006" and tick it.
+S: Read the Count of the list row, click "Next" and read Total Selected, then click "Cancel".
+E: 1. NEEDS CLARIFICATION: Q-022 (observed on 5.0.0.1250: the list dialog shows 315, the Template row shows 1725 and the Review Total Selected shows 315; the meaning of the row Count is not stated).
+Src: R9, B56, Q-022 | sec 1, sec 3, sec 6
+AE: 1=Q-022
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Counts are deterministic once the meaning is defined.
+CL: Delete AI_QA_TEST_RL_TPL-006.
+Q: Q-022
+Sc: Direct impact
+
+@@ Recipient Lists - Export: the rows below contain the Export test cases (menu, Excel header and rows, CSV, JSON, filters, sort, Include Header, special characters)
+
+## High | Export | Verify the Export menu offers CSV, Excel and JSON and is hidden when a row is selected
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: Untick the row checkbox.
+S: @rl
+S: Click the "Export" button above the grid and read the menu, then press Esc.
+S: Tick the checkbox of the row "Vu List".
+S: Look for the "Export" button.
+E: 1. The menu offers exactly CSV, Excel and JSON.
+E: 2. With one row selected the "Export" button is not shown.
+Src: R2, R3, U5, B8 | sec 1, sec 2, sec 3
+AE: 1=R3,U5; 2=R3,B8
+Ph: 4
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu items and button presence are deterministic DOM reads.
+SR: Priority High; the export is a documented capability of the list header.
+CL: Untick the row checkbox.
+Sc: Direct impact
+
+## High | Export | Verify the Excel export with Include Header On has the header block, the column headings and one row per list
+R: List AI_QA_TEST_RL_EXP-001 (synthetic; Name AI_QA_TEST_RL_EXP-001, Description "export probe"); the shared setting Include Header is On with Custom Text "Testing" (read, not changed).
+C: Settings > Customize > Recipient Lists on the QA workspace, no search and no filter; the paginator total is noted.
+I: Export = Excel.
+U: QA owner approves one file download (file name Recipient_List.xlsx, about 4 KB). Cleanup: Delete AI_QA_TEST_RL_EXP-001, the downloaded file and any copy.
+S: @rl
+S: Create the list: click "+", type "AI_QA_TEST_RL_EXP-001" into "Recipient List Name" and "export probe" into "Description", click "Next", tick "Include all workspace users" and click "Save".
+S: Note the paginator total.
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx in a spreadsheet application.
+E: 1. The sheet "Recipient List Template" has a merged cell A1 containing the Custom Text, "Workspace Name:", "Report/List Name: Recipient List Template", "Date Range:" (empty) and "Export Date/Time:".
+E: 2. Row 2 contains Name, Description, Status and Created in that order.
+E: 3. The number of rows below row 2 equals the paginator total and includes AI_QA_TEST_RL_EXP-001 with Status "Active".
+Src: R3, R4, B59 | sec 1, sec 3
+AE: 1=R3,B59; 2=R4,B59; 3=R3,B59
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+SR: Priority High; the export is the way the list leaves the application.
+CL: Delete AI_QA_TEST_RL_EXP-001 and the downloaded file.
+X: Observed on 5.0.0.1250 with the file read from an isolated copy (pack B59).
+Sc: Direct impact
+
+## High | Export | Verify the export contains all lists, not only the current page
+R: At least 6 lists on the QA workspace.
+C: Settings > Customize > Recipient Lists on the QA workspace; "Items per page" = 5.
+I: Export = Excel; Items per page = 5.
+U: QA owner approves one file download (Recipient_List.xlsx). Cleanup: Set "Items per page" back to 25; delete the downloaded file.
+S: @rl
+S: Choose 5 in "Items per page" and note the paginator total.
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx and count the rows below the column headings.
+E: 1. The file has as many data rows as the paginator total, not 5.
+Src: R3, B59 | sec 1, sec 3
+AE: 1=R3,B59
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Row count is deterministic once downloaded; the file read is manual.
+SR: Priority High; an export limited to the current page would silently drop lists.
+CL: Set the page size back to 25 and delete the downloaded file.
+X: Observed on 5.0.0.1250: 30 rows with page size 25 (pack B59).
+Sc: Direct impact
+
+## High | Export | Verify the CSV export has the four columns and one row per list
+R: At least 6 lists on the QA workspace.
+C: Settings > Customize > Recipient Lists on the QA workspace, no search and no filter.
+I: Export = CSV.
+U: QA owner approves one file download (Recipient_List.csv, about 4 KB). Cleanup: Delete the downloaded file.
+S: @rl
+S: Note the paginator total.
+S: Click "Export" and click "CSV".
+S: Open the downloaded Recipient_List.csv in a text editor that reads UTF-16.
+E: 1. The first line is "Name,Description,Status,Created" and no header block lines precede it.
+E: 2. The number of data lines equals the paginator total.
+Src: R3, R4, B60 | sec 1, sec 3
+AE: 1=R4,B60; 2=R3,B60
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+SR: Priority High; the CSV is the format other systems read.
+CL: Delete the downloaded file.
+X: Observed on 5.0.0.1250: UTF-16 LE and no header block (pack B60); Q-025 asks whether that is intended.
+Q: Q-025
+Sc: Direct impact
+
+## High | Export | Verify the JSON export is an array with Name, Description, Status and Created for each list
+R: At least 6 lists on the QA workspace.
+C: Settings > Customize > Recipient Lists on the QA workspace, no search and no filter.
+I: Export = JSON.
+U: QA owner approves one file download (Recipient_List.json, about 4 KB). Cleanup: Delete the downloaded file.
+S: @rl
+S: Note the paginator total.
+S: Click "Export" and click "JSON".
+S: Open the downloaded Recipient_List.json in a text editor.
+E: 1. The file is a JSON array with as many objects as the paginator total.
+E: 2. Every object has the keys Name, Description, Status and Created.
+Src: R3, R4, B60 | sec 1, sec 3
+AE: 1=R3,B60; 2=R4,B60
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+SR: Priority High; the JSON is read by integrations.
+CL: Delete the downloaded file.
+Sc: Direct impact
+
+## High | Regression | Verify the JSON export keeps the quotation marks of a Name without extra escape characters
+R: List AI_QA_TEST_RL_EXP-002 (synthetic; Name AI_QA_TEST_RL_EXP-002 "q", Description desc, with comma; and "quotes").
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Export = JSON.
+U: QA owner approves one file download (Recipient_List.json). Cleanup: Delete AI_QA_TEST_RL_EXP-002 and the downloaded file.
+S: @rl
+S: Create the list: click "+", type the Name and the Description above, click "Next", tick "Include all workspace users" and click "Save".
+S: Click "Export" and click "JSON".
+S: Open the downloaded Recipient_List.json and find the object of "AI_QA_TEST_RL_EXP-002".
+E: 1. The Name value is AI_QA_TEST_RL_EXP-002 "q" with the quotation marks escaped once (\"q\") and the Status value is Active with no extra quotation marks around it.
+Src: R13, B61, 162285 | sec 1, sec 3, sec 7
+AE: 1=R13,B61,162285
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+SR: Priority High; bug 162285 (extra escaped quotation marks in the JSON values) is a regression target.
+CL: Delete AI_QA_TEST_RL_EXP-002 and the downloaded file.
+Sc: Direct impact
+
+## Medium | Export | Verify the quotation marks of a Name in the Excel and CSV exports
+R: List AI_QA_TEST_RL_EXP-002 (synthetic; Name AI_QA_TEST_RL_EXP-002 "q", Description desc, with comma; and "quotes").
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Export = Excel and CSV.
+U: QA owner approves two file downloads (Recipient_List.xlsx and Recipient_List.csv). Cleanup: Delete AI_QA_TEST_RL_EXP-002 and the downloaded files.
+S: @rl
+S: Create the list: click "+", type the Name and the Description above, click "Next", tick "Include all workspace users" and click "Save".
+S: Click "Export" and click "Excel", then click "Export" and click "CSV".
+S: Open both files and read the Name and Description of "AI_QA_TEST_RL_EXP-002".
+E: 1. NEEDS CLARIFICATION: Q-025 (observed on 5.0.0.1250: both files print the quotation marks as apostrophes, AI_QA_TEST_RL_EXP-002 'q' and 'quotes', while the JSON keeps them; the comma, semicolon, é and the Chinese character are kept).
+Src: R3, B61, Q-025 | sec 1, sec 3, sec 6
+AE: 1=Q-025
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: File content is deterministic once the intended text is defined.
+CL: Delete AI_QA_TEST_RL_EXP-002 and the downloaded files.
+Q: Q-025
+Sc: Direct impact
+
+## Medium | Export | Verify the Created cell of the exports
+R: At least one list on the QA workspace.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Export = Excel.
+U: QA owner approves one file download (Recipient_List.xlsx). Cleanup: Delete the downloaded file.
+S: @rl
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx and select a Created cell.
+E: 1. NEEDS CLARIFICATION: Q-025 (observed on 5.0.0.1250: the Created cell is the text "2026/12/01 " with a trailing space, not a date value, in Excel, CSV and JSON).
+Src: R4, B62, Q-025 | sec 1, sec 3, sec 6
+AE: 1=Q-025
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: Cell content is deterministic once the intended type is defined.
+CL: Delete the downloaded file.
+Q: Q-025
+Sc: Direct impact
+
+## High | Export | Verify the export follows the Search by name text
+R: Lists whose Name contains "Copy of" (existing; five on 2026-12-01).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Search = Copy of; Export = Excel.
+U: QA owner approves one file download (Recipient_List.xlsx). Cleanup: Clear the search; delete the downloaded file.
+S: @rl
+S: Type "Copy of" into "Search by name" and note the paginator total.
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx and count the rows below the column headings.
+E: 1. The number of data rows equals the paginator total of the search and every Name contains "Copy of".
+E: 2. The "Date Range:" line of the header is empty.
+Src: R3, B63 | sec 1, sec 3
+AE: 1=R3,B63; 2=B63
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+SR: Priority High; the documented rule is that the export follows the current search and filters.
+CL: Clear the search and delete the downloaded file.
+Sc: Direct impact
+
+## High | Export | Verify the export follows the Created filter and prints its Date Range
+R: Lists created on one day on the QA workspace (for example the day of "Customer Rewards Updated").
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Created range = one day taken from the Created column, in the date format of the column; Export = Excel; Include Header On.
+U: QA owner approves one file download (Recipient_List.xlsx). Cleanup: Clear the Created filter; delete the downloaded file.
+S: @rl
+S: Click "Filter" and type that day into "Start date" and "End date".
+S: Note the paginator total.
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx and read the "Date Range:" line and count the rows.
+E: 1. The data rows equal the paginator total and every Created value is that day.
+E: 2. The "Date Range:" line reads from 12:00 AM to 11:59 PM of that day, in the workspace date format (for example 2026/10/19 12:00 AM - 2026/10/19 11:59 PM).
+Src: R3, B64 | sec 1, sec 3
+AE: 1=R3,B64; 2=B64
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+SR: Priority High; the header states which period the file covers.
+CL: Clear the Created filter and delete the downloaded file.
+Sc: Direct impact
+
+## Medium | Export | Verify the export keeps the sort order of the grid
+R: At least 6 lists on the QA workspace.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Sort = Name ascending; Export = Excel.
+U: QA owner approves one file download (Recipient_List.xlsx). Cleanup: Click "Created" until it shows descending; delete the downloaded file.
+S: @rl
+S: Click the "Name" column header once and note the first three Names.
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx and read the first three data rows.
+E: 1. The first three data rows have the same Names in the same order as the grid.
+Src: R3, B64 | sec 1, sec 3
+AE: 1=R3,B64
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+CL: Restore the remembered sort (Created descending) and delete the downloaded file.
+Sc: Direct impact
+
+## Medium | Export | Verify the export lists Inactive lists with Status Inactive
+R: List "Test recipient 1123" (existing; Inactive).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Export = Excel.
+U: QA owner approves one file download (Recipient_List.xlsx). Cleanup: Delete the downloaded file.
+S: @rl
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx and find the row "Test recipient 1123".
+E: 1. The row exists and its Status is "Inactive".
+Src: R3, R4, B59 | sec 1, sec 3
+AE: 1=R4,B59
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: File content is deterministic once downloaded; the file read is manual.
+CL: Delete the downloaded file.
+Sc: Direct impact
+
+## Medium | Export | Verify Include Header Off makes row 1 of the Excel export the column headings
+R: The shared workspace setting Include Header (originally On, Custom Text "Testing", all five toggles On; owner approves the change).
+C: Settings > Customize > Reports > Exports on the QA workspace.
+I: Include Header = Off; Export = Excel, CSV and JSON.
+U: QA owner approves one setting change and three file downloads. Cleanup: Set Include Header back to On, click "Save", reload and re-read On, Custom Text "Testing" and the five toggles On; delete the downloaded files.
+S: Click "Settings" in the application navigation.
+S: Click "Customize".
+S: Click "Reports" and expand "Exports".
+S: Switch "Include Header" Off and click "Save".
+S: @rl
+S: Click "Export" and click "Excel", then "Export" and "CSV", then "Export" and "JSON".
+S: Open the three downloaded files.
+E: 1. In the Excel file row 1 contains Name, Description, Status and Created and no header block is present.
+E: 2. The CSV file and the JSON file have the same content as with Include Header On.
+Src: R3, B65 | sec 1, sec 3
+AE: 1=R3,B65; 2=B65
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: No
+AR: The shared setting is changed and restored and the files are read by hand.
+CL: Set Include Header back to On, Save, reload and re-read all values; delete the downloaded files; two Audit Edit Record lines for Include Header remain.
+X: Observed on 5.0.0.1250 (pack B65); the setting is shared by every tester, so keep the window short.
+Sc: Direct impact
+
+@@ Recipient Lists - Audit Logs: the rows below contain the Audit Logs test cases (Record Management entries for list actions and the View Page entry)
+
+## High | Data | Verify Audit Logs record the create, edit and delete of a Recipient List
+R: List AI_QA_TEST_RL_AUD-001 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists, then Reports > Audit Logs > Record Management, on the QA workspace.
+I: Create, rename to AI_QA_TEST_RL_AUD-001b, and delete the list.
+U: QA owner allows one synthetic list. Cleanup: None - the list is deleted by the case; audit rows remain.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_AUD-001" into "Recipient List Name" and click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_aud@example.com" and press Enter, then click "Save".
+S: Click the Name cell of "AI_QA_TEST_RL_AUD-001", replace the Name with "AI_QA_TEST_RL_AUD-001b", click "Next" and click "Save".
+S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_AUD-001b", click "Delete Recipient List" and click "Delete".
+S: @audit
+S: Look for records with the Entity Name "AI_QA_TEST_RL_AUD-001" or "AI_QA_TEST_RL_AUD-001b" among the newest rows.
+E: 1. NEEDS CLARIFICATION: Q-004 (observed on 5.0.0.1250: no Create Record, Edit Record or Delete Record Permanent row exists for a Recipient List, while the same actions on a Broadcast Template and on a Broadcast Event are recorded; whether Recipient Lists must be audited is not stated).
+Src: R1, L9, S10 | sec 4, sec 2B, sec 6
+AE: 1=Q-004
+Ph: 4
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Rows are deterministic reads once the intended auditing is defined.
+SR: Priority High; list changes decide who receives broadcasts and leave no trace if they are not audited.
+CL: None - the list is deleted by the case.
+Q: Q-004
+Sc: Direct impact
+
+## Medium | Data | Verify Audit Logs record the View Page entry of the Recipient Lists screen
+R: Not applicable - read-only UI; the Portal setting "Audit Page Views for" includes the signed-in user.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: None - read-only.
+S: @rl
+S: @audit
+S: Look at the newest rows.
+E: 1. A row with Event Name "View Page", Entity Type "Page" and Entity Name "Recipient Lists" exists for the visit.
+Src: S10 | sec 2B
+AE: 1=S10
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row fields are deterministic DOM reads.
+CL: None - read-only.
+X: Observed on 5.0.0.1250; the entry depends on the Portal setting "Audit Page Views for" (Audit_View_Page_UI_Notes).
+Sc: Direct impact

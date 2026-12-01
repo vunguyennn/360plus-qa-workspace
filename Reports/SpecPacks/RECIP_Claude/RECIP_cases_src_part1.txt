@@ -1,0 +1,604 @@
+# Source for the TC-RECIP suite (Claude author, V3.5 rules), part 1 of 3. Built by knowledge/tools/build_tc_xlsx.ps1 after the parts are concatenated.
+# Spec Pack: Reports\SpecPacks\Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01). Q-### = the pack's Q table (same numbers).
+# Header: ## Priority | Type | Title ; R/C/I/U = Test Data fields ; S = step ; E = expected
+# Note keys: Src AE Ph B DS Rd AS AR SR CL Q X Sc
+PREFIX: TC-RECIP-
+SPEC: Recipient_Lists_SpecPack.md
+TOKEN: {BLANK} = Blank workspace "Vu Blank v40" (0 Recipient Lists; open it with the avatar menu > Switch Workspaces)
+MACRO: @rl = Click "Settings" in the application navigation. || Click "Customize". || Click "Recipient Lists".
+MACRO: @new = Click "+" (New Recipient List) at the top right of the list.
+MACRO: @evnew = Click "Alert Center" in the application navigation. || Click "Broadcast Events". || Click "+" (New Broadcast Event). || Enter "AI_QA_TEST_RL_EVT" in "Title". || Enter "Recipient List probe, no action needed" in "Message". || Select "Test / Drill" in "Category". || Select "Low" in "Priority". || Click "Next" to open the "Recipients" step.
+MACRO: @tplnew = Click "Settings" in the application navigation. || Click "Templates". || Click "Broadcasts". || Click "+" (New Broadcast Template). || Enter "AI_QA_TEST_RL_TPL" in "Template Name". || Click "Next". || Enter "AI_QA_TEST_RL_TPL title" in "Title". || Enter "Recipient List probe, no action needed" in "Message". || Select "Test / Drill" in "Category". || Select "Low" in "Priority". || Click "Next" to open the "Recipients" step.
+MACRO: @tpldel = Click "Settings" in the application navigation. || Click "Templates". || Click "Broadcasts". || Open the row menu of "AI_QA_TEST_RL_TPL" and click "Delete". || Click "Delete" in the confirmation dialog.
+
+@@ Recipient Lists - Screen frame: the rows below contain the Customize card, toolbar, column, row-menu, columns-menu and paging inventory test cases (static inventories, one composite assertion each)
+
+## Medium | Navigation | Verify the Recipient Lists card in Settings > Customize opens the Recipient Lists screen
+R: Not applicable - read-only UI.
+C: Settings > Customize cards page.
+I: None.
+U: Cleanup: None - read-only.
+S: Click "Settings" in the application navigation.
+S: Click "Customize".
+S: Click the "Recipient Lists" card.
+E: 1. The Recipient Lists screen opens and the breadcrumb reads Workspace Settings > Customize > Recipient Lists.
+Src: S1, U1, R1 | sec 1, sec 2, sec 2B
+AE: 1=S1,U1
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Navigation and breadcrumb text are deterministic DOM reads (testid breadcrumbs-item-2).
+CL: None - read-only
+Sc: Core
+
+## Medium | UI | Verify the Recipient Lists toolbar shows Search by name, Filter, More Actions, Export, New Recipient List and Show/Hide Columns
+R: Not applicable - read-only UI; the list has at least one row and no row is selected.
+C: Settings > Customize > Recipient Lists on the QA workspace, no row selected.
+I: None.
+U: Cleanup: None - read-only.
+S: @rl
+S: Look at the toolbar above the grid and at the top right corner.
+E: 1. The screen shows the "Search by name" field, the "Filter" button, the "More Actions" menu button, the "Export" button, the "+" (New Recipient List) button and the "Show/Hide Columns" button.
+Src: R2, R3, U2, U3, U4, U5, U6, U7 | sec 1, sec 2
+AE: 1=U2,U3,U4,U5,U6,U7
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Presence of named controls is a deterministic DOM read; most controls have a testid or aria-label.
+CL: None - read-only
+Sc: Core
+
+## Medium | UI | Verify the Recipient Lists grid shows the columns Name, Description, Status and Created
+R: Not applicable - read-only UI; at least one Active and one Inactive list (for example "Vu List" and "Test recipient 1123").
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: None - read-only.
+S: @rl
+S: Look at the grid header row.
+S: Look at the Status cell of "Vu List" and of "Test recipient 1123".
+E: 1. The grid header shows Name, Description, Status and Created.
+E: 2. The Status cell of "Vu List" shows the chip "Active" and the Status cell of "Test recipient 1123" shows the chip "Inactive".
+Src: R4, U8 | sec 1, sec 2
+AE: 1=R4,U8; 2=R4,U8
+Ph: 1
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header and chip texts are deterministic DOM reads.
+CL: None - read-only
+Sc: Core
+
+## Medium | UI | Verify the row Quick Actions menu of an Active list offers Edit Recipient List, Copy Recipient List, Deactivate and Delete Recipient List
+R: Not applicable - read-only UI; list "Vu List" (Active).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: None - read-only; close the menu without choosing an item.
+S: @rl
+S: Click the "Quick Actions" (...) button of the row "Vu List".
+E: 1. The menu offers exactly Edit Recipient List, Copy Recipient List, Deactivate and Delete Recipient List.
+Src: R3, R4, U10, B33 | sec 1, sec 2, sec 3
+AE: 1=R4,U10
+Ph: 1
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu items are deterministic DOM reads.
+CL: None - read-only
+Sc: Core
+
+## Medium | UI | Verify the row Quick Actions menu of an Inactive list offers Activate instead of Deactivate
+R: Not applicable - read-only UI; list "Test recipient 1123" (Inactive).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: None - read-only; close the menu without choosing an item.
+S: @rl
+S: Click the "Quick Actions" (...) button of the row "Test recipient 1123".
+E: 1. The menu offers Edit Recipient List, Copy Recipient List, Activate and Delete Recipient List, and does not offer Deactivate.
+Src: R4, U10, B33 | sec 1, sec 2, sec 3
+AE: 1=R4,U10
+Ph: 1
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu items are deterministic DOM reads.
+CL: None - read-only
+Sc: Core
+
+## Low | UI | Verify the Show/Hide Columns menu lists Select All, Name, Description, Status and Created with Cancel and OK
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: None - read-only; click "Cancel".
+S: @rl
+S: Click the "Show/Hide Columns" button at the right end of the grid header.
+E: 1. The menu lists Select All, Name, Description, Status and Created, and has the buttons Cancel and OK.
+Src: U7 | sec 2
+AE: 1=U7
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu entries are deterministic DOM reads.
+CL: None - read-only
+Sc: Core
+
+## Low | UI | Verify the page size menu offers 5, 10, 25, 50, 100 and 250 items per page
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: None - read-only; close the menu without changing the page size.
+S: @rl
+S: Click the "Items per page" selector at the bottom of the grid.
+E: 1. The options are 5, 10, 25, 50, 100 and 250.
+Src: U11 | sec 2
+AE: 1=U11
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Option list is a deterministic DOM read.
+CL: None - read-only
+Sc: Core
+
+@@ Recipient Lists - Empty state and defaults: the rows below contain the first-visit defaults read on the blank workspace (empty state, page size, sort, Include all defaults)
+
+## Medium | UI | Verify the empty state of a workspace that has no Recipient Lists
+R: {BLANK}; no Recipient List exists.
+C: Settings > Customize > Recipient Lists on the blank workspace, first visit by the tester.
+I: None.
+U: Cleanup: None - read-only.
+S: Click "Settings" in the application navigation.
+S: Click "Customize".
+S: Click "Recipient Lists".
+E: 1. The screen shows the icon, the title "No recipient lists", the text "Get started by creating a new recipient list." and the button "+ New Recipient List".
+E: 2. The "Search by name" field is disabled and the "Export" button is disabled.
+E: 3. The paginator shows "0 of 0".
+Src: U13, B49 | sec 2, sec 3
+AE: 1=U13,B49; 2=B49; 3=U13
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Texts and disabled states are deterministic DOM reads once the blank workspace has no lists.
+CL: None - read-only
+X: Observed on 5.0.0.1250 (pack B49); the factory defaults come from the blank workspace because the QA workspace shows remembered values (rule default-values-fresh-item).
+Sc: Core
+
+## Medium | UI | Verify the default page size is 10 and no sort indicator is shown on the blank workspace after the first list is created
+R: {BLANK}; list AI_QA_TEST_RL_DEF-001 (synthetic; To be prepared).
+C: Settings > Customize > Recipient Lists on the blank workspace; the first list was just created, no prior interaction with paging or sorting.
+I: Name = AI_QA_TEST_RL_DEF-001; recipient = "Include all workspace users".
+U: QA owner allows creating one synthetic list on the blank workspace. Cleanup: Delete AI_QA_TEST_RL_DEF-001 so the workspace is empty again.
+S: Click "Settings" in the application navigation.
+S: Click "Customize".
+S: Click "Recipient Lists".
+S: Click "+ New Recipient List".
+S: Enter "AI_QA_TEST_RL_DEF-001" in "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace users".
+S: Click "Save".
+S: Look at the "Items per page" selector and at the Name, Description, Status and Created column headers.
+S: Open the row menu of "AI_QA_TEST_RL_DEF-001", click "Delete" and click "Delete" in the confirmation dialog.
+E: 1. The "Items per page" selector shows 10.
+E: 2. No column header shows a sort indicator.
+Src: U11, B49, B50 | sec 2, sec 3
+AE: 1=U11,B49; 2=B49
+Ph: 1
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The two reads are deterministic after one synthetic list exists; creating and deleting data makes it a flow.
+CL: Delete AI_QA_TEST_RL_DEF-001 and confirm the list shows "No recipient lists" again.
+X: Q-012 asks the intended default sort (none is shown); this case asserts only the observed absence of an indicator.
+Sc: Core
+
+## Medium | UI | Verify "Include all workspace users" and "Include all workspace smartphones" are unchecked by default in a new list
+R: {BLANK}; no list is saved by this case.
+C: New Recipient List dialog, step "Recipients", opened on the blank workspace.
+I: Name = AI_QA_TEST_RL_DEF-002.
+U: Cleanup: None - click "Cancel"; nothing is saved.
+S: Click "Settings" in the application navigation.
+S: Click "Customize".
+S: Click "Recipient Lists".
+S: Click "+ New Recipient List".
+S: Enter "AI_QA_TEST_RL_DEF-002" in "Recipient List Name".
+S: Click "Next".
+S: Look at the two checkboxes "Include all workspace users" and "Include all workspace smartphones".
+S: Click "Cancel".
+E: 1. Both checkboxes are unchecked and the table shows "No selected recipients".
+Src: R8, U25, U26, B50 | sec 1, sec 2, sec 3
+AE: 1=R8,U25,U26
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox state is a deterministic DOM read.
+CL: None - Cancel saves nothing.
+Sc: Core
+
+@@ Recipient Lists - Search: the rows below contain the keyword search test cases (by Name, case, spaces, Description, special characters, no result)
+
+## Medium | Filter | Verify the search matches the Name without regard to letter case
+R: List "Vu List" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Search = vu list (lower case).
+U: Cleanup: Clear the search field.
+S: @rl
+S: Type "vu list" into "Search by name".
+S: Wait until the grid refreshes.
+E: 1. The grid lists "Vu List" and the paginator total matches the number of lists whose Name contains "vu list" ignoring case.
+Src: R2, B2 | sec 1, sec 3
+AE: 1=R2,B2
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Grid rows and paginator are deterministic DOM reads.
+CL: Clear the search field.
+Sc: Core
+
+## Medium | Filter | Verify the search ignores spaces typed before and after the text
+R: List "Vu List" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Search = two spaces, "Vu list", two spaces.
+U: Cleanup: Clear the search field.
+S: @rl
+S: Type two spaces, then "Vu list", then two spaces into "Search by name".
+S: Wait until the grid refreshes.
+E: 1. The grid lists "Vu List".
+Src: B4 | sec 3
+AE: 1=B4
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Grid rows are a deterministic DOM read.
+CL: Clear the search field.
+Sc: Core
+
+## Medium | Filter | Verify the search does not match text that appears only in the Description
+R: List "sung list" (Description "test list"; existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Search = longggggggggggggg (text that appears only in the Description of the list "Ban test new recipients").
+U: Cleanup: Clear the search field.
+S: @rl
+S: Type "longggggggggggggg" into "Search by name".
+S: Wait until the grid refreshes.
+E: 1. The grid shows "No results found" and the paginator shows "0 of 0".
+Src: R2, B3 | sec 1, sec 3
+AE: 1=R2,B3
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Empty-state text and paginator are deterministic DOM reads.
+CL: Clear the search field.
+X: Derivation: the requirement states the search is by Name (R2); a text found only in a Description therefore returns no row (observed B3).
+Sc: Core
+
+## Low | Filter | Verify the search text "%" is handled without hiding all lists
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Search = %
+U: Cleanup: Clear the search field.
+S: @rl
+S: Type "%" into "Search by name".
+S: Wait until the grid refreshes.
+E: 1. NEEDS CLARIFICATION: Q-011 (observed on 5.0.0.1250: all 30 lists stay listed; the intended handling of special characters is not stated).
+Src: R2, B5 | sec 1, sec 3
+AE: 1=Q-011
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Grid rows are deterministic once the intended result is defined.
+CL: Clear the search field.
+Q: Q-011
+Sc: Core
+
+## Medium | Filter | Verify a search with no match shows the empty state and "Clear Filters" restores the list
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Search = zzzzNOPE
+U: Cleanup: None after "Clear Filters".
+S: @rl
+S: Type "zzzzNOPE" into "Search by name".
+S: Wait until the grid refreshes.
+S: Click "Clear Filters" in the empty state.
+E: 1. Before the click the grid shows "No results found", the text "Try adjusting your search or filter options to find what you're looking for." and the paginator "0 of 0"; the "Export" button is disabled.
+E: 2. After the click the search field is empty and the full list is shown again.
+Src: R2, U12, B3 | sec 1, sec 2, sec 3
+AE: 1=U12,B3; 2=U12
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Texts, disabled state and rows are deterministic DOM reads.
+CL: None - read-only.
+X: Observed on 5.0.0.1250; the restore result after "Clear Filters" is the documented intent of the empty-state action (pack U12).
+Sc: Core
+
+@@ Recipient Lists - Sort, filter and paging: the rows below contain the sort, Created date filter, paging, row selection and row click test cases
+
+## Medium | Functional | Verify sorting by Name orders the whole list ascending and then descending
+R: Not applicable - read-only UI; the QA workspace has more than one page of lists.
+C: Settings > Customize > Recipient Lists on the QA workspace, page size 25.
+I: Column = Name.
+U: Cleanup: Set the sort back with a click on the Created header until the arrow shows descending.
+S: @rl
+S: Click the "Name" column header once and read the first row.
+S: Click the "Name" column header again and read the first row.
+E: 1. After the first click the Name header shows ascending and the first row is the list whose Name sorts first among all lists, including lists on later pages.
+E: 2. After the second click the Name header shows descending and the first row is the list whose Name sorts last among all lists.
+Src: R2, B6, L8 | sec 1, sec 3, sec 4
+AE: 1=B6,L8; 2=B6,L8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header state and first row are deterministic DOM reads.
+CL: Restore the remembered sort: click "Created" until it shows descending.
+X: Observed on 5.0.0.1250; the sort is done by the server over all pages (pack B6).
+Sc: Core
+
+## Medium | Functional | Verify the chosen sort is remembered after a reload and cannot be cleared by a header click
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Column = Description.
+U: Cleanup: Click "Created" until it shows descending (the closest state to the original view).
+S: @rl
+S: Click the "Description" column header and note the arrow.
+S: Press F5 to reload the page and open Settings > Customize > Recipient Lists again.
+S: Look at the "Description" column header.
+S: Click the "Description" column header twice and note the arrow after each click.
+E: 1. After the reload the "Description" header still shows ascending.
+E: 2. The two further clicks switch the arrow between descending and ascending; no click returns the header to "no sort".
+Src: B6, L8, Q-012 | sec 3, sec 4, sec 6
+AE: 1=B6,L8; 2=B6,L8
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header state after reload is a deterministic DOM read.
+CL: Click "Created" until it shows descending; this remembered sort cannot be returned to "no sort" (residue).
+Q: Q-012
+X: Observed on 5.0.0.1250; the intended default and the missing unsorted state are Q-012.
+Sc: Core
+
+## Medium | Filter | Verify the Created filter limits the list to the chosen date and shows the badge "Created (1)"
+R: List AI_QA_TEST_RL_FLT-001 (synthetic; To be prepared), created today.
+C: Settings > Customize > Recipient Lists on the QA workspace; AI_QA_TEST_RL_FLT-001 exists with Created = today.
+I: Created range = today for both Start date and End date, typed in the date format of the Created column.
+U: QA owner allows one synthetic list. Cleanup: Delete AI_QA_TEST_RL_FLT-001.
+S: @rl
+S: @new
+S: Enter "AI_QA_TEST_RL_FLT-001" in "Recipient List Name".
+S: Click "Next".
+S: Click the "Email Address" field, type "ai_qa_test_rl_flt@example.com" and press Enter.
+S: Click "Save".
+S: Click "Filter".
+S: Type today's date, in the format shown in the Created column, into "Start date" and into "End date".
+S: Read the grid rows and the Filter badge.
+E: 1. Every listed row has Created = today and AI_QA_TEST_RL_FLT-001 is listed.
+E: 2. The Filter shows the badge "Created (1)".
+Src: R2, B7, L11 | sec 1, sec 3, sec 4
+AE: 1=R2,B7; 2=B7
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Rows and badge are deterministic DOM reads; the synthetic list and the date input make it a flow.
+CL: Delete AI_QA_TEST_RL_FLT-001 (row menu > Delete Recipient List > Delete).
+X: Derivation: the requirement lists filtering by Created Date (R2); the date format of the field follows the workspace (B7, B52).
+Sc: Core
+
+## Medium | Filter | Verify "Clear" in the Created filter removes the filter and shows all lists again
+R: List AI_QA_TEST_RL_FLT-001 (synthetic; created by the previous Created-filter case).
+C: Settings > Customize > Recipient Lists with the Created filter set to today.
+I: None.
+U: Cleanup: Delete AI_QA_TEST_RL_FLT-001 if still present.
+S: @rl
+S: Click "Filter" and type today's date into "Start date" and "End date".
+S: Click "Clear" in the Created group.
+S: Read the paginator and the Filter badge.
+E: 1. The badge "Created (1)" disappears and the paginator total returns to the full number of lists.
+Src: R2, B7 | sec 1, sec 3
+AE: 1=R2,B7
+Ph: 2
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Badge and paginator are deterministic DOM reads.
+CL: Delete AI_QA_TEST_RL_FLT-001.
+Sc: Core
+
+## Medium | Filter | Verify the Created filter is not kept after the page is reloaded
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace with a Created range set.
+I: Created range = any past date from the Created column.
+U: Cleanup: None - the filter is cleared by the reload.
+S: @rl
+S: Click "Filter" and type a past date from the Created column into "Start date" and "End date".
+S: Press F5 to reload the page and open Settings > Customize > Recipient Lists again.
+S: Look at the Filter badge and the paginator.
+E: 1. The Filter shows no badge and the paginator shows the full number of lists.
+Src: B7, L8 | sec 3, sec 4
+AE: 1=B7,L8
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Badge and paginator are deterministic DOM reads.
+CL: None - read-only.
+X: Observed on 5.0.0.1250 (pack B7); no requirement states whether the filter must persist.
+Sc: Core
+
+## Medium | Time-Format | Verify the Created column and the Created filter use the workspace date format
+R: Lists on the QA workspace (Created shown as yyyy/MM/dd) and on {BLANK} (Created shown as MM/dd/yyyy).
+C: Settings > Customize > Recipient Lists on the QA workspace and on the blank workspace.
+I: Created filter value typed in the format shown in the Created column of each workspace.
+U: Cleanup: None - read-only; do not Save anything.
+S: @rl
+S: Read the Created value of the first row.
+S: Click "Filter" and type a Created date in the same format into "Start date" and "End date".
+S: Repeat the same steps on the blank workspace after its first list exists.
+E: 1. NEEDS CLARIFICATION: Q-020 (observed: the Created column and the filter use the Date & Time format of each workspace; typing 12/01/2026 on the QA workspace was read as 2012/01/20).
+Src: B7, B52, L11 | sec 3, sec 4
+AE: 1=Q-020
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Needs a list on the blank workspace and a defined intent for the typed format.
+CL: Delete any list created on the blank workspace.
+Q: Q-020
+Sc: Core
+
+## Low | Functional | Verify the page size 5 shows five rows and the paginator range
+R: Not applicable - read-only UI; the QA workspace has more than five lists.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Items per page = 5.
+U: Cleanup: Set "Items per page" back to 25.
+S: @rl
+S: Click the "Items per page" selector and choose 5.
+S: Read the number of rows and the paginator range.
+E: 1. Five rows are listed and the paginator range reads "1 - 5 of" followed by the total number of lists.
+Src: U11 | sec 2
+AE: 1=U11
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row count and paginator are deterministic DOM reads.
+CL: Set the page size back to 25.
+Sc: Core
+
+## Low | Navigation | Verify the Next, Previous, First and Last page buttons move through the pages
+R: Not applicable - read-only UI; the QA workspace has more than 5 lists.
+C: Settings > Customize > Recipient Lists on the QA workspace with "Items per page" = 5.
+I: None.
+U: Cleanup: Set "Items per page" back to 25.
+S: @rl
+S: Choose 5 in "Items per page".
+S: Click "Next page" and read the paginator range.
+S: Click "Last page" and read the paginator range.
+S: Click "Previous page" and read the paginator range.
+S: Click "First page" and read the paginator range.
+E: 1. The ranges read "6 - 10 of", then the last range ending at the total, then the previous range, then "1 - 5 of", each with the same total.
+Src: U11 | sec 2
+AE: 1=U11
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Paginator ranges are deterministic DOM reads.
+CL: Set the page size back to 25.
+Sc: Core
+
+## Medium | Functional | Verify selecting one row shows Edit, Copy, Deactivate and Delete in the header and hides Export
+R: List "Vu List" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace, no row selected.
+I: None.
+U: Cleanup: Untick the row checkbox.
+S: @rl
+S: Tick the checkbox of the row "Vu List".
+S: Look at the header buttons above the grid.
+E: 1. The header shows Edit Recipient List, Copy Recipient List, Deactivate and Delete.
+E: 2. The "Export" button is not shown.
+Src: R3, U9, B8 | sec 1, sec 2, sec 3
+AE: 1=R3,U9,B8; 2=R3,B8
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header buttons are deterministic DOM reads.
+CL: Untick the row checkbox.
+Sc: Core
+
+## Medium | Functional | Verify selecting two rows shows no row action
+R: Lists "Vu List" and "sung list" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: Untick both checkboxes.
+S: @rl
+S: Tick the checkbox of the row "Vu List".
+S: Tick the checkbox of the row "sung list".
+S: Look at the header buttons above the grid.
+E: 1. The header shows none of Edit, Copy, Deactivate, Delete or Export.
+Src: R3, U9, B9 | sec 1, sec 2, sec 3
+AE: 1=R3,B9
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header buttons are deterministic DOM reads.
+CL: Untick both checkboxes.
+X: Derivation: the single-row actions are documented as "Single Select" (R3); with two rows none is shown (observed B9).
+Sc: Core
+
+## Low | Functional | Verify the header checkbox selects every row of the current page
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace, page size 25.
+I: None.
+U: Cleanup: Untick the header checkbox.
+S: @rl
+S: Tick the checkbox in the grid header.
+S: Count the ticked row checkboxes.
+E: 1. Every row on the current page is ticked and no row of another page is ticked.
+Src: U8 | sec 2
+AE: 1=U8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox states are deterministic DOM reads.
+CL: Untick the header checkbox.
+Sc: Core
+
+## Medium | Navigation | Verify a click on a Name cell opens the Edit Recipient List dialog
+R: List "Vu List" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: Click "Cancel".
+S: @rl
+S: Click the Name cell of the row "Vu List".
+E: 1. The dialog "Edit Recipient List" opens with "Vu List" in "Recipient List Name".
+E: 2. The row checkbox stays unticked.
+Src: R2, B10 | sec 1, sec 3
+AE: 1=R2,B10; 2=B10
+Ph: 3
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog title and field value are deterministic DOM reads.
+CL: Click "Cancel".
+Sc: Core

@@ -1,0 +1,748 @@
+
+@@ Recipient Lists - Create dialog, Info step: the rows below contain the New Recipient List dialog (title, stepper, Name and Description rules, Next, Back, Cancel) test cases
+
+## High | UI | Verify the New Recipient List dialog opens on the Info step with Name, Description, Cancel and a disabled Next
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: None.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+E: 1. The dialog title is "New Recipient List" and the stepper shows the two steps "Info" and "Recipients" with "Info" active.
+E: 2. The dialog shows the fields "Recipient List Name" (required) and "Description", the button "Cancel" and the button "Next".
+E: 3. "Next" is disabled while "Recipient List Name" is empty.
+Src: R5, R6, U14, U15, U16, U17, U18 | sec 1, sec 2
+AE: 1=R5,U14,U15; 2=R6,U16,U17,U18; 3=R6,U18
+Ph: 1
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog title, stepper, field labels and button state are deterministic DOM reads.
+SR: Priority High; the dialog is the only way to create a list and its first step gates the whole flow.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Validation | Verify a duplicate Recipient List Name shows "The Recipient List Name is already in use." and keeps Next disabled
+R: List "Vu List" (existing).
+C: New Recipient List dialog, Info step, on the QA workspace.
+I: Recipient List Name = Vu List
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "Vu List" into "Recipient List Name".
+S: Click the "Description" field so the Name field loses focus.
+E: 1. The helper text under "Recipient List Name" reads "The Recipient List Name is already in use." in the error colour.
+E: 2. "Next" is disabled.
+Src: R6, U16, U18, B12, 162269 | sec 1, sec 2, sec 3, sec 7
+AE: 1=R6,162269; 2=R6,B12
+Ph: 2
+B: D
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Helper text and button state are deterministic DOM reads after the field loses focus.
+SR: Priority High; bug 162269 (Closed) is a regression target for the duplicate rule.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## Medium | Validation | Verify the duplicate Name check ignores letter case
+R: List "Vu List" (existing).
+C: New Recipient List dialog, Info step, on the QA workspace.
+I: Recipient List Name = vu list
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "vu list" into "Recipient List Name".
+S: Click the "Description" field.
+E: 1. The helper text "The Recipient List Name is already in use." is shown and "Next" is disabled.
+Src: R6, B12 | sec 1, sec 3
+AE: 1=R6,B12
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Helper text and button state are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+X: Observed on 5.0.0.1250 (pack B12); the requirement says "duplicate Name" without stating case sensitivity.
+Sc: Core
+
+## Medium | Validation | Verify the duplicate Name check ignores a trailing space
+R: List "Vu List" (existing).
+C: New Recipient List dialog, Info step, on the QA workspace.
+I: Recipient List Name = "Vu List " (one trailing space)
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "Vu List" followed by one space into "Recipient List Name".
+S: Click the "Description" field.
+E: 1. The helper text "The Recipient List Name is already in use." is shown and "Next" is disabled.
+Src: R6, B12 | sec 1, sec 3
+AE: 1=R6,B12
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Helper text and button state are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## Medium | Validation | Verify a Recipient List Name made only of spaces
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Info step, on the QA workspace.
+I: Recipient List Name = three spaces
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type three spaces into "Recipient List Name".
+S: Look at the "Next" button.
+E: 1. NEEDS CLARIFICATION: Q-003 (observed on 5.0.0.1250: "Next" is enabled for a Name of only spaces and the later Save is rejected by the server with HTTP 400; the intended rule is not stated).
+Src: R6, B13 | sec 1, sec 3
+AE: 1=Q-003
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Button state is deterministic once the intended rule is defined.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-003
+Sc: Core
+
+## High | Validation | Verify a Recipient List Name of exactly 500 characters is saved in full
+R: List AI_QA_TEST_RL_LEN-500 (synthetic; the Name is 500 characters: AI_QA_TEST_RL_LEN-500- followed by letter B up to 500 characters; To be prepared).
+C: New Recipient List dialog on the QA workspace.
+I: Recipient List Name = 500 characters; recipient = "Include all workspace smartphones".
+U: QA owner allows one synthetic list. Cleanup: Delete the list (row menu > Delete Recipient List > Delete).
+S: @rl
+S: @new
+S: Paste the 500-character Name into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace smartphones".
+S: Click "Save".
+S: Click the Name cell of the new first row and read the Name field length.
+S: Click "Cancel".
+E: 1. The dialog closes, the new list is listed first and the Edit dialog shows the Name with all 500 characters.
+Src: L1, R6, B53 | sec 4, sec 3
+AE: 1=L1,B53
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Length is a deterministic read; the long Name is pasted and a list is created and deleted.
+SR: Priority High; the 500-character limit is the boundary the server enforces.
+CL: Delete the case-owned list.
+X: Derivation: the 500-character limit comes from the API error text "Name is required and cannot exceed 500 characters" (bug 163164); 500 saved on 5.0.0.1250 (B53).
+Sc: Core
+
+## High | Validation | Verify a Recipient List Name of 501 characters is not saved
+R: List with a 501-character Name (synthetic; AI_QA_TEST_RL_LEN-501- followed by letter B up to 501 characters; To be prepared).
+C: New Recipient List dialog on the QA workspace; the list total is noted before the case.
+I: Recipient List Name = 501 characters; recipient = "Include all workspace smartphones".
+U: Cleanup: None expected; if a list is created, delete it.
+S: @rl
+S: Note the paginator total of the list.
+S: @new
+S: Paste the 501-character Name into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace smartphones".
+S: Click "Save".
+S: Read the paginator total of the list.
+E: 1. No list with the 501-character Name is created and the paginator total is unchanged.
+Src: L1, B15 | sec 4, sec 3
+AE: 1=L1,B15
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The total is a deterministic read; the long Name is pasted.
+SR: Priority High; the server limit protects the Name field and a silent failure would look like a saved list.
+CL: Delete any list that was created by mistake.
+X: Derivation: the limit of 500 characters (L1, bug 163164); observed on 5.0.0.1250: the request is rejected with HTTP 400 and no list is created (B15).
+Sc: Core
+
+## High | Validation | Verify the dialog tells the user when the server rejects a Save
+R: Not applicable - nothing is created (same data as the 501-character case).
+C: New Recipient List dialog on the QA workspace.
+I: Recipient List Name = 501 characters.
+U: Cleanup: None expected; if a list is created, delete it.
+S: @rl
+S: @new
+S: Paste a 501-character Name into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace smartphones".
+S: Click "Save".
+S: Watch the dialog and the screen for 5 seconds.
+E: 1. NEEDS CLARIFICATION: Q-002 (observed on 5.0.0.1250: the dialog closes at once, no message is shown and no list is created; the expected error handling is not stated).
+Src: R6, B15, Q-002 | sec 3, sec 6
+AE: 1=Q-002
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Needs a defined message before it can be checked.
+SR: Priority High; a failed Save without any message can make the user believe the list exists.
+CL: Delete any list that was created by mistake.
+Q: Q-002
+Sc: Core
+
+## Low | Validation | Verify the Description field accepts a very long text
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Info step, on the QA workspace.
+I: Recipient List Name = AI_QA_TEST_RL_DESC-001; Description = 2000 characters.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_DESC-001" into "Recipient List Name".
+S: Paste a 2000-character text into "Description".
+S: Look at "Next".
+E: 1. NEEDS CLARIFICATION: Q-003 (observed on 5.0.0.1250: the Description has no maximum length in the dialog and "Next" stays enabled; the saved result and the server limit are not stated).
+Src: R6, U17, B16 | sec 2, sec 3
+AE: 1=Q-003
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Field state is deterministic once the limit is defined.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-003
+Sc: Core
+
+## Medium | Navigation | Verify Back from the Recipients step keeps the Name and Description
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, on the QA workspace.
+I: Recipient List Name = AI_QA_TEST_RL_BACK-001; Description = back probe.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_BACK-001" into "Recipient List Name" and "back probe" into "Description".
+S: Click "Next".
+S: Click "Back".
+E: 1. The Info step shows "AI_QA_TEST_RL_BACK-001" and "back probe" and "Next" is enabled.
+Src: R10, B30 | sec 1, sec 3
+AE: 1=R10,B30
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field values and button state are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## Medium | Functional | Verify Cancel on the Info step closes the dialog without creating a list
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog on the QA workspace; the list total is noted.
+I: Recipient List Name = AI_QA_TEST_RL_CXL-001.
+U: Cleanup: None.
+S: @rl
+S: Note the paginator total.
+S: @new
+S: Type "AI_QA_TEST_RL_CXL-001" into "Recipient List Name".
+S: Click "Cancel".
+E: 1. The dialog closes at once without a confirmation prompt, the list "AI_QA_TEST_RL_CXL-001" is not listed and the paginator total is unchanged.
+Src: R10, B31 | sec 1, sec 3
+AE: 1=R10,B31
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog state and total are deterministic DOM reads.
+CL: None - nothing is saved.
+Sc: Core
+
+## Medium | Functional | Verify Cancel on the Recipients step after adding recipients closes the dialog without creating a list
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_CXL-002; Email = ai_qa_test_rl_cxl@example.com.
+U: Cleanup: None.
+S: @rl
+S: Note the paginator total.
+S: @new
+S: Type "AI_QA_TEST_RL_CXL-002" into "Recipient List Name".
+S: Click "Next".
+S: Click the "Email Address" field, type "ai_qa_test_rl_cxl@example.com" and press Enter.
+S: Click "Cancel".
+E: 1. The dialog closes at once without a confirmation prompt, the list "AI_QA_TEST_RL_CXL-002" is not listed and the paginator total is unchanged.
+Src: R10, B31 | sec 1, sec 3
+AE: 1=R10,B31
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Dialog state and total are deterministic DOM reads.
+CL: None - nothing is saved.
+Sc: Core
+
+@@ Recipient Lists - Recipients step: the rows below contain the Recipients step inventory and the add and remove test cases for each recipient type (User, AD Group, Security Role, Smartphone, Mobile Number, Email Address, Include all)
+
+## High | UI | Verify the Recipients step shows the add fields, the Include all checkboxes and an empty recipients table
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_INV-001.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_INV-001" into "Recipient List Name".
+S: Click "Next".
+E: 1. The step shows the heading "Add recipients" and the text "Search and add users, AD groups, security roles, smartphones, mobile numbers, or email addresses."
+E: 2. The fields "User or AD Group", "Security Role", "Smartphone", "Mobile Number" (country code "+1" and a phone number input) and "Email Address" are shown.
+E: 3. The checkboxes "Include all workspace users" and "Include all workspace smartphones" are shown.
+E: 4. The table area shows "No selected recipients" and the buttons "Cancel", "Back" and "Save" are shown with "Save" disabled.
+Src: R7, R8, R10, U19, U20, U21, U22, U23, U24, U25, U26, U27, U29, B17 | sec 1, sec 2, sec 3
+AE: 1=R7,U19; 2=R7,U20,U21,U22,U23,U24; 3=R8,U25,U26; 4=R10,U27,U29,B17
+Ph: 1
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Labels, states and button state are deterministic DOM reads.
+SR: Priority High; the step is where every recipient type is chosen.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Functional | Verify adding a User creates a row with Type User, the user's email and Count 1
+R: User "Vu #1" (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_USR-001; User or AD Group = Vu #1.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_USR-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "User or AD Group", type "Vu #1" and select "Vu #1" in the suggestions.
+E: 1. The table shows one row "Vu #1" with Type "User", the user's email in "Contact / Identifier" and Count 1.
+E: 2. "Save" is enabled.
+Src: R7, R9, U20, U27, B19 | sec 1, sec 2, sec 3
+AE: 1=R9,B19; 2=B19
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row cells and button state are deterministic DOM reads.
+SR: Priority High; individual users are the primary recipient type.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Functional | Verify adding an AD Group creates a row with Type AD Group and its member Count
+R: AD Group "AD Group 10" (existing; 3 members on the QA workspace on 2026-12-01).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_ADG-001; User or AD Group = group.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ADG-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "User or AD Group", type "group" and select "AD Group 10" in the suggestions.
+E: 1. The table shows one row "AD Group 10" with Type "AD Group" and Count 3 (the member count of the group on the QA workspace).
+Src: R7, R9, B58 | sec 1, sec 3
+AE: 1=R9,B58
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row cells are deterministic DOM reads; the Count depends on the group membership.
+SR: Priority High; AD Groups expand to several recipients.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Functional | Verify adding a Security Role creates a row with Type Security Role
+R: Security Role "Vu Chat Role" (existing; no users assigned on 2026-12-01).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_ROL-001; Security Role = Vu Chat Role.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ROL-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "Security Role", type "Vu Chat Role" and select "Vu Chat Role" in the suggestions.
+E: 1. The table shows one row "Vu Chat Role" with Type "Security Role".
+E: 2. "Save" is enabled.
+Src: R7, R9, U21, B21 | sec 1, sec 2, sec 3
+AE: 1=R9,B21; 2=B21
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row cells and button state are deterministic DOM reads.
+SR: Priority High; roles are the way to reach a whole function group.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## Medium | Functional | Verify the Count of a Security Role row
+R: Security Role "Vu Chat Role" (existing; no users assigned on 2026-12-01).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Security Role = Vu Chat Role.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ROL-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Security Role", type "Vu Chat Role" and select "Vu Chat Role" in the suggestions.
+S: Read the Count of the row.
+E: 1. NEEDS CLARIFICATION: Q-007 (observed on 5.0.0.1250: Count 0 for a role without users and an empty Contact after Save and reopen; the meaning of Count for a role is not stated).
+Src: R7, R9, B21, L7 | sec 1, sec 3, sec 4
+AE: 1=Q-007
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Count is a deterministic read once the meaning is defined.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-007
+Sc: Core
+
+## High | Functional | Verify adding a Smartphone creates a row with Type Smartphone and Count 1
+R: Smartphone "A50 Plus (FB)" (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_SPH-001; Smartphone = A50 Plus (FB).
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_SPH-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "Smartphone" and select "A50 Plus (FB)" in the list.
+E: 1. The table shows one row "A50 Plus (FB)" with Type "Smartphone" and Count 1.
+Src: R7, R9, B20 | sec 1, sec 3
+AE: 1=R9,B20
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row cells are deterministic DOM reads.
+SR: Priority High; smartphones receive push and are a core recipient type.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## Medium | Functional | Verify the Count shown for the Smartphone "A50 Protect (FB)"
+R: Smartphone "A50 Protect (FB)" (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Smartphone = A50 Protect (FB).
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_SPH-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Smartphone" and select "A50 Protect (FB)" in the list.
+S: Read the Count of the row.
+E: 1. NEEDS CLARIFICATION: Q-021 (observed on 5.0.0.1250: the Count cell of this smartphone is empty while "A50 Plus (FB)" shows 1; the reason is not stated).
+Src: R9, B41 | sec 1, sec 3
+AE: 1=Q-021
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Count is a deterministic read once the intended value is defined.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-021
+Sc: Core
+
+## High | Validation | Verify a valid Email Address added with Enter creates a row with Type Email Address
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_EML-001; Email Address = ai_qa_test_rl_eml@example.com; key = Enter.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EML-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_eml@example.com" and press Enter.
+E: 1. The table shows one row "ai_qa_test_rl_eml@example.com" with Type "Email Address" and Count 1.
+E: 2. The "Email Address" field is empty again.
+Src: R7, R9, U24, B23 | sec 1, sec 2, sec 3
+AE: 1=R9,B23; 2=B23
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row cells and field value are deterministic DOM reads.
+SR: Priority High; direct email recipients are a documented recipient type.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Validation | Verify an invalid Email Address shows "Invalid email address." and adds no row
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_EML-002; Email Address = not-an-email; key = Tab.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_EML-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "not-an-email" and press Tab.
+E: 1. The field shows the error "Invalid email address." and the table shows "No selected recipients".
+Src: R7, U24, B22 | sec 1, sec 2, sec 3
+AE: 1=R7,B22
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Error text and table state are deterministic DOM reads.
+SR: Priority High; an invalid address must not reach the recipient table.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Validation | Verify a valid Mobile Number added with Tab creates a row with Type Mobile Number
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace; country code "+1".
+I: Name = AI_QA_TEST_RL_MOB-001; Mobile Number = 2025550123 (synthetic); key = Tab.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_MOB-001" into "Recipient List Name".
+S: Click "Next".
+S: Click the phone number input of "Mobile Number", type "2025550123" and press Tab.
+E: 1. The table shows one row "+12025550123" with Type "Mobile Number", Contact "+12025550123" and Count 1.
+Src: R7, R9, U23, B25 | sec 1, sec 2, sec 3
+AE: 1=R7,R9,B25
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row cells are deterministic DOM reads.
+SR: Priority High; direct SMS recipients are a documented recipient type.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Validation | Verify an invalid Mobile Number shows the warning "Invalid mobile number." and adds no row
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace; country code "+1".
+I: Name = AI_QA_TEST_RL_MOB-002; Mobile Number = 123; key = Tab.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_MOB-002" into "Recipient List Name".
+S: Click "Next".
+S: Click the phone number input of "Mobile Number", type "123" and press Tab.
+E: 1. The field shows the warning "Warning - Invalid mobile number." and the table shows "No selected recipients".
+Src: R7, U23, B24, Q-016 | sec 1, sec 2, sec 3
+AE: 1=R7,B24
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Warning text and table state are deterministic DOM reads.
+SR: Priority High; an invalid number must not reach the recipient table.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-016
+X: Q-016 asks whether the warning should block adding and which country formats are valid; this case asserts only the observed warning and the absence of a row.
+Sc: Core
+
+## Medium | Functional | Verify the Security Role picker lists 20 roles and a typed search finds a role outside them
+R: Security Role "Site Custom Admin" (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Security Role search = Site Custom.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_PCK-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "Security Role" and count the listed roles, then scroll the list to its end.
+S: Type "Site Custom" into "Security Role".
+E: 1. The empty search lists 20 roles, scrolling does not load more, and "Site Custom Admin" is not among them.
+E: 2. After typing "Site Custom" the list includes "Site Custom Admin".
+Src: U21, B57, Q-013 | sec 2, sec 3, sec 6
+AE: 1=B57; 2=B57
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Option lists are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-013
+X: Observed on 5.0.0.1250; Q-013 asks whether 20 roles without lazy loading is intended.
+Sc: Core
+
+## Medium | Functional | Verify typing "group" in User or AD Group lists AD Groups
+R: AD Group "AD Group 10" (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: User or AD Group search = group.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_PCK-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "User or AD Group" and read the suggestions.
+S: Type "group" into "User or AD Group".
+E: 1. With an empty search the suggestions are users (no AD Group is listed).
+E: 2. After typing "group" the suggestions include "AD Group 10".
+Src: R7, B58 | sec 1, sec 3
+AE: 1=B58; 2=B58
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Suggestion lists are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Functional | Verify "Include all workspace users" adds an "All Workspace Users" row and disables the User and Security Role fields
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_ALU-001; tick "Include all workspace users".
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ALU-001" into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace users".
+E: 1. The table shows one row "All Workspace Users" with Type "All Workspace Users", Contact "Current Workspace" and the number of users of the workspace as Count.
+E: 2. "User or AD Group" and "Security Role" are disabled and a note reads "Includes all current workspace users when the broadcast is created. Individual users, AD groups, and security roles are already included."
+E: 3. "Mobile Number" and "Email Address" stay enabled.
+Src: R8, U25, B26 | sec 1, sec 2, sec 3
+AE: 1=R8,B26; 2=R8,U25,B26; 3=B26
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row, disabled states and note text are deterministic DOM reads.
+SR: Priority High; this checkbox changes who receives every broadcast that uses the list.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Functional | Verify "Include all workspace smartphones" adds an "All Workspace Smartphones" row and disables the Smartphone field
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_ALS-001; tick "Include all workspace smartphones".
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ALS-001" into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace smartphones".
+E: 1. The table shows one row "All Workspace Smartphones" with Type "All Workspace Smartphones", Contact "Current Workspace" and the number of smartphones of the workspace as Count.
+E: 2. "Smartphone" is disabled and a note reads "Includes all current workspace smartphones when the broadcast is created. Smartphones are already included."
+Src: R8, U26, B27 | sec 1, sec 2, sec 3
+AE: 1=R8,B27; 2=R8,U26,B27
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row, disabled state and note text are deterministic DOM reads.
+SR: Priority High; this checkbox changes who receives every broadcast that uses the list.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## Medium | Functional | Verify individually added recipients stay in the table when "Include all workspace users" is ticked
+R: User "Vu #1" (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_ALU-002; User = Vu #1; tick "Include all workspace users".
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ALU-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "User or AD Group", type "Vu #1" and select "Vu #1".
+S: Tick "Include all workspace users".
+E: 1. The table shows both the row "All Workspace Users" and the row "Vu #1".
+Src: R8, B26 | sec 1, sec 3
+AE: 1=R8,B26
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Rows are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+X: Observed on 5.0.0.1250; the requirement says the checkbox adds its row, it does not say individual rows are removed.
+Sc: Core
+
+## High | Functional | Verify unticking both "Include all" checkboxes removes their rows and enables the fields again
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_ALU-003; tick then untick both checkboxes.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_ALU-003" into "Recipient List Name".
+S: Click "Next".
+S: Tick "Include all workspace users" and tick "Include all workspace smartphones".
+S: Untick "Include all workspace users" and untick "Include all workspace smartphones".
+E: 1. The rows "All Workspace Users" and "All Workspace Smartphones" are removed and the table shows "No selected recipients".
+E: 2. "User or AD Group", "Security Role" and "Smartphone" are enabled again.
+Src: R8, B28 | sec 1, sec 3
+AE: 1=R8,B28; 2=R8,B28
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Rows and enabled states are deterministic DOM reads.
+SR: Priority High; unticking must not leave a hidden "all" recipient behind.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Functional | Verify "Remove selected" removes all ticked recipients and disables Save
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_RMV-001; recipients = User "Vu #1", Email ai_qa_test_rl_rmv@example.com.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_RMV-001" into "Recipient List Name".
+S: Click "Next".
+S: Click "User or AD Group", type "Vu #1" and select "Vu #1".
+S: Click "Email Address", type "ai_qa_test_rl_rmv@example.com" and press Enter.
+S: Tick the checkbox in the header of the recipients table.
+S: Read the text above the table, then click "Remove selected".
+E: 1. The text above the table reads "2 selected recipients" with the button "Remove selected".
+E: 2. After the click the table shows "No selected recipients" and "Save" is disabled.
+Src: R9, U27, U28, B29 | sec 1, sec 2, sec 3
+AE: 1=U28,B29; 2=R9,B29
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Text, table and button state are deterministic DOM reads.
+SR: Priority High; bulk removal changes who receives a broadcast.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## Medium | Functional | Verify the row action Remove deletes only that recipient
+R: Not applicable - no list is saved by this case.
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_RMV-002; recipients = Email ai_qa_test_rl_rmv1@example.com and ai_qa_test_rl_rmv2@example.com.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_RMV-002" into "Recipient List Name".
+S: Click "Next".
+S: Click "Email Address", type "ai_qa_test_rl_rmv1@example.com" and press Enter.
+S: Click "Email Address", type "ai_qa_test_rl_rmv2@example.com" and press Enter.
+S: Click the "Quick Actions" (...) button of the row "ai_qa_test_rl_rmv1@example.com" and read the menu.
+S: Click "Remove".
+E: 1. The row menu offers only "Remove".
+E: 2. After the click only the row "ai_qa_test_rl_rmv2@example.com" remains.
+Src: R9, U27, B29 | sec 1, sec 2, sec 3
+AE: 1=R9,U27; 2=R9,U27
+Ph: 2
+B: DR
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu and rows are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
