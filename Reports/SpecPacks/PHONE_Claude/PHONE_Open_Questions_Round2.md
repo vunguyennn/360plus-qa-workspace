@@ -12,3 +12,15 @@ Q-001..Q-011 are unchanged (see the QA lead's list). New or re-used in Round 2:
 | Q-012 | For dial codes shared by several countries other than +1 (+44, +61, +590), must a saved country be kept after reload? | TC-PHONE-046, 047, 048 | ANSWERED-OBS (probe 2026-12-01: Jersey, Christmas Island and Saint Martin were kept after reload; BA to confirm it is intended) |
 
 Cases 037-045, 049, 051-055 are definite (Basis Observed in source, pack anchors B16-B28, S18, P24-P35); case 050 carries NEEDS CLARIFICATION; 046-048 were resolved by the probe of 2026-12-01.
+
+## Round 3 additions (cases 056-075)
+
+Workbook: `Reports\SpecPacks\GPT\V3.5\PHONE\TC_PHONE_Test_Cases_Build_5_0_0_1246_Round3.xlsx` (75 cases). Source: `PHONE_cases_src_r3.txt`.
+
+| Q | Question | Affected cases | State |
+|---|---|---|---|
+| Q-013 | User Profile: changing only the Mobile country code disables Save, and the code is lost when saved with another change; Device Details saves a code-only change. Which behavior is intended? | TC-PHONE-058, 070 | OPEN |
+| Q-014 | The warning "Invalid mobile number" appears for +44 7911123456 (User) and +44 2025550177 (Device) while Save stays enabled. What is the validation rule per country? (SMS pack) | TC-PHONE-061 | OPEN |
+| Q-015 | Users search with "+1 2025550199" (space between code and number) shows "No results found" while "+12025550199" matches. Should the search ignore the space? | TC-PHONE-066 | OPEN |
+
+Definite cases (Basis Observed in source): 056, 057, 059, 060, 062-065, 067-075. Cases 058, 061, 066 carry NEEDS CLARIFICATION.

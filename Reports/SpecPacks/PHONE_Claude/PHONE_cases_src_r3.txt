@@ -1,0 +1,480 @@
+# Source for TC-PHONE Round 3 add-on cases 056-075 (Claude author, V3.5 rules). Built by knowledge/tools/build_tc_xlsx.ps1 then merged by merge_tc_xlsx.ps1
+# Base: TC_PHONE_Test_Cases_Build_5_0_0_1246_Round2.xlsx (cases 001-055). Evidence: pack behaviors B30-B40 and probes P40-P51 (QA, 2026-12-01, build 5.0.0.1246).
+PREFIX: TC-PHONE-
+SPEC: Phone_Numbers_Settings_SpecPack.md
+START: 56
+MACRO: @invite = Click "Manage" in the application navigation. || Click "Users". || Click the "Invite User" (+) button. || Turn "Active Directory User" off.
+MACRO: @openuser = Click "Manage" in the application navigation. || Click "Users". || Click the search box and enter the visible user name. || Open the matching user and click "Profile".
+MACRO: @usersearch = Click "Manage" in the application navigation. || Click "Users". || Click the search box.
+MACRO: @devdetails = Click "Manage" in the application navigation. || Click "Devices". || Search for and open "AI_QA_TEST_DEVSET_LISTSEARCH_101". || Expand "Device Details".
+
+@@ Manage Users - Profile Mobile and Phone save: the rows below contain the Profile save test cases (number starting with a dial-code digit, code and number update, code-only update, clear, independent fields, validation warning)
+
+## High | Regression | Verify a Mobile number that starts with other dial-code digits keeps the selected +1 code on Save
+R: User; AI_QA_TEST_PHONE_Regress-001 (synthetic; created by the case).
+C: Manage > Users > Invite User; workspace Country Code Default = United States (+1).
+I: Active Directory User = off; Full Name = AI_QA_TEST_PHONE_Regress-001; Email = the QA owner's approved recipient mailbox alias (To be prepared); Mobile code = +1; Mobile number = 4312345678 (synthetic; starts with 43, the Austria code); Send invitation email = unticked.
+U: Do not send an invitation. Cleanup: Delete only AI_QA_TEST_PHONE_Regress-001 (select the row > bulk delete > type Delete).
+S: @invite
+S: Enter "AI_QA_TEST_PHONE_Regress-001" in "Full Name".
+S: Enter the approved recipient mailbox alias in "Email".
+S: Enter "4312345678" in the "Mobile" number field (keep the code +1).
+S: Untick "Send invitation email".
+S: Click "Next" and click "Save".
+S: In the Users list read the "Mobile" cell of the new user.
+S: Open the user and click "Profile".
+S: Inspect the "Mobile" code and number.
+E: 1. The Users list Mobile cell shows +14312345678.
+E: 2. The Profile Mobile code shows +1 and the number shows 4312345678; the code is not changed to +43.
+Src: R11, L1, B26, B30, S3, P40 | sec 1, sec 3, App P3
+AE: 1=R11,B30; 2=R11,B30
+Ph: 4
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: Cell text and field values are deterministic reads; creating the user needs the approved recipient mailbox alias and a cleanup deletion.
+SR: Priority High; regression for bugs 157085 and 103434 (saving must not change the country code from the first digits of the number).
+CL: Delete only the case-owned user; no invitation email is sent.
+Sc: Direct impact
+
+## High | Functional | Verify changing both the Mobile code and the number in Profile persists after reload
+R: User; AI_QA_TEST_PHONE_Update-001 (synthetic; To be prepared with Mobile +1 4312345678).
+C: Manage > Users > the user > Profile; workspace Country Code Default = United States (+1); the saved Mobile is +1 4312345678 (synthetic).
+I: Mobile code = United Kingdom (+44); Mobile number = 7911123456 (synthetic).
+U: QA owner prepares and owns the synthetic user. Cleanup: Delete only AI_QA_TEST_PHONE_Update-001 (select the row > bulk delete > type Delete).
+S: @openuser
+S: Open the "Mobile" country code selector and select "United Kingdom".
+S: Replace the Mobile number with "7911123456".
+S: Click "Save".
+S: Reload the browser tab and click "Profile".
+S: Inspect the "Mobile" code and number.
+E: 1. After the reload Mobile shows +44 and 7911123456.
+Src: R6, L1, B31, S3, P41 | sec 3, App P3
+AE: 1=B31
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Field values after reload are deterministic once the owner-prepared user exists.
+SR: Priority High; a changed dial code and number must survive Save and reload.
+CL: Delete only the case-owned user.
+Sc: Direct impact
+
+## High | Functional | Verify a Mobile change that only switches the country code follows the approved rule
+R: User; AI_QA_TEST_PHONE_Update-002 (synthetic; To be prepared with Mobile +1 4312345678 and Phone +1 2025550199).
+C: Manage > Users > the user > Profile; the saved Mobile is +1 4312345678 and the saved Phone is +1 2025550199 (synthetic).
+I: Mobile code = United Kingdom (+44) with the Mobile number left unchanged; second run: also change Phone number to 2025550198 (synthetic) so Save is available.
+U: QA owner prepares and owns the synthetic user. Cleanup: Delete only AI_QA_TEST_PHONE_Update-002 (select the row > bulk delete > type Delete).
+S: @openuser
+S: Open the "Mobile" country code selector and select "United Kingdom"; leave the Mobile number unchanged.
+S: Check whether "Save" is available.
+S: Click "Cancel".
+S: Open the "Mobile" country code selector, select "United Kingdom", then replace the Phone number with "2025550198".
+S: Click "Save", reload the browser tab and click "Profile".
+S: Inspect the "Mobile" code and the "Phone" number.
+E: 1. After changing only the Mobile country code, "Save" is disabled.
+E: 2. After saving together with the Phone change, the Phone shows +1 2025550198.
+E: 3. NEEDS CLARIFICATION: Q-013 - the Mobile code showed +1 again after Save and reload (the code-only change was lost); BA must confirm whether a code-only change must enable Save and be saved (Device Details saves a code-only change, TC-PHONE-070).
+Src: R11, L1, B30, S3, P41 | sec 3, App P3
+AE: 1=B30; 2=B30; 3=B30,Q-013
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Save state and saved values are deterministic reads; the intended rule is unresolved.
+SR: Priority High; a user-visible change that is silently lost is a data-integrity risk, shown here without declaring a defect until BA answers.
+Q: Q-013
+CL: Delete only the case-owned user.
+X: Observed on 5.0.0.1246: code-only change = Save disabled; code change + Phone edit saved = Phone kept, Mobile reverted to +1.
+Sc: Direct impact
+
+## Medium | Functional | Verify clearing the Mobile number in Profile leaves it empty with the current default code
+R: User; AI_QA_TEST_PHONE_Clear-001 (synthetic; To be prepared with Mobile +44 7911123456 and Phone +1 2025550199).
+C: Manage > Users > the user > Profile; workspace Country Code Default = United States (+1).
+I: Mobile number cleared; code left as +44.
+U: QA owner prepares and owns the synthetic user. Cleanup: Delete only AI_QA_TEST_PHONE_Clear-001 (select the row > bulk delete > type Delete).
+S: @openuser
+S: Select the Mobile number text and delete it.
+S: Click "Save".
+S: Reload the browser tab and click "Profile".
+S: Inspect the "Mobile" field and the "Phone" field.
+E: 1. The Mobile number is empty and its code shows +1 (the current default), not +44.
+E: 2. The Phone still shows +1 2025550199.
+Src: R6, L1, B32, S3, P43 | sec 3, App P3
+AE: 1=B32; 2=B32
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Field values after reload are deterministic once the owner-prepared user exists.
+CL: Delete only the case-owned user.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Profile Mobile and Phone fields keep independent codes and numbers
+R: User; AI_QA_TEST_PHONE_Independent-001 (synthetic; To be prepared with Mobile +44 7911123456 and Phone +1 2025550199).
+C: Manage > Users > the user > Profile; workspace Country Code Default = United States (+1).
+I: None; inspect only.
+U: QA owner prepares and owns the synthetic user. Cleanup: Delete only AI_QA_TEST_PHONE_Independent-001 (select the row > bulk delete > type Delete).
+S: @openuser
+S: Inspect the "Mobile" code and number.
+S: Inspect the "Phone" code and number.
+E: 1. Mobile shows +44 and 7911123456.
+E: 2. Phone shows +1 and 2025550199; neither field copies the other's code.
+Src: R6, L1, B31, B33, S3, P41 | sec 3, App P3
+AE: 1=B31; 2=B33
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Field values are deterministic reads once the owner-prepared user exists.
+CL: None - read-only; the owner keeps the synthetic user.
+Sc: Direct impact
+
+## Medium | Validation | Verify a Mobile number that does not match the selected dial code shows a warning and Save stays available
+R: User; AI_QA_TEST_PHONE_Warn-001 (synthetic; To be prepared with Mobile +1 4312345678).
+C: Manage > Users > the user > Profile; workspace Country Code Default = United States (+1); the SMS phone-number validation setting is as found on the QA workspace (not read in the probe).
+I: Mobile code = United Kingdom (+44); Mobile number = 7911123456 (synthetic).
+U: QA owner prepares and owns the synthetic user. Do not save. Cleanup: Click "Cancel"; delete only AI_QA_TEST_PHONE_Warn-001 (select the row > bulk delete > type Delete).
+S: @openuser
+S: Open the "Mobile" country code selector and select "United Kingdom".
+S: Replace the Mobile number with "7911123456".
+S: Read the helper text under "Mobile" and check whether "Save" is available.
+S: Click "Cancel".
+E: 1. A warning "Invalid mobile number" appears under the Mobile field.
+E: 2. "Save" stays available.
+E: 3. NEEDS CLARIFICATION: Q-014 - the same warning appears for +44 7911123456 although the number looks like a UK mobile; BA must confirm the validation rule per country and whether this warning is expected for that number.
+Src: R10, B30, B31, S14, P41, P42 | sec 3, App P3
+AE: 1=B31; 2=B31; 3=B31,Q-014
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Partial
+AR: Warning text and Save state are deterministic reads; the validation rule per country is unresolved and belongs to the SMS pack.
+Q: Q-014
+CL: Cancel the edit; delete only the case-owned user.
+Sc: Direct impact
+
+@@ Manage Users - List search: the rows below contain the Users list search test cases for a saved Phone number (digits, +code, code without plus, partial digits, code and number separated by a space)
+
+## Medium | Functional | Verify the Users search finds a user by the Phone number digits
+R: User; AI_QA_TEST_PHONE_Search-001 (synthetic; To be prepared with Phone +1 2025550199).
+C: Manage > Users; the search box and the filter panel are empty.
+I: Search text = 2025550199.
+U: QA owner prepares and owns the synthetic user. Cleanup: Clear the search box; delete only AI_QA_TEST_PHONE_Search-001 (select the row > bulk delete > type Delete).
+S: @usersearch
+S: Enter "2025550199".
+S: Read the rows of the Users list.
+E: 1. AI_QA_TEST_PHONE_Search-001 is listed.
+Src: R6, B34, S3, P44, P45 | sec 3, App P3
+AE: 1=B34
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Row presence after a search is a deterministic UI check once the owner-prepared user exists.
+CL: Clear the search box; delete only the case-owned user.
+X: The search box placeholder says "mobile"; on 5.0.0.1246 the Phone value matched.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Users search finds a user by the Phone number with a leading plus and its country code
+R: User; AI_QA_TEST_PHONE_Search-001 (synthetic; To be prepared with Phone +1 2025550199).
+C: Manage > Users; the search box and the filter panel are empty.
+I: Search text = +12025550199.
+U: QA owner prepares and owns the synthetic user. Cleanup: Clear the search box; delete only AI_QA_TEST_PHONE_Search-001 (select the row > bulk delete > type Delete).
+S: @usersearch
+S: Enter "+12025550199".
+S: Read the rows of the Users list.
+E: 1. AI_QA_TEST_PHONE_Search-001 is listed.
+Src: R6, B34, S3, P45 | sec 3, App P3
+AE: 1=B34
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Row presence after a search is a deterministic UI check once the owner-prepared user exists.
+CL: Clear the search box; delete only the case-owned user.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Users search finds a user by the Phone number with the country code and no plus
+R: User; AI_QA_TEST_PHONE_Search-001 (synthetic; To be prepared with Phone +1 2025550199).
+C: Manage > Users; the search box and the filter panel are empty.
+I: Search text = 12025550199.
+U: QA owner prepares and owns the synthetic user. Cleanup: Clear the search box; delete only AI_QA_TEST_PHONE_Search-001 (select the row > bulk delete > type Delete).
+S: @usersearch
+S: Enter "12025550199".
+S: Read the rows of the Users list.
+E: 1. AI_QA_TEST_PHONE_Search-001 is listed.
+Src: R6, B34, S3, P45 | sec 3, App P3
+AE: 1=B34
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Row presence after a search is a deterministic UI check once the owner-prepared user exists.
+CL: Clear the search box; delete only the case-owned user.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Users search finds a user by part of the Phone number
+R: User; AI_QA_TEST_PHONE_Search-001 (synthetic; To be prepared with Phone +1 2025550199).
+C: Manage > Users; the search box and the filter panel are empty.
+I: Search text = 025550199.
+U: QA owner prepares and owns the synthetic user. Cleanup: Clear the search box; delete only AI_QA_TEST_PHONE_Search-001 (select the row > bulk delete > type Delete).
+S: @usersearch
+S: Enter "025550199".
+S: Read the rows of the Users list.
+E: 1. AI_QA_TEST_PHONE_Search-001 is listed.
+Src: R6, B34, S3, P45 | sec 3, App P3
+AE: 1=B34
+Ph: 3
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Yes
+AR: Row presence after a search is a deterministic UI check once the owner-prepared user exists.
+CL: Clear the search box; delete only the case-owned user.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Users search with the country code and the number separated by a space follows the approved rule
+R: User; AI_QA_TEST_PHONE_Search-001 (synthetic; To be prepared with Phone +1 2025550199).
+C: Manage > Users; the search box and the filter panel are empty.
+I: Search text = +1 2025550199 (a space between the code and the number).
+U: QA owner prepares and owns the synthetic user. Cleanup: Clear the search box; delete only AI_QA_TEST_PHONE_Search-001 (select the row > bulk delete > type Delete).
+S: @usersearch
+S: Enter "+1 2025550199".
+S: Read the Users list.
+E: 1. The list shows "No results found".
+E: 2. NEEDS CLARIFICATION: Q-015 - the same number matches without the space (TC-PHONE-063) but not with a space between the code and the number; BA must confirm whether the search must ignore the space.
+Src: R6, B34, S3, P45 | sec 3, App P3
+AE: 1=B34; 2=B34,Q-015
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: Yes
+AR: The empty result is a deterministic UI check; the intended matching rule is unresolved.
+Q: Q-015
+CL: Clear the search box; delete only the case-owned user.
+Sc: Direct impact
+
+@@ Manage Users - Export: the rows below contain the Users export test cases (Mobile and Phone cell format, filtered rows)
+
+## Medium | Export | Verify the exported Users CSV writes the Phone number with a plus and its country code
+R: User; AI_QA_TEST_PHONE_Search-001 (synthetic; To be prepared with Phone +1 2025550199).
+C: Manage > Users; the search box contains the visible user name so only the case-owned user is listed.
+I: Format = CSV.
+U: QA owner approves the download. Open only the downloaded copy in a spreadsheet viewer, then delete the local file. Cleanup: Clear the search box; delete only AI_QA_TEST_PHONE_Search-001 (select the row > bulk delete > type Delete).
+S: Click "Manage" in the application navigation.
+S: Click "Users".
+S: Enter the visible user name in the search box.
+S: Click "Import/Export", click "Export" and click "CSV".
+S: Open the downloaded users.csv in a spreadsheet viewer.
+S: Read the "Phone" cell of the case-owned row.
+E: 1. The Phone cell reads +12025550199.
+Src: R6, B35, S3, P46 | sec 3, App P3
+AE: 1=B35
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The Phone cell text is deterministic in the downloaded copy; the download needs owner approval and local file cleanup.
+CL: Delete the local download; clear the search; delete only the case-owned user.
+Sc: Direct impact
+
+## Medium | Export | Verify the exported Users CSV contains only the rows matching the active search
+R: User; AI_QA_TEST_PHONE_Search-001 (synthetic; To be prepared with Phone +1 2025550199).
+C: Manage > Users; the search box contains "vunguyen" so exactly the QA owner's own user and the case-owned user are listed (alias email vunguyen+...).
+I: Format = CSV; search text = vunguyen.
+U: QA owner approves the download. Open only the downloaded copy in a spreadsheet viewer, then delete the local file. Cleanup: Restore the search box text found before the case; delete only AI_QA_TEST_PHONE_Search-001 (select the row > bulk delete > type Delete).
+S: Click "Manage" in the application navigation.
+S: Click "Users".
+S: Enter "vunguyen" in the search box.
+S: Click "Import/Export", click "Export" and click "CSV".
+S: Open the downloaded users.csv in a spreadsheet viewer.
+S: Count the data rows and read the "Name" cells.
+E: 1. The file has the columns Name, Username, Email, Tags, Title, Mobile, Phone, Status, Last Session and Created.
+E: 2. The file has one data row per user listed under the active search (two rows), not one row per workspace user.
+Src: R6, B35, S3, P46 | sec 3, App P3
+AE: 1=B35; 2=B35
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Row count and header are deterministic in the downloaded copy; the download needs owner approval and local file cleanup.
+CL: Delete the local download; restore the search text; delete only the case-owned user.
+Sc: Direct impact
+
+@@ Device Details - Mobile Number save: the rows below contain the Device Details save test cases (save a number, code-only update, number already in use)
+
+## Medium | Functional | Verify a saved Device Mobile Number keeps its code and number after reload
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack).
+C: Manage > Devices > the fixture > Overview > Device Details; workspace Country Code Default = United States (+1); Device Mobile Number is empty.
+I: Device Mobile Number = 2025550177 with code +1 (synthetic; not used by another device).
+U: QA owner authorizes editing the fixture. Cleanup: clear the number and click "Save"; reload and verify the field is empty.
+S: @devdetails
+S: Type "2025550177" in "Device Mobile Number" (keep the code +1).
+S: Click "Save".
+S: Reload the browser tab and expand "Device Details".
+S: Inspect "Device Mobile Number".
+E: 1. The field shows +1 and 2025550177 after the reload.
+Src: R6, L1, B37, S7, P48 | sec 3, App P3
+AE: 1=B37
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: The saved value is a deterministic read; the shared fixture must be restored.
+CL: Clear the number and Save; the device edit audit entries remain.
+Sc: Direct impact
+
+## High | Functional | Verify changing only the Device Mobile Number country code is saved and survives reload
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack; saved Device Mobile Number +1 2025550177).
+C: Manage > Devices > the fixture > Overview > Device Details; the saved Device Mobile Number is +1 2025550177.
+I: Device Mobile Number code = United Kingdom (+44); the number text is left unchanged.
+U: QA owner authorizes editing the fixture. Cleanup: clear the number and click "Save"; reload and verify the field is empty.
+S: @devdetails
+S: Open the "Device Mobile Number" country code selector and select "United Kingdom"; leave the number unchanged.
+S: Check that "Save" is available and click "Save".
+S: Reload the browser tab and expand "Device Details".
+S: Inspect "Device Mobile Number".
+E: 1. "Save" is available after changing only the code.
+E: 2. After the reload the field shows +44 and 2025550177.
+Src: R6, L1, B37, S7, P48 | sec 3, App P3
+AE: 1=B37; 2=B37
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Save state and saved value are deterministic reads; the shared fixture must be restored.
+SR: Priority High; a code-only change must be saved on the device (contrast with the User profile, TC-PHONE-058).
+CL: Clear the number and Save; the device edit audit entries remain.
+X: The same page also shows a "Warning - Invalid mobile number." helper for +44 2025550177 (see Q-014).
+Sc: Direct impact
+
+## Medium | Validation | Verify a Device Mobile Number already used by another device is rejected
+R: Device; AI_QA_TEST_DEVSET_LISTSEARCH_101 (existing QA Smartphone fixture from the Spec Pack). Device; a second device whose Device Mobile Number is +1 2025550101 (To be prepared by the owner; the number was reported in use on 5.0.0.1246).
+C: Manage > Devices > the fixture > Overview > Device Details; Device Mobile Number is empty.
+I: Device Mobile Number = 2025550101 with code +1 (synthetic; saved on the second device).
+U: QA owner prepares the second device and its number. Do not save. Cleanup: click "Cancel" on the Device Details form.
+S: @devdetails
+S: Type "2025550101" in "Device Mobile Number" (keep the code +1).
+S: Read the helper text under the field and check whether "Save" is available.
+S: Click "Cancel".
+E: 1. The helper text "The Device Mobile Number is already in use." appears.
+E: 2. "Save" is disabled.
+Src: R11, B36, S7, P47 | sec 3, App P3
+AE: 1=B36; 2=B36
+Ph: 4
+B: O
+DS: Defined
+Rd: Setup pending
+AS: Partial
+AR: Helper text and Save state are deterministic reads once the second device with that number is prepared.
+CL: Cancel the form; nothing is saved.
+Sc: Direct impact
+
+@@ Mobile Number defaults - Canada and Jersey: the rows below contain the selected-country test cases for a shared dial code (the country ticked in the country selector follows the saved default)
+
+## Medium | Functional | Verify New Smartphone ticks Canada when the workspace default is Canada
+R: Not applicable - read-only creation form check.
+C: Manage > Devices > New Smartphone; workspace Country Code Default = Canada (+1), saved before this case.
+I: None; inspect the country selector only.
+U: QA owner authorizes the setting change in the isolated blank workspace. Cleanup: Cancel the dialog; restore Country Code Default = United States (+1) and verify the United States option is selected after reload.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the add (+) button and click "Smartphone".
+S: Open the "Device Mobile Number" country code selector.
+S: Inspect the ticked country, press Escape and click "Cancel".
+E: 1. The Device Mobile Number code shows +1.
+E: 2. Canada is the ticked country in the selector, not United States.
+Src: R6, R5, L2, B7, B38, S5, P50 | sec 3, App P3
+AE: 1=B38; 2=B38
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The ticked option is a deterministic UI read once the default is Canada.
+CL: Restore Country Code Default = United States (+1) and re-read it after reload.
+Sc: Direct impact
+
+## Medium | Functional | Verify the Broadcast Events recipient Mobile Number ticks Canada when the workspace default is Canada
+R: Not applicable - read-only pre-send form check.
+C: Broadcast Events > Create > Recipients; workspace Country Code Default = Canada (+1), saved before this case; no recipient has been entered.
+I: None; inspect the country selector only.
+U: QA owner authorizes the setting change in the isolated blank workspace. Stop before entering a recipient or dispatching a Broadcast Event. Cleanup: Cancel the Create dialog; restore Country Code Default = United States (+1) and verify the United States option is selected after reload.
+S: Click "Broadcast Events" in the application navigation.
+S: Click "Create".
+S: Select a Category and a Priority and click "Next" to open "Recipients".
+S: Open the "Mobile Number" country code selector.
+S: Inspect the ticked country, press Escape and click "Cancel".
+E: 1. The Mobile Number code shows +1.
+E: 2. Canada is the ticked country in the selector, not United States.
+Src: R6, R5, L2, B7, B38, S18, P50 | sec 3, App P3
+AE: 1=B38; 2=B38
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The ticked option is a deterministic UI read once the default is Canada.
+CL: Restore Country Code Default = United States (+1) and re-read it after reload.
+Sc: Direct impact
+
+## Medium | Functional | Verify New Smartphone ticks Jersey when the workspace default is Jersey
+R: Not applicable - read-only creation form check.
+C: Manage > Devices > New Smartphone; workspace Country Code Default = Jersey (+44), saved before this case.
+I: None; inspect the country selector only.
+U: QA owner authorizes the setting change in the isolated blank workspace. Cleanup: Cancel the dialog; restore Country Code Default = United States (+1) and verify the United States option is selected after reload.
+S: Click "Manage" in the application navigation.
+S: Click "Devices".
+S: Click the add (+) button and click "Smartphone".
+S: Open the "Device Mobile Number" country code selector.
+S: Inspect the ticked country, press Escape and click "Cancel".
+E: 1. The Device Mobile Number code shows +44.
+E: 2. Jersey is the ticked country in the selector, not United Kingdom, Guernsey or Isle of Man.
+Src: R6, R5, L2, B29, B39, S5, P51 | sec 3, App P3
+AE: 1=B39; 2=B39
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The ticked option is a deterministic UI read once the default is Jersey.
+CL: Restore Country Code Default = United States (+1) and re-read it after reload.
+Sc: Direct impact
+
+## Medium | Functional | Verify New User Mobile ticks Jersey when the workspace default is Jersey
+R: Not applicable - read-only creation form check.
+C: Manage > Users > Invite User (New User); workspace Country Code Default = Jersey (+44), saved before this case.
+I: None; inspect the country selector only.
+U: QA owner authorizes the setting change in the isolated blank workspace. Do not enter data or send an invitation. Cleanup: Cancel the dialog; restore Country Code Default = United States (+1) and verify the United States option is selected after reload.
+S: Click "Manage" in the application navigation.
+S: Click "Users".
+S: Click the "Invite User" (+) button.
+S: Open the "Mobile" country code selector.
+S: Inspect the ticked country, press Escape and click "Cancel".
+E: 1. The Mobile code shows +44.
+E: 2. Jersey is the ticked country in the selector, not United Kingdom, Guernsey or Isle of Man.
+Src: R6, R5, L2, B29, B39, S2, P51 | sec 3, App P3
+AE: 1=B39; 2=B39
+Ph: 3
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: The ticked option is a deterministic UI read once the default is Jersey.
+CL: Restore Country Code Default = United States (+1) and re-read it after reload.
+Sc: Direct impact

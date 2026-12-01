@@ -1856,6 +1856,8 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	678	Downstream observations — 2
 Reports/SpecPacks/Devices_Settings_SpecPack.md	690	Synthetic-location follow-up — 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack.md	702	Camera Map and report follow-up — 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack.md	711	Knowledge-guided follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack.md	721	Naming and Spaces create follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack.md	730	Spaces create with Require Off — 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	1	Device Settings Spec Pack refresh — partial, 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	5	Scope from current qa-specpack-author skill
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	8	Live ADO read, 2026-12-01
@@ -2224,23 +2226,24 @@ Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	136	7. Known bugs (all 46 Clos
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	139	Defaults verification 2026-11-19 (rule default-values-fresh-item)
 Reports/SpecPacks/NSR_Claude/360Plus_Note_Submitted_Rule_Open_Questions_NSR.md	3	Open Questions — Note Submitted rule (Story 161200)
 Reports/SpecPacks/PHONE_Claude/PHONE_Open_Questions_Round2.md	1	TC-PHONE Round 2 - Open Questions (added cases 037-055)
+Reports/SpecPacks/PHONE_Claude/PHONE_Open_Questions_Round2.md	16	Round 3 additions (cases 056-075)
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	1	Spec Pack: Workspace Settings > General > Phone Numbers
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	26	1. Requirement baseline
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	41	2. UI inventory
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	53	2B. Impacted areas
 Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	76	3. Behavior
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	109	3B. CRUD matrix
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	122	4. Business logic and rules
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	131	5. UX / layout
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	134	6. Open questions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	150	7. Known bugs / exclusions
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	161	8. Coverage checklist
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	164	9. Test case candidates
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	190	10. QA knowledge
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	201	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	220	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
-Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	251	Knowledge delta
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	119	3B. CRUD matrix
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	132	4. Business logic and rules
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	141	5. UX / layout
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	144	6. Open questions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	163	7. Known bugs / exclusions
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	174	8. Coverage checklist
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	177	9. Test case candidates
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	203	10. QA knowledge
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	214	Appendix P: probe log (2026-11-30, build 5.0.0.1246)
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	233	Appendix P2: probe log vòng 2 (2026-12-01, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1246 đọc lại Avatar > About, user: "dùng site chung này, không cần Emitter, Receiver, Sensor Kit")
+Reports/SpecPacks/Phone_Numbers_Settings_SpecPack.md	276	Knowledge delta
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)

@@ -102,6 +102,16 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất; **đọc lại l
 | B25 | Broadcast Events > Create > Recipients > Mobile Number | Setting US rồi Vietnam | "+1" rồi "+84". Gõ số rồi **Tab** mới thành chip ("+84900000012"); Enter và dấu phẩy không thêm chip. Draft lưu 1 recipient, mở lại sau khi setting về +1 vẫn "+84900000012" (Type Mobile Number) | R6 | [UI 1246 QA] |
 | B26 | User > Profile > Mobile, Phone sau khi đổi setting | U1 tạo khi setting Vietnam, Mobile "+84 900000011"; setting về US | Mobile giữ "+84 900000011"; ô Phone (trống) hiện "+1" theo setting hiện tại | L1 | [UI 1246 QA] |
 | B27 | Warrant và Rule: chip recipient đã lưu rồi đổi setting | Chip "+84900000013" (Warrant) và "+84900000014" (Rule, Save but Don't Activate); setting về US | Chip giữ nguyên; ô Mobile Number mới hiện "+1" | L1 | [UI 1246 QA] |
+| B30 | User > Profile > Mobile: số bắt đầu bằng chữ số của mã khác ("4312345678", mã +1), rồi chỉ đổi mã (số giữ nguyên) | Setting US | Tạo user: danh sách "+14312345678", Profile "+1 4312345678" (mã không bị đổi theo 2 chữ số đầu, bug 157085/103434). Sau đó chỉ đổi mã sang +44: **Save bị disabled**; nếu Save cùng thay đổi khác (Phone) thì Phone được lưu còn Mobile quay về +1 (mất thay đổi mã) | R11 | [UI 1246 QA], Q13 |
+| B31 | User > Profile: đổi cả mã và số | +44 và 7911123456 | Save được, reload giữ "+44 7911123456"; hiện cảnh báo "Warning - Invalid mobile number" dưới ô Mobile nhưng Save vẫn bật | R6 | [UI 1246 QA], Q14 |
+| B32 | User > Profile: xoá số Mobile rồi Save | Mã +44 | Reload: Mobile trống, mã hiện +1 (mặc định hiện tại); Phone giữ nguyên | L1 | [UI 1246 QA] |
+| B33 | User > Profile: Mobile và Phone độc lập | Mobile +44 7911123456, Phone +1 2025550199 | Mỗi ô giữ mã và số riêng; danh sách hiện Phone "+12025550199" | L1 | [UI 1246 QA] |
+| B34 | Users list: tìm theo số Phone | 2025550199 | Khớp với "2025550199", "+12025550199", "12025550199", "025550199"; **không** khớp "+1 2025550199" (có dấu cách, "No results found", Q15). Ô tìm kiếm ghi "mobile" nhưng khớp được Phone | R6 | [UI 1246 QA], Q15 |
+| B35 | Users > Import/Export > Export > CSV | Search "vunguyen" (2 user) | users.csv chỉ có các dòng đang lọc (2 dòng); cột Name, Username, Email, Tags, Title, Mobile, Phone, Status, Last Session, Created; Phone ghi "+12025550199" | R6 | [UI 1246 QA] |
+| B36 | Device Details: số đã dùng ở device khác | Mobile +1 2025550101 | Helper "The Device Mobile Number is already in use." và Save disabled; số khác (2025550177) lưu được | R11 | [UI 1246 QA] |
+| B37 | Device Details: đổi riêng mã (số giữ nguyên) | +1 → +44, số 2025550177 | Save **bật**; reload giữ "+44 2025550177" (khác User > Profile B30); cảnh báo "Invalid mobile number" cũng hiện | R6 | [UI 1246 QA], Q13 |
+| B38 | Setting Canada: nước được tick | Canada +1 | New Smartphone và Broadcast Recipients tick **Canada** (không phải United States) | R5, L2 | [UI 1246 QA] |
+| B39 | Setting Jersey: nước được tick | Jersey +44 | New Smartphone và New User tick **Jersey** (không phải United Kingdom) | R5, L2 | [UI 1246 QA] |
 | B29 | Setting: Save một nước thuộc mã dùng chung ngoài +1, reload | Jersey (+44), Christmas Island (+61), Saint Martin (+590), từng lần Save rồi reload | Ô hiện "+44" / "+61" / "+590" và dropdown tick đúng nước đã lưu (Jersey, Christmas Island, Saint Martin), không rơi về nước đầu bảng (United Kingdom, Australia, Guadeloupe) | R5, L2 | [UI 1246 QA] |
 | B28 | User Mobile "+1": nước được chọn khi mở lại | U2 lưu khi setting US; U3 lưu khi setting Canada (cùng mã +1); mở lại khi setting Canada | Cả hai tick **United States +1**: số lưu chỉ giữ mã, không giữ nước đã chọn; chọn Canada trong form rồi Save không giữ được Canada (Q11) | L2 | [UI 1246 QA] |
 | B21 | New Rule > Recipients > Mobile Number | Setting Vietnam; trigger Route | "+84"; trigger đã có rule dùng điều kiện (SOS, Check-in...) bị khoá "Conditions in use are disabled", route đã dùng cũng bị khoá | R6 | [UI 1246 QA] |
@@ -142,6 +152,9 @@ Không đo trong vòng này. Pack Encryption Key P21 đã đo: panel Phone Numbe
 | Q6 | Mã trùng nhiều nước (+1 x5, +44 x4...): chỉ hiện "+1" làm user không biết đang chọn nước nào. R5 (2023) giữ nguyên quyết định này? | R5, U4 | BA | |
 | Q7 | Trang Create Account có theo setting không (153179 đóng với ghi chú "known issue")? | R10, S11 | BA | |
 | Q8 | Workspace mới tạo hoàn toàn có default United States +1 trên mọi workspace type? | R4, CRUD Create | BA / probe khi có workspace mới | |
+| Q13 | User > Profile: đổi riêng mã Mobile (số giữ nguyên) làm Save bị disabled, và nếu Save cùng thay đổi khác thì mã bị mất (về +1); Device Details cho lưu thay đổi chỉ-mã. Hành vi nào đúng? | B30, B37 | BA, 2026-12-01 | |
+| Q14 | Cảnh báo "Invalid mobile number" hiện cho +44 7911123456 (và +44 2025550177 trên device) dù Save vẫn bật. Quy tắc validation theo nước là gì, có đúng cho số UK này? (thuộc pack SMS) | B31, B37 | BA, 2026-12-01 | |
+| Q15 | Tìm Users theo "+1 2025550199" (có dấu cách giữa mã và số) cho "No results found", trong khi "+12025550199" khớp. Có cần bỏ qua dấu cách? | B34 | BA, 2026-12-01 | |
 | Q12 | Mã dùng chung ngoài +1 (+44: Guernsey, Isle of Man, Jersey, United Kingdom; +61: Australia, Christmas Island, Cocos Islands; +590: Guadeloupe, Saint Barthélemy, Saint Martin): Save một nước (ví dụ Jersey) rồi reload thì dropdown phải tick đúng nước đã lưu như +1 Canada (B7)? Lần đầu lệnh Save bị hệ thống chặn; sau khi user cho phép (2026-12-01) đã probe. | B7, L2, U4 | BA, 2026-12-01 | ANSWERED-OBS 2026-12-01 (B29, P36-P39): Jersey, Christmas Island, Saint Martin đều được giữ sau reload; BA chỉ cần xác nhận đó là mong muốn |
 | Q11 | Số "+1" lưu không giữ nước (Canada mở lại thành United States, B28). Đây có phải hành vi mong muốn khi setting lưu theo nước (L2) nhưng số chỉ lưu mã? Có ảnh hưởng validation SMS theo nước (Canada khác US)? | B28, L2 | BA, 2026-12-01 | |
 | Q10 | Import users: số không có mã quốc gia (ví dụ "900000003") được lưu thành "+900000003", không dùng Country Code Default. Hành vi này đúng hay import phải áp mã mặc định / báo lỗi? | S12, B23 | BA, 2026-12-01 | |
@@ -246,6 +259,18 @@ Display ✔ · Default (blank United States) ✔ một phần · Valid input (ch
 | P37 | QA: Save Christmas Island, reload, mở dropdown | "+61", tick Christmas Island | B29, Q12 |
 | P38 | QA: Save Saint Martin, reload, mở dropdown | "+590", tick Saint Martin | B29, Q12 |
 | P39 | QA: Save United States (khôi phục), reload, mở dropdown | "+1", tick United States, không Save | cleanup |
+| P40 | QA vòng 3 (user: "làm tất cả", 2026-12-01), setting US: Invite User R3A (AD off, không gửi mail) Mobile +1 4312345678 | Danh sách "+14312345678", Profile "+1 4312345678" | B30 |
+| P41 | Profile R3A: đổi mã Mobile sang +44 (số giữ nguyên) + nhập Phone 2025550199, Save, reload | Phone "+1 2025550199" lưu, Mobile về "+1 4312345678"; lần sau chỉ đổi mã: Save disabled | B30, Q13 |
+| P42 | Profile R3A: +44 và số 7911123456, Save, reload | "+44 7911123456" giữ; cảnh báo Invalid mobile number | B31, Q14 |
+| P43 | Profile R3A: xoá số Mobile, Save, reload | Trống, mã +1, Phone giữ | B32 |
+| P44 | Danh sách Users, cột Phone | "+12025550199" | B33 |
+| P45 | Tìm "2025550199", "+12025550199", "12025550199", "+1 2025550199", "025550199" | 4 khớp, "+1 2025550199" không khớp | B34, Q15 |
+| P46 | Export CSV (users.csv 678 byte, đọc từ bản copy rồi xoá) | 2 dòng đang lọc, Phone "+12025550199" | B35 |
+| P47 | Device Details fixture 141867: gõ +1 2025550101 | "already in use", Save disabled | B36 |
+| P48 | Device Details: lưu +1 2025550177; reload; đổi mã sang +44 (Save bật), lưu, reload | "+44 2025550177" | B37 |
+| P49 | Device Details: xoá số, Save, reload | Trống, mã +1, Carrier trống | cleanup |
+| P50 | Setting Canada: New Smartphone, Broadcast Recipients, mở dropdown (Cancel) | Tick Canada +1 | B38 |
+| P51 | Setting Jersey: New Smartphone, New User (Cancel); khôi phục United States, reload, tick | Tick Jersey +44; khôi phục xong | B39, cleanup |
 | P35 | Xoá Warrant, Rule, Draft, U1, U2, U3 (mỗi cái đúng bản của tôi); khôi phục United States Save, reload, tick | Dọn xong | cleanup |
 
 ## Knowledge delta
