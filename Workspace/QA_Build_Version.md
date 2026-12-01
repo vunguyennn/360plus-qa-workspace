@@ -135,3 +135,25 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-01: 5.0.0.1248 (Claude, Avatar > About, qaweb360plus.360awareqa.com; Alerts Settings Spec Pack round 3 re-probe; Vu Nguyen Testing' User 23).
 - 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; Questionnaire authoring and History export; Vu Nguyen (Test)).
 - 2026-12-01: 5.0.0.1246 (Codex, Avatar > About, qa360web1.360awaredemo.com; export CSV, Questionnaire draft and measured dialogs; Vu Nguyen (Test)).
+
+- 2026-12-01: 5.0.0.1249 — Route regression, Avatar > About.
+
+- 2026-12-01: 5.0.0.1246 — Route regression, demo qa360web1, Avatar > About.
+
+- 2026-12-01: 5.0.0.1246 — continued Route regression on demo, Avatar > About.
+
+- 2026-12-01: 5.0.0.1246 — Route remaining coverage, demo, Avatar > About.
+
+- 2026-12-01: 5.0.0.1246 — Route continued regression on demo, Avatar > About.
+
+- 2026-12-01: 5.0.0.1250 — Device Settings Spec Pack; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings Spec Pack; vublankv40, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings continuation; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings A/B continuation; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Encryption Key Spec Pack review vs skill 2026-12-01; vublankv40, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings downstream continuation; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings downstream continuation; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings Map downstream; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings follow-up Map and Reports; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Media Player Spec Pack refresh; QA, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings camera popup follow-up; QA, Avatar > About.

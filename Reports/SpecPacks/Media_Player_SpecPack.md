@@ -6,12 +6,12 @@
 |---|---|
 | Owner | Claude (QA) |
 | Reviewer | Vu Nguyen |
-| Date | 2026-11-30 |
-| Build (Avatar > About) | 5.0.0.1240 trên cả QA và blank (ghi trong `Workspace\QA_Build_Version.md`) |
+| Date | 2026-11-30 (vòng 1-2, build 1240); **làm mới 2026-12-01 (build 1250, mục 2F)** |
+| Build (Avatar > About) | 5.0.0.1240 (vòng 1-2) và **5.0.0.1250 trên cả QA và blank (làm mới 2026-12-01)**; ghi trong `Workspace\QA_Build_Version.md` |
 | Environment | QA https://qaweb360plus.360awareqa.com/ (chỉ đọc + toggle cục bộ rồi Cancel) và workspace trống https://vublankv40.360awareqa.com/ (Save thật, đã khôi phục Off và đọc lại sau reload) |
 | Account / role used | "Vu Nguyen Testing User 23" (Audit ghi username tài khoản QA mặc định) |
 | Related ADO items | Story 102530 "KMI-11032 Settings > General > Media Player"; Task 102531 (FE), 102532 (BE), 103378 (Change Requests); Bug 102572, 104824, 158885; nền WebRTC: Story 96974, Task 101670/101671, Bug 102618, 102647, 161084, 161115 |
-| Status | Draft vòng 1, chờ Vu Nguyen review. Còn NOT PROBED: tác động lên player (không có camera/stream live), role không có quyền Settings, SRA/Track/Collect/AFP |
+| Status | Làm mới 2026-12-01 trên build 1250: quét bundle tìm mọi surface dùng cờ WebRTC (mục 2F), đọc lại panel + CRUD Save trên blank + Audit, ADO đọc live. Còn NOT PROBED: tác động lên player (QA và blank không có nguồn stream live), role không có quyền Settings. Workspace type khác 360 Plus và Emitter/Receiver/Sensor Kit, fr/ar: OUT OF SCOPE (user rule 2026-12-01) |
 | Suggested ID prefix | TC-MEDIA- |
 | Attached files | Ảnh panel QA (chỉ trong phiên, chưa lưu vào Evidence) |
 
@@ -20,8 +20,8 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed, t
 
 ## 0. Scope
 - Panel **Media Player** (một switch "Ultra Low Latency") trong Settings > General và các nơi dùng nó: player live của camera/device/collect (WebRTC khi On, HLS khi Off), Live Link, Audit.
-- Workspace types theo task: AFP, 360 Plus, Protect, Track, Collect, SRA [REQ ADO 102531]. Pack Devices B63 thấy panel Media Player trên QASRA (build 1224) [UI 1224].
-- Ngoài phạm vi: chất lượng/độ trễ stream đo bằng đồng hồ (cần nguồn camera live), cấu hình Wowza server.
+- Workspace types theo task: AFP, 360 Plus, Protect, Track, Collect, SRA [REQ ADO 102531]. **Chỉ probe 360 Plus** (user rule 2026-12-01); các loại khác chỉ là lịch sử nguồn (Pack Devices B63 thấy panel trên QASRA, build 1224), không có case.
+- Ngoài phạm vi: chất lượng/độ trễ stream đo bằng đồng hồ (cần nguồn camera live), cấu hình Wowza server; Emitter/Receiver/Sensor Kit và UI fr/ar (OUT OF SCOPE, user rule 2026-12-01).
 
 ## 1. Requirement baseline
 | ID | Statement | Source | Tag |
@@ -57,7 +57,15 @@ Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed, t
 | S8 | Dashboard widget Camera Stream, Map, Controller (nhiều stream) | Player nhúng | NOT PROBED | 103548 (New) | C |
 | S9 | Browser: Firefox (HLS only) / Safari / iOS | Fallback | NOT PROBED | 101670, 101671 | D |
 | S10 | Security Roles (ai thấy/sửa Settings > General) | Quyền | NOT PROBED (cần tài khoản role giới hạn, skill qa-role-permission-probe) | — | E |
-| S11 | Workspace SRA/Track/Collect/AFP | Panel có mặt | Một phần: QASRA có panel (pack Devices B63, 1224); giá trị không đọc | 104850 | E |
+| S11 | Workspace SRA/Track/Collect/AFP/Protect | Panel có mặt | **OUT OF SCOPE (user rule 2026-12-01)**: chỉ probe 360 Plus; bỏ khỏi candidate. (Lịch sử: QASRA có panel, pack Devices B63, 1224) | 104850 | — |
+| S12 | Collects: Grid / List / Map / Split, Latest Collects, Collects Gallery (bundle: se-collects-main-grid, se-collects-grid-view, se-latest-collects, se-collects-gallery, se-lazy-latest-collects) | Thumbnail + phát collect; chunk có cờ enableWebRTC | **Đã probe** QA 1250 (2F-P13): trang Grid có collect video + audio; mở collect video 23161 phát **mp4 qua vg-player** (không có media-stream-player/WebRTC) khi switch **On**. Live: NOT PROBED | 102053, 102570 | C |
+| S13 | Collect View (se-collect-view, se-lazy-collect-view) | Player của collect | **Đã probe** QA 1250 (P13): collect đã ghi = `<video>` mp4, không đổi theo switch (chưa đối chiếu Off: không Save trên QA). Player live trong view: NOT PROBED (cần collect đang live) | 102618, 102647 | C |
+| S14 | Manage > Devices > Camera > Overview (se-camera) | Player live, nút ghi/link/chụp | **Đã xem** QA 1250 (P14): camera `AI_QA_TEST_DS_MAP_A` (QA chỉ còn 1 camera, 0 smartphone/smartwatch/tracker): "Waiting for stream to start.", 1 `<video>`, không có nguồn live (thử: camera duy nhất, danh sách thiết bị loại khác = 0) | 158885, 161084, 161115 | C |
+| S15 | Device status info, devices widget, latest collects in device (se-device-status-info, se-devices-widget, latest-collects-in-device) | Panel Latest Collects trên Device Overview + widget | Đã thấy "Latest Collects: No collects" trên camera P14; phát live NOT PROBED | 102618 | C |
+| S16 | Dashboards: custom grid, fullscreen view, split view, Camera List widget (se-custom-grid-dashboard, se-fullscreen-view-dashboard, se-split-view-dashboard, ts-camera-list-widget) | Player nhúng (nhiều stream) | NOT PROBED: cần camera live + dashboard có widget camera (bundle xác nhận chunk có enableWebRTC) | 103548 (New) | C |
+| S17 | Map: playback (se-map-playback, app-device-playback-scrubber), Controller/C2 widget (se-c2-widget, se-c2-control, general-controller) | Playback/control stream trên bản đồ | NOT PROBED: cần stream live. Chunk `se-shared-map-sra`, `sra-controller` thuộc SRA: OUT OF SCOPE | 103548 | C |
+| S18 | Home widgets: Recent Collects, Recent Devices (ts-recent-collects-widget, ts-recent-devices-widget) | Thumbnail/mở collect, chunk mang cờ enableWebRTC | NOT PROBED (chỉ chunk-level, chưa mở widget) | — | C |
+| S19 | Setting key `enableWebRTC` trong org settings (bundle: store/model chunk + PatchOrgSetting) | Nguồn giá trị cho mọi player; cùng bundle có `wowzaWebrtcUrl`, `wowzaDisplayUrl` | Đã xác nhận ở P6 (POST PatchOrgSetting key enableWebRTC value false → 204). Việc player đọc `playerMode` = WebRTC/HLS từ cờ này là suy luận từ bundle [GUESS], cần Dev xác nhận (Q10) | 104850 | A |
 
 ## 3. Behavior
 | ID | Action | Precondition | Result | Req | Tag |
@@ -114,6 +122,7 @@ Chưa so sánh với panel anh em / Figma: layout chưa đánh giá PASS/FAIL.
 | Q7 | Role nào được xem/sửa panel này; role chỉ đọc thấy switch disabled hay ẩn? | S10 | BA | |
 | Q8 | Tester manual nhìn vào đâu để biết player đang dùng WebRTC hay HLS? | S3-S9 (TC-MEDIA-018..020) | BA/Dev, 2026-11-30 | |
 | Q9 | Player của Live Link (stream chia sẻ) có theo switch này không? | S7 (TC-MEDIA-021) | BA/Dev, 2026-11-30 | |
+| Q10 | Cờ `enableWebRTC` được những màn nào đọc để chọn player (bundle liệt kê 26 chunk: Collects, Collect View, Camera, Device widgets, Dashboards, Map playback, C2, Home widgets); khi Off mọi màn đều HLS và khi On mọi màn đều WebRTC (kể cả collect đã ghi, vốn phát mp4 qua vg-player)? | S12-S19 | Dev, 2026-12-01 | |
 
 **Trả lời vòng probe 2 (2026-11-30, blank, build 1240, mục 2E):** Q1 ANSWERED-OBS (P6) · Q2 giữ OPEN, hành vi đã quan sát (B6, B7), cảnh báo chưa lưu cần BA · Q4 ANSWERED-OBS (P8: 6/6 Save có dòng Audit, B11 không lặp lại) · Q5 phần thành công ANSWERED-OBS không toast (P7), có cần toast hay không vẫn hỏi BA; phần lỗi NOT PROBED (P9).
 
@@ -129,7 +138,9 @@ Workbook Round 1: `Reports\SpecPacks\MEDIA_Claude\TC-MEDIA_Media_Player_Test_Cas
 | 107165, 103451, 102175, 103415, 103548 | **New** (từ 2022-2024) | Màn đen/nhấp nháy khi WebRTC, resume sau mất Wi-Fi, thumbnail audio, 2 stream HLS | Cần hỏi lead: còn hiệu lực không |
 
 ## 8. Coverage checklist
-Display ✔ · Default (blank Off) ✔ · Save then reload ✔ · Cancel ✔ · Dirty + navigate ✔ · Audit ✔ (một lần thiếu, Q4) · Permission ✘ · Workspace types ✘ (một phần) · Player per surface ✘ · Browser ✘ · Error state ✘ · Layout so sánh ✘.
+Display ✔ (lại ở 1250) · Default (blank Off) ✔ (lại ở 1250) · Save then reload ✔ (lại ở 1250) · Cancel ✔ (lại ở 1250) · Dirty + navigate ✔ (1240) · Audit ✔ (1250: 2/2 Save có dòng; lần thiếu ở 1240 B11 không lặp lại, Q4) · Permission ✘ · Workspace types khác 360 Plus: OUT OF SCOPE · Player per surface ✘ (NOT PROBED: không có nguồn live) · Browser ✘ · Error state ✘ · Layout so sánh ✘.
+Surfaces found by bundle scan vs probed: bundle (1300/1364 chunk đã quét, 26 chunk chứa enableWebRTC/webrtc/ultraLowLatency) → 8 nhóm consumer (S12-S19); **đã mở**: S12, S13, S14 (không có live), S15 (Latest Collects trống); **chưa mở**: S16, S17, S18; cả 8 phần phát live NOT PROBED vì QA và blank không có nguồn stream (thử: camera duy nhất của QA đang "Waiting for stream to start.", đếm thiết bị loại khác = 0, blank không có thiết bị).
+Saved-then-setting-changed probed per surface (A, B, shared-code C): **không áp dụng**, switch này không lưu giá trị dẫn xuất vào bản ghi (chỉ chọn player lúc phát); tương đương = mở lại player sau đổi switch: NOT PROBED (cần live, S12-S18).
 
 ## 9. Test case candidates
 | TC ID | Title | Links | Type | Priority |
@@ -148,7 +159,9 @@ Display ✔ · Default (blank Off) ✔ · Save then reload ✔ · Cancel ✔ · 
 | TC-MEDIA-012 | Firefox: luôn HLS dù On | R6, S9 | Manual (cần stream live; ngoài phạm vi automation) | Medium |
 | TC-MEDIA-013 | Live Link stream theo giá trị switch | S7 | Manual (cần device; ngoài phạm vi automation) | Medium |
 | TC-MEDIA-014 | Role không có quyền Settings không sửa được | S10, Q7 | Manual | Medium |
-| TC-MEDIA-015 | Panel có trên SRA/Track/Collect/AFP và giá trị độc lập theo workspace | S11, L1 | Manual | Low |
+| TC-MEDIA-015 | ~~Panel có trên SRA/Track/Collect/AFP~~ **Bỏ/chuyển**: workspace type khác 360 Plus OUT OF SCOPE (user rule 2026-12-01); giữ ý "giá trị theo workspace" bằng QA (On) so với blank (Off) cùng 360 Plus | S11, L1 | Manual | Low |
+| (mới, 2026-12-01) | Mỗi surface consumer S12-S18 (Collects, Collect View, Camera Overview, Device widgets, Dashboards, Map/C2, Home widgets) dùng player đúng theo switch On/Off | S12-S19, Q10 | Manual (cần stream live) | High |
+| (mới, 2026-12-01) | Collect đã ghi (mp4) phát bình thường khi switch On và Off | S12, S13 (P13) | Auto UI | Medium |
 
 ## 10. QA knowledge
 | ID | Kind | Content | Source / date |
@@ -179,7 +192,20 @@ Display ✔ · Default (blank Off) ✔ · Save then reload ✔ · Cancel ✔ · 
 | P10 | Khôi phục: Save On → Off lúc 2:45 AM, reload, đọc lại | **Off** (giống giá trị gốc) | — |
 | P11 | Q2 không probe lại; giữ kết quả B6, B7 (QA, cùng build): không cảnh báo, thay đổi bị mất | Đây là ứng viên lỗi (mất dữ liệu không báo), không đưa vào Expected; chờ BA | Q2 |
 
+## 2F. Làm mới 2026-12-01 (build 5.0.0.1250, QA + blank vublankv40)
+| ID | Hành động | Kết quả | Tag |
+|---|---|---|---|
+| P12 | Build: Avatar > About trên QA và blank | **5.0.0.1250** cả hai (pack cũ 1240) | [UI 1250] |
+| P13 | QA > Settings > General: inventory + i18n; switch On; toggle cục bộ rồi Cancel (đọc lại On). Collects Grid; mở collect video đã ghi | 9 panel, Media Player thứ 5, đóng. data-testid panel + webrtc-toggle giữ nguyên; Save/Cancel chỉ hiện khi dirty, Save enabled; 3 key i18n giữ nguyên. Toggle đi 2 lần (về giá trị cũ) vẫn dirty (khớp B4). Collect đã ghi phát bằng `<video>` mp4 qua vg-player, không có media-stream-player | [UI 1250] |
+| P14 | QA > Manage > Devices > camera duy nhất (đếm: Cameras 1, các loại khác 0) > Overview | "Waiting for stream to start.", Latest Collects "No collects", tab Overview/Setup/Collects. Không có nguồn live | [UI 1250] |
+| P15 | Quét bundle (read-only GET JS đã tải, 1300/1364 chunk): chunk chứa enableWebRTC/webrtc/ultraLowLatency | 26 chunk: model/store cờ, Collects grid/gallery/latest, Collect View, Camera (se-camera), device widgets, Dashboards (custom grid, fullscreen, split, camera-list widget), Map playback, C2/Controller, Home widgets, player `media-stream-player`/vg-player (playerMode WebRTC/HLS), Settings module. 64 chunk chưa quét | [UI 1250] |
+| P16 | Blank: Off (mặc định) → bật → Save (không toast, 0 phần tử toast) → reload từ gốc: On → Off → Save → reload: **Off** (đã khôi phục, đọc lại) | CRUD Create/Update/Delete đều có Save thật; không dirty sau reload | [UI 1250] |
+| P17 | Blank Audit > Record Management, 2 dòng mới nhất: "Edit Record, Settings, Media Player, Field(s) Changed: Ultra Low Latency: Off => On" và "On => Off" (12/01/2026 3:48 AM, cùng session) | 2/2 Save đổi giá trị có dòng Audit đúng định dạng (R5) | [UI 1250] |
+| P18 | ADO live đọc lại 25 mục (story 102530, task 102531/102532/103378, bug 102572, 104824, 158885, 161084, 161115, 102618, 102647, 102570, 102053, 96964, 97050; New: 107165, 103451, 102175, 103415, 103548; task 97111 New) | **Không đổi** so với mục 7: tất cả Closed trừ 107165, 103451, 102175, 103415, 103548, 97111 (New) và story 96974 (Active) | ADO live 2026-12-01 |
+Không thử: Save trên QA (workspace dùng chung, giá trị On do team đặt); mô phỏng lỗi Save (P9 cũ không tin cậy); role giới hạn (cần user gán role).
+
 ## Knowledge delta
 - CONFIRMS: nhãn "Ultra Low Latency" và default Off (Task 103378); Audit dùng On/Off (Bug 104824); panel thứ 5/9 (pack Alerts/Devices).
 - NEW: data-testid panel/switch/Save/Cancel; Save/Cancel chỉ hiện khi dirty; không cảnh báo unsaved; không toast; định dạng dòng Audit; QA team-set On.
 - DIFFERS: không có. Theo dõi: B11 (thiếu một dòng Audit) cần re-probe trước khi coi là lỗi.
+- **Làm mới 2026-12-01 (build 1250):** CONFIRMS 6 (panel/switch/testid/i18n, Save/Cancel dirty, default Off blank, Save không toast, Audit On/Off, trạng thái ADO không đổi) · NEW 3 (danh sách consumer qua bundle S12-S19; collect đã ghi phát mp4 qua vg-player không theo WebRTC; Audit 2/2 trên 1250) · DIFFERS 0. Scope: S11 chuyển OUT OF SCOPE, TC-MEDIA-015 đổi ý; ảnh hưởng workbook TC-MEDIA R2: hỏi user trước khi sửa.
