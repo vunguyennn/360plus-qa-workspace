@@ -78,7 +78,7 @@ Nguồn: `360Plus_Impacted_Areas_Map.md` (Alerts, Workspace Settings, Home and C
 | S13 | Info Alerts, Alert Detail Info, Insights & KPIs | Detail tải được khi chưa từng bật; breadcrumb Info alert; count dashboard | **Đã quét vòng 3b**: Info Alerts (Nov 2026) 167 mục, card theo trigger (All, Check-ins, Collects, Note Submitted, Device Specific, FEMA IPAWS, Geofence, Route), không có card/cột status. Info Alert Detail tải được, breadcrumb "Alert Center > Info Alerts > Missed Check-in Alert", chip "Info Alert", toolbar Add Comment / Person Details / More (không có Ready for, Resolve), tab Comments, History, Device Log. Insights & KPIs (Nov): Info Alerts 167, **Action Alerts 90 = All trong Action Alerts (có tính alert Review)**, biểu đồ theo trigger, không có thành phần status (P44). Switch Off trên Info/Insights: NOT TESTED (không bật Off lần hai) | 154831, 154944 | J |
 | S14 | Rule (Alert section, Auto-assignee, Task List) | Không thấy phụ thuộc trực tiếp; kiểm khi alert từ rule chuyển status | Bundle scan 1391 chunk: **không có chunk Rule nào chứa cờ review** (xác nhận gián tiếp, [GUESS] vẫn cần probe alert từ rule) | — | J |
 | S15 | Email / SMS / push của alert | Có hiển thị status label không? | **NOT PROBED**, chưa rõ (Q10); cần send thật tới người nhận được duyệt | — | K |
-| S16 | Interactive Dashboards: widget Alerts | Status thêm trong dữ liệu widget | **Đã quét vòng 3b**: Dashboards list 126 (63 Personal, 53 Assigned, 10 Global); dashboard "SV1" (Interactive Dashboard) có widget Alerts, tab Info / Actions và nút Filter. **Tab Actions > Filter có nhóm Status gồm Unassigned, Assigned, "Statut de l'examen", Resolved** và nhóm Trigger (P45). Dữ liệu widget (alert Review có hiện đúng không) **NOT PROBED**: widget hiện "No Alerts Found" với Scope "No devices selected" và Time "Last 30 Minutes"; đổi Scope/Time có thể lưu vào view của dashboard dùng chung. Đã thử: tab Actions, Filter, đọc Scope/Time; chưa tạo dashboard `AI_QA_TEST_` riêng (Q11 còn mở) | — | K |
+| S16 | Interactive Dashboards: widget Alerts | Status thêm trong dữ liệu widget | **Đã quét vòng 3b**: Dashboards list 126 (63 Personal, 53 Assigned, 10 Global); dashboard "SV1" (Interactive Dashboard) có widget Alerts, tab Info / Actions và nút Filter. **Tab Actions > Filter có nhóm Status gồm Unassigned, Assigned, "Statut de l'examen", Resolved** và nhóm Trigger (P45). **Vòng 3c: tạo dashboard riêng `AI_QA_TEST_ALERTS_WIDGET_20261201` (Interactive, Personal, 1 widget Alerts; đã xóa sau probe).** Time "Last 7 Days", tab Actions: liệt kê alert gồm cả alert Review (Check-in, DATETIME 2026/11/30 02:07 AM UTC-4, icon **amber**); chip Status "Statut de l'examen" chọn thì widget chỉ còn đúng 1 alert đó. **Off (Save 22:34): chip Status còn Unassigned, Assigned, Resolved nhưng widget VẪN liệt kê alert Review (icon amber, "Today at 1:07 AM")**, trong khi Action Alerts list và count All đã ẩn nó (DC-4, khác 154839/154890 ở Home và Activity). Bộ lọc widget (Time, Info/Actions, chip) **không được nhớ** sau khi rời dashboard, khác Home. Danh sách widget tải lười (cuộn mới ra đủ 9 mục trong 7 ngày). Time "Last 24 Hours" chỉ thấy 4 mục đầu khi chưa cuộn (P46-P48). Q11 ANSWERED-OBS | — | K |
 | S17 | Audit Logs | Save setting có sinh audit event? | **Đã probe vòng 3**: Reports > Audit Logs > Record Management có dòng `Edit Record`, Entity Type Settings, Entity Name Alerts, "Field(s) Changed: <field>: <cũ> => <mới>", **mỗi field đổi một dòng** (label: 1 dòng, switch: 1 dòng, Save đổi cả hai: 2 dòng) (P41). Q8 ANSWERED-OBS | — | K |
 | S18 | Localization (ngôn ngữ giao diện) | — | **OUT OF SCOPE (user rule 2026-12-01)**: không đổi ngôn ngữ fr/ar, không viết case. Họ bug 154602 không dùng làm candidate | 154602 | — |
 | S19 | Loại workspace (Protect, Track, SRA, RF) | — | **OUT OF SCOPE (user rule 2026-12-01)**: chỉ 360 Plus. Bug 154822 (SRA) không dùng làm candidate | 154822 | — |
@@ -152,7 +152,7 @@ Quy trình đã chạy: QA 1215 ghi giá trị gốc (On, "Statut de l'examen") 
 | Q8 | Save setting có tạo audit event (Audit Logs) không? | S17 | BA / probe | ANSWERED-OBS 1248: có, `Edit Record` (Settings > Alerts), một dòng mỗi field đổi, nội dung "<field>: <cũ> => <mới>". BA cần xác nhận đây là hành vi mong muốn (ví dụ có ghi giá trị cũ/mới của label là đủ) |
 | Q9 | Label do user nhập có bị dịch theo ngôn ngữ giao diện không? | S18 | — | **OUT OF SCOPE (user rule 2026-12-01)**: không probe fr/ar, không hỏi lại |
 | Q10 | Email/SMS/push và Activity của alert có hiển thị status label không? Dùng label tùy chỉnh hay "Review"? | S11, S15 | BA | |
-| Q11 | Widget Alerts của Interactive Dashboards có đếm/hiển thị status thêm không? | S16 | BA | |
+| Q11 | Widget Alerts của Interactive Dashboards có đếm/hiển thị status thêm không? | S16 | BA | ANSWERED-OBS 1248 (P46-P48): On: hiển thị alert Review (icon amber) và lọc được theo chip label; **Off: widget vẫn hiển thị alert Review** (list Action Alerts thì ẩn): cần BA xác nhận mong muốn (DC-4) |
 | Q12 | Thông báo sau Save thành công/thất bại (snackbar text, lỗi server khi label quá dài)? | B12 | BA / probe blank | OBSERVED 1219: không có snackbar/toast sau Save thành công (chỉ Save bar biến mất); lỗi server NOT PROBED |
 | Q13 | Hai admin sửa cùng lúc: ghi đè hay cảnh báo? | Concurrency | BA | |
 | Q-defaults | Default thật trên workspace chưa chạm | R3 | Claude 2026-11-26 | ANSWERED-OBS (blank 1219): switch Off, panel đóng, label không có, Save/Cancel ẩn |
@@ -227,6 +227,7 @@ Mỗi nhóm phải có case Save thật (Create/Update/Delete theo mục 3B) ở
 - DC-1: Home > Recent Alerts giữ bộ lọc Status = Review sau reload; khi switch Off chip biến mất nhưng bộ lọc vẫn áp và Home vẫn hiện alert Review (liên quan 154839, 154838).
 - DC-2: Hard reload Home (switch On, label đã đặt) làm filter Recent Alerts thiếu chip Review cho tới khi mở Action Alerts (liên quan 154838).
 - DC-3 (từ vòng 2, vẫn mở): Status Label chấp nhận "   " (khoảng trắng) và 300 ký tự (Q2).
+- DC-4 (vòng 3c): Interactive Dashboards > widget Alerts (Actions) vẫn liệt kê alert Review khi switch Off, trong khi Action Alerts list và count All ẩn alert đó (liên quan 154839, 154890; cần BA xác nhận).
 
 Mỗi case Save phải **khôi phục** giá trị gốc (switch On, label "Statut de l'examen") hoặc dùng workspace blank.
 
@@ -330,3 +331,15 @@ Môi trường: QA URL, user cho phép tải file Export. Setting dùng chung **
 ## Knowledge delta bổ sung (vòng 3b)
 - NEW: Export Action Alerts dùng label tùy chỉnh ở Status (Excel + CSV, bug 161930 không tái hiện trên 1248); Insights Action Alerts đếm cả alert Review; Dashboards Alerts widget (Actions) có chip Status theo label.
 - DIFFERS (khác `Excel_Export_Header.md` ghi trên build 907): Date Range header nay in theo định dạng workspace `yyyy/MM/dd hh:mm AM/PM` và Month kết thúc 11:59 PM (note cũ: `dd/MM/yyyy HH:mm`, 22:59); CSV Action Alerts là UTF-8. Note cũ giữ nguyên, đánh dấu SUPERSEDED trong note.
+
+## Phụ lục P5 — Probe vòng 3c (2026-12-01, build 5.0.0.1248): dashboard riêng và widget Alerts
+Tạo dashboard `AI_QA_TEST_ALERTS_WIDGET_20261201` (New Dashboard: Details, Layout Interactive Dashboard, Access Personal; Edit Mode: 1 Column, thêm widget Alerts, Save). **Đã xóa** sau probe (Dashboards list 126 → 127 → 126). Setting: Off Save 22:34:35, On Save ~22:36 (giá trị gốc), đọc lại sau reload: On, "Statut de l'examen".
+
+| ID | Quan sát | Anchor |
+|---|---|---|
+| P46 | Dashboard mới chỉ có filter Time (Last 30 Minutes) và widget Alerts (tab Info, Actions, Filter). Time có Last 30 Minutes, 1 Hour, 4 Hours, 12 Hours, 24 Hours, Today, Yesterday, 7 Days, Custom | S16 |
+| P47 | On, Actions, Last 7 Days: widget liệt kê alert gồm Check-in 02:07 AM (UTC-4) amber; chọn chip "Statut de l'examen" ở Filter: còn đúng 1 alert đó | S16, Q11 |
+| P48 | Off + Save: chip Status của widget = Unassigned, Assigned, Resolved; widget (cuộn đủ 9 mục) vẫn có Check-in 02:07 AM với icon amber "Today at 1:07 AM"; rời dashboard rồi quay lại: Time về Last 30 Minutes, tab Info (bộ lọc không lưu) | S16, DC-4 |
+
+## Knowledge delta bổ sung (vòng 3c)
+- NEW: widget Alerts của Interactive Dashboards hiển thị alert Review và lọc theo label khi On; khi Off vẫn hiển thị alert Review (không nhất quán với Action Alerts list); bộ lọc widget không được nhớ.
