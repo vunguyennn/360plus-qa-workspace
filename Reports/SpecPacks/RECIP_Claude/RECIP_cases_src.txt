@@ -3437,18 +3437,18 @@ S: Click "Smartphone" and select the first entry; repeat until twelve different 
 S: Tick the checkbox of the first row and read the text above the table.
 S: Tick the checkbox in the table header and read the text above the table and the number of ticked rows.
 E: 1. After one row the text reads "1 selected recipient" and the button "Remove selected" is shown.
-E: 2. NEEDS CLARIFICATION: Q-030 (observed on 5.0.0.1250: the header checkbox ticks the 10 rows of the page while the text reads "12 selected recipients"; whether the selection should cover only the shown page is not stated).
-Src: R9, U27, U28, B83, Q-030 | sec 1, sec 2, sec 3, sec 6
-AE: 1=U28,B83; 2=Q-030
+E: 2. The text above the table reads "N selected recipients" with N equal to the number of ticked rows: the header checkbox ticks the 10 rows of page 1 and the text reads "10 selected recipients".
+Src: R9, U27, U28, B83, CLAR-003 | sec 1, sec 2, sec 3, sec 6
+AE: 1=U28,B83; 2=U8,U28,B83,CLAR-003
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
-AR: Text and tick counts are deterministic once the intended scope is defined.
+AR: Text and tick counts are deterministic DOM reads.
 SR: Priority High; a counter that differs from the visible ticks hides how many recipients a bulk action affects.
 CL: Click "Cancel"; nothing is saved.
-Q: Q-030
+X: Derivation: CLAR-003 (2026-12-02, QA owner in chat): the text must show exactly the number of selected items, so the observed "12 selected recipients" with 10 ticked rows on 5.0.0.1250 is a defect (bug filed by the QA owner on 2026-12-02; ADO id to be added). The header checkbox ticks the rows of the current page, as in the list grid (U8, TC-RECIP-026).
 Sc: Core
 
 ## High | Functional | Verify Remove selected after the header checkbox on a two-page recipients table
@@ -3460,20 +3460,20 @@ S: @rl
 S: @new
 S: Type "AI_QA_TEST_RL_SEL-003" into "Recipient List Name" and click "Next".
 S: Click "Smartphone" and select the first entry; repeat until twelve different Smartphones are in the table.
-S: Tick the checkbox in the table header and click "Remove selected".
-S: Read the table.
-E: 1. NEEDS CLARIFICATION: Q-030 (observed on 5.0.0.1250: the table is empty after the click, so all 12 rows were removed including the 2 rows of page 2 that were not shown; the intended scope of the removal is not stated).
-Src: R9, U28, B84, Q-030 | sec 1, sec 2, sec 3, sec 6
-AE: 1=Q-030
+S: Tick the checkbox in the table header and read the text above the table.
+S: Click "Remove selected" and read the table and its paginator.
+E: 1. Before the click the text reads "10 selected recipients". After the click exactly the 10 ticked rows are removed: the table shows the 2 rows of page 2 and the paginator reads "1 - 2 of 2".
+Src: R9, U8, U28, B84, CLAR-003 | sec 1, sec 2, sec 3, sec 6
+AE: 1=U8,U28,B84,CLAR-003
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
-AR: Table content is deterministic once the intended scope is defined.
+AR: Text, table and paginator are deterministic DOM reads.
 SR: Priority High; removing recipients that were never shown changes who receives a broadcast.
 CL: Click "Cancel"; nothing is saved.
-Q: Q-030
+X: Derivation: CLAR-003 (2026-12-02, QA owner in chat): "Remove selected" acts on the selected items only. Observed on 5.0.0.1250: the table is empty after the click, so all 12 rows were removed including the 2 rows of page 2 that were not ticked; this is the same selection defect as TC-RECIP-139 (confirm with the QA owner whether the filed bug also covers the removal).
 Sc: Core
 
 ## Medium | Functional | Verify the selection of the recipients table after the page is changed

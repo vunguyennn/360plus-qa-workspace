@@ -245,7 +245,7 @@ OUT OF SCOPE (user 2026-12-02): layout và Figma không cần probe. Không đo 
 | Q27 | Event Schedule trỏ tới list bị xóa vẫn chạy đúng giờ, "gửi" cho 0 người và báo Event Sent 0 of 0: có nên chặn lúc xóa list hoặc cảnh báo/Fail khi tới giờ? | B69 | chưa hỏi | |
 | Q28 | Cột đang hiện (Show/Hide Columns) được nhớ theo user sau reload nhưng Export vẫn xuất đủ 4 cột: đúng chủ ý? | B75, B76 | chưa hỏi | |
 | Q29 | Lựa chọn dòng bị xóa khi đổi trang: đúng chủ ý, và có cần chọn nhiều trang? | B79 | chưa hỏi | |
-| Q30 | Bảng recipients trong dialog: tick header chọn 10 dòng trang hiện tại nhưng đếm "12 selected recipients" và Remove selected xóa cả 12 (cả trang 2): đúng chủ ý, hay chỉ nên chọn/xóa dòng của trang hiện tại? | B83, B84 | chưa hỏi | |
+| Q30 | Bảng recipients trong dialog: tick header chọn 10 dòng trang hiện tại nhưng đếm "12 selected recipients" và Remove selected xóa cả 12 (cả trang 2): đúng chủ ý, hay chỉ nên chọn/xóa dòng của trang hiện tại? | B83, B84 | user 2026-12-02 | ANSWERED-CLAR-003: văn bản "N selected recipients" phải đúng số item được chọn, 12 so với 10 tick là bug (QA owner đã tạo bug, ADO id bổ sung sau); header chọn dòng của trang hiện tại như grid (U8); Remove selected chỉ xóa dòng đã chọn |
 | Q16 | Cảnh báo "Warning - Invalid mobile number." có chặn thêm không (hiện không thêm dòng)? Format hợp lệ theo quốc gia? | B24 | chưa hỏi | |
 
 ## 7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)

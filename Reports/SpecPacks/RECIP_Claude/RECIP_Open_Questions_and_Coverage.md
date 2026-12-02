@@ -34,7 +34,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-027 | A Scheduled event whose list was deleted still fires and reports "Event Sent 0 of 0": should it fail or warn? | 101 | OPEN |
 | Q-028 | Column choice is remembered per user after reload but Export still has all 4 columns: intended? | 129, 130 | OPEN |
 | Q-029 | Selection is cleared on a page change, a page size change, a sort and a filter change (grid and recipients table): intended, and is multi-page selection needed? | 133, 135, 141 | OPEN |
-| Q-030 | Recipients table in the dialog: header checkbox ticks the 10 rows of the page but counts 12, and Remove selected removes all 12 including page 2: intended scope? | 139, 140 | OPEN |
+| Q-030 | Recipients table in the dialog: header checkbox ticks the 10 rows of the page but counts 12, and Remove selected removes all 12 including page 2: intended scope? | 139, 140 | ANSWERED-CLAR-003 (QA owner 2026-12-02): the text must show exactly the number of selected items, so "12 selected recipients" with 10 ticked rows is a bug (filed by the QA owner; ADO id to be added). TC-RECIP-139 and 140 now definite: the header ticks the rows of the page (as the list grid), the text equals the ticked rows, Remove selected removes only the ticked rows (10 removed, 2 stay, "1 - 2 of 2"). To confirm: does the filed bug also cover the removal of all 12? |
 | Q-010 | UI Filter has only Created while the API GetList also filters Status: add Status filter? | none | OPEN, no case written |
 | Q-014 | Who may view and edit the screen? | 134 | ANSWERED-CLAR-001 (QA lead 2026-12-02): only a workspace administrator can enter Workspace Settings; the visible result for a non-admin is still open |
 
@@ -57,8 +57,8 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Total cards = active cards | 141 |
 | Critical / High / Medium / Low | 8 / 56 / 69 / 8 |
 | Smoke cards (Critical + High, tagged @smoke) | 64 |
-| Defined / Needs clarification (NEED VERIFICATION) | 110 / 31 |
-| Ready for preparation / Setup pending | 82 / 59 |
+| Defined / Needs clarification (NEED VERIFICATION) | 115 / 26 |
+| Ready for preparation / Setup pending | 83 / 58 |
 | Planned smoke / execution-ready smoke | 64 / 26 (the others need synthetic data, a setting change, a second account or a send) |
 | Real sends planned | 2 (Send Now, Schedule; both to the single approved recipient with a Review count check) plus 1 Schedule case that sends nothing (list deleted) |
 | Downloads planned | Export cases (13) each download 1 to 3 files; the QA owner approves every download |
