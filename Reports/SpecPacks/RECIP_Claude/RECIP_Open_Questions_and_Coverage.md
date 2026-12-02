@@ -24,7 +24,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-017 | Row label "All Workspace Smartphones" becomes "All Devices" after Save and reopen/copy: which is right? | 064 | OPEN |
 | Q-018 | A Draft whose list was deleted still reaches "Send Broadcast Now" with "All 0 recipients": should sending be blocked? | 093 | OPEN |
 | Q-019 | Recipients cell of a Draft row shows 0 while Review shows the real total: intended? | 094 | OPEN |
-| Q-020 | Created column and Created filter follow the workspace date format; typed 12/01/2026 was read as 2012/01/20: intended input format? | 021, 062 | OPEN |
+| Q-020 | Created column and Created filter follow the workspace date format; typed 12/01/2026 was read as 2012/01/20: intended input format? | 021, 062 | PARTLY ANSWERED-OBS (2026-12-02, build 5.0.0.1250: a range picked in the calendar shows yyyy/MM/dd and 1 Dec 2026 to 1 Dec 2026 returns 1 of 1, end day included; TC-RECIP-021 assertions 1-2 definite). The typed-date input is still OPEN: typing could not be repeated reliably and 12/01/2026 was earlier read as 2012/01/20 |
 | Q-021 | Count cell empty for the smartphone "A50 Protect (FB)": data or display issue? | 046 | OPEN |
 | Q-022 | Template list row Count 1725 vs Review 315 for an "All Devices" list: what does the row Count mean? | 109 | OPEN |
 | Q-023 | An Inactive list already inside a Template or Draft: still counted and sent? | 106 | OPEN |

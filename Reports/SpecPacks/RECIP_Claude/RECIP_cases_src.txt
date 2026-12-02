@@ -456,24 +456,28 @@ X: Observed on 5.0.0.1250 (pack B7); no requirement states whether the filter mu
 Sc: Core
 
 ## Medium | Time-Format | Verify the Created column and the Created filter use the workspace date format
-R: Lists on the QA workspace (Created shown as yyyy/MM/dd) and on {BLANK} (Created shown as MM/dd/yyyy).
-C: Settings > Customize > Recipient Lists on the QA workspace and on the blank workspace.
-I: Created filter value typed in the format shown in the Created column of each workspace.
-U: Cleanup: None - read-only; do not Save anything.
+R: Lists on the QA workspace (Created shown as yyyy/MM/dd); at least one list created on 2026/12/01 (AI_QA_TEST_RL_SEND on 2026-12-02).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Created filter range picked in the calendar: Start date = 1 Dec 2026, End date = 1 Dec 2026; then a date typed into "Start date" and "End date".
+U: Cleanup: Click "Clear" next to Created; do not Save anything.
 S: @rl
 S: Read the Created value of the first row.
-S: Click "Filter" and type a Created date in the same format into "Start date" and "End date".
-S: Repeat the same steps on the blank workspace after its first list exists.
-E: 1. NEEDS CLARIFICATION: Q-020 (observed: the Created column and the filter use the Date & Time format of each workspace; typing 12/01/2026 on the QA workspace was read as 2012/01/20).
+S: Click "Filter", click the calendar icon of the Created filter, click 1 Dec 2026 as the start date and 1 Dec 2026 again as the end date.
+S: Read the two date fields, the grid rows and the paginator.
+S: Click "Clear" next to Created, then type a Created date such as 12/01/2026 into "Start date" and "End date".
+E: 1. The Created column shows the date as yyyy/MM/dd (for example 2026/12/01), the workspace date format.
+E: 2. The two filter fields read "2026/12/01" and "2026/12/01"; the grid shows only lists whose Created is 2026/12/01 (one row, AI_QA_TEST_RL_SEND) and the paginator reads "1 - 1 of 1" (the end day is included).
+E: 3. NEEDS CLARIFICATION: Q-020 (the typed date: observed earlier that 12/01/2026 typed on the QA workspace was read as 2012/01/20; on 2026-12-02 a typed yyyy/MM/dd date did not change the grid; the intended typed format is not stated).
 Src: B7, B52, L11 | sec 3, sec 4
-AE: 1=Q-020
+AE: 1=B7,L11; 2=B7,B52; 3=Q-020
 Ph: 6
 B: NV
 DS: Needs clarification
-Rd: Setup pending
+Rd: Ready for preparation
 AS: Partial
-AR: Needs a list on the blank workspace and a defined intent for the typed format.
-CL: Delete any list created on the blank workspace.
+AR: Column text, filter fields, rows and paginator are deterministic DOM reads; typed input into the date range is not reliable to automate.
+CL: Clear the Created filter.
+X: Derivation: assertions 1 and 2 re-observed on build 5.0.0.1250 on 2026-12-02 (calendar pick 1 Dec 2026 to 1 Dec 2026 returned 1 of 1). The Blank workspace format (MM/dd/yyyy) is asserted by the first-item flow case. CLAR-002 (2026-12-02, QA lead in chat).
 Q: Q-020
 Sc: Core
 
