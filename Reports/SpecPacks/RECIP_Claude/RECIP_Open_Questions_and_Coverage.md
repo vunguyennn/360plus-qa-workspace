@@ -1,4 +1,4 @@
-# TC-RECIP: Open Questions, Not covered and counts
+﻿# TC-RECIP: Open Questions, Not covered and counts
 
 Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 141 cases, 20 group rows, validator 39/39 PASS) | Execution: Not Run.
 Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed values (build 1250) but no BA answer, so each affected case keeps `NEEDS CLARIFICATION` and ends its Note with `NEED VERIFICATION: do not treat as confirmed bug.`
@@ -7,7 +7,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 
 | Q | Question | Affected cases | Status |
 |---|---|---|---|
-| Q-001 | May a list used by a Template or Event be deleted, and what then happens to the Template/Draft ("Unknown Recipient List", 0)? | 084, 093, 101 | OPEN (observed: delete succeeds, Template/Draft show Unknown Recipient List 0) |
+| Q-001 | May a list used by a Template or Event be deleted, and what then happens to the Template/Draft ("Unknown Recipient List", 0)? | 084, 093, 101 | OPEN (observed: delete succeeds, Template/Draft show Unknown Recipient List 0; re-observed 2026-12-02, build 5.0.0.1250: the delete confirmation names only the list, no in-use warning, and the reopened Draft shows "Unknown Recipient List" with Count 0 and Review Total Selected 0) |
 | Q-002 | A Save the server rejects (HTTP 400) closes the dialog with no message: expected error handling? | 035 | OPEN (bug ADO 164154 filed 2026-12-01) |
 | Q-003 | Name made of spaces; Description maximum length: intended rules? | 032, 036 | OPEN |
 | Q-004 | Must Create, Edit and Delete of a Recipient List be written to Audit Logs? | 123 | OPEN (observed: not recorded; bug ADO 164155 filed 2026-12-01) |
@@ -15,15 +15,15 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-006 | Copy: dialog title, status of the copy (Inactive kept), "draft", suffix (1)/(2)/(1) (1), persisted only on Save? | 073, 075, 076, 077 | ANSWERED-OBS (2026-12-02, build 5.0.0.1250, probe list AI_QA_TEST_RL_CPY-004: dialog title "New Recipient List"; Cancel creates nothing; the copy of an Inactive list is Inactive; names "(1)", "(2)", "Copy of Copy of ... (1) (1)"; TC-RECIP-076 and 077 now definite) |
 | Q-007 | Meaning of Count for a Security Role row (0 for a role without users; Contact empty after reopen)? | 044 | PARTLY ANSWERED-OBS (2026-12-02, build 1250, probe list AI_QA_TEST_RL_CRT-004: before Save the role row reads Contact "Vu Chat Role", Count 0; TC-RECIP-044 assertion 1 definite). OPEN: empty Contact after reopen, and Count of a role that has users was not compared with a user count |
 | Q-008 | Order of the rows in the recipients table after reopen? | 060 | OPEN |
-| Q-009 | Do Template and Draft follow the list live or keep a snapshot (build 1160 snapshot, build 1250 live)? | 092, 104 | OPEN (re-observed 2026-12-02, build 5.0.0.1250, Template AI_QA_TEST_RL_TPL with list AI_QA_TEST_RL_TPL-003: after one more Email was added to the list the Template row reads Count 2 and Review reads Total Selected 2, i.e. it follows the list live; the Draft was not re-probed; kept NEEDS CLARIFICATION because a live follow can change the audience nobody reviewed) |
+| Q-009 | Do Template and Draft follow the list live or keep a snapshot (build 1160 snapshot, build 1250 live)? | 092, 104 | OPEN (re-observed 2026-12-02, build 5.0.0.1250, Template AI_QA_TEST_RL_TPL with list AI_QA_TEST_RL_TPL-003: after one more Email was added to the list the Template row reads Count 2 and Review reads Total Selected 2, i.e. it follows the list live; the Draft AI_QA_TEST_RL_EVT behaved the same: list with 2 Emails gave Review Total Selected 2, after a third Email the reopened Draft read Count 3 and Total Selected 3; kept NEEDS CLARIFICATION because a live follow can change the audience nobody reviewed) |
 | Q-011 | Search text "%": ignored or wildcard? Should Description be searchable? | 014 | ANSWERED-OBS (2026-12-02, build 5.0.0.1250: "%" leaves all 30 lists; a Description-only word such as "Loyalty" returns 0 rows, so search is by Name, already covered by the Description-search case; TC-RECIP-014 now definite) |
 | Q-012 | Default sort and a way to return to "no sort" (the sort is remembered per user)? | 017 | OPEN |
 | Q-013 | Security Role picker lists 20 roles without lazy loading: intended? | 051 | OPEN |
 | Q-015 | Recently Visited sub-path omits "Customize": intended? | 087 | OPEN |
 | Q-016 | Does the mobile "Warning - Invalid mobile number." block adding; valid formats per country? | 050 | OPEN |
 | Q-017 | Row label "All Workspace Smartphones" becomes "All Devices" after Save and reopen/copy: which is right? | 064 | OPEN |
-| Q-018 | A Draft whose list was deleted still reaches "Send Broadcast Now" with "All 0 recipients": should sending be blocked? | 093 | OPEN |
-| Q-019 | Recipients cell of a Draft row shows 0 while Review shows the real total: intended? | 094 | OPEN |
+| Q-018 | A Draft whose list was deleted still reaches "Send Broadcast Now" with "All 0 recipients": should sending be blocked? | 093 | OPEN (2026-12-02: the reopened Draft reads "All 0 recipients will receive this broadcast" with Next enabled; the Send step was not opened, nothing sent) |
+| Q-019 | Recipients cell of a Draft row shows 0 while Review shows the real total: intended? | 094 | OPEN (re-observed 2026-12-02, build 5.0.0.1250: the Draft row reads Recipients 0 while Review reads Total Selected 2) |
 | Q-020 | Created column and Created filter follow the workspace date format; typed 12/01/2026 was read as 2012/01/20: intended input format? | 021, 062 | PARTLY ANSWERED-OBS (2026-12-02, build 5.0.0.1250: a range picked in the calendar shows yyyy/MM/dd and 1 Dec 2026 to 1 Dec 2026 returns 1 of 1, end day included; TC-RECIP-021 assertions 1-2 definite). The typed-date input is still OPEN: typing could not be repeated reliably and 12/01/2026 was earlier read as 2012/01/20 |
 | Q-021 | Count cell empty for the smartphone "A50 Protect (FB)": data or display issue? | 046 | OPEN |
 | Q-022 | Template list row Count 1725 vs Review 315 for an "All Devices" list: what does the row Count mean? | 109 | OPEN |
