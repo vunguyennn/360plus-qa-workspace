@@ -702,3 +702,42 @@ Bề mặt chưa đọc được ở B vì mất kết nối Chrome: Collects Li
 
 ### Restore A6 (settings-probe-restore)
 Extension Chrome mất kết nối khoảng 02:21Z–02:23Z (list_connected_browsers trả về rỗng) khi QA đang ở trạng thái B; sau khi kết nối lại đã Save YYYY/MM/DD + 12-hour lúc 02:24:43Z, reload và đọc lại bốn trường: YYYY/MM/DD, 12-hour, (UTC-04:00) Georgetown, La Paz, Manaus, San Juan, DST On = giá trị gốc. QA hiển thị DD-MM-YYYY và 24-hour cho mọi tester trong khoảng 02:19:48Z–02:24:43Z (khoảng 5 phút). RESIDUE: 2 dòng audit Date Format (YYYY/MM/DD sang DD-MM-YYYY và ngược lại), Time Format không ghi audit. Collects List ở B: cột Created `01-12-2026`. NOT PROBED còn lại: Collect View Info, Device Overview Latest Collects/Last Report, Project Files tab, Alert Detail (không có alert), token DATETIME.
+
+## A12 (layout), A8 (quyền), A6 phần còn lại — QA 2026-12-02, build 5.0.0.1250
+
+Môi trường: https://qaweb360plus.360awareqa.com/ (workspace dùng chung), Chrome 158, cửa sổ outer 1536x816, innerWidth 1707 x 748, devicePixelRatio 1.125. Không Save, không đổi setting trong đợt này (chỉ thay đổi cục bộ trên form rồi Cancel).
+
+### A12 — Layout đo bằng getBoundingClientRect (skill qa-ui-layout-probe)
+Cửa sổ KHÔNG resize được (`resize_window` không đổi innerWidth), nên các độ rộng nhỏ được mô phỏng bằng iframe cùng origin (inner 423, 596, 956, 1279); native app, cảm ứng thật, dark mode = NOT TESTED.
+
+| ID | Trạng thái | Giá trị đo (px) | Kết luận |
+|---|---|---|---|
+| X1 | Panel Date & Time mở, 1707 | Panel 344→1673.8 (rộng 1329.8); body 344→1673.8; 3 form field cùng left 360, right 1657.8 (inset trái/phải 16/16); toggle DST left 360 (inset 16); preview box 360→1657.8, cao 89.8 (inset 16/16); khoảng cách dọc giữa field 60 và 52 | PASS căn lề, không tràn (scrollWidth bằng clientWidth) |
+| X2 | Sibling panel Alerts | slide-toggle inset 16/16, form-field inset 16/16 | Cùng pattern 16 px với Date & Time: PASS |
+| X3 | Trạng thái dirty (đổi Time Format cục bộ) | Cancel 1513.8→1577.8, Save 1593.8→1657.8, rộng 64, cao 36, gap Cancel-Save 16; mép phải Save trùng mép phải field (lệch 0), cách mép body 16, cách đáy body 24; elementFromPoint tại tâm Save là Save | PASS |
+| X4 | Trạng thái lỗi (xóa Default Time Zone, không Save) | Thông báo "Default Time Zone is required." hiện một lần ở dưới field, field viền đỏ, Save disabled, preview rỗng; danh sách option mở che thông báo và preview cho đến khi Escape | PASS về căn lề; hành vi preview rỗng ghi nhận |
+| X5 | Responsive 599 (inner 596) | Menu Settings thành nút hamburger; fields 16/16, toggle 16; không tràn ngang; preview không bị cắt | PASS |
+| X6 | Responsive 427 (inner 423, phone emulation) | Không tràn ngang; fields 16/16; **Default Time Zone hiển thị bị cắt**: input scrollWidth 392 > clientWidth 270 ("(UTC-04:00) Georgetown, La Paz, Ma..."); preview cao 56 (xuống dòng) | DESIGN_CLARIFICATION: văn bản timezone bị cắt ở màn hình phone, chưa có Figma/AC; không phải lỗi hành vi |
+| X7 | 959 (inner 956) và 1279 (inner 1279) | Không tràn ngang; fields 16/16; sidenav ở -78→0 (overlay ẩn, nội dung không bị đẩy) | PASS |
+
+NOT TESTED: 600/960/1280/1440/1600 sát ranh (chỉ đo 596/956/1279), dark mode, mobile thật, so sánh Figma (chưa có frame được chỉ định).
+
+### A8 — Quyền cấu hình (đọc, không sửa)
+| ID | Quan sát | Tag |
+|---|---|---|
+| P72 | Settings > Security Policies > Security Roles: Site Custom Roles gồm Site Custom Admin, Site Custom Viewer và 8 role "Vu Action Alert …". Bảng quyền của Site Custom Admin và Site Custom Viewer đều có 24 dòng (Sites, Subsites, Devices, Map Elements, Collects, Files, Rules, Dashboards, Members, Main Menu & Toolbars, 14 Report, Action Alert…) và **không có dòng nào cho Workspace Settings hoặc Date & Time**. Văn bản role nói Admin "full access in its Site Custom". | [UI 5.0.0.1250] |
+| P73 | Settings > Security Policies > User Management > Workspace Admin Configuration "Who can be Workspace Admin": danh sách khoảng 35 user cá nhân (gồm account test Vu Nguyen Testing' User 23); không có checkbox theo role. Giả thuyết: truy cập Workspace Settings được cấp theo danh sách Workspace Admin, không theo ma trận Security Roles. | [UI 5.0.0.1250] OBSERVED |
+| P74 | Quyền xem/sửa panel Date & Time của user KHÔNG phải Workspace Admin | NOT PROBED: cần user đăng nhập một account không thuộc danh sách Workspace Admin (qa-role-permission-probe, cần người). Q8 vẫn mở. | |
+
+### A6 phần còn lại
+| ID | Bề mặt | A (YYYY/MM/DD, 12-hour) | B (DD-MM-YYYY, 24-hour, đọc lúc 02:2x Z hôm nay) |
+|---|---|---|---|
+| P75 | Collects > Grid | `2026/12/01 5:44 AM`, `5:39 AM`, `5:34 AM` | `01-12-2026 05:44`, `05:39`, `05:34` (tiêu đề nhóm `December 01` không đổi) |
+| P76 | Collect View > Info (collect 59013, device 23161) | `2026/12/01` và `5:44 AM` (hai dòng) | NOT PROBED ở B: trình duyệt treo trước khi đọc lại |
+| P77 | Device Overview (Latest Collects, Last Report) 23161 | NOT PROBED: trang không tải được (tab treo, điều hướng lần 2 không hoàn tất) | NOT PROBED |
+| P78 | Collects List > menu Quick Actions | Chỉ có Share Live Link, Download, Delete (không có View Info); View Info nằm trong player. Không chọn hành động nào. | — |
+
+Còn NOT PROBED: Project > Files tab, Alert Detail (QA không có alert), token `[DATETIME]` (cần trigger alert), Collect View Info B, Device Overview. Lý do: trình duyệt treo sau khi mở trang video (CDP Runtime.evaluate timed out 45s trên tab cũ; tab mới không điều hướng được); đã thử đóng tab, mở tab mới, điều hướng hai lần.
+
+### Settings đã đổi và restore (đợt A12/A8/A6)
+Không Save lần nào. A12: đổi Time Format cục bộ và xóa Default Time Zone cục bộ rồi Cancel, reload đọc lại YYYY/MM/DD, 12-hour, (UTC-04:00) Georgetown, La Paz, Manaus, San Juan, DST On = giá trị gốc. A8, P78: chỉ đọc, không chọn Delete/Download/Share.
