@@ -246,6 +246,9 @@ OUT OF SCOPE (user 2026-12-02): layout và Figma không cần probe. Không đo 
 | Q28 | Cột đang hiện (Show/Hide Columns) được nhớ theo user sau reload nhưng Export vẫn xuất đủ 4 cột: đúng chủ ý? | B75, B76 | chưa hỏi | |
 | Q29 | Lựa chọn dòng bị xóa khi đổi trang: đúng chủ ý, và có cần chọn nhiều trang? | B79 | chưa hỏi | |
 | Q30 | Bảng recipients trong dialog: tick header chọn 10 dòng trang hiện tại nhưng đếm "12 selected recipients" và Remove selected xóa cả 12 (cả trang 2): đúng chủ ý, hay chỉ nên chọn/xóa dòng của trang hiện tại? | B83, B84 | user 2026-12-02 | ANSWERED-CLAR-003: văn bản "N selected recipients" phải đúng số item được chọn, 12 so với 10 tick là bug (QA owner đã tạo bug, ADO id bổ sung sau); header chọn dòng của trang hiện tại như grid (U8); Remove selected chỉ xóa dòng đã chọn |
+| Q31 | Sau khi đổi search, filter Created hoặc sort khi đang ở trang 2, lưới có về trang 1 không? | B6, B7 | chưa hỏi (TC-RECIP-147) | |
+| Q32 | Thêm trùng cùng một Email (kể cả viết hoa) hoặc cùng một User: từ chối, gộp hay thêm dòng thứ hai? | B19, B23 | chưa hỏi (TC-RECIP-152) | |
+| Q33 | Hai list cùng có một recipient trong một Event: Review Total Selected đếm người đó một hay hai lần? | B38 | chưa hỏi (TC-RECIP-154) | |
 | Q16 | Cảnh báo "Warning - Invalid mobile number." có chặn thêm không (hiện không thêm dòng)? Format hợp lệ theo quốc gia? | B24 | chưa hỏi | |
 
 ## 7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)

@@ -1,6 +1,6 @@
 ﻿# TC-RECIP: Open Questions, Not covered and counts
 
-Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 141 cases, 20 group rows, validator 39/39 PASS) | Execution: Not Run.
+Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 157 cases, 23 group rows, validator 39/39 PASS) | Execution: Not Run.
 Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed values (build 1250) but no BA answer, so each affected case keeps `NEEDS CLARIFICATION` and ends its Note with `NEED VERIFICATION: do not treat as confirmed bug.`
 
 ## Open Questions
@@ -35,6 +35,9 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-028 | Column choice is remembered per user after reload but Export still has all 4 columns: intended? | 129, 130 | OPEN |
 | Q-029 | Selection is cleared on a page change, a page size change, a sort and a filter change (grid and recipients table): intended, and is multi-page selection needed? | 133, 135, 141 | OPEN |
 | Q-030 | Recipients table in the dialog: header checkbox ticks the 10 rows of the page but counts 12, and Remove selected removes all 12 including page 2: intended scope? | 139, 140 | ANSWERED-CLAR-003 (QA owner 2026-12-02): the text must show exactly the number of selected items, so "12 selected recipients" with 10 ticked rows is a bug (filed by the QA owner; ADO id to be added). TC-RECIP-139 and 140 now definite: the header ticks the rows of the page (as the list grid), the text equals the ticked rows, Remove selected removes only the ticked rows (10 removed, 2 stay, "1 - 2 of 2"). To confirm: does the filed bug also cover the removal of all 12? |
+| Q-031 | After a search, a Created filter or a sort change while page 2 is open, does the grid return to page 1? (new, TC-RECIP-147, not probed) | 147 | OPEN |
+| Q-032 | The same Email (also in capitals) or the same User added twice: refused, merged or two rows? (new, TC-RECIP-152, not probed) | 152 | OPEN |
+| Q-033 | Two lists that share a recipient in one Event: does Review Total Selected count the person once or twice? (new, TC-RECIP-154, not probed) | 154 | OPEN |
 | Q-010 | UI Filter has only Created while the API GetList also filters Status: add Status filter? | none | OPEN, no case written |
 | Q-014 | Who may view and edit the screen? | 134 | ANSWERED-CLAR-001 (QA lead 2026-12-02): only a workspace administrator can enter Workspace Settings; the visible result for a non-admin is still open |
 
@@ -46,6 +49,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Spec Pack S12, R12 | REST API SERecipientListTemplates (Create, PATCH, Delete cascade, CopyTemplate, Add/RemoveRecipients, bug 163164 "active" not Boolean) | The pack was not probed over REST (rule: no REST as a UI substitute) | An API test round with a token supplied by the QA lead |
 | Spec Pack 5 | Layout and alignment, Figma comparison, bug 162276 | OUT OF SCOPE (QA lead 2026-12-02: not needed) | None |
 | Spec Pack B68 | Sending a Follow-Up (real send) | Allowed by the QA lead on 2026-12-02; blocked twice: Chrome extension disconnected, then the QA backend hung (SE.GetList and SE.PingUser pending over 30 s) | A healthy QA backend; list AI_QA_TEST_RL_SEND is ready for the probe |
+| Event wizard | Creating an Event from a saved Template that has a list, and editing a Draft to swap its list then "Save as Draft" | The Spec Pack has no probe of the Template picker in the Event wizard or of the Save button of an edited Draft; steps would be invented | One read-only probe of both controls (the QA owner allows it) |
 | Spec Pack S9 | Export in French, bugs 162280 and 162286; fr/ar UI | OUT OF SCOPE (user rule 2026-12-01) | None |
 | Spec Pack S14 | Track, Collect, Protect and AFP workspaces named in story 162082; Emitter, Receiver, Sensor Kit | OUT OF SCOPE (user rule 2026-12-01) | None |
 | Spec Pack S6 | Email arrival at the recipient mailbox for the Send Now and Schedule cases | Delivery was not verified (mailbox not reachable in the probe) | Access to the approved recipient mailbox |
@@ -54,15 +58,15 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 
 | Metric | Count |
 |---|---:|
-| Total cards = active cards | 141 |
-| Critical / High / Medium / Low | 8 / 56 / 69 / 8 |
-| Smoke cards (Critical + High, tagged @smoke) | 64 |
-| Defined / Needs clarification (NEED VERIFICATION) | 115 / 26 |
-| Ready for preparation / Setup pending | 83 / 58 |
-| Planned smoke / execution-ready smoke | 64 / 26 (the others need synthetic data, a setting change, a second account or a send) |
+| Total cards = active cards | 157 |
+| Critical / High / Medium / Low | 8 / 61 / 80 / 8 |
+| Smoke cards (Critical + High, tagged @smoke) | 69 |
+| Defined / Needs clarification (NEED VERIFICATION) | 128 / 29 |
+| Ready for preparation / Setup pending | 87 / 70 |
+| Planned smoke / execution-ready smoke | 69 / 26 (the others need synthetic data, a setting change, a second account or a send) |
 | Real sends planned | 2 (Send Now, Schedule; both to the single approved recipient with a Review count check) plus 1 Schedule case that sends nothing (list deleted) |
 | Downloads planned | Export cases (13) each download 1 to 3 files; the QA owner approves every download |
 
-Cases by group: Screen frame 6, Empty state and defaults 3, Search 5, Sort/filter/paging 12, Create dialog 12, Recipients step 19, Create and Save 7, Edit and Save 7, Copy 5, Activate/Deactivate/Delete 7, Favorites and Smart Search 3, Event Recipient List 8, Event Send and Schedule 6, Template recipients 8, Export 13, Audit 3 (rows of the group counts above include the case added for Q-024).
+Cases by group: Screen frame 6, Empty state and defaults 3, Search 5, Sort/filter/paging 12, Create dialog 12, Recipients step 19, Create and Save 7, Edit and Save 7, Copy 5, Activate/Deactivate/Delete 7, Favorites and Smart Search 3, Event Recipient List 8, Event Send and Schedule 6, Template recipients 8, Export 13, Audit 3 (rows of the group counts above include the case added for Q-024). Added 2026-12-02 (TC-RECIP-142 to 157, QA owner request after the coverage review): Header actions and list combinations 7 (142-148), Edit additions and duplicates 4 (149-152), Several lists, manual recipients and list swap 5 (153-157). Cases 147, 152 and 154 are NEEDS CLARIFICATION (Q-031, 032, 033); the other 13 are Defined from observed controls and texts (basis DQ or O).
 
 Authoring note: cases quote values observed on QA build 5.0.0.1250 with the Spec Pack anchor; observed is not BA-approved. Test-case writing did not run the product.
