@@ -677,3 +677,28 @@ Blank: Save lần lượt Time Format 24h; Date Format x5 (DD/MM, YYYY/MM/DD, MM
 
 ### D7. Knowledge delta 2026-12-01
 CONFIRMS 3 (Date Format và DST có audit; preview cập nhật theo field; Users/Broadcast list theo format) · NEW 8 (Time Format/Timezone không audit; audit theo UTC-5 không theo workspace TZ; Sent Date không theo workspace TZ; User TZ đổi cần sign-in lại; không guard rời trang dirty; Save/Cancel ẩn khi pristine; KML/Stops Hour theo Time Format; Entity "Date Format" khác "Date & Time") · DIFFERS 0.
+
+## A6 — QA 2026-12-02, trước/sau Save (build 5.0.0.1250)
+
+Môi trường: https://qaweb360plus.360awareqa.com/ (workspace dùng chung), account ntranhoang.vu@gmail.com (Vu Nguyen Testing' User 23), user go-ahead "probe tiếp A6 trên QA". Chỉ đổi Date Format và Time Format (một lần Save), không đổi Time Zone/DST. Trạng thái A (gốc, team-set, không phải factory default): YYYY/MM/DD, 12-hour, (UTC-04:00) Georgetown, La Paz, Manaus, San Juan, DST On. Trạng thái B: DD-MM-YYYY, 24-hour, Time Zone và DST giữ nguyên, Save lúc 2026-12-02T02:19:48Z. Chỉ đọc dữ liệu Project 15655, mở dialog rồi Cancel. **TRẠNG THÁI: chưa restore, xem mục Restore cuối.**
+
+Phạm vi theo ADO (D1): 161481 (Date Format: Project Controller/Files/Collects), 162854 (35 vị trí Time Format: Project Overview Files + Collects, Notes, Targets Files Date Added, Collects grid), 162854 ngoại lệ (nội dung do người dùng nhập, date-only không đổi giờ).
+
+| ID | Bề mặt | A (gốc) | B (DD-MM-YYYY + 24h) | Kết luận |
+|---|---|---|---|---|
+| P61 | Project 15655 > Overview > Files | `2026/11/30 5:19 AM`, `2026/11/11 2:31 AM`, `2026/09/10 11:36 PM` | `30-11-2026 05:19`, `11-11-2026 02:31`, `10-09-2026 23:36` | Theo format, giờ không đổi, không thêm giây [UI 1250] [REQ 162854] |
+| P62 | Project 15655 > Overview > Collects | `2026/10/22 2:48 AM`, `2026/10/19 10:39 PM` | `22-10-2026 02:48`, `19-10-2026 22:39` | Theo format [UI 1250] [REQ 162854] |
+| P63 | Project > Rules (cột Created) | `2026/09/22`, `2025/10/15` | `22-09-2026`, `15-10-2025` | Date-only theo Date Format [UI 1250] |
+| P64 | Project > Warrants (Start/End) | `2026/06/28`, `2026/06/30` | `28-06-2026`, `30-06-2026` | Theo Date Format [UI 1250] |
+| P65 | Project > Warrants > Edit Warrant (Cancel) | `Valid From 12:00 AM on` `2026/06/28`, `Valid To 11:59 PM on` `2026/06/30` | `Valid From 00:00 on` `28-06-2026`, `Valid To 23:59 on` `30-06-2026` | Nhãn giờ và ngày theo format (liên quan bug 163142) [UI 1250] |
+| P66 | Project > Targets (cột Created, Date of Birth) | Created `2023/11/22`; Target `Target` DOB `2026/05/13` (đọc 2026-11-26) | Created `22-11-2023`; DOB `13-05-2026`, Vu Target 9 DOB `09-01-1992` | DOB và Created theo Date Format (liên quan bug 159017) [UI 1250] |
+| P67 | Target `Target` > Personal / All Files (Cancel) | DOB `2026/05/13`; Date Added `2026/05/12 3:02 AM`, `2026/05/04 10:06 PM`, `2026/05/12 3:03 AM` (đọc 2026-11-26) | DOB `13-05-2026`; Date Added `12-05-2026 03:02`, `04-05-2026 22:06`, `12-05-2026 03:03` | Theo format; cùng giờ (liên quan bug 161829) [UI 1250] |
+| P68 | Project > Notes (cột Created, Last Update) | Created `2026/11/23`, Last Update `2026/11/23 3:31 AM` | Created `23-11-2026`, Last Update `23-11-2026 03:31` | Cột hệ thống theo format [UI 1250] |
+| P69 | Project > Notes (cột Note, nội dung đã lưu) | chuỗi trong nội dung như `2026/11/23 3:26 AM` | vẫn `2026/11/23 3:26 AM`, `2026-11-18 11:05 AM` | Văn bản đã lưu không đổi theo setting (khớp ngoại lệ "User-entered text" của 162854, chờ BA xác nhận nội dung do token sinh) [UI 1250] |
+| P70 | Collects > Grid | (không đọc ở A hôm nay; 2026-11-26: `2026/11/25 3:11 AM`) | tiêu đề nhóm `December 01` giữ nguyên chữ; thumbnail `01-12-2026 05:44`, `05:39`, `05:34` | Giờ theo 24h; nhãn ngày dạng chữ giữ nguyên (khớp 162854 "relative wording") [UI 1250] |
+| P71 | Project > Overview > Info Alerts / Action Alerts | `No info alerts`, `No action alerts` | không đổi | Rỗng, KHÔNG kết luận tác động |
+
+Bề mặt chưa đọc được ở B vì mất kết nối Chrome: Collects List/Collect View Info, Device Overview Latest Collects/Last Report, Project > Files tab (trang trả về rỗng khi đọc trực tiếp), Alert Detail (không có alert), Rules DATETIME token, Chat/Activity, KML/FEMA. Trạng thái: NOT PROBED (extension mất kết nối).
+
+### Restore A6 (settings-probe-restore)
+Cần Save lại Date Format YYYY/MM/DD và Time Format 12-hour rồi reload, đọc lại bốn trường. Lúc 2026-12-02 ~02:23Z extension Chrome mất kết nối (`list_connected_browsers` trả về rỗng) trước khi restore. Cho đến khi restore, QA đang hiển thị DD-MM-YYYY và 24-hour cho mọi tester.
