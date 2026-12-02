@@ -13,7 +13,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-004 | Must Create, Edit and Delete of a Recipient List be written to Audit Logs? | 123 | OPEN (observed: not recorded; bug ADO 164155 filed 2026-12-01) |
 | Q-005 | Should the Deactivate/Activate confirmation name the list? | 081 | OPEN |
 | Q-006 | Copy: dialog title, status of the copy (Inactive kept), "draft", suffix (1)/(2)/(1) (1), persisted only on Save? | 073, 075, 076, 077 | ANSWERED-OBS (2026-12-02, build 5.0.0.1250, probe list AI_QA_TEST_RL_CPY-004: dialog title "New Recipient List"; Cancel creates nothing; the copy of an Inactive list is Inactive; names "(1)", "(2)", "Copy of Copy of ... (1) (1)"; TC-RECIP-076 and 077 now definite) |
-| Q-007 | Meaning of Count for a Security Role row (0 for a role without users; Contact empty after reopen)? | 044 | OPEN |
+| Q-007 | Meaning of Count for a Security Role row (0 for a role without users; Contact empty after reopen)? | 044 | PARTLY ANSWERED-OBS (2026-12-02, build 1250, probe list AI_QA_TEST_RL_CRT-004: before Save the role row reads Contact "Vu Chat Role", Count 0; TC-RECIP-044 assertion 1 definite). OPEN: empty Contact after reopen, and Count of a role that has users was not compared with a user count |
 | Q-008 | Order of the rows in the recipients table after reopen? | 060 | OPEN |
 | Q-009 | Do Template and Draft follow the list live or keep a snapshot (build 1160 snapshot, build 1250 live)? | 092, 104 | OPEN |
 | Q-011 | Search text "%": ignored or wildcard? Should Description be searchable? | 014 | ANSWERED-OBS (2026-12-02, build 5.0.0.1250: "%" leaves all 30 lists; a Description-only word such as "Loyalty" returns 0 rows, so search is by Name, already covered by the Description-search case; TC-RECIP-014 now definite) |
@@ -28,7 +28,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-021 | Count cell empty for the smartphone "A50 Protect (FB)": data or display issue? | 046 | OPEN |
 | Q-022 | Template list row Count 1725 vs Review 315 for an "All Devices" list: what does the row Count mean? | 109 | OPEN |
 | Q-023 | An Inactive list already inside a Template or Draft: still counted and sent? | 106 | OPEN |
-| Q-024 | Contact of an AD Group row becomes a GUID after reopen: intended? | 065 | OPEN |
+| Q-024 | Contact of an AD Group row becomes a GUID after reopen: intended? | 065 | PARTLY ANSWERED-OBS (2026-12-02, build 1250: before Save Contact "AD Group 10", Count 3; after reopen Count still 3 and Contact is a GUID; TC-RECIP-065 assertions 1-2 definite). OPEN: which Contact form is intended |
 | Q-025 | Excel/CSV change " to ' in Name/Description; Created is text with a trailing space; CSV is UTF-16 without header block: intended? | 113, 116, 117 | OPEN |
 | Q-026 | A sent event stores its recipients expanded (no list reference); meaning of "0 of 1" in the list vs "1 of 1" in History? | 097, 098 | OPEN (asserted only as observed) |
 | Q-027 | A Scheduled event whose list was deleted still fires and reports "Event Sent 0 of 0": should it fail or warn? | 101 | OPEN |

@@ -999,9 +999,10 @@ S: Type "AI_QA_TEST_RL_ROL-002" into "Recipient List Name".
 S: Click "Next".
 S: Click "Security Role", type "Vu Chat Role" and select "Vu Chat Role" in the suggestions.
 S: Read the Count of the row.
-E: 1. NEEDS CLARIFICATION: Q-007 (observed on 5.0.0.1250: Count 0 for a role without users and an empty Contact after Save and reopen; the meaning of Count for a role is not stated).
+E: 1. The new row shows Name "Vu Chat Role", Type "Security Role", Contact / Identifier "Vu Chat Role" and Count 0.
+E: 2. NEEDS CLARIFICATION: Q-007 (re-observed on 5.0.0.1250 on 2026-12-02: after Save and reopen the Contact of the role row is empty while the Count stays 0; whether the Contact must stay filled is not stated, and the Count of a role with users was not compared with a user count).
 Src: R7, R9, B21, L7 | sec 1, sec 3, sec 4
-AE: 1=Q-007
+AE: 1=R7,B21; 2=Q-007
 Ph: 6
 B: NV
 DS: Needs clarification
@@ -1545,9 +1546,11 @@ S: Click "User or AD Group", type "group" and select "AD Group 10".
 S: Read the Contact / Identifier cell of the row, then click "Save".
 S: Click the Name cell of "AI_QA_TEST_RL_CRT-004" and click "Next".
 S: Read the Contact / Identifier cell of the row.
-E: 1. NEEDS CLARIFICATION: Q-024 (observed on 5.0.0.1250: before saving the Contact shows "AD Group 10", after reopen it shows a GUID; the task lists a group identifier but does not say which form is shown).
+E: 1. Before saving, the row shows Name "AD Group 10", Type "AD Group", Contact / Identifier "AD Group 10" and Count 3.
+E: 2. After "Save" and reopen the row "AD Group 10" is still listed with Count 3.
+E: 3. NEEDS CLARIFICATION: Q-024 (re-observed on 5.0.0.1250 on 2026-12-02: after reopen the Contact / Identifier shows a GUID (0be1e732-2051-4cae-ada2-5b1b28...) instead of "AD Group 10"; the task lists a group identifier but does not say which form is shown).
 Src: R9, B58 | sec 1, sec 3
-AE: 1=Q-024
+AE: 1=R9,B58; 2=R9,B58; 3=Q-024
 Ph: 6
 B: NV
 DS: Needs clarification
