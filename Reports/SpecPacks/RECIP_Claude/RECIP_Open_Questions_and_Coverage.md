@@ -12,7 +12,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-003 | Name made of spaces; Description maximum length: intended rules? | 032, 036 | OPEN |
 | Q-004 | Must Create, Edit and Delete of a Recipient List be written to Audit Logs? | 123 | OPEN (observed: not recorded; bug ADO 164155 filed 2026-12-01) |
 | Q-005 | Should the Deactivate/Activate confirmation name the list? | 081 | OPEN |
-| Q-006 | Copy: dialog title, status of the copy (Inactive kept), "draft", suffix (1)/(2)/(1) (1), persisted only on Save? | 073, 075, 076, 077 | OPEN |
+| Q-006 | Copy: dialog title, status of the copy (Inactive kept), "draft", suffix (1)/(2)/(1) (1), persisted only on Save? | 073, 075, 076, 077 | ANSWERED-OBS (2026-12-02, build 5.0.0.1250, probe list AI_QA_TEST_RL_CPY-004: dialog title "New Recipient List"; Cancel creates nothing; the copy of an Inactive list is Inactive; names "(1)", "(2)", "Copy of Copy of ... (1) (1)"; TC-RECIP-076 and 077 now definite) |
 | Q-007 | Meaning of Count for a Security Role row (0 for a role without users; Contact empty after reopen)? | 044 | OPEN |
 | Q-008 | Order of the rows in the recipients table after reopen? | 060 | OPEN |
 | Q-009 | Do Template and Draft follow the list live or keep a snapshot (build 1160 snapshot, build 1250 live)? | 092, 104 | OPEN |

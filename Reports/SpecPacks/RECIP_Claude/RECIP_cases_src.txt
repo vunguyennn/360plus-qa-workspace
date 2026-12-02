@@ -1784,8 +1784,7 @@ AS: Partial
 AR: Dialog values are deterministic DOM reads; creation and deletion make it a flow.
 SR: Priority High; Copy is a documented quick action and must carry the recipients.
 CL: Click "Cancel", then delete AI_QA_TEST_RL_CPY-001.
-X: Derivation: the requirement prepends "Copy of" to the name (R3); the suffix "(1)" and the carried recipients are observed (B32, B43).
-Q: Q-006
+X: Derivation: the requirement prepends "Copy of" to the name (R3); the suffix "(1)" and the carried recipients are observed (B32, B43); the dialog title "New Recipient List" re-observed on 2026-12-02 (CLAR-002).
 Sc: Core
 
 ## Medium | Functional | Verify Save in the Copy dialog creates the copy as a new list at the top
@@ -1836,8 +1835,7 @@ Rd: Setup pending
 AS: Partial
 AR: Rows and total are deterministic DOM reads; creation and deletion make it a flow.
 CL: Delete AI_QA_TEST_RL_CPY-003.
-X: Observed on 5.0.0.1250: the copy is created only on Save (pack B32); Q-006 asks the intended behaviour.
-Q: Q-006
+X: Observed on 5.0.0.1250: the copy is created only on Save (pack B32); re-observed on 2026-12-02 (Cancel left the grid at "1 - 1 of 1"; CLAR-002).
 Sc: Core
 
 ## Medium | Functional | Verify the copy of an Inactive list is saved with the same Inactive status
@@ -1854,17 +1852,17 @@ S: Click "Save".
 S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_CPY-004", click "Deactivate" and click "Make Inactive".
 S: Click the "Quick Actions" (...) button of "AI_QA_TEST_RL_CPY-004", click "Copy Recipient List", click "Next" and click "Save".
 S: Read the Status chip of "Copy of AI_QA_TEST_RL_CPY-004 (1)".
-E: 1. NEEDS CLARIFICATION: Q-006 (observed on 5.0.0.1250: the copy of an Inactive list is Inactive; the task says the copy opens "as a draft" and the intended status is not stated).
+E: 1. The Status chip of "Copy of AI_QA_TEST_RL_CPY-004 (1)" reads "Inactive" and the source "AI_QA_TEST_RL_CPY-004" stays "Inactive".
 Src: R3, B32 | sec 1, sec 3
-AE: 1=Q-006
+AE: 1=R3,B32
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Setup pending
 AS: Partial
-AR: The chip is a deterministic read once the intended status is defined.
+AR: The chip is a deterministic DOM read.
 CL: Delete both lists.
-Q: Q-006
+X: Derivation: re-observed on build 5.0.0.1250 on 2026-12-02 with AI_QA_TEST_RL_CPY-004 (copy kept Inactive, grid "1 - 2 of 2"); a copy carries the source's data, and no rule says a copy must be Active. CLAR-002 (2026-12-02, QA lead in chat). Lists deleted after the probe.
 Sc: Core
 
 ## Medium | Functional | Verify the suffix of repeated copies of a list
@@ -1881,17 +1879,19 @@ S: Click "Save".
 S: Copy "AI_QA_TEST_RL_CPY-005" with its Quick Actions, click "Next", read the Name in the dialog before clicking "Save".
 S: Copy "AI_QA_TEST_RL_CPY-005" again, click "Next", read the Name in the dialog before clicking "Save".
 S: Copy "Copy of AI_QA_TEST_RL_CPY-005 (1)", click "Next", read the Name in the dialog before clicking "Save".
-E: 1. NEEDS CLARIFICATION: Q-006 (observed on 5.0.0.1250: the names are "Copy of AI_QA_TEST_RL_CPY-005 (1)", "Copy of AI_QA_TEST_RL_CPY-005 (2)" and "Copy of Copy of AI_QA_TEST_RL_CPY-005 (1) (1)"; the intended naming is not stated).
+E: 1. The Name in the dialog of the first copy reads "Copy of AI_QA_TEST_RL_CPY-005 (1)".
+E: 2. The Name in the dialog of the second copy reads "Copy of AI_QA_TEST_RL_CPY-005 (2)" (the number grows by one).
+E: 3. The Name in the dialog of the copy of the first copy reads "Copy of Copy of AI_QA_TEST_RL_CPY-005 (1) (1)" (the prefix is added again and the number restarts at (1)).
 Src: R3, B43 | sec 1, sec 3
-AE: 1=Q-006
+AE: 1=R3,B43; 2=R3,B43; 3=R3,B43
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Setup pending
 AS: Partial
-AR: Names are deterministic reads once the naming is defined.
+AR: Names are deterministic DOM reads.
 CL: Delete all four lists.
-Q: Q-006
+X: Derivation: re-observed on build 5.0.0.1250 on 2026-12-02 with AI_QA_TEST_RL_CPY-004 as the source (the same pattern: (1), (2), "Copy of Copy of ... (1) (1)"; the third dialog was cancelled). The requirement only says the name starts with "Copy of" (R3). CLAR-002 (2026-12-02, QA lead in chat). Lists deleted after the probe.
 Sc: Core
 
 @@ Recipient Lists - Activate, Deactivate and Delete: the rows below contain the status change and delete test cases (confirmation texts, Cancel, effect on pickers, list in use)
