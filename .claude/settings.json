@@ -6,7 +6,23 @@
       "ClaudeInChromeDomain(outlook.office.com)",
       "ClaudeInChromeDomain(outlook.cloud.microsoft)",
       "mcp__claude-in-chrome__computer",
-      "ClaudeInChromeDomain(app.ringcentral.com)"
+      "ClaudeInChromeDomain(app.ringcentral.com)",
+      "ClaudeInChromeDomain(vublankv40.360awareqa.com)",
+      "Bash(bash knowledge/tools/kb_find.sh:*)",
+      "Bash(bash knowledge/tools/ado_item_index.sh:*)",
+      "Bash(bash knowledge/tools/manual_kb_sync.sh --check)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(ls:*)",
+      "Bash(sed -n:*)",
+      "Bash(rtk git status:*)",
+      "Bash(rtk git log:*)",
+      "Bash(rtk git diff:*)",
+      "Bash(rtk ls:*)",
+      "mcp__claude-in-chrome__read_page",
+      "mcp__claude-in-chrome__find",
+      "mcp__claude-in-chrome__get_page_text"
     ]
   }
 }
