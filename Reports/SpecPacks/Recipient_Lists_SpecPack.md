@@ -180,6 +180,10 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | B78 | Click checkbox header khi đang một phần, rồi click lại | | Lần 1 chọn cả 25 dòng của trang ("25 items selected", header checked); lần 2 bỏ chọn hết, Export hiện lại | | U8 | [UI 1250] |
 | B79 | Chọn dòng rồi đổi trang (1 -> 2 -> 1) | 29 list, 25 dòng/trang | Đổi trang xóa lựa chọn: tick 25 dòng ở trang 1 sang trang 2 không còn dòng nào được chọn, quay lại trang 1 cũng không còn; chọn 1 dòng ở trang 2 rồi về trang 1 cũng mất | Q29 | U8 | [UI 1250] |
 | B80 | Định dạng ngày sau khi workspace đổi Date Format | | Cột Created hiện "17-11-2026" (dd-MM-yyyy) thay cho "2026/11/17"; Export Excel in "Export Date/Time: 01-12-2026 21:22" cùng định dạng: Created và file export theo cài đặt Date & Time của workspace | Q20 | L11 | [UI 1250] |
+| B81 | Chọn dòng rồi đổi page size, đổi sort, hoặc đặt filter Created | 3 dòng đang chọn | Mỗi thay đổi đều xóa lựa chọn (không còn dòng tick, chữ "N items selected" biến mất) | Q29 | U8 | [UI 1250] |
+| B82 | Chọn dòng khi đang có ô Search | | Khi có dòng được chọn, ô "Search by name" bị thay bằng chữ "N items selected" (không gõ được); bỏ chọn thì ô Search hiện lại với nội dung cũ. Gõ "Copy of" trước (5 kết quả) rồi tick checkbox header: chọn đúng 5 dòng đang hiện ("5 items selected") | | U2, U8 | [UI 1250] |
+| B83 | Bảng recipients trong dialog (12 smartphone, 10 dòng/trang, "1 - 10 of 12"): tick 1 dòng; tick header | | 1 dòng: "1 selected recipient" + nút Remove selected; tick header khi một phần: tick 10 dòng của trang nhưng chữ ghi "12 selected recipients"; đổi sang trang 2 hoặc quay lại: lựa chọn bị xóa | Q30 | U27, U28 | [UI 1250] |
+| B84 | Tick header ở trang 1 (10 dòng thấy) rồi bấm Remove selected | 12 recipient | Bảng rỗng ("No selected recipients"): xóa cả 12 recipient, kể cả 2 dòng ở trang 2 chưa từng hiển thị khi chọn | Q30 | R9, U28 | [UI 1250] |
 
 ## 3B. CRUD matrix
 | Thao tác | Cách thực hiện | Kỳ vọng (UI, list, reopen, surface khác) | Probe status |
@@ -241,6 +245,7 @@ OUT OF SCOPE (user 2026-12-02): layout và Figma không cần probe. Không đo 
 | Q27 | Event Schedule trỏ tới list bị xóa vẫn chạy đúng giờ, "gửi" cho 0 người và báo Event Sent 0 of 0: có nên chặn lúc xóa list hoặc cảnh báo/Fail khi tới giờ? | B69 | chưa hỏi | |
 | Q28 | Cột đang hiện (Show/Hide Columns) được nhớ theo user sau reload nhưng Export vẫn xuất đủ 4 cột: đúng chủ ý? | B75, B76 | chưa hỏi | |
 | Q29 | Lựa chọn dòng bị xóa khi đổi trang: đúng chủ ý, và có cần chọn nhiều trang? | B79 | chưa hỏi | |
+| Q30 | Bảng recipients trong dialog: tick header chọn 10 dòng trang hiện tại nhưng đếm "12 selected recipients" và Remove selected xóa cả 12 (cả trang 2): đúng chủ ý, hay chỉ nên chọn/xóa dòng của trang hiện tại? | B83, B84 | chưa hỏi | |
 | Q16 | Cảnh báo "Warning - Invalid mobile number." có chặn thêm không (hiện không thêm dòng)? Format hợp lệ theo quốc gia? | B24 | chưa hỏi | |
 
 ## 7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)
@@ -317,6 +322,7 @@ Cần thêm test data trước G13-G14: list `AI_QA_TEST_` có 2+ recipient.
 - Vòng 3: list tên 500 ký tự Save OK, đổi tên, Template dùng list (Count 1725 vs Review 315), đổi tên và Deactivate list: Template giữ nguyên, Role picker 20 mục cố định, gõ tìm ra 19; AD Group 10 Count 3 và Contact GUID sau khi mở lại.
 - Vòng 4 kết quả Schedule: đúng 8:53 AM event tự thành Active "0 of 0", History "Event Scheduled" rồi "Event Sent ... 0 of 0" dù list đã bị xóa; Audit ghi Create Record cho 2 event và Edit Record cho Include Header.
 - Vòng 4 (user cho phép gửi và tải): Export 3 định dạng đọc từ bản sao cô lập (Compare-ExcelExport + giải mã UTF-16); Include Header Off rồi khôi phục On/Testing; gửi thật 1 email qua list AI_QA_TEST_RL_SEND tới người nhận được duyệt; Schedule 8:53 AM rồi xóa list trước giờ gửi.
+- Vòng 5 (2026-12-02): Show/Hide Columns, chọn nhiều dòng trong list và trong bảng recipients của dialog (B70-B84). Follow-Up thật CHƯA probe: ngày 2026-12-02 khoảng 21:35 EST backend QA treo (SE.GetList và SE.PingUser pending hơn 30 giây, picker Recipient List không ra option), đã Cancel wizard, chưa tạo event; list AI_QA_TEST_RL_SEND (1 email người nhận được duyệt) còn lại để dùng lần sau.
 - Ảnh chụp chỉ trong phiên; không lưu file.
 
 ## Knowledge delta

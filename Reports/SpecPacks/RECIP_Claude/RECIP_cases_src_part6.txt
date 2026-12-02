@@ -1,0 +1,169 @@
+
+@@ Recipient Lists - Bulk and multiple selection (more): the rows below contain the selection lifetime, search interaction and recipients-table selection test cases
+
+## Medium | Functional | Verify the selection after the page size, the sort or the Created filter changes
+R: Not applicable - read-only UI; the QA workspace has more than 10 lists.
+C: Settings > Customize > Recipient Lists on the QA workspace, page size 25.
+I: Three rows selected, then each change in turn: page size 10, sort by Status, Created filter = one day from the Created column.
+U: Cleanup: Set the page size back to 25, click "Created" until it shows descending, click "Clear" in the Created filter.
+S: @rl
+S: Tick the checkboxes of the first three rows and read the text above the grid.
+S: Choose 10 in "Items per page" and read the text and the ticked rows.
+S: Tick the first two rows, click the "Status" column header and read the text and the ticked rows.
+S: Tick the first row, click "Filter", type one day from the Created column into "Start date" and "End date" and read the text and the ticked rows.
+E: 1. NEEDS CLARIFICATION: Q-029 (observed on 5.0.0.1250: each of the three changes clears the selection and the text "N items selected" disappears; whether a selection should survive them is not stated).
+Src: U8, B81, Q-029 | sec 2, sec 3, sec 6
+AE: 1=Q-029
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox states and text are deterministic once the intended behaviour is defined.
+CL: Restore the page size 25, the Created sort descending and clear the Created filter.
+Q: Q-029
+Sc: Core
+
+## Medium | Functional | Verify the Search by name field is replaced by the selected counter while rows are selected
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace, no row selected.
+I: One row selected, then unselected.
+U: Cleanup: Untick the row.
+S: @rl
+S: Type "Copy of" into "Search by name" and wait for the grid to refresh.
+S: Tick the checkbox of the first row.
+S: Look at the area where the search field was.
+S: Untick the checkbox of the first row and look at the area again.
+E: 1. While the row is ticked the area shows "1 item selected" and no search field.
+E: 2. After unticking the search field is shown again with the text "Copy of" and the same rows.
+Src: U2, B82 | sec 2, sec 3
+AE: 1=U2,B82; 2=U2,B82
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Field presence, text and rows are deterministic DOM reads.
+CL: Clear the search field.
+Sc: Core
+
+## Medium | Filter | Verify the header checkbox on a search result selects only the matching rows
+R: Lists whose Name contains "Copy of" (existing; five on 2026-12-02).
+C: Settings > Customize > Recipient Lists on the QA workspace, search "Copy of" applied.
+I: Search = Copy of; header checkbox ticked.
+U: Cleanup: Untick the header checkbox and clear the search field.
+S: @rl
+S: Type "Copy of" into "Search by name" and wait for the grid to refresh.
+S: Tick the checkbox in the grid header.
+S: Read the text above the grid and the ticked rows, then untick the header checkbox.
+E: 1. All rows of the search result are ticked and the text reads "N items selected" with N equal to the number of rows of the result.
+E: 2. After unticking no row is ticked and the search field still shows "Copy of".
+Src: R3, U8, B82 | sec 1, sec 2, sec 3
+AE: 1=R3,U8,B82; 2=B82
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counts and field text are deterministic DOM reads.
+CL: Clear the search field.
+Sc: Core
+
+## Medium | UI | Verify the recipients table of the dialog shows 10 rows per page with the range "1 - 10 of 12"
+R: Twelve Smartphones from the Smartphone field (existing; for example the first twelve entries of its list).
+C: New Recipient List dialog, Recipients step, on the QA workspace.
+I: Name = AI_QA_TEST_RL_SEL-001; 12 Smartphones.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_SEL-001" into "Recipient List Name" and click "Next".
+S: Click "Smartphone" and select the first entry; repeat until twelve different Smartphones are in the table.
+S: Look at the table and its paginator, then click "Next page" and click "Previous page".
+E: 1. The first page lists 10 rows and the paginator reads "1 - 10 of 12" with "Items per page: 10".
+E: 2. The second page lists 2 rows and reads "11 - 12 of 12".
+Src: U27, B83 | sec 2, sec 3
+AE: 1=U27,B83; 2=U27,B83
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Row counts and paginator are deterministic DOM reads.
+CL: Click "Cancel"; nothing is saved.
+Sc: Core
+
+## High | Functional | Verify the header checkbox of the recipients table and the counter when the table has two pages
+R: Twelve Smartphones from the Smartphone field (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace; the table shows "1 - 10 of 12".
+I: Name = AI_QA_TEST_RL_SEL-002; 12 Smartphones; one row ticked, then the header checkbox.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_SEL-002" into "Recipient List Name" and click "Next".
+S: Click "Smartphone" and select the first entry; repeat until twelve different Smartphones are in the table.
+S: Tick the checkbox of the first row and read the text above the table.
+S: Tick the checkbox in the table header and read the text above the table and the number of ticked rows.
+E: 1. After one row the text reads "1 selected recipient" and the button "Remove selected" is shown.
+E: 2. NEEDS CLARIFICATION: Q-030 (observed on 5.0.0.1250: the header checkbox ticks the 10 rows of the page while the text reads "12 selected recipients"; whether the selection should cover only the shown page is not stated).
+Src: R9, U27, U28, B83, Q-030 | sec 1, sec 2, sec 3, sec 6
+AE: 1=U28,B83; 2=Q-030
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Text and tick counts are deterministic once the intended scope is defined.
+SR: Priority High; a counter that differs from the visible ticks hides how many recipients a bulk action affects.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-030
+Sc: Core
+
+## High | Functional | Verify Remove selected after the header checkbox on a two-page recipients table
+R: Twelve Smartphones from the Smartphone field (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace; the table shows "1 - 10 of 12".
+I: Name = AI_QA_TEST_RL_SEL-003; 12 Smartphones; header checkbox ticked on page 1; Remove selected.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_SEL-003" into "Recipient List Name" and click "Next".
+S: Click "Smartphone" and select the first entry; repeat until twelve different Smartphones are in the table.
+S: Tick the checkbox in the table header and click "Remove selected".
+S: Read the table.
+E: 1. NEEDS CLARIFICATION: Q-030 (observed on 5.0.0.1250: the table is empty after the click, so all 12 rows were removed including the 2 rows of page 2 that were not shown; the intended scope of the removal is not stated).
+Src: R9, U28, B84, Q-030 | sec 1, sec 2, sec 3, sec 6
+AE: 1=Q-030
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Table content is deterministic once the intended scope is defined.
+SR: Priority High; removing recipients that were never shown changes who receives a broadcast.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-030
+Sc: Core
+
+## Medium | Functional | Verify the selection of the recipients table after the page is changed
+R: Twelve Smartphones from the Smartphone field (existing).
+C: New Recipient List dialog, Recipients step, on the QA workspace; the table shows "1 - 10 of 12".
+I: Name = AI_QA_TEST_RL_SEL-004; 12 Smartphones; one row ticked on page 1, then page 2, then page 1.
+U: Cleanup: Click "Cancel"; nothing is saved.
+S: @rl
+S: @new
+S: Type "AI_QA_TEST_RL_SEL-004" into "Recipient List Name" and click "Next".
+S: Click "Smartphone" and select the first entry; repeat until twelve different Smartphones are in the table.
+S: Tick the checkbox of the first row.
+S: Click "Next page" and read the text, the header checkbox and the ticked rows.
+S: Click "Previous page" and read the text and the ticked rows.
+E: 1. NEEDS CLARIFICATION: Q-029 (observed on 5.0.0.1250: the page change clears the selection in both directions; whether it should survive is not stated).
+Src: U27, B83, Q-029 | sec 2, sec 3, sec 6
+AE: 1=Q-029
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox states are deterministic once the intended behaviour is defined.
+CL: Click "Cancel"; nothing is saved.
+Q: Q-029
+Sc: Core
