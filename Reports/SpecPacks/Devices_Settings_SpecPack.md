@@ -1,5 +1,7 @@
 # Spec Pack: Workspace Settings > General > Devices ("Allow device move without archiving" + "Require Fixed Asset ID")
 
+> **Phạm vi đã điều chỉnh — 2026-12-02, Round 36:** Spec Pack và workbook chỉ bao gồm hành vi trực tiếp của hai switch: giá trị, Save/Cancel/persistence/audit/quyền truy cập; yêu cầu Fixed Asset ID khi tạo hoặc sửa thiết bị; tùy chọn Move/Archive và kết quả di chuyển hoặc giữ Fixed Asset ID; điều kiện Targets ảnh hưởng trực tiếp đến switch hoặc validation. Các mục cũ bên dưới là lịch sử và nguồn quan sát, không tự động trở thành phạm vi test. Merge, xóa/khôi phục độc lập, tìm kiếm/sắp xếp/lọc, column chooser, export chung, validation thuộc trường khác, quy tắc format/độ dài, quyền Move chung, Map/Reports/Alert và Naming Convention độc lập không có bằng chứng là do hai switch chi phối nên chuyển ra ngoài suite. Không xóa lịch sử probe hoặc ADO để giữ truy vết. Xem `DEVSET_Codex/DEVSET_Round36_Scope_Review.md` và workbook Round 36; các phần khác trong tài liệu được đọc theo giới hạn này.
+
 > Template v2. Pack gồm: baseline requirement từ ADO (2 story + task/bug con), **quét UI thật trên build 5.0.0.1220 (2026-11-26): QA URL chỉ đọc, blank workspace có CRUD Save và khôi phục**, và **bản đồ impacted areas** (mục 2B). Mục nào chưa probe được ghi `NOT PROBED` kèm lý do.
 > Không ghi mật khẩu, token, cookie, response link hay đường dẫn `Account\`.
 
@@ -55,6 +57,7 @@
 | U8 | Dialog New Smartphone (bề mặt tiêu thụ, switch Require On) | mat-dialog | input "Fixed Asset ID*" | Required, maxlength 50, đặt giữa Email và Marker Color; Next disabled khi để trống (Device Name cũng trống nên chưa tách riêng) | Tạo device | [UI 5.0.0.1220] |
 
 ## 2B. Impacted areas (mọi nơi hiển thị hoặc dùng setting này)
+**Điều chỉnh Round 36:** S1, S2, S3, S5, S7, S12 và S15 trong phần liên quan đến hai switch là trong phạm vi. S9 chỉ gồm kết quả archive phát sinh từ Move; S8 chỉ bao gồm quyền truy cập settings trực tiếp. S4, S6, S10, S11, S13, S14 và các chức năng độc lập khác là lịch sử/tham khảo hoặc ngoài phạm vi suite UI 360 Plus này; REST/API vẫn là yêu cầu riêng chưa được kiểm thử, không phải kết luận rằng API không bị ảnh hưởng. Những điều kiện Targets là dependency, không phải yêu cầu test mọi chức năng Targets.
 | ID | Surface | Setting nào ảnh hưởng, hiển thị gì | Probe status | Bug liên quan | Nhóm TC |
 |---|---|---|---|---|---|
 | S1 | Settings > General > Devices (panel) | Hai switch, Cancel/Save | **Đã quét** (QA chỉ đọc; blank Save) | 142735, 142778, 146120 | A |
@@ -72,6 +75,8 @@
 | S13 | Smart Search, Map, Alert Detail > Device Info, Reports > Device Detail (có hiển thị Fixed Asset ID hay không) | Chưa biết | Vòng 7 (B47): Smart Search không tìm ra device theo giá trị Fixed Asset ID (thử 2 giá trị, 1 Active vừa lưu, 1 Archived), tìm theo tên thì ra; menu Reports của device chỉ có History, Stops, Events, Alerts, Logs (không có "Device Detail"); History của device test: "No History". Map và Alert Detail: NOT PROBED (device test không có vị trí/alert) | — | K |
 | S14 | Ngôn ngữ (French, Arabic) của panel, dialog Move, helper text | Chuỗi dịch | NOT PROBED (cần đổi ngôn ngữ user) | — | K |
 | S15 | Role truy cập Settings > General (user không có quyền) | Ai thấy panel Devices | NOT PROBED | — | H |
+| S16 | Dashboard > Device Tracker widget > Actions Menu > Move Device | Điểm vào tiêu thụ lựa chọn Move/Archive theo switch Move | [UI 5.0.0.1250] Đã quan sát dialog khi Off, xác nhận Archive đến bước Access rồi Cancel; switch đã khôi phục. Move Save/reload và On đã xác nhận độc lập tại widget vẫn NOT PROBED. Xem P-R37-DASH-MOVE, P-R38-DASH-OFF. | 139815, 141081 | E / Dashboard |
+| S17 | Map > device > Manage Device > Access > Move | Người dùng nêu đây là điểm vào Move của Camera, Smartphone, Smartwatch và Tracker; hai trạng thái switch phải được xét cho từng loại. | USER-REPORTED 2026-12-02; NOT PROBED trong vòng này cho cả bốn loại. Chưa khẳng định tên control, device khả dụng trên Map, hay điều kiện quyền/setting. Xem CLAR-DEVSET-R39-MAP. | 139815, 141081 | E / Map |
 
 ## 3. Behavior (hành động → kết quả)
 | ID | Action | Precondition | Result | Tag |
@@ -633,3 +638,307 @@ Nguồn: `GPT\V3.5\DEVSET\DEVSET_TC_Review_20261130.md` và `DEVSET_Round7_Open_
 | Q-R04 | Hậu tố Deleted dùng MM/DD/YYYY (095, 099) trong khi Archive Name theo Date Format của workspace YYYY/MM/DD (B30, 069): có chủ ý không? | 095 | OPEN (BA) |
 | Q-R05 | User có role Device Actions > Move = No: Move bị ẩn, disabled hay bị từ chối khi Save? | 126 | OPEN |
 | Q-R06 | Delete device Archived: biến mất (giống Camera) hay giữ Status "Deleted" (giống Smartwatch)? | 130 | OPEN |
+
+## Refresh 2026-12-01 — build 5.0.0.1250 (partial)
+
+**Status: INCOMPLETE.** This section supersedes older build observations only where explicitly stated. Bundle selector scan and full downstream reconciliation remain outstanding. The current standing scope is 360 Plus only; Emitter, Receiver, Sensor Kit, other products/workspace types and localization are OUT OF SCOPE. Historical entries elsewhere in this document do not authorize new candidates for excluded areas.
+
+### Require Fixed Asset ID: persisted-record probe
+
+- [UI 5.0.0.1250] QA shared workspace initially showed Move On and Require Fixed Asset ID On. User explicitly authorized a temporary Require change on QA and synthetic-device creation and cleanup.
+- [UI 5.0.0.1250] Created Smartphone 142346 `AI_QA_TEST_DEVSET_1250_A` with `AI_QA_TEST_FAID_1250_A` under Require On. With only Device Name entered, Next was disabled; after Fixed Asset ID entry it enabled. Save succeeded and the list displayed the synthetic Fixed Asset ID.
+- [UI 5.0.0.1250] Saved Require Off and returned to the list: Smartphone A remained Active with its Fixed Asset ID unchanged. Created Smartphone 142348 `AI_QA_TEST_DEVSET_1250_B` with an empty Fixed Asset ID under Off: entering Device Name enabled Next, and Save completed.
+- [UI 5.0.0.1250] Restored Require On. The list showed Smartphone B Active with no Fixed Asset ID. In Device Details, changing Carrier without a Fixed Asset ID showed `Fixed Asset ID is required.` and disabled Save. Cancel discarded the Carrier edit. No whitespace-only Save or duplicate-name Move was performed (bugs 164111 and 164112 remain New as read 2026-12-01).
+- [UI 5.0.0.1250] Both synthetic smartphones were soft-deleted and verified as Deleted. After navigating back to Settings > General > Devices, Move and Require were both On, matching their original values. No notifications were sent.
+- Limitation: this confirms list persistence and edit validation for Smartphone only. Camera, Smartwatch, Tracker/LBS and other downstream consumers remain NOT PROBED for the current A/B sequence; the old pack's observations retain their historic build tags.
+
+### Bundle and surface coverage
+
+- NOT PROBED: bundle selector graph. Supported Chrome page-asset inventory identified 201 loaded script assets in the blank workspace, but the documented bundle export does not support script content, so neither a selector search nor a complete surface inventory was performed. The count is not a count of impacted surfaces.
+- Current-build Move On/Off probe for Tracker is documented in `Devices_Settings_SpecPack_Refresh_Partial_20261201.md`; actual Move and saved-then-setting-changed probes across other surfaces remain NOT PROBED. Require save failure path and restricted-role behavior remain NOT PROBED.
+- Candidate cases (not executed as a suite): Smartphone create under Require On with valid ID; create under Off with blank ID then enable On and verify edit validation; existing nonblank ID survives switch change. For each, verify Save, reopen, list/detail and restore; do not reproduce exact active-bug scenarios.
+
+### Require Fixed Asset ID A/B continuation — 2026-12-01
+
+- [UI 5.0.0.1250] Under Require On, saved Camera 23168 `AI_QA_TEST_DS1250_CA`, Smartwatch 142360 `AI_QA_TEST_DS1250_WA`, and Tracker 142361 `AI_QA_TEST_DS1250_TA`, each with its synthetic Fixed Asset ID. After Save Require Off and reopening Devices, the list showed each Active with its original ID. Camera used RTMP; Tracker used Iridium Extreme.
+- [UI 5.0.0.1250] Under Require Off, saved Camera 23169 `AI_QA_TEST_DS1250_CB`, Smartwatch 142366 `AI_QA_TEST_DS1250_WB`, and Tracker 142368 `AI_QA_TEST_DS1250_TB`, with Fixed Asset ID empty. Each form allowed Next when other required fields were supplied, and the saved list showed all three records without an ID after Require was restored On. These are list observations; edit validation and full reopen of each B were NOT PROBED.
+- [UI 5.0.0.1250] Require restored On; Move remained On. Both Trackers and both Smartwatches were soft-deleted in one selection and verified Deleted. Two test Cameras remain Active pending user decision: historical Camera delete made a Camera disappear and recoverability was unverified. No actual Move or notifications.
+- NOT PROBED: script selector graph remains unavailable using documented Chrome page-asset export, which does not export JavaScript. No claim of complete bundle-derived surface coverage. A/B validation in all other downstream surfaces remains incomplete.
+
+- [UI 5.0.0.1250] After leaving and reopening General > Devices, both Move and Require remained On; restoration re-read confirmed.
+
+- [UI 5.0.0.1250] User explicitly authorized deletion of test Cameras 23168 and 23169. Bulk Delete was submitted with exactly those two selected; filtered list changed from six to four and neither Camera appeared afterward. Recoverability remains unknown; absence from the list does not prove permanent deletion.
+
+### Downstream follow-up — 2026-12-01
+
+| Surface | Evidence / limit | Status |
+|---|---|---|
+| Reports & Analytics > Audit Logs > Record Management | [UI 5.0.0.1250] Search for Require Fixed Asset ID returned Settings / Device / Edit Record rows for `true => false` at 2:45 and 2:49 and `false => true` at 2:46 and 2:54 on 2026-12-01 (workspace display time). These correspond to the two temporary setting-change cycles. | PROBED; displayed time zone is the workspace setting, not assumed local time. |
+| Settings > Security Policies > Security Roles > New Team Security Role | [UI 5.0.0.1250] Devices row has View, Edit, Create, Command, Actions, Archive and Delete columns. Actions Custom opens Device Actions with independent Forward, Live Links, Move and Share Yes/No selectors. Both dialogs were cancelled; no role created. | PROBED as editor inventory only; actual restricted-user behavior NOT PROBED. |
+| Map, Alert Detail, device reports, export and other downstream consumers | Earlier observations retain their historical build tags. No current-build verification was performed in this follow-up. | NOT PROBED on 1250 for the requested end-to-end A/B propagation; current real location/alert data for these synthetic devices is unavailable. |
+| Bundle selector graph | Chrome `pageAssets` provides inventory but does not export script bodies; supported read-only DOM evaluation does not expose network fetch. Workspace search found no local `chunk-*.js` or bundle JS. | NOT PROBED; inventory cannot establish full surface coverage. |
+
+Cleanup: Camera 23168/23169 deletion was explicitly authorized by the user and submitted with exactly those two selected. Both disappeared from the filtered list; recovery status is unknown. The four Tracker/Smartwatch records remain Deleted. This document remains **INCOMPLETE** until a supported script-content scan and outstanding downstream probes are completed or explicitly scoped out.
+
+### Downstream observations — 2026-12-01 (continued)
+
+| Surface | Current evidence | Remaining gap |
+|---|---|---|
+| Devices CSV Export | [UI 5.0.0.1250] After Require restored On, search for synthetic DS1250 showed four Deleted Tracker/Smartwatch A/B rows. UTF-16 CSV had four matching names/statuses and the same A-present / B-empty Fixed Asset ID values. UI had 27 data columns; CSV had 26, omitting Battery, with other names/order matching. Whether Battery should export needs clarification; no defect verdict. | Require-Off export not measured; Excel, JSON, selected rows, Include Header and full field-by-field checks NOT PROBED. See `Reports\Device_Settings_Export_20261201.md`. |
+| Reports > History | [UI 5.0.0.1250] Device Select picker search for synthetic TA, TB and WA each returned `No records found`; all were Deleted during this follow-up. | No A/B history observation; absence does not establish a requirement to exclude Deleted devices. |
+| Action Alerts | [UI 5.0.0.1250] Search for DS1250 with All date selection returned 0 rows. | No associated synthetic alert; Alert Detail A/B NOT PROBED. |
+| Map | [UI 5.0.0.1250] Map search was available, but searching synthetic Tracker TA yielded an unrelated place suggestion; no matching device result was established. | No synthetic location/history; map popup A/B NOT PROBED. |
+| Bundle graph | The supported Chrome pageAssets inventory does not export JavaScript; read-only DOM evaluation cannot issue network requests. No local JS bundle found in workspace. | Selector scan NOT PROBED. Full impacted-area coverage remains unverified. |
+
+No settings or records changed during this follow-up. The CSV copy is an isolated observation artifact; generated report is not a PASS of the whole export. Pack remains INCOMPLETE.
+
+### Synthetic-location follow-up — 2026-12-01
+
+- [UI 5.0.0.1250] QA initial Move On and Require On. Created Camera 23170 `AI_QA_TEST_DS_MAP_A` with synthetic Fixed Asset ID `AI_QA_TEST_DS_MAP_FA_A`, RTMP serial and synthetic latitude/longitude. The list showed Active and the ID; Device Overview > Device Map contained a Marker Icon. A marker click did not expose a readable Fixed Asset ID popup in the accessibility state.
+- [UI 5.0.0.1250] Saved Require Off. Reopened Devices in a new session: A remained Active and retained its Fixed Asset ID. Created Camera 23171 `AI_QA_TEST_DS_MAP_B` under Off with blank Fixed Asset ID and synthetic coordinates; Next became enabled after required fields were entered and blurred, and Save completed.
+- [UI 5.0.0.1250] Restored Require On and reopened Settings > General > Devices after visiting Customize: both Move and Require On. The list showed B Active with blank Fixed Asset ID. B Overview > Device Map also contained a Marker Icon; clicking it did not expose a readable popup in the accessibility state. These observations establish marker presence in Device Overview only, not Fixed Asset ID propagation to a map popup, global Map, or preservation of exact coordinates.
+- [UI 5.0.0.1250] Reports > History > Device Select: searches for the pair prefix and each exact Camera A/B name returned `No records found` while the list showed the devices Active. No history records were created by saving the cameras; cause of picker exclusion is unconfirmed. No A/B report comparison is claimed.
+- [UI 5.0.0.1250] Action Alerts with All date selection and search `AI_QA_TEST_DS_MAP` showed 0 rows. No alert was generated or notification sent; Alert Detail A/B remains NOT PROBED. Synthetic event/telemetry creation capable of generating an alert was not established through the UI.
+- Cleanup: user explicitly chose to keep Cameras 23170 and 23171. They remain Active in QA with synthetic data. No other data modified except temporary Require Off -> On; audit history retained.
+- Bundle capability retry: pageAssets listed 201 scripts; calling its documented `bundle` with one observed script asset ID returned `Asset bundle request included unsupported asset kinds`. No script content was obtained, selector graph remains NOT PROBED. This does not establish full impacted-area coverage.
+
+The pack remains INCOMPLETE: global Map popup, Alert Detail, report content across A/B, script selector graph and associated full downstream reconciliation are not established. Synthetic cameras remain available for a later authorized follow-up.
+
+### Camera Map and report follow-up — 2026-12-01
+
+- [UI 5.0.0.1250] Camera 23171 (B, saved with blank Fixed Asset ID under Require Off) remained Active when viewed with Require On. Its Device Overview > Device Map marker opened a visible popup after the map finished rendering. The popup showed the synthetic camera name, a New York address and coordinates `40.713, -74.006`; it did not visibly show Fixed Asset ID. This supersedes the prior statement that no readable B popup was exposed.
+- [UI 5.0.0.1250] Camera 23170 (A, with Fixed Asset ID) Device Map exposed a Marker Icon in accessibility state, but after selecting it the visible map remained centered on a different area with no readable marker popup in this attempt. Exact saved coordinates and A popup content remain NOT PROBED; do not infer that A and B behave alike.
+- [UI 5.0.0.1250] Camera B row Quick Actions did not show a Reports submenu; it showed Move Device, Share Live Link, Tags, Deactivate and More Options. Camera A detail tabs were Overview, Setup and Collects; Collects showed `0` and `No collects`. These are observations for these synthetic Cameras only, not proof that no other report surface exists.
+- Alert Detail A/B remains NOT PROBED: no associated synthetic alert or telemetry exists. History picker previously returned no matching camera names; no report contents were available to compare. Generating a real alert or notification was not attempted.
+- Bundle selector scan remains NOT PROBED: the documented Chrome pageAssets bundle operation rejected an observed script asset as unsupported; no other enabled tool was found that exposes signed-in script bodies within the supported browser interface. No complete impacted-surface claim is made.
+- No settings, records or roles changed in this follow-up. Both synthetic Cameras remain for the user-requested continued investigation. Pack remains INCOMPLETE.
+
+### Knowledge-guided follow-up — 2026-12-01
+
+The impacted-area map and `Manage_Devices_UI_Notes.md` identify the direct Fixed Asset ID surfaces as create/edit forms, Devices list and export, Naming Convention during Move, and the Targets dependency. Security Roles and Audit are adjacent; Map, Alert Detail and History remain open questions rather than established consumers. This is a coverage lead based on existing observations, not an exhaustive bundle scan.
+
+- [UI 5.0.0.1250] Camera A 23170 Device Overview > Device Map: after waiting for the map to finish loading, clicking Marker Icon showed a popup with synthetic name `AI_QA_TEST_DS_MAP_A`, New York address and `40.7128, -74.006`; Fixed Asset ID was not visibly present. This supersedes the earlier A popup NOT PROBED statement. Camera B popup had the same visible fields and no Fixed Asset ID (prior follow-up). This comparison is for Device Overview maps with Require restored On, not an A/B toggle comparison of global Map.
+- [UI 5.0.0.1250] Reports > Audit Logs > Record Management search for the two camera names returned Create Record and Assign to Project rows for both A and B. The Create Record row's Additional Information displayed `Model:` for each and no Fixed Asset ID. View Page rows also appeared. This is audit history, not movement History or Alert Detail.
+- [UI 5.0.0.1250] Action Alerts More Actions showed Unfavorite and Date Range; Info Alerts showed no create control in the inspected toolbar. No safe UI path was established to generate an alert or device telemetry for the synthetic cameras; no notification was sent. Alert Detail and movement History comparison remain NOT PROBED.
+- Bundle graph remains NOT PROBED: documented script export was rejected as unsupported in the previous attempt; no authorized supported content-access method was found. Do not infer exhaustive scope from the knowledge map. Existing active bugs 143331, 164111 and 164112 were New when re-read earlier on 2026-12-01.
+- No data, role or setting changed in this follow-up. Cameras 23170 and 23171 remain as the user requested. The pack remains INCOMPLETE pending supported bundle scan and any evidence needed for Alert Detail or movement History.
+
+### Naming and Spaces create follow-up — 2026-12-01
+
+- [UI 5.0.0.1250] QA initial Naming: Rename Device When Moved On; parts Project/Subsite, Model, Not Used. Temporarily saved Part 3 Fixed Asset ID. Move without archive > Access for Camera 23170 (ID `AI_QA_TEST_DS_MAP_FA_A`) proposed `AI_QA_TEST_ROUTE_DEFAULTS_20261119_Camera_AI_QA_TEST_DS_MAP_FA_A`; Camera 23171 (blank ID) proposed `AI_QA_TEST_ROUTE_DEFAULTS_20261119_Camera`. Save was enabled in both; both Move dialogs were cancelled, so no actual Move occurred. Restored Part 3 Not Used; after reopening Naming, `Project/Subsite_Model` was shown.
+- [UI 5.0.0.1250] Site `Blank Site 3` > Devices > New Smartphone: Require On, Device Name only left Next disabled; adding Fixed Asset ID enabled Next. Access listed Blank Subsite; selecting it and Save created 142397 `AI_QA_TEST_SITE_PROBE` with `AI_QA_TEST_SITE_FA`. While Require was Off, Site Devices still displayed the name and ID. The record was later verified in Manage and soft-deleted; status Deleted confirmed.
+- [UI 5.0.0.1250] Team `00 Bi Team` > Devices > New Smartphone: same Next gating under Require On. Selecting the synthetic project and Save created 142392 `AI_QA_TEST_TEAM_PROBE` with `AI_QA_TEST_TEAM_FA`; Manage displayed the saved name and ID after Require was restored On. Soft-deleted and status Deleted confirmed. The Team list was not re-opened while Require was Off.
+- [UI 5.0.0.1250] Project `AI_QA_TEST_ROUTE_DEFAULTS_20261119` > Devices > New Smartphone: same Next gating; Access had that project preselected and Save enabled. Saved 142379 `AI_QA_TEST_PROJECT_PROBE` with `AI_QA_TEST_PROJECT_FA`; Manage showed its name and ID after Require restored On. Soft-deleted and status Deleted confirmed. Project list was not re-opened while Require was Off.
+- Require was saved On -> Off during the probe; execution was interrupted while Off. On continuation it was restored On and, after navigating away and reopening Devices, both Move and Require were confirmed On. No notifications sent. Naming Part 3 also re-read Not Used after reopening. Audit history remains.
+- NOT PROBED: fresh Site/Team/Project creation under Require Off, each existing record reopened under Off and after On, and actual Move persistence. The three creation paths were only tested for Smartphone. Historical and bundle-coverage limitations remain; pack remains INCOMPLETE.
+
+### Spaces create with Require Off — 2026-12-01
+
+- [UI 5.0.0.1250] With Require Fixed Asset ID Off, Site > Devices created Smartphone 142494 `AI_QA_TEST_SITEOFF_1201`, assigned Blank Site 3 / Blank Subsite; Team > Devices created 142502 `AI_QA_TEST_TEAMOFF_1201`, assigned 00 Bi Team / `AI_QA_TEST_ROUTE_DEFAULTS_20261119`; Project > Devices created 142508 `AI_QA_TEST_PROJOFF_1201`, with the same project preselected. For each, Next was enabled with Device Name and a blank Fixed Asset ID, and Save completed. Lists showed each Active, assigned to its selected space, with blank Fixed Asset ID.
+- [UI 5.0.0.1250] Reopened Device Overview > Device Details for all three under Off and after Require was saved On: Fixed Asset ID remained blank. Site and Team were re-opened under Off in a second temporary toggle cycle. This verifies the displayed persisted value, not behavior when saving other edits under On; edit validation remains NOT PROBED.
+- Require was restored On after each cycle; after navigating away and returning to General > Devices, Require On and Allow device move without archiving On were re-read. The three synthetic Smartphones were bulk-deleted and each showed Deleted in Manage. Audit history remains. Cameras 23170/23171 remain as explicitly requested.
+- Scope: Smartphone only; no actual Move, no notification, no edit Save, and no inference for other device types. Bundle selector graph and previously documented Alert Detail / history gaps remain open. This pack remains INCOMPLETE.
+
+### Edit and actual Move follow-up — 2026-12-01
+
+- [UI 5.0.0.1250] On QA shared, Require and Allow device move without archiving were initially On. Saved Require Off, reloaded, and created Smartphone 142521 `AI_QA_TEST_EDITMOVE_1201` with blank Fixed Asset ID in `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. Restored Require On and reloaded General > Devices: both switches On.
+- [UI 5.0.0.1250] Reopened 142521 > Device Details under Require On, changed Carrier to `AI_QA_TEST_CARRIER` while Fixed Asset ID was blank: UI displayed `Fixed Asset ID is required.` and Save was disabled. Entering `AI_QA_TEST_EDITMOVE_FA` enabled Save. Saved and reloaded: Carrier and Fixed Asset ID both retained the entered values. This is one Smartphone edit path, not a server-side bypass or whitespace test.
+- [UI 5.0.0.1250] Move without archiving: from project `AI_QA_TEST_ROUTE_DEFAULTS_20261119` to Blank Site 3 / Blank Subsite. The suggested name was `Blank Subsite_Smartphone`; replaced it with `AI_QA_TEST_EDITMOVE_MOVED_1201` and saved. Manage list showed the same Device ID 142521, Active, destination, entered name, Fixed Asset ID and Carrier. Reopened Device Overview > Device Details and observed the destination and both saved values. The generated name was overridden, so generated-name persistence is NOT PROBED.
+- [UI 5.0.0.1250] A second Move dialog back toward the synthetic project proposed `AI_QA_TEST_ROUTE_DEFAULTS_20261119_Smartphone`, but Save remained disabled at that point; the dialog was cancelled. The cause was not established. No second Move or archive was performed; do not infer a duplicate-name verdict.
+- Cleanup: 142521 was soft-deleted and Manage confirmed Deleted. The temporary Require cycle was restored and re-read; audit history remains. No notification sent. Retained Cameras 23170/23171 were not modified.
+- Remaining: Move while the saved Fixed Asset ID is blank, Move with archive and generated-name persistence, other device types, bundle selector graph, Alert Detail and history remain NOT PROBED. Pack remains INCOMPLETE.
+
+### Continuation status — 2026-12-02
+
+- [UI 5.0.0.1250] QA About re-read 5.0.0.1250. The 2026-12-01 `Spaces create with Require Off` and `Edit and actual Move follow-up` sections supersede the earlier follow-up statements that fresh Off creation, reopen in both states, Smartphone edit validation, and all actual Move persistence were unprobed. Scope of the actual Move remains one Smartphone without archive and with a populated Fixed Asset ID; the generated name was overridden.
+- Azure DevOps live batch read for bugs 143331, 164111, and 164112 did not return during this continuation. Their last confirmed states in this pack are historical (New on 2026-12-01), not freshly verified. No new mutation or test was performed in this continuation. Re-check live bug states before further tests; do not reproduce the exact active-bug scenarios.
+- Still NOT PROBED: actual Move with blank Fixed Asset ID, Move with archive and generated-name persistence, other in-scope device types, bundle selector graph, and Alert Detail/history propagation. Pack remains INCOMPLETE. The existing QA tab contained an unsaved Date & Time edit and was left untouched.
+
+### Blank Fixed Asset ID and archive Move — 2026-12-02
+
+- [UI 5.0.0.1250] Azure DevOps reconnected: 143331, 164111 and 164112 were New on 2026-12-02. Avoided 164112 duplicate-name scenario; before archive Move, list search found no `Blank Subsite_Smartphone` record.
+- [UI 5.0.0.1250] QA initial Devices: Allow device move without archiving On, Require Fixed Asset ID On. Temporarily saved Require Off and created Smartphone 142545 `AI_QA_TEST_MOVEEMPTY_1202`, Fixed Asset ID blank, in `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. Restored Require On and reloaded; both switches On.
+- [UI 5.0.0.1250] With Require On and ID still blank, Move without archive to `AI_QA_TEST_DEVSET_DEST_20261126` saved the generated name `AI_QA_TEST_DEVSET_DEST_20261126_Smartphone`. Manage displayed same device 142545 Active at the destination with blank Fixed Asset ID. This establishes list persistence for this Smartphone.
+- [UI 5.0.0.1250] At user request re-read settings before the next Move: Allow move without archive On, Require Fixed Asset ID On; Require Unique Device Names On, Rename Device When Moved On, name parts Project/Subsite, Model, Not Used, preview `Project/Subsite_Model`. These matched the previously recorded Move-related configuration; no unrelated setting was changed.
+- [UI 5.0.0.1250] Move 142545 with archive to Blank Subsite, keeping generated name `Blank Subsite_Smartphone`: Save created archived record 142552 with the previous generated name and blank Fixed Asset ID. Original device 142545 appeared at Blank Site 3 / Blank Subsite with the generated name and blank ID, initially `Archiving in progress`, then Active after approximately one minute. The generated names and destination were checked in Manage; no conclusion about report/history propagation.
+- Cleanup: 142545 and the new archived copy 142552 were deleted separately and each displayed Deleted in Manage. Require remains On as re-read after reload; Move remains On. No notifications sent; audit/history retained. Cameras 23170/23171 remain per prior user instruction.
+- Limits: one Smartphone and one route; bundle scan and Alert Detail/history propagation remain NOT PROBED. Pack remains INCOMPLETE.
+
+### Naming with Fixed Asset ID — actual Move A/B, 2026-12-02
+
+- [UI 5.0.0.1250] QA original: Require Fixed Asset ID On, Move without archive On; Naming Rename On, Parts Project/Subsite, Model, Not Used. Require temporarily Off to create two Smartphones in `AI_QA_TEST_ROUTE_DEFAULTS_20261119`, then restored On. A 142565 had Fixed Asset ID `AI_QA_TEST_FA_A1202`; B 142566 had empty ID. Naming Part 3 temporarily saved as Fixed Asset ID.
+- [UI 5.0.0.1250] Both were moved without archive to `AI_QA_TEST_DEVSET_DEST_20261126`, retaining the generated name. After navigation and reload, Manage showed original IDs, Active, destination, and: A `AI_QA_TEST_DEVSET_DEST_20261126_Smartphone_AI_QA_TEST_FA_A1202`, Fixed Asset ID retained; B `AI_QA_TEST_DEVSET_DEST_20261126_Smartphone`, Fixed Asset ID blank. Empty ID produced no extra trailing separator in this example. These observations are for Smartphone and this naming configuration, not all device types or Move with archive.
+- Cleanup: 142565 and 142566 soft-deleted together, each verified Deleted. Naming Part 3 restored Not Used and re-read after reload; preview `Project/Subsite_Model`, Rename On. Require and Allow move without archive re-read On. Audit/history retained; no notifications. Existing Cameras 23170/23171 unchanged.
+- Existing bugs 143331, 164111 and 164112 re-read New on 2026-12-02. Bundle graph, Alert Detail and movement History remain NOT PROBED; pack remains INCOMPLETE.
+
+### Archived device and Device Log follow-up — 2026-12-02
+
+- [UI 5.0.0.1250] Reused existing synthetic archived Smartphone 141132 `AI_QA_TEST_DEVSET_DEST_20261126_Smartphone - Archived 2026/11/26`. Manage list showed Status Archived and Fixed Asset ID `AI_QA_TEST_FAID_ON_1126`. Overview > Device Details displayed the same Fixed Asset ID in a disabled field. This verifies display and editability for this archived fixture; it does not prove the original archive operation or all device types.
+- [UI 5.0.0.1250] On that archived device's Log, Active filter showed six rows. Archived the synthetic IP log `Queue: Sync to project AI_QA_TEST_DEVSET_DEST_20261126` (26-11-2026 3:41:42 AM); toast `Device log archived.`, Active list dropped to five. Status Archived filter showed that same row; its action menu offered Restore. Restore produced `Device log restored.`, Archived filter then had no results, and Active again showed the same row and six entries. No other log was changed. This is an individual log-entry Archive/Restore, distinct from archiving the device or Move with archive. Post-reload persistence of the restored row was not established because the list remained loading in this attempt.
+- Existing ADO bugs 141229 and 141231 were read Closed on 2026-12-02; 164073 was New and bulk Move was avoided. No setting was changed, no notifications sent, and no new fixture created. The pre-existing archived device remains Archived and the touched log was restored to Active.
+- Scope: one archived Smartphone with a populated Fixed Asset ID, one synthetic IP log. Blank ID in an archived device's detail, archive log A/B against setting states, bundle graph, Alert Detail and movement History remain unverified. Pack remains INCOMPLETE.
+
+### Blank Archived ID and Device Log setting comparison — 2026-12-02
+
+- [UI 5.0.0.1250] Read existing synthetic Camera 23155 `AI_QA_TEST_DEVSET_CAMRTMPS_20261126 - Archived 2026/11/26` under Require Fixed Asset ID On: Manage list displayed status Archived and blank Fixed Asset ID; Overview > Device Details showed an empty, disabled Fixed Asset ID field. This is a read-only observation for one Camera; the ID's state under Require Off was not reopened in this attempt.
+- [UI 5.0.0.1250] Original Require On, Allow device move without archiving On. Saved Require Off and re-read Off. Created Smartphone 142617 `AI_QA_TEST_LOGAB_1202` with blank Fixed Asset ID in `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. On Log, Active had three entries. Archived the synthetic IP sync log at 9:32:20 PM: toast `Device log archived.`, Active count 3 to 2; Archived filter showed that same entry. Restore gave `Device log restored.` and Archived filter returned no results. This is single log-entry Archive/Restore, not Move with archive.
+- [UI 5.0.0.1250] Saved Require back On; the settings panel re-rendered with Require On and Allow device move without archiving On. Reopened device, but its Log and subsequent device list did not finish loading; Chrome tab interaction then timed out, even on reconnect. Therefore the On arm on the same log and post-reload verification are NOT PROBED. The previous follow-up's On observation concerns a different pre-existing archived Smartphone and log, not a controlled same-record A/B comparison.
+- Cleanup INCOMPLETE: Smartphone 142617 was last observed Active, with the touched log restored while Off. The record still needs soft deletion and verification when Chrome responds; no deletion was attempted or confirmed. Require was observed On after Save but an independent reload/reopen was not completed. No notifications sent. Existing Camera 23155 remained unchanged. Live ADO reads: 141229 and 141231 Closed; 143331, 164073, 164111 and 164112 New on 2026-12-02.
+- Remaining: verify Require after reopening; compare Archive/Restore of the same fixture under On if fixture still exists; verify restored log after reload, then clean up 142617; check archived blank ID under Off if needed. Bundle graph, Alert Detail and movement History remain unverified. Pack remains INCOMPLETE.
+
+### Device Log A/B completion and cleanup — 2026-12-02
+
+- [UI 5.0.0.1250] Reopened Settings > General > Devices: Require Fixed Asset ID On and Allow device move without archiving On. Smartphone 142617 `AI_QA_TEST_LOGAB_1202` remained Active with blank Fixed Asset ID.
+- [UI 5.0.0.1250] On the same synthetic IP log `Queue: Sync to project AI_QA_TEST_ROUTE_DEFAULTS_20261119` at 9:32:20 PM used in the preceding Off probe, Active initially contained three rows. With Require On, Archive gave `Device log archived.`, Active count changed 3 to 2, and the same entry appeared under Archived. Reload reset the filter to Active and showed two rows; choosing Archived showed the same entry, establishing persisted Archived status.
+- [UI 5.0.0.1250] Restored that entry: `Device log restored.` appeared and the Archived filter had no results. After reload, the default Active filter showed the same entry and three rows, establishing persisted Restore. For this one log and Smartphone, observed Archive/Restore behavior under Require On and Off was the same; no broader claim about all types, log operations or permission configurations.
+- Cleanup: soft-deleted Smartphone 142617 and verified the Manage row with ID 142617 showed Deleted. The log was restored before device deletion. No settings were changed during this continuation and no notifications were sent. This supersedes the prior cleanup and On-arm pending notes. ADO 141229/141231 Closed and 164073/164111/164112 New were re-read 2026-12-02.
+- Remaining pack gaps include archived blank-ID detail under Require Off, bundle graph, Alert Detail and movement History. Pack remains INCOMPLETE.
+
+### Archived blank Fixed Asset ID with Require Off — 2026-12-02
+
+- [UI 5.0.0.1250] Initial Settings > General > Devices: Require Fixed Asset ID On and Allow device move without archiving On. Saved Require Off and re-read Off. In Manage > Devices, existing synthetic Camera 23155 `AI_QA_TEST_DEVSET_CAMRTMPS_20261126 - Archived 2026/11/26` was Archived with blank Fixed Asset ID. Overview > Device Details showed an empty, disabled Fixed Asset ID field while Require Off.
+- [UI 5.0.0.1250] Together with the prior On observation for the same Camera, the displayed ID remained blank and disabled in both settings states. This is a read-only comparison of one existing archived Camera; it does not establish behavior for every device type or mutation of archived data.
+- Restored Require On; navigated away to Customize and reopened General > Devices: Require On and Allow move without archiving On. Camera 23155 was not modified; no fixture was created and no notifications were sent. Audit history of the temporary setting changes remains. ADO 141229 and 141231 Closed, 164111 New, re-read 2026-12-02. This supersedes the prior note that the Off detail check was unprobed.
+- Other previously documented gaps, including bundle graph, Alert Detail and movement History, remain; pack remains INCOMPLETE.
+# P-R9-01 — Blank Fixed Asset ID fixtures, 2026-12-02
+
+QA build 5.0.0.1250, shared QA. With Require Fixed Asset ID Off, created Smartwatch 142691 (AI_QA_TEST_DEVSET_R9_WCH), Tracker 142692 (AI_QA_TEST_DEVSET_R9_TRK; Aventech), and RTMP Camera 23172 (AI_QA_TEST_DEVSET_R9_CAM) in AI_QA_TEST_ROUTE_DEFAULTS_20261119. All three appeared Active with blank Fixed Asset ID in Devices. After restoring Require On, each record was reopened and Device Details displayed an empty Fixed Asset ID. Allow device move without archiving was On before and after; Require was On before and after and its restored state was re-read after navigating away and back.
+
+This is an observation of the current build, not a BA-approved design rule or a test-suite execution result. Reopening these three under Require Off was not checked in this round. Q-DEVSET-02 remains open as to the approved expected behavior. Fixtures remain in QA for the execution owner; see the Round 9 readiness document and test-data ledger.
+
+# P-R12-01 — Spaces device action reconnaissance, 2026-12-02
+
+QA shared, About build 5.0.0.1250. Through Manage > Subsites > Blank Subsite (18907), opened Devices. New Device offered Smartphone, Smartwatch, Tracker/LBS and Camera. Created Smartphone 142697 with ID AI_QA_TEST_FA_R12_SUB_01, Tracker 142699 (Aventech, synthetic IMEI 990000001202121) and Smartwatch 142700, all Active in Blank Subsite. Smartphone 142697 appeared in Site Blank Site 3 Devices, and opened from Subsite to Device Details with its ID shown. Access for all three Subsite creations preselected Blank Subsite. Created Smartphone 142698 in Project AI_QA_TEST_ROUTE_DEFAULTS_20261119 (27400), with Fixed Asset ID AI_QA_TEST_FA_R12_PROJ_01, observed Active in Project Devices; project was preselected in Access. All records retained for preparation.
+
+For the observed Active Smartphone in Site and Subsite, and an Active Smartwatch in Team 00 Bi Team and Project 27400, Quick Actions listed Move Device and More Options > Archive, Merge, Delete. On Subsite Smartphone 142697, Move dialog opened with both archive and non-archive radios; it was cancelled. Subsite export menu offered CSV, Excel and JSON. These are observations of menu availability under the current account; no actual move, archive, merge, deletion, bulk action or file export was executed, and no access/permission equivalence is established. The session ended during an unsaved New Camera dialog; creation was not confirmed. Q-DEVSET-09 remains partial, not closed.
+
+
+### P-R12-02 — Subsite Tracker Move dialog, 2026-12-02
+
+[UI 5.0.0.1250] In Blank Subsite Devices, Tracker 142699 was Active with its synthetic Fixed Asset ID. Opening Move for that Tracker displayed both move-without-archive and archive options, with archive selected and an Archive Name and confirmation field; Next was disabled with confirmation empty. Cancelled the dialog. No move was executed. This confirms only the initial single-Tracker dialog, not bulk or post-save behavior. Q-DEVSET-09 remains partial.
+
+
+### P-R13-01 — Subsite bulk Move dialog, 2026-12-02
+
+[UI 5.0.0.1250] In Blank Subsite Devices, selected Active Smartphone 142697 and Tracker 142699; the selection toolbar showed 2 items. Move Device opened "Move 2 selected devices". The Archive step offered move without archiving and archive as part of the move; archive was selected initially, the confirmation field was empty, and Next was disabled. Selecting move without archive removed the confirmation field and enabled Next. Access then showed workspace QA web 360plus and an empty Subsite/Project destination, with Save disabled; no Device Name or Target field was visible. Cancelled without Save. This establishes dialog behavior for these two selected types only, not a completed move or archive, and Q-DEVSET-09 remains partial.
+
+### CLAR-DEVSET-SPACE-20261202 — parity expectation
+
+The QA lead instructed that cases applicable from Manage > Devices have the same Expected Results at Site, Subsite, Team and Project, with entry steps adjusted for each location. Apply this as a test-design clarification, not proof of execution or proof that an unsupported action exists. Preserve open questions, bug exclusions, fixtures and cleanup from the original Manage case. Any actual discrepancies found during execution must be recorded against this expected behavior.
+
+### P-R14-01 — creation wizard observations, 2026-12-02
+
+[UI 5.0.0.1250] Require Fixed Asset ID On, Allow device move without archiving On. In Blank Subsite Devices, New Camera (RTMP), New Smartwatch and New Tracker (Aventech) each had Next disabled after the other inputs used for this probe were populated with Fixed Asset ID blank; Next enabled after entering a synthetic ID. Access displayed Blank Subsite for all three. In Project AI_QA_TEST_ROUTE_DEFAULTS_20261119 Devices, New RTMP Camera showed the same blank/populated ID Next gating and Access displayed that Project. Each wizard was cancelled; no record was saved or created. On Project Smartwatch, only the blank-ID disabled state was observed before the user changed the requested scope. These observations do not establish saved-record behavior.
+
+### CLAR-DEVSET-02-20261202 — blank Fixed Asset ID on reopen
+
+The QA lead confirmed: with Require Fixed Asset ID Off, a device created with an empty Fixed Asset ID must continue to display an empty Fixed Asset ID after it is reopened. Applies to the relevant device types and space counterparts; this clarifies the expected value, not execution status or route availability. Q-DEVSET-02 is answered by clarification.
+
+### CLAR-DEVSET-08-20261202 — CSV Device Type label
+
+The QA lead confirmed that the expected Device Type spelling for Smartwatch rows in CSV is `Smartwatches`. Historical observed `Smartwatchs` on build 1240 is not the expected label; it is an observation requiring verification on the current build. This clarification supersedes earlier use of current site spelling as the expected result for this label.
+
+### CLAR-DEVSET-01-20261202 — failed Settings Save
+
+The QA lead confirmed that after a failed Save, the user remains on the current form, no error is displayed in the UI, and the previously saved value remains after reload. For a controlled failure where the request does not reach the server, apply these expectations; choose and document a safe failure method before execution. This clarification does not specify spinner, retry availability, or server behavior for an ambiguous response after commit.
+
+### CLAR-DEVSET-03-20261202 — whitespace-only Fixed Asset ID
+
+The QA lead confirmed that whitespace-only Fixed Asset ID is treated as empty and receives a required-field validation when Require is On. Bug 164111 was previously New; confirm its current state before execution and exclude the exact active-bug scenario if still active. The precise message wording was not specified.
+
+### CLAR-DEVSET-07-20261202 — deleted Camera visibility
+
+The QA lead confirmed that a deleted Camera disappears from the device list, including when viewing Deleted. Recoverability was not specified. Deletion of a Camera may be irreversible; use only an explicitly approved disposable fixture and obtain any required action-time confirmation.
+
+### CLAR-DEVSET-06-20261202 — Move permission
+
+The QA lead confirmed that Move is hidden when Device Actions > Move is No. The restricted account and role setup are separate prerequisites; this clarification does not establish observed behavior or authorize role changes.
+
+### CLAR-DEVSET-05-20261202 — downstream Fixed Asset ID display
+
+The QA lead clarified that Fixed Asset ID must not be displayed in Global Map device popups, Alert Detail Device Info, or Reports History, whether the device ID is populated or blank. This is the expected behavior; existing fixtures and the resulting UI observations still need to be prepared and verified separately.
+
+### CLAR-DEVSET-011-20261202 — non-admin Settings visibility
+
+The QA lead confirmed that a user not listed under Workspace Admin Configuration must not see the Settings button in the application navigation. A suitable restricted, user-signed-in session is still required to execute the case; no security-role changes are authorized by this clarification.
+
+### P-R22-01 — Spaces device creation and edit entry routes, 2026-12-02
+
+[UI 5.0.0.1250] Require Fixed Asset ID On; Allow device move without archiving On. Under Site `Blank Site 3`, New Smartwatch, New Tracker (Aventech) and New Camera (RTMP) each reached Access with valid synthetic form inputs. Selecting `Blank Subsite` enabled Save; every wizard was cancelled before Save. Under Team `00 Bi Team`, the same three device types reached Access; selecting `AI_QA_TEST_ROUTE_DEFAULTS_20261119` enabled Save; every wizard was cancelled. Under Project `AI_QA_TEST_ROUTE_DEFAULTS_20261119`, New Smartwatch and New Tracker reached Access with that Project displayed; both were cancelled. No synthetic device was created or saved by these probes.
+
+[UI 5.0.0.1250] Opening Active Smartphone 142698 from Project Devices led to Device Overview > Device Details, with Fixed Asset ID shown as an editable field. Opening Active Smartphone 142697 from Blank Subsite Devices likewise showed an editable Fixed Asset ID. No value was changed or saved. Site 142697 and Team 142691 opened Device Overview > Device Details, but field content did not load during the observation; edit availability at those two entry points remains unconfirmed. Require Off was not probed in this round. These are route and control observations, not execution of the authored cases or proof of Save/reload behavior.
+
+ADO read 2026-12-02: 141229 and 141231 Closed; 143331, 164073, 164111 and 164112 New. No matching known-bug scenario was executed.
+
+### ADO-DEVSET-162659 — Target Name and Fixed Asset ID naming, 2026-12-02
+
+ADO 162659 (Closed), configuration Rename Device When Moved enabled, Part 1 Target Name, Part 2 Fixed Asset ID, Part 3 Not Used, explicitly specifies `[Target Name]_[Fixed Asset ID]` after the destination Target is selected. ADO 161534 (Closed) is related. This gives an expected result for a selected Target with populated values, not for an absent Target; Q-DEVSET-04 remains open for the absent-target branch. The issue describes expected behavior, not a new execution result on QA 5.0.0.1250.
+
+### P-R25-01 — Require Off Spaces routes and restore, 2026-12-02
+
+[UI 5.0.0.1250] QA lead explicitly authorized switching shared Require Fixed Asset ID Off for these route checks, then restoring On. Initial Devices settings: Require On and Allow device move without archiving On. Saved Require Off and observed Off. In Site Blank Site 3, New Smartwatch, Tracker (Aventech), and Camera (RTMP) each allowed Next with Fixed Asset ID blank after other required probe inputs were supplied; Access listed Blank Subsite, selection enabled Save, and each wizard was cancelled. In Blank Subsite, New Smartphone, Smartwatch, Tracker (Aventech), and Camera (RTMP) allowed Next with blank ID; Access preselected Blank Subsite and offered Save; each wizard was cancelled. In Team 00 Bi Team, New Smartwatch, Tracker (Aventech), and Camera (RTMP) allowed Next with blank ID; selecting Project AI_QA_TEST_ROUTE_DEFAULTS_20261119 in Access enabled Save; each wizard was cancelled. In Project AI_QA_TEST_ROUTE_DEFAULTS_20261119, New Smartwatch, Tracker (Aventech), and Camera (RTMP) allowed Next with blank ID and Access preselected the Project; each wizard was cancelled. No device was created and no wizard Save was clicked.
+
+[UI 5.0.0.1250] Under Require Off, Site and Subsite Devices opened Active Smartphone 142697; Project Devices opened Active Smartphone 142698; each Device Overview > Device Details displayed a settable Fixed Asset ID field. Team Devices opened Smartwatch 142691 and its Fixed Asset ID field was settable, but the Team edit case specifies a Smartphone, so that case remains unconfirmed for its fixture. No device field was edited or saved. These are observations of routes, fields and enabled controls only, not evidence that creation or edits persist after Save.
+
+Restoration: saved Require On, navigated to Customize and back to General > Devices, and re-read Require On and Allow device move without archiving On. No notifications were sent. The temporary setting changes leave audit history. Last live ADO states recorded in P-R22-01; no matching active-bug scenario was executed during this read-only/cancel probe.
+
+### P-R25-02 — final Site and Team edit routes, 2026-12-02
+
+[UI 5.0.0.1250] With Require On, Site Blank Site 3 Devices opened Active Smartphone 142697, and Team 00 Bi Team Devices opened Active Smartphone 142698; each Device Overview > Device Details displayed a settable Fixed Asset ID field. With the QA lead's authorization, saved Require Off a second time for the remaining Team-specific check: Team Devices opened Active Smartphone 142698 and showed Fixed Asset ID settable. No device field was changed or saved. Saved Require On, navigated to Customize and back to General > Devices, and re-read Require On and Allow device move without archiving On. Team search was restored to its previous synthetic search value. Temporary setting changes leave audit history. These observations confirm route and editable control only, not actual Save/reload behavior.
+
+### ADO-DEVSET-162659-C12589320 — Target absent historical observation, 2026-12-02
+
+The 2026-10-06 comment on ADO 162659 states that on release 4.7.1, for a device not assigned to any Target, Move displayed only Fixed Asset ID. The same comment describes 4.7.1 behavior in the context of an issue and says a fix was made for R5.0 under 161534. It does not unambiguously approve the absent-Target expected result or establish behavior on QA build 5.0.0.1250. The specific QA state with destination Target set to None must not be equated automatically with the source device's prior assignment. Q-DEVSET-04 remains open pending a rule or direct approved clarification.
+
+On build 5.0.0.1250 the shared Naming Convention was read only: Rename Device When Moved On; Part 1 Project/Subsite; Part 2 Model; Part 3 Not Used; Require Unique Device Names On. This is not the Target Name + Fixed Asset ID configuration needed for the probe. Existing synthetic Smartphone 142697 was visible in Blank Subsite with a populated Fixed Asset ID; no device or shared setting was modified.
+
+### P-R28-01 / CLAR-DEVSET-04-20261202 — Move naming with destination Target None
+
+[UI 5.0.0.1250] With QA lead authorization, recorded existing shared Naming Convention: Require Unique Device Names On, Rename Device When Moved On, Default Name Parts `Project/Subsite`, `Model`, `Not Used`; Require Unique Map Element Names Off. Temporarily saved Parts `Target Singular`, `Fixed Asset ID`, `Not Used`; the UI displayed `Target Singular_Fixed Asset ID`.
+
+Opened existing synthetic Active Smartphone 142697 `AI_QA_TEST_DEVSET_R12_SUB_01`, Fixed Asset ID `AI_QA_TEST_FA_R12_SUB_01`, from Blank Subsite. Chose Move without archiving; at Access selected destination Project `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. Target Singular showed `None` and proposed Device Name was exactly `AI_QA_TEST_FA_R12_SUB_01` (Fixed Asset ID only, with no additional separator for the missing Target Name). The dialog was cancelled; no Move Save occurred. Observation covers one Smartphone, selected Project, populated Fixed Asset ID and destination Target None; it does not prove behavior after Save, another device type, or a transition from a previously selected Target.
+
+The QA lead explicitly instructed using the observed site behavior as Expected for these five cases (conversation, 2026-12-02); thus Q-DEVSET-04 is answered for this scoped scenario. The selected-Target expectation remains separately based on ADO 162659. Restored and saved `Project/Subsite`, `Model`, `Not Used`; navigated to Customize and back to General > Naming Convention and re-read the restored parts, Rename Device When Moved On, Require Unique Device Names On and Require Unique Map Element Names Off. No device was modified. Both temporary setting saves leave audit history.
+
+### P-R32-01 — selected row and Export control, 2026-12-02
+
+[UI 5.0.0.1250] In Manage > Devices, filtered existing synthetic R12 Subsite records to three rows (Smartphone, Smartwatch, Tracker). Before selection the Export control was present. Selected the Smartwatch; the toolbar showed one selected item and Export was no longer present. The selected-items More Actions menu also did not contain Export. No CSV was downloaded, so no file contents were checked. Deselected the row and saw Export return; cleared the temporary search, returning it to its original empty value. No device data or shared setting was changed. This is an observation in Manage, not an approved product requirement or proof of behavior in the four other entry points; Q-DEVSET-R31-EXPORT remains open.
+
+### P-R32-02 — selected Target expected name, 2026-12-02
+
+ADO 162659 (Closed, checked 2026-12-02) states the expected name `[Target Name]_[Fixed Asset ID]`, with steps to complete Move and review the resulting name. ADO 139875 (Closed) states that the Target ID naming component is derived from the Target Name and name parts use an underscore. These provide the intended persisted name when a Target and Fixed Asset ID are populated. No Move was executed during Round 32. The separate Target None saved-name question remains open: P-R28-01 and the lead clarification cover preview only.
+
+### CLAR-DEVSET-R32-20261202 — QA lead answers
+
+The QA lead confirmed on 2026-12-02: (1) Export should be hidden while any device is selected; apply the same Expected to Manage and its Site/Subsite/Team/Project counterparts. (2) After a Move with destination Target None and reload, the name should retain the Naming Convention preview; in the P-R28-01 configuration this is the Fixed Asset ID alone. (3) A user without Workspace Admin Configuration who opens Settings directly should be redirected to User Profile. These are confirmed Expected Results, not claims that the saved-Move, restricted-user, or four location-specific scenarios were executed in Round 32.
+
+### CLAR-DEVSET-R34-MERGE — user-designated source fixture
+
+On 2026-12-02 the QA lead identified their own `Vu CP00 iPhone 16 Pro` (device 140806) as the data source for the Merge cases. Historical B74/B75 document a 2026-11-27 Merge and reverse Merge using this device, including residual destination history transferred back to it. The historical 805 Logs and one Collect are not current counts. This designation does not prove present visibility in any specific space, current data contents, a clean destination, or a lossless reversal. Browser connectivity was unavailable during Round 34, so no current UI state or build was checked and no Merge was executed. Obtain a current baseline of both records, a dedicated owned destination and a safe owner-approved recovery plan before a case can be executed.
+
+### P-R35-MERGE — current source data observation
+
+On 2026-12-02, read-only Chrome inspection of device 140806 on build 5.0.0.1250 showed 3 Collects. The Log list showed 1,051 entries with Status Active selected, then 1,056 shortly afterward; live IP and Ping entries were arriving. This is a filtered, changing count, not an inventory of archived logs or a complete record-identity baseline. Destination readiness, source visibility within each entry scope and a baseline-specific recovery plan remain unverified. B75 shows that reverse Merge can bring destination history back into the source; no lossless restoration is established. No Merge or data modification was performed during this observation.
+
+### P-R37-DASH-MOVE — Dashboard Device Tracker entry point
+
+- **Source:** user-provided Dashboard screenshot and read-only Chrome probe on 2026-12-02, QA workspace, build 5.0.0.1250 (Avatar > About), account shown as Vu Nguyen Testing' User 23. Dashboard `Vu Dashboard 1223`, Device Tracker map widget displaying user-designated `Vu CP00 iPhone 16 Pro` (140806). No layout measurement was made.
+- **Entry:** the Device Tracker map widget's **Actions Menu** contains **Move Device**. The adjacent device controls widget has a separate **Quick Actions** menu; in this observation that menu included Manage Device and map actions, not a direct Move Device entry. This is limited to the observed widget configuration and account.
+- **Dialog:** Move Device opened `Move Vu CP00 iPhone 16 Pro`, with `Archive` and `Access` steps. Archive initially showed both `Move the device without archiving` (unselected) and `Archive the device as part of the move process` (selected), plus Archive Name and confirmation; Next was disabled. Selecting the non-archive radio removed Archive Name and confirmation and enabled Next. Next opened Access: the Subsite/Project field was empty, Device Name showed `Smartphone`, and Save was disabled. Cancel closed the dialog; no device was moved, setting changed, or data saved.
+- **Setting condition:** a subsequent read of Settings > General > Devices remained on its loading indicator through a retry. The current persisted switch state was therefore **not independently verified in this probe**. The screenshot shared earlier shows both switches On but does not establish their state at the exact dialog observation. Do not label this an On-state pass or infer Off-state behavior.
+- **Open coverage / candidates:** (1) With Move setting On, verify this widget exposes both options, and run both actual Move variants with owned synthetic fixtures and baseline/restore plan. (2) With Move setting Off, verify the non-archive option is unavailable from this same widget, then complete an archive Move using safe synthetic data; verify source and destination after reload and restore settings. (3) Compare widget state after reload, permissions and device type only where relevant to the shared setting. Off, saved Move, post-Move widget state and restricted-role behavior remain **NOT PROBED**. Exact fixture setup, applicable permissions and expected post-Move widget reference require confirmation before executing. These are candidates, not executed test cases.
+- **Scope:** Dashboard Device Tracker is an additional impacted surface, not evidence that every Move entry point has been inventoried. Earlier U7/B10/B16 observations from other entry points do not by themselves establish widget parity.
+
+### P-R38-DASH-OFF — Device Tracker with Move switch Off
+
+On 2026-12-02, QA build 5.0.0.1250 (Avatar > About), account Vu Nguyen Testing' User 23. The initial persisted values were Move On and Require Fixed Asset ID On. Saved Move Off and re-read Off / On. Opened a fresh `Vu Dashboard 1223` tab, then Device Tracker map widget > Actions Menu > Move Device for `Vu CP00 iPhone 16 Pro` (140806). The Archive step showed `Archive the device as part of the move process`, Archive Name and the prompt to type `Archive`; no `Move the device without archiving` choice or radio group was visible and Next was disabled while confirmation was blank. Typing `Archive` enabled Next. Access opened with workspace QA web 360plus, a preselected project, Target None, a generated Device Name and enabled Save. Clicked Cancel; **no Move or Archive was saved**. Restored Move On by Save, reloaded Settings and re-read both switches On. This is a dialog observation for this account/device/widget, not a completed Move test. ADO 141081 and 141138 were read live as Closed on 2026-12-02; 141081 had no comments. This does not establish coverage of restricted roles, other widgets or all entry points.
+
+Candidates: widget dialog On with both options (R4; widget-specific On still unverified); widget dialog Off forced Archive (R4 and P-R38-DASH-OFF); actual non-archive Move with On and actual archive Moves with On and Off using newly prepared owned synthetic devices and destination, baseline, reload checks and restoration. Saved Move, post-Move widget behavior and restricted-role behavior remain NOT PROBED. An observed enabled Save on the real iPhone is not permission to submit it.
+
+### CLAR-DEVSET-R39-MAP — four device types and Map entry point
+
+On 2026-12-02 the user identified Map > Camera / Smartphone / Smartwatch / Tracker > Manage Device > Access as another entry to Move and requested coverage of all four types. This is user-reported route information, not a completed UI probe or proof that every device is visible and operable in Map and Dashboard. Apply the existing Move setting requirements R1/R4/R6 to each applicable type; verify real UI route, supported device configuration, role, fixture and workspace before executing. If a type cannot be selected or the widget cannot bind it, mark BLOCKED or NOT TESTED with evidence; do not force parity or invent expected widget state. A full selector/entry-point inventory has not been completed. No setting, device or dashboard was modified in this authoring round.
+
+### P-R40-MAP-PARTIAL — Chrome interrupted during Map probe
+
+On 2026-12-02, QA build 5.0.0.1250 (Avatar > About), the existing user-prepared Map displayed selected device categories including Camera, Smartwatch and Tracker, and a Smartphone category in a different project. Expanding Cameras showed `Vu Camera RTMP` among the visible list and its jump control was used; that action alone did not establish the marker identity. A Map marker opened a popup titled `Vu Apple Watch 05/09/2023`; its menu contained `Manage Device`. Attempting to open Manage Device was interrupted by loss of Chrome control; the destination, Access card and Move dialog were not observed. The test stopped without changing a setting or submitting a Move. The Map viewport and expanded Camera tree were changed during navigation; their original state was not restored because control was lost. Camera, Smartphone and Tracker routes and Smartwatch Access/Move remain NOT PROBED; actual device type, ownership and fixture suitability for a later destructive run must be independently verified. Do not treat the partial popup as successful execution of TC-DEVSET-715–719. P-R40 does not replace the prior requirement or confirm switch On/Off behavior.
