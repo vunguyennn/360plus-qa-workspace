@@ -159,3 +159,10 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-01: 5.0.0.1250 — Device Settings camera popup follow-up; QA, Avatar > About.
 - 2026-12-01: 5.0.0.1250 — Device Settings naming and spaces continuation; QA, Avatar > About.
 - 2026-12-01: 5.0.0.1250 — Date & Time Spec Pack continuation (skill 2026-12-01); vublankv40, Avatar > About.
+- 2026-12-01: 5.0.0.1250 — Device Settings Spaces Off continuation; QA, Avatar > About.
+
+- 2026-12-01: QA shared, About 5.0.0.1250, Device Settings edit/Move probe.
+- 2026-12-01: 5.0.0.1250 — Recipient Lists (Settings > Customize) Spec Pack probe; QA, Avatar > About.
+- 2026-12-02: 5.0.0.1250 — Date & Time bugs (Time Format/Time Zone audit, preview while typing) re-check; QA, Avatar > About.
+
+- 2026-12-02: QA shared About 5.0.0.1250, Device Settings continuation.
