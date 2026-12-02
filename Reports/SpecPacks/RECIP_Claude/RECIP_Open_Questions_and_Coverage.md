@@ -8,9 +8,9 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q | Question | Affected cases | Status |
 |---|---|---|---|
 | Q-001 | May a list used by a Template or Event be deleted, and what then happens to the Template/Draft ("Unknown Recipient List", 0)? | 084, 093, 101 | OPEN (observed: delete succeeds, Template/Draft show Unknown Recipient List 0) |
-| Q-002 | A Save the server rejects (HTTP 400) closes the dialog with no message: expected error handling? | 035 | OPEN |
+| Q-002 | A Save the server rejects (HTTP 400) closes the dialog with no message: expected error handling? | 035 | OPEN (bug ADO 164154 filed 2026-12-01) |
 | Q-003 | Name made of spaces; Description maximum length: intended rules? | 032, 036 | OPEN |
-| Q-004 | Must Create, Edit and Delete of a Recipient List be written to Audit Logs? | 123 | OPEN (observed: not recorded) |
+| Q-004 | Must Create, Edit and Delete of a Recipient List be written to Audit Logs? | 123 | OPEN (observed: not recorded; bug ADO 164155 filed 2026-12-01) |
 | Q-005 | Should the Deactivate/Activate confirmation name the list? | 081 | OPEN |
 | Q-006 | Copy: dialog title, status of the copy (Inactive kept), "draft", suffix (1)/(2)/(1) (1), persisted only on Save? | 073, 075, 076, 077 | OPEN |
 | Q-007 | Meaning of Count for a Security Role row (0 for a role without users; Contact empty after reopen)? | 044 | OPEN |
