@@ -16,7 +16,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-007 | Meaning of Count for a Security Role row (0 for a role without users; Contact empty after reopen)? | 044 | OPEN |
 | Q-008 | Order of the rows in the recipients table after reopen? | 060 | OPEN |
 | Q-009 | Do Template and Draft follow the list live or keep a snapshot (build 1160 snapshot, build 1250 live)? | 092, 104 | OPEN |
-| Q-011 | Search text "%": ignored or wildcard? Should Description be searchable? | 014 | OPEN |
+| Q-011 | Search text "%": ignored or wildcard? Should Description be searchable? | 014 | ANSWERED-OBS (2026-12-02, build 5.0.0.1250: "%" leaves all 30 lists; a Description-only word such as "Loyalty" returns 0 rows, so search is by Name, already covered by the Description-search case; TC-RECIP-014 now definite) |
 | Q-012 | Default sort and a way to return to "no sort" (the sort is remembered per user)? | 017 | OPEN |
 | Q-013 | Security Role picker lists 20 roles without lazy loading: intended? | 051 | OPEN |
 | Q-015 | Recently Visited sub-path omits "Customize": intended? | 087 | OPEN |

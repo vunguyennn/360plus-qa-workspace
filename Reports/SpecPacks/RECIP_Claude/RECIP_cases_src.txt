@@ -299,17 +299,17 @@ U: Cleanup: Clear the search field.
 S: @rl
 S: Type "%" into "Search by name".
 S: Wait until the grid refreshes.
-E: 1. NEEDS CLARIFICATION: Q-011 (observed on 5.0.0.1250: all 30 lists stay listed; the intended handling of special characters is not stated).
+E: 1. The grid keeps listing every list (the paginator reads "of 30" on the QA workspace), shows no error and no "No results found".
 Src: R2, B5 | sec 1, sec 3
-AE: 1=Q-011
+AE: 1=R2,B5
 Ph: 6
-B: NV
-DS: Needs clarification
+B: DQ
+DS: Defined
 Rd: Ready for preparation
 AS: Yes
-AR: Grid rows are deterministic once the intended result is defined.
+AR: Grid rows and paginator text are deterministic DOM reads.
 CL: Clear the search field.
-Q: Q-011
+X: Derivation: re-observed on build 5.0.0.1250 on 2026-12-02 (search "%" leaves "25 of 30"); the case purpose is that the character does not hide the lists. CLAR-002 (2026-12-02, QA lead in chat): resolve from the QA site only what is not a defect candidate.
 Sc: Core
 
 ## Medium | Filter | Verify a search with no match shows the empty state and "Clear Filters" restores the list
