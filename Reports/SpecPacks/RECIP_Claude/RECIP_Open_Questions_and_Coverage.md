@@ -7,7 +7,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 
 | Q | Question | Affected cases | Status |
 |---|---|---|---|
-| Q-001 | May a list used by a Template or Event be deleted, and what then happens to the Template/Draft ("Unknown Recipient List", 0)? | 084, 093, 101 | OPEN (observed: delete succeeds, Template/Draft show Unknown Recipient List 0; re-observed 2026-12-02, build 5.0.0.1250: the delete confirmation names only the list, no in-use warning, and the reopened Draft shows "Unknown Recipient List" with Count 0 and Review Total Selected 0) |
+| Q-001 | May a list used by a Template or Event be deleted, and what then happens to the Template/Draft ("Unknown Recipient List", 0)? | 084, 093, 101 | ANSWERED-CLAR-004 (QA owner 2026-12-02): the delete is allowed; the deleted list is removed from the Draft or Template that selected it, with no "Unknown Recipient List" row. TC-RECIP-084 now definite and 093 assertion 1 definite; both FAIL on build 5.0.0.1250 (bug ADO 164165 filed 2026-12-02: Draft re-checked that day, Template observed 2026-12-01). The Scheduled event of 101 is not covered by the answer (Q-034) |
 | Q-002 | A Save the server rejects (HTTP 400) closes the dialog with no message: expected error handling? | 035 | OPEN (bug ADO 164154 filed 2026-12-01) |
 | Q-003 | Name made of spaces; Description maximum length: intended rules? | 032, 036 | OPEN |
 | Q-004 | Must Create, Edit and Delete of a Recipient List be written to Audit Logs? | 123 | OPEN (observed: not recorded; bug ADO 164155 filed 2026-12-01) |
@@ -38,6 +38,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-031 | After a search, a Created filter or a sort change while page 2 is open, does the grid return to page 1? (new, TC-RECIP-147, not probed) | 147 | OPEN |
 | Q-032 | The same Email (also in capitals) or the same User added twice: refused, merged or two rows? (new, TC-RECIP-152, not probed) | 152 | OPEN |
 | Q-033 | Two lists that share a recipient in one Event: does Review Total Selected count the person once or twice? (new, TC-RECIP-154, not probed) | 154 | OPEN |
+| Q-034 | CLAR-004 says a list deleted while selected in a Draft or Template is removed from it. Does a Scheduled event (its list deleted before the fire time) also drop the list, and what must the Draft show when no recipient is left (Q-018)? (new, TC-RECIP-101 assertion 1) | 101 | OPEN (observed 2026-12-01, build 5.0.0.1250: the Scheduled event's Recipients step shows "Unknown Recipient List", Count 0) |
 | Q-010 | UI Filter has only Created while the API GetList also filters Status: add Status filter? | none | OPEN, no case written |
 | Q-014 | Who may view and edit the screen? | 134 | ANSWERED-CLAR-001 (QA lead 2026-12-02): only a workspace administrator can enter Workspace Settings; the visible result for a non-admin is still open |
 
@@ -61,7 +62,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Total cards = active cards | 157 |
 | Critical / High / Medium / Low | 8 / 61 / 80 / 8 |
 | Smoke cards (Critical + High, tagged @smoke) | 69 |
-| Defined / Needs clarification (NEED VERIFICATION) | 128 / 29 |
+| Defined / Needs clarification (NEED VERIFICATION) | 129 / 28 (TC-RECIP-084 became definite on 2026-12-02 by CLAR-004) |
 | Ready for preparation / Setup pending | 87 / 70 |
 | Planned smoke / execution-ready smoke | 69 / 26 (the others need synthetic data, a setting change, a second account or a send) |
 | Real sends planned | 2 (Send Now, Schedule; both to the single approved recipient with a Review count check) plus 1 Schedule case that sends nothing (list deleted) |

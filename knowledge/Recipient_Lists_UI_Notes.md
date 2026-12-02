@@ -7,7 +7,7 @@ Source: Spec Pack `Reports\SpecPacks\Recipient_Lists_SpecPack.md` (story 162082;
 - Dialog New/Edit: Info (Name*, Description) then Recipients (User or AD Group, Security Role, Smartphone, Mobile Number, Email, Include all users/smartphones). Duplicate name helper "The Recipient List Name is already in use." (case-insensitive). Name of spaces passes Next; Save of a 501-char name or a spaces-only name returns HTTP 400 and the dialog closes with no message (Q2).
 - Include all workspace users/smartphones add one "All Workspace ..." row (Count 242/315 on QA), disable the pickers, keep individually selected rows.
 - Copy keeps status (Inactive stays Inactive) and opens a dialog titled "New Recipient List"; Deactivate/Activate confirm text has no list name.
-- Delete is allowed while a Broadcast Template uses the list; the Template then shows "Unknown Recipient List", Count 0 (Q1).
+- Delete is allowed while a Broadcast Template uses the list; the Template then shows "Unknown Recipient List", Count 0 (Q1). SUPERSEDED 2026-12-02 as the expected result by CLAR-004 (QA owner): a deleted list must be removed from the Template and from the Draft; the dangling row is a defect, bug ADO 164165 (Draft re-checked on 5.0.0.1250 on 2026-12-02, Template observed 2026-12-01). Scheduled event: still open (Q-034 of TC-RECIP).
 - Template and Event show a list as one "Recipient List" row with Count; the Template follows the list live (Count 1 -> 2 after the list gained an email). Inactive lists are not offered in the picker.
 - Audit Logs > Record Management logs View Page for the screen but no Create/Edit/Delete Record for Recipient Lists (Broadcast Template create/delete are logged) (Q4).
 

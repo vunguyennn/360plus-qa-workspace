@@ -217,7 +217,7 @@ OUT OF SCOPE (user 2026-12-02): layout và Figma không cần probe. Không đo 
 ## 6. Open questions (gửi BA)
 | ID | Question | Why it matters | Asked to / date | Answer |
 |---|---|---|---|---|
-| Q1 | Delete có phải bị chặn khi list đang dùng bởi Template/Event (task 162083: "if not in use elsewhere"), hay được xóa và Template hiện "Unknown Recipient List"? Template chứa dòng treo sẽ gửi thế nào? | B34, B35, G11 | chưa hỏi | |
+| Q1 | Delete có phải bị chặn khi list đang dùng bởi Template/Event (task 162083: "if not in use elsewhere"), hay được xóa và Template hiện "Unknown Recipient List"? Template chứa dòng treo sẽ gửi thế nào? | B34, B35, G11 | user 2026-12-02 | ANSWERED-CLAR-004 (QA owner): list vẫn xóa được khi Template/Draft đang dùng; khi list đã chọn trong Draft hoặc Template bị xóa thì list đó bị gỡ khỏi recipient list của Draft/Template, không được giữ dòng "Unknown Recipient List" Count 0. Build 1250 hiện vẫn giữ dòng treo: bug ADO 164165 (2026-12-02). Scheduled event chưa được trả lời (Q-034 của bộ test case) |
 | Q2 | Save bị server từ chối (400: tên 501 ký tự hoặc chỉ khoảng trắng) mà dialog đóng không thông báo: có phải lỗi? Cần thông báo gì? | B13, B15 | bug ADO 164154 filed 2026-12-01 | |
 | Q3 | Giới hạn Name phía client (500?) và Description; Name chỉ khoảng trắng có hợp lệ không? | B13-B16 | chưa hỏi | |
 | Q4 | Create/Edit/Delete Recipient List có cần ghi Audit Logs > Record Management (như Broadcast Template)? | S10, L9 | bug ADO 164155 filed 2026-12-01 | |
