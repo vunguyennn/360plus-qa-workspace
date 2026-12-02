@@ -1,6 +1,6 @@
 # TC-RECIP: Open Questions, Not covered and counts
 
-Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 124 cases, 16 group rows, validator 39/39 PASS) | Execution: Not Run.
+Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 134 cases, 19 group rows, validator 39/39 PASS) | Execution: Not Run.
 Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed values (build 1250) but no BA answer, so each affected case keeps `NEEDS CLARIFICATION` and ends its Note with `NEED VERIFICATION: do not treat as confirmed bug.`
 
 ## Open Questions
@@ -32,32 +32,33 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-025 | Excel/CSV change " to ' in Name/Description; Created is text with a trailing space; CSV is UTF-16 without header block: intended? | 113, 116, 117 | OPEN |
 | Q-026 | A sent event stores its recipients expanded (no list reference); meaning of "0 of 1" in the list vs "1 of 1" in History? | 097, 098 | OPEN (asserted only as observed) |
 | Q-027 | A Scheduled event whose list was deleted still fires and reports "Event Sent 0 of 0": should it fail or warn? | 101 | OPEN |
+| Q-028 | Column choice is remembered per user after reload but Export still has all 4 columns: intended? | 128, 129 | OPEN |
+| Q-029 | Selection is cleared on a page change: intended, and is multi-page selection needed? | 133 | OPEN |
 | Q-010 | UI Filter has only Created while the API GetList also filters Status: add Status filter? | none | OPEN, no case written |
-| Q-014 | Who may view and edit the screen (no Security Role row; API says Organization Admin)? | none | OPEN, Not covered |
+| Q-014 | Who may view and edit the screen? | 135 | ANSWERED-CLAR-001 (QA lead 2026-12-02): only a workspace administrator can enter Workspace Settings; the visible result for a non-admin is still open |
 
 ## Not covered
 
 | Source / atom | Scenario | Reason | What unblocks it |
 |---|---|---|---|
-| Spec Pack S11, Q-014 | Restricted Security Role (view, edit, delete rights on Recipient Lists) | No documented permission row and no restricted account | BA answer for Q-014 and an account assigned a custom role |
+| Spec Pack S11 | Restricted Security Role | CLOSED by CLAR-001 (QA lead 2026-12-02): only workspace admins can enter Workspace Settings; no per-role probe needed (one access case written, TC-RECIP-135) | None |
 | Spec Pack S12, R12 | REST API SERecipientListTemplates (Create, PATCH, Delete cascade, CopyTemplate, Add/RemoveRecipients, bug 163164 "active" not Boolean) | The pack was not probed over REST (rule: no REST as a UI substitute) | An API test round with a token supplied by the QA lead |
-| Spec Pack 5 | Layout and alignment of the list and dialog, Figma comparison, bug 162276 (extra scrollbar in Filter) | No measured values; Figma not exported to the workspace | Figma export and a measured probe (skill qa-ui-layout-probe) |
-| Spec Pack B7, U7 | Show/Hide Columns behaviour (only the menu inventory was observed) | Behaviour not probed | A probe round |
+| Spec Pack 5 | Layout and alignment, Figma comparison, bug 162276 | OUT OF SCOPE (QA lead 2026-12-02: not needed) | None |
+| Spec Pack B68 | Sending a Follow-Up (real send) | The QA lead allowed it on 2026-12-02 but the Chrome extension disconnected before the probe | Reconnect Chrome, then probe and add cases |
 | Spec Pack S9 | Export in French, bugs 162280 and 162286; fr/ar UI | OUT OF SCOPE (user rule 2026-12-01) | None |
 | Spec Pack S14 | Track, Collect, Protect and AFP workspaces named in story 162082; Emitter, Receiver, Sensor Kit | OUT OF SCOPE (user rule 2026-12-01) | None |
 | Spec Pack S6 | Email arrival at the recipient mailbox for the Send Now and Schedule cases | Delivery was not verified (mailbox not reachable in the probe) | Access to the approved recipient mailbox |
-| Spec Pack B68 | Sending a Follow-Up | Only the dialog was probed; a second send was not approved | Owner approval for one more send |
 
 ## Counts
 
 | Metric | Count |
 |---|---:|
-| Total cards = active cards | 124 |
-| Critical / High / Medium / Low | 8 / 53 / 56 / 7 |
-| Smoke cards (Critical + High, tagged @smoke) | 61 |
-| Defined / Needs clarification (NEED VERIFICATION) | 100 / 24 |
-| Ready for preparation / Setup pending | 66 / 58 |
-| Planned smoke / execution-ready smoke | 61 / 24 (the other 37 need synthetic data, a setting change or a send) |
+| Total cards = active cards | 134 |
+| Critical / High / Medium / Low | 8 / 54 / 64 / 8 |
+| Smoke cards (Critical + High, tagged @smoke) | 62 |
+| Defined / Needs clarification (NEED VERIFICATION) | 107 / 27 |
+| Ready for preparation / Setup pending | 75 / 59 |
+| Planned smoke / execution-ready smoke | 62 / 24 (the others need synthetic data, a setting change, a second account or a send) |
 | Real sends planned | 2 (Send Now, Schedule; both to the single approved recipient with a Review count check) plus 1 Schedule case that sends nothing (list deleted) |
 | Downloads planned | Export cases (13) each download 1 to 3 files; the QA owner approves every download |
 

@@ -92,7 +92,7 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | S8 | Settings > Templates > Broadcasts > Create/Edit > Recipients | Dòng list 1 hàng, Count; Review Total | PROBED với Save thật: Count theo list live, list bị xóa -> "Unknown Recipient List" | 162287, 162484, 163818 | G14 |
 | S9 | Export CSV/Excel/JSON của list | Menu có 3 định dạng; file đọc từ bản sao cô lập | PROBED vòng 4 (user cho phép tải 2026-12-01): 3 định dạng x (không filter, search, filter Created + sort) x Include Header On/Off, xem B59-B66; chưa probe: tài khoản role hạn chế | 162273, 162285, 162286 (fr, out of scope) | G15 |
 | S10 | Audit Logs > Record Management | Có dòng "View Page / Page: Recipient Lists"; KHÔNG có dòng Create/Edit/Delete Record cho Recipient List dù Template thì có (Create/Delete Record "Broadcast Template") | PROBED (đọc 100 dòng mới nhất sau 9 thao tác) | | G16 |
-| S11 | Security Roles / quyền xem-sửa màn | Không thấy quyền riêng "Recipient Lists" trong bảng role đã mở (Vu Site Custom Role); API ghi "Organization Admin" | NOT PROBED hành vi: cần tài khoản bị hạn chế (người thật gán role, skill qa-role-permission-probe); đã thử: mở role editor (không có dòng Recipient/Broadcast/Customize), i18n `security-roles` (chỉ có "Recipients"), Smart Search "Audit" | | G17 |
+| S11 | Security Roles / quyền xem-sửa màn | Không thấy quyền riêng "Recipient Lists" trong bảng role | ANSWERED-CLAR 2026-12-02 (CLAR-001, user): chỉ workspace admin vào được Workspace Settings, user không phải admin không mở được màn này; không cần tài khoản role hạn chế. Test case: 1 case xác nhận theo CLAR-001 | | G17 |
 | S12 | REST API SERecipientListTemplates | Xem R12 | NOT PROBED (rule browser-execution: không dùng REST thay UI; user cho phép gửi và tải file, không cho phép gọi API; chỉ đọc tài liệu ADO 162821). Bug 163164 (active -1 báo sai) để API test sau | 163164 | G18 |
 | S13 | Home widgets / Dashboards / Activity / email / SMS / push | Chưa thấy chunk liên quan; nội dung gửi là của Broadcast | NOT PROBED: không có bằng chứng surface này dùng list ngoài Event/Template | | |
 | S14 | Workspace type Track/Collect/Protect/AFP, Emitter/Receiver/Sensor Kit, fr/ar | | OUT OF SCOPE (user rule 2026-12-01) | 162280, 162286 | |
@@ -169,6 +169,17 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | B67 | Gửi thật qua Recipient List (Send Now) tới 1 người nhận được duyệt | list AI_QA_TEST_RL_SEND (bản copy của list có 1 email) | Review Total Selected 1, Email 1; sau Send: Status Active, cột Recipients "0 of 1", History "Event Sent ... 1 of 1"; trang chi tiết event liệt kê recipient đã bung ra từng người (email), không có dòng list; xóa list sau khi gửi không đổi danh sách recipient của event | Q26 | R11 | [UI 1250] |
 | B68 | Send Follow-Up trên event đó (chỉ mở dialog, không gửi) | | Mục Recipients "All original recipients (1)"; không có lựa chọn theo Recipient List | | R11 | [UI 1250] |
 | B69 | Schedule cho 8:53 AM, sau đó xóa list trước giờ gửi | | Event Scheduled, Sent Date 8:53 AM, Recipients 0; sau khi xóa list: Edit event "Unknown Recipient List" 0; đúng 8:53 event tự chuyển Active, Recipients "0 of 0", History "Event Scheduled" rồi "Event Sent ... 0 of 0": gửi cho 0 người, không báo lỗi, không có ai nhận, chi tiết event không có recipient. Dialog Cancel Broadcast mặc định chọn "Send Follow-up" (phải đổi sang "No Follow-up"). Event Canceled không còn Delete (chỉ Make a Copy, View Details, History) | Q27 | R11 | [UI 1250] |
+| B70 | Mở Show/Hide Columns | 4 cột đang hiện | Menu có Select All, Name, Description, Status, Created, Cancel, OK, tất cả đang tick; bỏ tick Description: Select All thành trạng thái một phần, bảng CHƯA đổi cho tới khi bấm OK | | R4, U7 | [UI 1250] |
+| B71 | Bỏ tick Description rồi Cancel; mở lại menu | | Cancel giữ nguyên 4 cột; menu mở lại hiện cả 4 đã tick | | U7 | [UI 1250] |
+| B72 | Bỏ tick Description rồi OK | | Cột Description biến mất khỏi header và các dòng; số dòng và paginator không đổi | | U7 | [UI 1250] |
+| B73 | Bỏ tick Select All | | Mọi cột bỏ tick và nút OK bị disabled: không thể ẩn hết cột | | U7 | [UI 1250] |
+| B74 | Ẩn cột Name rồi click ô còn lại của dòng | | Cột Name ẩn được; click ô text của dòng vẫn mở "Edit Recipient List" với Name đúng | | U7, B10 | [UI 1250] |
+| B75 | Reload trang khi đang ẩn Name | | Header vẫn là Description, Status, Created: lựa chọn cột được nhớ theo user (phải khôi phục sau probe) | Q28 | U7 | [UI 1250] |
+| B76 | Export Excel khi Name đang ẩn | | File vẫn có đủ 4 cột Name, Description, Status, Created và 29 dòng: Export không theo cột đang hiện | Q28 | R3, U7 | [UI 1250] |
+| B77 | Checkbox header: không chọn, chọn 1, 2, 3 dòng | trang 25 dòng | Header ở trạng thái một phần khi chọn 1 đến 24 dòng; hiện chữ "1 item selected", "2 items selected", "3 items selected"; 1 dòng hiện Edit, Copy, Deactivate, Delete; 2 dòng trở lên không có action nào; Export ẩn | | R3, U9 | [UI 1250] |
+| B78 | Click checkbox header khi đang một phần, rồi click lại | | Lần 1 chọn cả 25 dòng của trang ("25 items selected", header checked); lần 2 bỏ chọn hết, Export hiện lại | | U8 | [UI 1250] |
+| B79 | Chọn dòng rồi đổi trang (1 -> 2 -> 1) | 29 list, 25 dòng/trang | Đổi trang xóa lựa chọn: tick 25 dòng ở trang 1 sang trang 2 không còn dòng nào được chọn, quay lại trang 1 cũng không còn; chọn 1 dòng ở trang 2 rồi về trang 1 cũng mất | Q29 | U8 | [UI 1250] |
+| B80 | Định dạng ngày sau khi workspace đổi Date Format | | Cột Created hiện "17-11-2026" (dd-MM-yyyy) thay cho "2026/11/17"; Export Excel in "Export Date/Time: 01-12-2026 21:22" cùng định dạng: Created và file export theo cài đặt Date & Time của workspace | Q20 | L11 | [UI 1250] |
 
 ## 3B. CRUD matrix
 | Thao tác | Cách thực hiện | Kỳ vọng (UI, list, reopen, surface khác) | Probe status |
@@ -197,7 +208,7 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | L11 | Created và ô filter ngày theo định dạng Date & Time của workspace (yyyy/MM/dd trên QA, MM/dd/yyyy trên blank) | | | S2 | B52 | [UI 1250] |
 
 ## 5. UX / layout
-Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clarification). Bug 162276 (thanh cuộn dọc dư trong Filter panel): ảnh chụp không thấy thanh cuộn nhưng chưa đo; NOT TESTED. Layout dialog (căn lề nút, kích thước) cần probe riêng bằng skill qa-ui-layout-probe.
+OUT OF SCOPE (user 2026-12-02): layout và Figma không cần probe. Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clarification). Bug 162276 (thanh cuộn dọc dư trong Filter panel): ảnh chụp không thấy thanh cuộn nhưng chưa đo; NOT TESTED. Layout dialog (căn lề nút, kích thước) cần probe riêng bằng skill qa-ui-layout-probe.
 
 ## 6. Open questions (gửi BA)
 | ID | Question | Why it matters | Asked to / date | Answer |
@@ -215,7 +226,7 @@ Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clari
 | Q11 | Search "%" trả toàn bộ: ký tự đặc biệt bị bỏ qua hay wildcard? Search có cần tìm Description? | B3, B5 | chưa hỏi | |
 | Q12 | Sort mặc định (chưa chọn cột) là gì và có cần chỉ báo; sort được nhớ giữa các phiên, không thể bỏ sort | B1, B6 | chưa hỏi | |
 | Q13 | Picker Security Role chỉ đề xuất 20 role và Smartphone 100 mục: đủ hay phải tìm (lazy load)? | U21, U22 | chưa hỏi | |
-| Q14 | Quyền: ai xem/sửa màn này (Security Roles không có dòng riêng; API ghi Organization Admin)? | S11 | chưa hỏi | |
+| Q14 | Quyền: ai xem/sửa màn này (Security Roles không có dòng riêng; API ghi Organization Admin)? | S11 | user 2026-12-02 | ANSWERED-CLAR-001: chỉ workspace admin vào được Workspace Settings |
 | Q15 | Đường dẫn Recently Visited "Workspace Settings > Recipient Lists" thiếu "Customize" có đúng không; Smart Search có tìm record list theo tên không? | B40 | chưa hỏi | |
 | Q17 | Dòng Include all smartphones có nhãn "All Workspace Smartphones" lúc tạo nhưng "All Devices" khi mở lại hoặc copy: nhãn nào đúng? | B51 | chưa hỏi | |
 | Q18 | Event Draft có list bị xóa (0 recipient) vẫn cho "Send Broadcast Now" và Review ghi "All 0 recipients will receive": có phải chặn gửi không? | B46 | chưa hỏi | |
@@ -228,6 +239,8 @@ Không đo trong vòng này. Figma PLUS-5884 chưa được export (design clari
 | Q25 | Export Excel/CSV đổi dấu nháy kép trong Name/Description thành nháy đơn, JSON giữ đúng; cột Created có khoảng trắng cuối và là text; CSV UTF-16 LE không header block: đúng chủ ý? | B60-B62 | chưa hỏi | |
 | Q26 | Event đã gửi lưu danh sách người nhận đã bung (không giữ tham chiếu list): đúng chủ ý? Cột Recipients "0 of 1" trên list Event và "1 of 1" trong History khác nhau thế nào? | B67 | chưa hỏi | |
 | Q27 | Event Schedule trỏ tới list bị xóa vẫn chạy đúng giờ, "gửi" cho 0 người và báo Event Sent 0 of 0: có nên chặn lúc xóa list hoặc cảnh báo/Fail khi tới giờ? | B69 | chưa hỏi | |
+| Q28 | Cột đang hiện (Show/Hide Columns) được nhớ theo user sau reload nhưng Export vẫn xuất đủ 4 cột: đúng chủ ý? | B75, B76 | chưa hỏi | |
+| Q29 | Lựa chọn dòng bị xóa khi đổi trang: đúng chủ ý, và có cần chọn nhiều trang? | B79 | chưa hỏi | |
 | Q16 | Cảnh báo "Warning - Invalid mobile number." có chặn thêm không (hiện không thêm dòng)? Format hợp lệ theo quốc gia? | B24 | chưa hỏi | |
 
 ## 7. Known bugs / exclusions (state theo index ADO, đọc lại live trước khi dùng)

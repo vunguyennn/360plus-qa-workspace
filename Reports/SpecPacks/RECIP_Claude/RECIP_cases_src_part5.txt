@@ -1,0 +1,234 @@
+
+@@ Recipient Lists - Show/Hide Columns: the rows below contain the Show/Hide Columns behaviour test cases (Cancel, OK, Select All, hidden key column, reload, export)
+
+## Medium | Functional | Verify unticking a column in Show/Hide Columns changes the grid only after OK and Cancel keeps all columns
+R: Not applicable - read-only UI apart from the remembered column choice.
+C: Settings > Customize > Recipient Lists on the QA workspace; all four columns are shown.
+I: Column = Description (untick), then Cancel.
+U: Cleanup: None - Cancel keeps every column; if "OK" was used, tick "Select All" and click "OK".
+S: @rl
+S: Click the "Show/Hide Columns" button at the right end of the grid header.
+S: Untick "Description" and look at "Select All" and at the grid header behind the menu.
+S: Click "Cancel".
+S: Click the "Show/Hide Columns" button again and read the boxes.
+E: 1. While the menu is open the "Select All" box is partly marked and the grid header still shows Name, Description, Status and Created.
+E: 2. After "Cancel" the header still shows Name, Description, Status and Created and the reopened menu shows all five boxes ticked.
+Src: U7, B70, B71 | sec 2, sec 3
+AE: 1=U7,B70; 2=U7,B71
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Menu state and header texts are deterministic DOM reads.
+CL: None - Cancel keeps every column.
+Sc: Core
+
+## Medium | Functional | Verify OK in Show/Hide Columns hides the unticked column and its cells
+R: Not applicable - changes only the remembered column choice (restored by the case).
+C: Settings > Customize > Recipient Lists on the QA workspace; all four columns are shown.
+I: Column = Description (untick), then OK.
+U: Cleanup: Open "Show/Hide Columns", tick "Select All" and click "OK"; read the four headers again.
+S: @rl
+S: Note the paginator range.
+S: Click the "Show/Hide Columns" button and untick "Description".
+S: Click "OK".
+S: Look at the grid header, the first row and the paginator.
+S: Click the "Show/Hide Columns" button, tick "Select All" and click "OK".
+E: 1. The grid header shows Name, Status and Created, the first row has no Description cell and the paginator range is the same as before.
+E: 2. After "Select All" and "OK" the four columns Name, Description, Status and Created are shown again.
+Src: U7, B72 | sec 2, sec 3
+AE: 1=U7,B72; 2=U7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header texts and paginator are deterministic DOM reads.
+CL: Restore the four columns with "Select All" and "OK" and re-read the header.
+Sc: Core
+
+## Low | Validation | Verify unticking Select All disables OK so that not every column can be hidden
+R: Not applicable - nothing is changed (Cancel).
+C: Show/Hide Columns menu on the QA workspace.
+I: "Select All" unticked.
+U: Cleanup: Click "Cancel".
+S: @rl
+S: Click the "Show/Hide Columns" button.
+S: Untick "Select All".
+S: Look at the boxes and at the "OK" button.
+E: 1. All five boxes are unticked and "OK" is disabled.
+Src: U7, B73 | sec 2, sec 3
+AE: 1=U7,B73
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Box and button states are deterministic DOM reads.
+CL: Click "Cancel".
+Sc: Core
+
+## Medium | Functional | Verify the key column Name can be hidden and a click on a row still opens the Edit dialog
+R: List "Vu List" (existing).
+C: Settings > Customize > Recipient Lists on the QA workspace; the column choice is restored by the case.
+I: Column = Name (untick), then OK.
+U: Cleanup: tick "Select All" in "Show/Hide Columns" and click "OK".
+S: @rl
+S: Click the "Show/Hide Columns" button, untick "Name" and click "OK".
+S: Click the Status cell of the first row.
+S: Click "Cancel" in the dialog.
+S: Click the "Show/Hide Columns" button, tick "Select All" and click "OK".
+E: 1. The grid header shows Description, Status and Created after "OK".
+E: 2. The click opens "Edit Recipient List" with "Vu List" in "Recipient List Name".
+Src: U7, B74, B10 | sec 2, sec 3
+AE: 1=U7,B74; 2=B74,B10
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header texts and dialog values are deterministic DOM reads.
+CL: Restore the four columns with "Select All" and "OK" and re-read the header.
+X: The click was made on the cell text of the first row (pack B74); the case asserts only that Edit opens.
+Sc: Core
+
+## Medium | Functional | Verify the chosen columns are still hidden after a reload
+R: Not applicable - changes only the remembered column choice (restored by the case).
+C: Settings > Customize > Recipient Lists on the QA workspace.
+I: Column = Description (untick), then OK, then F5.
+U: Cleanup: tick "Select All" in "Show/Hide Columns" and click "OK"; re-read the four headers.
+S: @rl
+S: Click the "Show/Hide Columns" button, untick "Description" and click "OK".
+S: Press F5 to reload the page and open Settings > Customize > Recipient Lists again.
+S: Read the grid header.
+S: Click the "Show/Hide Columns" button, tick "Select All" and click "OK".
+E: 1. After the reload the grid header still shows Name, Status and Created (no Description).
+Src: U7, B75, Q-028 | sec 2, sec 3, sec 6
+AE: 1=U7,B75
+Ph: 6
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Header texts are deterministic DOM reads.
+CL: Restore the four columns with "Select All" and "OK" and re-read the header.
+Q: Q-028
+X: Observed on 5.0.0.1250; the column choice is remembered per user (Q-028 asks whether that is intended).
+Sc: Core
+
+## Medium | Export | Verify the Excel export while a column is hidden
+R: Not applicable - changes only the remembered column choice (restored by the case).
+C: Settings > Customize > Recipient Lists on the QA workspace; the column "Name" is hidden.
+I: Column = Name (hidden); Export = Excel.
+U: QA owner approves one file download (Recipient_List.xlsx). Cleanup: restore the four columns; delete the downloaded file.
+S: @rl
+S: Click the "Show/Hide Columns" button, untick "Name" and click "OK".
+S: Click "Export" and click "Excel".
+S: Open the downloaded Recipient_List.xlsx and read the column headings.
+S: Click the "Show/Hide Columns" button, tick "Select All" and click "OK".
+E: 1. NEEDS CLARIFICATION: Q-028 (observed on 5.0.0.1250: the file still has Name, Description, Status and Created and one row per list; the grid hides Name; whether the export should follow the visible columns is not stated).
+Src: R3, U7, B76, Q-028 | sec 1, sec 2, sec 3
+AE: 1=Q-028
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: File content is deterministic once the intended columns are defined; the file read is manual.
+CL: Restore the four columns and delete the downloaded file.
+Q: Q-028
+Sc: Direct impact
+
+@@ Recipient Lists - Bulk and multiple selection: the rows below contain the header checkbox, selected counter and selection-lifetime test cases of the list grid
+
+## Medium | Functional | Verify the selected counter and the partial header checkbox while rows are selected
+R: Not applicable - read-only UI.
+C: Settings > Customize > Recipient Lists on the QA workspace, page size 25, no row selected.
+I: Rows = the first three rows.
+U: Cleanup: Untick the rows.
+S: @rl
+S: Tick the checkbox of the first row and read the text near the header and the header checkbox.
+S: Tick the checkbox of the second row and read the text.
+S: Tick the checkbox of the third row and read the text.
+E: 1. After the first row the text reads "1 item selected" and the header checkbox is partly marked.
+E: 2. After the second and third rows the text reads "2 items selected" and "3 items selected" and the header checkbox stays partly marked.
+Src: U8, B77 | sec 2, sec 3
+AE: 1=U8,B77; 2=U8,B77
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Counter text and checkbox state are deterministic DOM reads.
+CL: Untick the rows.
+Sc: Core
+
+## Medium | Functional | Verify clicking the header checkbox while it is partly marked selects every row of the page and a second click clears the selection
+R: Not applicable - read-only UI; the QA workspace has more than 25 lists.
+C: Settings > Customize > Recipient Lists on the QA workspace, page size 25, two rows selected.
+I: None.
+U: Cleanup: Untick the header checkbox.
+S: @rl
+S: Tick the checkbox of the first row and of the second row.
+S: Click the checkbox in the grid header and read the text and the ticked rows.
+S: Click the checkbox in the grid header again and read the text and the buttons above the grid.
+E: 1. After the first click all 25 rows of the page are ticked, the header checkbox is fully ticked and the text reads "25 items selected"; no row action is shown.
+E: 2. After the second click no row is ticked, the text is gone and the buttons "Export" and "+" are shown again.
+Src: U8, B78 | sec 2, sec 3
+AE: 1=U8,B78; 2=U8,B78
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox states, counter text and buttons are deterministic DOM reads.
+CL: Untick the header checkbox.
+Sc: Core
+
+## Medium | Functional | Verify the selection after the page is changed
+R: Not applicable - read-only UI; the QA workspace has more than 25 lists (29 on 2026-12-02).
+C: Settings > Customize > Recipient Lists on the QA workspace, page size 25.
+I: Header checkbox ticked on page 1, then page 2, then page 1 again.
+U: Cleanup: Untick the header checkbox.
+S: @rl
+S: Tick the checkbox in the grid header (all rows of page 1).
+S: Click "Next page" and read the text, the header checkbox and the ticked rows.
+S: Tick the checkbox of the first row of page 2.
+S: Click "Previous page" and read the text, the header checkbox and the ticked rows.
+E: 1. NEEDS CLARIFICATION: Q-029 (observed on 5.0.0.1250: changing the page clears the selection in both directions; page 2 shows no ticked row after page 1 was fully ticked and page 1 shows none after one row of page 2 was ticked; whether a selection should survive a page change is not stated).
+Src: U8, B79, Q-029 | sec 2, sec 3, sec 6
+AE: 1=Q-029
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Yes
+AR: Checkbox states are deterministic once the intended behaviour is defined.
+CL: Untick the header checkbox.
+Q: Q-029
+Sc: Core
+
+@@ Recipient Lists - Access: the rows below contain the access test case for the Settings area (workspace administrators only)
+
+## High | Permission | Verify a user who is not a workspace administrator cannot open Workspace Settings and the Recipient Lists screen
+R: A QA user who is not a workspace administrator (To be prepared by the QA lead).
+C: Signed in with the non-administrator account on the QA workspace.
+I: None.
+U: QA lead provides the account; no data is changed. Cleanup: None - read-only.
+S: Look for "Settings" in the application navigation.
+S: Try to open the Recipient Lists screen with the address shown in the browser for Settings > Customize > Recipient Lists.
+E: 1. NEEDS CLARIFICATION: Q-014 (answered by the QA lead on 2026-12-02 as CLAR-001: only a workspace administrator can enter Workspace Settings; the exact message or redirect for a non-administrator is not stated).
+Src: CLAR-001, R1 | sec 6
+AE: 1=CLAR-001
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending
+AS: No
+AR: Needs a second account and a defined result (message, redirect or missing menu).
+SR: Priority High; the screen decides who receives broadcasts and must stay admin-only.
+CL: None - read-only.
+Q: Q-014
+X: CLAR-001 (2026-12-02, QA lead in chat): "ko phải workspace admin thì ko đc vô workspace settings". The Spec Pack row S11 is closed by this answer; the visible result for a non-admin is the open part.
+Sc: Core
