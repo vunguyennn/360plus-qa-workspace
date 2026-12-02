@@ -32,16 +32,16 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-025 | Excel/CSV change " to ' in Name/Description; Created is text with a trailing space; CSV is UTF-16 without header block: intended? | 113, 116, 117 | OPEN |
 | Q-026 | A sent event stores its recipients expanded (no list reference); meaning of "0 of 1" in the list vs "1 of 1" in History? | 097, 098 | OPEN (asserted only as observed) |
 | Q-027 | A Scheduled event whose list was deleted still fires and reports "Event Sent 0 of 0": should it fail or warn? | 101 | OPEN |
-| Q-028 | Column choice is remembered per user after reload but Export still has all 4 columns: intended? | 128, 129 | OPEN |
+| Q-028 | Column choice is remembered per user after reload but Export still has all 4 columns: intended? | 129, 130 | OPEN |
 | Q-029 | Selection is cleared on a page change: intended, and is multi-page selection needed? | 133 | OPEN |
 | Q-010 | UI Filter has only Created while the API GetList also filters Status: add Status filter? | none | OPEN, no case written |
-| Q-014 | Who may view and edit the screen? | 135 | ANSWERED-CLAR-001 (QA lead 2026-12-02): only a workspace administrator can enter Workspace Settings; the visible result for a non-admin is still open |
+| Q-014 | Who may view and edit the screen? | 134 | ANSWERED-CLAR-001 (QA lead 2026-12-02): only a workspace administrator can enter Workspace Settings; the visible result for a non-admin is still open |
 
 ## Not covered
 
 | Source / atom | Scenario | Reason | What unblocks it |
 |---|---|---|---|
-| Spec Pack S11 | Restricted Security Role | CLOSED by CLAR-001 (QA lead 2026-12-02): only workspace admins can enter Workspace Settings; no per-role probe needed (one access case written, TC-RECIP-135) | None |
+| Spec Pack S11 | Restricted Security Role | CLOSED by CLAR-001 (QA lead 2026-12-02): only workspace admins can enter Workspace Settings; no per-role probe needed (one access case written, TC-RECIP-134) | None |
 | Spec Pack S12, R12 | REST API SERecipientListTemplates (Create, PATCH, Delete cascade, CopyTemplate, Add/RemoveRecipients, bug 163164 "active" not Boolean) | The pack was not probed over REST (rule: no REST as a UI substitute) | An API test round with a token supplied by the QA lead |
 | Spec Pack 5 | Layout and alignment, Figma comparison, bug 162276 | OUT OF SCOPE (QA lead 2026-12-02: not needed) | None |
 | Spec Pack B68 | Sending a Follow-Up (real send) | The QA lead allowed it on 2026-12-02 but the Chrome extension disconnected before the probe | Reconnect Chrome, then probe and add cases |
