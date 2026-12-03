@@ -70,3 +70,4 @@ TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, S
 - Q-004 OPEN: selecting Model in both Parts 2 and 3 was accepted in the form and preview showed Project/Subsite_Model_Model; Save was not attempted. TC-NAMCONV-020, TC-NAMCONV-1454.
 - Q-005 OPEN: returning Part 3 to its original Not Used value restored preview but left Save and Cancel visible. BA decision pending. TC-NAMCONV-027.
 - Evidence and initial/post-Cancel settings: Naming_Convention_SpecPack.md, P-FORM1–P-FORM3. No Save or data creation.
+- Q-007 OPEN: P-FORM4, build 5.0.0.1250: opening Devices retained an unsaved Part change without warning; leaving General for Customize produced no warning and discarded the change. Expected warning remains a BA decision. TC-NAMCONV-028.

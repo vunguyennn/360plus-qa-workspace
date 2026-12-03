@@ -4,5 +4,7 @@ N: Observation P-FORM3: On build 5.0.0.1250, Part 3 IMEI/Serial was hidden when 
 N: Observation P-FORM1: On build 5.0.0.1250, the form accepted Model in both Parts 2 and 3 and preview showed Project/Subsite_Model_Model. Save and downstream behavior were not tested; Q-004 remains open.
 ### TC-NAMCONV-027 | keep
 N: Observation P-FORM2: On build 5.0.0.1250, returning Part 3 to its original Not Used value restored preview but Save and Cancel remained visible. Intended behavior remains Q-005.
+### TC-NAMCONV-028 | keep
+N: Observation P-FORM4: On build 5.0.0.1250, opening Devices preserved an unsaved Part change without warning; navigating General to Customize showed no warning and discarded it. Expected warning remains Q-007.
 ### TC-NAMCONV-1454 | keep
 N: Observation P-FORM1: On build 5.0.0.1250, the form accepted Model in both Parts 2 and 3 and preview showed Project/Subsite_Model_Model. Save and downstream behavior were not tested; Q-004 remains open.
