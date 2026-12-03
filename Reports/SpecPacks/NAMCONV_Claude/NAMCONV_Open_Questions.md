@@ -64,3 +64,9 @@ Source: Naming_Convention_SpecPack.md, section 6. Observations are historical an
 
 ## Round 9 coverage expansion
 TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, Smartwatch and Tracker at Manage > Devices, Main Map and Dashboard Device Tracker. Each combination includes five missing-Part cases, Bulk Rename On/Off, and four Rename/Unique combinations. Entry-point availability, fixture feasibility, archive behavior and unanswered results remain open. The 1250 probe observations apply only to Camera in Manage; they are not evidence of outcomes on other types or locations. Emitter, Receiver and Sensor Kit remain outside the standing scope.
+
+## 2026-12-03 — unsaved form probe, build 5.0.0.1250
+- Q-003 OPEN: Part 3 IMEI/Serial was hidden when Part 2 changed to Not Used and reappeared unchanged when Part 2 returned to Model. Intended behavior and Save/reload remain unverified. TC-NAMCONV-008.
+- Q-004 OPEN: selecting Model in both Parts 2 and 3 was accepted in the form and preview showed Project/Subsite_Model_Model; Save was not attempted. TC-NAMCONV-020, TC-NAMCONV-1454.
+- Q-005 OPEN: returning Part 3 to its original Not Used value restored preview but left Save and Cancel visible. BA decision pending. TC-NAMCONV-027.
+- Evidence and initial/post-Cancel settings: Naming_Convention_SpecPack.md, P-FORM1–P-FORM3. No Save or data creation.
