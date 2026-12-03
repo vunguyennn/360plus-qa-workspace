@@ -1,0 +1,2 @@
+### TC-NAMCONV-093 | keep
+N: Observation P-ARCH12 (build 5.0.0.1250): on Manage, a Smartphone single Move with Archive and a manually edited valid active name retained the original ID Active at destination; a new Archived ID with the default archive name remained at source after reload. Generated-name Save was disabled for an unconfirmed reason. Other device types and entry points are not established as equivalent.
