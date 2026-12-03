@@ -11,7 +11,7 @@
 | Environment | QA https://qaweb360plus.360awareqa.com/ (chỉ đọc + đổi cục bộ rồi Cancel), workspace mới https://vublankv41.360awareqa.com/ (chỉ đọc, mặc định nhà máy), workspace trống https://vublankv40.360awareqa.com/ (5 lần Save thật, đã khôi phục và đọc lại) |
 | Account / role used | "Vu Nguyen Testing User 23" (Audit ghi username tài khoản QA mặc định) |
 | Related ADO items | Story 134351, 134354, 139874; Task 134352, 134353, 139875, 140386, 134357, 134359, 160002, 162659; Bug 134386, 134389, 134390, 134394, 134401, 134442, 134470, 134538 (New), 140955, 141014, 141022, 141060, 141064, 141135, 141176, 141228, 141344, 141345, 141382, 141624, 141787, 141789, 142463, 142919, 148315, 151835, 152134, 153301, 157134, 158103, 161534, 163670; ADO Test Case 140356-140359 (Design) |
-| Status | Draft vòng 5 (2026-11-30; vòng 5 v40 1246: R14, Geofence, sửa tên POI, Control Panel. Vòng 4 vòng 4 QA 1243: Q10, Move thật có Target, i18n; chỉ 360 Plus theo user). Trước đó vòng 3 (2026-11-30): vòng 2 probe v40 (Q8, Q2, Q9, Create/Edit device, Move, POI/Route); vòng 3 Fixed Asset ID/Target trên QA build 1243 (B32-B38). Chờ Vu Nguyen review. Còn NOT PROBED: Geofence/Overlay, Main Map Control Panel, Reports, role hạn chế, workspace Track/Collect/AFP/Protect; Move thật có Target, Q10 (phụ thuộc Require Fixed Asset ID) |
+| Status | Draft vòng 5 (2026-11-30; vòng 5 v40 1246: R14, Geofence, sửa tên POI, Control Panel. Vòng 4 vòng 4 QA 1243: Q10, Move thật có Target, i18n; chỉ 360 Plus theo user). Trước đó vòng 3 (2026-11-30): vòng 2 probe v40 (Q8, Q2, Q9, Create/Edit device, Move, POI/Route); vòng 3 Fixed Asset ID/Target trên QA build 1243 (B32-B38). Chờ Vu Nguyen review. Đã probe vòng 5: tạo Geofence và kiểm tra trùng, sửa tên POI, Main Map Control Panel (B44-B47); vòng 4: Move thật có Target và Q10 (B39-B41). Còn NOT PROBED: Overlay, sửa tên Geofence/Route, Reports, role hạn chế, hiển thị localization trên UI; workspace Track/Collect/AFP/Protect ngoài phạm vi |
 | Suggested ID prefix | TC-NAMCONV- |
 | Attached files | `Reports\SpecPacks\Evidence_NamingConv_20261130\`: B12_v40_DefaultDeviceNaming_empty_after_IMEI_part3.jpg, R2_B23_EditName_duplicate_no_message.jpg, R2_POI_duplicate_no_message.png |
 
@@ -155,7 +155,7 @@ Gốc: Unique Device On, Rename Off (Part Not Used), Unique Map Element On. 3 Sa
 | Thao tác | Cách thực hiện | Kỳ vọng | Probe status |
 |---|---|---|---|
 | Create + **Save** (bật Rename lần đầu, chọn Part) | Rename Off → On, Part 1 Not Used (B16) rồi Model/Project/Subsite/IMEI (B12, B19) | Reload giữ đúng; Audit 1 dòng mỗi field; Move dùng tên mới | **Đã probe** v40 (Save, reload, Audit, Move B25) |
-| Read | Reload, mở lại panel, Audit, Move dialog, Create/Edit device, Map Elements | Đúng giá trị đã lưu | **Đã probe**: panel, Audit, Move (B25-B27), Create/Edit device (B22-B24), POI/Route (B28-B30). Geofence, Overlay, Control Panel, Reports: NOT PROBED |
+| Read | Reload, mở lại panel, Audit, Move dialog, Create/Edit device, Map Elements | Đúng giá trị đã lưu | **Đã probe**: panel, Audit, Move (B25-B27), Create/Edit device (B22-B24), POI/Route (B28-B30). Geofence và Control Panel đã probe vòng 5 (B44-B46); Overlay, sửa tên Geofence/Route và Reports: NOT PROBED |
 | Update + **Save** (từng field) | Đổi từng Part, Unique Device On/Off, Unique Map On/Off, đổi Part kèm switch | Như trên | **Đã probe** v40. Đổi Part kèm switch Unique trong một Save: preview không cập nhật (B20) |
 | Delete / disable + **Save** | Rename On → Off; Unique Off | Ẩn Part (Part vẫn lưu, B21); Move dùng tên hiện tại (B27); Unique Off cho trùng (B22, B28) | **Đã probe** v40 |
 | Save thất bại | Tắt cả hai switch Unique cùng Save (152134, 158103); lỗi server | Lưu được / thông báo lỗi | **Đã probe** v40 1246 (B43: lưu được). Lỗi server của setting: NOT PROBED (không gây được lỗi qua UI) |
@@ -208,7 +208,7 @@ Chưa đo. Pack Encryption Key P21 đo panel Naming Convention cùng x 344-1674 
 | Còn lại ở header | Closed | — | Không |
 
 ## 8. Coverage checklist
-Display ✓ · Default (v41 mới, v40) ✓ · Valid input ✓ · Invalid input (Rename On không Part: B16) ✓ · Boundary: tối đa 3 Part ✓ · Required: Q2 · Permission/role ✗ (S14) · Empty state: n/a · Error state: Save lỗi ✗ · Loading ✓ · Save then reopen ✓ · Cancel ✓ · Effect on other screens: Audit ✓, S3-S8 ✗ · Localization ✗ · Export n/a.
+Display ✓ · Default (v41 mới, v40) ✓ · Valid input ✓ · Invalid input (Rename On không Part: B16) ✓ · Boundary: tối đa 3 Part ✓ · Required: Q2 · Permission/role ✗ (S14) · Empty state: n/a · Error state: Save lỗi ✗ · Loading ✓ · Save then reopen ✓ · Cancel ✓ · Effect on other screens: Audit ✓; S3-S8 đã probe một phần (Geofence và Control Panel: B44-B46; sửa POI: B47); Overlay, sửa Geofence/Route và Reports NOT PROBED · Localization: fr/ar tĩnh đã kiểm tra B42; UI NOT PROBED · Export n/a.
 
 ## 9. Test case candidates
 | Nhóm | Case | Links | Type | Priority |
