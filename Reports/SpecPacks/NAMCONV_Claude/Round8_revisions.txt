@@ -1,0 +1,8 @@
+### TC-NAMCONV-1441 | keep
+N: Observation: On build 5.0.0.1250, Rename On and Unique On, two Cameras moved without archive to another project retained their original names and Active IDs; Bulk Move Access had no Device Name field. BA decision and archive mode remain open (Spec Pack, Probe Q36–Q38, 2026-12-03).
+### TC-NAMCONV-1442 | keep
+N: Observation: On build 5.0.0.1250, Rename Off and Unique On, two Cameras moved without archive to another project retained their original names and Active IDs. BA decision and archive mode remain open (Spec Pack, Probe Q36–Q38, 2026-12-03).
+### TC-NAMCONV-1446 | keep
+N: Observation: On build 5.0.0.1250, a Camera created with its Model input blank displayed Camera as its Model/Type; Move generated project name plus _Camera. This does not establish behavior for an actually empty naming Part (Spec Pack, Probe Q36–Q38, 2026-12-03).
+### TC-NAMCONV-1450 | keep
+N: Observation: On build 5.0.0.1250, Rename On and Unique On, a manually entered name matching another Camera showed The Device Name is already in use. and disabled Save. Generated duplicates and successful replacement were not tested in this probe (Spec Pack, Probe Q36–Q38, 2026-12-03).

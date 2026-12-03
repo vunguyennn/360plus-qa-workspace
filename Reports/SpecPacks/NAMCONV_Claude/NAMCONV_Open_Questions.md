@@ -56,3 +56,8 @@ Source: Naming_Convention_SpecPack.md, section 6. Observations are historical an
 | Q-036 | Empty or unavailable Part value handling and separators | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-1445, TC-NAMCONV-1446, TC-NAMCONV-1447, TC-NAMCONV-1448, TC-NAMCONV-1449 |
 | Q-037 | Bulk Move names with Rename On or Off | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-1441, TC-NAMCONV-1442 |
 | Q-038 | Rename and uniqueness toggle interaction with generated or manual duplicate names | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-1450, TC-NAMCONV-1451, TC-NAMCONV-1452, TC-NAMCONV-1453 |
+
+## 2026-12-03 — Q36–Q38 partial probe, build 5.0.0.1250
+- Q-036 OPEN: the Camera Model input was blank, but the effective Model/Type was Camera; actual empty/unavailable Part and separators remain unverified. See TC-NAMCONV-1446.
+- Q-037 OPEN: without archive, both Cameras retained names after Bulk Move under Rename On and Off, Unique On. Expected behavior and archive mode remain open. See TC-NAMCONV-1441–1442.
+- Q-038 OPEN: Rename On and Unique On rejected a manually entered duplicate and disabled Save; generated duplicates and other combinations remain unverified. See TC-NAMCONV-1450–1453.
