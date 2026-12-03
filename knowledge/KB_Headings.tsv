@@ -14,34 +14,34 @@ knowledge/360Plus_Impacted_Areas_Map.md	61	Projects tabs: Warrants, Files, Targe
 knowledge/360Plus_Impacted_Areas_Map.md	72	Spaces: Sites, Subsites, Teams (Manage > Spaces; detail pages)
 knowledge/360Plus_Impacted_Areas_Map.md	75	Manage Devices (Manage > Devices; device detail)
 knowledge/360Plus_Impacted_Areas_Map.md	78	Workspace Settings > General > Devices (Move without archiving, Require Fixed Asset ID)
-knowledge/360Plus_Impacted_Areas_Map.md	83	Map (Cesium 2D/3D)
-knowledge/360Plus_Impacted_Areas_Map.md	86	Collects
-knowledge/360Plus_Impacted_Areas_Map.md	89	Reports and Analytics (Reports; Project > Reports)
-knowledge/360Plus_Impacted_Areas_Map.md	92	Interactive Dashboards (Dashboards)
-knowledge/360Plus_Impacted_Areas_Map.md	95	Workspace Settings (Settings)
-knowledge/360Plus_Impacted_Areas_Map.md	98	Navigation, Favorites and Smart Search (shell)
-knowledge/360Plus_Impacted_Areas_Map.md	101	Audit Logs (Audit View Page, Record Management)
-knowledge/360Plus_Impacted_Areas_Map.md	104	Push-to-Talk (Zello) and Chat
-knowledge/360Plus_Impacted_Areas_Map.md	107	Portal and Reach licence (separate login)
-knowledge/360Plus_Impacted_Areas_Map.md	110	Security Roles and Members (Settings > Security Roles; Project/Subsite/Team Members)
-knowledge/360Plus_Impacted_Areas_Map.md	113	Home and Chat
-knowledge/360Plus_Impacted_Areas_Map.md	116	Activity panel and Notifications (header bell; Preferences)
-knowledge/360Plus_Impacted_Areas_Map.md	120	Settings tree and user Preferences (VERIFIED-UI 5.0.0.1172, 2026-11-19)
-knowledge/360Plus_Impacted_Areas_Map.md	130	UI check of the SEED rows (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; screens opened, nothing changed)
-knowledge/360Plus_Impacted_Areas_Map.md	142	Second UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; dialog cancelled, nothing saved)
-knowledge/360Plus_Impacted_Areas_Map.md	152	Third UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only) and digest comparison
-knowledge/360Plus_Impacted_Areas_Map.md	158	Fourth UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19; QA lead allowed creating and editing a test role)
-knowledge/360Plus_Impacted_Areas_Map.md	163	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
-knowledge/360Plus_Impacted_Areas_Map.md	173	3. Scope differences to remember
-knowledge/360Plus_Impacted_Areas_Map.md	177	4. How to use
-knowledge/360Plus_Impacted_Areas_Map.md	183	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
-knowledge/360Plus_Impacted_Areas_Map.md	186	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
-knowledge/360Plus_Impacted_Areas_Map.md	190	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	197	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	201	Phone Numbers (Settings > General, select "Country Code Default *") (OBSERVED 5.0.0.1246, 2026-11-30, pack Reports\SpecPacks\Phone_Numbers_Settings_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	204	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	207	Date & Time Spec Pack revision 2026-11-30
-knowledge/360Plus_Impacted_Areas_Map.md	213	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
+knowledge/360Plus_Impacted_Areas_Map.md	85	Map (Cesium 2D/3D)
+knowledge/360Plus_Impacted_Areas_Map.md	88	Collects
+knowledge/360Plus_Impacted_Areas_Map.md	91	Reports and Analytics (Reports; Project > Reports)
+knowledge/360Plus_Impacted_Areas_Map.md	94	Interactive Dashboards (Dashboards)
+knowledge/360Plus_Impacted_Areas_Map.md	97	Workspace Settings (Settings)
+knowledge/360Plus_Impacted_Areas_Map.md	100	Navigation, Favorites and Smart Search (shell)
+knowledge/360Plus_Impacted_Areas_Map.md	103	Audit Logs (Audit View Page, Record Management)
+knowledge/360Plus_Impacted_Areas_Map.md	106	Push-to-Talk (Zello) and Chat
+knowledge/360Plus_Impacted_Areas_Map.md	109	Portal and Reach licence (separate login)
+knowledge/360Plus_Impacted_Areas_Map.md	112	Security Roles and Members (Settings > Security Roles; Project/Subsite/Team Members)
+knowledge/360Plus_Impacted_Areas_Map.md	115	Home and Chat
+knowledge/360Plus_Impacted_Areas_Map.md	118	Activity panel and Notifications (header bell; Preferences)
+knowledge/360Plus_Impacted_Areas_Map.md	122	Settings tree and user Preferences (VERIFIED-UI 5.0.0.1172, 2026-11-19)
+knowledge/360Plus_Impacted_Areas_Map.md	132	UI check of the SEED rows (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; screens opened, nothing changed)
+knowledge/360Plus_Impacted_Areas_Map.md	144	Second UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only; dialog cancelled, nothing saved)
+knowledge/360Plus_Impacted_Areas_Map.md	154	Third UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19, read-only) and digest comparison
+knowledge/360Plus_Impacted_Areas_Map.md	160	Fourth UI check (VERIFIED-UI 5.0.0.1172, 2026-11-19; QA lead allowed creating and editing a test role)
+knowledge/360Plus_Impacted_Areas_Map.md	165	Cross-cutting settings that change many surfaces (from `Settings_Dependency_Map.md`)
+knowledge/360Plus_Impacted_Areas_Map.md	175	3. Scope differences to remember
+knowledge/360Plus_Impacted_Areas_Map.md	179	4. How to use
+knowledge/360Plus_Impacted_Areas_Map.md	185	Broadcast Events surfaces (added 2026-11-20, build 1199, OBSERVED)
+knowledge/360Plus_Impacted_Areas_Map.md	188	Broadcast Event dialog shared with Broadcast Templates (added 2026-11-22, SOURCE QA lead chat CLAR-BT-002, status STATEMENT)
+knowledge/360Plus_Impacted_Areas_Map.md	192	Encryption Key (Settings > General) (OBSERVED 5.0.0.1238, 2026-11-30, pack Reports\SpecPacks\Encryption_Key_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	199	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	203	Phone Numbers (Settings > General, select "Country Code Default *") (OBSERVED 5.0.0.1246, 2026-11-30, pack Reports\SpecPacks\Phone_Numbers_Settings_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	206	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
+knowledge/360Plus_Impacted_Areas_Map.md	209	Date & Time Spec Pack revision 2026-11-30
+knowledge/360Plus_Impacted_Areas_Map.md	215	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -912,6 +912,21 @@ knowledge/case-studies/CS-025-role-probe-confound-and-side-effect.md	26	Sources
 knowledge/CLAUDE_Reference.md	1	CLAUDE.md reference (moved out of `F:\Claude\CLAUDE.md`, load on demand)
 knowledge/CLAUDE_Reference.md	3	Skills (`.claude\skills`, loaded on demand — descriptions only at startup)
 knowledge/CLAUDE_Reference.md	6	Knowledge (load on demand — do not bulk-read)
+knowledge/codex/overrides/rules/01-user-preferences-and-decisions.md	2	Rule 01 - User preferences and settled decisions (always on)
+knowledge/codex/overrides/rules/01-user-preferences-and-decisions.md	6	Style
+knowledge/codex/overrides/rules/01-user-preferences-and-decisions.md	10	Scope
+knowledge/codex/overrides/rules/01-user-preferences-and-decisions.md	16	ADO bugs
+knowledge/codex/overrides/rules/01-user-preferences-and-decisions.md	22	Sending
+knowledge/codex/overrides/rules/01-user-preferences-and-decisions.md	26	Test cases
+knowledge/codex/overrides/rules/01-user-preferences-and-decisions.md	32	Environment and knowledge
+knowledge/codex/overrides/rules/02-commit-cadence.md	2	Rule 02 - Commit cadence (always on)
+knowledge/codex/overrides/rules/03-case-studies-digest.md	2	Rule 03 - Case study digest (always on)
+knowledge/codex/overrides/rules/azure-devops-bugs.md	1	Rule — Azure DevOps Bugs (summary; always on)
+knowledge/codex/overrides/rules/browser-execution.md	1	Rule — Browser Execution
+knowledge/codex/overrides/rules/browser-execution.md	6	Mandatory
+knowledge/codex/overrides/rules/browser-execution.md	15	Prohibited
+knowledge/codex/overrides/rules/browser-execution.md	18	On failure
+knowledge/codex/overrides/rules/token-optimization.md	1	Rule — Token Optimization (always on)
 knowledge/Coverage_Matrix_Broadcast.md	1	Broadcast coverage matrix (channel x action) - update after every run
 knowledge/Coverage_Matrix_Broadcast.md	5	Response and audit log
 knowledge/Coverage_Matrix_Broadcast.md	14	Event lifecycle audit (needs example format)
@@ -1952,6 +1967,123 @@ Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	20	Resum
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	26	Resume update — build 5.0.0.1250, workspace vublankv40
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	35	Current-build downstream and persisted-record probe — 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	43	Require Fixed Asset ID continuation — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1	Spec Pack: Workspace Settings > General > Devices ("Allow device move without archiving" + "Require Fixed Asset ID")
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	27	1. Requirement baseline
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	47	2. UI inventory (Settings > General > Devices) — quét DOM thật
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	59	2B. Impacted areas (mọi nơi hiển thị hoặc dùng setting này)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	81	3. Behavior (hành động → kết quả)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	122	3B. CRUD matrix (bắt buộc cho mọi function cho phép CRUD; yêu cầu của user 2026-11-26)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	135	4. Business logic and rules
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	147	5. UX / layout (chưa đo)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	150	6. Open questions (gửi BA)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	170	7. Known bugs / exclusions (index đồng bộ, **chưa đọc lại live ngày 2026-11-26**)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	185	8. Coverage checklist
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	200	9. Test case candidates (nhóm theo impacted area; ~48 case, số chỉ là gợi ý)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	214	10. QA knowledge
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	227	Phụ lục P — Kết quả probe (2026-11-26, build 5.0.0.1220)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	273	Knowledge delta (rule specpack-findings-vs-knowledge)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	281	Bổ sung mục 9 sau vòng 4 (case mới từ probe tạo/Move thật)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	287	Bổ sung mục 9 sau vòng 5
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	292	Bổ sung mục 9 sau vòng 6
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	297	Ghi chú build và kiểm tra bug trùng (B37)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	301	Vòng 7 (2026-11-26, build 5.0.0.1223): probe nốt các mục còn thiếu
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	304	Hành vi mới (B38-B52)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	323	Move thật theo loại device (B50)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	337	Còn NOT PROBED sau vòng 7
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	345	Open questions mới
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	355	Test case candidates bổ sung (vòng 7)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	366	Đã đổi trong môi trường (vòng 7)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	374	Knowledge delta (vòng 7)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	379	Vòng 8 (2026-11-27, build 5.0.0.1224): probe nốt phần còn lại, bỏ Emitter và Receiver, thử trả lời open questions bằng UI
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	382	Hành vi mới (B53-B67)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	403	Open questions: kết quả thử trên site và Expected đề xuất (OBSERVED 1224, cần BA xác nhận)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	428	Còn NOT PROBED sau vòng 8
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	440	Test case candidates bổ sung (vòng 8)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	452	Đã đổi trong môi trường (vòng 8) và khôi phục
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	461	Knowledge delta (vòng 8)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	466	Vòng 8b (2026-11-27, build 1224): chạy tiếp các open question chưa có Expected
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	479	Vòng 8c (2026-11-27, build 1224): Q6, Q7 (Portal > Targets) và Q12 (Merge) theo yêu cầu user
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	492	Expected cho Q6, Q7, Q12 (OBSERVED 1224)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	499	Đã đổi môi trường (vòng 8c) và khôi phục
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	508	Knowledge delta (vòng 8c)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	512	Vòng 8d (2026-11-27, build 1224): các case cần Save thật (tạo, Archive, Delete) để viết test case "tạo thật"
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	529	Test case "tạo thật" nên có (từ vòng 8d)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	536	Đã đổi môi trường (vòng 8d) và khôi phục
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	543	Knowledge delta (vòng 8d)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	547	Vòng 9 (2026-11-28, build 5.0.0.1232): Q-030, Q-027 trên Plus, Receiver Move với Archive
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	561	Vòng 9 (2026-11-30, build 5.0.0.1238, QA): trả lời 10 câu Open Questions của reviewer
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	577	Vòng 10 (2026-11-30, build 5.0.0.1238 đọc trước đó cùng ngày, chưa đọc lại Avatar > About trong vòng này; QA): list Devices, Fixed Asset ID trong search, sort, cột, filter (chỉ đọc)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	597	Vòng 10b (2026-11-30, build **5.0.0.1240** đọc ở Avatar > About lúc 23:47; trước đó vòng 10 chạy lúc 1238): tạo fixture synthetic và chạy 101, 102, 107, 108
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	611	Vòng 11 (2026-11-30, build **5.0.0.1240**, QA, Avatar > About đọc đầu vòng): đo lại 10 case Expected chưa ổn định
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	631	Vòng 12 (2026-11-30): câu hỏi mới từ review test case (không probe)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	642	Refresh 2026-12-01 — build 5.0.0.1250 (partial)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	646	Require Fixed Asset ID: persisted-record probe
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	655	Bundle and surface coverage
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	661	Require Fixed Asset ID A/B continuation — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	672	Downstream follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	683	Downstream observations — 2026-12-01 (continued)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	695	Synthetic-location follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	707	Camera Map and report follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	716	Knowledge-guided follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	726	Naming and Spaces create follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	735	Spaces create with Require Off — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	742	Edit and actual Move follow-up — 2026-12-01
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	751	Continuation status — 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	757	Blank Fixed Asset ID and archive Move — 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	767	Naming with Fixed Asset ID — actual Move A/B, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	774	Archived device and Device Log follow-up — 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	781	Blank Archived ID and Device Log setting comparison — 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	789	Device Log A/B completion and cleanup — 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	797	Archived blank Fixed Asset ID with Require Off — 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	803	P-R9-01 — Blank Fixed Asset ID fixtures, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	809	P-R12-01 — Spaces device action reconnaissance, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	816	P-R12-02 — Subsite Tracker Move dialog, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	821	P-R13-01 — Subsite bulk Move dialog, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	825	CLAR-DEVSET-SPACE-20261202 — parity expectation
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	829	P-R14-01 — creation wizard observations, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	833	CLAR-DEVSET-02-20261202 — blank Fixed Asset ID on reopen
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	837	CLAR-DEVSET-08-20261202 — CSV Device Type label
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	841	CLAR-DEVSET-01-20261202 — failed Settings Save
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	845	CLAR-DEVSET-03-20261202 — whitespace-only Fixed Asset ID
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	849	CLAR-DEVSET-07-20261202 — deleted Camera visibility
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	853	CLAR-DEVSET-06-20261202 — Move permission
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	857	CLAR-DEVSET-05-20261202 — downstream Fixed Asset ID display
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	861	CLAR-DEVSET-011-20261202 — non-admin Settings visibility
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	865	P-R22-01 — Spaces device creation and edit entry routes, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	873	ADO-DEVSET-162659 — Target Name and Fixed Asset ID naming, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	877	P-R25-01 — Require Off Spaces routes and restore, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	885	P-R25-02 — final Site and Team edit routes, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	889	ADO-DEVSET-162659-C12589320 — Target absent historical observation, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	895	P-R28-01 / CLAR-DEVSET-04-20261202 — Move naming with destination Target None
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	903	P-R32-01 — selected row and Export control, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	907	P-R32-02 — selected Target expected name, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	911	CLAR-DEVSET-R32-20261202 — QA lead answers
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	915	CLAR-DEVSET-R34-MERGE — user-designated source fixture
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	919	P-R35-MERGE — current source data observation
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	923	P-R37-DASH-MOVE — Dashboard Device Tracker entry point
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	932	P-R38-DASH-OFF — Device Tracker with Move switch Off
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	938	CLAR-DEVSET-R39-MAP — four device types and Map entry point
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	942	P-R40-MAP-PARTIAL — Chrome interrupted during Map probe
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	946	P-R41-MAP-DASH — entry-point continuation, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	954	P-R42 — actual non-archive Move and restoration, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	958	P-R43 — authorized iPhone Move and restoration, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	964	P-R44 — authorized actual Move from Map and return, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	970	P-R45 — Map Smartwatch round trip, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	974	P-R46 — Camera and Tracker round trips, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	978	P-R47 — Camera Map window round trip, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	982	P-R48 — Map Move Off dialogs, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	988	P-R49 — Map archive Move, Camera On/Off, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	994	CLAR-DEVSET-R49 — Expected across device types
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1000	P-R50 — Project Dashboard map route sample, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1006	P-R51 — Four remaining map routes, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1016	P-R52 — Camera route probe, partial, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1020	P-R53 and CLAR-DEVSET-R53 — Map entry navigation and Camera route, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1026	P-R48-READONLY — current settings and Manage menu
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1030	P-R49-OBS — targeted Fixed Asset ID probes, 2026-12-03
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1040	Round 54 reconciliation — Devices Settings and Archive Move (2026-12-03)
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1044	CLAR-DEVSET-DETAIL-20261203 — Device Details edit entry
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1048	CLAR-DEVSET-BULK-20261203 — Direct bulk entry points
+Reports/SpecPacks/Devices_Settings_SpecPack_Round54_20261203.md	1052	Archive Move coverage matrix and dependencies
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Open_Questions.md	1	Device Settings test cases — Open questions
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Open_Questions.md	14	Limitations
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round10_Spaces_Coverage.md	1	Device Settings — Round 10 spaces coverage
@@ -2011,6 +2143,13 @@ Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	1	DEVSET 
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	5	Changes and coverage
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	11	Questions
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	21	Observations and remaining work
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round51_Clarification_20261203.md	1	Device Settings — Round 51 clarification
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round51_Clarification_20261203.md	5	CLAR-DEVSET-R51-20261203 — Q-R47-01 answered
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round53_Clarification_20261203.md	1	Device Settings — Round 53 clarification
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round53_Clarification_20261203.md	5	CLAR-DEVSET-R53-20261203 — Q-R45-01, four spaces and three device types
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round54_Archive_Coverage_20261203.md	1	Device Settings — Round 54 Archive Move coverage
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round54_Archive_Coverage_20261203.md	5	Clarification
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round54_Archive_Coverage_20261203.md	9	Coverage
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round8_Coverage_and_Questions.md	1	DEVSET Round 8 — Coverage and open questions
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round8_Coverage_and_Questions.md	5	Source-based resolutions
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round8_Coverage_and_Questions.md	16	Open questions and affected case IDs
