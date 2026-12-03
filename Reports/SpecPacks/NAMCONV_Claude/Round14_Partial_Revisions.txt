@@ -1,0 +1,6 @@
+### TC-NAMCONV-1441 | keep
+N: Observation P-NAM14 (build 5.0.0.1250): with Rename On and Unique Off, Manage bulk Move with Archive of two Smartphones retained both original Active IDs and names at destination and created two Archived IDs at source. The Access step had no Device Name field. Unique On at this destination disabled Save for an unconfirmed reason; BA expected rule remains open.
+### TC-NAMCONV-1466 | keep
+N: Observation P-NAM14 (build 5.0.0.1250): two Smartphones in Manage bulk Move with Archive, Rename On / Unique Off, retained their names and original Active IDs at destination and produced two Archived IDs at source after reload. Unique On was not saved because Save became disabled for an unconfirmed reason.
+### TC-NAMCONV-093 | keep
+N: Observation P-NAM14 (build 5.0.0.1250): two Smartphones in Manage bulk Move with Archive, Rename On / Unique Off, retained their original names and Active IDs at destination and created Archived IDs at source. This does not establish single-Move parity, Unique On behavior or an approved expected rule.

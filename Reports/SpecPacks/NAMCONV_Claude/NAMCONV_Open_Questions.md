@@ -79,3 +79,6 @@ TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, S
 - Q-036 PARTIAL: P-NAM13-1 observed absent Target omitted in Part 2 or 3 in a Smartphone single Move without archive in Manage. Other missing values, first position, persistence, types and entry points remain open.
 - Q-038 PARTIAL: P-NAM13-2/3 observed generated duplicate rejected in the dialog with Unique On and saved in the list with Unique Off, both Rename On, Smartphone single Move without archive in Manage. Rename Off, archive, persistence after reload and other types/entry points remain open.
 - Q-023: P-NAM13-2 found an Active device with the same generated name as P-ARCH12; it supports a possible explanation but does not establish the earlier disabled Save cause.
+
+## Round 14 partial probe — 2026-12-03
+- Q-037/Q-023 PARTIAL: P-NAM14, two Smartphones, Manage, Rename On / Unique Off, Bulk Move with Archive kept the original IDs Active at destination with unchanged names and created two Archived IDs at source. Unique On at the same destination left Save disabled; cause unknown and no Save. Other types, locations, settings and BA expected rules remain open.
