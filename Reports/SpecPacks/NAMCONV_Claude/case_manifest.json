@@ -1,0 +1,636 @@
+[
+  {
+    "id": "TC-NAMCONV-001",
+    "group": "Panel and defaults",
+    "title": "Inspect Naming Convention controls",
+    "action": "Open Settings > General > Naming Convention. Inspect the controls and labels.",
+    "expected": "The panel contains Require Unique Device Names, Rename Device When Moved and Require Unique Map Element Names; enabling Rename exposes Default Name Part 1 and its help control.",
+    "src": "U1-U5, U10"
+  },
+  {
+    "id": "TC-NAMCONV-002",
+    "group": "Panel and defaults",
+    "title": "Check factory switch defaults",
+    "action": "Open Naming Convention in a fresh 360 Plus workspace before settings have been changed.",
+    "expected": "Require Unique Device Names is On, Rename Device When Moved is Off and Require Unique Map Element Names is On.",
+    "src": "R2, R3, R5, U3-U4, U10",
+    "setup": "Fresh untouched workspace required."
+  },
+  {
+    "id": "TC-NAMCONV-003",
+    "group": "Panel and defaults",
+    "title": "Check first enable controls",
+    "action": "On a fresh workspace turn Rename Device When Moved On without saving.",
+    "expected": "Part 1 shows Not Used; Part 2, Part 3 and preview are hidden.",
+    "src": "B5, U6"
+  },
+  {
+    "id": "TC-NAMCONV-004",
+    "group": "Panel and defaults",
+    "title": "Check Rename help",
+    "action": "Hover the help icon beside Rename Device When Moved.",
+    "expected": "The help says: Specify up to three fields to be included in the default name of the device.",
+    "src": "R6, U5"
+  },
+  {
+    "id": "TC-NAMCONV-005",
+    "group": "Panel and defaults",
+    "title": "Check visibility when Rename is disabled",
+    "action": "With Rename On and all Parts visible, turn Rename Off; turn it back On before saving.",
+    "expected": "The Parts and preview hide when Off and the prior selections return when On.",
+    "src": "B4"
+  },
+  {
+    "id": "TC-NAMCONV-006",
+    "group": "Panel and defaults",
+    "title": "Check Part 1 controls subsequent fields",
+    "action": "Choose a populated Part 1 and Part 2, then set Part 1 to Not Used.",
+    "expected": "Part 2, Part 3 and the preview are hidden.",
+    "src": "R7, B6"
+  },
+  {
+    "id": "TC-NAMCONV-007",
+    "group": "Panel and defaults",
+    "title": "Check Part 2 controls Part 3",
+    "action": "Select Model for Part 1, then set Part 2 to Not Used.",
+    "expected": "Part 3 is hidden.",
+    "src": "R7"
+  },
+  {
+    "id": "TC-NAMCONV-008",
+    "group": "Panel and defaults",
+    "title": "Check downstream Part retention",
+    "action": "Select Part 1 Model, Part 2 Model and Part 3 Project/Subsite; set Part 1 to Not Used and select Model again. Repeat by clearing and restoring Part 2.",
+    "expected": "NEEDS CLARIFICATION: Q-003 - confirm whether subsequent Part values should be retained or cleared.",
+    "src": "B7-B8, Q3",
+    "q": "Q-003"
+  },
+  {
+    "id": "TC-NAMCONV-009",
+    "group": "Options and preview",
+    "title": "Inspect options with Targets enabled",
+    "action": "Enable Portal Targets in a suitable prepared workspace; open each Part selection.",
+    "expected": "Each selector lists Not Used, Fixed Asset ID, IMEI/Serial, Model, Project/Subsite and the Portal-configured Target label.",
+    "src": "R7-R8, U13"
+  },
+  {
+    "id": "TC-NAMCONV-010",
+    "group": "Options and preview",
+    "title": "Inspect options with Targets disabled",
+    "action": "Use a prepared workspace with Portal Targets disabled; open each Part selection.",
+    "expected": "Each selector lists Not Used, IMEI/Serial, Model and Project/Subsite; Fixed Asset ID and Target are absent.",
+    "src": "R8, U13"
+  },
+  {
+    "id": "TC-NAMCONV-011",
+    "group": "Options and preview",
+    "title": "Check Fixed Asset ID option with Require disabled",
+    "action": "In a prepared Targets-enabled workspace, turn Require Fixed Asset ID Off and save; reopen Part 1.",
+    "expected": "Fixed Asset ID remains available; NEEDS CLARIFICATION: Q-010 - BA confirm intended dependency.",
+    "src": "B39, Q10",
+    "q": "Q-010",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-012",
+    "group": "Options and preview",
+    "title": "Check IMEI/Serial at Part 1",
+    "action": "With Rename On and required preceding Parts populated, choose IMEI/Serial in Part 1; inspect preview.",
+    "expected": "The preview includes IMEI/Serial in the selected position, separated from populated neighboring Parts by underscores.",
+    "src": "R7, R12, B10, U13",
+    "setup": "Suitable prepared workspace."
+  },
+  {
+    "id": "TC-NAMCONV-013",
+    "group": "Options and preview",
+    "title": "Check Model at Part 1",
+    "action": "With Rename On and required preceding Parts populated, choose Model in Part 1; inspect preview.",
+    "expected": "The preview includes Model in the selected position, separated from populated neighboring Parts by underscores.",
+    "src": "R7, R12, B10, U13",
+    "setup": "Suitable prepared workspace."
+  },
+  {
+    "id": "TC-NAMCONV-014",
+    "group": "Options and preview",
+    "title": "Check Project/Subsite at Part 1",
+    "action": "With Rename On and required preceding Parts populated, choose Project/Subsite in Part 1; inspect preview.",
+    "expected": "The preview includes Project/Subsite in the selected position, separated from populated neighboring Parts by underscores.",
+    "src": "R7, R12, B10, U13",
+    "setup": "Suitable prepared workspace."
+  },
+  {
+    "id": "TC-NAMCONV-015",
+    "group": "Options and preview",
+    "title": "Check Fixed Asset ID at Part 1",
+    "action": "With Rename On and required preceding Parts populated, choose Fixed Asset ID in Part 1; inspect preview.",
+    "expected": "The preview includes Fixed Asset ID in the selected position, separated from populated neighboring Parts by underscores.",
+    "src": "R7, R12, B10, U13",
+    "setup": "Portal Targets enabled; use its configured Target label."
+  },
+  {
+    "id": "TC-NAMCONV-016",
+    "group": "Options and preview",
+    "title": "Check Target Singular at Part 1",
+    "action": "With Rename On and required preceding Parts populated, choose Target Singular in Part 1; inspect preview.",
+    "expected": "The preview includes Target Singular in the selected position, separated from populated neighboring Parts by underscores.",
+    "src": "R7, R12, B10, U13",
+    "setup": "Portal Targets enabled; use its configured Target label."
+  },
+  {
+    "id": "TC-NAMCONV-017",
+    "group": "Options and preview",
+    "title": "Check Model at Part 2",
+    "action": "With Rename On and required preceding Parts populated, choose Model in Part 2; inspect preview.",
+    "expected": "The preview includes Model in the selected position, separated from populated neighboring Parts by underscores.",
+    "src": "R7, R12, B10, U13",
+    "setup": "Suitable prepared workspace."
+  },
+  {
+    "id": "TC-NAMCONV-018",
+    "group": "Options and preview",
+    "title": "Check IMEI/Serial at Part 3",
+    "action": "With Rename On and required preceding Parts populated, choose IMEI/Serial in Part 3; inspect preview.",
+    "expected": "The preview includes IMEI/Serial in the selected position, separated from populated neighboring Parts by underscores.",
+    "src": "R7, R12, B10, U13",
+    "setup": "Suitable prepared workspace."
+  },
+  {
+    "id": "TC-NAMCONV-019",
+    "group": "Options and preview",
+    "title": "Check three-part preview ordering",
+    "action": "Select Model, Project/Subsite, IMEI/Serial in Parts 1, 2, 3.",
+    "expected": "The read-only preview displays Model_Project/Subsite_IMEI/Serial.",
+    "src": "B10, B19, R12"
+  },
+  {
+    "id": "TC-NAMCONV-020",
+    "group": "Options and preview",
+    "title": "Check repeated Part values",
+    "action": "Select Model in all three Parts and inspect the preview and Save.",
+    "expected": "NEEDS CLARIFICATION: Q-004 - confirm whether duplicate selections may be saved. The source observed Model_Model_Model before Save.",
+    "src": "B9, Q4",
+    "q": "Q-004"
+  },
+  {
+    "id": "TC-NAMCONV-021",
+    "group": "Settings persistence and CRUD",
+    "title": "Enable Rename and save three Parts",
+    "action": "Record original values. Enable Rename; select Model, Project/Subsite, IMEI/Serial. Save, reload and reopen the panel.",
+    "expected": "Selections persist and the preview reflects the three selected Parts in order.",
+    "src": "R7, R12, B19",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-022",
+    "group": "Settings persistence and CRUD",
+    "title": "Update one Part and save",
+    "action": "Record original settings. With Rename enabled, change Part 3 from IMEI/Serial to Model; Save, reload and reopen.",
+    "expected": "Part 3 persists as Model and preview reflects the new selection.",
+    "src": "R12, B20",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-023",
+    "group": "Settings persistence and CRUD",
+    "title": "Update Part and Unique switch together",
+    "action": "Record original settings. Change Part 3 and either Unique switch in one Save; reload and inspect both fields and preview.",
+    "expected": "The selected Part and switch persist and the preview reflects the new Parts; old preview must not remain.",
+    "src": "R12, B20, Q8",
+    "save": true,
+    "extra": "Known bug 164125 recorded New on 2026-11-30; verify live state before execution."
+  },
+  {
+    "id": "TC-NAMCONV-024",
+    "group": "Settings persistence and CRUD",
+    "title": "Disable Rename and save",
+    "action": "Record original settings and Parts. Turn Rename Off, Save, reload, then turn it On locally.",
+    "expected": "Rename remains Off after reload; Parts are hidden. Source observed prior Part selections return on local re-enable; NEEDS CLARIFICATION: Q-009 - confirm intended retention.",
+    "src": "B21, Q9",
+    "q": "Q-009",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-025",
+    "group": "Settings persistence and CRUD",
+    "title": "Disable both uniqueness switches in one save",
+    "action": "Record original settings. Set both Require Unique switches Off, Save, reload and reopen.",
+    "expected": "Save succeeds and both switches remain Off.",
+    "src": "R14, B43",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-026",
+    "group": "Settings persistence and CRUD",
+    "title": "Cancel unsaved changes",
+    "action": "Record current values. Change switches and Parts; click Cancel and reopen the panel.",
+    "expected": "Controls return to saved values and Save and Cancel disappear.",
+    "src": "B11"
+  },
+  {
+    "id": "TC-NAMCONV-027",
+    "group": "Settings persistence and CRUD",
+    "title": "Revert a dirty form to original values",
+    "action": "Change a switch, then restore the original value without saving.",
+    "expected": "NEEDS CLARIFICATION: Q-005 - should Save and Cancel disappear when values match the saved state?",
+    "src": "B3, Q5",
+    "q": "Q-005"
+  },
+  {
+    "id": "TC-NAMCONV-028",
+    "group": "Settings persistence and CRUD",
+    "title": "Navigate away from a dirty form",
+    "action": "Change a switch without saving, then navigate to Settings > Customize and return.",
+    "expected": "NEEDS CLARIFICATION: Q-007 - confirm whether an unsaved-changes warning is required.",
+    "src": "B15, Q7",
+    "q": "Q-007"
+  },
+  {
+    "id": "TC-NAMCONV-029",
+    "group": "Settings persistence and CRUD",
+    "title": "Confirm Save feedback",
+    "action": "Change a setting and Save. Observe loading and any success notification.",
+    "expected": "NEEDS CLARIFICATION: Q-006 - confirm whether a success toast is required.",
+    "src": "B13, Q6",
+    "q": "Q-006",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-030",
+    "group": "Settings persistence and CRUD",
+    "title": "Handle a settings save failure",
+    "action": "In an approved controlled environment, cause the settings Save request to fail and inspect the form after the failure.",
+    "expected": "NEEDS CLARIFICATION: Q-019 - define the error message and retained form state after a server failure.",
+    "src": "3B CRUD matrix",
+    "q": "Q-019",
+    "setup": "Controlled server failure setup required; do not disrupt shared QA.",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-031",
+    "group": "Audit",
+    "title": "Audit one changed field",
+    "action": "Record original settings. Change one switch, Save, and inspect Audit Logs > Record Management for Naming Convention.",
+    "expected": "An Edit Record entry identifies the changed field and its old and new values.",
+    "src": "R9, L5, B31",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-032",
+    "group": "Audit",
+    "title": "Audit multiple changed fields",
+    "action": "Record original settings. Change three Parts in one Save and inspect Naming Convention audit entries.",
+    "expected": "Each changed field has a separate Edit Record entry with old and new values.",
+    "src": "R9, L5, B31",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-033",
+    "group": "Audit",
+    "title": "Audit Target label",
+    "action": "With Targets enabled change a Part to Target and then away from it; inspect old and new audit values.",
+    "expected": "NEEDS CLARIFICATION: Q-016 - confirm display labels for Target and Project/Subsite; the source observed targetID as a raw value.",
+    "src": "B37, Q16",
+    "q": "Q-016",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-034",
+    "group": "Unique device names",
+    "title": "Reject duplicate Tracker name with Unique On",
+    "action": "Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Tracker with the same name and inspect validation.",
+    "expected": "The duplicate device name is rejected across device types and creation cannot proceed.",
+    "src": "R2, R16, B23",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-035",
+    "group": "Unique device names",
+    "title": "Reject duplicate Camera name with Unique On",
+    "action": "Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Camera with the same name and inspect validation.",
+    "expected": "The duplicate device name is rejected across device types and creation cannot proceed.",
+    "src": "R2, R16, B23",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-036",
+    "group": "Unique device names",
+    "title": "Reject duplicate Smartphone name with Unique On",
+    "action": "Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Smartphone with the same name and inspect validation.",
+    "expected": "The duplicate device name is rejected across device types and creation cannot proceed.",
+    "src": "R2, R16, B23",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-037",
+    "group": "Unique device names",
+    "title": "Reject duplicate Smartwatch name with Unique On",
+    "action": "Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Smartwatch with the same name and inspect validation.",
+    "expected": "The duplicate device name is rejected across device types and creation cannot proceed.",
+    "src": "R2, R16, B23",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-038",
+    "group": "Unique device names",
+    "title": "Allow duplicate device names with Unique Off",
+    "action": "Turn Unique Device Names Off. Create two synthetic Trackers with the same name, then reopen the list.",
+    "expected": "Both Tracker records can be created with the same name.",
+    "src": "R1-R2, B22",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-039",
+    "group": "Unique device names",
+    "title": "Check duplicate case and whitespace",
+    "action": "With Unique Device Names On and a synthetic Tracker present, enter its name with changed letter case and surrounding spaces in New Tracker.",
+    "expected": "The duplicate is rejected.",
+    "src": "B23",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-040",
+    "group": "Unique device names",
+    "title": "Edit a device to a different existing name",
+    "action": "With Unique Device Names On, prepare two synthetic devices with different names. Edit the first device name to the second name.",
+    "expected": "The duplicate is blocked.",
+    "src": "R16, B24",
+    "save": true,
+    "extra": "Bug 134538 was New in the pack; verify current state and exact scope before execution."
+  },
+  {
+    "id": "TC-NAMCONV-041",
+    "group": "Unique device names",
+    "title": "Handle duplicates created before Unique is enabled",
+    "action": "Create two synthetic devices with the same name while Unique is Off; enable Unique, then edit one to a case variant.",
+    "expected": "NEEDS CLARIFICATION: Q-012 and Q-014 - define treatment of existing duplicates after enabling uniqueness.",
+    "src": "B24, Q12, Q14",
+    "q": "Q-012, Q-014",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-042",
+    "group": "Unique device names",
+    "title": "Confirm uniqueness scope across projects",
+    "action": "With Unique Device Names On, prepare a synthetic device in one project and attempt to create its duplicate in another project.",
+    "expected": "NEEDS CLARIFICATION: Q-001 - confirm whether uniqueness is workspace-wide or per project/subsite.",
+    "src": "R1-R2, L2, Q1",
+    "q": "Q-001",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-043",
+    "group": "Move Device",
+    "title": "Move using three selected Parts",
+    "action": "Configure Rename On with Project/Subsite, Model and IMEI/Serial. Move a synthetic device to a different project without archiving; reload device details.",
+    "expected": "The saved name follows destination project, model and IMEI in selected order.",
+    "src": "R13, B25",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-044",
+    "group": "Move Device",
+    "title": "Move using Target and Fixed Asset ID",
+    "action": "Configure Target then Fixed Asset ID, move a synthetic device to a prepared project and Target, then reload.",
+    "expected": "The saved name is Target Name_Fixed Asset ID and the selected Target is assigned.",
+    "src": "R13, B40",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-045",
+    "group": "Move Device",
+    "title": "Preview a Move with Target None",
+    "action": "Configure Target then Fixed Asset ID; open single Move with Target None.",
+    "expected": "The default name omits the empty Target and contains the Fixed Asset ID.",
+    "src": "B33"
+  },
+  {
+    "id": "TC-NAMCONV-046",
+    "group": "Move Device",
+    "title": "Move with Rename Off",
+    "action": "Turn Rename Off and Save; open a single Move for a synthetic device and change the destination.",
+    "expected": "The default Device Name is the current device name and remains manually editable.",
+    "src": "R5, R15, B27",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-047",
+    "group": "Move Device",
+    "title": "Move when Part 1 is Not Used",
+    "action": "Enable Rename and save Part 1 as Not Used; open a single Move.",
+    "expected": "The observed default is the current device name; NEEDS CLARIFICATION: Q-002 - confirm whether this configuration should be permitted.",
+    "src": "B16, B26, Q2",
+    "q": "Q-002",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-048",
+    "group": "Move Device",
+    "title": "Reject duplicate name during Move",
+    "action": "With Unique Device Names On, open single Move for a synthetic device and enter another device name.",
+    "expected": "The duplicate is rejected and Save is disabled.",
+    "src": "R16, B25",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-049",
+    "group": "Move Device",
+    "title": "Manual name followed by Target change",
+    "action": "In single Move, enter a manual name and then change the Target.",
+    "expected": "NEEDS CLARIFICATION: Q-015 - should the manual name be preserved? The source observed it overwritten.",
+    "src": "B36, Q15",
+    "q": "Q-015"
+  },
+  {
+    "id": "TC-NAMCONV-050",
+    "group": "Move Device",
+    "title": "Target removal during Move and Audit",
+    "action": "Move a synthetic device with a Target to Target None; reload details and inspect Audit.",
+    "expected": "NEEDS CLARIFICATION: Q-017 - confirm whether current Target should be preselected and whether removing it requires an Audit entry.",
+    "src": "B41, Q17",
+    "q": "Q-017",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-051",
+    "group": "Move Device",
+    "title": "Check Bulk Move name controls",
+    "action": "Select synthetic devices and open Bulk Move.",
+    "expected": "Source observed no Device Name control in Bulk Move; re-verify on the current build.",
+    "src": "S6",
+    "setup": "Synthetic devices prepared."
+  },
+  {
+    "id": "TC-NAMCONV-052",
+    "group": "Unique map element names",
+    "title": "Reject duplicate POI name with Unique On",
+    "action": "Enable Unique Map Element Names. Start creating a POI with the same name as an existing synthetic map element of another type.",
+    "expected": "The duplicate name is rejected across map element types.",
+    "src": "R3-R4, R16, S7",
+    "save": true,
+    "setup": "Prepare synthetic POI or Geofence; Overlay was not probed in the pack."
+  },
+  {
+    "id": "TC-NAMCONV-053",
+    "group": "Unique map element names",
+    "title": "Reject duplicate Geofence name with Unique On",
+    "action": "Enable Unique Map Element Names. Start creating a Geofence with the same name as an existing synthetic map element of another type.",
+    "expected": "The duplicate name is rejected across map element types.",
+    "src": "R3-R4, R16, S7",
+    "save": true,
+    "setup": "Prepare synthetic POI or Geofence; Overlay was not probed in the pack."
+  },
+  {
+    "id": "TC-NAMCONV-054",
+    "group": "Unique map element names",
+    "title": "Reject duplicate Route name with Unique On",
+    "action": "Enable Unique Map Element Names. Start creating a Route with the same name as an existing synthetic map element of another type.",
+    "expected": "The duplicate name is rejected across map element types.",
+    "src": "R3-R4, R16, S7",
+    "save": true,
+    "setup": "Prepare synthetic POI or Geofence; Overlay was not probed in the pack."
+  },
+  {
+    "id": "TC-NAMCONV-055",
+    "group": "Unique map element names",
+    "title": "Reject duplicate Overlay name with Unique On",
+    "action": "Enable Unique Map Element Names. Start creating a Overlay with the same name as an existing synthetic map element of another type.",
+    "expected": "The duplicate name is rejected across map element types.",
+    "src": "R3-R4, R16, S7",
+    "save": true,
+    "setup": "Prepare synthetic POI or Geofence; Overlay was not probed in the pack."
+  },
+  {
+    "id": "TC-NAMCONV-056",
+    "group": "Unique map element names",
+    "title": "Allow duplicate names across map element types",
+    "action": "Disable Unique Map Element Names. Create a synthetic Geofence and POI with the same name.",
+    "expected": "Both records can be created.",
+    "src": "R3, B44",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-057",
+    "group": "Unique map element names",
+    "title": "Reject duplicate name when editing POI",
+    "action": "With Unique Map Element Names On, edit a synthetic POI to a name already used by another synthetic map element; Save and reload.",
+    "expected": "The duplicate name is rejected and the original persisted name remains.",
+    "src": "R3, R16, S7",
+    "save": true,
+    "extra": "Bug 164128 recorded New on 2026-11-30; verify live state before execution."
+  },
+  {
+    "id": "TC-NAMCONV-058",
+    "group": "Unique map element names",
+    "title": "Reject duplicate name when editing Geofence",
+    "action": "With Unique Map Element Names On, edit a synthetic Geofence to a name already used by another synthetic map element; Save and reload.",
+    "expected": "The duplicate name is rejected and the original persisted name remains.",
+    "src": "R3, R16, S7",
+    "save": true,
+    "extra": "Edit flow has not been probed for every type."
+  },
+  {
+    "id": "TC-NAMCONV-059",
+    "group": "Unique map element names",
+    "title": "Reject duplicate name when editing Route",
+    "action": "With Unique Map Element Names On, edit a synthetic Route to a name already used by another synthetic map element; Save and reload.",
+    "expected": "The duplicate name is rejected and the original persisted name remains.",
+    "src": "R3, R16, S7",
+    "save": true,
+    "extra": "Edit flow has not been probed for every type."
+  },
+  {
+    "id": "TC-NAMCONV-060",
+    "group": "Unique map element names",
+    "title": "Reject duplicate name when editing Overlay",
+    "action": "With Unique Map Element Names On, edit a synthetic Overlay to a name already used by another synthetic map element; Save and reload.",
+    "expected": "The duplicate name is rejected and the original persisted name remains.",
+    "src": "R3, R16, S7",
+    "save": true,
+    "extra": "Edit flow has not been probed for every type."
+  },
+  {
+    "id": "TC-NAMCONV-061",
+    "group": "Unique map element names",
+    "title": "Compare device and map element name scope",
+    "action": "With both Unique switches On, attempt to create a map element with the name of an existing synthetic device.",
+    "expected": "NEEDS CLARIFICATION: Q-001 and Q-014 - confirm whether device and map element names are checked against each other.",
+    "src": "B28, B30, Q1, Q14",
+    "q": "Q-001, Q-014",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-062",
+    "group": "Unique map element names",
+    "title": "Check duplicate error messages",
+    "action": "Attempt duplicate names in New Tracker, Camera, Geofence, POI, Route and Device Details with the relevant Unique switch On.",
+    "expected": "NEEDS CLARIFICATION: Q-013 - confirm required error copy and consistency across surfaces.",
+    "src": "B23-B24, B29-B30, B46, Q13",
+    "q": "Q-013",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-063",
+    "group": "Downstream surfaces",
+    "title": "Display same-name map elements in Control Panel",
+    "action": "With Unique Map Off create a synthetic Geofence and POI with the same name. Open Main Map > Control Panel > Filter > project > Map Elements.",
+    "expected": "Both elements appear under their respective type groups.",
+    "src": "B44-B45",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-064",
+    "group": "Downstream surfaces",
+    "title": "Check renamed device in Reports",
+    "action": "Move and rename a synthetic device using a configured naming rule. Open History, Events and Common Stops reports for the device.",
+    "expected": "NEEDS CLARIFICATION: Q-020 - define how the renamed device is displayed in each report and for historical records.",
+    "src": "S11, 141064",
+    "q": "Q-020",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-065",
+    "group": "Permissions",
+    "title": "Check user without Settings permission",
+    "action": "Sign in with a prepared restricted account without Settings access and inspect the Settings entry and direct access.",
+    "expected": "NEEDS CLARIFICATION: Q-021 - define permitted visibility and access for a user without Settings permission.",
+    "src": "S14",
+    "q": "Q-021",
+    "setup": "Restricted role and user must be prepared by QA lead."
+  },
+  {
+    "id": "TC-NAMCONV-066",
+    "group": "Layout",
+    "title": "Measure panel alignment and responsive behavior",
+    "action": "Compare panel content edges against a sibling General panel at desktop and phone widths using full-scale measurements.",
+    "expected": "NEEDS CLARIFICATION: Q-022 - provide an approved responsive and spacing baseline; record actual dimensions in pixels.",
+    "src": "5 UX / layout",
+    "q": "Q-022"
+  },
+  {
+    "id": "TC-NAMCONV-067",
+    "group": "Options and preview",
+    "title": "Check configured Target display label",
+    "action": "In a Targets-enabled workspace open each Part selector and compare the Target option with the configured Portal label.",
+    "expected": "The option displays the configured Portal Target label; NEEDS CLARIFICATION: Q-011 - confirm the intended label mapping.",
+    "src": "U13, Q11",
+    "q": "Q-011"
+  },
+  {
+    "id": "TC-NAMCONV-068",
+    "group": "Settings persistence and CRUD",
+    "title": "Save Unique Device switch independently",
+    "action": "Record original settings; change only Require Unique Device Names, Save, reload and reopen.",
+    "expected": "The saved switch value persists after reload.",
+    "src": "R2, B22-B23",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-069",
+    "group": "Settings persistence and CRUD",
+    "title": "Save Unique Map switch independently",
+    "action": "Record original settings; change only Require Unique Map Element Names, Save, reload and reopen.",
+    "expected": "The saved switch value persists after reload.",
+    "src": "R3, B17",
+    "save": true
+  }
+]

@@ -1,0 +1,1275 @@
+# V3.5 source; Naming Convention Spec Pack only.
+PREFIX: TC-NAMCONV-
+SPEC: Naming_Convention_SpecPack.md
+
+@@ Panel and defaults - Naming Convention coverage
+
+## High | Functional | Verify inspect Naming Convention controls
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Open Settings > General > Naming Convention. Inspect the controls and labels.
+E: The panel contains Require Unique Device Names, Rename Device When Moved and Require Unique Map Element Names; enabling Rename exposes Default Name Part 1 and its help control.
+Src: U1-U5, U10 | sections 1-7
+AE: 1=U1-U5, U10
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check factory switch defaults
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Fresh untouched workspace required.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Open Naming Convention in a fresh 360 Plus workspace before settings have been changed.
+E: Require Unique Device Names is On, Rename Device When Moved is Off and Require Unique Map Element Names is On.
+Src: R2, R3, R5, U3-U4, U10 | sections 1-7
+AE: 1=R2, R3, R5, U3-U4, U10
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check first enable controls
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: On a fresh workspace turn Rename Device When Moved On without saving.
+E: Part 1 shows Not Used; Part 2, Part 3 and preview are hidden.
+Src: B5, U6 | sections 1-7
+AE: 1=B5, U6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Rename help
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Hover the help icon beside Rename Device When Moved.
+E: The help says: Specify up to three fields to be included in the default name of the device.
+Src: R6, U5 | sections 1-7
+AE: 1=R6, U5
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check visibility when Rename is disabled
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and all Parts visible, turn Rename Off; turn it back On before saving.
+E: The Parts and preview hide when Off and the prior selections return when On.
+Src: B4 | sections 1-7
+AE: 1=B4
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Part 1 controls subsequent fields
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Choose a populated Part 1 and Part 2, then set Part 1 to Not Used.
+E: Part 2, Part 3 and the preview are hidden.
+Src: R7, B6 | sections 1-7
+AE: 1=R7, B6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Part 2 controls Part 3
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Select Model for Part 1, then set Part 2 to Not Used.
+E: Part 3 is hidden.
+Src: R7 | sections 1-7
+AE: 1=R7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## Medium | Validation | Verify check downstream Part retention
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Select Part 1 Model, Part 2 Model and Part 3 Project/Subsite; set Part 1 to Not Used and select Model again. Repeat by clearing and restoring Part 2.
+E: NEEDS CLARIFICATION: Q-003 - confirm whether subsequent Part values should be retained or cleared.
+Src: B7-B8, Q3 | sections 1-7
+AE: 1=B7-B8, Q3
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-003
+
+@@ Options and preview - Naming Convention coverage
+
+## High | Functional | Verify inspect options with Targets enabled
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Enable Portal Targets in a suitable prepared workspace; open each Part selection.
+E: Each selector lists Not Used, Fixed Asset ID, IMEI/Serial, Model, Project/Subsite and the Portal-configured Target label.
+Src: R7-R8, U13 | sections 1-7
+AE: 1=R7-R8, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify inspect options with Targets disabled
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Use a prepared workspace with Portal Targets disabled; open each Part selection.
+E: Each selector lists Not Used, IMEI/Serial, Model and Project/Subsite; Fixed Asset ID and Target are absent.
+Src: R8, U13 | sections 1-7
+AE: 1=R8, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## Medium | Validation | Verify check Fixed Asset ID option with Require disabled
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: In a prepared Targets-enabled workspace, turn Require Fixed Asset ID Off and save; reopen Part 1.
+E: Fixed Asset ID remains available; NEEDS CLARIFICATION: Q-010 - BA confirm intended dependency.
+Src: B39, Q10 | sections 1-7
+AE: 1=B39, Q10
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-010
+
+## High | Functional | Verify check IMEI/Serial at Part 1
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Suitable prepared workspace.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and required preceding Parts populated, choose IMEI/Serial in Part 1; inspect preview.
+E: The preview includes IMEI/Serial in the selected position, separated from populated neighboring Parts by underscores.
+Src: R7, R12, B10, U13 | sections 1-7
+AE: 1=R7, R12, B10, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Model at Part 1
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Suitable prepared workspace.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and required preceding Parts populated, choose Model in Part 1; inspect preview.
+E: The preview includes Model in the selected position, separated from populated neighboring Parts by underscores.
+Src: R7, R12, B10, U13 | sections 1-7
+AE: 1=R7, R12, B10, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Project/Subsite at Part 1
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Suitable prepared workspace.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and required preceding Parts populated, choose Project/Subsite in Part 1; inspect preview.
+E: The preview includes Project/Subsite in the selected position, separated from populated neighboring Parts by underscores.
+Src: R7, R12, B10, U13 | sections 1-7
+AE: 1=R7, R12, B10, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Fixed Asset ID at Part 1
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Portal Targets enabled; use its configured Target label.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and required preceding Parts populated, choose Fixed Asset ID in Part 1; inspect preview.
+E: The preview includes Fixed Asset ID in the selected position, separated from populated neighboring Parts by underscores.
+Src: R7, R12, B10, U13 | sections 1-7
+AE: 1=R7, R12, B10, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Target Singular at Part 1
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Portal Targets enabled; use its configured Target label.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and required preceding Parts populated, choose Target Singular in Part 1; inspect preview.
+E: The preview includes Target Singular in the selected position, separated from populated neighboring Parts by underscores.
+Src: R7, R12, B10, U13 | sections 1-7
+AE: 1=R7, R12, B10, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check Model at Part 2
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Suitable prepared workspace.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and required preceding Parts populated, choose Model in Part 2; inspect preview.
+E: The preview includes Model in the selected position, separated from populated neighboring Parts by underscores.
+Src: R7, R12, B10, U13 | sections 1-7
+AE: 1=R7, R12, B10, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check IMEI/Serial at Part 3
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Suitable prepared workspace.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: With Rename On and required preceding Parts populated, choose IMEI/Serial in Part 3; inspect preview.
+E: The preview includes IMEI/Serial in the selected position, separated from populated neighboring Parts by underscores.
+Src: R7, R12, B10, U13 | sections 1-7
+AE: 1=R7, R12, B10, U13
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify check three-part preview ordering
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Select Model, Project/Subsite, IMEI/Serial in Parts 1, 2, 3.
+E: The read-only preview displays Model_Project/Subsite_IMEI/Serial.
+Src: B10, B19, R12 | sections 1-7
+AE: 1=B10, B19, R12
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## Medium | Validation | Verify check repeated Part values
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Select Model in all three Parts and inspect the preview and Save.
+E: NEEDS CLARIFICATION: Q-004 - confirm whether duplicate selections may be saved. The source observed Model_Model_Model before Save.
+Src: B9, Q4 | sections 1-7
+AE: 1=B9, Q4
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-004
+
+@@ Settings persistence and CRUD - Naming Convention coverage
+
+## High | Functional | Verify enable Rename and save three Parts
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original values. Enable Rename; select Model, Project/Subsite, IMEI/Serial. Save, reload and reopen the panel.
+E: Selections persist and the preview reflects the three selected Parts in order.
+Src: R7, R12, B19 | sections 1-7
+AE: 1=R7, R12, B19
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify update one Part and save
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings. With Rename enabled, change Part 3 from IMEI/Serial to Model; Save, reload and reopen.
+E: Part 3 persists as Model and preview reflects the new selection.
+Src: R12, B20 | sections 1-7
+AE: 1=R12, B20
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify update Part and Unique switch together
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings. Change Part 3 and either Unique switch in one Save; reload and inspect both fields and preview.
+E: The selected Part and switch persist and the preview reflects the new Parts; old preview must not remain.
+Src: R12, B20, Q8 | sections 1-7
+AE: 1=R12, B20, Q8
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+X: Known bug 164125 recorded New on 2026-11-30; verify live state before execution.
+
+## Medium | Validation | Verify disable Rename and save
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings and Parts. Turn Rename Off, Save, reload, then turn it On locally.
+E: Rename remains Off after reload; Parts are hidden. Source observed prior Part selections return on local re-enable; NEEDS CLARIFICATION: Q-009 - confirm intended retention.
+Src: B21, Q9 | sections 1-7
+AE: 1=B21, Q9
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-009
+
+## High | Functional | Verify disable both uniqueness switches in one save
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings. Set both Require Unique switches Off, Save, reload and reopen.
+E: Save succeeds and both switches remain Off.
+Src: R14, B43 | sections 1-7
+AE: 1=R14, B43
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify cancel unsaved changes
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Record current values. Change switches and Parts; click Cancel and reopen the panel.
+E: Controls return to saved values and Save and Cancel disappear.
+Src: B11 | sections 1-7
+AE: 1=B11
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## Medium | Validation | Verify revert a dirty form to original values
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Change a switch, then restore the original value without saving.
+E: NEEDS CLARIFICATION: Q-005 - should Save and Cancel disappear when values match the saved state?
+Src: B3, Q5 | sections 1-7
+AE: 1=B3, Q5
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-005
+
+## Medium | Validation | Verify navigate away from a dirty form
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Change a switch without saving, then navigate to Settings > Customize and return.
+E: NEEDS CLARIFICATION: Q-007 - confirm whether an unsaved-changes warning is required.
+Src: B15, Q7 | sections 1-7
+AE: 1=B15, Q7
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-007
+
+## Medium | Validation | Verify confirm Save feedback
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Change a setting and Save. Observe loading and any success notification.
+E: NEEDS CLARIFICATION: Q-006 - confirm whether a success toast is required.
+Src: B13, Q6 | sections 1-7
+AE: 1=B13, Q6
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-006
+
+## Medium | Validation | Verify handle a settings save failure
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Controlled server failure setup required; do not disrupt shared QA.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: In an approved controlled environment, cause the settings Save request to fail and inspect the form after the failure.
+E: NEEDS CLARIFICATION: Q-019 - define the error message and retained form state after a server failure.
+Src: 3B CRUD matrix | sections 1-7
+AE: 1=3B CRUD matrix
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-019
+
+@@ Audit - Naming Convention coverage
+
+## High | Functional | Verify audit one changed field
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings. Change one switch, Save, and inspect Audit Logs > Record Management for Naming Convention.
+E: An Edit Record entry identifies the changed field and its old and new values.
+Src: R9, L5, B31 | sections 1-7
+AE: 1=R9, L5, B31
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify audit multiple changed fields
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings. Change three Parts in one Save and inspect Naming Convention audit entries.
+E: Each changed field has a separate Edit Record entry with old and new values.
+Src: R9, L5, B31 | sections 1-7
+AE: 1=R9, L5, B31
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## Medium | Validation | Verify audit Target label
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Targets enabled change a Part to Target and then away from it; inspect old and new audit values.
+E: NEEDS CLARIFICATION: Q-016 - confirm display labels for Target and Project/Subsite; the source observed targetID as a raw value.
+Src: B37, Q16 | sections 1-7
+AE: 1=B37, Q16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-016
+
+@@ Unique device names - Naming Convention coverage
+
+## High | Functional | Verify reject duplicate Tracker name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Tracker with the same name and inspect validation.
+E: The duplicate device name is rejected across device types and creation cannot proceed.
+Src: R2, R16, B23 | sections 1-7
+AE: 1=R2, R16, B23
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify reject duplicate Camera name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Camera with the same name and inspect validation.
+E: The duplicate device name is rejected across device types and creation cannot proceed.
+Src: R2, R16, B23 | sections 1-7
+AE: 1=R2, R16, B23
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify reject duplicate Smartphone name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Smartphone with the same name and inspect validation.
+E: The duplicate device name is rejected across device types and creation cannot proceed.
+Src: R2, R16, B23 | sections 1-7
+AE: 1=R2, R16, B23
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify reject duplicate Smartwatch name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare an AI_QA_TEST_ Tracker and turn Unique Device Names On. Start creating a Smartwatch with the same name and inspect validation.
+E: The duplicate device name is rejected across device types and creation cannot proceed.
+Src: R2, R16, B23 | sections 1-7
+AE: 1=R2, R16, B23
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify allow duplicate device names with Unique Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Turn Unique Device Names Off. Create two synthetic Trackers with the same name, then reopen the list.
+E: Both Tracker records can be created with the same name.
+Src: R1-R2, B22 | sections 1-7
+AE: 1=R1-R2, B22
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify check duplicate case and whitespace
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On and a synthetic Tracker present, enter its name with changed letter case and surrounding spaces in New Tracker.
+E: The duplicate is rejected.
+Src: B23 | sections 1-7
+AE: 1=B23
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify edit a device to a different existing name
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, prepare two synthetic devices with different names. Edit the first device name to the second name.
+E: The duplicate is blocked.
+Src: R16, B24 | sections 1-7
+AE: 1=R16, B24
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+X: Bug 134538 was New in the pack; verify current state and exact scope before execution.
+
+## Medium | Validation | Verify handle duplicates created before Unique is enabled
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Create two synthetic devices with the same name while Unique is Off; enable Unique, then edit one to a case variant.
+E: NEEDS CLARIFICATION: Q-012 and Q-014 - define treatment of existing duplicates after enabling uniqueness.
+Src: B24, Q12, Q14 | sections 1-7
+AE: 1=B24, Q12, Q14
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-012, Q-014
+
+## Medium | Validation | Verify confirm uniqueness scope across projects
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, prepare a synthetic device in one project and attempt to create its duplicate in another project.
+E: NEEDS CLARIFICATION: Q-001 - confirm whether uniqueness is workspace-wide or per project/subsite.
+Src: R1-R2, L2, Q1 | sections 1-7
+AE: 1=R1-R2, L2, Q1
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-001
+
+@@ Move Device - Naming Convention coverage
+
+## High | Functional | Verify move using three selected Parts
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Configure Rename On with Project/Subsite, Model and IMEI/Serial. Move a synthetic device to a different project without archiving; reload device details.
+E: The saved name follows destination project, model and IMEI in selected order.
+Src: R13, B25 | sections 1-7
+AE: 1=R13, B25
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify move using Target and Fixed Asset ID
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Configure Target then Fixed Asset ID, move a synthetic device to a prepared project and Target, then reload.
+E: The saved name is Target Name_Fixed Asset ID and the selected Target is assigned.
+Src: R13, B40 | sections 1-7
+AE: 1=R13, B40
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify preview a Move with Target None
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Configure Target then Fixed Asset ID; open single Move with Target None.
+E: The default name omits the empty Target and contains the Fixed Asset ID.
+Src: B33 | sections 1-7
+AE: 1=B33
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+## High | Functional | Verify move with Rename Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Turn Rename Off and Save; open a single Move for a synthetic device and change the destination.
+E: The default Device Name is the current device name and remains manually editable.
+Src: R5, R15, B27 | sections 1-7
+AE: 1=R5, R15, B27
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## Medium | Validation | Verify move when Part 1 is Not Used
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Enable Rename and save Part 1 as Not Used; open a single Move.
+E: The observed default is the current device name; NEEDS CLARIFICATION: Q-002 - confirm whether this configuration should be permitted.
+Src: B16, B26, Q2 | sections 1-7
+AE: 1=B16, B26, Q2
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-002
+
+## High | Functional | Verify reject duplicate name during Move
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open single Move for a synthetic device and enter another device name.
+E: The duplicate is rejected and Save is disabled.
+Src: R16, B25 | sections 1-7
+AE: 1=R16, B25
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## Medium | Validation | Verify manual name followed by Target change
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: In single Move, enter a manual name and then change the Target.
+E: NEEDS CLARIFICATION: Q-015 - should the manual name be preserved? The source observed it overwritten.
+Src: B36, Q15 | sections 1-7
+AE: 1=B36, Q15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-015
+
+## Medium | Validation | Verify target removal during Move and Audit
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Move a synthetic device with a Target to Target None; reload details and inspect Audit.
+E: NEEDS CLARIFICATION: Q-017 - confirm whether current Target should be preselected and whether removing it requires an Audit entry.
+Src: B41, Q17 | sections 1-7
+AE: 1=B41, Q17
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-017
+
+## High | Functional | Verify check Bulk Move name controls
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Synthetic devices prepared.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Select synthetic devices and open Bulk Move.
+E: Source observed no Device Name control in Bulk Move; re-verify on the current build.
+Src: S6 | sections 1-7
+AE: 1=S6
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Cancel unsaved edits.
+
+@@ Unique map element names - Naming Convention coverage
+
+## High | Functional | Verify reject duplicate POI name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Prepare synthetic POI or Geofence; Overlay was not probed in the pack.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Enable Unique Map Element Names. Start creating a POI with the same name as an existing synthetic map element of another type.
+E: The duplicate name is rejected across map element types.
+Src: R3-R4, R16, S7 | sections 1-7
+AE: 1=R3-R4, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify reject duplicate Geofence name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Prepare synthetic POI or Geofence; Overlay was not probed in the pack.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Enable Unique Map Element Names. Start creating a Geofence with the same name as an existing synthetic map element of another type.
+E: The duplicate name is rejected across map element types.
+Src: R3-R4, R16, S7 | sections 1-7
+AE: 1=R3-R4, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify reject duplicate Route name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Prepare synthetic POI or Geofence; Overlay was not probed in the pack.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Enable Unique Map Element Names. Start creating a Route with the same name as an existing synthetic map element of another type.
+E: The duplicate name is rejected across map element types.
+Src: R3-R4, R16, S7 | sections 1-7
+AE: 1=R3-R4, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify reject duplicate Overlay name with Unique On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Prepare synthetic POI or Geofence; Overlay was not probed in the pack.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Enable Unique Map Element Names. Start creating a Overlay with the same name as an existing synthetic map element of another type.
+E: The duplicate name is rejected across map element types.
+Src: R3-R4, R16, S7 | sections 1-7
+AE: 1=R3-R4, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify allow duplicate names across map element types
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Disable Unique Map Element Names. Create a synthetic Geofence and POI with the same name.
+E: Both records can be created.
+Src: R3, B44 | sections 1-7
+AE: 1=R3, B44
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify reject duplicate name when editing POI
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Map Element Names On, edit a synthetic POI to a name already used by another synthetic map element; Save and reload.
+E: The duplicate name is rejected and the original persisted name remains.
+Src: R3, R16, S7 | sections 1-7
+AE: 1=R3, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+X: Bug 164128 recorded New on 2026-11-30; verify live state before execution.
+
+## High | Functional | Verify reject duplicate name when editing Geofence
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Map Element Names On, edit a synthetic Geofence to a name already used by another synthetic map element; Save and reload.
+E: The duplicate name is rejected and the original persisted name remains.
+Src: R3, R16, S7 | sections 1-7
+AE: 1=R3, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+X: Edit flow has not been probed for every type.
+
+## High | Functional | Verify reject duplicate name when editing Route
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Map Element Names On, edit a synthetic Route to a name already used by another synthetic map element; Save and reload.
+E: The duplicate name is rejected and the original persisted name remains.
+Src: R3, R16, S7 | sections 1-7
+AE: 1=R3, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+X: Edit flow has not been probed for every type.
+
+## High | Functional | Verify reject duplicate name when editing Overlay
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Map Element Names On, edit a synthetic Overlay to a name already used by another synthetic map element; Save and reload.
+E: The duplicate name is rejected and the original persisted name remains.
+Src: R3, R16, S7 | sections 1-7
+AE: 1=R3, R16, S7
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+X: Edit flow has not been probed for every type.
+
+## Medium | Validation | Verify compare device and map element name scope
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With both Unique switches On, attempt to create a map element with the name of an existing synthetic device.
+E: NEEDS CLARIFICATION: Q-001 and Q-014 - confirm whether device and map element names are checked against each other.
+Src: B28, B30, Q1, Q14 | sections 1-7
+AE: 1=B28, B30, Q1, Q14
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-001, Q-014
+
+## Medium | Validation | Verify check duplicate error messages
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Attempt duplicate names in New Tracker, Camera, Geofence, POI, Route and Device Details with the relevant Unique switch On.
+E: NEEDS CLARIFICATION: Q-013 - confirm required error copy and consistency across surfaces.
+Src: B23-B24, B29-B30, B46, Q13 | sections 1-7
+AE: 1=B23-B24, B29-B30, B46, Q13
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-013
+
+@@ Downstream surfaces - Naming Convention coverage
+
+## High | Functional | Verify display same-name map elements in Control Panel
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Map Off create a synthetic Geofence and POI with the same name. Open Main Map > Control Panel > Filter > project > Map Elements.
+E: Both elements appear under their respective type groups.
+Src: B44-B45 | sections 1-7
+AE: 1=B44-B45
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## Medium | Validation | Verify check renamed device in Reports
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Move and rename a synthetic device using a configured naming rule. Open History, Events and Common Stops reports for the device.
+E: NEEDS CLARIFICATION: Q-020 - define how the renamed device is displayed in each report and for historical records.
+Src: S11, 141064 | sections 1-7
+AE: 1=S11, 141064
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-020
+
+@@ Permissions - Naming Convention coverage
+
+## Medium | Validation | Verify check user without Settings permission
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Restricted role and user must be prepared by QA lead.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Sign in with a prepared restricted account without Settings access and inspect the Settings entry and direct access.
+E: NEEDS CLARIFICATION: Q-021 - define permitted visibility and access for a user without Settings permission.
+Src: S14 | sections 1-7
+AE: 1=S14
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-021
+
+@@ Layout - Naming Convention coverage
+
+## Medium | Validation | Verify measure panel alignment and responsive behavior
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Compare panel content edges against a sibling General panel at desktop and phone widths using full-scale measurements.
+E: NEEDS CLARIFICATION: Q-022 - provide an approved responsive and spacing baseline; record actual dimensions in pixels.
+Src: 5 UX / layout | sections 1-7
+AE: 1=5 UX / layout
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-022
+
+@@ Options and preview - Naming Convention coverage
+
+## Medium | Validation | Verify check configured Target display label
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: In a Targets-enabled workspace open each Part selector and compare the Target option with the configured Portal label.
+E: The option displays the configured Portal Target label; NEEDS CLARIFICATION: Q-011 - confirm the intended label mapping.
+Src: U13, Q11 | sections 1-7
+AE: 1=U13, Q11
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-011
+
+@@ Settings persistence and CRUD - Naming Convention coverage
+
+## High | Functional | Verify save Unique Device switch independently
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings; change only Require Unique Device Names, Save, reload and reopen.
+E: The saved switch value persists after reload.
+Src: R2, B22-B23 | sections 1-7
+AE: 1=R2, B22-B23
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+## High | Functional | Verify save Unique Map switch independently
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record original settings; change only Require Unique Map Element Names, Save, reload and reopen.
+E: The saved switch value persists after reload.
+Src: R3, B17 | sections 1-7
+AE: 1=R3, B17
+Ph: 2
+B: O
+DS: Defined
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+SR: Core naming, persistence or downstream behavior requires regression coverage.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
