@@ -338,3 +338,7 @@ QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1250, Chrome, signed-in use
 
 ### P-MAP1 — Manage Map Elements entry menu (2026-12-03)
 - Read-only on QA build 5.0.0.1250, user Vu Nguyen Testing' User 23: Manage > Map Elements > New Map Element menu displayed Geofence, Point of Interest, Route and Overlay. Annotation was not shown in this menu; the list itself displayed an Annotation count. This does not establish Annotation creation or editing through other entry points, permissions, uniqueness validation, or Save behavior. Q-031 and Q-032 remain open.
+
+### P-MAP2 — Overlay and Annotation entry probes (2026-12-03)
+- On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened New Overlay. Details showed editable Name, Source File and Description, an initially disabled Next, and an Access step. Cancel closed the form; no file was uploaded and no Save or uniqueness validation was attempted.
+- Main Map > Annotate opened Assign Annotations to..., listing Projects and Subsites. Selecting the existing AI_QA_TEST_DEVSET_DEST_20261126 project enabled Start Annotating, which opened the drawing toolbar; its close control exited the mode. No drawing or Save occurred. This establishes an entry point only; editable annotation names, uniqueness, permissions and persistence remain unverified (Q-032).

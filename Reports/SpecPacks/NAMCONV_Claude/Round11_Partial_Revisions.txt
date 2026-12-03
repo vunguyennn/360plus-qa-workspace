@@ -1,0 +1,40 @@
+### TC-NAMCONV-349 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-350 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-351 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-352 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-353 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-354 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-355 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-356 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-357 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-358 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-359 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-360 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-361 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-362 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-363 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-364 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Manage > Map Elements > New > Overlay opened Details with Name, Source File and Description. Cancelled without upload or Save; uniqueness and persistence remain unverified.
+### TC-NAMCONV-941 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Main Map > Annotate allowed selecting a Project or Subsite and opening drawing mode. Exited without drawing or Save; editable names and uniqueness remain Q-032.
+### TC-NAMCONV-942 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Main Map > Annotate allowed selecting a Project or Subsite and opening drawing mode. Exited without drawing or Save; editable names and uniqueness remain Q-032.
+### TC-NAMCONV-943 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Main Map > Annotate allowed selecting a Project or Subsite and opening drawing mode. Exited without drawing or Save; editable names and uniqueness remain Q-032.
+### TC-NAMCONV-944 | keep
+N: Observation P-MAP2: On QA build 5.0.0.1250, Main Map > Annotate allowed selecting a Project or Subsite and opening drawing mode. Exited without drawing or Save; editable names and uniqueness remain Q-032.

@@ -72,3 +72,4 @@ TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, S
 - Evidence and initial/post-Cancel settings: Naming_Convention_SpecPack.md, P-FORM1–P-FORM3. No Save or data creation.
 - Q-007 OPEN: P-FORM4, build 5.0.0.1250: opening Devices retained an unsaved Part change without warning; leaving General for Customize produced no warning and discarded the change. Expected warning remains a BA decision. TC-NAMCONV-028.
 - Q-031/Q-032 PARTIAL: P-MAP1, build 5.0.0.1250: Manage > Map Elements > New menu displayed Geofence, Point of Interest, Route and Overlay; Annotation was absent from this menu but present in list counts. Other entry points, editing and uniqueness remain open.
+- Q-031/Q-032 PARTIAL: P-MAP2: Manage New Overlay opens Details with Name and Source File; Main Map Annotate allows choosing a Project/Subsite and starting drawing mode. Both were exited without Save. Validation, annotation naming and persistence remain open.
