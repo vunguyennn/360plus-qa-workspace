@@ -92,4 +92,4 @@ QA lead instruction: derive matching expectations across scoped device types and
 
 ## Round 16 — Target first position and interruption
 - P-NAM16 observed Target None omitted from Part 1 with no leading separator in a cancelled Smartphone single Move without Archive. Apply the displayed-name expectation to the matching cases under CLAR-NAMCONV-041; persistence and other empty values remain open.
-- Browser control became unavailable during the next probe. Rename Device When Moved was saved Off and has not yet been restored to the baseline On; fixture 143353 remains Active. Reconnect, restore and reread settings, and delete the fixture before resuming.
+- Browser control became unavailable during the next probe. On continuation Rename was restored On via Save and reread after reload; fixture 143353 was soft-deleted and reread as Deleted. Search rtmp was restored and reread. Audit and deleted-record residue remain. No Rename Off probe outcome was obtained.
