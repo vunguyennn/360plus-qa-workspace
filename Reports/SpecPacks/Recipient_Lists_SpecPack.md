@@ -154,7 +154,7 @@ Bundle scan (đọc tĩnh 1200 chunk `.js`): chunk `customize-recipient-list` v�
 | B52 | Filter Created trên workspace trống | | Nhập "12/01/2026" (MM/dd/yyyy theo workspace) lọc đúng 2 dòng; trên QA định dạng yyyy/MM/dd: định dạng ngày của Created và ô filter theo Date & Time của workspace | Q20 | R2 | [UI 1250] |
 | B53 | Tên list đúng 500 ký tự + Include all smartphones, Save | | Save thành công (khác 501 ở B15), tên đủ 500 ký tự đọc lại sau mở Edit; ô Name hiển thị cắt; đổi tên ngắn rồi Save OK | Q3 | R6 | [UI 1250] |
 | B54 | Đổi tên list đang được Template dùng, mở lại Template | | Dòng list trong Template đổi sang tên mới (tham chiếu theo id) | Q9 | R11 | [UI 1250] |
-| B55 | Deactivate list đang được Template dùng, mở lại Template và Review | | Không đổi: dòng list vẫn còn, Count giữ nguyên, Review giữ nguyên (list Inactive chỉ bị ẩn khỏi picker) | Q23 | R11 | [UI 1250] |
+| B55 | Deactivate list đang được Template dùng, mở lại Template và Review | | Không đổi: dòng list vẫn còn, Count giữ nguyên, Review giữ nguyên (list Inactive chỉ bị ẩn khỏi picker). Mong đợi theo bug 164176 (2026-12-03): list bị Deactivate phải tự bị gỡ khỏi Step 2 Recipients của Event và Template liên quan; build 1250 chưa làm | Q23 | R11 | [UI 1250] |
 | B56 | Template dùng list có "All Devices" 315: so sánh Count | | Dòng list trong Template ghi Count 1725, Review Total Selected 315 (Push 315), dialog list ghi All Devices 315: Count của dòng list lệch Review | Q22 | R11 | [UI 1250] |
 | B57 | Picker Security Role: cuộn và gõ tìm | | Mở ra 20 role, cuộn không tải thêm; gõ "Site Custom" trả 19 kết quả (khớp mờ, có cả "Bi test 12"): phải gõ để tìm role ngoài 20 mục đầu | Q13 | R7 | [UI 1250] |
 | B58 | Picker User or AD Group, Save với AD Group | | Rỗng: 32 user; gõ "group" ra 8 AD Group; chọn "AD Group 10": Type AD Group, Count 3; sau Save + mở lại, Contact hiện GUID thay cho tên | Q24 | R7, R9 | [UI 1250] |
@@ -238,7 +238,7 @@ OUT OF SCOPE (user 2026-12-02): layout và Figma không cần probe. Không đo 
 | Q20 | Định dạng ngày nhập ở filter Created có phải luôn theo workspace (B7: "12/01/2026" bị hiểu thành 2012/01/20 trên QA)? | B7, B52 | chưa hỏi | |
 | Q21 | Dòng Smartphone "A50 Protect (FB)" có Count trống thay vì 1: do dữ liệu smartphone hay lỗi hiển thị? | B41 | chưa hỏi | |
 | Q22 | Dòng "Recipient List" của Template ghi Count 1725 trong khi Review ghi 315 (list All Devices 315): Count tính theo gì (device, user của device)? | B56 | chưa hỏi | |
-| Q23 | List Inactive đang nằm trong Template/Draft: vẫn gửi tới list đó hay bỏ qua? | B55 | chưa hỏi | |
+| Q23 | List Inactive đang nằm trong Template/Draft: vẫn gửi tới list đó hay bỏ qua? | B55 | user 2026-12-03 | ANSWERED-bug 164176 (QA owner): list bị Deactivate phải tự bị gỡ khỏi Step 2 Recipients của Event và Template liên quan; build 1250 vẫn giữ dòng. Phạm vi Scheduled / đã gửi / Activate lại chưa trả lời (Q-035 của bộ test case) |
 | Q24 | Contact của AD Group hiện GUID sau khi lưu: đúng ("group identifier" trong task) hay phải là tên? | B58 | chưa hỏi | |
 | Q25 | Export Excel/CSV đổi dấu nháy kép trong Name/Description thành nháy đơn, JSON giữ đúng; cột Created có khoảng trắng cuối và là text; CSV UTF-16 LE không header block: đúng chủ ý? | B60-B62 | chưa hỏi | |
 | Q26 | Event đã gửi lưu danh sách người nhận đã bung (không giữ tham chiếu list): đúng chủ ý? Cột Recipients "0 of 1" trên list Event và "1 of 1" trong History khác nhau thế nào? | B67 | chưa hỏi | |

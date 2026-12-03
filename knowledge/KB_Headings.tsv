@@ -1187,6 +1187,8 @@ knowledge/session-state/checkpoint_2026-11-10_regression_162329.md	24	2026-11-10
 knowledge/session-state/checkpoint_2026-11-10_regression_162329.md	26	2026-11-10 ~07:55 CST: retest comments added (build 5.0.0.1115; Steps/Actual/Expected/Environment/Evidence, inline image) on 163566 (c12762526), 163609 (c12762527, no image, DOM value), 163623 (c12762528), 163651 (c12762529), 163739 (c12762530). Verified: images HTTP 200, no password, state Active / Vinh Tran.
 knowledge/session-state/checkpoint_2026-11-10_task_163581.md	1	Checkpoint 2026-11-10 — Task 163581 PLUS-6334 timezone (Alberta only)
 knowledge/session-state/checkpoint_2026-11-10_task_163581.md	19	FULL PLAN RUN (Alberta only) - UTC_Locations_Full_Test_Plan.md
+knowledge/session-state/DEVSET_MAP_ARCHIVE_2026-12-02.md	1	Map archive Move — 2026-12-02
+knowledge/session-state/DEVSET_R49_2026-12-03.md	1	DEVSET R49 Need Verification — checkpoint 2026-12-03
 knowledge/session-state/HANDOFF_2026-10-26.md	1	Handoff to a new Claude Code session (written 2026-10-26)
 knowledge/session-state/HANDOFF_2026-10-26.md	5	Environment and defaults
 knowledge/session-state/HANDOFF_2026-10-26.md	12	Knowledge layout (use, do not bulk-read)
@@ -1411,6 +1413,11 @@ Reports/Claude_Code_QA_Tools_Recommendations.md	107	10. Step-by-step setup plan 
 Reports/Claude_Code_QA_Tools_Recommendations.md	130	11. Open questions for you
 Reports/Claude_Code_QA_Tools_Recommendations.md	137	Sources
 Reports/Device_Settings_Export_20261201.md	1	Device Settings downstream export observation — 2026-12-01
+Reports/DEVSET_R49_Verification_20261203/DEVSET_R49_Verification.md	13	Continuation — 2026-12-03, Site RTMP under Require Off
+Reports/DEVSET_R49_Verification_20261203/DEVSET_R49_Verification.md	21	Continuation 2 — Site and Subsite Camera observations
+Reports/DEVSET_R49_Verification_20261203/DEVSET_R49_Verification.md	29	Continuation 3 — 2026-12-03, Subsite camera
+Reports/DEVSET_R49_Verification_20261203/DEVSET_R49_Verification.md	35	CLAR-DEVSET-R47-01 — QA lead confirmation, 2026-12-03
+Reports/DEVSET_R49_Verification_20261203/DEVSET_R49_Verification.md	43	Current partial workbook summary — continuation 3
 Reports/Export_Project_Data_Real_Export_Probe_20261119.md	1	Export Project Data: real export probe, 2026-11-19 (build 5.0.0.1172)
 Reports/Export_Project_Data_Real_Export_Probe_20261119.md	5	What was done
 Reports/Export_Project_Data_Real_Export_Probe_20261119.md	11	Results
@@ -1924,6 +1931,16 @@ Reports/SpecPacks/Devices_Settings_SpecPack.md	958	P-R43 — authorized iPhone M
 Reports/SpecPacks/Devices_Settings_SpecPack.md	964	P-R44 — authorized actual Move from Map and return, 2026-12-02
 Reports/SpecPacks/Devices_Settings_SpecPack.md	970	P-R45 — Map Smartwatch round trip, 2026-12-02
 Reports/SpecPacks/Devices_Settings_SpecPack.md	974	P-R46 — Camera and Tracker round trips, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	978	P-R47 — Camera Map window round trip, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	982	P-R48 — Map Move Off dialogs, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	988	P-R49 — Map archive Move, Camera On/Off, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	994	CLAR-DEVSET-R49 — Expected across device types
+Reports/SpecPacks/Devices_Settings_SpecPack.md	1000	P-R50 — Project Dashboard map route sample, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	1006	P-R51 — Four remaining map routes, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	1016	P-R52 — Camera route probe, partial, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	1020	P-R53 and CLAR-DEVSET-R53 — Map entry navigation and Camera route, 2026-12-02
+Reports/SpecPacks/Devices_Settings_SpecPack.md	1026	P-R48-READONLY — current settings and Manage menu
+Reports/SpecPacks/Devices_Settings_SpecPack.md	1030	P-R49-OBS — targeted Fixed Asset ID probes, 2026-12-03
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	1	Device Settings Spec Pack refresh — partial, 2026-12-01
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	5	Scope from current qa-specpack-author skill
 Reports/SpecPacks/Devices_Settings_SpecPack_Refresh_Partial_20261201.md	8	Live ADO read, 2026-12-01
@@ -1955,6 +1972,43 @@ Reports/SpecPacks/DEVSET_Codex/DEVSET_Round39_Type_Coverage_20261202.md	1	Device
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round39_Type_Coverage_20261202.md	5	Findings
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round39_Type_Coverage_20261202.md	14	Matrix of designed cases
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round39_Type_Coverage_20261202.md	25	Open dependencies
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round40_Review_20261202.md	1	DEVSET Round 40 review — 2026-12-02
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round40_Review_20261202.md	7	Coverage matrix
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round40_Review_20261202.md	22	Findings
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round40_Review_20261202.md	34	Open questions and missing preparation
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round41_Changes_and_Questions.md	1	DEVSET Round 41 — revision and open questions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round43_Review_20261202.md	1	DEVSET Round 43 review — 2026-12-02
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round43_Review_20261202.md	7	Six-screen coverage matrix
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round43_Review_20261202.md	22	Findings
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round43_Review_20261202.md	34	Proposed case changes and open questions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round44_Changes_and_Questions.md	1	DEVSET Round 44 — revision and open questions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round44_Changes_and_Questions.md	18	Follow-up probe P-R52 — 2026-12-02
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round44_FixedAsset_Coverage_Review_20261202.md	1	DEVSET Round 44 — focused Fixed Asset ID coverage review
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round44_FixedAsset_Coverage_Review_20261202.md	7	Create matrix
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round44_FixedAsset_Coverage_Review_20261202.md	19	Edit matrix
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round44_FixedAsset_Coverage_Review_20261202.md	31	Findings
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round45_FixedAsset_Changes_and_Questions.md	1	DEVSET Round 45 — Fixed Asset ID additions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round45_FixedAsset_Changes_and_Questions.md	12	Open questions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round46_Changes_and_Questions.md	1	DEVSET Round 46 — Fixed Asset ID scope and Camera map route
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round46_Changes_and_Questions.md	10	Counts and readiness
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round46_FixedAsset_Create_Edit_Review_20261202.md	1	DEVSET Round 46 — Fixed Asset ID Create/Edit focused review
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round46_FixedAsset_Create_Edit_Review_20261202.md	7	Create — case IDs (On / Off)
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round46_FixedAsset_Create_Edit_Review_20261202.md	19	Device Details edit — case IDs (On / Off)
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round46_FixedAsset_Create_Edit_Review_20261202.md	31	Findings
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round46_FixedAsset_Create_Edit_Review_20261202.md	41	Open questions and limits
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_Changes_and_Questions.md	1	DEVSET Round 47 — Fixed Asset ID Create/Edit with Require Off
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_Changes_and_Questions.md	5	Changes
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_Changes_and_Questions.md	13	Validation and readiness
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_Changes_and_Questions.md	17	Open questions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_FixedAsset_Review_20261203.md	1	DEVSET Round 47 — Focused Fixed Asset ID review
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_FixedAsset_Review_20261203.md	7	Populated ID with Require Off — create / edit
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_FixedAsset_Review_20261203.md	21	Round 46 finding disposition
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_FixedAsset_Review_20261203.md	31	Findings
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round47_FixedAsset_Review_20261203.md	40	Missing or unresolved cases and questions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	1	DEVSET Round 48 — Change and open question record
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	5	Changes and coverage
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	11	Questions
+Reports/SpecPacks/DEVSET_Codex/DEVSET_Round48_Changes_and_Questions.md	21	Observations and remaining work
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round8_Coverage_and_Questions.md	1	DEVSET Round 8 — Coverage and open questions
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round8_Coverage_and_Questions.md	5	Source-based resolutions
 Reports/SpecPacks/DEVSET_Codex/DEVSET_Round8_Coverage_and_Questions.md	16	Open questions and affected case IDs
@@ -2373,8 +2427,13 @@ Reports/SpecPacks/Recipient_Lists_SpecPack.md	303	10. QA knowledge
 Reports/SpecPacks/Recipient_Lists_SpecPack.md	314	Appendix P: probe results (2026-12-01, build 5.0.0.1250, QA)
 Reports/SpecPacks/Recipient_Lists_SpecPack.md	331	Knowledge delta
 Reports/SpecPacks/RECIP_Claude/RECIP_Open_Questions_and_Coverage.md	6	Open Questions
-Reports/SpecPacks/RECIP_Claude/RECIP_Open_Questions_and_Coverage.md	45	Not covered
-Reports/SpecPacks/RECIP_Claude/RECIP_Open_Questions_and_Coverage.md	58	Counts
+Reports/SpecPacks/RECIP_Claude/RECIP_Open_Questions_and_Coverage.md	46	Not covered
+Reports/SpecPacks/RECIP_Claude/RECIP_Open_Questions_and_Coverage.md	59	Counts
+Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	1	TC-RECIP review of the workbook edits + bug 164176 (2026-12-03)
+Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	7	Bug 164176 (read live from ADO, 2026-12-03)
+Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	20	Findings on the QA owner's edits
+Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	36	Open questions
+Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	40	Proposed next step
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
@@ -2568,6 +2627,27 @@ Workspace/round32_review_scan.md	34	3. CRUD matrix (Spec Pack 3B) -> candidate c
 Workspace/round32_review_scan.md	44	4. Flagged cases
 Workspace/round32_review_scan.md	110	5. Vague Expected Result lines
 Workspace/round32_review_scan.md	132	6. All cases (op / mode / persist)
+Workspace/round40_review_scan.md	1	tc_review_scan 2026-12-02 20:56
+Workspace/round40_review_scan.md	5	1. CRUD x mode (case counts)
+Workspace/round40_review_scan.md	15	2. Impacted areas (Spec Pack 2B) -> candidate cases
+Workspace/round40_review_scan.md	36	3. CRUD matrix (Spec Pack 3B) -> candidate cases
+Workspace/round40_review_scan.md	46	4. Flagged cases
+Workspace/round40_review_scan.md	73	5. Vague Expected Result lines
+Workspace/round40_review_scan.md	75	6. All cases (op / mode / persist)
+Workspace/round43_review_scan.md	1	tc_review_scan 2026-12-02 21:31
+Workspace/round43_review_scan.md	5	1. CRUD x mode (case counts)
+Workspace/round43_review_scan.md	15	2. Impacted areas (Spec Pack 2B) -> candidate cases
+Workspace/round43_review_scan.md	36	3. CRUD matrix (Spec Pack 3B) -> candidate cases
+Workspace/round43_review_scan.md	46	4. Flagged cases
+Workspace/round43_review_scan.md	121	5. Vague Expected Result lines
+Workspace/round43_review_scan.md	171	6. All cases (op / mode / persist)
+Workspace/round46_fai_scan.md	1	tc_review_scan 2026-12-02 22:23
+Workspace/round46_fai_scan.md	5	1. CRUD x mode (case counts)
+Workspace/round46_fai_scan.md	15	2. Impacted areas (Spec Pack 2B) -> candidate cases
+Workspace/round46_fai_scan.md	36	3. CRUD matrix (Spec Pack 3B) -> candidate cases
+Workspace/round46_fai_scan.md	46	4. Flagged cases
+Workspace/round46_fai_scan.md	73	5. Vague Expected Result lines
+Workspace/round46_fai_scan.md	75	6. All cases (op / mode / persist)
 Workspace/Run_Log.md	1	Run log (one line per task; lets us measure whether token optimization works)
 Workspace/Test_Data_Ledger.md	1	Test data ledger (mine only; never touch other testers' records)
 Workspace/Test_Data_Ledger.md	18	Golden fixtures (read-only tests; never resend notification-bearing events)

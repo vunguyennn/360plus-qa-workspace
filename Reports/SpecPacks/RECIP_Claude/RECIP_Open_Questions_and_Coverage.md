@@ -27,7 +27,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-020 | Created column and Created filter follow the workspace date format; typed 12/01/2026 was read as 2012/01/20: intended input format? | 021, 062 | PARTLY ANSWERED-OBS (2026-12-02, build 5.0.0.1250: a range picked in the calendar shows yyyy/MM/dd and 1 Dec 2026 to 1 Dec 2026 returns 1 of 1, end day included; TC-RECIP-021 assertions 1-2 definite). The typed-date input is still OPEN: typing could not be repeated reliably and 12/01/2026 was earlier read as 2012/01/20 |
 | Q-021 | Count cell empty for the smartphone "A50 Protect (FB)": data or display issue? | 046 | OPEN |
 | Q-022 | Template list row Count 1725 vs Review 315 for an "All Devices" list: what does the row Count mean? | 109, 158 | ANSWERED-bug 164166 (QA owner 2026-12-03): the Template row Count must equal the list's smartphone count and the Review total (1725 vs 315 observed on 5.0.0.1250; the bug also names the Event wizard). TC-RECIP-109 and the new Event case TC-RECIP-158 now definite |
-| Q-023 | An Inactive list already inside a Template or Draft: still counted and sent? | 106 | OPEN (re-observed 2026-12-02, build 5.0.0.1250: after the list in the Template was made Inactive the Template still shows the list row with Count 2 and Review Total Selected 2; Draft not probed; whether an Inactive list should still count is a product decision) |
+| Q-023 | An Inactive list already inside a Template or Draft: still counted and sent? | 106, 159 | ANSWERED-bug 164176 (QA owner 2026-12-03): a deactivated list must be removed automatically from Step 2 Recipients of the associated Broadcast Events and Templates (observed 2026-12-02 on 5.0.0.1250: the Template keeps the row, Count 2, Review Total Selected 2). TC-RECIP-106 definite; new Draft case TC-RECIP-159. Expect FAIL until the bug is fixed |
 | Q-024 | Contact of an AD Group row becomes a GUID after reopen: intended? | 065 | PARTLY ANSWERED-OBS (2026-12-02, build 1250: before Save Contact "AD Group 10", Count 3; after reopen Count still 3 and Contact is a GUID; TC-RECIP-065 assertions 1-2 definite). OPEN: which Contact form is intended |
 | Q-025 | Excel/CSV change " to ' in Name/Description; Created is text with a trailing space; CSV is UTF-16 without header block: intended? | 113, 116, 117 | OPEN |
 | Q-026 | A sent event stores its recipients expanded (no list reference); meaning of "0 of 1" in the list vs "1 of 1" in History? | 097, 098 | OPEN (asserted only as observed) |
@@ -39,6 +39,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-032 | The same Email (also in capitals) or the same User added twice: refused, merged or two rows? (new, TC-RECIP-152, not probed) | 152 | ANSWERED-CLAR-006 (QA owner 2026-12-03, workbook edit): the same recipient added twice is merged into one row. TC-RECIP-152 now definite |
 | Q-033 | Two lists that share a recipient in one Event: does Review Total Selected count the person once or twice? (new, TC-RECIP-154, not probed) | 154 | OPEN |
 | Q-034 | CLAR-004 says a list deleted while selected in a Draft or Template is removed from it. Does a Scheduled event (its list deleted before the fire time) also drop the list, and what must the Draft show when no recipient is left (Q-018)? (new, TC-RECIP-101 assertion 1) | 101 | OPEN (observed 2026-12-01, build 5.0.0.1250: the Scheduled event's Recipients step shows "Unknown Recipient List", Count 0) |
+| Q-035 | Bug 164176 says a deactivated list is removed from "all associated" Events and Templates. Does that include a Scheduled event (before its fire time), an Active event being sent and an already sent event whose History shows the recipients? And does Activate bring the list back? (new, not covered by TC-RECIP-106/159, not probed) | none | OPEN |
 | Q-010 | UI Filter has only Created while the API GetList also filters Status: add Status filter? | none | OPEN, no case written |
 | Q-014 | Who may view and edit the screen? | 134 | ANSWERED-CLAR-001 (QA lead 2026-12-02): only a workspace administrator can enter Workspace Settings; the visible result for a non-admin is still open |
 
@@ -59,15 +60,15 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 
 | Metric | Count |
 |---|---:|
-| Total cards = active cards | 158 |
-| Critical / High / Medium / Low | 8 / 61 / 81 / 8 |
-| Smoke cards (Critical + High, tagged @smoke) | 69 |
-| Defined / Needs clarification (NEED VERIFICATION) | 134 / 24 (TC-RECIP-084 definite 2026-12-02 by CLAR-004; 094, 109, 147, 152 definite 2026-12-03 by CLAR-005, bug 164166, CLAR-006; new 158 definite) |
-| Ready for preparation / Setup pending | 87 / 71 |
-| Planned smoke / execution-ready smoke | 69 / 26 (the others need synthetic data, a setting change, a second account or a send) |
+| Total cards = active cards | 159 |
+| Critical / High / Medium / Low | 8 / 62 / 81 / 8 |
+| Smoke cards (Critical + High, tagged @smoke) | 70 |
+| Defined / Needs clarification (NEED VERIFICATION) | 136 / 23 (TC-RECIP-106 definite 2026-12-03 by bug 164176; new 159 definite; TC-RECIP-084 definite 2026-12-02 by CLAR-004; 094, 109, 147, 152 definite 2026-12-03 by CLAR-005, bug 164166, CLAR-006; new 158 definite) |
+| Ready for preparation / Setup pending | 87 / 72 |
+| Planned smoke / execution-ready smoke | 70 / 26 (the others need synthetic data, a setting change, a second account or a send) |
 | Real sends planned | 2 (Send Now, Schedule; both to the single approved recipient with a Review count check) plus 1 Schedule case that sends nothing (list deleted) |
 | Downloads planned | Export cases (13) each download 1 to 3 files; the QA owner approves every download |
 
-Cases by group: Screen frame 6, Empty state and defaults 3, Search 5, Sort/filter/paging 12, Create dialog 12, Recipients step 19, Create and Save 7, Edit and Save 7, Copy 5, Activate/Deactivate/Delete 7, Favorites and Smart Search 3, Event Recipient List 8, Event Send and Schedule 6, Template recipients 8, Export 13, Audit 3 (rows of the group counts above include the case added for Q-024). Added 2026-12-02 (TC-RECIP-142 to 157, QA owner request after the coverage review; TC-RECIP-158 added 2026-12-03 for bug 164166, Event wizard Count of an Include-all-smartphones list): Header actions and list combinations 7 (142-148), Edit additions and duplicates 4 (149-152), Several lists, manual recipients and list swap 6 (153-158). Case 154 is NEEDS CLARIFICATION (Q-033); 147 and 152 became Defined on 2026-12-03 (CLAR-006); the other 13 are Defined from observed controls and texts (basis DQ or O).
+Cases by group: Screen frame 6, Empty state and defaults 3, Search 5, Sort/filter/paging 12, Create dialog 12, Recipients step 19, Create and Save 7, Edit and Save 7, Copy 5, Activate/Deactivate/Delete 7, Favorites and Smart Search 3, Event Recipient List 8, Event Send and Schedule 6, Template recipients 8, Export 13, Audit 3 (rows of the group counts above include the case added for Q-024). Added 2026-12-03 for bug 164176: TC-RECIP-159 (Deactivate a list used by a saved Draft; group "Broadcast Event and Template - Deactivated list removal"). Added 2026-12-02 (TC-RECIP-142 to 157, QA owner request after the coverage review; TC-RECIP-158 added 2026-12-03 for bug 164166, Event wizard Count of an Include-all-smartphones list): Header actions and list combinations 7 (142-148), Edit additions and duplicates 4 (149-152), Several lists, manual recipients and list swap 6 (153-158). Case 154 is NEEDS CLARIFICATION (Q-033); 147 and 152 became Defined on 2026-12-03 (CLAR-006); the other 13 are Defined from observed controls and texts (basis DQ or O).
 
 Authoring note: cases quote values observed on QA build 5.0.0.1250 with the Spec Pack anchor; observed is not BA-approved. Test-case writing did not run the product.
