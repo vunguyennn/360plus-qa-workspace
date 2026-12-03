@@ -117,6 +117,14 @@ Q33: List/search, Map và Control Panel cập nhật tên và xử lý các bả
 Q34: Rules/Reports và Audit hiển thị tên hiện tại hay snapshot; Audit cần các field nào? **OPEN**.
 Q35: Quyền Create/Edit Map Elements có ảnh hưởng khả năng Save tại từng entry như thế nào? **OPEN**.
 
+### 2E. Rename Device When Moved — ma trận Round 5
+
+Coverage candidates: single Move từ Manage/Device Details, Map và Dashboard Device Tracker; Camera, Smartphone, Smartwatch, Tracker; có và không archive khi entry hỗ trợ. Rename On: từng Part 1/2/3 với IMEI/Serial, Model, Project/Subsite, Fixed Asset ID và Target, cùng các nhánh Not Used; Rename Off: giữ tên hiện tại hoặc sửa tay. Mỗi case Save setting, reload, Move/Save thật, reload và đối chiếu record; dùng Q23/Q28/Q29 cho archive và entry chưa xác minh. Đối chiếu R5/R7/R8/R12/R13/R15, B25-B27/B32-B41. Đó là thiết kế, không phải probe mới.
+
+Q36: Với Part trỏ tới giá trị trống hoặc không khả dụng cho loại device, Move phải ghép tên, xử lý dấu phân cách và validate thế nào? **OPEN**.
+Q37: Bulk Move khi Rename On/Off phải giữ hay thay đổi tên từng device sau Save; hành vi archive của từng bản ghi là gì? **OPEN**.
+Q38: Rename On/Off kết hợp Unique Device On/Off và tên tự sinh hoặc sửa tay trùng cần xử lý thế nào khi Move? **OPEN** cho các nhánh chưa có yêu cầu hoặc quan sát xác thực; R2/R13/R16 vẫn là baseline chặn trùng khi Unique On.
+
 ## 3. Behavior
 | ID | Action | Precondition | Result | Error / empty / loading | Req | Tag |
 |---|---|---|---|---|---|---|
