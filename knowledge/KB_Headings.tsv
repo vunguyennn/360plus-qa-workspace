@@ -1144,6 +1144,8 @@ knowledge/Recipient_Lists_UI_Notes.md	17	Not probed
 knowledge/Recipient_Lists_UI_Notes.md	20	Round 2 additions (OBSERVED 5.0.0.1250, QA + blank workspace, 2026-12-01)
 knowledge/Recipient_Lists_UI_Notes.md	27	Round 3 additions (OBSERVED 5.0.0.1250, QA, 2026-12-01)
 knowledge/Recipient_Lists_UI_Notes.md	32	Round 4 additions (OBSERVED 5.0.0.1250, QA, 2026-12-01; user allowed sends and downloads)
+knowledge/Recipient_Lists_UI_Notes.md	38	Round 5: QA-owner decisions, bugs and test-case suite (2026-12-02 to 2026-12-03; build 5.0.0.1250)
+knowledge/Recipient_Lists_UI_Notes.md	50	DIFFERS (Round 5)
 knowledge/Reports_Analytics_UI_Notes.md	1	Reports & Analytics — QA notes (Chat, Device Forward, Split View, breadcrumbs, exports)
 knowledge/Reports_Analytics_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
 knowledge/Reports_Analytics_UI_Notes.md	13	Tester notes from the suite (unverified)

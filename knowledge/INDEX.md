@@ -46,7 +46,7 @@
 | Push-to-Talk | Push_To_Talk_UI_Notes.md | PTT | - |
 | Portal, Reach license gating | Portal_Reach_UI_Notes.md | PORTAL, REACH-PORTAL | - |
 | Audit Logs View Page | Audit_View_Page_UI_Notes.md | AUDIT-VIEW-PAGE | CS-010 |
-| Recipient Lists (Settings > Customize) | Recipient_Lists_UI_Notes.md | RECIPIENT-LISTS | CS-017 |
+| Recipient Lists (Settings > Customize) | Recipient_Lists_UI_Notes.md (suite and questions: Reports/SpecPacks/RECIP_Claude/, review 2026-12-03) | RECIPIENT-LISTS | CS-017 |
 | Export Project Data | Export_Project_Data_UI_Notes.md | EXPORT-PROJECT-DATA | - |
 | Improved Navigation | Improved_Navigation_UI_Notes.md | IMPROVED-NAV, SHELL-UI | CS-004 (measure layout) |
 | Workspace Settings | Workspace_Settings_UI_Notes.md | WORKSPACE-SETTINGS | Time_Handling_Notes.md |
