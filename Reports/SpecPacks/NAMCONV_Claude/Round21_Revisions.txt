@@ -1,0 +1,6 @@
+### TC-NAMCONV-1490 | keep
+N: Fixture feasibility P-NAM21, build 5.0.0.1250: in Manage New Tracker, selecting LBS changed IMEI to CaseId or Phone; leaving it blank showed a required error and Next stayed disabled. The form was cancelled. This does not establish an effective missing IMEI/Serial or a Move result; other Tracker models and entry points remain unverified.
+### TC-NAMCONV-1534 | keep
+N: Fixture feasibility P-NAM21, build 5.0.0.1250: in Manage New Tracker, selecting LBS changed IMEI to CaseId or Phone; leaving it blank showed a required error and Next stayed disabled. The form was cancelled. This does not establish an effective missing IMEI/Serial or a Move result; other Tracker models and entry points remain unverified.
+### TC-NAMCONV-1578 | keep
+N: Fixture feasibility P-NAM21, build 5.0.0.1250: in Manage New Tracker, selecting LBS changed IMEI to CaseId or Phone; leaving it blank showed a required error and Next stayed disabled. The form was cancelled. This does not establish an effective missing IMEI/Serial or a Move result; other Tracker models and entry points remain unverified.

@@ -102,3 +102,7 @@ QA lead instruction: derive matching expectations across scoped device types and
 
 ## Round 20 partial - 2026-12-03
 - Q-036 OPEN: P-NAM20 shows blank Serial input on one new IP Camera led to a populated Serial shown in the list and generated Move name; it does not answer a truly missing IMEI/Serial. For Camera cases require confirming the effective value before testing. Cleanup and settings reread pending due to browser disconnection.
+
+## Round 21 partial - 2026-12-03
+- Q-036 OPEN: P-NAM21 observed New Tracker LBS requires CaseId or Phone when blank. Form cancelled; no effective missing identifier or Move result established. Other models and entry points remain unverified. TC-NAMCONV-1490, 1534, 1578 retain Not Run and need verification.
+- P-NAM20 continuation: Naming baseline reread after reload; camera 23331 deletion submitted, but searches by name and serial, including Deleted filter, yielded no result after reload. Deleted status not directly verified. Search rtmp restored and reread after reload.

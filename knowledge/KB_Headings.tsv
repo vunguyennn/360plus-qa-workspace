@@ -1288,6 +1288,7 @@ knowledge/session-state/NAMCONV_2026-12-03.md	49	Round 17 partial - 2026-12-03
 knowledge/session-state/NAMCONV_2026-12-03.md	55	Continuation 2026-12-03 20:27 ICT
 knowledge/session-state/NAMCONV_2026-12-03.md	60	Round 19 partial - 2026-12-03 20:33 ICT
 knowledge/session-state/NAMCONV_2026-12-03.md	64	Round 20 interruption - 2026-12-03
+knowledge/session-state/NAMCONV_2026-12-03.md	70	Round 21 partial - 2026-12-03
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	1	Handoff — Naming Convention workbook — 2026-12-03
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	3	Objective and working method
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	9	Resume first
@@ -2530,6 +2531,7 @@ Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	93	Round 16 — Targe
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	97	Round 17 - Rename Off / Unique On
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	100	Round 19 - 2026-12-03
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	103	Round 20 partial - 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	106	Round 21 partial - 2026-12-03
 Reports/SpecPacks/Naming_Convention_SpecPack.md	1	Spec Pack: Workspace Settings > General > Naming Convention
 Reports/SpecPacks/Naming_Convention_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Naming_Convention_SpecPack.md	27	1. Requirement baseline
@@ -2567,6 +2569,7 @@ Reports/SpecPacks/Naming_Convention_SpecPack.md	370	P-NAM16 — Target None in f
 Reports/SpecPacks/Naming_Convention_SpecPack.md	373	P-NAM17 - Rename Off, manual duplicate and unchanged name (2026-12-03)
 Reports/SpecPacks/Naming_Convention_SpecPack.md	376	P-NAM19 - Rename Off and Unique Off, manually entered duplicate (2026-12-03)
 Reports/SpecPacks/Naming_Convention_SpecPack.md	379	P-NAM20 - Blank Camera Serial input is not a missing effective value (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	382	P-NAM21 - Tracker LBS missing-identifier fixture feasibility (2026-12-03)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
