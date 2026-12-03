@@ -61,3 +61,6 @@ Source: Naming_Convention_SpecPack.md, section 6. Observations are historical an
 - Q-036 OPEN: the Camera Model input was blank, but the effective Model/Type was Camera; actual empty/unavailable Part and separators remain unverified. See TC-NAMCONV-1446.
 - Q-037 OPEN: without archive, both Cameras retained names after Bulk Move under Rename On and Off, Unique On. Expected behavior and archive mode remain open. See TC-NAMCONV-1441–1442.
 - Q-038 OPEN: Rename On and Unique On rejected a manually entered duplicate and disabled Save; generated duplicates and other combinations remain unverified. See TC-NAMCONV-1450–1453.
+
+## Round 9 coverage expansion
+TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, Smartwatch and Tracker at Manage > Devices, Main Map and Dashboard Device Tracker. Each combination includes five missing-Part cases, Bulk Rename On/Off, and four Rename/Unique combinations. Entry-point availability, fixture feasibility, archive behavior and unanswered results remain open. The 1250 probe observations apply only to Camera in Manage; they are not evidence of outcomes on other types or locations. Emitter, Receiver and Sensor Kit remain outside the standing scope.
