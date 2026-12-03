@@ -93,3 +93,6 @@ QA lead instruction: derive matching expectations across scoped device types and
 ## Round 16 — Target first position and interruption
 - P-NAM16 observed Target None omitted from Part 1 with no leading separator in a cancelled Smartphone single Move without Archive. Apply the displayed-name expectation to the matching cases under CLAR-NAMCONV-041; persistence and other empty values remain open.
 - Browser control became unavailable during the next probe. On continuation Rename was restored On via Save and reread after reload; fixture 143353 was soft-deleted and reread as Deleted. Search rtmp was restored and reread. Audit and deleted-record residue remain. No Rename Off probe outcome was obtained.
+
+## Round 17 - Rename Off / Unique On
+- Q-038 PARTIAL: P-NAM17 observed a manually entered duplicate of an Active Camera rejected with Save disabled in Smartphone single Move without Archive; restoring the original name enabled Save, and the same ID/name was Active at destination after reload. Apply only the manual-duplicate expectation under CLAR-NAMCONV-041; generated duplicate, Unique Off, Archive, entry availability and other input boundaries remain open.
