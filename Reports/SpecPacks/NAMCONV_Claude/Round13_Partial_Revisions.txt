@@ -1,0 +1,14 @@
+### TC-NAMCONV-1449 | keep
+N: Observation P-NAM13-1 (build 5.0.0.1250): a Smartphone single Move without archive in Manage omitted Target None in Part 2 or 3 and generated Project_Smartphone with one separator; the wizard was cancelled. Persistence and other types or parts remain unverified.
+### TC-NAMCONV-1472 | keep
+N: Observation P-NAM13-1 (build 5.0.0.1250): in Manage, Target None in Part 2 or 3 was omitted from the generated Smartphone Move name; the remaining Project and Model were joined by one underscore. The wizard was cancelled; persistence and other positions remain unverified.
+### TC-NAMCONV-1450 | keep
+N: Observation P-NAM13-2 (build 5.0.0.1250): Rename On and Unique On, a generated Smartphone name matching an existing Active device disabled Save and displayed a duplicate-name message after blur in single Move without archive in Manage; cancelled.
+### TC-NAMCONV-1473 | keep
+N: Observation P-NAM13-2 (build 5.0.0.1250): the generated duplicate name in Smartphone single Move without archive in Manage disabled Save and showed The Device Name is already in use. after blur; no Save.
+### TC-NAMCONV-1451 | keep
+N: Observation P-NAM13-3 (build 5.0.0.1250): Rename On and Unique Off, Smartphone single Move without archive saved the generated name matching another Active device; both IDs appeared Active in the destination list. Reload persistence was not verified before cleanup.
+### TC-NAMCONV-1474 | keep
+N: Observation P-NAM13-3 (build 5.0.0.1250): Smartphone single Move without archive in Manage saved a generated duplicate with Unique Off and Rename On; the two IDs appeared Active with that name in the destination list. No separate reload before cleanup.
+### TC-NAMCONV-093 | keep
+N: Related observation P-NAM13-2: an Active Smartphone already had the generated destination name used in P-ARCH12. In a later no-archive probe, that generated duplicate disabled Save under Unique On. This is a possible explanation, not proof of the earlier Archive dialog cause.

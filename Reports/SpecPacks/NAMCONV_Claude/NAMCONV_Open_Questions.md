@@ -74,3 +74,8 @@ TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, S
 - Q-031/Q-032 PARTIAL: P-MAP1, build 5.0.0.1250: Manage > Map Elements > New menu displayed Geofence, Point of Interest, Route and Overlay; Annotation was absent from this menu but present in list counts. Other entry points, editing and uniqueness remain open.
 - Q-031/Q-032 PARTIAL: P-MAP2: Manage New Overlay opens Details with Name and Source File; Main Map Annotate allows choosing a Project/Subsite and starting drawing mode. Both were exited without Save. Validation, annotation naming and persistence remain open.
 - Q-023 PARTIAL: P-ARCH12: one Smartphone single Move with Archive in Manage, with Rename On and Unique On observed earlier but not rechecked during this probe, using a manually edited valid name, retained the original ID Active at destination and created a new Archived ID at source. Other toggle combinations, generated names and shared-flow equivalence remain unverified.
+
+## Round 13 partial probe — 2026-12-03
+- Q-036 PARTIAL: P-NAM13-1 observed absent Target omitted in Part 2 or 3 in a Smartphone single Move without archive in Manage. Other missing values, first position, persistence, types and entry points remain open.
+- Q-038 PARTIAL: P-NAM13-2/3 observed generated duplicate rejected in the dialog with Unique On and saved in the list with Unique Off, both Rename On, Smartphone single Move without archive in Manage. Rename Off, archive, persistence after reload and other types/entry points remain open.
+- Q-023: P-NAM13-2 found an Active device with the same generated name as P-ARCH12; it supports a possible explanation but does not establish the earlier disabled Save cause.
