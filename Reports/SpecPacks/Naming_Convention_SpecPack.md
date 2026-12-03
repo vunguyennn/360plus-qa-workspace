@@ -107,6 +107,16 @@ Q30: Từng entry point Site/Subsite/Team/Project có cho sửa Device Name và 
 
 **Unique Device Names — ma trận case Round 3 (2026-12-03):** bổ sung Create tại Manage > Devices; Edit tại Manage và Site/Subsite/Team/Project; single Move tại Manage, Map và Dashboard Device Tracker, cả không archive và có archive, cho Camera/Smartphone/Smartwatch/Tracker. Mỗi tổ hợp có On + tên hợp lệ, On + tên trùng bị chặn rồi Save tên hợp lệ, Off + tên hợp lệ và Off + Save tên trùng; reload và đối chiếu ID/tên. Role Move không Edit có case Save khi quyền cho phép. Các vị trí chưa probe vẫn phụ thuộc Q23, Q27-Q30; không suy ra entry point hoặc hành vi archive từ case candidate. Không bao gồm Sensor Kit, Emitter, Receiver hoặc workspace ngoài 360 Plus. Các case chỉ là thiết kế, chưa chạy.
 
+### 2D. Unique Map Element Names — ma trận Round 4
+
+Coverage candidates từ S7-S8 và `Routes_SpecPack.md` U4, U25-U26, B24, P-R4b/P-R4d (quan sát Routes trên build 1104-1190; không chứng minh parity cho các loại khác): Create tại Manage, Project, Subsite và Main Map right-click; Edit tại Overview, Main Map edit mode, popup và Control Panel, Project/Subsite entry. Với POI, Geofence, Route, Overlay: xét On/Off, tên hợp lệ, tên trùng cùng loại và khác loại; On trùng phải bị chặn rồi dùng tên hợp lệ để Create/Save thật, Off trùng Create/Save thật; reload và đối chiếu tên theo ID. Entry chưa xác minh được giữ NEEDS CLARIFICATION. Annotation là loại có trên list nhưng tính áp dụng và entry Create/Edit Name chưa xác định. Downstream candidates: list/search, Control Panel, Map, Rules, Reports, Audit và role. Không có probe mới.
+
+Q31: Entry Create/Edit nào thực sự hỗ trợ mỗi loại POI/Geofence/Route/Overlay và mỗi phạm vi? **OPEN**.
+Q32: Annotation có tên chỉnh sửa được và chịu Require Unique Map Element Names tại những entry nào? **OPEN**.
+Q33: List/search, Map và Control Panel cập nhật tên và xử lý các bản ghi trùng sau reload như thế nào? **OPEN**.
+Q34: Rules/Reports và Audit hiển thị tên hiện tại hay snapshot; Audit cần các field nào? **OPEN**.
+Q35: Quyền Create/Edit Map Elements có ảnh hưởng khả năng Save tại từng entry như thế nào? **OPEN**.
+
 ## 3. Behavior
 | ID | Action | Precondition | Result | Error / empty / loading | Req | Tag |
 |---|---|---|---|---|---|---|
