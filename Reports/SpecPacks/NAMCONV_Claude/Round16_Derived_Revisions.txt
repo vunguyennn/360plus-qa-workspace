@@ -1,0 +1,39 @@
+### TC-NAMCONV-1449 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1461 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1472 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1483 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1494 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1505 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1516 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1527 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1538 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1549 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1560 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1571 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.
+### TC-NAMCONV-1582 | keep
+E: 1. With Target None configured as Part 1, 2 or 3 and Project/Subsite and Model available, the displayed generated Move name omits Target, preserves the configured order of populated parts and joins them with one underscore, without a leading, trailing or empty separator. NEEDS CLARIFICATION: Q-036 for other missing values and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041 from P-NAM13-1 and P-NAM16 representative Smartphone/Manage cancelled wizard observations. Other types and entries are derived expectations, not executed results; persistence is not established.

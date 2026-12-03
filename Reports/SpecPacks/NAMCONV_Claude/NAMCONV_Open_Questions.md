@@ -89,3 +89,7 @@ QA lead instruction: derive matching expectations across scoped device types and
 - Q-037: unchanged original names for no-Archive bulk Move are derived from Camera Rename On/Off, Unique On. Smartphone Archive evidence covers Rename On/Unique Off only. Availability and other combinations remain unverified.
 - Q-038: generated duplicates with Rename On are derived from Smartphone single Move without Archive: Unique On rejects, Unique Off permits. Manual overrides, Rename Off specifics, Archive and persistence remain as scoped by their existing evidence and requirements.
 - Cleanup: Smartwatch 143351 and archive 143352 both displayed Deleted after reload; deleted and audit residue remains.
+
+## Round 16 — Target first position and interruption
+- P-NAM16 observed Target None omitted from Part 1 with no leading separator in a cancelled Smartphone single Move without Archive. Apply the displayed-name expectation to the matching cases under CLAR-NAMCONV-041; persistence and other empty values remain open.
+- Browser control became unavailable during the next probe. Rename Device When Moved was saved Off and has not yet been restored to the baseline On; fixture 143353 remains Active. Reconnect, restore and reread settings, and delete the fixture before resuming.
