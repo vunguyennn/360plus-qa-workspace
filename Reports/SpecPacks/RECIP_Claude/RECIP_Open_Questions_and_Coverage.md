@@ -1,6 +1,6 @@
 ﻿# TC-RECIP: Open Questions, Not covered and counts
 
-Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 157 cases, 23 group rows, validator 39/39 PASS) | Execution: Not Run.
+Spec Pack: Recipient_Lists_SpecPack.md (build 5.0.0.1250, 2026-12-01) | ID prefix: TC-RECIP- | Workbook: Recipient_Lists_Test_Cases_RECIP.xlsx (one sheet "Test Cases", 158 cases, 23 group rows, validator 39/39 PASS) | Execution: Not Run.
 Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed values (build 1250) but no BA answer, so each affected case keeps `NEEDS CLARIFICATION` and ends its Note with `NEED VERIFICATION: do not treat as confirmed bug.`
 
 ## Open Questions
@@ -26,7 +26,7 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 | Q-019 | Recipients cell of a Draft row shows 0 while Review shows the real total: intended? | 094 | ANSWERED-CLAR-005 (QA owner 2026-12-03, workbook edit): a Draft that was not sent shows the recipient total alone (2 here), not 0 and not "0 of 2"; the "x of y" format (for example "1 of 8": responses of recipients sent) is for sent events. TC-RECIP-094 now definite; build 5.0.0.1250 reads 0 (re-observed 2026-12-02), so it is expected to FAIL when run |
 | Q-020 | Created column and Created filter follow the workspace date format; typed 12/01/2026 was read as 2012/01/20: intended input format? | 021, 062 | PARTLY ANSWERED-OBS (2026-12-02, build 5.0.0.1250: a range picked in the calendar shows yyyy/MM/dd and 1 Dec 2026 to 1 Dec 2026 returns 1 of 1, end day included; TC-RECIP-021 assertions 1-2 definite). The typed-date input is still OPEN: typing could not be repeated reliably and 12/01/2026 was earlier read as 2012/01/20 |
 | Q-021 | Count cell empty for the smartphone "A50 Protect (FB)": data or display issue? | 046 | OPEN |
-| Q-022 | Template list row Count 1725 vs Review 315 for an "All Devices" list: what does the row Count mean? | 109 | ANSWERED-bug 164166 (QA owner 2026-12-03): the Template row Count must equal the list's smartphone count and the Review total (1725 vs 315 observed on 5.0.0.1250; the bug also names the Event wizard). TC-RECIP-109 now definite |
+| Q-022 | Template list row Count 1725 vs Review 315 for an "All Devices" list: what does the row Count mean? | 109, 158 | ANSWERED-bug 164166 (QA owner 2026-12-03): the Template row Count must equal the list's smartphone count and the Review total (1725 vs 315 observed on 5.0.0.1250; the bug also names the Event wizard). TC-RECIP-109 and the new Event case TC-RECIP-158 now definite |
 | Q-023 | An Inactive list already inside a Template or Draft: still counted and sent? | 106 | OPEN (re-observed 2026-12-02, build 5.0.0.1250: after the list in the Template was made Inactive the Template still shows the list row with Count 2 and Review Total Selected 2; Draft not probed; whether an Inactive list should still count is a product decision) |
 | Q-024 | Contact of an AD Group row becomes a GUID after reopen: intended? | 065 | PARTLY ANSWERED-OBS (2026-12-02, build 1250: before Save Contact "AD Group 10", Count 3; after reopen Count still 3 and Contact is a GUID; TC-RECIP-065 assertions 1-2 definite). OPEN: which Contact form is intended |
 | Q-025 | Excel/CSV change " to ' in Name/Description; Created is text with a trailing space; CSV is UTF-16 without header block: intended? | 113, 116, 117 | OPEN |
@@ -59,15 +59,15 @@ Q numbers equal the Spec Pack Q table. Every Q is OPEN: the pack has observed va
 
 | Metric | Count |
 |---|---:|
-| Total cards = active cards | 157 |
-| Critical / High / Medium / Low | 8 / 61 / 80 / 8 |
+| Total cards = active cards | 158 |
+| Critical / High / Medium / Low | 8 / 61 / 81 / 8 |
 | Smoke cards (Critical + High, tagged @smoke) | 69 |
-| Defined / Needs clarification (NEED VERIFICATION) | 133 / 24 (TC-RECIP-084 definite 2026-12-02 by CLAR-004; 094, 109, 147, 152 definite 2026-12-03 by CLAR-005, bug 164166, CLAR-006) |
-| Ready for preparation / Setup pending | 87 / 70 |
+| Defined / Needs clarification (NEED VERIFICATION) | 134 / 24 (TC-RECIP-084 definite 2026-12-02 by CLAR-004; 094, 109, 147, 152 definite 2026-12-03 by CLAR-005, bug 164166, CLAR-006; new 158 definite) |
+| Ready for preparation / Setup pending | 87 / 71 |
 | Planned smoke / execution-ready smoke | 69 / 26 (the others need synthetic data, a setting change, a second account or a send) |
 | Real sends planned | 2 (Send Now, Schedule; both to the single approved recipient with a Review count check) plus 1 Schedule case that sends nothing (list deleted) |
 | Downloads planned | Export cases (13) each download 1 to 3 files; the QA owner approves every download |
 
-Cases by group: Screen frame 6, Empty state and defaults 3, Search 5, Sort/filter/paging 12, Create dialog 12, Recipients step 19, Create and Save 7, Edit and Save 7, Copy 5, Activate/Deactivate/Delete 7, Favorites and Smart Search 3, Event Recipient List 8, Event Send and Schedule 6, Template recipients 8, Export 13, Audit 3 (rows of the group counts above include the case added for Q-024). Added 2026-12-02 (TC-RECIP-142 to 157, QA owner request after the coverage review): Header actions and list combinations 7 (142-148), Edit additions and duplicates 4 (149-152), Several lists, manual recipients and list swap 5 (153-157). Case 154 is NEEDS CLARIFICATION (Q-033); 147 and 152 became Defined on 2026-12-03 (CLAR-006); the other 13 are Defined from observed controls and texts (basis DQ or O).
+Cases by group: Screen frame 6, Empty state and defaults 3, Search 5, Sort/filter/paging 12, Create dialog 12, Recipients step 19, Create and Save 7, Edit and Save 7, Copy 5, Activate/Deactivate/Delete 7, Favorites and Smart Search 3, Event Recipient List 8, Event Send and Schedule 6, Template recipients 8, Export 13, Audit 3 (rows of the group counts above include the case added for Q-024). Added 2026-12-02 (TC-RECIP-142 to 157, QA owner request after the coverage review; TC-RECIP-158 added 2026-12-03 for bug 164166, Event wizard Count of an Include-all-smartphones list): Header actions and list combinations 7 (142-148), Edit additions and duplicates 4 (149-152), Several lists, manual recipients and list swap 6 (153-158). Case 154 is NEEDS CLARIFICATION (Q-033); 147 and 152 became Defined on 2026-12-03 (CLAR-006); the other 13 are Defined from observed controls and texts (basis DQ or O).
 
 Authoring note: cases quote values observed on QA build 5.0.0.1250 with the Spec Pack anchor; observed is not BA-approved. Test-case writing did not run the product.
