@@ -1,0 +1,79 @@
+### TC-NAMCONV-1453 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1465 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1476 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1487 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1498 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1509 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1520 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1531 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1542 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1553 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1564 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1575 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+### TC-NAMCONV-1586 | keep
+E: 1. With Rename Off and Unique Off, a manually entered name matching an Active device in the destination can be saved on a single Move without Archive; the moved device and reference device retain that name after reload. NEEDS CLARIFICATION: Q-038 for Archive, other collision scopes, generated-name behavior and entry availability.
+N: Derivation CLAR-NAMCONV-041 from P-NAM19, Smartphone Manage single Move without Archive; cross-type manual duplicate persisted after reload. Other types and entry points are derived test expectations, not executed results.
+Z: make the generated or manually entered name equal to the other device name => manually enter the name of an Active reference device in the destination
+Z: Attempt Save; Save the duplicate if permitted. => Save the duplicate using Move without Archive.
+Z: Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Entry availability and fixture feasibility remain to be verified.
+

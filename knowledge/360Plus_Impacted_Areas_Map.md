@@ -210,6 +210,8 @@ Coverage candidates 2026-12-03 (SOURCE: Naming Convention Spec Pack 2C; Devices 
 
 Smartphone Create probe 2026-12-03 (SOURCE: Naming Convention Spec Pack P-SP1-P-SP4, QA build 5.0.0.1250): CONFIRMS same-type duplicate is blocked at Next when Unique Device is On; Off permits two saved IDs with the same name after list reload. NEW: Smartphone Create required a Fixed Asset ID and Access project in this QA configuration; duplicate error was "The Device Name is already in use." Individual Details reopen and cross-type/project scope were not tested.
 
+Move probe 2026-12-03 (SOURCE: Naming Convention Spec Pack P-NAM19, QA build 5.0.0.1250): NEW scoped observation: with Rename Off and Unique Device Off, a manually entered name matching Active Cameras in the destination persisted on a Smartphone after single Move without Archive and reload. Derived test expectations under CLAR-NAMCONV-041 are not execution evidence; Archive and other collision scopes remain open.
+
 ## Date & Time Spec Pack revision 2026-11-30
 - CONFIRMS: Observed Broadcast, Reports, Dashboard, User and Project surfaces remain scoped to cited builds.
 - NEW: Timezone audit and user/workspace timezone dimensions tracked.

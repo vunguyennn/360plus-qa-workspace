@@ -96,3 +96,6 @@ QA lead instruction: derive matching expectations across scoped device types and
 
 ## Round 17 - Rename Off / Unique On
 - Q-038 PARTIAL: P-NAM17 observed a manually entered duplicate of an Active Camera rejected with Save disabled in Smartphone single Move without Archive; restoring the original name enabled Save, and the same ID/name was Active at destination after reload. Apply only the manual-duplicate expectation under CLAR-NAMCONV-041; generated duplicate, Unique Off, Archive, entry availability and other input boundaries remain open.
+
+## Round 19 - 2026-12-03
+- Q-038 PARTIAL: P-NAM19 observed a manually entered cross-type duplicate saved and persisted after reload with Rename Off / Unique Off, Smartphone single Move without Archive in Manage. Apply the scoped manual-name expectation across 13 matching cases under CLAR-NAMCONV-041. Archive, other collision scopes, entry availability and generated-name boundaries remain open. All cases remain Not Run.

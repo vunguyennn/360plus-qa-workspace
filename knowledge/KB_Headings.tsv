@@ -40,8 +40,8 @@ knowledge/360Plus_Impacted_Areas_Map.md	192	Encryption Key (Settings > General) 
 knowledge/360Plus_Impacted_Areas_Map.md	199	Media Player (Settings > General, switch "Ultra Low Latency") (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Media_Player_SpecPack.md)
 knowledge/360Plus_Impacted_Areas_Map.md	203	Phone Numbers (Settings > General, select "Country Code Default *") (OBSERVED 5.0.0.1246, 2026-11-30, pack Reports\SpecPacks\Phone_Numbers_Settings_SpecPack.md)
 knowledge/360Plus_Impacted_Areas_Map.md	206	Naming Convention (Settings > General: Require Unique Device Names, Rename Device When Moved + Default Name Part 1-3, Require Unique Map Element Names) (OBSERVED 5.0.0.1240, 2026-11-30, pack Reports\SpecPacks\Naming_Convention_SpecPack.md)
-knowledge/360Plus_Impacted_Areas_Map.md	213	Date & Time Spec Pack revision 2026-11-30
-knowledge/360Plus_Impacted_Areas_Map.md	219	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
+knowledge/360Plus_Impacted_Areas_Map.md	215	Date & Time Spec Pack revision 2026-11-30
+knowledge/360Plus_Impacted_Areas_Map.md	221	Spec Pack revision 2026-12-01 (SOURCE: Date_Time_SpecPack.md D1-D7, blank build 5.0.0.1250)
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	1	Navigation và thao tác UI dùng chung
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	5	Nguồn
 knowledge/360Plus_User_Guide/2026-10-23/01_Navigation_and_Common_UI.md	11	Kiến thức từ guide
@@ -1278,6 +1278,15 @@ knowledge/session-state/KB_Update_Plan_2026-11-13.md	31	Plan: export all remaini
 knowledge/session-state/KB_Update_Plan_2026-11-13.md	35	Update: Figma export group A DONE (5 files). Next: group B. Helper scripts in the session scratchpad (figma_file.sh, figma_readme.sh) may be gone after restart: method is in the plan above. Large folders (>10 MB) commit README only until the user decides on git size.
 knowledge/session-state/KB_Update_Plan_2026-11-13.md	38	Update: Figma export COMPLETE (groups A-F). Skipped: ANZCTC (export disabled), Workflow Automation (password), Figma Make file. Git: small folders committed with images; Dashboards and Pen images untracked (local exclude). Downloads still holds old Figma zips from the first three files (Routes, Navigation, Broadcast): ask the user before deleting.
 knowledge/session-state/NAMCONV_2026-12-03.md	1	Checkpoint — Naming Convention — 2026-12-03
+knowledge/session-state/NAMCONV_2026-12-03.md	15	Resume verification — 2026-12-03 19:16 ICT
+knowledge/session-state/NAMCONV_2026-12-03.md	22	Round 13 partial — 2026-12-03 19:24 ICT
+knowledge/session-state/NAMCONV_2026-12-03.md	27	Round 14 partial — 2026-12-03 19:30 ICT
+knowledge/session-state/NAMCONV_2026-12-03.md	32	Round 15 representative derivation — 2026-12-03
+knowledge/session-state/NAMCONV_2026-12-03.md	38	Round 16 interruption — urgent restore
+knowledge/session-state/NAMCONV_2026-12-03.md	43	Cleanup continuation — 2026-12-03
+knowledge/session-state/NAMCONV_2026-12-03.md	49	Round 17 partial - 2026-12-03
+knowledge/session-state/NAMCONV_2026-12-03.md	55	Continuation 2026-12-03 20:27 ICT
+knowledge/session-state/NAMCONV_2026-12-03.md	60	Round 19 partial - 2026-12-03 20:33 ICT
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	1	Handoff — Naming Convention workbook — 2026-12-03
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	3	Objective and working method
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	9	Resume first
@@ -2513,6 +2522,12 @@ Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	39	Round 2 downstream
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	60	2026-12-03 — Q36–Q38 partial probe, build 5.0.0.1250
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	65	Round 9 coverage expansion
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	68	2026-12-03 — unsaved form probe, build 5.0.0.1250
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	78	Round 13 partial probe — 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	83	Round 14 partial probe — 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	86	Round 15 â€” representative derivation, 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	93	Round 16 — Target first position and interruption
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	97	Round 17 - Rename Off / Unique On
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	100	Round 19 - 2026-12-03
 Reports/SpecPacks/Naming_Convention_SpecPack.md	1	Spec Pack: Workspace Settings > General > Naming Convention
 Reports/SpecPacks/Naming_Convention_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Naming_Convention_SpecPack.md	27	1. Requirement baseline
@@ -2543,6 +2558,12 @@ Reports/SpecPacks/Naming_Convention_SpecPack.md	335	P-FORM4 — Unsaved changes 
 Reports/SpecPacks/Naming_Convention_SpecPack.md	339	P-MAP1 — Manage Map Elements entry menu (2026-12-03)
 Reports/SpecPacks/Naming_Convention_SpecPack.md	342	P-MAP2 — Overlay and Annotation entry probes (2026-12-03)
 Reports/SpecPacks/Naming_Convention_SpecPack.md	347	P-ARCH12 — Representative single Move with Archive (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	353	P-NAM13 — Missing Target and generated duplicate (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	360	P-NAM14 — Bulk Smartphone Move with Archive (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	363	P-NAM15 â€” Representative evidence and derived test design (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	370	P-NAM16 — Target None in first position (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	373	P-NAM17 - Rename Off, manual duplicate and unchanged name (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	376	P-NAM19 - Rename Off and Unique Off, manually entered duplicate (2026-12-03)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
