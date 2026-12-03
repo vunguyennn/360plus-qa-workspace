@@ -299,3 +299,12 @@ Display ✓ · Default (v41 mới, v40) ✓ · Valid input ✓ · Invalid input 
 - CONFIRMS vòng 2: Unique Off cho trùng (R1, R3, bug 153301, 163670), Unique On chặn khác loại (R2, R3), Rename Off giữ tên khi Move (R15, 142919), Move kiểm tra trùng (141228).
 - DIFFERS: không có.
 - File: pack này, `knowledge\360Plus_Impacted_Areas_Map.md` (mục Naming Convention), `Workspace\Test_Data_Ledger.md`, `Workspace\QA_Build_Version.md`.
+
+### 2G. Smartphone Create uniqueness probe (2026-12-03)
+
+Source: real Chrome UI, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1250. Observations are not BA approval.
+- P-SP1: With Require Unique Device Names On, created Smartphone 143260 named AI_QA_TEST_NAMCONV_SP_1203_REF. In a second New Smartphone, entering the identical name and a distinct Fixed Asset ID then clicking Next kept the Details step open, disabled Next and showed `The Device Name is already in use.` Changing the name to AI_QA_TEST_NAMCONV_SP_1203_ON allowed Save; list showed ID 143261 and its name, alongside reference 143260.
+- P-SP2: With Unique Device Off, saved and re-read after reload, created Smartphone 143280 with the same name as 143260 and a different Fixed Asset ID. Reloaded list displayed both IDs and identical names. A second unique Smartphone 143282 saved under AI_QA_TEST_NAMCONV_SP_1203_OFF; list displayed the new name and ID. Its list was not separately reloaded before cleanup; individual Device Details were not reopened for any fixture.
+- P-SP3: Smartphone Details required Device Name and Fixed Asset ID in this environment; App Name and Device Template were preselected, and an Access project selection was required for Save. Reference project AI_QA_TEST_DEVSET_DEST_20261126 was used. No invite/send action was performed.
+- P-SP4: Original QA values: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Unique Device Off was saved and re-read, then On was saved; all original fields were re-read after navigating from root and matched. Four devices 143260, 143261, 143280, 143282 were deleted and re-read as Deleted after reload; soft-deleted records and audit history remain. Original device-list search `rtmp` was restored.
+- Scope: same-type duplicate and list persistence only. Cross-type, cross-project, individual Details reopen, Audit content and other entry points were NOT TESTED. Existing cases retain their expected requirements; observations support steps and validation text, not unobserved outcomes.

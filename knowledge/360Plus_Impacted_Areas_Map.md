@@ -208,6 +208,8 @@ Surfaces: the panel; Audit Record Management (Edit Record, Entity Name "Naming C
 
 Coverage candidates 2026-12-03 (SOURCE: Naming Convention Spec Pack 2C; Devices Settings Spec Pack Round 54): Map and Dashboard Device Tracker Move entry points, Site/Subsite/Team/Project Device Details, Move with Archive, Device list and export, Smart Search and Map label, Alert Detail and Device Move/Edit permissions. NOT PROBED for Naming Convention; no new UI observation or approved expected behavior. See S15-S22 and Q23-Q30 in the pack.
 
+Smartphone Create probe 2026-12-03 (SOURCE: Naming Convention Spec Pack P-SP1-P-SP4, QA build 5.0.0.1250): CONFIRMS same-type duplicate is blocked at Next when Unique Device is On; Off permits two saved IDs with the same name after list reload. NEW: Smartphone Create required a Fixed Asset ID and Access project in this QA configuration; duplicate error was "The Device Name is already in use." Individual Details reopen and cross-type/project scope were not tested.
+
 ## Date & Time Spec Pack revision 2026-11-30
 - CONFIRMS: Observed Broadcast, Reports, Dashboard, User and Project surfaces remain scoped to cited builds.
 - NEW: Timezone audit and user/workspace timezone dimensions tracked.
