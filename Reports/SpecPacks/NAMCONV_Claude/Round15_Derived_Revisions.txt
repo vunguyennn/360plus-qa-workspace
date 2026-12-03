@@ -1,0 +1,195 @@
+﻿### TC-NAMCONV-1449 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1461 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1472 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1483 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1494 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1505 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1516 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1527 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1538 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1549 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1560 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1571 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1582 | keep
+E: 1. With Target None configured as Part 2 or Part 3 and Project/Subsite and Model available, the displayed generated Move name omits Target and joins the two populated values with one underscore, without an empty segment or trailing underscore. NEEDS CLARIFICATION: Q-036 for other missing values, first-position Target and saved-name persistence.
+N: Derivation CLAR-NAMCONV-041: apply P-NAM13-1 representative Smartphone/Manage cancelled wizard observation to this scoped type and entry. This case is not executed; entry availability and persistence are not established by the representative probe.
+### TC-NAMCONV-1441 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1442 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1455 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1456 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1466 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1467 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1477 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1478 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1488 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1489 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1499 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1500 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1510 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1511 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1521 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1522 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1532 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1533 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1543 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1544 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1554 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1555 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1565 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1566 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1576 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1577 | keep
+E: 1. When bulk Move without Archive is available and Unique Device is On, the moved devices retain their original names with the selected Rename On or Off setting; verify destination and names after reload. NEEDS CLARIFICATION: Q-037 for other Unique/Archive combinations and entry availability.
+N: Derivation CLAR-NAMCONV-041 from representative Camera/Manage bulk no-Archive observations under Rename On and Off, Unique On. Other device types and entries are derived test expectations, not executed results.
+### TC-NAMCONV-1450 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1451 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1462 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1463 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1473 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1474 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1484 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1485 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1495 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1496 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1506 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1507 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1517 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1518 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1528 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1529 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1539 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1540 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1550 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1551 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1561 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1562 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1572 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1573 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1583 | keep
+E: 1. With Rename On and Unique Device On, a generated name duplicating another device is rejected and the Move cannot be saved until a valid name is supplied; verify the valid replacement after Move/reload. NEEDS CLARIFICATION: Q-038 for manual overrides, Archive and exact error presentation.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.
+### TC-NAMCONV-1584 | keep
+E: 1. With Rename On and Unique Device Off, a generated duplicate is permitted; save and verify both records and their names after reload. NEEDS CLARIFICATION: Q-038 for manual overrides and Archive.
+N: Derivation CLAR-NAMCONV-041 based on P-NAM13-2/3 Smartphone/Manage single Move without Archive and R2/R16. Other types and entries are derived expectations; no result or reload persistence is asserted for this case.

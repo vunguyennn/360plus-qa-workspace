@@ -82,3 +82,10 @@ TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, S
 
 ## Round 14 partial probe — 2026-12-03
 - Q-037/Q-023 PARTIAL: P-NAM14, two Smartphones, Manage, Rename On / Unique Off, Bulk Move with Archive kept the original IDs Active at destination with unchanged names and created two Archived IDs at source. Unique On at the same destination left Save disabled; cause unknown and no Save. Other types, locations, settings and BA expected rules remain open.
+
+## Round 15 â€” representative derivation, 2026-12-03
+QA lead instruction: derive matching expectations across scoped device types and entry points from representative evidence, while retaining Not Run for unexecuted cases. P-NAM15 distinguishes the direct observations from derivations.
+- Q-036: Target None at Part 2/3 has a derived displayed-name expectation for all scoped types/entries. First position, other missing values and persistence remain open.
+- Q-037: unchanged original names for no-Archive bulk Move are derived from Camera Rename On/Off, Unique On. Smartphone Archive evidence covers Rename On/Unique Off only. Availability and other combinations remain unverified.
+- Q-038: generated duplicates with Rename On are derived from Smartphone single Move without Archive: Unique On rejects, Unique Off permits. Manual overrides, Rename Off specifics, Archive and persistence remain as scoped by their existing evidence and requirements.
+- Cleanup: Smartwatch 143351 and archive 143352 both displayed Deleted after reload; deleted and audit residue remains.
