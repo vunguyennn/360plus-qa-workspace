@@ -105,6 +105,8 @@ Q28: Map Move có khả dụng cho từng loại device trong phạm vi và dùn
 Q29: Dashboard Device Tracker Move có dùng cùng quy tắc tên và kiểm tra trùng của single Move không? **OPEN**.
 Q30: Từng entry point Site/Subsite/Team/Project có cho sửa Device Name và lưu/kiểm tra trùng như Device Details không? **OPEN**.
 
+**Unique Device Names — ma trận case Round 3 (2026-12-03):** bổ sung Create tại Manage > Devices; Edit tại Manage và Site/Subsite/Team/Project; single Move tại Manage, Map và Dashboard Device Tracker, cả không archive và có archive, cho Camera/Smartphone/Smartwatch/Tracker. Mỗi tổ hợp có On + tên hợp lệ, On + tên trùng bị chặn rồi Save tên hợp lệ, Off + tên hợp lệ và Off + Save tên trùng; reload và đối chiếu ID/tên. Role Move không Edit có case Save khi quyền cho phép. Các vị trí chưa probe vẫn phụ thuộc Q23, Q27-Q30; không suy ra entry point hoặc hành vi archive từ case candidate. Không bao gồm Sensor Kit, Emitter, Receiver hoặc workspace ngoài 360 Plus. Các case chỉ là thiết kế, chưa chạy.
+
 ## 3. Behavior
 | ID | Action | Precondition | Result | Error / empty / loading | Req | Tag |
 |---|---|---|---|---|---|---|
