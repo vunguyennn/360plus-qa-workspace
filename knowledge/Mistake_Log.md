@@ -2,6 +2,7 @@
 
 | Date | What happened | How to avoid | Link |
 |---|---|---|---|
+| 2026-12-03 | Devices Archive bulk Off coverage was initially dialog-only; older cases also assumed the archived record kept the original ID | Cross type, entry, toggle and single/bulk; require Save/reload and compare recorded identities against the archive baseline | Manage_Devices_UI_Notes: Devices Spec Pack and test-case lessons; DEVSET Round 54 |
 | 2026-10-26 | Gave PASS to 163229 because an audit record existed; no format comparison | Find the sample/spec first; compare each column | CS-010 |
 | 2026-10-26 | REST call run from the QA tab returned an empty body | Check the tab URL before any ADO REST call | CS-014 |
 | 2026-10-26 | Output with `= ? &` was BLOCKED and truncated; four attempts | Sanitize, slice, one call for all items | ado-rest-snippets |

@@ -968,13 +968,13 @@ knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
 knowledge/INDEX.md	33	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	65	Reference, lookup tools and maintenance
-knowledge/INDEX.md	95	Locations
-knowledge/INDEX.md	99	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	102	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	105	Source labels used in this knowledge base
-knowledge/INDEX.md	108	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	119	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	66	Reference, lookup tools and maintenance
+knowledge/INDEX.md	96	Locations
+knowledge/INDEX.md	100	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	103	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	106	Source labels used in this knowledge base
+knowledge/INDEX.md	109	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	120	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -995,6 +995,7 @@ knowledge/Manage_Devices_UI_Notes.md	65	2026-12-02 — Spaces route and naming c
 knowledge/Manage_Devices_UI_Notes.md	69	2026-12-02 — Require Off Spaces route coverage (NEW / observed)
 knowledge/Manage_Devices_UI_Notes.md	73	2026-12-02 — Move Target None naming (NEW / clarified)
 knowledge/Manage_Devices_UI_Notes.md	76	Knowledge delta — Devices Round 32 (2026-12-02)
+knowledge/Manage_Devices_UI_Notes.md	83	2026-12-03 — Devices Spec Pack and test-case lessons (Claude and Codex)
 knowledge/Map_UI_Notes.md	1	Map (Cesium 2D/3D, bookmarks, tree filter, annotations, RF, playback) — QA notes
 knowledge/Map_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
 knowledge/Map_UI_Notes.md	14	Tester notes from the suite (unverified)
@@ -2499,6 +2500,8 @@ Reports/SpecPacks/Media_Player_SpecPack.md	176	Appendix P. Probe log (2026-11-30
 Reports/SpecPacks/Media_Player_SpecPack.md	185	2E. Probe vòng 2: trả lời Q1, Q2, Q4, Q5 (2026-11-30, blank vublankv40, build 5.0.0.1240)
 Reports/SpecPacks/Media_Player_SpecPack.md	195	2F. Làm mới 2026-12-01 (build 5.0.0.1250, QA + blank vublankv40)
 Reports/SpecPacks/Media_Player_SpecPack.md	207	Knowledge delta
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	1	Naming Convention — Open Questions
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	30	Source and coverage notes
 Reports/SpecPacks/Naming_Convention_SpecPack.md	1	Spec Pack: Workspace Settings > General > Naming Convention
 Reports/SpecPacks/Naming_Convention_SpecPack.md	21	0. Scope
 Reports/SpecPacks/Naming_Convention_SpecPack.md	27	1. Requirement baseline

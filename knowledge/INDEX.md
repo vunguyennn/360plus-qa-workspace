@@ -37,6 +37,7 @@
 | Broadcast Events (UI, send safety, questionnaire/template/PDF) | Broadcast_Event_UI_Notes.md, Broadcast_Manual_Decisions.md (tester answers), Audit_Log_Format.md | BROADCAST-EVENTS, BROADCAST-RESPONSE, BROADCAST-SETTINGS, AUDIT-BROADCAST | Coverage_Matrix_Broadcast.md, Test_Case_Library_Broadcast.md, Risk_Based_Regression_Broadcast.md; CS-007, CS-011, CS-013 |
 | Interactive Dashboards (160260 / PLUS-4884) | Interactive_Dashboards_UI_Notes.md | INTERACTIVE-DASHBOARDS | GPT_Work\PLUS-4884_Interactive_Dashboards_Knowledge.md |
 | Manage > Devices | Manage_Devices_UI_Notes.md | MANAGE-DEVICES, ARCHIVE-DEVICE-LOG | - |
+| Settings > General > Devices; Fixed Asset ID and Archive Move coverage / lessons | Manage_Devices_UI_Notes.md (2026-12-03 Devices Spec Pack and test-case lessons) | DEVSET | Devices_Settings_SpecPack_Round54_20261203.md; DEVSET_Round54_Archive_Coverage_20261203.md |
 | Alert Center | Alert_Center_UI_Notes.md | ALERT-CENTER | - |
 | Settings > General > Encryption Key, Alerts and Media Player (final suites + Spec Packs) | Settings_General_Final_Suites.md | ENCKEY, ALSET, MEDIA | - |
 | Map, Routes, Map Elements, Pen, ANZCTC | Map_UI_Notes.md, Routes_Map_Elements_UI_Notes.md | MAP, ROUTE-ENH, PEN-ANNOTATE, ANZCTC-ICONS | - |
