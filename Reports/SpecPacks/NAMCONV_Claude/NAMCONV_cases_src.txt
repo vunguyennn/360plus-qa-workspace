@@ -1273,3 +1273,685 @@ AS: Partial
 AR: UI workflow can be automated after fixtures and permissions are prepared.
 SR: Core naming, persistence or downstream behavior requires regression coverage.
 CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+
+@@ Map Move entry - Naming Convention coverage
+
+## Medium | Validation | Verify move Camera from Map with Rename On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Camera visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Camera and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify move Camera from Map with Rename Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Camera visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Camera and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify validate duplicate Camera name from Map Move
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open single Move for a map-visible synthetic Camera; enter another synthetic device name.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.
+Src: S15, R2, R16 | sections 1-7
+AE: 1=S15, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify move Smartphone from Map with Rename On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Smartphone visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartphone and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify move Smartphone from Map with Rename Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Smartphone visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartphone and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify validate duplicate Smartphone name from Map Move
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open single Move for a map-visible synthetic Smartphone; enter another synthetic device name.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.
+Src: S15, R2, R16 | sections 1-7
+AE: 1=S15, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify move Smartwatch from Map with Rename On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Smartwatch visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartwatch and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify move Smartwatch from Map with Rename Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Smartwatch visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartwatch and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify validate duplicate Smartwatch name from Map Move
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open single Move for a map-visible synthetic Smartwatch; enter another synthetic device name.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.
+Src: S15, R2, R16 | sections 1-7
+AE: 1=S15, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify move Tracker from Map with Rename On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Tracker visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Tracker and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify move Tracker from Map with Rename Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A map-visible synthetic device and an approved isolated workspace are required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic Tracker visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Tracker and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.
+Src: S15, R5, R13, R15 | sections 1-7
+AE: 1=S15, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+## Medium | Validation | Verify validate duplicate Tracker name from Map Move
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open single Move for a map-visible synthetic Tracker; enter another synthetic device name.
+E: NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.
+Src: S15, R2, R16 | sections 1-7
+AE: 1=S15, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-028
+
+@@ Dashboard Move entry - Naming Convention coverage
+
+## Medium | Validation | Verify move from Device Tracker with Rename On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic device in a Device Tracker widget. Set Rename On; when On select Project/Subsite and Model. Open Actions > Move Device, move without archiving to a prepared destination and reload details.
+E: NEEDS CLARIFICATION: Q-029 - confirm this entry point applies the same single-Move naming behavior; compare saved name with selected Parts when On or the original name when Off.
+Src: S16, R5, R13, R15 | sections 1-7
+AE: 1=S16, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-029
+
+## Medium | Validation | Verify move from Device Tracker with Rename Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Prepare a synthetic device in a Device Tracker widget. Set Rename Off; when On select Project/Subsite and Model. Open Actions > Move Device, move without archiving to a prepared destination and reload details.
+E: NEEDS CLARIFICATION: Q-029 - confirm this entry point applies the same single-Move naming behavior; compare saved name with selected Parts when On or the original name when Off.
+Src: S16, R5, R13, R15 | sections 1-7
+AE: 1=S16, R5, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-029
+
+## Medium | Validation | Verify reject duplicate name in Dashboard Move
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open Move from a Device Tracker widget for a synthetic device and enter the name of another device.
+E: NEEDS CLARIFICATION: Q-029 - confirm the widget uses single-Move name validation; check whether duplicate is rejected.
+Src: S16, R2, R16 | sections 1-7
+AE: 1=S16, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-029
+
+@@ Scoped Device Details - Naming Convention coverage
+
+## Medium | Validation | Verify edit device name from Site Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Open a synthetic device through Site Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.
+E: NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+## Medium | Validation | Verify edit device name from Subsite Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Open a synthetic device through Subsite Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.
+E: NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+## Medium | Validation | Verify edit device name from Team Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Open a synthetic device through Team Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.
+E: NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+## Medium | Validation | Verify edit device name from Project Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Open a synthetic device through Project Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.
+E: NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+## Medium | Validation | Verify reject duplicate device name from Site Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open a synthetic device through Site Device Details; if name editing exists, enter the name of another device and attempt Save.
+E: NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+## Medium | Validation | Verify reject duplicate device name from Subsite Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open a synthetic device through Subsite Device Details; if name editing exists, enter the name of another device and attempt Save.
+E: NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+## Medium | Validation | Verify reject duplicate device name from Team Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open a synthetic device through Team Device Details; if name editing exists, enter the name of another device and attempt Save.
+E: NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+## Medium | Validation | Verify reject duplicate device name from Project Details
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: With Unique Device Names On, open a synthetic device through Project Device Details; if name editing exists, enter the name of another device and attempt Save.
+E: NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.
+Src: S17, R2, R16 | sections 1-7
+AE: 1=S17, R2, R16
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-030
+
+@@ Move with Archive - Naming Convention coverage
+
+## Medium | Validation | Verify check Active and Archived names with Rename On
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record the original synthetic device name; set Rename On, choose Project/Subsite and Model when On, then perform single Move with Archive to a prepared destination. Reload and inspect both Active and Archived records.
+E: NEEDS CLARIFICATION: Q-023 - confirm the naming rules for both the Active and Archived records; compare them with the original name and selected Parts.
+Src: S18, R13, R15 | sections 1-7
+AE: 1=S18, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-023
+
+## Medium | Validation | Verify check Active and Archived names with Rename Off
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Record the original synthetic device name; set Rename Off, choose Project/Subsite and Model when On, then perform single Move with Archive to a prepared destination. Reload and inspect both Active and Archived records.
+E: NEEDS CLARIFICATION: Q-023 - confirm the naming rules for both the Active and Archived records; compare them with the original name and selected Parts.
+Src: S18, R13, R15 | sections 1-7
+AE: 1=S18, R13, R15
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-023
+
+@@ List and export - Naming Convention coverage
+
+## Medium | Validation | Verify check list after device rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Rename a synthetic device to a distinct name and Save. Reload Manage > Devices and locate the same record.
+E: NEEDS CLARIFICATION: Q-024 - confirm list refresh expectations; compare the displayed name with the saved device name.
+Src: S19, S17 | sections 1-7
+AE: 1=S19, S17
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-024
+
+## Medium | Validation | Verify compare CSV export after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Use the approved export workflow and inspect a safe isolated download.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Rename a synthetic device, reload the list, export the filtered list as CSV, and compare the exported name column for that record with Device Details and list.
+E: NEEDS CLARIFICATION: Q-024 - confirm exported name field and refresh timing for CSV.
+Src: S19, S17 | sections 1-7
+AE: 1=S19, S17
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-024
+
+## Medium | Validation | Verify compare Excel export after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Use the approved export workflow and inspect a safe isolated download.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Rename a synthetic device, reload the list, export the filtered list as Excel, and compare the exported name column for that record with Device Details and list.
+E: NEEDS CLARIFICATION: Q-024 - confirm exported name field and refresh timing for Excel.
+Src: S19, S17 | sections 1-7
+AE: 1=S19, S17
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-024
+
+## Medium | Validation | Verify compare JSON export after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Use the approved export workflow and inspect a safe isolated download.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Rename a synthetic device, reload the list, export the filtered list as JSON, and compare the exported name column for that record with Device Details and list.
+E: NEEDS CLARIFICATION: Q-024 - confirm exported name field and refresh timing for JSON.
+Src: S19, S17 | sections 1-7
+AE: 1=S19, S17
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-024
+
+@@ Search and Map display - Naming Convention coverage
+
+## Medium | Validation | Verify search for renamed device
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Rename a synthetic device to a distinct name, reload, and search for both the new and old names in Smart Search.
+E: NEEDS CLARIFICATION: Q-025 - confirm indexing delay and whether the old name remains searchable.
+Src: S20 | sections 1-7
+AE: 1=S20
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-025
+
+## Medium | Validation | Verify inspect Map label after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: Authorized QA account; record original settings before any change.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Rename a map-visible synthetic device, reload the Map and inspect its displayed label.
+E: NEEDS CLARIFICATION: Q-025 - confirm the label and refresh timing after a rename.
+Src: S20 | sections 1-7
+AE: 1=S20
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-025
+
+@@ Historical surfaces - Naming Convention coverage
+
+## Medium | Validation | Verify inspect old alert after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A synthetic device and existing alert fixture are required; do not generate notifications.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Use a prepared synthetic device with an existing alert. Record its current name, rename the device, then reopen the old alert Device Info.
+E: NEEDS CLARIFICATION: Q-026 - confirm whether the old alert displays the name at alert creation or the current device name.
+Src: S21 | sections 1-7
+AE: 1=S21
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-026
+
+## Medium | Validation | Verify inspect History after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A synthetic device with existing History data is required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Use a synthetic device with existing History data; record its name, rename it, and reopen the existing History data.
+E: NEEDS CLARIFICATION: Q-026 - confirm whether historical History displays the original snapshot name or the current device name.
+Src: S11, S21 | sections 1-7
+AE: 1=S11, S21
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-026
+
+## Medium | Validation | Verify inspect Events after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A synthetic device with existing Events data is required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Use a synthetic device with existing Events data; record its name, rename it, and reopen the existing Events data.
+E: NEEDS CLARIFICATION: Q-026 - confirm whether historical Events displays the original snapshot name or the current device name.
+Src: S11, S21 | sections 1-7
+AE: 1=S11, S21
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-026
+
+## Medium | Validation | Verify inspect Common Stops after rename
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: A synthetic device with existing Common Stops data is required.
+I: Values are specified in the test steps.
+U: Use an isolated approved workspace; record originals, restore settings and reload; delete only synthetic fixtures and record residual audit entries.
+S: Use a synthetic device with existing Common Stops data; record its name, rename it, and reopen the existing Common Stops data.
+E: NEEDS CLARIFICATION: Q-026 - confirm whether historical Common Stops displays the original snapshot name or the current device name.
+Src: S11, S21 | sections 1-7
+AE: 1=S11, S21
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Restore settings and fixture state; delete synthetic data; audit entries remain.
+Q: Q-026
+
+@@ Device Move permissions - Naming Convention coverage
+
+## Medium | Validation | Verify move with Move permission and no Edit
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: QA lead must assign a dedicated restricted role and sign in.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Use a prepared role with Device Move allowed and Edit denied. Open a synthetic device Move and inspect whether Device Name can be changed; cancel unless execution is authorized.
+E: NEEDS CLARIFICATION: Q-027 - confirm whether this role can change the Device Name during Move.
+Src: S22 | sections 1-7
+AE: 1=S22
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-027
+
+## Medium | Validation | Verify inspect Move entry without Move permission
+R: 360 Plus workspace and synthetic AI_QA_TEST_ fixtures as described in the steps.
+C: QA lead must assign a dedicated restricted role and sign in.
+I: Values are specified in the test steps.
+U: No persistent change intended; cancel local changes.
+S: Use a prepared role without Device Move permission. Inspect Move entry points on device details, Map and Dashboard.
+E: NEEDS CLARIFICATION: Q-027 - confirm whether each entry is hidden or disabled and whether access is denied.
+Src: S22 | sections 1-7
+AE: 1=S22
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Ready for preparation
+AS: Partial
+AR: UI workflow can be automated after fixtures and permissions are prepared.
+CL: Cancel unsaved edits.
+Q: Q-027

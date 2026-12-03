@@ -35,3 +35,16 @@ Source: Naming_Convention_SpecPack.md, section 6. Observations are historical an
 - S6 Bulk Move is a historical observation; Reports, Overlay editing, permissions, server failure and responsive layout contain unresolved coverage.
 - Dimensions: Unique Device On/Off; Rename On/Off; Unique Map On/Off; Parts Not Used, IMEI/Serial, Model, Project/Subsite, Fixed Asset ID, Target; Target enabled/disabled; create/edit/move/save/reload/audit. The suite samples representative Part positions; exhaustive permutations and every device/element subtype are not established by this pack.
 - Synthetic fixtures and isolated settings require preparation before execution; restore original settings, delete synthetic data and record permanent audit residue. No sends are required.
+
+## Round 2 downstream questions
+
+| ID | Question | Status | Affected cases |
+|---|---|---|---|
+| Q-023 | Naming rules for Active and Archived records after archive Move | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-093, TC-NAMCONV-094 |
+| Q-024 | Device name list and export fields and refresh timing | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-095, TC-NAMCONV-096, TC-NAMCONV-097, TC-NAMCONV-098 |
+| Q-025 | Smart Search and Map label refresh and old-name behavior | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-099, TC-NAMCONV-100 |
+| Q-026 | Name snapshot versus current name on old alerts and reports | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-101, TC-NAMCONV-102, TC-NAMCONV-103, TC-NAMCONV-104 |
+| Q-027 | Move/Edit permission effects on naming and entry-point visibility | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-105, TC-NAMCONV-106 |
+| Q-028 | Map Move availability by device type and naming behavior | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-070, TC-NAMCONV-071, TC-NAMCONV-072, TC-NAMCONV-073, TC-NAMCONV-074, TC-NAMCONV-075, TC-NAMCONV-076, TC-NAMCONV-077, TC-NAMCONV-078, TC-NAMCONV-079, TC-NAMCONV-080, TC-NAMCONV-081 |
+| Q-029 | Dashboard Move naming and validation parity | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-082, TC-NAMCONV-083, TC-NAMCONV-084 |
+| Q-030 | Device Name edit availability and persistence by Site/Subsite/Team/Project | OPEN; no Naming Convention probe or approved baseline | TC-NAMCONV-085, TC-NAMCONV-086, TC-NAMCONV-087, TC-NAMCONV-088, TC-NAMCONV-089, TC-NAMCONV-090, TC-NAMCONV-091, TC-NAMCONV-092 |

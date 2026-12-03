@@ -632,5 +632,390 @@
     "expected": "The saved switch value persists after reload.",
     "src": "R3, B17",
     "save": true
+  },
+  {
+    "id": "TC-NAMCONV-070",
+    "group": "Map Move entry",
+    "title": "Move Camera from Map with Rename On",
+    "action": "Prepare a synthetic Camera visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Camera and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-071",
+    "group": "Map Move entry",
+    "title": "Move Camera from Map with Rename Off",
+    "action": "Prepare a synthetic Camera visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Camera and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-072",
+    "group": "Map Move entry",
+    "title": "Validate duplicate Camera name from Map Move",
+    "action": "With Unique Device Names On, open single Move for a map-visible synthetic Camera; enter another synthetic device name.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.",
+    "src": "S15, R2, R16",
+    "q": "Q-028",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-073",
+    "group": "Map Move entry",
+    "title": "Move Smartphone from Map with Rename On",
+    "action": "Prepare a synthetic Smartphone visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartphone and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-074",
+    "group": "Map Move entry",
+    "title": "Move Smartphone from Map with Rename Off",
+    "action": "Prepare a synthetic Smartphone visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartphone and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-075",
+    "group": "Map Move entry",
+    "title": "Validate duplicate Smartphone name from Map Move",
+    "action": "With Unique Device Names On, open single Move for a map-visible synthetic Smartphone; enter another synthetic device name.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.",
+    "src": "S15, R2, R16",
+    "q": "Q-028",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-076",
+    "group": "Map Move entry",
+    "title": "Move Smartwatch from Map with Rename On",
+    "action": "Prepare a synthetic Smartwatch visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartwatch and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-077",
+    "group": "Map Move entry",
+    "title": "Move Smartwatch from Map with Rename Off",
+    "action": "Prepare a synthetic Smartwatch visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Smartwatch and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-078",
+    "group": "Map Move entry",
+    "title": "Validate duplicate Smartwatch name from Map Move",
+    "action": "With Unique Device Names On, open single Move for a map-visible synthetic Smartwatch; enter another synthetic device name.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.",
+    "src": "S15, R2, R16",
+    "q": "Q-028",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-079",
+    "group": "Map Move entry",
+    "title": "Move Tracker from Map with Rename On",
+    "action": "Prepare a synthetic Tracker visible on Map. Set Rename On and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Tracker and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-080",
+    "group": "Map Move entry",
+    "title": "Move Tracker from Map with Rename Off",
+    "action": "Prepare a synthetic Tracker visible on Map. Set Rename Off and, when On, select Project/Subsite and Model. Open Map > device > Manage Device > Access > Move if available; move to a prepared destination without archiving and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available for Tracker and applies the single-Move naming behavior; compare the saved name with the selected Parts when On or the existing name when Off.",
+    "src": "S15, R5, R13, R15",
+    "q": "Q-028",
+    "save": true,
+    "setup": "A map-visible synthetic device and an approved isolated workspace are required."
+  },
+  {
+    "id": "TC-NAMCONV-081",
+    "group": "Map Move entry",
+    "title": "Validate duplicate Tracker name from Map Move",
+    "action": "With Unique Device Names On, open single Move for a map-visible synthetic Tracker; enter another synthetic device name.",
+    "expected": "NEEDS CLARIFICATION: Q-028 - confirm this entry point is available; if it reaches single Move, verify that the duplicate is rejected.",
+    "src": "S15, R2, R16",
+    "q": "Q-028",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-082",
+    "group": "Dashboard Move entry",
+    "title": "Move from Device Tracker with Rename On",
+    "action": "Prepare a synthetic device in a Device Tracker widget. Set Rename On; when On select Project/Subsite and Model. Open Actions > Move Device, move without archiving to a prepared destination and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-029 - confirm this entry point applies the same single-Move naming behavior; compare saved name with selected Parts when On or the original name when Off.",
+    "src": "S16, R5, R13, R15",
+    "q": "Q-029",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-083",
+    "group": "Dashboard Move entry",
+    "title": "Move from Device Tracker with Rename Off",
+    "action": "Prepare a synthetic device in a Device Tracker widget. Set Rename Off; when On select Project/Subsite and Model. Open Actions > Move Device, move without archiving to a prepared destination and reload details.",
+    "expected": "NEEDS CLARIFICATION: Q-029 - confirm this entry point applies the same single-Move naming behavior; compare saved name with selected Parts when On or the original name when Off.",
+    "src": "S16, R5, R13, R15",
+    "q": "Q-029",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-084",
+    "group": "Dashboard Move entry",
+    "title": "Reject duplicate name in Dashboard Move",
+    "action": "With Unique Device Names On, open Move from a Device Tracker widget for a synthetic device and enter the name of another device.",
+    "expected": "NEEDS CLARIFICATION: Q-029 - confirm the widget uses single-Move name validation; check whether duplicate is rejected.",
+    "src": "S16, R2, R16",
+    "q": "Q-029",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-085",
+    "group": "Scoped Device Details",
+    "title": "Edit device name from Site Details",
+    "action": "Open a synthetic device through Site Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-086",
+    "group": "Scoped Device Details",
+    "title": "Edit device name from Subsite Details",
+    "action": "Open a synthetic device through Subsite Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-087",
+    "group": "Scoped Device Details",
+    "title": "Edit device name from Team Details",
+    "action": "Open a synthetic device through Team Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-088",
+    "group": "Scoped Device Details",
+    "title": "Edit device name from Project Details",
+    "action": "Open a synthetic device through Project Device Details. If Device Name is editable, rename it to a unique synthetic name, Save, reload and reopen from the same scope.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm Device Name edit is available at this entry point and the saved name persists.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-089",
+    "group": "Scoped Device Details",
+    "title": "Reject duplicate device name from Site Details",
+    "action": "With Unique Device Names On, open a synthetic device through Site Device Details; if name editing exists, enter the name of another device and attempt Save.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-090",
+    "group": "Scoped Device Details",
+    "title": "Reject duplicate device name from Subsite Details",
+    "action": "With Unique Device Names On, open a synthetic device through Subsite Device Details; if name editing exists, enter the name of another device and attempt Save.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-091",
+    "group": "Scoped Device Details",
+    "title": "Reject duplicate device name from Team Details",
+    "action": "With Unique Device Names On, open a synthetic device through Team Device Details; if name editing exists, enter the name of another device and attempt Save.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-092",
+    "group": "Scoped Device Details",
+    "title": "Reject duplicate device name from Project Details",
+    "action": "With Unique Device Names On, open a synthetic device through Project Device Details; if name editing exists, enter the name of another device and attempt Save.",
+    "expected": "NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point; if available, check duplicate validation.",
+    "src": "S17, R2, R16",
+    "q": "Q-030",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-093",
+    "group": "Move with Archive",
+    "title": "Check Active and Archived names with Rename On",
+    "action": "Record the original synthetic device name; set Rename On, choose Project/Subsite and Model when On, then perform single Move with Archive to a prepared destination. Reload and inspect both Active and Archived records.",
+    "expected": "NEEDS CLARIFICATION: Q-023 - confirm the naming rules for both the Active and Archived records; compare them with the original name and selected Parts.",
+    "src": "S18, R13, R15",
+    "q": "Q-023",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-094",
+    "group": "Move with Archive",
+    "title": "Check Active and Archived names with Rename Off",
+    "action": "Record the original synthetic device name; set Rename Off, choose Project/Subsite and Model when On, then perform single Move with Archive to a prepared destination. Reload and inspect both Active and Archived records.",
+    "expected": "NEEDS CLARIFICATION: Q-023 - confirm the naming rules for both the Active and Archived records; compare them with the original name and selected Parts.",
+    "src": "S18, R13, R15",
+    "q": "Q-023",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-095",
+    "group": "List and export",
+    "title": "Check list after device rename",
+    "action": "Rename a synthetic device to a distinct name and Save. Reload Manage > Devices and locate the same record.",
+    "expected": "NEEDS CLARIFICATION: Q-024 - confirm list refresh expectations; compare the displayed name with the saved device name.",
+    "src": "S19, S17",
+    "q": "Q-024",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-096",
+    "group": "List and export",
+    "title": "Compare CSV export after rename",
+    "action": "Rename a synthetic device, reload the list, export the filtered list as CSV, and compare the exported name column for that record with Device Details and list.",
+    "expected": "NEEDS CLARIFICATION: Q-024 - confirm exported name field and refresh timing for CSV.",
+    "src": "S19, S17",
+    "q": "Q-024",
+    "save": true,
+    "setup": "Use the approved export workflow and inspect a safe isolated download."
+  },
+  {
+    "id": "TC-NAMCONV-097",
+    "group": "List and export",
+    "title": "Compare Excel export after rename",
+    "action": "Rename a synthetic device, reload the list, export the filtered list as Excel, and compare the exported name column for that record with Device Details and list.",
+    "expected": "NEEDS CLARIFICATION: Q-024 - confirm exported name field and refresh timing for Excel.",
+    "src": "S19, S17",
+    "q": "Q-024",
+    "save": true,
+    "setup": "Use the approved export workflow and inspect a safe isolated download."
+  },
+  {
+    "id": "TC-NAMCONV-098",
+    "group": "List and export",
+    "title": "Compare JSON export after rename",
+    "action": "Rename a synthetic device, reload the list, export the filtered list as JSON, and compare the exported name column for that record with Device Details and list.",
+    "expected": "NEEDS CLARIFICATION: Q-024 - confirm exported name field and refresh timing for JSON.",
+    "src": "S19, S17",
+    "q": "Q-024",
+    "save": true,
+    "setup": "Use the approved export workflow and inspect a safe isolated download."
+  },
+  {
+    "id": "TC-NAMCONV-099",
+    "group": "Search and Map display",
+    "title": "Search for renamed device",
+    "action": "Rename a synthetic device to a distinct name, reload, and search for both the new and old names in Smart Search.",
+    "expected": "NEEDS CLARIFICATION: Q-025 - confirm indexing delay and whether the old name remains searchable.",
+    "src": "S20",
+    "q": "Q-025",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-100",
+    "group": "Search and Map display",
+    "title": "Inspect Map label after rename",
+    "action": "Rename a map-visible synthetic device, reload the Map and inspect its displayed label.",
+    "expected": "NEEDS CLARIFICATION: Q-025 - confirm the label and refresh timing after a rename.",
+    "src": "S20",
+    "q": "Q-025",
+    "save": true
+  },
+  {
+    "id": "TC-NAMCONV-101",
+    "group": "Historical surfaces",
+    "title": "Inspect old alert after rename",
+    "action": "Use a prepared synthetic device with an existing alert. Record its current name, rename the device, then reopen the old alert Device Info.",
+    "expected": "NEEDS CLARIFICATION: Q-026 - confirm whether the old alert displays the name at alert creation or the current device name.",
+    "src": "S21",
+    "q": "Q-026",
+    "save": true,
+    "setup": "A synthetic device and existing alert fixture are required; do not generate notifications."
+  },
+  {
+    "id": "TC-NAMCONV-102",
+    "group": "Historical surfaces",
+    "title": "Inspect History after rename",
+    "action": "Use a synthetic device with existing History data; record its name, rename it, and reopen the existing History data.",
+    "expected": "NEEDS CLARIFICATION: Q-026 - confirm whether historical History displays the original snapshot name or the current device name.",
+    "src": "S11, S21",
+    "q": "Q-026",
+    "save": true,
+    "setup": "A synthetic device with existing History data is required."
+  },
+  {
+    "id": "TC-NAMCONV-103",
+    "group": "Historical surfaces",
+    "title": "Inspect Events after rename",
+    "action": "Use a synthetic device with existing Events data; record its name, rename it, and reopen the existing Events data.",
+    "expected": "NEEDS CLARIFICATION: Q-026 - confirm whether historical Events displays the original snapshot name or the current device name.",
+    "src": "S11, S21",
+    "q": "Q-026",
+    "save": true,
+    "setup": "A synthetic device with existing Events data is required."
+  },
+  {
+    "id": "TC-NAMCONV-104",
+    "group": "Historical surfaces",
+    "title": "Inspect Common Stops after rename",
+    "action": "Use a synthetic device with existing Common Stops data; record its name, rename it, and reopen the existing Common Stops data.",
+    "expected": "NEEDS CLARIFICATION: Q-026 - confirm whether historical Common Stops displays the original snapshot name or the current device name.",
+    "src": "S11, S21",
+    "q": "Q-026",
+    "save": true,
+    "setup": "A synthetic device with existing Common Stops data is required."
+  },
+  {
+    "id": "TC-NAMCONV-105",
+    "group": "Device Move permissions",
+    "title": "Move with Move permission and no Edit",
+    "action": "Use a prepared role with Device Move allowed and Edit denied. Open a synthetic device Move and inspect whether Device Name can be changed; cancel unless execution is authorized.",
+    "expected": "NEEDS CLARIFICATION: Q-027 - confirm whether this role can change the Device Name during Move.",
+    "src": "S22",
+    "q": "Q-027",
+    "setup": "QA lead must assign a dedicated restricted role and sign in."
+  },
+  {
+    "id": "TC-NAMCONV-106",
+    "group": "Device Move permissions",
+    "title": "Inspect Move entry without Move permission",
+    "action": "Use a prepared role without Device Move permission. Inspect Move entry points on device details, Map and Dashboard.",
+    "expected": "NEEDS CLARIFICATION: Q-027 - confirm whether each entry is hidden or disabled and whether access is denied.",
+    "src": "S22",
+    "q": "Q-027",
+    "setup": "QA lead must assign a dedicated restricted role and sign in."
   }
 ]

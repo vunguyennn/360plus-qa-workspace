@@ -81,6 +81,30 @@ Chuỗi i18n gốc (`/assets/i18n/settings/general/en.json`, khóa `namingConven
 | S13 | Localization | Chuỗi dịch fr/ar | **Đã probe vòng 4** (i18n tĩnh, B42): fr, ar đủ khoá và đã dịch; không có es/de/vi. Hiển thị UI khi đổi ngôn ngữ user: NOT PROBED (đổi Preferences của tài khoản) | 141382, 141624 | I |
 | S14 | Security Roles / người không có quyền Settings | Ai sửa được panel | NOT PROBED | — | I |
 
+### 2C. Vị trí bổ sung từ đối chiếu Settings > Devices (2026-12-03)
+
+Các vị trí dưới đây là **coverage candidates**, đối chiếu `Devices_Settings_SpecPack_Round54_20261203.md` S3-S5, S8-S9, S13, S16-S17 và phần Round 54; không phải kết quả probe mới của Naming Convention. Expected chưa có nguồn vẫn cần BA xác nhận.
+
+| ID | Surface / liên hệ | Trạng thái đối với Naming Convention | Hướng coverage |
+|---|---|---|---|
+| S15 | Map > device > Manage Device > Access > Move | NOT PROBED cho Naming Convention; Devices S17 ghi điểm vào do user nêu, chưa xác nhận đầy đủ | Rename On/Off, Part, duplicate và Move/reload cho Camera, Smartphone, Smartwatch, Tracker; xác nhận entry point trước |
+| S16 | Dashboard > Device Tracker > Actions > Move Device | NOT PROBED cho Naming Convention; Devices S16 đã thấy dialog Move | Cùng quy tắc Rename và duplicate; Move/reload bằng fixture an toàn |
+| S17 | Site / Subsite / Team / Project > Device Details | NOT PROBED cho sửa Device Name theo từng điểm vào; Devices Round 54 ghi Fixed Asset ID edit ở các phạm vi này | Xác nhận entry point và sửa tên / duplicate; không suy ra form Device Name chắc chắn tồn tại ở từng nơi |
+| S18 | Single Move có Archive > bản Active mới và bản Archived | NOT PROBED cho Naming Convention; Devices S9 ghi Move archive tạo bản Active và Archived | So tên theo Parts ở bản Active, tên Archived và hiển thị sau reload; tên Archived cần baseline Q23 |
+| S19 | Manage > Devices list và CSV/Excel/JSON export | NOT PROBED cho tên sau Rename/Move; Devices S4 có list/export | Đối chiếu tên đã lưu với list và file export; Q24 cho schema và timing |
+| S20 | Smart Search và Map label | NOT PROBED sau Rename/Move; Devices S13 quan sát tìm theo tên | Tìm tên mới, hiển thị trên Map; Q25 cho xử lý tên cũ và thời gian cập nhật |
+| S21 | Alert Detail > Device Info | NOT PROBED; Devices S13 nêu surface, không có alert test | Kiểm tra tên sau Rename/Move; Q26 cho tên lịch sử/snapshot |
+| S22 | Security Roles > Devices > Actions > Move / Edit | NOT PROBED với Naming Convention; Devices S8 ghi Move độc lập Edit | Role có Move không Edit và role không Move tại các entry point; Q27 xác nhận chính sách tên và quyền |
+
+Q23: Tên bản Archived sau Move có Archive phải theo quy tắc nào và bản Active có dùng Parts như Move không Archive? **OPEN**.
+Q24: Cột tên và thời điểm cập nhật tên trong từng định dạng export là gì? **OPEN**.
+Q25: Smart Search và Map cập nhật tên mới khi nào; tên cũ có còn tìm được không? **OPEN**.
+Q26: Alert cũ và Reports lịch sử hiển thị snapshot hay tên hiện tại sau Rename/Move? **OPEN**.
+Q27: Role có Move nhưng không Edit được đổi Device Name khi Move không; role không Move thấy gì? **OPEN**.
+Q28: Map Move có khả dụng cho từng loại device trong phạm vi và dùng cùng quy tắc tên/kiểm tra trùng của single Move không? **OPEN**.
+Q29: Dashboard Device Tracker Move có dùng cùng quy tắc tên và kiểm tra trùng của single Move không? **OPEN**.
+Q30: Từng entry point Site/Subsite/Team/Project có cho sửa Device Name và lưu/kiểm tra trùng như Device Details không? **OPEN**.
+
 ## 3. Behavior
 | ID | Action | Precondition | Result | Error / empty / loading | Req | Tag |
 |---|---|---|---|---|---|---|
@@ -246,6 +270,7 @@ Display ✓ · Default (v41 mới, v40) ✓ · Valid input ✓ · Invalid input 
 | P7 | v40 vòng 2 (02:51-03:14 giờ workspace) | 14 lần Save setting (B19-B21; bật/tắt Unique cho nhóm F/H; đặt Part cho Move; khôi phục). Tạo: Tracker `AI_QA_TEST_NAMCONV_DUP` x2 (id 141923, 141924; IMEI AIQANAMCONV1130A/B), project `AI_QA_TEST_NAMCONV_PROJ2`, POI `AI_QA_TEST_NAMCONV_ME` x2. Move thật 1 lần (141924). Dọn: xoá 2 POI, 2 Tracker (còn dòng "Deleted"), xoá vĩnh viễn project. Khôi phục On / Off / On, Part Not Used, reload đọc lại; Audit 22 dòng Naming Convention | B19-B31 |
 
 ## Knowledge delta
+- Cập nhật 2026-12-03: bổ sung S15-S22 và Q23-Q30 từ đối chiếu Devices Spec Pack Round 54; đây là **coverage candidates / NOT PROBED**, không phải kết quả UI mới hoặc expected được BA phê duyệt. Map knowledge ghi nguồn tại mục Naming Convention.
 - CONFIRMS: mặc định switch (R2, R3, R5) trên workspace mới; Audit một dòng mỗi field (cùng mẫu Devices B14); lựa chọn Part 6 giá trị trên QA (Devices B44/B60).
 - NEW: hiện/ẩn theo Part (B6-B8, preview ẩn khi Part 1 Not Used), chọn trùng được, Save/Cancel chỉ khi dirty và không tự sạch, không có guard unsaved, Save lưu được Rename On không có Part, workspace không Targets chỉ có 4 lựa chọn, ứng viên lỗi B12. Vòng 2: nguyên nhân B12 là Save kèm switch Unique làm preview không cập nhật (B20; giả thuyết IMEI/Serial bị loại), Part lưu ẩn khi Rename Off (B21), kiểm tra trùng không phân biệt hoa thường và có trim (B23), câu báo trùng không thống nhất hoặc thiếu (Q13), device đã trùng sửa sang biến thể không bị chặn (B24a), Move cập nhật tên theo project đích (B25), Rename On + Part 1 Not Used thì Move giữ tên (B26), map element không so với tên device (B28, B30).
 - NEW vòng 5 (v40 1246): tắt cả hai Unique một Save lưu được (B43, CONFIRMS sửa 152134/158103); Control Panel hiện đủ element trùng tên (B45, CONFIRMS 134470); Geofence chặn trùng không có câu báo (B46); sửa tên POI sang tên trùng: 400 im lặng (B47, Q18).
