@@ -1,0 +1,8 @@
+### TC-NAMCONV-1445 | keep
+N: Fixture feasibility observation P-NAM20, QA build 5.0.0.1250: one new IP Camera with blank Serial input displayed Serial 23331 and generated a name containing it in Manage single Move without Archive. Confirm the effective IMEI/Serial is genuinely missing before this case; blank input alone is insufficient. Other types and entry points were not probed; no missing-value result or execution verdict is inferred.
+### TC-NAMCONV-1457 | keep
+N: Fixture feasibility observation P-NAM20, QA build 5.0.0.1250: one new IP Camera with blank Serial input displayed Serial 23331 and generated a name containing it in Manage single Move without Archive. Confirm the effective IMEI/Serial is genuinely missing before this case; blank input alone is insufficient. Other types and entry points were not probed; no missing-value result or execution verdict is inferred.
+### TC-NAMCONV-1501 | keep
+N: Fixture feasibility observation P-NAM20, QA build 5.0.0.1250: one new IP Camera with blank Serial input displayed Serial 23331 and generated a name containing it in Manage single Move without Archive. Confirm the effective IMEI/Serial is genuinely missing before this case; blank input alone is insufficient. Other types and entry points were not probed; no missing-value result or execution verdict is inferred.
+### TC-NAMCONV-1545 | keep
+N: Fixture feasibility observation P-NAM20, QA build 5.0.0.1250: one new IP Camera with blank Serial input displayed Serial 23331 and generated a name containing it in Manage single Move without Archive. Confirm the effective IMEI/Serial is genuinely missing before this case; blank input alone is insufficient. Other types and entry points were not probed; no missing-value result or execution verdict is inferred.

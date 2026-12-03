@@ -99,3 +99,6 @@ QA lead instruction: derive matching expectations across scoped device types and
 
 ## Round 19 - 2026-12-03
 - Q-038 PARTIAL: P-NAM19 observed a manually entered cross-type duplicate saved and persisted after reload with Rename Off / Unique Off, Smartphone single Move without Archive in Manage. Apply the scoped manual-name expectation across 13 matching cases under CLAR-NAMCONV-041. Archive, other collision scopes, entry availability and generated-name boundaries remain open. All cases remain Not Run.
+
+## Round 20 partial - 2026-12-03
+- Q-036 OPEN: P-NAM20 shows blank Serial input on one new IP Camera led to a populated Serial shown in the list and generated Move name; it does not answer a truly missing IMEI/Serial. For Camera cases require confirming the effective value before testing. Cleanup and settings reread pending due to browser disconnection.
