@@ -10,7 +10,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163394 | Closed | Saved View confirmation wording | Personal dashboard deletion confirmation describes it as shared.
 163396 | Closed | Expired status display regression | Status column blank for expired Reach add-on.
 163398 | Closed | Scheduled send entitlement regression | Events scheduled before expiry reportedly send after Reach expires.
-163423 |  |  | 
+163423 | Closed | historical reported defect — Other Features. | 
 163433 | Closed | Expired-license Activity regression | Activity keeps Respond to Broadcast items; opening keeps loading while API returns ACCESS_DENIED.
 163458 | Closed | historical Scope/Tracker regression | Reporting tracker visible alone becomes No results found when All accessible devices selected.
 163372 |  | historical reported Auto Fit row-footprint defect; prior ADO state Active (Batch 002 snapshot, ... | 
@@ -46,15 +46,15 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162776 | Closed | historical reported defect — Custom Range missing End Date. | 
 162805 | Closed | historical reported defect — Template Custom End Date not required. | 
 162307 | Closed | historical reported defect — Project export relative periods use time-of-day. | 
-162308 |  |  | 
+162308 | New | historical reported defect — Reports and Exports. | 
 163349 | Closed | historical reported defect — Genetec Overview Collects absent. | 
 163387 | Closed | historical reported defect — Inactive Genetec remains in Scope. | 
 163494 | Resolved | historical reported defect — Stopped recording still marked Live. | 
 163495 | Active | historical reported defect — Recorded video thumbnail absent. | 
-158151 |  |  | 
-161090 |  |  | 
-161114 |  |  | 
-163061 |  |  | 
+158151 | New | historical reported defect — Other Features. | 
+161090 | New | historical reported defect — Maps and Collects. | 
+161114 | New | historical reported defect — Maps and Collects. | 
+163061 | Closed | historical reported defect — Other Features. | 
 163100 | Closed | historical reported defect — Mixed tracker/camera Scope hides Collects. | 
 163217 | Closed | historical reported defect — Permitted restricted camera missing from Scope. | 
 156921 | Closed | historical reported defect — Shared-device SOS cancellation requires reload. | 
@@ -64,13 +64,13 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 161003 | Closed | historical reported defect — Nonactive device schedule remains visible. | 
 161390 | Closed | historical reported defect — iPad/iPhone scheduler warnings clipped. | 
 160911 | Closed | historical reported defect — French day abbreviations inconsistent. | 
-163321 |  |  | 
+163321 | New | historical reported defect — Other Features. | 
 163329 | Closed | historical reported defect — Revision media description missing. | 
 163333 | Closed | historical reported defect — Download All missing stream media. | 
 163336 | Closed | historical reported defect — Project Notes Excel omits list fields. | 
 163455 | Closed | historical reported defect — Whitespace-only Note title saved. | 
 163070 | Closed | retired requirement report, not active defect regression — User-record columns request retired. | 
-163307 |  |  | 
+163307 | New | historical reported defect — Reports and Exports. | 
 163306 | Closed | historical reported defect — Collect Name +N truncation. | 
 163110 | Closed | historical reported defect — CSV missing corresponding Collect types. | 
 163111 | Closed | historical reported defect — Excel absent from Log export. | 
@@ -105,7 +105,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163323 | Closed | historical reported defect — Applied filter ignores workspace accent. | 
 163327 | Closed | historical reported defect — Date range only opens through icon. | 
 163344 | Closed | historical reported defect — Dots and extra column in selected Collects. | 
-162186 |  |  | 
+162186 | New | historical reported defect — Security Roles and Permissions. | 
 162656 | Closed | historical reported defect — Existing Project Actions defaults All. | 
 163208 | Closed | historical reported defect — Dashboard Delete shown without edit/delete rights. | 
 163434 | Closed | historical reported defect — C2 mode/type visibility wrong. | 
@@ -159,7 +159,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 157445 | New | historical reported defect — Task Activity color not updated; New report. | 
 158255 | Closed | historical reported defect — Rule-generated task Activity color stale. | 
 161095 | Closed | superseded/non-defect report, excluded active defect regression — Unsupported assignment replac... | 
-161704 |  |  | 
+161704 | New | historical reported defect — Other Features. | 
 160368 | Closed | historical reported defect — Camera VMS task reassign/reload denial. | 
 157053 | Closed | historical reported defect — Shared device duplicate task list across projects. | 
 157056 | Closed | historical reported defect — Shared device cross-project task merge. | 
@@ -282,7 +282,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 159519 | Closed | historical reported defect — PDF Continue action. | 
 159611 | Closed | historical reported defect — PDF Form deletion confirmation. | 
 159612 | Closed | superseded/non-defect report, excluded active defect regression — Superseded Submitted editing ... | 
-163474 |  |  | 
+163474 | New | historical reported defect — Security Roles and Permissions. | 
 156635 | Closed | historical reported defect — Rule malware attachment persists. | 
 156662 | Closed | historical reported defect — Large File upload stops. | 
 156615 | Closed | historical reported defect — Processing File absent from list. | 
@@ -313,11 +313,11 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163490 | Closed | historical reported defect — Mobile widget order. | 
 163500 | Closed | historical reported defect — Mobile viewing-message contrast. | 
 163503 |  |  | 
-163180 |  |  | 
+163180 | Closed | historical reported defect — Interactive Dashboards. | 
 163497 | Closed | historical reported defect — C2 smartphone actions permission. | 
 163361 | Closed | historical reported defect — C2 widget permission. | 
 162999 |  |  | 
-163509 |  |  | 
+163509 | New | historical reported defect — Broadcast Events 360 Reach. | 
 163229 | Closed | historical reported defect — Broadcast response audit missing. | 
 163501 | Closed | historical reported defect — Audit Category/Priority labels. | 
 163461 | Closed | historical reported defect — Edit scheduled Broadcast. | 
@@ -611,7 +611,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163266 | Closed | historical reported defect — Create Dashboard – Step 2 (Layout): Background Color Is Inconsiste... | 
 163305 | Closed | historical reported defect — Interactive dashboard > Command & Control Widget > Changing the Sm... | 
 163311 | Closed | historical reported defect — Interactive Dashboard > Command & Control Widget > Camera image fa... | 
-163315 |  |  | 
+163315 | New | historical reported defect — Interactive Dashboards. | 
 163324 | Closed | superseded/non-defect report, excluded active defect regression — [Dashboard] User with Viewer ... | 
 163328 | Closed | historical reported defect — Dashboard > Control & Command > Last Location Displays Incorrect S... | 
 163332 | Closed | historical reported defect — Interactive Dashboard > Control & Command Widget Flashes Devices W... | 
@@ -638,7 +638,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163357 | Closed | historical reported defect — Create/Edit Interactive Dashboard > Collect Widget Is Available Wi... | 
 163360 | Closed | historical reported defect — Interactive dashboard >Command & Control > Camera live preview bre... | 
 163363 | Resolved | historical reported defect — Map / Controller / Dashboard > Stop Tracking Icon Displays Incorre... | 
-163390 |  |  | 
+163390 | New | historical reported defect — Interactive Dashboards. | 
 163520 |  |  | 
 162781 | Closed | historical reported defect — [Edit Dashboard → All Widgets → Customize Toolbar] Added actions a... | 
 162956 | Closed | historical reported defect — [Dashboard → Collect Widget] Collect Data Is Not Displayed While t... | 
@@ -2242,8 +2242,8 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163578 |  |  | 
 163576 |  |  | 
 18767 | Closed | historical reported defect. | 
-163571 |  |  | 
-163588 | Resolved | historical reported defect — Maps and Collects. | 
+163571 | Closed | historical reported defect — Other Features. | 
+163588 | Closed | historical reported defect — Maps and Collects. | 
 163535 |  |  | 
 163585 |  |  | 
 163575 |  |  | 
@@ -2263,13 +2263,13 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163567 |  |  | 
 163566 | New | historical reported defect — Maps and Collects. | 
 163556 |  |  | 
-163555 |  |  | 
+163555 | New | historical reported defect — Security Roles and Permissions. | 
 163554 |  |  | 
 163551 |  |  | 
 163546 |  |  | 
 163545 |  |  | 
-163544 | Resolved | historical reported defect — Maps and Collects. | 
-163543 |  |  | 
+163544 | Closed | historical reported defect — Maps and Collects. | 
+163543 | New | historical reported defect — Broadcast Events 360 Reach. | 
 163542 |  |  | 
 163539 |  |  | 
 163536 |  |  | 
@@ -2293,7 +2293,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163480 |  |  | 
 163479 |  |  | 
 163478 |  |  | 
-163477 |  |  | 
+163477 | Closed | historical reported defect — Maps and Collects. | 
 163476 |  |  | 
 163475 |  |  | 
 163471 |  |  | 
@@ -2305,7 +2305,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163454 |  |  | 
 163453 |  |  | 
 163447 |  |  | 
-163685 | Active | historical reported defect — Reports and Exports. | 
+163685 | Closed | historical reported defect — Reports and Exports. | 
 163444 |  |  | 
 163443 |  |  | 
 163442 |  |  | 
@@ -2444,7 +2444,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162666 |  |  | 
 162658 |  |  | 
 162657 |  |  | 
-162652 |  |  | 
+162652 | New | historical reported defect — Maps and Collects. | 
 162644 |  |  | 
 162639 |  |  | 
 162632 |  |  | 
@@ -2611,7 +2611,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162240 |  |  | 
 162239 |  |  | 
 162237 |  |  | 
-162236 |  |  | 
+162236 | New | historical reported defect — Other Features. | 
 162235 |  |  | 
 162234 |  |  | 
 162233 |  |  | 
@@ -2644,7 +2644,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162199 |  |  | 
 162198 |  |  | 
 162197 |  |  | 
-162195 |  |  | 
+162195 | New | historical reported defect — Navigation and Common UI. | 
 162193 |  |  | 
 162192 |  |  | 
 162191 |  |  | 
@@ -2656,7 +2656,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 162184 |  |  | 
 162183 |  |  | 
 162182 |  |  | 
-162181 |  |  | 
+162181 | New | historical reported defect — Reports and Exports. | 
 162180 |  |  | 
 162179 |  |  | 
 162178 |  |  | 
@@ -2755,25 +2755,25 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163675 |  |  | 
 163672 | Closed | historical reported defect — Interactive Dashboards. | 
 163669 | Closed | historical reported defect — Other Features. | 
-163657 |  |  | 
+163657 | New | historical reported defect — Broadcast Events 360 Reach. | 
 163652 | Closed | historical reported defect — Maps and Collects. | 
-163649 |  |  | 
-163633 |  |  | 
-163619 | Resolved | historical reported defect — Interactive Dashboards. | 
-161358 |  |  | 
-160876 |  |  | 
-160817 |  |  | 
-160504 |  |  | 
-160411 |  |  | 
-160114 |  |  | 
-159971 |  |  | 
-159785 |  |  | 
-159096 |  |  | 
-158785 |  |  | 
-158627 |  |  | 
-158091 |  |  | 
-163666 |  |  | 
-163665 |  |  | 
+163649 | Closed | historical reported defect — Interactive Dashboards. | 
+163633 | Closed | historical reported defect — Devices and Integrations. | 
+163619 | Closed | historical reported defect — Interactive Dashboards. | 
+161358 | New | historical reported defect — Maps and Collects. | 
+160876 | New | historical reported defect — Navigation and Common UI. | 
+160817 | New | historical reported defect — Devices and Integrations. | 
+160504 | New | historical reported defect — Maps and Collects. | 
+160411 | New | historical reported defect — Interactive Dashboards. | 
+160114 | New | historical reported defect — Alerts and Rules. | 
+159971 | New | historical reported defect — Alerts and Rules. | 
+159785 | New | historical reported defect — Maps and Collects. | 
+159096 | New | historical reported defect — Other Features. | 
+158785 | New | historical reported defect — Maps and Collects. | 
+158627 | New | historical reported defect — Devices and Integrations. | 
+158091 | New | historical reported defect — Maps and Collects. | 
+163666 | Closed | historical reported defect — Navigation and Common UI. | 
+163665 | Closed | historical reported defect — Navigation and Common UI. | 
 163671 |  |  | 
 163670 |  |  | 
 163659 | Closed | historical reported defect — Maps and Collects. | 
@@ -2800,10 +2800,10 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163634 |  |  | 
 163605 |  |  | 
 163632 |  |  | 
-163651 | Active | historical reported defect — Maps and Collects. | 
+163651 | Closed | historical reported defect — Maps and Collects. | 
 163653 |  |  | 
 163643 |  |  | 
-163623 | Active | historical reported defect — Maps and Collects. | 
+163623 | Closed | historical reported defect — Maps and Collects. | 
 163629 |  |  | 
 163620 |  |  | 
 163617 |  |  | 
@@ -2820,7 +2820,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163625 |  |  | 
 163612 |  |  | 
 163621 |  |  | 
-163609 | Active | historical reported defect — Maps and Collects. | 
+163609 | Closed | historical reported defect — Maps and Collects. | 
 163614 |  |  | 
 163601 |  |  | 
 163604 |  |  | 
@@ -2851,8 +2851,8 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 163699 |  |  | 
 163715 |  |  | 
 163733 | Closed | historical reported defect — Maps and Collects. | 
-163735 |  |  | 
-163746 | Resolved | historical reported defect — Interactive Dashboards. | 
+163735 | New | historical reported defect — Security Roles and Permissions. | 
+163746 | Closed | historical reported defect — Interactive Dashboards. | 
 161946 |  |  | 
 161890 |  |  | 
 161930 |  |  | 
@@ -4573,21 +4573,21 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 158846 |  |  | 
 158847 |  |  | 
 158854 |  |  | 
-163695 | Resolved | historical reported defect — Other Features. | 
-163697 | Active | historical reported defect — Reports and Exports. | 
-163739 | Active | historical reported defect — Maps and Collects. | 
+163695 | Closed | historical reported defect — Other Features. | 
+163697 | Closed | historical reported defect — Reports and Exports. | 
+163739 | Closed | historical reported defect — Maps and Collects. | 
 163734 | Closed | historical reported defect — Maps and Collects. | 
 163732 | Closed | historical reported defect — Maps and Collects. | 
 163706 | Closed | historical reported defect — Maps and Collects. | 
-163716 | Active | historical reported defect — Interactive Dashboards. | 
+163716 | Closed | historical reported defect — Interactive Dashboards. | 
 163742 | Closed | historical reported defect — Other Features. | 
-163731 | Resolved | historical reported defect — Other Features. | 
-163744 | Resolved | historical reported defect — Other Features. | 
+163731 | New | historical reported defect — Other Features. | 
+163744 | Closed | historical reported defect — Other Features. | 
 163702 | Closed | historical reported defect — Interactive Dashboards. | 
 163704 | Closed | historical reported defect — Interactive Dashboards. | 
 163703 | New | historical reported defect — Security Roles and Permissions. | 
 163757 | New | historical reported defect — Reports and Exports. | 
-163700 | Active | historical reported defect — Navigation and Common UI. | 
+163700 | New | historical reported defect — Navigation and Common UI. | 
 158783 | Closed | historical reported defect — Maps and Collects. | 
 158736 | Closed | historical reported defect — Other Features. | 
 158720 | Closed | historical reported defect — Other Features. | 
@@ -15045,7 +15045,7 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 138282 | Closed | historical reported defect — Other Features (legacy). | 
 138096 | Closed | historical reported defect — Interactive Dashboards (legacy). | 
 138302 | Closed | historical reported defect — Other Features (legacy). | 
-138276 | Closed | historical reported defect — Reports and Exports (legacy). | 
+138276 | New | historical reported defect — Reports and Exports (legacy). | 
 138212 | Closed | historical reported defect — Maps and Collects (legacy). | 
 138213 | Closed | historical reported defect — Maps and Collects (legacy). | 
 138211 | Closed | historical reported defect — Maps and Collects (legacy). | 
@@ -32332,3 +32332,199 @@ Format: `ADO id | state | classification | reproduction/actual`. Bug symptoms ar
 1426 | Closed | historical reported defect — Other Features (legacy). | 
 1547 | Closed | historical reported defect — Other Features (legacy). | 
 1005 | Closed | historical reported defect — Other Features (legacy). | 
+164152 | New | historical reported defect — Navigation and Common UI. | 
+164153 | New | historical reported defect — Reports and Exports. | 
+164154 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164155 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164160 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164161 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164162 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164163 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164164 | New | historical reported defect — Other Features. | 
+164165 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164166 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164174 | New | historical reported defect — Other Features. | 
+164175 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164176 | New | historical reported defect — Broadcast Events 360 Reach. | 
+163997 | Closed | historical reported defect — Reports and Exports. | 
+163998 | Closed | historical reported defect — Reports and Exports. | 
+164101 | Closed | historical reported defect — Other Features. | 
+164113 | Closed | historical reported defect — Maps and Collects. | 
+164116 | Closed | historical reported defect — Maps and Collects. | 
+164117 | Closed | historical reported defect — Interactive Dashboards. | 
+164118 | Closed | historical reported defect — Maps and Collects. | 
+164119 | Closed | historical reported defect — Maps and Collects. | 
+164124 | New | historical reported defect — Security Roles and Permissions. | 
+164125 | New | historical reported defect — Devices and Integrations. | 
+164126 | New | historical reported defect — Maps and Collects. | 
+164127 | New | historical reported defect — Reports and Exports. | 
+164128 | New | historical reported defect — Maps and Collects. | 
+164134 | Closed | historical reported defect — Maps and Collects. | 
+164140 | New | historical reported defect — Interactive Dashboards. | 
+164141 | New | historical reported defect — Alerts and Rules. | 
+164147 | New | historical reported defect — Maps and Collects. | 
+164148 | New | historical reported defect — Interactive Dashboards. | 
+164149 | New | historical reported defect — Interactive Dashboards. | 
+164151 | New | historical reported defect — Maps and Collects. | 
+164048 | Closed | historical reported defect — Reports and Exports. | 
+164073 | New | historical reported defect — Devices and Integrations. | 
+164087 | Closed | historical reported defect — Maps and Collects. | 
+164090 | New | historical reported defect — Interactive Dashboards. | 
+164093 | Closed | historical reported defect — Maps and Collects. | 
+164094 | Closed | historical reported defect — Security Roles and Permissions. | 
+164095 | Closed | historical reported defect — Devices and Integrations. | 
+164098 | Closed | historical reported defect — Maps and Collects. | 
+164100 | Closed | historical reported defect — Interactive Dashboards. | 
+164102 | Closed | historical reported defect — Maps and Collects. | 
+164103 | Closed | historical reported defect — Maps and Collects. | 
+164104 | Closed | historical reported defect — Maps and Collects. | 
+164105 | New | historical reported defect — Other Features. | 
+164109 | Closed | historical reported defect — Alerts and Rules. | 
+164111 | New | historical reported defect — Devices and Integrations. | 
+164112 | New | historical reported defect — Devices and Integrations. | 
+164114 | New | historical reported defect — Alerts and Rules. | 
+164037 | Closed | historical reported defect — Maps and Collects. | 
+164046 | Closed | historical reported defect — Maps and Collects. | 
+164052 | Closed | historical reported defect — Reports and Exports. | 
+164053 | Closed | historical reported defect — Reports and Exports. | 
+164054 | Closed | historical reported defect — Reports and Exports. | 
+164055 | Closed | historical reported defect — Maps and Collects. | 
+164063 | New | historical reported defect — Devices and Integrations. | 
+164065 | Closed | historical reported defect — Maps and Collects. | 
+164066 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164067 | Closed | historical reported defect — Maps and Collects. | 
+164068 | Closed | historical reported defect — Maps and Collects. | 
+164075 | New | historical reported defect — Reports and Exports. | 
+164080 | New | historical reported defect — Broadcast Events 360 Reach. | 
+164081 | Closed | historical reported defect — Other Features. | 
+164082 | Closed | historical reported defect — Maps and Collects. | 
+163831 | Closed | historical reported defect — Maps and Collects. | 
+163946 | Closed | historical reported defect — Other Features. | 
+163949 | Closed | historical reported defect — Maps and Collects. | 
+163972 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163992 | Closed | historical reported defect — Other Features. | 
+163996 | New | historical reported defect — Broadcast Events 360 Reach. | 
+163999 | Closed | historical reported defect — Maps and Collects. | 
+164023 | Closed | historical reported defect — Other Features. | 
+164031 | Closed | historical reported defect — Reports and Exports. | 
+164035 | Closed | historical reported defect — Devices and Integrations. | 
+164036 | Closed | historical reported defect — Devices and Integrations. | 
+164039 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+164042 | Closed | historical reported defect — Other Features. | 
+164043 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+164047 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163865 | Closed | historical reported defect — Maps and Collects. | 
+163895 | Closed | historical reported defect — Other Features. | 
+163957 | Closed | historical reported defect — Reports and Exports. | 
+163963 | Closed | historical reported defect — Navigation and Common UI. | 
+163981 | Closed | historical reported defect — Other Features. | 
+163982 | Closed | historical reported defect — Reports and Exports. | 
+163990 | Closed | historical reported defect — Navigation and Common UI. | 
+163991 | Closed | historical reported defect — Maps and Collects. | 
+164020 | Closed | historical reported defect — Maps and Collects. | 
+164021 | Closed | historical reported defect — Reports and Exports. | 
+164030 | Closed | historical reported defect — Devices and Integrations. | 
+163968 | Closed | historical reported defect — Other Features. | 
+163980 | Closed | historical reported defect — Other Features. | 
+163738 | New | historical reported defect — Other Features. | 
+163925 | New | historical reported defect — Maps and Collects. | 
+163941 | New | historical reported defect — Alerts and Rules. | 
+163951 | New | historical reported defect — Other Features. | 
+163774 | Closed | historical reported defect — Devices and Integrations. | 
+163958 | Closed | historical reported defect — Maps and Collects. | 
+163961 | Closed | historical reported defect — Interactive Dashboards. | 
+163970 | Closed | historical reported defect — Maps and Collects. | 
+163973 | Closed | historical reported defect — Other Features. | 
+163978 | Closed | historical reported defect — Maps and Collects. | 
+163984 | Closed | historical reported defect — Maps and Collects. | 
+163985 | Closed | historical reported defect — Maps and Collects. | 
+163761 | Closed | historical reported defect — Maps and Collects. | 
+163772 | Closed | historical reported defect — Reports and Exports. | 
+163788 | Closed | historical reported defect — Security Roles and Permissions. | 
+163803 | Closed | historical reported defect — Interactive Dashboards. | 
+163826 | Closed | historical reported defect — Maps and Collects. | 
+163829 | Closed | historical reported defect — Interactive Dashboards. | 
+163833 | Closed | historical reported defect — Security Roles and Permissions. | 
+163836 | Closed | historical reported defect — Navigation and Common UI. | 
+163863 | Closed | historical reported defect — Security Roles and Permissions. | 
+163915 | Closed | historical reported defect — Maps and Collects. | 
+163928 | Closed | historical reported defect — Devices and Integrations. | 
+163929 | Closed | historical reported defect — Reports and Exports. | 
+163935 | Closed | historical reported defect — Maps and Collects. | 
+163948 | Closed | historical reported defect — Maps and Collects. | 
+163950 | Closed | historical reported defect — Reports and Exports. | 
+163962 | Closed | historical reported defect — Maps and Collects. | 
+163964 | Closed | historical reported defect — Other Features. | 
+163743 | Closed | historical reported defect — Maps and Collects. | 
+163745 | Closed | historical reported defect — Maps and Collects. | 
+163762 | Closed | historical reported defect — Alerts and Rules. | 
+163778 | Closed | historical reported defect — Maps and Collects. | 
+163784 | Closed | historical reported defect — Other Features. | 
+163797 | Closed | historical reported defect — Navigation and Common UI. | 
+163817 | Closed | historical reported defect — Security Roles and Permissions. | 
+163884 | Closed | historical reported defect — Maps and Collects. | 
+163886 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163893 | Closed | historical reported defect — Maps and Collects. | 
+163899 | Closed | historical reported defect — Maps and Collects. | 
+163900 | Closed | historical reported defect — Interactive Dashboards. | 
+163940 | Closed | historical reported defect — Alerts and Rules. | 
+163942 | Closed | historical reported defect — Other Features. | 
+163943 | Closed | historical reported defect — Maps and Collects. | 
+163944 | Closed | historical reported defect — Devices and Integrations. | 
+163952 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163717 | Closed | historical reported defect — Interactive Dashboards. | 
+163730 | Closed | historical reported defect — Navigation and Common UI. | 
+163814 | Closed | historical reported defect — Other Features. | 
+163818 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163819 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163856 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163868 | Closed | historical reported defect — Maps and Collects. | 
+163869 | Closed | historical reported defect — Reports and Exports. | 
+163878 | Closed | historical reported defect — Reports and Exports. | 
+163881 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163887 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163894 | Closed | historical reported defect — Other Features. | 
+163914 | Closed | historical reported defect — Maps and Collects. | 
+163916 | Closed | historical reported defect — Maps and Collects. | 
+163919 | Closed | historical reported defect — Maps and Collects. | 
+163938 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163808 | Closed | historical reported defect — Maps and Collects. | 
+163813 | Closed | historical reported defect — Maps and Collects. | 
+163815 | Closed | historical reported defect — Maps and Collects. | 
+163821 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163834 | Closed | historical reported defect — Maps and Collects. | 
+163835 | Closed | historical reported defect — Reports and Exports. | 
+163837 | Closed | historical reported defect — Maps and Collects. | 
+163838 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163841 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163842 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163853 | Closed | historical reported defect — Maps and Collects. | 
+163855 | Closed | historical reported defect — Other Features. | 
+163862 | Closed | historical reported defect — Maps and Collects. | 
+163866 | Closed | historical reported defect — Other Features. | 
+163867 | Closed | historical reported defect — Devices and Integrations. | 
+163870 | Closed | historical reported defect — Maps and Collects. | 
+163872 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163874 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163875 | Closed | historical reported defect — Maps and Collects. | 
+163876 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163879 | Closed | historical reported defect — Maps and Collects. | 
+163747 | Closed | historical reported defect — Interactive Dashboards. | 
+163760 | Closed | historical reported defect — Maps and Collects. | 
+163766 | Closed | historical reported defect — Devices and Integrations. | 
+163773 | Closed | historical reported defect — Devices and Integrations. | 
+163812 | Closed | historical reported defect — Devices and Integrations. | 
+163816 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163820 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163827 | Closed | historical reported defect — Maps and Collects. | 
+163840 | Closed | historical reported defect — Broadcast Events 360 Reach. | 
+163848 | Closed | historical reported defect — Security Roles and Permissions. | 
+163736 | Closed | historical reported defect — Other Features. | 
+163741 | Closed | historical reported defect — Other Features. | 
+163770 | Closed | historical reported defect — Other Features. | 
+163771 | Closed | historical reported defect — Maps and Collects. | 
+163776 | Closed | historical reported defect — Maps and Collects. | 
+163777 | Closed | historical reported defect — Maps and Collects. | 
+163785 | Closed | historical reported defect — Maps and Collects. | 
+163789 | Closed | historical reported defect — Maps and Collects. | 
+163798 | Closed | historical reported defect — Maps and Collects. | 

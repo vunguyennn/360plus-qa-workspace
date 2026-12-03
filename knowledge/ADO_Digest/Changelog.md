@@ -1,6 +1,122 @@
 # ADO digest changelog (newest first). Agent: read UNREVIEWED entries at session start, update Learned_Summary / Open_BA_Questions / Coverage / Defect_Patterns when relevant, then run kb_sync.ps1 -MarkReviewed.
 
-## 2026-11-18 09:19 - sync batch 551 (delta) (UNREVIEWED)
+## 2026-12-03 15:06 - sync batch 568 (delta) (reviewed)
+
+Totals:rules 1515 (0), bug records 32525 (+196), gaps 838 (0), dossiers 55274.
+
+Affected notes (49) - our knowledge files citing a changed ID; review only these:
+- 360Plus_Impacted_Areas_Map.md : 164073, 163772, 163697, 162236, 164165, 164166, 164176
+- Archive_Device_Log_UI_Notes.md : 159975
+- Audit_View_Page_UI_Notes.md : 161704, 160504
+- Broadcast_Event_UI_Notes.md : 163509, 163543, 161037, 163657, 163838, 163816, 163818, 163819, 163821, 163735
+- Broadcast_Manual_Decisions.md : 163818, 163819
+- Coverage_Matrix_Modules.md : 162329
+- Defect_Patterns.md : 163697, 163721, 162329, 163739, 163772, 163784, 163762, 163812, 162186, 163831, 163588, 163778 (+6)
+- Export_Project_Data_UI_Notes.md : 162308
+- Improved_Navigation_UI_Notes.md : 163803, 163829, 163788, 162186
+- INDEX.md : 160260, 161037, 162320
+- Interactive_Dashboards_UI_Notes.md : 160260, 163180
+- Manage_Devices_UI_Notes.md : 163423, 163812, 163571, 158151, 161090, 161114, 163061, 164073, 164111
+- Map_UI_Notes.md : 159971, 158091, 159785, 161358, 163831, 163815, 163588, 163778
+- Mistake_Log.md : 162331
+- Open_BA_Questions.md : 163391, 163392, 162331, 162049
+Watchlist: 57 items, 8 changed, 8 not in digest: 162298, 162299, 162302, 162352, 163164, 163530, 162345, 163678.
+- 163543 : New CHANGED from  - historical reported defect — Broadcast Events 360 Reach.
+- 163657 : New CHANGED from  - historical reported defect — Broadcast Events 360 Reach.
+- 163474 : New CHANGED from  - historical reported defect — Security Roles and Permissions.
+- 163697 : Closed CHANGED from Active - historical reported defect — Reports and Exports.
+- 163739 : Closed CHANGED from Active - historical reported defect — Maps and Collects.
+- 163808 : Closed NEW - historical reported defect — Maps and Collects.
+- 163838 : Closed NEW - historical reported defect — Broadcast Events 360 Reach.
+- 163818 : Closed NEW - historical reported defect — Broadcast Events 360 Reach.
+
+Dossiers with changed content (399; 0 more rewritten without change): 138276, 158091, 158151, 158627, 158785, 159096, 159785, 159971, 159975, 160090, 160114, 160260, 160411, 160504, 160619, 160733, 160817, 160828, 160876, 161008, 161016, 161037, 161090, 161114, 161358, 161501, 161510, 161688, 161698, 161704, 161800, 161878, 161989, 162011, 162049, 162072, 162181, 162186, 162195, 162236, 162308, 162320, 162329, 162331, 162375, 162376, 162377, 162378, 162433, 162652, 162727, 162747, 162848, 162849, 162850, 162994, 163061, 163180, 163307, 163315
+
+Bug state changes (57):
+- 138276 : Closed -> New - historical reported defect — Reports and Exports (legacy).
+- 158091 :  -> New - historical reported defect — Maps and Collects.
+- 158151 :  -> New - historical reported defect — Other Features.
+- 158627 :  -> New - historical reported defect — Devices and Integrations.
+- 158785 :  -> New - historical reported defect — Maps and Collects.
+- 159096 :  -> New - historical reported defect — Other Features.
+- 159785 :  -> New - historical reported defect — Maps and Collects.
+- 159971 :  -> New - historical reported defect — Alerts and Rules.
+- 160114 :  -> New - historical reported defect — Alerts and Rules.
+- 160411 :  -> New - historical reported defect — Interactive Dashboards.
+- 160504 :  -> New - historical reported defect — Maps and Collects.
+- 160817 :  -> New - historical reported defect — Devices and Integrations.
+- 160876 :  -> New - historical reported defect — Navigation and Common UI.
+- 161090 :  -> New - historical reported defect — Maps and Collects.
+- 161114 :  -> New - historical reported defect — Maps and Collects.
+- 161358 :  -> New - historical reported defect — Maps and Collects.
+- 161704 :  -> New - historical reported defect — Other Features.
+- 162181 :  -> New - historical reported defect — Reports and Exports.
+- 162186 :  -> New - historical reported defect — Security Roles and Permissions.
+- 162195 :  -> New - historical reported defect — Navigation and Common UI.
+- 162236 :  -> New - historical reported defect — Other Features.
+- 162308 :  -> New - historical reported defect — Reports and Exports.
+- 162652 :  -> New - historical reported defect — Maps and Collects.
+- 163061 :  -> Closed - historical reported defect — Other Features.
+- 163180 :  -> Closed - historical reported defect — Interactive Dashboards.
+- 163307 :  -> New - historical reported defect — Reports and Exports.
+- 163315 :  -> New - historical reported defect — Interactive Dashboards.
+- 163321 :  -> New - historical reported defect — Other Features.
+- 163390 :  -> New - historical reported defect — Interactive Dashboards.
+- 163423 :  -> Closed - historical reported defect — Other Features.
+- 163474 :  -> New - historical reported defect — Security Roles and Permissions.
+- 163477 :  -> Closed - historical reported defect — Maps and Collects.
+- 163509 :  -> New - historical reported defect — Broadcast Events 360 Reach.
+- 163543 :  -> New - historical reported defect — Broadcast Events 360 Reach.
+- 163544 : Resolved -> Closed - historical reported defect — Maps and Collects.
+- 163555 :  -> New - historical reported defect — Security Roles and Permissions.
+- 163571 :  -> Closed - historical reported defect — Other Features.
+- 163588 : Resolved -> Closed - historical reported defect — Maps and Collects.
+- 163609 : Active -> Closed - historical reported defect — Maps and Collects.
+- 163619 : Resolved -> Closed - historical reported defect — Interactive Dashboards.
+
+New bug records (196):
+- 163717 | Closed | historical reported defect — Interactive Dashboards.
+- 163730 | Closed | historical reported defect — Navigation and Common UI.
+- 163736 | Closed | historical reported defect — Other Features.
+- 163738 | New | historical reported defect — Other Features.
+- 163741 | Closed | historical reported defect — Other Features.
+- 163743 | Closed | historical reported defect — Maps and Collects.
+- 163745 | Closed | historical reported defect — Maps and Collects.
+- 163747 | Closed | historical reported defect — Interactive Dashboards.
+- 163760 | Closed | historical reported defect — Maps and Collects.
+- 163761 | Closed | historical reported defect — Maps and Collects.
+- 163762 | Closed | historical reported defect — Alerts and Rules.
+- 163766 | Closed | historical reported defect — Devices and Integrations.
+- 163770 | Closed | historical reported defect — Other Features.
+- 163771 | Closed | historical reported defect — Maps and Collects.
+- 163772 | Closed | historical reported defect — Reports and Exports.
+- 163773 | Closed | historical reported defect — Devices and Integrations.
+- 163774 | Closed | historical reported defect — Devices and Integrations.
+- 163776 | Closed | historical reported defect — Maps and Collects.
+- 163777 | Closed | historical reported defect — Maps and Collects.
+- 163778 | Closed | historical reported defect — Maps and Collects.
+- 163784 | Closed | historical reported defect — Other Features.
+- 163785 | Closed | historical reported defect — Maps and Collects.
+- 163788 | Closed | historical reported defect — Security Roles and Permissions.
+- 163789 | Closed | historical reported defect — Maps and Collects.
+- 163797 | Closed | historical reported defect — Navigation and Common UI.
+- 163798 | Closed | historical reported defect — Maps and Collects.
+- 163803 | Closed | historical reported defect — Interactive Dashboards.
+- 163808 | Closed | historical reported defect — Maps and Collects.
+- 163812 | Closed | historical reported defect — Devices and Integrations.
+- 163813 | Closed | historical reported defect — Maps and Collects.
+- 163814 | Closed | historical reported defect — Other Features.
+- 163815 | Closed | historical reported defect — Maps and Collects.
+- 163816 | Closed | historical reported defect — Broadcast Events 360 Reach.
+- 163817 | Closed | historical reported defect — Security Roles and Permissions.
+- 163818 | Closed | historical reported defect — Broadcast Events 360 Reach.
+- 163819 | Closed | historical reported defect — Broadcast Events 360 Reach.
+- 163820 | Closed | historical reported defect — Broadcast Events 360 Reach.
+- 163821 | Closed | historical reported defect — Broadcast Events 360 Reach.
+- 163826 | Closed | historical reported defect — Maps and Collects.
+- 163827 | Closed | historical reported defect — Maps and Collects.
+
+## 2026-11-18 09:19 - sync batch 551 (delta) (reviewed)
 
 Totals:rules 1515 (0), bug records 32329 (0), gaps 838 (0), dossiers 55020.
 

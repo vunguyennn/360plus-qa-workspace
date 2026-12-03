@@ -5,7 +5,7 @@ description: Cheap lookup of old or historical Azure DevOps work items (bug, tas
 
 # Old ADO ticket lookup (token-cheap)
 
-Index: `knowledge\ADO_Digest\Items_Index.tsv` (id, type, state, created, changed, title; 21,226 items). Tool: `bash knowledge/tools/ado_item_index.sh`.
+Index: `knowledge\ADO_Digest\Items_Index.tsv` (id, type, state, created, changed, title; about 55,000 items, grows with each sync). Tool: `bash knowledge/tools/ado_item_index.sh`.
 
 | Need | Command |
 |---|---|

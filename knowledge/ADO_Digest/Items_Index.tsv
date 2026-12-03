@@ -6003,7 +6003,7 @@
 21963	Task	Closed	2019-04-13	2019-04-16	AW360-1710  Update New Driver and Passenger Forms
 21965	Task	Closed	2019-04-15	2019-04-15	AW360-1700 Replace Dashboard, make sure new CSS is used
 21966	Task	Closed	2019-04-15	2019-04-15	AW360-1701 Journey Console Sidebar Menu Changes
-21967	Task	Closed	2019-04-15	2019-04-15	AW360-1702 Secondary Toolbar > Move Create Console into Actions Menu
+21967	Task	Closed	2019-04-15	2026-12-02	AW360-1702 Secondary Toolbar > Move Create Console into Actions Menu
 21968	Task	Closed	2019-04-15	2019-04-15	AW360-1703 Journeys > Click on Journey Tile > Should open Journey Detail on right
 21969	Task	Closed	2019-04-15	2019-04-15	AW360-1705 Show all actions in the table toolbar
 21970	Task	Closed	2019-04-15	2019-04-15	AW360-1706 Remove the Create Driver action in the Driver Scoreboard table
@@ -6021,7 +6021,7 @@
 21988	Bug	Closed	2019-04-15	2019-04-20	Lost header of grid after creating Driver, Passenger, Vehicle from welcome card
 21989	Bug	Closed	2019-04-15	2019-04-20	Lost image when edit Driver
 21990	Bug	Closed	2019-04-15	2019-04-20	Show welcome card when search, filter that haven't data on Driver, passenger, Vehicle list
-21991	Bug	Closed	2019-04-15	2019-04-20	Send App Invite is close when i click External this form
+21991	Bug	Closed	2019-04-15	2026-12-03	Send App Invite is close when i click External this form
 21992	Bug	Closed	2019-04-15	2019-04-20	Search passenger text don't like to prototype
 21993	Bug	Closed	2019-04-15	2019-04-20	Break UI after click filter in Fuel grid
 21994	Bug	Closed	2019-04-15	2019-04-20	Can create the same name of Vehicle
@@ -36216,7 +36216,7 @@
 138272	Test Case	Design	2023-09-19	2023-09-19	Users> Invite user> Detail form: Travel Coordinator role access User
 138273	Bug	Closed	2023-09-19	2023-09-20	Map marker is dot > Share live link device map> Not apply 
 138274	Test Case	Design	2023-09-19	2023-09-19	User> New user>Summary form: Camp Reception role
-138276	Bug	Closed	2023-09-19	2023-09-19	Project > Note > Select 2 note duplicate title > Export word or PDF  > Open file only show 1 file  
+138276	Bug	New	2023-09-19	2026-11-26	Project > Note > Select 2 note duplicate title > Export word or PDF  > Open file only show 1 file  
 138277	Test Case	Design	2023-09-19	2023-09-19	Settings> Companies> Checking allow deactive Other company
 138278	Test Case	Design	2023-09-19	2023-09-19	Settings> General> User Supervisors>  Linked to users and assigned to departments
 138279	Test Case	Design	2023-09-19	2023-09-19	Settings> General> User Supervisors>  Not linked to a user
@@ -50559,7 +50559,7 @@
 158081	Task	Closed	2026-03-31	2026-04-08	LOGS-899 PNG > TRF getting duplicated and Can't Recall/Approve
 158086	Bug	Closed		2026-06-09	Login Custom Project role > Assign to Team fails with infinite loading for custom Project role user across multiple teams
 158090	Bug	Closed		2026-05-11	FEMA Rule – Live link does not display FEMA information on map when triggered
-158091	Bug	New		2026-11-08	Map > List View > Smartphone Detail > Log > Export > Exported file is blank when hashing is enabled
+158091	Bug	New	2026-03-31	2026-11-22	Map > List View > Smartphone Detail > Log > Export > Exported file is blank when hashing is enabled
 158096	User Story	Closed	2026-04-01	2026-04-07	KVD-1197 Audit Logs > Page Loads
 158097	User Story	Closed	2026-04-01	2026-04-07	KVD-1198 Workspace Settings > Data Retention > Smartphone/Watch Files
 158098	User Story	Closed	2026-04-01	2026-04-07	KVS-1199 Map > Annotations > Image Overlay
@@ -50596,7 +50596,7 @@
 158143	Bug	Closed	2026-04-02	2026-04-08	User Detail / Subsite > Member – Default roles (Owner, Editor, Viewer) not available when adding member
 158144	Bug	Closed		2026-05-15	Subsite > Member – Added role not displayed in member list after saving
 158150	Task	Closed	2026-04-02	2026-04-03	Perform Smoke Test of R4.6.1 on 360aware.io
-158151	Bug	New	2026-04-03	2026-10-26	PLUS-4645 EdgeVis Camera > PTZ controls not working
+158151	Bug	New	2026-04-03	2026-11-22	PLUS-4645 EdgeVis Camera > PTZ controls not working
 158152	Bug	Closed	2026-04-03	2026-04-14	Report Device Forward > Device Name and Device Icon columns should be frozen
 158153	User Story	Closed	2026-04-03	2026-06-03	PLUS-4724 Map Elements > [Map Element] > Attach Files
 158154	Task	Closed	2026-04-03	2026-04-16	PLUS-4729 [Mockup] Map Elements > [Map Element] > Attach Files
@@ -50946,7 +50946,7 @@
 158620	Task	Closed		2026-06-10	PLUS-4835 Manage > Devices > [Device w/ CP14 App] > Features > Automatic Collects on Calls - BE
 158622	Bug	Closed	2026-04-28	2026-05-05	Map > Layers > Saved bookmark does not restore selected overlay checkbox states
 158626	Bug	Closed	2026-04-28	2026-05-05	Settings > Security Roles: User without Devices permission can access Devices list via Recently Visited
-158627	Bug	New		2026-11-08	[Note] Device Detail – Stream button not updated (not turning red) when streaming is started from mobile app
+158627	Bug	New	2026-04-28	2026-11-22	[Note] Device Detail – Stream button not updated (not turning red) when streaming is started from mobile app
 158628	Bug	Closed	2026-04-28	2026-05-05	Map > Layers > Overption “FEMA” should be hidden after removing key from Global Settings
 158629	Bug	Closed	2026-04-28	2026-04-29	Dashboard > Playback Mode opened from Dashboard does not display location data on the map
 158631	Bug	Closed	2026-04-28	2026-05-04	Manage Map Element – Annotation Detail missing Name
@@ -51083,7 +51083,7 @@
 158782	Task	Closed		2026-05-12	REST API > Task 158465: PLUS-4802 Portal > Reports > User Details - BE
 158783	Bug	Closed	2026-05-07	2026-05-08	Map > Layers > Share Map Live Link > System Layers (except FEMA) are not displayed in Map Live Link
 158784	Bug	Closed		2026-06-05	Share Live Link > Search and Select User / AD Group > Showing loading icon until hovering on the selected user or clicking anywhere
-158785	Bug	New		2026-11-08	[Sometimes] Chat panel sometimes does not navigate to device user's chat thread from Map
+158785	Bug	New	2026-05-07	2026-11-22	[Sometimes] Chat panel sometimes does not navigate to device user's chat thread from Map
 158787	Bug	Closed		2026-05-08	Map > Control Panel > Clears Bookmarks > Clears active overlays
 158788	Bug	Closed		2026-05-11	Device Tracker widget > "Open in New" >  does not display map and breaks UI
 158789	Bug	Closed		2026-05-18	Alert Center > Alert Detail > Live Map > Extra empty space displayed below
@@ -51354,7 +51354,7 @@
 159093	Bug	Closed		2026-05-21	Project > Warrants > Warrant List: Target column values are not displayed in alphabetical order
 159094	Task	Closed		2026-05-26	PLUS-4984 RCMP> Office Admin role is being displayed as "Team Admin"
 159095	Task	Closed		2026-05-27	PLUS-4985 360 Collect > Devices > Person Details > Remove Expansion Panel
-159096	Bug	New		2026-11-08	[Note bug] AD Sync – Deleted AD users are automatically re-added after “Sync Now”
+159096	Bug	New	2026-05-20	2026-11-22	[Note bug] AD Sync – Deleted AD users are automatically re-added after “Sync Now”
 159097	Task	Closed		2026-07-24	PLUS-4726, PLUS-4776, PLUS-4695 > REST API > PDF Template
 159098	Bug	Closed		2026-05-20	Audit Log > Export > export data displays incorrectly in CSV/Excel file
 159099	Bug	Closed		2026-06-05	Map – FEMA popup should hide loading bar
@@ -51900,7 +51900,7 @@
 159782	Bug	Closed		2026-06-15	LBS Tracker > Estimated Device Icon = CCTV Camera breaks marker UI
 159783	Bug	Closed	2026-06-08	2026-06-10	Project > Files > PDF Form Type > Download PDF Form: Downloaded PDF does not contain editable form fields
 159784	Bug	Closed		2026-06-10	Map > Annotation > Sequential Number should re-count when marker color is changed
-159785	Bug	New		2026-11-08	Map > Annotation Mode > Sticky Note moves to incorrect position or disappears after moving multiple times
+159785	Bug	New	2026-06-08	2026-11-22	Map > Annotation Mode > Sticky Note moves to incorrect position or disappears after moving multiple times
 159786	Bug	Closed	2026-06-08	2026-06-09	Project > Files > PDF Form Files > Continue > Download: Downloaded file is not hashed when hashing is enabled
 159787	Bug	Closed		2026-06-09	Map > Annotation Mode > Closing Sticky Note dialog with ESC causes map cursor to disappear
 159791	Bug	Closed		2026-06-09	Main Reports > Events > Event filter state is not retained when Unselect all Events
@@ -52043,11 +52043,11 @@
 159968	Bug	Closed		2026-06-15	Alert Center/ Project > Info/ Action Alert > Exported Excel header displays UTC+0 instead of user's UTC offset
 159969	Bug	Closed		2026-06-12	Alert Center/ Project > Info/ Action Alert > Exported Excel, CSV > Open file: Day column in exported Excel/CSV does not match web data
 159970	Bug	Closed		2026-06-15	Map Element> Move Map Element > Search in dialog returns server error when keyword contains "#" character
-159971	Bug	New		2026-11-08	[RF workspace] Action alert list not show data
+159971	Bug	New	2026-06-12	2026-11-22	[RF workspace] Action alert list not show data
 159972	Bug	Closed		2026-08-13	[RF workspace] Info Alerts / Action Alerts should not include PLUS-5124 functionality
 159973	Task	Closed		2026-06-23	PLUS-5205 SRA > Web > Manage > Devices > [CP04 Device] > Config > Features > Streaming Protocol
 159974	Task	Closed		2026-06-23	PLUS-5206 SRA > Web > Manage > Devices > [CP05 Device] > Config > Features > Streaming Protocol
-159975	User Story	Active		2026-11-08	PLUS-5155 Plus Web Bugs V5.0
+159975	User Story	Active	2026-06-13	2026-11-22	PLUS-5155 Plus Web Bugs V5.0
 159976	Bug	Closed		2026-07-28	PLUS-5210  Device Overview > Display Attributes > Selecting duration with many values causes site lag and console errors
 159977	Bug	Closed		2026-06-15	Alert Center / Project Alerts – Filter panel should display only one scrollbar
 159978	Bug	Closed		2026-06-15	Alert Center – Device location is not updated on map when opened from Geofence alert
@@ -52135,7 +52135,7 @@
 160086	Bug	Closed		2026-06-22	[Some Time ]Alert Center / Project Alerts – Boundary Coordinates and Boundary Radius show blank for FEMA Enter alerts
 160087	Bug	Closed		2026-07-24	[French] Settings > File Templates > Several labels and messages are not translated
 160088	Bug	Closed		2026-06-25	[Workspace Protect] Project – Step 2 Access does not display data when creating a device
-160090	User Story	Active	2026-06-22	2026-11-10	Implement Automation 360 Plus Integration
+160090	User Story	Active	2026-06-22	2026-11-22	Implement Automation 360 Plus Integration
 160091	Bug	Closed		2026-06-22	Alert Center / Project Info Alerts – Hidden Boundary columns are still displayed in the grid
 160092	Bug	Closed		2026-06-22	Project Action Alerts – No data displayed when workspace uses default column configuration
 160093	Bug	Closed		2026-07-31	Reports & Analytics > History: "No devices selected" message is displayed when it should be hidden
@@ -52151,7 +52151,7 @@
 160110	Task	Closed		2026-06-30	PLUS-5250 Create Recommended System Prompt Library for 360 Plus AI Chatbot
 160111	Bug	Closed		2026-07-24	[French] Security in User detail, Member/AD Groups tab in Site/Subsite/Team/Project > Default role names (Admin, Owner, Editor, Viewer) are not translated
 160113	Bug	Closed		2026-06-26	Portal> KAI Chatbot>GetOrg returns duplicate items
-160114	Bug	New		2026-11-08	[French] Project/Subsite > Rules > Rule List > Condition column values are not translated
+160114	Bug	New	2026-06-23	2026-11-22	[French] Project/Subsite > Rules > Rule List > Condition column values are not translated
 160115	User Story	Closed	2026-06-23	2026-06-23	KVD-1297 Settings > Security Roles > - Evaluate Permissions for Server IP and Server Port Visibility
 160116	User Story	Closed		2026-06-23	KVD-1210 360° > Improved Navigation
 160117	User Story	Closed	2026-06-23	2026-06-23	KVD-1300 Security Roles > Device Sections
@@ -52249,7 +52249,7 @@
 160255	Task	Closed	2026-06-28	2026-09-15	PLUS-5012 Audit Trails > Record Management > Device Log Archive
 160256	Task	Closed	2026-06-28	2026-09-15	PLUS-5279 Manage > Devices > [Device] > Log > Device Log Archive Mockup
 160257	Task	Closed	2026-06-28	2026-09-17	PLUS-5013 Manage > Devices > [Device] > Log > Device Log Archive
-160260	User Story	Active	2026-06-28	2026-10-26	PLUS-4884  R5.0 > Dashboards > [Dashboard] > Interactive Dashboards
+160260	User Story	Closed	2026-06-28	2026-11-20	PLUS-4884  R5.0 > Dashboards > [Dashboard] > Interactive Dashboards
 160261	Task	Closed	2026-06-28	2026-10-29	PLUS-5263 Dashboards > Interactive Dashboards > Mockup Refinement
 160262	User Story	Closed		2026-07-15	PLUS-5293 R4.7 Application Certifications
 160263	Task	Closed		2026-07-09	PLUS-5294 Certify R4.7 for 360 Plus Application
@@ -52347,7 +52347,7 @@
 160408	Bug	Closed	2026-07-03	2026-07-03	Dashboard > C2 Widget (Milestone Camera) – Incorrect empty-state message when no Collects are available
 160409	Bug	Closed		2026-07-03	Archived device with an assigned Target redirects to User Profile and returns Access Denied when editing the device name
 160410	Bug	Closed		2026-07-03	Targets > New Target > Personal tab defaults to cm/kg instead of ft/in and lbs
-160411	Bug	New		2026-11-08	[DEMO] Project Viewer role > Project > Controller > Opening another Action Alert redirects to User Overview
+160411	Bug	New	2026-07-03	2026-11-22	[DEMO] Project Viewer role > Project > Controller > Opening another Action Alert redirects to User Overview
 160413	Bug	Closed		2026-07-20	Audit Log – Create and Move actions for Milestone cameras are not recorded
 160416	Bug	Closed	2026-07-03	2026-07-17	Subsite/Project> Dashboard > "New Dashboard" button is displayed for users with View permission only
 160417	Bug	Closed		2026-07-20	Milestone Camera – Delete Collect returns 400 Bad Request in C2 Widget and does not refresh the Latest Collect list
@@ -52388,7 +52388,7 @@
 160499	Bug	Closed		2026-07-09	PLUS-5361 Main Collects > Collect grid takes around 20 seconds to load with 3,000 collects when Access Control is set to Teams & Projects
 160501	Bug	Closed		2026-07-21	Project Controller > Device widget > Live Tracking command is not displayed after the device stops reporting locations for 5 minutes
 160503	Bug	Closed		2026-07-10	PLUS-5363 Create/Edit Rule – Activity notification does not play the configured audio when the rule is triggered
-160504	Bug	New		2026-11-08	Audit Logs > Annotation > Creating an annotation generates duplicate audit log entries
+160504	Bug	New	2026-07-08	2026-11-22	Audit Logs > Annotation > Creating an annotation generates duplicate audit log entries
 160505	Bug	Closed		2026-07-20	Project Controller > List View > Device MGRS value is truncated at certain screen resolutions
 160506	Bug	Closed		2026-07-20	Alert Center – Recipient Name column is blank when Email notifications are disabled
 160508	Task	Closed		2026-07-09	PLUS-5356 R4.7 360aware.io > Post-Deployment Hotfix
@@ -52429,7 +52429,7 @@
 160612	User Story	Closed		2026-07-14	KVD-1315 Workspace Settings > Timezone
 160614	Bug	Closed		2026-07-21	Portal > KAI Chatbot > Status label is not displayed after the initial setup of a new environment.
 160618	Bug	Closed		2026-07-21	Tracker > Command Queue > Sometimes, The “Download available in activity feed” snackbar still show when Hashing is OFF
-160619	User Story	Active		2026-11-08	PLUS-5413 Plus Web Tasks V5.0
+160619	User Story	Closed	2026-07-14	2026-11-26	PLUS-5413 Plus Web Tasks V5.0
 160621	Task	Closed	2026-07-14	2026-10-08	Improve collect list performance by lazy-loading thumbnails and avoiding full main map loading
 160625	Bug	Closed		2026-07-31	Project Controller > Stream Audio/Video > Stop Audio/Video command does not update the device widget in List View
 160629	Task	Closed		2026-07-17	PLUS-5386 TPS > Verified Email Status Resets to Pending After Mobile Number Is Added to User Account
@@ -52481,7 +52481,7 @@
 160730	Task	Closed		2026-08-30	Upgrade to angular 20
 160731	Task	Closed		2026-10-01	Re-test controls in 360 aware
 160732	Bug	Closed		2026-09-03	The UI not the same font, size, color
-160733	Task	Resolved		2026-11-08	Re-test controls in Exxon
+160733	Task	Closed	2026-07-20	2026-11-20	Re-test controls in Exxon
 160734	Bug	Closed		2026-07-21	User has permission to view User Profiles> Clicking a User Name in Action Alert/Info Alert Comments Redirects to Home Page Before Opening User Profile
 160735	Bug	Closed		2026-07-22	Some pages > Unnecessary blank area is displayed at the bottom of Settings pages
 160736	Bug	Closed		2026-07-31	Insights & KPIs > Alert widgets > Chart axes are not displayed
@@ -52552,7 +52552,7 @@
 160812	Bug	Closed		2026-07-24	REST API> Alert Filter APIs Return 200 OK and Full Data When X-Sev2-AlertType Is Empty or Invalid
 160814	Bug	Closed		2026-07-24	REST API> Alert Filter APIs Return 200 OK When X-Sev2-ProjectId Is Invalid or Belongs to Another Workspace
 160816	Bug	Closed	2026-07-22	2026-07-23	Map / Dashboard / Controller > Device Details > Person Details > Choose Image and Clear buttons overlap
-160817	Bug	New		2026-11-08	Device > Device lists Summary card icon overlaps the card border when the device count is large
+160817	Bug	New	2026-07-22	2026-11-22	Device > Device lists Summary card icon overlaps the card border when the device count is large
 160818	Bug	Closed		2026-07-24	REST API> Export Alert API Returns 200 OK for Invalid or Cross-Workspace Project ID
 160819	Bug	Closed		2026-07-24	REST API> Export Alert API Returns 200 OK for Invalid or Cross-Workspace Target IDs
 160820	Bug	Closed		2026-07-23	Chat Panel / Activity Panel > Excessive spacing between list items
@@ -52562,7 +52562,7 @@
 160824	Bug	Closed		2026-07-31	Search box background color is incorrect
 160826	Bug	Closed		2026-07-22	Portal > Global Settings > Trackers > Edit Tracker > Project/Subsite dropdown remains disabled after re-enabling Auto Add
 160827	Bug	Closed		2026-07-22	Portal > Global Settings > Trackers > Edit Tracker > Auto Add > Inactive projects are displayed in the Project/Subsite list
-160828	User Story	Active	2026-07-22	2026-11-10	LOGS-904 R4.7  Logistics Production Support
+160828	User Story	Active	2026-07-22	2026-11-22	LOGS-904 R4.7  Logistics Production Support
 160829	Task	Closed		2026-07-28	PLUS-5327 RCMP > Google Maps API errors
 160830	Bug	Closed		2026-07-23	Device List – Share Live Link for Milestone camera returns 400 Bad Request
 160831	Bug	Closed		2026-07-24	Custom Subsite Role – Archiving a device returns an error and redirects to User Details
@@ -52602,7 +52602,7 @@
 160873	Bug	Closed		2026-07-24	Clock in Toolbar Sometimes Displays Incorrect UTC Offset When DST Is Enabled
 160874	Bug	Closed		2026-07-24	Collects > Map/Split View > Collects Not Displayed on Map
 160875	Task	Closed		2026-07-30	Replace AutoMapper with Manual .NET Mapping in Backend (4.7.1)
-160876	Bug	New		2026-11-08	360 Plus > Mobile User Manual > UI appears shrunk
+160876	Bug	New	2026-07-23	2026-11-22	360 Plus > Mobile User Manual > UI appears shrunk
 160877	Bug	Closed		2026-07-29	Spaces > Teams > Unable to delete a team
 160878	Bug	Closed	2026-07-23	2026-07-27	Custom Role (Device Command – All Permissions) – Take Photo and Record buttons are missing in Live Camera
 160879	Bug	Closed	2026-07-23	2026-07-29	Controller > Control Panel > Dashboard bookmarks are incorrectly displayed in the Bookmark list
@@ -52715,12 +52715,12 @@
 161005	Task	Closed	2026-07-31	2026-09-10	PLUS-5167 Portal > Workspaces > [Workspace] > Configuration > Workspace Add-ons > 360° Reach
 161006	User Story	Closed	2026-07-31	2026-10-31	PLUS-5164 R5.0 > 360° Reach > Portal > Global Settings > Licensing
 161007	Task	Closed	2026-07-31	2026-10-30	PLUS-5165 Portal > Global Settings > Licensing > 360° Reach
-161008	User Story	Closed	2026-07-31	2026-10-15	PLUS-5047 R5.0 360° Reach > Settings > Templates > Broadcasts
+161008	User Story	Closed	2026-07-31	2026-11-19	PLUS-5047 R5.0 360° Reach > Settings > Templates > Broadcasts
 161009	Task	Closed	2026-07-31	2026-10-05	PLUS-5524 Settings > Templates > Broadcast Events > Create/Edit > Mockup
 161010	Task	Closed	2026-07-31	2026-10-13	PLUS-5169 Settings > Templates > Broadcast Events > Create/Edit
 161011	Task	Closed	2026-07-31	2026-09-16	PLUS-5168 Settings > Templates > Broadcast List
 161014	User Story	Closed	2026-07-31	2026-08-02	KVD-1341 Security Roles > Device Commands
-161016	User Story	Active		2026-11-08	LOGS-XXXX LOGS Web Bugs V5.0
+161016	User Story	Active	2026-07-31	2026-11-22	LOGS-XXXX LOGS Web Bugs V5.0
 161017	Bug	Closed		2026-08-10	Create Ride/ Update Status> Pickup Date/Time and Request Date/Time display incorrect time when Daylight Savings is disabled
 161019	Bug	Closed		2026-09-10	Travel Request > Quick Actions buttons are displayed with incorrect background colors
 161024	User Story	Closed	2026-07-31	2026-09-17	PLUS - 5544 ATLAS-P2-02 — Bounded Synchronous History Tool
@@ -52736,7 +52736,7 @@
 161034	Bug	Closed		2026-08-03	Alert Center – Update search placeholder to include Rule Name
 161035	Bug	Closed		2026-08-03	PLUS-5500 RCMP> Device Request Tracking Fails
 161036	Bug	Closed		2026-08-03	Landguard Devices > Update live tracking menu
-161037	User Story	Active	2026-08-02	2026-10-31	PLUS-5207 R5.0 > 360° Reach > Broadcast Events
+161037	User Story	Closed	2026-08-02	2026-11-19	PLUS-5207 R5.0 > 360° Reach > Broadcast Events
 161038	Task	Closed	2026-08-02	2026-10-12	PLUS-5542 Broadcast Events Create/Edit > Details > Mockup
 161039	Task	Closed	2026-08-02	2026-10-15	PLUS-5208 Broadcast Events List
 161040	Task	Closed	2026-08-02	2026-10-14	PLUS-5209 Broadcast Events Create/Edit > Details
@@ -52781,7 +52781,7 @@
 161087	Bug	Closed		2026-09-17	UI > Missing icons on the left navigation menu of the Index and Settings pages
 161088	Bug	Closed		2026-08-05	Rule Email/SMS Notification – Latitude/Longitude should be displayed with 6 decimal places
 161089	Bug	Closed		2026-09-10	Setting > Overview page can only be accessed once
-161090	Bug	New	2026-08-04	2026-10-26	RTMP Camera > Take Photo > Live stream stops unexpectedly
+161090	Bug	New	2026-08-04	2026-11-22	RTMP Camera > Take Photo > Live stream stops unexpectedly
 161091	Bug	Closed		2026-08-05	RTMP Camera > Take Photo > Captured photo timestamp is in the future
 161092	Bug	Closed		2026-08-04	Action Alert / Info Alert > Rule Name filter > Search does not support the Project/Subsite name displayed in parentheses
 161093	Bug	Closed		2026-08-04	Projects > Alerts > Filter panel fields are not sorted alphabetically
@@ -52800,7 +52800,7 @@
 161111	Task	Closed		2026-08-07	PLUS-5587 SRA Workspace > 360° Plus Smartwatch > Config > Features > Collects - BE
 161112	Bug	Closed		2026-10-07	Alert email is not received after the device triggers the rule
 161113	Bug	Closed		2026-09-04	Alert Center> Info Alerts/ Action Alert > Rule Name values are not displayed in the Alerts table
-161114	Bug	New	2026-08-05	2026-10-26	RTMP Camera > Start/Stop Recording > Recording in created Collect does not match the actual Start/Stop time
+161114	Bug	New	2026-08-05	2026-11-22	RTMP Camera > Start/Stop Recording > Recording in created Collect does not match the actual Start/Stop time
 161115	Bug	Closed		2026-08-13	RTMP Camera > WebRTC enabled > Live stream latency is 3–5 seconds higher than RTMPS
 161117	Bug	Closed		2026-09-04	Project > Action Alerts: Missing “Info Alerts / Action Alerts” tabs and extra empty space when there is no data
 161118	Bug	Closed		2026-09-15	Project> Action Alerts / Info Alerts: Scrollbar should not appear and description text should be removed in the no-data state
@@ -52981,7 +52981,7 @@
 161354	Task	Closed		2026-08-26	PLUS-5671 SRA - Certify R4.7.1 on 360awaredemo.com
 161355	Task	Closed		2026-08-26	PLUS-5672 360 Logistics- Certify R4.7.1 on 360awaredemo.com
 161356	Bug	Closed		2026-08-19	Collect > List View > Audio/Video Stream displays black thumbnail while streaming
-161358	Bug	New		2026-11-08	Map > Base map > Selected Base Maps Are Not Displayed on Map
+161358	Bug	New	2026-08-18	2026-11-22	Map > Base map > Selected Base Maps Are Not Displayed on Map
 161359	Bug	Closed		2026-08-18	Device > Quick Action > Reports page does not automatically apply the Device and Date filters
 161360	Bug	Closed		2026-08-18	SRA > Workspace Settings > Templates > Devices > 360° Plus Mobile Template > Remove "Check-in" feature
 161361	Task	Closed		2026-09-08	PLUS-5675 WIP - Improved Navigation - Contextual Submenu Responsive Layout
@@ -53077,7 +53077,7 @@
 161498	Bug	Closed		2026-09-07	5.0 UI > Primary Toolbar > Favorites from 4.7.1 are missing icons in 5.0
 161499	Bug	Closed		2026-09-23	[Site Custom Role] Reports&Analytics >Breadcrumb is not displayed on Map Report although report data is available in the list
 161500	Task	Closed		2026-09-08	PLUS-5754 WIP - Improved Navigation - Contextual Submenu Destination Behavior
-161501	Task	Resolved	2026-08-24	2026-11-09	PLUS-5753 Portal > Global Settings > Trackers > Wireless Network Drone Renamed
+161501	Task	Closed	2026-08-24	2026-11-16	PLUS-5753 Portal > Global Settings > Trackers > Wireless Network Drone Renamed
 161502	User Story	Closed	2026-08-24	2026-08-25	KVD-1376 360 Plus Web > Manage > Devices > [Device] > Command > Make Visible for Archived, Inactive, & Deleted Devices
 161503	Bug	Closed		2026-09-07	SRA > Move Device > Target field does not use customized Target name
 161504	Bug	Closed		2026-08-29	New Google API Keys > Share Live Link > Map is displayed in gray with a valid Google API key
@@ -53085,7 +53085,7 @@
 161506	Bug	Closed		2026-09-07	Map > Landguard B601 RF > Clear/Delete Heatmap > Endpoint returns HTTP 500
 161507	Task	Closed	2026-08-25	2026-10-15	PLUS-5766 License Manager > 360° Reach > Generate Environment License Key
 161508	Task	Closed	2026-08-25	2026-10-29	PLUS-5768 360° Reach > Validate Environment License and Workspace Enablement
-161510	User Story	Active		2026-11-08	PLUS-5744 Production Support Tasks for R4.7.1
+161510	User Story	Active	2026-08-25	2026-11-22	PLUS-5744 Production Support Tasks for R4.7.1
 161511	Task	Closed		2026-10-16	PLUS-5765 AFP>Issues using CheckExistItems API to search against custom fields in Target
 161512	Task	Closed		2026-08-26	Merge R5.0 Branches to Master and Deploy to 360awareqa.com
 161513	Task	Closed		2026-08-26	Merge R5.0 Branches to Master and Deploy to 360awareqa.com - BE
@@ -53238,17 +53238,17 @@
 161683	Task	Closed	2026-09-01	2026-10-29	PLUS-5803 Dashboards > Interactive Dashboards > Access & Assignment
 161685	User Story	Closed		2026-09-03	KVD-1416 360º UTP > Map > Annotate > ANZCTC Icon Set
 161686	User Story	Closed		2026-09-03	KVD-1417 360º Plus > Map > Annotate > Enhanced Pen Capabilities
-161688	Task	Active		2026-11-08	PLUS-5808 RCMP> Playback Settings bug
+161688	Task	Closed	2026-09-02	2026-11-18	PLUS-5808 RCMP> Playback Settings bug
 161689	Bug	Closed		2026-09-09	Favorites > Settings pages under level 1 do not display the correct name after being added to Favorites
 161692	Bug	Closed		2026-09-03	PLUS-5811 Web User Management > Can't create new users
 161693	Bug	Closed		2026-09-04	Audit Logs > View Page > Duplicate audit record created when returning to a main menu with a previously selected submenu
 161696	Bug	Closed		2026-09-04	Audit Logs > View Page > Playback page creates duplicate audit records
-161698	User Story	Closed	2026-09-03	2026-10-20	PLUS-5817  R5.0 > 360° Reach >  SMS & Email Link > Event Response
+161698	User Story	Closed	2026-09-03	2026-11-19	PLUS-5817  R5.0 > 360° Reach >  SMS & Email Link > Event Response
 161699	Task	Closed		2026-10-20	PLUS-5818 SMS & Email Link > Event Response webpage
 161701	Task	Closed		2026-09-16	LOGS-906 Error on TRF Recall Workflow
 161702	Task	Closed		2026-09-16	LOGS-907 TRF Not Automatically Creating Rides
 161703	Bug	Closed		2026-09-04	Settings > Templates > File Templates option is missing
-161704	Bug	New	2026-09-03	2026-10-26	[Note] Audit Logs > View Page > Create Task List page is not recorded
+161704	Bug	New	2026-09-03	2026-11-22	[Note] Audit Logs > View Page > Create Task List page is not recorded
 161705	Bug	Closed		2026-09-10	Device Details > Log > New Incoming Log > Status value is blank until page refresh
 161709	Bug	Closed		2026-09-03	Device Details > Log > New Incoming Log > Cannot bulk select new incoming logs
 161710	Bug	Closed		2026-09-09	SRA Workspace > Main Toolbar > Content is pushed outside the section
@@ -53328,6 +53328,7 @@
 161797	Task	Closed		2026-09-15	Implement automated test cases for the Subsite>Rule tab
 161798	Task	Closed		2026-09-17	Implement automated test cases for the Subsite>AD Group tab
 161799	Task	Closed		2026-09-15	Implement automated test cases for the Subsite>Member tab
+161800	Task	Resolved	2026-09-08	2026-11-22	Implement automated test cases for the Subsite>Dashboard tab
 161802	Bug	Closed		2026-10-01	[SRA] Setting > General > Date & Time > Unsupported new Date Format options are displayed
 161803	Bug	Closed		2026-09-09	Device Details > Log > Show/Hide Column button should be removed
 161806	Bug	Closed		2026-09-09	Settings > Templates > Export Templates > Create > Formats > Export formats are selected by default
@@ -53387,7 +53388,7 @@
 161869	Task	Closed		2026-10-09	PLUS-5830 360º Web Plus > Map > Annotate > Pen > Enhanced Features
 161876	Task	Closed		2026-10-09	PLUS-5833 Annotations > Pen > Enhancement Mockup - Copy
 161877	Bug	Closed		2026-09-25	Projects > Rules > Trigger > Note Submitted > Duplicate Note Submitted rule should not be created
-161878	User Story	Closed		2026-11-06	PLUS-5825 R5.0 > 360º UTP > Map > Annotate > ANZCTC Icon Set
+161878	User Story	Closed	2026-09-09	2026-11-26	PLUS-5825 R5.0 > 360º UTP > Map > Annotate > ANZCTC Icon Set
 161879	Task	Closed		2026-10-20	PLUS-5826 360º Plus Web > [UTP Workspace] > Map > Annotate > ANZCTC Icon Set
 161880	Task	Closed		2026-10-20	PLUS-5834 360º Plus > Annotations > ANZCTC Icon Set Mockup
 161886	Bug	Closed		2026-09-11	Alert Center > Info Alerts > Note Submitted header filter is missing
@@ -53486,7 +53487,7 @@
 161986	Task	Closed	2026-09-12	2026-10-06	PLUS-5875 Broadcast Events List > Change Order (1)
 161987	User Story	Closed		2026-09-20	PLUS-5785 Portal > Workspaces > [Workspace] > Configuration > Demo > Enable Push-to-Talk
 161988	Task	Closed		2026-09-18	PLUS-5787 Portal > Workspaces > [Workspace] > Configuration > Demo > Enable Push-to-Talk
-161989	User Story	Active	2026-09-13	2026-11-01	PLUS-5876 360 Ask > ATLAS-P3-01 - Ask ATLAS Phase 3 Exploration
+161989	User Story	Active	2026-09-13	2026-11-22	PLUS-5876 360 Ask > ATLAS-P3-01 - Ask ATLAS Phase 3 Exploration
 161990	Task	Closed		2026-09-18	PLUS-5787 Portal > Workspaces > [Workspace] > Configuration > Demo > Enable Push-to-Talk - BE
 161991	Bug	Closed		2026-09-15	SRA Workspace > Projects > Rules > Note Submitted trigger should be removed
 161992	Task	Closed	2026-09-14	2026-10-12	Create Mockup for Broadcast Event Email Template
@@ -53508,7 +53509,7 @@
 162008	Bug	Closed		2026-09-15	Export Project Data > Preview > Banner is not displayed when navigating directly to Preview step
 162009	Bug	Closed	2026-09-14	2026-09-15	Workspace Settings > Templates > Broadcasts > Step 2 > Incorrect label for Activity & Push Notification
 162010	Bug	Closed		2026-09-16	Export Project Data > Reports > Specific Device > Incorrect empty data warning for selected Date Range
-162011	User Story	Active	2026-09-14	2026-11-01	PLUS-5877 360 Ask > ATLAS-P3-02 - Secure Resource Transfer and Retrieval
+162011	User Story	Active	2026-09-14	2026-11-22	PLUS-5877 360 Ask > ATLAS-P3-02 - Secure Resource Transfer and Retrieval
 162012	Task	Closed		2026-09-20	PLUS-5879 AFP – Request for Updated 360° Plus REST API Guide
 162016	Bug	Closed		2026-09-16	Project > Project Detail > Export project data > Export csv file date fields do not follow configured Workspace Date Format
 162017	Bug	Closed		2026-09-18	Export Project Template/ Export Project Data > Data/Report sections are incorrectly displayed for unsupported workspace types
@@ -53542,7 +53543,7 @@
 162046	Bug	Closed		2026-09-18	[Alert Center → Note Submit Rule Alert] Alert Collect and Battery fields are missing
 162047	Bug	Closed		2026-09-17	[Home → Recent Alert] Note Submit rule alert displays a blank icon
 162048	Bug	Closed		2026-09-17	Manage User > Unable to delete user after selecting user – Error 405
-162049	User Story	Active		2026-11-08	360 Plus R5.0 REST API Tasks
+162049	User Story	Closed	2026-09-16	2026-11-19	360 Plus R5.0 REST API Tasks
 162050	Bug	Closed		2026-09-21	Export Project Data > Reports > Multi-device report files are not organized by Device ID
 162051	Bug	Closed		2026-09-17	Projects > Project detail > Devices/Map Elements > Export project data button does not open dialog on Devices and Map Elements
 162052	Bug	Closed		2026-09-25	Create Rule Note Submit > Newly created template is not automatically selected when Select Template is set to Check All
@@ -53565,7 +53566,7 @@
 162069	Bug	Closed	2026-09-16	2026-09-17	Workspace Settings > Templates > Broadcasts > Cannot navigate to Step 3 or Step 4 using steppers after completing all steps
 162070	Bug	Closed		2026-09-17	SRA Workspace > Portal > Workspaces > [Workspace] > Configuration > Demo > Push-to-Talk should be removed
 162071	Task	Closed		2026-10-19	Implement automated test cases for the Site overview
-162072	Task	Resolved	2026-09-16	2026-11-09	Implement automated test cases for the Device module
+162072	Task	Closed	2026-09-16	2026-11-25	Implement automated test cases for the Device module
 162073	Bug	Closed		2026-09-18	Security Role > Project Actions = All > Export Project Data icon is not displayed for assigned user
 162074	Bug	Closed		2026-09-17	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Integration Settings > Push-to-Talk Configuration panel is not open by default
 162075	Task	Closed		2026-09-20	PLUS-5893 Toronto Police>Project Filter Persists
@@ -53666,12 +53667,12 @@
 162178	Bug	Closed		2026-09-28	[French] Map > Sticky Note > “Items per page” pagination text is not translated
 162179	Bug	Closed		2026-09-21	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Channels > Channel Users list loads indefinitely
 162180	Bug	Closed		2026-09-29	Project > Overview > Insights > Alerts > Note Submitted alerts are missing from charts
-162181	Bug	New		2026-11-08	[Project → Export Data] Site becomes unavailable after refreshing while an export file is downloading
+162181	Bug	New	2026-09-21	2026-11-22	[Project → Export Data] Site becomes unavailable after refreshing while an export file is downloading
 162182	Bug	Closed		2026-09-21	Project > Export Project Data > Reports Common Stops> Should allow navigation to Preview and display blocking validation banner when no device is selected
 162183	Bug	Closed		2026-09-25	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Users > Quick Actions > Delete icon is not displayed in red
 162184	Bug	Closed		2026-09-22	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Channels > Quick Actions > Delete button is not displayed in red
 162185	Bug	Closed		2026-09-22	[Project → Export Report History] Date column format does not match Date & Time settings
-162186	Bug	New	2026-09-21	2026-10-26	Workspace Settings > Security Policies > Security Roles > Edit Custom Role > Main Menu & Toolbars > Chat > Other permission values cannot be selected
+162186	Bug	New	2026-09-21	2026-11-22	Workspace Settings > Security Policies > Security Roles > Edit Custom Role > Main Menu & Toolbars > Chat > Other permission values cannot be selected
 162187	Bug	Closed		2026-09-22	[French] Project > export Project data > Device list error
 162188	Bug	Closed		2026-09-28	[French] Device Log > Status filter options and Clear button are not translated
 162189	Bug	Closed		2026-09-23	[French] Device Log > Exported Status values are not translated
@@ -53679,7 +53680,7 @@
 162191	Bug	Closed		2026-09-23	[French] Device Detail > Command Queue > Export > Status values are not translated
 162192	Bug	Closed		2026-09-21	Project> Export Project Data > Reports > Stops > Report/List Name displays Target ID instead of the report name
 162193	Bug	Closed		2026-09-22	Project → Export] Date column is missing UTC information in exported reports
-162195	Bug	New		2026-11-08	[French] Note Dialog > Text editor toolbar breaks UI due to translated text wrapping
+162195	Bug	New	2026-09-21	2026-11-22	[French] Note Dialog > Text editor toolbar breaks UI due to translated text wrapping
 162196	Task	Closed		2026-10-16	REST API > Task 160971: PLUS-5436 Settings > Templates > Export Templates - BE
 162197	Bug	Closed		2026-09-22	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Service Provider Zello > Users and Channels are not disabled when Zello configuration is incomplete
 162198	Bug	Closed		2026-09-21	Project > Export  device > Open file > Miss data of smart watch
@@ -53718,7 +53719,7 @@
 162233	Bug	Closed		2026-09-22	Project > Export Project Data > Reports > All Devices > Creates unnecessary report folders/files for Camera, Emitter, and Receiver devices
 162234	Bug	Closed		2026-09-22	Project > Export Project Data > Reports > Location Based Services > Incorrect Report/List Name and missing Devices value
 162235	Bug	Closed		2026-09-24	[French] Manage > Users > User Details > Security > Show/Hide Columns options are not translated
-162236	Bug	New		2026-11-08	[French] Chat Panel > Push-to-Talk feature is not translated
+162236	Bug	New	2026-09-22	2026-11-22	[French] Chat Panel > Push-to-Talk feature is not translated
 162237	Bug	Closed		2026-09-25	Project > Rules > Note Submitted > Selected Note Templates are not retained after saving
 162239	Bug	Closed		2026-09-23	[Project → Export → Stop/Common Stop] Duration and Prox Duration columns display an incorrect format
 162240	Bug	Closed		2026-09-25	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Users > PTT User is not created
@@ -53779,7 +53780,7 @@
 162304	Bug	Closed	2026-09-24	2026-10-02	[French] Alert Center > Broadcast event not translate
 162305	Bug	Closed		2026-09-25	All Lists > Search fails when the search keyword contains "#" or "&"
 162307	Bug	Closed	2026-09-24	2026-09-29	Project > Export Project Data > Reports > Last 7/30/90 Days date ranges use the current time instead of full-day boundaries
-162308	Bug	New	2026-09-24	2026-10-26	Export Project Data > Select All > Large export does not appear in Activity after waiting for completion
+162308	Bug	New	2026-09-24	2026-11-22	Export Project Data > Select All > Large export does not appear in Activity after waiting for completion
 162309	Task	Closed		2026-10-08	PLUS-6002 Investigate Project Export CPU, Memory, and SQL Performance
 162310	Task	Closed		2026-10-13	PLUS-5996 AFP> Issues of  retrieving a list of Targets for a given Project ID (operation_id)
 162311	Task	Resolved		2026-09-27	PLUS-6004 Manage > Users > [User] > Delete > Remove PTT User Link
@@ -53790,13 +53791,13 @@
 162317	Task	Resolved		2026-09-27	PLUS-6004 Manage > Users > [User] > Delete > Remove PTT User Link - BE
 162318	Bug	Closed		2026-09-25	Manage > Projects > Some projects cannot be deleted and return HTTP 400 error
 162319	Task	Closed		2026-09-25	PLUS-6007 Requesting Archive Button .svg
-162320	User Story	Closed	2026-09-25	2026-11-10	PLUS-6000 R5.0 Projects > [Project] > Notes > Operational Log
+162320	User Story	Closed	2026-09-25	2026-11-26	PLUS-6000 R5.0 Projects > [Project] > Notes > Operational Log
 162321	Task	Closed	2026-09-25	2026-10-22	PLUS-6001 Web > Projects > [Project] > Notes List
 162322	Task	Closed	2026-09-25	2026-10-29	PLUS-6003 Web > Projects > [Project] > Notes > Operational Logs > Create/Edit
 162323	Task	Closed		2026-10-29	PLUS-6006 Web > Projects > [Project] > Notes > Operational Logs > Create/Edit Mockup
 162325	Bug	Closed		2026-09-25	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Users > Unable to delete PTT user
-162329	User Story	Active	2026-09-25	2026-11-09	PLUS-6013 R5.0 Manage > Map Elements > Route Enhancements
-162331	Task	Active	2026-09-25	2026-10-26	PLUS-6015 Manage > Routes > Create/Edit Routes
+162329	User Story	Closed	2026-09-25	2026-11-19	PLUS-6013 R5.0 Manage > Map Elements > Route Enhancements
+162331	Task	Closed	2026-09-25	2026-11-30	PLUS-6015 Manage > Routes > Create/Edit Routes
 162332	Task	Closed	2026-09-25	2026-11-09	PLUS-6016 Manage > Routes > Create/Edit Routes Mockup
 162333	Bug	Closed		2026-09-25	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Users > Add PTT User > Endpoint returns 404 error after successfully creating the user
 162334	Bug	Closed		2026-09-25	Workspace Settings > 3rd Party Integrations > Push-to-Talk > Users > Breadcrumb displays incorrect text
@@ -53831,10 +53832,10 @@
 162372	Task	Closed		2026-09-28	PLUS-6037 360º Plus Web > Workplace Settings > 3rd Party Integrations > Push-to-Talk > Hide Feature
 162373	Task	Closed		2026-09-28	PLUS-6035 Portal > Workspaces > [Workspace] > Configuration > Push-to-Talk - BE
 162374	Task	Closed		2026-09-28	PLUS-6037 360º Plus Web > Workplace Settings > 3rd Party Integrations > Push-to-Talk > Hide Feature - BE
-162375	Task	Resolved		2026-11-08	Implement automated test cases for the Site>Subsite tab
-162376	Task	Resolved		2026-11-08	Implement automated test cases for the Site>AD Group tab
-162377	Task	Resolved		2026-11-08	Implement automated test cases for the Site>Member tab
-162378	Task	Resolved		2026-11-08	Implement automated test cases for the Team>Ad Group tab
+162375	Task	Resolved	2026-09-28	2026-11-22	Implement automated test cases for the Site>Subsite tab
+162376	Task	Resolved	2026-09-28	2026-11-22	Implement automated test cases for the Site>AD Group tab
+162377	Task	Resolved	2026-09-28	2026-11-22	Implement automated test cases for the Site>Member tab
+162378	Task	Resolved	2026-09-28	2026-11-22	Implement automated test cases for the Team>Ad Group tab
 162380	Bug	Closed		2026-09-29	Smartphone field remains enabled when "Include all workspace smartphones" is selected
 162381	Bug	Closed	2026-09-28	2026-09-30	Settings > Templates > Broadcast Events > Create/Edit > Unable to save the default template value
 162382	Bug	Closed		2026-11-06	Site > Subsite > Rules > Rules are triggered and sent to recipients after the associated Site is deleted
@@ -53881,7 +53882,7 @@
 162429	Bug	Closed		2026-09-29	Rule Title filter does not return alerts triggered by Note Submitted rule
 162431	Task	Closed	2026-09-28	2026-10-16	PLUS-6044 Dashboards > Interactive Dashboards > Locations Filter
 162432	Task	Closed	2026-09-29	2026-10-16	PLUS-6044 Dashboards > Interactive Dashboards > Locations Filter - BE
-162433	Task	Resolved		2026-11-08	PLUS-6015 Manage > Routes > Create/Edit Routes - BE
+162433	Task	Closed	2026-09-29	2026-11-12	PLUS-6015 Manage > Routes > Create/Edit Routes - BE
 162434	Task	Closed		2026-10-22	PLUS-6001 Web > Projects > [Project] > Notes List - BE
 162435	Task	Closed		2026-10-29	PLUS-6003 Web > Projects > [Project] > Notes > Operational Logs > Create/Edit - BE
 162436	Bug	Closed		2026-09-29	PLUS-6042 360º Plus Web > Workplace Settings > 3rd Party Integrations > Push-to-Talk > Not Hidden
@@ -54062,7 +54063,7 @@
 162648	Bug	Closed	2026-10-05	2026-10-06	Broadcast Event > Recipients > Search > Incorrect search placeholder text
 162650	Bug	Closed	2026-10-05	2026-10-06	Broadcast Event > Recipients > Header Filters > Incorrect "Acknowledged" label and missing "Need Help" icon
 162651	Bug	Closed	2026-10-05	2026-10-15	Broadcast Event > Recipients > User > Quick Actions > Share Live Link > Unable to share user's live link
-162652	Bug	New		2026-11-08	Device > Collect > Video/Audio Recording Stops Immediately After Starting
+162652	Bug	New	2026-10-05	2026-11-22	Device > Collect > Video/Audio Recording Stops Immediately After Starting
 162653	Bug	Closed	2026-10-05	2026-10-14	Broadcast Event > Recipients > User > Quick Actions > Share Live Link button is missing for users with location
 162654	Bug	Closed	2026-10-05	2026-10-07	Broadcast Event > Broadcast Event List > Make a Copy of Follow-Up / Canceled / Completed Broadcast Event > Copy content is not displayed in the latest event
 162655	Bug	Closed	2026-10-05	2026-10-07	Settings > Templates > Broadcast Events > Create/Edit > Recipients > Recipient order changes after reopening the template
@@ -54134,7 +54135,7 @@
 162724	Bug	Closed	2026-10-06	2026-10-07	Broadcast Event > Recipients > Standard Response > User avatar is not displayed
 162725	Bug	Closed	2026-10-06	2026-10-07	Broadcast Event > Recipients > Standard Response > Complete or Cancel a Broadcast Event > Action buttons are not updated in real time
 162726	Task	Closed		2026-10-08	PLUS-6071 AFP> Audit Logging for “Record Playback as MP4”
-162727	Task	Resolved		2026-11-08	PLUS-6070 Surete> Problem sendig emails by batch
+162727	Task	Closed	2026-10-06	2026-11-27	PLUS-6070 Surete> Problem sendig emails by batch
 162728	Bug	Closed		2026-10-14	PLUS-6073 Spaces > Projects > [Project] > Notes > New Note Is Not Found After Save
 162729	Bug	Closed	2026-10-06	2026-10-28	PLUS-6058 Responsive navigation falls back to legacy drawer below 1280 px
 162730	Bug	Closed		2026-10-08	Project context switches back to previous project after navigating from Favorite project
@@ -54154,7 +54155,7 @@
 162744	Bug	Closed	2026-10-07	2026-10-09	Interactive Dashboard > Excessive Blank Space Displayed Below Widgets
 162745	Bug	Closed	2026-10-07	2026-10-13	Interactive Dashboard > Edit Mode > Dashboard Layout Controls Do Not Match Figma
 162746	Bug	Closed	2026-10-07	2026-10-08	Interactive Dashboard > Assigned to Subsite > Scope Dropdown Cannot Be Opened
-162747	Task	Active		2026-11-08	Enable OpenSSH Server (SSH/SCP) on QA build server for GitHub Actions CI/CD
+162747	Task	Active	2026-10-07	2026-11-22	Enable OpenSSH Server (SSH/SCP) on QA build server for GitHub Actions CI/CD
 162748	Bug	Closed	2026-10-07	2026-10-07	Interactive Dashboard > Collects & History Widgets > Time Context Summary Is Missing
 162749	Bug	Closed	2026-10-07	2026-10-14	[Create Dashboard → Assign Multiple Projects → Alert Widget] Alert data only displays the first assigned Project
 162750	Bug	Closed	2026-10-07	2026-10-12	[Dashboard → Create Dashboard] Error occurs after returning to Dashboard with multiple assigned Projects
@@ -54248,9 +54249,9 @@
 162845	Bug	Closed	2026-10-09	2026-10-12	[Non-Interactive Dashboard → Collect Widget] Remove the Custom Time Filter and Display All Data
 162846	Bug	Closed	2026-10-09	2026-10-12	Workspace Settings > Broadcast Template / Broadcast Event List > Questionnaire Mode > Drag and Drop Cannot Move an Item to the End of the Question List
 162847	Bug	Closed	2026-10-09	2026-10-12	[Interactive Dashboard → Camera Widget] Hide All Action Buttons in Full-Screen Mode
-162848	Task	Resolved		2026-11-08	Implement automated test cases for the Team> Member module
-162849	Task	Active		2026-11-08	Implement automated test cases Site Permission
-162850	Task	Active		2026-11-08	Implement automated test cases Subsite Permission
+162848	Task	Resolved	2026-10-09	2026-11-22	Implement automated test cases for the Team> Member module
+162849	Task	Active	2026-10-09	2026-11-22	Implement automated test cases Site Permission
+162850	Task	Active	2026-10-09	2026-11-22	Implement automated test cases Subsite Permission
 162851	Bug	Closed		2026-10-27	PLUS-6141 Go Invisible toggle on Manage > Devices > <devicename> > Overview>Device Map in the web.
 162852	User Story	Closed	2026-10-11	2026-10-30	PLUS-6122 Workspace Settings > General > Date & Time > Add Workspace Time Format Support
 162853	Task	Closed	2026-10-11	2026-10-16	PLUS-6123 Workspace Settings > General > Date & Time > Add Time Format Support
@@ -54389,7 +54390,7 @@
 162991	Bug	Closed	2026-10-15	2026-10-16	PLUS-6170 Interactive Dashboard > Auto Fit > New Row Layout selection is ignored when adding widgets
 162992	Bug	Closed	2026-10-15	2026-10-15	Broadcast Event > History > Event Sent History Is Not Displayed as the Latest Entry After Changing a Scheduled Event to Send Now
 162993	Bug	Closed	2026-10-15	2026-10-15	PLUS-6148 Broadcast template search does not match description keywords
-162994	Task	Resolved		2026-11-08	PLUS-6158 Deploy redesigned Help Center to QA from Help-Redesign
+162994	Task	Closed	2026-10-15	2026-11-20	PLUS-6158 Deploy redesigned Help Center to QA from Help-Redesign
 162995	Bug	Closed	2026-10-15	2026-10-15	Broadcast Event > History > File Hashing Enabled > Export CSV, Excel, JSON > Downloaded Files Are Empty (0 KB)
 162996	Bug	Closed	2026-10-15	2026-10-16	Interactive Dashboard > Widget Settings > Incorrect Default Widget Name Displayed
 162997	Bug	Closed	2026-10-15	2026-10-19	Interactive Dashboard > Edit Mode > Widgets Are Partially Hidden When Opening Widget Settings Panel
@@ -54440,7 +54441,7 @@
 163058	Bug	Closed	2026-10-16	2026-10-19	PLUS-6180 Broadcast Event History JSON export downloads with a CSV file extension
 163059	Bug	Closed	2026-10-16	2026-10-20	PLUS-6181 Follow-up creates a new Activity entry instead of updating the original Broadcast Event Activity
 163060	Bug	Closed	2026-10-16	2026-10-21	PLUS-6182 Completing a Broadcast Event fails to preserve its final response totals in the list and exports
-163061	Bug	Resolved	2026-10-16	2026-10-26	PLUS-6172 Media Service > Stalled HTTP body reads block camera shutdown and freeze stream coordination
+163061	Bug	Closed	2026-10-16	2026-11-19	PLUS-6172 Media Service > Stalled HTTP body reads block camera shutdown and freeze stream coordination
 163063	Task	Closed	2026-10-16	2026-10-16	REST API Dashboards > Interactive Dashboards > Access & Assignment
 163069	Bug	Closed		2026-10-19	Operational Log → New Log Entry > Date & Time does not default to the current date and time
 163070	Bug	Closed	2026-10-16	2026-10-19	Project Notes → Show/Hide Columns > Required user-record columns are missing
@@ -54528,7 +54529,7 @@
 163177	Task	Closed	2026-10-19	2026-10-27	PLUS-6213 Dashboards > Interactive Dashboards > Widget Picker Typography & Spacing Refinement
 163178	Task	Resolved	2026-10-19	2026-11-02	PLUS-6210 Dashboards > Interactive Dashboards > Edit Canvas & New Row Layout Refinement
 163179	Task	Resolved	2026-10-19	2026-10-30	PLUS-6212 Dashboards > Interactive Dashboards > Auto Fit Behavior After Widget Removal
-163180	Bug	Active	2026-10-19	2026-10-26	PLUS-6207 Interactive Dashboard > Edit Mode > Layout and editing do not recover correctly after switching breakpoints
+163180	Bug	Closed	2026-10-19	2026-11-20	PLUS-6207 Interactive Dashboard > Edit Mode > Layout and editing do not recover correctly after switching breakpoints
 163181	Bug	Closed		2026-10-21	PLUS-6216 PL Tech > Gecko > "Position Interval" value not updating in UI after config is saved
 163182	Task	Closed	2026-10-20	2026-10-28	PLUS-6209 Dashboards > Interactive Dashboards > Mobile Responsive Behavior & Feasibility Review
 163183	Task	Closed		2026-11-03	PLUS-6215 SRA> Unable to Refresh Live Link When Viewed Through Progressive Web App (PWA)
@@ -54622,7 +54623,7 @@
 163304	Bug	Closed		2026-10-27	Dark Mode > Operational Log > Log Tab > Creator Filter Has Incorrect Styling
 163305	Bug	Closed	2026-10-22	2026-10-22	Interactive dashboard > Command & Control Widget > Changing the Smartphone map view also changes the Camera map view
 163306	Bug	Closed	2026-10-22	2026-10-22	Project > Notes > Operational Log > Collect Name Column Incorrectly Truncates Collects Using "+N"
-163307	Bug	New	2026-10-22	2026-10-26	[NOTE] Project > Notes > Operational Log > Export Does Not Include Unsaved Log Entries and Is Unavailable When Creating a New Operational Log
+163307	Bug	New	2026-10-22	2026-11-22	[NOTE] Project > Notes > Operational Log > Export Does Not Include Unsaved Log Entries and Is Unavailable When Creating a New Operational Log
 163308	Bug	Closed		2026-10-27	Project > Collects > Video thumbnails display as black after ending a live stream until the page is refreshed
 163309	Bug	Closed		2026-10-27	Manage > Users > User Profile > Alias Field Incorrectly Displayed in SRA Workspace
 163310	Bug	Closed		2026-10-27	Operational Log > Revisions > Rich Text Editor Toolbar Displayed Instead of Read-Only Note Field
@@ -54630,12 +54631,12 @@
 163312	Bug	Closed	2026-10-22	2026-10-27	Project > Notes > Operational Log > Log Tab > Filter Panel Typography and Clear Button Layout Issues
 163313	Bug	Closed		2026-11-05	Collects > Collect Details > Page displays a black background while loading
 163314	Bug	Closed		2026-10-27	Operational Log > Revisions > Missing Spacing Between Note Field and Collect List
-163315	Bug	New	2026-10-22	2026-10-26	Dashboard List > Assigned Interactive Dashboards Unexpectedly Change to Personal Status
+163315	Bug	New	2026-10-22	2026-11-22	Dashboard List > Assigned Interactive Dashboards Unexpectedly Change to Personal Status
 163316	Bug	Closed		2026-10-27	Project > Notes > Operational Log > Log Tab > Remove "Actions" Column Header
 163317	Bug	Closed	2026-10-22	2026-10-22	Project > Notes > Operational Log > Log Tab > Media Type Filter Does Not Include VideoStream and AudioStream Collects
 163319	Bug	Closed	2026-10-22	2026-10-22	Interactive Dashboard Detail > View Displays an Extra Scrollbar
 163320	Bug	Closed	2026-10-22	2026-10-27	Project > Notes > Operational Log > Log Tab > Collect Names Are Displayed Without Proper Separators
-163321	Bug	New	2026-10-22	2026-10-26	[NOTE] Project > Notes > Operational Log > Log Tab > Revisions Do Not Display Previous Log Entry Versions After Editing
+163321	Bug	New	2026-10-22	2026-11-22	[NOTE] Project > Notes > Operational Log > Log Tab > Revisions Do Not Display Previous Log Entry Versions After Editing
 163322	Bug	Closed		2026-10-27	Project > Notes > Operational Log > Log Tab > Remove Blue Focus Border from Search Field
 163323	Bug	Closed	2026-10-22	2026-10-27	Project > Notes > Operational Log > Log Tab > Filter Applied Button Does Not Use the Configured Accent Color
 163324	Bug	Closed	2026-10-22	2026-10-22	[Dashboard] User with Viewer permission can create a dashboard
@@ -54664,9 +54665,9 @@
 163349	Bug	Closed	2026-10-22	2026-10-28	PLUS-6259 Genetec -> Overview -> Collects Not displaying collects
 163350	Task	Closed		2026-11-06	PLUS-6266 Deploy the Redesigned SRA Help and Quick Guide
 163351	Task	Closed		2026-11-06	PLUS-6249 Manage > Devices > [Device with 360° Plus Mobile (Android)] > Config > Features > Automatic Collects on Calls - BE
-163352	Task	Resolved		2026-11-08	PLUS-6263 Deploy the Redesigned Portal Help - BE
-163353	Task	Resolved		2026-11-08	PLUS-6266 Deploy the Redesigned SRA Help and Quick Guide - BE
-163354	Task	Resolved		2026-11-08	PLUS-6267 Add Manual and Automatic Reindexing for KAI Chatbot
+163352	Task	Closed	2026-10-23	2026-11-19	PLUS-6263 Deploy the Redesigned Portal Help - BE
+163353	Task	Closed	2026-10-23	2026-11-20	PLUS-6266 Deploy the Redesigned SRA Help and Quick Guide - BE
+163354	Task	Closed	2026-10-23	2026-11-11	PLUS-6267 Add Manual and Automatic Reindexing for KAI Chatbot
 163355	Bug	Closed	2026-10-23	2026-10-26	Broadcast Events List > New/Edit Broadcast Event > Recipient Step > Recipient checkbox is not checked when the recipient is added
 163356	Bug	Closed	2026-10-23	2026-10-26	Assigned Dashboard > Device Tracker and Collect Widgets Display No Data for Custom Role
 163357	Bug	Closed	2026-10-23	2026-10-26	Create/Edit Interactive Dashboard > Collect Widget Is Available Without View Collect Permission
@@ -54690,19 +54691,19 @@
 163376	Task	Closed	2026-10-26	2026-11-01	PLUS-6318 Ask ATLAS > History report
 163377	Task	Closed	2026-10-26	2026-11-01	PLUS-6320 Ask ATLAS > Device Logs report
 163378	Bug	Closed		2026-10-26	[DEMO] Portal > Reports > AI Telemetry > No records are displayed after interacting with KAI Chatbot
-163379	Task	New	2026-10-26	2026-10-30	PLUS-6325 Ask ATLAS > Collect list
-163380	Task	Active	2026-10-26	2026-10-30	PLUS-6324 Ask ATLAS > Files
-163381	Task	New	2026-10-26	2026-10-30	PLUS-6326 Ask ATLAS > Note-linked resources
-163382	Task	New	2026-10-26	2026-10-30	PLUS-6328 Ask ATLAS > Map-linked files and map elements
-163383	Task	New	2026-10-26	2026-10-30	PLUS-6327 Ask ATLAS > Workspace resource documents
-163384	Task	Active	2026-10-26	2026-10-30	PLUS-6323 Ask ATLAS > Device Collects
+163379	Task	New	2026-10-26	2026-11-22	PLUS-6325 Ask ATLAS > Collect list
+163380	Task	Active	2026-10-26	2026-11-22	PLUS-6324 Ask ATLAS > Files
+163381	Task	New	2026-10-26	2026-11-22	PLUS-6326 Ask ATLAS > Note-linked resources
+163382	Task	New	2026-10-26	2026-11-22	PLUS-6328 Ask ATLAS > Map-linked files and map elements
+163383	Task	New	2026-10-26	2026-11-22	PLUS-6327 Ask ATLAS > Workspace resource documents
+163384	Task	New	2026-10-26	2026-11-22	PLUS-6323 Ask ATLAS > Device Collects
 163385	Task	Closed	2026-10-26	2026-11-01	PLUS-6322 Ask ATLAS > Collect media delivery
 163386	Bug	Closed	2026-10-26	2026-10-28	Action Alert Details > Device Log Displays "No Results Found" After Assigning/Unassigning an Alert
 163387	Bug	Closed	2026-10-26	2026-10-27	Dashboard > Scope Filter Still Displays Inactive Genetec Cameras
 163389	Bug	Closed	2026-10-26	2026-10-28	Audit Logs > Record Management > Broadcast Events > Create Record audit for a Broadcast Event has empty Additional Information (event title expected)
-163390	Bug	New	2026-10-26	2026-10-26	[Note] Interactive Dashboard > Device Tracker Quick Actions Do Not Update Related Widgets and Scope Filter
-163391	User Story	Active		2026-11-08	PLUS-6279 Replace the Legacy Google Directions and Places APIs
-163392	Task	Active	2026-10-26	2026-11-09	PLUS-6280 Replace Google APIs in Code
+163390	Bug	New	2026-10-26	2026-11-22	[Note] Interactive Dashboard > Device Tracker Quick Actions Do Not Update Related Widgets and Scope Filter
+163391	User Story	Closed	2026-10-26	2026-11-11	PLUS-6279 Replace the Legacy Google Directions and Places APIs
+163392	Task	Closed	2026-10-26	2026-11-11	PLUS-6280 Replace Google APIs in Code
 163393	Bug	Closed	2026-10-26	2026-10-27	PLUS-6265 Generic Cameras and Genetec Cameras collects do not load
 163394	Bug	Closed	2026-10-26	2026-10-27	PLUS-6284 Interactive Dashboard > Saved Views > Delete confirmation incorrectly describes a Personal dashboard as shared
 163395	Task	Closed		2026-11-05	PLUS-6280 Replace Google APIs in Code - BE
@@ -54733,7 +54734,7 @@
 163420	Task	Closed		2026-11-03	PLUS-6119 .NET 10 > BackEnd > SilverEyeV3.Web.SignalR.Client
 163421	Task	Closed		2026-11-02	PLUYS-6120 .NET 10 > BackEnd > SilverEyeV3.Web
 163422	Bug	Closed	2026-10-27	2026-10-28	Interactive Dashboard > Edit Mode > Widget Icons Display Incorrect Sizes
-163423	Bug	Active	2026-10-27	2026-10-30	PLUS-6285 Camera Setup: ONVIF edit/save throws NullReferenceException and shows blank error
+163423	Bug	Closed	2026-10-27	2026-11-20	PLUS-6285 Camera Setup: ONVIF edit/save throws NullReferenceException and shows blank error
 163424	User Story	Closed	2026-10-27	2026-10-28	KVD-1516 Interactive Dashboards > Live Links Report Widget
 163425	User Story	Closed	2026-10-27	2026-10-28	KVD-1515 Interactive Dashboards > Collects Detail Report Widget
 163426	User Story	Closed	2026-10-27	2026-10-28	KVD-1514 Interactive Dashboards > Events Report Widget
@@ -54754,12 +54755,12 @@
 163442	Bug	Closed		2026-10-27	Operational Log > Log Tab > Change "Add log entry" to "New Log Entry"
 163443	Bug	Closed		2026-10-27	Operational Log > Log Tab > Remove "Filter" Text from Filter Button
 163444	Bug	Closed		2026-10-27	Operational Log > Log Tab > Update Export Tooltip to "Export / Download"
-163445	Task	Resolved		2026-11-08	Implement automated test cases for the Project> User tab
-163446	Task	Resolved		2026-11-08	Implement automated test cases for the Project> Ad group tab
+163445	Task	Resolved	2026-10-27	2026-11-22	Implement automated test cases for the Project> User tab
+163446	Task	Resolved	2026-10-27	2026-11-22	Implement automated test cases for the Project> Ad group tab
 163447	Bug	Active		2026-10-27	Playback Mode > Playback Scrubber > Playback Time > AM/PM text is not displayed
-163448	Task	Resolved		2026-10-27	Implement automated test cases for the Project> Map element tab
-163449	Task	Resolved		2026-10-27	Implement automated test cases for the Project> Rule tab
-163450	Task	Active		2026-10-27	Implement automated test cases for the Project list
+163448	Task	Resolved	2026-10-27	2026-11-25	Implement automated test cases for the Project> Map element tab
+163449	Task	Resolved	2026-10-27	2026-11-22	Implement automated test cases for the Project> Rule tab
+163450	Task	Resolved	2026-10-27	2026-11-22	Implement automated test cases for the Project list
 163451	Bug	Closed	2026-10-27	2026-10-28	Operational Log > Log Tab > Collects Not Displayed and Unable to Save Log Entry with Security Role Permissions
 163452	Bug	Closed	2026-10-27	2026-10-27	Interactive Dashboard > Device Tracker Widget Is Hidden Despite Device View Permission
 163453	Bug	Closed		2026-10-28	Operational Log > Log Tab > Export Should Use "Date & Time" Instead of "Date & Time Created"
@@ -54768,7 +54769,7 @@
 163456	Bug	Closed	2026-10-27	2026-10-28	Interactive Dashboard > Control & Command Widget Displays Devices Without Available Commands
 163457	Bug	Closed		2026-10-28	KAI Chatbot > Error occurs when asking a question
 163458	Bug	Closed	2026-10-27	2026-10-29	PLUS-6287 Interactive Dashboard > Device Tracker > Selecting all accessible devices hides a reporting tracker
-163459	Task	Resolved		2026-11-01	PLUS-6267 Add Manual and Automatic Reindexing for KAI Chatbot - BE
+163459	Task	Closed	2026-10-28	2026-11-13	PLUS-6267 Add Manual and Automatic Reindexing for KAI Chatbot - BE
 163460	Bug	Closed		2026-10-28	Operational Log > Creator Filter Returns No Results Despite Matching Data
 163461	Bug	Closed	2026-10-28	2026-10-28	Broadcast Events > Edit > Unable to Save Scheduled Broadcast Event – API Returns 400 Error
 163462	Bug	Closed	2026-10-28	2026-10-28	Broadcast Event > Broadcast List > Event status is displayed as Scheduled instead of Active after using Send Now
@@ -54782,10 +54783,10 @@
 163471	Bug	Closed		2026-10-28	Operational Log > View-Only Role Can Still Add Collects in Info Tab
 163472	Bug	Closed	2026-10-28	2026-10-28	Interactive Dashboard > Edit Button Should Be Hidden on Screens Smaller Than 1280px
 163473	Bug	Closed	2026-10-28	2026-10-28	Operational Log > "Upload New Collect" Option Is Visible Without Upload Permission
-163474	Bug	Active	2026-10-28	2026-10-28	Ask ATLAS > MCP > Only Workspace Admin can connect to MCP; no role configuration is available for other users
+163474	Bug	New	2026-10-28	2026-12-03	Ask ATLAS > MCP > Only Workspace Admin can connect to MCP; no role configuration is available for other users
 163475	Bug	Closed		2026-10-28	Operational Log > Collect Information Is Accessible Without Collect View Permission
 163476	Bug	Closed		2026-10-30	Collects List > Live Status Is Not SignalR Updated After Stopping Stream Until Page Reload When Stream From All Tab (The Mobile App)
-163477	Bug	Resolved		2026-10-30	Collects > All Map > Missing Collect Thumbnail When Streaming to a Project Different from the Device's Home Project
+163477	Bug	Closed	2026-10-28	2026-11-11	Collects > All Map > Missing Collect Thumbnail When Streaming to a Project Different from the Device's Home Project
 163478	Bug	Closed		2026-10-28	Standard Note > User Is Redirected to User Overview When Collect View Permission Is Disabled
 163479	Bug	Closed		2026-10-28	Operational Log > Empty State UI Is Inconsistent with Other Lists
 163480	Bug	Closed		2026-10-30	Collects > Map > Unable to Play Recorded Video After Stopping Stream
@@ -54811,9 +54812,9 @@
 163501	Bug	Closed	2026-10-28	2026-10-30	Audit Logs > Record Management > Broadcast Events > Edit Events > Category and Priority Are Displayed as IDs Instead of Text
 163502	Bug	Closed	2026-10-28	2026-10-30	Alert Center > Info/Action Alert Details > Missing File Upload Option in Attachments Section
 163503	Bug	Resolved	2026-10-28	2026-10-29	PLUS-6302 Interactive Dashboard > Responsive View > Show consistent explanation whenever Customize is disabled
-163506	Task	Active	2026-10-28	2026-11-09	PLUS-6299 PLUS-6299 OSR> App Invite Code Issues
+163506	Task	Active	2026-10-28	2026-11-22	PLUS-6299 PLUS-6299 OSR> App Invite Code Issues
 163508	Task	Closed		2026-10-30	PLUS-6307 Ville de Quebec> Export does not work
-163509	Bug	New	2026-10-29	2026-10-30	[NOTE] 360 Reach License Expired > SMS/Email Broadcast Event Response Webpage Stuck on Loading
+163509	Bug	New	2026-10-29	2026-11-22	[NOTE] 360 Reach License Expired > SMS/Email Broadcast Event Response Webpage Stuck on Loading
 163511	Bug	Closed		2026-10-29	Operational Log > New Log Entry > Collect Section Is Displayed in Track and Protect Workspaces
 163512	Bug	Closed	2026-10-29	2026-10-29	Interactive Dashboard > Edit Mode > Control & Command Widget Can Be Resized Smaller Than 6/12 Columns
 163513	Bug	Closed		2026-10-30	Map > Collect Thumbnails Missing After Expanding Clusters
@@ -54827,14 +54828,14 @@
 163521	Bug	Closed	2026-10-29	2026-10-30	Interactive Dashboard > Control & Command Widget > Take Photo, Audio, and Video Command Buttons Are Missing During Streaming
 163522	Bug	Closed	2026-10-29	2026-10-30	Interactive Dashboard > Shared Device Is Missing from the Map and Control & Command Widget in Workspace B
 163523	Bug	Closed	2026-10-29	2026-11-02	Operational Log > New Log Entry > Creator Column Does Not Display Creator Names Before Saving the Note
-163524	Task	Resolved	2026-10-29	2026-11-09	Implement automated test cases for the Project>Overview tab
-163525	Task	Active		2026-10-29	Implement automated test cases for the Subsite>Device tab
+163524	Task	Resolved	2026-10-29	2026-11-22	Implement automated test cases for the Project>Overview tab
+163525	Task	Closed	2026-10-29	2026-11-25	Implement automated test cases for the Subsite>Device tab
 163526	Bug	Closed	2026-10-29	2026-11-02	PLUS-6314 Interactive Dashboard > Widget Picker > Command & Control cannot be added to a 2-column row
 163527	User Story	Closed		2026-10-30	KVD-1520 Device Archiving > Archive Without Active Copy
 163528	Bug	Closed		2026-10-30	Broadcast Events List > Event Details > Share Live Link > Device and user locations are not displayed on the Live Link map
-163529	User Story	Active		2026-10-30	PLUS-6243 Plan and Coordinate Engineering AI Adoption
+163529	User Story	Active	2026-10-30	2026-11-22	PLUS-6243 Plan and Coordinate Engineering AI Adoption
 163530	Bug	Active		2026-11-02	Share Live Link > Device Location Indicator Color Does Not Match the Main Map
-163531	Task	New		2026-10-30	PLUS-6244 Develop the AI Engineering Roadmap
+163531	Task	Active	2026-10-30	2026-11-22	PLUS-6244 Develop the AI Engineering Roadmap
 163532	Task	Active		2026-11-03	PLUS-6316 Assess Remote Engineering AI Adoption and Opportunities
 163533	Task	Active		2026-10-30	PLUS-6317 Assess Remote QA AI Adoption and Automation Opportunities
 163534	Bug	Active	2026-10-30	2026-10-30	Dashboard List > Tags column> Long tag names are not truncated with ellipsis (...)
@@ -54846,33 +54847,33 @@
 163540	Bug	Closed	2026-10-30	2026-11-02	Interactive Dashboard > Control & Command and Controller Widgets > Genetec Camera Without Collect Data Does Not Display Live Camera or Collects
 163541	Bug	Closed	2026-10-30	2026-11-02	Controller / Dashboard > C2 Camera Widget > Stop button is disabled after starting recording
 163542	Bug	Resolved		2026-11-02	Broadcast Event > [Broadcast Event Title] > Recipients > Location column > Coordinates display more than 6 decimal places
-163543	Bug	New		2026-10-30	Alert Center > Broadcast Events > Create > Recipients > "User or AD Group" search never returns when the text contains an apostrophe
-163544	Bug	Resolved	2026-10-30	2026-11-09	Collects > List View > Sometime Duplicate Live Collects appear intermittently after device reconnects to Wi-Fi
+163543	Bug	New	2026-10-30	2026-11-22	Alert Center > Broadcast Events > Create > Recipients > "User or AD Group" search never returns when the text contains an apostrophe
+163544	Bug	Closed	2026-10-30	2026-11-19	Collects > List View > Sometime Duplicate Live Collects appear intermittently after device reconnects to Wi-Fi
 163545	Bug	Resolved		2026-11-02	SRA > CP14 > Config > Low-Latency Mode > Live Link > "Live link is no longer active" is displayed after interrupting and resuming the stream
 163546	Bug	Active		2026-10-30	Collects > Map / Split View > New Collects are not updated via SignalR when streaming from a non-Home Project
 163549	Task	Active		2026-11-02	LOG-908 Reports > Export for Large Downloads Not Working
 163550	Task	Closed		2026-11-01	Ask ATLAS Phase 3 Project Status Update - October 26–30, 2026
 163551	Bug	Closed		2026-11-02	PLUS-6331 Audit Logs > Record Management > Broadcast Events > Standard Response > Additional Information > Response text is missing from the audit log
-163552	User Story	New		2026-11-01	R5.0 Testing on 360awaredemo.com
+163552	User Story	Active	2026-11-01	2026-11-22	PLUS-6370 R5.0 – Perform Regression Testing on 360awaredemo.com
 163553	Task	Resolved		2026-11-03	Build and deploy R5.0 to 360awaredemo.com
 163554	Bug	Resolved		2026-11-03	Workspace Settings > Identity Management Is Missing When Okta Is Enabled in Portal
-163555	Bug	New		2026-11-02	[NOTE] MFA > Old Verification Code Remains Valid After Resending a New Code and Can Be Reused to Sign In
+163555	Bug	New	2026-11-02	2026-11-22	[NOTE] MFA > Old Verification Code Remains Valid After Resending a New Code and Can Be Reused to Sign In
 163556	Bug	Closed		2026-11-03	Manage > Routes > Create > Final Destination does not use the theme color
 163557	Bug	Resolved		2026-11-03	Manage > Routes > Create > Location is not created when right-clicking on the map
 163558	Task	Resolved		2026-11-02	PLUS-XXXX Ask ATLAS > Common Stops report
-163559	Task	Resolved		2026-11-10	# ADO 163559: PLUS-6374 Ask ATLAS > Location Based Services report
+163559	Task	Closed	2026-11-02	2026-11-13	PLUS-6374 Ask ATLAS > Location Based Services report
 163560	Task	Resolved		2026-11-03	PLUS-XXXX Ask ATLAS > Stops report
 163561	Task	New		2026-11-02	PLUS-XXXX Ask ATLAS > Alerts report
 163562	Task	Active		2026-11-03	PLUS-XXXX Ask ATLAS > Events report
 163563	Bug	Active	2026-11-02	2026-11-02	Controller / Dashboard > C2 Camera Widget > Recording timer is delayed and Stop button remains disabled for ONVIF/RTSP cameras
 163564	Bug	Active	2026-11-02	2026-11-02	Interactive Dashboard > Controller Widget > C2 Widget and Map Reload After Camera/Phone or Collect Actions
 163565	Bug	Active	2026-11-02	2026-11-02	[Sometime] Interactive Dashboard > Controller Widget > Phone C2 Command Buttons Are Intermittently Missing After Starting or Stopping Camera Recording
-163566	Bug	New	2026-11-02	2026-11-10	Manage > Map Element > Routes > Overview > Edit Line Styles > Line color is not updated in real time
+163566	Bug	New	2026-11-02	2026-11-22	Manage > Map Element > Routes > Overview > Edit Line Styles > Line color is not updated in real time
 163567	Bug	Closed		2026-11-03	Manage > Routes > Create > Name > Route name does not enforce a minimum length of 2 characters
 163568	Bug	Active		2026-11-02	Manage > Routes > Create > Route drawings remain on the map after canceling the dialog
 163569	Bug	Resolved		2026-11-03	Device Details > Collects > "Type" Filter Label Is Missing When No Media Type Is Selected
 163570	Bug	Resolved		2026-11-03	Genetec Camera > Collects > Filter Count Is Missing in View Downloads
-163571	Bug	New		2026-11-03	Genetec Camera > PTZ Overlay controls do not work
+163571	Bug	Closed	2026-11-02	2026-12-03	Genetec Camera > PTZ Overlay controls do not work
 163572	Bug	Active	2026-11-02	2026-11-02	Interactive Dashboard > Controller > C2 Widget > Duplicate Mute Icon in Live Collect View During Audio/Video Streaming
 163573	Bug	Resolved		2026-11-03	Genetec / Milestone Camera > Collects > Date Range and Type filters are not applied
 163574	Bug	Active		2026-11-02	Settings > Landguard Radio Groups > New Button Is Missing
@@ -54882,27 +54883,27 @@
 163578	Bug	Active	2026-11-02	2026-11-02	Interactive Dashboard > Controller C2 Widget > Share Collects Live Link does not trigger API request with custom Security Role
 163579	Bug	Resolved		2026-11-03	Project > Collects > Search does not filter results by Device Name or Collect Type
 163580	Task	Active		2026-11-03	Smoke Test Build 5.0.0.1028 on 360awaredemo.com
-163581	Task	Active		2026-11-03	PLUS-6334 RCMP> RCMP> Timezone offset bug
+163581	Task	Closed	2026-11-03	2026-11-23	PLUS-6334 RCMP> RCMP> Timezone offset bug
 163583	Bug	Active		2026-11-03	Interactive Dashboard > Controller Widget > Split View Does Not Display All Selected Devices Initially
 163584	Bug	Active		2026-11-03	Interactive Dashboard > Controller > C2 Widget > UI Breaks When Opening Collect Details During Audio/Video Streaming
 163585	Bug	Active		2026-11-03	Settings > Templates > Unable to create a Note Template – API returns 400 Bad Request
 163586	Bug	Active		2026-11-03	Settings > Device Templates > Funslots > Config > Features > Automatic Collects on Calls option is missing
 163587	Bug	Closed		2026-11-03	Portal Demo > Global Settings > Licensing > 360 Reach license key is missing
-163588	Bug	Resolved	2026-11-03	2026-11-09	Collects List in List/Split view > Thumbnails Are Missing and UI Flickers When Starting/Stopping a Stream
+163588	Bug	Closed	2026-11-03	2026-11-19	Collects List in List/Split view > Thumbnails Are Missing and UI Flickers When Starting/Stopping a Stream
 163589	Bug	Active		2026-11-03	Manage > Routes > Create/Edit > Route remains visible at 100% transparency
 163594	Bug	Closed		2026-11-05	Interactive Dashboard > Controller Widget > Live Collect Status Is Not Updated After Stopping the Stream from C2
 163595	Bug	Closed		2026-11-06	Collects > Home Project Still Displays Live Collect After Streaming to a Different Project
 163596	Bug	Closed		2026-11-04	Manage > Routes > Follow Streets > Unable to add a new location by right-clicking on the map
 163597	Bug	Closed		2026-11-04	Manage > Routes > Draw Manually > Unable to add new locations by clicking on the map
-163598	Bug	Resolved		2026-11-10	# ADO 163598: Interactive Dashboard > Controller Widget > Live Tracking Status Is Not Synchronized Between C2, List View, and Device Popup
+163598	Bug	Closed	2026-11-03	2026-11-13	Interactive Dashboard > Controller Widget > Live Tracking Status Is Not Synchronized Between C2, List View, and Device Popup
 163599	Bug	Closed	2026-11-03	2026-11-09	Manage > Map Element > Routes > Edit Route > Route locations do not display bounding boxes for dragging and editing
 163600	Bug	Closed		2026-11-04	Manage > Map Element > Routes > New Route > Destination is not added when right-clicking on the map
 163601	Bug	Closed		2026-11-05	Manage > Map Element > Routes > New Route > Draw Manually > Double-clicking on the map does not finish route creation
 163604	Bug	Closed		2026-11-05	Broadcast Events List > Event Details > Share Live Link > Unable to open device pop-ups when users have multiple locations
 163605	Bug	Closed		2026-11-06	Broadcast Events List > Event Details > Share Live Link > Smartphone/Smartwatch > Device marker and pop-up do not match the individual device Share Live Link
-163607	Task	Resolved		2026-11-08	PLUS-6336 Winnipeg PD> 360 Track Time Zone
+163607	Task	Closed	2026-11-04	2026-11-23	PLUS-6336 Winnipeg PD> 360 Track Time Zone
 163608	User Story	Closed		2026-11-04	KVD-1521 User Management > Assign title and tags during user creation
-163609	Bug	Active	2026-11-04	2026-11-10	Manage > Map Element > Routes > New Route > Default route thickness is 5px instead of 4px
+163609	Bug	Closed	2026-11-04	2026-11-11	Manage > Map Element > Routes > New Route > Default route thickness is 5px instead of 4px
 163610	Bug	Closed		2026-11-10	# ADO 163610: Map > Map Element > Routes > Edit Route > Default method is Follow Streets instead of Draw Manually for routes created before PLUS-6015
 163611	Bug	Closed	2026-11-04	2026-11-09	Map > Map Element > Routes > Edit Route > Route on map is not updated after changing the destination point using the Edit mode pencil icon
 163612	Bug	Closed		2026-11-05	Map > Map Element > Routes > Edit Route > Route disappears from the map after clicking Edit in the map element pop-up
@@ -54912,11 +54913,11 @@
 163616	Bug	Closed		2026-11-06	Map > Map Element > Routes > Follow Streets > Context menu is displayed when creating or editing a Follow Streets route
 163617	Bug	Closed		2026-11-06	Map > Map Element > Routes > Follow Streets > Route styles and shapes are not displayed on the map until Edit Details is clicked
 163618	Bug	Closed	2026-11-04	2026-11-10	Map > Map Element > Routes > Import Routes > Line styles, thickness, and transparency do not match the original routes
-163619	Bug	Resolved	2026-11-04	2026-11-10	Dashboard > Personal Dashboard > Collects widget incorrectly displays "No collects" when collects exist
+163619	Bug	Closed	2026-11-04	2026-11-16	Dashboard > Personal Dashboard > Collects widget incorrectly displays "No collects" when collects exist
 163620	Bug	Closed		2026-11-06	Map > Map Element > Routes > Draw Manually > Route is missing location points when reopening Edit Route Details
 163621	Bug	Closed		2026-11-05	Task 163225: PLUS-6240 SRA> "Live link is no longer active" Error
 163622	Bug	Closed		2026-11-05	Manage > Routes > Follow Streets > Location point icons are missing when editing a newly created route
-163623	Bug	Active	2026-11-04	2026-11-10	Manage > Routes > Draw Manually > Edit Route > Left-clicking the map does not add new route locations
+163623	Bug	Closed	2026-11-04	2026-11-11	Manage > Routes > Draw Manually > Edit Route > Left-clicking the map does not add new route locations
 163624	Bug	Closed		2026-11-05	Project/Subsite > Map Element > Routes > Draw Manually/Follow Streets > New/Edit Route > Access tab displays unrelated Projects/Subsites
 163625	Bug	Closed		2026-11-05	Project/Subsite > Map Element > Routes > New/Edit Route > Loading spinner is incorrectly displayed in the Name field
 163626	Bug	Closed	2026-11-04	2026-11-09	Map > Map Element > Routes > Draw Manually > Editing the last route point using the pencil toolbar causes the routing direction to become incorrect
@@ -54926,13 +54927,13 @@
 163630	Bug	Closed		2026-11-05	PLUS-6346 [Interactive Dashboard → Scope] Accessible tracker is missing for restricted user
 163631	Task	Closed	2026-11-04	2026-11-09	PLUS-6348 Upgrade to Wowza Streaming Engine 4.12.2
 163632	Bug	Closed		2026-11-06	Broadcast Events List > Event Details > Share Live Link > Device markers and pop-ups do not match the individual device Share Live Link
-163633	Bug	Resolved		2026-11-08	[French] Settings > Third-Party Integrations > Push-to-Talk > Push to Talk Configuration > Several Dropdown Values and Input Placeholders Are Not Translated
+163633	Bug	Closed	2026-11-05	2026-11-19	[French] Settings > Third-Party Integrations > Push-to-Talk > Push to Talk Configuration > Several Dropdown Values and Input Placeholders Are Not Translated
 163634	Bug	Closed		2026-11-06	[French] Settings > Tags > User Tags > User Tag dialog > "Active" Is Not Translated into French
 163635	Bug	Closed		2026-11-06	[French] Settings > Templates > Breadcrumb Tooltips > Several Tooltip Labels Are Not Translated into French
-163636	Task	Resolved		2026-11-10	# ADO 163636: PLUS-6378 Ask ATLAS > Chat report
-163637	Task	Active		2026-11-10	# ADO 163637: PLUS-6376 Ask ATLAS > Collects Detail report
-163638	Task	Resolved	2026-11-05	2026-11-10	PLUS-6375 Ask ATLAS > Collects Summary report
-163639	Task	Active	2026-11-05	2026-11-10	PLUS-6377 Ask ATLAS > RF Survey report
+163636	Task	Closed	2026-11-05	2026-11-13	PLUS-6378 Ask ATLAS > Chat report
+163637	Task	Closed	2026-11-05	2026-11-13	PLUS-6376 Ask ATLAS > Collects Detail report
+163638	Task	Closed	2026-11-05	2026-11-13	PLUS-6375 Ask ATLAS > Collects Summary report
+163639	Task	Closed	2026-11-05	2026-11-13	PLUS-6377 Ask ATLAS > RF Survey report
 163640	Bug	Closed		2026-11-06	Map > Control Panel > Collects > Collects remain displayed on the map after turning off the Collect filter
 163641	User Story	Closed		2026-11-08	KVD-1522 Live Links Description
 163642	Bug	Closed	2026-11-05	2026-11-09	Alert Center > Info/Action Alert > Route > Device marker incorrectly uses the route's amber color instead of the device's blue color
@@ -54942,23 +54943,23 @@
 163646	Bug	Closed		2026-11-06	[French] Projects & Teams > Controller > Routes > Several Tooltips and Search Placeholder Are Not Translated into French
 163647	Bug	Closed		2026-11-05	Map > Map Element > Routes > Edit Route > Route color is Amber but when Edit Route, the color change back to Blue
 163648	Bug	Closed	2026-11-05	2026-11-10	Map > Map Element > Routes > Edit Route > Route briefly disappears from the map when entering Edit mode
-163649	Bug	Resolved		2026-11-08	[French] Dashboard List / Interactive Dashboard > Multiple UI Labels, Filters, Tooltips, and Widget Messages Are Not Translated into French
+163649	Bug	Closed	2026-11-05	2026-11-19	[French] Dashboard List / Interactive Dashboard > Multiple UI Labels, Filters, Tooltips, and Widget Messages Are Not Translated into French
 163650	Bug	Closed		2026-11-05	Interactive Dashboard > Command & Control Widget Remains Blank When Scope Filter Includes Multiple Device Types
-163651	Bug	Active	2026-11-05	2026-11-10	Manage > Routes > New/Edit Route > Step 3: Access dialog height does not match the Details and Route steps
+163651	Bug	Closed	2026-11-05	2026-11-11	Manage > Routes > New/Edit Route > Step 3: Access dialog height does not match the Details and Route steps
 163652	Bug	Closed	2026-11-05	2026-11-09	Collects > Take Photo > Captured Images Are Displayed in the Wrong Orientation
 163653	Bug	Closed		2026-11-06	Manage > Routes > New/Edit Route > Thickness and Transparency > Slider background is cut off when dragging to the left
 163654	Bug	Closed		2026-11-06	Live Audio/Video Stream > Intermittent Four-Note Musical Sound During Streaming
 163655	Bug	Closed	2026-11-05	2026-11-09	Map > Map Element > Routes > Unable to Add Destinations Using Left-Click or Right-Click
 163656	Bug	Closed		2026-11-06	SRA Workspace > Device with Low-Latency Streaming Config > Wowza Logo Appears in Recorded Stream Playback
-163657	Bug	Active		2026-11-08	Activity Panel > Respond to Broadcast Detail Remains Stuck Loading
+163657	Bug	New	2026-11-05	2026-11-22	Activity Panel > Respond to Broadcast Detail Remains Stuck Loading
 163658	Bug	Closed		2026-11-06	[French] Alert Center > Broadcast Events > Several UI labels remain in English when the application language is French
 163659	Bug	Closed	2026-11-05	2026-11-09	Manage > Routes > Follow Streets > Edit Route > Unable to Drag Route Locations
 163660	Task	Closed		2026-11-06	Confirm Figma access for Tu Nguyen and Truong An Nguyen
 163661	Task	Closed		2026-11-10	# ADO 163661: PLUS-6350 DRPS> Editing templates: When editing a template for a tracker it will not allow us to add phone numbers to the Authorized Numbers.
-163662	Task	Resolved	2026-11-05	2026-11-10	PLUS-6351 Winnipeg PD> Web Application re-brand name
+163662	Task	Closed	2026-11-05	2026-11-12	PLUS-6351 Winnipeg PD> Web Application re-brand name
 163663	User Story	Closed		2026-11-08	KVD-1524 Manage > Devices > [Device] > Overview > Map
-163665	Bug	Resolved		2026-11-08	PLUS-6360 Release Notes sidebar displays release submenus under the selected year in Portal and SRA
-163666	Bug	Active		2026-11-08	Release Video fails to load in Portal Release Notes
+163665	Bug	Closed	2026-11-06	2026-11-16	PLUS-6360 Release Notes sidebar displays release submenus under the selected year in Portal and SRA
+163666	Bug	Closed	2026-11-06	2026-11-22	PLUS-6429 Release Video fails to load in Portal Release Notes
 163667	Bug	Closed		2026-11-06	Broadcast Events > Response Form Opened from Email Displays Untranslated Text
 163668	Bug	Closed		2026-11-06	Device Overview > Map > Share Live Link > Motion Indicator and Live Tracking Badge Display Incorrect Colors
 163669	Bug	Closed	2026-11-06	2026-11-09	Fun Slots App > Invite Code should not include the first-character server code
@@ -54966,55 +54967,308 @@
 163671	Bug	Closed		2026-11-10	# ADO 163671: Manage > Map Element > Routes > Unable to Add Destinations Using Left-Click or Right-Click
 163672	Bug	Closed	2026-11-06	2026-11-10	[French, Arabic] Interactive Dashboard > Incorrect URL Changes to Custom Grid and Dashboard Fails to Load in French and Arabic
 163673	Bug	Closed	2026-11-06	2026-11-09	Demo Site > Manage > Devices > Create Fun Slots Device > API Returns 500 Error and Device Is Created with Missing or Incorrect Information
-163674	Task	Resolved		2026-11-08	Ask ATLAS Phase 3 – Weekly Project Status Update & Sprint 254 Summary (October 26 – November 6, 2026)
+163674	Task	Closed	2026-11-06	2026-11-12	Ask ATLAS Phase 3 – Weekly Project Status Update & Sprint 254 Summary (October 26 – November 6, 2026)
 163675	Bug	Closed		2026-11-10	# ADO 163675: Operational Log > Changes Are Not Updated in Real Time via SignalR
 163678	Bug	Closed		2026-11-10	# ADO 163678: Broadcast Event > Event Details > Event History > Unable to Export Data
-163679					# ADO 163679 — PLUS-6356 Stops Report ordering
+163679	Task	Closed	2026-11-06	2026-11-20	PLUS-6356 Montreal PD>Split view on Stops report shows the data out of order without possibility of sortir the stops in chronological order
 163680	Task	Closed		2026-11-10	# ADO 163680: PLUS-6359 Web > Projects > [Project] > Notes > Operational Logs > New Log > Create Another
 163683	User Story	Closed	2026-11-06	2026-11-09	KVD-1529 Warrants > Preserve warrant filtering across the archived device lifecycle
 163684	Task	Closed		2026-11-10	# ADO 163684: PLUS-6369 RCMP > "Open to a specific page" Startup Page appears to be broken
-163685	Bug	Active	2026-11-07	2026-11-09	PLUS-6354 AFP >Users getting "Report Execution failed" error when requesting History Reports in Operations (projects)
+163685	Bug	Closed	2026-11-07	2026-11-25	PLUS-6354 AFP >Users getting "Report Execution failed" error when requesting History Reports in Operations (projects)
 163687	User Story	Closed	2026-11-08	2026-11-09	KVD-1533 Map > TI/LBS Shapes > Transparency Control
-163690	Task	Active	2026-11-08	2026-11-09	PLUS-6370 Certify 360 PLUS in 360awaredemo.com
-163691	Task	Active	2026-11-08	2026-11-09	PLUS-6372 Certify SRA in 360awaredemo.com
-163692	Task	Active	2026-11-08	2026-11-09	PLUS-6371 Certify SHIELD in 360awaredemo.com
+163690	Task	Active	2026-11-08	2026-11-22	PLUS-6370 Certify 360 PLUS in 360awaredemo.com
+163691	Task	Closed	2026-11-08	2026-11-26	PLUS-6372 Certify SRA in 360awaredemo.com
+163692	Task	Closed	2026-11-08	2026-11-26	PLUS-6371 Certify SHIELD in 360awaredemo.com
 163693	Bug	Closed		2026-11-10	# ADO 163693: Reports > Report Subscriptions > Incorrect selected items count text
-163695	Bug	Resolved	2026-11-09	2026-11-10	[DEMO] Operational Log > Unable to Create an Operational Log in the DEMO Environment (403 Forbidden)
+163695	Bug	Closed	2026-11-09	2026-11-19	[DEMO] Operational Log > Unable to Create an Operational Log in the DEMO Environment (403 Forbidden)
 163696	Bug	Closed		2026-11-10	# ADO 163696: Interactive Dashboard > Newly Created Dashboard Opens the Non-Interactive Dashboard Editor After Saving
-163697	Bug	Active	2026-11-09	2026-11-10	Reports > Date Time Column > Incorrect UTC Offset Is Displayed for Users in Pacific, Central, and Mountain Time Zones
+163697	Bug	Closed	2026-11-09	2026-11-23	Reports > Date Time Column > Incorrect UTC Offset Is Displayed for Users in Pacific, Central, and Mountain Time Zones
 163698	Bug	Closed		2026-11-10	# ADO 163698: [Dark Mode] Interactive Dashboard > Quick Action > Opening Widget Settings Breaks the UI
 163699	Bug	Closed		2026-11-10	# ADO 163699: Broadcast Events > Send or Schedule > Schedule for Later > Incorrect Default Time Zone Is Displayed
-163700	Bug	Active	2026-11-09	2026-11-09	Help > Release Notes > Missing Favorites Rename Enhancement in v5.0 Web Release Notes
+163700	Bug	New	2026-11-09	2026-11-22	Help > Release Notes > Missing Favorites Rename Enhancement in v5.0 Web Release Notes
 163701	Bug	Closed		2026-11-10	# ADO 163701: Manage > Map Elements > Routes > Draw Manually > Route Does Not Follow Streets Between Selected Points
 163702	Bug	Closed	2026-11-09	2026-11-10	Dark Mode > Interactive Dashboard > History Widget > Filter Panel Has Incorrect Background and Text Colors
-163703	Bug	New	2026-11-09	2026-11-09	Create User > Department field is missing after creating a user with TC/Dispatch role using Summary form
+163703	Bug	New	2026-11-09	2026-11-22	Create User > Department field is missing after creating a user with TC/Dispatch role using Summary form
 163704	Bug	Closed	2026-11-09	2026-11-10	Interactive Dashboard > Controller Widget > Split Screen > Device List View Has Broken Layout
-163705	Task	Resolved	2026-11-09	2026-11-10	Implement automated test cases for the Project>Detail tab
+163705	Task	Resolved	2026-11-09	2026-11-22	Implement automated test cases for the Project>Detail tab
 163706	Bug	Closed	2026-11-09	2026-11-10	Map > Map Element > Routes > Edit Route > Cancel > Create Route > Unable to Add Destinations Using Left-Click or Right-Click
 163715	Bug	Closed		2026-11-10	# ADO 163715: PLUS-6380 Interactive Dashboard > Camera Stream > Empty-state background differs from other widgets
-163716	Bug	Active	2026-11-09	2026-11-10	PLUS-6381 Interactive Dashboard > Device Tracker > Esri Light Gray and Dark Gray maps change style at close zoom
-163717	Bug	Resolved		2026-11-10	# ADO 163717: PLUS-6382 Interactive Dashboard > Four-column Edit mode > Time chip clips widget actions
-163721	Task	Active	2026-11-09	2026-11-10	PLUS-6384 EPS> Time showing incorrectly
-163722	User Story	Active	2026-11-09	2026-11-09	PLUS-6385 Display Creator Alias for Sticky Notes
-163723	Task	Resolved	2026-11-09	2026-11-10	PLUS-6386 360º Plus Web > Map > Annotations > Sticky Notes > Utilize Creator Alias
+163716	Bug	Closed	2026-11-09	2026-11-10	PLUS-6381 Interactive Dashboard > Device Tracker > Esri Light Gray and Dark Gray maps change style at close zoom
+163717	Bug	Closed	2026-11-09	2026-11-18	PLUS-6382 Interactive Dashboard > Three- and four-column Edit mode > Time chip clips widget actions
+163721	Task	Closed	2026-11-09	2026-11-23	PLUS-6384 EPS> Time showing incorrectly
+163722	User Story	Closed	2026-11-09	2026-11-13	PLUS-6385 Display Creator Alias for Sticky Notes
+163723	Task	Closed	2026-11-09	2026-11-13	PLUS-6386 360º Plus Web > Map > Annotations > Sticky Notes > Utilize Creator Alias
 163727	User Story	Closed	2026-11-09	2026-11-10	KVD-1534 Portal > Global Settings > Trackers List > Firmware Column
-163730	Bug	Resolved		2026-11-10	# ADO 163730: Release Notes Link Is Incorrect and Cannot Be Opened
-163731	Bug	Resolved	2026-11-10	2026-11-10	Projects > Create Project > Duplicate Name Validation Fails for Project Names Containing Special Characters
+163730	Bug	Closed	2026-11-10	2026-11-18	Release Notes Link Is Incorrect and Cannot Be Opened
+163731	Bug	New	2026-11-10	2026-11-22	Projects > Create Project > Duplicate Name Validation Fails for Project Names Containing Special Characters
 163732	Bug	Closed	2026-11-10	2026-11-10	Map Element > Routes > Edit Route > Unable to Drag Route Destinations to Another Location
 163733	Bug	Closed	2026-11-10	2026-11-10	Map > Map Element > Routes > Edit Route > Color Changes Are Not Applied to Route Destinations in Preview
 163734	Bug	Closed	2026-11-10	2026-11-10	Map Element > Routes > Edit Route > Unable to Reopen Route Pop-up After Saving Changes
-163735	Bug	New		2026-11-10	# ADO 163735: [DEMO] [Sometimes] Login with Role > SignalR Updates Are Missing for Activity Panel and Chat Panel/Toolbar Icons
-163736	Bug	Resolved		2026-11-10	# ADO 163736: Duplicate loading indicators displayed while uploading a file in Project Overview
-163737	Task	New		2026-11-10	# ADO 163737: REST API > PLUS-6015 Manage > Routes > Create/Edit Routes - BE
-163738	Bug	New		2026-11-10	# ADO 163738: Project > Details > Project Name Exceeding Maximum Length Returns 400 Error on Save but Is Still Saved After Reload
-163739	Bug	Active	2026-11-10	2026-11-10	Map Element > Routes > Draw Manually > Edit Route > Route Is Not Redrawn After Dragging a Destination Using the Pen Tool
-163741	Bug	Active		2026-11-10	# ADO 163741: Project > Notes > Operational Logs > New Log Entry > Date & Time Displays One Hour Ahead for Users in Pacific, Central, and Mountain Time Zones
+163735	Bug	New	2026-11-10	2026-11-22	[DEMO] [Sometimes] Login with Role > SignalR Updates Are Missing for Activity Panel and Chat Panel/Toolbar Icons
+163736	Bug	Closed	2026-11-10	2026-11-11	Duplicate loading indicators displayed while uploading a file in Project Overview
+163737	Task	Closed	2026-11-10	2026-11-16	REST API > PLUS-6015 Manage > Routes > Create/Edit Routes - BE
+163738	Bug	New	2026-11-10	2026-11-22	Project > Details > Project Name Exceeding Maximum Length Returns 400 Error on Save but Is Still Saved After Reload
+163739	Bug	Closed	2026-11-10	2026-11-12	Map Element > Routes > Draw Manually > Edit Route > Route Is Not Redrawn After Dragging a Destination Using the Pen Tool
+163741	Bug	Closed	2026-11-10	2026-11-11	Project > Notes > Operational Logs > New Log Entry > Date & Time Displays One Hour Ahead for Users in Pacific, Central, and Mountain Time Zones
 163742	Bug	Closed	2026-11-10	2026-11-10	Projects > [Project] > Notes > Operational Logs > New Log > Save and Create Another Button Style Does Not Match the Design
-163743	Bug	Active		2026-11-10	# ADO 163743: Mouse cursor icon is not displayed when hovering over the map in Edit Annotation mode
-163744	Bug	Resolved	2026-11-10	2026-11-10	Save button remains enabled when Project Number and Offices fields contain only spaces
-163745	Bug	Active		2026-11-10	# ADO 163745: POI and Geofence do not return to their original positions or reappear after canceling Edit/Delete mode
-163746	Bug	Resolved	2026-11-10	2026-11-10	Inconsistent Empty-State Background Colors Between Command & Control and Alerts Widgets
-163747					# ADO 163747 — Dashboard Controller Display Attributes
-163748	Task	Active	2026-11-10	2026-11-10	Implement automated test cases Project Permission
-163756	User Story	Active	2026-11-10	2026-11-10	KVD-1535 Full Alias Support
+163743	Bug	Closed	2026-11-10	2026-11-19	Mouse cursor icon is not displayed when hovering over the map in Edit Annotation mode
+163744	Bug	Closed	2026-11-10	2026-11-11	Save button remains enabled when Project Number and Offices fields contain only spaces
+163745	Bug	Closed	2026-11-10	2026-11-19	POI and Geofence do not return to their original positions or reappear after canceling Edit/Delete mode
+163746	Bug	Closed	2026-11-10	2026-11-11	Inconsistent Empty-State Background Colors Between Command & Control and Alerts Widgets
+163747	Bug	Closed	2026-11-10	2026-11-13	Display Attributes checkboxes in Dashboard Controller do not match User Defaults settings
+163748	Task	Active	2026-11-10	2026-11-22	Implement automated test cases Project Permission
+163756	User Story	Closed	2026-11-10	2026-11-13	KVD-1535 Full Alias Support
 163757	Bug	New	2026-11-10	2026-11-10	Reports > Export > Mountain Time (Alberta) > Exported Date/Time Uses a Fixed UTC-6 and Does Not Match the Report Page for Historical Records
+163760	Bug	Closed	2026-11-11	2026-11-13	360º Plus Web > Map > Annotations > Sticky Notes > Unable to Open Sticky Notes Pop-up
+163761	Bug	Closed	2026-11-11	2026-11-19	Security Role > Map Elements > Actions Does Not Automatically Change to None When Edit Permission Is Unchecked
+163762	Bug	Closed	2026-11-11	2026-11-19	Rule Trigger Email > Date Does Not Follow Workspace Settings > Date Format
+163765	User Story	Closed	2026-11-11	2026-11-11	KVD-1536 Rules > Recipients > Recipient List
+163766	Bug	Closed	2026-11-11	2026-11-16	Tracking filter with "Within 10 Minutes" timeframe still displays devices with older last locations
+163770	Bug	Closed	2026-11-11	2026-11-11	User Profile > Preferences and Settings > General > Date & Time > Incorrect Sort Order of Time Zones
+163771	Bug	Closed	2026-11-11	2026-11-12	Map > Routes > Project Owner Cannot Save a Newly Created Route (403 Forbidden)
+163772	Bug	Closed	2026-11-11	2026-11-19	Reports > Time Filter > No Data Is Returned for Users in Pacific, Central, and Mountain Time Zones
+163773	Bug	Closed	2026-11-11	2026-11-16	Filter count displays broken UI in Device Detail > Logs > Status Filter in Dark Mode
+163774	Bug	Closed	2026-11-11	2026-11-20	Device Log > Date Range Filter > Fewer Logs Are Displayed for Users in Central Time (Manitoba) Compared to Eastern Time (US & Canada)
+163776	Bug	Closed	2026-11-11	2026-11-12	Map > Route > Follow Streets > Edit Route > Some Destination Points Cannot Be Selected or Dragged After Saving Changes
+163777	Bug	Closed	2026-11-11	2026-11-12	Map > Route > Follow Streets > Edit Route > Destination Point Disappears After Dragging Another Destination Point
+163778	Bug	Closed	2026-11-11	2026-11-19	Collects > List/Split View > Live Collect Should Remain Active After Device Disconnects Until Streaming Resumes
+163783	Task	Closed	2026-11-11	2026-11-25	Certify Logistics in 360awaredemo.com
+163784	Bug	Closed	2026-11-11	2026-11-19	Settings > General > Date & Time: no warning after clearing Default Time Zone
+163785	Bug	Closed	2026-11-12	2026-11-12	Manage Map Elements / Project & Subsite Map Element > New/Edit Route > Step 3 Access > Dialog Height Is Not Fully Expanded When Favorites Section Is Unavailable
+163788	Bug	Closed	2026-11-12	2026-11-19	Role Permissions > Main Menu & Toolbars > Spaces Still Appears When Set to No
+163789	Bug	Closed	2026-11-12	2026-11-12	Manage > Map Element > Route > Follow Streets > Edit Route > Route Is Not Automatically Redrawn After Dragging a Newly Added Destination Point
+163790	Task	Closed	2026-11-12	2026-11-20	PLUS-XXXX Ask ATLAS > Device Forward report
+163791	Task	Closed	2026-11-12	2026-11-20	PLUS-XXXX Ask ATLAS > Live Links report
+163792	Task	Closed	2026-11-12	2026-11-20	PLUS-XXXX Ask ATLAS > All Events report
+163793	Task	Closed	2026-11-12	2026-11-20	PLUS-XXXX Ask ATLAS > Access Control report
+163794	Task	Closed	2026-11-12	2026-11-20	PLUS-XXXX Ask ATLAS > Login report
+163795	Task	Closed	2026-11-12	2026-11-20	PLUS-XXXX Ask ATLAS > Record Management report
+163796	Task	Closed	2026-11-12	2026-11-20	PLUS-XXXX Ask ATLAS > Sharing & Downloads report
+163797	Bug	Closed	2026-11-12	2026-11-19	Dark Mode > Create/Edit Target > All Files Tab > Files Section Has Broken UI Layout
+163798	Bug	Closed	2026-11-12	2026-11-12	Manage > Map Element > Route > Arrow Line Style > Inconsistent Line Style Between View and Edit Modes
+163803	Bug	Closed	2026-11-12	2026-11-19	Role Permissions > Main Menu & Toolbars > Report Toolbar Export = No Does Not Hide Export Button in History Widget in  Interactive Dashboard
+163808	Bug	Closed	2026-11-12	2026-11-16	Manage > Map Element > Route > Follow Streets > Edit Route > Destination Points Disappear When Dragging
+163812	Bug	Closed	2026-11-12	2026-11-16	Custom Role with "Select Config Template Only" permission can edit Device Details and individual configurations
+163813	Bug	Closed	2026-11-12	2026-11-18	Incorrect Default Sorting Order in Stops, Common Stops, and Events Reports
+163814	Bug	Closed	2026-11-12	2026-11-18	DEMO SRA > CP14/CP04/Interview > Recorded Audio/Video Files Are Not Uploaded After Streaming
+163815	Bug	Closed	2026-11-12	2026-11-16	Map > Route > Draw Manually > Edit Route > Destination Point Disappears When Dragging
+163816	Bug	Closed	2026-11-12	2026-11-13	Broadcast Event > Send or Schedule > Schedule for Later > Missing Validation Message When Selecting a Past Date and Time
+163817	Bug	Closed	2026-11-12	2026-11-19	Login > KML Loading Error Causes User to Be Automatically Logged Out
+163818	Bug	Closed	2026-11-12	2026-11-18	PLUS-6393 Broadcast Event templates expand selected Recipient Lists into individual recipients
+163819	Bug	Closed	2026-11-12	2026-11-18	PLUS-6394 Broadcast Events expand selected Recipient Lists into individual recipients
+163820	Bug	Closed	2026-11-12	2026-11-13	Broadcast Event > Schedule for Later > Unable to Save as Draft When Date and Time Fields Are Blank
+163821	Bug	Closed	2026-11-12	2026-11-17	PLUS-6395 PDF attachment cannot be downloaded from the Broadcast Event webpage in Safari on macOS
+163822	Task	Closed	2026-11-12	2026-11-17	PLUS-6396 Web > Broadcast Event > Identify PDF attachment in link label
+163826	Bug	Closed	2026-11-13	2026-11-19	Creator Column Displays User Name Instead of Alias Name When Uploading a Collect to an Operational Log
+163827	Bug	Closed	2026-11-13	2026-11-16	Selected Collect Is Not Displayed After Saving a Log Entry Without Text
+163829	Bug	Closed	2026-11-13	2026-11-19	Role Permissions > Main Menu & Toolbars > List Toolbar Export = No Does Not Hide Export Button in Alert Widget in  Interactive Dashboard
+163831	Bug	Closed	2026-11-13	2026-11-23	Map > Stream > Collect Thumbnail Appears Black and UI Breaks After Stopping Stream
+163833	Bug	Closed	2026-11-13	2026-11-19	Security Roles > Cannot Enable/Disable a Security Role After Deleting Its Assigned Site/Subsite/Team/Project
+163834	Bug	Closed	2026-11-13	2026-11-16	Map > Manage Device > Black Background Bars Appear Below Sections in Both Dark and Light Modes
+163835	Bug	Closed	2026-11-13	2026-11-17	Export All Lists > Header > Date Range/ Export Date Time Is Off by One Hour for Affected Time Zones
+163836	Bug	Closed	2026-11-13	2026-11-19	All Lists > Date Range Filter > Records Outside the Selected Date Range Are Still Displayed
+163837	Bug	Closed	2026-11-13	2026-11-16	Map > Annotation > Pen > Freeform Option Is Missing
+163838	Bug	Closed	2026-11-13	2026-11-17	Broadcast Event Allows Navigation When All Delivery Channels Are Disabled
+163840	Bug	Closed	2026-11-13	2026-11-16	Broadcast Event > Follow-up/Cancel/Complete Dialog > Missing Delivery Channel Validation and Send Button Remains Enabled
+163841	Bug	Closed	2026-11-13	2026-11-17	Disabled Delivery Channels and Their Counts Are Still Displayed in Broadcast Event Review
+163842	Bug	Closed	2026-11-13	2026-11-16	Broadcast Event > Schedule for Later > Validation Message Is Not Displayed in Red Text
+163843	Task	Active	2026-11-13	2026-11-23	Implement automated test cases for the Project> Note tab
+163844	Task	New	2026-11-13	2026-11-23	Implement automated test cases for the Project> Target tab
+163845	Task	Resolved	2026-11-13	2026-11-22	Implement automated test cases for the Project> Warrant tab
+163846	Task	New	2026-11-13	2026-11-23	Implement automated test cases for the Project> File tab
+163847	Task	Closed	2026-11-13	2026-11-15	Ask ATLAS Phase 3 – Weekly Project Status Update- November 09–13, 2026
+163848	Bug	Closed	2026-11-13	2026-11-16	Custom Role with Member Edit Permission Cannot Edit Other Users' Roles in Project/Subsite
+163853	Bug	Closed	2026-11-13	2026-11-16	Manage > Map Element > Import KML Route > Route Settings > Missing Color Icon for Light Yellow
+163855	Bug	Closed	2026-11-13	2026-11-17	Camp Management > Edit Traveler Booking > Inconsistent Check-in/Check-out Time validation and Save remains enabled with invalid time
+163856	Bug	Closed	2026-11-13	2026-11-18	PLUS-6400 Scheduled broadcast not sent at configured time
+163858	User Story	Closed	2026-11-14	2026-11-16	KVD-1540 Projects > Security Classification
+163861	Task	Closed	2026-11-16	2026-11-17	Broadcast Event > Activity, Webpage Response, Email > Rename "Additional Info" to "Additional Info (PDF)"
+163862	Bug	Closed	2026-11-16	2026-11-17	PLUS-6414 360º Web Plus > Map > Annotate > Pen > Arrow Line Should Have Only One Arrow Point
+163863	Bug	Closed	2026-11-16	2026-11-19	Project Owner Can Edit or Delete Their Own Role in Project Members
+163864	Task	Closed	2026-11-16	2026-11-20	Map > Markers & Stamps > Review ANZCTC Icon Set and Estimate Required Updates
+163865	Bug	Closed	2026-11-16	2026-11-23	Route Alert > Route Is Intermittently Missing from Live Map When Opened via Email
+163866	Bug	Closed	2026-11-16	2026-11-17	Warrants > Warrants List > Only 25 Rows Displayed When Selecting Page Sizes 50/100/250
+163867	Bug	Closed	2026-11-16	2026-11-17	Manage > Device Details > Overview > Target Field Is Missing When Opening Device Details Before Loading Completes
+163868	Bug	Closed	2026-11-16	2026-11-19	Safari > Collects > Download Collect > Download Stuck on "Downloading" and File Is Not Downloaded
+163869	Bug	Closed	2026-11-16	2026-11-18	Exports & Downloads > Activity > Export File Name Displays Incorrect Time
+163870	Bug	Closed	2026-11-16	2026-11-17	Map > Route Pop-up > Edit Details > Route Destination Disappears After Dragging on the Map
+163871	Task	Closed	2026-11-16	2026-11-17	PLUS-6418 Web > Projects > [Project] > Notes > Operational Logs > Create/Edit > Log Entry > Change "Save" to "Add Entry"
+163872	Bug	Closed	2026-11-17	2026-11-17	Broadcast Event > Email > Rename "Additional Info" to "Additional Info (PDF)"
+163874	Bug	Closed	2026-11-17	2026-11-17	Rule Alert Disappears from Activity After Refresh for a Recipient Without Project Access
+163875	Bug	Closed	2026-11-17	2026-11-18	Map > Route Pop-up > Edit Details > Route Destination Disappears After Adding a New Point and Saving
+163876	Bug	Closed	2026-11-17	2026-11-18	Settings > Templates > Broadcasts > Unable to Delete Broadcast Event Template "test recipient save - Copy 1"
+163878	Bug	Closed	2026-11-17	2026-11-19	[Export] Exported files show UTC-7 for non-DST records before 2026
+163879	Bug	Closed	2026-11-17	2026-11-18	Manage Map Element & Map > Route > Arrow Line Style > Multiple Arrowheads Displayed Instead of One at the End
+163881	Bug	Closed	2026-11-17	2026-11-18	Broadcast Event > Review > "All 17 recipients will receive this broadcast" Text Does Not Match Total Selected When Only Email Is Enabled
+163884	Bug	Closed	2026-11-17	2026-11-19	Streaming Collect Stuck in Loading State in Main Collects List View
+163885	Task	Resolved	2026-11-18	2026-11-22	Implement automated test cases for the Project>Collect tab
+163886	Bug	Closed	2026-11-18	2026-11-19	Broadcast Event & Event Template > Recipient List > Recipient Count Changes from 18 to 5 After Saving and Reopening
+163887	Bug	Closed	2026-11-18	2026-11-18	Broadcast Event > Schedule for Later > Event Is Sent Based on User's UTC-6 Instead of Selected UTC-5 Time Zone
+163893	Bug	Closed	2026-11-18	2026-11-19	Audit Log Filter Stops Working and Filter Count Is Not Updated After Clearing and Reselecting an Option
+163894	Bug	Closed	2026-11-18	2026-11-18	PLUS-6424 Web > Projects > [Project] > Notes List > Created By Doesn't Show Alias
+163895	Bug	Closed	2026-11-18	2026-11-23	All list views: UTC offset always shows the permanent offset for dates before 01/11/2026 (Pacific, Mountain, Central)
+163896	User Story	Active	2026-11-18	2026-11-22	PLUS-6294 R5.1 > Plus Web Misc. Tasks
+163897	Task	Closed	2026-11-18	2026-11-23	PLUS-6419 Projects > [Project] > Notes > Create/Edit > Make Text Field Box Easier to Click Into
+163898	Task	Active	2026-11-18	2026-12-03	PLUS-6420 Workplace Settings > Templates > Notes > Allow Separate Defaults by Note Type
+163899	Bug	Closed	2026-11-18	2026-11-19	RF Survey Report > Map > Device Name Is Missing from Location Popup
+163900	Bug	Closed	2026-11-18	2026-11-19	Dashboard Access Changes from Assigned to Personal After Deleting One Assigned Project or Subsite
+163914	Bug	Closed	2026-11-18	2026-11-19	AFP > Sticky Note > Missing One of Two "W" Stamp Icons
+163915	Bug	Closed	2026-11-18	2026-11-20	Sticky Note > Marker Color Is Not Required When Changing Marker Icon to Surveillance
+163916	Bug	Closed	2026-11-18	2026-11-18	Sticky Note, Stamp > Vessel, Ambulance, and Police Car Icons Display Incorrectly Between Web and Mobile App
+163918	User Story	Closed	2026-11-18	2026-11-18	KVD-905 Map Element > Overlay > Grid Reference Guide
+163919	Bug	Closed	2026-11-18	2026-11-18	AFP > Annotation > Sticky Note/Stamp > Some Marker Icon Names and Tooltips Do Not Match Figma
+163920	User Story	Closed	2026-11-18	2026-11-18	KVD-894 Rules > Trigger > Route Start / End
+163921	User Story	Closed	2026-11-18	2026-11-18	KVD-1396 360° Reach > Notification by Phone/IVR
+163923	User Story	Closed	2026-11-18	2026-11-18	KVD-1450 Warrant Enforcement > Hide Real-Time Location Outside Active Warrants
+163924	User Story	Closed	2026-11-18	2026-11-18	KVD-1372 360º Plus Web > Spaces > Projects > [Project] > Target > Target Type Worklows
+163925	Bug	New	2026-11-18	2026-11-22	Map > Annotation > Browser Freezes When Drawing Too Many Pens and Stamps in a Single Cluster
+163928	Bug	Closed	2026-11-18	2026-11-19	Share Live Link Does Not Work for RTMPS Stream Camera Despite Having Share Device Permission
+163929	Bug	Closed	2026-11-18	2026-11-19	Export Project Data > Reports > Missing Records and Incorrect End Time in Exported Date Range (UTC-7)
+163935	Bug	Closed	2026-11-18	2026-11-19	Shared Audio Collect Stuck in Loading State When Opening Preview
+163938	Bug	Closed	2026-11-18	2026-11-19	Broadcast Event > Schedule for Later > Incorrect Past Date Validation for a Future Time in Eastern Time (UTC-05:00)
+163940	Bug	Closed	2026-11-18	2026-11-19	Alerts > Info Alerts > Accuracy column displays Heading values instead of Accuracy values returned by the API
+163941	Bug	New	2026-11-18	2026-11-22	Alerts > Info Alerts / Action Alerts > Exported Heading compass directions do not match the UI
+163942	Bug	Closed	2026-11-18	2026-11-19	Operational Log > Edit Log Entry > Incorrect Button Label "Update Entry"
+163943	Bug	Closed	2026-11-18	2026-11-19	Annotation > Pen > Brown and Yellow Colors Do Not Match Figma
+163944	Bug	Closed	2026-11-18	2026-11-19	Device Status Remains "Merging in progress" After Device Merge Completes Successfully
+163946	Bug	Closed	2026-11-18	2026-11-23	PLUS-6425 Web > Projects > [Project] > Notes > [Note] > Log > Toggle for Show Revision
+163948	Bug	Closed	2026-11-19	2026-11-20	PLUS-6427 360º Plus Mobile (iOS) > [UTP Workspace] > Map > Annotate > ANZCTC Icon Set > 2 Extra Icons
+163949	Bug	Closed	2026-11-19	2026-11-23	Ground Transport > Ride > Edit Ride, Invalid Pick Up Time Is Not Validated and Save Triggers an Endpoint Error
+163950	Bug	Closed	2026-11-19	2026-11-19	[Export] Records before 01/11/2026 in DST periods show UTC-7 instead of UTC-8 (Pacific, Mountain, Central)
+163951	Bug	New	2026-11-19	2026-11-22	[NOTE] Project > Notes > Operational Log > Cannot Save After Uploading a Large File (413 Content Too Large)
+163952	Bug	Closed	2026-11-19	2026-11-19	Broadcast Event > Schedule for Later > Schedule Button Remains Enabled After Changing Time Zone Makes Scheduled Time Invalid
+163953	User Story	Closed	2026-11-19	2026-11-19	KVD-1541 Interactive Dashboards > Preserve Unsaved Edits Across Window Size Changes
+163957	Bug	Closed	2026-11-19	2026-11-23	[All lists / Export] Date Range filter shifts 1 hour for dates before 01/11/2026  (Pacific, Mountain, Central): records from the previous day are included
+163958	Bug	Closed	2026-11-19	2026-11-20	Manage > Map Element > Import Route > Light Yellow and Brown Colors Are Not Applied After Importing
+163959	Task	Active	2026-11-19	2026-11-23	Implement automated test cases for the Project>Dashboard tab
+163961	Bug	Closed	2026-11-19	2026-11-20	Project > Controller > Route Pop-up > Edit Route > Route Is Not Automatically Redrawn After Adding New Destination Points
+163962	Bug	Closed	2026-11-19	2026-11-19	Collects > List View > First Row Keeps Loading After Network Reconnection During Streaming
+163963	Bug	Closed	2026-11-19	2026-11-23	Tab Key Does Not Focus on Recently Visited Options in Smart Search
+163964	Bug	Closed	2026-11-19	2026-11-20	Project > Notes > Operational Log > Log Tab > Previous Revisions > Previous Revision rows display a blank Note
+163968	Bug	Closed	2026-11-19	2026-11-23	Project > Notes > Operational Log > Log Tab > Previous Revisions > Date & Time of Current and Previous Revision rows does not show the time each version was entered
+163970	Bug	Closed	2026-11-19	2026-11-20	Map & Manage Map Element > Create Route > Finish, Delete Last Point, and Cancel Buttons Are Missing When Collapsing New/Edit Route
+163972	Bug	Closed	2026-11-19	2026-11-25	PLUS-6433 Broadcast Events List > Recipients > Incorrect x of y
+163973	Bug	Closed	2026-11-20	2026-11-20	Projects > Notes > Log > Show Revision > Original Log Entry Incorrectly Displayed as a Previous Revision
+163976	Task	Active	2026-11-20	2026-11-22	Implement automated test cases for the Smart Search Hotkeys
+163978	Bug	Closed	2026-11-20	2026-11-20	Map > Manage Map Element > Routes > Overview > Route Details shows Straight / Solid and 4px after Edit Route saved Dash Dot and 10px
+163980	Bug	Closed	2026-11-20	2026-11-23	Project > Notes > Operational Log > Previous Revisions > Duplicate Revision Displayed with the Same Content as the Current Log Entry
+163981	Bug	Closed	2026-11-20	2026-11-23	Breadcrumb Does Not Update After Renaming an Overlay
+163982	Bug	Closed	2026-11-20	2026-11-23	Audit Logs > Login/Sharing & Downloads > Event Name Column Remains in Loading State After Switching Reports
+163984	Bug	Closed	2026-11-20	2026-11-20	Map > Filter Tree > Subsite/Project > Map Element > Routes > Jump To Does Not Navigate to the Route Location
+163985	Bug	Closed	2026-11-20	2026-11-20	Manage Map Element > Create Route > Finish, Delete Last Point, and Cancel Buttons Should Be Positioned Below the Collapsed Dialog
+163986	Task	Closed	2026-11-20	2026-11-22	Ask ATLAS Phase 3 – Weekly Project Status Update & Sprint 255 Summary (09 – November 20, 2026)
+163990	Bug	Closed	2026-11-20	2026-11-23	Marked Location Popup Displays Latitude and Longitude in Reversed Order After Searching Coordinates
+163991	Bug	Closed	2026-11-20	2026-11-23	Bug 163989: [Mobile R4.7 / Web R5.0] Map > Pen > Pen Annotations Created on Mobile Are Not Displayed on Web
+163992	Bug	Closed	2026-11-20	2026-11-25	User Profile > Mobile & Phone > Phone Number Field Should Enforce a 50-Character Limit Including Country Code
+163996	Bug	New	2026-11-20	2026-11-25	Email > Broadcast Response Screen > Questionnaire > Question whose parent question is hidden stays visible and Required, Submit Response stays disabled
+163997	Bug	Closed	2026-11-20	2026-12-01	PLUS-6430 RCMP > Fall back causing issues with reports
+163998	Bug	Closed	2026-11-20	2026-12-01	PLUS-6431 Halton > Multi-Device Report Download Issue
+163999	Bug	Closed	2026-11-20	2026-11-24	PLUS-6444 360º Plus Web > Annotations > Adding Annotations Removes Existing Annotions
+164000	User Story	Active	2026-11-22	2026-11-22	R5.1 PLUS-6405 > Collects > Rename Notes to Remarks
+164002	Task	Active	2026-11-22	2026-12-03	PLUS-6407 Web > Collects > Notes label to Remarks
+164008	User Story	New	2026-11-22	2026-11-26	PLUS-6409 R5.1 > 360° Plus Mobile > Bluetooth Low Energy Device Backhaul
+164009	Task	Active	2026-11-22	2026-11-26	PLUS-6410 Web > BLE Device Backhaul
+164010	Task	Closed	2026-11-22	2026-11-23	PLUS-6443 Dashboards > Interactive Dashboards > Allow Scope Dropdown to Use Available Window Height
+164011	Task	Active	2026-11-22	2026-12-03	PLUS-6442 Dashboards > Interactive Dashboards > Add All Time - Time Filter Option
+164012	User Story	Closed	2026-11-22	2026-12-01	PLUS-6435 Annotations > Stamp & Sticky Note Icons > Improve Readability
+164014	Task	Closed	2026-11-22	2026-11-26	PLUS-6436 360º Plus Web > Annotations > Stamp & Sticky Note Icons > Improve Readability
+164020	Bug	Closed	2026-11-23	2026-11-23	Projects > Notes > Log > Show Revision > Collect Name and Collect Type Are Missing in Previous Revisions
+164021	Bug	Closed	2026-11-23	2026-11-23	Projects > Notes > Log > Show Revision > Incorrect Date & Time and Character Encoding in CSV and Excel Exports
+164023	Bug	Closed	2026-11-23	2026-11-23	PLUS-6445 AI Chatbot > Not displaying
+164024	User Story	Closed	2026-11-23	2026-11-23	KVD-1544 Broadcast Events > Follow-up > Recipients > Filtered List
+164025	User Story	Closed	2026-11-23	2026-11-23	KVD-1545 Broadcast Events > Details > Filters
+164026	User Story	Closed	2026-11-23	2026-11-23	KVD-1530 Sticky Notes > Filter by Color, Icon, and Date Range
+164027	User Story	Closed	2026-11-23	2026-11-23	KVD-1465 Rules > Create Automation Rules Without Recipients
+164028	User Story	Closed	2026-11-23	2026-11-23	KVD-1542 Workspace Settings > Customize > Import Recipient Lists
+164029	User Story	Closed	2026-11-23	2026-11-23	KVD-1045 History Reports > Export Multiple Devices
+164030	Bug	Closed	2026-11-23	2026-11-23	Command Tab Is Hidden in Device Detail for Custom Roles with Command Permission Enabled
+164031	Bug	Closed	2026-11-23	2026-11-25	Report/ Export > Filtering Nov 1, 2026 > The list includes records outside the selected range
+164035	Bug	Closed	2026-11-24	2026-11-25	PLUS-6455 Target Log > New device displays unrelated historical Meet & Greet email
+164036	Bug	Closed	2026-11-24	2026-11-25	PLUS-6432 EPS> Archiving of Shared Device
+164037	Bug	Closed	2026-11-25	2026-11-26	Sharing a Collect Live Link from a Genetec Camera Displays an Error and Redirects to User Overview
+164039	Bug	Closed	2026-11-25	2026-11-25	Broadcast Events List > Recipients > Incorrect "X of Y" Response Count After Send Follow-up, Cancel, or Complete
+164040	Task	Closed	2026-11-25	2026-11-25	Implement automated test cases for the Teams>Device tab
+164041	Task	Closed	2026-11-25	2026-11-25	Implement automated test cases for the Project>Device tab
+164042	Bug	Closed	2026-11-25	2026-11-25	Help Screen Is Initially Displayed in CP00 App After Registration in SRA Workspace
+164043	Bug	Closed	2026-11-25	2026-11-25	Broadcast Events List > Responded Column > Should Display Response Percentage Instead of Number of Respondents
+164044	Task	Closed	2026-11-25	2026-11-26	PLUS-6457 Alert> Questions with Stop Reports and formatting
+164045	User Story	Closed	2026-11-25	2026-11-25	KVD-1547 Collects > Edit Location Metadata
+164046	Bug	Closed	2026-11-25	2026-11-26	Manage > Map Element > Route > Line Style Selection Highlight Is Missing After Refreshing the Page
+164047	Bug	Closed	2026-11-25	2026-11-25	Broadcast Events List > Broadcast History > Response Rate > Missing Percentage (%) Symbol
+164048	Bug	Closed	2026-11-25	2026-11-27	Login role Site/Subsite > Reports & Analytics > History > Cannot Export History Report When Logged In to a Site/Subsite
+164052	Bug	Closed	2026-11-25	2026-11-26	Settings > Templates > Export Template > Next Button Remains Enabled When Name Contains Only Spaces
+164053	Bug	Closed	2026-11-25	2026-11-26	Settings > Templates > Export Template > Custom Date Range Displays Incorrect Date After Saving in Eastern Time (US & Canada)
+164054	Bug	Closed	2026-11-25	2026-11-26	Export Project Data > Reports > Incorrect Date Range and Exported Data When Using Eastern Time (US & Canada)
+164055	Bug	Closed	2026-11-25	2026-11-26	Genetec Camera > Video Collect Details > The Share Collect Live Link Button Should Be Hidden
+164062	Task	Closed	2026-11-26	2026-11-30	PLUS-6459 DRPS> Map showing Grey
+164063	Bug	New	2026-11-26	2026-11-26	Device > Log > Paging > Duplicate 20-Item Page Size Option
+164064	User Story	Closed	2026-11-26	2026-11-27	KVD-1550 360º Plus Web > Quick Actions on the Device Screen
+164065	Bug	Closed	2026-11-26	2026-11-26	WP AFP > Annotation > Stamp & Sticky Note > Selected Icons Are Displayed Incorrectly on the Map
+164066	Bug	New	2026-11-26	2026-11-26	Alerts > Broadcast Events > Excel export displays Sent Date as a numeric serial
+164067	Bug	Closed	2026-11-26	2026-11-26	WP AFP > Annotation > Stamp & Sticky Note > ANZCTC Icons Are Displayed Incorrectly on the Map
+164068	Bug	Closed	2026-11-26	2026-11-26	WP AFP > Annotation > Sticky Note > Marker Color Is Disabled When Selecting an Icon from SUR with a Duplicate Name in ANZ
+164070	Task	Closed	2026-11-26	2026-11-27	AFP workspace > Map > Annotations > Resize Surveillance Icon Set to Match ANZCTC Icon Set
+164073	Bug	New	2026-11-26	2026-11-28	Manage > Devices > Move multiple devices > Archive: dialog loads forever and only the first device is archived
+164075	Bug	New	2026-11-26	2026-11-26	[Export Template/ Export Project Data] Start/End date shift by 1 day when viewed by a user in a different time zone
+164080	Bug	New	2026-11-26	2026-11-26	Share Live Link > Recipient > Phone Number > Phone Number Chips Break When Entering Multiple Numbers Due to 50-Character Limit
+164081	Bug	Closed	2026-11-26	2026-11-27	[All List] Wrong DST offset and time zone name for 1:00 AM hour before DST ends (01-11-2026, Eastern Time)
+164082	Bug	Closed	2026-11-26	2026-11-27	WP AFP > Annotation > Sticky Note > ANZCTC Icons in the Marker Icon Dropdown Are Not Resized
+164084	Task	Resolved	2026-11-27	2026-11-27	Implement automated test cases for the Team>Project tab
+164085	Task	Resolved	2026-11-27	2026-11-27	Implement automated test cases for the Team>Overview tab
+164087	Bug	Closed	2026-11-27	2026-11-27	WP AFP > Annotation > Some Surveillance Icons Are Still Displayed at 30 × 30 px Instead of 36 × 36 px
+164090	Bug	New	2026-11-27	2026-11-27	Interactive Dashboard > Command & Control Widget > Live Stream text overflows its container
+164093	Bug	Closed	2026-11-27	2026-11-30	WP AFP > Annotation > Stamp > Sequential Number Icon Has a Thicker White Border Than Other Number Icons
+164094	Bug	Closed	2026-11-27	2026-11-30	Settings > Security Roles > Edit Custom Role > Auto-Selected Permissions Are Unchecked After Saving and Refreshing
+164095	Bug	Closed	2026-11-27	2026-11-27	CP05 > Device Overview > Live Audio Stream Thumbnail Disappears After Switching Tabs
+164098	Bug	Closed	2026-11-27	2026-11-27	CP14, CP01 > Collects > Incorrect Audio Thumbnail After Stopping Audio Stream
+164100	Bug	Closed	2026-11-27	2026-11-30	Interactive Dashboard > Collects Widget > Displays camera collects when no devices are selected in Scope
+164101	Bug	Closed	2026-11-27	2026-12-01	[DEMO] Portal > KAI Chatbot > Reindexing status remains stuck at "In Progress"
+164102	Bug	Closed	2026-11-27	2026-11-30	WP AFP > Annotation > Sticky Note > Surveillance Icons Have Thicker White Borders Than ANZCTC Icons in the Marker Icon Dropdown
+164103	Bug	Closed	2026-11-27	2026-11-30	WP Plus > Annotation > Sticky Note > Some Icons Are Displayed at 32 × 32 px Instead of 30 × 30 px on the Map
+164104	Bug	Closed	2026-11-27	2026-11-30	Camera, genetec, edgeVis, Milestone> Details > Collect tab> Collects are displayed inconsistently between List View and Grid View
+164105	Bug	New	2026-11-27	2026-11-30	Ask ATLAS MCP > DCR Connection fails after each new build
+164106	Task	Closed	2026-11-27	2026-11-27	Ask ATLAS Phase 3 – Weekly Project Status Update (November 23–27, 2026)
+164108	Task	Active	2026-11-29	2026-11-30	PLUS-6465 Surete > Report History
+164109	Bug	Closed	2026-11-30	2026-11-30	Project / Alert Center > Info Alerts & Action Alerts > Rule Titles Filter Does Not Display All Available Rule Titles
+164111	Bug	New	2026-11-30	2026-11-30	Manage > Devices > Device Details > Fixed Asset ID > Save with a whitespace-only value fails with HTTP 400 and no error message
+164112	Bug	New	2026-11-30	2026-11-30	Manage > Devices > Move Device > Move with Archive > Duplicate Device Name check depends on the loaded list and the server accepts two Active devices with the same name
+164113	Bug	Closed	2026-11-30	2026-11-30	Collects > Missing Collect and Live Thumbnail After Stream Interruption
+164114	Bug	New	2026-11-30	2026-11-30	Alert Detail > Device Log > Extra Vertical Scrollbar Appears When Opening the Filter Panel
+164116	Bug	Closed	2026-11-30	2026-12-01	[CP14][Low-Latency][Collects] Thumbnail is missing after stopping/ starting Audio Stream
+164117	Bug	Closed	2026-11-30	2026-11-30	Interactive Dashboard > Collects Widget > New collects appear via SignalR when no devices are selected
+164118	Bug	Closed	2026-11-30	2026-11-30	[Project Collects][List View] Thumbnail is missing until reloading the page or switching between views
+164119	Bug	Closed	2026-11-30	2026-12-01	Milestone Camera > Collects tab becomes unresponsive when switching from List View back to Grid View
+164121	Task	Active	2026-11-30	2026-11-30	Implement automated test cases for the Project>Alert tab
+164122	Task	Active	2026-11-30	2026-11-30	Implement automated test cases for the Report>Login report
+164124	Bug	New	2026-11-30	2026-11-30	Projects > Custom Role Permissions > Delete Button Is Displayed in the Toolbar When the User Does Not Have Delete Permission
+164125	Bug	New	2026-11-30	2026-11-30	Workspace Settings > General > Naming Convention > Default Device Naming is not updated when the same Save also changes a Require Unique switch
+164126	Bug	New	2026-11-30	2026-11-30	Manage > Map Elements > New Geofence > Duplicate name is blocked without any error message (POI and Route show "The Name is already in use.")
+164127	Bug	New	2026-11-30	2026-11-30	Reports > Audit Logs > Record Management > Naming Convention > Default Name Part changes are logged with raw key "targetID" and labels that differ from the UI
+164128	Bug	New	2026-11-30	2026-11-30	Manage > Map Elements > Point of Interest Details > Renaming to an existing name fails silently (server 400, no error, field keeps the new name)
+164134	Bug	Closed	2026-12-01	2026-12-01	Device, POI, Geofence, and Customize Email > Light Yellow and Brown Color Options Should Be Removed
+164137	User Story	Closed	2026-12-01	2026-12-01	KVD-1552 360º Web > Reports > Handle Exports in the Activity Feed
+164140	Bug	New	2026-12-01	2026-12-01	Map / Project Controller > List View > POI Details > Marker Icon Preview Is Missing
+164141	Bug	New	2026-12-01	2026-12-01	Home > Recent Alerts > Filters > Additional Status Filter Is Missing After Refreshing the Page
+164142	Task	Closed	2026-12-01	2026-12-02	PLUS-6473 Update Wowza Add-On  - version 1.5.40
+164147	Bug	New	2026-12-01	2026-12-01	EdgeVis Camera > Collects Tab > Search button is disabled
+164148	Bug	New	2026-12-01	2026-12-01	Sometimes> Interactive Dashboard (Personal) > Command & Control Widget displays "No data to render" after page refresh
+164149	Bug	New	2026-12-01	2026-12-01	Project > Controller > Redundant Panel Expand Arrow Appears When Switching Between Fullscreen and Split Screen Modes
+164150	User Story	New	2026-12-01	2026-12-01	PLUS-6472 Production Support Task for R5.0
+164151	Bug	New	2026-12-01	2026-12-01	[CP01][Collects][List View] Audio Stream timestamp is obscured by the Live label
+164152	Bug	New	2026-12-02	2026-12-02	Workspace Settings > General > Date & Time > Default Time Zone > Preview shows an unrelated time zone while typing in the search box before an option is selected
+164153	Bug	New	2026-12-02	2026-12-02	Reports > Audit Logs > Record Management > Workspace Settings > Date & Time > Time Format and Default Time Zone changes are not recorded
+164154	Bug	New	2026-12-02	2026-12-02	Workspace Settings > Customize > Recipient Lists > New/Edit > Save rejected by the server (HTTP 400) closes the dialog without any error message
+164155	Bug	New	2026-12-02	2026-12-02	Reports > Audit Logs > Record Management > Workspace Settings > Customize > Recipient Lists > Create, Edit and Delete are not recorded
+164156	Task	Resolved	2026-12-02	2026-12-03	PLUS-6474 Surete> Target name
+164160	Bug	New	2026-12-02	2026-12-02	Workspace Settings > Customize > Recipient Lists > Bulk Select > Incorrect Selected Recipient Count When Total Items Exceed Page Size
+164161	Bug	New	2026-12-02	2026-12-02	Workspace Settings > Templates > Broadcasts > Bulk Select > Incorrect Selected Recipient Count When Total Items Exceed Page Size
+164162	Bug	New	2026-12-02	2026-12-03	Alert Center > Broadcast Events > Bulk Select > Incorrect Selected Recipient Count When Total Items Exceed Page Size
+164163	Bug	New	2026-12-02	2026-12-02	Smart Search > Recently Visited > Recipient List > Missing "Customize" in Navigation Subtext
+164164	Bug	New	2026-12-02	2026-12-02	Projects > Targets > Create/Edit > Target can be saved with a whitespace-only name
+164165	Bug	New	2026-12-02	2026-12-02	Workspace Settings > Customize > Recipient Lists > Deleting a list used by a Broadcast Draft or Template leaves an "Unknown Recipient List" row instead of removing it
+164166	Bug	New	2026-12-02	2026-12-02	Broadcast Events & Broadcast Event Templates > New/Edit > Step 2: Recipients > Recipient List > Incorrect Recipient Count When Selecting All Workspace Smartphones
+164167	Task	Active	2026-12-02	2026-12-03	PLUS-6487 Portal > Workspaces > [Workspace] > Configuration > Push-to-Talk > Remove Control
+164173	Task	Active	2026-12-03	2026-12-03	PLUS-6487 Portal > Workspaces > [Workspace] > Configuration > Push-to-Talk > Remove Control
+164174	Bug	New	2026-12-03	2026-12-03	Shared Live Audio and Video Links remain on the Interrupted screen after resume with Ultra Low Latency OFF
+164175	Bug	New	2026-12-03	2026-12-03	Workspace Settings > Customize > Recipient Lists > Exported Files Include Hidden Columns
+164176	Bug	New	2026-12-03	2026-12-03	Broadcast Events & Broadcast Event Templates > New/Edit > Step 2: Recipients > Deactivated Recipient List Is Not Automatically Removed
