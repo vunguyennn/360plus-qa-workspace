@@ -5,6 +5,6 @@ qa-story-regression · qa-resolved-bug-retest · qa-task-acceptance · qa-broadc
 
 ## Knowledge (load on demand — do not bulk-read)
 - Index: `knowledge\INDEX.md` (case studies, templates, session-state checkpoints, GPT_Work references: test data catalog, Interactive Dashboards knowledge, historical report map).
-- Always-on rules (`.claude\rules\`, loaded at session start; do not re-read): impacted-areas · qa-core · azure-devops-bugs · browser-execution · test-data-safety · token-optimization · ui-filter-chips · specpack-findings-vs-knowledge · default-values-fresh-item · tc-option-combinations · blank-workspace · settings-probe-restore · new-chat-reminder · agy-helpers.
+- Always-on rules (`.claude\rules\`, loaded at session start; do not re-read): impacted-areas · qa-core · azure-devops-bugs · browser-execution · test-data-safety · token-optimization · ui-filter-chips · specpack-findings-vs-knowledge · default-values-fresh-item · tc-option-combinations · blank-workspace · settings-probe-restore · new-chat-reminder · agy-helpers · codex-helpers.
 - "chạy preflight" = run `knowledge\tools\preflight.ps1` (ADO digest sync from Codex + checklist); ADO knowledge digest: `knowledge\ADO_Digest\README.md` (reference only).
 - Token optimization: apply `.claude/rules/token-optimization.md` at the start of each QA task; maintain lightweight checkpoints (`knowledge\session-state\`) for long tasks. Never compromise accuracy to save tokens.

@@ -29,6 +29,7 @@
 | Long task / resume after compaction | - (session-state\README.md) | token-optimization | CS-009 |
 | Run the workspace from Antigravity / refresh its mirror | knowledge\antigravity\START_PROMPT.md (paste prompt, setup), `knowledge\tools\sync_antigravity.ps1` (.claude -> .agent + FULL_PROMPT_BUNDLE.md); entry file GEMINI.md | rule 00-03 in .agent\rules | - |
 | Hand mechanical work to the agy CLI (neon/hydrogen, 2 slots, medium only, scratch copies only) | knowledge\Agy_Playbook.md; `bash knowledge/tools/agy-run.sh <neon\|hydrogen> <workdir> <brief> <log>` | agy-helpers | - |
+| Hand mechanical work to the Codex CLI (luna/terra, 1 run at a time, medium only, scratch copies only, user MCP ignored) | knowledge\Codex_Playbook.md; `bash knowledge/tools/codex-run.sh <luna\|terra> <workdir> <brief> <log>` | codex-helpers | - |
 | Compare UI with Figma / mockup (FAIL vs DESIGN_CLARIFICATION) | read knowledge\Visual_Design_Policy.md | qa-core (layout needs measurement) | CS-004 |
 
 ## Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)

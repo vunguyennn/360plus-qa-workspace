@@ -1,0 +1,12 @@
+# Rule — Codex CLI helper, 1 run at a time, medium only (always on; Vu 2026-12-04)
+
+**Trigger:** any idea to hand work to the `codex` CLI from Claude Code. Procedure and brief template: `knowledge\Codex_Playbook.md`. Same limits as rule `agy-helpers`; this is not the Codex QA agent (`AGENTS.md`, `agents\rules\`), which is a separate setup.
+- Codex only does MECHANICAL work the main session hands out as an exact brief, on COPIES, via `bash knowledge/tools/codex-run.sh <luna|terra> <workdir> <brief> <log>`. Thinking stays here: Spec Pack findings, test-case wording, Open Questions, review verdicts, coverage judgments, PASS/FAIL, ADO decisions, final answers.
+- Max 1 Codex run at a time (independent of agy: up to 2 agy + 1 Codex). Effort medium only. luna = `gpt-6-luna` (small script work with exact files and a test command); terra = `gpt-6.1-terra` (multi-step mechanical runs and checks on copies). Never another model or effort (no sol, astra, reserve, high/xhigh).
+- Never give Codex: browser/Chrome, 360 Plus UI, ADO reads or writes, bug filing, sends, test-case/Spec Pack content, Open Question answers, `Account\`, `Backup\`, `F:\360Plus_QA_Knowledge`, `F:\Test Case Knowledge`, publishing (`publish_tc_r50.ps1`), anything that opens Excel COM (`dump_tc_xlsx.ps1`, make/merge/revise_tc_xlsx.ps1).
+- Scratch only: `F:\Claude_codex_work\<task>\` (outside the repo). The script refuses any other workdir (exit 66), runs `workspace-write` sandbox, and passes `--ignore-user-config --ignore-rules` so the user's Codex config (MCP `azure-devops` with write tools, browser/Chrome/computer-use plugins) is NOT loaded (verified 2026-12-04: only shell, file editing, clock, collaboration). Because that flag drops `[windows] sandbox`, the script sets `windows.sandbox="unelevated"` itself; never remove it (Codex falls back to read-only). CODEX_HOME's `AGENTS.md` (RTK.md import) still loads: harmless.
+- Copy the tool scripts it needs INTO the scratch folder (the sandbox may block running scripts elsewhere); never put secrets there.
+- Output is a DRAFT: re-run `check_tc_xlsx.ps1` yourself, recount every figure from the saved file, read the whole log/diff, then copy back. Codex never pushes, runs git, posts, changes ADO or sends.
+- Do not touch the Codex desktop app processes or `CODEX_HOME` files (`auth.json`, sessions, sqlite); never read or copy credentials; no loop or schedule polling usage. Quota out or refusal: do the work here, no retry loop.
+
+Related: [[agy-helpers]], [[token-optimization]], [[test-data-safety]]. Origin: Vu 2026-12-04.
