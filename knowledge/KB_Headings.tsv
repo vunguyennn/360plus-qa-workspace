@@ -136,6 +136,10 @@ knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	536	Live Links
 knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	542	Map Elements
 knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	561	Users
 knowledge/360Plus_User_Guide/2026-10-23/SOURCE_CATALOG.md	576	3rd Party Integrations
+knowledge/Agy_Playbook.md	1	Agy playbook: mechanical helper runs (rule `agy-helpers`)
+knowledge/Agy_Playbook.md	5	When
+knowledge/Agy_Playbook.md	12	How
+knowledge/Agy_Playbook.md	20	Notes
 knowledge/Alert_Center_UI_Notes.md	1	Alert Center > Action / Info Alerts — QA notes
 knowledge/Alert_Center_UI_Notes.md	5	Rules (SOURCE, rule id / ADO)
 knowledge/Alert_Center_UI_Notes.md	16	Tester notes from the suite (unverified)
@@ -293,6 +297,7 @@ knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1165	5. DECISIONS (knowledge\Decisio
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1167	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1197	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1199	Case Study Index
+knowledge/antigravity/overrides/rules/agy-helpers.md	1	Rule — agy helper (Claude Code only)
 knowledge/antigravity/overrides/rules/browser-execution.md	1	Rule — Browser Execution
 knowledge/antigravity/overrides/rules/browser-execution.md	6	Mandatory
 knowledge/antigravity/overrides/rules/browser-execution.md	15	Prohibited
@@ -967,14 +972,14 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	33	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	66	Reference, lookup tools and maintenance
-knowledge/INDEX.md	96	Locations
-knowledge/INDEX.md	100	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	103	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	106	Source labels used in this knowledge base
-knowledge/INDEX.md	109	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	120	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	34	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+knowledge/INDEX.md	67	Reference, lookup tools and maintenance
+knowledge/INDEX.md	97	Locations
+knowledge/INDEX.md	101	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	104	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	107	Source labels used in this knowledge base
+knowledge/INDEX.md	110	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	121	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1295,6 +1300,30 @@ knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	9	Resume first
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	15	Completed and evidence limits
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	25	Plan through completion
 knowledge/session-state/NAMCONV_HANDOFF_2026-12-03.md	35	Communication
+knowledge/session-state/NAMCONV_PROBE_20261204.md	1	Naming Convention probe and workbook — checkpoint 2026-12-04
+knowledge/session-state/NAMCONV_PROBE_20261204.md	13	Continuation P-NAM-20261204-05
+knowledge/session-state/NAMCONV_PROBE_20261204.md	21	Continuation P-NAM-20261204-06
+knowledge/session-state/NAMCONV_PROBE_20261204.md	27	Continuation P-NAM-20261204-07 and 08
+knowledge/session-state/NAMCONV_PROBE_20261204.md	31	Continuation P-NAM-20261204-09
+knowledge/session-state/NAMCONV_PROBE_20261204.md	35	Continuation — Smart Search observation
+knowledge/session-state/NAMCONV_PROBE_20261204.md	39	Continuation — 2026-12-04, view restoration and right-click check
+knowledge/session-state/NAMCONV_PROBE_20261204.md	43	Continuation P-NAM-20261204-10
+knowledge/session-state/NAMCONV_PROBE_20261204.md	47	Continuation P-NAM-20261204-11
+knowledge/session-state/NAMCONV_PROBE_20261204.md	51	Continuation P-NAM-20261204-12
+knowledge/session-state/NAMCONV_PROBE_20261204.md	55	Continuation P-NAM-20261204-13
+knowledge/session-state/NAMCONV_PROBE_20261204.md	59	Partial workbook update after P-10
+knowledge/session-state/NAMCONV_PROBE_20261204.md	63	Continuation P-NAM-20261204-14
+knowledge/session-state/NAMCONV_PROBE_20261204.md	67	Partial workbook update after P-14
+knowledge/session-state/NAMCONV_PROBE_20261204.md	71	Continuation P-NAM-20261204-15
+knowledge/session-state/NAMCONV_PROBE_20261204.md	75	Continuation P-NAM-20261204-16
+knowledge/session-state/NAMCONV_PROBE_20261204.md	79	Continuation P-NAM-20261204-17
+knowledge/session-state/NAMCONV_PROBE_20261204.md	85	Partial workbook update after P-17
+knowledge/session-state/NAMCONV_PROBE_20261204.md	89	Continuation P-NAM-20261204-18
+knowledge/session-state/NAMCONV_PROBE_20261204.md	93	Partial workbook update after P-18
+knowledge/session-state/NAMCONV_PROBE_20261204.md	97	Continuation P-NAM-20261204-19
+knowledge/session-state/NAMCONV_PROBE_20261204.md	101	Partial workbook update after P-19
+knowledge/session-state/NAMCONV_PROBE_20261204.md	105	Continuation P-NAM-20261204-20
+knowledge/session-state/NAMCONV_PROBE_20261204.md	109	Continuation P-NAM-20261204-21
 knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	1	Plan 2026-11-10 — Test case pipeline V3.5 (Spec Pack → ChatGPT → Excel)
 knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	6	Current state (verified 2026-11-10)
 knowledge/session-state/Plan_2026-11-10_TestCase_Pipeline_V3_5.md	14	Phase A — Make V3.5 usable by the team (agent, no browser)
@@ -2524,52 +2553,80 @@ Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	39	Round 2 downstream
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	60	2026-12-03 — Q36–Q38 partial probe, build 5.0.0.1250
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	65	Round 9 coverage expansion
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	68	2026-12-03 — unsaved form probe, build 5.0.0.1250
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	78	Round 13 partial probe — 2026-12-03
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	83	Round 14 partial probe — 2026-12-03
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	86	Round 15 â€” representative derivation, 2026-12-03
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	93	Round 16 — Target first position and interruption
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	97	Round 17 - Rename Off / Unique On
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	100	Round 19 - 2026-12-03
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	103	Round 20 partial - 2026-12-03
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	106	Round 21 partial - 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	79	Round 13 partial probe — 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	84	Round 14 partial probe — 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	87	Round 15 â€” representative derivation, 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	94	Round 16 — Target first position and interruption
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	98	Round 17 - Rename Off / Unique On
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	101	Round 19 - 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	104	Round 20 partial - 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md	107	Round 21 partial - 2026-12-03
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_and_Workbook_Plan_20261204.md	1	Naming Convention: probe and workbook revision plan
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_and_Workbook_Plan_20261204.md	6	QA lead decision: representative types
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_and_Workbook_Plan_20261204.md	14	Probe matrix
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_and_Workbook_Plan_20261204.md	28	Workbook revision after probing
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Steps_Format_Review_20261204.md	1	Naming Convention test steps: focused format review
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Steps_Format_Review_20261204.md	8	Findings
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Steps_Format_Review_20261204.md	17	Example rewrite: TC-NAMCONV-001
 Reports/SpecPacks/Naming_Convention_SpecPack.md	1	Spec Pack: Workspace Settings > General > Naming Convention
-Reports/SpecPacks/Naming_Convention_SpecPack.md	21	0. Scope
-Reports/SpecPacks/Naming_Convention_SpecPack.md	27	1. Requirement baseline
-Reports/SpecPacks/Naming_Convention_SpecPack.md	47	2. UI inventory
-Reports/SpecPacks/Naming_Convention_SpecPack.md	66	2B. Impacted areas
-Reports/SpecPacks/Naming_Convention_SpecPack.md	84	2C. Vị trí bổ sung từ đối chiếu Settings > Devices (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	110	2D. Unique Map Element Names — ma trận Round 4
-Reports/SpecPacks/Naming_Convention_SpecPack.md	120	2E. Rename Device When Moved — ma trận Round 5
-Reports/SpecPacks/Naming_Convention_SpecPack.md	128	3. Behavior
-Reports/SpecPacks/Naming_Convention_SpecPack.md	150	3A. Kết quả probe vòng 2 (v40, build 1240, 2026-11-30, user cho phép)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	167	3C. Kết quả vòng 3 trên QA (build **5.0.0.1243**, 2026-11-30, user cho phép Save trên QA)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	179	3D. Kết quả vòng 4 trên QA (build 5.0.0.1243, 2026-11-30 tối, user "tiếp tục làm những việc còn lại", chỉ 360 Plus)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	188	3E. Kết quả vòng 5 trên v40 (build **5.0.0.1246**, 2026-11-30, sau khi user đăng nhập lại v40)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	198	3B. CRUD matrix (setting singleton)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	208	4. Business logic and rules
-Reports/SpecPacks/Naming_Convention_SpecPack.md	218	5. UX / layout
-Reports/SpecPacks/Naming_Convention_SpecPack.md	221	6. Open questions
-Reports/SpecPacks/Naming_Convention_SpecPack.md	243	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	254	8. Coverage checklist
-Reports/SpecPacks/Naming_Convention_SpecPack.md	257	9. Test case candidates
-Reports/SpecPacks/Naming_Convention_SpecPack.md	270	10. QA knowledge
-Reports/SpecPacks/Naming_Convention_SpecPack.md	281	Appendix P. Probe log (2026-11-30, build 1240)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	292	Knowledge delta
-Reports/SpecPacks/Naming_Convention_SpecPack.md	303	2G. Smartphone Create uniqueness probe (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	318	Probe Q36–Q38 — 2026-12-03, build 5.0.0.1250
-Reports/SpecPacks/Naming_Convention_SpecPack.md	326	Naming Convention unsaved form probe — 2026-12-03
-Reports/SpecPacks/Naming_Convention_SpecPack.md	335	P-FORM4 — Unsaved changes and navigation (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	339	P-MAP1 — Manage Map Elements entry menu (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	342	P-MAP2 — Overlay and Annotation entry probes (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	347	P-ARCH12 — Representative single Move with Archive (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	353	P-NAM13 — Missing Target and generated duplicate (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	360	P-NAM14 — Bulk Smartphone Move with Archive (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	363	P-NAM15 â€” Representative evidence and derived test design (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	370	P-NAM16 — Target None in first position (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	373	P-NAM17 - Rename Off, manual duplicate and unchanged name (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	376	P-NAM19 - Rename Off and Unique Off, manually entered duplicate (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	379	P-NAM20 - Blank Camera Serial input is not a missing effective value (2026-12-03)
-Reports/SpecPacks/Naming_Convention_SpecPack.md	382	P-NAM21 - Tracker LBS missing-identifier fixture feasibility (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	3	P-NAM-20261204-09 — Main Map Geofence Create duplicate with Unique Off
+Reports/SpecPacks/Naming_Convention_SpecPack.md	7	P-NAM-20261204-08 — Project Geofence Create duplicate with Unique Off
+Reports/SpecPacks/Naming_Convention_SpecPack.md	11	P-NAM-20261204-07 — Geofence Edit duplicate with Unique Off
+Reports/SpecPacks/Naming_Convention_SpecPack.md	15	P-NAM-20261204-06 — Manage Geofence duplicate with Unique Off
+Reports/SpecPacks/Naming_Convention_SpecPack.md	19	P-NAM-20261204-05 — three repeated Parts and single Move
+Reports/SpecPacks/Naming_Convention_SpecPack.md	25	P-NAM-20261204-01 — duplicate Parts saved and reloaded
+Reports/SpecPacks/Naming_Convention_SpecPack.md	29	P-NAM-20261204-02 — representative Smartphone and Manage entry
+Reports/SpecPacks/Naming_Convention_SpecPack.md	33	P-NAM-20261204-03 — Manage Geofence entry
+Reports/SpecPacks/Naming_Convention_SpecPack.md	39	P-NAM-20261204-04 — Dashboard entry investigation (partial)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	61	0. Scope
+Reports/SpecPacks/Naming_Convention_SpecPack.md	67	1. Requirement baseline
+Reports/SpecPacks/Naming_Convention_SpecPack.md	87	2. UI inventory
+Reports/SpecPacks/Naming_Convention_SpecPack.md	106	2B. Impacted areas
+Reports/SpecPacks/Naming_Convention_SpecPack.md	124	2C. Vị trí bổ sung từ đối chiếu Settings > Devices (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	150	2D. Unique Map Element Names — ma trận Round 4
+Reports/SpecPacks/Naming_Convention_SpecPack.md	160	2E. Rename Device When Moved — ma trận Round 5
+Reports/SpecPacks/Naming_Convention_SpecPack.md	168	3. Behavior
+Reports/SpecPacks/Naming_Convention_SpecPack.md	190	3A. Kết quả probe vòng 2 (v40, build 1240, 2026-11-30, user cho phép)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	207	3C. Kết quả vòng 3 trên QA (build **5.0.0.1243**, 2026-11-30, user cho phép Save trên QA)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	219	3D. Kết quả vòng 4 trên QA (build 5.0.0.1243, 2026-11-30 tối, user "tiếp tục làm những việc còn lại", chỉ 360 Plus)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	228	3E. Kết quả vòng 5 trên v40 (build **5.0.0.1246**, 2026-11-30, sau khi user đăng nhập lại v40)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	238	3B. CRUD matrix (setting singleton)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	248	4. Business logic and rules
+Reports/SpecPacks/Naming_Convention_SpecPack.md	258	5. UX / layout
+Reports/SpecPacks/Naming_Convention_SpecPack.md	261	6. Open questions
+Reports/SpecPacks/Naming_Convention_SpecPack.md	283	7. Known bugs / exclusions (index sync gần nhất; đọc lại live trước khi dùng)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	294	8. Coverage checklist
+Reports/SpecPacks/Naming_Convention_SpecPack.md	297	9. Test case candidates
+Reports/SpecPacks/Naming_Convention_SpecPack.md	310	10. QA knowledge
+Reports/SpecPacks/Naming_Convention_SpecPack.md	321	Appendix P. Probe log (2026-11-30, build 1240)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	332	Knowledge delta
+Reports/SpecPacks/Naming_Convention_SpecPack.md	343	2G. Smartphone Create uniqueness probe (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	358	Probe Q36–Q38 — 2026-12-03, build 5.0.0.1250
+Reports/SpecPacks/Naming_Convention_SpecPack.md	366	Naming Convention unsaved form probe — 2026-12-03
+Reports/SpecPacks/Naming_Convention_SpecPack.md	375	P-FORM4 — Unsaved changes and navigation (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	379	P-MAP1 — Manage Map Elements entry menu (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	382	P-MAP2 — Overlay and Annotation entry probes (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	387	P-ARCH12 — Representative single Move with Archive (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	393	P-NAM13 — Missing Target and generated duplicate (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	400	P-NAM14 — Bulk Smartphone Move with Archive (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	403	P-NAM15 â€” Representative evidence and derived test design (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	410	P-NAM16 — Target None in first position (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	413	P-NAM17 - Rename Off, manual duplicate and unchanged name (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	416	P-NAM19 - Rename Off and Unique Off, manually entered duplicate (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	419	P-NAM20 - Blank Camera Serial input is not a missing effective value (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	422	P-NAM21 - Tracker LBS missing-identifier fixture feasibility (2026-12-03)
+Reports/SpecPacks/Naming_Convention_SpecPack.md	425	P-NAM-20261204-10 — Main Map right-click Geofence duplicate with Unique Off
+Reports/SpecPacks/Naming_Convention_SpecPack.md	429	P-NAM-20261204-11 — Project Devices entry to Smartphone details
+Reports/SpecPacks/Naming_Convention_SpecPack.md	433	P-NAM-20261204-12 — Project Devices Smartphone Move without Archive
+Reports/SpecPacks/Naming_Convention_SpecPack.md	437	P-NAM-20261204-13 — Main Map List View lookup limitation
+Reports/SpecPacks/Naming_Convention_SpecPack.md	441	P-NAM-20261204-14 — Part 3 retention across Part 2 Not Used Save/reload
+Reports/SpecPacks/Naming_Convention_SpecPack.md	445	P-NAM-20261204-15 — Site Custom Viewer role definition only
+Reports/SpecPacks/Naming_Convention_SpecPack.md	449	P-NAM-20261204-16 — Bulk Smartphone Move without Archive: Save disabled
+Reports/SpecPacks/Naming_Convention_SpecPack.md	453	P-NAM-20261204-17 — Bulk Smartphone Move, Rename Off, without Archive
+Reports/SpecPacks/Naming_Convention_SpecPack.md	457	P-NAM-20261204-18 — Manage Geofence Edit, Unique Map On
+Reports/SpecPacks/Naming_Convention_SpecPack.md	461	P-NAM-20261204-19 — Project Map Elements Geofence Edit, Unique Off
+Reports/SpecPacks/Naming_Convention_SpecPack.md	465	P-NAM-20261204-20 — Project Devices single Move, Rename Off
+Reports/SpecPacks/Naming_Convention_SpecPack.md	469	P-NAM-20261204-21 — Main Map Control Panel duplicate-name tree
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	1	Spec Pack: Projects > [Project] > Rules > Trigger > Note Submitted (Story 161200, PLUS-5454 R5.0)
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	22	1. Requirement baseline
 Reports/SpecPacks/Note_Submitted_Rule_SpecPack.md	59	2A. UI probe 2026-11-19, build 5.0.0.1172 (tag [UI 5.0.0.1172]; QA lead asked to answer the open questions from the UI)
@@ -2811,6 +2868,11 @@ Workspace/devset_round30_review_scan.md	34	3. CRUD matrix (Spec Pack 3B) -> cand
 Workspace/devset_round30_review_scan.md	44	4. Flagged cases
 Workspace/devset_round30_review_scan.md	118	5. Vague Expected Result lines
 Workspace/devset_round30_review_scan.md	140	6. All cases (op / mode / persist)
+Workspace/Prompt_agy_setup_v2_20261204.md	1	Prompt v2: agy (Antigravity CLI) helper for F:\Claude (2026-12-04)
+Workspace/Prompt_agy_setup_v2_20261204.md	61	Run one Antigravity (agy) task under Vu's limits: 2 slots, medium effort, plain CLI print mode,
+Workspace/Prompt_agy_setup_v2_20261204.md	62	only inside the scratch root OUTSIDE the repo (default F:/Claude_agy_work).
+Workspace/Prompt_agy_setup_v2_20261204.md	63	Usage: agy-run.sh <neon|hydrogen> <workdir> <brief-file> <log-file>
+Workspace/Prompt_agy_setup_v2_20261204.md	64	Exit: agy's own code; 64 bad slot/args, 66 bad workdir/brief or workdir outside the scratch root, 75 slot busy.
 Workspace/QA_Build_Version.md	1	QA Build Version Log — https://qaweb360plus.360awareqa.com/
 Workspace/round32_review_scan.md	1	tc_review_scan 2026-12-02 13:35
 Workspace/round32_review_scan.md	5	1. CRUD x mode (case counts)
@@ -2848,6 +2910,7 @@ Workspace/Test_Data_Ledger.md	256	2026-12-02 — Device Settings Round 12 prepar
 Workspace/Test_Data_Ledger.md	261	2026-12-02 — Move naming Target None probe
 Workspace/Test_Data_Ledger.md	265	2026-12-02 — Dashboard Device Tracker Off probe
 .claude/rules/ado-old-ticket-lookup.md	1	Rule — Old ADO ticket lookup (summary; always on)
+.claude/rules/agy-helpers.md	1	Rule — agy (Antigravity CLI) helper, 2 slots, medium only (always on; Vu 2026-12-04)
 .claude/rules/azure-devops-bugs.md	1	Rule — Azure DevOps Bugs (summary; always on)
 .claude/rules/browser-execution.md	6	Mandatory
 .claude/rules/browser-execution.md	15	Prohibited
