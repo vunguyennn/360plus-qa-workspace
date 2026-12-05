@@ -295,3 +295,9 @@ Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Ca
 ## Partial Team and Project derived device revision
 
 Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round52_ScopedDerived_Partial.xlsx` revises 24 Team and Project Camera/Smartwatch/Tracker edit cases TC-NAMCONV-171–174, 179–190 and 195–202, explicitly labeling Smartphone-derived evidence and retaining type-specific entry/edit/feedback uncertainty. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round51 and all cases retain Execution: Not Run. The original plan and whole-suite semantic review remain incomplete; do not publish.
+## Continuation P-NAM-20261205-18
+
+On build 5.0.0.1251, Site Devices > Smartphone 144112 duplicate edit matching Active 144113 under previously restored Unique Device On showed red field and disabled Save; no readable message in visible field area. Cancelled, then reread both Active IDs and distinct original names after list reload. No Naming setting or search changed; Site Devices and Subsite Map Elements searches empty and original Map Elements tab restored. Both fixtures retained. P-18 recorded in pack, questions and ledger but not yet applied to Round52. Original plan and 1,586-case semantic review remain unfinished; do not publish.
+## Partial Site duplicate workbook revision
+
+Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round53_SiteDuplicate_Partial.xlsx` cites P-20261205-18 in TC-NAMCONV-144 while keeping required feedback open. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round52 and all cases retain Execution: Not Run. Original matrix and full semantic review are unfinished; do not publish.

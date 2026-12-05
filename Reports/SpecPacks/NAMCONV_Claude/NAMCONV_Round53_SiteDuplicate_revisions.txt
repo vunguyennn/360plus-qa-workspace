@@ -1,0 +1,2 @@
+### TC-NAMCONV-144 | keep
+N: P-NAM-20261205-18 directly observed Site Smartphone duplicate edit with Unique Device On: the name field was red and Save disabled; no readable message appeared in the visible field area. Cancel and list reload retained both original names. Required feedback remains Q-030; other types and roles were not directly verified. This case remains Not Run.

@@ -173,3 +173,6 @@ Subject 144112 and reference 144113 simultaneously appeared Active with the same
 ## P-NAM-20261205-17: Site Smartphone entry (partial Q-030)
 
 Site 28658 Devices opened Smartphone 144112 Device Details; a unique name was saved and reread after reload, then restored and reread. Other types, duplicate feedback and restricted roles remain open. This is a probe, not execution of workbook cases.
+## P-NAM-20261205-18: Site Smartphone duplicate edit (partial Q-030)
+
+With Unique Device On, Site Smartphone duplicate edit showed a red field and disabled Save without readable feedback in the visible field area; both IDs retained distinct names after Cancel/reload. Required feedback and other types and roles remain open. Workbook cases remain Not Run.
