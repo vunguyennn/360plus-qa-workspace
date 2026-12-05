@@ -1,0 +1,1119 @@
+### TC-NAMCONV-1121 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1122 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1123 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1124 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1125 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1126 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1127 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1128 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1129 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1130 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1131 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1132 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1133 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1134 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1135 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1136 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1137 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1138 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1139 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1140 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1141 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1142 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1143 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1144 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1145 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1146 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1147 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1148 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1149 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1150 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1151 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1152 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1153 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1154 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1155 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1156 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1157 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1158 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1159 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1160 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1161 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1162 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1163 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1164 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1165 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1166 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1167 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1168 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1169 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1170 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1171 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1172 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1173 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1174 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1175 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1176 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1177 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1178 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1179 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1180 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1181 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1182 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1183 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1184 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1185 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1186 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1187 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1188 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1189 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1190 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1191 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1192 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1193 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1194 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1195 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1196 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1197 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1198 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1199 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1200 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1201 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1202 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1203 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1204 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1205 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1206 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1207 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1208 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1209 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1210 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1211 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1212 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1213 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1214 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1215 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1216 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1217 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1218 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1219 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1220 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1221 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1222 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1223 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1224 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1225 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1226 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1227 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1228 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1229 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1230 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1231 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1232 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1233 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1234 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1235 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1236 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1237 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1238 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1239 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1240 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1241 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1242 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1243 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1244 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1245 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1246 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1247 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1248 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1249 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1250 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1251 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1252 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1253 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1254 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1255 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1256 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1257 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1258 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1259 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1260 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1261 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1262 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1263 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1264 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1265 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1266 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1267 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1268 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1269 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1270 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1271 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1272 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1273 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1274 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1275 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1276 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1277 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1278 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1279 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1280 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Main Map entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-028, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1281 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1282 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1283 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1284 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1285 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1286 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1287 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1288 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1289 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1290 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1291 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1292 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1293 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1294 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1295 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1296 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1297 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1298 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1299 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1300 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1301 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1302 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1303 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1304 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1305 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1306 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1307 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1308 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1309 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1310 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1311 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1312 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1313 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1314 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1315 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1316 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1317 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1318 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1319 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1320 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1321 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1322 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1323 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1324 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1325 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1326 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1327 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1328 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1329 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1330 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1331 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1332 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1333 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1334 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1335 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1336 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1337 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1338 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1339 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1340 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1341 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1342 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1343 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1344 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1345 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1346 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1347 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1348 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1349 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1350 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1351 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1352 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1353 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1354 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1355 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1356 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1357 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1358 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1359 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1360 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1361 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1362 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1363 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1364 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1365 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1366 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1367 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1368 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1369 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1370 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1371 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1372 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1373 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1374 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1375 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1376 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1377 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1378 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1379 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1380 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1381 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1382 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1383 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1384 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1385 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1386 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1387 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1388 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1389 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1390 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1391 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1392 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1393 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1394 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1395 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1396 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1397 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1398 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1399 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1400 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1401 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1402 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1403 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1404 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1405 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1406 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1407 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1408 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1409 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1410 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1411 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1412 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1413 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1414 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1415 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1416 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1417 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1418 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1419 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1420 | neutral
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. No-archive move must retain the original device ID.
+
+### TC-NAMCONV-1421 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1422 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1423 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1424 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1425 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1426 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1427 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1428 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1429 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1430 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1431 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1432 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1433 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1434 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1435 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1436 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1437 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1438 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1439 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.
+
+### TC-NAMCONV-1440 | neutral
+N: CLAR-NAMCONV-041 supplies a shared-component design expectation; it does not establish Dashboard Device Tracker entry availability or execution. P-NAM13-1 is a Manage Smartphone preview cancelled without Save; P-NAM13-3 is a Manage post-Save list without independent reload. Keep Q-029, fixture and actual persisted-Move verification. Keep Q-023 and original Archived record naming open.

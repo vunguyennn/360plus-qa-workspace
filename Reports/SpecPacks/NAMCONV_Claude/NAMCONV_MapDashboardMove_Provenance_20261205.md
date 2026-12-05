@@ -1,0 +1,7 @@
+# NAMCONV Main Map and Dashboard Move provenance
+
+TC-1121–1280 cover Main Map, TC-1281–1440 Dashboard Device Tracker. All 320 cases keep their original scenario, expected result, existing Need Verification and entry Q-028/Q-029. All 160 with-Archive rows retain Q-023 for the archived original. CLAR-NAMCONV-041 provides a shared-component design expectation, not evidence of the exact Main Map or Dashboard entry or a persisted move.
+
+P-NAM13-1 observed a cancelled Manage Smartphone preview for two missing-Target placements; P-NAM13-3 observed one Manage post-Save list without an independent reload. Neither demonstrates these Main Map/Dashboard entries or persistence. For 120 no-archive rows that previously allowed a new archived ID, the destination lookup now requires the original ID; other steps and all Expected Results remain unchanged. The 320 cases need further scenario, fixture, entry and dependency review; they are not fully semantically dispositioned.
+
+Validation versus ManageMove Provenance input: exactly 320 changed rows 1121–1440, only Steps/Note; original ordered 1,586 IDs unchanged, all Not Run; all 160 archive rows keep Q-023, verification flags unchanged. Validator 39/39, 106 groups, 173 smoke, 1,283 Need Verification. Workbook SHA-256 A28192C8103D69D275724220AA5049F311A7EE0030D3BE76D69A64FE8E3FB522. Partial; do not publish.

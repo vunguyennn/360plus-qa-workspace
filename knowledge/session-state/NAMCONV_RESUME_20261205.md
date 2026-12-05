@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Main Map/Dashboard Move provenance
+
+2026-12-05 ICT. Added scoped CLAR-NAMCONV-041 and representative preview/Save provenance to TC-1121–1440: 160 Main Map and 160 Dashboard. Entry Q-028/Q-029, all existing Need Verification flags and Q-023 on 160 Archive rows remain. Corrected the no-archive destination ID step where it had allowed a new archived ID; Expected Results and scenario titles unchanged. This is provenance clarification only, not complete case-by-case semantic sign-off or execution. No UI or fixture change.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapDashboardMove_Provenance_Partial.xlsx`, SHA-256 `A28192C8103D69D275724220AA5049F311A7EE0030D3BE76D69A64FE8E3FB522`. Patch `NAMCONV_MapDashboardMove_Provenance_20261205_revisions.txt`, evidence `NAMCONV_MapDashboardMove_Provenance_20261205.md`. Verified 320 changed rows exactly 1121–1440, Steps/Note only, all verification flags and 160 archive Q-023 retained, all 1,586 ordered IDs unchanged and Not Run; 39/39 checks, 106 groups, 173 smoke, 1,283 Need Verification. Partial, do not publish. Usage before write: 44% used 5-hour, 47% weekly.
+
+Remaining work: all backlog lanes below still apply. Main Map 749–940 retains Q-031 and Q-018; Manage/Main Map/Dashboard Move 961–1440 now have a scoped provenance pass only, with actual entry, fixtures, per-variant behavior and Q-023 still open. Settings/Audit, Device Create/Edit, Bulk, Map Create/Annotation, downstream, role/failure/BA, full suite review and release remain. Historical Main Map extent unknown.
+
+**Next action:** Use the current MapDashboardMove Provenance workbook. Review Main Map and Dashboard Move concrete entry availability and saved/no-archive representative gaps, keeping Q-028/Q-029 until directly established; use existing test data only after verifying fixtures. Recheck live build and relevant ADO states before UI. In parallel with unresolved UI dependencies, reconcile Settings/Audit 001–069 and single-step cases 009–010 and 061–069 using existing sources; track each case disposition.
 ## Continuation: Manage Move provenance
 
 2026-12-05 ICT. Corrected scoped provenance in 80 Manage single Move without Archive cases in TC-961–1120: 76 broad `Observed in source` labels became `Documented + QA derived`; four existing Need Verification flags and all other status flags remain. P-NAM13-1 preview and P-NAM13-3 post-Save list are explicitly distinguished from exact scenario and independent reload. The no-archive destination lookup uses original ID where the previous step allowed a new archived ID. Expected results, archive rows and Q-023 were not changed. No UI or case execution.
