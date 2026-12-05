@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Dashboard fixture preparation and approval gate
+
+2026-12-05 approximately 23:21 ICT, QA build 5.0.0.1251. Created a new Personal Split Screen Dashboard AI_QA_TEST_NAMCONV_DASH_20261205, ID 8558; its edit view exposed Add Widget > Device Tracker with selectable devices. Cancelled widget selection and Edit Mode; no widget added. The Dashboard was saved and remains retained; ledger records it. Dashboard list search was previously Vu Dashboard 1223 and was not changed. Manage Devices search AI_QA_TEST_NAM20_CAMERA was not changed. No notification sent.
+
+Prepared New Smartphone name AI_QA_TEST_NAMCONV_DASH_PHONE_20261205, Fixed Asset ID AI_QA_TEST_NAMCONV_DASH_ID_20261205, source project AI_QA_TEST_DEVSET_DEST_20261126; Save was rejected by automatic approval review because persistent shared QA data creation was not specifically authorized. Form cancelled; no Smartphone was created. Asked user asynchronously for explicit approval for that precise creation. Do not bypass the rejection or retry without approval. If approved, recheck live exact relevant bug states, build, current Naming settings, create and log the subject, select it in the owned Dashboard widget, then perform only a safe authorized no-archive Move, restore/retain and record residue. Do not modify an existing real device or someone else's dashboard.
+
+Current workbook remains Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_AdminOnly_Defaults_Partial.xlsx, SHA-256 5709166928B95831F8488920EEC716FC6E1A46A5FC3565024246CF7974DA1794; 1,577 ordered IDs, Not Run, 101 groups, 173 smoke, 1,271 Need Verification, validator 39/39. User-directed admin-only scope excludes the nine role cases, do not reintroduce. Other backlog lanes remain: semantic disposition, Q-013/018/019/022–026/028–034/036–038, archive, Map entry, downstream/export, BA, restoration and release. Historical Main Map extent unknown. KB_Headings.tsv, QA_Build_Version.md and Test_Data_Ledger.md were already dirty with unrelated work and are not staged wholesale.
+
+**Next action:** Check usage and await explicit approval before creating the named Smartphone. While waiting, continue independent offline semantic review from the admin-only workbook. If approved, read live exact relevant bug states and build before UI; verify the created subject and retained Dashboard, capture/restore relevant view and Naming settings, record audit/history residue and keep Q-029 open until Save/reload evidence exists.
+
 ## Continuation: admin-only scope and v41 defaults
 
 2026-12-05 approximately 23:16–23:18 ICT. User directed removal of role cases and workspace-admin-only coverage; user supplied vublankv41 for factory-default inquiry. Removed exactly nine IDs 065, 105–106, 299–300, 959–960, 1443–1444 and five now-empty role group rows; remaining IDs are unchanged and in order. Q-021/Q-027/Q-035 are OUT OF SCOPE for this suite, not answered or passed. Spec Pack scope and Open Questions updated. User no longer needs to prepare restricted accounts.
