@@ -1,0 +1,992 @@
+### TC-NAMCONV-235 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-236 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-237 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-238 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-239 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-240 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-241 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-242 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-243 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-244 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-245 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-246 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-247 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-248 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-249 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-250 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-251 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-252 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-253 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-254 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-255 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-256 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-257 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-258 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-259 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-260 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-261 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-262 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-263 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-264 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-265 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-266 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261204-13 did not establish Main Map Smartphone Move entry. Q-028 remains; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-267 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-268 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-269 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-270 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-271 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-272 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-273 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-274 | keep
+K: Prepare permitted synthetic Camera subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-275 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-276 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-277 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-278 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-279 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-280 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-281 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-282 | keep
+K: Prepare permitted synthetic Smartphone subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-283 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-284 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-285 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-286 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-287 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-288 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-289 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-290 | keep
+K: Prepare permitted synthetic Smartwatch subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-291 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-292 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-293 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-294 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-295 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-296 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name and blur; record validation and Save availability. Skip any exact active-bug scenario; otherwise verify rejection, then enter a distinct unused AI_QA_TEST_ name.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-297 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter a distinct unused AI_QA_TEST_ name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+
+### TC-NAMCONV-298 | keep
+K: Prepare permitted synthetic Tracker subject in source and same-type reference in destination; record IDs, names, access, destination, original settings and known view state. Create fixtures only with authorization.
+U: Retain fixtures as instructed; restore settings and known view state by Save, reload and reread. Record archived copies and audit/history residue; do not delete older records.
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Locate the source Archived copy, record its ID and name separately from the original subject, and retain both as instructed; compare archive naming only against the clarified rule.
+S: 10. Restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history and any archived-copy residue.
+N: P-NAM-20261205-20/21 show Dashboard entry and destination preview for one existing Smartphone without Archive, cancelled without Save. Other types, Archive and persisted Move remain Q-029; P-ARCH12 source Archived copy observation is scoped to Manage. This case is Not Run.
+

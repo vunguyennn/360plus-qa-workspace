@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Main Map and Dashboard Move cases 235–298
+
+2026-12-05 ICT. Offline writing pass for 64 Main Map and Dashboard single Move cases across four types, Archive/no-Archive and uniqueness variants. Steps now select destination before manual name, explicitly block when the actual Map or Dashboard entry/fixture is unavailable, differentiate original subject and archived copy, restore/reread settings and view state, retain fixtures and record residue. Dashboard entry and destination preview P-20/21 cover one Smartphone without Save only; Main Map entry Q-028, Dashboard Q-029 and Archive Q-023 remain. No UI, fixtures, settings or ADO changed and no cases executed.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapDashboardMove235_298_Partial.xlsx, SHA-256 F5EE63D7902AB436DA6DC5BE2D995391FAF0856CCB7B214DCEE958F30ABF112A; patch NAMCONV_MapDashboardMove235_298_20261205_revisions.txt. Against ManageMove203_234 Partial: exactly 192 changed cells in Test Data/Steps/Note of 235–298; all 1,586 ordered IDs and Not Run, Expected and verification flags unchanged; 39/39 structure, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. This is a writing pass, not full semantic sign-off.
+
+Remaining: all backlog lanes listed in following checkpoints remain, excluding the writing passes 203–298. Main Map Q-028, Dashboard persistence Q-029, Archive Q-023, settings/parts, Map/Annotation, downstream/export, Q-013/018/019/022–038, roles/BA, 961–1586 semantic review and final restore/release remain. Dashboard saved Move requires a safe current-run subject and appropriate access. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with the under-reviewed Move families 961–1586; inspect exact variant steps, destination-before-name risk, identity, cleanup and scoped evidence, keeping Q-023/028/029 and genuine blockers. Before UI recheck usage, build and exact bug/fixture state; do not rerun completed probes or claim execution.
+
 ## Continuation: Manage Move cases 203–234
 
 2026-12-05 ICT. Offline writing and evidence pass for 32 Manage single Move cases: four device types, no-archive/archive, Unique On/Off and unique/duplicate. Destination is now chosen and loaded before manually entering the name, addressing the documented P-B36 overwrite risk. Steps record subject/reference IDs, check exact bug exclusions, restore and reread touched settings/view state, retain fixtures and document audit/history/archived-copy residue. Archive cases identify the original Active subject and separate Archived copy rather than calling the original Archived, and retain Q-023. P-NAM17/19 and P-ARCH12 are scoped observations, not execution or broad archive-name proof. No UI, fixture, setting or ADO changes; all cases remain Not Run.
