@@ -1,0 +1,29 @@
+### TC-NAMCONV-043 | keep
+K: Prepare an Active synthetic device with known Model and nonempty IMEI/Serial plus distinct permitted source and destination Projects. Record ID, name, Project, Naming settings and Manage Devices search. Confirm relevant active bug states before the no-archive Move.
+U: Retain fixture; restore its original Project and name through a permitted Move/edit, and restore original Naming settings and search via Save/reload/reread. Record audit residue.
+S: 1. Record the subject ID, name, Model, IMEI/Serial, source and destination Projects, original Naming settings and Manage Devices search.
+S: 2. Set Rename On and Parts Project/Subsite / Model / IMEI/Serial without changing a Unique switch in the same Save; Save, reload and reread.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device.
+S: 4. Select Move without archiving and continue to Access.
+S: 5. Select the destination Project and read the generated Device Name after loading.
+S: 6. If Save is enabled, save the Move; reload and find the subject by ID.
+S: 7. Compare the saved Project and name with the recorded destination, Model and IMEI/Serial.
+S: 8. Restore the subject's original Project and name, original Naming settings and known search; Save, reload and reread; retain fixture and record audit residue.
+E: 1. The original subject ID is Active in the destination and its name is the destination Project, Model and IMEI/Serial joined in that order with underscores.
+N: B25 observed one no-archive device Move with this Parts configuration. If Save is disabled, cancel and record persistence as NOT TESTED; do not infer a completed Move.
+C: Restore original subject Project/name, Naming settings and search via Save/reload/reread; retain fixture and record audit residue.
+
+### TC-NAMCONV-044 | keep
+K: Prepare an Active synthetic Smartphone with a recorded nonempty Fixed Asset ID, a permitted destination Project and an available Target in that Project. Record subject ID, original Project, Target, name, settings and Devices search.
+U: Retain fixture; restore original Project, Target and name through a permitted Move/edit and original Naming settings and search via Save/reload/reread. Record audit residue.
+S: 1. Record subject ID, name, Fixed Asset ID, current Project and Target, destination Project and selected Target, original Naming settings and Devices search.
+S: 2. Set Rename On and Parts Target / Fixed Asset ID / Not Used without changing Unique switches in the same Save; Save, reload and reread.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device.
+S: 4. Select Move without archiving and continue to Access.
+S: 5. Select the destination Project and available Target; read the generated Device Name.
+S: 6. If Save is enabled, save the Move; reload and find the subject by ID.
+S: 7. Read the saved Project, Target and name.
+S: 8. Restore original Project, Target and name, Naming settings and known search; Save, reload and reread; retain fixture and record audit residue.
+E: 1. The original subject ID is Active in the destination with the selected Target and its name is the selected Target name followed by an underscore and the recorded Fixed Asset ID.
+N: B40 directly observed one Smartphone no-archive Move with Target and Fixed Asset ID. If Save is disabled, cancel and record persistence as NOT TESTED.
+C: Restore original subject Project/Target/name, Naming settings and search via Save/reload/reread; retain fixture and record audit residue.
