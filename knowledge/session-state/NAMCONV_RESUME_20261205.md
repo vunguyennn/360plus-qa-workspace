@@ -3,6 +3,10 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Main Map toolbar observation
+
+2026-12-05 approximately 21:59–22:00 ICT, QA build 5.0.0.1251: temporary Chrome tab opened Main Map and exposed toolbar Edit mode. Clicked twice; active state and editor on an actual item were not established. No data/settings changed, no case executed; closed the temporary tab. Map initially appeared world scale while loading and then local extent without deliberate pan/zoom; historical pre-P-09 extent remains unknown, do not claim restoration. Spec Pack P-NAM-20261205-19 records this scoped observation. Q-031 remains open for actual item edit, popup and Control Panel. Current workbook and Next action remain below; before testing recheck relevant bug states and fixture.
+
 ## Volatile checks after case passes
 
 2026-12-05 approximately 21:56–21:58 ICT: Chrome extension connected, temporary QA tab opened and closed; Avatar > About showed 5.0.0.1251, logged in Workspace/QA_Build_Version.md. Temporary ADO tab showed 164128 New, exact scope Manage > Map Elements > POI Details duplicate rename; it was closed. ADO MCP batch timed out; 164073, 164112 and 164125–164127 were not rechecked in this continuation. No testing, fixture, shared setting or ADO modification. Before any future probe verify all relevant bug exclusions and fixture state. Current workbook and Next action remain in the section immediately below.
