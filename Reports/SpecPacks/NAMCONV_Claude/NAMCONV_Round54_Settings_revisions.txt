@@ -1,0 +1,35 @@
+### TC-NAMCONV-024 | keep
+K: Record all Naming Convention switches, three Parts, preview and the signed-in QA workspace before changing the shared setting.
+U: Restore all recorded settings by Save, reload and reread; retain any fixtures and record audit residue.
+S: 1. Open Settings > General > Naming Convention and record all switches, Parts and preview.
+S: 2. If Rename Device When Moved is Off, switch it On, Save, reload and reread the displayed Parts; record these values for the retention check.
+S: 3. Switch Rename Device When Moved Off and click Save.
+S: 4. Reload Settings > General and expand Naming Convention.
+S: 5. Confirm Rename is Off and the Parts controls are hidden.
+S: 6. Switch Rename On locally without saving and inspect the displayed Parts and preview.
+S: 7. Restore every original switch and Part; Save, reload and reread all original values and preview; record audit residue.
+E: 1. Rename remains Off after reload and the three Part controls are hidden.
+E: 2. The previously selected Parts reappear after local re-enable as observed in B21; NEEDS CLARIFICATION: Q-009 - intended retention and audit behavior.
+C: Restore all original Naming settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-025 | keep
+K: Record all Naming Convention switches, three Parts and preview before changing shared settings. Check current state of bug 164125 before choosing a configuration.
+U: Restore recorded settings by Save, reload and reread; retain fixtures and record audit residue. Avoid combining Part changes with a Unique switch in one Save while bug 164125 is active.
+S: 1. Open Settings > General > Naming Convention; record all switches, Parts and preview.
+S: 2. If either Require Unique switch is Off, set both On and Save without changing any Part; reload and reread both switches.
+S: 3. Set Require Unique Device Names and Require Unique Map Element Names Off without changing Parts.
+S: 4. Click Save.
+S: 5. Reload Settings > General, expand Naming Convention and reread both switches.
+S: 6. Restore original switches and any changed Parts using separate Saves if needed; reload and reread every original value and preview; record audit residue.
+E: 1. Both Require Unique switches remain Off after Save and reload; the unchanged Parts retain their recorded values.
+C: Restore original Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-026 | keep
+K: Record all Naming switches, Parts and preview before the unsaved edit; no fixture is required.
+U: Cancel local changes and reread recorded values; if any value was saved unexpectedly, restore it by Save, reload and reread, and record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the saved switches, Parts and preview.
+S: 2. Change two switches and at least one available Part without saving.
+S: 3. Click Cancel.
+S: 4. Reopen the panel and compare every switch, Part and preview with the recorded values.
+E: 1. All controls and preview match the recorded saved values; Save and Cancel are no longer displayed.
+C: Cancel unsaved changes; restore any unexpected persistent changes via Save/reload and reread.
