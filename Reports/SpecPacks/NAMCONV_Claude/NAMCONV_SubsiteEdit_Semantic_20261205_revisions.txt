@@ -1,0 +1,927 @@
+### TC-NAMCONV-685 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-686 | keep
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-687 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-688 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject and Point of Interest reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-689 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-690 | keep
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-691 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-692 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject and Geofence reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-693 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-694 | keep
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-695 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-696 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject and Route reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-697 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-698 | keep
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-699 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-700 | resolved
+K: Prepare a synthetic Point of Interest subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Point of Interest subject and Overlay reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-701 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-702 | keep
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-703 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-704 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject and Point of Interest reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-705 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-706 | keep
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-707 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-708 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject and Geofence reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-709 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-710 | keep
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-711 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-712 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject and Route reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-713 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-714 | keep
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-715 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-716 | resolved
+K: Prepare a synthetic Geofence subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Geofence subject and Overlay reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-717 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-718 | keep
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-719 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-720 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject and Point of Interest reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-721 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-722 | keep
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-723 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-724 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject and Geofence reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-725 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-726 | keep
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-727 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-728 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject and Route reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-729 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-730 | keep
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-731 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-732 | resolved
+K: Prepare a synthetic Route subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Route subject and Overlay reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-733 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-734 | keep
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-735 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Point of Interest reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-736 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Point of Interest reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject and Point of Interest reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-737 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-738 | keep
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-739 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Geofence reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-740 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Geofence reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject and Geofence reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-741 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-742 | keep
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-743 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Route reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-744 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Route reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject and Route reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-745 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-746 | keep
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if Save is enabled, click it and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; enter AI_QA_TEST_MAP_NEW on the subject, Save and reload.
+S: 7. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject, the reference remains unchanged, and a subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+Z: Open Question(s): Q-031 => Open Question(s): Q-018; fixture and access preparation remain prerequisites.
+N: Q-018 remains open; verify exact 164128 bug scope and current state before attempting any matching scenario.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-747 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject retains AI_QA_TEST_MAP_NEW after reload; the Overlay reference keeps its original name.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-748 | resolved
+K: Prepare a synthetic Overlay subject AI_QA_TEST_MAP_OLD and Overlay reference AI_QA_TEST_MAP_REF in the target Subsite; ensure AI_QA_TEST_MAP_NEW is unused; record both IDs, names, access and original Naming settings.
+U: Retain approved fixtures; restore the subject name and original settings by Save, reload and reread; document audit residue.
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+E: 1. The Overlay subject and Overlay reference retain AI_QA_TEST_MAP_REF after Save and reload in the target Subsite.
+Z: Open Question(s): Q-031 => Open Question(s): None for the shared-flow expectation; fixture and access preparation remain prerequisites.
+N: R3/R4/R16 and the approved shared-flow decision define the expectation. The exact fixture, access and persisted result remain to be checked when this case is executed.
+C: Retain approved fixtures; restore original subject name and settings by Save, reload and reread; record audit residue.

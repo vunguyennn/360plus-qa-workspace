@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Subsite Edit semantic pass
+
+2026-12-05 ICT. Reviewed TC-685–748 against each subject, reference and Unique/name variant; revised concrete fixture names, same-Subsite setup, Save/reload and restore/retain steps. R3/R4/R16 and the approved shared flow supply expected behavior; P-11/12 stay scoped to same-type Geofence. Removed entry-only Q-031 from these shared-flow cases; access/fixture readiness remains to be checked during execution. Forty-eight cases are documented + QA derived; 16 Unique On duplicate cases retain Q-018/Need Verification and exact bug-scope check. No test executed; no UI, settings, fixture or ADO changed.
+
+Current working workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_SubsiteEdit_Reviewed_Partial.xlsx`, SHA-256 `F70F547393F10D0E89824A3D0EF9849BA41851F2763DAE3510791DC8D0D250C1`. Revisions `NAMCONV_SubsiteEdit_Semantic_20261205_revisions.txt`; evidence and disposition in `NAMCONV_SubsiteEdit_Evidence_20261205.md`. Compared against previous workbook: only IDs 685–748 changed, all 1,586 IDs in order and Not Run; 64 explicit fixtures and restore steps, 16 Q-018 expected results. Validator 39/39, 106 groups, 173 smoke, 1,379 Need Verification. Partial, do not publish.
+
+Remaining work: all backlog lanes in the table below apply except that Subsite 685–748 now have semantic dispositions above; 16 remain Q-018 dependent, and fixtures/access need preparation. Other Map Edit rows and all other work remain open. No new fixture cleanup. Historical retained fixtures and unknown Main Map extent remain as recorded below.
+
+**Next action:** Use the Reviewed Partial workbook. Inspect saved evidence and equivalent Project/Manage Geofence Edit keys, then apply the shared flow to matching still-unreconciled rows in 557–684; preserve entry, type, collision and Q-018 scope. Continue Main Map Edit 749–940 only with its own entry evidence or explicit unresolved dependency; then Main Map/Dashboard Smartphone Move. Before UI recheck usage, Chrome, live build, relevant bugs and fixture state.
 ## Continuation: Subsite shared evidence batch
 
 2026-12-05 ICT. Usage at batch start: 15% used 5-hour, 43% used weekly. Offline only: no UI, fixture, setting or ADO writes. Applied scoped evidence notes for Subsite Overview Edit TC-685–748, preserving subject/reference types, and replaced the entry-only Q-031 Expected qualifier in sibling cases where present with a shared-flow design qualifier. Keep actual access/fixture, cross-type collision and Q-018 feedback dependencies. Rows are NOT semantically signed off; other generic steps and cleanup need review. No cases executed.
