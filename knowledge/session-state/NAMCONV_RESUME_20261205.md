@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Audit case 958
+
+2026-12-05 ICT. Offline correction: TC-958 no longer requires a pre-existing Audit association; it records time and subject, saves a unique rename, then looks for the corresponding Edit Record. Q-034 remains open for actual supported audit fields and behavior; restore subject/settings/filters and record residue. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Audit958_Partial.xlsx, SHA-256 3D46DA4F102EF67604314106D8EDEACD1A605E8D7272AF49D4B0BBB1CD4DD014; patch NAMCONV_Audit958_20261205_revisions.txt. Compared to prior: two changed cells in Steps/Note of 958 only; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Standalone 001–106 scan for Unique Off plus duplicate found 038/041/056, addressed in preceding passes; this is a text-presence scan, not full semantic sign-off.
+
+Remaining: earlier backlog lanes remain. Full semantic disposition, fresh workspace, Q-013/018/019/022–038, Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications. User was asked asynchronously to prepare effective restricted accounts and identify an untouched fresh workspace; await their response, continue independent work.
+
+**Next action:** Continue semantic review from this workbook, including safe Dashboard saved Move fixture/access and existing evidence scope; preserve questions and blockers. Check usage and live build/bugs/fixtures before UI. If user provides fresh workspace or restricted accounts, verify access and follow applicable role/default rules.
+
 ## Continuation: standalone duplicate restoration
 
 2026-12-05 ICT. Offline safety pass for 041, 056 and 944: before restoring an originally On uniqueness switch, remove test-created collisions by verified unique renames while Off; block setup if safe cleanup cannot be prepared. 041 keeps the exact 134538 active-bug skip; Annotation applicability Q-032 and other Expected remain open. Retain fixtures and audit/history residue. No UI or execution.

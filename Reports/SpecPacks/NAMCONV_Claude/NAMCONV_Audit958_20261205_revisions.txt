@@ -1,0 +1,6 @@
+### TC-NAMCONV-958 | keep
+S: 1. Identify an authorized current-run synthetic map element by ID and record its original name, scope, Naming settings, current time and known Audit filters/view state; verify Audit access.
+S: 2. Save a distinct unused AI_QA_TEST_ name on the element, reload and reread its ID and name; do not send notifications.
+S: 3. Open Reports > Audit Logs > Record Management and locate any relevant Edit Record entry using the subject, account and recorded time. Record the entity, old/new name values and available identifiers; if no supported entry can be established, record the observed limitation under Q-034.
+S: 4. Restore the original subject name and any changed settings by Save, reload and reread; restore Audit filters and known view state, retain the fixture and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore Audit filters and known view state, retain fixture and record audit/history residue.
