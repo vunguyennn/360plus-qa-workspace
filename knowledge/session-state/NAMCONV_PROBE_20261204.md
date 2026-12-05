@@ -283,3 +283,6 @@ On build 5.0.0.1251, saved Unique Device Off and reread. Subject Smartphone 1441
 ## Partial Subsite Unique Off workbook revision
 
 Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round49_SubsiteOff_Partial.xlsx` cites P-20261205-16 in TC-NAMCONV-162 with the observed Smartphone/Subsite/Unique Off scope. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; all ordered IDs match Round48 and all 1,586 cases have Execution: Not Run. This remains partial; original matrix and full semantic review remain unfinished. Do not publish.
+## Partial Subsite derived device family
+
+Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round50_SubsiteDerived_Partial.xlsx` revises 12 Subsite Camera, Smartwatch and Tracker edit cases TC-NAMCONV-155–158 and 163–170 using representative Smartphone evidence with the QA lead derivation explicitly labeled. Type-specific entry, edit and wording remain unverified; all cases remain Not Run. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round49, all 1,586 cases retain Execution: Not Run. This is partial, not whole-suite semantic review; remaining matrix and evidence application unfinished. Do not publish.
