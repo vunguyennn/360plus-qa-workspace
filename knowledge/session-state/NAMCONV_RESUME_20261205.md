@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Manage Parts cases 961–1000
+
+2026-12-05 ICT. Offline writing pass for 40 Camera Manage Move scenarios: corrected instructions to evaluate destination Project/Subsite and selected Target plus device fields, instead of treating all components as source values. Archive steps now distinguish original subject ID from source Archived copy, scoped by P-ARCH12 and Q-023. Added original-setting/view capture and restore/Save/reload/reread, retained fixture and residue steps. No UI or case execution. This is a design pass, not complete semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ManageParts961_1000_Partial.xlsx, SHA-256 F3559DD574B82F8F328B8E5E86BDB0EE0C33E1EB209249E34DDA3AEA22724629; patch NAMCONV_ManageParts961_1000_20261205_revisions.txt. Compared with previous workbook: 80 cells changed only in Steps/Note of 961–1000; all 1,586 IDs ordered and Not Run, verification flags unchanged; 39/39 structural checks, 106 groups, 173 smoke, 1,280 Need Verification. Partial; do not publish. The revision process printed revised=40 and file was validated after a cleanup hang was interrupted; read-only comparison and hash verified the saved file.
+
+Remaining: all backlog lanes in previous entries remain; 961–1000 now have the scoped writing pass only. Q-023/028/029, actual saved Dashboard Move, remaining Parts cases 1001–1440, other settings, map, downstream, roles/BA, semantic review and final restore/release are open. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 1001–1120 Manage Parts variants, then 1121–1440 Map/Dashboard equivalents. Check each exact step and source scope; keep Q-023/028/029, original IDs and settings restoration. Check usage and live build/bugs/fixtures before UI; no pre-existing real-device Save.
+
 ## Continuation: Main Map and Dashboard Move cases 235–298
 
 2026-12-05 ICT. Offline writing pass for 64 Main Map and Dashboard single Move cases across four types, Archive/no-Archive and uniqueness variants. Steps now select destination before manual name, explicitly block when the actual Map or Dashboard entry/fixture is unavailable, differentiate original subject and archived copy, restore/reread settings and view state, retain fixtures and record residue. Dashboard entry and destination preview P-20/21 cover one Smartphone without Save only; Main Map entry Q-028, Dashboard Q-029 and Archive Q-023 remain. No UI, fixtures, settings or ADO changed and no cases executed.

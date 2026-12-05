@@ -1,0 +1,580 @@
+### TC-NAMCONV-961 | resolved
+S: 1. Prepare a synthetic Camera with populated IMEI/Serial values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to IMEI/Serial / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) IMEI/Serial in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-962 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-963 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, Project/Subsite, IMEI/Serial values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Project/Subsite / IMEI/Serial; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Project/Subsite then IMEI/Serial in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-964 | resolved
+S: 1. Prepare a synthetic Camera with populated Model values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-965 | resolved
+S: 1. Prepare a synthetic Camera with populated IMEI/Serial, Model values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to IMEI/Serial / Model / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) IMEI/Serial then Model in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-966 | resolved
+S: 1. Prepare a synthetic Camera with populated IMEI/Serial, Project/Subsite, Model values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to IMEI/Serial / Project/Subsite / Model; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) IMEI/Serial then Project/Subsite then Model in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-967 | resolved
+S: 1. Prepare a synthetic Camera with populated Project/Subsite values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Project/Subsite / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Project/Subsite in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-968 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, Project/Subsite values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Project/Subsite / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Project/Subsite in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-969 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial, Project/Subsite values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Project/Subsite; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial then Project/Subsite in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-970 | resolved
+S: 1. Prepare a synthetic Camera with populated Fixed Asset ID values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Fixed Asset ID / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Fixed Asset ID in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-971 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, Fixed Asset ID values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Fixed Asset ID / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Fixed Asset ID in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-972 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial, Fixed Asset ID values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Fixed Asset ID; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial then Fixed Asset ID in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-973 | resolved
+S: 1. Prepare a synthetic Camera with populated Target values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Target / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination and a named Target.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Target in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-974 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, Target values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Target / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination and a named Target.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Target in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-975 | resolved
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial, Target values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Target; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select without archive if available and choose the destination and a named Target.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial then Target in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by its original ID.
+S: 10. Compare its saved name and destination.
+S: 11. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-976 | keep
+S: 1. Prepare a synthetic Camera with a model and a destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID and original name.
+S: 3. Set Rename On with Parts 1–3 Not Used / Not Used / Not Used; Save and reload the panel.
+S: 4. Open single Move via Manage > Devices, choose without archive when available and select the destination.
+S: 5. Observe the generated name, Save the Move and reload the destination Active record.
+S: 6. Compare its persisted name and ID.
+S: 7. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-977 | resolved
+S: 1. Prepare a synthetic Camera with a model and a destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID and original name.
+S: 3. Set Rename On with Parts 1–3 Model / Not Used / Not Used; Save and reload the panel.
+S: 4. Open single Move via Manage > Devices, choose without archive when available and select the destination.
+S: 5. Observe the generated name, Save the Move and reload the destination Active record.
+S: 6. Compare its persisted name and ID.
+S: 7. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-978 | resolved
+S: 1. Prepare a synthetic Camera with a model and a destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID and original name.
+S: 3. Set Rename On with Parts 1–3 Model / Project/Subsite / Not Used; Save and reload the panel.
+S: 4. Open single Move via Manage > Devices, choose without archive when available and select the destination.
+S: 5. Observe the generated name, Save the Move and reload the destination Active record.
+S: 6. Compare its persisted name and ID.
+S: 7. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-979 | resolved
+S: 1. Prepare a synthetic Camera with name AI_QA_TEST_RENAME_ORIGINAL and a distinct destination; record ID. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Turn Rename Device When Moved Off, Save the setting and reload.
+S: 3. Open single Move from Manage > Devices, select without archive if available and select the destination.
+S: 4. Check Device Name initially equals AI_QA_TEST_RENAME_ORIGINAL.
+S: 5. Save the Move, reload and reopen the destination Active record.
+S: 6. Compare its saved name with AI_QA_TEST_RENAME_ORIGINAL.
+S: 7. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-980 | resolved
+S: 1. Prepare a synthetic Camera with name AI_QA_TEST_RENAME_ORIGINAL and a distinct destination; record ID. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Turn Rename Device When Moved Off, Save the setting and reload.
+S: 3. Open single Move from Manage > Devices, select without archive if available and select the destination.
+S: 4. Check Device Name initially equals AI_QA_TEST_RENAME_ORIGINAL, then enter AI_QA_TEST_RENAME_MANUAL.
+S: 5. Save the Move, reload and reopen the destination Active record.
+S: 6. Compare its saved name with AI_QA_TEST_RENAME_MANUAL.
+S: 7. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-981 | keep
+S: 1. Prepare a synthetic Camera with populated IMEI/Serial values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to IMEI/Serial / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) IMEI/Serial in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-982 | keep
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-983 | keep
+S: 1. Prepare a synthetic Camera with populated Model, Project/Subsite, IMEI/Serial values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Project/Subsite / IMEI/Serial; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Project/Subsite then IMEI/Serial in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-984 | keep
+S: 1. Prepare a synthetic Camera with populated Model values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-985 | keep
+S: 1. Prepare a synthetic Camera with populated IMEI/Serial, Model values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to IMEI/Serial / Model / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) IMEI/Serial then Model in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-986 | keep
+S: 1. Prepare a synthetic Camera with populated IMEI/Serial, Project/Subsite, Model values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to IMEI/Serial / Project/Subsite / Model; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) IMEI/Serial then Project/Subsite then Model in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-987 | keep
+S: 1. Prepare a synthetic Camera with populated Project/Subsite values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Project/Subsite / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Project/Subsite in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-988 | keep
+S: 1. Prepare a synthetic Camera with populated Model, Project/Subsite values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Project/Subsite / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Project/Subsite in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-989 | keep
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial, Project/Subsite values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Project/Subsite; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial then Project/Subsite in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-990 | keep
+S: 1. Prepare a synthetic Camera with populated Fixed Asset ID values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Fixed Asset ID / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Fixed Asset ID in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-991 | keep
+S: 1. Prepare a synthetic Camera with populated Model, Fixed Asset ID values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Fixed Asset ID / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Fixed Asset ID in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-992 | keep
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial, Fixed Asset ID values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Fixed Asset ID; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial then Fixed Asset ID in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-993 | keep
+S: 1. Prepare a synthetic Camera with populated Target values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Target / Not Used / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination and a named Target.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Target in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-994 | keep
+S: 1. Prepare a synthetic Camera with populated Model, Target values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / Target / Not Used; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination and a named Target.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then Target in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-995 | keep
+S: 1. Prepare a synthetic Camera with populated Model, IMEI/Serial, Target values and a distinct destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID, current name and original project.
+S: 3. Record original Naming Convention and Devices settings. Set Rename Device When Moved On and Parts 1–3 to Model / IMEI/Serial / Target; Save settings and reload the panel.
+S: 4. Open single Move for the subject through Manage > Devices; select with archive if available and choose the destination and a named Target.
+S: 5. Read the generated Device Name and compare it with the effective values for (use the selected destination Project/Subsite and Target, plus the subject device fields) Model then IMEI/Serial then Target in that order, separated by underscores.
+S: 6. Save the Move.
+S: 7. Wait for completion.
+S: 8. Reload.
+S: 9. Reopen the destination Active record by the original subject ID.
+S: 10. Compare its saved name and destination.
+S: 11. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 12. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-996 | keep
+S: 1. Prepare a synthetic Camera with a model and a destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID and original name.
+S: 3. Set Rename On with Parts 1–3 Not Used / Not Used / Not Used; Save and reload the panel.
+S: 4. Open single Move via Manage > Devices, choose with archive when available and select the destination.
+S: 5. Observe the generated name, Save the Move and reload the destination Active record.
+S: 6. Compare its persisted name and ID.
+S: 7. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 8. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-997 | keep
+S: 1. Prepare a synthetic Camera with a model and a destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID and original name.
+S: 3. Set Rename On with Parts 1–3 Model / Not Used / Not Used; Save and reload the panel.
+S: 4. Open single Move via Manage > Devices, choose with archive when available and select the destination.
+S: 5. Observe the generated name, Save the Move and reload the destination Active record.
+S: 6. Compare its persisted name and ID.
+S: 7. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 8. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-998 | keep
+S: 1. Prepare a synthetic Camera with a model and a destination project. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Record its ID and original name.
+S: 3. Set Rename On with Parts 1–3 Model / Project/Subsite / Not Used; Save and reload the panel.
+S: 4. Open single Move via Manage > Devices, choose with archive when available and select the destination.
+S: 5. Observe the generated name, Save the Move and reload the destination Active record.
+S: 6. Compare its persisted name and ID.
+S: 7. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 8. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-999 | keep
+S: 1. Prepare a synthetic Camera with name AI_QA_TEST_RENAME_ORIGINAL and a distinct destination; record ID. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Turn Rename Device When Moved Off, Save the setting and reload.
+S: 3. Open single Move from Manage > Devices, select with archive if available and select the destination.
+S: 4. Check Device Name initially equals AI_QA_TEST_RENAME_ORIGINAL.
+S: 5. Save the Move, reload and reopen the destination Active record.
+S: 6. Compare its saved name with AI_QA_TEST_RENAME_ORIGINAL.
+S: 7. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 8. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
+### TC-NAMCONV-1000 | keep
+S: 1. Prepare a synthetic Camera with name AI_QA_TEST_RENAME_ORIGINAL and a distinct destination; record ID. Record all original Naming and Devices settings and known view state before any change; use only permitted synthetic fixtures created for this run.
+S: 2. Turn Rename Device When Moved Off, Save the setting and reload.
+S: 3. Open single Move from Manage > Devices, select with archive if available and select the destination.
+S: 4. Check Device Name initially equals AI_QA_TEST_RENAME_ORIGINAL, then enter AI_QA_TEST_RENAME_MANUAL.
+S: 5. Save the Move, reload and reopen the destination Active record.
+S: 6. Compare its saved name with AI_QA_TEST_RENAME_MANUAL.
+S: 7. Locate the source Archived copy; record its name and ID separately from the original subject ID, and retain both.
+S: 8. Restore all changed settings and known view state, Save as needed, reload and reread; retain fixtures and record audit, history and any Archived-copy residue.
+C: Restore changed settings and view state by Save/reload/reread; retain fixtures and record audit/history and any Archived-copy residue.
+N: P-ARCH12 observed original subject Active at destination and a separate Archived copy at source for one Smartphone; other archive variants remain Q-023. Use destination Project/Subsite and selected Target rather than source scope when evaluating preview. This case is Not Run.
+
