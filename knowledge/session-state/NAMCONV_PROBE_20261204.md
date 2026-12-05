@@ -224,3 +224,7 @@ Subsite Geofence 57714 Edit under Unique Off saved 57713 same-type name; both ID
 ## Continuation P-NAM-20261205-12
 
 Subsite Geofence 57714 duplicate-name Edit under Unique On: Save enabled without visible error, original AI_QA_TEST_NAM_1205_SUB_UNIQUE returned after reload; network and intended feedback unknown. Unique Map restored Off, all Naming baseline reread; records retained, no search changed, audit not inspected. Pack, questions and ledger updated; Round41 partial, P-11/12 evidence unapplied, remaining probes and full semantic review incomplete.
+
+## Partial Subsite Geofence edit revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round42_SubsiteEdit_Partial.xlsx revises TC-NAMCONV-705–708 using P-20261205-11/12 with exact scope and unanswered feedback, preserving fixture and setting restoration. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining probe matrix, evidence application and full semantic review remain incomplete; do not publish.

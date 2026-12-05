@@ -1,0 +1,53 @@
+### TC-NAMCONV-705 | keep
+K: Prepare synthetic subject and reference Geofences in the target Subsite; record both IDs and original names.
+U: Retain fixtures; restore the subject name and Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs, names, target Subsite and all original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Subsite list; compare both IDs, names and access.
+S: 6. Restore original subject name and Naming settings by Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The unique edited name persists on the subject ID after reload; the reference name remains unchanged.
+N: P-NAM-20261205-11 observed a unique name restored and reread through the Subsite entry under Unique Off; P-NAM-20261205-12 established the Unique On entry only for a duplicate attempt. The Unique On unique-edit and reference-preservation assertions must be checked in this case. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-706 | keep
+K: Prepare synthetic subject and reference Geofences in the target Subsite; record both IDs and original names.
+U: Retain fixtures; restore the subject name and Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs, names, target Subsite and all original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if enabled, click Save and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; edit the subject to AI_QA_TEST_MAP_NEW, Save, reload and reread.
+S: 7. Restore original subject name and Naming settings by Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject; the reference remains unchanged. A subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-12 directly observed this Subsite duplicate attempt: Save enabled without visible error; original name returned after reload. The subsequent unique edit was not checked. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-707 | keep
+K: Prepare synthetic subject and reference Geofences in the target Subsite; record both IDs and original names.
+U: Retain fixtures; restore the subject name and Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs, names, target Subsite and all original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Subsite list; compare both IDs, names and access.
+S: 6. Restore original subject name and Naming settings by Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The unique edited name persists on the subject ID after reload; the reference name remains unchanged.
+N: P-NAM-20261205-11 observed a unique name restored and reread through the Subsite entry under Unique Off; P-NAM-20261205-12 established the Unique On entry only for a duplicate attempt. The Unique Off unique-edit and reference-preservation assertions must be checked in this case. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-708 | keep
+K: Prepare synthetic subject and reference Geofences in the target Subsite; record both IDs and original names.
+U: Retain fixtures; restore the subject name and Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs, names, target Subsite and all original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Subsite list; compare both IDs, names and access.
+S: 6. Restore original subject name and Naming settings by Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Both Geofence IDs display the reference name in the Subsite after Save and reload with Unique Map Off.
+N: P-NAM-20261205-11 observed the duplicate saved on 57714 and both same-Subsite IDs displayed together; the original subject name was restored. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
