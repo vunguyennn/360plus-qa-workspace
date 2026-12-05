@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Map/Dashboard edge cases 1499–1586
+
+2026-12-05 ICT. Offline writing pass for 88 cases across Main Map and Dashboard, four types and 11 edge variants. Bulk requires a real entry, correct Rename/Unique/no-Archive settings and explicit BLOCKED if unavailable; missing values require effective-value feasibility; generated versus manual duplicates and destination-first selection are distinct. Settings/view restoration, fixture retention and residue are explicit. P-20/21 establish only one Dashboard Smartphone single preview, not Bulk or Save; Q-028/029 and Q-036/037/038 remain. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapDashboardEdges1499_1586_Partial.xlsx, SHA-256 C6B8A125ADF53A7F1CE7AEB33454034A7C55BA0468BF5617DD92000FDF074FDB; patch NAMCONV_MapDashboardEdges1499_1586_20261205_revisions.txt. Compared to prior workbook: 176 cells changed in Steps/Note of 1499–1586 only; 1,586 ordered IDs and Not Run, flags unchanged; 39/39 structural checks, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=88; interrupted Excel cleanup hang after save, then reopened, validated and compared.
+
+Remaining: Earlier backlog lanes remain. 203–298 and 961–1586 have scoped writing passes but not full semantic sign-off. Settings/Audit/Device 001–202, Map/Annotation 301–944, downstream 945–960, Q-013/018/019/022–038, role/BA/export, Q-023/028/029 and safe Dashboard Save need further work; final restore/release remains. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with unresolved Settings/Audit/Device 001–202 and Map/Annotation 301–944 semantic dispositions; inspect source and known observations by exact scenario, retain genuine blockers, avoid overclaiming prior probes. Check usage and live build/bugs/fixture before UI, and do not Save pre-existing devices.
+
 ## Continuation: Manage edge cases 1455–1498
 
 2026-12-05 ICT. Offline writing pass for 44 Manage cases across four types and 11 variants: explicit Unique On and no-Archive Bulk prerequisites; genuinely missing effective Part and feasible fixture check; generated versus manual duplicate and destination-first selection; restore/reread settings and view, retain fixtures and record residue. Exact active-bug exclusions and Q-036/037/038 remain; Expected Results unchanged. No UI or execution.

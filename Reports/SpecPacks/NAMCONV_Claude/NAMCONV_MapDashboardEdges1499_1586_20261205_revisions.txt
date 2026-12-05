@@ -1,0 +1,792 @@
+### TC-NAMCONV-1499 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1500 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1501 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1502 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1503 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1504 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1505 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1506 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1507 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1508 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1509 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1510 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1511 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1512 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1513 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1514 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1515 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1516 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1517 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1518 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1519 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1520 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1521 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1522 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1523 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1524 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1525 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1526 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1527 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1528 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1529 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1530 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1531 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1532 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1533 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Main Map locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-028; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1534 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1535 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1536 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1537 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1538 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1539 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1540 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1541 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1542 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-028 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1543 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1544 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1545 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1546 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1547 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1548 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1549 | keep
+S: 1. Prepare authorized current-run synthetic Camera subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1550 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1551 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1552 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1553 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1554 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1555 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1556 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1557 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1558 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1559 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1560 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1561 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1562 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1563 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1564 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1565 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1566 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1567 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1568 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1569 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1570 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1571 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1572 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1573 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1574 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1575 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1576 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename On using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1577 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Unique Device On and Rename Off using separate saves as needed; for Rename On configure Project/Subsite and Model Parts. Reload and reread all values; check exact active-bug exclusions.
+S: 3. In Dashboard Device Tracker locate both subjects and check for a genuine Bulk Move entry. If unavailable, record BLOCKED under Q-037 and Q-029; do not substitute Manage. If available choose without Archive and destination, then wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state without assuming cause. Otherwise Save, wait, reload and compare each original ID, destination and name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1578 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective IMEI/Serial is genuinely empty at Move, including destination context; configure Rename On with IMEI/Serial and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1579 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Model is genuinely empty at Move, including destination context; configure Rename On with Model and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1580 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Project/Subsite is genuinely empty at Move, including destination context; configure Rename On with Project/Subsite and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1581 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Fixed Asset ID is genuinely empty at Move, including destination context; configure Rename On with Fixed Asset ID and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1582 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subject and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Verify effective Target is genuinely empty at Move, including destination context; configure Rename On with Target and a separate populated Part. Save, reload and reread; if impossible record BLOCKED under Q-036.
+S: 3. Locate the subject and open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Select destination first and inspect the effective value, generated name, separators and validation.
+S: 4. Only if permitted and enabled, Save, reload and inspect the original subject ID and actual name; otherwise record the blocker. Keep intended behavior under Q-036.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1583 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1584 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1585 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique On using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. Record validation and Save availability; skip exact active-bug scenarios. If allowed and rejected, enter a distinct name, Save, reload and compare subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
+### TC-NAMCONV-1586 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Q-029 remains for actual entry and persistence; P-NAM-20261205-20/21 observed only a Dashboard Smartphone single no-Archive preview, not bulk or Save. Q-036/Q-037/Q-038 and fixture feasibility remain scoped. This case is Not Run.
+
