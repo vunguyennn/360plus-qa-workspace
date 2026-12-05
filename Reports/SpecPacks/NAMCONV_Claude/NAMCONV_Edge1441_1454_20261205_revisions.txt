@@ -1,0 +1,65 @@
+### TC-NAMCONV-1441 | keep
+S: 1. Prepare two authorized synthetic devices with distinct names, record IDs, source, destination, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename On with Project/Subsite and Model Parts using separate saves as needed; reload and reread the settings.
+S: 3. In Manage > Devices select the two subjects, open Bulk Move and choose Move without archiving and the destination; wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state; do not infer a cause. Otherwise Save, wait for completion, reload and inspect each original ID and destination name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-1442 | keep
+S: 1. Prepare two authorized synthetic devices with distinct names, record IDs, source, destination, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On and Rename Off using separate saves as needed; reload and reread the settings.
+S: 3. In Manage > Devices select the two subjects, open Bulk Move and choose Move without archiving and the destination; wait for loading.
+S: 4. If Save is disabled, record BLOCKED and the observed state. Otherwise Save, wait for completion, reload and inspect each original ID and destination name.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-1446 | keep
+S: 1. Prepare an authorized synthetic device whose effective Model is genuinely empty; verify it in device details, record ID, original name, scope, settings and known view state. If unavailable, record BLOCKED.
+S: 2. Set Rename On with Model and a separate populated Part such as Project/Subsite; Save, reload and reread the settings.
+S: 3. Open the allowed single Move without Archive, select a valid destination and inspect the resulting Device Name and validation.
+S: 4. If permitted and safe, Save, reload the original ID and inspect the actual name and separators; otherwise record the observed blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-1450 | keep
+S: 1. Prepare authorized synthetic subject and reference devices and destination so the configured Parts generate the reference name; record IDs, names, scope, original settings and known view state.
+S: 2. Set Rename On, the required Parts and Unique On using separate saves as needed; reload and reread. Check exact active bug exclusions.
+S: 3. Open single Move without Archive, choose the destination first and wait for the generated name; confirm it equals the reference without manual editing.
+S: 4. Blur and record duplicate validation and Save availability; skip any exact active-bug scenario. If allowed and rejected, replace with a distinct name, Save, reload and compare original subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-1451 | keep
+S: 1. Prepare authorized synthetic subject and reference devices and destination so the configured Parts generate the reference name; record IDs, names, scope, original settings and known view state.
+S: 2. Set Rename On, the required Parts and Unique Off using separate saves as needed; reload and reread. Check exact active bug exclusions.
+S: 3. Open single Move without Archive, choose the destination first and wait for the generated name; confirm it equals the reference without manual editing.
+S: 4. If permitted and Save is enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the actual blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-1452 | keep
+S: 1. Prepare authorized synthetic subject and Active reference in the destination; record IDs, names, scopes, original settings and known view state.
+S: 2. Set Rename Off and Unique On using separate saves as needed; reload and reread. Check exact active bug exclusions.
+S: 3. Open single Move without Archive, select the destination first, enter the reference name manually and blur.
+S: 4. Record duplicate validation and Save availability; skip any exact active-bug scenario. If allowed and rejected, enter a distinct name, Save, reload and compare the original subject and reference IDs.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-1453 | keep
+S: 1. Prepare authorized synthetic subject and Active reference in the destination; record IDs, names, scopes, original settings and known view state.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; reload and reread. Check exact active bug exclusions.
+S: 3. Open single Move without Archive, select the destination first, enter the reference name manually and blur.
+S: 4. If permitted and Save is enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the actual blocker.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-1454 | keep
+S: 1. Record the original Naming switches, all Parts, known view state, and an authorized synthetic Smartphone ID, name, source and prepared destination.
+S: 2. Open Settings > General > Naming Convention; turn Rename On and set Parts 1–3 to Model / Model / Model. Save and reload.
+S: 3. Reopen the panel and record all three saved Parts and the preview.
+S: 4. Reload Manage > Devices, locate the subject by ID and open Quick Actions > Move Device > Move without archiving > Next.
+S: 5. Select the prepared destination, wait for the generated Device Name and record it; Save only if permitted and enabled.
+S: 6. Reload and inspect the original subject ID, name and destination; record actual result without deciding Q-004 BA intent.
+S: 7. Restore original settings and known view state by Save, reload and reread; retain the fixture and record audit/history residue.
+C: Restore original settings and known view state by Save/reload/reread; retain fixture and record audit/history residue.

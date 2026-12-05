@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: selected edge cases 1441–1454
+
+2026-12-05 ICT. Offline writing pass for eight cases: 1441/1442 explicitly set the Unique On prerequisite and no-archive mode; 1446 no longer simultaneously requires an empty and populated Model; 1450/1451 distinguish generated collisions, 1452/1453 manual collisions and destination-before-name; 1454 restores settings and view after repeated-Parts Move. Added fixture/setting capture, exact active-bug check, safe blocked paths, retained fixtures and residue. Questions and Expected Results remain unchanged. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Edge1441_1454_Partial.xlsx, SHA-256 E09B7378D26E3ED280B64959177BE239994D4E89ED4220A41CCC4DAB7F46DA70; patch NAMCONV_Edge1441_1454_20261205_revisions.txt. Compared to previous: 16 changed cells in Steps/Note of exactly 1441, 1442, 1446, 1450–1454; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Read-only comparison printed results; Excel cleanup hang then interrupted.
+
+Remaining: all earlier backlog lanes remain; 1443–1445, 1447–1449 and 1455–1586 still need targeted review; role/BA and absent-value feasibility unresolved. Q-023/028/029, Dashboard saved Move, settings, map, downstream/export, comprehensive semantic review and final restoration/release remain open. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 1443–1445, 1447–1449 and 1455–1586; preserve restricted-account and Q-036/037/038 dependencies, check entry and fixture feasibility, settings restoration and generated/manual collision distinction. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Dashboard Parts cases 1281–1440
 
 2026-12-05 ICT. Offline writing pass for 160 Dashboard Parts cases: scoped entry path where applicable, effective destination/Target values, original subject versus source Archived-copy IDs, settings/view capture and restore, retained fixtures and residue. P-20/21 establish one Smartphone no-archive entry and destination preview only; Q-029 persistence and other types and Q-023 archive remain unresolved. No UI or execution; this is not full semantic sign-off.
