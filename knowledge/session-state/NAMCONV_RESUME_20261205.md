@@ -1,5 +1,11 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: uniqueness-switch safety
+
+2026-12-05 approximately 23:43 ICT. Reviewed Settings 025–030. Added safety prerequisite to TC-025 and TC-029 before changing a uniqueness switch from Off to On: verify enabling and restoration are safe in the approved workspace, otherwise BLOCKED before Save. No case executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_UniqueSafety_Partial.xlsx, SHA-256 CC2BFEAA98CBB67A8E36117BEED78B8141644118D6452828BA9474E08B0BD097. Compared with CombinedSaveSetup: only Steps cells of 025/029 changed; 1,679 rows, 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish. A brief review of 026–030 does not close their open questions.
+
+**Next action:** Continue Settings semantic review from 031 onward and Map 301–944; other backlog and approved Dashboard Move instructions remain in the following sections. If destination autocomplete responds, recheck live prerequisites before Save and verify/reload by ID, record audit and restoration. User approval is already given.
+
 ## Continuation: combined Save prerequisite
 
 2026-12-05 approximately 23:42 ICT. Offline semantic review 021–024 found TC-023 did not establish the specified Unique Map On state before switching it Off with a Part change. Revised step 3 to verify safety, set Unique Map On in a separate Save if needed, reload and reread before separately setting Rename and Parts; preserve active bug 164125 skip and restoration. No case was executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_CombinedSaveSetup_Partial.xlsx, SHA-256 C129632C0EEC34A42DDA2D6E1A074966ACF9147695B8934981E6A616BB8B269B. Comparison: TC-023 Steps cell only changed; 1,679 total rows, 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish. A text scan found no delete instruction in Note Cleanup lines; this is not semantic sign-off. QA build 23:31 entry appended to shared build log, which remains unstaged due unrelated changes.
