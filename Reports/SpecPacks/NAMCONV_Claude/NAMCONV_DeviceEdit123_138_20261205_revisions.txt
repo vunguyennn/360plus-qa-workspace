@@ -1,0 +1,208 @@
+### TC-NAMCONV-123 | resolved
+K: Authorized current-run synthetic Camera subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Camera subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-124 | resolved
+K: Authorized current-run synthetic Camera subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Camera subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and rejected, reload the original subject ID to verify its old name, then enter a distinct unused name and Save.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-125 | resolved
+K: Authorized current-run synthetic Camera subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Camera subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-126 | resolved
+K: Authorized current-run synthetic Camera subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Camera subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-127 | resolved
+K: Authorized current-run synthetic Smartphone subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartphone subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-128 | resolved
+K: Authorized current-run synthetic Smartphone subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartphone subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and rejected, reload the original subject ID to verify its old name, then enter a distinct unused name and Save.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-129 | resolved
+K: Authorized current-run synthetic Smartphone subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartphone subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-130 | resolved
+K: Authorized current-run synthetic Smartphone subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartphone subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-131 | resolved
+K: Authorized current-run synthetic Smartwatch subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartwatch subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-132 | resolved
+K: Authorized current-run synthetic Smartwatch subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartwatch subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and rejected, reload the original subject ID to verify its old name, then enter a distinct unused name and Save.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-133 | resolved
+K: Authorized current-run synthetic Smartwatch subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartwatch subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-134 | resolved
+K: Authorized current-run synthetic Smartwatch subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Smartwatch subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-135 | resolved
+K: Authorized current-run synthetic Tracker subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Tracker subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-136 | resolved
+K: Authorized current-run synthetic Tracker subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Tracker subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and rejected, reload the original subject ID to verify its old name, then enter a distinct unused name and Save.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-137 | resolved
+K: Authorized current-run synthetic Tracker subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Tracker subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter a distinct unused AI_QA_TEST_ name and blur.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+
+### TC-NAMCONV-138 | resolved
+K: Authorized current-run synthetic Tracker subject and same-type reference, valid scope and permissions; record IDs, original names, settings and known view state.
+U: Restore subject name and changed settings by Save/reload/reread; retain fixtures and record audit/history residue.
+S: 1. Identify authorized synthetic Tracker subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore subject name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: CLAR-NAMCONV-039/040 supports derived uniqueness expectations; exact type, access and feedback are not established by this writing pass. This case is Not Run.
+

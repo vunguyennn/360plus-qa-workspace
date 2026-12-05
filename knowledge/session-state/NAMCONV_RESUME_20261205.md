@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Device Edit cases 123–138
+
+2026-12-05 ICT. Offline writing pass for 16 Manage Device Edit cases across four types, Unique On/Off and unique/duplicate variants. Steps use current-run authorized same-type subject/reference, record originals and exact bug exclusions, distinguish rejected duplicate from later valid Save, reload both IDs and restore subject name/settings/view by Save/reload/reread. Fixtures retained and audit residue recorded. CLAR expectations remain derived and no execution is claimed.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DeviceEdit123_138_Partial.xlsx, SHA-256 9033D7968EA69885BC05D9405638F5C8512B69CBF00F119F08BFDED8225D6EB0; patch NAMCONV_DeviceEdit123_138_20261205_revisions.txt. Against previous: 48 changed cells only in Test Data/Steps/Note of 123–138; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=16; Excel cleanup hang interrupted after save, then reopened, validated and compared.
+
+Remaining: previous backlog lanes remain; 139–202 scoped Device Edit, 301–960 Map/downstream need remaining semantic dispositions. 203–298 and 961–1586 have writing passes, not full sign-off. Fresh-workspace defaults, Q-023/028/029, safe Dashboard saved Move, settings, role/BA/export and final restore/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 139–202 scoped Device Edit and 301–960 Map/downstream; inspect existing semantic passes before modifying and retain source/fixture/entry/bug dependencies. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Device Create cases 107–122
 
 2026-12-05 ICT. Offline writing pass for 16 Manage Create cases across four device types and Unique On/Off and unique/duplicate variants. Steps use an authorized same-type reference and real supported synthetic inputs, check exact active bug exclusions, select project at Access after Details, capture and restore settings/view and retain fixtures with audit residue. Representative Smartphone observations remain scoped; other types are derived, not execution. No UI or data change.
