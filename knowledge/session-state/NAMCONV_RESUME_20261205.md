@@ -1,5 +1,11 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: targeted uniqueness guard sweep
+
+2026-12-05 approximately 23:46 ICT. Targeted literal-pattern sweep found 450 cases with a numbered step beginning Set Require Unique Device Names On or Set Require Unique Map Element Names On. Inserted before that step a conditional safety guard for enabling an originally Off switch and restoring its original state; BLOCKED before Save if unsafe. Original steps otherwise unchanged. This is a text-pattern sweep, not proof all variants or semantics are covered. No case executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_UniqueGuardSweep_Partial.xlsx, SHA-256 1076DEA87A5744167E1D560F6FBCB48A025F5476B1F60982A8C560904822B8E6. Diff: exactly 450 Steps cells modified by this insertion, zero unexpected differences, 1,679 rows; 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish.
+
+**Next action:** Continue semantic review from 036 and Map 301–944, inspecting other wordings that enable a shared uniqueness switch and ensuring safe restoration. Complete remaining Q/BA/export backlog; approved Dashboard Move remains pending selection of the exact destination when UI responds, recheck volatile prerequisites and verify by ID after Save. All role cases excluded.
+
 ## Continuation: Audit and Device safety
 
 2026-12-05 approximately 23:44 ICT. Reviewed 031–035 and added safety prerequisite to 031/034/035 before turning an initially Off Unique switch On: verify enabling and restoration are safe in the approved workspace, otherwise BLOCKED before Save. No case executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_AuditDeviceSafety_Partial.xlsx, SHA-256 E7D280F7FC252AFB4D3B801400C9BF3F26293DBA8CE238897BE0277E620F998A. Comparison: Steps cells of 031/034/035 only; 1,679 rows, 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish. Other cases that enable uniqueness still require semantic safety review; this batch is not a global disposition.
