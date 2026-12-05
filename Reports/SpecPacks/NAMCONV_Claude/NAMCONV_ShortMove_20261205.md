@@ -1,0 +1,7 @@
+# NAMCONV short Move cases
+
+Expanded TC-070–081 for Main Map Camera/Smartphone/Smartwatch/Tracker and TC-082–084 for Dashboard Device Tracker. Each now records fixture/reference IDs, settings, known view state, without-archive entry, preview/Save or duplicate/cancel, identity after reload and cleanup. Rename On uses Project/Subsite / Model; Rename Off retains the original name; duplicate-On validation remains scoped to the exact entry. The steps guard unavailable entry rather than substituting a different surface.
+
+CLAR-NAMCONV-039/040/041 sets shared expected naming behavior, not execution or entry availability. The 12 Main Map cases retain Q-028; the three Dashboard cases retain Q-029. P-NAM-20261204-13 returned no results for one Main Map lookup with unknown cause, and P-NAM13-1 was a cancelled Manage preview; neither establishes Main Map/Dashboard persistence. Relevant live bug exclusions and fixture access remain prerequisites. All cases remain Not Run.
+
+Validation: exactly 15 IDs 070–084 changed; all 1,586 ordered IDs unchanged and Not Run; 12 Q-028, three Q-029, all 15 Need Verification; no target has a single-step cell. Validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Workbook SHA-256 B001D94B01228F374972E85472CF1803C8B19ABC34070F67B68A114DAF9407FE. Partial; do not publish.

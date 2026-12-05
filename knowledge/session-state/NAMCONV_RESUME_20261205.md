@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: short Main Map/Dashboard Move cases
+
+2026-12-05 ICT. Expanded TC-070–084 from single-step cases: 12 Main Map cases retain Q-028 and three Dashboard cases retain Q-029. Subject/reference/entry, Rename On/Off or duplicate validation, no-archive original ID, reload and restore are explicit. CLAR shared behavior is design evidence, not proof of these entries or persistence; relevant bug/fixture checks remain. All 15 remain Need Verification and Not Run; no UI/data action in this batch.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ShortMove_Review_Partial.xlsx`, SHA-256 `B001D94B01228F374972E85472CF1803C8B19ABC34070F67B68A114DAF9407FE`. Patch `NAMCONV_ShortMove_20261205_revisions.txt`; evidence `NAMCONV_ShortMove_20261205.md`. Exactly 070–084 changed, 1,586 ordered IDs unchanged and Not Run; 12 Q-028, 3 Q-029, 15 Need Verification; 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Usage before write 59% 5-hour, 50% weekly.
+
+Remaining work: original 47 one-step candidates: 33 expanded (009–010, 061–062, 064–092); 14 remain (093–106). All other backlog lanes remain open, including actual Main Map/Dashboard entries, Q-031 map edits, Q-023 Archive, Q-013/Q-018, role/failure/layout/BA and final suite review/release. Historical Main Map extent unknown.
+
+**Next action:** Use current ShortMove Review workbook. Expand TC-093–106 with real Archive restore/residue, list/search/report, export and restricted-role prerequisites; preserve Q-023 through Q-027 and avoid inventing supported export formats. Verify against source and validate. Before any UI check relevant build/bugs/fixtures; do not claim cases executed.
 ## Continuation: scoped Smartphone Edit cases
 
 2026-12-05 ICT. Revised TC-085–092 with Smartphone entry at Site, Subsite, Team and Project. Site/Subsite/Team unique Save/reload observed; Project P-20261204-11 established entry only, so Save is expectation from R16. Site/Subsite duplicate On observed; Team/Project duplicate On is derived and Q-013 plus exact live bug exclusions remain. Four unique cases documented + QA-derived, four duplicate cases Need Verification. Explicit fixture/entry, Save/reload and restoration added. No UI or case execution in this batch.

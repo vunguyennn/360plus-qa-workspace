@@ -1,0 +1,229 @@
+### TC-NAMCONV-070 | keep
+K: Prepare an approved Camera with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved On with Parts Project/Subsite / Model / Not Used; Save, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the destination Project/Subsite and actual Model.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and has the destination Project/Subsite and Model in the configured order after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-071 | keep
+K: Prepare an approved Camera with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved Off; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the original subject name.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and original name after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-072 | keep
+K: Prepare an approved Camera with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Enter the reference device name, move focus away and record validation text and Save availability.
+S: 6. Cancel without saving; reread subject and reference IDs/names at their original locations.
+S: 7. Restore any changed settings by Save/reload/reread and restore known view state; retain fixtures and record audit residue.
+E: 1. With Unique Device Names On the duplicate must not be accepted; the subject and reference remain unchanged after cancellation.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact Move entry and validation path are available.
+N: Check current exact bug exclusions before the duplicate scenario; do not infer exact wording from a different entry.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-073 | keep
+K: Prepare an approved Smartphone with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved On with Parts Project/Subsite / Model / Not Used; Save, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the destination Project/Subsite and actual Model.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and has the destination Project/Subsite and Model in the configured order after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-074 | keep
+K: Prepare an approved Smartphone with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved Off; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the original subject name.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and original name after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-075 | keep
+K: Prepare an approved Smartphone with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Enter the reference device name, move focus away and record validation text and Save availability.
+S: 6. Cancel without saving; reread subject and reference IDs/names at their original locations.
+S: 7. Restore any changed settings by Save/reload/reread and restore known view state; retain fixtures and record audit residue.
+E: 1. With Unique Device Names On the duplicate must not be accepted; the subject and reference remain unchanged after cancellation.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact Move entry and validation path are available.
+N: Check current exact bug exclusions before the duplicate scenario; do not infer exact wording from a different entry.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-076 | keep
+K: Prepare an approved Smartwatch with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved On with Parts Project/Subsite / Model / Not Used; Save, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the destination Project/Subsite and actual Model.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and has the destination Project/Subsite and Model in the configured order after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-077 | keep
+K: Prepare an approved Smartwatch with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved Off; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the original subject name.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and original name after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-078 | keep
+K: Prepare an approved Smartwatch with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Enter the reference device name, move focus away and record validation text and Save availability.
+S: 6. Cancel without saving; reread subject and reference IDs/names at their original locations.
+S: 7. Restore any changed settings by Save/reload/reread and restore known view state; retain fixtures and record audit residue.
+E: 1. With Unique Device Names On the duplicate must not be accepted; the subject and reference remain unchanged after cancellation.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact Move entry and validation path are available.
+N: Check current exact bug exclusions before the duplicate scenario; do not infer exact wording from a different entry.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-079 | keep
+K: Prepare an approved Tracker with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved On with Parts Project/Subsite / Model / Not Used; Save, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the destination Project/Subsite and actual Model.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and has the destination Project/Subsite and Model in the configured order after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-080 | keep
+K: Prepare an approved Tracker with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved Off; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the original subject name.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and original name after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-081 | keep
+K: Prepare an approved Tracker with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Main Map. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the subject in Main Map and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-028 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Enter the reference device name, move focus away and record validation text and Save availability.
+S: 6. Cancel without saving; reread subject and reference IDs/names at their original locations.
+S: 7. Restore any changed settings by Save/reload/reread and restore known view state; retain fixtures and record audit residue.
+E: 1. With Unique Device Names On the duplicate must not be accepted; the subject and reference remain unchanged after cancellation.
+E: 2. NEEDS CLARIFICATION: Q-028 - confirm this exact Move entry and validation path are available.
+N: Check current exact bug exclusions before the duplicate scenario; do not infer exact wording from a different entry.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Main Map entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-082 | keep
+K: Prepare an approved synthetic device with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Dashboard Device Tracker. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved On with Parts Project/Subsite / Model / Not Used; Save, reload and reread.
+S: 3. Open the subject in Dashboard Device Tracker and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-029 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the destination Project/Subsite and actual Model.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and has the destination Project/Subsite and Model in the configured order after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-029 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Dashboard Device Tracker entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-083 | keep
+K: Prepare an approved synthetic device with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Dashboard Device Tracker. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Rename Device When Moved Off; Save if changed, reload and reread.
+S: 3. Open the subject in Dashboard Device Tracker and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-029 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Record the initial Device Name and compare it with the original subject name.
+S: 6. If the name is valid and no exact active bug is being reproduced, Save the Move; reload and reopen the destination Active record by its original ID.
+S: 7. Record destination/name; restore changed settings and the fixture state through an authorized flow, reload and reread; retain fixtures and record unavoidable audit/history residue.
+E: 1. The destination Active record retains its original ID and original name after Save/reload.
+E: 2. NEEDS CLARIFICATION: Q-029 - confirm this exact entry is available and completes the Move.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Dashboard Device Tracker entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
+
+### TC-NAMCONV-084 | keep
+K: Prepare an approved synthetic device with a distinct destination, original ID/name and a reference device name; verify the subject is visible in Dashboard Device Tracker. Record original Naming settings and known view state.
+U: Retain approved fixtures. Restore changed settings and fixture state through an authorized flow, reload and reread; record residual audit/history and map view changes.
+S: 1. Record subject/reference IDs and names, source, destination, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the subject in Dashboard Device Tracker and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-029 rather than substituting another entry.
+S: 4. Select Move without archiving and choose the prepared destination; wait for the destination and Device Name to load.
+S: 5. Enter the reference device name, move focus away and record validation text and Save availability.
+S: 6. Cancel without saving; reread subject and reference IDs/names at their original locations.
+S: 7. Restore any changed settings by Save/reload/reread and restore known view state; retain fixtures and record audit residue.
+E: 1. With Unique Device Names On the duplicate must not be accepted; the subject and reference remain unchanged after cancellation.
+E: 2. NEEDS CLARIFICATION: Q-029 - confirm this exact Move entry and validation path are available.
+N: Check current exact bug exclusions before the duplicate scenario; do not infer exact wording from a different entry.
+N: CLAR-NAMCONV-039/040/041 gives the shared naming expectation, not proof of Dashboard Device Tracker entry or persistence. P-NAM13-1 is a cancelled Manage preview; P-NAM-20261204-13 was a Main Map List View lookup with no established cause. Case remains Not Run.
+C: Restore changed settings by Save/reload/reread and restore fixture state through an authorized flow; retain fixtures and record audit/history residue and any view state not restored.
