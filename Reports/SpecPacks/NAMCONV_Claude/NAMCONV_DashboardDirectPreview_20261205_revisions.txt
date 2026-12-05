@@ -1,0 +1,129 @@
+### TC-NAMCONV-082 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-083 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-084 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1321 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1322 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1323 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1324 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1325 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1326 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1327 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1328 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1329 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1330 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1331 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1332 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1333 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1334 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1335 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1336 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1337 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1338 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1339 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1340 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1341 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1342 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1343 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1344 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1345 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1346 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1347 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1348 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1349 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1350 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1351 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1352 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1353 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1354 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1355 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1356 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1357 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1358 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1359 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
+### TC-NAMCONV-1360 | keep
+N: P-NAM-20261205-23, build 5.0.0.1251: owned Dashboard Device Tracker Actions Menu > Move Device opened a Smartphone no-Archive destination preview; Save was rejected before execution and the wizard was cancelled. Persistence and other variants remain Q-029; this case is Not Run.
+
