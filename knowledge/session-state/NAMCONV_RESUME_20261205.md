@@ -1,5 +1,13 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: shared fixture setup corrected
+
+2026-12-05 approximately 23:35 ICT. Dashboard list loaded on retry and located owned Dashboard 8558; the Dashboard opened but its widget remained blank during the observation, so no Move was attempted. Dashboard search restored to Vu Dashboard 1223 and confirmed on reload. Exact no-Archive Move to AI_QA_TEST_NAM_1205_SUBSITE was approved by user and is still pending, not an approval blocker. Last source verification at 23:29. Build 5.0.0.1251 and six bug states New at 23:31. Recheck volatile prerequisites before UI.
+
+Found 873 Test Data cells containing the same obsolete instruction to delete synthetic fixtures. Changed only the literal sentence fragment to retain synthetic fixtures and record audit entries; actual Delete test steps are unchanged. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_RetainFixtureSetup_Partial.xlsx, SHA-256 5F970965B97394564250EB68C7DA0BBC6EDD4670ADD04F679FFCD8C11AF14C49. Comparison with RetainTeamFixtures: exactly 873 column-5 cells changed by that replacement, zero unexpected differences, same 1,679 total rows; 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial, do not publish. This literal sweep is not a complete semantic review.
+
+Remaining work and exclusions in following section remain. **Next action:** Retry direct observed Dashboard URL /aware/dashboards/dashboard/8558/split-view after rechecking build, relevant bug states, source and Naming settings. Once widget loads, perform approved no-Archive Move, verify preview and Save/reload by ID, record audit/residue, retain fixture and restore views. Meanwhile continue semantic review and unresolved Q/BA/export work without treating probes as executed test cases.
+
 ## Continuation: retain Team fixtures; approved Dashboard Move pending UI
 
 2026-12-05 approximately 23:33 ICT. User explicitly approved Move without Archive of Smartphone 144114 from AI_QA_TEST_DEVSET_DEST_20261126 to AI_QA_TEST_NAM_1205_SUBSITE, generated name AI_QA_TEST_NAM_1205_SUBSITE_Smartphone, retain fixture and audit. Earlier pending approval is resolved. QA About 5.0.0.1251; ADO 164073/164112/164125/164126/164127/164128 all New. Dashboard list showed loading skeleton in two fresh visits, so no Move was attempted. Search restored to Vu Dashboard 1223 and confirmed after reload; no settings changed. Last confirmed fixture at source after cancellation, 23:29. Recheck source and Naming values before Move; do not infer persistence from preview.
