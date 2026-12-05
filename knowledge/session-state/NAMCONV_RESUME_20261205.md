@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Map Edit duplicate safeguards 557–940
+
+2026-12-05 ICT. Offline prerequisite pass for 96 Unique On duplicate Map Edit cases in 557–940: first step now requires authorized current-run synthetic fixtures and exact active-bug exclusion before attempting the duplicate. Existing entry, subject/reference types, restoration, Expected, Q-018/Q-031 and evidence remain unchanged. No UI or execution; this is not a new semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapEditDuplicate557_940_Partial.xlsx, SHA-256 D179C90720803E247926DDD1860395F1D027193AFD76A6C50350F2E0096B3C25; patch NAMCONV_MapEditDuplicate557_940_20261205_revisions.txt. Against previous: Steps changed in exactly 96 selected rows and no other cells; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain; Settings/Audit/Device 021–202 and Map Edit 557–940 still need full semantic disposition beyond scoped passes. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with semantic review of outstanding Settings/Audit/Device and Map Edit variants, including evidence, fixture and cross-type scope. Check usage and live build/bug/fixture state before UI; preserve open questions and do not repeat completed probes.
+
 ## Continuation: Annotation cases 941–944
 
 2026-12-05 ICT. Offline writing pass for four Annotation variants: require a safe authorized current-run fixture and actual persistent Name entry, block under Q-032 if unavailable, check exact active-bug exclusions, restore changed name/settings/view by Save/reload/reread and record residue. Expected and Q-032 remain unresolved; no UI or execution.
