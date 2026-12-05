@@ -4,7 +4,7 @@
 
 ## Continue here
 
-- [Enhanced execution plan](../../Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md) governs the next GPT-6.1 Sol session, including shared-component propagation, start/close backlog and the 3%-remaining usage stop.
+- [Enhanced execution plan](../../Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md) governs the next GPT-6.1 Terra session, including shared-component propagation, start/close backlog and the 3%-remaining usage stop.
 - Working workbook: [Pilot MapFamily Partial](../../Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Pilot_MapFamily_Partial.xlsx), SHA-256 992F1598E532F3CA369B9073FDD658F8A664FC0FD8BD9F8C769BF02E5935D3E9. The [historical probe checkpoint](NAMCONV_PROBE_20261204.md) ends at Round60. Pilot commits 4e8cdf9 and dc5b4e7 supersede that workbook pointer. Resume from the pilot workbook or a later verified checkpoint.
 - The existing workbook verification recorded 1,586 ordered IDs, 106 group rows, 173 planned smoke, 1,427 Need Verification, 39/39 structural checks and 1,586 Not Run. Relative to Round60, the two pilots changed 052–060 and 139–154. The [pilot review](../../Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Pilot_Review_and_Estimate_20261205.md) documents full content review of the Site family and partial Map review with remaining dependencies. Earlier revisions remain in the baseline. Reconcile semantic status where those rounds lack a complete disposition.
 
