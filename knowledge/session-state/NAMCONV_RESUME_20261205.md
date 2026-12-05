@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Subsite shared evidence batch
+
+2026-12-05 ICT. Usage at batch start: 15% used 5-hour, 43% used weekly. Offline only: no UI, fixture, setting or ADO writes. Applied scoped evidence notes for Subsite Overview Edit TC-685–748, preserving subject/reference types, and replaced the entry-only Q-031 Expected qualifier in sibling cases where present with a shared-flow design qualifier. Keep actual access/fixture, cross-type collision and Q-018 feedback dependencies. Rows are NOT semantically signed off; other generic steps and cleanup need review. No cases executed.
+
+Working workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_SubsiteEdit_Shared_Partial.xlsx`, SHA-256 `304983D3A8633C47CCEE7D9468A0B3D11EAA66EF2B24657D360885EC257EB8C9`. Patch and evidence map: `NAMCONV_SubsiteEdit_Shared_20261205_revisions.txt`, `NAMCONV_SubsiteEdit_Evidence_20261205.md` in the same directory. Verified 1,586 ordered IDs unchanged, all Not Run, 64 changed rows restricted to Expected/Note, 106 group rows, 173 planned smoke, 1,427 Need Verification, 39/39 structural checks. Do not publish.
+
+Remaining work: all lanes in the table below still apply. The 685–748 evidence notes have been applied, but their semantic disposition and real dependencies remain open. Q-018/Q-031 summary rows were reconciled earlier; broader Spec Pack reconciliation remains open. No new fixture cleanup required. Historical retained fixtures and unknown Main Map extent remain as recorded below.
+
+**Next action:** From this new workbook inspect TC-685–748 row-by-row for real fixture/access, Q-018, collision scope and cleanup prerequisites; correct inconsistent Q-031 entry-only flags without removing genuine exceptions, then apply equivalent saved evidence to remaining matching rows 557–940. Continue the Main Map/Dashboard Smartphone Move queue after this slice; before UI recheck usage, Chrome, build, relevant bug states and fixture state.
 ## Continuation: scoped reconciliation, 2026-12-05
 
 Verified the pilot workbook SHA-256 remains 992F1598E532F3CA369B9073FDD658F8A664FC0FD8BD9F8C769BF02E5935D3E9. Read saved 705–710 and 704: P-20261205-11/12 directly cover same-Subsite Geofence subject/reference only; 704 and 709–716 use distinct reference types. The approved shared-component derivation must distinguish the subject-type reuse from cross-type collision scope. Workbook was not changed and no new IDs were semantically dispositioned in this continuation.

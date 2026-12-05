@@ -1,0 +1,240 @@
+### TC-NAMCONV-685 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-686 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-687 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-688 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-689 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-690 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-691 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-692 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-693 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-694 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-695 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-696 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-697 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-698 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-699 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-700 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-701 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-702 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-703 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-704 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-705 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Same-type subject/reference; representative was Geofence only. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-706 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Same-type subject/reference; representative was Geofence only. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-707 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Same-type subject/reference; representative was Geofence only. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-708 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Same-type subject/reference; representative was Geofence only. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-709 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-710 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-711 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-712 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-713 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-714 | keep
+N: P-NAM-20261205-12, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-715 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-716 | keep
+N: P-NAM-20261205-11, build 5.0.0.1251: Geofence Subsite Overview Edit observed with same-type Geofence reference. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. R16 supplies expected uniqueness; Q-018 feedback remains open where applicable.
+
+### TC-NAMCONV-717 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-718 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-719 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-720 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-721 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-722 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-723 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-724 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-725 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-726 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-727 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-728 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-729 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-730 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-731 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-732 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-733 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-734 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-735 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-736 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-737 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-738 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-739 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-740 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-741 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-742 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-743 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-744 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Cross-type reference outcome was not directly observed; retain its distinct collision scope and fixture. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-745 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-746 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-12, build 5.0.0.1251: Subsite Overview Edit with Unique Map On; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-747 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
+### TC-NAMCONV-748 | keep
+N: Derived from shared component - Geofence, P-NAM-20261205-11, build 5.0.0.1251: Subsite Overview Edit with Unique Map Off; R16 supplies the uniqueness expectation. Same-type subject/reference; representative was Geofence only. Design evidence only; Q-018 feedback and specific fixture/access prerequisites remain where applicable.
+Z: NEEDS CLARIFICATION: Q-031 - confirm this Edit entry is available for this type. => Shared-flow expectation derived from Subsite Geofence Edit; verify the fixture and access at execution.
+
