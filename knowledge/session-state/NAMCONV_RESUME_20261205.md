@@ -1,5 +1,13 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: approved Move destination lookup pending
+
+2026-12-05 approximately 23:38–23:40 ICT. Naming Convention finished loading: Unique Device On, Rename On, parts Project/Subsite / Model / Not Used, Unique Map Off, same as prior observation. Dashboard 8558 widget showed original Smartphone name; direct Actions Menu > Move Device, selected Move without archiving. Access field was typed AI_QA_TEST_NAM_1205_SUBSITE but the destination suggestions did not appear during observation; Save remained disabled and Device Name still Smartphone. Cancelled wizard, widget still showed original name; no Save/Move, no setting changed. Last full source/ID verification was 23:29; Dashboard list search previously restored and reread. Exact Move approval already given; no need to ask again.
+
+Current workbook remains RetainMapContext Partial, SHA-256 D8B4164550E78D0ED7C7C1E4C130580ED67E4B99C26C2BAB7F255E5862C4228D; 1,577 Not Run, 1,271 Need Verification, 39/39 structural checks, incomplete. Commit 477f8ab pushed. Remaining work as detailed below.
+
+**Next action:** Check usage and retry destination autocomplete when service is responsive; recheck build, relevant ADO bug states and source by ID, current Naming settings. Select the exact approved destination from suggestions, verify generated AI_QA_TEST_NAM_1205_SUBSITE_Smartphone, then Save only if enabled; reload by ID, verify source/destination/name and record audit/history. Retain fixture and restore known view state. Continue offline semantic review and Q/BA/export backlog in parallel when UI is unavailable.
+
 ## Continuation: map fixture context corrected
 
 2026-12-05 approximately 23:38 ICT. Reopened Dashboard 8558 directly; widget loaded and showed original Smartphone name, but subsequent Naming Convention panel remained on progress indicator in repeated visits, so current settings could not be verified and approved Move was not attempted. No settings or fixture changed. Search remains restored to Vu Dashboard 1223 as confirmed after reload. Retry when the settings panel loads; do not infer Move completion. Exact destination approval is already given.
