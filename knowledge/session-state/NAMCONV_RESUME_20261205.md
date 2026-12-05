@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Dashboard Parts cases 1281–1440
+
+2026-12-05 ICT. Offline writing pass for 160 Dashboard Parts cases: scoped entry path where applicable, effective destination/Target values, original subject versus source Archived-copy IDs, settings/view capture and restore, retained fixtures and residue. P-20/21 establish one Smartphone no-archive entry and destination preview only; Q-029 persistence and other types and Q-023 archive remain unresolved. No UI or execution; this is not full semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DashboardParts1281_1440_Partial.xlsx, SHA-256 A915B59869ABEE32540FD7469149C91C99B0C60FFF1A60709996D1A0DF447723; patch NAMCONV_DashboardParts1281_1440_20261205_revisions.txt. Against prior workbook: 320 changed cells in Steps/Note of 1281–1440 only, 1,586 ordered IDs and Not Run, verification flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=160; cleanup hang interrupted after save, then file reopened, compared and validated.
+
+Remaining: previous backlog lanes remain; 1441–1586 edge cases need review; Q-023/028/029, safe Dashboard Save, settings, map, downstream/export, roles/BA, comprehensive semantic disposition and final restore/release remain open. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with edge cases 1441–1586, inspect actual variants and preserve meaningful blockers, then review remaining Settings/Device/Map/downstream case lanes and Spec Pack/Q reconciliation. Recheck usage and live build/bugs/fixtures before any UI; do not move a pre-existing device.
+
 ## Continuation: Main Map Parts cases 1121–1280
 
 2026-12-05 ICT. Offline writing pass for 160 Main Map Parts cases: destination/Target effective values, separate subject and source Archived-copy IDs, settings and view capture/restore, retained fixtures and residue. Main Map Move entry Q-028 and archive Q-023 remain unresolved; no entry is inferred from Manage. No UI or execution, and no full semantic sign-off.
