@@ -147,3 +147,5 @@ QA lead instruction: derive matching expectations across scoped device types and
 
 - Q-031 PARTIAL: P-NAM-20261205-06 observed Project Geofence Create under Unique On: same-type duplicate disabled Next without visible message; a distinct name created Geofence 57711 and persisted after reload. Intended feedback and other locations/types remain open.
 
+
+- Q-018/Q-031 PARTIAL: P-NAM-20261205-07 observed Project Geofence duplicate-name Edit under Unique On: Save was available and showed no visible error, but the prior name reappeared after reload. Network response and intended feedback remain unknown; other entries and types are not established.

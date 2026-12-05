@@ -172,3 +172,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round35_ProjectGeofenceFamily_Partial.xlsx revises 13 additional Project Geofence Create cases in 381–396 (excluding already handled 385, 386, 388): geometry precedes the name dialog, scoped Project entry is explicit, P-20261205-06 is cited only as entry/unique-name evidence, feedback remains open, and fixtures are retained. 1,586 cases, 106 group rows, 39/39 structural checks, 1,412 Need Verification; all remain Not Run. Other types, entries, scenarios and full semantic review remain incomplete; do not publish.
 
+
+## Continuation P-NAM-20261205-07
+
+Project 29217 Geofence 57711 duplicate-name Edit under Unique Map On: Save enabled, no visible error, attempted text displayed until reload; after reload original AI_QA_TEST_NAM_1205_PROJECT_UNIQUE returned. Network and expected feedback unknown. Unique Map restored Off; complete original Naming baseline reread. All fixtures retained, audit not inspected. Pack and questions updated. Round35 remains partial; P-07 evidence not yet applied, remaining probes and full 1,586-case semantic review outstanding; do not publish.
