@@ -164,3 +164,6 @@ QA lead instruction: derive matching expectations across scoped device types and
 ## P-NAM-20261205-14: Subsite Smartphone entry (partial Q-030)
 
 On build 5.0.0.1251, the Subsite Devices entry opened Smartphone 144112 Overview > Device Details and a unique name was saved, reread after reload, and restored. This establishes only the observed entry and saved name change; toggle state was not reread and duplicate validation, other device types and restricted-role behavior remain open. See `Naming_Convention_SpecPack.md` P-NAM-20261205-14. Cases remain Not Run.
+## P-NAM-20261205-15: Subsite Smartphone duplicate edit (partial Q-030)
+
+Under Unique Device On, a same-Subsite Smartphone duplicate edit showed a red field and disabled Save without a readable message in the visible field area; both IDs retained their distinct names after Cancel/reload. Intended feedback and other types or roles remain open. See P-NAM-20261205-15; cases remain Not Run.
