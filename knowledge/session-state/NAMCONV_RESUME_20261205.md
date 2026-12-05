@@ -3,6 +3,10 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Volatile checks after case passes
+
+2026-12-05 approximately 21:56–21:58 ICT: Chrome extension connected, temporary QA tab opened and closed; Avatar > About showed 5.0.0.1251, logged in Workspace/QA_Build_Version.md. Temporary ADO tab showed 164128 New, exact scope Manage > Map Elements > POI Details duplicate rename; it was closed. ADO MCP batch timed out; 164073, 164112 and 164125–164127 were not rechecked in this continuation. No testing, fixture, shared setting or ADO modification. Before any future probe verify all relevant bug exclusions and fixture state. Current workbook and Next action remain in the section immediately below.
+
 ## Continuation: Manage/Project Edit evidence and case pass
 
 2026-12-05 ICT. Applied separate Manage P-20261204-07/18 and Project P-20261204-19/P-20261205-07 representative keys to TC-557–684, preserving subject/reference and exact entry. Names, access scope, Save/reload and restore/retain steps are explicit. R3/R4/R16 define cross-type behavior; direct observation used a Geofence reference. Ninety-six cases have documented + QA-derived expectations; 32 Unique On duplicate cases retain Q-018/Need Verification and require a live exact-bug scope check. No case executed and no UI, fixture, setting or ADO changed.
