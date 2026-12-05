@@ -3,6 +3,22 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Dashboard path and session handoff
+
+2026-12-05 ICT. TC-082–084 now name the observed Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move path from P-NAM-20261205-20. Q-029 remains for actual destination change, other configurations/types and Save/reload. Only Steps changed in those three cases; no test execution or data change.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DashboardPath_Partial.xlsx`, SHA-256 `251CD73CE56601BBE558811FBE643DDAC3B2074FC8064057668C6D2AC88474B5`. Patch `NAMCONV_DashboardPath_20261205_revisions.txt`; observation and validation depth in `NAMCONV_DashboardEntry_20261205.md` and Spec Pack P-20. Compared with previous workbook: exactly 082–084 changed, 1,586 ordered IDs unchanged and all Not Run; 39/39 structural checks, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Last usage: 96% used 5-hour (4% remaining), 55% used weekly. Session stopped with margin to preserve checkpoint; threshold remains 97% used or 3% remaining in either window.
+
+Remaining work at close:
+- Main Map/Dashboard Device Move 070–084, 203–298 and 961–1586: Dashboard Smartphone entry/current-project preview observed, but destination-change, settings/Parts, collision, Archive, saved/reloaded Move and other types remain; Main Map entry Q-028 and Dashboard Q-029 remain. Recheck relevant bugs/fixtures before UI.
+- Settings/Audit/Device Create/Edit/Bulk 001–069, 085–094, 107–202 and 1441–1586: reconcile unresolved cases, fresh defaults, safe setup, archive branches and BA intent; 47 originally one-step cases received a writing pass, not execution or full semantic approval.
+- Map Create/Edit/Annotation 052–060, 301–944: Main Map edit mode/popup/Control Panel Q-031 unresolved, Q-018 feedback, Q-032 Annotation and unobserved scenarios; 557–940 evidence/design passes are partial.
+- Downstream 063–064, 095–104 and 945–958: list/search/labels, Control Panel, Rules/Reports/Audit, historical names and exports; format availability and authorization remain.
+- Roles 065, 105–106, 299–300, 959–960, 1443–1444 require prepared effective restricted account; Q-019 safe Save failure, Q-022 approved layout baseline and BA/Dev decisions remain. Exact ADO exclusions must be checked before actions; 164073/164112/164127/164128 last read New, 164125/164126 not rechecked in latest pass.
+- Reconcile remaining Spec Pack §§2B–2E and Open Questions, knowledge delta, all 1,586 case semantic dispositions, setup and genuine blockers. Q-013/Q-018/Q-023–Q-032 remain in their scoped lanes.
+- Final batch: verify ordered IDs, metadata, changed rows, Not Run and structure against baseline; restore/reread all touched settings, account for retained fixtures, archive/audit/history and unknown historical Main Map extent; commit/push and publish only when release criteria met.
+
+**Next action:** Check usage on resume; if either window is at least 97% used, wait for reset and preserve this checkpoint. Otherwise use current DashboardPath Partial workbook; verify live About build, exact relevant bug states and safe synthetic fixture before probing Dashboard Smartphone no-archive destination preview/Save/reload. Reuse P-20 entry observation, preserve original fixture/settings, restore and record residue, then update evidence and matching cases. Continue independent offline backlog if safe UI prerequisites are unavailable.
 ## Continuation: Dashboard Smartphone Move entry
 
 2026-12-05 approximately 22:18–22:20 ICT. QA About 5.0.0.1251. Existing Dashboard 8002 Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move opened a Smartphone wizard; without Archive > Access displayed current Project, Target None and a Project_Smartphone preview after loading, Save enabled. Cancelled without Save; no destination, name, settings, record, command or notification changed; temporary QA/ADO tabs closed. Naming settings were not reread, so do not infer switches/Parts. P-NAM-20261205-20 and Q-029 record entry/preview only, not destination change, other types or persisted Move. Dashboard search remained Vu Dashboard 1223; historical Main Map extent remains unknown.

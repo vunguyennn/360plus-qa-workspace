@@ -1,0 +1,9 @@
+### TC-NAMCONV-082 | neutral
+Z: Open the subject in Dashboard Device Tracker and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-029 rather than substituting another entry. => In Dashboard Device Tracker open Quick Actions > Manage Device; under Overview access select Actions Menu > Move. If the entry is unavailable, record BLOCKED pending Q-029.
+
+### TC-NAMCONV-083 | neutral
+Z: Open the subject in Dashboard Device Tracker and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-029 rather than substituting another entry. => In Dashboard Device Tracker open Quick Actions > Manage Device; under Overview access select Actions Menu > Move. If the entry is unavailable, record BLOCKED pending Q-029.
+
+### TC-NAMCONV-084 | neutral
+Z: Open the subject in Dashboard Device Tracker and attempt its single Move action; if the entry is unavailable or cannot be identified, record BLOCKED pending Q-029 rather than substituting another entry. => In Dashboard Device Tracker open Quick Actions > Manage Device; under Overview access select Actions Menu > Move. If the entry is unavailable, record BLOCKED pending Q-029.
+
