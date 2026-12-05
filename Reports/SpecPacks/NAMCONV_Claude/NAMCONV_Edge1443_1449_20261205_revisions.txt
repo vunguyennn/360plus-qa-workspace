@@ -1,0 +1,47 @@
+### TC-NAMCONV-1443 | keep
+S: 1. Have the QA lead prepare a restricted account with effective Move allowed and Edit denied, and sign it in; independently verify effective access and an authorized synthetic subject and destination. Record IDs, original settings and known view state.
+S: 2. An authorized administrator sets Rename On with Project/Subsite and Model Parts if needed, Saves, reloads and rereads; do not modify roles.
+S: 3. As the restricted user, open an available single Move without Archive, choose the destination, inspect the generated name and whether editing is allowed; record any access blocker.
+S: 4. Only if the account, scenario and Move are authorized, Save when permitted and reload the original subject ID; compare the persisted name. Otherwise record BLOCKED or NEEDS CLARIFICATION for Q-027.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain the fixture and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixture and record audit/history residue.
+
+### TC-NAMCONV-1444 | keep
+S: 1. Have the QA lead prepare a restricted account with effective Move allowed and Edit denied, and sign it in; independently verify effective access and an authorized synthetic subject and destination. Record IDs, original settings and known view state.
+S: 2. An authorized administrator sets Rename Off if needed, Saves, reloads and rereads; do not modify roles.
+S: 3. As the restricted user, open an available single Move without Archive, choose the destination, inspect the current name and whether editing is allowed; record any access blocker.
+S: 4. Only if the account, scenario and Move are authorized, Save when permitted and reload the original subject ID; compare the persisted name. Otherwise record BLOCKED or NEEDS CLARIFICATION for Q-027.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain the fixture and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixture and record audit/history residue.
+
+### TC-NAMCONV-1445 | keep
+S: 1. Prepare an authorized synthetic subject and valid destination; verify the effective IMEI/Serial is actually empty at the point it is used for Move, record subject ID, name, scope, original settings and known view state. If unavailable, record BLOCKED.
+S: 2. Set Rename On with IMEI/Serial and a separately populated Part; Save, reload and reread. Check exact active bug exclusions and actual Part availability.
+S: 3. Open the applicable single Move without Archive, select the destination and verify the effective empty value again; record the generated name, separators, validation and Save availability.
+S: 4. Only if safe, authorized and enabled, Save, reload and inspect the original subject ID and persisted name; otherwise record the actual blocker. Q-036 remains for intended behavior.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain the fixture and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixture and record audit/history residue.
+
+### TC-NAMCONV-1447 | keep
+S: 1. Prepare an authorized synthetic subject and valid destination; verify the effective Project/Subsite is actually empty at the point it is used for Move, record subject ID, name, scope, original settings and known view state. If unavailable, record BLOCKED.
+S: 2. Set Rename On with Project/Subsite and a separately populated Part; Save, reload and reread. Check exact active bug exclusions and actual Part availability.
+S: 3. Open the applicable single Move without Archive, select the destination and verify the effective empty value again; record the generated name, separators, validation and Save availability.
+S: 4. Only if safe, authorized and enabled, Save, reload and inspect the original subject ID and persisted name; otherwise record the actual blocker. Q-036 remains for intended behavior.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain the fixture and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixture and record audit/history residue.
+
+### TC-NAMCONV-1448 | keep
+S: 1. Prepare an authorized synthetic subject and valid destination; verify the effective Fixed Asset ID is actually empty at the point it is used for Move, record subject ID, name, scope, original settings and known view state. If unavailable, record BLOCKED.
+S: 2. Set Rename On with Fixed Asset ID and a separately populated Part; Save, reload and reread. Check exact active bug exclusions and actual Part availability.
+S: 3. Open the applicable single Move without Archive, select the destination and verify the effective empty value again; record the generated name, separators, validation and Save availability.
+S: 4. Only if safe, authorized and enabled, Save, reload and inspect the original subject ID and persisted name; otherwise record the actual blocker. Q-036 remains for intended behavior.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain the fixture and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixture and record audit/history residue.
+
+### TC-NAMCONV-1449 | keep
+S: 1. Prepare an authorized synthetic subject and valid destination; verify the effective Target is actually empty at the point it is used for Move, record subject ID, name, scope, original settings and known view state. If unavailable, record BLOCKED.
+S: 2. Set Rename On with Target and a separately populated Part; Save, reload and reread. Check exact active bug exclusions and actual Part availability.
+S: 3. Open the applicable single Move without Archive, select the destination and verify the effective empty value again; record the generated name, separators, validation and Save availability.
+S: 4. Only if safe, authorized and enabled, Save, reload and inspect the original subject ID and persisted name; otherwise record the actual blocker. Q-036 remains for intended behavior.
+S: 5. Restore changed settings and known view state by Save, reload and reread; retain the fixture and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixture and record audit/history residue.

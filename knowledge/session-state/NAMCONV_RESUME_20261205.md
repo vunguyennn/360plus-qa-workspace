@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: role and missing-Part cases 1443–1449
+
+2026-12-05 ICT. Offline writing pass for six cases 1443–1445 and 1447–1449: restricted cases require QA-lead-prepared account, user sign-in and effective Move/Edit check; no role mutation. Missing-Part cases verify the effective value at Move (including destination context) and block when unavailable. All capture and restore settings/view, retain fixtures and document residue; Q-027/Q-036 and Expected Results remain open. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Edge1443_1449_Partial.xlsx, SHA-256 E0F03763F9903A6CE22F85BB74423EF2C860C232482688596E27D996A59C12DE; patch NAMCONV_Edge1443_1449_20261205_revisions.txt. Compared to previous: 12 changed cells in Steps/Note of those six IDs only; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: all earlier backlog lanes remain; 1455–1586 still need targeted review; role/BA and absent-value feasibility unresolved. Q-023/028/029, Dashboard saved Move, settings, map, downstream/export, full semantic review and final restoration/release remain open. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 1455–1586; preserve Q-036/037/038 and entry dependencies while inspecting each variant for valid setup, explicit modes, generated/manual collisions and restoration. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: selected edge cases 1441–1454
 
 2026-12-05 ICT. Offline writing pass for eight cases: 1441/1442 explicitly set the Unique On prerequisite and no-archive mode; 1446 no longer simultaneously requires an empty and populated Model; 1450/1451 distinguish generated collisions, 1452/1453 manual collisions and destination-before-name; 1454 restores settings and view after repeated-Parts Move. Added fixture/setting capture, exact active-bug check, safe blocked paths, retained fixtures and residue. Questions and Expected Results remain unchanged. No UI or execution.
