@@ -200,3 +200,7 @@ Manage > Subsites search AI_QA_TEST_ returned no results under the then-current 
 ## Partial Control Panel revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round39_ControlPanel_Partial.xlsx revises TC-NAMCONV-063 with executable setup and restoration and records the separate, inconclusive P-20261204-21 same-type count observation without claiming completeness. 1,586 cases, 106 group rows, 39/39 structural checks, 1,412 Need Verification; all Not Run. Probe matrix and full semantic review remain incomplete; do not publish.
+
+## Partial map list/search revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round40_MapList_Partial.xlsx revises TC-NAMCONV-945–948 with explicit Geofence subject/POI reference, Manage versus Project scope, concrete list/search and restoration steps, and notes exact limits of P-20261204-18/19/23 and P-20261205-07. Q-033 remains open; no cross-type observation is claimed. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Probe matrix, remaining evidence application and full semantic review remain incomplete; do not publish.

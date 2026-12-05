@@ -1,0 +1,63 @@
+### TC-NAMCONV-945 | keep
+K: Prepare a synthetic Geofence subject and POI reference in an approved Project; record IDs, names and known list/search state.
+U: Retain fixtures; restore the subject name, original Naming settings and known search by Save/reload and record audit residue.
+S: 1. Record both element IDs, original names, access scope, Naming settings and list search.
+S: 2. Set Require Unique Map Element Names On, Save if changed, reload and reread.
+S: 3. Open the synthetic Geofence subject by ID and its Overview.
+S: 4. Change its Name to AI_QA_TEST_MAP_NEW and click Save.
+S: 5. Reload and reopen the subject by ID to check the saved name.
+S: 6. Open Manage > Map Elements, search AI_QA_TEST_MAP_NEW, reload and inspect the rows and available stable identifiers.
+S: 7. Search the original subject name, record results and compare the reference by ID without assuming a result order.
+S: 8. Restore the original subject name, Naming settings and known list search, Save as needed, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after Save and reload; the reference retains its original name.
+E: 2. NEEDS CLARIFICATION: Q-033 - exact search scope, refresh timing and identification of duplicate-name records.
+N: P-NAM-20261204-18 observed a unique Geofence edit under Unique On in Manage; this POI reference and list/search scenario were not independently checked. This case remains Not Run.
+C: Restore original subject name, Naming settings and known list search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-946 | keep
+K: Prepare a synthetic Geofence subject and POI reference in an approved Project; record IDs, names and known list/search state.
+U: Retain fixtures; restore the subject name, original Naming settings and known search by Save/reload and record audit residue.
+S: 1. Record both element IDs, original names, access scope, Naming settings and list search.
+S: 2. Set Require Unique Map Element Names Off, Save if changed, reload and reread.
+S: 3. Open the synthetic Geofence subject by ID and its Overview.
+S: 4. Change its Name to AI_QA_TEST_MAP_REF and click Save.
+S: 5. Reload and reopen the subject by ID to check the saved name.
+S: 6. Open Manage > Map Elements, search AI_QA_TEST_MAP_REF, reload and inspect the rows and available stable identifiers.
+S: 7. Search the original subject name, record results and compare the reference by ID without assuming a result order.
+S: 8. Restore the original subject name, Naming settings and known list search, Save as needed, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_REF after Save and reload; the reference retains its original name.
+E: 2. NEEDS CLARIFICATION: Q-033 - exact search scope, refresh timing and identification of duplicate-name records.
+N: P-NAM-20261204-23 found five same-name Geofence IDs in Manage search; it did not test this POI/Geofence combination or prove search scope. This case remains Not Run.
+C: Restore original subject name, Naming settings and known list search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-947 | keep
+K: Prepare a synthetic Geofence subject and POI reference in an approved Project; record IDs, names and known list/search state.
+U: Retain fixtures; restore the subject name, original Naming settings and known search by Save/reload and record audit residue.
+S: 1. Record both element IDs, original names, access scope, Naming settings and list search.
+S: 2. Set Require Unique Map Element Names On, Save if changed, reload and reread.
+S: 3. Open the synthetic Geofence subject by ID and its Overview.
+S: 4. Change its Name to AI_QA_TEST_MAP_NEW and click Save.
+S: 5. Reload and reopen the subject by ID to check the saved name.
+S: 6. Open the target Project > Map Elements, search AI_QA_TEST_MAP_NEW, reload and inspect the rows and available stable identifiers.
+S: 7. Search the original subject name, record results and compare the reference by ID without assuming a result order.
+S: 8. Restore the original subject name, Naming settings and known list search, Save as needed, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after Save and reload; the reference retains its original name.
+E: 2. NEEDS CLARIFICATION: Q-033 - exact search scope, refresh timing and identification of duplicate-name records.
+N: P-NAM-20261205-07 established Project Geofence edit under Unique On only for a duplicate attempt, which did not persist; this unique-name list/search scenario was not observed. This case remains Not Run.
+C: Restore original subject name, Naming settings and known list search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-948 | keep
+K: Prepare a synthetic Geofence subject and POI reference in an approved Project; record IDs, names and known list/search state.
+U: Retain fixtures; restore the subject name, original Naming settings and known search by Save/reload and record audit residue.
+S: 1. Record both element IDs, original names, access scope, Naming settings and list search.
+S: 2. Set Require Unique Map Element Names Off, Save if changed, reload and reread.
+S: 3. Open the synthetic Geofence subject by ID and its Overview.
+S: 4. Change its Name to AI_QA_TEST_MAP_REF and click Save.
+S: 5. Reload and reopen the subject by ID to check the saved name.
+S: 6. Open the target Project > Map Elements, search AI_QA_TEST_MAP_REF, reload and inspect the rows and available stable identifiers.
+S: 7. Search the original subject name, record results and compare the reference by ID without assuming a result order.
+S: 8. Restore the original subject name, Naming settings and known list search, Save as needed, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_REF after Save and reload; the reference retains its original name.
+E: 2. NEEDS CLARIFICATION: Q-033 - exact search scope, refresh timing and identification of duplicate-name records.
+N: P-NAM-20261204-19 observed Project Geofence edit under Unique Off including a same-type duplicate; this POI/Geofence cross-type and search scenario was not observed. This case remains Not Run.
+C: Restore original subject name, Naming settings and known list search; retain fixtures and record audit residue.
