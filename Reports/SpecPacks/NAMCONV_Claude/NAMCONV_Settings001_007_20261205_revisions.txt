@@ -1,0 +1,47 @@
+### TC-NAMCONV-001 | resolved
+S: 1. Open Settings > General > Naming Convention; record the current Rename value and known view state.
+S: 2. Inspect the three switches. If Rename is Off, turn it On without saving; otherwise leave it On.
+S: 3. Inspect Part 1 and the Rename help control; Cancel any unsaved change and reread the original value.
+C: Cancel unsaved edits, reread the original setting and restore known view state.
+
+### TC-NAMCONV-002 | resolved
+K: A newly provisioned 360 Plus workspace whose Naming Convention has never been changed; record workspace identity, account and build. An existing previously used blank workspace is not proof of factory state.
+S: 1. Obtain an authorized newly provisioned workspace with untouched Naming Convention; if unavailable, record BLOCKED rather than using a worn-in workspace.
+S: 2. Read Avatar > About and record the workspace identity, account and build.
+S: 3. Open Settings > General > Naming Convention for the first time and record each switch without changing any value.
+C: No setting change; retain or clean up the workspace only according to its owner instructions.
+
+### TC-NAMCONV-003 | resolved
+K: A newly provisioned 360 Plus workspace with untouched Naming Convention and no previously saved Parts; record workspace identity, account and build.
+S: 1. Obtain an authorized new workspace whose Naming Convention has never been changed; if unavailable, record BLOCKED rather than assuming an existing workspace is fresh.
+S: 2. Read Avatar > About, open Settings > General > Naming Convention and record the original switch and Parts state.
+S: 3. Turn Rename Device When Moved On without saving and inspect Part 1, Part 2, Part 3 and Default Device Naming.
+S: 4. Cancel the unsaved change and reread the original switch; record the observed first-enable state and build.
+C: Cancel unsaved edits and reread the original switch; retain or clean up the workspace only according to its owner instructions.
+
+### TC-NAMCONV-004 | resolved
+S: 1. Open Settings > General > Naming Convention and record Rename and known view state.
+S: 2. If needed, turn Rename On without saving, then hover over its help control and read the complete text.
+S: 3. Cancel any unsaved change and reread the original setting; restore the known view state.
+C: Cancel unsaved edits, reread the original setting and restore known view state.
+
+### TC-NAMCONV-005 | resolved
+S: 1. Open Settings > General > Naming Convention and record Rename, visible Parts, preview and known view state.
+S: 2. If Rename is Off, turn it On without saving and record the displayed selections and preview.
+S: 3. Turn Rename Off and inspect Parts and preview; turn it back On without saving and compare with the recorded selections and preview.
+S: 4. Cancel all unsaved changes, reload and reread the original settings and known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-006 | resolved
+S: 1. Open Settings > General > Naming Convention and record Rename, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; select Model for Part 1 and Part 2.
+S: 3. Select Not Used for Part 1 and inspect Part 2, Part 3 and Default Device Naming.
+S: 4. Cancel unsaved edits, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-007 | resolved
+S: 1. Open Settings > General > Naming Convention and record Rename, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; select Model for Part 1, then Not Used for Part 2.
+S: 3. Inspect whether Part 3 is visible.
+S: 4. Cancel unsaved edits, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.

@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Settings cases 001–007
+
+2026-12-05 ICT. Offline writing pass: default/first-enable cases 002/003 require a genuinely newly provisioned untouched workspace, identity and build; the previously used v40 is not assumed factory-fresh. Cases 001 and 004–007 capture settings/view, establish Rename visibility without Save where needed, cancel and reread. No UI or case execution. Factory readiness remains dependent on availability of a fresh workspace.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Settings001_007_Partial.xlsx, SHA-256 D909E4EBC8F07519BFD209C5BA0ED63E82734EC9511A0BDB7B483DA1AB4B9F11; patch NAMCONV_Settings001_007_20261205_revisions.txt. Compared to previous: 16 cells changed only in Test Data/Steps/Note of 001–007; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Read-only comparison printed results before Excel cleanup hang was interrupted.
+
+Remaining: earlier backlog lanes remain; factory-default execution requires a fresh workspace, 008–202 and 301–960 still require remaining semantic dispositions, and 203–298/961–1586 have scoped writing passes, not full sign-off. Q-023/028/029, Dashboard saved Move, settings, map, downstream/export, role/BA, full review and final restoration/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with Settings/Audit/Device 008–202 and Map/Annotation 301–944; inspect exact source, defaults, restore and active-bug dependencies. Check usage and live build/bugs/fixtures before any UI. Preserve Not Run and genuine blockers.
+
 ## Continuation: Map/Dashboard edge cases 1499–1586
 
 2026-12-05 ICT. Offline writing pass for 88 cases across Main Map and Dashboard, four types and 11 edge variants. Bulk requires a real entry, correct Rename/Unique/no-Archive settings and explicit BLOCKED if unavailable; missing values require effective-value feasibility; generated versus manual duplicates and destination-first selection are distinct. Settings/view restoration, fixture retention and residue are explicit. P-20/21 establish only one Dashboard Smartphone single preview, not Bulk or Save; Q-028/029 and Q-036/037/038 remain. No UI or execution.
