@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: downstream cases 949–960
+
+2026-12-05 ICT. Offline writing pass for 12 Subsite/Map/Control Panel, Rules/Reports/Audit and restricted-role cases. Added verified synthetic subject/reference IDs, actual scope/reference and permission feasibility, no notifications, explicit Save/reload and restore/reread of subject/settings/view, retention and audit/history residue. No assumption that identical Control Panel rows expose stable IDs or that historical surfaces use current name. Q-033/034/035 and Expected remain open. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Downstream949_960_Partial.xlsx, SHA-256 71A3EF7A3A66248A0D0938C7B8883BE5CEA704413C6380BFD7FA99937682C180; patch NAMCONV_Downstream949_960_20261205_revisions.txt. Compared to prior: 24 changed cells in Steps/Note of 949–960 only; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Excel cleanup hangs interrupted after saved output and comparison; reopened and validated.
+
+Remaining: earlier backlog lanes remain; 557–944 Map Edit and 945–948 downstream have existing scoped dispositions but need comprehensive review, 139–202 Device Edit likewise. Factory defaults, Q-013/018/019/022–038, safe Dashboard Save, settings, role/BA/export and final restore/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with outstanding Map Edit 557–944, Settings/Audit and Device 008–202; compare the earlier scoped evidence and current case prerequisites rather than repeating completed probes. Check usage and live build/bugs/fixtures before UI; retain all genuine blockers.
+
 ## Continuation: Map Create cases 365–556
 
 2026-12-05 ICT. Offline cleanup/prerequisite writing pass for 158 cases in Project, Subsite and Main Map right-click ranges 365–556 that lacked an explicit settings restore. Preserved the other 34 rows already containing a restore step. Added authorized current-run fixtures, view-state capture, exact active-bug exclusion, restore settings/view by Save/reload/reread, retain fixtures and record IDs and map/audit/history residue. Exact subject/reference types, entries, Q and Expected remain unchanged. No UI or execution; no full semantic sign-off.

@@ -1,0 +1,104 @@
+### TC-NAMCONV-949 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names On if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to a distinct unused AI_QA_TEST_ name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect target Subsite list and search; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-950 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to the reference name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect target Subsite list and search; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-951 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names On if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to a distinct unused AI_QA_TEST_ name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect Main Map label; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-952 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to the reference name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect Main Map label; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-953 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names On if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to a distinct unused AI_QA_TEST_ name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect Main Map Control Panel; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-954 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to the reference name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect Main Map Control Panel; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-955 | keep
+S: 1. Prepare an authorized current-run synthetic element and a safe Rules Geofence trigger reference or record where supported; record ID, original name, association, Naming settings and known view state. If no safe applicable reference exists, record BLOCKED under Q-034.
+S: 2. Save a distinct unused AI_QA_TEST_ name on the subject, reload and verify its ID and name; do not send notifications.
+S: 3. Open Rules Geofence trigger, identify the same reference where possible and record the displayed name and timing; do not assume a current-name or snapshot rule.
+S: 4. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-956 | keep
+S: 1. Prepare an authorized current-run synthetic element and a safe Rules Route trigger reference or record where supported; record ID, original name, association, Naming settings and known view state. If no safe applicable reference exists, record BLOCKED under Q-034.
+S: 2. Save a distinct unused AI_QA_TEST_ name on the subject, reload and verify its ID and name; do not send notifications.
+S: 3. Open Rules Route trigger, identify the same reference where possible and record the displayed name and timing; do not assume a current-name or snapshot rule.
+S: 4. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-957 | keep
+S: 1. Prepare an authorized current-run synthetic element and a safe Reports reference or record where supported; record ID, original name, association, Naming settings and known view state. If no safe applicable reference exists, record BLOCKED under Q-034.
+S: 2. Save a distinct unused AI_QA_TEST_ name on the subject, reload and verify its ID and name; do not send notifications.
+S: 3. Open Reports, identify the same reference where possible and record the displayed name and timing; do not assume a current-name or snapshot rule.
+S: 4. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-958 | keep
+S: 1. Prepare an authorized current-run synthetic element and a safe Audit Record Management reference or record where supported; record ID, original name, association, Naming settings and known view state. If no safe applicable reference exists, record BLOCKED under Q-034.
+S: 2. Save a distinct unused AI_QA_TEST_ name on the subject, reload and verify its ID and name; do not send notifications.
+S: 3. Open Audit Record Management, identify the same reference where possible and record the displayed name and timing; do not assume a current-name or snapshot rule.
+S: 4. Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-959 | keep
+S: 1. Have the QA lead prepare and sign in an account with the required effective Map Elements Edit permissions; verify access and two authorized current-run synthetic records. Record IDs, names, original settings and known view state; do not modify roles.
+S: 2. An authorized administrator sets Require Unique Map Element Names On if needed, Saves, reloads and rereads; check exact active-bug exclusions.
+S: 3. As the restricted user enter the reference name on the subject and record validation and Save availability; skip an exact active-bug scenario. If permitted and rejected, enter a unique name and Save.
+S: 4. Reload and compare subject and reference IDs and names; retain Q-035 for effective permissions and entry availability.
+S: 5. Restore the subject name and changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
+### TC-NAMCONV-960 | keep
+S: 1. Have the QA lead prepare and sign in an account with the required effective Map Elements Edit permissions; verify access and two authorized current-run synthetic records. Record IDs, names, original settings and known view state; do not modify roles.
+S: 2. An authorized administrator sets Require Unique Map Element Names Off if needed, Saves, reloads and rereads; check exact active-bug exclusions.
+S: 3. As the restricted user enter the reference name on the subject; Save only if permitted and enabled, otherwise record the blocker.
+S: 4. Reload and compare subject and reference IDs and names; retain Q-035 for effective permissions and entry availability.
+S: 5. Restore the subject name and changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+C: Restore the subject name and changed settings by Save/reload/reread; restore known view state, retain fixtures and record audit/history residue.
+N: This is a scoped design, not an executed test; entry, reference availability and open question remain unresolved.
+
