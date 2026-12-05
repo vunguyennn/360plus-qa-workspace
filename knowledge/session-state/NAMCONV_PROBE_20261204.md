@@ -216,3 +216,7 @@ Subsite 40529 Geofence Create under Unique Map On: same-type 57713 name disabled
 ## Partial Subsite Geofence revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round41_SubsiteGeofence_Partial.xlsx revises TC-NAMCONV-449–452 with P-20261205-09/10, distinguishing cross-scope Unique Off from same-Subsite Unique On, and keeps Q-018 feedback open. Initial sequential step numbering failure corrected and revalidated: 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining probes, evidence application and full semantic review remain incomplete; do not publish.
+
+## Continuation P-NAM-20261205-11
+
+Subsite Geofence 57714 Edit under Unique Off saved 57713 same-type name; both IDs simultaneously listed with that name in Subsite after reload of subject. Restored 57714 name AI_QA_TEST_NAM_1205_SUB_UNIQUE via Save/reload; fixtures retained, search empty, no settings changed, audit not inspected. Pack, questions and ledger updated; Round41 remains partial, P-11 evidence not applied; Unique On edit and full review remain outstanding.
