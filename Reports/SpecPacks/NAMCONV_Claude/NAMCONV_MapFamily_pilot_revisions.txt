@@ -1,0 +1,157 @@
+### TC-NAMCONV-144 | keep
+Z: 3. NEEDS CLARIFICATION: Q-030 - required duplicate feedback wording and presentation. => 2. NEEDS CLARIFICATION: Q-030 - required duplicate feedback wording and presentation.
+
+### TC-NAMCONV-052 | keep
+K: Prepare an approved synthetic reference Geofence named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. 
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Click New Map Element and select Point of Interest.
+S: 5. Complete the type-specific required inputs using approved synthetic data; if a required control or input is unknown, stop and record Q-031 rather than guessing.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Name and move focus away; record validation and whether Next or Create is available.
+S: 7. Cancel the unsaved creation; restore the original settings and search, Save where needed, reload and reread; retain reference and record audit residue.
+E: 1. The duplicate name is rejected across map element types (R3, R4, R16).
+E: 2. NEEDS CLARIFICATION: Q-031 - type-specific inputs and entry; Q-013 - required validation wording.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-053 | keep
+K: Prepare an approved synthetic reference Point of Interest named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. 
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Click New Map Element and select Geofence.
+S: 5. Complete the type-specific required inputs using approved synthetic data; if a required control or input is unknown, stop and record Q-031 rather than guessing.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Name and move focus away; record validation and whether Next or Create is available.
+S: 7. Cancel the unsaved creation; restore the original settings and search, Save where needed, reload and reread; retain reference and record audit residue.
+E: 1. The duplicate name is rejected across map element types (R3, R4, R16).
+E: 2. NEEDS CLARIFICATION: Q-031 - type-specific inputs and entry; Q-013 - required validation wording.
+N: Recheck bug 164126 before execution; do not reproduce its exact New/Active Manage New Geofence missing-message scenario.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-054 | keep
+K: Prepare an approved synthetic reference Geofence named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. 
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Click New Map Element and select Route.
+S: 5. Complete the type-specific required inputs using approved synthetic data; if a required control or input is unknown, stop and record Q-031 rather than guessing.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Name and move focus away; record validation and whether Next or Create is available.
+S: 7. Cancel the unsaved creation; restore the original settings and search, Save where needed, reload and reread; retain reference and record audit residue.
+E: 1. The duplicate name is rejected across map element types (R3, R4, R16).
+E: 2. NEEDS CLARIFICATION: Q-031 - type-specific inputs and entry; Q-013 - required validation wording.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-055 | keep
+K: Prepare an approved synthetic reference Geofence named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. 
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Click New Map Element and select Overlay.
+S: 5. Complete the type-specific required inputs using approved synthetic data; if a required control or input is unknown, stop and record Q-031 rather than guessing.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Name and move focus away; record validation and whether Next or Create is available.
+S: 7. Cancel the unsaved creation; restore the original settings and search, Save where needed, reload and reread; retain reference and record audit residue.
+E: 1. The duplicate name is rejected across map element types (R3, R4, R16).
+E: 2. NEEDS CLARIFICATION: Q-031 - type-specific inputs and entry; Q-013 - required validation wording.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-056 | keep
+K: Prepare an approved synthetic reference Geofence named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. 
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Create a Geofence with AI_QA_TEST_NAMCONV_REF using a valid rectangle and the approved Project; record its ID.
+S: 5. Create a Point of Interest with the same name in the approved Project; record its ID. If required inputs are unknown, stop and record Q-031.
+S: 6. Reload the list and compare the names and distinct IDs; restore original settings and known search by Save/reload/reread, retain fixtures and record audit residue.
+E: 1. Both records persist with the same name and distinct IDs (R3, B44).
+E: 2. NEEDS CLARIFICATION: Q-031 - required type-specific creation inputs.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-057 | keep
+K: Prepare an approved synthetic reference Geofence named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. Prepare a distinct Point of Interest subject named AI_QA_TEST_NAMCONV_OLD and record its ID.
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Open the prepared Point of Interest subject by ID; open Overview and locate Name. If this entry or control is unavailable, stop and record Q-031.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away; record validation and Save availability.
+S: 6. If Save is enabled, click Save; otherwise cancel the unsaved edit. Reload the subject and reference and compare names by ID.
+S: 7. Restore the subject original name if changed; restore settings and known search by Save/reload/reread, retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and the subject retains AI_QA_TEST_NAMCONV_OLD after reload (R3, R16).
+E: 2. NEEDS CLARIFICATION: Q-018 - required feedback; Q-031 - type-specific edit entry and control.
+N: Recheck bug 164128 before execution; do not reproduce its exact New/Active POI duplicate-edit scenario.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-058 | keep
+K: Prepare an approved synthetic reference Point of Interest named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. Prepare a distinct Geofence subject named AI_QA_TEST_NAMCONV_OLD and record its ID.
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Open the prepared Geofence subject by ID; open Overview and locate Name. If this entry or control is unavailable, stop and record Q-031.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away; record validation and Save availability.
+S: 6. If Save is enabled, click Save; otherwise cancel the unsaved edit. Reload the subject and reference and compare names by ID.
+S: 7. Restore the subject original name if changed; restore settings and known search by Save/reload/reread, retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and the subject retains AI_QA_TEST_NAMCONV_OLD after reload (R3, R16).
+E: 2. NEEDS CLARIFICATION: Q-018 - required feedback; Q-031 - type-specific edit entry and control.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-059 | keep
+K: Prepare an approved synthetic reference Geofence named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. Prepare a distinct Route subject named AI_QA_TEST_NAMCONV_OLD and record its ID.
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Open the prepared Route subject by ID; open Overview and locate Name. If this entry or control is unavailable, stop and record Q-031.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away; record validation and Save availability.
+S: 6. If Save is enabled, click Save; otherwise cancel the unsaved edit. Reload the subject and reference and compare names by ID.
+S: 7. Restore the subject original name if changed; restore settings and known search by Save/reload/reread, retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and the subject retains AI_QA_TEST_NAMCONV_OLD after reload (R3, R16).
+E: 2. NEEDS CLARIFICATION: Q-018 - required feedback; Q-031 - type-specific edit entry and control.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-060 | keep
+K: Prepare an approved synthetic reference Geofence named AI_QA_TEST_NAMCONV_REF in the target Project; record its ID and name. Prepare a distinct Overlay subject named AI_QA_TEST_NAMCONV_OLD and record its ID.
+U: Retain fixtures, restore any changed subject name, Naming settings and known list search; Save, reload and reread. Record audit residue.
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and record the existing search.
+S: 4. Open the prepared Overlay subject by ID; open Overview and locate Name. If this entry or control is unavailable, stop and record Q-031.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away; record validation and Save availability.
+S: 6. If Save is enabled, click Save; otherwise cancel the unsaved edit. Reload the subject and reference and compare names by ID.
+S: 7. Restore the subject original name if changed; restore settings and known search by Save/reload/reread, retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and the subject retains AI_QA_TEST_NAMCONV_OLD after reload (R3, R16).
+E: 2. NEEDS CLARIFICATION: Q-018 - required feedback; Q-031 - type-specific edit entry and control.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: R3/R4/R16 are requirement targets; representative Geofence observations do not directly establish cross-type behavior or this type-specific workflow. B44 applies only to its actual Geofence/POI Unique Off scenario. No case execution is implied.
+C: Restore any changed subject name, original settings and known search by Save/reload/reread; retain fixtures and record audit residue.
+
