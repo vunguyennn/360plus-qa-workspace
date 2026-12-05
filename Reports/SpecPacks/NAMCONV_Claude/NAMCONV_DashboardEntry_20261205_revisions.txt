@@ -1,0 +1,489 @@
+### TC-NAMCONV-082 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-083 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-084 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1281 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1282 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1283 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1284 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1285 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1286 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1287 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1288 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1289 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1290 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1291 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1292 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1293 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1294 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1295 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1296 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1297 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1298 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1299 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1300 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1301 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1302 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1303 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1304 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1305 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1306 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1307 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1308 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1309 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1310 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1311 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1312 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1313 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1314 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1315 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1316 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1317 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1318 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1319 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1320 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1321 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1322 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1323 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1324 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1325 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1326 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1327 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1328 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1329 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1330 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1331 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1332 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1333 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1334 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1335 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1336 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1337 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1338 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1339 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1340 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1341 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1342 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1343 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1344 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1345 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1346 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1347 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1348 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1349 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1350 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1351 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1352 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1353 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1354 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1355 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1356 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1357 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1358 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1359 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1360 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1361 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1362 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1363 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1364 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1365 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1366 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1367 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1368 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1369 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1370 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1371 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1372 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1373 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1374 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1375 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1376 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1377 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1378 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1379 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1380 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1381 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1382 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1383 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1384 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1385 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1386 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1387 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1388 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1389 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1390 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1391 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1392 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1393 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1394 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1395 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1396 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1397 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1398 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1399 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1400 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1401 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1402 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1403 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1404 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1405 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1406 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1407 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1408 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1409 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1410 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1411 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1412 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1413 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1414 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1415 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1416 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1417 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1418 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1419 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1420 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1421 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1422 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1423 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1424 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1425 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1426 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1427 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1428 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1429 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1430 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1431 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1432 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1433 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1434 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1435 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1436 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1437 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1438 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1439 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+
+### TC-NAMCONV-1440 | neutral
+N: P-NAM-20261205-20, build 5.0.0.1251: Dashboard Device Tracker > Quick Actions > Manage Device > Access > Move opened for one existing Smartphone; without Archive the current-project name preview appeared, then the wizard was cancelled. No settings reread, destination change, Save or reload; Q-029 remains for those assertions and other combinations. This case is Not Run.
+

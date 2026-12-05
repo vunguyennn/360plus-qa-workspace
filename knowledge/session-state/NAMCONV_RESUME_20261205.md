@@ -3,6 +3,17 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Dashboard Smartphone Move entry
+
+2026-12-05 approximately 22:18–22:20 ICT. QA About 5.0.0.1251. Existing Dashboard 8002 Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move opened a Smartphone wizard; without Archive > Access displayed current Project, Target None and a Project_Smartphone preview after loading, Save enabled. Cancelled without Save; no destination, name, settings, record, command or notification changed; temporary QA/ADO tabs closed. Naming settings were not reread, so do not infer switches/Parts. P-NAM-20261205-20 and Q-029 record entry/preview only, not destination change, other types or persisted Move. Dashboard search remained Vu Dashboard 1223; historical Main Map extent remains unknown.
+
+ADO read-only UI: 164073, 164112, 164127, 164128 New; 164125/164126 were navigated but state not successfully read in this check. Do not assume their state; recheck before affected action. Build log and ledger record this check. No case executed.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DashboardEntry_Partial.xlsx`, SHA-256 `4125E91F2E69DC41D3D5D98192E0F286EE83CF42EC210D4155A640C1C09B7FB0`. Patch `NAMCONV_DashboardEntry_20261205_revisions.txt`, evidence `NAMCONV_DashboardEntry_20261205.md`. Exactly 163 rows (082–084, 1281–1440) changed in Note only; existing flags unchanged, ordered 1,586 IDs and Not Run; 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Usage at checkpoint 90% used 5-hour and 55% weekly; stop when either reaches 97% used.
+
+Remaining work: all backlog lanes below apply. Dashboard Smartphone entry/current-project preview now directly observed; actual destination-change/Save/reload, other types, settings, validation and Archive remain open Q-029. Main Map entry Q-028, map edit Q-031, archive Q-023, export Q-024, feedback Q-013/Q-018, roles/failure/layout/BA, workbook semantic review, fixture/restore and final release remain. Original 47 one-step candidates have writing pass only.
+
+**Next action:** Check usage first. If either window is at or above 97% used, stop feature work, ensure cleanup, checkpoint and handoff. Otherwise check current build, 164125/164126 and any other exact relevant bugs plus a synthetic fixture; then probe the Dashboard Smartphone destination-change/no-archive preview or saved Move only under authorized scope, reusing existing evidence and restoring touched state. Record depth and propagate to matching cases. Continue independent offline backlog when UI dependencies prevent a safe probe.
 ## Continuation: Spec Pack and question summary reconciliation
 
 2026-12-05 ICT. Updated Spec Pack S15/S17/S18/S19 and Q23/Q24/Q30/Q31 summaries against P-NAM-20261204-11/13, P-20261205-01–05/14–19 and P-ARCH12. Corrected the archive ID description (original Active at destination, new Archived at source in that observation), marked actual Smartphone edit entries and unique Save/reload by scope, and kept unobserved variants, export formats and Main Map item editor open. Updated corresponding Q-023/Q-024/Q-030/Q-031 rows in Open Questions without changing their affected ID lists. No workbook, UI or case execution in this batch.

@@ -168,3 +168,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-02: QA shared About 5.0.0.1250, Device Settings continuation.
 
 - 2026-12-05 21:56 ICT | QA About 5.0.0.1251 | NAMCONV continuation; pre-probe check
+
+- 2026-12-05 22:18 ICT | QA About 5.0.0.1251 | NAMCONV Dashboard entry read-only probe
