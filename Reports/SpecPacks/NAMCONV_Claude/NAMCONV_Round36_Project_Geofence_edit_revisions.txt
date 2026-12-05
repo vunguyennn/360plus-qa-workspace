@@ -1,0 +1,53 @@
+### TC-NAMCONV-641 | keep
+K: Prepare synthetic subject and reference Geofences in the target Project and record both IDs and original names.
+U: Retain probe-created fixtures; restore changed names and Naming settings by Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs and all original Naming settings.
+S: 2. Set Require Unique Map Element Names On, click Save and reload to reread the setting.
+S: 3. Open the target Project > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview edit Name to AI_QA_TEST_MAP_NEW and click Save.
+S: 5. Reload and reopen the subject and reference by ID; compare names.
+S: 6. Restore the subject name and original Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains the unique new name after reload; the reference remains unchanged.
+N: P-NAM-20261205-07 established Project Geofence name-edit entry under Unique On; this unique-name scenario and reference preservation were not directly checked by that probe. This case remains Not Run.
+C: Restore subject name and settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-642 | keep
+K: Prepare synthetic subject and reference Geofences in the target Project; record both IDs and original names.
+U: Retain probe-created fixtures; restore changed names and Naming settings by Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs and all original Naming settings.
+S: 2. Set Require Unique Map Element Names On, click Save and reload to reread the setting.
+S: 3. Open the target Project > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview enter the reference Geofence name and move focus away; inspect validation and Save availability.
+S: 5. If Save is enabled, click Save; record displayed feedback and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare its name; edit the subject to AI_QA_TEST_MAP_NEW and save, reload and reread both IDs.
+S: 7. Restore the subject name and original Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject; the reference remains unchanged. A subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-07 observed this Project Geofence entry and same-type duplicate attempt: Save was enabled without visible feedback, and the previous name returned after reload. The reference and subsequent unique edit were not checked by that probe. This case remains Not Run.
+C: Restore subject name and settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-643 | keep
+K: Prepare synthetic subject and reference Geofences in the target Project; record both IDs and original names.
+U: Retain probe-created fixtures; restore changed names and Naming settings by Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs and all original Naming settings.
+S: 2. Set Require Unique Map Element Names Off, click Save and reload to reread the setting.
+S: 3. Open the target Project > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview edit Name to AI_QA_TEST_MAP_NEW and click Save.
+S: 5. Reload and reopen the subject and reference by ID; compare names.
+S: 6. Restore the subject name and original Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains the unique new name after reload; the reference remains unchanged.
+N: P-NAM-20261204-19 directly observed Project Geofence unique-name save and reread under Unique Off; reference preservation was not independently established. This case remains Not Run.
+C: Restore subject name and settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-644 | keep
+K: Prepare synthetic subject and reference Geofences in the target Project; record both IDs and original names.
+U: Retain probe-created fixtures; restore changed names and Naming settings by Save, reload and reread; record audit residue.
+S: 1. Record both Geofence IDs and all original Naming settings.
+S: 2. Set Require Unique Map Element Names Off, click Save and reload to reread the setting.
+S: 3. Open the target Project > Map Elements and open the subject Geofence by ID.
+S: 4. In Overview enter the reference Geofence name and click Save.
+S: 5. Reload and reopen the subject and reference by ID; compare names.
+S: 6. Restore the subject name and original Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Both Geofence IDs display the reference name after Save and reload with Unique Map Off.
+N: P-NAM-20261204-19 observed a same-type duplicate name saved and reread through Project Geofence Overview under Unique Off; reference IDs were present in the Project list. This case remains Not Run.
+C: Restore subject name and settings via Save, reload and reread; retain fixtures and record audit residue.

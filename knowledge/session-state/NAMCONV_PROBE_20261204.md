@@ -176,3 +176,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Continuation P-NAM-20261205-07
 
 Project 29217 Geofence 57711 duplicate-name Edit under Unique Map On: Save enabled, no visible error, attempted text displayed until reload; after reload original AI_QA_TEST_NAM_1205_PROJECT_UNIQUE returned. Network and expected feedback unknown. Unique Map restored Off; complete original Naming baseline reread. All fixtures retained, audit not inspected. Pack and questions updated. Round35 remains partial; P-07 evidence not yet applied, remaining probes and full 1,586-case semantic review outstanding; do not publish.
+
+## Partial Project Geofence edit revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round36_ProjectGeofenceEdit_Partial.xlsx revises TC-NAMCONV-641–644 for the Project Geofence edit entry, applies P-20261205-07 and P-20261204-19 with their limits, keeps feedback Q-018 open, and restores names and settings while retaining fixtures. Structural validator: 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification, Not Run. Other reference types, locations, probe matrix and full semantic review remain incomplete; do not publish.
