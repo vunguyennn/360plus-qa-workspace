@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Manage edge cases 1455–1498
+
+2026-12-05 ICT. Offline writing pass for 44 Manage cases across four types and 11 variants: explicit Unique On and no-Archive Bulk prerequisites; genuinely missing effective Part and feasible fixture check; generated versus manual duplicate and destination-first selection; restore/reread settings and view, retain fixtures and record residue. Exact active-bug exclusions and Q-036/037/038 remain; Expected Results unchanged. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ManageEdges1455_1498_Partial.xlsx, SHA-256 D361A2D63E9D61221CB2F4D892C5D8EBEBE47C608E5F3ADC8A8B26F5BE8B9D90; patch NAMCONV_ManageEdges1455_1498_20261205_revisions.txt. Against previous workbook: 88 changed cells in Steps/Note of 1455–1498 only, 1,586 ordered IDs and Not Run, verification flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Excel cleanup hangs were interrupted after saved output and comparison; reopened file was validated.
+
+Remaining: earlier backlog lanes remain; 1499–1586 Main Map/Dashboard edge cases need entry-specific review; role/BA, missing-value feasibility, Q-023/028/029, safe Dashboard Save, settings, map, downstream/export, full semantic review and final restoration/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 1499–1586, separately handle Main Map and Dashboard single and bulk entry availability; preserve Q-036/037/038 and Q-028/029, select destination before manual names and restore settings/view. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: role and missing-Part cases 1443–1449
 
 2026-12-05 ICT. Offline writing pass for six cases 1443–1445 and 1447–1449: restricted cases require QA-lead-prepared account, user sign-in and effective Move/Edit check; no role mutation. Missing-Part cases verify the effective value at Move (including destination context) and block when unavailable. All capture and restore settings/view, retain fixtures and document residue; Q-027/Q-036 and Expected Results remain open. No UI or execution.
