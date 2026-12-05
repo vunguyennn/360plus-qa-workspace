@@ -1,0 +1,371 @@
+### TC-NAMCONV-171 | keep
+K: Prepare two synthetic Camera devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-172 | keep
+K: Prepare two synthetic Camera devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and subject retains AI_QA_TEST_NAMCONV_OLD; a subsequent unique name persists after reload while reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry availability and required duplicate feedback.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-173 | keep
+K: Prepare two synthetic Camera devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-174 | keep
+K: Prepare two synthetic Camera devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_REF after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-179 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-180 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and subject retains AI_QA_TEST_NAMCONV_OLD; a subsequent unique name persists after reload while reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry availability and required duplicate feedback.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-181 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-182 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_REF after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-183 | keep
+K: Prepare two synthetic Tracker devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-184 | keep
+K: Prepare two synthetic Tracker devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and subject retains AI_QA_TEST_NAMCONV_OLD; a subsequent unique name persists after reload while reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry availability and required duplicate feedback.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-185 | keep
+K: Prepare two synthetic Tracker devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-186 | keep
+K: Prepare two synthetic Tracker devices visible in target Team; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Team Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_REF after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry and edit availability in this Team.
+N: Derived from representative Smartphone observation P-NAM-20261205-01/03/04 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Team Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-187 | keep
+K: Prepare two synthetic Camera devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-188 | keep
+K: Prepare two synthetic Camera devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and subject retains AI_QA_TEST_NAMCONV_OLD; a subsequent unique name persists after reload while reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry availability and required duplicate feedback.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-189 | keep
+K: Prepare two synthetic Camera devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-190 | keep
+K: Prepare two synthetic Camera devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Camera IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_REF after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Camera entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Camera entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-195 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-196 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and subject retains AI_QA_TEST_NAMCONV_OLD; a subsequent unique name persists after reload while reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry availability and required duplicate feedback.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-197 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-198 | keep
+K: Prepare two synthetic Smartwatch devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Smartwatch IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_REF after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Smartwatch entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Smartwatch entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-199 | keep
+K: Prepare two synthetic Tracker devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-200 | keep
+K: Prepare two synthetic Tracker devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and subject retains AI_QA_TEST_NAMCONV_OLD; a subsequent unique name persists after reload while reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry availability and required duplicate feedback.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-201 | keep
+K: Prepare two synthetic Tracker devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_NEW after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-202 | keep
+K: Prepare two synthetic Tracker devices visible in target Project; record IDs and original names AI_QA_TEST_NAMCONV_OLD and AI_QA_TEST_NAMCONV_REF. Establish the entry and fixtures before execution.
+U: Retain fixtures; restore subject name, original Naming settings and known Project Devices search by Save/reload; record audit residue.
+S: 1. Record subject and reference Tracker IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. Subject retains AI_QA_TEST_NAMCONV_REF after reload and reference retains AI_QA_TEST_NAMCONV_REF.
+E: 2. NEEDS CLARIFICATION: Q-030 - establish Tracker entry and edit availability in this Project.
+N: Derived from representative Smartphone observation P-NAM-20261204-11 and QA lead decision 2026-12-04; Tracker entry, edit, validation wording and persistence were not directly observed. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+C: Restore subject name, original Naming settings and known Project Devices search; retain fixtures and record audit residue.

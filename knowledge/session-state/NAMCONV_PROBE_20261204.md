@@ -292,3 +292,6 @@ Site 28658 Devices exposed Active Smartphones 144112 and 144113 from Subsite 405
 ## Partial Site device family revision
 
 Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round51_SiteDevice_Partial.xlsx` revises TC-NAMCONV-139–154 with P-20261205-17 scoped to the Smartphone Site entry and unique edit. Other device types are labeled representative derivations and retain entry/edit uncertainty; duplicate, Unique Off and role behavior are not asserted as observed. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round50 and all 1,586 cases retain Execution: Not Run. The original probe matrix and whole-suite semantic review remain unfinished; do not publish.
+## Partial Team and Project derived device revision
+
+Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round52_ScopedDerived_Partial.xlsx` revises 24 Team and Project Camera/Smartwatch/Tracker edit cases TC-NAMCONV-171–174, 179–190 and 195–202, explicitly labeling Smartphone-derived evidence and retaining type-specific entry/edit/feedback uncertainty. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round51 and all cases retain Execution: Not Run. The original plan and whole-suite semantic review remain incomplete; do not publish.
