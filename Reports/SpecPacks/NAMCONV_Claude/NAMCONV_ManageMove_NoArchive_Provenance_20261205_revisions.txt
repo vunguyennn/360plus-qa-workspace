@@ -1,0 +1,399 @@
+### TC-NAMCONV-961 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-962 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-963 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-964 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-965 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-966 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-967 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-968 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-969 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-970 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-971 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-972 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-973 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-974 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-975 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-976 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-977 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-978 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-979 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-980 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1001 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1002 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1003 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1004 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1005 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1006 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1007 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1008 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1009 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1010 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1011 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1012 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1013 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1014 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1015 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1016 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1017 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1018 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1019 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1020 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1041 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1042 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1043 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1044 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1045 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1046 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1047 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1048 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1049 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1050 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1051 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1052 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1053 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1054 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1055 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1056 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1057 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1058 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1059 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1060 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1081 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1082 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1083 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1084 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1085 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1086 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1087 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1088 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1089 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1090 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1091 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1092 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1093 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1094 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1095 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1096 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1097 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1098 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1099 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.
+
+### TC-NAMCONV-1100 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+Z: Reopen the destination Active record by ID or its new ID when archived. => Reopen the destination Active record by its original ID.
+N: Naming expectation derives from the listed requirements and CLAR-NAMCONV-041. P-NAM13-1 observed Smartphone Manage preview for two missing-Target placements only; P-NAM13-3 observed one post-Save duplicate list without an independent reload. These do not prove this exact type, Part or reload outcome. This case is Not Run.

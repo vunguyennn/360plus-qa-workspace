@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Manage Move provenance
+
+2026-12-05 ICT. Corrected scoped provenance in 80 Manage single Move without Archive cases in TC-961–1120: 76 broad `Observed in source` labels became `Documented + QA derived`; four existing Need Verification flags and all other status flags remain. P-NAM13-1 preview and P-NAM13-3 post-Save list are explicitly distinguished from exact scenario and independent reload. The no-archive destination lookup uses original ID where the previous step allowed a new archived ID. Expected results, archive rows and Q-023 were not changed. No UI or case execution.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ManageMove_Provenance_Partial.xlsx`, SHA-256 `6E76879D59C7EAFF3F8F130477DB6C40DD441AB7537223044A1FCDD1F7B6AEB2`. Patch `NAMCONV_ManageMove_NoArchive_Provenance_20261205_revisions.txt`; evidence `NAMCONV_ManageMove_Provenance_20261205.md`. Verified 80 target rows only, Steps/Note only; unchanged ordered 1,586 IDs, all Not Run, same verification flags, 39/39 structural checks, 106 groups, 173 smoke, 1,283 Need Verification. Partial; do not publish. Usage before write: 41% used 5-hour and 47% weekly.
+
+Remaining work: all lanes in the backlog below remain open. Map 749–940 design pass still has Q-031, 48 Q-018; Manage 961–1120 has this provenance pass only, not full semantic or scenario review. Main Map/Dashboard Move and other matrix branches, BA/role/failure dependencies, complete suite review, restore and release remain open. No new fixture cleanup; historical Map extent remains unknown.
+
+**Next action:** Use current ManageMove Provenance workbook. Inspect Main Map/Dashboard Move cases 1121–1440, preserving entry Q-028/Q-029 and archive Q-023; compare each exact setting/Part/mode to representative Smartphone evidence. Reconcile generic steps, source labels and no-archive ID assertions without claiming preview is a persisted Move. Recheck live build, relevant bug states and fixtures before any new UI action.
 ## Continuation: Main Map Edit design pass
 
 2026-12-05 ICT. Updated TC-749–940 by entry: 64 Main Map edit mode, 64 popup Edit, 64 Control Panel Edit Details. R3/R4/R16 define expected uniqueness; no specific editor is established by P-19 toolbar or P-21 tree observation. Every case retains Q-031 and Need Verification; 48 Unique On duplicate cases additionally retain Q-018. Explicit subject/reference/unused replacement, guarded entry, Save/reload and restore/retain were added. No test run or UI/data change in this batch.

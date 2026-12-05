@@ -1,0 +1,7 @@
+# NAMCONV Manage Move without Archive provenance
+
+Scope: the 80 no-archive cases within TC-961–1120, four types and their Part/Rename scenarios. Previously 76 had a blanket `Basis: Observed in source`; exact type/Part and persistence had not all been directly observed. They now read `Documented + QA derived`, using the existing requirements and CLAR-NAMCONV-041. Four existing Need Verification cases retain their flag and basis. No expected result or case state was changed.
+
+P-NAM13-1 observed Smartphone Manage no-archive previews for two missing Target placements and was cancelled. P-NAM13-3 saved one generated duplicate and showed it in the post-Save list, but that list was not independently reloaded. These observations cannot establish every type/Part or persistence. Steps that previously allowed a new archived-record ID in a no-archive scenario now identify the destination Active record by the original ID. Archive cases and their Q-023 remain untouched.
+
+Validation vs MainMapEdit Partial: 80 target rows only changed, columns Steps/Note; all existing verification flags preserved. All 1,586 ordered IDs unchanged and Not Run; no target retains broad `Observed in source`. Validator 39/39, 106 groups, 173 smoke, 1,283 Need Verification. Workbook SHA-256 6E76879D59C7EAFF3F8F130477DB6C40DD441AB7537223044A1FCDD1F7B6AEB2. Partial; not a test run or release.
