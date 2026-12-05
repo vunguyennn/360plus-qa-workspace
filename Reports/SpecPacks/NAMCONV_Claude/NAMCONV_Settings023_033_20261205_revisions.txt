@@ -1,0 +1,15 @@
+### TC-NAMCONV-023 | keep
+S: 1. Recheck ADO bug 164125; if New or Active, record SKIPPED_ACTIVE_BUG and do not reproduce its combined-save scenario.
+S: 2. If execution is permitted, open Settings > General > Naming Convention and record all original switches, Parts, preview and known view state.
+S: 3. Set Rename On and Parts to Model / Project/Subsite / IMEI/Serial without changing a Unique switch in the same Save; Save, reload and reread.
+S: 4. Change Part 3 to Model and Unique Map On to Off together; Save, reload and reread the switch, Parts and preview.
+S: 5. Restore original Parts and Unique switches with separate Saves, reload and reread all original values; restore known view state and record audit residue.
+C: Restore original Parts and switches with separate Saves; reload and reread, restore known view state and record audit residue.
+
+### TC-NAMCONV-033 | keep
+S: 1. Recheck ADO bug 164127; if New or Active, record SKIPPED_ACTIVE_BUG and do not reproduce its exact Target audit-label scenario.
+S: 2. If execution is permitted, use an authorized Targets-enabled workspace; record original Naming switches, Parts, preview, known view state and Audit filters. If unavailable, record BLOCKED.
+S: 3. In Settings > General > Naming Convention save a Part change from a populated value to Target, then save it away from Target separately; reload and reread the saved Parts.
+S: 4. Open Audit Logs > Record Management and identify the corresponding Naming Convention Edit Record entries using the recorded time and account; inspect old and new Target values and displayed labels without assuming intended wording.
+S: 5. Restore original Naming values with separate Saves, reload and reread; restore Audit filters and known view state and record audit residue. Keep Q-016 open.
+C: Restore original settings with separate Saves, reload and reread; restore Audit filters and known view state and record audit residue.

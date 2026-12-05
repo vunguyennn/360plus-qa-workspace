@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Settings/Audit cases 023 and 033
+
+2026-12-05 ICT. Offline writing pass for two cases: explicit live check and SKIPPED_ACTIVE_BUG gate for 164125/164127 before the exact scenario, capture originals, real Settings/Audit steps, separate restoration Saves, reload/reread and audit residue. Q-016 and written expected remain unchanged. No UI, ADO change or case execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Settings023_033_Partial.xlsx, SHA-256 39E4200A9F5F8F3F0D592B1FD714FDB827D1B723E541A9242829CCD2C14EBCD6; patch NAMCONV_Settings023_033_20261205_revisions.txt. Against previous: four cells changed only in Steps/Note of 023 and 033; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain; 021–106 and 139–202, 557–944 still need full semantic disposition, previous writing passes are not sign-off. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, role/BA/export and final restoration/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with remaining Settings/Audit/Device and Map Edit cases, checking exact setup and source against existing scoped evidence. Check usage and live build/bug/fixture state before UI, preserving Q and genuine blockers.
+
 ## Continuation: Settings cases 011–020
 
 2026-12-05 ICT. Offline writing pass for ten settings cases: 011 captures and restores Require Fixed Asset ID and Naming settings; 012–019 explicitly open the panel, expose required Parts, inspect preview and cancel/reread; 020 saves repeated Parts and restores original switches/Parts by Save/reload/reread. Target/Fixed Asset option availability, Q-010/Q-004 and authorization remain; Expected and flags unchanged. No UI or case execution.
