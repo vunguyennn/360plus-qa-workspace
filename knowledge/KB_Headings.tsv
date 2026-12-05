@@ -3041,12 +3041,18 @@ Workspace/Test_Data_Ledger.md	265	2026-12-02 — Dashboard Device Tracker Off pr
 .claude/skills/qa-testcase-run/SKILL.md	6	QA Test Case Run
 .claude/skills/qa-ui-layout-probe/SKILL.md	6	QA UI Layout Probe
 Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	1	Naming Convention enhanced execution plan
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	6	1. Freeze the baseline and define completion
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	15	2. Reuse evidence at the assertion level
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	25	3. Sequenced work and probe budget
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	27	Intake and calibration
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	33	Probe queue ordered by impact
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	48	Workbook batches and throughput
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	66	4. Close and hand off
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	73	5. Stop and hand off at 3% remaining usage
-Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	80	GPT-6.1 Sol kickoff
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	6	0. Resume from the latest checkpoint and list all remaining work
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	13	1. Freeze the baseline and define completion
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	22	2. Reuse evidence at the assertion level
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	32	3. Sequenced work and probe budget
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	34	Intake and calibration
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	40	Probe queue ordered by impact
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	55	Workbook batches and throughput
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	73	4. Close and hand off
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	80	5. Stop and hand off at 3% remaining usage
+Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md	87	GPT-6.1 Sol kickoff
+knowledge/session-state/NAMCONV_RESUME_20261205.md	1	NAMCONV resume checkpoint and remaining work
+knowledge/session-state/NAMCONV_RESUME_20261205.md	5	Continue here
+knowledge/session-state/NAMCONV_RESUME_20261205.md	11	Work already captured
+knowledge/session-state/NAMCONV_RESUME_20261205.md	23	Remaining work at close
+knowledge/session-state/NAMCONV_RESUME_20261205.md	37	Next action

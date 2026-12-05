@@ -1,0 +1,39 @@
+# NAMCONV resume checkpoint and remaining work
+
+2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
+
+## Continue here
+
+- [Enhanced execution plan](../../Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md) governs the next GPT-6.1 Sol session, including shared-component propagation, start/close backlog and the 3%-remaining usage stop.
+- Working workbook: [Pilot MapFamily Partial](../../Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Pilot_MapFamily_Partial.xlsx), SHA-256 992F1598E532F3CA369B9073FDD658F8A664FC0FD8BD9F8C769BF02E5935D3E9. The [historical probe checkpoint](NAMCONV_PROBE_20261204.md) ends at Round60. Pilot commits 4e8cdf9 and dc5b4e7 supersede that workbook pointer. Resume from the pilot workbook or a later verified checkpoint.
+- The existing workbook verification recorded 1,586 ordered IDs, 106 group rows, 173 planned smoke, 1,427 Need Verification, 39/39 structural checks and 1,586 Not Run. Relative to Round60, the two pilots changed 052–060 and 139–154. The [pilot review](../../Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Pilot_Review_and_Estimate_20261205.md) documents full content review of the Site family and partial Map review with remaining dependencies. Earlier revisions remain in the baseline. Reconcile semantic status where those rounds lack a complete disposition.
+
+## Work already captured
+
+| Lane | Reusable evidence and revisions |
+|---|---|
+| Settings and Audit | R54–57 revised 021–040 for Save/reload, restore, Audit and uniqueness. Dec 4 P-01/05 recorded repeated Parts and P-14 recorded Part 3 retention. Q-003/004 intent remains open. |
+| Smartphone Move and Edit | Manage P-NAM13/16/17/19 and P-ARCH12 cover scoped previews, collisions or saves. Project Dec 4 P-11/12/20 covers entry and selected no-archive Moves. Team Dec 5 P-01–05 covers entry, Edit and saved no-archive Move with Rename On/Off. The Team Off Edit did not reread both duplicates together. Subsite P-14–16 and Site P-17/18 cover scoped Edit, including simultaneous duplicate persistence under Off at Subsite. Prior revisions include 041–051 and 139–202. |
+| Geofence | Manage Dec 4 P-03/06/18, Project Dec 4 P-08/19 and Dec 5 P-06/07, Subsite Dec 5 P-09–13, Main Map toolbar Dec 5 P-08 and right-click Dec 4 P-10 capture distinct scenarios. Existing patches include Project Edit 641–644, Subsite Create 449–452, Subsite Edit 705–708 and adjacent family rows, right-click Create 513–515 and pilot 052–060. |
+| Bulk and consumers | P-NAM14 gives scoped Smartphone Archive/Unique Off evidence. Dec 4 P-16/17 distinguishes Save disabled from saved Rename Off no-archive Bulk Move, reflected in 1466–1467. P-21–23 records limited Control Panel, Smart Search and Manage list observations. TC-063 and 945–948 already have targeted revisions. |
+| Spec Pack and questions | [Spec Pack](../../Reports/SpecPacks/Naming_Convention_SpecPack.md) and [Open Questions](../../Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Open_Questions.md) already record later probes through Dec 5 P-18. Reconcile older summary rows to those anchors. |
+
+Last recorded QA About build 5.0.0.1251, Dec 5. ADO 164073/164112/164125–164128 were last recorded New in the Dec 5 checks. Recheck relevant items and build before new UI activity. Last documented Naming restore was Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off. Smartphones 144112 and 144113 were retained with names restored. Verify current fixture state if reused. Historical Main Map extent remains unknown. Audit residue was expected and not inspected. See the prior checkpoint for other retained fixtures and values. This reconciliation made no UI, fixture or workbook changes.
+
+## Remaining work at close
+
+| Status | Remaining work | Next action or dependency |
+|---|---|---|
+| Open | Apply saved evidence and reconcile older Q/Note text | Start with the Geofence batch below, then apply existing Smartphone and Geofence evidence to still-unapplied sibling rows. Clear flags driven solely by missing sibling execution while retaining actual prerequisites. |
+| Open | Device Move representative gaps, 070–084, 203–298 and relevant 961–1586 | Main Map and Dashboard Device Tracker entry and persisted Move first. Fill only missing Rename On/Off, Part 1/2/3, value/separator, archive and manual/generated collision scenarios by entry/mode. Reuse Manage/Project/Team observations and R/CLAR decisions. |
+| Open | Settings, Audit, Device Create/Edit and Bulk gaps, 001–069, 085–094, 107–202 and relevant 1441–1586 | Finish unresolved Settings and Audit coverage, scoped edits, missing effective values, archive naming and bulk branches. Revisit disabled Bulk Save only with a changed prerequisite and an allowed scenario. Track remaining BA intent. |
+| Open | Map Create/Edit and Annotation, 052–060 and 301–944 | Prioritize missing Main Map Edit entries and toolbar/right-click differences. Reuse Manage, Project and Subsite evidence; resolve only distinct missing branches and Q-032 applicability. |
+| Open | Downstream surfaces, 063–064, 095–104 and 945–958 | Complete list/search, Map labels, Control Panel, Rules/Audit and historical-name gaps. Use safe existing fixtures for Alert Detail/Reports. Verify authorized exports by supported format and name field. |
+| Blocked or conditional | Roles, Save failure, responsive baseline and BA/Dev decisions | Coordinate an effective restricted account for 065, 105–106, 299–300, 959–960 and 1443–1444; obtain safe Q-019 failure setup and Q-022 layout baseline. Bundle outstanding validation/collision, archive, stale preview, audit and snapshot questions. Recheck exact ADO exclusions before affected actions. |
+| Open | Spec Pack and Open Questions reconciliation | Update §§2B–2E and current Q dispositions with the latest scoped evidence, remaining action and affected IDs. Update knowledge delta for actual findings. |
+| Open | Workbook semantic review and 47 single-step candidates | Review outstanding dispositions and genuine exceptions. Track all 1,586 IDs using the plan's batch ranges. Collect missing ETA data while doing the next under-reviewed Map Edit and Move work. |
+| Pending final batch | Verify, restore and release | Compare ordered IDs, metadata, Not Run, changed rows and structure to baseline; run final semantic and structural checks. Reconcile restoration, open Qs and readiness. Commit/push the finished batch and publish when release criteria are met. |
+
+## Next action
+
+Post the full Remaining work at start list from this checkpoint. Start offline with **Subsite Geofence Edit 705–708** as the already-revised representative and the corresponding still-open sibling rows in the 557–940 batch. Use Dec 5 P-11/12 and R/CLAR to apply shared-component outcomes to matching POI, Route and Overlay rows while preserving their reference types and exact scenario. Reconcile Q-018/Q-031 in the Spec Pack and questions, then continue the Main Map/Dashboard Smartphone Move queue. If a newer checkpoint already completed this slice, use its next action instead.
