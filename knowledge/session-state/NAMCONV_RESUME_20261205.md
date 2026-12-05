@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Main Map Edit design pass
+
+2026-12-05 ICT. Updated TC-749–940 by entry: 64 Main Map edit mode, 64 popup Edit, 64 Control Panel Edit Details. R3/R4/R16 define expected uniqueness; no specific editor is established by P-19 toolbar or P-21 tree observation. Every case retains Q-031 and Need Verification; 48 Unique On duplicate cases additionally retain Q-018. Explicit subject/reference/unused replacement, guarded entry, Save/reload and restore/retain were added. No test run or UI/data change in this batch.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MainMapEdit_Partial.xlsx`, SHA-256 `DCCD57E8186BDF0DBE4D6C50FD1845FA71F5CFFC2923B5D107C2915D2AB3ED76`. Patch `NAMCONV_MainMapEdit_Semantic_20261205_revisions.txt`, evidence `NAMCONV_MainMapEdit_Evidence_20261205.md`. Verified exactly 192 changed rows 749–940, ordered 1,586 IDs unchanged and all Not Run, 192 Q-031/restore/Need Verification, 48 Q-018; 39/39 checks, 106 groups, 173 smoke, 1,283 Need Verification. Partial; do not publish. Usage before workbook write: 37% used 5-hour, 46% weekly.
+
+Remaining work: all backlog lanes below remain open, including Q-031 actual entry and Q-018; 557–940 have scoped evidence/design passes but actual entries, fixture preparation and broad semantic coverage still need disposition. Main Map historical extent remains unknown. No new data cleanup from this offline batch.
+
+**Next action:** From the MainMapEdit Partial workbook, inspect Main Map/Dashboard Smartphone Move representative evidence and the still-open TC-961–1440 entry/mode/Part combinations. Separate entry seen, preview and persisted Move; use Manage/Project/Team observations only as scoped shared-rule design, and preserve Q-027/Q-030, Archive, collision and fixture dependencies. Verify live build, relevant bug states and fixtures before any new UI action.
 ## Main Map toolbar observation
 
 2026-12-05 approximately 21:59–22:00 ICT, QA build 5.0.0.1251: temporary Chrome tab opened Main Map and exposed toolbar Edit mode. Clicked twice; active state and editor on an actual item were not established. No data/settings changed, no case executed; closed the temporary tab. Map initially appeared world scale while loading and then local extent without deliberate pan/zoom; historical pre-P-09 extent remains unknown, do not claim restoration. Spec Pack P-NAM-20261205-19 records this scoped observation. Q-031 remains open for actual item edit, popup and Control Panel. Current workbook and Next action remain below; before testing recheck relevant bug states and fixture.
