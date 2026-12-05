@@ -220,3 +220,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Continuation P-NAM-20261205-11
 
 Subsite Geofence 57714 Edit under Unique Off saved 57713 same-type name; both IDs simultaneously listed with that name in Subsite after reload of subject. Restored 57714 name AI_QA_TEST_NAM_1205_SUB_UNIQUE via Save/reload; fixtures retained, search empty, no settings changed, audit not inspected. Pack, questions and ledger updated; Round41 remains partial, P-11 evidence not applied; Unique On edit and full review remain outstanding.
+
+## Continuation P-NAM-20261205-12
+
+Subsite Geofence 57714 duplicate-name Edit under Unique On: Save enabled without visible error, original AI_QA_TEST_NAM_1205_SUB_UNIQUE returned after reload; network and intended feedback unknown. Unique Map restored Off, all Naming baseline reread; records retained, no search changed, audit not inspected. Pack, questions and ledger updated; Round41 partial, P-11/12 evidence unapplied, remaining probes and full semantic review incomplete.

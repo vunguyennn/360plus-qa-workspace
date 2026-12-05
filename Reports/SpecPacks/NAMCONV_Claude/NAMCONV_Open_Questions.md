@@ -157,3 +157,5 @@ QA lead instruction: derive matching expectations across scoped device types and
 - Q-018/Q-031 PARTIAL: P-NAM-20261205-10 observed Subsite Geofence Create under Unique On: same-type duplicate disabled Next with red Name outline and no readable error; unique replacement 57714 persisted after reload. Intended feedback and other types remain open.
 
 - Q-031/Q-033 PARTIAL: P-NAM-20261205-11 observed Subsite Geofence Edit under Unique Off: same-type duplicate persisted, both IDs simultaneously displayed in the Subsite list, then subject name restored and reread. Unique On edit, other types and search scope remain open.
+
+- Q-018/Q-031 PARTIAL: P-NAM-20261205-12 observed Subsite Geofence duplicate Edit under Unique On: Save enabled with no visible error; original unique name returned after reload. Network response and intended feedback remain unknown; unique-name edit and other types not established.
