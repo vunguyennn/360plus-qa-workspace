@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Archive identity scope 203–298
+
+2026-12-05 ICT. Corrected 48 Archive cases in 203–298 to record and compare destination Active ID with original subject ID and separately record any source Archived copy, avoiding generalization of the single P-ARCH12 Smartphone observation. Q-023, Expected and scoped evidence remain unchanged. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ArchiveIdentity203_298_Partial.xlsx, SHA-256 808BC8C7A3FF61920B652BD57ED1F97FFA4EE203DCF437641526537F6B5C8880; patch NAMCONV_ArchiveIdentity203_298_20261205_revisions.txt. Against prior: Steps changed in exactly 48 Archive rows and no other cells; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=48; Excel cleanup hang interrupted after save, then reopened, validated and compared.
+
+Remaining: earlier backlog lanes remain; check Archive identity wording outside 203–298/961–1440, including 093–094. Settings/Audit/Device 021–202 and Map Edit 557–940 need full semantic disposition. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Continue from this workbook by reviewing Archive 093–094 and any other affected cases against scoped P-ARCH12 evidence; then continue remaining semantic review. Check usage and live build/bugs/fixtures before UI; preserve Q-023 and other genuine blockers.
+
 ## Continuation: Archive identity scope 961–1440
 
 2026-12-05 ICT. Corrected the preceding Parts writing pass for 240 Archive cases: steps now record destination Active ID and compare it with original subject ID, and record any source Archived copy separately, instead of assuming that the P-ARCH12 Smartphone observation proves all types and entries. Q-023, Expected and evidence remain unchanged. No UI or execution.
