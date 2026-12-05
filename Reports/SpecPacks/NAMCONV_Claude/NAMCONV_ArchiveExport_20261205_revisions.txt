@@ -1,0 +1,69 @@
+### TC-NAMCONV-093 | keep
+K: Use an approved synthetic Smartphone, distinct source/destination and a safe archive-enabled Move; record its ID, name, access and original Naming settings.
+U: Archive Move creates an additional archived record and audit/history residue; retain approved records and record both IDs. Do not claim complete cleanup.
+S: 1. Record the subject ID, original name/source, destination and every original Naming value.
+S: 2. Set Rename Device When Moved On with Parts Project/Subsite / Model / Not Used; Save, reload and reread.
+S: 3. Open Manage > Devices > subject > single Move, select Move with Archive, and record the Archive Name and confirmation requirement.
+S: 4. Select the prepared destination, record generated Device Name and validation; check exact active-bug exclusions.
+S: 5. If Save is enabled and the scenario is allowed, complete the Archive confirmation and Save; wait for processing and reload.
+S: 6. Find the destination Active and source Archived records, recording both IDs, names and access after reload.
+S: 7. Restore original Naming settings by Save, reload and reread; retain approved records and record audit/history and archived-record residue.
+E: 1. NEEDS CLARIFICATION: Q-023 - confirm the expected names and ID relationships of the Active and Archived records for Rename On; record both observed records without generalizing another Archive variant.
+C: Restore Naming settings by Save/reload/reread; retain approved Active/Archived records and document audit/history residue.
+N: P-ARCH12 used one Manage Smartphone with a manually edited valid name; it is not proof of generated-name persistence or this exact configuration.
+
+### TC-NAMCONV-094 | keep
+K: Use an approved synthetic Smartphone, distinct source/destination and a safe archive-enabled Move; record its ID, name, access and original Naming settings.
+U: Archive Move creates an additional archived record and audit/history residue; retain approved records and record both IDs. Do not claim complete cleanup.
+S: 1. Record the subject ID, original name/source, destination and every original Naming value.
+S: 2. Set Rename Device When Moved Off; Save if changed, reload and reread the full settings.
+S: 3. Open Manage > Devices > subject > single Move, select Move with Archive, and record the Archive Name and confirmation requirement.
+S: 4. Select the prepared destination, record the Device Name and validation; check exact active-bug exclusions.
+S: 5. If Save is enabled and the scenario is allowed, complete the Archive confirmation and Save; wait for processing and reload.
+S: 6. Find the destination Active and source Archived records, recording both IDs, names and access after reload.
+S: 7. Restore original Naming settings by Save, reload and reread; retain approved records and record audit/history and archived-record residue.
+E: 1. NEEDS CLARIFICATION: Q-023 - confirm the expected names and ID relationships of the Active and Archived records for Rename Off; record both observed records without extrapolating from another Archive variant.
+C: Restore Naming settings by Save/reload/reread; retain approved Active/Archived records and document audit/history residue.
+N: P-ARCH12 did not directly establish this Rename Off combination.
+
+### TC-NAMCONV-095 | keep
+K: Use an approved synthetic device with a distinct unused name; record its ID, original name and Manage list search/filter state.
+S: 1. Record the synthetic device ID, original name and Manage list search/filter state.
+S: 2. Open Device Details, enter a distinct unused AI_QA_TEST_ name, Save and reload the same ID.
+S: 3. Open Manage > Devices, locate the same ID and compare its displayed name with Device Details before and after reload.
+S: 4. Restore the original name by Save, reload and reread; restore the list search/filter and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-024 - define required list refresh timing and name display; record the current and post-reload values for the same ID.
+C: Restore the original name and known list state; reread after reload, retain fixture and record audit residue.
+
+### TC-NAMCONV-096 | keep
+K: Use an approved synthetic device, a distinct unused name and isolated export destination; obtain required download authorization before exporting.
+S: 1. Record the subject ID, original name and list search/filter state; rename to a distinct unused AI_QA_TEST_ name, Save and reread after reload.
+S: 2. Filter Manage > Devices to the subject and record its ID/name and export scope.
+S: 3. Verify CSV is offered; if unavailable, record the format as NOT TESTED, skip export and proceed to cleanup.
+S: 4. After required download authorization, export CSV and compare the subject's identity and name field with Device Details and the list.
+S: 5. Restore the original name and list state, reread after reload; handle the downloaded file per the export verification workflow and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-024 - confirm the CSV name field and refresh timing; record actual field and values without inventing a schema.
+C: Restore original name/list state and reread; retain fixture, handle the export per the approved workflow and record audit residue.
+N: Use qa-export-verify at execution; CSV availability and download authorization are separate prerequisites.
+
+### TC-NAMCONV-097 | keep
+K: Use an approved synthetic device, a distinct unused name and isolated export destination; obtain required download authorization before exporting.
+S: 1. Record the subject ID, original name and list search/filter state; rename to a distinct unused AI_QA_TEST_ name, Save and reread after reload.
+S: 2. Filter Manage > Devices to the subject and record its ID/name and export scope.
+S: 3. Verify Excel is offered; if unavailable, record the format as NOT TESTED, skip export and proceed to cleanup.
+S: 4. After required download authorization, export Excel and compare the subject's identity and name field with Device Details and the list.
+S: 5. Restore the original name and list state, reread after reload; handle the downloaded file per the export verification workflow and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-024 - confirm the Excel name field and refresh timing; record actual field and values without inventing a schema.
+C: Restore original name/list state and reread; retain fixture, handle the export per the approved workflow and record audit residue.
+N: Use qa-export-verify at execution; Excel availability and download authorization are separate prerequisites.
+
+### TC-NAMCONV-098 | keep
+K: Use an approved synthetic device, a distinct unused name and isolated export destination; obtain required download authorization before exporting.
+S: 1. Record the subject ID, original name and list search/filter state; rename to a distinct unused AI_QA_TEST_ name, Save and reread after reload.
+S: 2. Filter Manage > Devices to the subject and record its ID/name and export scope.
+S: 3. Verify JSON is actually offered; if unavailable, record the format as NOT TESTED, skip export and proceed to cleanup.
+S: 4. After required download authorization, export JSON and compare the subject's identity and name field with Device Details and the list.
+S: 5. Restore the original name and list state, reread after reload; handle the downloaded file per the export verification workflow and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-024 - confirm JSON availability, name field and refresh timing; record actual fields and values without inventing a schema.
+C: Restore original name/list state and reread; retain fixture, handle any export per the approved workflow and record audit residue.
+N: S19 lists JSON as a candidate, not proof that the format is available; use qa-export-verify at execution.

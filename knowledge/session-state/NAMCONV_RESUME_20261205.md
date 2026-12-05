@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Archive/list/export cases
+
+2026-12-05 ICT. Expanded TC-093–098: Archive Rename On/Off record both IDs and unavoidable archived/audit/history residue, retain Q-023; list and format-specific exports retain Q-024, explicit format availability/download authorization and restore. S19 JSON is a candidate, not proof of support. No UI, download or case execution.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ArchiveExport_Review_Partial.xlsx`, SHA-256 `981EBF501555AED158F9C57C6C2E1F22728C29E029E38419C2AF3DA4BFEBEA0E`. Patch `NAMCONV_ArchiveExport_20261205_revisions.txt`, evidence `NAMCONV_ArchiveExport_20261205.md`. Exactly 093–098 changed; 1,586 IDs in order and Not Run, 39/39 checks, 106 groups, 173 smoke, 1,280 Need Verification. Partial; do not publish. Usage before write 63% 5-hour, 50% weekly.
+
+Remaining work: 39 of original 47 one-step candidates expanded (009–010, 061–062, 064–098); eight remain 099–106. All backlog lanes below remain open, including actual Main Map/Dashboard entry Q-028/Q-029, Map Edit Q-031, Archive Q-023, exports Q-024, BA/role/failure/layout, full suite review/restore/release. Historical Main Map extent unknown.
+
+**Next action:** Use current ArchiveExport Review workbook. Expand TC-099–106 for Smart Search/Map labels, historical Alert/Reports and restricted role access, retaining Q-025/Q-026/Q-027 and explicit data, cleanup and no-notification constraints. Validate and then continue broader backlog; recheck build/bugs/fixtures before UI.
 ## Continuation: short Main Map/Dashboard Move cases
 
 2026-12-05 ICT. Expanded TC-070–084 from single-step cases: 12 Main Map cases retain Q-028 and three Dashboard cases retain Q-029. Subject/reference/entry, Rename On/Off or duplicate validation, no-archive original ID, reload and restore are explicit. CLAR shared behavior is design evidence, not proof of these entries or persistence; relevant bug/fixture checks remain. All 15 remain Need Verification and Not Run; no UI/data action in this batch.
