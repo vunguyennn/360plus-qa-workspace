@@ -1,0 +1,11 @@
+### TC-NAMCONV-175 | keep
+U: Use an isolated approved workspace and authorized synthetic fixtures; record originals, restore settings and reload; retain fixtures and record residual audit entries.
+C: Restore settings and fixture state, verify after reload; retain synthetic fixtures and record audit/history residue.
+
+### TC-NAMCONV-176 | keep
+U: Use an isolated approved workspace and authorized synthetic fixtures; record originals, restore settings and reload; retain fixtures and record residual audit entries.
+C: Restore settings and fixture state, verify after reload; retain synthetic fixtures and record audit/history residue.
+
+### TC-NAMCONV-177 | keep
+U: Use an isolated approved workspace and authorized synthetic fixtures; record originals, restore settings and reload; retain fixtures and record residual audit entries.
+C: Restore settings and fixture state, verify after reload; retain synthetic fixtures and record audit/history residue.

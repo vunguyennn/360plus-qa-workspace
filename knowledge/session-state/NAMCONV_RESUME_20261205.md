@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: retain Team fixtures; approved Dashboard Move pending UI
+
+2026-12-05 approximately 23:33 ICT. User explicitly approved Move without Archive of Smartphone 144114 from AI_QA_TEST_DEVSET_DEST_20261126 to AI_QA_TEST_NAM_1205_SUBSITE, generated name AI_QA_TEST_NAM_1205_SUBSITE_Smartphone, retain fixture and audit. Earlier pending approval is resolved. QA About 5.0.0.1251; ADO 164073/164112/164125/164126/164127/164128 all New. Dashboard list showed loading skeleton in two fresh visits, so no Move was attempted. Search restored to Vu Dashboard 1223 and confirmed after reload; no settings changed. Last confirmed fixture at source after cancellation, 23:29. Recheck source and Naming values before Move; do not infer persistence from preview.
+
+Offline revision: TC-175/176/177 Test Data and Cleanup now retain authorized synthetic fixtures, restore settings and fixture state, and record audit/history residue. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_RetainTeamFixtures_Partial.xlsx; patch NAMCONV_RetainTeamFixtures_20261205_revisions.txt; SHA-256 6F9B2EE6D121CD4526BEC81B9CDD0BBF2A2E2AF0DFE3C1152A94D43E345B09CB. Comparison: exactly six cells, columns 5 and 10 for 175/176/177; 1,577 cases, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. All Not Run. Partial; do not publish.
+
+Remaining: saved Dashboard Move/reload and audit; Main Map entry Q-028; Archive Q-023; semantic disposition across Settings/Audit/Device 021–202, Map Create/Edit 301–944 and downstream; Q-013/018/019/022–026/028–034/036–038, export and BA decisions; first-ever defaults if required (v41 was previously observed); restoration/residue and final release. Admin-only: nine role IDs removed, Q-021/Q-027/Q-035 out of scope. Historical Main Map extent unknown. Shared KB index/build log/ledger carry unrelated dirty work, not staged wholesale.
+
+**Next action:** Check usage and retry Dashboard loading when available. Recheck live build, applicable bug states, subject source and Naming settings; use Dashboard 8558 widget direct Move without Archive to the approved Subsite, verify preview, Save, reload by ID and verify name/scope; retain fixture and record audit/history residue, restore/reread view state, update only supported evidence/cases and checkpoint. Continue independent semantic review while UI is unavailable. Do not mark cases PASS based on probes.
+
 ## Continuation: fixture and search verified after cancellation
 
 2026-12-05 approximately 23:29 ICT. After the rejected Dashboard Move Save and Cancel, Manage Devices displayed Smartphone 144114 Active with its original AI_QA_TEST_NAMCONV_DASH_PHONE_20261205 name at AI_QA_TEST_DEVSET_DEST_20261126. Manage Devices search was restored to AI_QA_TEST_NAM20_CAMERA, reloaded and reread. Personal Dashboard 8558 and its Device Tracker widget remain retained; no notification or device command. Ledger updated, but the shared ledger has pre-existing unrelated changes and is not staged wholesale.
