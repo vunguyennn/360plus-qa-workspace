@@ -208,3 +208,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Continuation P-NAM-20261205-09
 
 Created and retained Site 28658 AI_QA_TEST_NAM_1205_SITE, Subsite 40529 AI_QA_TEST_NAM_1205_SUBSITE and Geofence 57713 AI_QA_TEST_NAM_1204_GF1. Subsite Geofence Create under Unique Off accepted a same-type name held in a different Project; preselected Subsite Access and reread new ID/name/access after reload. Same-Subsite duplicate and Unique On not yet probed. No settings changed. Site search Blank Site 3 and Subsite search Blank Subsite restored; Subsite Map Elements search empty. Pack, questions and ledger updated; audit not inspected. Round40 partial and P-09 evidence not yet applied; do not publish.
+
+## Continuation P-NAM-20261205-10
+
+Subsite 40529 Geofence Create under Unique Map On: same-type 57713 name disabled Next, red outline, no readable error after Tab/validation; unique replacement saved as 57714 AI_QA_TEST_NAM_1205_SUB_UNIQUE, both Geofence IDs and names reread after reload. Retained. Unique Map restored Off by Save/reload; all Naming baseline reread. Subsite Map Elements search empty, audit not inspected. Pack, questions and ledger updated; Round40 partial and P-09/10 evidence not yet applied; probe matrix and full semantic review incomplete.
