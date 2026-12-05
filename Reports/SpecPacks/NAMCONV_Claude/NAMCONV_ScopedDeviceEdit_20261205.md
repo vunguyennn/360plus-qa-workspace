@@ -1,0 +1,7 @@
+# NAMCONV scoped Smartphone Edit cases
+
+TC-085–088 use the observed Smartphone entry via Site, Subsite, Team and Project respectively. Site P-20261205-17, Subsite P-20261205-14 and Team P-20261205-03 saved and reread a unique name; Project P-20261204-11 established entry only. R16 supplies the expected edit outcome for the Project case. Each now records the subject/reference, scope, settings, explicit Save/reload and name/settings restoration. Entry-only Q-030 is resolved for this Smartphone representative; other types and roles are not directly established.
+
+TC-089–092 use the corresponding Smartphone entry and R16/CLAR-NAMCONV-039/040 for duplicate rejection. Site P-20261205-18 and Subsite P-20261205-15 directly observed disabled Save/red field; Team P-01/03 and Project P-11 establish entry but not the Unique On duplicate outcome. Q-013 feedback and exact live bug exclusions remain. All eight remain Not Run; fixtures and permissions require preparation.
+
+Validation: only eight IDs 085–092 changed; ordered 1,586 IDs unchanged and all Not Run, four duplicate cases retain Q-013/Need Verification, four unique-edit cases use documented + QA-derived. Validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Workbook SHA-256 13FEDB0AFFCDE2BEE51B0648BDACBB324874955924E3CC731E0441AAA2BC1D41. Partial; do not publish.

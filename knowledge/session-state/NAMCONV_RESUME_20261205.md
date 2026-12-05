@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: scoped Smartphone Edit cases
+
+2026-12-05 ICT. Revised TC-085–092 with Smartphone entry at Site, Subsite, Team and Project. Site/Subsite/Team unique Save/reload observed; Project P-20261204-11 established entry only, so Save is expectation from R16. Site/Subsite duplicate On observed; Team/Project duplicate On is derived and Q-013 plus exact live bug exclusions remain. Four unique cases documented + QA-derived, four duplicate cases Need Verification. Explicit fixture/entry, Save/reload and restoration added. No UI or case execution in this batch.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ScopedEdit_Review_Partial.xlsx`, SHA-256 `13FEDB0AFFCDE2BEE51B0648BDACBB324874955924E3CC731E0441AAA2BC1D41`. Patch `NAMCONV_ScopedDeviceEdit_20261205_revisions.txt`, evidence `NAMCONV_ScopedDeviceEdit_20261205.md`. Only IDs 085–092 changed; ordered 1,586 IDs and all Not Run, Q-013 retained for 089–092; 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial; do not publish. Usage before write 55% 5-hour, 49% weekly.
+
+Remaining work: all backlog lanes below apply; 085–092 now have scoped Smartphone design dispositions and 089–092 keep Q-013. Of the original 47 one-step candidates, 18 have been expanded (009–010, 061–062, 064–069, 085–092); 29 remain (070–084, 093–106). Other types, roles and fixture preparation remain. Q-031 Main Map, Q-028/Q-029/Q-023 Move, BA, reports, export, layout and final suite review/release are open. Historical Map extent remains unknown.
+
+**Next action:** From current ScopedEdit Review workbook expand and disposition the remaining single-step Move cases 070–084, preserving unconfirmed Main Map/Dashboard entry Q-028/Q-029 and true archive/collision dependencies. Then review 093–106, including export/role constraints. Before UI actions recheck live build, relevant bug states and fixture state; no case has been executed.
 ## Continuation: selected one-step cases
 
 2026-12-05 ICT. Revised TC-009, 010, 061–062 and 064–069 with explicit setup, observations, cleanup and open questions. TC-009/010/067 use prepared Portal configurations without changing Portal; 010 retains R8 and adds Q-010. 061/062 preserve BA intent and exact active-bug exclusions; 064–067 retain report/role/layout/label dependencies; 068/069 specify independent Save/reload/restore and audit residue, with documented + QA-derived basis. TC-063 was already multi-step and unchanged. No case executed or QA data changed.

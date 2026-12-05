@@ -1,0 +1,127 @@
+### TC-NAMCONV-085 | resolved
+K: Use an approved synthetic Smartphone subject in the target Site scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Site > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter a distinct unused AI_QA_TEST_ name and move focus away.
+S: 5. Click Save; reload and reread the subject name by ID.
+S: 6. Restore the original subject name and any changed Naming settings by Save, reload and reread.
+S: 7. Restore known view state, retain fixtures and record audit residue.
+E: 1. The unique name persists on the same subject ID after Save and reload; restoring the original name also persists.
+Z: Open Question(s): Q-030 => Open Question(s): fixture/access preparation; representative entry established as noted below.
+N: P-NAM-20261205-17/18, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site/Subsite/Team observations include unique-name Save/reload; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
+
+### TC-NAMCONV-086 | resolved
+K: Use an approved synthetic Smartphone subject in the target Subsite scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Subsite > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter a distinct unused AI_QA_TEST_ name and move focus away.
+S: 5. Click Save; reload and reread the subject name by ID.
+S: 6. Restore the original subject name and any changed Naming settings by Save, reload and reread.
+S: 7. Restore known view state, retain fixtures and record audit residue.
+E: 1. The unique name persists on the same subject ID after Save and reload; restoring the original name also persists.
+Z: Open Question(s): Q-030 => Open Question(s): fixture/access preparation; representative entry established as noted below.
+N: P-NAM-20261205-14/15, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site/Subsite/Team observations include unique-name Save/reload; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
+
+### TC-NAMCONV-087 | resolved
+K: Use an approved synthetic Smartphone subject in the target Team scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Team > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter a distinct unused AI_QA_TEST_ name and move focus away.
+S: 5. Click Save; reload and reread the subject name by ID.
+S: 6. Restore the original subject name and any changed Naming settings by Save, reload and reread.
+S: 7. Restore known view state, retain fixtures and record audit residue.
+E: 1. The unique name persists on the same subject ID after Save and reload; restoring the original name also persists.
+Z: Open Question(s): Q-030 => Open Question(s): fixture/access preparation; representative entry established as noted below.
+N: P-NAM-20261205-01/03, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site/Subsite/Team observations include unique-name Save/reload; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
+
+### TC-NAMCONV-088 | resolved
+K: Use an approved synthetic Smartphone subject in the target Project scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Project > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter a distinct unused AI_QA_TEST_ name and move focus away.
+S: 5. Click Save; reload and reread the subject name by ID.
+S: 6. Restore the original subject name and any changed Naming settings by Save, reload and reread.
+S: 7. Restore known view state, retain fixtures and record audit residue.
+E: 1. The unique name persists on the same subject ID after Save and reload; restoring the original name also persists.
+Z: Open Question(s): Q-030 => Open Question(s): fixture/access preparation; representative entry established as noted below.
+N: P-NAM-20261204-11, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site/Subsite/Team observations include unique-name Save/reload; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
+
+### TC-NAMCONV-089 | keep
+K: Use an approved synthetic Smartphone subject in the target Site scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Site > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter the reference Smartphone name and move focus away.
+S: 5. Record feedback and Save availability; if Save is enabled and no exact active bug is being reproduced, attempt Save and reload the subject by ID.
+S: 6. Compare subject and reference names after reload; retain fixtures.
+S: 7. Restore any changed Naming settings and known view state; Save where needed, reload and reread; record audit residue.
+E: 1. The duplicate name does not persist on the subject; the reference name remains unchanged.
+E: 2. NEEDS CLARIFICATION: Q-013 - confirm intended duplicate feedback and wording.
+Z: Open Question(s): Q-030 => Open Question(s): Q-013; verify exact active bug exclusions and fixture/access.
+N: R16 and CLAR-NAMCONV-039/040 define the expected rejection; verify live exact-bug scope before execution.
+N: P-NAM-20261205-17/18, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site and Subsite observations include same-type Smartphone duplicate rejection; Team source observes a unique-name edit only; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
+
+### TC-NAMCONV-090 | keep
+K: Use an approved synthetic Smartphone subject in the target Subsite scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Subsite > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter the reference Smartphone name and move focus away.
+S: 5. Record feedback and Save availability; if Save is enabled and no exact active bug is being reproduced, attempt Save and reload the subject by ID.
+S: 6. Compare subject and reference names after reload; retain fixtures.
+S: 7. Restore any changed Naming settings and known view state; Save where needed, reload and reread; record audit residue.
+E: 1. The duplicate name does not persist on the subject; the reference name remains unchanged.
+E: 2. NEEDS CLARIFICATION: Q-013 - confirm intended duplicate feedback and wording.
+Z: Open Question(s): Q-030 => Open Question(s): Q-013; verify exact active bug exclusions and fixture/access.
+N: R16 and CLAR-NAMCONV-039/040 define the expected rejection; verify live exact-bug scope before execution.
+N: P-NAM-20261205-14/15, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site and Subsite observations include same-type Smartphone duplicate rejection; Team source observes a unique-name edit only; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
+
+### TC-NAMCONV-091 | keep
+K: Use an approved synthetic Smartphone subject in the target Team scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Team > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter the reference Smartphone name and move focus away.
+S: 5. Record feedback and Save availability; if Save is enabled and no exact active bug is being reproduced, attempt Save and reload the subject by ID.
+S: 6. Compare subject and reference names after reload; retain fixtures.
+S: 7. Restore any changed Naming settings and known view state; Save where needed, reload and reread; record audit residue.
+E: 1. The duplicate name does not persist on the subject; the reference name remains unchanged.
+E: 2. NEEDS CLARIFICATION: Q-013 - confirm intended duplicate feedback and wording.
+Z: Open Question(s): Q-030 => Open Question(s): Q-013; verify exact active bug exclusions and fixture/access.
+N: R16 and CLAR-NAMCONV-039/040 define the expected rejection; verify live exact-bug scope before execution.
+N: P-NAM-20261205-01/03, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site and Subsite observations include same-type Smartphone duplicate rejection; Team source observes a unique-name edit only; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
+
+### TC-NAMCONV-092 | keep
+K: Use an approved synthetic Smartphone subject in the target Project scope and an approved same-scope Smartphone reference; record IDs, names and original Naming settings.
+U: Retain approved fixtures and restore changed name, Naming settings and known view state by Save/reload/reread; record audit residue.
+S: 1. Record the synthetic subject and reference IDs, original names, access scope, known view state and original Naming settings.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread the switch and settings.
+S: 3. Open the target Project > Devices and open the Smartphone subject by ID.
+S: 4. In Overview > Device Details enter the reference Smartphone name and move focus away.
+S: 5. Record feedback and Save availability; if Save is enabled and no exact active bug is being reproduced, attempt Save and reload the subject by ID.
+S: 6. Compare subject and reference names after reload; retain fixtures.
+S: 7. Restore any changed Naming settings and known view state; Save where needed, reload and reread; record audit residue.
+E: 1. The duplicate name does not persist on the subject; the reference name remains unchanged.
+E: 2. NEEDS CLARIFICATION: Q-013 - confirm intended duplicate feedback and wording.
+Z: Open Question(s): Q-030 => Open Question(s): Q-013; verify exact active bug exclusions and fixture/access.
+N: R16 and CLAR-NAMCONV-039/040 define the expected rejection; verify live exact-bug scope before execution.
+N: P-NAM-20261204-11, build 5.0.0.1251 for Dec 5 sources and 5.0.0.1250 for the Dec 4 Project source. Site and Subsite observations include same-type Smartphone duplicate rejection; Team source observes a unique-name edit only; Project source establishes entry only. Other types and roles are not directly established. This case is Not Run.
+C: Restore changed name and settings by Save/reload/reread; restore known view state, retain fixtures and record audit residue.
