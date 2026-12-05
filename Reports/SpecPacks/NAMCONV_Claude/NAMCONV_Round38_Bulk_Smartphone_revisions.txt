@@ -1,0 +1,28 @@
+### TC-NAMCONV-1466 | keep
+K: Prepare two synthetic Smartphones in the same source Project and a distinct authorized destination; record IDs, original names and states.
+U: Retain probe-created fixtures, record their final locations and audit residue, and restore all changed settings and remembered search by Save/reload.
+S: 1. Record both Smartphone IDs, names, statuses, source Project, destination and original Naming settings.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved On, Parts Project/Subsite / Model / Not Used; Save, reload and reread.
+S: 3. Open Manage > Devices, select both Smartphones by ID and open Bulk Move.
+S: 4. Select Move without archiving, click Next and select the prepared destination.
+S: 5. Record displayed controls, generated values and whether Save becomes enabled after the destination loads.
+S: 6. If Save is enabled, save, reload the list and compare each original ID, name, status and destination; if disabled, record NOT TESTED and the observed state without claiming a move.
+S: 7. Restore original settings and remembered search, Save where applicable, reload and reread; retain fixtures and record final locations and audit residue.
+E: 1. NEEDS CLARIFICATION: Q-037 - the expected Rename On bulk behavior and save availability for two Smartphones under Unique On require confirmation.
+N: P-NAM-20261204-16 attempted this Manage Smartphone no-archive combination twice; Save stayed disabled and no move was made, cause unknown. P-NAM14 observed a different Archive/Unique Off combination; neither establishes a successful result for this case. This case remains Not Run.
+Z: Entry and fixture availability: Manage > Devices / Smartphone must be verified; if unavailable, record NOT TESTED. Existing probe evidence is limited to Camera in Manage; do not assume it applies to other types or entry points. => Manage bulk Smartphone entry was observed in P-NAM-20261204-16; successful Save in this combination remains unverified.
+C: Restore original Naming settings and search; retain fixtures, record final locations and audit residue.
+
+### TC-NAMCONV-1467 | keep
+K: Prepare two synthetic Smartphones in the same source Project and a distinct authorized destination; record IDs, original names and states.
+U: Retain probe-created fixtures, record their final locations and audit residue, and restore all changed settings and remembered search by Save/reload.
+S: 1. Record both Smartphone IDs, names, statuses, source Project, destination and original Naming settings.
+S: 2. Set Require Unique Device Names On and Rename Device When Moved Off; Save, reload and reread.
+S: 3. Open Manage > Devices, select both Smartphones by ID and open Bulk Move.
+S: 4. Select Move without archiving, click Next and select the prepared destination.
+S: 5. Save; reload the list and compare each original ID, name, status and destination.
+S: 6. Restore original settings and remembered search, Save where applicable, reload and reread; retain fixtures and record final locations and audit residue.
+E: 1. After the bulk Move without Archive completes and the list reloads, each selected original ID is Active at the destination with its own original name.
+N: P-NAM-20261204-17 directly observed this Smartphone / Manage / Rename Off / Unique On / no-archive scenario with two IDs after reload. This case remains Not Run.
+Z: Entry and fixture availability: Manage > Devices / Smartphone must be verified; if unavailable, record NOT TESTED. P-NAM-20261204-17 establishes the matching Smartphone scenario in Manage; the corresponding other-type expectation is derived, not executed. => Manage bulk Smartphone entry and this configuration were observed in P-NAM-20261204-17.
+C: Restore original Naming settings and search; retain fixtures, record final locations and audit residue.
