@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Unique Off duplicate restoration
+
+2026-12-05 ICT. Offline safety pass for 54 Device Create/Move Unique Off duplicate cases in 107–122, 203–298 and 1450–1586. If Unique originally On, case setup requires a safe unique rename of the current-run subject while Off; after duplicate verification, Save/reload/reread that unique rename before restoring On. If not feasible, block before duplicate setup; if restoration fails, record unresolved state rather than claim success. Fixtures are retained and audit residue documented; Q-012 remains. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_UniqueOffRestore_Partial.xlsx, SHA-256 CB80A63ACD5574B0D6567E32DEC0257C8E2D9B6779FE8713E1B86AB575A12FD9; patch NAMCONV_UniqueOffRestore_20261205_revisions.txt. Compared to prior: 108 changed cells in Steps/Note of exactly 54 selected rows; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain. Check other Unique Off duplicate cases (including Map Create/Edit and single-step suite) for safe restoration before original Unique On and retained fixtures. Full semantic disposition, fresh workspace, Q-013/018/019/022–038, Dashboard saved Move, role/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Inspect other Unique Off duplicate cases, especially Map Create/Edit, for retained collision when restoring an originally On switch; add safe unique rename or prepared Off baseline where appropriate, preserve Q and exact evidence. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Device duplicate safety 034–040
 
 2026-12-05 ICT. Offline writing pass adds authorized current-run fixtures and exact live active-bug exclusions to 034–037 and 039–040. TC-038 now requires original Unique Device Off or blocks when retained duplicates would make restoring On depend on unresolved Q-012; records retained IDs and residue. Local ADO dossier 134538 describes an edit of an existing duplicate after re-enabling, not the switch alone; its historical state must be rechecked live before execution. Expected and verification flags unchanged; no UI or execution.

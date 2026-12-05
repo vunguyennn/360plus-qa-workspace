@@ -1,0 +1,540 @@
+### TC-NAMCONV-110 | resolved
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Camera reference in the intended scope; record its ID and name. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Camera; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-114 | resolved
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartphone reference in the intended scope; record its ID and name. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartphone; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-118 | resolved
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartwatch reference in the intended scope; record its ID and name. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartwatch; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-122 | resolved
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Tracker reference in the intended scope; record its ID and name. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Tracker; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-206 | resolved
+S: 1. Identify an authorized synthetic Camera subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Move without archiving and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and find the subject by its original ID and reference by its ID; compare their names, status and scope.
+S: 8. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-210 | keep
+S: 1. Identify an authorized synthetic Camera subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Archive, record the offered Archive Name, complete its confirmation and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 8. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-214 | resolved
+S: 1. Identify an authorized synthetic Smartphone subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Move without archiving and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and find the subject by its original ID and reference by its ID; compare their names, status and scope.
+S: 8. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-218 | keep
+S: 1. Identify an authorized synthetic Smartphone subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Archive, record the offered Archive Name, complete its confirmation and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 8. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-222 | resolved
+S: 1. Identify an authorized synthetic Smartwatch subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Move without archiving and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and find the subject by its original ID and reference by its ID; compare their names, status and scope.
+S: 8. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-226 | keep
+S: 1. Identify an authorized synthetic Smartwatch subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Archive, record the offered Archive Name, complete its confirmation and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 8. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-230 | resolved
+S: 1. Identify an authorized synthetic Tracker subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Move without archiving and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and find the subject by its original ID and reference by its ID; compare their names, status and scope.
+S: 8. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-234 | keep
+S: 1. Identify an authorized synthetic Tracker subject and reference, record their IDs and names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and the original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; choose Archive, record the offered Archive Name, complete its confirmation and continue to Access.
+S: 4. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 5. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 6. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 7. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 8. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-238 | keep
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-242 | keep
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-246 | keep
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-250 | keep
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-254 | keep
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-258 | keep
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-262 | keep
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-266 | keep
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. Locate the subject on Main Map and attempt its single Move entry. If the subject or entry is unavailable, record BLOCKED under Q-028; do not substitute another entry.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-270 | keep
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-274 | keep
+S: 1. Identify an authorized synthetic Camera subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-278 | keep
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-282 | keep
+S: 1. Identify an authorized synthetic Smartphone subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-286 | keep
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-290 | keep
+S: 1. Identify an authorized synthetic Smartwatch subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-294 | keep
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Move without archiving and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and find the subject by original ID and reference by its ID; compare names, status and scope.
+S: 9. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-298 | keep
+S: 1. Identify an authorized synthetic Tracker subject and reference; record IDs, names, source and destination, original Naming and Devices settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Device Names Off and Rename Device When Moved Off as separate saves if needed; reload and reread both switches and original Parts. Check exact active bug exclusions before proceeding.
+S: 3. From the Dashboard Device Tracker for the subject, open Quick Actions > Manage Device > Overview access Actions Menu > Move. If the subject or entry is unavailable, record BLOCKED under Q-029; do not substitute Manage list.
+S: 4. Choose Archive, record the offered Archive Name, complete its confirmation and continue to Access when available.
+S: 5. Select the destination first and wait for Access to finish loading; record Target and the displayed Device Name.
+S: 6. Enter the reference name after selecting the destination; blur and record validation and Save availability.
+S: 7. When allowed and enabled, Save the Move and wait for completion; otherwise record the actual blocker without claiming persistence.
+S: 8. Reload and locate the destination Active record; record its ID and compare it with the original subject ID. Find the reference by ID and compare names, status and scope.
+S: 9. Locate any source Archived copy, record its ID and name separately from the original subject, and retain the records; compare archive naming only against the clarified rule.
+S: 10. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore any changed settings and known view state; Save as needed, reload and reread each original value. Retain fixtures and record archive, audit and history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1451 | keep
+S: 1. Prepare authorized synthetic subject and reference devices and destination so the configured Parts generate the reference name; record IDs, names, scope, original settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On, the required Parts and Unique Off using separate saves as needed; reload and reread. Check exact active bug exclusions.
+S: 3. Open single Move without Archive, choose the destination first and wait for the generated name; confirm it equals the reference without manual editing.
+S: 4. If permitted and Save is enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the actual blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1453 | keep
+S: 1. Prepare authorized synthetic subject and Active reference in the destination; record IDs, names, scopes, original settings and known view state. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; reload and reread. Check exact active bug exclusions.
+S: 3. Open single Move without Archive, select the destination first, enter the reference name manually and blur.
+S: 4. If permitted and Save is enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the actual blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1463 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination and wait. Verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1465 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1474 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination and wait. Verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1476 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1485 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination and wait. Verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1487 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1496 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination and wait. Verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1498 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Devices single Move without Archive; choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare the original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1507 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1509 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1518 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1520 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1529 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1531 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1540 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1542 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Main Map single Move entry without Archive; if unavailable record BLOCKED under Q-028. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1551 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1553 | keep
+S: 1. Prepare authorized current-run synthetic Camera subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1562 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1564 | keep
+S: 1. Prepare authorized current-run synthetic Smartphone subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1573 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1575 | keep
+S: 1. Prepare authorized current-run synthetic Smartwatch subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1584 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename On and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination and wait; verify the generated name equals the Active reference without manually editing it.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
+### TC-NAMCONV-1586 | keep
+S: 1. Prepare authorized current-run synthetic Tracker subjects and reference as needed and destination; record IDs, names, scope, original settings and known view state. If the required fixture is unavailable, record BLOCKED. Before creating a duplicate, verify the current-run subject can be safely renamed to a unique value while Unique is Off if the original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Rename Off and Unique Off using separate saves as needed; configure the Parts for the case if Rename On, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Dashboard Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move without Archive; if unavailable record BLOCKED under Q-029. Choose destination first, enter the Active reference name manually and blur.
+S: 4. If permitted and Save enabled, Save, reload and compare original subject and reference IDs and names; otherwise record the blocker.
+S: 5. Before restoring an originally On Unique Device switch, rename the current-run duplicate subject to a distinct unused name while Unique is Off, Save, reload and verify both IDs; if the unique rename fails, record the unresolved state and do not claim restoration. Once safe, restore changed settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+N: Q-012: if the original Unique Device setting was On, remove the test-created name collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not a test execution.
+
