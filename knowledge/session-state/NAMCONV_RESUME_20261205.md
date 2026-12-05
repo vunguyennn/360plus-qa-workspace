@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Settings cases 011–020
+
+2026-12-05 ICT. Offline writing pass for ten settings cases: 011 captures and restores Require Fixed Asset ID and Naming settings; 012–019 explicitly open the panel, expose required Parts, inspect preview and cancel/reread; 020 saves repeated Parts and restores original switches/Parts by Save/reload/reread. Target/Fixed Asset option availability, Q-010/Q-004 and authorization remain; Expected and flags unchanged. No UI or case execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Settings011_020_Partial.xlsx, SHA-256 1DF579544C8B205CF2695C77D3DD15E8863EC473E041CBC90030BB3A492DF5A0; patch NAMCONV_Settings011_020_20261205_revisions.txt. Against previous: 20 changed cells only in Steps/Note of 011–020; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain; 021–106 settings/audit/downstream and 139–202 scoped Device Edit still need full semantic review, as do Map Edit 557–944 and previous writing passes. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restoration/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 021–106 settings/audit/downstream and 139–202/557–944 remaining dispositions; use earlier evidence and compare actual setup, restore and blocker scope. Check usage and current build/bugs/fixtures before UI.
+
 ## Continuation: downstream cases 949–960
 
 2026-12-05 ICT. Offline writing pass for 12 Subsite/Map/Control Panel, Rules/Reports/Audit and restricted-role cases. Added verified synthetic subject/reference IDs, actual scope/reference and permission feasibility, no notifications, explicit Save/reload and restore/reread of subject/settings/view, retention and audit/history residue. No assumption that identical Control Panel rows expose stable IDs or that historical surfaces use current name. Q-033/034/035 and Expected remain open. No UI or execution.

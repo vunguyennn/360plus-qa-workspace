@@ -1,0 +1,76 @@
+### TC-NAMCONV-011 | keep
+S: 1. In an authorized Targets-enabled workspace record Require Fixed Asset ID, all Naming settings and known view state; if the capability or permission is unavailable, record BLOCKED.
+S: 2. Set Require Fixed Asset ID Off only if needed, Save, reload and reread. Open Settings > General > Naming Convention and turn Rename On without saving if necessary.
+S: 3. Open Part 1 and inspect whether Fixed Asset ID is offered; record the result and retain Q-010 for BA intent.
+S: 4. Cancel unsaved Naming edits; restore Require Fixed Asset ID and any changed settings by Save, reload and reread, then restore known view state and record audit residue.
+C: Cancel unsaved edits; restore changed settings and view by Save/reload/reread; record audit residue.
+
+### TC-NAMCONV-012 | resolved
+S: 1. Open Settings > General > Naming Convention; record the original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; establish the preceding Parts needed to expose Part 1.
+S: 3. Select IMEI/Serial at Part 1; if the option or permission is unavailable, record BLOCKED and the workspace configuration.
+S: 4. Record selected Parts and inspect Default Device Naming against their displayed order and separators.
+S: 5. Cancel the unsaved changes, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-013 | resolved
+S: 1. Open Settings > General > Naming Convention; record the original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; establish the preceding Parts needed to expose Part 1.
+S: 3. Select Model at Part 1; if the option or permission is unavailable, record BLOCKED and the workspace configuration.
+S: 4. Record selected Parts and inspect Default Device Naming against their displayed order and separators.
+S: 5. Cancel the unsaved changes, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-014 | resolved
+S: 1. Open Settings > General > Naming Convention; record the original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; establish the preceding Parts needed to expose Part 1.
+S: 3. Select Project/Subsite at Part 1; if the option or permission is unavailable, record BLOCKED and the workspace configuration.
+S: 4. Record selected Parts and inspect Default Device Naming against their displayed order and separators.
+S: 5. Cancel the unsaved changes, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-015 | resolved
+S: 1. Open Settings > General > Naming Convention; record the original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; establish the preceding Parts needed to expose Part 1.
+S: 3. Select Fixed Asset ID at Part 1; if the option or permission is unavailable, record BLOCKED and the workspace configuration.
+S: 4. Record selected Parts and inspect Default Device Naming against their displayed order and separators.
+S: 5. Cancel the unsaved changes, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-016 | resolved
+S: 1. Open Settings > General > Naming Convention; record the original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; establish the preceding Parts needed to expose Part 1.
+S: 3. Select Target Singular at Part 1; if the option or permission is unavailable, record BLOCKED and the workspace configuration.
+S: 4. Record selected Parts and inspect Default Device Naming against their displayed order and separators.
+S: 5. Cancel the unsaved changes, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-017 | resolved
+S: 1. Open Settings > General > Naming Convention; record the original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; establish the preceding Parts needed to expose Part 2.
+S: 3. Select Model at Part 2; if the option or permission is unavailable, record BLOCKED and the workspace configuration.
+S: 4. Record selected Parts and inspect Default Device Naming against their displayed order and separators.
+S: 5. Cancel the unsaved changes, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-018 | resolved
+S: 1. Open Settings > General > Naming Convention; record the original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; establish the preceding Parts needed to expose Part 3.
+S: 3. Select IMEI/Serial at Part 3; if the option or permission is unavailable, record BLOCKED and the workspace configuration.
+S: 4. Record selected Parts and inspect Default Device Naming against their displayed order and separators.
+S: 5. Cancel the unsaved changes, reload and reread the original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-019 | resolved
+S: 1. Open Settings > General > Naming Convention; record original switches, Parts, preview and known view state.
+S: 2. Turn Rename On without saving if needed; select Model, Project/Subsite and IMEI/Serial for Parts 1, 2 and 3 respectively.
+S: 3. Read the complete Default Device Naming preview and compare its order and separators.
+S: 4. Cancel unsaved changes, reload and reread original settings; restore known view state.
+C: Cancel unsaved edits, reload and reread original settings; restore known view state.
+
+### TC-NAMCONV-020 | keep
+S: 1. Open Settings > General > Naming Convention and record original switches, all Parts, preview and known view state.
+S: 2. Turn Rename On and select Model in Parts 1, 2 and 3; inspect the preview and Save only if authorized.
+S: 3. Reload and reopen Naming Convention; reread all Parts and the preview, keeping Q-004 BA intent open.
+S: 4. Restore all original settings by Save, reload and reread; restore known view state and record audit residue.
+C: Restore original settings and known view state by Save/reload/reread; record audit residue.
