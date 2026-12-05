@@ -1,5 +1,17 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: admin-only scope and v41 defaults
+
+2026-12-05 approximately 23:16–23:18 ICT. User directed removal of role cases and workspace-admin-only coverage; user supplied vublankv41 for factory-default inquiry. Removed exactly nine IDs 065, 105–106, 299–300, 959–960, 1443–1444 and five now-empty role group rows; remaining IDs are unchanged and in order. Q-021/Q-027/Q-035 are OUT OF SCOPE for this suite, not answered or passed. Spec Pack scope and Open Questions updated. User no longer needs to prepare restricted accounts.
+
+QA About 5.0.0.1251; v41 About 5.0.0.1251. In user-designated v41, P-NAM-20261205-22 reread Unique Device On, Rename Off, Unique Map On; locally enabling Rename displayed Part 1 Not Used with later Parts/preview hidden. Cancel returned Rename Off and both Unique switches remained On; no Save, data creation or notification. This workspace was previously observed in B5, including an unsaved first-enable interaction: the new read is a repeat observation, not proof of a first-ever interaction. Temporary tabs closed. TC-002/003 retain first-use prerequisites and remain Not Run; notes reference v41 observation. Build log is shared and already had unrelated modifications; the new QA/v41 lines are recorded there but not staged as part of this batch.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_AdminOnly_Defaults_Partial.xlsx, SHA-256 5709166928B95831F8488920EEC716FC6E1A46A5FC3565024246CF7974DA1794; revision NAMCONV_AdminOnly_Defaults_20261205_revisions.txt. Compared to Audit958 Partial: exactly nine role IDs removed; remaining IDs ordered unchanged, only Test Data/Note of 002/003 changed; no remaining role-specific title, data, steps or Expected detected in targeted text scan. 1,577 Not Run, 101 groups, 173 smoke, 1,271 Need Verification, 39/39 structural checks. Partial, do not publish.
+
+Remaining: all non-role backlog lanes in prior checkpoints remain: semantic disposition and setup, Q-013/018/019/022–026/028–034/036–038, Main Map and Dashboard saved Move, archive, downstream and export, BA decisions, restore/residue and final release. First-ever defaults need genuinely untouched state if required; v41 supplies the previously observed first-use B5 and this later reread, not a new first-use execution. Historical Main Map extent remains unknown. KB_Headings.tsv and QA_Build_Version.md have pre-existing unrelated changes and remain unstaged.
+
+**Next action:** Continue from AdminOnly Defaults workbook and preserve the nine deliberate ID gaps and admin-only scope. Review remaining semantic and safe Dashboard Move prerequisites, recheck live exact bug states and current-run fixture before UI. Incorporate P-22 only at its actual observation depth; do not mark 002/003 or any case PASS. Do not request restricted accounts or reintroduce role cases.
+
 ## Continuation: Audit case 958
 
 2026-12-05 ICT. Offline correction: TC-958 no longer requires a pre-existing Audit association; it records time and subject, saves a unique rename, then looks for the corresponding Edit Record. Q-034 remains open for actual supported audit fields and behavior; restore subject/settings/filters and record residue. No UI or execution.

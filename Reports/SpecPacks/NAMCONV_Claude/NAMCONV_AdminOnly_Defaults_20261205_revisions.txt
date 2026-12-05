@@ -1,0 +1,7 @@
+### TC-NAMCONV-002 | resolved
+K: User-designated vublankv41 workspace, Naming Convention previously read but not saved as recorded in the Spec Pack; the user identified it for this factory-default check. Record workspace, account and build; do not infer untouched status for other workspaces.
+N: P-NAM-20261205-22 reread Unique Device On, Rename Off and Unique Map On on v41 build 5.0.0.1251; this is a later observation, not a first-ever interaction. This case remains Not Run.
+
+### TC-NAMCONV-003 | resolved
+K: User-designated vublankv41 workspace, Naming Convention previously read and locally enabled without Save as recorded in B5; record workspace, account and build.
+N: P-NAM-20261205-22 reread Rename Off, then locally enabled it: Part 1 Not Used, later Parts and preview hidden; Cancel restored Off. This is a repeated unsaved observation, not proof of a first-ever interaction or case execution.

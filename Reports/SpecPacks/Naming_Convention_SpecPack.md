@@ -59,6 +59,8 @@ Tag: `[UI 1240]` đã thấy · `[UI 1224]` thấy ở build cũ (pack Devices) 
 Trạng thái bug lấy từ index ADO lần sync gần nhất (đều Closed, trừ 134538 New); **đọc lại live trước khi loại trừ hoặc báo bug**.
 
 ## 0. Scope
+
+**2026-12-05 user direction:** Test-case suite covers workspace admin only. Restricted-role/permission cases are out of scope; Q21, Q27 and Q35 remain unanswered, not passed. Removed TC-065, 105–106, 299–300, 959–960 and 1443–1444 from the working suite without renumbering remaining IDs.
 - Panel **Naming Convention** trong Settings > General: 3 switch (Require Unique Device Names, Rename Device When Moved, Require Unique Map Element Names), 3 select Default Name Part 1-3, ô chỉ đọc Default Device Naming, Save/Cancel.
 - Các nơi dùng setting: kiểm tra tên trùng khi tạo/sửa device (mọi loại) và map element (mọi loại), tên mặc định ở Move Device, Audit Record Management, phụ thuộc Portal Targets và Settings > Devices (Fixed Asset ID).
 - Workspace types: Plus, Protect, Track, Collect, AFP [REQ ADO 139874]; SRA "will check" [REQ ADO 134351]; QASRA không có panel này [UI 1224, pack Devices B63].
@@ -119,7 +121,7 @@ Chuỗi i18n gốc (`/assets/i18n/settings/general/en.json`, khóa `namingConven
 | S11 | Reports (History, Events, Common Stops) | Tên device mặc định | NOT PROBED | 141064 | G |
 | S12 | Workspace types | QASRA không có panel [UI 1224]; Track/Collect/AFP/Protect | **Ngoài phạm vi** (user 2026-11-30: chỉ làm 360 Plus) | — | — |
 | S13 | Localization | Chuỗi dịch fr/ar | **Đã probe vòng 4** (i18n tĩnh, B42): fr, ar đủ khoá và đã dịch; không có es/de/vi. Hiển thị UI khi đổi ngôn ngữ user: NOT PROBED (đổi Preferences của tài khoản) | 141382, 141624 | I |
-| S14 | Security Roles / người không có quyền Settings | Ai sửa được panel | NOT PROBED | — | I |
+| S14 | Security Roles / người không có quyền Settings | Ai sửa được panel | OUT OF SCOPE for admin-only suite; NOT PROBED | — | — |
 
 ### 2C. Vị trí bổ sung từ đối chiếu Settings > Devices (2026-12-03)
 
@@ -134,13 +136,13 @@ Các vị trí dưới đây là **coverage candidates**, đối chiếu `Device
 | S19 | Manage > Devices list and candidate CSV/Excel/JSON export | P-20261205-02/05: Team list displayed Smartphone ID/name and destination after Move/reload; no Naming export examined | Q-024 remains open for Manage list timing, format availability, exported name field and schema; do not assume JSON exists |
 | S20 | Smart Search và Map label | NOT PROBED sau Rename/Move; Devices S13 quan sát tìm theo tên | Tìm tên mới, hiển thị trên Map; Q25 cho xử lý tên cũ và thời gian cập nhật |
 | S21 | Alert Detail > Device Info | NOT PROBED; Devices S13 nêu surface, không có alert test | Kiểm tra tên sau Rename/Move; Q26 cho tên lịch sử/snapshot |
-| S22 | Security Roles > Devices > Actions > Move / Edit | NOT PROBED với Naming Convention; Devices S8 ghi Move độc lập Edit | Role có Move không Edit và role không Move tại các entry point; Q27 xác nhận chính sách tên và quyền |
+| S22 | Security Roles > Devices > Actions > Move / Edit | OUT OF SCOPE for admin-only suite; NOT PROBED with Naming Convention | Q27 retained historically without a role verdict |
 
 Q23: **PARTIAL observation; intent OPEN.** P-ARCH12 recorded one manually named Manage Smartphone Archive Move with original ID Active at destination and new ID Archived at source; generated names, Rename Off and other scopes remain open.
 Q24: **PARTIAL list observation; export OPEN.** P-20261205-02/05 reread the Team Smartphone ID/name after Move; required export formats, field and timing have not been verified.
 Q25: Smart Search và Map cập nhật tên mới khi nào; tên cũ có còn tìm được không? **OPEN**.
 Q26: Alert cũ và Reports lịch sử hiển thị snapshot hay tên hiện tại sau Rename/Move? **OPEN**.
-Q27: Role có Move nhưng không Edit được đổi Device Name khi Move không; role không Move thấy gì? **OPEN**.
+Q27: Role có Move nhưng không Edit được đổi Device Name khi Move không; role không Move thấy gì? **OUT OF SCOPE** for admin-only suite; no permission verdict.
 Q28: Map Move có khả dụng cho từng loại device trong phạm vi và dùng cùng quy tắc tên/kiểm tra trùng của single Move không? **OPEN**.
 Q29: **PARTIAL.** P-NAM-20261205-20/21 observed Dashboard Smartphone Move entry and destination-change preview only; toggle combinations, validation and Save/reload remain OPEN.
 Q30: **PARTIAL.** Smartphone edit entry observed Site P-20261205-17/18, Subsite P-14/15/16, Team P-01/03/04 and Project P-20261204-11. Unique Save/reload at Site/Subsite/Team, Project entry only; duplicate On at Site/Subsite, other cases and roles remain open.
@@ -155,7 +157,7 @@ Q31: **PARTIAL.** Manage/Project/Subsite Geofence Create/Edit and Main Map Creat
 Q32: Annotation có tên chỉnh sửa được và chịu Require Unique Map Element Names tại những entry nào? **OPEN**.
 Q33: **PARTIAL.** P-NAM-20261204-21/22/23 observed four duplicate-name Control Panel rows, a Smart Search no-result and five matching IDs in Manage list search; P-NAM-20261205-11 observed two duplicate IDs in the Subsite list. Search scope, differing counts, map labels, refresh and intended behavior remain OPEN; no defect verdict.
 Q34: Rules/Reports và Audit hiển thị tên hiện tại hay snapshot; Audit cần các field nào? **OPEN**.
-Q35: Quyền Create/Edit Map Elements có ảnh hưởng khả năng Save tại từng entry như thế nào? **OPEN**.
+Q35: Quyền Create/Edit Map Elements có ảnh hưởng khả năng Save tại từng entry như thế nào? **OUT OF SCOPE** for admin-only suite; no permission verdict.
 
 ### 2E. Rename Device When Moved — ma trận Round 5
 
@@ -563,3 +565,8 @@ QA build 5.0.0.1251, 2026-12-05 approximately 22:18–22:20 ICT. In the existing
 ### P-NAM-20261205-21 — Dashboard Smartphone destination preview
 
 QA build 5.0.0.1251, 2026-12-05 around 22:28 ICT. In Dashboard 8002 Device Tracker, Quick Actions > Manage Device > Overview access Actions Menu > Move, select Move without archiving and Next. The existing non-synthetic Smartphone initially showed current Project and a Project_Smartphone Device Name. Selecting the existing AI_QA_TEST_DEVSET_DEST_20261126 destination changed the displayed Device Name to AI_QA_TEST_DEVSET_DEST_20261126_Smartphone. Cancelled the wizard and closed the modal and temporary tab; no Save, device move, notification, command or setting change. Naming switches and Parts were not reread. This observes preview only for this device and destination, not persistence, validation, other types or settings; Q-029 remains partial. Historical Main Map extent remains unknown.
+
+
+### P-NAM-20261205-22 — v41 default-state reread
+
+2026-12-05 approximately 23:17 ICT, user-designated v41 workspace, build 5.0.0.1251, Vu Nguyen Testing User 23: Naming Convention showed Require Unique Device Names On, Rename Device When Moved Off and Require Unique Map Element Names On. Locally enabling Rename without Save showed Part 1 Not Used; Part 2, Part 3 and Default Device Naming were not displayed. Cancel returned Rename to Off; both Unique switches remained On. Panel and temporary tab closed; no Save or data creation. Earlier B5 had already observed an unsaved first-enable flow on this workspace, so this is a repeat observation, not proof of a first-ever interaction. The test cases remain Not Run.
