@@ -1,0 +1,10 @@
+### TC-NAMCONV-061 | keep
+Z: 2. Set Require Unique Device Names and Require Unique Map Element Names On; Save if changed, reload and reread. => 2. Before enabling either originally Off Unique switch, verify that enabling and restoring both original switch states are safe in the approved workspace; otherwise record BLOCKED before changing settings. Set Require Unique Device Names and Require Unique Map Element Names On; Save if changed, reload and reread.
+
+### TC-NAMCONV-062 | keep
+Z: 2. Set the relevant Unique switch On, Save if changed, reload and reread. => 2. Before enabling either relevant Unique switch that was originally Off, verify that enabling and restoring its original state are safe in the approved workspace; otherwise record BLOCKED before changing settings. Set the relevant Unique switch On, Save if changed, reload and reread.
+
+### TC-NAMCONV-063 | keep
+Z: 2. Set Require Unique Map Element Names Off, Save if changed, reload and reread. => 2. If Unique Map was originally On, first verify that the new fixture can safely be renamed to a distinct unused name while Off and that the original setting can then be restored; otherwise record BLOCKED before changing settings or creating duplicates. Set Require Unique Map Element Names Off, Save if changed, reload and reread.
+Z: 6. Restore the original filter selections, known map view and Naming settings; Save where changed, reload and reread; retain fixtures and record audit residue. => 6. If Unique Map was originally On, rename one test-created fixture to a distinct unused name while Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not assume restoring On is safe. Once safe, restore the original filter selections, known map view and Naming settings; Save where changed, reload and reread; retain fixtures and record audit residue.
+Z: Cleanup: Restore original settings and known Control Panel/map state; retain fixtures and record audit residue. => Cleanup: Remove the test-created collision by verified unique rename before restoring originally On settings; restore known Control Panel/map state, retain fixtures and record audit residue.
