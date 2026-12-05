@@ -1,0 +1,73 @@
+### TC-NAMCONV-099 | keep
+K: Use an approved synthetic device and a distinct unused name; record its ID, original name and Smart Search state.
+S: 1. Record the synthetic device ID, original name and known Smart Search state.
+S: 2. Rename the device to a distinct unused AI_QA_TEST_ name, Save, reload and reread the same ID.
+S: 3. Search the new name in Smart Search and record result identity and observed timing.
+S: 4. Search the old name and record whether the same ID appears and the observed timing.
+S: 5. Restore the original name by Save, reload and reread; restore known search state, retain fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-025 - define indexing delay and whether the old name remains searchable; record each observed result without assuming an indexing rule.
+C: Restore original name and known search state, reread after reload; retain fixture and record audit residue.
+N: A missing search result has an unestablished cause unless independently verified; do not report it as a defect by itself.
+
+### TC-NAMCONV-100 | keep
+K: Use an approved map-visible synthetic device and distinct unused name; record ID, original name and known map view state.
+S: 1. Record the subject ID, original name and known Main Map view state.
+S: 2. Rename the device to a distinct unused AI_QA_TEST_ name, Save, reload and reread the same ID.
+S: 3. Open Main Map and locate the same device; record its displayed label and observed refresh timing.
+S: 4. Restore the original name by Save, reload and reread; restore known map view where possible, retain fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-025 - define the required map label and refresh timing; if the device cannot be located, record NOT TESTED and its observed limitation.
+C: Restore original name and known map view, reread the name after reload; retain fixture and report any view state not restored.
+
+### TC-NAMCONV-101 | keep
+K: Use an approved synthetic device with an existing accessible alert; record device and alert IDs, original name and observed alert Device Info. Do not send a notification.
+S: 1. Record subject ID, original name, existing alert ID and the old alert Device Info name.
+S: 2. Rename the subject to a distinct unused AI_QA_TEST_ name, Save, reload and reread the same device ID.
+S: 3. Reopen the same existing alert and record the device name and identity displayed in Device Info.
+S: 4. Restore the original device name by Save, reload and reread; retain the fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-026 - establish whether an existing alert shows the historical snapshot name or the current device name; if suitable alert data is absent, record NOT TESTED.
+C: Restore and reread the original device name; retain the fixture and record audit residue; no notification is sent.
+
+### TC-NAMCONV-102 | keep
+K: Use an approved synthetic device with existing accessible History data; record device ID, original name and a specific historical entry. Do not generate notifications.
+S: 1. Record device ID, original name and the specific existing History entry and displayed name.
+S: 2. Rename the device to a distinct unused AI_QA_TEST_ name, Save, reload and reread the same ID.
+S: 3. Reopen the same History entry and record the displayed device name and identity.
+S: 4. Restore the original name by Save, reload and reread; retain the fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-026 - establish whether History displays the historical name or current device name; if suitable history is absent, record NOT TESTED.
+C: Restore and reread original name, retain fixture and record audit residue; do not generate notifications.
+
+### TC-NAMCONV-103 | keep
+K: Use an approved synthetic device with existing accessible Events data; record device ID, original name and a specific event. Do not generate notifications.
+S: 1. Record device ID, original name and the specific existing Event and displayed name.
+S: 2. Rename the device to a distinct unused AI_QA_TEST_ name, Save, reload and reread the same ID.
+S: 3. Reopen the same Event and record the displayed device name and identity.
+S: 4. Restore the original name by Save, reload and reread; retain the fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-026 - establish whether Events displays the historical name or current device name; if suitable event data is absent, record NOT TESTED.
+C: Restore and reread original name, retain fixture and record audit residue; do not generate notifications.
+
+### TC-NAMCONV-104 | keep
+K: Use an approved synthetic device with an existing accessible Common Stops record; record device ID, original name and a specific stop. Do not generate notifications.
+S: 1. Record device ID, original name and the specific existing Common Stops record and displayed name.
+S: 2. Rename the device to a distinct unused AI_QA_TEST_ name, Save, reload and reread the same ID.
+S: 3. Reopen the same Common Stops record and record the displayed device name and identity.
+S: 4. Restore the original name by Save, reload and reread; retain the fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-026 - establish whether Common Stops displays the historical name or current device name; if suitable stop data is absent, record NOT TESTED.
+C: Restore and reread original name, retain fixture and record audit residue; do not generate notifications.
+
+### TC-NAMCONV-105 | keep
+K: QA lead provides a signed-in restricted account with an effective role that allows Device Move but denies Device Edit, plus an approved synthetic device.
+S: 1. Record the effective restricted role assignment and approved synthetic device ID/name; have the account owner sign in.
+S: 2. Open the permitted single Move entry for the subject and record the availability of the Device Name field.
+S: 3. Without saving, inspect whether the Device Name can be edited; record the control state and any feedback.
+S: 4. Cancel the Move and reread the device ID/name and location; do not change the role.
+E: 1. NEEDS CLARIFICATION: Q-027 - define whether the Move-allowed, Edit-denied role can change Device Name; report observed control state without assuming permission intent.
+C: Cancel without saving and reread fixture; do not modify the role or account.
+
+### TC-NAMCONV-106 | keep
+K: QA lead provides a signed-in restricted account with an effective role that denies Device Move, plus an approved synthetic device visible to that account.
+S: 1. Record the effective restricted role assignment and approved synthetic device ID; have the account owner sign in.
+S: 2. Inspect Device Details for the Move entry and record whether it is absent, disabled or available.
+S: 3. Inspect the subject on Main Map and in Dashboard Device Tracker where visible; record the Move entry state separately for each surface.
+S: 4. If a safe documented direct entry is available, inspect whether access is denied without saving or changing data; return to the original screen.
+E: 1. NEEDS CLARIFICATION: Q-027 - define hidden, disabled or denied behavior separately for each surface under the effective role; record unavailable fixture or entry as NOT TESTED.
+C: No Move, role or data change; restore known page/view state.

@@ -1,0 +1,5 @@
+# NAMCONV search, history and restricted-role cases
+
+Expanded TC-099–106: Smart Search and Map label Q-025; old Alert/History/Events/Common Stops name Q-026; effective restricted Move/Edit role Q-027. Cases identify existing synthetic records, record current/historical values separately, restore saved names and known view state, and mark absent data or unreachable surfaces NOT TESTED. Alert/report cases do not create or send notifications. Role cases require a QA-lead-prepared effective account and owner sign-in; no role mutation and no Move Save.
+
+Exactly IDs 099–106 changed versus ArchiveExport Review; 1,586 ordered IDs unchanged and Not Run. The original 47 single-numbered candidates (009–010, 061–062, 064–106) now have more than one numbered step. This is a writing pass, not proof all 47 are execution-ready or of full suite semantic completion; Qs and prerequisites remain. Initial validator C13 flagged natural-language `page.` in TC-106 as automation code; changed it to `screen` and reran: 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Workbook SHA-256 A3685BCBCFD4F3B2B5062A16EFEAE9CC8E67EE9766926DF8829CC2670CA96D91. Partial; do not publish.

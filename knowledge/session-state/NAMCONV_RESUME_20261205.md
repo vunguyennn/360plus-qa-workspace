@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: search, history and restricted roles
+
+2026-12-05 ICT. Expanded TC-099–106 with known synthetic fixture/data, separate pre/post values, name/view restoration and no notifications; restricted role cases require QA-lead-prepared effective accounts and owner sign-in, no role mutation or Move Save. Q-025/Q-026/Q-027 remain. No UI, notification or case execution. The original 47 one-step candidates (009–010, 061–062, 064–106) now all have multiple numbered steps; this does not mean execution-ready or full semantic suite review.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_SearchHistoryRole_Review_Partial.xlsx`, SHA-256 `A3685BCBCFD4F3B2B5062A16EFEAE9CC8E67EE9766926DF8829CC2670CA96D91`. Patch `NAMCONV_SearchHistoryRole_20261205_revisions.txt`, disposition `NAMCONV_SearchHistoryRole_20261205.md`. Exactly 099–106 changed; ordered 1,586 IDs unchanged and Not Run; no original candidate remains one-step. Initial C13 false positive on natural-language `page.` fixed to `screen`; rerun 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial; do not publish. Usage before write 66% 5-hour, 51% weekly.
+
+Remaining work: all backlog lanes below remain, excluding the completed writing pass for the original 47 one-step candidates. Q-025/Q-026/Q-027, Q-023/Q-024, Q-028/Q-029 and Q-031, Q-013/Q-018, roles/failure/layout/BA, other workbook semantic review, fixtures, restore and release remain open. Historical Main Map extent unknown.
+
+**Next action:** Use current SearchHistoryRole Review workbook. Reconcile older Spec Pack §§2B–2E and Q-023/Q-024/Q-030/Q-031 summaries with saved observations; then inspect the actual Main Map/Dashboard Move entries and persistence gaps. Recheck current usage, Chrome, build, exact relevant bug states and synthetic fixture state before any UI action; do not rerun completed probes or claim cases executed.
 ## Continuation: Archive/list/export cases
 
 2026-12-05 ICT. Expanded TC-093–098: Archive Rename On/Off record both IDs and unavoidable archived/audit/history residue, retain Q-023; list and format-specific exports retain Q-024, explicit format availability/download authorization and restore. S19 JSON is a candidate, not proof of support. No UI, download or case execution.
