@@ -152,3 +152,8 @@ Team Devices > Smartphone 143662 saved AI_QA_TEST_NAM_1204_BULK1 under Unique Of
 
 Team Devices single Move without Archive, Rename Off / Unique On: Smartphone 143662 moved from AI_QA_TEST_DEVSET_DEST_20261126 to AI_QA_TEST_ROUTE_DEFAULTS_20261119, same name AI_QA_TEST_DEVSET_DEST_20261126_Smartphone and ID Active after reload. Retained. Rename restored On via Save/reload; full baseline reread, Team search restored AI_QA_TEST_R49_TRACKER_1203 and reread. Audit residue expected. Pack, questions and ledger updated; Round32 partial, full matrix and semantic review incomplete.
 
+
+## Partial workbook update after Team entry probe
+
+Working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round33_TeamEntry_Partial.xlsx updates TC-NAMCONV-175–178 with Team Smartphone entry evidence from P-20261205-01/03/04 and removes only the entry-availability uncertainty; other behavior stays scoped and cases Not Run/Need Verification. Validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification. Artifact Tool round-trip lost merged group rows and failed validation (discarded); project Excel COM revision produced the verified intermediate. This is NOT a complete semantic review or publishable workbook. P-09, P-11–13, P-15–16, P-20–23 and P-20261205-02/05 plus the remaining matrix and full semantic review remain outstanding.
+

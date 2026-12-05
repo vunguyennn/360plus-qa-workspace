@@ -1,0 +1,16 @@
+### TC-NAMCONV-175 | keep
+Z:  NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point exists in this scope. =>
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions.
+N: Entry and unique-name Save/reload observed for Smartphone through Team Devices in P-NAM-20261205-01 and 03, build 5.0.0.1251; the reference-device assertion was not checked. This case remains Not Run.
+### TC-NAMCONV-176 | keep
+Z:  NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point exists in this scope. =>
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions.
+N: Team Devices Smartphone edit entry observed in P-NAM-20261205-01 and 03, build 5.0.0.1251. Duplicate validation in this case was not probed; this case remains Not Run.
+### TC-NAMCONV-177 | keep
+Z:  NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point exists in this scope. =>
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions.
+N: Team Devices Smartphone edit entry observed in P-NAM-20261205-01 and 03. P-NAM-20261205-04 saved and reread a name with Unique Off but did not establish simultaneous reference state. This case remains Not Run.
+### TC-NAMCONV-178 | keep
+Z:  NEEDS CLARIFICATION: Q-030 - confirm the Device Name edit entry point exists in this scope. =>
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions.
+N: Team Devices Smartphone edit entry observed in P-NAM-20261205-01 and 03. P-NAM-20261205-04 did not establish simultaneous duplicate state. This case remains Not Run.
