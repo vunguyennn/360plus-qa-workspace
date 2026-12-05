@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: knowledge delta reconciliation
+
+2026-12-05 ICT. Reconciled the Naming Convention impacted-areas knowledge section and Spec Pack knowledge delta: the 2026-12-03 NOT PROBED claim is now historical, with later P-20/21 Dashboard Smartphone preview, scoped Site/Subsite/Team/Project Edit, Manage Archive identity and Team list observations documented; unobserved Main Map, Dashboard persistence, export, history and restricted-role scope remain open. Observed is not BA-approved or case execution. No UI, workbook or data change.
+
+Current workbook remains Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ScopedEditDuplicate139_202_Partial.xlsx, SHA-256 3C5D5FA52B683454E490807D8080AD386DFB971F787301226CFA4AE0569E8918, 1,586 Not Run and 39/39 as last validated. Partial, do not publish. Rebuilt KB_Headings.tsv (3208 headings); it was already modified by unrelated work before this batch and contains broad unrelated changes, so leave it unstaged rather than commit another task's content. Reconcile its shared pending changes at final close.
+
+Remaining: earlier backlog lanes remain; Settings/Audit/Device 021–202 and Map Edit 557–940 need full semantic disposition beyond scoped passes. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with outstanding Settings/Audit/Device and Map Edit semantic review; check exact evidence, scope and cleanup. Recheck usage and live build/bug/fixture state before UI, preserve blockers and do not repeat completed probes.
+
 ## Continuation: scoped Device Edit duplicate safeguards 139–202
 
 2026-12-05 ICT. Offline prerequisite pass for 16 Site/Subsite/Team/Project Unique On duplicate Device Edit cases: first step requires authorized current-run synthetic fixtures and exact active-bug exclusion before attempting the duplicate. Existing entry, types, restoration, Expected, questions and scoped evidence remain unchanged. No UI or execution; not a full semantic sign-off.
