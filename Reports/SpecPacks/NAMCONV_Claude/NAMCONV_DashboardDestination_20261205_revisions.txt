@@ -1,0 +1,9 @@
+### TC-NAMCONV-082 | keep
+N: P-NAM-20261205-21 observed one Dashboard Smartphone destination-change preview without Archive; cancelled without Save. Settings, persistence, validation and other types remain unverified; this case is Not Run.
+
+### TC-NAMCONV-083 | keep
+N: P-NAM-20261205-21 observed one Dashboard Smartphone destination-change preview without Archive; cancelled without Save. Settings, persistence, validation and other types remain unverified; this case is Not Run.
+
+### TC-NAMCONV-084 | keep
+N: P-NAM-20261205-21 observed one Dashboard Smartphone destination-change preview without Archive; cancelled without Save. Settings, persistence, validation and other types remain unverified; this case is Not Run.
+

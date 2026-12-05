@@ -1,5 +1,17 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Dashboard destination preview
+
+2026-12-05 approximately 22:27–22:29 ICT. Resume usage 0% of 5-hour and 33% weekly; later 1% / 33%. Chrome extension connected. QA About 5.0.0.1251. ADO read-only UI: 164125 and 164126 New; 164073/164112/164127/164128 were New in the prior 22:18 check, not rechecked in this continuation. ADO MCP batch call did not return. Recheck exact applicable states immediately before further affected actions. QA original tab was owned by another browser session; temporary QA and ADO tabs were closed.
+
+P-NAM-20261205-21: Dashboard 8002 Device Tracker > Quick Actions > Manage Device > Overview access Actions Menu > Move, without Archive; choosing existing AI_QA_TEST_DEVSET_DEST_20261126 changed preview to AI_QA_TEST_DEVSET_DEST_20261126_Smartphone. Subject was an existing non-synthetic Smartphone; wizard cancelled, no Save, move, command, notification or settings change. Naming switches/Parts not reread. No case executed. Q-029 remains partial for persistence, settings, types and validation. Historical Main Map extent remains unknown. Do not Save a pre-existing subject: test-data-safety restricts modification to records created in this run.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DashboardDestination_Partial.xlsx, SHA-256 200F5F84BD4D453B2A6A79B4E9B0D2693239587C6E3CBCF052B6720FC7F43877. Patch NAMCONV_DashboardDestination_20261205_revisions.txt. Compared with DashboardPath workbook: only Note cells for TC-082–084 changed; 1,586 ordered IDs unchanged and Not Run; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Spec Pack S16/Q29 and Open Questions Q-029 updated.
+
+Remaining: all backlog lanes in the immediately following checkpoint remain, except the one observed destination-change preview. Saved Move/reload needs a safe subject created in the current run and verified access; Main Map Q-028 and Q-031; Q-023/024/013/018, role, failure, layout, BA and export dependencies; broad semantic review and final restoration/release remain. Existing retained devices and unknown historical map extent remain as recorded.
+
+**Next action:** Check usage; recheck live build and applicable exact ADO bug states. Identify whether user authorization and safe current-run synthetic Smartphone provisioning permit a Dashboard saved no-archive Move; do not move an older or real device. If prerequisites unavailable, continue independent offline reconciliation of Spec Pack §§2B–2E and unresolved cases from this workbook. Preserve Q-029 until saved behavior is established; restore and log any touched settings/data and residue.
+
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
