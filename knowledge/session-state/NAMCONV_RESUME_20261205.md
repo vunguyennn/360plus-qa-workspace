@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Annotation cases 941–944
+
+2026-12-05 ICT. Offline writing pass for four Annotation variants: require a safe authorized current-run fixture and actual persistent Name entry, block under Q-032 if unavailable, check exact active-bug exclusions, restore changed name/settings/view by Save/reload/reread and record residue. Expected and Q-032 remain unresolved; no UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Annotation941_944_Partial.xlsx, SHA-256 37DDD1C6BDFC4719704985AB85CB92B7B500DD76410596EBEE101D9EB3452545; patch NAMCONV_Annotation941_944_20261205_revisions.txt. Against previous: eight changed cells only in Steps/Note of 941–944; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Read-only comparison printed results before Excel cleanup hang was interrupted.
+
+Remaining: earlier backlog lanes remain; Settings/Audit/Device 021–202 and Map Edit 557–940 still need full semantic disposition beyond earlier scoped passes. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, role/BA/export and final restoration/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with outstanding Settings/Audit/Device and Map Edit cases; inspect existing scoped evidence, exact fixture, active-bug and cleanup constraints before further changes. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Settings/Audit cases 023 and 033
 
 2026-12-05 ICT. Offline writing pass for two cases: explicit live check and SKIPPED_ACTIVE_BUG gate for 164125/164127 before the exact scenario, capture originals, real Settings/Audit steps, separate restoration Saves, reload/reread and audit residue. Q-016 and written expected remain unchanged. No UI, ADO change or case execution.

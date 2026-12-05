@@ -1,0 +1,32 @@
+### TC-NAMCONV-941 | keep
+S: 1. Identify an authorized current-run synthetic annotation and named reference, their IDs and scope, original Naming settings and known map/view state. If no safe annotation workflow or identity exists, record BLOCKED under Q-032.
+S: 2. Set Require Unique Map Element Names On if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the actual annotation Create or Edit entry and check whether a persistent Name field exists; if unavailable, record BLOCKED under Q-032. Enter a distinct unused AI_QA_TEST_ name and record validation and action availability.
+S: 4. Only if supported, authorized and not an exact active-bug scenario, Create/Save when enabled; reload and inspect annotation and reference IDs and names. Keep intended applicability and behavior under Q-032.
+S: 5. Restore any changed annotation name and Naming settings by Save, reload and reread; restore known map/view state, retain fixtures and record audit/history residue.
+C: Restore changed annotation name and settings by Save/reload/reread, restore known map/view state, retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-942 | keep
+S: 1. Identify an authorized current-run synthetic annotation and named reference, their IDs and scope, original Naming settings and known map/view state. If no safe annotation workflow or identity exists, record BLOCKED under Q-032.
+S: 2. Set Require Unique Map Element Names On if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the actual annotation Create or Edit entry and check whether a persistent Name field exists; if unavailable, record BLOCKED under Q-032. Enter the reference name and record validation and action availability.
+S: 4. Only if supported, authorized and not an exact active-bug scenario, Create/Save when enabled; reload and inspect annotation and reference IDs and names. Keep intended applicability and behavior under Q-032.
+S: 5. Restore any changed annotation name and Naming settings by Save, reload and reread; restore known map/view state, retain fixtures and record audit/history residue.
+C: Restore changed annotation name and settings by Save/reload/reread, restore known map/view state, retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-943 | keep
+S: 1. Identify an authorized current-run synthetic annotation and named reference, their IDs and scope, original Naming settings and known map/view state. If no safe annotation workflow or identity exists, record BLOCKED under Q-032.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the actual annotation Create or Edit entry and check whether a persistent Name field exists; if unavailable, record BLOCKED under Q-032. Enter a distinct unused AI_QA_TEST_ name and record validation and action availability.
+S: 4. Only if supported, authorized and not an exact active-bug scenario, Create/Save when enabled; reload and inspect annotation and reference IDs and names. Keep intended applicability and behavior under Q-032.
+S: 5. Restore any changed annotation name and Naming settings by Save, reload and reread; restore known map/view state, retain fixtures and record audit/history residue.
+C: Restore changed annotation name and settings by Save/reload/reread, restore known map/view state, retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-944 | keep
+S: 1. Identify an authorized current-run synthetic annotation and named reference, their IDs and scope, original Naming settings and known map/view state. If no safe annotation workflow or identity exists, record BLOCKED under Q-032.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the actual annotation Create or Edit entry and check whether a persistent Name field exists; if unavailable, record BLOCKED under Q-032. Enter the reference name and record validation and action availability.
+S: 4. Only if supported, authorized and not an exact active-bug scenario, Create/Save when enabled; reload and inspect annotation and reference IDs and names. Keep intended applicability and behavior under Q-032.
+S: 5. Restore any changed annotation name and Naming settings by Save, reload and reread; restore known map/view state, retain fixtures and record audit/history residue.
+C: Restore changed annotation name and settings by Save/reload/reread, restore known map/view state, retain fixtures and record audit/history residue.
+
