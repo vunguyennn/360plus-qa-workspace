@@ -1,0 +1,73 @@
+### TC-NAMCONV-021 | keep
+K: Record all Naming switches, three Parts and preview. Check bug 164125 state before execution; do not change Parts and a Unique switch in the same Save while active.
+U: Restore original Naming values by Save, reload and reread; retain fixtures and record audit residue.
+S: 1. Open Settings > General > Naming Convention.
+S: 2. Record all switches, three Parts and preview.
+S: 3. Set Rename Device When Moved On.
+S: 4. Set Parts 1, 2 and 3 to Model, Project/Subsite and IMEI/Serial respectively without changing either Unique switch.
+S: 5. Click Save.
+S: 6. Reload Settings > General and expand Naming Convention.
+S: 7. Read Rename, all three Parts and the preview.
+S: 8. Restore original settings with separate Saves for Part and Unique changes if necessary; reload and reread all original values and preview; record audit residue.
+E: 1. Rename remains On; Parts are Model / Project/Subsite / IMEI/Serial and preview is Model_Project/Subsite_IMEI/Serial after reload.
+C: Restore original Naming values with Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-022 | keep
+K: Record all original Naming settings. Check bug 164125 state and do not change a Unique switch in the same Save as Parts while it is active.
+U: Restore original Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+S: 1. Open Settings > General > Naming Convention and record all switches, Parts and preview.
+S: 2. Set Rename On and Parts to Model / Project/Subsite / IMEI/Serial; leave Unique switches unchanged and Save.
+S: 3. Reload, reopen Naming Convention and reread the setup values.
+S: 4. Change Part 3 from IMEI/Serial to Model without changing either Unique switch.
+S: 5. Click Save.
+S: 6. Reload, reopen Naming Convention and read Part 3 and preview.
+S: 7. Restore all original values with separate Saves where needed; reload and reread settings and preview; retain fixtures and record audit residue.
+E: 1. Part 3 remains Model and preview reads Model_Project/Subsite_Model after reload.
+C: Restore all original Naming settings by Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-023 | keep
+K: Regression for bug 164125: recheck its current state before execution. If it is New or Active, record SKIPPED_ACTIVE_BUG and do not reproduce its exact combined-save scenario.
+U: If execution is permitted after the bug state changes, restore all original Naming settings with separate Saves for Parts and Unique switches; reload and reread, retain fixtures and record audit residue.
+N: Bug 164125 was New in the ADO Work Items list on 2026-12-05. The intended result remains the written expectation; do not treat this case as executed or a passed fix.
+C: Restore original Naming settings with separate Saves, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-027 | keep
+K: Record the initial saved switch value; no fixture is required.
+S: 1. Open Settings > General > Naming Convention and record the saved switch value.
+S: 2. Toggle that switch to the opposite value without saving.
+S: 3. Toggle it back to its recorded value.
+S: 4. Inspect whether Save and Cancel remain visible, then click Cancel if available.
+S: 5. Reload and reread the recorded switch value.
+E: 1. NEEDS CLARIFICATION: Q-005 - whether Save and Cancel should disappear when controls match the saved state. B3 observed both controls remained visible.
+C: Cancel unsaved edits and reread the original value after reload.
+
+### TC-NAMCONV-028 | keep
+K: Record the original saved switch value before the unsaved edit.
+S: 1. Open Settings > General > Naming Convention and record a saved switch value.
+S: 2. Toggle that switch without saving.
+S: 3. Navigate to Settings > Customize and observe any unsaved-change warning.
+S: 4. Return to General > Naming Convention and reread the switch.
+S: 5. If the value persisted unexpectedly, restore it by Save, reload and reread; record any audit residue.
+E: 1. NEEDS CLARIFICATION: Q-007 - whether an unsaved-changes warning is required. B15 observed no warning and the original saved value on return.
+C: Restore any unexpected persistent change via Save, reload and reread; record audit residue.
+
+### TC-NAMCONV-029 | keep
+K: Record original Naming settings and preview; change only a single switch and do not change Parts in the same Save while bug 164125 is active.
+S: 1. Open Settings > General > Naming Convention and record original switches, Parts and preview.
+S: 2. Toggle one Unique switch without changing Parts.
+S: 3. Click Save and observe loading, Save/Cancel controls and any success notification.
+S: 4. Reload, reopen Naming Convention and reread the changed switch.
+S: 5. Restore the original switch by Save; reload and reread all recorded settings and preview; record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-006 - whether a success toast is required. B13 observed loading and no toast.
+C: Restore the original switch by Save, reload and reread all settings; record audit residue.
+
+### TC-NAMCONV-030 | keep
+K: Use only an approved isolated environment with a controlled server-failure mechanism; if unavailable, leave Q-019 open and do not disrupt shared QA.
+S: 1. Record the original Naming settings and preview in the approved isolated environment.
+S: 2. Enable the approved controlled failure for one settings Save.
+S: 3. Change one setting and click Save.
+S: 4. Record the visible error, controls and entered values after failure.
+S: 5. Disable the controlled failure; reload and reread persisted values.
+S: 6. Restore any changed original values with Save, reload and reread; retain fixtures and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-019 - the required error message and form state after the controlled Save failure.
+C: Disable the controlled failure and restore any changed settings by Save/reload/reread; retain fixtures and record audit residue.
