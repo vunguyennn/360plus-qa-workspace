@@ -157,3 +157,13 @@ Team Devices single Move without Archive, Rename Off / Unique On: Smartphone 143
 
 Working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round33_TeamEntry_Partial.xlsx updates TC-NAMCONV-175–178 with Team Smartphone entry evidence from P-20261205-01/03/04 and removes only the entry-availability uncertainty; other behavior stays scoped and cases Not Run/Need Verification. Validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification. Artifact Tool round-trip lost merged group rows and failed validation (discarded); project Excel COM revision produced the verified intermediate. This is NOT a complete semantic review or publishable workbook. P-09, P-11–13, P-15–16, P-20–23 and P-20261205-02/05 plus the remaining matrix and full semantic review remain outstanding.
 
+
+## Continuation P-NAM-20261205-06
+
+Project 29217 New Geofence under Unique Map On: same-type AI_QA_TEST_NAM_1204_GF1 disabled Next after validation with no visible message; distinct AI_QA_TEST_NAM_1205_PROJECT_UNIQUE created Geofence 57711 and reread after reload. KEPT with 57706–57710. Unique Map restored Off and full Naming baseline reread after reload; Project Map Elements search remained empty, audit residue expected. Pack, questions, ledger updated; Round33 partial, full matrix and semantic review unfinished.
+
+
+## Partial workbook update after Project Geofence probe
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round34_ProjectGeofence_Partial.xlsx revises TC-NAMCONV-385/386 with P-20261205-06, preserves Not Run and keeps feedback Q open. Project COM validator: 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; ID sequences and 1,586 execution lines match Round33. Not complete or published; remaining probes, evidence application and full semantic review remain outstanding.
+

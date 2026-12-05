@@ -144,3 +144,6 @@ QA lead instruction: derive matching expectations across scoped device types and
 
 - Q-023/Q-030 PARTIAL: P-NAM-20261205-05 observed Team-entry Smartphone single Move without Archive under Rename Off / Unique On; same ID and name Active in destination after reload. Other modes and types not directly observed.
 
+
+- Q-031 PARTIAL: P-NAM-20261205-06 observed Project Geofence Create under Unique On: same-type duplicate disabled Next without visible message; a distinct name created Geofence 57711 and persisted after reload. Intended feedback and other locations/types remain open.
+
