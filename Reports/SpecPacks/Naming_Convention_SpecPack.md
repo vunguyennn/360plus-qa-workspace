@@ -1,5 +1,45 @@
 # Spec Pack: Workspace Settings > General > Naming Convention
 
+### P-NAM-20261204-09 — Main Map Geofence Create duplicate with Unique Off
+
+QA build 5.0.0.1250, 2026-12-04: reread Require Unique Map Element Names Off in Settings. On Main Map, selected Create a rectangular geofence, drew a rectangle and entered `AI_QA_TEST_NAM_1204_GF1`, already held by Geofences 57706–57708. Next was enabled; selected project `AI_QA_TEST_DEVSET_DEST_20261126` in Access and clicked Create. Project > Map Elements showed new Geofence 57709 alongside 57706–57708 with the same name and project after browser reload. All four records are retained per user instruction. Project search was cleared. No naming setting was changed. Observation covers this Main Map Geofence Create path with Unique Off, not other types or Unique On.
+
+### P-NAM-20261204-08 — Project Geofence Create duplicate with Unique Off
+
+QA build 5.0.0.1250, 2026-12-04: with Require Unique Map Element Names Off as previously recorded, opened Project `AI_QA_TEST_DEVSET_20261126` > Map Elements > New Map Element > Geofence, drew a rectangle, entered `AI_QA_TEST_NAM_1204_GF1` and created the Geofence with that project selected in Access. Project > Map Elements listed new Geofence 57708 alongside 57706 and 57707, all with that name and project; all three remained in the list after reload. The three items are retained per user instruction; Project search was restored to empty. This observation is limited to Project Geofence Create with Unique Off; the setting was not changed or reread immediately before this probe and no Unique On behavior is implied.
+
+### P-NAM-20261204-07 — Geofence Edit duplicate with Unique Off
+
+QA build 5.0.0.1250, 2026-12-04: with Require Unique Map Element Names Off, opened Manage > Map Elements > Geofence 57707 > Overview > Geofence Details. Changed Name from `AI_QA_TEST_NAM_1204_GF1` to `AI_QA_TEST_NAM_1204_GF2` and clicked Save, then changed it back to `AI_QA_TEST_NAM_1204_GF1`, the name already held by Geofence 57706, and clicked Save. After browser reload the Overview for 57707 showed `AI_QA_TEST_NAM_1204_GF1`. Both synthetic items are kept per user instruction. This is direct observation for Manage, Geofence Edit and Unique Off; no Unique On result is implied. No shared setting was changed.
+
+### P-NAM-20261204-06 — Manage Geofence duplicate with Unique Off
+
+QA build 5.0.0.1250, 2026-12-04: with Require Unique Map Element Names Off, Manage > Map Elements > New Map Element > Geofence, drew a rectangle and entered `AI_QA_TEST_NAM_1204_GF1`, already used by Geofence 57706. Next and Create were enabled; saved a second Geofence to the same `AI_QA_TEST_DEVSET_DEST_20261126` project. After reloading the list, both Geofence IDs 57706 and 57707 appeared with the identical name and project. Both are retained per QA lead instruction; map-element search restored to empty. Applies to this entry, same-type name and Unique Off. Geofence Unique On exact missing-message scenario is covered by live ADO bug 164126, State New on 2026-12-04, and was not reprobed.
+
+### P-NAM-20261204-05 — three repeated Parts and single Move
+
+QA build 5.0.0.1250, 2026-12-04: saved Rename On with Model / Model / Model; the settings panel displayed `Model_Model_Model` after Save. In a separate already-open Devices tab, the first Move dialog still showed the previous `Project/Subsite_Model`-based name; after reloading that tab, Manage > Devices > Quick Actions > Move Device > without archive displayed `Smartphone_Smartphone_Smartphone`. Selected `AI_QA_TEST_ROUTE_DEFAULTS_20261119` and saved. After reloading the Devices list, Smartphone ID 143662 was Active in that project with the generated name. This is the observed result for this type, entry and no-archive path; BA intent for Q-004 remains open. No conclusion is made about other entry points or archive mode. The representative-type derivation is permitted by the 2026-12-04 QA lead instruction, and derived cases remain Not Run.
+
+Restored original Naming values by Save and verified after reload: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview `Project/Subsite_Model`, Unique Map Off. Smartphone 143662 remains at the destination with its generated name per user instruction; audit entries remain. Devices search returned to `AI_QA_TEST_NAM20_CAMERA`.
+
+### P-NAM-20261204-01 — duplicate Parts saved and reloaded
+
+QA build 5.0.0.1250, 2026-12-04: with Rename On, Part 1 Project/Subsite and Part 2 Model, changed Part 3 from Not Used to Model. The preview displayed `Project/Subsite_Model_Model`; Save completed, and after reload and reopening the panel all three Parts and the same preview remained. This is an observation, not BA approval of Q-004. Restored Part 3 to Not Used by Save, reloaded and reread the original switches, Parts and preview. Audit entries remain.
+
+### P-NAM-20261204-02 — representative Smartphone and Manage entry
+
+QA build 5.0.0.1250, 2026-12-04: created Smartphone `AI_QA_TEST_NAM_1204_SP1` (ID 143662, Fixed Asset ID `AI_QA_TEST_NAM_1204_FA1`) in `AI_QA_TEST_DEVSET_DEST_20261126`. Manage > Devices > Quick Actions > Move Device offered Move without archiving and Archive. In the no-archive Access step, with Rename On and Parts Project/Subsite / Model / Not Used, Target None, Device Name displayed `AI_QA_TEST_DEVSET_DEST_20261126_Smartphone`. Cancelled Move; no Move or persistence outcome was observed. Smartphone remains Active per the user instruction to keep probe items.
+
+### P-NAM-20261204-03 — Manage Geofence entry
+
+QA build 5.0.0.1250, 2026-12-04: Manage > Map Elements > New Map Element > Geofence opened a map with polygon, rectangle and circle drawing controls. A drawn rectangle opened New Geofence > Details with Name and Marker Color and an Access tab; the form was cancelled. No Geofence was saved, and duplicate validation and persistence were not probed in this action.
+
+Subsequently drew a small rectangle and created `AI_QA_TEST_NAM_1204_GF1` in `AI_QA_TEST_DEVSET_DEST_20261126`. The list displayed Geofence ID 57706, its name and project. It remains available per user instruction. Unique Map Element Names was Off; only a unique-name creation was observed, not duplicate validation. List search was cleared after inspection.
+
+### P-NAM-20261204-04 — Dashboard entry investigation (partial)
+
+QA build 5.0.0.1250, 2026-12-04: opened the existing `Vu Dashboard 1223` and inspected an existing Smartphone widget's Quick Actions. The menu offered Manage Device, which opened an Overview dialog with Device Details. No device values were changed and no Move was attempted. This inspection did not establish the planned Dashboard Device Tracker Move entry or its behavior; Q-029 remains open.
+
 > Template v2. Không ghi mật khẩu, token, cookie, response link.
 
 | Field | Value |
@@ -381,3 +421,86 @@ QA build 5.0.0.1250: New IP Camera 23331 had Serial Number left blank at creatio
 
 ### P-NAM21 - Tracker LBS missing-identifier fixture feasibility (2026-12-03)
 QA build 5.0.0.1250, Manage > Devices > New Tracker: entered a synthetic name and selected model LBS. The identifier label changed from IMEI to CaseId or Phone. Leaving it blank and blurring showed 'CaseId or Phone is required'; Next remained disabled. Cancelled; no record created or Move attempted. This does not establish whether an effective IMEI/Serial can be missing or what Naming generates; other Tracker models and entries remain unverified.
+
+### P-NAM-20261204-10 — Main Map right-click Geofence duplicate with Unique Off
+
+QA build 5.0.0.1250, 2026-12-04: user opened Main Map right-click > Create Map Element > Geofence > Rectangular and returned control. With Require Unique Map Element Names Off reread in Settings, drew a rectangle; the New Geofence Details accepted `AI_QA_TEST_NAM_1204_GF1` and enabled Next. Selected project `AI_QA_TEST_DEVSET_DEST_20261126` in Access and clicked Create. Manage > Map Elements listed new Geofence 57710 alongside Geofences 57706–57709, with the same name and project; all five appeared after reloading the list. The list search was cleared and reread empty. All records are retained at the user's direction. No saved Naming setting changed. This observation covers the right-click rectangular Geofence entry with Unique Off and same-type duplicates only; other types, other entries, Unique On and validation wording are not directly observed. Main Map original extent remains unknown.
+
+### P-NAM-20261204-11 — Project Devices entry to Smartphone details
+
+QA build 5.0.0.1250, 2026-12-04: in project `AI_QA_TEST_ROUTE_DEFAULTS_20261119` > Devices, searching `Smartphone_Smartphone_Smartphone` returned Active Smartphone 143662 with that name, the same project and Fixed Asset ID `AI_QA_TEST_NAM_1204_FA1`. Its row Quick Actions included Move Device. Clicking its name opened Overview with the project return path; expanding Device Details showed Device Name as an editable field containing `Smartphone_Smartphone_Smartphone`. No edit or Move was saved. The original project Devices search `AI_QA_TEST_R49_WATCH_1203` was restored and visually reread. This establishes the entry and field availability for this user and Smartphone only, not Edit validation, save, other roles, types or entry points.
+
+### P-NAM-20261204-12 — Project Devices Smartphone Move without Archive
+
+QA build 5.0.0.1250, 2026-12-04; Settings reread Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used. In `AI_QA_TEST_ROUTE_DEFAULTS_20261119` > Devices, opened Quick Actions > Move Device for Active Smartphone 143662 `Smartphone_Smartphone_Smartphone`, selected Move without archiving and destination `AI_QA_TEST_DEVSET_DEST_20261126`. The generated name `AI_QA_TEST_DEVSET_DEST_20261126_Smartphone` initially showed Save enabled; after destination finished loading Save was disabled, and on blur the field displayed `The Device Name is already in use.` No independent lookup established the conflicting record. Replaced the name with `AI_QA_TEST_NAM_1204_PROJECT_MOVE`; Save completed. After reloading Manage > Devices, ID 143662 was Active with that manually entered name and destination project. The device is retained there per user instruction. Project Devices search was restored to `AI_QA_TEST_R49_WATCH_1203`; Manage Devices search restored to `AI_QA_TEST_NAM20_CAMERA`, both visually reread. No setting was changed; audit residue remains. This does not establish behavior for Archive, Rename Off, other entries, types or roles.
+
+### P-NAM-20261204-13 — Main Map List View lookup limitation
+
+QA build 5.0.0.1250, 2026-12-04: opened Main Map List View at the then-current world-scale extent and searched for the renamed Smartphone `AI_QA_TEST_NAM_1204_PROJECT_MOVE` (143662). The panel displayed `No results, zoom out on the map or adjust the filter.` Its Overview had shown No Data Available on its device map in P-11; the reason for the missing Map List View result was not established. Move entry, label behavior and persistence on Main Map are therefore NOT VERIFIED; no defect verdict. Cleared the list search and closed List View, restoring its initial closed state. Original map extent from before P-09 remains unknown.
+
+### P-NAM-20261204-14 — Part 3 retention across Part 2 Not Used Save/reload
+
+QA build 5.0.0.1250, 2026-12-04. Original Settings: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Set Part 3 IMEI/Serial and saved; set Part 2 Not Used, which hid Part 3, and saved. After reloading Settings, Part 2 remained Not Used and Part 3 was hidden; choosing Model for Part 2 showed Part 3 IMEI/Serial and preview Project/Subsite_Model_IMEI/Serial. This establishes the prior Part 3 value was retained through the intervening save/reload for this exact sequence; BA intended behavior remains Q-003. Restored Parts Project/Subsite / Model / Not Used by Save, reloaded and reread both switches, all three Parts, preview and Unique Map; all matched original. Audit entries are expected residue but were not inspected in this probe.
+
+### P-NAM-20261204-15 — Site Custom Viewer role definition only
+
+QA build 5.0.0.1250, 2026-12-04: privileged account opened Settings > Security Policies > Security Roles > Site Custom Viewer. The definition states read-only access and inheritance to child Subsites. Its Devices row showed View All, Edit None, Create unchecked, Actions Custom and Archive All; Map Elements showed View checked, Edit and Create unchecked, Actions Custom and Delete unchecked; Main Menu & Toolbars View All. Custom action details were not opened. This is a role definition observation, not a restricted-user session or a Naming/Move/Edit permission verdict. Assignment, effective permissions, overlap with other roles, Settings access and actual entry behavior remain unverified. Role was collapsed again and not modified.
+
+### P-NAM-20261204-16 — Bulk Smartphone Move without Archive: Save disabled
+
+QA build 5.0.0.1250, 2026-12-04; Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used. Created two synthetic Smartphones in `AI_QA_TEST_DEVSET_DEST_20261126`: 143709 `AI_QA_TEST_NAM_1204_BULK1` and 143710 `AI_QA_TEST_NAM_1204_BULK2`, both Active. Filtered list to these two, used Bulk Select, confirmed `2 items selected`, opened Move Device, chose without archiving and destination `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. Save briefly appeared enabled during destination loading, then disabled once Target None appeared. First click did not complete a move; cancelled. After reload both IDs remained Active at source with original names. Repeated the same selection and destination once after reload; Save again became disabled after loading, so cancelled. Cause and expected behavior not established; actual bulk move and destination persistence NOT TESTED. The two records are retained per user instruction. Manage Devices search restored to `AI_QA_TEST_NAM20_CAMERA` and visually reread; no Naming setting changed.
+
+### P-NAM-20261204-17 — Bulk Smartphone Move, Rename Off, without Archive
+
+QA build 5.0.0.1250, 2026-12-04. With Unique Device On, Rename Device When Moved saved Off, selected Smartphones 143709 `AI_QA_TEST_NAM_1204_BULK1` and 143710 `AI_QA_TEST_NAM_1204_BULK2` in Manage > Devices; moved both without Archive from `AI_QA_TEST_DEVSET_DEST_20261126` to `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. After Save and reload both original IDs appeared Active at the destination with their original names. Both retained per user instruction. Restored Rename On by Save, reloaded and reread Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Manage search was reset to `AI_QA_TEST_NAM20_CAMERA` but not reread after this probe. Audit residue expected, not inspected. Other settings, archive modes, entries and types remain unverified; representative derivation is not execution.
+
+### P-NAM-20261204-18 — Manage Geofence Edit, Unique Map On
+
+QA build 5.0.0.1250, 2026-12-04. Original Unique Map Off; enabled and saved On. Manage > Map Elements > Geofence 57710 details: edited `AI_QA_TEST_NAM_1204_GF1` to `AI_QA_TEST_NAM_1204_GF_UNIQUE`, saved, reloaded and reread the unique name on the same ID. Then entered `AI_QA_TEST_NAM_1204_GF1`, already held by Geofences 57706–57709 in the same project; after blur no visible validation message and Save was enabled. Clicked Save: input still showed the attempted duplicate and Save/Cancel disappeared without a visible error in the observed UI; after reload the stored name remained `AI_QA_TEST_NAM_1204_GF_UNIQUE`. No network response was inspected, and this observation does not establish the error cause or intended feedback; Q-018 and existing bug 164128 remain relevant. Restored Unique Map Off by Save/reload and reread all original Naming values. Restored Geofence 57710 name to `AI_QA_TEST_NAM_1204_GF1` and reread after reload; all fixtures retained. Map Elements search restored empty and reread after reload. Audit changes remain; audit not inspected. This is one Geofence Manage Details scenario only; other entries, collision scopes and types are not directly observed.
+
+### P-NAM-20261204-19 — Project Map Elements Geofence Edit, Unique Off
+
+QA build 5.0.0.1250, 2026-12-04; Unique Map Off restored and reread in P-18. Opened project `AI_QA_TEST_DEVSET_DEST_20261126` > Map Elements, selected Geofence 57710 through its name. Overview retained the Project return path and exposed Geofence Details > Name. Changed `AI_QA_TEST_NAM_1204_GF1` to `AI_QA_TEST_NAM_1204_PROJECT_EDIT`, saved and reread that name after reloading the detail. Changed it back to `AI_QA_TEST_NAM_1204_GF1`, already held by Geofences 57706–57709 in the same project; saved and reread the duplicate name on ID 57710 after reload. All items retained. Project Map Elements search and Project list search restored empty and reread after reload. No shared setting changed; audit residue expected and not inspected. This observation concerns the Project entry to the Geofence detail and same-type duplicate under Unique Off, not other types, entries or Unique On.
+
+### P-NAM-20261204-20 — Project Devices single Move, Rename Off
+
+QA build 5.0.0.1250, 2026-12-04: original Naming values were Unique Device On, Rename On, Project/Subsite / Model / Not Used, Unique Map Off. Saved Rename Off. Project `AI_QA_TEST_DEVSET_DEST_20261126` > Devices > Quick Actions > Move Device for Active Smartphone 143662 `AI_QA_TEST_NAM_1204_PROJECT_MOVE`; selected Move without archiving and destination `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. The existing name remained in Device Name after destination loaded; saved without editing. Manage > Devices after reload showed the same ID Active at the destination with the same name. Retained per user direction. Rename restored On by Save; after reload all Naming values and preview matched original. Manage Devices search restored `AI_QA_TEST_NAM20_CAMERA` and Project 29217 Devices search restored empty; both reread after reload. Audit residue expected, not inspected. This is one Smartphone Project entry with Rename Off, Unique On and no Archive; it does not establish other settings, archive modes or entries.
+
+### P-NAM-20261204-21 — Main Map Control Panel duplicate-name tree
+
+QA build 5.0.0.1250, 2026-12-04: opened the initially closed Main Map Control Panel, expanded the existing mixed-selection `00 Bi Team` > `AI_QA_TEST_DEVSET_DEST_20261126` > Map Elements > Geofences without changing checkboxes. The tree displayed four visible child rows named `AI_QA_TEST_NAM_1204_GF1`, each with a Jump action. The Project and Manage lists previously displayed five Geofence IDs 57706–57710 with that name; no row IDs were visible in the tree, and loading/filtering/cause of the differing counts were not established. No verdict about completeness or defect is justified. Collapsed the expanded tree branches and closed the Control Panel; no checkbox changed and map extent was not changed by this observation. Original pre-P-09 map extent remains unknown. This shows the observed names in the tree only; actual map label, selecting items and other types remain unverified.
+
+### P-NAM-20261204-22 — Smart Search for Geofence name
+
+QA build 5.0.0.1251, 2026-12-04: from Main Map, entered exact synthetic Geofence name AI_QA_TEST_NAM_1204_GF1 in global Smart Search. It displayed No results found after loading. The previous build 1250 list observations showed IDs 57706–57710 with that name, but their current list state was not rechecked in this probe. Search scope, indexing, cause and expected result are not established; no defect verdict. Cancel Smart Search returned the global field to empty. No setting or fixture changed. The prior Main Map extent before P-09 remains unknown.
+
+
+### P-NAM-20261204-23 — Manage list lookup for duplicate Geofences
+
+QA build 5.0.0.1251, 2026-12-04: Manage > Map Elements initially had empty search. Five Geofence rows 57706–57710 showed AI_QA_TEST_NAM_1204_GF1 and project AI_QA_TEST_DEVSET_DEST_20261126. Searching that name displayed 5 Total and the same five IDs. Search was cleared and reread empty after reload. No fixture or setting changed. This confirms list presence at this time, but does not establish Smart Search scope or why P-22 returned no results.
+
+
+### P-NAM-20261205-01 — Team Devices entry for Smartphone
+
+QA build 5.0.0.1251, 2026-12-05. Original Naming settings read Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used and Unique Map Off. Manage > Teams > 00 Bi Team (6269) > Devices: search found Active Smartphone 143662 AI_QA_TEST_NAM_1204_PROJECT_MOVE in AI_QA_TEST_ROUTE_DEFAULTS_20261119. Quick Actions > Move Device opened the Archive step, initially Archive selected; selecting Move without archiving and Next opened Access with destination unchanged, Target None and Device Name AI_QA_TEST_ROUTE_DEFAULTS_20261119_Smartphone. Cancelled without Save. Clicking the name opened Overview with Team Devices return path; Device Details exposed the editable current Device Name. No name edit, validation, destination change or Move was saved. Team Devices search restored to AI_QA_TEST_R49_TRACKER_1203 and reread after reload; Team list search remained 00 Bi Team. These observations establish the Team entry and displayed name only; no saved result, other type or location is implied.
+
+
+### P-NAM-20261205-02 — Team Devices single Move without Archive
+
+QA build 5.0.0.1251, 2026-12-05; Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off as read in P-01. Team 00 Bi Team > Devices > Smartphone 143662 AI_QA_TEST_NAM_1204_PROJECT_MOVE, originally Active in AI_QA_TEST_ROUTE_DEFAULTS_20261119: Quick Actions > Move Device, selected Move without archiving, chose destination AI_QA_TEST_DEVSET_DEST_20261126. Device Name generated AI_QA_TEST_DEVSET_DEST_20261126_Smartphone; after destination loaded and field blur Save was enabled. Saved without changing the generated name. Team Devices list search showed ID 143662 Active at that destination with the generated name; same fields reread after reload. Retained per user. Team Devices search restored AI_QA_TEST_R49_TRACKER_1203 and reread after reload. No setting changed; audit residue expected, audit not inspected. Only this Team entry, Smartphone and configuration observed; other types derived only under QA lead decision, not directly tested.
+
+
+### P-NAM-20261205-03 — Team Devices Smartphone unique-name Edit
+
+QA build 5.0.0.1251, 2026-12-05; Unique Device On as read in P-01. Team 6269 > Devices > Smartphone 143662 > Overview > Device Details: saved AI_QA_TEST_NAM_1205_TEAM_EDIT, reread after reload on that ID. Saved original AI_QA_TEST_DEVSET_DEST_20261126_Smartphone back and reread Device Name after reload. Team Devices search restored AI_QA_TEST_R49_TRACKER_1203 and reread after reload. No settings changed; fixture kept at destination from P-02. Audit residue expected, not inspected. This observes unique-name edit via Team, not duplicate validation, other types or roles.
+
+
+### P-NAM-20261205-04 — Team Devices Smartphone name under Unique Off
+
+QA build 5.0.0.1251, 2026-12-05. Baseline Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off. Saved Unique Device Off. From Team 6269 Devices, Smartphone 143662 Overview > Device Details: saved AI_QA_TEST_NAM_1204_BULK1 and reread that value after reload; then saved original AI_QA_TEST_DEVSET_DEST_20261126_Smartphone and reread after reload. After restoration, Manage Devices list search showed Smartphone 143709 Active with AI_QA_TEST_NAM_1204_BULK1 in AI_QA_TEST_ROUTE_DEFAULTS_20261119. Reference was not independently reread during the temporary rename, so simultaneous duplicate state is not proven. Unique Device restored On by Save, reload and reread; Rename On, all three Parts and Unique Map Off matched original. Team search AI_QA_TEST_R49_TRACKER_1203 and Manage search AI_QA_TEST_NAM20_CAMERA restored and reread after reload. Records retained; audit residue expected, not inspected. Exact scope: Team entry, one Smartphone edit under Unique Off; no uniqueness verdict for concurrent records.
+
+
+### P-NAM-20261205-05 — Team Devices single Move, Rename Off
+
+QA build 5.0.0.1251, 2026-12-05. Original Naming Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off. Saved Rename Off. Team 6269 > Devices: Smartphone 143662 initially Active in AI_QA_TEST_DEVSET_DEST_20261126 as AI_QA_TEST_DEVSET_DEST_20261126_Smartphone. Quick Actions > Move Device > Move without archiving > Access: chose AI_QA_TEST_ROUTE_DEFAULTS_20261119, retained the original Device Name, and saved without manual edit. Team list after reload showed the same ID and name Active at the new destination. Kept per user. Team Devices search restored AI_QA_TEST_R49_TRACKER_1203 and reread after reload. Rename restored On by Save/reload and all original settings and preview reread. Audit residue expected; audit not inspected. This observation is limited to Team entry, one Smartphone, Rename Off / Unique On, no archive.
+

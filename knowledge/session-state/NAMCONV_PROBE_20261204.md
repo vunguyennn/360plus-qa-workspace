@@ -1,0 +1,154 @@
+# Naming Convention probe and workbook — checkpoint 2026-12-04
+
+Objective: execute only the existing NAMCONV probe plan, then revise all 1,586 Naming cases; user instructed to keep probe-created items. Use Smartphone and Geofence as representative types per plan. Source: `Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_and_Workbook_Plan_20261204.md`.
+
+QA build 5.0.0.1250 read from About. Initial and restored Naming values after Save/reload: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Settings changed only for Q-004 and restored, reread after reload; audit remains.
+
+New observations P-NAM-20261204-01 through 04 are in `Reports/SpecPacks/Naming_Convention_SpecPack.md`. Q-004: Project/Subsite / Model / Model saved and persisted after reload, but three Model values and Move remain unverified and BA intention open. Smartphone 143662 was created and left Active; Manage Move without archive displayed generated project_Smartphone name and was cancelled. Geofence 57706 was created and retained, list showed name, type, project and ID; no duplicate check. Existing dashboard's Smartphone widget was inspected read-only; Move entry was not established. Ledger contains both created records and setting restoration.
+
+Workbook latest `Naming_Convention_Test_Cases_NAMCONV_Round23_Panel_Partial.xlsx` is from the prior session: only 10 panel cases received targeted content work; Round 22 had mechanical partial Steps changes. Neither is a completed revision and neither incorporates this session's probes. No test cases were run.
+
+Next: recheck Chrome connection, current build and relevant live bug states before further probes. Continue only remaining planned probe matrix: Smartphone entry points and Move combinations, bulk, Geofence uniqueness/entries, downstream/roles, targeted Settings gaps; reuse observations and CLAR decisions. Keep probe-created items, do not delete. Record results/restore settings; update pack and Open Questions, then revise and semantically validate all cases. Do not add new probe scenarios outside plan. Q-004 observation alone does not support changing the all-three-Model or Move expected outcome. Note the existing device search was restored to AI_QA_TEST_NAM20_CAMERA, Map Elements search to empty.
+
+## Continuation P-NAM-20261204-05
+
+About reread 5.0.0.1250. Three Parts Model saved; after reloading the separate Devices tab, Smartphone Move without Archive showed Smartphone_Smartphone_Smartphone, was saved to AI_QA_TEST_ROUTE_DEFAULTS_20261119, and ID 143662 remained Active with that name and project after list reload. The first Move before reloading the separate tab showed the old project/model name, so refresh the consumer before the next probe. The user asked to retain fixtures: 143662 remains at the destination with its generated name; Geofence 57706 remains. Settings restored via Save and reread after reload: Unique Device On, Rename On, Project/Subsite / Model / Not Used, Unique Map Off. Search restored AI_QA_TEST_NAM20_CAMERA; audit entries remain. Full observation P-NAM-20261204-05 is in the Spec Pack and ledger.
+
+ADO MCP batch state check did not return after more than one minute; it was terminated. Relevant bug states have not been reverified for this continuation. Do not exclude or retest an exact known-bug scenario based on old state. Retry the read using the signed-in ADO browser or a working connector before those scenarios.
+
+Workbook Round24_Probe05_Partial revises TC-NAMCONV-020 and 1454 with this evidence; 39/39 structural checks pass. This does not constitute semantic review of the suite. Round 23 panel revisions and Round 22 mechanical splitting remain partial; the remaining cases and planned probes are not complete. Reopen and inspect Round 24 before further edits, preserve case IDs, Not Run, and Q-004 BA intent. Continue from the original plan's remaining locations, Move modes, bulk, Geofence On/Off and downstream, then complete the entire workbook; do not mark work complete until semantic review and verification are done.
+
+## Continuation P-NAM-20261204-06
+
+Build 5.0.0.1250 reread. ADO UI confirmed bugs 164125 and 164126 State New on 2026-12-04; their exact scenarios must not be reprobed. Bug 164126 concerns New Geofence with name duplicate of existing POI and missing validation message under Unique On. Under Unique Map Off, created second Geofence 57707 with same name and project as 57706. Both IDs and names were read after list reload, kept per user, search restored empty; no settings changed. See Spec Pack P-NAM-20261204-06 and ledger. Smartphone 143662 remains in AI_QA_TEST_ROUTE_DEFAULTS_20261119 with name Smartphone_Smartphone_Smartphone.
+
+Workbook `Naming_Convention_Test_Cases_NAMCONV_Round25_Probe06_Partial.xlsx` revises TC-NAMCONV-324 based on observed Manage same-type Geofence Create Off and keeps the 1,586 IDs, 39/39 structure checks; it is still a partial draft, not an entire semantic review. Remaining: original plan's distinct device and map-element entry points/conditions, bulk and archive except exact active bug scenarios, downstream and roles, targeted settings gaps, then full workbook semantic review and revision; see plan. Preserve QA lead's instruction to retain items and representative derivation scope. Verify active bug states for each affected scenario before probing.
+
+## Continuation P-NAM-20261204-07 and 08
+
+Build 5.0.0.1250 reread. With Unique Map Off previously recorded, Manage Geofence 57707 was renamed to GF2 and back to duplicate GF1; Overview persisted after reload (P-07). In Project 29217 > Map Elements, created Geofence 57708 with duplicate GF1; 57706, 57707 and 57708 appeared in the project list after reload (P-08). All are retained, Project search restored empty, no setting changed; see Spec Pack and ledger. Workbook Round27 incorporates P-07 into TC-NAMCONV-580 and P-08 into TC-NAMCONV-388; 39/39 structural checks passed, with 1,412 cases still marked Need Verification. This is a partial draft: the initial probe plan and full semantic review remain unfinished; do not publish it as complete.
+
+## Continuation P-NAM-20261204-09
+
+About 5.0.0.1250 and Naming values reread: Unique Device On, Rename On, Project/Subsite / Model / Not Used, Unique Map Off. Main Map rectangular Geofence Create accepted duplicate AI_QA_TEST_NAM_1204_GF1; new ID 57709 and previous IDs 57706–57708 were listed in project 29217 after reload. All retained. Project search cleared; Main Map zoom changed and exact original extent not established. P-09 is recorded in Spec Pack and ledger, not yet incorporated into workbook. Plan and entire workbook review remain unfinished.
+
+## Continuation — Smart Search observation
+
+On 2026-12-04 QA About showed build 5.0.0.1250. Codex Chrome extension connected to the existing QA and ADO tabs. ADO sprint taskboard placed bugs 164073, 164112, 164125 and 164126 in the New column; avoid their exact scenarios. Manage > Devices list search for `Smartphone_Smartphone_Smartphone` displayed Active Smartphone 143662 in `AI_QA_TEST_ROUTE_DEFAULTS_20261119`. Smart Search for the same exact name displayed No results found after waiting, but cause and expected behavior are not established; no defect verdict. Smart Search was canceled. Manage list search was reset to `AI_QA_TEST_NAM20_CAMERA` but the masked input could not be independently reread; restoration requires verification. No item or saved settings were changed. No workbook revision or probe matrix completion occurred in this continuation. Next: verify list search restoration, continue remaining plan scenarios and revise all cases; P-09 remains unapplied.
+
+## Continuation — 2026-12-04, view restoration and right-click check
+
+About reread 5.0.0.1250. Screenshot and a subsequent fresh Devices page confirmed the remembered search is `AI_QA_TEST_NAM20_CAMERA` and page size is 25. Main Map right-click exposed Create Map Element. Clicking it dismissed the menu; no creation wizard or Geofence creation was established. This is inconclusive, not evidence that the entry is unavailable. The map loaded at a detailed location after initially showing a world-scale loading view; the pre-P-09 extent is unknown, so original extent remains unverified. Returned to Manage > Devices. No records or saved Naming settings were changed. P-09 remains in the pack, but the obvious Main Map creation cases in Round27 are explicitly right-click cases; do not apply toolbar evidence to them or silently change their entry. Remaining plan and whole-workbook semantic review remain incomplete.
+
+## Continuation P-NAM-20261204-10
+
+User hovered Main Map right-click > Create Map Element > Geofence and selected Rectangular; on build 5.0.0.1250 Unique Map Off was reread. Created Geofence 57710 with duplicate `AI_QA_TEST_NAM_1204_GF1` in project `AI_QA_TEST_DEVSET_DEST_20261126`. Manage list after reload showed IDs 57706–57710 with matching name and project. Kept all; list search cleared and verified. See Spec Pack P-NAM-20261204-10 and ledger. The user's correction supersedes the earlier inconclusive right-click exploration: hovering is required. Current build was read before probe; old original Main Map extent is still unknown. Workbook Round27 does not yet incorporate P-09 or P-10, all remaining plan probes and full semantic review remain incomplete.
+
+## Continuation P-NAM-20261204-11
+
+Project `AI_QA_TEST_ROUTE_DEFAULTS_20261119` > Devices: Smartphone 143662 displayed its current name, Active and project; Quick Actions included Move Device. Its name opened Overview > Device Details with editable Device Name. No save or move; project search restored to `AI_QA_TEST_R49_WATCH_1203` and visually reread. See Spec Pack P-NAM-20261204-11. Workbook remains Round27, P-09/P-10/P-11 unapplied; remaining plan and full semantic review are unfinished.
+
+## Continuation P-NAM-20261204-12
+
+On build 5.0.0.1250, Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Project Devices Move without Archive of Smartphone 143662 displayed generated destination name `AI_QA_TEST_DEVSET_DEST_20261126_Smartphone`; after destination loaded Save was disabled and blur showed `The Device Name is already in use.` No conflict record independently identified. Changed name to `AI_QA_TEST_NAM_1204_PROJECT_MOVE`, saved, and Manage Devices after reload showed ID 143662 Active at project `AI_QA_TEST_DEVSET_DEST_20261126`. Retained. Project and Manage searches restored and visually verified; no Naming setting changed. See pack P-12 and ledger. The probe plan and full workbook semantic review remain unfinished; Round27 does not incorporate P-09 through P-12.
+
+## Continuation P-NAM-20261204-13
+
+Main Map List View at world scale, search for Smartphone 143662 current name `AI_QA_TEST_NAM_1204_PROJECT_MOVE`, showed `No results, zoom out on the map or adjust the filter.` Cause unknown; do not claim Move entry unavailable or a bug. Search cleared and List View returned closed. Prior P-11 Overview showed No Data Available on device map. Original pre-P-09 map extent remains unknown. Plan and full workbook review remain unfinished.
+
+## Partial workbook update after P-10
+
+`Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round28_Probe10_Partial.xlsx` revises TC-NAMCONV-516 for the observed right-click Geofence Unique Off same-type duplicate. The case remains Not Run and Need Verification; P-09, P-11, P-12 and other affected cases remain to be incorporated. Validator reports 1,586 cases, 39/39 structural checks, 1,412 Need Verification. This is still a partial draft: no complete semantic review, no release. Artifact Tool could not initialize because artifact_session was not configured; the project-provided Excel COM revision and validator were used for this intermediate file.
+
+## Continuation P-NAM-20261204-14
+
+Part 3 IMEI/Serial was saved; Part 2 Not Used hid Part 3 and was saved; after reload selecting Part 2 Model made IMEI/Serial reappear. Restored and reread after Save/reload: Unique Device On, Rename On, Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. BA intent Q-003 open; audit entries not inspected. See pack and ledger. Latest workbook Round28 is partial; P-09 and P-11 through P-14 remain unapplied, plan and full semantic review unfinished.
+
+## Partial workbook update after P-14
+
+Latest workbook `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round29_Probe14_Partial.xlsx` updates TC-NAMCONV-008 with the specific P-14 Save/reload sequence while retaining the Part 1 branch and open BA Q-003. 1,586 IDs; 39/39 structural checks, 1,412 Need Verification. The suite is still a partial draft: P-09 and P-11 through P-13 remain unapplied, remaining probe plan and complete semantic review unfinished; do not publish it as complete.
+
+## Continuation P-NAM-20261204-15
+
+Read-only Site Custom Viewer role definition: Devices View All/Edit None/Create unchecked/Actions Custom/Archive All; Map Elements View checked/Edit and Create unchecked/Actions Custom/Delete unchecked; Main Menu & Toolbars View All. Custom subactions, actual role assignment and restricted-user behavior are unverified. Role collapsed and unchanged. See pack P-15. Latest workbook Round29 remains partial and P-09, P-11–15 plus remaining matrix and full semantic review are outstanding.
+
+## Continuation P-NAM-20261204-16
+
+Created Smartphones 143709 `AI_QA_TEST_NAM_1204_BULK1` and 143710 `AI_QA_TEST_NAM_1204_BULK2`; both Active at project `AI_QA_TEST_DEVSET_DEST_20261126` after reload, retained. In two attempts bulk Move without Archive to `AI_QA_TEST_ROUTE_DEFAULTS_20261119`, Rename On/Unique On, Save disabled after destination loaded; cancelled, cause unverified, no successful Move. Manage search restored to `AI_QA_TEST_NAM20_CAMERA` and visually reread. See pack and ledger. Latest workbook Round29 partial; P-09 and P-11–16 unapplied; plan and full semantic review remain unfinished.
+
+## Continuation P-NAM-20261204-17
+
+Bulk Move without Archive, Rename Off / Unique On, moved Smartphones 143709 and 143710 from `AI_QA_TEST_DEVSET_DEST_20261126` to `AI_QA_TEST_ROUTE_DEFAULTS_20261119`; both retained original names and IDs and were Active after reload. Retained. Rename restored On by Save and all Naming values reread after reload: Unique Device On, Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Manage search reset `AI_QA_TEST_NAM20_CAMERA` but reread pending; audit residue expected. P-09 and P-11–17 remain unapplied to partial Round29; remaining probes and full workbook review outstanding.
+
+Follow-up: Manage Devices search `AI_QA_TEST_NAM20_CAMERA` was reread after reloading the list, with page size 25. Dashboard list remembered search `Vu Dashboard 1223` restored and reread after reload. Dashboard 8002 opened to split-view Map; no Device Tracker widget was established from its accessibility tree. Search for `tracker` found no dashboard by name; this does not establish widget absence elsewhere or Move availability.
+
+## Partial workbook update after P-17
+
+`Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round30_Probe17_Partial.xlsx` applies P-17 to TC-NAMCONV-1442, 1456, 1467, 1478 and 1489; the Manage without-Archive case uses Unique On and Rename Off, direct Smartphone observation is distinguished from other-type derivation. Cases remain Not Run and Need Verification. Structural validator: 1,586 cases, 39/39 checks, 1,412 Need Verification. This is a partial working draft, not released: P-09, P-11–13 and P-15–16, remaining matrix and complete semantic review remain outstanding. Other old notes and generic steps still need full review.
+
+## Continuation P-NAM-20261204-18
+
+Manage Geofence 57710 Edit under Unique Map On: a unique name saved and persisted; attempted duplicate `AI_QA_TEST_NAM_1204_GF1` showed no visible error after Save, and reload retained the previous unique name. Network and cause not inspected; BA feedback open; see Spec Pack. Unique Map restored Off by Save/reload, other Naming baseline reread; 57710 name restored to `AI_QA_TEST_NAM_1204_GF1` and reread after reload; Manage Map Elements search restored empty and reread. All items retained; audit residue expected. Latest workbook Round30 partial does not incorporate P-18 or earlier outstanding evidence. Matrix and entire semantic review remain incomplete.
+
+## Partial workbook update after P-18
+
+`Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round31_Probe18_Partial.xlsx` updates TC-NAMCONV-577 and 578 with scoped P-18 evidence while leaving exact feedback Q-018 unresolved and cases Not Run. 1,586 cases, 39/39 structural checks, 1,412 Need Verification. Still partial: P-09, P-11–13 and P-15–16, remaining probes and complete semantic review remain outstanding; do not publish.
+
+## Continuation P-NAM-20261204-19
+
+Project 29217 Map Elements > Geofence 57710 Overview: under Unique Map Off, saved unique name and then the original duplicate name `AI_QA_TEST_NAM_1204_GF1`, each reread after reload. All fixtures retained; Project Map Elements and Project list search restored empty and reread; no shared setting changed. See pack and ledger. Latest workbook Round31 partial does not incorporate P-19 or earlier outstanding evidence; matrix and full semantic review remain unfinished.
+
+## Partial workbook update after P-19
+
+Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round32_Probe19_Partial.xlsx` incorporates P-19 into TC-NAMCONV-643 and 644, retaining Not Run and Need Verification. Validator: 1,586 cases, 39/39 structural checks, 1,412 Need Verification. P-09, P-11–13, P-15–16 and rest of plan plus full semantic review remain outstanding; do not publish this partial file.
+
+## Continuation P-NAM-20261204-20
+
+Project Devices single Move without Archive with Rename Off / Unique On moved Smartphone 143662 from `AI_QA_TEST_DEVSET_DEST_20261126` to `AI_QA_TEST_ROUTE_DEFAULTS_20261119`; original name `AI_QA_TEST_NAM_1204_PROJECT_MOVE`, ID and Active status confirmed after Manage list reload. Retained. Rename restored On and all Naming baseline values reread after reload; Manage Devices search restored `AI_QA_TEST_NAM20_CAMERA`, Project 29217 Devices search empty and reread after reload. Audit residue expected. Latest workbook Round32 partial does not incorporate P-20 or earlier outstanding evidence; plan and full semantic review remain unfinished.
+
+## Continuation P-NAM-20261204-21
+
+Main Map Control Panel, without changing checkbox selections: expanded 00 Bi Team > AI_QA_TEST_DEVSET_DEST_20261126 > Map Elements > Geofences, saw four rows `AI_QA_TEST_NAM_1204_GF1`; list had five Geofence IDs but tree exposes no IDs and reason for count difference unknown. No completeness/defect verdict. Collapsed expanded nodes and returned Control Panel closed, no map extent change in this observation; original pre-P-09 extent remains unknown. See pack. Latest workbook Round32 partial, P-20/P-21 and earlier outstanding evidence not yet applied; plan and full semantic review remain incomplete.
+
+## Continuation — build changed
+
+Chrome extension connected on 2026-12-04; a separate temporary QA tab showed Avatar > About version 5.0.0.1251. Prior P-01 through P-21 observations were on 5.0.0.1250 and remain scoped to that build. No Naming probe, fixture, saved setting, workbook or ADO change was made in this continuation. The temporary tab was closed. The session has not confirmed a pending right-click menu selection. Round32 remains partial; remaining matrix and full semantic review are not complete.
+
+## Continuation — 2026-12-04 recheck
+
+Chrome extension and signed-in QA available; About confirmed build 5.0.0.1251. No new probe or workbook revision completed; Round32 remains the latest partial. P-21 does not prove the distinct-type expected result of TC-NAMCONV-063. Existing user tabs were left intact and the temporary QA tab was closed.
+
+## Continuation P-NAM-20261204-22
+
+Build 5.0.0.1251 confirmed. ADO sprint board placed 164073, 164112, 164125, 164126 and 164128 in New column; avoid their exact scenarios. Naming baseline read Unique Device On, Rename On, Project/Subsite / Model / Not Used, Unique Map Off. Main Map global Smart Search for AI_QA_TEST_NAM_1204_GF1 showed No results found; current list state and search scope not verified, no defect verdict. Cancelled search; field empty. No settings or fixtures changed. P-22 is recorded in pack and Open Questions; Round32 remains partial and full plan remains unfinished.
+
+
+## Continuation P-NAM-20261204-23
+
+On build 1251 Manage > Map Elements showed Geofences 57706–57710 with their original duplicate name and project; list search returned all five. Search restored empty and reread after reload. No fixture or setting changed. Smart Search cause and expectation remain open. Pack and Open Questions updated; Round32 remains partial and matrix plus semantic review unfinished.
+
+
+## Continuation P-NAM-20261205-01
+
+Build 1251 reread 2026-12-05; baseline Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off. Team 6269 Devices > Smartphone 143662 Quick Actions Move without Archive opened Access with generated current-project_Smartphone name; cancelled without Save. Name opened Device Details with editable Device Name. Team Devices search restored AI_QA_TEST_R49_TRACKER_1203 and reread after reload; Team list search 00 Bi Team unchanged. No settings or records changed. See pack and Open Questions. Round32 remains partial; full matrix and semantic review outstanding.
+
+
+## Continuation P-NAM-20261205-02
+
+Team 6269 Devices single Move without Archive, Rename On / Unique On and Parts Project/Subsite / Model / Not Used: Smartphone 143662 moved from AI_QA_TEST_ROUTE_DEFAULTS_20261119 to AI_QA_TEST_DEVSET_DEST_20261126 with generated AI_QA_TEST_DEVSET_DEST_20261126_Smartphone, Active and same ID after reload; retained. Team Devices search restored AI_QA_TEST_R49_TRACKER_1203 and reread; no setting changed, audit residue expected. Pack, questions and ledger updated. Round32 remains partial; full matrix and semantic review unfinished.
+
+
+## Continuation P-NAM-20261205-03
+
+Team Devices > Smartphone 143662 Details, Unique Device On: saved unique AI_QA_TEST_NAM_1205_TEAM_EDIT and reread after reload, then restored AI_QA_TEST_DEVSET_DEST_20261126_Smartphone via Save and reread after reload. Team search restored AI_QA_TEST_R49_TRACKER_1203 and reread; no settings changed; fixture kept and audit residue expected. Pack, questions and ledger updated; Round32 remains partial.
+
+
+## Continuation P-NAM-20261205-04
+
+Team Devices > Smartphone 143662 saved AI_QA_TEST_NAM_1204_BULK1 under Unique Off and reread after reload; restored AI_QA_TEST_DEVSET_DEST_20261126_Smartphone by Save and reread. Reference 143709 had that name when checked only after restoration, so simultaneous duplicate not proven. Unique Device restored On by Save/reload, all Naming baseline reread; Team and Manage searches restored and reread. Fixture kept, audit residue expected. Pack, questions and ledger updated; Round32 remains partial.
+
+
+## Continuation P-NAM-20261205-05
+
+Team Devices single Move without Archive, Rename Off / Unique On: Smartphone 143662 moved from AI_QA_TEST_DEVSET_DEST_20261126 to AI_QA_TEST_ROUTE_DEFAULTS_20261119, same name AI_QA_TEST_DEVSET_DEST_20261126_Smartphone and ID Active after reload. Retained. Rename restored On via Save/reload; full baseline reread, Team search restored AI_QA_TEST_R49_TRACKER_1203 and reread. Audit residue expected. Pack, questions and ledger updated; Round32 partial, full matrix and semantic review incomplete.
+

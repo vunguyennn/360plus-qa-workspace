@@ -1,13 +1,13 @@
 # Naming Convention — Open Questions
 
-Source: Naming_Convention_SpecPack.md, section 6. Observations are historical and do not constitute BA approval. No UI probe was performed for this suite.
+Source: Naming_Convention_SpecPack.md, section 6 and the probe anchors. Observations are build-specific and do not constitute BA approval.
 
 | ID | Question | Status and existing evidence | Affected cases |
 |---|---|---|---|
 | Q-001 | U3 On: duy nhất trên toàn workspace hay trong project/subsite? So chéo device với map element (comment 2023-06-14) hay riêng từng nhóm? | OPEN; BA/Dev decision pending | TC-NAMCONV-042, TC-NAMCONV-061 |
 | Q-002 | Rename On + Part 1 Not Used lưu được (B16): Move dùng tên gì? Có nên chặn Save? | OPEN; observation recorded, BA decision pending | TC-NAMCONV-047, TC-NAMCONV-976, TC-NAMCONV-996, TC-NAMCONV-1016, TC-NAMCONV-1036, TC-NAMCONV-1056, TC-NAMCONV-1076, TC-NAMCONV-1096, TC-NAMCONV-1116, TC-NAMCONV-1136, TC-NAMCONV-1156, TC-NAMCONV-1176, TC-NAMCONV-1196, TC-NAMCONV-1216, TC-NAMCONV-1236, TC-NAMCONV-1256, TC-NAMCONV-1276, TC-NAMCONV-1296, TC-NAMCONV-1316, TC-NAMCONV-1336, TC-NAMCONV-1356, TC-NAMCONV-1376, TC-NAMCONV-1396, TC-NAMCONV-1416, TC-NAMCONV-1436 |
 | Q-003 | Khi một Part về Not Used rồi chọn lại, Part sau có giữ giá trị không? B7 xoá, B8 giữ: hành vi nào đúng? | OPEN; BA/Dev decision pending | TC-NAMCONV-008 |
-| Q-004 | Có cho chọn trùng giá trị giữa các Part (Model_Model_Model)? | OPEN; BA/Dev decision pending | TC-NAMCONV-020, TC-NAMCONV-1454 |
+| Q-004 | Có cho chọn trùng giá trị giữa các Part (Model_Model_Model)? | OPEN for BA/Dev intent; P-NAM-20261204-05 observed Model / Model / Model saved and a Smartphone single Move without Archive persisted Smartphone_Smartphone_Smartphone after reload. Other entries and Archive were not observed. | TC-NAMCONV-020, TC-NAMCONV-1454 |
 | Q-005 | Đổi rồi đổi lại giá trị gốc: Save/Cancel có nên ẩn (form sạch)? | OPEN; BA/Dev decision pending | TC-NAMCONV-027 |
 | Q-006 | Save thành công có cần toast? (Devices panel cũng không có toast) | OPEN; BA/Dev decision pending | TC-NAMCONV-029 |
 | Q-007 | Có cần cảnh báo unsaved changes khi rời trang/mở panel khác? | OPEN; BA/Dev decision pending | TC-NAMCONV-028 |
@@ -73,6 +73,7 @@ TC-NAMCONV-1455–1586 cover Q-036, Q-037 and Q-038 across Camera, Smartphone, S
 - Q-007 OPEN: P-FORM4, build 5.0.0.1250: opening Devices retained an unsaved Part change without warning; leaving General for Customize produced no warning and discarded the change. Expected warning remains a BA decision. TC-NAMCONV-028.
 - Q-031/Q-032 PARTIAL: P-MAP1, build 5.0.0.1250: Manage > Map Elements > New menu displayed Geofence, Point of Interest, Route and Overlay; Annotation was absent from this menu but present in list counts. Other entry points, editing and uniqueness remain open.
 - Q-031/Q-032 PARTIAL: P-MAP2: Manage New Overlay opens Details with Name and Source File; Main Map Annotate allows choosing a Project/Subsite and starting drawing mode. Both were exited without Save. Validation, annotation naming and persistence remain open.
+- Q-031/Q-033 PARTIAL: P-NAM-20261204-06 through 09 observed same-name Geofence creation with Unique Map Off through Manage, Project and the Main Map drawing toolbar, plus Manage Geofence Edit. The relevant Geofence IDs persisted in the project list after reload. Main Map right-click creation, other scenarios and entries, and type-specific controls remain open; representative derivations follow the QA lead decision and are not executions.
 - Q-023 PARTIAL: P-ARCH12: one Smartphone single Move with Archive in Manage, with Rename On and Unique On observed earlier but not rechecked during this probe, using a manually edited valid name, retained the original ID Active at destination and created a new Archived ID at source. Other toggle combinations, generated names and shared-flow equivalence remain unverified.
 
 ## Round 13 partial probe — 2026-12-03
@@ -106,3 +107,40 @@ QA lead instruction: derive matching expectations across scoped device types and
 ## Round 21 partial - 2026-12-03
 - Q-036 OPEN: P-NAM21 observed New Tracker LBS requires CaseId or Phone when blank. Form cancelled; no effective missing identifier or Move result established. Other models and entry points remain unverified. TC-NAMCONV-1490, 1534, 1578 retain Not Run and need verification.
 - P-NAM20 continuation: Naming baseline reread after reload; camera 23331 deletion submitted, but searches by name and serial, including Deleted filter, yielded no result after reload. Deleted status not directly verified. Search rtmp restored and reread after reload.
+- Q-030 PARTIAL: P-NAM-20261204-11 observed the Project Devices path to Smartphone Overview > editable Device Name and the row's Move Device action; no save, validation, other entry or role is implied.
+- Q-031 PARTIAL: P-NAM-20261204-10 observed right-click > Create Map Element > Geofence > Rectangular, Unique Off and duplicate same-type creation, via user hover and subsequent save; other types and scenarios remain open.
+- Q-023/Q-030/Q-038 PARTIAL: P-NAM-20261204-12 observed a Project Devices Smartphone Move without Archive, Rename On/Unique On, generated-name validation and a manually named save with reload. It does not establish other Move modes, entries, types or roles.
+- Q-003 PARTIAL: P-NAM-20261204-14 observed saved Part 3 IMEI/Serial reappeared after Part 2 Not Used was saved/reloaded and Part 2 was selected back to Model. BA intended behavior remains open.
+- Q-021/Q-027/Q-035 PARTIAL: P-NAM-20261204-15 records Site Custom Viewer definition only; no restricted account has been verified or used, so effective Settings/Move/Edit/Create behavior is NOT TESTED.
+- Q-037 PARTIAL: P-NAM-20261204-16 prepared two Smartphones but bulk Move without Archive, Rename On/Unique On, did not complete: Save disabled after destination loaded in two attempts. Cause unknown and resulting move/name NOT TESTED.
+
+- Q-037 PARTIAL: P-NAM-20261204-17 observed two Smartphones bulk Move without Archive, Rename Off / Unique On, both IDs Active at destination with unchanged original names after reload. Other modes and entry points remain unverified; matching derived cases remain Not Run.
+
+- Q-018 PARTIAL: P-NAM-20261204-18 observed Manage Geofence 57710 unique-name Edit persist under Unique On; attempted same-type duplicate showed no visible validation/error and reloaded to its prior unique name. Network response and expected feedback not established; known bug 164128 concerns POI, so do not assume identical cause. Other entries and types remain unverified.
+
+- Q-031/Q-033 PARTIAL: P-NAM-20261204-19 observed Project Map Elements entry to Geofence Overview and saved unique then same-type duplicate name with Unique Map Off, both reread after reload. Other entries, types and Unique On remain unverified.
+
+- Q-023/Q-030 PARTIAL: P-NAM-20261204-20 observed Project Devices Smartphone single Move without Archive, Rename Off / Unique On: the original ID and name remained Active at the selected destination after reload. Other modes and entries remain open.
+
+- Q-033/Q-034 PARTIAL: P-NAM-20261204-21 saw four visible duplicate-name Geofence rows in Main Map Control Panel; other lists had five IDs, but no row IDs, loading/filter explanation or completeness verdict was established. Map labels remain unverified.
+
+- Q-033 PARTIAL: P-NAM-20261204-22 on build 1251 found No results found for exact Geofence name in Smart Search. Current list state, search scope, indexing and expected behavior remain unverified; no defect verdict.
+
+
+- Q-033 PARTIAL: P-NAM-20261204-23 confirms all five same-name Geofence IDs in Manage list search on build 1251; Smart Search scope and expected behavior remain open.
+
+
+- Q-030 PARTIAL: P-NAM-20261205-01 established Team Devices Smartphone Quick Actions > Move and Team return path to editable Device Name on build 1251. The no-archive Move was cancelled at Access; no saved result or other type established.
+
+
+- Q-023/Q-030 PARTIAL: P-NAM-20261205-02 observed Team Devices Smartphone single Move without Archive under Rename On / Unique On using generated name; same ID, destination, name and Active reread after reload. Other combinations, entries and types remain unverified.
+
+
+- Q-030 PARTIAL: P-NAM-20261205-03 observed Team Devices Smartphone unique-name Save and reread under Unique On, and restoration; duplicate behavior and other roles remain open.
+
+
+- Q-030 PARTIAL: P-NAM-20261205-04 saved and reread a Team-entry Smartphone name under Unique Off; reference 143709 was checked only after subject name was restored, so simultaneous duplication is unverified.
+
+
+- Q-023/Q-030 PARTIAL: P-NAM-20261205-05 observed Team-entry Smartphone single Move without Archive under Rename Off / Unique On; same ID and name Active in destination after reload. Other modes and types not directly observed.
+
