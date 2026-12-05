@@ -1,0 +1,62 @@
+### TC-NAMCONV-034 | keep
+S: 1. Record the reference Tracker ID, name and status, original Naming settings and Manage Devices search. Use only authorized current-run synthetic fixtures and recheck exact active-bug exclusions before attempting a duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Devices > New Device > Tracker.
+S: 4. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 5. Record duplicate feedback and Next availability; cancel the wizard without creating a duplicate.
+S: 6. Reload the Devices list and confirm the reference ID and name.
+S: 7. Restore original Naming settings and known search; Save if changed, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-035 | keep
+S: 1. Record the reference Tracker ID, name and status, original Naming settings and Manage Devices search. Use only authorized current-run synthetic fixtures and recheck exact active-bug exclusions before attempting a duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Devices > New Device > Camera.
+S: 4. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 5. Record duplicate feedback and Next availability; cancel the wizard without creating a duplicate.
+S: 6. Reload the Devices list and confirm the reference ID and name.
+S: 7. Restore original Naming settings and known search; Save if changed, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-036 | keep
+S: 1. Record the reference Tracker ID, name and status, original Naming settings and Manage Devices search. Use only authorized current-run synthetic fixtures and recheck exact active-bug exclusions before attempting a duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Devices > New Device > Smartphone.
+S: 4. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 5. Record duplicate feedback and Next availability; cancel the wizard without creating a duplicate.
+S: 6. Reload the Devices list and confirm the reference ID and name.
+S: 7. Restore original Naming settings and known search; Save if changed, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-037 | keep
+S: 1. Record the reference Tracker ID, name and status, original Naming settings and Manage Devices search. Use only authorized current-run synthetic fixtures and recheck exact active-bug exclusions before attempting a duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Devices > New Device > Smartwatch.
+S: 4. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 5. Record duplicate feedback and Next availability; cancel the wizard without creating a duplicate.
+S: 6. Reload the Devices list and confirm the reference ID and name.
+S: 7. Restore original Naming settings and known search; Save if changed, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-038 | keep
+S: 1. Record original Naming settings and Manage Devices search; check bug 134538 and exact active exclusions. Use an authorized workspace where Require Unique Device Names is already Off; if it is On and retained duplicate fixtures would make safe restoration require the unresolved effects of re-enabling Unique with retained duplicates (Q-012), record BLOCKED and do not create duplicates.
+S: 2. Verify Unique Device is Off after reload. Create an authorized synthetic Tracker named AI_QA_TEST_NAMCONV_DUP with required supported details; record its ID.
+S: 3. Create a second authorized synthetic Tracker with the same name and record its ID.
+S: 4. Reload the Devices list and inspect both IDs, statuses and names.
+S: 5. Restore known search and any changed settings by Save/reload/reread; retain fixtures as instructed and explicitly record the two retained duplicates and audit/history residue.
+C: Restore settings and search by Save/reload/reread; retain both duplicate fixtures and record their IDs and audit/history residue.
+
+### TC-NAMCONV-039 | keep
+S: 1. Record the reference Tracker ID and name, original Naming settings and Manage Devices search. Use only authorized current-run synthetic fixtures and recheck exact active-bug exclusions before attempting a duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Devices > New Device > Tracker.
+S: 4. Enter the reference name with changed case and surrounding spaces, then move focus away.
+S: 5. Record duplicate feedback and Next availability, then cancel the wizard.
+S: 6. Reload and reread the reference Tracker ID and name.
+S: 7. Restore original Naming settings and known search by Save/reload/reread; retain fixture and record audit residue.
+
+### TC-NAMCONV-040 | keep
+S: 1. Record subject and reference Smartphone IDs, names, original Naming settings and Manage Devices search. Use only authorized current-run synthetic fixtures and recheck exact active-bug exclusions before attempting a duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the subject from Manage > Devices and expand Device Details.
+S: 4. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 5. Record duplicate feedback and Save availability; cancel any unsaved edit.
+S: 6. Reload and reread both IDs and names.
+S: 7. Restore original Naming settings and known search via Save/reload/reread; retain fixtures and record audit residue.
+

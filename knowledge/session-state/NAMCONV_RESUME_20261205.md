@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Device duplicate safety 034–040
+
+2026-12-05 ICT. Offline writing pass adds authorized current-run fixtures and exact live active-bug exclusions to 034–037 and 039–040. TC-038 now requires original Unique Device Off or blocks when retained duplicates would make restoring On depend on unresolved Q-012; records retained IDs and residue. Local ADO dossier 134538 describes an edit of an existing duplicate after re-enabling, not the switch alone; its historical state must be rechecked live before execution. Expected and verification flags unchanged; no UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DeviceSafety034_040_Partial.xlsx, SHA-256 5033F390F9AFA0AEFA72CE65B5B9060DA6B15AE4B6FDF57B5494BE966C99AC43; patch NAMCONV_DeviceSafety034_040_20261205_revisions.txt. Compared to prior: eight cells in Steps/Note of 034–040 only; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Comparison printed results before Excel cleanup hang was interrupted.
+
+Remaining: earlier backlog lanes remain. Audit other Unique Off cases that retain saved duplicates then restore Unique On; Q-012 and exact live bug scopes require safe original-name restoration or a prepared Off baseline, not assumptions. Settings/Audit/Device 021–202 and Map Edit 557–940 need complete semantic disposition. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Inspect Unique Off duplicate cases in Device Create/Move for whether retained duplicates remain when restoring a formerly On switch; ensure a safe unique-name restoration or prepared Off baseline and record residue. Then continue broader semantic review. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Archive wizard order 961–1440
 
 2026-12-05 ICT. Offline correction across all 240 Archive Parts cases: record Archive Name, complete confirmation and click Next before selecting the destination. Preserve actual entry availability, Q-023, ID comparison and existing Expected; no UI or execution.
