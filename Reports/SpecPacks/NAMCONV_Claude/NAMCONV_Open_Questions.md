@@ -149,3 +149,5 @@ QA lead instruction: derive matching expectations across scoped device types and
 
 
 - Q-018/Q-031 PARTIAL: P-NAM-20261205-07 observed Project Geofence duplicate-name Edit under Unique On: Save was available and showed no visible error, but the prior name reappeared after reload. Network response and intended feedback remain unknown; other entries and types are not established.
+
+- Q-018/Q-031 PARTIAL: P-NAM-20261205-08 observed Main Map toolbar Geofence Create under Unique On: leaving a same-type duplicate Name by Tab disabled Next and showed "The Name is already in use." A unique replacement was created as 57712 and reread after reload. This observation does not establish intended wording, right-click behavior or other types.

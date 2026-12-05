@@ -180,3 +180,7 @@ Project 29217 Geofence 57711 duplicate-name Edit under Unique Map On: Save enabl
 ## Partial Project Geofence edit revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round36_ProjectGeofenceEdit_Partial.xlsx revises TC-NAMCONV-641–644 for the Project Geofence edit entry, applies P-20261205-07 and P-20261204-19 with their limits, keeps feedback Q-018 open, and restores names and settings while retaining fixtures. Structural validator: 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification, Not Run. Other reference types, locations, probe matrix and full semantic review remain incomplete; do not publish.
+
+## Continuation P-NAM-20261205-08
+
+Main Map toolbar rectangular Geofence Create under Unique Map On: after Tab, same-type duplicate showed "The Name is already in use." and disabled Next; unique replacement created Geofence 57712 AI_QA_TEST_NAM_1205_MAIN_UNIQUE in AI_QA_TEST_DEVSET_DEST_20261126, reread in Manage list after reload. Retained. Unique Map restored Off, full Naming baseline reread; Manage Map Elements search empty after reload. Original pre-P-09 extent unknown; no deliberate pan/zoom. Pack, questions, ledger updated; evidence not yet applied to workbook. Round36 partial, probe matrix and full semantic review unfinished; do not publish.
