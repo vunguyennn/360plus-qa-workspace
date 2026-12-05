@@ -1,0 +1,60 @@
+### TC-NAMCONV-041 | keep
+K: Check the current state and exact reproduction of bug 134538 before execution. If the scenario is covered by a New or Active bug, record SKIPPED_ACTIVE_BUG; do not reproduce it.
+U: If execution becomes appropriate, use only synthetic devices; retain all fixtures, restore original settings and search via Save/reload/reread, and record audit residue.
+S: 1. Recheck bug 134538 and compare its exact scenario; stop if it is New or Active and matches.
+S: 2. Record original Naming settings and known Devices search.
+S: 3. With Unique Device Names Off, prepare two synthetic devices with the same name and record their distinct IDs.
+S: 4. Enable Unique Device Names, Save, reload and reread.
+S: 5. Open one device and enter a case variant of the shared name; record validation and Save availability without assuming intended behavior.
+S: 6. Cancel any unsaved edit; restore original Naming settings and search via Save/reload/reread; retain fixtures and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-012 and Q-014 - intended treatment of existing duplicates and case-only changes after uniqueness is enabled.
+C: Cancel unsaved edits; restore original settings and search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-042 | keep
+K: Prepare one Active synthetic Smartphone in a source Project and a separate permitted destination Project; record IDs, names and original settings.
+U: Cancel the duplicate wizard; restore original settings and known Devices search by Save/reload/reread; retain fixtures and record audit residue.
+S: 1. Record reference Smartphone ID, name and source Project, the destination Project, original Naming settings and Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Devices > New Device > Smartphone.
+S: 4. Enter the reference name and complete other required fields; record duplicate feedback and Next availability.
+S: 5. If the wizard allows Access, select the separate destination Project and record whether the duplicate can proceed; cancel without creating it.
+S: 6. Restore original settings and known search via Save/reload/reread; retain fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-001 - whether device uniqueness applies workspace-wide or within each Project/Subsite; do not infer scope if the wizard blocks before destination selection.
+C: Cancel the wizard; restore original settings and search; retain fixture and record audit residue.
+
+### TC-NAMCONV-049 | keep
+K: Use an Active synthetic device, a permitted Project and two available Target selections. Record original Naming settings and Devices search; do not change a Unique switch in the same Save as Parts while bug 164125 is active.
+U: Cancel Move; restore original Naming settings and search via Save/reload/reread, retain fixture and record audit residue.
+S: 1. Record subject ID, name and Project, available Target selections, Naming settings and Manage Devices search.
+S: 2. Set Rename On and Parts Fixed Asset ID / Target / Project/Subsite; Save without changing Unique switches, reload and reread.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device; select Move without archiving and continue to Access.
+S: 4. Enter AI_QA_TEST_NAMCONV_MANUAL in Device Name.
+S: 5. Change the Target and record the resulting Device Name.
+S: 6. Cancel without saving the Move.
+S: 7. Restore original Naming settings and known search via Save/reload/reread; retain fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-015 - whether the manual name should be retained. B36 observed it replaced by a generated name in its tested configuration.
+C: Cancel the wizard; restore original settings and search; retain fixture and record audit residue.
+
+### TC-NAMCONV-050 | keep
+K: Prepare an Active synthetic device assigned a Target and record its ID, name, Target and Project; check current related bug states and use a permitted no-archive Move.
+U: Retain fixture; restore its original Project, Target and name if changed, restore Naming settings and remembered views via Save/reload/reread, and record audit residue.
+S: 1. Record subject ID, name, assigned Target and Project, original Naming settings and Devices search.
+S: 2. Open Manage > Devices > subject Quick Actions > Move Device; select Move without archiving and continue to Access.
+S: 3. Select Target None and record the displayed Device Name.
+S: 4. If Save is enabled, save the Move and reload the subject by ID.
+S: 5. Read the saved Target and name, then inspect the relevant Audit entry while preserving the original Audit filters.
+S: 6. Restore the subject's original Project, Target and name if changed; reload and reread; restore original Naming settings and remembered views; retain fixture and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-017 - whether the current Target should be preselected and whether removal requires an Audit entry.
+N: If Save remains disabled, cancel and record the saved Target and audit checks as NOT TESTED; do not infer a successful Move.
+C: Restore subject, settings and remembered views via Save/reload/reread; retain fixture and record audit residue.
+
+### TC-NAMCONV-051 | keep
+K: Prepare two Active synthetic Smartphones, record IDs and names, and record original Manage Devices search; avoid the exact active bug 164073 archive scenario.
+U: Cancel Bulk Move without Save; restore remembered search and selection state, retain both fixtures.
+S: 1. Record both Smartphone IDs and names and the current Manage Devices search and selection state.
+S: 2. Find and select the two synthetic Smartphones in Manage > Devices.
+S: 3. Open Bulk Move and inspect the available controls without committing the Move.
+S: 4. Cancel the wizard and clear only the test selection.
+S: 5. Restore the original search and selection state; reload and reread the search and both IDs.
+E: 1. No Device Name control is present in the observed Bulk Move flow; verify the current UI without invoking the archive operation.
+C: Cancel wizard and restore remembered search and selection; retain both fixtures.
