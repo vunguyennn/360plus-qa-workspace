@@ -1,0 +1,161 @@
+### TC-NAMCONV-637 | keep
+K: Prepare a synthetic Geofence subject and Point of Interest reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Point of Interest reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after reload and the Point of Interest reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Point of Interest reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-638 | keep
+K: Prepare a synthetic Geofence subject and Point of Interest reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Point of Interest reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if enabled, click Save and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; edit the subject to AI_QA_TEST_MAP_NEW, Save, reload and reread.
+S: 7. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject; the reference remains unchanged. A subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Point of Interest reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-639 | keep
+K: Prepare a synthetic Geofence subject and Point of Interest reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Point of Interest reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after reload and the Point of Interest reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Point of Interest reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-640 | keep
+K: Prepare a synthetic Geofence subject and Point of Interest reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Point of Interest reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_REF after reload and the Point of Interest reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Point of Interest reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-645 | keep
+K: Prepare a synthetic Geofence subject and Route reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Route reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after reload and the Route reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Route reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-646 | keep
+K: Prepare a synthetic Geofence subject and Route reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Route reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if enabled, click Save and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; edit the subject to AI_QA_TEST_MAP_NEW, Save, reload and reread.
+S: 7. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject; the reference remains unchanged. A subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Route reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-647 | keep
+K: Prepare a synthetic Geofence subject and Route reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Route reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after reload and the Route reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Route reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-648 | keep
+K: Prepare a synthetic Geofence subject and Route reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Route reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_REF after reload and the Route reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Route reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-649 | keep
+K: Prepare a synthetic Geofence subject and Overlay reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Overlay reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after reload and the Overlay reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Overlay reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-650 | keep
+K: Prepare a synthetic Geofence subject and Overlay reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Overlay reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Record feedback and Save availability; if enabled, click Save and reload the subject by ID.
+S: 6. Reopen the reference by ID and compare names; edit the subject to AI_QA_TEST_MAP_NEW, Save, reload and reread.
+S: 7. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate does not persist on the subject; the reference remains unchanged. A subsequent unique name persists after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Overlay reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-651 | keep
+K: Prepare a synthetic Geofence subject and Overlay reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Overlay reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_NEW after reload and the Overlay reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Overlay reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-652 | keep
+K: Prepare a synthetic Geofence subject and Overlay reference in the target Project; record both IDs and original names.
+U: Retain fixtures; restore subject name and original Naming settings via Save, reload and reread; record audit residue.
+S: 1. Record the Geofence subject and Overlay reference IDs, names, Project and original Naming settings.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject and return to the Project list; compare both IDs, names, types and access.
+S: 6. Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_MAP_REF after reload and the Overlay reference retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261204-19 and P-NAM-20261205-07 observed Project Geofence Edit with a Geofence reference under Unique Off/On. This Overlay reference and case combination were not directly observed. This case remains Not Run.
+C: Restore original subject name and Naming settings via Save, reload and reread; retain fixtures and record audit residue.
