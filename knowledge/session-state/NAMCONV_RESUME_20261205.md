@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Manage Parts cases 1001–1120
+
+2026-12-05 ICT. Offline writing pass extends the preceding scoped corrections to 120 Manage Move cases for Smartphone, Smartwatch and Tracker: effective destination/Target values, subject versus source Archived-copy identity, capture and restore/reread settings/view, retain fixtures and document residue. P-ARCH12 is one scoped Smartphone observation; Q-023 remains on Archive cases. No UI, fixture, setting or ADO changes; no case execution or full semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ManageParts1001_1120_Partial.xlsx, SHA-256 D810CAE922E98ED646656EBE1782DB400DAB4E8E261C8ABC85F21166241D2144; patch NAMCONV_ManageParts1001_1120_20261205_revisions.txt. Compared to previous: exactly 240 changed cells in Steps/Note of 1001–1120; 1,586 ordered IDs and Not Run, verification flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: previous backlog lanes remain, except this scoped writing pass. Map/Dashboard Parts 1121–1440 still require equivalent entry-specific review; Q-023/028/029, saved Dashboard Move, settings, map, downstream/export, role/BA, full suite semantic review and restore/release remain open. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 1121–1440 Map/Dashboard Parts variants; inspect steps before applying effective destination values, source Archived copy identity and capture/restore, retain Q-028/Q-029/Q-023 and actual fixture/entry dependencies. Check usage, current build, exact bugs and safe fixture before UI.
+
 ## Continuation: Manage Parts cases 961–1000
 
 2026-12-05 ICT. Offline writing pass for 40 Camera Manage Move scenarios: corrected instructions to evaluate destination Project/Subsite and selected Target plus device fields, instead of treating all components as source values. Archive steps now distinguish original subject ID from source Archived copy, scoped by P-ARCH12 and Q-023. Added original-setting/view capture and restore/Save/reload/reread, retained fixture and residue steps. No UI or case execution. This is a design pass, not complete semantic sign-off.
