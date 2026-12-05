@@ -1,0 +1,1273 @@
+### TC-NAMCONV-301 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-302 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-303 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-304 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-305 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-306 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-307 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-308 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-309 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-310 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-311 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-312 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-313 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-314 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-315 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-316 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-317 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-318 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-319 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-320 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-321 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-322 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-323 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-324 | keep
+S: 1. Click Settings in the application navigation. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Click General.
+S: 3. Expand Naming Convention.
+S: 4. Record the original Require Unique Map Element Names state.
+S: 5. Turn Require Unique Map Element Names Off.
+S: 6. Click Save.
+S: 7. Refresh the browser and reopen Naming Convention.
+S: 8. Confirm Require Unique Map Element Names is Off.
+S: 9. Click Manage in the application navigation.
+S: 10. Click Map Elements.
+S: 11. Click New Map Element.
+S: 12. Select Geofence.
+S: 13. Select Create a rectangular geofence.
+S: 14. Draw the prepared synthetic rectangle on the map.
+S: 15. Enter AI_QA_TEST_MAP_REF in Name.
+S: 16. Click Next.
+S: 17. Find and select the prepared test project in Access.
+S: 18. Click Create.
+S: 19. Open Manage > Map Elements.
+S: 20. Search for AI_QA_TEST_MAP_REF.
+S: 21. Record the IDs of both Geofences.
+S: 22. Refresh the browser.
+S: 23. Search for AI_QA_TEST_MAP_REF again and compare both rows.
+S: 24. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-325 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-326 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-327 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-328 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-329 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-330 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-331 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-332 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-333 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-334 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-335 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-336 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-337 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-338 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-339 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-340 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-341 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-342 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-343 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-344 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-345 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-346 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-347 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-348 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-349 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-350 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-351 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-352 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-353 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-354 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-355 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-356 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-357 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-358 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-359 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-360 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-361 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-362 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names On.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Attempt Next/Create.
+S: 10. Verify the duplicate is blocked.
+S: 11. Replace the name with AI_QA_TEST_MAP_NEW.
+S: 12. Complete the wizard.
+S: 13. Create/Save the new element.
+S: 14. Record its ID.
+S: 15. Reload the relevant list.
+S: 16. Reopen both records by ID.
+S: 17. Compare their saved names and type.
+S: 18. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-363 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_NEW as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+
+### TC-NAMCONV-364 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+C: Restore changed settings and known view state by Save/reload/reread; retain fixtures and record IDs, audit/history and map-state residue.
+N: Preserve the stated subject and reference types and access scope; entry, geometry and cross-type collision feasibility remain case-specific. This case is Not Run.
+

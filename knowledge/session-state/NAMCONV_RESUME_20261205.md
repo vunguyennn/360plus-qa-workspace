@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Manage Map Create cases 301–364
+
+2026-12-05 ICT. Offline cleanup/prerequisite writing pass for 64 Manage Map Element Create cases: preserve exact subject/reference types, add authorized current-run fixtures, known view capture, exact active-bug exclusion, restore settings/view by Save/reload/reread, retain fixtures and record IDs and map/audit/history residue. Entry, geometry and cross-type scope remain case-specific; no Expected or Q changed, no UI or execution. This is not full semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapCreate301_364_Partial.xlsx, SHA-256 B73A0240D8C1518E2CF429CED411B10F0B1DC074E396BCA277AC34B18A869B29; patch NAMCONV_MapCreate301_364_20261205_revisions.txt. Against previous: 128 cells changed in Steps/Note of 301–364 only; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=64; Excel cleanup hang interrupted after save, then reopened, validated and compared.
+
+Remaining: earlier backlog lanes remain; 365–556 Map Create and 557–960 Map Edit/downstream still need remaining semantic dispositions. 139–202 already have scoped evidence/restore passes but still need complete review; 203–298 and 961–1586 have writing passes only. Fresh-workspace defaults, Q-023/028/029, safe Dashboard Move, settings, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 365–556 Map Create by entry, subject/reference and existing evidence; verify actual setup, active-bug exclusions, restoration and retained fixture policies. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Device Edit cases 123–138
 
 2026-12-05 ICT. Offline writing pass for 16 Manage Device Edit cases across four types, Unique On/Off and unique/duplicate variants. Steps use current-run authorized same-type subject/reference, record originals and exact bug exclusions, distinguish rejected duplicate from later valid Save, reload both IDs and restore subject name/settings/view by Save/reload/reread. Fixtures retained and audit residue recorded. CLAR expectations remain derived and no execution is claimed.
