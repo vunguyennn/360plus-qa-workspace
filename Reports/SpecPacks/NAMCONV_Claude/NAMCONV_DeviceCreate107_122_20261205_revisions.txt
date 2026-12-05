@@ -1,0 +1,208 @@
+### TC-NAMCONV-107 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Camera reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Camera reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Camera; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-108 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Camera reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Camera reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Camera; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If the duplicate is rejected and the scenario is allowed, enter a distinct unused AI_QA_TEST_ name, complete the wizard, choose an authorized project at Access and Create; record the new ID.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-109 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Camera reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Camera reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Camera; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-110 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Camera reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Camera reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Camera; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-111 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartphone reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartphone reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartphone; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-112 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartphone reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartphone reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartphone; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If the duplicate is rejected and the scenario is allowed, enter a distinct unused AI_QA_TEST_ name, complete the wizard, choose an authorized project at Access and Create; record the new ID.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-113 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartphone reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartphone reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartphone; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-114 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartphone reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartphone reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartphone; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-115 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartwatch reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartwatch reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartwatch; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-116 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartwatch reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartwatch reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartwatch; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If the duplicate is rejected and the scenario is allowed, enter a distinct unused AI_QA_TEST_ name, complete the wizard, choose an authorized project at Access and Create; record the new ID.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-117 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartwatch reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartwatch reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartwatch; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-118 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Smartwatch reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Smartwatch reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Smartwatch; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-119 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Tracker reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Tracker reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Tracker; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-120 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Tracker reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Tracker reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names On if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Tracker; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If the duplicate is rejected and the scenario is allowed, enter a distinct unused AI_QA_TEST_ name, complete the wizard, choose an authorized project at Access and Create; record the new ID.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-121 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Tracker reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Tracker reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Tracker; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter a distinct unused AI_QA_TEST_ Device Name and proceed.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+
+### TC-NAMCONV-122 | resolved
+K: An approved isolated 360 Plus workspace, authorized synthetic Tracker reference and supported required inputs; record original settings, IDs and known view state. Create fixtures only with user authorization.
+U: Retain fixtures as instructed; restore settings and view by Save/reload/reread; record created IDs and audit/history residue.
+S: 1. Record original Naming settings and known view state. Prepare an authorized same-type synthetic Tracker reference in the intended scope; record its ID and name.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread it. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. Open Manage > Devices > New Device and select Tracker; complete the available Details fields with distinct synthetic identifiers.
+S: 4. Enter the reference Device Name and attempt to proceed; record validation and availability. Skip any exact active-bug reproduction.
+S: 5. If creation is allowed and enabled, complete the wizard, choose an authorized project at Access and Create; record the new ID; otherwise record the actual blocker.
+S: 6. Reload and inspect the new and reference IDs, names and scope; do not infer persistence if creation did not complete.
+S: 7. Restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.
+C: Restore settings and known view state by Save/reload/reread; retain fixtures and record audit/history residue.
+N: Representative Smartphone Create evidence is scoped to the recorded configuration; other device types are derived under CLAR-NAMCONV-039/040 and require supported inputs. This case is Not Run.
+

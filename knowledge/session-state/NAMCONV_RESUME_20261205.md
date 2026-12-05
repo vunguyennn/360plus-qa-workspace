@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Device Create cases 107–122
+
+2026-12-05 ICT. Offline writing pass for 16 Manage Create cases across four device types and Unique On/Off and unique/duplicate variants. Steps use an authorized same-type reference and real supported synthetic inputs, check exact active bug exclusions, select project at Access after Details, capture and restore settings/view and retain fixtures with audit residue. Representative Smartphone observations remain scoped; other types are derived, not execution. No UI or data change.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DeviceCreate107_122_Partial.xlsx, SHA-256 65EA0636F5CB6D405ED22A2AE60ED574DDD75D268BC84813E6763485B03FBCDC; patch NAMCONV_DeviceCreate107_122_20261205_revisions.txt. Against previous workbook: 48 changed cells only in Test Data/Steps/Note of 107–122; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Read-only comparison printed results before Excel cleanup hang was interrupted.
+
+Remaining: earlier backlog lanes remain; 123–202 Device Edit and 301–960 Map/downstream still need remaining semantic dispositions. 203–298 and 961–1586 have scoped writing passes, not full sign-off. Fresh-workspace default, Q-023/028/029, safe Dashboard saved Move, settings, roles/BA/export and final restoration/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 123–138 Manage Device Edit, inspect subject/reference, unique/duplicate behavior, Save/reload, restore and exact bug exclusions; then remaining 139–202 and Map/downstream lanes. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Settings cases 001–007
 
 2026-12-05 ICT. Offline writing pass: default/first-enable cases 002/003 require a genuinely newly provisioned untouched workspace, identity and build; the previously used v40 is not assumed factory-fresh. Cases 001 and 004–007 capture settings/view, establish Rename visibility without Save where needed, cancel and reread. No UI or case execution. Factory readiness remains dependent on availability of a fresh workspace.
