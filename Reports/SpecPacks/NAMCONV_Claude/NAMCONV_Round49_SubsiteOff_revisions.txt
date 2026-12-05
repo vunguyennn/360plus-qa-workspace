@@ -1,0 +1,2 @@
+### TC-NAMCONV-162 | keep
+N: P-NAM-20261205-16 directly observed Subsite Smartphone duplicate edit with Unique Device Off: subject 144112 and reference 144113 simultaneously displayed the same name after subject Save and reload. Subject name and original Naming settings were restored and reread. This does not establish other types, roles or entries; this case remains Not Run.
