@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Manage/Project Edit evidence and case pass
+
+2026-12-05 ICT. Applied separate Manage P-20261204-07/18 and Project P-20261204-19/P-20261205-07 representative keys to TC-557–684, preserving subject/reference and exact entry. Names, access scope, Save/reload and restore/retain steps are explicit. R3/R4/R16 define cross-type behavior; direct observation used a Geofence reference. Ninety-six cases have documented + QA-derived expectations; 32 Unique On duplicate cases retain Q-018/Need Verification and require a live exact-bug scope check. No case executed and no UI, fixture, setting or ADO changed.
+
+Current working workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ManageProjectEdit_Reviewed_Partial.xlsx`, SHA-256 `3BDAAE904FA71621793BFC47849EB5BB724A838F6365CE7E5295CE793FF8D7F0`. Revisions `NAMCONV_ManageProjectEdit_Semantic_20261205_revisions.txt`, evidence `NAMCONV_ManageProjectEdit_Evidence_20261205.md`. Verified 128 changed rows exactly 557–684, ordered 1,586 IDs unchanged and Not Run, 128 fixtures/restore/entry checks, 32 Q-018 expected results, 39/39 structure checks, 106 groups, 173 smoke, 1,283 Need Verification. This remains a partial candidate, not a release.
+
+Remaining work: all lanes in the backlog table still apply except evidence and case passes 557–748; 48 Unique On duplicate cases across those rows retain Q-018, and fixture/access preparation is pending. Review other Map entries, all other coverage and full suite semantic completeness. Historical fixtures and unknown Main Map extent remain as recorded below. Usage before this batch: 22% used in 5-hour, 44% used weekly.
+
+**Next action:** From the current workbook inspect TC-749–940 by entry (Main Map edit mode, popup and Control Panel) and compare to available evidence; do not transfer Manage/Project/Subsite entry observations across entry points. Apply R3/R4/R16 expected behavior while preserving explicit entry availability, fixture and Q-018 dependencies. Then continue Main Map/Dashboard Smartphone Move; before UI recheck usage, Chrome, live build, relevant bugs and fixture state.
 ## Continuation: Subsite Edit semantic pass
 
 2026-12-05 ICT. Reviewed TC-685–748 against each subject, reference and Unique/name variant; revised concrete fixture names, same-Subsite setup, Save/reload and restore/retain steps. R3/R4/R16 and the approved shared flow supply expected behavior; P-11/12 stay scoped to same-type Geofence. Removed entry-only Q-031 from these shared-flow cases; access/fixture readiness remains to be checked during execution. Forty-eight cases are documented + QA derived; 16 Unique On duplicate cases retain Q-018/Need Verification and exact bug-scope check. No test executed; no UI, settings, fixture or ADO changed.
