@@ -170,3 +170,6 @@ Under Unique Device On, a same-Subsite Smartphone duplicate edit showed a red fi
 ## P-NAM-20261205-16: Subsite Smartphone duplicate edit under Unique Off
 
 Subject 144112 and reference 144113 simultaneously appeared Active with the same name in Subsite Devices after subject Save and reload with Unique Off; subject name and original Naming values were restored and reread. Other types and roles remain unverified. See P-NAM-20261205-16; workbook cases remain Not Run.
+## P-NAM-20261205-17: Site Smartphone entry (partial Q-030)
+
+Site 28658 Devices opened Smartphone 144112 Device Details; a unique name was saved and reread after reload, then restored and reread. Other types, duplicate feedback and restricted roles remain open. This is a probe, not execution of workbook cases.
