@@ -240,3 +240,7 @@ Subsite 40529 same-type duplicate Geofence Create under Unique Off: first geomet
 ## Partial same-Subsite duplicate revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round44_SubsiteDuplicate_Partial.xlsx adds P-20261205-13 direct evidence to TC-NAMCONV-452, keeping it Not Run. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification. Remaining probes, evidence application and full semantic review are incomplete; do not publish.
+
+## Partial Subsite Geofence edit family revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round45_SubsiteEditFamily_Partial.xlsx revises 12 additional Subsite Geofence Edit cases, with reference-specific setup, direct-entry steps, restoration and P-20261205-11/12 scope limitations. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining probes, evidence application and full semantic review remain incomplete; do not publish.
