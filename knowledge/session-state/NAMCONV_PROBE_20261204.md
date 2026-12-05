@@ -307,3 +307,6 @@ Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Ca
 ## Partial settings review continuation
 
 Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round55_Settings_Partial.xlsx` revises TC-NAMCONV-021–023 and 027–030 with explicit actions, controlled setup, Save/reload/reread restoration and active-bug exclusion for 164125. The server-failure case stays unresolved without an approved isolated failure mechanism. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round54 and all cases retain Execution: Not Run. Original probe plan and full semantic review are still incomplete; do not publish.
+## Partial Audit case revision
+
+Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round56_Audit_Partial.xlsx` revises TC-NAMCONV-031–033 with explicit setting and Audit filter restoration, observed old/new audit values and an exclusion for exact bug 164127 while New/Active. ADO Work Items list showed 164127 New on 2026-12-05; recheck before execution. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round55 and all cases remain Not Run. Original plan and full semantic review remain incomplete; do not publish.

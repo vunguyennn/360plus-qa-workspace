@@ -1,0 +1,32 @@
+### TC-NAMCONV-031 | keep
+K: Record all Naming settings, current time and relevant Audit filter state. Change only one Unique switch; do not change Parts in the same Save while bug 164125 is active.
+U: Restore the original switch by Save, reload and reread all Naming settings; restore Audit filters and record both audit entries as residue.
+S: 1. Open Settings > General > Naming Convention and record all switches, Parts and preview.
+S: 2. Record the current time and toggle one Require Unique switch without changing Parts.
+S: 3. Click Save; reload, reopen the panel and reread the changed switch.
+S: 4. Open Reports > Audit Logs > Record Management and record the original search and filter state.
+S: 5. Filter for the current action and open the Naming Convention Edit Record entry.
+S: 6. Read the changed field and its original and new On/Off values.
+S: 7. Restore the original switch by Save, reload and reread all recorded Naming settings; restore Audit filters and record audit residue.
+E: 1. An Edit Record entry identifies the changed switch and its recorded old and new On/Off values.
+C: Restore the switch via Save/reload/reread and Audit filters; audit records remain.
+
+### TC-NAMCONV-032 | keep
+K: Record all Naming values and Audit filter state; choose three changed Parts supported in the workspace and leave Unique switches unchanged in the same Save while bug 164125 is active.
+U: Restore original Naming settings with Save, reload and reread; restore Audit filters and record all audit entries as residue.
+S: 1. Open Settings > General > Naming Convention; record switches, Parts and preview.
+S: 2. If Rename is Off, enable it and Save separately; reload and reread available Parts.
+S: 3. Choose a different available value for each of the three Parts; record each before and after value.
+S: 4. Click Save without changing either Unique switch.
+S: 5. Reload and reread the three saved Parts.
+S: 6. Open Reports > Audit Logs > Record Management and record the original search and filter state.
+S: 7. Locate the Naming Convention Edit Record entries for this Save and compare each changed Part's old and new values.
+S: 8. Restore the original settings with separate Saves where needed; reload and reread all recorded values and preview; restore Audit filters and record audit residue.
+E: 1. Each of the three changed Parts has a separate Edit Record entry with its recorded old and new values; exact label defects are tracked separately.
+C: Restore original settings via Save/reload/reread and Audit filters; audit records remain.
+
+### TC-NAMCONV-033 | keep
+K: The exact raw Target audit-label scenario is covered by bug 164127. Recheck its state; if New or Active, record SKIPPED_ACTIVE_BUG and do not reproduce it.
+U: If execution becomes appropriate, restore original Naming settings by separate Saves, reload and reread; restore Audit filters, retain fixtures and record audit residue.
+N: Bug 164127 was New in the ADO Work Items list on 2026-12-05. Intended label wording remains Q-016 and this case remains Not Run.
+C: Restore original settings via Save/reload/reread and Audit filters; retain fixtures and record audit residue.
