@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Map Edit fixture safeguards 557–940
+
+2026-12-05 ICT. Offline structural-content scan of 384 Map Edit cases: all steps contain reference, ID, scope and restore; 96 Unique On duplicate cases contain an exact active-bug check. Added current-run authorized synthetic fixture, entry and applicable active-bug check to the other 288 cases. This is presence checking and a prerequisite writing pass, not semantic or execution sign-off. No UI or data change.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapEditFixtures557_940_Partial.xlsx, SHA-256 054498DAE08918647D7D65962042B2AD9B9920F893046758B1A1703AD3AEB289; patch NAMCONV_MapEditFixtures557_940_20261205_revisions.txt. Against previous: Steps changed in exactly 288 selected rows and no other cells; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Excel cleanup hangs interrupted after save and comparison; reopened and validated.
+
+Remaining: earlier backlog lanes remain; Settings/Audit/Device 021–202 and Map Edit 557–940 still need semantic disposition beyond scoped passes and presence checks. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv was rebuilt but remains unstaged because it already contained unrelated modifications.
+
+**Next action:** Continue from this workbook with outstanding Settings/Audit/Device and Map Edit semantic review; inspect exact evidence and fixture/cross-type dependencies. Check usage and live build/bugs/fixtures before UI; preserve unresolved Q and do not rerun prior probes.
+
 ## Continuation: knowledge delta reconciliation
 
 2026-12-05 ICT. Reconciled the Naming Convention impacted-areas knowledge section and Spec Pack knowledge delta: the 2026-12-03 NOT PROBED claim is now historical, with later P-20/21 Dashboard Smartphone preview, scoped Site/Subsite/Team/Project Edit, Manage Archive identity and Team list observations documented; unobserved Main Map, Dashboard persistence, export, history and restricted-role scope remain open. Observed is not BA-approved or case execution. No UI, workbook or data change.
