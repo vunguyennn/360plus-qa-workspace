@@ -1,5 +1,13 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Q summary reconciliation
+
+2026-12-05 ICT. Commit 1b1275c pushed the Dashboard destination-preview batch. Offline reconciliation updated Spec Pack §2D/2E and §6 Q3/Q4 plus Open Questions Q-003/Q-033/Q-036/Q-037/Q-038 summaries using already-recorded P-NAM13/14/16/17/19, P-NAM-20261204-14/16/17/21/22/23 and P-NAM-20261205-11. Earlier initial-only summary lines now identify their historical scope. Observations remain scoped; BA intent, unobserved branches and actual readiness remain open. No UI, new observation, fixture, workbook or case execution in this batch. Current workbook and SHA-256 remain the DashboardDestination Partial in the next section, 1,586 Not Run, 39/39 as last verified; do not publish.
+
+Remaining work: all lanes listed below remain except this scoped Q summary reconciliation. Q-028/Q-029 persistence, Q-023/024, Q-013/018/019/022, Q-025–038 unresolved scope, settings/parts, roles, exports, full semantic review and final restore/release remain. QA build and exact bug states are volatile; check before UI. Pre-existing or real devices must not be moved under test-data-safety. Historical Main Map extent remains unknown.
+
+**Next action:** Continue independent offline semantic review of still-unreconciled case ranges and §2B–2E summaries from DashboardDestination Partial. Identify safe current-run Smartphone provisioning and access for Dashboard Save/reload; check usage, live build and exact relevant bugs before UI. Keep Q-029 open, preserve settings and data, record residue. Do not repeat completed probes or claim test execution.
+
 ## Continuation: Dashboard destination preview
 
 2026-12-05 approximately 22:27–22:29 ICT. Resume usage 0% of 5-hour and 33% weekly; later 1% / 33%. Chrome extension connected. QA About 5.0.0.1251. ADO read-only UI: 164125 and 164126 New; 164073/164112/164127/164128 were New in the prior 22:18 check, not rechecked in this continuation. ADO MCP batch call did not return. Recheck exact applicable states immediately before further affected actions. QA original tab was owned by another browser session; temporary QA and ADO tabs were closed.

@@ -153,7 +153,7 @@ Coverage candidates từ S7-S8 và `Routes_SpecPack.md` U4, U25-U26, B24, P-R4b/
 
 Q31: **PARTIAL.** Manage/Project/Subsite Geofence Create/Edit and Main Map Create probes are scoped in P anchors; P-20261205-19 exposed the Main Map Edit mode toolbar only. Item editor, popup, Control Panel and other unobserved type/entry combinations remain open.
 Q32: Annotation có tên chỉnh sửa được và chịu Require Unique Map Element Names tại những entry nào? **OPEN**.
-Q33: List/search, Map và Control Panel cập nhật tên và xử lý các bản ghi trùng sau reload như thế nào? **OPEN**.
+Q33: **PARTIAL.** P-NAM-20261204-21/22/23 observed four duplicate-name Control Panel rows, a Smart Search no-result and five matching IDs in Manage list search; P-NAM-20261205-11 observed two duplicate IDs in the Subsite list. Search scope, differing counts, map labels, refresh and intended behavior remain OPEN; no defect verdict.
 Q34: Rules/Reports và Audit hiển thị tên hiện tại hay snapshot; Audit cần các field nào? **OPEN**.
 Q35: Quyền Create/Edit Map Elements có ảnh hưởng khả năng Save tại từng entry như thế nào? **OPEN**.
 
@@ -161,9 +161,9 @@ Q35: Quyền Create/Edit Map Elements có ảnh hưởng khả năng Save tại 
 
 Coverage candidates: single Move từ Manage/Device Details, Map và Dashboard Device Tracker; Camera, Smartphone, Smartwatch, Tracker; có và không archive khi entry hỗ trợ. Rename On: từng Part 1/2/3 với IMEI/Serial, Model, Project/Subsite, Fixed Asset ID và Target, cùng các nhánh Not Used; Rename Off: giữ tên hiện tại hoặc sửa tay. Mỗi case Save setting, reload, Move/Save thật, reload và đối chiếu record; dùng Q23/Q28/Q29 cho archive và entry chưa xác minh. Đối chiếu R5/R7/R8/R12/R13/R15, B25-B27/B32-B41. Đó là thiết kế, không phải probe mới.
 
-Q36: Với Part trỏ tới giá trị trống hoặc không khả dụng cho loại device, Move phải ghép tên, xử lý dấu phân cách và validate thế nào? **OPEN**.
-Q37: Bulk Move khi Rename On/Off phải giữ hay thay đổi tên từng device sau Save; hành vi archive của từng bản ghi là gì? **OPEN**.
-Q38: Rename On/Off kết hợp Unique Device On/Off và tên tự sinh hoặc sửa tay trùng cần xử lý thế nào khi Move? **OPEN** cho các nhánh chưa có yêu cầu hoặc quan sát xác thực; R2/R13/R16 vẫn là baseline chặn trùng khi Unique On.
+Q36: **PARTIAL.** P-NAM13-1 and P-NAM16 observed Target None omitted without extra underscores at Part 1, 2 or 3 in cancelled Manage Smartphone no-archive previews; other missing values, saved behavior and intended validation remain OPEN.
+Q37: **PARTIAL.** Camera no-archive Rename On/Off and Smartphone no-archive Rename Off retained names; P-NAM14 Smartphone Archive Rename On/Unique Off retained original Active names and produced Archived source IDs. P-NAM-20261204-16 Save disabled with cause unknown. Other modes, entries and BA intent remain OPEN.
+Q38: **PARTIAL.** P-NAM13-2/3 observed Rename On generated duplicate rejection/acceptance under Unique On/Off; P-NAM17/19 observed scoped Rename Off manual cross-type duplicate rejection/acceptance. Reload is not established for P-NAM13-3; Archive, other entries and remaining combinations remain OPEN. R2/R13/R16 remain the uniqueness baseline.
 
 ## 3. Behavior
 | ID | Action | Precondition | Result | Error / empty / loading | Req | Tag |
@@ -263,8 +263,8 @@ Chưa đo. Pack Encryption Key P21 đo panel Naming Convention cùng x 344-1674 
 |---|---|---|---|---|
 | Q1 | U3 On: duy nhất trên toàn workspace hay trong project/subsite? So chéo device với map element (comment 2023-06-14) hay riêng từng nhóm? | L1, L2, nhóm F, H | BA, 2026-11-30 | |
 | Q2 | Rename On + Part 1 Not Used lưu được (B16): Move dùng tên gì? Có nên chặn Save? | B16, nhóm G | BA | OBSERVED vòng 2 (B26): Move giữ tên hiện tại. Còn hỏi BA có nên chặn Save |
-| Q3 | Khi một Part về Not Used rồi chọn lại, Part sau có giữ giá trị không? B7 xoá, B8 giữ: hành vi nào đúng? | B7, B8 | BA | |
-| Q4 | Có cho chọn trùng giá trị giữa các Part (Model_Model_Model)? | B9 | BA | |
+| Q3 | Khi một Part về Not Used rồi chọn lại, Part sau có giữ giá trị không? B7 xoá, B8 giữ: hành vi nào đúng? | B7, B8 | BA | P-NAM-20261204-14: hidden Part 3 retained through Part 2 Not Used Save/reload and reselection; BA intent OPEN |
+| Q4 | Có cho chọn trùng giá trị giữa các Part (Model_Model_Model)? | B9 | BA | P-NAM-20261204-01/05: repeated Parts saved; one Smartphone no-archive Move persisted Smartphone_Smartphone_Smartphone; BA intent OPEN |
 | Q5 | Đổi rồi đổi lại giá trị gốc: Save/Cancel có nên ẩn (form sạch)? | B3 | BA | |
 | Q6 | Save thành công có cần toast? (Devices panel cũng không có toast) | B13 | BA | |
 | Q7 | Có cần cảnh báo unsaved changes khi rời trang/mở panel khác? | B14, B15 | BA | |
