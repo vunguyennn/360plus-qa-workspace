@@ -161,3 +161,6 @@ QA lead instruction: derive matching expectations across scoped device types and
 - Q-018/Q-031 PARTIAL: P-NAM-20261205-12 observed Subsite Geofence duplicate Edit under Unique On: Save enabled with no visible error; original unique name returned after reload. Network response and intended feedback remain unknown; unique-name edit and other types not established.
 
 - Q-031 PARTIAL: P-NAM-20261205-13 directly observed same-Subsite same-type duplicate Geofence Create under Unique Off, with IDs 57713 and 57715 reread after reload. Other types and scope combinations remain unverified.
+## P-NAM-20261205-14: Subsite Smartphone entry (partial Q-030)
+
+On build 5.0.0.1251, the Subsite Devices entry opened Smartphone 144112 Overview > Device Details and a unique name was saved, reread after reload, and restored. This establishes only the observed entry and saved name change; toggle state was not reread and duplicate validation, other device types and restricted-role behavior remain open. See `Naming_Convention_SpecPack.md` P-NAM-20261205-14. Cases remain Not Run.
