@@ -252,3 +252,7 @@ Read-only workbook comparison confirms all 1,586 ordered case IDs match Round32 
 ## Partial Project Geofence edit family revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round46_ProjectEditFamily_Partial.xlsx revises 12 additional Project Geofence Edit cases with reference-specific setup and P-20261204-19/P-20261205-07 scope limitations. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining probes, evidence application and full semantic review remain incomplete; do not publish.
+
+## Partial Project Smartphone edit revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round47_ProjectSmartphone_Partial.xlsx revises TC-NAMCONV-191–194 using P-20261204-11 for the observed Project Smartphone edit entry only, retains CLAR-039 as design basis and keeps wording unresolved. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining probes, evidence application and full semantic review remain incomplete; do not publish.

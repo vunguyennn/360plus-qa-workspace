@@ -1,0 +1,61 @@
+### TC-NAMCONV-191 | keep
+K: Prepare synthetic subject and reference Smartphones in the target Project; record IDs and original names.
+U: Retain fixtures, restore subject name, original Naming settings and known Project search via Save/reload; record audit residue.
+S: 1. Record the subject and reference Smartphone IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 6. Click Save and reload the subject and reference by ID; compare names.
+S: 7. Restore the subject name, original Naming settings and known Project search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_NAMCONV_NEW after reload and the reference retains AI_QA_TEST_NAMCONV_REF.
+N: P-NAM-20261204-11 directly observed the Project Devices > Smartphone > Overview > editable Device Details entry only; it did not save an edit or verify this case combination. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions; Project Smartphone entry was observed in P-NAM-20261204-11.
+C: Restore subject name, Naming settings and known Project search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-192 | keep
+K: Prepare synthetic subject and reference Smartphones in the target Project; record IDs and original names.
+U: Retain fixtures, restore subject name, original Naming settings and known Project search via Save/reload; record audit residue.
+S: 1. Record the subject and reference Smartphone IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save if enabled, then reload the subject and reference by ID.
+S: 7. Change subject Device Name to AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 8. Restore the subject name, original Naming settings and known Project search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected and the subject retains its prior name; a subsequent unique name persists after reload and the reference remains unchanged.
+E: 2. NEEDS CLARIFICATION: Q-030 - duplicate feedback wording and presentation.
+N: P-NAM-20261204-11 directly observed the Project Devices > Smartphone > Overview > editable Device Details entry only; it did not save an edit or verify this case combination. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions; Project Smartphone entry was observed in P-NAM-20261204-11.
+C: Restore subject name, Naming settings and known Project search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-193 | keep
+K: Prepare synthetic subject and reference Smartphones in the target Project; record IDs and original names.
+U: Retain fixtures, restore subject name, original Naming settings and known Project search via Save/reload; record audit residue.
+S: 1. Record the subject and reference Smartphone IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 6. Click Save and reload the subject and reference by ID; compare names.
+S: 7. Restore the subject name, original Naming settings and known Project search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_NAMCONV_NEW after reload and the reference retains AI_QA_TEST_NAMCONV_REF.
+N: P-NAM-20261204-11 directly observed the Project Devices > Smartphone > Overview > editable Device Details entry only; it did not save an edit or verify this case combination. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions; Project Smartphone entry was observed in P-NAM-20261204-11.
+C: Restore subject name, Naming settings and known Project search; retain fixtures and record audit residue.
+
+### TC-NAMCONV-194 | keep
+K: Prepare synthetic subject and reference Smartphones in the target Project; record IDs and original names.
+U: Retain fixtures, restore subject name, original Naming settings and known Project search via Save/reload; record audit residue.
+S: 1. Record the subject and reference Smartphone IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 6. Click Save and reload the subject and reference by ID; compare names.
+S: 7. Restore the subject name, original Naming settings and known Project search; Save, reload and reread; retain fixtures and record audit residue.
+E: 1. The subject retains AI_QA_TEST_NAMCONV_REF after reload and the reference retains AI_QA_TEST_NAMCONV_REF.
+N: P-NAM-20261204-11 directly observed the Project Devices > Smartphone > Overview > editable Device Details entry only; it did not save an edit or verify this case combination. Uniqueness expectations use CLAR-NAMCONV-039; this case remains Not Run.
+Z: error wording, entry availability, permissions and archive behavior remain subject to their existing questions. => error wording, permissions and archive behavior remain subject to their existing questions; Project Smartphone entry was observed in P-NAM-20261204-11.
+C: Restore subject name, Naming settings and known Project search; retain fixtures and record audit residue.
