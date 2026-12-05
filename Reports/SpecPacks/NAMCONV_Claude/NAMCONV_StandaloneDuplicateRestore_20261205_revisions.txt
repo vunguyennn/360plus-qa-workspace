@@ -1,0 +1,27 @@
+### TC-NAMCONV-041 | keep
+S: 1. Recheck bug 134538 and its exact scenario; if New or Active and matching, record SKIPPED_ACTIVE_BUG before changing data or settings.
+S: 2. If permitted, record original Naming settings and known Devices search. Confirm an authorized current-run synthetic pair can be renamed uniquely afterward; otherwise record BLOCKED.
+S: 3. With Unique Device Names Off, prepare two synthetic devices with the same name and record their distinct IDs.
+S: 4. Enable Unique Device Names, Save, reload and reread; open one device and enter a case variant of the shared name. Record validation and Save availability without assuming intended behavior.
+S: 5. Cancel unsaved edits. Set Unique Off if needed, Save, rename the test-created devices to distinct unused names, Save, reload and reread both IDs; if cleanup fails, record the unresolved state.
+S: 6. Once safe, restore original Naming settings and search by Save/reload/reread; retain fixtures and record audit/history residue.
+C: Remove the test-created collision by verified unique renames before restoring originally On settings; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-056 | keep
+S: 1. Open Settings > General > Naming Convention and record original settings and known view state. If Unique Map was On, verify safe unique rename of the new fixture while Off before creating duplicates; otherwise record BLOCKED.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Manage > Map Elements and record the existing search. Create an authorized current-run Geofence with AI_QA_TEST_NAMCONV_REF using a valid rectangle and approved Project; record its ID.
+S: 4. Create a Point of Interest with the same name in the approved Project; record its ID. If required inputs are unknown, stop and record Q-031.
+S: 5. Reload the list and compare names and distinct IDs. If Unique Map was originally On, rename the new Point of Interest to a distinct unused name while Off, Save, reload and reread both IDs; record any failure as unresolved.
+S: 6. Once safe, restore original settings and known search/view by Save/reload/reread; retain fixtures and record audit/history residue.
+C: If needed, remove the test-created collision by verified unique rename before restoring originally On settings; retain fixtures and record audit/history residue.
+
+### TC-NAMCONV-944 | keep
+S: 1. Identify an authorized current-run synthetic annotation and named reference, their IDs and scope, original Naming settings and known map/view state. If no safe annotation workflow or identity exists, record BLOCKED under Q-032.
+S: 2. If Unique Map was originally On, establish that the test-created duplicate can be given a unique name while Off; otherwise record BLOCKED before creating or saving it.
+S: 3. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 4. Open the actual annotation Create or Edit entry and check whether a persistent Name field exists; if unavailable, record BLOCKED under Q-032. Enter the reference name and record validation and action availability.
+S: 5. Only if supported, authorized and not an exact active-bug scenario, Create/Save when enabled; reload and inspect annotation and reference IDs and names. Keep intended applicability and behavior under Q-032.
+S: 6. If a duplicate was saved and Unique was originally On, give the annotation its original or a distinct unused name while Off, Save, reload and reread; if this fails, record the unresolved state.
+S: 7. Once safe, restore Naming settings and known map/view state by Save/reload/reread; retain fixtures and record audit/history residue.
+C: Remove a test-created collision by verified unique rename before restoring originally On settings; retain fixtures and record audit/history residue.

@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: standalone duplicate restoration
+
+2026-12-05 ICT. Offline safety pass for 041, 056 and 944: before restoring an originally On uniqueness switch, remove test-created collisions by verified unique renames while Off; block setup if safe cleanup cannot be prepared. 041 keeps the exact 134538 active-bug skip; Annotation applicability Q-032 and other Expected remain open. Retain fixtures and audit/history residue. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_StandaloneDuplicateRestore_Partial.xlsx, SHA-256 EC2CC2FA89960A88902F006035A2B0576016EF08EC41BCC7738BE0325B1DE8A4; patch NAMCONV_StandaloneDuplicateRestore_20261205_revisions.txt. Compared to prior: six changed cells in Steps/Note of exactly 041, 056, 944; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain. Audit other standalone cases for retained collisions and settings restoration; full semantic disposition, fresh workspace, Q-013/018/019/022–038, Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Continue semantic review, checking remaining standalone Unique Off cases and prior source/fixture dependencies; then address safe Dashboard Move prerequisites and open questions as feasible. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Edit Unique Off duplicate restoration
 
 2026-12-05 ICT. Offline safety pass for 122 Device/Map Edit and downstream Unique Off duplicate cases: restore the subject original unique name and Save/reload/reread both IDs while Unique remains Off before restoring an originally On switch. Explicitly record unresolved restoration failure. TC-178 lacked a restore step entirely and now has a scoped Team Smartphone sequence and retention. Exact case evidence and Expected remain unchanged; no UI or execution.
