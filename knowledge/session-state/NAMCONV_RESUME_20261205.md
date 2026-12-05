@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Map Create cases 365–556
+
+2026-12-05 ICT. Offline cleanup/prerequisite writing pass for 158 cases in Project, Subsite and Main Map right-click ranges 365–556 that lacked an explicit settings restore. Preserved the other 34 rows already containing a restore step. Added authorized current-run fixtures, view-state capture, exact active-bug exclusion, restore settings/view by Save/reload/reread, retain fixtures and record IDs and map/audit/history residue. Exact subject/reference types, entries, Q and Expected remain unchanged. No UI or execution; no full semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapCreate365_556_Partial.xlsx, SHA-256 65B9526B51B8603E35A877D18BA00C105F7D2FB0E00F2A4A76C2F23E816338D2; patch NAMCONV_MapCreate365_556_20261205_revisions.txt. Against prior workbook: exactly 316 cells in Steps/Note of 158 rows in 365–556; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=158; Excel cleanup hang interrupted after save, then reopened, validated and compared.
+
+Remaining: earlier backlog lanes remain; all 301–556 now have a restore writing pass or earlier explicit restore, not semantic approval. Map Edit 557–944 and downstream 945–960 retain earlier partial dispositions; 139–202 Device Edit needs full review. Fresh-workspace defaults, Q-013/018/019/022–038, safe Dashboard saved Move, settings, role/BA/export and final restoration/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with 557–960 Map Edit/downstream semantic dispositions, inspect previous evidence and actual gaps before changing. Check usage and live build/bugs/fixtures before UI. Preserve Not Run, Q and genuine blockers.
+
 ## Continuation: Manage Map Create cases 301–364
 
 2026-12-05 ICT. Offline cleanup/prerequisite writing pass for 64 Manage Map Element Create cases: preserve exact subject/reference types, add authorized current-run fixtures, known view capture, exact active-bug exclusion, restore settings/view by Save/reload/reread, retain fixtures and record IDs and map/audit/history residue. Entry, geometry and cross-type scope remain case-specific; no Expected or Q changed, no UI or execution. This is not full semantic sign-off.
