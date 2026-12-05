@@ -2,6 +2,14 @@
 
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
+
+## Continuation: scoped reconciliation, 2026-12-05
+
+Verified the pilot workbook SHA-256 remains 992F1598E532F3CA369B9073FDD658F8A664FC0FD8BD9F8C769BF02E5935D3E9. Read saved 705–710 and 704: P-20261205-11/12 directly cover same-Subsite Geofence subject/reference only; 704 and 709–716 use distinct reference types. The approved shared-component derivation must distinguish the subject-type reuse from cross-type collision scope. Workbook was not changed and no new IDs were semantically dispositioned in this continuation.
+
+Reconciled Spec Pack S7 and the Q-018/Q-031 summary rows with the scoped Manage, Project and Subsite Geofence observations. Q-018 feedback intent and network cause remain open; Q-031 is partial, not fully answered. No UI, fixtures, settings or ADO changes. Last observed usage at start: 13% used in 5-hour window and 42% in weekly window; recheck before a sizeable workbook write.
+
+Remaining work at close: all lanes in the table below remain open; the Q-018/Q-031 summary reconciliation above is complete only for these rows, not the broader Spec Pack/Questions reconciliation. Next action remains the Subsite Edit evidence-to-case patch, beginning with TC-704 and 705–716 and continuing matching 685–748; preserve reference type and actual cross-type prerequisites, then verify workbook before moving to Main Map/Dashboard. Do not publish the pilot.
 ## Continue here
 
 - [Enhanced execution plan](../../Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Enhanced_Execution_Plan_20261205.md) governs the next GPT-6.1 Terra session, including shared-component propagation, start/close backlog and the 3%-remaining usage stop.
