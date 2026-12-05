@@ -1,5 +1,11 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Audit and Device safety
+
+2026-12-05 approximately 23:44 ICT. Reviewed 031–035 and added safety prerequisite to 031/034/035 before turning an initially Off Unique switch On: verify enabling and restoration are safe in the approved workspace, otherwise BLOCKED before Save. No case executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_AuditDeviceSafety_Partial.xlsx, SHA-256 E7D280F7FC252AFB4D3B801400C9BF3F26293DBA8CE238897BE0277E620F998A. Comparison: Steps cells of 031/034/035 only; 1,679 rows, 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish. Other cases that enable uniqueness still require semantic safety review; this batch is not a global disposition.
+
+**Next action:** Continue semantic review from 036 and Map 301–944, including safety when enabling shared uniqueness. Other backlog and approved Dashboard Move instructions remain below. Recheck live prerequisites and exact destination when UI responds, then verify Save/reload by ID and record audit and restoration.
+
 ## Continuation: uniqueness-switch safety
 
 2026-12-05 approximately 23:43 ICT. Reviewed Settings 025–030. Added safety prerequisite to TC-025 and TC-029 before changing a uniqueness switch from Off to On: verify enabling and restoration are safe in the approved workspace, otherwise BLOCKED before Save. No case executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_UniqueSafety_Partial.xlsx, SHA-256 CC2BFEAA98CBB67A8E36117BEED78B8141644118D6452828BA9474E08B0BD097. Compared with CombinedSaveSetup: only Steps cells of 025/029 changed; 1,679 rows, 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish. A brief review of 026–030 does not close their open questions.
