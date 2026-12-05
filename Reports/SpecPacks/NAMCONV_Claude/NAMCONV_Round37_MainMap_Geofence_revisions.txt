@@ -1,0 +1,45 @@
+### TC-NAMCONV-513 | keep
+K: Prepare a synthetic reference Geofence in the target Project and record its ID; use a safe rectangular geometry.
+U: Record original Naming settings and remembered search/view; retain probe-created fixtures, restore known state by Save/reload, and record audit residue.
+S: 1. Record the reference Geofence ID, name and target Project, original Naming settings and known map/search state.
+S: 2. Set Require Unique Map Element Names On, Save if changed, reload and reread the setting.
+S: 3. Open Main Map; right-click the map, hover Create Map Element > Geofence and choose Rectangular.
+S: 4. Drag to draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and click Next.
+S: 6. Select the target Project in Access and click Create.
+S: 7. Record the new Geofence ID, open Manage > Map Elements, reload and compare the new and reference names and Project by ID.
+S: 8. Restore original settings and known search/map state, Save where needed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new unique Geofence name persists on its ID after reload in the selected Project; the reference name remains unchanged.
+N: P-NAM-20261204-10 observed the right-click rectangular Geofence entry under Unique Off with a duplicate name. P-NAM-20261205-08 created a unique Geofence under Unique On from the distinct toolbar entry; neither probe directly establishes this right-click Unique On unique-name combination. This case remains Not Run.
+C: Restore original Naming settings and known search/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-514 | keep
+K: Prepare a synthetic reference Geofence in the target Project and record its ID; use a safe rectangular geometry.
+U: Record original Naming settings and remembered search/view; retain probe-created fixtures, restore known state by Save/reload, and record audit residue.
+S: 1. Record the reference Geofence ID, name and target Project, original Naming settings and known map/search state.
+S: 2. Set Require Unique Map Element Names On, Save if changed, reload and reread the setting.
+S: 3. Open Main Map; right-click the map, hover Create Map Element > Geofence and choose Rectangular.
+S: 4. Drag to draw a safe synthetic rectangle.
+S: 5. Enter the reference name in Name and move focus away; record validation and whether Next is enabled.
+S: 6. Replace Name with AI_QA_TEST_MAP_NEW; click Next, select the target Project in Access and click Create.
+S: 7. Record the new Geofence ID, open Manage > Map Elements, reload and compare the new and reference names and Project by ID.
+S: 8. Restore original settings and known search/map state, Save where needed, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected; the replacement unique name persists on the new ID after reload and the reference name remains unchanged.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261204-10 observed the right-click rectangular Geofence entry under Unique Off. P-NAM-20261205-08 observed a duplicate rejected with a visible message under Unique On from the distinct Main Map toolbar entry; it did not test this right-click On scenario. This case remains Not Run.
+C: Restore original Naming settings and known search/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-515 | keep
+K: Prepare a synthetic reference Geofence in the target Project and record its ID; use a safe rectangular geometry.
+U: Record original Naming settings and remembered search/view; retain probe-created fixtures, restore known state by Save/reload, and record audit residue.
+S: 1. Record the reference Geofence ID, name and target Project, original Naming settings and known map/search state.
+S: 2. Set Require Unique Map Element Names Off, Save if changed, reload and reread the setting.
+S: 3. Open Main Map; right-click the map, hover Create Map Element > Geofence and choose Rectangular.
+S: 4. Drag to draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and click Next.
+S: 6. Select the target Project in Access and click Create.
+S: 7. Record the new Geofence ID, open Manage > Map Elements, reload and compare the new and reference names and Project by ID.
+S: 8. Restore original settings and known search/map state, Save where needed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new unique Geofence name persists on its ID after reload in the selected Project; the reference name remains unchanged.
+N: P-NAM-20261204-10 observed the right-click rectangular Geofence entry under Unique Off with a duplicate name. P-NAM-20261205-08 created a unique Geofence under Unique On from the distinct toolbar entry; neither probe directly establishes this right-click Unique Off unique-name combination. This case remains Not Run.
+C: Restore original Naming settings and known search/map state; retain fixtures and record audit residue.

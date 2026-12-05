@@ -184,3 +184,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Continuation P-NAM-20261205-08
 
 Main Map toolbar rectangular Geofence Create under Unique Map On: after Tab, same-type duplicate showed "The Name is already in use." and disabled Next; unique replacement created Geofence 57712 AI_QA_TEST_NAM_1205_MAIN_UNIQUE in AI_QA_TEST_DEVSET_DEST_20261126, reread in Manage list after reload. Retained. Unique Map restored Off, full Naming baseline reread; Manage Map Elements search empty after reload. Original pre-P-09 extent unknown; no deliberate pan/zoom. Pack, questions, ledger updated; evidence not yet applied to workbook. Round36 partial, probe matrix and full semantic review unfinished; do not publish.
+
+## Partial Main Map Geofence revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round37_MainMapGeofence_Partial.xlsx revises TC-NAMCONV-513–515: right-click remains the required entry, P-20261204-10 and toolbar P-20261205-08 are accurately distinguished, no right-click On result is inferred, and fixtures are retained. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; cases remain Not Run. Probe matrix, remaining evidence application and full semantic review remain incomplete; do not publish.
