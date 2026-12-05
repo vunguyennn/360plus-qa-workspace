@@ -1,0 +1,61 @@
+### TC-NAMCONV-449 | keep
+K: Prepare a synthetic Geofence reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures; record and restore original Naming settings and known list/map state by Save/reload and record audit residue.
+S: 1. Record the reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify the target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; return to the Subsite Map Elements list, reload and compare both IDs, names and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The unique name persists on the new ID in the target Subsite after reload; the reference retains its name.
+N: P-NAM-20261205-10 directly observed a unique replacement created in the Subsite under Unique On, with its reference present after reload. This workbook case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-450 | keep
+K: Prepare a synthetic Geofence reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures; record and restore original Naming settings and known list/map state by Save/reload and record audit residue.
+S: 1. Record the reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Record duplicate feedback and whether Next is enabled.
+S: 7. Replace Name with AI_QA_TEST_MAP_NEW; click Next, verify the target Subsite in Access and click Create.
+S: 8. Record the new Geofence ID; return to the Subsite Map Elements list, reload and compare both IDs, names and access.
+S: 9. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected; the unique replacement and reference persist under distinct IDs in the target Subsite after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-10 directly observed a same-type Subsite duplicate rejected, then a unique Geofence created and both IDs reread. No readable error was visible. This workbook case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-451 | keep
+K: Prepare a synthetic Geofence reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures; record and restore original Naming settings and known list/map state by Save/reload and record audit residue.
+S: 1. Record the reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify the target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; return to the Subsite Map Elements list, reload and compare both IDs, names and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The unique name persists on the new ID in the target Subsite after reload; the reference retains its name.
+N: P-NAM-20261205-09 established the Subsite Create entry under Unique Off with a duplicate across scopes; it did not directly observe this unique-name scenario. This workbook case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-452 | keep
+K: Prepare a synthetic Geofence reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures; record and restore original Naming settings and known list/map state by Save/reload and record audit residue.
+S: 1. Record the reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify the target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; return to the Subsite Map Elements list, reload and compare both IDs, names and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. Both Geofence IDs retain the shared name in the target Subsite after reload.
+N: P-NAM-20261205-09 observed this Create entry under Unique Off with a same-type reference in a different Project, not a same-Subsite reference. This workbook case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
