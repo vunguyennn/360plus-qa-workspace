@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: fixture and search verified after cancellation
+
+2026-12-05 approximately 23:29 ICT. After the rejected Dashboard Move Save and Cancel, Manage Devices displayed Smartphone 144114 Active with its original AI_QA_TEST_NAMCONV_DASH_PHONE_20261205 name at AI_QA_TEST_DEVSET_DEST_20261126. Manage Devices search was restored to AI_QA_TEST_NAM20_CAMERA, reloaded and reread. Personal Dashboard 8558 and its Device Tracker widget remain retained; no notification or device command. Ledger updated, but the shared ledger has pre-existing unrelated changes and is not staged wholesale.
+
+Current workbook remains Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_DashboardDirectPreview_Partial.xlsx, SHA-256 3C9F90E66F2904AC74608B4E241A12E5C23A78A13C6EDA5684B05E1217EF9138, 1,577 Not Run, 101 groups, 173 smoke, 1,271 Need Verification, 39/39 as last validated; partial, do not publish. Admin-only scope remains; nine role IDs excluded.
+
+Remaining: Save Move to AI_QA_TEST_NAM_1205_SUBSITE is awaiting explicit user approval after automatic review rejection; do not bypass or retry before approval. All non-role backlog from the next section remains. Q-029 is partial; Map entry, Archive, BA, exports, semantic review, final restoration/release remain. Historical Main Map extent unknown; shared KB index/build log/ledger have pre-existing unrelated changes and remain unstaged.
+
+**Next action:** Check usage and user response. If the exact Move is approved, recheck live build, exact relevant bugs, source and Naming settings; use Dashboard 8558 direct Actions Menu > Move Device, without Archive, select AI_QA_TEST_NAM_1205_SUBSITE and verify generated name, Save/reload and original ID. Keep fixture and record audit/history residue as authorized, restore/reread changed view state and update scoped evidence/cases. While waiting, continue independent offline semantic review; do not retry the rejected action without approval.
+
 ## Continuation: owned Dashboard Smartphone direct preview
 
 2026-12-05 approximately 23:24–23:27 ICT, QA build 5.0.0.1251. User explicitly approved creation of Smartphone AI_QA_TEST_NAMCONV_DASH_PHONE_20261205 in AI_QA_TEST_DEVSET_DEST_20261126. Created ID 144114, Active at source; added its Device Tracker widget to owned Personal Dashboard 8558 and saved. No email/phone entered, no notifications or commands. User approval applies to the stated fixture creation; a separate approval for actual destination is pending.
