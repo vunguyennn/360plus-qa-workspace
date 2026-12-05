@@ -1,0 +1,1124 @@
+### TC-NAMCONV-304 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-308 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-312 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-316 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-320 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-324 | keep
+S: 1. Click Settings in the application navigation. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Click General.
+S: 3. Expand Naming Convention.
+S: 4. Record the original Require Unique Map Element Names state.
+S: 5. Turn Require Unique Map Element Names Off.
+S: 6. Click Save.
+S: 7. Refresh the browser and reopen Naming Convention.
+S: 8. Confirm Require Unique Map Element Names is Off.
+S: 9. Click Manage in the application navigation.
+S: 10. Click Map Elements.
+S: 11. Click New Map Element.
+S: 12. Select Geofence.
+S: 13. Select Create a rectangular geofence.
+S: 14. Draw the prepared synthetic rectangle on the map.
+S: 15. Enter AI_QA_TEST_MAP_REF in Name.
+S: 16. Click Next.
+S: 17. Find and select the prepared test project in Access.
+S: 18. Click Create.
+S: 19. Open Manage > Map Elements.
+S: 20. Search for AI_QA_TEST_MAP_REF.
+S: 21. Record the IDs of both Geofences.
+S: 22. Refresh the browser.
+S: 23. Search for AI_QA_TEST_MAP_REF again and compare both rows.
+S: 24. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-328 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-332 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-336 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-340 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-344 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-348 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-352 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-356 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-360 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-364 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Manage > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-368 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-372 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-376 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-380 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-384 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the target Project and record its ID. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-388 | resolved
+S: 1. Click Settings in the application navigation. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Click General.
+S: 3. Expand Naming Convention.
+S: 4. Record the current Require Unique Map Element Names state.
+S: 5. Turn Require Unique Map Element Names Off.
+S: 6. Click Save.
+S: 7. Refresh the browser and reopen Naming Convention.
+S: 8. Confirm Require Unique Map Element Names is Off.
+S: 9. Open the project containing the reference Geofence.
+S: 10. Click Map Elements.
+S: 11. Record the reference Geofence ID and Name.
+S: 12. Click New Map Element.
+S: 13. Click Geofence.
+S: 14. Select the rectangular geofence drawing tool.
+S: 15. Draw a valid rectangle on the map.
+S: 16. Enter AI_QA_TEST_MAP_REF in Name.
+S: 17. Click Next.
+S: 18. Confirm the project is selected in Access.
+S: 19. Click Create.
+S: 20. Open Project > Map Elements.
+S: 21. Record the new Geofence ID.
+S: 22. Refresh the browser.
+S: 23. Compare the names and IDs of the reference and new Geofences in the project list.
+S: 24. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-392 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the target Project and record its ID. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-396 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the target Project and record its ID. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-400 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-404 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-408 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-412 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-416 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-420 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-424 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-428 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Project > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-432 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-436 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-440 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-444 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-448 | keep
+S: 1. Record the Point of Interest reference ID and name, target Subsite, original Naming settings and known list/map state. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-452 | keep
+S: 1. Record the reference ID and name, target Subsite, original Naming settings and known list/map state. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify the target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; return to the Subsite Map Elements list, reload and compare both IDs, names and access.
+S: 8. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-456 | keep
+S: 1. Record the Route reference ID and name, target Subsite, original Naming settings and known list/map state. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-460 | keep
+S: 1. Record the Overlay reference ID and name, target Subsite, original Naming settings and known list/map state. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-464 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-468 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-472 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-476 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-480 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-484 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-488 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-492 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Subsite > Map Elements and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-496 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-500 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-504 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-508 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Point of Interest; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-512 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-516 | keep
+S: 1. Open Settings > General > Naming Convention and record Require Unique Map Element Names. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Set Require Unique Map Element Names Off, Save if changed, and reload the panel.
+S: 3. Open Main Map and right-click the map.
+S: 4. Hover Create Map Element, then Geofence, and select Rectangular.
+S: 5. Drag on the map to draw the rectangle.
+S: 6. Enter AI_QA_TEST_NAM_1204_GF1 in Name and click Next.
+S: 7. Search for and select AI_QA_TEST_DEVSET_DEST_20261126 in Access.
+S: 8. Click Create.
+S: 9. Open Manage > Map Elements and search AI_QA_TEST_NAM_1204_GF1.
+S: 10. Reload the list and compare the distinct Geofence IDs, names and project.
+S: 11. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore the original Naming setting if changed, save, reload and reread; restore the original search and map view where known.
+S: 12. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-520 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-524 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Geofence; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-528 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-532 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-536 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-540 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Route; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-544 | keep
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-548 | keep
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-552 | keep
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+
+### TC-NAMCONV-556 | keep
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the same authorized access scope. Use only authorized current-run synthetic fixtures, record known view state and check exact active-bug exclusions before a duplicate scenario; skip any exact active-bug reproduction. Before creating a duplicate, verify a safe unique rename of the new current-run subject is available while Unique Map is Off if its original switch was On; otherwise record BLOCKED before setup.
+S: 2. Record its ID.
+S: 3. Record the original settings.
+S: 4. Set Require Unique Map Element Names Off.
+S: 5. Click Save.
+S: 6. Reload the settings panel.
+S: 7. Open Main Map right-click and start creating a Overlay; if this entry does not provide that type, record the case BLOCKED pending Q-031 rather than using another entry.
+S: 8. Enter AI_QA_TEST_MAP_REF as the name and complete required geometry, fields and Access using safe synthetic values.
+S: 9. Complete the wizard.
+S: 10. Create/Save the new element.
+S: 11. Record its ID.
+S: 12. Reload the relevant list.
+S: 13. Reopen both records by ID.
+S: 14. Compare their saved names and type.
+S: 15. Before restoring an originally On Unique Map switch, rename the new duplicate subject to a distinct unused name while Off, Save, reload and verify both IDs; if the rename fails, record the unresolved state and do not claim restoration. Once safe, Restore any changed Naming settings and known view state by Save, reload and reread; retain created fixtures and record IDs, audit/history and map-state residue.
+N: If Unique Map was originally On, remove the test-created collision by a verified unique rename before restoring On; retain the fixture and record audit residue. This is not test execution.
+

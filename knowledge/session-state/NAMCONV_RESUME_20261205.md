@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Map Create Unique Off duplicate restoration
+
+2026-12-05 ICT. Offline safety pass for 64 Unique Off duplicate Map Create cases in 301–556. When Unique Map was originally On, require feasibility of a safe unique rename before creating the duplicate; after verification rename the new current-run subject while Off, Save/reload/reread both IDs before restoring On. Record an unresolved state if the rename fails; retain fixtures and audit residue. Exact subject/reference/entry and Q remain unchanged; no UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MapUniqueOffRestore_Partial.xlsx, SHA-256 0301327DAFE5062E38E45F3C3FB07505C78002BD06C9B3655E515D7A7F611DE2; patch NAMCONV_MapUniqueOffRestore_20261205_revisions.txt. Compared to prior: 128 changed cells in Steps/Note of exactly 64 selected rows; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain. Inspect Unique Off duplicate Map Edit and small standalone cases for safe name-before-switch restoration; full semantic disposition, fresh workspace, Q-013/018/019/022–038, Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Review Unique Off duplicate Map Edit and standalone cases to ensure restore subject name and reread before restoring an originally On uniqueness switch; then continue broader semantic review. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Unique Off duplicate restoration
 
 2026-12-05 ICT. Offline safety pass for 54 Device Create/Move Unique Off duplicate cases in 107–122, 203–298 and 1450–1586. If Unique originally On, case setup requires a safe unique rename of the current-run subject while Off; after duplicate verification, Save/reload/reread that unique rename before restoring On. If not feasible, block before duplicate setup; if restoration fails, record unresolved state rather than claim success. Fixtures are retained and audit residue documented; Q-012 remains. No UI or execution.
