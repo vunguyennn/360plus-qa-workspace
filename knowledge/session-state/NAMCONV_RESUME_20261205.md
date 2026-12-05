@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Main Map Parts cases 1121–1280
+
+2026-12-05 ICT. Offline writing pass for 160 Main Map Parts cases: destination/Target effective values, separate subject and source Archived-copy IDs, settings and view capture/restore, retained fixtures and residue. Main Map Move entry Q-028 and archive Q-023 remain unresolved; no entry is inferred from Manage. No UI or execution, and no full semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_MainMapParts1121_1280_Partial.xlsx, SHA-256 C794923D97D2C377AD7F87E6696B3383F1FCF34543642BFB663626FFBA4B88E9; patch NAMCONV_MainMapParts1121_1280_20261205_revisions.txt. Compared to prior workbook: 320 changed cells in Steps/Note of 1121–1280 only, 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=160; a cleanup hang was interrupted after save, then file reopened, compared and validated.
+
+Remaining: preceding backlog lanes remain; Dashboard Parts 1281–1440 and edge cases 1441–1586 still require review; Q-023/028/029, safe Dashboard Save, settings, map, downstream/export, role/BA, full semantic and final restore/release remain open. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with Dashboard Parts 1281–1440, preserving Q-029/Q-023 and scoped P-20/21 preview. Review real entry, destination/Target values, archived-copy identity and capture/restore; check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Manage Parts cases 1001–1120
 
 2026-12-05 ICT. Offline writing pass extends the preceding scoped corrections to 120 Manage Move cases for Smartphone, Smartwatch and Tracker: effective destination/Target values, subject versus source Archived-copy identity, capture and restore/reread settings/view, retain fixtures and document residue. P-ARCH12 is one scoped Smartphone observation; Q-023 remains on Archive cases. No UI, fixture, setting or ADO changes; no case execution or full semantic sign-off.
