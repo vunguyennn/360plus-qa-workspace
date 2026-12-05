@@ -1,0 +1,2 @@
+### TC-NAMCONV-452 | keep
+N: P-NAM-20261205-13 directly observed same-Subsite Geofence duplicate Create under Unique Off; IDs 57713 and 57715 retained the shared name and access after reload. The workbook case remains Not Run.

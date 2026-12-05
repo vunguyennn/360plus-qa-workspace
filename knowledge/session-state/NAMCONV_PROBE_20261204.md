@@ -236,3 +236,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Continuation P-NAM-20261205-13
 
 Subsite 40529 same-type duplicate Geofence Create under Unique Off: first geometry invalid, cancelled; second accepted and created 57715 AI_QA_TEST_NAM_1204_GF1, same name as 57713 in same Subsite, both IDs reread after reload. Retained all fixtures, Subsite list search empty, no settings changed, audit not inspected. Pack, questions and ledger updated; Round43 partial, this evidence not yet applied, remaining probes and full semantic review incomplete.
+
+## Partial same-Subsite duplicate revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round44_SubsiteDuplicate_Partial.xlsx adds P-20261205-13 direct evidence to TC-NAMCONV-452, keeping it Not Run. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification. Remaining probes, evidence application and full semantic review are incomplete; do not publish.
