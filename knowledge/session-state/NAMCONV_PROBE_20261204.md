@@ -232,3 +232,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Partial Subsite Geofence create family revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round43_SubsiteFamily_Partial.xlsx revises 12 additional Subsite Geofence Create cases with geometry-first navigation, reference-specific setup and P-20261205-09/10 scope limits; cross-type combinations are not claimed observed. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining matrix and full semantic review remain incomplete; do not publish.
+
+## Continuation P-NAM-20261205-13
+
+Subsite 40529 same-type duplicate Geofence Create under Unique Off: first geometry invalid, cancelled; second accepted and created 57715 AI_QA_TEST_NAM_1204_GF1, same name as 57713 in same Subsite, both IDs reread after reload. Retained all fixtures, Subsite list search empty, no settings changed, audit not inspected. Pack, questions and ledger updated; Round43 partial, this evidence not yet applied, remaining probes and full semantic review incomplete.
