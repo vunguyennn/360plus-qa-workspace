@@ -1,0 +1,229 @@
+### TC-NAMCONV-381 | keep
+K: Prepare a synthetic Point of Interest reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names On, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_NEW in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_NEW in the selected Project after reload; the Point of Interest reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Point of Interest reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-382 | keep
+K: Prepare a synthetic Point of Interest reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names On, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Check duplicate feedback and whether Next is enabled.
+S: 8. Replace Name with AI_QA_TEST_MAP_NEW and click Next.
+S: 9. Select the target Project in Access and click Create.
+S: 10. Record the new Geofence ID and reload the Project Map Elements list.
+S: 11. Locate both IDs and compare their names and types.
+S: 12. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The duplicate is rejected; the replacement AI_QA_TEST_MAP_NEW persists on the new Geofence ID after reload; the reference keeps AI_QA_TEST_MAP_REF.
+E: 2. NEEDS CLARIFICATION: Q-018/Q-031 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Point of Interest reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-383 | keep
+K: Prepare a synthetic Point of Interest reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_NEW in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_NEW in the selected Project after reload; the Point of Interest reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Point of Interest reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-384 | keep
+K: Prepare a synthetic Point of Interest reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Point of Interest named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_REF in the selected Project after reload; the Point of Interest reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Point of Interest reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-387 | keep
+K: Prepare a synthetic Geofence reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Geofence named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_NEW in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_NEW in the selected Project after reload; the Geofence reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Geofence reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-389 | keep
+K: Prepare a synthetic Route reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names On, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_NEW in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_NEW in the selected Project after reload; the Route reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Route reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-390 | keep
+K: Prepare a synthetic Route reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names On, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Check duplicate feedback and whether Next is enabled.
+S: 8. Replace Name with AI_QA_TEST_MAP_NEW and click Next.
+S: 9. Select the target Project in Access and click Create.
+S: 10. Record the new Geofence ID and reload the Project Map Elements list.
+S: 11. Locate both IDs and compare their names and types.
+S: 12. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The duplicate is rejected; the replacement AI_QA_TEST_MAP_NEW persists on the new Geofence ID after reload; the reference keeps AI_QA_TEST_MAP_REF.
+E: 2. NEEDS CLARIFICATION: Q-018/Q-031 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Route reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-391 | keep
+K: Prepare a synthetic Route reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_NEW in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_NEW in the selected Project after reload; the Route reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Route reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-392 | keep
+K: Prepare a synthetic Route reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Route named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_REF in the selected Project after reload; the Route reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Route reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-393 | keep
+K: Prepare a synthetic Overlay reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names On, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_NEW in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_NEW in the selected Project after reload; the Overlay reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Overlay reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-394 | keep
+K: Prepare a synthetic Overlay reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names On, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Check duplicate feedback and whether Next is enabled.
+S: 8. Replace Name with AI_QA_TEST_MAP_NEW and click Next.
+S: 9. Select the target Project in Access and click Create.
+S: 10. Record the new Geofence ID and reload the Project Map Elements list.
+S: 11. Locate both IDs and compare their names and types.
+S: 12. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The duplicate is rejected; the replacement AI_QA_TEST_MAP_NEW persists on the new Geofence ID after reload; the reference keeps AI_QA_TEST_MAP_REF.
+E: 2. NEEDS CLARIFICATION: Q-018/Q-031 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Overlay reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-395 | keep
+K: Prepare a synthetic Overlay reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_NEW in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_NEW in the selected Project after reload; the Overlay reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Overlay reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.
+
+### TC-NAMCONV-396 | keep
+K: Prepare a synthetic Overlay reference in the target Project; record its ID and retain fixtures.
+U: Use an isolated approved Project; retain probe-created fixtures, restore settings via Save and reload, and record audit residue.
+S: 1. Prepare a synthetic Overlay named AI_QA_TEST_MAP_REF in the target Project and record its ID.
+S: 2. Record all original Naming Convention settings.
+S: 3. Set Require Unique Map Element Names Off, click Save and reload to reread it.
+S: 4. Open the target Project > Map Elements > New Map Element > Geofence.
+S: 5. Choose the rectangular Geofence tool and draw a safe synthetic rectangle.
+S: 6. Enter AI_QA_TEST_MAP_REF in Name and move focus away.
+S: 7. Click Next; select the target Project in Access and click Create.
+S: 8. Record the new Geofence ID and reload the Project Map Elements list.
+S: 9. Locate both IDs and compare their names and types.
+S: 10. Restore original settings via Save, reload and reread; retain probe fixtures and record audit residue.
+E: 1. The new Geofence ID displays AI_QA_TEST_MAP_REF in the selected Project after reload; the Overlay reference ID retains AI_QA_TEST_MAP_REF.
+N: P-NAM-20261205-06 directly observed the Project Geofence entry and a unique-name creation under Unique On; it did not directly test this Overlay reference or this case combination. The case remains Not Run.
+C: Restore original settings via Save, reload and reread; retain probe-created fixtures as directed and record audit residue.

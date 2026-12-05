@@ -167,3 +167,8 @@ Project 29217 New Geofence under Unique Map On: same-type AI_QA_TEST_NAM_1204_GF
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round34_ProjectGeofence_Partial.xlsx revises TC-NAMCONV-385/386 with P-20261205-06, preserves Not Run and keeps feedback Q open. Project COM validator: 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; ID sequences and 1,586 execution lines match Round33. Not complete or published; remaining probes, evidence application and full semantic review remain outstanding.
 
+
+## Partial Project Geofence family revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round35_ProjectGeofenceFamily_Partial.xlsx revises 13 additional Project Geofence Create cases in 381–396 (excluding already handled 385, 386, 388): geometry precedes the name dialog, scoped Project entry is explicit, P-20261205-06 is cited only as entry/unique-name evidence, feedback remains open, and fixtures are retained. 1,586 cases, 106 group rows, 39/39 structural checks, 1,412 Need Verification; all remain Not Run. Other types, entries, scenarios and full semantic review remain incomplete; do not publish.
+
