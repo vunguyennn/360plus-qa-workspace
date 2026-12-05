@@ -1,5 +1,13 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: map fixture context corrected
+
+2026-12-05 approximately 23:38 ICT. Reopened Dashboard 8558 directly; widget loaded and showed original Smartphone name, but subsequent Naming Convention panel remained on progress indicator in repeated visits, so current settings could not be verified and approved Move was not attempted. No settings or fixture changed. Search remains restored to Vu Dashboard 1223 as confirmed after reload. Retry when the settings panel loads; do not infer Move completion. Exact destination approval is already given.
+
+Offline review of 301–304 found another conflicting shared context: 219 Test Data cells said to delete created elements. Replaced only that literal fragment with restore settings and retain created elements; actual Delete test steps unchanged. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_RetainMapContext_Partial.xlsx, SHA-256 D8B4164550E78D0ED7C7C1E4C130580ED67E4B99C26C2BAB7F255E5862C4228D. Comparison: exactly 219 column-5 cells, no unexpected differences, 1,679 total rows unchanged; 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification, 39/39 structural checks. Partial, do not publish. Other semantic review is unfinished.
+
+Remaining and safety constraints from following sections remain. **Next action:** recheck live build and bug states, then reread Naming settings and subject source when UI loads. Perform the approved Dashboard 8558 no-Archive Move of 144114 to AI_QA_TEST_NAM_1205_SUBSITE only after verifying preview; reload by ID and verify resulting name and scope, retain fixture and record audit/history, restore changed view state. Continue independent semantic review of Map 301–944 and the other open lanes. No role cases.
+
 ## Continuation: shared fixture setup corrected
 
 2026-12-05 approximately 23:35 ICT. Dashboard list loaded on retry and located owned Dashboard 8558; the Dashboard opened but its widget remained blank during the observation, so no Move was attempted. Dashboard search restored to Vu Dashboard 1223 and confirmed on reload. Exact no-Archive Move to AI_QA_TEST_NAM_1205_SUBSITE was approved by user and is still pending, not an approval blocker. Last source verification at 23:29. Build 5.0.0.1251 and six bug states New at 23:31. Recheck volatile prerequisites before UI.
