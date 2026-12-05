@@ -1,5 +1,13 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: second destination lookup
+
+2026-12-05 approximately 23:45 ICT. Retried approved Dashboard 8558 direct Move for the original Smartphone name, selected no Archive and searched shorter AI_QA_TEST_NAM_1205. Destination suggestions again did not appear during observation, Save stayed disabled, and the wizard was cancelled. Widget still showed original name; no Move saved. No new source-ID or settings reread in this retry. The 23:38 settings reread and 23:29 source-ID verification are recorded below; recheck them and live build/bugs before a later Save. Dashboard list search was not changed during this retry. The user has already approved the exact destination and fixture retention; no reapproval needed.
+
+Current workbook remains Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_UniqueGuardSweep_Partial.xlsx, SHA-256 1076DEA87A5744167E1D560F6FBCB48A025F5476B1F60982A8C560904822B8E6, 1,577 Not Run, 1,271 Need Verification, 39/39 structural checks, partial. Prior commit 833e730 pushed. Shared build log has new 23:31 entry and unrelated dirty changes, not staged wholesale.
+
+**Next action:** Continue offline review from 036, safety variants, Map 301–944 and downstream; complete open questions, BA/export decisions and final release. Retry exact approved Dashboard Move when destination lookup responds; recheck live build, bug states, source ID and Naming settings, select the approved Subsite, verify generated name, Save, reload by ID and scope, retain fixture and record audit/history, restore changed view state. Follow all non-role constraints in checkpoints below; do not mark test cases passed from probes.
+
 ## Continuation: targeted uniqueness guard sweep
 
 2026-12-05 approximately 23:46 ICT. Targeted literal-pattern sweep found 450 cases with a numbered step beginning Set Require Unique Device Names On or Set Require Unique Map Element Names On. Inserted before that step a conditional safety guard for enabling an originally Off switch and restoring its original state; BLOCKED before Save if unsafe. Original steps otherwise unchanged. This is a text-pattern sweep, not proof all variants or semantics are covered. No case executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_UniqueGuardSweep_Partial.xlsx, SHA-256 1076DEA87A5744167E1D560F6FBCB48A025F5476B1F60982A8C560904822B8E6. Diff: exactly 450 Steps cells modified by this insertion, zero unexpected differences, 1,679 rows; 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish.
