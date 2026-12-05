@@ -204,3 +204,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Partial map list/search revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round40_MapList_Partial.xlsx revises TC-NAMCONV-945–948 with explicit Geofence subject/POI reference, Manage versus Project scope, concrete list/search and restoration steps, and notes exact limits of P-20261204-18/19/23 and P-20261205-07. Q-033 remains open; no cross-type observation is claimed. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Probe matrix, remaining evidence application and full semantic review remain incomplete; do not publish.
+
+## Continuation P-NAM-20261205-09
+
+Created and retained Site 28658 AI_QA_TEST_NAM_1205_SITE, Subsite 40529 AI_QA_TEST_NAM_1205_SUBSITE and Geofence 57713 AI_QA_TEST_NAM_1204_GF1. Subsite Geofence Create under Unique Off accepted a same-type name held in a different Project; preselected Subsite Access and reread new ID/name/access after reload. Same-Subsite duplicate and Unique On not yet probed. No settings changed. Site search Blank Site 3 and Subsite search Blank Subsite restored; Subsite Map Elements search empty. Pack, questions and ledger updated; audit not inspected. Round40 partial and P-09 evidence not yet applied; do not publish.
