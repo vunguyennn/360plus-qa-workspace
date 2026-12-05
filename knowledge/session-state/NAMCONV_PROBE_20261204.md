@@ -196,3 +196,7 @@ Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cas
 ## Subsite fixture lookup 2026-12-05
 
 Manage > Subsites search AI_QA_TEST_ returned no results under the then-current list/filter state; this does not establish absence of all synthetic Subsites. Original search Blank Subsite restored and reread after reload. No record or setting changed. Subsite probe remains open; find a safe fixture without altering non-synthetic data or falsely concluding the entry is unavailable.
+
+## Partial Control Panel revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round39_ControlPanel_Partial.xlsx revises TC-NAMCONV-063 with executable setup and restoration and records the separate, inconclusive P-20261204-21 same-type count observation without claiming completeness. 1,586 cases, 106 group rows, 39/39 structural checks, 1,412 Need Verification; all Not Run. Probe matrix and full semantic review remain incomplete; do not publish.

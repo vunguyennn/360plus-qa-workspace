@@ -1,0 +1,12 @@
+### TC-NAMCONV-063 | keep
+K: Prepare a synthetic Geofence and Point of Interest with distinct IDs in the same approved Project; record their names and map state.
+U: Record original Naming settings and Control Panel selections; retain fixtures and restore modified settings and known view state via Save/reload.
+S: 1. Record original Naming settings, map extent and Control Panel filter selections where visible.
+S: 2. Set Require Unique Map Element Names Off, Save if changed, reload and reread.
+S: 3. Create a synthetic Geofence and Point of Interest with the same AI_QA_TEST_ name in the approved Project; record both IDs.
+S: 4. Open Main Map > Control Panel > Filter and expand the corresponding Team, Project and Map Elements branches.
+S: 5. Expand Geofences and Points of Interest; compare their visible names with the recorded fixture names.
+S: 6. Restore the original filter selections, known map view and Naming settings; Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The Geofence and Point of Interest appear under their respective type groups with the shared name.
+N: B45 observed one Geofence and one POI with the same name in their type groups on v40 build 1246. P-NAM-20261204-21 separately saw four same-name Geofence rows without row IDs; it cannot establish completeness of the five IDs in lists or a defect. This case remains Not Run.
+C: Restore original settings and known Control Panel/map state; retain fixtures and record audit residue.
