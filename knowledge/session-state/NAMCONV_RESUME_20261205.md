@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: scoped Device Edit duplicate safeguards 139–202
+
+2026-12-05 ICT. Offline prerequisite pass for 16 Site/Subsite/Team/Project Unique On duplicate Device Edit cases: first step requires authorized current-run synthetic fixtures and exact active-bug exclusion before attempting the duplicate. Existing entry, types, restoration, Expected, questions and scoped evidence remain unchanged. No UI or execution; not a full semantic sign-off.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ScopedEditDuplicate139_202_Partial.xlsx, SHA-256 3C5D5FA52B683454E490807D8080AD386DFB971F787301226CFA4AE0569E8918; patch NAMCONV_ScopedEditDuplicate139_202_20261205_revisions.txt. Against previous: Steps changed in exactly 16 selected rows and no other cells; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=16; Excel cleanup hang interrupted after save, then reopened, validated and compared.
+
+Remaining: earlier backlog lanes remain; Settings/Audit/Device 021–202 and Map Edit 557–940 need full semantic disposition beyond scoped passes. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown.
+
+**Next action:** Continue from this workbook with outstanding semantic review of Settings/Audit/Device and Map Edit variants, preserving evidence, type, scope, fixture and blockers. Check usage and live build/bug/fixture state before UI; do not repeat completed probes.
+
 ## Continuation: Map Edit duplicate safeguards 557–940
 
 2026-12-05 ICT. Offline prerequisite pass for 96 Unique On duplicate Map Edit cases in 557–940: first step now requires authorized current-run synthetic fixtures and exact active-bug exclusion before attempting the duplicate. Existing entry, subject/reference types, restoration, Expected, Q-018/Q-031 and evidence remain unchanged. No UI or execution; this is not a new semantic sign-off.

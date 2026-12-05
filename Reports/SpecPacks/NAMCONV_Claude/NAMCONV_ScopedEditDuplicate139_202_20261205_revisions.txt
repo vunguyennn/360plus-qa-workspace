@@ -1,0 +1,176 @@
+### TC-NAMCONV-140 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Camera by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+
+### TC-NAMCONV-144 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartphone by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+
+### TC-NAMCONV-148 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartwatch by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+
+### TC-NAMCONV-152 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Tracker by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+
+### TC-NAMCONV-156 | keep
+S: 1. Record the subject and reference Camera IDs and names, target Subsite, original Naming settings and Subsite Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Subsite > Devices and open the subject Camera by ID.
+S: 4. Expand Device Details; locate the editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit, reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-160 | keep
+S: 1. Record both Smartphone IDs and names, target Subsite, original Naming settings and Subsite Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit, reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-164 | keep
+S: 1. Record the subject and reference Smartwatch IDs and names, target Subsite, original Naming settings and Subsite Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Subsite > Devices and open the subject Smartwatch by ID.
+S: 4. Expand Device Details; locate the editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit, reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-168 | keep
+S: 1. Record the subject and reference Tracker IDs and names, target Subsite, original Naming settings and Subsite Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Subsite > Devices and open the subject Tracker by ID.
+S: 4. Expand Device Details; locate the editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit, reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-172 | keep
+S: 1. Record subject and reference Camera IDs and names, target Team, original Naming settings and Team Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-176 | keep
+S: 1. Prepare two synthetic Smartphone devices: reference AI_QA_TEST_NAMCONV_REF and subject AI_QA_TEST_NAMCONV_OLD. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Record both IDs.
+S: 3. Record original setting; set Require Unique Device Names On, Save and reload.
+S: 4. Open subject Smartphone Device Details through Team; locate Device Name edit.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF as the subject name.
+S: 6. Attempt Save; check duplicate validation, then reload and confirm the subject still has its old name. Reopen edit and enter AI_QA_TEST_NAMCONV_NEW.
+S: 7. Save the name change.
+S: 8. Reload.
+S: 9. Reopen both devices by ID.
+S: 10. Compare the saved names.
+
+### TC-NAMCONV-180 | keep
+S: 1. Record subject and reference Smartwatch IDs and names, target Team, original Naming settings and Team Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-184 | keep
+S: 1. Record subject and reference Tracker IDs and names, target Team, original Naming settings and Team Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-188 | keep
+S: 1. Record subject and reference Camera IDs and names, target Project, original Naming settings and Project Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-192 | keep
+S: 1. Record the subject and reference Smartphone IDs and names, target Project, original Naming settings and Project Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open the target Project > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save if enabled, then reload the subject and reference by ID.
+S: 7. Change subject Device Name to AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 8. Restore the subject name, original Naming settings and known Project search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-196 | keep
+S: 1. Record subject and reference Smartwatch IDs and names, target Project, original Naming settings and Project Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
+### TC-NAMCONV-200 | keep
+S: 1. Record subject and reference Tracker IDs and names, target Project, original Naming settings and Project Devices search. Use only authorized current-run synthetic fixtures and check exact active-bug exclusions before attempting the duplicate; skip any matching active scenario.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 7. Cancel any unsaved duplicate edit; reload and reread both IDs and names.
+S: 8. Enter AI_QA_TEST_NAMCONV_NEW, Save and reload both IDs.
+S: 9. Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+
