@@ -313,3 +313,6 @@ Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Ca
 ## Partial uniqueness case revision
 
 Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round57_Unique_Partial.xlsx` revises TC-NAMCONV-034–040 with explicit fixtures, steps, retained data and setting/search restoration; TC-034 is correctly described as same-type rather than cross-type. Type-specific message wording remains Q-013. Validator 39/39, 1,586 cases, 106 group rows, 1,417 Need Verification; ordered IDs match Round56 and all cases retain Execution: Not Run. Original plan, remaining evidence application and full semantic review are incomplete; do not publish.
+## Partial Move preview revision
+
+Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round58_Move_Partial.xlsx` revises TC-NAMCONV-045–048 with scoped Smartphone fixtures, explicit no-archive wizard steps, cancellation, setting/search restoration and observed-versus-derived evidence. TC-048 excludes the active 164112 archive scenario. Validator 39/39, 1,586 cases, 106 group rows, 1,418 Need Verification; ordered IDs match Round57 and all cases retain Execution: Not Run. Original probe plan and full semantic review remain incomplete; do not publish.

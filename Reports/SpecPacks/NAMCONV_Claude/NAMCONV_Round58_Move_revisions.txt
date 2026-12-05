@@ -1,0 +1,53 @@
+### TC-NAMCONV-045 | keep
+K: Use an Active synthetic Smartphone with a recorded nonempty Fixed Asset ID and a permitted target Project. Record original Naming settings and Manage Devices search; check bug 164125 before changing settings.
+U: Cancel the Move wizard; restore original Naming settings with separate Saves if needed, reload and reread, restore known search, retain fixture and record audit residue.
+S: 1. Record subject ID, name, Fixed Asset ID, current Project, original Naming settings and Manage Devices search.
+S: 2. Set Rename On and Parts Target / Fixed Asset ID / Not Used without changing a Unique switch in the same Save; Save, reload and reread.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device.
+S: 4. Select Move without archiving and continue to Access.
+S: 5. Select Target None and read the generated Device Name.
+S: 6. Cancel without moving the device.
+S: 7. Restore original Naming settings and known search; Save as needed, reload and reread, retain fixture and record audit residue.
+E: 1. With Target None, Device Name equals the recorded Fixed Asset ID, without an empty Target segment; this is derived for Smartphone from B33 and CLAR-NAMCONV-041.
+C: Cancel the wizard; restore original settings and search via Save/reload/reread; retain fixture and record audit residue.
+
+### TC-NAMCONV-046 | keep
+K: Use an Active synthetic Smartphone and permitted source and destination Projects; record original name, settings and Manage Devices search.
+U: Cancel the Move wizard; restore Rename and all original settings by Save/reload/reread and known search; retain fixture and record audit residue.
+S: 1. Record subject ID, original name and Project, original Naming settings and Manage Devices search.
+S: 2. Set Rename Device When Moved Off; Save, reload and reread.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device.
+S: 4. Select Move without archiving and continue to Access.
+S: 5. Select the prepared destination Project and read Device Name after loading.
+S: 6. Enter a distinct synthetic manual name and confirm it is editable; cancel without saving the Move.
+S: 7. Restore original Naming settings and search via Save/reload/reread; retain fixture and record audit residue.
+E: 1. Before manual editing, Device Name equals the subject's recorded original name after destination selection; the field accepts manual input.
+C: Cancel wizard; restore original Naming settings and search by Save/reload/reread; retain fixture and record audit residue.
+
+### TC-NAMCONV-047 | keep
+K: Use an Active synthetic Smartphone and record original Naming settings, subject name and Manage Devices search.
+U: Cancel Move; restore original Naming settings by separate Saves, reload and reread, restore known search, retain fixture and record audit residue.
+S: 1. Record subject ID, original name and Project, Naming settings and Manage Devices search.
+S: 2. Set Rename On and Part 1 Not Used without changing a Unique switch in the same Save; Save, reload and reread.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device.
+S: 4. Select Move without archiving and continue to Access.
+S: 5. Read Device Name, then cancel without saving the Move.
+S: 6. Restore original Naming settings and known search; Save as needed, reload and reread; retain fixture and record audit residue.
+E: 1. The displayed Device Name equals the subject's original name in the observed B26 configuration.
+E: 2. NEEDS CLARIFICATION: Q-002 - whether this configuration is intended to be permitted.
+C: Cancel wizard; restore original settings and search by Save/reload/reread; retain fixture and record audit residue.
+
+### TC-NAMCONV-048 | keep
+K: Use two distinct Active synthetic Smartphones with recorded IDs and names; a destination accessible to the subject; record Naming settings and Manage Devices search. Do not use archive while bug 164112 is New or Active.
+U: Cancel rejected Move; restore original Naming settings and known search by Save/reload/reread; retain both fixtures and record audit residue.
+S: 1. Record subject and reference IDs and names, destination Project, original Naming settings and Manage Devices search.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread.
+S: 3. Open Manage > Devices > subject Quick Actions > Move Device.
+S: 4. Select Move without archiving and continue to Access.
+S: 5. Select the destination and enter the reference Smartphone's name in Device Name; move focus away after loading.
+S: 6. Record duplicate feedback and Save availability; cancel without moving.
+S: 7. Reload and reread subject and reference IDs and names.
+S: 8. Restore original Naming settings and known search via Save/reload/reread; retain fixtures and record audit residue.
+E: 1. The duplicate name is rejected and Save is disabled; both original names remain after Cancel and reload.
+E: 2. NEEDS CLARIFICATION: Q-038 - required feedback wording for this scenario.
+C: Cancel Move; restore original settings and search; retain both fixtures and record audit residue.
