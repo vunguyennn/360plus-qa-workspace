@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Manage Move cases 203–234
+
+2026-12-05 ICT. Offline writing and evidence pass for 32 Manage single Move cases: four device types, no-archive/archive, Unique On/Off and unique/duplicate. Destination is now chosen and loaded before manually entering the name, addressing the documented P-B36 overwrite risk. Steps record subject/reference IDs, check exact bug exclusions, restore and reread touched settings/view state, retain fixtures and document audit/history/archived-copy residue. Archive cases identify the original Active subject and separate Archived copy rather than calling the original Archived, and retain Q-023. P-NAM17/19 and P-ARCH12 are scoped observations, not execution or broad archive-name proof. No UI, fixture, setting or ADO changes; all cases remain Not Run.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ManageMove203_234_Partial.xlsx, SHA-256 C5E510F2E4654BB6F72894DA06F0CA4654FAF74A11E2EEE584AC326A05BE6B36. Patch NAMCONV_ManageMove203_234_20261205_revisions.txt. Compared to DashboardDestination Partial: 96 cells changed, only Test Data/Steps/Note for 203–234; ordered IDs unchanged, 1,586 Not Run, verification flags unchanged; 39/39 structural checks, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Case steps are a design pass, not full semantic approval or execution readiness.
+
+Remaining: all earlier backlog lanes still apply, except this 203–234 writing pass. Continue 235–298 entry-specific Move cases, 961–1586, unresolved settings/device/map/downstream lanes, Q-013/018/019/022–038, BA/role/export and final review/restore/release. Dashboard persisted Move requires a permitted safe current-run subject. Historical Main Map extent remains unknown.
+
+**Next action:** Resume from this workbook. Inspect TC-235–266 Main Map and 267–298 Dashboard Move by entry and variant; apply destination-before-name, scoped entry/Archive and ID/restore corrections without claiming the unobserved entries or clearing Q-028/Q-029/Q-023. Check usage and relevant live build/bug/fixture state before any UI. Preserve original Not Run and existing genuine verification flags.
+
 ## Continuation: Q summary reconciliation
 
 2026-12-05 ICT. Commit 1b1275c pushed the Dashboard destination-preview batch. Offline reconciliation updated Spec Pack §2D/2E and §6 Q3/Q4 plus Open Questions Q-003/Q-033/Q-036/Q-037/Q-038 summaries using already-recorded P-NAM13/14/16/17/19, P-NAM-20261204-14/16/17/21/22/23 and P-NAM-20261205-11. Earlier initial-only summary lines now identify their historical scope. Observations remain scoped; BA intent, unobserved branches and actual readiness remain open. No UI, new observation, fixture, workbook or case execution in this batch. Current workbook and SHA-256 remain the DashboardDestination Partial in the next section, 1,586 Not Run, 39/39 as last verified; do not publish.
