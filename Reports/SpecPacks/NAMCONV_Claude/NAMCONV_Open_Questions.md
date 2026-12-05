@@ -26,6 +26,7 @@ Source: Naming_Convention_SpecPack.md, section 6 and the probe anchors. Observat
 | Q-020 | How should renamed devices appear in History, Events and Common Stops, including historical records? | OPEN; Reports not probed | TC-NAMCONV-064 |
 | Q-021 | What Settings visibility and access apply to a restricted role? | OUT OF SCOPE: user directed workspace-admin-only coverage on 2026-12-05; no role verdict | None in admin-only suite |
 | Q-022 | What are the approved responsive and spacing baselines? | OPEN; no approved layout baseline in pack | TC-NAMCONV-066 |
+| Q-039 | With Unique Device Names On, must name comparisons ignore letter case and trim surrounding whitespace? | OPEN for BA/Dev intent; B23 observed Tracker Create rejection on build 1240. CLAR-NAMCONV-039/040 covers general duplicate outcomes but does not explicitly specify normalization. | TC-NAMCONV-039; review sibling cases for the same dependency |
 
 ## Source and coverage notes
 

@@ -1,0 +1,13 @@
+### TC-NAMCONV-039 | keep
+E: 1. Record whether the case-and-whitespace variation is rejected and whether Next is disabled; confirm the reference retains AI_QA_TEST_NAMCONV_DUP after Cancel and reload.
+E: 2. NEEDS CLARIFICATION: Q-039 - confirm whether comparisons must ignore case and trim surrounding whitespace. B23 observed rejection for Tracker on build 1240; this observation alone does not establish intended behavior.
+Z: Basis: Observed in source => Basis: Need Verification
+Z: Design status: Defined => Design status: Needs clarification
+N: Open Question(s): Q-039. B23 records a Tracker Create observation; CLAR-NAMCONV-039/040 establishes the general uniqueness outcome but does not explicitly define normalization.
+
+### TC-NAMCONV-041 | keep
+Z: Confirm an authorized current-run synthetic pair can be renamed uniquely afterward; otherwise record BLOCKED. => Confirm an authorized current-run synthetic pair can be renamed uniquely afterward; otherwise record BLOCKED. Before preparing duplicates, verify that turning Unique Off if necessary, enabling it with the planned duplicates, removing the collision and restoring the original switch are safe in the approved workspace; if any cannot be established, record BLOCKED before changing settings or creating duplicates.
+
+### TC-NAMCONV-045 | keep
+Z: Basis: Observed in source => Basis: Documented + QA derived
+N: B33 observed Target None at Access with Target / Fixed Asset ID / Not Used on QA build 1243; its device type is unspecified in B33. CLAR-NAMCONV-041 derives the matching Smartphone preview expectation. No saved Move or case execution is established.
