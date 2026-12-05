@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: Spec Pack and question summary reconciliation
+
+2026-12-05 ICT. Updated Spec Pack S15/S17/S18/S19 and Q23/Q24/Q30/Q31 summaries against P-NAM-20261204-11/13, P-20261205-01–05/14–19 and P-ARCH12. Corrected the archive ID description (original Active at destination, new Archived at source in that observation), marked actual Smartphone edit entries and unique Save/reload by scope, and kept unobserved variants, export formats and Main Map item editor open. Updated corresponding Q-023/Q-024/Q-030/Q-031 rows in Open Questions without changing their affected ID lists. No workbook, UI or case execution in this batch.
+
+Current workbook remains `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_SearchHistoryRole_Review_Partial.xlsx`, SHA-256 `A3685BCBCFD4F3B2B5062A16EFEAE9CC8E67EE9766926DF8829CC2670CA96D91`; 1,586 Not Run, 39/39, 1,280 Need Verification as last verified. Partial; do not publish. Four question rows and eight pack lines updated, git diff --check clean; broader §§2B–2E and Q table still need reconciliation.
+
+Remaining work: all backlog lanes below still apply, including actual Main Map/Dashboard Move entries, Q-028/Q-029/Q-031, archive Q-023, export Q-024, role/failure/layout/BA decisions, other case-by-case suite semantic review, fixture/restore and final release. Original 47 single-step candidates have a writing pass only. Historical Main Map extent remains unknown.
+
+**Next action:** Review remaining Spec Pack/Q summaries and evidence-to-case gaps for Main Map/Dashboard Move; verify live build, exact relevant bug states and fixture state before UI. Continue independent offline workbook review while UI prerequisites are unresolved. Preserve existing verified work and all Not Run statuses.
 ## Continuation: search, history and restricted roles
 
 2026-12-05 ICT. Expanded TC-099–106 with known synthetic fixture/data, separate pre/post values, name/view restoration and no notifications; restricted role cases require QA-lead-prepared effective accounts and owner sign-in, no role mutation or Move Save. Q-025/Q-026/Q-027 remain. No UI, notification or case execution. The original 47 one-step candidates (009–010, 061–062, 064–106) now all have multiple numbered steps; this does not mean execution-ready or full semantic suite review.

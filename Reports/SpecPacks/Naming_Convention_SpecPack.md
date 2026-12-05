@@ -127,23 +127,23 @@ Các vị trí dưới đây là **coverage candidates**, đối chiếu `Device
 
 | ID | Surface / liên hệ | Trạng thái đối với Naming Convention | Hướng coverage |
 |---|---|---|---|
-| S15 | Map > device > Manage Device > Access > Move | NOT PROBED cho Naming Convention; Devices S17 ghi điểm vào do user nêu, chưa xác nhận đầy đủ | Rename On/Off, Part, duplicate và Move/reload cho Camera, Smartphone, Smartwatch, Tracker; xác nhận entry point trước |
+| S15 | Map > device > Manage Device > Access > Move | P-NAM-20261204-13: one Smartphone List View search returned no result, cause unknown; Move entry/persistence not established | Keep Q-028; verify a map-visible fixture and entry before Move/reload |
 | S16 | Dashboard > Device Tracker > Actions > Move Device | NOT PROBED cho Naming Convention; Devices S16 đã thấy dialog Move | Cùng quy tắc Rename và duplicate; Move/reload bằng fixture an toàn |
-| S17 | Site / Subsite / Team / Project > Device Details | NOT PROBED cho sửa Device Name theo từng điểm vào; Devices Round 54 ghi Fixed Asset ID edit ở các phạm vi này | Xác nhận entry point và sửa tên / duplicate; không suy ra form Device Name chắc chắn tồn tại ở từng nơi |
-| S18 | Single Move có Archive > bản Active mới và bản Archived | NOT PROBED cho Naming Convention; Devices S9 ghi Move archive tạo bản Active và Archived | So tên theo Parts ở bản Active, tên Archived và hiển thị sau reload; tên Archived cần baseline Q23 |
-| S19 | Manage > Devices list và CSV/Excel/JSON export | NOT PROBED cho tên sau Rename/Move; Devices S4 có list/export | Đối chiếu tên đã lưu với list và file export; Q24 cho schema và timing |
+| S17 | Site / Subsite / Team / Project > Device Details | Smartphone entry observed at Site P-20261205-17/18, Subsite P-14/15/16, Team P-01/03/04 and Project P-20261204-11; unique Save/reload observed at Site/Subsite/Team, Project entry only | Duplicate On directly seen at Site/Subsite; other types, roles, Project/Team duplicate and unobserved variants remain open |
+| S18 | Single Move có Archive > destination Active and source Archived | P-ARCH12: one Manage Smartphone manual-name Move, original ID Active at destination and a new ID Archived at source after reload; supplementary Smartwatch observation separately recorded | Q-023 remains open for generated names, Rename Off, other entries/types and expected archive naming |
+| S19 | Manage > Devices list and candidate CSV/Excel/JSON export | P-20261205-02/05: Team list displayed Smartphone ID/name and destination after Move/reload; no Naming export examined | Q-024 remains open for Manage list timing, format availability, exported name field and schema; do not assume JSON exists |
 | S20 | Smart Search và Map label | NOT PROBED sau Rename/Move; Devices S13 quan sát tìm theo tên | Tìm tên mới, hiển thị trên Map; Q25 cho xử lý tên cũ và thời gian cập nhật |
 | S21 | Alert Detail > Device Info | NOT PROBED; Devices S13 nêu surface, không có alert test | Kiểm tra tên sau Rename/Move; Q26 cho tên lịch sử/snapshot |
 | S22 | Security Roles > Devices > Actions > Move / Edit | NOT PROBED với Naming Convention; Devices S8 ghi Move độc lập Edit | Role có Move không Edit và role không Move tại các entry point; Q27 xác nhận chính sách tên và quyền |
 
-Q23: Tên bản Archived sau Move có Archive phải theo quy tắc nào và bản Active có dùng Parts như Move không Archive? **OPEN**.
-Q24: Cột tên và thời điểm cập nhật tên trong từng định dạng export là gì? **OPEN**.
+Q23: **PARTIAL observation; intent OPEN.** P-ARCH12 recorded one manually named Manage Smartphone Archive Move with original ID Active at destination and new ID Archived at source; generated names, Rename Off and other scopes remain open.
+Q24: **PARTIAL list observation; export OPEN.** P-20261205-02/05 reread the Team Smartphone ID/name after Move; required export formats, field and timing have not been verified.
 Q25: Smart Search và Map cập nhật tên mới khi nào; tên cũ có còn tìm được không? **OPEN**.
 Q26: Alert cũ và Reports lịch sử hiển thị snapshot hay tên hiện tại sau Rename/Move? **OPEN**.
 Q27: Role có Move nhưng không Edit được đổi Device Name khi Move không; role không Move thấy gì? **OPEN**.
 Q28: Map Move có khả dụng cho từng loại device trong phạm vi và dùng cùng quy tắc tên/kiểm tra trùng của single Move không? **OPEN**.
 Q29: Dashboard Device Tracker Move có dùng cùng quy tắc tên và kiểm tra trùng của single Move không? **OPEN**.
-Q30: Từng entry point Site/Subsite/Team/Project có cho sửa Device Name và lưu/kiểm tra trùng như Device Details không? **OPEN**.
+Q30: **PARTIAL.** Smartphone edit entry observed Site P-20261205-17/18, Subsite P-14/15/16, Team P-01/03/04 and Project P-20261204-11. Unique Save/reload at Site/Subsite/Team, Project entry only; duplicate On at Site/Subsite, other cases and roles remain open.
 
 **Unique Device Names — ma trận case Round 3 (2026-12-03):** Create tại Manage > Devices; Edit tại Manage và Site/Subsite/Team/Project; single Move tại Manage, Map và Dashboard Device Tracker, cả không archive và có archive, cho Camera/Smartphone/Smartwatch/Tracker. Mỗi tổ hợp có On + tên hợp lệ, On + tên trùng bị chặn rồi Save tên hợp lệ, Off + tên hợp lệ và Off + Save tên trùng; reload và đối chiếu ID/tên. Role Move không Edit có case Save khi quyền cho phép. Theo CLAR-NAMCONV-039/040, không cần probe thêm các tổ hợp này chỉ để suy ra expected On/Off. Những vị trí chưa xác nhận vẫn phụ thuộc Q23, Q27-Q30 về entry, quyền và archive. Không bao gồm Sensor Kit, Emitter, Receiver hoặc workspace ngoài 360 Plus. Các case là thiết kế, chưa được xác nhận PASS; riêng Smartphone Create được probe một phần tại P-SP1–P-SP4.
 
@@ -151,7 +151,7 @@ Q30: Từng entry point Site/Subsite/Team/Project có cho sửa Device Name và 
 
 Coverage candidates từ S7-S8 và `Routes_SpecPack.md` U4, U25-U26, B24, P-R4b/P-R4d (quan sát Routes trên build 1104-1190; không chứng minh parity cho các loại khác): Create tại Manage, Project, Subsite và Main Map right-click; Edit tại Overview, Main Map edit mode, popup và Control Panel, Project/Subsite entry. Với POI, Geofence, Route, Overlay: xét On/Off, tên hợp lệ, tên trùng cùng loại và khác loại; On trùng phải bị chặn rồi dùng tên hợp lệ để Create/Save thật, Off trùng Create/Save thật; reload và đối chiếu tên theo ID. Entry chưa xác minh được giữ NEEDS CLARIFICATION. Annotation là loại có trên list nhưng tính áp dụng và entry Create/Edit Name chưa xác định. Downstream candidates: list/search, Control Panel, Map, Rules, Reports, Audit và role. Không có probe mới.
 
-Q31: Entry Create/Edit nào thực sự hỗ trợ mỗi loại POI/Geofence/Route/Overlay và mỗi phạm vi? **OPEN**.
+Q31: **PARTIAL.** Manage/Project/Subsite Geofence Create/Edit and Main Map Create probes are scoped in P anchors; P-20261205-19 exposed the Main Map Edit mode toolbar only. Item editor, popup, Control Panel and other unobserved type/entry combinations remain open.
 Q32: Annotation có tên chỉnh sửa được và chịu Require Unique Map Element Names tại những entry nào? **OPEN**.
 Q33: List/search, Map và Control Panel cập nhật tên và xử lý các bản ghi trùng sau reload như thế nào? **OPEN**.
 Q34: Rules/Reports và Audit hiển thị tên hiện tại hay snapshot; Audit cần các field nào? **OPEN**.
