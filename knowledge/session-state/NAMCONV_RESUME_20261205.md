@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Archive wizard order 961–1440
+
+2026-12-05 ICT. Offline correction across all 240 Archive Parts cases: record Archive Name, complete confirmation and click Next before selecting the destination. Preserve actual entry availability, Q-023, ID comparison and existing Expected; no UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ArchiveOrder961_1440_Partial.xlsx, SHA-256 00594B0337F7DA149BA3D7A52345902E729D722FED1003032494EFA8B13B8022; patch NAMCONV_ArchiveOrder961_1440_20261205_revisions.txt. Compared to prior: 240 changed Steps cells in Archive rows only; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain; verify other Archive cases and semantic review, Settings/Audit/Device 021–202 and Map Edit 557–940. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restoration/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Continue from this workbook with remaining semantic review, checking case-specific requirements, existing evidence and genuine blockers; inspect any remaining Archive wizard variants. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Archive wizard cases 093–094
 
 2026-12-05 ICT. Offline correction: Archive confirmation now precedes Next and selecting the destination, matching the wizard; record Active and any Archived IDs without assuming identity relation, restore settings/view and retain records. Q-023 and Expected remain open; no UI or execution.
