@@ -1,0 +1,212 @@
+### TC-NAMCONV-139 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Camera by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Camera Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-140 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Camera by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+E: 1. The duplicate is rejected; after reload the subject retains AI_QA_TEST_NAMCONV_OLD and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Camera Site entry and edit availability.
+E: 3. NEEDS CLARIFICATION: Q-030 - required duplicate feedback wording and presentation.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-141 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Camera by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Camera Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-142 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Camera by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_REF and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Camera Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-143 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartphone by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-144 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartphone by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+E: 1. The duplicate is rejected; after reload the subject retains AI_QA_TEST_NAMCONV_OLD and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 3. NEEDS CLARIFICATION: Q-030 - required duplicate feedback wording and presentation.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-145 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartphone by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-146 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartphone by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_REF and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-147 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartwatch by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Smartwatch Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-148 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartwatch by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+E: 1. The duplicate is rejected; after reload the subject retains AI_QA_TEST_NAMCONV_OLD and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Smartwatch Site entry and edit availability.
+E: 3. NEEDS CLARIFICATION: Q-030 - required duplicate feedback wording and presentation.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-149 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartwatch by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Smartwatch Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-150 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartwatch by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_REF and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Smartwatch Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-151 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Tracker by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Tracker Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-152 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names On; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Tracker by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Record duplicate feedback and Save availability; attempt Save only if enabled.
+S: 8. Cancel any unsaved edit, reload and compare the subject and reference names by ID.
+E: 1. The duplicate is rejected; after reload the subject retains AI_QA_TEST_NAMCONV_OLD and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 9. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Tracker Site entry and edit availability.
+E: 3. NEEDS CLARIFICATION: Q-030 - required duplicate feedback wording and presentation.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-153 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Tracker by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_NEW in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_NEW and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Tracker Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
+### TC-NAMCONV-154 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Tracker by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+E: 1. After reload the subject retains AI_QA_TEST_NAMCONV_REF and the reference retains AI_QA_TEST_NAMCONV_REF (CLAR-NAMCONV-039).
+S: 8. If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+E: 2. NEEDS CLARIFICATION: Q-030 - confirm Tracker Site entry and edit availability.
+N: Pilot family review: P-NAM-20261205-17 directly observes only a Site Smartphone unique edit with Unique On; P-18 observes Site Smartphone duplicate under On. CLAR-NAMCONV-039 is the basis for the expected On/Off rule; other-type Site capabilities and Site Unique Off were not directly observed.
+
