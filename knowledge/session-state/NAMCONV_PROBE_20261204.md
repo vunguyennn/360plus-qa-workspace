@@ -310,3 +310,6 @@ Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Ca
 ## Partial Audit case revision
 
 Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round56_Audit_Partial.xlsx` revises TC-NAMCONV-031–033 with explicit setting and Audit filter restoration, observed old/new audit values and an exclusion for exact bug 164127 while New/Active. ADO Work Items list showed 164127 New on 2026-12-05; recheck before execution. Validator 39/39, 1,586 cases, 106 group rows, 1,412 Need Verification; ordered IDs match Round55 and all cases remain Not Run. Original plan and full semantic review remain incomplete; do not publish.
+## Partial uniqueness case revision
+
+Latest working draft `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round57_Unique_Partial.xlsx` revises TC-NAMCONV-034–040 with explicit fixtures, steps, retained data and setting/search restoration; TC-034 is correctly described as same-type rather than cross-type. Type-specific message wording remains Q-013. Validator 39/39, 1,586 cases, 106 group rows, 1,417 Need Verification; ordered IDs match Round56 and all cases retain Execution: Not Run. Original plan, remaining evidence application and full semantic review are incomplete; do not publish.
