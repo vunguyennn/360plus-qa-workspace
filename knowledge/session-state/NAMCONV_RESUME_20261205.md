@@ -1,5 +1,11 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: combined Save prerequisite
+
+2026-12-05 approximately 23:42 ICT. Offline semantic review 021–024 found TC-023 did not establish the specified Unique Map On state before switching it Off with a Part change. Revised step 3 to verify safety, set Unique Map On in a separate Save if needed, reload and reread before separately setting Rename and Parts; preserve active bug 164125 skip and restoration. No case was executed. Current workbook Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_CombinedSaveSetup_Partial.xlsx, SHA-256 C129632C0EEC34A42DDA2D6E1A074966ACF9147695B8934981E6A616BB8B269B. Comparison: TC-023 Steps cell only changed; 1,679 total rows, 1,577 cases Not Run, 101 groups, 173 smoke, 1,271 Need Verification; 39/39 structural checks. Partial; do not publish. A text scan found no delete instruction in Note Cleanup lines; this is not semantic sign-off. QA build 23:31 entry appended to shared build log, which remains unstaged due unrelated changes.
+
+**Next action:** Resume approved Dashboard Move as described below once destination selection responds; recheck live source, settings, build and bug states; verify after Save, record audit and restore views. Continue semantic review from 025 onward and Map 301–944, other Q/BA/export and release backlog. All role cases excluded per user direction.
+
 ## Continuation: approved Move destination lookup pending
 
 2026-12-05 approximately 23:38–23:40 ICT. Naming Convention finished loading: Unique Device On, Rename On, parts Project/Subsite / Model / Not Used, Unique Map Off, same as prior observation. Dashboard 8558 widget showed original Smartphone name; direct Actions Menu > Move Device, selected Move without archiving. Access field was typed AI_QA_TEST_NAM_1205_SUBSITE but the destination suggestions did not appear during observation; Save remained disabled and Device Name still Smartphone. Cancelled wizard, widget still showed original name; no Save/Move, no setting changed. Last full source/ID verification was 23:29; Dashboard list search previously restored and reread. Exact Move approval already given; no need to ask again.
