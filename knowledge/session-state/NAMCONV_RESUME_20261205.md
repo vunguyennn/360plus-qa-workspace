@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Archive wizard cases 093–094
+
+2026-12-05 ICT. Offline correction: Archive confirmation now precedes Next and selecting the destination, matching the wizard; record Active and any Archived IDs without assuming identity relation, restore settings/view and retain records. Q-023 and Expected remain open; no UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Archive093_094_Partial.xlsx, SHA-256 26E0FE876363DF66D8301F73C3028816D7073D957E8E7205C6BF60C4BDDBAE29; patch NAMCONV_Archive093_094_20261205_revisions.txt. Compared with prior: four changed cells only in Steps/Note of 093–094; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain; inspect Archive wizard order in 961–1440 and other Archive cases, then remaining Settings/Audit/Device/Map semantic disposition. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Continue from this workbook by checking Archive wizard confirmation before Next and destination in 961–1440; preserve scoped evidence and Q-023. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Archive identity scope 203–298
 
 2026-12-05 ICT. Corrected 48 Archive cases in 203–298 to record and compare destination Active ID with original subject ID and separately record any source Archived copy, avoiding generalization of the single P-ARCH12 Smartphone observation. Q-023, Expected and scoped evidence remain unchanged. No UI or execution.
