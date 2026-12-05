@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Archive identity scope 961–1440
+
+2026-12-05 ICT. Corrected the preceding Parts writing pass for 240 Archive cases: steps now record destination Active ID and compare it with original subject ID, and record any source Archived copy separately, instead of assuming that the P-ARCH12 Smartphone observation proves all types and entries. Q-023, Expected and evidence remain unchanged. No UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ArchiveIdentity961_1440_Partial.xlsx, SHA-256 3F7E04362CF43853C1EB5F7B5123929D3B68EEC6CB5576E11FDFEBAC5006CA60; patch NAMCONV_ArchiveIdentity961_1440_20261205_revisions.txt. Against prior: Steps changed in exactly 240 Archive rows and no other cells; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish. Revision printed revised=240; Excel cleanup hang interrupted after save, then reopened, validated and compared.
+
+Remaining: earlier backlog lanes remain; review Archive identity wording in 203–298 and other affected cases for the same observation-versus-generalization issue. Settings/Audit/Device 021–202 and Map Edit 557–940 need full semantic disposition. Fresh workspace, Q-013/018/019/022–038, safe Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Continue from this workbook by checking Archive identity wording in 203–298 and any other affected cases, then continue remaining semantic review. Check usage and live build/bugs/fixtures before UI; preserve Q-023 and other genuine blockers.
+
 ## Continuation: Map Edit fixture safeguards 557–940
 
 2026-12-05 ICT. Offline structural-content scan of 384 Map Edit cases: all steps contain reference, ID, scope and restore; 96 Unique On duplicate cases contain an exact active-bug check. Added current-run authorized synthetic fixture, entry and applicable active-bug check to the other 288 cases. This is presence checking and a prerequisite writing pass, not semantic or execution sign-off. No UI or data change.
