@@ -1,5 +1,15 @@
 # NAMCONV resume checkpoint and remaining work
 
+## Continuation: Edit Unique Off duplicate restoration
+
+2026-12-05 ICT. Offline safety pass for 122 Device/Map Edit and downstream Unique Off duplicate cases: restore the subject original unique name and Save/reload/reread both IDs while Unique remains Off before restoring an originally On switch. Explicitly record unresolved restoration failure. TC-178 lacked a restore step entirely and now has a scoped Team Smartphone sequence and retention. Exact case evidence and Expected remain unchanged; no UI or execution.
+
+Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_EditUniqueOffRestore_Partial.xlsx, SHA-256 D41D31799A47F7CE2339F1D87483D3F002D4E679A3ED86395E7B8933DDF7BCBD; patch NAMCONV_EditUniqueOffRestore_20261205_revisions.txt. Compared to prior: 244 changed cells in Steps/Note of exactly 122 selected rows; 1,586 ordered IDs and Not Run, flags unchanged; validator 39/39, 106 groups, 173 smoke, 1,280 Need Verification. Partial, do not publish.
+
+Remaining: earlier backlog lanes remain. Check smaller standalone cases for Unique Off collision restoration and the feasibility of restoring target names; full semantic disposition, fresh workspace, Q-013/018/019/022–038, Dashboard saved Move, roles/BA/export and final restore/release remain. Historical Main Map extent remains unknown. KB_Headings.tsv remains unstaged due pre-existing unrelated modifications.
+
+**Next action:** Inspect standalone cases 041–106 and 941–948 for saved Unique Off duplicates and ensure subject name restoration before original Unique On; then continue broader semantic review. Check usage and live build/bugs/fixtures before UI.
+
 ## Continuation: Map Create Unique Off duplicate restoration
 
 2026-12-05 ICT. Offline safety pass for 64 Unique Off duplicate Map Create cases in 301–556. When Unique Map was originally On, require feasibility of a safe unique rename before creating the duplicate; after verification rename the new current-run subject while Off, Save/reload/reread both IDs before restoring On. Record an unresolved state if the rename fails; retain fixtures and audit residue. Exact subject/reference/entry and Q remain unchanged; no UI or execution.

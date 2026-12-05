@@ -1,0 +1,1169 @@
+### TC-NAMCONV-126 | resolved
+S: 1. Identify authorized synthetic Camera subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-130 | resolved
+S: 1. Identify authorized synthetic Smartphone subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-134 | resolved
+S: 1. Identify authorized synthetic Smartwatch subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-138 | resolved
+S: 1. Identify authorized synthetic Tracker subject and reference in the intended scope; record both IDs, names, original Naming settings and known view state.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions before the duplicate scenario.
+S: 3. In Manage > Devices open the subject by ID and navigate to Overview > Device Details > Device Name.
+S: 4. Enter the reference name and blur; record feedback and Save availability. Skip any exact active-bug scenario.
+S: 5. If allowed and Save is enabled, Save the name; otherwise record the actual blocker.
+S: 6. Reload and inspect subject and reference IDs, names and scope; do not infer persistence if Save did not complete.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject original name and any changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-142 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Camera by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+S: 8. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-146 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartphone by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+S: 8. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-150 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Smartwatch by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+S: 8. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-154 | keep
+S: 1. Open Settings > General > Naming Convention and record the original settings.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread the switch.
+S: 3. Open Manage > Sites and open the prepared target Site.
+S: 4. Open Devices, record the search and open the prepared subject Tracker by name and ID.
+S: 5. Open Overview > Device Details and locate Device Name.
+S: 6. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 7. Click Save; reload and compare the subject and reference names by ID.
+S: 8. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, If changed, restore the subject name and original Naming settings by Save; reload and reread. Restore the recorded Site Devices search, retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-158 | keep
+S: 1. Record the subject and reference Camera IDs and names, target Subsite, original Naming settings and Subsite Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Subsite > Devices and open the subject Camera by ID.
+S: 4. Expand Device Details; locate the editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-162 | keep
+S: 1. Record both Smartphone IDs and names, target Subsite, original Naming settings and Subsite Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 6. Click Save and reload the subject and reference by ID; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-166 | keep
+S: 1. Record the subject and reference Smartwatch IDs and names, target Subsite, original Naming settings and Subsite Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Subsite > Devices and open the subject Smartwatch by ID.
+S: 4. Expand Device Details; locate the editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-170 | keep
+S: 1. Record the subject and reference Tracker IDs and names, target Subsite, original Naming settings and Subsite Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Subsite > Devices and open the subject Tracker by ID.
+S: 4. Expand Device Details; locate the editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-174 | keep
+S: 1. Record subject and reference Camera IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-182 | keep
+S: 1. Record subject and reference Smartwatch IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-186 | keep
+S: 1. Record subject and reference Tracker IDs and names, target Team, original Naming settings and Team Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Team > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-190 | keep
+S: 1. Record subject and reference Camera IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Camera by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-194 | keep
+S: 1. Record the subject and reference Smartphone IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open the target Project > Devices and open the subject Smartphone by ID.
+S: 4. Expand Device Details.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF in Device Name and move focus away.
+S: 6. Click Save and reload the subject and reference by ID; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject name, original Naming settings and known Project search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-198 | keep
+S: 1. Record subject and reference Smartwatch IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Smartwatch by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-202 | keep
+S: 1. Record subject and reference Tracker IDs and names, target Project, original Naming settings and Project Devices search.
+S: 2. Set Require Unique Device Names Off; Save if changed, reload and reread.
+S: 3. Open target Project > Devices and open subject Tracker by ID.
+S: 4. Expand Device Details; locate editable Device Name.
+S: 5. Enter AI_QA_TEST_NAMCONV_REF and move focus away.
+S: 6. Click Save and reload both IDs; compare names.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore subject name, original Naming settings and known search; Save, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-560 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-564 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-568 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-572 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-576 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-580 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-584 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-588 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-592 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-596 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-600 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-604 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-608 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-612 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-616 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-620 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open Manage > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-624 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-628 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-632 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-636 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-640 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-644 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-648 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-652 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-656 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-660 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-664 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-668 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-672 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-676 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-680 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-684 | resolved
+S: 1. Record the subject and reference IDs, original names, target access scope and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Project > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Map Elements list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-688 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-692 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-696 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-700 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Point of Interest subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-704 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-708 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-712 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-716 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Geofence subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-720 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-724 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-728 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-732 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Route subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-736 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-740 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-744 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-748 | resolved
+S: 1. Record the subject and reference IDs, original names, target Subsite and original Naming settings. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements and open the Overlay subject by ID.
+S: 4. In Overview enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 5. Click Save, reload the subject, and return to the Subsite list; compare both IDs, names, types and access.
+S: 6. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and settings by Save; reload and reread both. Retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-752 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-756 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-760 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-764 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-768 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-772 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-776 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-780 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-784 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-788 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-792 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-796 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-800 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-804 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-808 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-812 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map edit mode entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-816 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-820 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-824 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-828 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-832 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-836 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-840 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-844 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-848 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-852 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-856 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-860 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-864 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-868 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-872 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-876 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map popup Edit entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-880 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-884 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-888 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-892 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Point of Interest subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-896 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-900 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-904 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-908 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Geofence subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-912 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-916 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-920 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-924 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Route subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-928 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-932 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-936 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-940 | keep
+S: 1. Record the subject and reference IDs, original names, authorized scope, original Naming settings and Main Map view state. Use only authorized current-run synthetic fixtures; verify entry and exact applicable active-bug exclusions before executing.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open Main Map and locate the Overlay subject by ID and name.
+S: 4. Attempt the main Map Control Panel Edit Details entry for that subject; if its name editor is unavailable or cannot be identified, record BLOCKED pending Q-031 and do not substitute another entry.
+S: 5. In the name editor enter AI_QA_TEST_MAP_REF and move focus away.
+S: 6. Save, reload and reopen the subject and reference by ID; compare names and types.
+S: 7. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name and Naming settings by Save, reload and reread; retain fixtures, restore view state where known and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-946 | keep
+S: 1. Record both element IDs, original names, access scope, Naming settings and list search.
+S: 2. Set Require Unique Map Element Names Off, Save if changed, reload and reread.
+S: 3. Open the synthetic Geofence subject by ID and its Overview.
+S: 4. Change its Name to AI_QA_TEST_MAP_REF and click Save.
+S: 5. Reload and reopen the subject by ID to check the saved name.
+S: 6. Open Manage > Map Elements, search AI_QA_TEST_MAP_REF, reload and inspect the rows and available stable identifiers.
+S: 7. Search the original subject name, record results and compare the reference by ID without assuming a result order.
+S: 8. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name, Naming settings and known list search, Save as needed, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-948 | keep
+S: 1. Record both element IDs, original names, access scope, Naming settings and list search.
+S: 2. Set Require Unique Map Element Names Off, Save if changed, reload and reread.
+S: 3. Open the synthetic Geofence subject by ID and its Overview.
+S: 4. Change its Name to AI_QA_TEST_MAP_REF and click Save.
+S: 5. Reload and reopen the subject by ID to check the saved name.
+S: 6. Open the target Project > Map Elements, search AI_QA_TEST_MAP_REF, reload and inspect the rows and available stable identifiers.
+S: 7. Search the original subject name, record results and compare the reference by ID without assuming a result order.
+S: 8. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the original subject name, Naming settings and known list search, Save as needed, reload and reread; retain fixtures and record audit residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-950 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to the reference name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect target Subsite list and search; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-952 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to the reference name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect Main Map label; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-954 | keep
+S: 1. Prepare authorized current-run synthetic POI and Geofence subject/reference with distinct names in a verified scope; record both IDs, names, Naming settings and known list/map view state.
+S: 2. Set Require Unique Map Element Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open the subject by ID, change its name to the reference name and Save only if allowed; reload and verify the subject and reference by ID.
+S: 4. Reload and inspect Main Map Control Panel; record displayed names and available stable identity, without assuming identical rows can be distinguished. Keep Q-033 for refresh, scope and intended display.
+S: 5. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject name and changed Naming settings by Save, reload and reread; restore known list/map view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+### TC-NAMCONV-960 | keep
+S: 1. Have the QA lead prepare and sign in an account with the required effective Map Elements Edit permissions; verify access and two authorized current-run synthetic records. Record IDs, names, original settings and known view state; do not modify roles.
+S: 2. An authorized administrator sets Require Unique Map Element Names Off if needed, Saves, reloads and rereads; check exact active-bug exclusions.
+S: 3. As the restricted user enter the reference name on the subject; Save only if permitted and enabled, otherwise record the blocker.
+S: 4. Reload and compare subject and reference IDs and names; retain Q-035 for effective permissions and entry availability.
+S: 5. Before restoring an originally On uniqueness switch, restore the subject original unique name while the switch is Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration. Once safe, Restore the subject name and changed settings by Save, reload and reread; restore known view state, retain fixtures and record audit/history residue.
+N: Restore the saved duplicate subject to its original unique name and reread before returning an originally On uniqueness switch; retain fixtures and record audit residue. This is not test execution.
+
+
+### TC-NAMCONV-178 | keep
+S: 1. Identify authorized current-run synthetic Smartphone subject and reference in the target Team; record IDs, original distinct names, Naming settings and known view state. Confirm the original subject name can safely be restored while Unique is Off.
+S: 2. Set Require Unique Device Names Off if needed; Save, reload and reread. Check exact active-bug exclusions.
+S: 3. Open Team > Devices > subject > Overview > Device Details, enter the reference name and Save if authorized and enabled.
+S: 4. Reload and inspect both IDs and names simultaneously; otherwise record the actual blocker.
+S: 5. Restore the subject original unique name while Unique remains Off, Save, reload and reread both IDs; if this fails, record the unresolved state and do not claim restoration.
+S: 6. Once safe, restore original Naming settings and known view state by Save, reload and reread; retain fixtures and record audit/history residue.
+C: Restore subject original name before restoring settings; Save/reload/reread, retain fixtures and record audit/history residue.
