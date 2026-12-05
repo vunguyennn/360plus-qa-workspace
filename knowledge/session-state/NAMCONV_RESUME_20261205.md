@@ -3,6 +3,15 @@
 2026-12-05 ICT. Status: PARTIAL. This checkpoint reconciles the previous probe sessions, later workbook pilots and enhanced plan. It uses saved evidence and local artifacts.
 
 
+## Continuation: selected one-step cases
+
+2026-12-05 ICT. Revised TC-009, 010, 061–062 and 064–069 with explicit setup, observations, cleanup and open questions. TC-009/010/067 use prepared Portal configurations without changing Portal; 010 retains R8 and adds Q-010. 061/062 preserve BA intent and exact active-bug exclusions; 064–067 retain report/role/layout/label dependencies; 068/069 specify independent Save/reload/restore and audit residue, with documented + QA-derived basis. TC-063 was already multi-step and unchanged. No case executed or QA data changed.
+
+Current workbook: `Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_SingleStep_Review_Partial.xlsx`, SHA-256 `60DE43846E52137FE568696C9D4C4C7882EFDB7946240D4BF62400CA3CF8BDB4`. Patch `NAMCONV_SingleStep_Review_20261205_revisions.txt`, disposition `NAMCONV_SingleStep_Review_20261205.md`. Exactly ten IDs changed, all 1,586 ordered IDs unchanged and Not Run; 39/39 checks, 106 groups, 173 smoke, 1,284 Need Verification (010 newly flagged). Partial; do not publish. Usage before write 49% 5-hour and 48% weekly.
+
+Remaining work: all backlog lanes below remain, with the ten selected cases above given design dispositions; 063 already multi-step. Recount remaining one-step candidates before claiming coverage; 009/010/061–069 other than 063 revised here. Main Map Q-031, Move Q-028/Q-029/Q-023, role/BA/failure, data and release dependencies remain. Historical Main Map extent unknown.
+
+**Next action:** Use the current SingleStep Review workbook. Review remaining one-step candidates TC-070–106 and record dispositions, preserving role, QA data and entry dependencies. Continue Main Map/Dashboard representative Move gaps after rechecking live build, relevant bug states and fixtures; do not equate design provenance with execution.
 ## Continuation: Main Map/Dashboard Move provenance
 
 2026-12-05 ICT. Added scoped CLAR-NAMCONV-041 and representative preview/Save provenance to TC-1121–1440: 160 Main Map and 160 Dashboard. Entry Q-028/Q-029, all existing Need Verification flags and Q-023 on 160 Archive rows remain. Corrected the no-archive destination ID step where it had allowed a new archived ID; Expected Results and scenario titles unchanged. This is provenance clarification only, not complete case-by-case semantic sign-off or execution. No UI or fixture change.

@@ -1,0 +1,107 @@
+### TC-NAMCONV-009 | neutral
+K: Use an authorized prepared workspace where Portal Targets is already enabled; obtain the configured Target label and original Naming values without changing Portal settings.
+U: Do not change Portal configuration. Navigate away without saving and verify the original Naming values on return.
+S: 1. Confirm the prepared workspace has Portal Targets enabled and record the configured Target label and original Naming values.
+S: 2. Open Settings > General > Naming Convention and record the original Rename and Part values.
+S: 3. If needed, turn Rename On without saving; select a non-Not Used value in Part 1, then Part 2 so all three selectors are available.
+S: 4. Open each Part selector in turn and record its visible options and Target label.
+S: 5. Navigate away without saving; reopen the panel and verify the original values.
+E: 1. Each Part selector lists Not Used, Fixed Asset ID, IMEI/Serial, Model, Project/Subsite and the Portal-configured Target label, per R7/R8 and U13.
+C: Navigate away without saving and reread original values; do not alter Portal configuration.
+N: Use a prepared Targets-enabled workspace; enabling Portal Targets is not part of this case. This design remains Not Run.
+
+### TC-NAMCONV-010 | keep
+K: Use an authorized prepared workspace where Portal Targets is already disabled; record original Naming values without changing Portal configuration.
+U: Do not change Portal configuration. Navigate away without saving and verify original values on return.
+S: 1. Confirm the prepared workspace has Portal Targets disabled and record original Naming values.
+S: 2. Open Settings > General > Naming Convention; turn Rename On without saving if needed.
+S: 3. Choose non-Not Used values in Part 1 and Part 2 without saving so all three selectors can be inspected.
+S: 4. Open each selector and record its options, including whether Fixed Asset ID and Target are present.
+S: 5. Navigate away without saving; reopen Naming Convention and reread the original values.
+E: 1. Per R8, each selector lists Not Used, IMEI/Serial, Model and Project/Subsite; Fixed Asset ID and Target are absent.
+E: 2. NEEDS CLARIFICATION: Q-010 - confirm the Fixed Asset ID dependency where the observed build and proposed prerequisite differ; retain R8 as the written requirement.
+C: Navigate away without saving and reread original values; do not alter Portal configuration.
+N: Q-010 is retained as an explicit requirement/observation reconciliation; do not silently replace R8 with build behavior.
+
+### TC-NAMCONV-061 | keep
+K: Prepare an approved synthetic device and a safe synthetic POI creation context; record the device ID and visible name, both Unique switches and original Naming values.
+S: 1. Record the approved device ID/name and original Naming values.
+S: 2. Set Require Unique Device Names and Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the permitted New Point of Interest flow and enter the existing synthetic device name.
+S: 4. Record Name validation and Next availability; cancel before creating a new POI.
+S: 5. Restore changed Naming settings by Save, reload and reread; retain existing fixtures and record any audit residue.
+E: 1. NEEDS CLARIFICATION: Q-001 and Q-014 - determine whether device names and map-element names share a uniqueness scope; record the observed validation without treating it as the approved rule.
+C: Cancel the POI wizard; restore changed Naming settings by Save/reload/reread; retain existing fixtures and record audit residue.
+N: B28/B30 are limited observations; check applicable live bug exclusions before reproducing a matching scenario.
+
+### TC-NAMCONV-062 | keep
+K: Prepare approved synthetic references for the listed device and map-element types; record IDs, names, Unique switches and applicable live bug exclusions.
+S: 1. Record the synthetic reference IDs/names and original Naming settings; check applicable existing bug states and exclude their exact active scenarios.
+S: 2. Set the relevant Unique switch On, Save if changed, reload and reread.
+S: 3. In each permitted New Tracker, Camera, Geofence, POI and Route flow enter an existing applicable name; record visible text, field state and Next availability, then cancel without creating.
+S: 4. In an allowed synthetic Device Details editor enter an existing applicable name, record visible feedback and Save availability, then cancel without saving.
+S: 5. Restore changed Naming settings by Save, reload and reread; retain fixtures and record audit residue.
+E: 1. NEEDS CLARIFICATION: Q-013 - establish required error wording and consistency for each surface; record each actual message or absence separately.
+C: Cancel each wizard/editor; restore settings by Save/reload/reread; retain fixtures and record audit residue.
+N: Apply exact active-bug exclusions; do not count an excluded surface as tested.
+
+### TC-NAMCONV-064 | keep
+K: Use an approved synthetic device with accessible historical activity and a distinct destination; record original ID, name, access and settings.
+S: 1. Record the approved device ID, original name, location, historical activity and original Naming settings.
+S: 2. Apply the selected naming configuration and move/rename the device through an authorized no-archive flow; save, reload and reread the destination ID/name.
+S: 3. Open History, Events and Common Stops reports one at a time; select the same device ID and record the name shown for current and historical entries where data exists.
+S: 4. Restore changed Naming settings and the synthetic device state using an authorized flow; reload and reread; record any unavoidable audit or history residue.
+E: 1. NEEDS CLARIFICATION: Q-020 - define current and historical renamed-device display for each report; record missing source data separately.
+C: Restore changed settings and approved fixture state; reread and record audit/history residue; retain fixtures.
+N: Report surfaces without historical data as NOT TESTED, not as a passing name assertion.
+
+### TC-NAMCONV-065 | keep
+K: QA lead provides a signed-in restricted account with effective role assignment and no Settings access; capture role and allowed scope without credentials.
+S: 1. Record the prepared restricted role and its effective assignment; have the account owner sign in.
+S: 2. Inspect navigation for Settings and record whether the entry is visible and enabled.
+S: 3. Attempt the documented direct Settings navigation without changing any data; record the resulting access or denial.
+S: 4. Return the account to its original page without changing settings.
+E: 1. NEEDS CLARIFICATION: Q-021 - define required visibility and direct access for this effective role; report observed access separately.
+C: No changes to role, settings or data; return to the original page.
+
+### TC-NAMCONV-066 | keep
+K: Obtain an approved layout baseline and desktop/phone viewport dimensions; identify a comparable sibling General panel.
+S: 1. Record viewport dimensions, zoom and the approved baseline or its absence.
+S: 2. Open Naming Convention and measure panel and content edges at desktop width in pixels.
+S: 3. Measure the equivalent edges of the sibling General panel at the same desktop width.
+S: 4. Repeat at the specified phone viewport and record clipping, overflow and measured edge offsets.
+S: 5. Restore any temporary viewport change and the original panel state.
+E: 1. NEEDS CLARIFICATION: Q-022 - compare measured desktop and phone dimensions to an approved responsive and spacing baseline; without one report measurements and design clarification, not a visual defect.
+C: Restore temporary viewport and original panel state.
+
+### TC-NAMCONV-067 | keep
+K: Use a prepared Targets-enabled workspace and obtain its configured Portal Target label without changing Portal settings.
+S: 1. Record the configured Portal Target label and original Naming values in the prepared workspace.
+S: 2. Open Settings > General > Naming Convention; enable Rename without saving if needed.
+S: 3. Select non-Not Used values in Parts 1 and 2 without saving so all three selectors are available.
+S: 4. Open each selector and record the displayed Target option label; compare it with the configured label.
+S: 5. Navigate away without saving; reopen and reread original values.
+E: 1. The option displays the configured Portal Target label as observed in U13; NEEDS CLARIFICATION: Q-011 - confirm the intended label mapping against the written requirement.
+C: Navigate away without saving and reread originals; do not change Portal configuration.
+
+### TC-NAMCONV-068 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+K: Use an authorized prepared workspace; record both Unique switches and all Naming values before changing only Unique Device.
+S: 1. Open Settings > General > Naming Convention and record all original values.
+S: 2. Change only Require Unique Device Names to the opposite value and Save.
+S: 3. Reload and reopen Naming Convention; reread the changed switch and all other recorded values.
+S: 4. Restore the original Unique Device value and Save; reload and reread every recorded Naming value.
+E: 1. The saved Unique Device value persists after reload and the other recorded values remain unchanged.
+C: Restore the original switch by Save; reload and reread all original Naming values; record audit residue.
+N: Record settings audit residue; this case remains Not Run.
+
+### TC-NAMCONV-069 | neutral
+Z: Basis: Observed in source => Basis: Documented + QA derived
+K: Use an authorized prepared workspace; record both Unique switches and all Naming values before changing only Unique Map.
+S: 1. Open Settings > General > Naming Convention and record all original values.
+S: 2. Change only Require Unique Map Element Names to the opposite value and Save.
+S: 3. Reload and reopen Naming Convention; reread the changed switch and all other recorded values.
+S: 4. Restore the original Unique Map value and Save; reload and reread every recorded Naming value.
+E: 1. The saved Unique Map value persists after reload and the other recorded values remain unchanged.
+C: Restore the original switch by Save; reload and reread all original Naming values; record audit residue.
+N: B17 changed additional Parts and does not independently prove this single-switch scenario; case remains Not Run.
