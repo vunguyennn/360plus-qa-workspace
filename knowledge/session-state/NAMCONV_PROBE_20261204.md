@@ -228,3 +228,7 @@ Subsite Geofence 57714 duplicate-name Edit under Unique On: Save enabled without
 ## Partial Subsite Geofence edit revision
 
 Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round42_SubsiteEdit_Partial.xlsx revises TC-NAMCONV-705–708 using P-20261205-11/12 with exact scope and unanswered feedback, preserving fixture and setting restoration. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining probe matrix, evidence application and full semantic review remain incomplete; do not publish.
+
+## Partial Subsite Geofence create family revision
+
+Latest working draft Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_Round43_SubsiteFamily_Partial.xlsx revises 12 additional Subsite Geofence Create cases with geometry-first navigation, reference-specific setup and P-20261205-09/10 scope limits; cross-type combinations are not claimed observed. Structural validator 1,586 cases, 106 group rows, 39/39 checks, 1,412 Need Verification; all Not Run. Remaining matrix and full semantic review remain incomplete; do not publish.

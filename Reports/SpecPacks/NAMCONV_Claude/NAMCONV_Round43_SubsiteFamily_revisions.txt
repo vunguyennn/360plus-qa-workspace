@@ -1,0 +1,185 @@
+### TC-NAMCONV-445 | keep
+K: Prepare a synthetic Point of Interest reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Point of Interest reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_NEW on a distinct ID in the target Subsite after reload; the Point of Interest reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Point of Interest reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-446 | keep
+K: Prepare a synthetic Point of Interest reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Point of Interest reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Record duplicate feedback and whether Next is enabled.
+S: 7. Replace Name with AI_QA_TEST_MAP_NEW; click Next, verify target Subsite in Access and click Create.
+S: 8. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 9. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected; the unique replacement and reference persist under distinct IDs in the target Subsite after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Point of Interest reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-447 | keep
+K: Prepare a synthetic Point of Interest reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Point of Interest reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_NEW on a distinct ID in the target Subsite after reload; the Point of Interest reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Point of Interest reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-448 | keep
+K: Prepare a synthetic Point of Interest reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Point of Interest reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_REF on a distinct ID in the target Subsite after reload; the Point of Interest reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Point of Interest reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-453 | keep
+K: Prepare a synthetic Route reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Route reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_NEW on a distinct ID in the target Subsite after reload; the Route reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Route reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-454 | keep
+K: Prepare a synthetic Route reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Route reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Record duplicate feedback and whether Next is enabled.
+S: 7. Replace Name with AI_QA_TEST_MAP_NEW; click Next, verify target Subsite in Access and click Create.
+S: 8. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 9. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected; the unique replacement and reference persist under distinct IDs in the target Subsite after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Route reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-455 | keep
+K: Prepare a synthetic Route reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Route reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_NEW on a distinct ID in the target Subsite after reload; the Route reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Route reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-456 | keep
+K: Prepare a synthetic Route reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Route reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_REF on a distinct ID in the target Subsite after reload; the Route reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Route reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-457 | keep
+K: Prepare a synthetic Overlay reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Overlay reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_NEW on a distinct ID in the target Subsite after reload; the Overlay reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Overlay reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-458 | keep
+K: Prepare a synthetic Overlay reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Overlay reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names On; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Record duplicate feedback and whether Next is enabled.
+S: 7. Replace Name with AI_QA_TEST_MAP_NEW; click Next, verify target Subsite in Access and click Create.
+S: 8. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 9. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The duplicate is rejected; the unique replacement and reference persist under distinct IDs in the target Subsite after reload.
+E: 2. NEEDS CLARIFICATION: Q-018 - intended duplicate feedback wording and presentation.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Overlay reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-459 | keep
+K: Prepare a synthetic Overlay reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Overlay reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_NEW in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_NEW on a distinct ID in the target Subsite after reload; the Overlay reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Overlay reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
+
+### TC-NAMCONV-460 | keep
+K: Prepare a synthetic Overlay reference in the target Subsite; record its ID and use a safe rectangular geometry.
+U: Retain fixtures, record and restore original Naming settings and known list/map state via Save/reload; record audit residue.
+S: 1. Record the Overlay reference ID and name, target Subsite, original Naming settings and known list/map state.
+S: 2. Set Require Unique Map Element Names Off; Save if changed, reload and reread.
+S: 3. Open the target Subsite > Map Elements > New Map Element > Geofence.
+S: 4. Choose the rectangular tool and draw a safe synthetic rectangle.
+S: 5. Enter AI_QA_TEST_MAP_REF in Name and press Tab.
+S: 6. Click Next, verify target Subsite in Access and click Create.
+S: 7. Record the new Geofence ID; reload the Subsite list and compare both IDs, names, types and access.
+S: 8. Restore original Naming settings and known list/map state, Save where changed, reload and reread; retain fixtures and record audit residue.
+E: 1. The new Geofence persists as AI_QA_TEST_MAP_REF on a distinct ID in the target Subsite after reload; the Overlay reference retains its original name.
+N: P-NAM-20261205-09/10 directly observed Subsite Geofence Create under Unique Off/On using Geofence references only. A Overlay reference and this specific combination were not directly observed. This case remains Not Run.
+C: Restore original Naming settings and known list/map state; retain fixtures and record audit residue.
