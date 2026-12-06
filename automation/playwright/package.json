@@ -1,0 +1,15 @@
+{
+  "name": "360plus-qa-playwright",
+  "private": true,
+  "description": "Repeatable smoke and regression runner for 360 Plus QA (UI only, read-only by default).",
+  "scripts": {
+    "login": "node scripts/login.mjs",
+    "test": "playwright test",
+    "test:qa": "playwright test --project=qa",
+    "test:blank": "playwright test --project=blank",
+    "list": "playwright test --list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

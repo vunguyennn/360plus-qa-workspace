@@ -8,3 +8,9 @@ Backup/
 # Office temp files
 ~$*
 Thumbs.db
+# Playwright runner: sign-in sessions (cookies), deps and run output - never commit
+automation/playwright/auth/
+automation/playwright/node_modules/
+automation/playwright/results/
+automation/playwright/playwright-report/
+automation/playwright/test-results/
