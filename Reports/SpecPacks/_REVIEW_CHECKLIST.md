@@ -31,6 +31,12 @@ Part 1 dùng trước khi đưa Spec Pack cho ChatGPT. Part 2 dùng khi review w
 - [ ] Save then reopen, cancel, and effect on other screens covered.
 - [ ] CRUD matrix (section 3B) present when the function allows CRUD: Create, Read, Update, Delete each have real Save cases (not Cancel only), plus Save-failure and reload/reopen.
 - [ ] Impacted-areas table (section 2B) lists every surface with a probe status or NOT PROBED reason.
+- [ ] Shared component (phone number, date picker, tags, recipients picker, file upload, map picker): surfaces were found by the bundle scan (skill step 5b), not only from the story/task list; coverage line "Surfaces found by bundle scan vs probed" is filled.
+- [ ] Every NOT PROBED names what was tried (at least 3 different ways: another option/type, blank workspace, fixture); no NOT PROBED after one failed attempt, and no question to the user for steps that need no person.
+- [ ] Persisted values (default country code, unit, format, naming rule): "save under A, change the setting to B, reopen the saved record, new item shows B" probed per surface, with the originals restored and re-read; coverage line "Saved-then-setting-changed" is filled.
+- [ ] Every grid and table in a dialog has the selection and column probe (step 5a): header checkbox states, 1/2/3/all selected, selection kept after page/size/sort/search/filter/reload, select-all then bulk action, Show/Hide Columns (Cancel vs OK, none ticked, key column hidden, reload, export, restored).
+- [ ] Standing scope exclusions applied (user rule 2026-12-01): no probe of workspaces outside 360 Plus, Emitter/Receiver/Sensor Kit, or the fr/ar UI; they appear in 2B as `OUT OF SCOPE (user rule 2026-12-01)` and have no test-case candidates.
+- [ ] Appendix P exists and the Knowledge delta block (CONFIRMS / NEW / DIFFERS) is present at the end of the pack.
 
 ## E. Business logic
 - [ ] Roles/permissions stated per rule.

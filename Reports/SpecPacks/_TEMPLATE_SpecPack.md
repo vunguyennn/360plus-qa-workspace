@@ -35,6 +35,15 @@
 
 Screenshot đính kèm: đặt tên file theo ID (ví dụ `U1-U8_List.png`) để ChatGPT trích dẫn được.
 
+## 2B. Impacted areas (mọi nơi hiển thị hoặc dùng function này; bắt buộc, rule impacted-areas)
+Nguồn: `360Plus_Impacted_Areas_Map.md`, `Settings_Dependency_Map.md`, bug con của story, và quét bundle (bước 5b của skill `qa-specpack-author`) nếu function dùng component chung. Danh sách trong story/task chỉ là điểm xuất phát.
+
+| # | Surface | Function ảnh hưởng gì ở đây | Probe <date> (build) | Bug liên quan (state, ngày kiểm) | Nhóm TC |
+|---|---|---|---|---|---|
+| S1 | Màn hình cấu hình | | Đã quét (P…) / NOT PROBED: <lý do + đã thử gì, tối thiểu 3 cách> / OUT OF SCOPE (user rule 2026-12-01) | | A |
+
+Gợi ý các surface cần xét: màn hình cấu hình, list, filter panel, trang chi tiết, dialog, Home widget, Activity, Smart Search, export (Excel/CSV/PDF), email/SMS/push, Security Roles, Dashboards, Audit, loại workspace, quyền theo role. Localization (fr/ar), device Emitter/Receiver/Sensor Kit và workspace ngoài 360 Plus ghi `OUT OF SCOPE (user rule 2026-12-01)`, không ghi NOT PROBED và không viết test case candidate cho chúng.
+
 ## 3. Behavior (hành động → kết quả)
 | ID | Action | Precondition | Result (UI message, navigation, data change) | Error / empty / loading state | Req link | Tag |
 |---|---|---|---|---|---|---|
@@ -77,6 +86,10 @@ Display · Default value (read on a newly created item, never a used view) · Va
 
 Checklist này chỉ nhắc ChatGPT đi tìm bằng chứng; nó không tạo ra case khi mục 1-5 không có kết quả tương ứng.
 
+Hai dòng bắt buộc thêm (skill `qa-specpack-author` bước 7b):
+- Surfaces found by bundle scan vs probed: <N tìm thấy / N đã probe / N NOT PROBED / N OUT OF SCOPE>
+- Saved-then-setting-changed probed per surface (A, B, shared-code C): <surface → đã probe / không áp dụng + lý do>
+
 ## 9. Test case candidates (tùy chọn)
 | TC ID | Title | Links (R/U/B/L) | Type (Auto / Manual / Semi) | Priority |
 |---|---|---|---|---|
@@ -91,3 +104,16 @@ Checklist này chỉ nhắc ChatGPT đi tìm bằng chứng; nó không tạo ra
 | K5 | Environment / setup | (workspace, site/subsite, setting cần có, ai chuẩn bị) | |
 | K6 | Cleanup | (cách xóa/hoàn tác record test, ai được phép) | |
 | K7 | Out of scope | (phần không test lần này và lý do) | |
+
+## Phụ lục P — Kết quả probe (anchor cho các mục trên)
+Ghi môi trường (URL, build, ngày), dữ liệu đã đổi và đã khôi phục (xem `Workspace\Test_Data_Ledger.md`). Mỗi dòng ở mục 1-5 và 2B trích dẫn một anchor P.
+
+| ID | Quan sát (giá trị đo hoặc văn bản thấy) | Môi trường / build / ngày | Anchor (mục 2 / 2B / 3 / 3B) |
+|---|---|---|---|
+| P1 | | | |
+
+## Knowledge delta (rule specpack-findings-vs-knowledge)
+- NEW: <phát hiện chưa có trong knowledge; ghi file note đã sửa>
+- CONFIRMS: <khớp knowledge, chỉ thêm ngày bằng chứng>
+- DIFFERS: <mâu thuẫn hoặc làm rõ; giữ câu cũ, đánh dấu `SUPERSEDED <date>`> (không có thì ghi "không có")
+Quan sát chưa được BA duyệt vẫn là OBSERVED, Expected Result chỉ ghi approved khi có câu trả lời BA hoặc requirement viết.
