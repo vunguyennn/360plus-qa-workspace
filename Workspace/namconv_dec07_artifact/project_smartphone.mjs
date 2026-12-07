@@ -1,0 +1,18 @@
+import { FileBlob, SpreadsheetFile } from '@oai/artifact-tool';
+import fs from 'node:fs/promises';
+const dir='F:/Claude/Reports/SpecPacks/NAMCONV_Claude/';
+const wb=await SpreadsheetFile.importXlsx(await FileBlob.load(dir+'Naming_Convention_Test_Cases_NAMCONV_ProjectEditSafety_Partial.xlsx'));
+const sh=wb.worksheets.getItem('Test Cases'),row=210,id='TC-NAMCONV-192';
+if(sh.getRange(`A${row}`).values[0][0]!==id || sh.getRange('A206').values[0][0]!=='TC-NAMCONV-188') throw Error(id);
+const cell=sh.getRange(`F${row}`),l=cell.values[0][0].split('\n'),ref=sh.getRange('F206').values[0][0].split('\n');
+if(l.length!==8||ref.length!==9) throw Error('unexpected steps');
+l[0]='1. Record both Smartphone IDs/names, Project, original Naming settings and search. Verify current-run fixtures, edit and original-name restoration are authorized and safe; otherwise record BLOCKED and stop.';
+l[1]+=' If settings Save, reload or reread fails or is uncertain, do not proceed or blindly retry; reread actual settings if possible. Restore settings and Project search only when safe; Save as needed, reload and reread. Record unresolved if unverified, then stop.';
+l[4]=ref[4]; l[5]=ref[5];
+l[6]='7. '+ref[6].slice(3)+' '+ref[7].slice(3);
+l[7]='8. '+ref[8].slice(3);
+cell.values=[[l.join('\n')]];
+const pic=await wb.render({sheetName:'Test Cases',range:'A210:G210',scale:0.5,format:'png'});
+await fs.writeFile('F:/Claude/Workspace/namconv_dec07_artifact/project_smartphone_after.png',new Uint8Array(await pic.arrayBuffer()));
+await (await SpreadsheetFile.exportXlsx(wb)).save(dir+'NAMCONV_ProjectSmartphone_artifact_rejected.xlsx');
+console.log('changed 1');
