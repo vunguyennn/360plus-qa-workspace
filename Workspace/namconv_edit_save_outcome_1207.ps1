@@ -1,0 +1,11 @@
+$src='F:\Claude\Reports\SpecPacks\NAMCONV_Claude\Naming_Convention_Test_Cases_NAMCONV_EditEntryCleanup_Partial.xlsx'
+$dst='F:\Claude\Reports\SpecPacks\NAMCONV_Claude\Naming_Convention_Test_Cases_NAMCONV_EditSaveOutcome_Partial.xlsx'
+Copy-Item -LiteralPath $src -Destination $dst
+$x=New-Object -ComObject Excel.Application; $x.Visible=$false; $x.DisplayAlerts=$false
+try {
+  $w=$x.Workbooks.Open($dst);$s=$w.Worksheets.Item(1);$n=0
+  $a='6. If Save is enabled, first verify that an authorized safe restoration of the original unique subject name is available and recheck the exact active-bug exclusion; if unsafe, record BLOCKED before Save, and skip a matching active scenario. Otherwise click Save. If disabled, cancel the unsaved edit. Reload both IDs and compare names; preserve evidence.'
+  $b='6. Record Save availability, preserve validation evidence and recheck the exact active-bug exclusion. If a matching bug is New/Active, record SKIPPED_ACTIVE_BUG, cancel without Save and verify the edit form closed; if closure is unverified, record unresolved and stop without changing settings. Once closed, restore settings and known search only when safe, Save as needed, reload and reread, record unresolved if unverified, then stop. If no active bug applies but Save is disabled or authorized restoration is unsafe or unavailable, record the observed blocker without claiming server rejection, cancel without Save and verify the edit form closed. If closure is unverified, record unresolved and stop without changing settings. If Save is enabled and restoration is safe, Save once. If Save completion is uncertain, do not retry or assume failure; safely close the form if possible, then reload and inspect both recorded IDs. If closure, outcome or identity cannot be established, record unresolved and stop without changing records or settings. After a verified closure or completion, reload both IDs and compare names; preserve evidence.'
+  for($i=2;$i -le $s.UsedRange.Rows.Count;$i++){ $id=[string]$s.Cells($i,1).Value2;$v=[string]$s.Cells($i,6).Value2;if($id -match '^TC-NAMCONV-0(5[7-9]|60)$'){if(-not $v.Contains($a)){throw "Unexpected steps: $id"};$s.Cells($i,6).Value2=$v.Replace($a,$b);$n++}}
+  if($n -ne 4){throw "Unexpected count: $n"};$w.Save();$w.Close($false);"changed=$n"
+}finally{$x.Quit();[void][Runtime.InteropServices.Marshal]::ReleaseComObject($x)}
