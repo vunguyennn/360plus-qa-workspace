@@ -1,0 +1,24 @@
+# NAMCONV summary (replaces reading NAMCONV_2026-12-07.md, 145 KB; read that only to look up one detail with grep)
+
+Written 2026-12-07 by Claude. Source: NAMCONV_2026-12-07.md entries (Codex sessions 1-4).
+
+## State
+- Current workbook: Reports/SpecPacks/NAMCONV_Claude/Naming_Convention_Test_Cases_NAMCONV_ArchiveBranchGuard_Partial.xlsx, SHA-256 A809513EFE52E387A7ECCE8DAD514873766B9C108BC1FE6693B159D56D4360B6. 1577 cases, 101 groups, all Not Run, partial, NOT publishable. Validator was 39/39. Native Excel readability/clipping never checked.
+- Done (guard pass applied): 052-060, 070-104 (Map/Device/Archive/Move branches), 203-298 cleanup + duplicate-cancel guards, Bulk uncertain-Save wording (24 cases). Not yet semantically dispositioned: see batches.
+- Excluded: nine role cases, Q-021/027/035. Dashboard 8558 -> Smartphone 144114 probe: do not retry (two identical autocomplete failures) without changed conditions.
+- No git (Claude commits). No UI tests, no ADO, no product/QA data changes. Authoring is not execution.
+
+## Guard pattern (the fix Codex has been applying; apply the same, only where the case lacks it)
+1. Before any settings change: confirm the subject/reference is case-owned from this run or a specifically approved existing one, and that settings/edit/restore are authorized; record ID, name, scope, restore plan. Unresolved -> stop BLOCKED before changes.
+2. Branches that end early (unavailable entry Q-028/Q-029, no-Save, cancel, active-bug skip, disabled Save): close any open wizard without Save, reload, verify original subject ID/name/source scope/actual state, then restore settings. Uncertain or changed state -> stop unresolved, no record or settings changes.
+3. Disabled Save is not automatically BLOCKED: classify by scenario (UI blocking vs unverified server rejection); Cancel-only cannot prove server rejection.
+4. Enabled Save with uncertain completion: no retry, no assumed failure; record observed state, close safely, reload, inspect each selected ID and scope; unresolved -> stop.
+5. Never change Expected, requirements or Q-refs unless a source justifies it. Keep archive/audit residue notes.
+6. Edit only the intended Steps cells; verify by package comparison (all other XML/ZIP parts unchanged); validator 39/39; preserve styles/filter/freeze.
+
+## Batch plan (do in order; one brief per batch in NAMCONV_batches/)
+B01 TC-105-122 (105/106 may not exist: check) | B02 TC-123-202 Details unique toggle (80) | B03 TC-203-298 audit what is left + 95-104 downstream | B04 TC-1-64 + 66-69 + 301-310 sanity (early groups, one pass) | B05 TC-301-556 Map Create (256) | B06 TC-557-940 Map Edit (384) | B07 TC-941-958 + 961-1060 Rename | B08 TC-1061-1300 Rename | B09 TC-1301-1440 + 1441-1586 | B10 reconcile Spec Pack/evidence, Q-013/018/019/022-026/028-034/036-039, BA/export, defaults, residue, release gates.
+Cases inside R3/R4/R5 groups are matrix variants of a few templates: read one case per template variant fully, write one script that fixes every matching variant, then verify counts. Do not read 100s of cases one by one.
+
+## Progress log (append one line per finished batch: batch, new workbook name, SHA-256, validator result)
+(none yet after this summary)
