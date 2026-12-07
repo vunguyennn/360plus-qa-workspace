@@ -22,3 +22,4 @@ Cases inside R3/R4/R5 groups are matrix variants of a few templates: read one ca
 
 ## Progress log (append one line per finished batch: batch, new workbook name, SHA-256, validator result)
 (none yet after this summary)
+- B01 | Naming_Convention_Test_Cases_NAMCONV_B01_Partial.xlsx | SHA-256 BC609D1C60D0428BB53F9BC3E0D533022C9013451B598405DE841E3436442E90 | validator 39/39, 1577 cases, 101 groups; 105/106 absent, 107-122 Steps updated (16); other ZIP parts unchanged. Next action: B02 TC-123-202.
