@@ -9,7 +9,9 @@ for(let row=124;row<=139;row++){
  if(sh.getRange(`A${row}`).values[0][0]!==id) throw Error(id);
  const lines=cell.values[0][0].split('\n'); if(lines.length!==7) throw Error('steps '+id);
  const variant=(n-107)%4, duplicate=variant===1||variant===3, uniqueOnDuplicate=variant===1;
- lines[0]+=' Before changing settings or creating data, verify the reference, Create, fixture retention and required cleanup are authorized and safe; otherwise record BLOCKED and stop without changes.';
+ const split='Prepare an authorized same-type synthetic';
+ if(!lines[0].includes(split)) throw Error('reference prerequisite '+id);
+ lines[0]=lines[0].replace(split,'Before preparing a reference, changing settings or creating data, verify the reference, Create, fixture retention and required cleanup are authorized and safe; otherwise record BLOCKED and stop without changes. Prepare an authorized same-type synthetic');
  lines[1]+=' If settings Save, reload or reread fails or its outcome is uncertain, do not continue or blindly retry; reread actual settings if possible. '+recovery;
  lines[2]+=' If entry or required inputs are unavailable or unknown, record the blocker without guessing; cancel any open wizard and verify closure. If closure is unverified, record unresolved and stop without changing settings. Once closed, '+recovery;
  if(duplicate){
@@ -20,7 +22,7 @@ for(let row=124;row<=139;row++){
  if(uniqueOnDuplicate){
   lines[4]='5. Record whether duplicate validation actually blocked progression. If the duplicate was not blocked, do not submit it: cancel without Create and verify closure; if closure is unverified, record unresolved and stop without changing settings. Once closed, leave server rejection unverified; '+recovery+' If the duplicate was blocked, enter a distinct unused AI_QA_TEST_ name and complete the wizard. '+guard+' '+create;
  }else lines[4]='5. Complete the wizard. '+guard+' '+create;
- lines[5]='6. Reload and inspect the created subject and reference by recorded IDs, names and scope. If either identity or actual outcome cannot be verified, record unresolved and stop without changing records or settings; do not infer persistence.';
+ lines[5]='6. Verify the wizard is closed, then reload and inspect the created subject and reference by recorded IDs, names and scope. If closure, either identity or actual outcome cannot be verified, record unresolved and stop without changing records or settings; do not infer persistence.';
  if(variant!==3) lines[6]='7. Restore changed settings and known view only when safe; Save as needed, reload and reread. If restoration is unverified, record unresolved and stop. Retain approved fixtures and record audit/history residue.';
  else lines[6]=lines[6].replace('Once safe, restore changed settings and known view state by Save, reload and reread; retain created fixtures and record audit/history residue.','Once safe, restore changed settings and known view state by Save, reload and reread; if restoration is unverified, record unresolved and stop. Retain approved fixtures and record audit/history residue.');
  cell.values=[[lines.join('\n')]];
