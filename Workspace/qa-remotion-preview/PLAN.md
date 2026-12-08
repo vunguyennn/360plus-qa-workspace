@@ -74,13 +74,13 @@ Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. B�
 
 ## Bản minh họa thao tác
 
-`QAWorkflow` là bản 43 giây dùng các giao diện tự vẽ, không dùng cửa sổ ứng dụng, ảnh chụp hoặc đoạn quay. Chữ trên màn hình chỉ giữ tiêu đề, nhãn thao tác và dữ liệu cần đọc trong giao diện. Nhạc nền lấy từ bản gốc. Giọng đọc sẽ thêm sau.
+`QAWorkflow` là bản mở rộng 75 giây dùng các giao diện tự vẽ, không dùng cửa sổ ứng dụng, ảnh chụp hoặc đoạn quay. Chữ trên màn hình chỉ giữ tiêu đề, nhãn thao tác và dữ liệu cần đọc trong giao diện. Nhạc nền lấy từ bản gốc. Giọng đọc sẽ thêm sau. Bản 43 giây lưu ở `Reports/360Plus_QA_AI_Workflow_Illustrated.mp4`, nguồn tương ứng ở commit `b130f0d`.
 
-- 00:00–00:08: QA chọn ba tài liệu, gom vào Spec Pack và đính kèm vào Project.
-- 00:08–00:16: Yêu cầu xuất hiện trong chat và bảng tính hiện từng dòng test case.
-- 00:16–00:26: Con trỏ lần lượt kiểm tra Steps, Expected Result và Source. Mở Spec Pack, đánh dấu trường hợp Hủy và chuyển câu hỏi cho BA.
-- 00:26–00:38: So sánh hai tài khoản trong Collects. QA trả lời về quyền, AI gợi ý kiểm tra thêm cấu hình và phạm vi Project.
-- 00:38–00:43: Đề xuất thử tạo case và onboarding trên một tính năng.
+- 00:00–00:07: Mở trên bản nháp và câu hỏi vì sao chưa thể chạy ngay.
+- 00:07–00:23: QA gom nguồn, gửi Spec Pack và nhận từng dòng test case.
+- 00:23–00:43: QA đối chiếu ba cột, hỏi BA về trường hợp Hủy, nhận quy tắc của ví dụ rồi cập nhật đúng dòng.
+- 00:43–01:08: Hai tài khoản thấy nút Download khác nhau. QA Academy gợi ý kiểm tra, sau đó QA đối chiếu Project, loại ảnh, quyền và quy tắc hiển thị trong ví dụ.
+- 01:08–01:15: Đề xuất thử tạo case và onboarding trên một tính năng, đo kết quả rồi mới mở rộng.
 
-    npx remotion render src/index.jsx QAWorkflow out/qa-workflow-picture.mp4 --codec=h264
-    ffmpeg -i out/qa-workflow-picture.mp4 -i ../thu_video_media/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "volume=13dB,afade=t=in:d=0.5,afade=t=out:st=41:d=2" -c:a aac -b:a 160k -t 43 -movflags +faststart ../../Reports/360Plus_QA_AI_Workflow_Illustrated.mp4
+    npx remotion render src/index.jsx QAWorkflow out/qa-workflow-expanded-picture.mp4 --codec=h264
+    ffmpeg -i out/qa-workflow-expanded-picture.mp4 -i ../thu_video_media/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "volume=13dB,afade=t=in:d=0.5,afade=t=out:st=73:d=2" -c:a aac -b:a 160k -t 75 -movflags +faststart ../../Reports/360Plus_QA_AI_Workflow_Expanded.mp4

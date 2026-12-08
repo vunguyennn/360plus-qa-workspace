@@ -4,11 +4,14 @@ import {AbsoluteFill, Sequence, Easing, interpolate, spring, useCurrentFrame} fr
 const navy='#16223b', dark='#0f172b', blue='#5267f6', ice='#edf1ff', lime='#d6f689', paper='#fffefd', muted='#586882', mint='#d9f2e4';
 const ease={extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)};
 const shots=[
+  {seconds:7,label:'MỞ ĐẦU',title:'Có bản nháp. Đã chạy test được chưa?',actions:[[0,'AI có thể viết bản nháp'],[75,'QA cần biết kỳ vọng dựa vào đâu'],[147,'Bắt đầu từ tài liệu nguồn']]},
   {seconds:8,label:'01 / SPEC PACK',title:'Gom tài liệu vào Project',actions:[[0,'QA nhận yêu cầu'],[45,'Chọn tài liệu nguồn'],[150,'Đính kèm Spec Pack']]},
   {seconds:8,label:'02 / AI',title:'Tạo bản nháp test case',actions:[[0,'Gửi yêu cầu cho AI'],[75,'AI soạn từng dòng'],[155,'Mở bản nháp']]},
   {seconds:10,label:'03 / WORKBOOK',title:'Rà từng kỳ vọng',actions:[[0,'Mở workbook'],[48,'Kiểm tra Steps'],[102,'Đối chiếu Expected Result'],[158,'Mở Source'],[220,'Gửi câu hỏi cho BA']]},
-  {seconds:12,label:'04 / QA ACADEMY',title:'Vì sao nút Download biến mất?',actions:[[0,'So sánh hai tài khoản'],[93,'QA kiểm tra Role và Permission'],[202,'AI gợi ý kiểm tra cấu hình'],[283,'Xác minh trước khi báo bug']]},
-  {seconds:5,label:'BƯỚC TIẾP THEO',title:'Thử trên một tính năng',actions:[[0,'Thử với một tính năng']]},
+  {seconds:10,label:'04 / LÀM RÕ',title:'Có xác nhận rồi mới sửa case',actions:[[0,'Giữ case ở trạng thái chờ'],[84,'BA xác nhận quy tắc trong ví dụ'],[157,'QA cập nhật đúng dòng'],[227,'Bản nháp sẵn sàng để duyệt']]},
+  {seconds:12,label:'05 / QA ACADEMY',title:'Vì sao nút Download biến mất?',actions:[[0,'So sánh hai tài khoản'],[93,'QA kiểm tra Role và Permission'],[202,'AI gợi ý kiểm tra cấu hình'],[283,'Đem gợi ý ra kiểm tra']]},
+  {seconds:13,label:'06 / XÁC MINH',title:'Cùng ngữ cảnh, khác quyền',actions:[[0,'Đối chiếu Project và loại ảnh'],[94,'So sánh quyền Download'],[191,'Đối chiếu quy tắc hiển thị'],[278,'Chênh lệch có lời giải trong ví dụ']]},
+  {seconds:7,label:'BƯỚC TIẾP THEO',title:'Thử trên một tính năng',actions:[[0,'Chọn một tính năng để thử'],[104,'Đo kết quả trước khi mở rộng']]},
 ];
 export const workflowFrames=shots.reduce((sum,shot)=>sum+30*shot.seconds,0);
 const move=(f,from,to)=>interpolate(f,[from,to],[0,1],ease);
@@ -47,6 +50,23 @@ function Folder({x,y,w,h,fill=blue}){
     <path d="m120 110 17 17 31-33" stroke="#fff" strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     <text x="145" y="156" fill="white" fontSize="20" textAnchor="middle" fontWeight="800">SPEC PACK</text>
   </svg>;
+}
+
+function Opening(){
+  const f=useCurrentFrame();
+  const attention=move(f,67,107), recover=move(f,135,180);
+  return <>
+    <Window name="Bản nháp AI · Alert Center" tag="TEST CASE" x={mix(227,72,recover)} y={46} w={647} h={284}>
+      <Table frame={f+70} reveal/>
+    </Window>
+    <div style={{position:'absolute',left:mix(420,365,recover),top:226,width:mix(448,355,recover),height:47,border:'3px solid #f5a94b',borderRadius:10,boxShadow:'0 0 17px #f5a94b80',opacity:attention*(1-.7*recover)}}/>
+    <Window name="Nguồn yêu cầu" tag="CẦN KIỂM TRA" x={mix(990,798,recover)} y={100} w={326} h={174} style={{opacity:recover}}>
+      <div style={{padding:'13px 19px',color:muted,fontWeight:760}}>Yêu cầu · Giao diện · Quy tắc</div>
+      <div style={{padding:'0 19px',fontWeight:820,fontSize:22}}>Gom lại trước khi viết case</div>
+    </Window>
+    <div style={{position:'absolute',left:736,top:309,background:'#ffdd9e',color:navy,borderRadius:25,padding:'12px 18px',fontWeight:820,opacity:attention*(1-recover)}}>Case Hủy còn thiếu kỳ vọng</div>
+    <Cursor x={mix(291,781,attention)-100*recover} y={mix(174,244,attention)} click={pulse(f,102)}/>
+  </>;
 }
 
 function Gather(){
@@ -130,6 +150,26 @@ function Review(){
   </>;
 }
 
+function ResolveQuestion(){
+  const f=useCurrentFrame();
+  const reply=move(f,84,115), change=move(f,156,185), done=move(f,220,253);
+  return <>
+    <Window name="Trao đổi với BA" tag="VÍ DỤ" x={48} y={45} w={485} h={334}>
+      <div style={{...ui,margin:'15px 18px',padding:'13px',fontSize:18,fontWeight:750}}>QA: Bấm Hủy trước khi lưu thì hiện giá trị nào?</div>
+      <div style={{margin:'10px 18px 14px 68px',padding:'12px 15px',borderRadius:14,background:mint,opacity:reply,transform:`translateY(${16*(1-reply)}px)`,fontSize:18,fontWeight:750}}>BA: Giữ giá trị đã lưu trước đó.</div>
+      <div style={{margin:'13px 18px',padding:'11px 15px',borderRadius:11,background:ice,opacity:done,fontWeight:800}}>✓ Đã ghi lại xác nhận trong Spec Pack</div>
+    </Window>
+    <Window name="Bảng tính · Alert Center" tag="ALT-03" x={mix(707,579,change)} y={70} w={550} h={274}>
+      <div style={{margin:'16px 16px 10px',display:'grid',gridTemplateColumns:'1.35fr 1fr',background:'#19734f',color:'white',borderRadius:8,padding:'12px 13px',fontWeight:760}}><span>Expected Result</span><span>Source</span></div>
+      <div style={{margin:'0 16px',display:'grid',gridTemplateColumns:'1.35fr 1fr',background:change>.5?mint:'#fff1d4',padding:'16px 13px',borderRadius:8,fontSize:18,fontWeight:800}}>
+        <span>{change>.5?'Giữ giá trị đã lưu':'Chưa xác nhận'}</span><span>{change>.5?'BA xác nhận':'Thiếu căn cứ'}</span>
+      </div>
+      <div style={{margin:'18px 16px',fontWeight:780,color:'#176946',opacity:done}}>✓ Cập nhật một dòng · Chờ QA Lead duyệt</div>
+    </Window>
+    <Cursor x={mix(283,742,change)+59*done} y={mix(157,181,change)} click={pulse(f,102)||pulse(f,174)||pulse(f,236)}/>
+  </>;
+}
+
 function Landscape(){
   return <svg viewBox="0 0 335 120" width="100%" height="100%" preserveAspectRatio="none"><rect width="335" height="120" fill="#dfe9fb"/><circle cx="264" cy="33" r="15" fill="#ffcd7b"/><path d="M0 102l88-66 56 47 53-38 138 65v10H0z" fill="#8c9efa"/><path d="M0 104l80-36 76 34 76-22 103 28v12H0z" fill="#516bc8"/></svg>;
 }
@@ -152,6 +192,32 @@ function Collects(){
   </>;
 }
 
+function Investigate(){
+  const f=useCurrentFrame();
+  const p=move(f,91,118), compare=move(f,187,213), close=move(f,276,312);
+  return <>
+    <Window name="Đối chiếu cấu hình" tag="HAI TÀI KHOẢN" x={62} y={42} w={650} h={321}>
+      <div style={{display:'grid',gridTemplateColumns:'210px 1fr 1fr',gap:2,padding:'12px 17px 0',fontWeight:830}}>
+        {['Điều kiện','Tài khoản A','Tài khoản B'].map(v=><div key={v} style={{background:ice,padding:'10px 11px'}}>{v}</div>)}
+      </div>
+      {[
+        ['Project','Demo Collects','Demo Collects'],
+        ['Loại ảnh','Image','Image'],
+        ['Quyền Download','Được phép','Không có quyền'],
+      ].map((row,i)=><div key={row[0]} style={{display:'grid',gridTemplateColumns:'210px 1fr 1fr',gap:2,padding:'2px 17px 0',opacity:move(f,24+i*32,39+i*32),fontSize:17,fontWeight:735}}>
+        {row.map((v,j)=><div key={v+j} style={{background:i===2&&p>.3?(j===2?'#ffe7d3':mint):'#f5f7fc',padding:'10px 11px'}}>{v}</div>)}
+      </div>)}
+      <div style={{margin:'11px 18px',fontWeight:800,color:'#176946',opacity:p}}>● Chênh lệch ở quyền Download</div>
+    </Window>
+    <Window name="Quy tắc hiển thị" tag="VÍ DỤ" x={mix(940,751,compare)} y={59} w={390} h={274} style={{opacity:compare}}>
+      <div style={{...ui,margin:'15px 15px 12px',padding:'13px',fontSize:19,fontWeight:780}}>Cần quyền Download để nút xuất hiện.</div>
+      <div style={{margin:'11px 15px',padding:'10px 12px',background:mint,borderRadius:10,fontWeight:780}}>QA đối chiếu quyền với quy tắc</div>
+      <div style={{margin:'13px 15px',padding:'10px 12px',background:lime,borderRadius:10,fontWeight:820,opacity:close}}>✓ Hành vi khớp kỳ vọng trong ví dụ</div>
+    </Window>
+    <Cursor x={mix(382,846,compare)+35*close} y={mix(180,173,compare)+98*close} click={pulse(f,103)||pulse(f,208)||pulse(f,306)}/>
+  </>;
+}
+
 function Pilot(){
   const f=useCurrentFrame();
   return <>
@@ -163,7 +229,7 @@ function Pilot(){
   </>;
 }
 
-const views=[Gather,Generate,Review,Collects,Pilot];
+const views=[Opening,Gather,Generate,Review,ResolveQuestion,Collects,Investigate,Pilot];
 function Shot({shot,index}){
   const f=useCurrentFrame();
   const View=views[index];
