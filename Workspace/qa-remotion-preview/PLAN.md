@@ -137,4 +137,15 @@ Giữ 300 giây, 13 chương và 41 nhịp nội dung. Composition hiện hành 
 
 Bản áp dụng giá trị trên: `Reports/360Plus_QA_AI_Training_5Min_Eevas.mp4`. Render bằng composition `QATraining`, thay đầu ra hình thành `out/qa-training-eevas-picture.mp4` và ghép nhạc từ `out/qa-training-motion-bed.m4a`. Bản motion tối trước đó nằm ở commit `773e9f0`.
 
-**Giọng đọc mặc định khi người dùng yêu cầu lồng tiếng:** chọn tiếng Việt → **Lan** trên [TTSMaker](https://ttsmaker.com/vn), đối chiếu tên và mã **450 (Lan-VN)** với giao diện lúc tạo. Đây là giọng có sẵn được người dùng chọn. Tạo theo từng cảnh; nghe thử các thuật ngữ “Spec Pack”, “test case” và “QA Academy” trước khi xuất cả video. Bản hình 5 phút hiện tại chưa lồng tiếng.
+**Giọng đọc mặc định khi người dùng yêu cầu lồng tiếng:** chọn tiếng Việt → **Lan** trên [TTSMaker](https://ttsmaker.com/vn), đối chiếu tên và mã **450 (Lan-VN)** với giao diện lúc tạo. Người dùng đã duyệt mẫu “Spec Pack”, “test case” và “QA Academy”, với một yêu cầu chỉnh cách đọc “QA” trước khi lồng tiếng.
+
+### Lồng tiếng Lan cho bản 5 phút
+
+`training-lan-script.mjs` giữ lời dẫn theo thứ tự các nhịp hình và lấy 13 mốc chương từ `src/qa-training-story.js`. Khi gửi văn bản để thu, đổi “QA” thành “kiu ây” để tách âm Q và A, kể cả trong “QA Academy” và “QA Lead”. Kịch bản và hình vẫn viết “QA”.
+
+Lưu MP3 giọng Lan mã 450 theo thứ tự từ `out/lan-training/01.mp3` đến `out/lan-training/13.mp3`. Có thể đối chiếu lời và mã giọng trong lịch sử TTSMaker trước khi tải. Khi hết lượt nhanh, dùng hàng chờ miễn phí. Để xuất và kiểm tra, chạy từ thư mục dự án:
+
+    .\mix-training-lan.ps1 -Preview
+    .\mix-training-lan.ps1
+
+Lệnh lấy nguyên luồng hình H.264 từ bản Eevas và dùng chính nhạc nền kèm âm hiệu của bản đó. Nhạc giảm nhẹ khi có lời đọc. Giọng giữ cao độ khi chỉnh nhịp cho vừa mốc chương.
