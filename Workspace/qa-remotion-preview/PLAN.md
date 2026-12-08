@@ -117,10 +117,24 @@ Giữ 300 giây, 13 chương và 41 nhịp nội dung. Composition hiện hành 
 
 ### Format dùng lại cho video QA
 
-Tham chiếu người dùng chọn là kênh [@eevasapp trên TikTok](https://www.tiktok.com/@eevasapp). Chưa xem được clip từ kênh trong công cụ web, nên các quy tắc dưới đây là format tạm đang dùng cho video QA, chưa phải kết quả phân tích clip đó.
+Đã đối chiếu năm clip trên tab TikTok người dùng chia sẻ. Các mốc sau là khung đã quan sát, không phải phép đo từng điểm cắt.
 
-- Mở câu chuyện bằng công việc cụ thể. Đưa giao diện hoặc kết quả lên hình ngay khi nhắc đến; tiêu đề chỉ nêu việc người xem sắp thấy.
-- Một nhịp kể một thao tác. Ví dụ: tệp di chuyển vào vùng đính kèm, con trỏ chọn một dòng, ô kết quả đổi trạng thái. Nhãn chỉ tên thao tác; cho giao diện đủ thời gian để đọc.
-- Đổi màn hình bằng chuyển động có hướng. Giữ lớp hình cũ tới khi lớp mới đã hiện. Dùng nhấn phóng nhẹ để dẫn mắt; dành đường quét cho chỗ đổi chương.
-- Giữ thước tiến độ khi cần nối nhiều cảnh. Với training, làm rõ Ngày đầu → Mỗi ngày → Tuần 1 → Tuần 2 → Tuần 3.
-- Âm thanh thao tác chỉ nhấn ở các điểm chính, đặt dưới nhạc nền. Giữ nguyên trạng thái chờ chọn giọng đọc cho bản này.
+| Tham chiếu | Quan sát dùng lại |
+|---|---|
+| [Quét bốn đơn](https://www.tiktok.com/@eevasapp/video/7714954982297980212) | ~00:05 thấy chồng hộp và câu chuyện; ~00:10 app đọc từng ảnh; ~00:15 các dòng kết quả sáng lên trên phần nền đã dim. |
+| [Mốc 15 ngày](https://www.tiktok.com/@eevasapp/video/7715278130398661889) | Biển mốc đặt bối cảnh trước; khoảng 00:12 vẫn nằm phía trên khi app mở cận; sau đó quay về bản đồ, mốc và kết quả. |
+| [Laptop và điện thoại](https://www.tiktok.com/@eevasapp/video/7715736390092279047) | Phiếu gọi món mở chuyện; ~00:11 dòng kết quả trên máy nhận là tâm điểm; ~00:17 lùi ra để thấy kết quả ở cả hai thiết bị. |
+| [Tách hóa đơn](https://www.tiktok.com/@eevasapp/video/7716218433003703560) | Đạo cụ và con số mở tình huống; khoảng 00:15 giữ biểu tượng nhỏ ở trên, phóng khối kết quả và làm tối phần không cần đọc. |
+| [Ghi nhanh phong bì](https://www.tiktok.com/@eevasapp/video/7716810810323979538) | 00:00 mở bằng một đạo cụ lớn; khoảng 00:10 đạo cụ lùi lên trên khi giao diện nhập và chọn danh mục tiến vào. |
+
+**Format mặc định** cho các video QA dạng này:
+
+1. Mở bằng một tình huống có vật hoặc kết quả nhìn thấy được. Dùng nhãn bối cảnh ngắn, nền kem hoặc pastel và bóng nhẹ.
+2. Một thao tác mỗi nhịp. Giữ vật gợi nhớ hoặc biểu tượng nhỏ khi giao diện tiến vào. Dùng chuyển động lên, thu lại, rồi cắt theo kết quả. Hiệu ứng phục vụ hành động.
+3. Zoom tới vùng vừa đổi trạng thái, dim phần phụ, giữ vài giây cho người xem đọc rồi lùi ra để hiểu kết quả thuộc màn hình nào. Với bảng tính, giữ cột nhãn và làm nổi đúng dòng. Với chat, giữ nguồn ở bên cạnh.
+4. Câu dẫn ngắn trong khung trắng, cạnh hoặc dưới điểm nhìn. Với bản ngang cho lead, giữ 16:9 và một tiêu điểm chính; không bê nguyên bố cục dọc hoặc hình ảnh của Eevas.
+5. Với training, dùng Ngày đầu → Mỗi ngày → Tuần 1 → Tuần 2 → Tuần 3 làm vật neo theo dõi. Kết lại bằng kết quả, không kết bằng cảnh chờ.
+
+Bản áp dụng giá trị trên: `Reports/360Plus_QA_AI_Training_5Min_Eevas.mp4`. Render bằng composition `QATraining`, thay đầu ra hình thành `out/qa-training-eevas-picture.mp4` và ghép nhạc từ `out/qa-training-motion-bed.m4a`. Bản motion tối trước đó nằm ở commit `773e9f0`.
+
+**Giọng đọc mặc định khi người dùng yêu cầu lồng tiếng:** chọn tiếng Việt → **Lan** trên [TTSMaker](https://ttsmaker.com/vn), đối chiếu tên và mã **450 (Lan-VN)** với giao diện lúc tạo. Đây là giọng có sẵn được người dùng chọn. Tạo theo từng cảnh; nghe thử các thuật ngữ “Spec Pack”, “test case” và “QA Academy” trước khi xuất cả video. Bản hình 5 phút hiện tại chưa lồng tiếng.

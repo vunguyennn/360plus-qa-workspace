@@ -1,16 +1,20 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Sequence, interpolate, spring, useCurrentFrame} from 'remotion';
 import {trainingChapters} from './qa-training-story.js';
 
 export const trainingFps=24;
 export const trainingDuration=300;
-const navy='#14213d', dark='#10182e', blue='#5369ea', blueLight='#e9efff', lime='#dbf794', white='#fffefa', gray='#55647e', lilac='#d9ccff', mint='#dcf5e9';
+const navy='#14213d', blue='#425fba', blueLight='#e9efff', lime='#e0f3ba', white='#fffefa', gray='#55647e', lilac='#e4ddfa', mint='#dcf5e9';
 const ease={extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)};
 const tween=(f,a,b)=>interpolate(f,[a,b],[0,1],ease);
 const mix=(a,b,t)=>a+(b-a)*t;
-const bridge=16;
-const accents={flow:'#b8aaff',grid:'#a8efbe',chat:'#a9c4ff',calendar:'#f5d297',daily:'#d5f68d',case:'#ffb094',pilot:'#d2bcff'};
+const bridge=12;
+const accents={flow:'#e4ddfa',grid:'#cfeddc',chat:'#dce7fd',calendar:'#f7e4bf',daily:'#dcf1d3',case:'#f9dfd7',pilot:'#e8ddfa'};
 const dailyLabels=['Mục tiêu','Hỏi AI','Thực hành','Tự trả lời','Ghi lại'];
+const palette={flow:'#f7f4ec',grid:'#eff5f0',chat:'#f0f3fb',calendar:'#faf3e8',daily:'#f4f7eb',case:'#fff1e9',pilot:'#f3edf9'};
+const focusAt={flow:42,grid:47,chat:70,calendar:55,daily:53,case:59,pilot:58};
+const iconsFor={flow:'route',grid:'grid',chat:'chat',calendar:'learn',daily:'check',case:'doc',pilot:'clock'};
+const focusMotion=(f,start,hold)=>tween(f,start,start+11)*(1-tween(f,hold,hold+16));
 
 function Impact({f,x,y,at,color=blue}){
   const life=(f-at)/20;
@@ -29,7 +33,7 @@ function Badge({children,fill=blueLight}){
 }
 
 function App({title,tag,children,x=0,y=0,w=1156,h=402,style={}}){
-  return <div style={{position:'absolute',left:x,top:y,width:w,height:h,borderRadius:21,overflow:'hidden',color:navy,background:white,border:'1px solid #cbd7f7',boxShadow:'0 17px 38px #08132f5c',...style}}>
+  return <div style={{position:'absolute',left:x,top:y,width:w,height:h,borderRadius:21,overflow:'hidden',color:navy,background:white,border:'1px solid #ccd7e7',boxShadow:'0 15px 26px #283c572b, 0 3px 4px #283c571b',...style}}>
     <div style={{height:47,display:'flex',alignItems:'center',gap:7,padding:'0 17px',background:'#e8eefb',borderBottom:'1px solid #d5e1f6'}}>
       {['#ff9a99','#ffd07a','#88d9a8'].map(c=><span key={c} style={{width:8,height:8,borderRadius:10,background:c}}/>)}
       <strong style={{fontSize:16,marginLeft:9}}>{title}</strong>
@@ -78,11 +82,12 @@ function Grid({data,f,label}){
   const pick=tween(f,26+35*active,47+35*active);
   const selection=tween(f,22,41);
   const cursorY=126+61*mix(Math.max(0,active-1),active,pick);
-  return <App title={label.includes('TRAINING')?'Bài thực hành · QA mới':'Danh mục QA · Bảng tính'} tag="360 PLUS" x={39} y={15} w={1078} h={366}>
+  const focus=focusMotion(f,47,115);
+  return <App title={label.includes('TRAINING')?'Bài thực hành · QA mới':'Danh mục QA · Bảng tính'} tag="360 PLUS" x={39} y={15} w={1078} h={366} style={{transform:`scale(${1+.065*focus})`,transformOrigin:`51% ${38+18*active}%`}}>
     <div style={{margin:'21px 24px',display:'grid',gridTemplateColumns:'1fr 1.28fr 1.04fr',border:'1px solid #d8e6de',borderRadius:11,overflow:'hidden'}}>
       {data.flatMap((row,i)=>row.map((text,j)=>{
         const show=i===0?1:tween(f,8+i*12,23+i*12);
-        return <div key={i+'-'+j} style={{height:i===0?48:61,padding:'10px 15px',display:'flex',alignItems:'center',borderBottom:'1px solid #dae7df',borderRight:'1px solid #dae7df',background:i===0?'#176448':i===active+1?mint:i%2===0?'#f4f8f6':white,color:i===0?'white':navy,opacity:show,transform:`translateX(${(1-show)*18}px)`,fontSize:i===0?17:20,fontWeight:i===0||i===active+1?800:650}}>{text}</div>;
+        return <div key={i+'-'+j} style={{height:i===0?48:61,padding:'10px 15px',display:'flex',alignItems:'center',borderBottom:'1px solid #dae7df',borderRight:'1px solid #dae7df',background:i===0?'#176448':i===active+1?mint:i%2===0?'#f4f8f6':white,color:i===0?'white':navy,opacity:show*(i===0||i===active+1?1:1-.56*focus),transform:`translateX(${(1-show)*18}px)`,fontSize:i===0?17:20,fontWeight:i===0||i===active+1?800:650}}>{text}</div>;
       }))}
     </div>
     <div style={{position:'absolute',left:26,top:118+61*mix(Math.max(0,active-1),active,pick),width:mix(3,1024,selection),height:59,border:'2px solid #1f9670',borderRadius:8,opacity:selection,pointerEvents:'none'}}/>
@@ -95,8 +100,9 @@ function Chat({data,f}){
   const [app,prompt,items]=data;
   const project=app==='Project AI';
   const transfer=tween(f,12,42), type=tween(f,project?26:13,project?64:50), submit=tween(f,65,87);
+  const focus=focusMotion(f,70,113);
   return <>
-    <App title={app} tag="HỘI THOẠI MINH HỌA" x={45} y={7} w={687} h={354}>
+    <App title={app} tag="HỘI THOẠI MINH HỌA" x={45} y={7} w={687} h={354} style={{transform:`translateX(${-9*focus}px) scale(${1+.09*focus})`,transformOrigin:'39% 42%',zIndex:2}}>
       <div style={{display:'flex',alignItems:'center',gap:11,margin:'18px 22px',fontWeight:820}}><Icon name="chat" size={28}/><span>{app==='QA Academy'?'QA mới':'QA 360 Plus'}</span></div>
       <div style={{margin:'0 23px 17px 84px',minHeight:85,borderRadius:17,padding:'17px 20px',background:blueLight,lineHeight:1.35,fontSize:23,fontWeight:700}}>{prompt.slice(0,Math.ceil(prompt.length*type))}<span style={{opacity:Math.floor(f/6)%2&&submit<1?1:0}}>▏</span></div>
       <div style={{margin:'0 25px',padding:'12px 17px',background:mint,borderRadius:13,opacity:tween(f,50,63),transform:`translateY(${12*(1-submit)}px)`}}>
@@ -105,7 +111,7 @@ function Chat({data,f}){
       <Cursor x={mix(474,628,submit)} y={207}/>
       <Impact x={628} y={207} f={f} at={69}/>
     </App>
-    <App title={app==='QA Academy'?'Tài liệu và thao tác':'Đầu vào và đầu ra'} tag="NGUỒN" x={759} y={27} w={357} h={310}>
+    <App title={app==='QA Academy'?'Tài liệu và thao tác':'Đầu vào và đầu ra'} tag="NGUỒN" x={759} y={27} w={357} h={310} style={{opacity:1-.44*focus,transform:`scale(${1-.06*focus})`,transformOrigin:'right center'}}>
       {items.map((item,i)=>{
         const appear=tween(f,39+i*14,59+i*14);
         return <div key={item} style={{display:'flex',alignItems:'center',gap:11,padding:'10px 12px',minHeight:54,margin:'12px 14px 0',borderRadius:11,background:i===0?blueLight:'#f1f6ff',opacity:appear,transform:`translateX(${26*(1-appear)}px)`,fontSize:18,fontWeight:700}}>
@@ -167,13 +173,14 @@ function PreviewImage(){
 
 function Case({data,f,first}){
   const [stage,goal,a,b]=data;
+  const inspect=focusMotion(f,59,116);
   return <>
     <App title={first?'Collects · Môi trường training':'QA Academy · Bài thực hành'} tag={stage.toUpperCase()} x={29} y={17} w={1089} h={371}>
       <div style={{fontSize:27,fontWeight:840,margin:'16px 22px'}}>{goal}</div>
       <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:14,margin:'0 22px'}}>
         {[a,b].map((v,i)=>{
           const reveal=tween(f,13+i*22,32+i*22);
-          return <div key={v} style={{minHeight:139,borderRadius:13,border:'1px solid #d4dff4',overflow:'hidden',background:i&&first?'#fff3e6':blueLight,opacity:reveal,transform:`translateY(${20*(1-reveal)}px)`}}>
+          return <div key={v} style={{minHeight:139,borderRadius:13,border:'1px solid #d4dff4',overflow:'hidden',background:i&&first?'#fff3e6':blueLight,opacity:reveal*(i?1:1-.53*inspect),transform:`translateY(${20*(1-reveal)}px) scale(${1+(i?.042*inspect:0)})`,transformOrigin:'right bottom',boxShadow:i?`0 7px 19px #463827${inspect>.2?'31':'00'}`:'none'}}>
             {first?<div style={{height:126}}><PreviewImage/></div>:<div style={{padding:'14px 17px 0'}}><Icon name={i?'check':'grid'} size={38}/></div>}
             <div style={{fontSize:20,fontWeight:790,padding:'14px 15px'}}>{v}</div>
           </div>;
@@ -200,13 +207,14 @@ function Beat({mode,data,chapterLabel,index,duration}){
   const f=useCurrentFrame();
   const [cue,...details]=data;
   const enter=tween(f,0,bridge);
-  const settle=tween(f,18,45);
   const leave=tween(f,duration,duration+bridge);
   const drift=Math.sin(f/41)*2.5;
   const shift=index%2?-1:1;
-  const zoom=1+.032*(enter-settle);
+  const focus=focusMotion(f,focusAt[mode],Math.min(duration-22,focusAt[mode]+54));
+  const lift=spring({frame:f,fps:trainingFps,config:{damping:19,stiffness:155,mass:.67}});
+  const zoom=.956+.044*lift+.036*focus-.027*leave;
   return <>
-    <div style={{position:'absolute',inset:0,opacity:enter*(1-leave),transform:`translate3d(${shift*(98*(1-enter)-49*leave)}px,${drift+12*(1-enter)}px,0) scale(${zoom}) rotate(${shift*1.15*(1-enter)}deg)`,transformOrigin:index%2?'72% 43%':'29% 43%'}}>
+    <div style={{position:'absolute',inset:0,opacity:enter*(1-leave),transform:`translate3d(${shift*(34*(1-enter)-28*leave)}px,${drift+43*(1-lift)-29*leave}px,0) scale(${zoom})`,transformOrigin:mode==='chat'?'32% 50%':mode==='case'?'71% 50%':'50% 49%'}}>
       {mode==='flow'&&<Flow data={details} f={f}/>}
       {mode==='grid'&&<Grid data={details} f={f} label={chapterLabel}/>}
       {mode==='chat'&&<Chat data={details} f={f}/>}
@@ -215,7 +223,11 @@ function Beat({mode,data,chapterLabel,index,duration}){
       {mode==='case'&&<Case data={details} f={f} first={index===0&&chapterLabel.includes('DOWNLOAD')}/>}
       {mode==='pilot'&&<Pilot data={details} f={f}/>}
     </div>
-    <div style={{position:'absolute',left:1,top:420,transform:`translateY(${(1-enter)*23-9*leave}px)`,opacity:enter*(1-leave)}}><Badge fill={accents[mode]}>{cue}</Badge></div>
+    <div style={{position:'absolute',left:0,right:0,top:416,display:'flex',justifyContent:'center',transform:`translateY(${(1-lift)*25-11*leave}px)`,opacity:enter*(1-leave)}}>
+      <div style={{background:white,borderRadius:15,boxShadow:'0 7px 19px #283c572a',border:'1px solid #ffffff',padding:'11px 19px',fontSize:21,fontWeight:850,display:'flex',alignItems:'center',gap:11}}>
+        <span style={{width:11,height:11,borderRadius:20,background:accents[mode],border:'1px solid #253b763b',transform:`scale(${1+.23*focus})`}}/>{cue}
+      </div>
+    </div>
   </>;
 }
 
@@ -225,7 +237,7 @@ function TrainingMap({chapter,f}){
   const index=chapter.start<129?0:chapter.start<185?1:chapter.start<214?2:chapter.start<245?3:4;
   const slide=tween(f,6,24);
   return <div style={{position:'absolute',left:62,top:127,display:'flex',alignItems:'center',gap:10}}>
-    {trainingMap.map((v,i)=><div key={v} style={{color:i===index?navy:i<index?'#ccedeb':'#a4b1d7',background:i===index?lime:'transparent',padding:'4px 12px',borderRadius:20,fontSize:14,fontWeight:790,transform:`translateY(${i===index?(1-slide)*9:0}px)`}}>{i<index?'✓ ':''}{v}</div>)}
+    {trainingMap.map((v,i)=><div key={v} style={{color:i===index?navy:i<index?'#1e7053':gray,background:i===index?lime:i<index?'#ebf7ee':'transparent',padding:'4px 12px',borderRadius:20,fontSize:14,fontWeight:790,transform:`translateY(${i===index?(1-slide)*9:0}px)`}}>{i<index?'✓ ':''}{v}</div>)}
   </div>;
 }
 
@@ -233,15 +245,16 @@ function Chapter({chapter,duration,index,hasNext}){
   const f=useCurrentFrame();
   const wipe=tween(f,0,bridge);
   const title=tween(f,2,23);
-  const direction=index%2;
-  const hue=chapter.mode==='daily'||chapter.mode==='calendar'?'#244d59':chapter.mode==='case'?'#524065':'#2f457c';
-  const shade=direction?`inset(0 0 0 ${100*(1-wipe)}%)`:`inset(0 ${100*(1-wipe)}% 0 0)`;
-  return <AbsoluteFill style={{overflow:'hidden',color:'white',background:dark,fontFamily:'Segoe UI, Arial, sans-serif',clipPath:index>0&&wipe<1?shade:undefined}}>
-    <AbsoluteFill style={{background:`radial-gradient(ellipse at ${48+11*Math.sin(f/57)}% 46%, ${hue} 0%, #1b2a50 40%, #10182e 80%)`}}/>
-    <AbsoluteFill style={{backgroundImage:'radial-gradient(#a7bcff3f 1px, transparent 1px)',backgroundSize:'23px 23px',backgroundPosition:`${f*.57}px ${f*.31}px`,opacity:.51}}/>
-    <div style={{position:'absolute',left:62,top:31,fontSize:15,color:'#c4d1ff',letterSpacing:2,fontWeight:790}}>{chapter.label}　·　360 PLUS QA</div>
-    <div style={{position:'absolute',right:62,top:32,fontSize:13,color:'#c4d1ff'}}>MINH HỌA QUY TRÌNH</div>
-    <div style={{position:'absolute',left:61,top:59,fontSize:51,letterSpacing:-1.1,fontWeight:870,maxWidth:1160,transform:`translateY(${22*(1-title)}px)`,clipPath:`inset(0 0 ${100*(1-title)}% 0)`}}>{chapter.title}</div>
+  const land=spring({frame:f,fps:trainingFps,config:{damping:20,stiffness:140}});
+  return <AbsoluteFill style={{overflow:'hidden',color:navy,background:palette[chapter.mode],fontFamily:'Segoe UI, Arial, sans-serif',opacity:index>0?wipe:1,transform:index>0&&wipe<1?`translateY(${19*(1-wipe)}px)`:undefined}}>
+    <AbsoluteFill style={{background:`radial-gradient(ellipse at ${51+10*Math.sin(f/67)}% 42%, #ffffff 0%, ${palette[chapter.mode]} 60%, ${palette[chapter.mode]} 100%)`}}/>
+    <AbsoluteFill style={{backgroundImage:'radial-gradient(#9caed942 1px, transparent 1px)',backgroundSize:'26px 26px',backgroundPosition:`${f*.45}px ${f*.25}px`,opacity:.42}}/>
+    <div style={{position:'absolute',left:62,top:28,fontSize:14,color:'white',background:navy,padding:'7px 13px',borderRadius:22,letterSpacing:1.25,fontWeight:790}}>{chapter.label}　·　360 PLUS QA</div>
+    <div style={{position:'absolute',right:62,top:31,fontSize:13,color:gray}}>MINH HỌA QUY TRÌNH</div>
+    <div style={{position:'absolute',left:61,top:63,fontSize:49,letterSpacing:-1.05,fontWeight:870,maxWidth:1100,transform:`translateY(${19*(1-title)}px)`,opacity:title}}>{chapter.title}</div>
+    <div style={{position:'absolute',right:74,top:62,width:67,height:67,borderRadius:20,display:'grid',placeItems:'center',background:accents[chapter.mode],boxShadow:'0 6px 17px #17284b21',transform:`translateY(${-21*(1-land)+3*Math.sin(f/30)}px) rotate(${-7+7*land}deg) scale(${.72+.28*land})`}}>
+      <Icon name={iconsFor[chapter.mode]} size={37}/>
+    </div>
     <TrainingMap chapter={chapter} f={f}/>
     <div style={{position:'absolute',left:62,top:chapter.label.startsWith('TRAINING')?177:164,width:1156,height:469}}>
       {chapter.beats.map((beat,i)=>{
@@ -253,8 +266,7 @@ function Chapter({chapter,duration,index,hasNext}){
         </Sequence>;
       })}
     </div>
-    <div style={{position:'absolute',left:62,right:62,bottom:32,height:4,borderRadius:20,background:'#b7c8ff40'}}><div style={{height:'100%',borderRadius:20,width:`${100*Math.min(1,(f+1)/duration)}%`,background:accents[chapter.mode]}}/></div>
-    {index>0&&wipe<1&&<div style={{position:'absolute',left:direction?mix(1280,0,wipe):mix(0,1280,wipe)-8,top:0,bottom:0,width:8,background:accents[chapter.mode],boxShadow:'0 0 16px '+accents[chapter.mode]}}/>}
+    <div style={{position:'absolute',left:62,right:62,bottom:28,height:4,borderRadius:20,background:'#c7d1e8'}}><div style={{height:'100%',borderRadius:20,width:`${100*Math.min(1,(f+1)/duration)}%`,background:blue}}/></div>
   </AbsoluteFill>;
 }
 
