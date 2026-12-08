@@ -56,4 +56,4 @@ Xuất hình trong Remotion rồi ghép nguyên luồng AAC từ bản gốc đ�
     .\narrate-edge.ps1 -Synthesize
     .\narrate-edge.ps1
 
-Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. Bước sau ghép lời theo thời lượng từng cảnh, trộn nhạc và chép nguyên luồng hình của bản Remotion vào `Reports/360Plus_AI_QA_Thu_Remotion_EdgeTTS.mp4`.
+Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. Bước sau ghép lời theo thời lượng từng cảnh, trộn nhạc và chép nguyên luồng hình của bản Remotion vào `Reports/360Plus_AI_QA_Thu_Remotion_EdgeTTS_Smooth.mp4`. Bản này thu ngắn khoảng nghỉ giữa các đoạn Việt/Anh, thêm fade biên 4 ms và cân âm lượng “Spec Pack”, “test case” với lời dẫn liền kề.

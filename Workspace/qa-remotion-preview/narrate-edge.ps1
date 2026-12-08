@@ -1,6 +1,7 @@
 param(
     [switch]$Synthesize,
-    [string]$Voice = 'en-US-EmmaMultilingualNeural'
+    [string]$Voice = 'en-US-EmmaMultilingualNeural',
+    [string]$OutputName = '360Plus_AI_QA_Thu_Remotion_EdgeTTS_Smooth.mp4'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -61,11 +62,24 @@ for ($i = 0; $i -lt $scenes.Count; $i++) {
     $scene = '{0:00}' -f ($i+1)
     $seconds = [int]$scenes[$i][0]
     $parts = @(Get-ChildItem -LiteralPath $work -Filter "$scene-*.mp3" | Sort-Object Name)
-    $expected = @([regex]::Split($scenes[$i][-1], $pattern) | Where-Object { $_ -match '\p{L}' }).Count
-    if ($parts.Count -ne $expected) { throw "Expected $expected voice files for scene $scene." }
-    $joinedParts = foreach ($part in $parts) {
+    $fragments = @([regex]::Split($scenes[$i][-1], $pattern) | Where-Object { $_ -match '\p{L}' })
+    if ($parts.Count -ne $fragments.Count) { throw "Expected $($fragments.Count) voice files for scene $scene." }
+    $joinedParts = for ($j = 0; $j -lt $parts.Count; $j++) {
+        $part = $parts[$j]
         $wav = Join-Path $work ($part.BaseName + '.wav')
-        Invoke-Media -i $part.FullName -af 'silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB:start_silence=0.035,areverse,silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB:start_silence=0.055,areverse,apad=pad_dur=0.045' -ar 48000 -ac 1 '-c:a' pcm_s16le $wav
+        $filter = 'silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB'
+        if ($parts.Count -gt 1) {
+            $term = $fragments[$j].Trim()
+            $gain = switch ($term) {
+                'test case' { '1.5dB' }
+                'Spec Pack' { '1dB' }
+                default { '0dB' }
+            }
+            $filter += ":start_silence=0.018,afade=t=in:d=0.004,areverse,silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB:start_silence=0.022,afade=t=in:d=0.004,areverse,volume=$gain,apad=pad_dur=0.016"
+        } else {
+            $filter += ':start_silence=0.035,areverse,silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB:start_silence=0.055,areverse,apad=pad_dur=0.045'
+        }
+        Invoke-Media -i $part.FullName -af $filter -ar 48000 -ac 1 '-c:a' pcm_s16le $wav
         $wav
     }
     $list = Join-Path $work "$scene-parts.txt"
@@ -87,5 +101,5 @@ Write-ConcatFile $timeline $rendered
 $narration = Join-Path $work 'narration.wav'
 Invoke-Media -f concat -safe 0 -i $timeline '-c:a' copy $narration
 $picture = Join-Path $root 'Reports/360Plus_AI_QA_Thu_Remotion_Full.mp4'
-$output = Join-Path $root 'Reports/360Plus_AI_QA_Thu_Remotion_EdgeTTS.mp4'
+$output = Join-Path (Join-Path $root 'Reports') $OutputName
 Invoke-Media -i $picture -i $narration -i (Join-Path $media 'music.wav') -filter_complex '[1:a][2:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=0:latency=1[a]' -map '0:v:0' -map '[a]' '-c:v' copy '-c:a' aac '-b:a' 192k -movflags +faststart $output
