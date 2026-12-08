@@ -103,3 +103,24 @@ Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. B�
 Ghép ba lượt nhạc nền gốc bằng chuyển tiếp 3 giây, chép nguyên luồng hình từ Remotion:
 
     ffmpeg -i out/qa-training-five-picture.mp4 -i ../thu_video_media/music.wav -filter_complex "[1:a]asplit=3[a][b][c];[a][b]acrossfade=d=3[ab];[ab][c]acrossfade=d=3,atrim=duration=300,volume=13dB,afade=t=in:d=0.5,afade=t=out:st=297:d=3[m]" -map 0:v:0 -map "[m]" -c:v copy -c:a aac -b:a 160k -t 300 -movflags +faststart ../../Reports/360Plus_QA_AI_Training_5Min.mp4
+
+### Bản nâng cấp chuyển động
+
+Giữ 300 giây, 13 chương và 41 nhịp nội dung. Composition hiện hành dùng cảnh chồng 16 khung khi chuyển chương, thẻ đi theo hai hướng luân phiên, đường quét theo màu cảnh, và chữ tiêu đề mở dần. Trong giao diện có vùng chọn chạy qua từng dòng, thao tác chuyển tệp Spec Pack, trạng thái AI đang đọc nguồn, phản hồi nhấp chuột và chỉ báo từ ngày đầu tới tuần 3. Không thêm giọng đọc. Âm hiệu tự tạo nhấn nhẹ vào điểm cắt và thao tác.
+
+    npx remotion render src/index.jsx QATraining out/qa-training-motion-picture.mp4 --codec=h264
+    node make-training-cues.mjs
+    ffmpeg -i out/qa-training-bed.m4a -i out/qa-training-cues.wav -filter_complex "[0:a][1:a]amix=duration=first:normalize=0[a]" -map "[a]" -c:a aac -b:a 160k out/qa-training-motion-bed.m4a
+    ffmpeg -i out/qa-training-motion-picture.mp4 -i out/qa-training-motion-bed.m4a -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart ../../Reports/360Plus_QA_AI_Training_5Min_Motion.mp4
+
+`out/qa-training-bed.m4a` là nhạc nền 300 giây từ lệnh ghép ba lượt nhạc ở mục trên, xuất riêng luồng `[m]`. Bản 5 phút lần đầu dùng nguồn ở commit `37ea1b5`.
+
+### Format dùng lại cho video QA
+
+Tham chiếu người dùng chọn là kênh [@eevasapp trên TikTok](https://www.tiktok.com/@eevasapp). Chưa xem được clip từ kênh trong công cụ web, nên các quy tắc dưới đây là format tạm đang dùng cho video QA, chưa phải kết quả phân tích clip đó.
+
+- Mở câu chuyện bằng công việc cụ thể. Đưa giao diện hoặc kết quả lên hình ngay khi nhắc đến; tiêu đề chỉ nêu việc người xem sắp thấy.
+- Một nhịp kể một thao tác. Ví dụ: tệp di chuyển vào vùng đính kèm, con trỏ chọn một dòng, ô kết quả đổi trạng thái. Nhãn chỉ tên thao tác; cho giao diện đủ thời gian để đọc.
+- Đổi màn hình bằng chuyển động có hướng. Giữ lớp hình cũ tới khi lớp mới đã hiện. Dùng nhấn phóng nhẹ để dẫn mắt; dành đường quét cho chỗ đổi chương.
+- Giữ thước tiến độ khi cần nối nhiều cảnh. Với training, làm rõ Ngày đầu → Mỗi ngày → Tuần 1 → Tuần 2 → Tuần 3.
+- Âm thanh thao tác chỉ nhấn ở các điểm chính, đặt dưới nhạc nền. Giữ nguyên trạng thái chờ chọn giọng đọc cho bản này.
