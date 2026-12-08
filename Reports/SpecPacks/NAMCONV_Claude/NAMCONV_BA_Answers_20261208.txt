@@ -1,0 +1,264 @@
+﻿
+NAMCONV: 19 câu hỏi cần BA / Product / Dev quyết định
+Ngày 2026-12-07. Nguồn: NAMCONV_B10_Reconciliation_20261207.md và NAMCONV_Open_Questions.md. Workbook hiện tại: Naming_Convention_Test_Cases_NAMCONV_B09_Partial.xlsx (1.577 case, chưa chạy case nào, chưa phát hành).
+"Quan sát" chỉ là điều QA thấy trên build đã probe, không phải yêu cầu đã duyệt. Cột "Case" là số case bị chặn hoặc phụ thuộc, tính theo danh sách trong Open Questions.
+Các câu hỏi không có đề xuất kèm theo: QA không tự đoán Expected.
+Ưu tiên cao: ảnh hưởng nhiều case
+Q
+ | Câu hỏi
+ | Quan sát
+ | Case
+ | Cần
+ | Q-031
+ | Create và Edit map element có ở loại nào, từ entry nào (Manage, Project, Subsite, Main Map, Control Panel)?
+ | Geofence Create/Edit thấy ở Manage, Project, Subsite. Main Map Edit chỉ thấy toolbar, chưa thấy editor/popup/Control Panel.
+ | 640 (301–940)
+ | Product/Dev: bảng loại x entry hỗ trợ
+ | Q-023
+ | Quy tắc đặt tên cho bản ghi Active và Archived sau khi Archive Move
+ | Một lần Manage Smartphone Archive Move: ID gốc Active ở đích, ID mới Archived ở nguồn sau reload. Quy tắc tên chưa rõ, các chế độ khác chưa thấy.
+ | 290
+ | BA/Product: tên của bản Active và bản Archived
+ | Q-028
+ | Map Move có ở loại thiết bị nào và đặt tên ra sao?
+ | On/Off uniqueness đã chấp nhận (CLAR-NAMCONV-040). Entry, quyền, archive chưa rõ.
+ | 204
+ | Product/Dev: entry và loại thiết bị hỗ trợ
+ | Q-029
+ | Dashboard Move có tương đương Manage Move về đặt tên và validation không?
+ | Thấy Move từ Manage Device và từ widget Actions Menu, chỉ xem preview, đã hủy. Chưa Save, chưa thử loại khác.
+ | 195
+ | Product/Dev: tương đương hay khác, loại hỗ trợ
+ | Q-018
+ | Sửa tên map element sang tên đang dùng khi Unique Map On: kỳ vọng là gì?
+ | Server trả 400 nhưng UI không báo lỗi và hiện như đã lưu (bug 164128). Sau reload tên về giá trị cũ. Yêu cầu hiện giữ: chặn phía client và báo "The Name is already in use."
+ | 157 tham chiếu
+ | BA/Product: xác nhận thông báo và nơi hiển thị; Dev: tình trạng bug
+ | Q-036
+ | Giá trị Part rỗng hoặc không có thì xử lý và dùng dấu phân cách thế nào?
+ | Target None: preview không thêm dấu phân cách thừa (Manage Smartphone, không Archive). Trường hợp khác chưa thấy.
+ | 137
+ | BA/Product
+ | Q-038
+ | Rename kết hợp uniqueness với tên trùng do tự sinh hoặc nhập tay: kết quả?
+ | Chỉ thấy Manage Smartphone không Archive. Reload, Archive, entry khác chưa thấy.
+ | 137
+ | BA/Product + Dev
+ | Q-037
+ | Bulk Move đặt tên thế nào khi Rename On hoặc Off?
+ | Camera và Smartphone không Archive giữ nguyên tên. Smartphone Archive, Rename On, Unique Off giữ tên. Tổ hợp khác chưa thấy.
+ | 134
+ | BA/Product
+ | Q-030
+ | Sửa Device Name có sẵn và lưu được ở Site, Subsite, Team, Project cho loại nào?
+ | Smartphone thấy ở Site, Subsite, Team, Project (Project mới thấy entry). Duplicate On thấy ở Site, Subsite. Loại khác, vai trò khác chưa thấy.
+ | 72
+ | Product/Dev: ma trận loại x scope
+ | Ưu tiên trung bình: một nhóm nhỏ case
+Q
+ | Câu hỏi
+ | Quan sát
+ | Case
+ | Cần
+ | Q-033
+ | Danh sách, tìm kiếm và nhãn map hiển thị tên trùng ra sao?
+ | Đã thấy Control Panel, Smart Search, Manage, Subsite theo scope hẹp. Phạm vi tìm kiếm và nhãn map chưa rõ.
+ | 10 (945–954)
+ | BA/Product
+ | Q-024
+ | Danh sách và export tên thiết bị: trường nào, làm mới khi nào?
+ | Team Smartphone: ID và tên đúng sau Move và reload. File export thật chưa kiểm tra.
+ | 4 (095–098)
+ | BA/Product: schema, định dạng; QA lead: cho phép tải file
+ | Q-026
+ | Alert và report cũ giữ tên cũ (snapshot) hay theo tên hiện tại?
+ | Chưa có probe.
+ | 4 (101–104)
+ | BA/Product
+ | Q-034
+ | Rules, Reports, Audit: tên và snapshot hoạt động thế nào?
+ | Chưa có probe.
+ | 4 (955–958)
+ | BA/Product
+ | Q-032
+ | Annotation có tên sửa được và áp dụng uniqueness không?
+ | Chưa có probe.
+ | 4 (941–944)
+ | BA/Product
+ | Q-025
+ | Smart Search và nhãn Map cập nhật khi nào, và tên cũ còn tìm được không?
+ | Chưa có probe.
+ | 2 (099–100)
+ | BA/Product
+ | Ưu tiên thấp: từng case riêng
+Q
+ | Câu hỏi
+ | Quan sát
+ | Case
+ | Cần
+ | Q-013
+ | Thông báo trùng tên chuẩn là gì?
+ | New Tracker: "Device Name is already in use."; New Camera và Move: "The Device Name is already in use."; Route: "The Name is already in use."; Device Details và New POI chỉ tô đỏ, không có câu.
+ | 1 (062)
+ | BA/Product + Dev: chuẩn câu và vị trí
+ | Q-039
+ | Khi Unique Device Names On, so sánh tên có bỏ qua hoa thường và cắt khoảng trắng hai đầu không?
+ | New Tracker bị từ chối trên build 1240. CLAR-NAMCONV-039/040 chưa nói rõ chuẩn hóa.
+ | 1 (039)
+ | BA/Dev
+ | Q-019
+ | Khi Save settings thất bại thì báo lỗi gì và form ở trạng thái nào?
+ | Chưa có probe lỗi server.
+ | 1 (030)
+ | BA/Dev: phản hồi và cách tạo lỗi an toàn
+ | Q-022
+ | Baseline responsive và spacing đã duyệt là gì?
+ | Chưa có baseline.
+ | 1 (066)
+ | Product/Design
+ | Cần QA lead (không phải BA)
+Chọn fixture an toàn cho Move, Bulk, Archive và giá trị Part rỗng.
+Cho phép tải file export nếu cần kiểm tra Q-024 và Q-034.
+Camera 23331: lệnh xóa đã gửi nhưng chưa xác minh trực tiếp trạng thái Deleted.
+Ngoài phạm vi
+Q-021, Q-027, Q-035 và 9 case role đã loại khỏi phạm vi (chỉ Admin). ID 105/106, 299/300, 959/960, 1443/1444 không tồn tại theo đúng quyết định đó.
+Answer:
+Q-031: 
+Create (Annotation không có menu Create ở Manage)
+Entry
+ | Geofence
+ | POI
+ | Route
+ | Overlay
+ | Manage > Map Elements > New
+ | Có trong menu (build 1250)
+ | Có trong menu; tạo thật trên v40
+ | Có trong menu
+ | Có trong menu, mở New Overlay (Cancel, chưa Save)
+ | Project > Map Elements
+ | Đã tạo thật (57708, 57711)
+ | Có trong menu
+ | Đã tạo thật (P-R4d)
+ | Có trong menu
+ | Subsite > Map Elements
+ | Đã tạo thật (57713, 57714)
+ | Có trong menu
+ | Đã tạo thật (P-R4d)
+ | Có trong menu
+ | Main Map, chuột phải > Create Map Element
+ | Có probe, chưa rõ chi tiết
+ | Có option tạo POI
+ | Đã tạo thật (B24, P-R4d)
+ | Ko có option trong entry này
+ | Control Panel
+ | Có option bên thanh trái menu map 
+ | Có option bên thanh trái menu map 
+ | Có option bên thanh trái menu map 
+ | Không có
+ | Menu chuột phải trên Main Map còn có các mục khác như Chat from Map, New Bookmark, New Emitter Location.
+Annotation đi qua Main Map > Annotate: chọn Project/Subsite, bấm Start Annotating, rồi vẽ. Chưa thấy ô Name và chưa Save (Q-032 OPEN).
+Edit
+Entry
+ | Đã quan sát
+ | Manage > Map Elements > bấm tên (Overview)
+ | Geofence, Route (U26, Overview có Cancel/Save). POI Details sửa tên đc và có Cancel/Save. Overlay Details sửa tên đc và có Cancel/Save
+ | Project > Map Elements > tên (Overview)
+ | Geofence (P-19), Route, POI Details sửa tên đc và có Cancel/Save. Overlay Details sửa tên đc và có Cancel/Save
+ | Subsite > Map Elements > tên (Overview)
+ | Geofence (P-11/12), Route, POI Details sửa tên đc và có Cancel/Save. Overlay Details sửa tên đc và có Cancel/Save
+ | Main Map: nút Edit mode, hoặc bấm element rồi Edit trong popup
+ | Route (wizard Edit Route, U25). Geofence và POI chỉ edit đc vị trí trên map. Muốn edit details phải click vô marker pop-up
+ | Control Panel (Filter > team > project > Map Elements)
+ | Route: Filter > end marker > Edit Details (P-R4b). Các dòng trong cây có Jump. Control Panel chủ yếu để hiển thị và lọc, không có Create.
+ | Giải thích thêm:
+Annotation: ko đc sửa tên và mỗi subsite/project chỉ tồn tạo 1 annotation duy nhất
+Q-023:
+Bản ghi
+ | Vị trí
+ | Trạng thái
+ | Tên
+ | ID gốc (143344)
+ | Destination
+ | Active
+ | Tên mới, tức tên nhập trong bước Access. Ở lần probe này là tên nhập tay AI_QA_TEST_NAMR12_ACTIVE.
+ | ID mới (143345)
+ | Source
+ | Archived
+ | Archive Name, mặc định <tên cũ> - Archived yyyy/MM/dd (ví dụ AI_QA_TEST_NAMR12_A - Archived 2026/12/03).
+ | Q-028
+Expected đã thống nhất (QA lead)
+CLAR-DEVSET-R49: áp Expected của Camera cho Smartphone, Smartwatch, Tracker. Đây là Expected để viết case, chưa phải kết quả chạy; 6 tổ hợp (3 loại × On/Off) vẫn NOT TESTED.
+CLAR-NAMCONV-039/040: Map Move dùng cùng quy tắc Unique On/Off với Move thường. Unique On thì chặn tên trùng, Unique Off thì cho trùng
+Q-029 
+Giống nhau
+Q-018
+Kì vọng là show error message “The Name is already in use.”
+Q-036
+Lấy kết quả quan sát làm expect
+Q-038
+Rename
+ | Unique Device
+ | Cách đặt tên
+ | Kết quả
+ | Nguồn
+ | On
+ | On
+ | Tự sinh trùng thiết bị Active (141125)
+ | Save bị khoá. Sau blur hiện "The Device Name is already in use."
+ | P-NAM13-2
+ | On
+ | Off
+ | Tự sinh trùng (cùng ca)
+ | Save vẫn bật và Save xong. List hiện 143346 và 141125 cùng tên, cùng destination, đều Active.
+ | P-NAM13-3
+ | Off
+ | On
+ | Nhập tay trùng Camera Active ở destination
+ | "The Device Name is already in use.", Save bị khoá. Đổi lại tên không trùng thì Save được; sau reload ID 143354 Active ở destination với tên gốc.
+ | P-NAM-20261204 (Rename Off)
+ | Off
+ | Off
+ | Nhập tay trùng Camera Active ở destination
+ | Save vẫn bật. Sau reload Smartphone 143356 và Camera 23152 và 23153 cùng tên, cùng destination, đều Active.
+ | P-NAM-20261203 (Rename Off, Unique Off)
+ | On
+ | On
+ | Nhập tay trùng Camera 23325
+ | Báo trùng, Save bị khoá.
+ | Probe Q36–Q38
+ | Q-037
+Rename
+ | Unique
+ | Loại / Archive
+ | Kết quả
+ | Nguồn
+ | On
+ | On
+ | 2 Camera (23325, 23326), không archive
+ | Sau Save, cả hai ID vẫn Active, giữ tên gốc, chỉ đổi destination. Tên không tự sinh lại theo Parts.
+ | P-NAM-20261203 (Q37)
+ | Off
+ | On
+ | Cùng 2 Camera, Move ngược về source
+ | Giữ tên, project về source.
+ | P-NAM-20261203 (Q37)
+ | Off
+ | On
+ | 2 Smartphone (143709, 143710), không archive
+ | Sau Save và reload, cả hai Active ở destination với tên gốc.
+ | P-NAM-20261204
+ | On
+ | On
+ | 2 Smartphone (143347, 143348), có archive
+ | Save bị khoá sau khi destination load, không có giải thích. Nguyên nhân chưa xác định.
+ | P-NAM14
+ | On
+ | Off
+ | Cùng 2 Smartphone, có archive, Target None
+ | Save được. ID gốc Active ở destination với tên gốc. ID mới 143349 và 143350 Archived ở source, tên = tên gốc + - Archived 2026/12/03.
+ | P-NAM14
+ | Với Rename On, bulk không sinh lại tên theo Parts, khác single Move (single Move có ô Device Name sinh theo Parts). Tức Rename On không có tác dụng trong Bulk Move, ít nhất trong các ca đã chạy.
+Tên Archived của bulk khớp mẫu mặc định đã thấy ở single Move: <tên> - Archived yyyy/MM/dd.
+Q-030
+Lấy kết quả quan sát, và áp dụng tương tự cho những vị trí khác
+
