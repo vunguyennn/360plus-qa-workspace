@@ -102,11 +102,11 @@ function Chat({data,f}){
   const transfer=tween(f,12,42), type=tween(f,project?26:13,project?64:50), submit=tween(f,65,87);
   const focus=focusMotion(f,70,113);
   return <>
-    <App title={app} tag="HỘI THOẠI MINH HỌA" x={45} y={7} w={687} h={354} style={{transform:`translateX(${-9*focus}px) scale(${1+.09*focus})`,transformOrigin:'39% 42%',zIndex:2}}>
-      <div style={{display:'flex',alignItems:'center',gap:11,margin:'18px 22px',fontWeight:820}}><Icon name="chat" size={28}/><span>{app==='QA Academy'?'QA mới':'QA 360 Plus'}</span></div>
-      <div style={{margin:'0 23px 17px 84px',minHeight:85,borderRadius:17,padding:'17px 20px',background:blueLight,lineHeight:1.35,fontSize:23,fontWeight:700}}>{prompt.slice(0,Math.ceil(prompt.length*type))}<span style={{opacity:Math.floor(f/6)%2&&submit<1?1:0}}>▏</span></div>
-      <div style={{margin:'0 25px',padding:'12px 17px',background:mint,borderRadius:13,opacity:tween(f,50,63),transform:`translateY(${12*(1-submit)}px)`}}>
-        <strong>{project?'AI':'AI Mentor'}</strong>　{submit<.8?`Đang đọc nguồn${'.'.repeat(1+Math.floor(f/5)%3)}`:project?'Phản hồi theo Spec Pack':'Gợi ý cách bắt đầu'}
+    <App title="ChatGPT" tag="GIAO DIỆN MINH HỌA" x={45} y={7} w={687} h={354} style={{transform:`translateX(${-9*focus}px) scale(${1+.09*focus})`,transformOrigin:'39% 42%',zIndex:2}}>
+      <div style={{display:'flex',alignItems:'center',gap:11,margin:'14px 22px',fontWeight:820}}><span style={{background:'#202123',color:'white',borderRadius:30,padding:'6px 9px'}}>✳</span><span>ChatGPT　›　{project?'Project Test Case':'QA Academy'}</span></div>
+      <div style={{margin:'0 23px 17px 84px',minHeight:85,borderRadius:17,padding:'17px 20px',background:'#f1f1f1',lineHeight:1.35,fontSize:23,fontWeight:700}}>{prompt.slice(0,Math.ceil(prompt.length*type))}<span style={{opacity:Math.floor(f/6)%2&&submit<1?1:0}}>▏</span></div>
+      <div style={{margin:'0 25px',padding:'12px 17px',background:'#fff',border:'1px solid #ececec',borderRadius:13,opacity:tween(f,50,63),transform:`translateY(${12*(1-submit)}px)`}}>
+        <strong>✳ ChatGPT</strong>　{submit<.8?`Đang đọc nguồn${'.'.repeat(1+Math.floor(f/5)%3)}`:project?'Bộ test case và câu hỏi cần làm rõ':'Gợi ý kèm nguồn tham khảo'}
       </div>
       <Cursor x={mix(474,628,submit)} y={207}/>
       <Impact x={628} y={207} f={f} at={69}/>

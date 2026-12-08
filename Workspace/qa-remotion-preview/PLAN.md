@@ -149,3 +149,6 @@ Lưu MP3 giọng Lan mã 450 theo thứ tự từ `out/lan-training/01.mp3` đ�
     .\mix-training-lan.ps1
 
 Lệnh lấy nguyên luồng hình H.264 từ bản Eevas và dùng chính nhạc nền kèm âm hiệu của bản đó. Nhạc giảm nhẹ khi có lời đọc. Giọng giữ cao độ khi chỉnh nhịp cho vừa mốc chương.
+
+### Bản chỉnh Project ChatGPT và giọng HoaiMy
+Composition `QATraining` minh họa Project ChatGPT, rule test case, Spec Pack, bộ case cho automation và câu hỏi mở. Lời chương 03 trong `training-lan-script.mjs` được thu tại TTSFree bằng HoaiMy; 12 chương còn lại dùng Lan. Render hình ra `out/qa-training-chatgpt-picture.mp4`, ghép âm thanh bản Eevas vào `out/qa-training-chatgpt-bed.mp4`, sau đó chạy `mix-training-chatgpt.ps1`. Bản xuất `Reports/360Plus_QA_AI_Training_5Min_ChatGPT.mp4`; bản Lan cũ giữ nguyên. Chưa kiểm chứng phát âm bằng nghe.

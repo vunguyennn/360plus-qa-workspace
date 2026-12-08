@@ -13,9 +13,9 @@ const paragraphs = [
     'Case còn đúng thì giữ. Case thiếu thì bổ sung. Khi quy tắc thay đổi, team tìm lại các case chịu ảnh hưởng để cập nhật.',
   ],
   [
-    'Trước khi nhờ AI viết, QA gom yêu cầu, giao diện và các quy tắc đã xác nhận vào một Spec Pack cho Alert Center.',
-    'Khi gửi Spec Pack vào Project, QA nêu rõ phạm vi cần viết. AI soạn test case và ghi nguồn cho từng kết quả mong đợi để mình kiểm tra lại.',
-    'Nếu tài liệu thiếu, AI ghi lại câu hỏi mở. Những dòng đó được giữ riêng để QA tìm căn cứ hoặc hỏi người phụ trách.',
+    'QA tạo Project trong ChatGPT, gắn rule viết test case của team và chuẩn bị Spec Pack cho Alert Center.',
+    'QA gửi Spec Pack và phạm vi. AI viết bộ test case theo quy chuẩn, có bước, kỳ vọng và nguồn, để team automation sử dụng sau khi duyệt.',
+    'Viết xong, nếu Spec Pack còn thiếu, AI hỏi lại những điểm cần làm rõ. QA xác nhận rồi cập nhật bộ case.',
   ],
   [
     'Khi bản nháp lên bảng, QA dò từng bước và kết quả mong đợi với Spec Pack. Luồng mở chi tiết và kết quả lọc có nguồn để đối chiếu.',

@@ -10,10 +10,10 @@ export const trainingChapters = [
     ['Chọn một tính năng làm ví dụ',['Alert Center','Hạng mục','QA sẽ rà'],['Luồng chính','Mở cảnh báo','Chi tiết cảnh báo'],['Bộ lọc','Loại cảnh báo','Kết quả lọc'],['Quyền','Tài khoản','Màn hình liên quan']],
     ['Vừa xây mới, vừa cập nhật',['Phạm vi','Hành động','Đầu ra'],['Case có sẵn','Đối chiếu lại','Giữ hoặc sửa'],['Case còn thiếu','Tạo bản nháp','Đưa vào review'],['Quy tắc thay đổi','Tìm case liên quan','Cập nhật']],
   ]},
-  {start:43, label:'TEST CASE / SPEC PACK', title:'QA gom nguồn, AI soạn bản nháp', mode:'chat', beats:[
-    ['Gom tài liệu trước','Project AI','Tài liệu cho Alert Center',['Yêu cầu','Giao diện','Quy tắc']],
-    ['Ghi rõ phạm vi trong yêu cầu','Project AI','Tạo test case cho phạm vi đã chốt. Ghi rõ nguồn.',['Spec Pack · Alert Center']],
-    ['Yêu cầu đánh dấu điểm chưa rõ','Project AI','Nếu tài liệu thiếu, hãy ghi câu hỏi để QA xác nhận.',['Gắn nguồn cho từng kỳ vọng','Đánh dấu câu hỏi mở']],
+  {start:43, label:'TEST CASE / SPEC PACK', title:'Tạo Project và gắn quy chuẩn', mode:'chat', beats:[
+    ['Tạo Project và gắn quy chuẩn','Project AI','Tạo Project test case, gắn rule của team.',['Project · Test Case','Rule · định dạng chuẩn','Spec Pack · Alert Center']],
+    ['Gửi Spec Pack và yêu cầu viết','Project AI','Viết bộ test case theo rule, ghi rõ nguồn.',['Steps · Expected Result','Nguồn · sẵn sàng review','Bàn giao team automation']],
+    ['AI hỏi lại sau khi viết','Project AI','Bản nháp đã xong. Cần làm rõ: Hủy giữ giá trị nào?',['Bộ test case theo chuẩn','Câu hỏi khi Spec Pack thiếu','QA xác nhận và cập nhật']],
   ]},
   {start:66, label:'TEST CASE / REVIEW', title:'QA kiểm tra từng kết quả mong đợi', mode:'grid', beats:[
     ['Rà bước thực hiện và nguồn',['ID','Expected Result','Source'],['ALT-01','Mở được chi tiết','Spec Pack §1'],['ALT-02','Kết quả đúng loại đã lọc','Spec Pack §2'],['ALT-03','Hủy trước khi lưu?','Chưa có căn cứ']],
