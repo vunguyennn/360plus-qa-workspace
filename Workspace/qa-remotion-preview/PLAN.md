@@ -48,3 +48,12 @@ Xuất hình trong Remotion rồi ghép nguyên luồng AAC từ bản gốc đ�
 
     npx remotion render src/index.jsx ThuFull out/thu-full-picture.mp4 --props=academy-footage.json --codec=h264 --muted
     ffmpeg -i out/thu-full-picture.mp4 -i ../../Reports/360Plus_AI_QA_Thu.mp4 -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart ../../Reports/360Plus_AI_QA_Thu_Remotion_Full.mp4
+
+## Lời đọc Edge TTS
+
+`narrate-edge.ps1` dùng cùng giọng nữ đa ngôn ngữ `en-US-EmmaMultilingualNeural` cho lời tiếng Việt và các đoạn tiếng Anh “Spec Pack”, “test case” và “Q A Academy”. Lời dẫn và mốc lấy từ `Workspace/thu_video_media/data.json`. Tệp nhạc nền riêng là `Workspace/thu_video_media/music.wav`.
+
+    .\narrate-edge.ps1 -Synthesize
+    .\narrate-edge.ps1
+
+Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. Bước sau ghép lời theo thời lượng từng cảnh, trộn nhạc và chép nguyên luồng hình của bản Remotion vào `Reports/360Plus_AI_QA_Thu_Remotion_EdgeTTS.mp4`.
