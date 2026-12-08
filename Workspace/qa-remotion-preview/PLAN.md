@@ -57,3 +57,17 @@ Xuất hình trong Remotion rồi ghép nguyên luồng AAC từ bản gốc đ�
     .\narrate-edge.ps1
 
 Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. Bước sau ghép lời theo thời lượng từng cảnh, trộn nhạc và chép nguyên luồng hình của bản Remotion vào `Reports/360Plus_AI_QA_Thu_Remotion_EdgeTTS_Smooth.mp4`. Bản này thu ngắn khoảng nghỉ giữa các đoạn Việt/Anh, thêm fade biên 4 ms và cân âm lượng “Spec Pack”, “test case” với lời dẫn liền kề.
+
+## Một câu chuyện QA dùng AI
+
+`QAStory` gộp hai luồng vào một video 71 giây để trình chiếu, ngang 1280×720, 30 fps. Nhân vật trong câu chuyện là QA. Mọi thao tác đều được minh họa bằng đồ họa dựng trong Remotion. Chuyển cảnh, tiến trình, thẻ, điểm nhấn cột và đường nối chuyển động theo frame. Bản duyệt dùng lời dẫn trên màn hình và nhạc nền, chờ chọn giọng đọc.
+
+| Mốc | Việc người xem nhìn thấy |
+|---|---|
+| 00:00–00:15 | Yêu cầu Alert Center đến, QA gom nguồn rồi đưa Spec Pack vào Project |
+| 00:15–00:34 | AI tạo bản nháp; QA đối chiếu một dòng case và đưa câu hỏi chưa rõ cho BA |
+| 00:34–00:52 | Hai tài khoản nhìn thấy khác nhau; QA trả lời quiz và AI góp ý |
+| 00:52–01:11 | QA xác minh, duyệt; đề xuất thử tạo case và onboarding trên một tính năng |
+
+    npx remotion render src/index.jsx QAStory out/qa-story-picture.mp4 --codec=h264
+    ffmpeg -i out/qa-story-picture.mp4 -i ../thu_video_media/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "volume=13dB,afade=t=in:d=0.5,afade=t=out:st=69:d=2" -c:a aac -b:a 160k -t 71 -movflags +faststart ../../Reports/360Plus_QA_AI_Story_Motion.mp4
