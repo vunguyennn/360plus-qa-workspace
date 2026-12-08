@@ -23,3 +23,28 @@ Nếu Chrome cài sẵn không kết nối được với renderer, dùng trình
 Để dùng màn hình thật, lưu hai clip đã cắt vào public/test-case.mp4 và public/workbook.mp4. Tạo footage.json chứa {"footage":"test-case.mp4","workbookFootage":"workbook.mp4"} và truyền --props=footage.json khi render. Cảnh Project cần ít nhất 4 giây, workbook cần ít nhất 5,4 giây. Hai cảnh được tắt tiếng để giữ nguyên lời đọc và nhạc.
 
 Kiểm tra khung đầu, điểm chuyển và vùng zoom. Giải mã toàn bộ MP4 và xác nhận đúng thời lượng, có cả hình và tiếng.
+
+## Video đầy đủ
+
+Composition `ThuFull` dựng 122 giây hình ảnh ở 1280×720, 30 fps. Các mốc theo bản thu gốc:
+
+| Thời gian | Cảnh |
+|---|---|
+| 00:00–00:20 | Thư nhận yêu cầu mới và gom nguồn vào Spec Pack |
+| 00:20–00:32 | Mẫu đã duyệt: Project và workbook Rev06 |
+| 00:32–00:59 | Đối chiếu test case và xác nhận trường hợp Hủy |
+| 00:59–01:09 | Thư vào QA Academy |
+| 01:09–01:23 | Cảnh quay bài học Collects: câu hỏi, ví dụ và tài liệu |
+| 01:23–01:35 | Cảnh quay quiz về Download và phản hồi của AI Mentor |
+| 01:35–02:02 | QA review và đề xuất thử trên một feature |
+
+Hai clip đã cắt nằm ở `public/academy-collects.mp4` (14 giây) và `public/academy-quiz.mp4` (12 giây). Nguồn là bản ghi LICEcap của vùng nội dung chat. Tệp `academy-footage.json` trỏ tới hai clip. Các tệp media cục bộ trong `public/` được loại khỏi Git.
+
+Tại thư mục dự án, chuẩn bị âm thanh dùng khi xem trong Remotion Studio:
+
+    ffmpeg -i ../../Reports/360Plus_AI_QA_Thu.mp4 -vn -c:a pcm_s16le public/full-mix.wav
+
+Xuất hình trong Remotion rồi ghép nguyên luồng AAC từ bản gốc để giữ đúng giọng đọc và nhạc nền:
+
+    npx remotion render src/index.jsx ThuFull out/thu-full-picture.mp4 --props=academy-footage.json --codec=h264 --muted
+    ffmpeg -i out/thu-full-picture.mp4 -i ../../Reports/360Plus_AI_QA_Thu.mp4 -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart ../../Reports/360Plus_AI_QA_Thu_Remotion_Full.mp4
