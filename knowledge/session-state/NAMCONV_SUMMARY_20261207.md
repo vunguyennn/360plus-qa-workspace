@@ -1,4 +1,4 @@
-# NAMCONV summary (replaces reading NAMCONV_2026-12-07.md, 145 KB; read that only to look up one detail with grep)
+﻿# NAMCONV summary (replaces reading NAMCONV_2026-12-07.md, 145 KB; read that only to look up one detail with grep)
 
 Written 2026-12-07 by Claude. Source: NAMCONV_2026-12-07.md entries (Codex sessions 1-4).
 
@@ -34,4 +34,8 @@ Cases inside R3/R4/R5 groups are matrix variants of a few templates: read one ca
 - B09 | Naming_Convention_Test_Cases_NAMCONV_B09_Partial.xlsx | SHA-256 1F8BEB3879E036EF11178696898B57EC2B35430C5FA02F706DD2FEC9FE3EF510 | validator 39/39, 1577 cases, 101 groups; TC-1301-1440 and 1441-1586 Steps updated (284; 1443/1444 absent), Rename, Bulk Move, edge-value and uniqueness guards; other ZIP parts and cells unchanged. Next action: B10 reconcile Spec Pack/evidence, open questions, BA/export, defaults, residue and release gates.
 - B10 | Naming_Convention_Test_Cases_NAMCONV_B10_Partial.xlsx | SHA-256 1F8BEB3879E036EF11178696898B57EC2B35430C5FA02F706DD2FEC9FE3EF510 | identical to B09; validator 39/39 inherited, 1577 cases, 101 groups; 19 questions reconciled in NAMCONV_B10_Reconciliation_20261207.md; no workbook edits, not released. Next action: BA/Product/Dev and QA lead decide open questions, fixtures/export, then reconcile case mappings and release gates.
 
+- B11 | Answer impact analysis and Open Questions updated; 10 answers assessed as PARTIAL, 9 specified unanswered questions unchanged; B09 workbook unchanged, all cases Not Run; follow-ups recorded in NAMCONV_B11_Answer_Impact_20261208.md.
+
 ## Probe log (2026-12-08, Codex probes for high-priority Q; one line per probe batch: id, report file, Qs, result)
+- P01 | Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_P01_20261208.md | Q-028/029/030/031 | INCOMPLETE: browser access host unavailable; build and all UI observations not verified.
+
