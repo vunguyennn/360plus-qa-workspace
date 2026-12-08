@@ -84,3 +84,22 @@ Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. B�
 
     npx remotion render src/index.jsx QAWorkflow out/qa-workflow-expanded-picture.mp4 --codec=h264
     ffmpeg -i out/qa-workflow-expanded-picture.mp4 -i ../thu_video_media/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "volume=13dB,afade=t=in:d=0.5,afade=t=out:st=73:d=2" -c:a aac -b:a 160k -t 75 -movflags +faststart ../../Reports/360Plus_QA_AI_Workflow_Expanded.mp4
+
+## Video test case và training QA mới · 5 phút
+
+`QATraining` là bản 300 giây ở 1280×720, 24 fps. Dữ liệu cảnh nằm ở `src/qa-training-story.js`. Giao diện bảng tính, lịch, chat, Collects và nhật ký đều tự vẽ. Bản này có nhạc nền và chưa có giọng đọc.
+
+| Mốc | Trọng tâm |
+|---|---|
+| 00:00–01:44 | Giới thiệu hai luồng, xây và cập nhật test case cho toàn bộ tính năng, duyệt bản nháp theo nguồn |
+| 01:44–02:09 | Ngày đầu, mục tiêu tuần và cách hỏi AI để tìm hiểu hệ thống |
+| 02:09–02:36 | Một buổi training: mục tiêu, hỏi AI, thực hành, trả lời rồi ghi lại điểm vướng |
+| 02:36–03:05 | Bài tập Download: QA tự nghĩ, AI góp ý, QA xác minh |
+| 03:05–04:33 | Người hướng dẫn rà tuần 1; tuần 2 luyện biến thể; tuần 3 nhận nhiệm vụ nhỏ |
+| 04:33–05:00 | Phạm vi thử và cách đánh giá trước khi mở rộng |
+
+    npx remotion render src/index.jsx QATraining out/qa-training-five-picture.mp4 --codec=h264
+
+Ghép ba lượt nhạc nền gốc bằng chuyển tiếp 3 giây, chép nguyên luồng hình từ Remotion:
+
+    ffmpeg -i out/qa-training-five-picture.mp4 -i ../thu_video_media/music.wav -filter_complex "[1:a]asplit=3[a][b][c];[a][b]acrossfade=d=3[ab];[ab][c]acrossfade=d=3,atrim=duration=300,volume=13dB,afade=t=in:d=0.5,afade=t=out:st=297:d=3[m]" -map 0:v:0 -map "[m]" -c:v copy -c:a aac -b:a 160k -t 300 -movflags +faststart ../../Reports/360Plus_QA_AI_Training_5Min.mp4
