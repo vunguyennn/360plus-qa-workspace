@@ -8,7 +8,7 @@
 | 3–7 giây | Project tạo test case nhận Spec Pack | Quay vùng prompt và phản hồi. Cắt phần chờ, trượt cửa sổ vào nhẹ. |
 | 7–12 giây | Workbook xuất hiện | Quay workbook mở trong Excel. Zoom vào vùng Steps, Expected Result và Source. |
 
-Bản xem trước có nhãn minh họa nếu thiếu footage. Khi có cảnh quay, dùng cùng một bộ dữ liệu cho cả Project và workbook. Giữ giọng đọc và nhạc trong bản hiện có.
+Bản mẫu ChatGPT dùng hai cảnh dựng theo giao diện chat hiện tại: Project 360 Plus Test Case Enhanced nhận Alert Center Spec Pack và bản xem trước workbook Rev06. Hai dòng test case là dữ liệu mẫu. Cả hai cảnh có nhãn “Minh họa giao diện ChatGPT”. Giữ giọng đọc và nhạc trong bản hiện có.
 
 ## Render lại
 
@@ -16,7 +16,7 @@ Chạy npm.cmd ci tại thư mục dự án. Hình Thư nằm trong public/thu.p
 
     ffmpeg -ss 20 -i ../../Reports/360Plus_AI_QA_Thu.mp4 -t 12 -vn -c:a pcm_s16le public/original-mix.wav
 
-    npx remotion render src/index.jsx ThuPreview out/preview.mp4 --codec=h264
+    npx remotion render src/index.jsx ThuPreview ../../Reports/360Plus_AI_QA_Thu_Remotion_ChatGPT_Preview.mp4 --codec=h264
 
 Nếu Chrome cài sẵn không kết nối được với renderer, dùng trình duyệt do Remotion quản lý: chạy npx remotion browser ensure rồi render lại. Render video dùng profile headless riêng, không dùng tab Chrome đã đăng nhập để render.
 

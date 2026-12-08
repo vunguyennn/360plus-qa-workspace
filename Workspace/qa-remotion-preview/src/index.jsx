@@ -25,20 +25,29 @@ function Opening(){
 }
 
 function Example({workbook}){
-  const rows=[['TC-FORM-001','Nhập tên hợp lệ → Lưu','Bản ghi xuất hiện trong danh sách','AC-01'],['TC-FORM-002','Để trống tên → Lưu','Hiển thị thông báo bắt buộc','AC-02'],['TC-FORM-003','Thay đổi tên → Hủy','Cần BA xác nhận hành vi','Q-001']];
-  if(!workbook)return <div style={{height:'100%',background:'#fff',padding:'42px 64px'}}>
-    <div style={kicker}>ĐẦU VÀO</div>
-    <div style={{fontSize:37,fontWeight:750,margin:'15px 0 22px'}}>Tạo test case từ Spec Pack</div>
-    <div style={{borderRadius:16,padding:'18px 24px',width:490,background:'#edf5f1',fontSize:24}}>▤   Form Spec Pack · dữ liệu mẫu</div>
-    <div style={{marginTop:28,fontSize:23,color:'#465964'}}>Luồng chính  ·  Kiểm tra trường bắt buộc  ·  Câu hỏi mở</div>
-  </div>;
-  return <div style={{height:'100%',background:'#fff',padding:'26px 33px'}}>
-    <div style={{fontSize:30,fontWeight:750,marginBottom:20}}>Workbook · Test Cases</div>
-    <div style={{display:'grid',gridTemplateColumns:'165px 260px 330px 120px',fontSize:19}}>
-      {['ID','Steps','Expected Result','Source'].map(x=><div key={x} style={{background:teal,color:'#fff',padding:'15px 12px',fontWeight:750}}>{x}</div>)}
-      {rows.flatMap((row,i)=>row.map((cell,j)=><div key={i+'-'+j} style={{height:62,padding:'12px',background:i===0?mint:i%2?'#f4f7f5':'white',borderBottom:'1px solid #d8e0db',fontWeight:i===0?700:400}}>{cell}</div>))}
+  const rows=[
+    ['DEMO-01','Open Alert Center and select an alert.','The selected alert’s details are shown.','Spec Pack'],
+    ['DEMO-02','Apply a filter, then clear it.','The list returns to the unfiltered view.','Spec Pack'],
+  ];
+  if(!workbook)return <div style={{height:'100%',background:'#f9fbfa',padding:'22px 42px'}}>
+    <div style={{fontSize:17,color:teal,fontWeight:700}}>ChatGPT <span style={{color:'#627772',fontWeight:500}}> / Project</span></div>
+    <div style={{fontSize:34,fontWeight:750,margin:'7px 0 18px'}}>Viết test case Alert Center</div>
+    <div style={{marginLeft:'auto',width:720,borderRadius:18,padding:'15px 24px',background:'#e5f2ec',fontSize:23}}>
+      <div style={{fontSize:18,fontWeight:750,color:teal,marginBottom:6}}>▤　Alert Center · Spec Pack</div>
+      Dựa trên Spec Pack, tạo test case và ghi rõ nguồn cho từng kịch bản.
     </div>
-    <div style={{marginTop:16,fontSize:18,color:'#496258'}}>Trạng thái · Chờ QA review</div>
+    <div style={{marginTop:24,fontSize:18,fontWeight:750}}>ChatGPT</div>
+    <div style={{marginTop:4,fontSize:22}}>Bản nháp sẵn sàng để QA rà soát.</div>
+    <div style={{display:'inline-block',marginTop:12,border:'1px solid #c7dcd2',borderRadius:12,padding:'10px 18px',fontSize:20,color:teal,fontWeight:700}}>▤　Alert Center · Workbook Rev06</div>
+  </div>;
+  return <div style={{height:'100%',background:'#fff',padding:'20px 36px'}}>
+    <div style={{fontSize:17,color:teal,fontWeight:700}}>ChatGPT / Xem trước tệp</div>
+    <div style={{fontSize:32,fontWeight:750,margin:'6px 0 20px'}}>Alert Center · Workbook Rev06</div>
+    <div style={{display:'grid',gridTemplateColumns:'136px 265px 330px 130px',fontSize:21}}>
+      {['ID','Steps','Expected Result','Source'].map(x=><div key={x} style={{background:teal,color:'#fff',padding:'13px 12px',fontWeight:750}}>{x}</div>)}
+      {rows.flatMap((row,i)=>row.map((cell,j)=><div key={i+'-'+j} style={{minHeight:84,padding:'13px 12px',background:i===0?mint:'#f4f7f5',borderBottom:'1px solid #d8e0db',fontWeight:i===0?650:400}}>{cell}</div>))}
+    </div>
+    <div style={{marginTop:14,fontSize:18,color:'#496258'}}>Test Cases · Dữ liệu mẫu</div>
   </div>;
 }
 
@@ -53,7 +62,7 @@ function Demo({footage,workbookFootage}){
     <div style={{position:'absolute',left:197,top:113,width:1000,height:478,borderRadius:22,overflow:'hidden',border:'5px solid #ffffff',boxShadow:'0 25px 65px #17392e35',background:'#fff'}}>
       <div style={{height:45,display:'flex',alignItems:'center',gap:9,background:ink,color:'#fff',padding:'0 18px',fontSize:16}}>
         {['#f1a58d','#f7d680','#a8dcc8'].map(c=><span key={c} style={{width:10,height:10,borderRadius:10,background:c}}/>)}
-        <strong style={{marginLeft:10}}>{source?(workbook?'Workbook':'360 Plus Test Case Enhanced'):'Bản xem trước chuyển động'}</strong>
+        <strong style={{marginLeft:10}}>{workbook?'Workbook':'360 Plus Test Case Enhanced'}</strong>
       </div>
       <div style={{height:433,overflow:'hidden'}}>
         <div style={{width:'100%',height:'100%',transform:`scale(${scale})`,transformOrigin:'12% 40%'}}>
@@ -63,7 +72,7 @@ function Demo({footage,workbookFootage}){
     </div>
     <Img src={staticFile('thu.png')} style={{position:'absolute',left:35,top:463,width:169,borderRadius:100,boxShadow:'0 8px 25px #17392e32'}}/>
     <div style={{position:'absolute',left:216,top:609,padding:'10px 20px',borderRadius:30,background:ink,color:'#fff',fontSize:21,fontWeight:700}}>{text}</div>
-    {!source&&<div style={{position:'absolute',right:85,top:623,color:'#526861',fontSize:17,fontWeight:700}}>MINH HỌA · CHỜ CẢNH QUAY THẬT</div>}
+    {!source&&<div style={{position:'absolute',right:85,top:623,color:'#526861',fontSize:17,fontWeight:700}}>MINH HỌA GIAO DIỆN CHATGPT</div>}
   </AbsoluteFill>;
 }
 
