@@ -71,3 +71,16 @@ Bước đầu tạo các đoạn MP3 qua Edge TTS vào `out/edge-narration`. B�
 
     npx remotion render src/index.jsx QAStory out/qa-story-picture.mp4 --codec=h264
     ffmpeg -i out/qa-story-picture.mp4 -i ../thu_video_media/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "volume=13dB,afade=t=in:d=0.5,afade=t=out:st=69:d=2" -c:a aac -b:a 160k -t 71 -movflags +faststart ../../Reports/360Plus_QA_AI_Story_Motion.mp4
+
+## Bản minh họa thao tác
+
+`QAWorkflow` là bản 43 giây dùng các giao diện tự vẽ, không dùng cửa sổ ứng dụng, ảnh chụp hoặc đoạn quay. Chữ trên màn hình chỉ giữ tiêu đề, nhãn thao tác và dữ liệu cần đọc trong giao diện. Nhạc nền lấy từ bản gốc. Giọng đọc sẽ thêm sau.
+
+- 00:00–00:08: QA chọn ba tài liệu, gom vào Spec Pack và đính kèm vào Project.
+- 00:08–00:16: Yêu cầu xuất hiện trong chat và bảng tính hiện từng dòng test case.
+- 00:16–00:26: Con trỏ lần lượt kiểm tra Steps, Expected Result và Source. Mở Spec Pack, đánh dấu trường hợp Hủy và chuyển câu hỏi cho BA.
+- 00:26–00:38: So sánh hai tài khoản trong Collects. QA trả lời về quyền, AI gợi ý kiểm tra thêm cấu hình và phạm vi Project.
+- 00:38–00:43: Đề xuất thử tạo case và onboarding trên một tính năng.
+
+    npx remotion render src/index.jsx QAWorkflow out/qa-workflow-picture.mp4 --codec=h264
+    ffmpeg -i out/qa-workflow-picture.mp4 -i ../thu_video_media/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af "volume=13dB,afade=t=in:d=0.5,afade=t=out:st=41:d=2" -c:a aac -b:a 160k -t 43 -movflags +faststart ../../Reports/360Plus_QA_AI_Workflow_Illustrated.mp4
