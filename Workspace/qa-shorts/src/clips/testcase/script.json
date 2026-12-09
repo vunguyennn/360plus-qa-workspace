@@ -1,0 +1,21 @@
+{
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+10%",
+  "voiceStart": 56,
+  "hook": "Test case|còn *thiếu* gì?",
+  "hookUntil": 60,
+  "sentences": [
+    { "role": "dẫn", "say": "Hệ thống ba sáu không Plus ngày càng nhiều tính năng.", "sub": "360 Plus ngày|càng *nhiều tính năng*", "gap": 0.4 },
+    { "role": "dẫn", "say": "Với mỗi tính năng, kiu ây cần biết đã có case nào, và còn thiếu gì.", "sub": "Đã có case nào?|Còn *thiếu* gì?", "gap": 0.4 },
+    { "role": "dẫn", "say": "Khi yêu cầu thay đổi, case cũng phải cập nhật.", "sub": "Yêu cầu đổi,|case *cập nhật*", "gap": 0.4 },
+    { "role": "dẫn", "say": "AI giúp chuẩn bị bản nháp nhanh hơn.", "sub": "AI chuẩn bị|*bản nháp* nhanh hơn", "gap": 0.7 },
+    { "role": "dẫn", "say": "Đầu tiên, kiu ây tạo một Project trong ChatGPT, và gắn quy chuẩn viết test case của team.", "sub": "Project ChatGPT|+ *quy chuẩn* của team", "gap": 0.4 },
+    { "role": "dẫn", "say": "Với Alert Center, kiu ây đưa vào Spec Pack gồm yêu cầu, giao diện và các quy tắc.", "sub": "Spec Pack|*Alert Center*", "gap": 0.4 },
+    { "role": "dẫn", "say": "AI viết test case, và ghi nguồn cho từng kỳ vọng.", "sub": "Mỗi kỳ vọng|đều có *nguồn*", "gap": 0.7 },
+    { "role": "dẫn", "say": "Nếu Spec Pack còn thiếu thông tin, AI liệt kê câu hỏi thay vì tự giả định.", "sub": "Thiếu thông tin?|AI *hỏi lại*", "gap": 0.35 },
+    { "role": "dẫn", "say": "Ví dụ: người dùng chọn Hủy trước khi lưu thì sao?", "sub": "Chọn *Hủy* trước|khi lưu thì sao?", "gap": 0.4 },
+    { "role": "dẫn", "say": "Kiu ây trao đổi với BA, rồi ghi câu trả lời và nguồn xác nhận vào test case.", "sub": "BA trả lời,|ghi *nguồn xác nhận*", "gap": 0.7 },
+    { "role": "dẫn", "say": "Cuối cùng, kiu ây review phạm vi, các bước và kết quả mong đợi, rồi bàn giao cho team automation.", "sub": "QA review rồi|*bàn giao* automation", "gap": 0.6 },
+    { "role": "dẫn", "say": "AI hỗ trợ soạn thảo. Kiu ây và BA xác nhận, và chịu trách nhiệm kết quả cuối.", "sub": "AI soạn thảo.|QA và BA *xác nhận*", "gap": 0.4 }
+  ]
+}
