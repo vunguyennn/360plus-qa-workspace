@@ -1,8 +1,14 @@
 # Handoff · video Shorts 360 Plus QA (Remotion)
 
-## Bản testcase mở rộng · 2026-12-09
+## Bản testcase 3 phút · 2026-12-09
 
-- Bản hiện tại dùng 12 đoạn lời đã duyệt trong `src/clips/testcase/script.json`, giọng Edge `vi-VN-HoaiMyNeural` ở tốc độ `+10%`. Tổng cộng 3.775 khung ở 30 fps.
+- Bản hiện tại dùng 17 đoạn lời đã duyệt trong `src/clips/testcase/script.json`, giọng Edge `vi-VN-HoaiMyNeural` ở tốc độ `+10%`. Tổng cộng 5.272 khung ở 30 fps. Giữ lại 12 bản thu Edge cũ và tạo thêm giọng cho đoạn 6, 9, 12, 14, 16.
+- Composition `testcase-sheet` có 21 khung. Render bằng `npx remotion render src/index.ts testcase out/testcase-three-minute.mp4 --codec=h264 --crf=18`.
+- Bản giao lưu tại `Reports/360Plus_Short_TestCase_HoaiMy_3Min.mp4` và `Reports/360Plus_Short_TestCase_HoaiMy_3Min_Thumbnail.jpg`.
+
+## Bản testcase 2 phút · 2026-12-09
+
+- Bản 2 phút dùng 12 đoạn lời đã duyệt, giọng Edge `vi-VN-HoaiMyNeural` ở tốc độ `+10%`. Tổng cộng 3.775 khung ở 30 fps.
 - Câu chuyện bám theo thao tác Hủy trong Alert Center: xác định điều chưa rõ, xác nhận với BA, ghi test case và bàn giao. “Ca sáng” và “Ca chiều” là dữ liệu ví dụ, câu trả lời của BA là giả định trong kịch bản.
 - Tạo lại giọng bằng `node scripts/tts.mjs testcase`. Tờ kiểm bố cục dùng composition `testcase-sheet` với 16 khung. Render MP4 bằng `npx remotion render src/index.ts testcase out/testcase-expanded.mp4 --codec=h264 --crf=18`.
 - Bản giao đặt tại `Reports/360Plus_Short_TestCase_HoaiMy_Expanded.mp4` và `Reports/360Plus_Short_TestCase_HoaiMy_Expanded_Thumbnail.jpg`.

@@ -37,6 +37,12 @@
     },
     {
       "role": "dẫn",
+      "say": "Ví dụ, một case cũ đã kiểm tra nút Hủy đóng hộp thoại. Khi đối chiếu các bước, AI thấy case dừng ở đó. QA vẫn cần kiểm tra giá trị sau khi mở lại.",
+      "sub": "Case cũ dừng ở nút *Hủy*|Cần kiểm lúc mở lại",
+      "gap": 0.42
+    },
+    {
+      "role": "dẫn",
       "say": "Quay lại nút Hủy. AI có thể viết sẵn các bước: mở một mục có dữ liệu, sửa một trường, bấm Hủy rồi mở lại mục đó.",
       "sub": "Mở → Sửa → *Hủy*|rồi mở lại",
       "gap": 0.42
@@ -45,6 +51,12 @@
       "role": "dẫn",
       "say": "Đến phần kết quả mong đợi, nếu tài liệu chưa nói dữ liệu có được giữ hay không, AI ghi lại câu hỏi để QA xác nhận với BA.",
       "sub": "Chưa rõ *kết quả?*|QA xác nhận với BA",
+      "gap": 0.42
+    },
+    {
+      "role": "dẫn",
+      "say": "Câu hỏi cần chỉ rõ người dùng đã sửa dữ liệu, chưa bấm Lưu và sẽ mở lại đúng mục vừa sửa. Như vậy, BA có thể trả lời cho đúng tình huống.",
+      "sub": "Đã sửa, *chưa lưu*|Mở lại đúng mục",
       "gap": 0.42
     },
     {
@@ -61,14 +73,32 @@
     },
     {
       "role": "dẫn",
+      "say": "Khi chạy case, QA kiểm tra giá trị ban đầu là “Ca sáng” và trường đã hiện “Ca chiều” trước khi bấm Hủy. Hai bước này giúp xác nhận thao tác sửa đã diễn ra.",
+      "sub": "Ca sáng → *Ca chiều*|Kiểm trước khi Hủy",
+      "gap": 0.42
+    },
+    {
+      "role": "dẫn",
       "say": "QA lưu kèm nguồn xác nhận của BA và rà thêm một tình huống để đối chiếu: nếu bấm Lưu, cần kiểm tra gì khi mở lại? Kết quả của trường hợp này cũng phải có căn cứ riêng.",
       "sub": "Nếu bấm *Lưu* thì sao?|Cần căn cứ riêng",
       "gap": 0.42
     },
     {
       "role": "dẫn",
+      "say": "QA viết Hủy và Lưu thành hai case riêng, mỗi case bắt đầu từ dữ liệu đã chuẩn bị. Khi một case thất bại, team biết chính xác thao tác nào cho kết quả sai.",
+      "sub": "*Hủy* và *Lưu*|Hai test case riêng",
+      "gap": 0.42
+    },
+    {
+      "role": "dẫn",
       "say": "Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu đầu vào, các bước và kết quả mong đợi. Người nhận cần biết bắt đầu ở đâu và nhìn vào đâu để kết luận case đạt hay không.",
       "sub": "QA rà lại test case|rồi *bàn giao*",
+      "gap": 0.42
+    },
+    {
+      "role": "dẫn",
+      "say": "Với case Hủy, điểm kiểm tra cuối là giá trị của trường sau khi mở lại. Nếu thấy “Ca chiều”, team ghi rõ giá trị thực tế và đính kèm ảnh tại bước đó.",
+      "sub": "Nếu thấy *Ca chiều*|Ghi giá trị và kèm ảnh",
       "gap": 0.42
     },
     {
