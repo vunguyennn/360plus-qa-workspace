@@ -8,8 +8,10 @@ param([string]$Ids, [switch]$MarkScanned)
 $ws = 'F:\Claude'
 $state = "$ws\knowledge\Test_Cases\story_scan_state.txt"
 $enc = New-Object Text.UTF8Encoding($false)
-if (-not (Test-Path $state)) { [IO.File]::WriteAllText($state, "LastScanDate=2026-10-29`r`n# broad scan of all stories since 2025-01-01 done 2026-10-29 (Coverage_Gaps.md)`r`n", $enc) }
-$since = ([IO.File]::ReadAllLines($state) | Where-Object { $_ -match '^LastScanDate=' }) -replace '^LastScanDate=', ''
+if (-not $Ids -or $MarkScanned) {
+  if (-not (Test-Path $state)) { [IO.File]::WriteAllText($state, "LastScanDate=2026-10-29`r`n# broad scan of all stories since 2025-01-01 done 2026-10-29 (Coverage_Gaps.md)`r`n", $enc) }
+  $since = ([IO.File]::ReadAllLines($state) | Where-Object { $_ -match '^LastScanDate=' }) -replace '^LastScanDate=', ''
+}
 if ($Ids) {
   $srcs = @(Get-ChildItem "$ws\Reports\*_TC\*.txt" -File) + @(Get-ChildItem "$ws\knowledge\Test_Cases\TC_*.md" -File)
   $text = @{}; foreach ($f in $srcs) { $text[$f.FullName] = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8) }
