@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b40">
+  <title>Impact Lookup · 360 Plus QA</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/">360 Plus <span>QA</span></a>
+      <span class="local"><span aria-hidden="true"></span> Snapshot ADO local</span>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <header class="intro">
+      <h1>Tra phạm vi ảnh hưởng</h1>
+      <p>Chọn đúng màn hình và ca retest trước khi chia việc.</p>
+    </header>
+    <form id="search">
+      <label for="query">Bug ID, Task ID hoặc link ADO</label>
+      <div class="search-line">
+        <input id="query" name="id" required maxlength="480" autocomplete="off" spellcheck="false" placeholder="Ví dụ 161201…" aria-describedby="search-error">
+        <button class="primary" id="submit" type="submit">Xem phạm vi</button>
+      </div>
+      <p id="search-error" class="error" role="alert" hidden></p>
+    </form>
+    <div class="examples" aria-label="Ticket mẫu từ snapshot">
+      <span>Thử với</span>
+      <a href="/?id=161201">Task 161201</a>
+      <a href="/?id=164148">Bug 164148</a>
+      <a href="/?id=164054">Bug 164054</a>
+    </div>
+    <p id="announcer" class="sr-only" role="status"></p>
+    <section id="empty" class="empty" aria-labelledby="empty-title">
+      <h2 id="empty-title">Bắt đầu từ một ticket</h2>
+      <p>Chọn một ID mẫu để xem phạm vi, nguồn tham chiếu và ca retest có trong cache của team.</p>
+    </section>
+    <section id="result" hidden aria-labelledby="ticket-title">
+      <header class="ticket">
+        <div>
+          <p class="ticket-meta" id="ticket-meta"></p>
+          <h2 id="ticket-title" tabindex="-1"></h2>
+          <p class="parent" id="parent" hidden></p>
+        </div>
+        <a id="ado-link" class="quiet-button" target="_blank" rel="noopener noreferrer">Mở trong ADO</a>
+      </header>
+      <p id="snapshot-note" class="snapshot-note"></p>
+      <ul id="flags" class="flags" hidden></ul>
+      <div class="workbench">
+        <section class="area-list" aria-labelledby="area-list-label">
+          <h3 id="area-list-label">Màn hình cần xem</h3>
+          <nav id="areas" aria-labelledby="area-list-label"></nav>
+        </section>
+        <section class="detail" aria-labelledby="area-title">
+          <header class="detail-heading">
+            <h3 id="area-title" tabindex="-1"></h3>
+            <span id="area-badge" class="badge"></span>
+          </header>
+          <div id="explanation" class="explanation">
+            <p id="reason"></p>
+            <p id="source"></p>
+          </div>
+          <section aria-labelledby="cases-title">
+            <h4 id="cases-title">Ca nên chạy</h4>
+            <ul id="cases" class="case-list"></ul>
+            <p id="no-cases" class="empty-case" hidden>Chưa tìm thấy TC phù hợp trong cache. Dùng điều kiện trong nguồn để chọn hoặc bổ sung ca.</p>
+          </section>
+          <footer class="copy">
+            <span id="selection-count" aria-live="polite"></span>
+            <button class="quiet-button" id="copy" type="button" disabled>Sao chép ca đã chọn</button>
+          </footer>
+          <div id="copy-fallback" hidden>
+            <label for="copy-text">Sao chép nội dung bên dưới</label>
+            <textarea id="copy-text" rows="4" readonly></textarea>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
