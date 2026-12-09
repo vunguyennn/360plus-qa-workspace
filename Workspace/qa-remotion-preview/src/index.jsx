@@ -1,4 +1,5 @@
 import React from 'react';
+import {QAApproved} from './qa-approved.jsx';
 import {QAStory, storyFrames} from './qa-story.jsx';
 import {QAWorkflow, workflowFrames} from './qa-workflow.jsx';
 import {QATraining, trainingDuration, trainingFps} from './qa-training.jsx';
@@ -153,5 +154,6 @@ registerRoot(()=> <>
   <Composition id="ThuFull" component={FullVideo} defaultProps={{collects:'',quiz:'',soundtrack:'full-mix.wav'}} width={1280} height={720} fps={fps} durationInFrames={122*fps}/>
   <Composition id="QAStory" component={QAStory} width={1280} height={720} fps={fps} durationInFrames={storyFrames}/>
   <Composition id="QAWorkflow" component={QAWorkflow} width={1280} height={720} fps={fps} durationInFrames={workflowFrames}/>
+  <Composition id="QAApproved" component={QAApproved} width={1280} height={720} fps={24} durationInFrames={7200}/>
   <Composition id="QATraining" component={QATraining} width={1280} height={720} fps={trainingFps} durationInFrames={trainingDuration*trainingFps}/>
 </>);

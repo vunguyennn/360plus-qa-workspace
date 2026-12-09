@@ -152,3 +152,8 @@ Lệnh lấy nguyên luồng hình H.264 từ bản Eevas và dùng chính nhạ
 
 ### Bản chỉnh Project ChatGPT và giọng HoaiMy
 Composition `QATraining` minh họa Project ChatGPT, rule test case, Spec Pack, bộ case cho automation và câu hỏi mở. Lời chương 03 trong `training-lan-script.mjs` được thu tại TTSFree bằng HoaiMy; 12 chương còn lại dùng Lan. Render hình ra `out/qa-training-chatgpt-picture.mp4`, ghép âm thanh bản Eevas vào `out/qa-training-chatgpt-bed.mp4`, sau đó chạy `mix-training-chatgpt.ps1`. Bản xuất `Reports/360Plus_QA_AI_Training_5Min_ChatGPT.mp4`; bản Lan cũ giữ nguyên. Chưa kiểm chứng phát âm bằng nghe.
+
+### Kịch bản duyệt 09-12 · Bản hình minh họa
+Composition `QAApproved`, dữ liệu kịch bản và shot list `src/approved-story.js`, khung tự vẽ `src/qa-approved.jsx`. 12 phân đoạn, 41 nhịp: 00:00 giới thiệu; 00:20 rà case; 00:43 Project/rule/Spec Pack; 01:06 QA review, hỏi BA; 01:31 lợi ích; 01:44 giới thiệu training; 02:09 học/thực hành/quiz; 02:36 quiz Download/gợi ý học tiếp; 03:05 review tuần 1; 03:34 tuần 2; 04:05 tuần 3; 04:33 đo thử nghiệm. Giao diện ChatGPT/Excel/Collects đều do mã tự vẽ, dữ liệu minh họa. Render `npx remotion render src/index.jsx QAApproved out/qa-approved-picture-v2.mp4 --codec=h264 --muted`, rồi `./export-approved-preview.ps1` ghép nhạc và hiệu ứng. Bản hình có phụ đề toàn bộ script, chưa có giọng mới; không dùng lời cũ vì không khớp nội dung. Cần thu lời HoaiMy rồi căn lại thời lượng phụ đề theo file thu.
+
+
