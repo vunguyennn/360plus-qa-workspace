@@ -7,7 +7,7 @@ import { In, Rise } from '../../kit/In';
 import { Lift, Rect } from '../../kit/Lift';
 import { Card, Chip, Txt, Bar, IconBox, IcCheck, IcDoc, IcSpark, IcArrowDown, IcList, IcPerson } from '../../kit/ui';
 import { Pointer } from '../../kit/Pointer';
-import { sc, T } from './script';
+import { sc, nw, T } from './script';
 import { P_PICK } from './pointer';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -185,7 +185,7 @@ const ModuleRow: React.FC<{ k: number }> = ({ k }) => {
 };
 
 const SceneA: React.FC = () => (
-  <Scene from={-20} to={sc(4).start}>
+  <Scene from={-20} to={nw(5).start - 6}>
     <In from={-40} box={{ x: 140, y: 680, w: 800, h: 190 }}>
       <Card style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: '0 32px', gap: 26 }}>
         <IconBox size={96}><IcPerson size={52} /></IconBox>
@@ -196,7 +196,7 @@ const SceneA: React.FC = () => (
       </Card>
     </In>
     {DOCS.map((d, i) => (
-      <In key={i} from={sc(1).start + 4 + i * 14} to={sc(2).start + 14} dy={-70} rot={d.r * 3} bob={i} box={{ x: d.x, y: d.y, w: 395, h: 150 }}>
+      <In key={i} from={sc(1).start + 4 + i * 14} to={nw(2).start + 14} dy={-70} rot={d.r * 3} bob={i} box={{ x: d.x, y: d.y, w: 395, h: 150 }}>
         <Card style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: '0 22px', gap: 18, transform: `rotate(${d.r}deg)` }}>
           <IconBox size={64} tone="soft"><IcDoc size={34} color={theme.primary} /></IconBox>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -206,6 +206,25 @@ const SceneA: React.FC = () => (
         </Card>
       </In>
     ))}
+    <In from={nw(2).start} to={sc(2).start + 8} dy={50} bob={0.9} box={{ x: 140, y: 930, w: 800, h: 420 }}>
+      <Card style={{ width: '100%', height: '100%' }}>
+        <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
+          <IconBox size={84}><IcSpark size={44} /></IconBox>
+          <Txt size={52}>Project AI</Txt>
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 150 }}>
+          <Rise from={nw(2).start + 24}><Chip text="Toàn bộ kiến thức 360 Plus" tone="grad" size={38} /></Rise>
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 250, display: 'flex', gap: 18 }}>
+          {[0, 1, 2, 3, 4].map((k) => (
+            <Rise key={k} from={nw(2).start + 40 + k * 8}>
+              <IconBox size={84} tone="soft"><IcDoc size={44} color={theme.primary} /></IconBox>
+            </Rise>
+          ))}
+        </div>
+        <Sparkles x={620} y={176} from={nw(2).start + 30} n={7} />
+      </Card>
+    </In>
     <In from={sc(2).start} dy={50} box={{ x: 140, y: 920, w: 800, h: 660 }}>
       <Card style={{ width: '100%', height: '100%' }}>
         <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -223,14 +242,81 @@ const SceneA: React.FC = () => (
   </Scene>
 );
 
+/* ───────── Scene A2 (new 5): ask the AI, answer from the Project ───────── */
+const SceneA2: React.FC = () => (
+  <Scene from={nw(5).start - 8} to={sc(4).start - 6}>
+    <In from={nw(5).start - 4} dx={150} rot={2} box={{ x: 140, y: 690, w: 800, h: 200 }}>
+      <Card style={{ width: '100%', height: '100%' }}>
+        <div style={{ position: 'absolute', left: 28, top: 26, display: 'flex', alignItems: 'center', gap: 18 }}>
+          <IconBox size={64}><IcPerson size={36} /></IconBox>
+          <Txt size={40}>QA mới hỏi AI</Txt>
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 116, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <Bar w={640} h={20} from={nw(5).start + 4} />
+          <Bar w={440} h={20} from={nw(5).start + 12} />
+        </div>
+      </Card>
+    </In>
+    <In from={nw(5).start + 34} dx={-150} rot={-2} bob={1} box={{ x: 140, y: 930, w: 800, h: 620 }}>
+      <Card style={{ width: '100%', height: '100%' }}>
+        <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 18 }}>
+          <IconBox size={76}><IcSpark size={40} /></IconBox>
+          <Txt size={44}>AI trả lời</Txt>
+          <Dots from={nw(5).start + 40} to={nw(5).start + 80} />
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 140 }}>
+          <Rise from={nw(5).start + 70}><Chip text="Dựa trên Project" tone="grad" size={36} /></Rise>
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 240, display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <Bar w={700} h={20} from={nw(5).start + 80} />
+          <Bar w={560} h={20} from={nw(5).start + 90} />
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 360, width: 744, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          {[0, 1].map((k) => (
+            <Rise key={k} from={nw(5).start + 120 + k * 18} style={{ display: 'block' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: theme.bg, border: `2px solid ${theme.line}`, borderRadius: 20, padding: '14px 20px' }}>
+                <IconBox size={56} tone="soft"><IcDoc size={30} color={theme.primary} /></IconBox>
+                <Txt size={36}>Tài liệu liên quan</Txt>
+              </div>
+            </Rise>
+          ))}
+        </div>
+      </Card>
+    </In>
+    <Sparkles x={220} y={1000} from={nw(5).start + 72} />
+  </Scene>
+);
+
 /* ───────── Scene B (s4, s5): daily loop and AI hint ───────── */
 const SceneB: React.FC = () => (
-  <Scene from={sc(4).start - 8} to={sc(6).start - 6}>
+  <Scene from={sc(4).start - 8} to={nw(9).start - 6}>
     <In from={sc(4).start - 4} box={{ x: 140, y: 680, w: 800, h: 80 }} style={{ display: 'flex', justifyContent: 'center' }}>
       <Chip text="Mỗi ngày" tone="soft" size={42} />
     </In>
     <Loop y={800} labels={['Học', 'Thực hành', 'Quiz']} starts={[sc(4).start + 12, sc(4).start + 44, sc(4).start + 76]} />
-    <In from={sc(5).start} dy={60} bob={1} box={{ x: 140, y: 1150, w: 800, h: 430 }}>
+    <In from={nw(7).start} to={sc(5).start + 4} dy={60} bob={0.8} box={{ x: 140, y: 1150, w: 800, h: 430 }}>
+      <Card style={{ width: '100%', height: '100%' }}>
+        <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
+          <IconBox size={76}><IcSpark size={40} /></IconBox>
+          <Txt size={46}>AI đưa quiz</Txt>
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 140, width: 744, display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <Rise from={nw(7).start + 20} style={{ display: 'block' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 20, background: theme.bg, border: `2px solid ${theme.line}`, borderRadius: 22, padding: '14px 22px' }}>
+              <IconBox size={60} tone="ok"><IcCheck size={32} color={theme.ok} from={nw(7).start + 40} /></IconBox>
+              <Txt size={40}>Bạn ấy tự trả lời trước</Txt>
+            </div>
+          </Rise>
+          <Rise from={nw(7).start + 70} style={{ display: 'block' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 20, background: theme.bg, border: `2px solid ${theme.line}`, borderRadius: 22, padding: '14px 22px' }}>
+              <IconBox size={60} tone="soft"><IcList size={32} color={theme.primary} /></IconBox>
+              <Txt size={40}>Rồi mới xem góp ý</Txt>
+            </div>
+          </Rise>
+        </div>
+      </Card>
+    </In>
+    <In from={sc(5).start} to={nw(9).start - 8} dy={60} bob={1} box={{ x: 140, y: 1150, w: 800, h: 430 }}>
       <Card style={{ width: '100%', height: '100%' }}>
         <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
           <IconBox size={76}><IcSpark size={40} /></IconBox>
@@ -256,6 +342,65 @@ const SceneB: React.FC = () => (
     <Sparkles x={200} y={1220} from={sc(5).start + 40} />
   </Scene>
 );
+
+/* ───────── Scene R (new 9 to 12): rule, the AI does not update its knowledge from the learner ───────── */
+const SceneR: React.FC = () => {
+  const f = useCurrentFrame();
+  const shake = f >= nw(11).start + 16 && f < nw(11).start + 36 ? Math.sin((f - nw(11).start) * 2) * 6 * (1 - (f - nw(11).start - 16) / 20) : 0;
+  return (
+    <Scene from={nw(9).start - 8} to={sc(6).start - 6}>
+      <In from={nw(9).start - 4} bob={0.5} box={{ x: 140, y: 680, w: 800, h: 170 }}>
+        <div
+          style={{
+            width: '100%', height: '100%', boxSizing: 'border-box', borderRadius: 28, background: theme.warnBg, border: `4px solid ${theme.warn}`,
+            display: 'flex', alignItems: 'center', gap: 24, padding: '0 30px',
+          }}
+        >
+          <IconBox size={84} tone="warn"><IcSpark size={44} color={theme.warn} /></IconBox>
+          <div>
+            <Txt size={34} color={theme.warn}>Rule của Project</Txt>
+            <Txt size={46}>AI không tự cập nhật kiến thức</Txt>
+          </div>
+        </div>
+      </In>
+      <In from={nw(10).start} dx={150} rot={2} bob={1} box={{ x: 140, y: 880, w: 800, h: 190 }}>
+        <Card style={{ width: '100%', height: '100%', transform: `translateX(${shake}px)` }}>
+          <div style={{ position: 'absolute', left: 28, top: 24, display: 'flex', alignItems: 'center', gap: 18 }}>
+            <IconBox size={64}><IcPerson size={36} /></IconBox>
+            <Txt size={38}>Người mới viết</Txt>
+          </div>
+          <Txt size={42} style={{ position: 'absolute', left: 28, top: 104, width: 744 }}>Workspace Admin không có quyền thấy Settings</Txt>
+        </Card>
+      </In>
+      <In from={nw(11).start} dx={-150} rot={-2} bob={2} box={{ x: 140, y: 1100, w: 800, h: 250 }}>
+        <Card style={{ width: '100%', height: '100%', border: `4px solid ${theme.warn}` }}>
+          <div style={{ position: 'absolute', left: 28, top: 24, display: 'flex', alignItems: 'center', gap: 18 }}>
+            <IconBox size={64}><IcSpark size={36} /></IconBox>
+            <Txt size={38}>AI phản bác</Txt>
+            <Dots from={nw(11).start + 6} to={nw(11).start + 30} />
+          </div>
+          <div style={{ position: 'absolute', left: 28, top: 104 }}>
+            <Rise from={nw(11).start + 28}><Txt size={40}>Khác với kiến thức trong Project</Txt></Rise>
+          </div>
+          <div style={{ position: 'absolute', left: 28, top: 172, display: 'flex', gap: 16 }}>
+            <Rise from={nw(11).start + 44}><Chip text="Không nghe theo" tone="warn" size={32} /></Rise>
+            <Rise from={nw(11).start + 62}><Chip text="Đối chiếu kiến thức" tone="soft" size={32} /></Rise>
+          </div>
+        </Card>
+      </In>
+      <In from={nw(12).start} dy={50} bob={1.6} box={{ x: 140, y: 1380, w: 800, h: 180 }}>
+        <Card style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: '0 30px', gap: 24 }}>
+          <IconBox size={84} tone="ok"><IcCheck size={44} color={theme.ok} from={nw(12).start + 26} /></IconBox>
+          <div>
+            <Txt size={34} color={theme.sub}>Kiến thức chỉ đổi khi</Txt>
+            <Txt size={48}>Team xác nhận</Txt>
+          </div>
+        </Card>
+      </In>
+      <Sparkles x={250} y={1450} from={nw(12).start + 28} n={7} />
+    </Scene>
+  );
+};
 
 /* ───────── Scene C (s6 to s9): quiz about Download, two accounts ───────── */
 const PAIR: Rect = { x: 140, y: 1120, w: 800, h: 440 };
@@ -340,7 +485,7 @@ const SceneC: React.FC = () => (
     <Lift rect={PAIR} from={sc(7).start + 34} to={sc(7).end - 2}>
       <AccountPair />
     </Lift>
-    <In from={sc(8).start} dx={-150} rot={-2} bob={1} box={{ x: 140, y: 690, w: 800, h: 190 }}>
+    <In from={sc(8).start} to={nw(17).start + 4} dx={-150} rot={-2} bob={1} box={{ x: 140, y: 690, w: 800, h: 190 }}>
       <Card style={{ width: '100%', height: '100%' }}>
         <div style={{ position: 'absolute', left: 28, top: 26, display: 'flex', alignItems: 'center', gap: 18 }}>
           <IconBox size={64}><IcPerson size={36} /></IconBox>
@@ -352,7 +497,32 @@ const SceneC: React.FC = () => (
         </div>
       </Card>
     </In>
-    <In from={sc(9).start} dx={150} rot={2} bob={2} box={{ x: 140, y: 910, w: 800, h: 190 }}>
+    <In from={nw(17).start} dx={-150} rot={-2} bob={1} box={{ x: 140, y: 690, w: 800, h: 190 }}>
+      <Card style={{ width: '100%', height: '100%' }}>
+        <div style={{ position: 'absolute', left: 28, top: 26, display: 'flex', alignItems: 'center', gap: 18 }}>
+          <IconBox size={64}><IcSpark size={36} /></IconBox>
+          <Txt size={40}>AI nhận xét kết quả</Txt>
+          <Dots from={nw(17).start + 6} to={nw(17).start + 40} />
+        </div>
+        <div style={{ position: 'absolute', left: 28, top: 112, display: 'flex', gap: 16 }}>
+          <Rise from={nw(17).start + 40}><Chip text="Đã xác minh" tone="ok" size={34} /></Rise>
+          <Rise from={nw(17).start + 58}><Chip text="Xong quiz" tone="ok" size={34} /></Rise>
+        </div>
+      </Card>
+    </In>
+    <In from={nw(18).start} dy={50} bob={1.4} box={{ x: 140, y: 910, w: 380, h: 190 }}>
+      <Card style={{ width: '100%', height: '100%', borderColor: theme.ok, borderWidth: 4 }}>
+        <div style={{ position: 'absolute', left: 22, top: 22 }}><Chip text="Nắm vững" tone="ok" size={32} /></div>
+        <Txt size={42} style={{ position: 'absolute', left: 22, top: 106 }}>Học tiếp</Txt>
+      </Card>
+    </In>
+    <In from={nw(18).start + 36} dy={50} bob={2.2} box={{ x: 560, y: 910, w: 380, h: 190 }}>
+      <Card style={{ width: '100%', height: '100%', borderColor: theme.warn, borderWidth: 4 }}>
+        <div style={{ position: 'absolute', left: 22, top: 22 }}><Chip text="Chưa vững" tone="warn" size={32} /></div>
+        <Txt size={42} style={{ position: 'absolute', left: 22, top: 106 }}>Ôn lại</Txt>
+      </Card>
+    </In>
+    <In from={sc(9).start} to={nw(17).start + 4} dx={150} rot={2} bob={2} box={{ x: 140, y: 910, w: 800, h: 190 }}>
       <Card style={{ width: '100%', height: '100%' }}>
         <div style={{ position: 'absolute', left: 28, top: 26, display: 'flex', alignItems: 'center', gap: 18 }}>
           <IconBox size={64}><IcSpark size={36} /></IconBox>
@@ -421,7 +591,7 @@ const SceneE: React.FC = () => (
 
 /* ───────── Scene F (s12, s13): week 3, small task and evidence ───────── */
 const SceneF: React.FC = () => (
-  <Scene from={sc(12).start - 8} to={sc(14).start - 6}>
+  <Scene from={sc(12).start - 8} to={nw(23).start - 6}>
     <In from={sc(12).start - 4} bob={0.7} box={{ x: 140, y: 680, w: 800, h: 520 }}>
       <Card style={{ width: '100%', height: '100%' }}>
         <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -448,6 +618,28 @@ const SceneF: React.FC = () => (
       </Card>
     </In>
     <Sparkles x={880} y={1545} from={sc(13).start + 52} n={7} />
+  </Scene>
+);
+
+/* ───────── Scene H (new 23): what the trial looks at in training ───────── */
+const SceneH: React.FC = () => (
+  <Scene from={nw(23).start - 8} to={sc(14).start - 6}>
+    <In from={nw(23).start - 4} bob={0.6} box={{ x: 140, y: 680, w: 800, h: 580 }}>
+      <Card style={{ width: '100%', height: '100%' }}>
+        <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
+          <IconBox size={76}><IcPerson size={40} /></IconBox>
+          <Txt size={46}>Thử nghiệm training</Txt>
+        </div>
+      </Card>
+    </In>
+    <Tick y={830} text="Tự thực hành" from={nw(23).start + 34} />
+    <Tick y={950} text="Giải thích" from={nw(23).start + 70} />
+    <Tick y={1070} text="Xác minh" from={nw(23).start + 104} />
+    <In from={nw(23).start + 120} dy={50} bob={1.2} box={{ x: 140, y: 1320, w: 800, h: 150 }}>
+      <Card style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22 }}>
+        <Txt size={44} color={theme.sub}>QA mới làm được đến đâu?</Txt>
+      </Card>
+    </In>
   </Scene>
 );
 
@@ -492,11 +684,14 @@ export const Scenes: React.FC = () => (
   <>
     <WeekBar />
     <SceneA />
+    <SceneA2 />
     <SceneB />
+    <SceneR />
     <SceneC />
     <SceneD />
     <SceneE />
     <SceneF />
+    <SceneH />
     <SceneG />
     <MinhHoa />
   </>

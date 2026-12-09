@@ -1,6 +1,6 @@
 import type { Sfx } from '../../kit/VoiceTrack';
 import { clicksOf } from '../../kit/Pointer';
-import { sc, T } from './script';
+import { sc, nw, T } from './script';
 import { P_PICK } from './pointer';
 
 // Sound effects lined up with the picture (frames).
@@ -52,6 +52,34 @@ export const SFX: Sfx[] = [
   { at: sc(14).start - 8, name: 'swipe', vol: 0.45 },
   { at: sc(14).start + 14, name: 'pop', vol: 0.4 },
   { at: sc(14).start + 70, name: 'chime', vol: 0.35 },
+  // Project AI, ask the AI, quiz before feedback
+  { at: nw(2).start + 4, name: 'swipe', vol: 0.4 },
+  { at: nw(2).start + 24, name: 'pop', vol: 0.4 },
+  { at: nw(2).start + 30, name: 'chime', vol: 0.35 },
+  { at: nw(5).start - 4, name: 'swipe', vol: 0.45 },
+  { at: nw(5).start + 34, name: 'pop', vol: 0.4 },
+  { at: nw(5).start + 70, name: 'chime', vol: 0.35 },
+  { at: nw(7).start, name: 'pop', vol: 0.4 },
+  { at: nw(7).start + 40, name: 'ding', vol: 0.35 },
+  // rule: AI does not update knowledge from the learner
+  { at: nw(9).start - 8, name: 'swipe', vol: 0.45 },
+  { at: nw(9).start, name: 'pop', vol: 0.45 },
+  { at: nw(10).start, name: 'swipe', vol: 0.4 },
+  { at: nw(11).start, name: 'swipe', vol: 0.4 },
+  { at: nw(11).start + 16, name: 'pop', vol: 0.45 },
+  { at: nw(12).start, name: 'pop', vol: 0.4 },
+  { at: nw(12).start + 26, name: 'ding', vol: 0.4 },
+  // AI result, two branches
+  { at: nw(17).start, name: 'swipe', vol: 0.4 },
+  { at: nw(17).start + 40, name: 'chime', vol: 0.35 },
+  { at: nw(18).start, name: 'pop', vol: 0.4 },
+  { at: nw(18).start + 36, name: 'pop', vol: 0.4 },
+  // trial in training
+  { at: nw(23).start - 8, name: 'swipe', vol: 0.45 },
+  { at: nw(23).start + 34, name: 'ding', vol: 0.35 },
+  { at: nw(23).start + 70, name: 'ding', vol: 0.35 },
+  { at: nw(23).start + 104, name: 'ding', vol: 0.35 },
+  { at: nw(23).start + 120, name: 'pop', vol: 0.4 },
   // end card
   { at: T.endStart, name: 'swipe', vol: 0.45 },
   { at: T.endStart + 6, name: 'chime', vol: 0.5 },

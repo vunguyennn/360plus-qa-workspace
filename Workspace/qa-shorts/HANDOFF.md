@@ -14,7 +14,7 @@ Viết 2026-12-09. Đọc file này trước, rồi làm tiếp. Mọi thứ n�
 |---|---|
 | Clip 1 test case | Xong bản nháp, 65,6 s: `Reports/360Plus_Short_TestCase_Draft.mp4` (+ `..._Thumbnail.jpg`). Giọng Edge HoaiMy. Người dùng đang xem và duyệt. |
 | Giọng mới cho clip 1 | **Đã làm 2026-12-09**: giọng Tram ElevenLabs (không phải Voicebox: Voicebox chưa có tiếng Việt). 12 câu `public/testcase/s01..s12.mp3`, bản Edge cũ nằm trong git. Render: `Reports/360Plus_Short_TestCase_Tram.mp4` (65,2 s, đã kiểm giải mã). Chờ người dùng nghe. Lời giữ nguyên chữ gốc (không dùng phiên âm lexicon Edge); nếu Tram đọc sai QA/BA/AI/Spec Pack thì cần tạo lại câu đó. Tạo trên ElevenLabs qua Chrome, tốn nhiều hơn 1 credit/ký tự (12 câu, 761 ký tự, gói free). |
-| Clip 2 training | **Đã dựng 2026-12-09** (giọng Edge HoaiMy, lời đã được người dùng duyệt nguyên văn, 75,3 s). Render: Reports/360Plus_Short_Training_HoaiMy.mp4. Chờ người dùng xem. Code: src/clips/training/. Nhạc, âm hiệu, con trỏ chưa nghe/xem lại bằng mắt. |
+| Clip 2 training | **Dựng lại 2026-12-09 bản 24 câu** (giọng Edge HoaiMy, lời đã được người dùng duyệt nguyên văn, 127,5 s): Project AI chứa kiến thức 360 Plus, rule AI không tự cập nhật kiến thức (ví dụ Workspace Admin không thấy Settings, AI phản bác), quiz và gợi ý. Render: Reports/360Plus_Short_Training_HoaiMy.mp4. Chờ người dùng xem. Code: src/clips/training/ (`sc(n)` = 14 câu cũ, `nw(k)` = câu thứ k của 24 câu). Nhạc, âm hiệu, con trỏ chưa nghe/xem lại bằng mắt. |
 
 ## 3. Việc cần làm ngay: thay giọng mới vào clip 1 (rồi dùng cho clip 2)
 Mọi cảnh bám theo thời điểm từng câu (`timing.json`), nên đổi giọng thì chỉ cần tạo lại timing, hình tự chạy theo.

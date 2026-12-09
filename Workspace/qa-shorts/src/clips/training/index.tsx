@@ -9,14 +9,15 @@ import { VoiceTrack } from '../../kit/VoiceTrack';
 import { Backdrop } from '../../kit/Fx';
 import { Scenes } from './Scenes';
 import { SFX } from './sfx';
-import { SUBS, HOOK, HOOK_UNTIL, T, sc } from './script';
+import { SUBS, HOOK, HOOK_UNTIL, T, sc, nw } from './script';
 
 export const TRAINING_FRAMES = T.total;
 export const TRAINING_SHEET = [
-  30, sc(1).start + 100, sc(2).start + 60, sc(3).start + 60,
-  sc(4).start + 110, sc(5).start + 100, sc(6).start + 90, sc(7).start + 70,
-  sc(8).start + 90, sc(9).start + 100, sc(10).start + 140, sc(11).start + 150,
-  sc(12).start + 150, sc(13).start + 90, sc(14).start + 120, T.endStart + 70,
+  30, nw(2).start + 90, sc(2).start + 60, sc(3).start + 60,
+  nw(5).start + 130, sc(4).start + 110, nw(7).start + 100, sc(5).start + 100,
+  nw(9).start + 90, nw(10).start + 90, nw(11).start + 100, nw(12).start + 60,
+  sc(7).start + 70, nw(17).start + 90, nw(18).start + 100, sc(10).start + 140,
+  sc(11).start + 150, sc(13).start + 90, nw(23).start + 110, sc(14).start + 120,
 ];
 
 export const TrainingClip: React.FC<{ silent?: boolean }> = ({ silent }) => (

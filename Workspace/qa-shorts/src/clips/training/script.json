@@ -13,6 +13,12 @@
     },
     {
       "role": "dẫn",
+      "say": "Team tạo một Project AI, chứa toàn bộ kiến thức về 360 Plus.",
+      "sub": "*Project AI*|toàn bộ kiến thức",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
       "say": "Người hướng dẫn đặt mục tiêu tuần đầu, và giới thiệu QA Academy.",
       "sub": "Mục tiêu tuần đầu|+ *QA Academy*",
       "gap": 0.4
@@ -25,14 +31,50 @@
     },
     {
       "role": "dẫn",
+      "say": "Khi cần hiểu gì, bạn ấy hỏi AI. AI trả lời dựa trên kiến thức trong Project, và chỉ ra tài liệu liên quan.",
+      "sub": "Hỏi AI, trả lời từ *Project*|chỉ *tài liệu* liên quan",
+      "gap": 0.5
+    },
+    {
+      "role": "dẫn",
       "say": "Mỗi ngày: học một nội dung, thực hành, rồi làm quiz ngắn.",
       "sub": "Học, thực hành,|làm *quiz* ngắn",
       "gap": 0.4
     },
     {
       "role": "dẫn",
+      "say": "AI đưa quiz, bạn ấy tự trả lời trước, rồi mới xem góp ý.",
+      "sub": "Tự *trả lời* trước|rồi mới xem *góp ý*",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
       "say": "AI chỉ ra điểm cần ôn, và gợi ý bài học tiếp theo.",
       "sub": "AI chỉ điểm *cần ôn*|gợi ý bài *tiếp theo*",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Project có một rule quan trọng: AI không được tự cập nhật kiến thức theo lời người học.",
+      "sub": "Rule quan trọng:|AI *không tự cập nhật*",
+      "gap": 0.5
+    },
+    {
+      "role": "dẫn",
+      "say": "Ví dụ: người mới viết rằng Workspace Admin không có quyền thấy Settings.",
+      "sub": "Người mới: Admin|*không thấy* Settings",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
+      "say": "AI không nghe theo, mà phản bác, và đối chiếu với kiến thức đã có.",
+      "sub": "AI *phản bác*|đối chiếu *kiến thức*",
+      "gap": 0.5
+    },
+    {
+      "role": "dẫn",
+      "say": "Kiến thức chỉ được thay đổi khi team xác nhận.",
+      "sub": "Chỉ đổi khi|*team xác nhận*",
       "gap": 0.7
     },
     {
@@ -61,6 +103,18 @@
     },
     {
       "role": "dẫn",
+      "say": "Sau khi xác minh và làm xong quiz, AI nhận xét kết quả.",
+      "sub": "Xác minh, làm xong quiz|AI *nhận xét*",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
+      "say": "Nắm vững thì học tiếp, chưa vững thì ôn lại bằng một ví dụ khác.",
+      "sub": "Vững: học *tiếp*|Chưa vững: *ôn lại*",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
       "say": "Cuối tuần, QA mới trình bày lại một luồng đã thực hành, cùng người hướng dẫn chọn mục tiêu tuần sau.",
       "sub": "Cuối tuần:|chọn *mục tiêu* mới",
       "gap": 0.7
@@ -82,6 +136,12 @@
       "say": "Xong thì trình bày bài làm và bằng chứng cho người hướng dẫn review.",
       "sub": "Trình bày *bằng chứng*|để review",
       "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Với training, team xem QA mới tự thực hành, giải thích và xác minh được đến đâu.",
+      "sub": "QA mới tự *thực hành*|*giải thích* và *xác minh*",
+      "gap": 0.5
     },
     {
       "role": "dẫn",
