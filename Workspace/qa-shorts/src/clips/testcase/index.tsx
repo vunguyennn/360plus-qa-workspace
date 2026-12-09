@@ -8,10 +8,11 @@ import { EndCard } from '../../kit/EndCard';
 import { VoiceTrack } from '../../kit/VoiceTrack';
 import { Backdrop } from '../../kit/Fx';
 import { Scenes } from './Scenes';
+import { SFX } from './sfx';
 import { SUBS, HOOK, HOOK_UNTIL, T } from './script';
 
 export const TESTCASE_FRAMES = T.total;
-export const TESTCASE_SHEET = [90, 250, 470, 770, 1030, 1185, 1500, 1900];
+export const TESTCASE_SHEET = [100, 235, 610, 790, 945, 1190, 1520, 1580];
 
 export const TestcaseClip: React.FC<{ silent?: boolean }> = ({ silent }) => (
   <AbsoluteFill style={{ background: theme.bg, fontFamily }}>
@@ -26,6 +27,6 @@ export const TestcaseClip: React.FC<{ silent?: boolean }> = ({ silent }) => (
       pill="Thử với một nhóm tính năng"
       cta="Thử quy trình test case"
     />
-    {!silent && <VoiceTrack clip="testcase" items={T.items} total={T.total} />}
+    {!silent && <VoiceTrack clip="testcase" items={T.items} total={T.total} sfx={SFX} />}
   </AbsoluteFill>
 );

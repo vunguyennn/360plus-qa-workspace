@@ -6,16 +6,34 @@ import { theme, grad, safe } from '../theme';
 export type SubLine = { start: number; end: number; text: string; tone?: 'card' | 'grad' };
 
 // `*word*` = accent colour, `|` = line break.
-const parse = (text: string, tone: 'card' | 'grad') => {
+// Words pop up one after another (2 frames apart); accent words land with a slightly bigger hop.
+const parse = (text: string, tone: 'card' | 'grad', f: number, from: number) => {
   const key = tone === 'grad' ? theme.subKeyOnGrad : theme.primary;
+  let n = 0;
   return text.split('|').map((line, li) => (
     <div key={li}>
       {line.split('*').map((part, i) =>
-        i % 2 === 1 ? (
-          <span key={i} style={{ color: key }}>{part}</span>
-        ) : (
-          <React.Fragment key={i}>{part}</React.Fragment>
-        ),
+        part
+          .split(' ')
+          .filter(Boolean)
+          .map((w, wi) => {
+            const accent = i % 2 === 1;
+            const p = snap(f - from - 2 - n++ * 2, 9);
+            return (
+              <span
+                key={`${i}-${wi}`}
+                style={{
+                  display: 'inline-block',
+                  margin: '0 0.13em',
+                  color: accent ? key : undefined,
+                  opacity: p,
+                  transform: `translateY(${(1 - p) * (accent ? 26 : 16)}px) scale(${0.9 + 0.1 * p})`,
+                }}
+              >
+                {w}
+              </span>
+            );
+          }),
       )}
     </div>
   ));
@@ -65,7 +83,7 @@ export const Sub: React.FC<{ lines: SubLine[]; hideUntil?: number }> = ({ lines,
                 boxSizing: 'border-box',
               }}
             >
-              {parse(l.text, tone)}
+              {parse(l.text, tone, f, from)}
             </div>
           </div>
         );

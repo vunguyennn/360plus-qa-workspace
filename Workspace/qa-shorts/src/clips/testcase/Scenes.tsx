@@ -8,7 +8,26 @@ import { Lift, Rect } from '../../kit/Lift';
 import {
   Card, Chip, Txt, Bar, IconBox, IcCheck, IcDoc, IcSpark, IcQuestion, IcArrowDown, IcList, IcPerson,
 } from '../../kit/ui';
+import { Pointer } from '../../kit/Pointer';
 import { sc } from './script';
+import { P_SETUP, P_SOURCE, P_REVIEW } from './pointer';
+
+// Three bouncing dots: "AI is working".
+const Dots: React.FC<{ from: number; to: number }> = ({ from, to }) => {
+  const f = useCurrentFrame();
+  if (f < from || f > to) return null;
+  const o = interpolate(f, [from, from + 6, to - 6, to], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <div style={{ display: 'flex', gap: 8, opacity: o, marginLeft: 6 }}>
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          style={{ width: 13, height: 13, borderRadius: 7, background: theme.gradTo, transform: `translateY(${-Math.abs(Math.sin(f / 5 - i * 0.7)) * 12}px)` }}
+        />
+      ))}
+    </div>
+  );
+};
 
 // Scene shell: slides in from the right, slides out to the left, and pushes in very slowly while it plays.
 const Scene: React.FC<{ from: number; to: number; children: React.ReactNode }> = ({ from, to, children }) => {
@@ -108,6 +127,8 @@ const FeatureRow: React.FC<{ i: number }> = ({ i }) => {
   const f = useCurrentFrame();
   const st = status(i, f);
   const p = st ? snap(f - st.at, 10) : 0;
+  const dt = st ? f - st.at : 99;
+  const shake = st && st.tone === 'warn' && dt >= 0 && dt < 18 ? Math.sin(dt * 1.9) * 6 * (1 - dt / 18) : 0;
   return (
     <In from={i >= 3 ? sc(1).start + 8 + (i - 3) * 12 : -40} dy={i >= 3 ? 50 : 24} box={rowBox(i)}>
       <div
@@ -122,7 +143,7 @@ const FeatureRow: React.FC<{ i: number }> = ({ i }) => {
         </IconBox>
         <Txt size={44} style={{ flex: 1 }}>{FEATURES[i]}</Txt>
         {st && (
-          <div style={{ transform: `scale(${0.85 + 0.15 * p})`, opacity: Math.min(1, p * 2) }}>
+          <div style={{ transform: `translateX(${shake}px) scale(${0.85 + 0.15 * p})`, opacity: Math.min(1, p * 2) }}>
             <Chip text={st.t} tone={st.tone} size={32} />
           </div>
         )}
@@ -146,6 +167,7 @@ const SceneA: React.FC = () => (
         <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
           <IconBox size={76}><IcSpark size={40} /></IconBox>
           <Txt size={44}>AI soạn bản nháp</Txt>
+          <Dots from={sc(4).start + 6} to={sc(4).end} />
         </div>
         <div style={{ position: 'absolute', left: 28, top: 138, display: 'flex', flexDirection: 'column', gap: 14 }}>
           <Bar w={700} from={sc(4).start + 10} />
@@ -237,6 +259,8 @@ const SceneB: React.FC = () => (
       </Card>
     </In>
     <SourceCol />
+    <Pointer wps={P_SETUP} />
+    <Pointer wps={P_SOURCE} />
     <Lift rect={SRC_RECT} from={sc(7).start + 62} to={sc(7).end + 8} radius={22}>
       <SourceCol done />
     </Lift>
@@ -259,6 +283,7 @@ const QuestionCard: React.FC<{ done?: boolean }> = ({ done }) => (
     <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 20 }}>
       <IconBox size={76} tone="warn"><IcQuestion size={40} color={theme.warn} /></IconBox>
       <Txt size={36} weight={600} color={theme.sub}>AI hỏi lại</Txt>
+      {!done && <Dots from={sc(8).start + 14} to={sc(9).start + 6} />}
     </div>
     <div style={{ position: 'absolute', right: 28, top: 36 }}><Chip text="Chưa rõ" tone="warn" size={30} /></div>
     <QText done={done} />
@@ -356,6 +381,7 @@ const SceneD: React.FC = () => (
         Bàn giao team automation
       </div>
     </In>
+    <Pointer wps={P_REVIEW} />
     <Sparkles x={210} y={772} from={sc(12).start + 10} n={8} />
     <In from={sc(12).start} dx={-170} rot={-3} bob={1} box={{ x: 140, y: 700, w: 800, h: 330 }}>
       <RoleCard

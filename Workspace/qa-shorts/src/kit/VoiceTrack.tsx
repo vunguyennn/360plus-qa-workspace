@@ -3,6 +3,7 @@ import { Sequence, staticFile, interpolate, useCurrentFrame } from 'remotion';
 import { Audio } from '@remotion/media';
 
 export type VoiceItem = { start: number; dur: number; file: string };
+export type Sfx = { at: number; name: 'pop' | 'click' | 'whoosh' | 'chime' | 'ding'; vol?: number };
 
 // Voice per sentence + music ducked to 0.28 while talking (6-frame ramps), faded out at the end.
 export const VoiceTrack: React.FC<{
@@ -11,7 +12,8 @@ export const VoiceTrack: React.FC<{
   total: number;
   music?: string;
   musicBase?: number;
-}> = ({ clip, items, total, music = 'music.mp3', musicBase = 0.9 }) => {
+  sfx?: Sfx[];
+}> = ({ clip, items, total, music = 'music.mp3', musicBase = 0.9, sfx = [] }) => {
   const f = useCurrentFrame();
   let talk = 0;
   for (const it of items) {
@@ -29,6 +31,11 @@ export const VoiceTrack: React.FC<{
       {items.map((it, i) => (
         <Sequence key={i} from={it.start} durationInFrames={it.dur + 2} layout="none">
           <Audio src={staticFile(`${clip}/${it.file}`)} />
+        </Sequence>
+      ))}
+      {sfx.map((s, i) => (
+        <Sequence key={`x${i}`} from={Math.max(0, s.at)} durationInFrames={30} layout="none">
+          <Audio src={staticFile(`sfx/${s.name}.mp3`)} volume={s.vol ?? 0.5} />
         </Sequence>
       ))}
     </>

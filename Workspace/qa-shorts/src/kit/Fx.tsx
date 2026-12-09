@@ -24,6 +24,26 @@ export const Backdrop: React.FC = () => {
           opacity: 0.55,
         }}
       />
+      {Array.from({ length: 14 }).map((_, i) => {
+        // little outline shapes (ring / plus / square) rising slowly with a gentle sway and spin
+        const speed = 0.5 + (i % 4) * 0.22;
+        const size = 22 + (i % 3) * 14;
+        const x = 70 + ((i * 197) % 940) + Math.sin(f / 40 + i) * 18;
+        const y = H + 80 - ((f * speed + i * 330) % (H + 160));
+        const o = interpolate(y, [0, 200, H - 200, H], [0, 0.45, 0.45, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const col = i % 2 ? theme.gradTo : theme.hookKey;
+        return (
+          <div key={`s${i}`} style={{ position: 'absolute', left: x, top: y, opacity: o, transform: `rotate(${f * (1 + (i % 3)) * 0.6 + i * 30}deg)` }}>
+            {i % 3 === 0 && <div style={{ width: size, height: size, borderRadius: '50%', border: `4px solid ${col}` }} />}
+            {i % 3 === 1 && (
+              <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={col} strokeWidth="4" strokeLinecap="round">
+                <path d="M12 3v18M3 12h18" />
+              </svg>
+            )}
+            {i % 3 === 2 && <div style={{ width: size, height: size, borderRadius: 6, border: `4px solid ${col}` }} />}
+          </div>
+        );
+      })}
       {blobs.map((b, i) => {
         const x = b.x + Math.sin(f * b.sx + b.ph) * 70;
         const y = b.y + Math.cos(f * b.sy + b.ph) * 60;
