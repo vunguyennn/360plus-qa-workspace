@@ -1,8 +1,72 @@
 // Scope profiles apply to recognizable ticket scenarios, independent of the work item ID.
 // Source paths and line ranges reference historical QA scope, not current test results.
 const scope = (name, line, reason, matches = [], check = '') => ({name, line, reason, matches, check});
+const notesRetest = 'Reports/Retest_Close_Readiness_163897_163946_164020_164021_20261123.md';
+const operationalLogCases = /^OPERATIONAL-LOG-AUTO-/i;
 
 export const profiles = [
+  {
+    name:'Notes rich-text focus', match:/\bnotes?\b.*\b(?:text field box|rich[ -]text editor)\b.*\b(?:click into|focus)\b/i,
+    source:notesRetest, suites:operationalLogCases,
+    areas:[
+      scope('Operational Log > New Log Entry', 13, 'The click target includes blank space and padding in the editable content.',
+        [], 'In an empty editor, click the blank bottom area, the blank right area and the left padding separately. Type after each click and verify the editor receives the keystrokes.'),
+      scope('Standard Note > Info editor', 15, 'A populated template exercises caret placement beside an existing line.',
+        [], 'Open a Standard Note with template text. Click the blank space to the right of a line, then verify caret placement on that line and type.')
+    ]
+  },
+  {
+    name:'Operational Log Previous Revisions · Collect fields',
+    match:/\b(?:operational log|notes?\b.*\blog)\b(?=.*\b(?:show|previous) revisions?\b)(?=.*\bcollect (?:name|type)\b)/i,
+    source:notesRetest, suites:operationalLogCases,
+    areas:[
+      scope('Operational Log > Previous Revision rows', 36, 'Previous rows must preserve Collect Name and Collect Type from the entry. The cached row checks cover names and types on the current entry.',
+        [/one row per entry with all collect names/i, /collect type lists every type/i],
+        'Start with an entry containing Image and Video Collects. Edit once with Previous Revisions on and verify both names and types in the previous row. Edit again and verify both previous rows.'),
+      scope('Operational Log > CSV và Excel', 38, 'Both exported formats also carry the Collect fields for previous rows.',
+        [/excel and csv export of entries/i, /revisions are exported only while revisions are displayed/i],
+        'Export CSV and Excel with Previous Revisions displayed. Compare Collect Name and Collect Type for the previous rows against the grid.')
+    ]
+  },
+  {
+    name:'Operational Log export parity and encoding',
+    match:/\b(?:operational log|notes?\b.*\blog)\b(?=.*\b(?:character encoding|utf-?8)\b)(?=.*\b(?:csv|excel)\b)/i,
+    source:notesRetest, suites:operationalLogCases,
+    areas:[
+      scope('Operational Log > CSV và Excel Date & Time', 45, 'Each exported revision should agree with its grid row. The cached revision export case checks revision time without a format-by-format comparison.',
+        [/revisions are exported only while revisions are displayed/i],
+        'With Current and Previous rows displayed, compare each Date & Time in the grid to CSV, then compare the same rows to Excel.'),
+      scope('Operational Log > Collect Name encoding', 47, 'Excel workbook display and Excel CSV import exercise different paths.',
+        [], 'Use a Collect Name with an em dash. Check the XLSX cell displays it correctly. Check the raw CSV bytes and open that CSV in Excel to verify the rendered character.')
+    ]
+  },
+  {
+    name:'Operational Log custom Collect name',
+    match:/\boperational log\b.*\bcustom collect display name\b/i,
+    source:'Reports/PLUS_6000_Resolved_Retest/PLUS_6000_Resolved_Bugs_Retest_Summary.md', suites:operationalLogCases,
+    areas:[
+      scope('Operational Log > Collect display name', 30, 'The historical repro displays the typed name before save and loses it on reopen.',
+        [/custom collect display name is kept after saving/i],
+        'Set a custom Collect display name and verify it before Save. Save the log, reopen it and compare the displayed Collect Name with the configured value.')
+    ]
+  },
+  {
+    name:'User Profile phone number limit',
+    match:/\buser profile\b(?=.*\bphone\b)(?=.*\b50[ -]character\b)(?=.*\bcountry code\b)/i,
+    source:'Reports/Retest_163992_20261123/Retest_163992_Summary.md', suites:/^(?:USER-PROFILE|PROFILE)-AUTO-/i,
+    areas:[
+      scope('User Profile > Mobile & Phone', 13, 'The recorded resolution counts country code and local number together and reapplies the limit on country change.',
+        [], 'Check a synthetic value at exactly 50 total characters including country code. Attempt 51 and verify the total stays at or below 50. Change to a country code of a different length and verify the allowed local length is recalculated.')
+    ]
+  },
+  {
+    name:'LBS Playback consistency', match:/\blbs\s+playback\b.*\b(?:inconsisten\w*|missing|disappear\w*)\b/i,
+    source:'Reports/PLUS_5808_5982_Retest/PLUS_5808_5982_Retest.md', suites:/^MAP-AUTO-/i,
+    areas:[
+      scope('Playback > LBS shape', 2, 'The historical check used the affected device on the customer path.',
+        [], 'Use the affected device with LBS playback data. Sample the LBS shape at multiple timestamps (11 in the historical run), then leave and re-enter Playback and repeat the check.')
+    ]
+  },
   {
     name:'Recipient List expansion', match:/\bbroadcast (?:event )?templates?\b.*\bexpand\w*\b.*\brecipient lists?\b/i,
     source:'Reports/Bug_163818_Retest_20261117.md', suites:/^BROADCAST-(?:EVENTS|SETTINGS)-AUTO-/i,
@@ -11,10 +75,13 @@ export const profiles = [
         [/manual recipients do not change the selected recipient list/i],
         'Compare a small and a large Recipient List in Template. Confirm one list row with the matching Count on create. Add a manual recipient, Save and reopen, then verify the same list is still one row with the same Count.'),
       scope('Broadcast Event > Create, Draft và Review', 12, 'Events consume template recipients and may count rows differently from delivery destinations.',
-        [/select a template and its recipients/i, /recipient list can be added and removed with its count/i, /recipient list and manual recipient can be combined/i],
+        [/select a template and its recipients/i, /recipient list can be added and removed with its count/i, /recipient list and manual recipient can be combined/i, /draft keeps every recipient type and the review counts/i],
         'Create an event with a large Recipient List, then save and reopen a Draft with a list of more than 10 members. Verify one Recipient List row and its Count in each state. Apply a saved template with a list and reconcile its single row Count with Review destinations.'),
       scope('Broadcast > Schedule và Edit', 27, 'The historical follow-up retained row shape when reopening a scheduled event.',
-        [], 'Check the Recipient List row after scheduling and reopening Edit. Use the original approved send scope for any Send Now follow-up.')
+        [/scheduled event keeps every details value when it is reopened/i],
+        'Reopen a Scheduled event in Edit > Recipients. Verify one Recipient List row of the expected Type and Count.'),
+      scope('Broadcast > Send Now', 29, 'The single-member send verified the status and response grid. The event and Review Recipient List rows were checked before sending.',
+        [], 'Confirm the intended post-send surface and expected row type. A single-member fixture cannot distinguish an intact list from expansion. Confirm an approved setup that can distinguish them before any send.')
     ]
   },
   {
@@ -43,8 +110,10 @@ export const profiles = [
       scope('Operational Log > Export CSV', 12, 'The CSV is a separate output that should preserve the visible rows and revision fields.',
         [/revisions are exported only while revisions are displayed/i],
         'Export in both toggle states. Compare visible columns, row counts and each Current/Previous timestamp against the grid after an edit.'),
-      scope('Operational Log > Search và Reopen', 16, 'Search grouping and reopen behavior can diverge from the grid toggle.',
-        [], 'Check search with revisions displayed and compare Cancel vs Save, then reopen the note. Confirm the expected search rule via the approved scope.')
+      scope('Operational Log > Search', 16, 'The previous row stayed visible with its matching Current row even though its text did not match. QA flagged this for BA confirmation.',
+        [], 'Edit a note so only the Current text contains “edited”. With Previous Revisions checked, search for “edited” and record both rows. Confirm with BA whether search filters each row or keeps revisions grouped under a matching Current row.'),
+      scope('Operational Log > Reopen', 17, 'The historical round observed different checkbox states after Cancel and Save.',
+        [], 'Compare Cancel then reopen with Save then reopen. Record the Previous Revisions checkbox state for each path.')
     ]
   },
   {
@@ -112,8 +181,12 @@ export const profiles = [
     areas:[
       scope('Portal Branding và manifest', 16, 'Product Name and Custom Favicon feed the installed app metadata and browser title.',
         [/manifest.*name|custom favicon|maskable/i], 'Change Product Name and Custom Favicon. Verify browser title, manifest name and 192/512 icon variants including maskable, with the icon coming from Favicon rather than Splash.'),
-      scope('Chrome/Edge > Install và shortcut', 22, 'The new install path and the already-installed path are separate scope items.',
-        [/install dialog|desktop shortcut|already installed/i], 'Confirm Chrome install dialog and shortcut name/icon. Keep installed-app refresh and Edge installation as separate checks.')
+      scope('Chrome > Install và shortcut', 22, 'The historical run checked the Chrome install path and desktop shortcut.',
+        [/install dialog|desktop shortcut/i], 'Confirm Chrome install dialog and shortcut name/icon.'),
+      scope('Installed PWA > Branding refresh', 25, 'Branding should follow Product Name and Custom Favicon. The historical run did not establish how an existing install receives the update.',
+        [], 'Install with baseline branding, change Product Name and Custom Favicon, then inspect the existing app and shortcut. Confirm the supported update trigger and propagation time before judging the result.'),
+      scope('Edge > Fresh install', 26, 'ADO Task 163662 names Edge and specifies installation after sign-in from a frontend page. The historical QA run covered Chrome on Windows 11.',
+        [], 'Confirm the supported Edge version. Sign in and navigate to a frontend page, then start a fresh install. Verify the installed app and shortcut name/icon match Product Name and Custom Favicon.')
     ]
   },
   {

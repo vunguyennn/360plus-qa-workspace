@@ -31,6 +31,6 @@ node Tools/ImpactLookup/verify-browser.mjs
 
 Browser verification uses local Chrome via its DevTools Protocol against this pilot only. Set `IMPACT_CHROME` if Chrome is installed in another location. Set `IMPACT_SCREENSHOT_DIR` to an existing output directory to retain screenshots. The copy interaction uses a browser test stub to preserve the system clipboard.
 
-With the updated server running, use `node Tools/ImpactLookup/verify-benchmark.mjs` to check the fixed 10-item sample through HTTP. Its [rerun report](BENCHMARK_RETEST_2026-12-09.md) distinguishes existing cases from manual scope directions.
+With the updated server running, use `node Tools/ImpactLookup/verify-benchmark.mjs` to check the fixed 10-ticket sample and the six follow-up tickets through HTTP. The [follow-up report](BENCHMARK_FOLLOWUP_2026-12-09.md) records both comparisons and the remaining scope questions. Set `IMPACT_BASE` for verification when the server uses a different loopback port.
 
 [Plan](PLAN.md) · [Verification report](VERIFICATION.md) · [Resume checkpoint](../../knowledge/session-state/IMPACT_APP_2026-12-09.md)

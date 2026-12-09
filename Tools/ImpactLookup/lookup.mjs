@@ -133,7 +133,7 @@ export function loadLookup(workspace, snapshotRoot) {
     caseCacheAvailable = false;
   }
   const sections = indexMap(workspace);
-  const data = {indexModifiedAt:statSync(index).mtime.toISOString(), caseCacheAvailable, engineRevision:'scope-profiles-v2'};
+  const data = {indexModifiedAt:statSync(index).mtime.toISOString(), caseCacheAvailable, engineRevision:'scope-profiles-v3'};
   const catalog = topics.map(topic => ({
     ...topic,
     cases:cases.filter(item => topic.suites.test(item.id + ' ' + item.suite)),
