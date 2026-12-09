@@ -1,0 +1,112 @@
+{
+  "sheets": [
+    {
+      "rows": [
+        [
+          "Field",
+          "Value"
+        ],
+        [
+          "Environment",
+          "qaplus.360aware.io build 5.0.0.1251"
+        ],
+        [
+          "Results",
+          "7 PASS; 3 FAIL; 2 NOT TESTED"
+        ],
+        [
+          "Test data",
+          "Event 46 Completed; no follow-up; one email"
+        ]
+      ],
+      "name": "Summary"
+    },
+    {
+      "rows": [
+        [
+          "ID",
+          "Scenario",
+          "Status",
+          "Observed"
+        ],
+        [
+          "IO-01",
+          "Save and reopen draft",
+          "PASS",
+          "Title, category, channels and recipient retained."
+        ],
+        [
+          "IO-02",
+          "Send one approved email",
+          "PASS",
+          "Review Total 1 Email 1; event 46 Active; email received in Outlook."
+        ],
+        [
+          "IO-03",
+          "Email content and response link",
+          "PASS",
+          "Title, content, category and priority matched; response page loaded."
+        ],
+        [
+          "IO-04",
+          "Acknowledge response",
+          "PASS",
+          "Submission succeeded; recipient changed to Acknowledged, 1 of 1."
+        ],
+        [
+          "IO-05",
+          "Update response to Need Help",
+          "PASS",
+          "Submission succeeded; operator showed Need Help 1 and exact comment."
+        ],
+        [
+          "IO-06",
+          "Complete without follow-up",
+          "PASS",
+          "No Follow-up selected; event history shows Completed and reason; response controls removed."
+        ],
+        [
+          "IO-07",
+          "History activity entries",
+          "PASS",
+          "Draft Saved, Event Sent, Event Completed shown newest first."
+        ],
+        [
+          "IO-08",
+          "History activity time",
+          "FAIL",
+          "Completed at approximately 12:19 AM EST but Activity Date shows 12:17 AM, same as Event Sent; persisted after reload."
+        ],
+        [
+          "IO-09",
+          "History response snapshot",
+          "FAIL",
+          "Event Sent shows 100% and Need Help 1 after response; at send both were zero; persisted after reload."
+        ],
+        [
+          "IO-10",
+          "History non-sending channels and response mode",
+          "FAIL",
+          "Draft Saved and Completed without follow-up display email icon and Standard Response; task 161602 requires dash for non-communication activities."
+        ],
+        [
+          "IO-11",
+          "SMS, push, questionnaire, scheduled, cancel, follow-up",
+          "NOT TESTED",
+          "One email authorized; additional variants not executed."
+        ],
+        [
+          "IO-12",
+          "Responsive layout, permissions, exports and full regression",
+          "NOT TESTED",
+          "Not executed in this limited run."
+        ]
+      ],
+      "name": "Detailed Test Cases"
+    }
+  ],
+  "outDir": "F:\\Claude\\Reports\\Broadcast_IO_20261209",
+  "xlsxName": "Broadcast_IO_Report.xlsx",
+  "mdName": "Broadcast_IO_Summary.md",
+  "markdown": "# Broadcast Event IO regression — 2026-12-09\n\nEnvironment: https://qaplus.360aware.io/; build 5.0.0.1251; Chrome; event 46 AI_QA_TEST_IO_REG_20261209. One email sent to vunguyen@appvity.com. Event completed with No Follow-up.\n\nResults: 7 PASS, 3 FAIL, 2 NOT TESTED. Counts refer to the grouped checks in Detailed Test Cases, not full feature coverage.\n\nThree History discrepancies against ADO task 161602 persisted after reload: completion activity time matches send time instead of completion time; Event Sent reflects later response counts; non-sending Draft Saved and Event Completed display email and Standard Response rather than dashes. Duplicate search is limited; no ADO bug was filed. Related closed tickets 162444 and 163055 concern distinct scenarios; full duplicate review remains required before filing.\n\nEmail was received and both Acknowledge and Need Help submissions propagated to the operator. History shows Draft Saved, Event Sent and Event Completed. Audit Create Record for event 46 and an Edit Record were observed; full audit comparison was not completed.\n\nNot tested: SMS, push, questionnaire, scheduling, cancellation, follow-up sending, export, role permissions, responsive layout, full module regression. No claim of complete coverage."
+}
