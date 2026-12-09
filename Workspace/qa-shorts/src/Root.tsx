@@ -2,8 +2,12 @@ import React from 'react';
 import { Composition, Sequence, AbsoluteFill } from 'remotion';
 import { W, H, FPS } from './theme';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
+import { TrainingClip, TRAINING_FRAMES, TRAINING_SHEET } from './clips/training';
 
 const SCALE = 0.3;
+const sheetW = Math.round(4 * (W * SCALE + 10) + 10);
+const sheetH = (n: number) => Math.round(Math.ceil(n / 4) * (H * SCALE + 10) + 10);
+
 const Sheet: React.FC<{ Clip: React.FC<{ silent?: boolean }>; frames: number[] }> = ({ Clip, frames }) => (
   <AbsoluteFill style={{ background: '#cfd3d9' }}>
     {frames.map((fr, i) => (
@@ -32,8 +36,17 @@ export const Root: React.FC = () => (
     <Composition
       id="testcase-sheet"
       component={() => <Sheet Clip={TestcaseClip} frames={TESTCASE_SHEET} />}
-      width={Math.round(4 * (W * SCALE + 10) + 10)}
-      height={Math.round(2 * (H * SCALE + 10) + 10)}
+      width={sheetW}
+      height={sheetH(TESTCASE_SHEET.length)}
+      fps={FPS}
+      durationInFrames={1}
+    />
+    <Composition id="training" component={TrainingClip} width={W} height={H} fps={FPS} durationInFrames={TRAINING_FRAMES} />
+    <Composition
+      id="training-sheet"
+      component={() => <Sheet Clip={TrainingClip} frames={TRAINING_SHEET} />}
+      width={sheetW}
+      height={sheetH(TRAINING_SHEET.length)}
       fps={FPS}
       durationInFrames={1}
     />
