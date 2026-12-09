@@ -1,0 +1,111 @@
+# Handoff · video Shorts 360 Plus QA (Remotion)
+
+Viết 2026-12-09. Đọc file này trước, rồi làm tiếp. Mọi thứ nằm trong `F:\Claude\Workspace\qa-shorts` (đã commit và push, trừ ghi chú ở mục 8).
+
+## 1. Người dùng muốn gì
+- Dựng video dọc 1080×1920 (Shorts/TikTok/Reels) bằng Remotion, đúng style trong `STYLE_PROMPT.md` (bản sao của file `prompt-video-style-cho-ban.md` người dùng đưa). Trả lời tiếng Việt, ngắn, kết quả trước.
+- Nội dung nguồn: `source-script-5min.md` (kịch bản 5 phút người dùng dán). Quyết định: **làm 2 clip**, clip 1 = test case (Luồng 1), clip 2 = training QA mới (Luồng 2). **Làm clip 1 trước, clip 2 sau khi người dùng xem clip 1.**
+- Người dùng đã đưa logo: `public/logo-icon.png` (216×216, thẻ cuối dùng) và `public/logo-wordmark.png` (360×72, chưa dùng).
+- Giọng đọc: ban đầu Edge TTS `vi-VN-HoaiMyNeural` (giọng nữ Việt). Người dùng đã chỉnh phiên âm các từ chuyên ngành (mục 5). **Yêu cầu mới nhất: thay giọng đọc mới (chat mới có giọng này) vào video.** Xem mục 3.
+- Đã yêu cầu thêm: animation sinh động, nhạc nền vui vẻ, đổi tiếng "xẹt" (giống côn trùng bay) thành tiếng khác.
+
+## 2. Trạng thái
+| Việc | Trạng thái |
+|---|---|
+| Clip 1 test case | Xong bản nháp, 65,6 s: `Reports/360Plus_Short_TestCase_Draft.mp4` (+ `..._Thumbnail.jpg`). Giọng Edge HoaiMy. Người dùng đang xem và duyệt. |
+| Giọng mới cho clip 1 | **Chưa làm.** Việc tiếp theo, xem mục 3. |
+| Clip 2 training | **Chưa dựng.** Đã có lời nháp `src/clips/training/script.json` (14 câu) và kế hoạch cảnh ở mục 7. |
+
+## 3. Việc cần làm ngay: thay giọng mới vào clip 1 (rồi dùng cho clip 2)
+Mọi cảnh bám theo thời điểm từng câu (`timing.json`), nên đổi giọng thì chỉ cần tạo lại timing, hình tự chạy theo.
+1. Tạo file thoại cho từng câu trong `src/clips/testcase/script.json` (trường `say`, đúng thứ tự), lưu `public/testcase/s01.mp3` … `s12.mp3` (mp3/wav/m4a đều được, tên `sNN`). Phiên âm trong `src/lexicon.json` chỉ dành cho giọng Edge tiếng Việt: giọng mới có thể đọc "QA", "BA", "Spec Pack", "Automation" đúng sẵn hoặc cần cách viết khác, hãy thử rồi báo người dùng nghe.
+   - Chat mới có MCP `voicebox` (`voicebox_speak`, `voicebox_list_profiles`, `voicebox_capabilities`...). Kiểm `voicebox_capabilities` xem có xuất file âm thanh từng câu không; nếu chỉ phát ra loa thì nhờ người dùng xuất file hoặc tìm công cụ xuất file.
+2. `node scripts/timing.mjs testcase` (đo độ dài file, ghi lại `src/clips/testcase/timing.json`; `voiceStart` 56 khung và `gap` từng câu lấy từ `script.json`).
+3. `npx tsc --noEmit`, rồi `npx remotion still src/index.ts testcase-sheet out/testcase-sheet.png` và xem ảnh (chữ rớt dòng, phụ đề che nội dung).
+4. Render: `npx remotion render src/index.ts testcase out/testcase.mp4 --codec=h264 --crf=18` (khoảng 7 phút, chạy nền). Nếu chỉ đổi tiếng mà hình không đổi: render âm thanh `npx remotion render src/index.ts testcase out/a.aac --codec=aac` rồi ghép bằng ffmpeg `-map 0:v -map 1:a -c:v copy`.
+5. Kiểm: giải mã đủ (`ffmpeg -v error -i x.mp4 -f null -`), có hình và tiếng, thời lượng, thumbnail lấy từ chính MP4 (`-ss 1.5 -frames:v 1`). Copy MP4 và thumbnail vào `Reports/`. Commit + push (chỉ file của batch này).
+6. Nếu giọng dài hơn nhiều, thẻ cuối và nhạc tự co giãn theo `timing.total`; nhạc dài 76 s, nếu video vượt thì tăng `SECONDS` trong `scripts/make-music.mjs` rồi chạy lại.
+
+## 4. Cấu trúc và lệnh
+```
+Workspace/qa-shorts/
+  src/theme.ts anim.ts font.ts Root.tsx index.ts lexicon.json
+  src/kit/   In Lift Sub Hook EndCard VoiceTrack Pointer Fx ui
+  src/clips/testcase/  script.json timing.json script.ts Scenes.tsx pointer.ts sfx.ts index.tsx
+  src/clips/training/  script.json (nháp, chưa có Scenes)
+  scripts/   tts.mjs (Edge TTS) timing.mjs lexicon.mjs edge.mjs make-music.mjs make-sfx.mjs pron-check.mjs
+  public/    logo-*.png, testcase/sNN.mp3, sfx/*.mp3, music.mp3 (gitignored, tạo bằng make-music)
+  out/       gitignored (render, ảnh tờ khung)
+```
+- Cài: `npm install` (đã cài). Render từ thư mục `Workspace/qa-shorts`. Tờ khung: composition `<clip>-sheet`. Composition: `testcase` (và `training` khi dựng).
+- ffmpeg: `Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe`. Edge TTS: `Workspace/thu_video_deps/bin/edge-tts.exe` với `PYTHONPATH=Workspace/thu_video_deps` (script đã lo; websocket hay hết giờ, `edge.mjs` tự thử lại 4 lần).
+- Nhạc tự tạo: `node scripts/make-music.mjs`. Âm hiệu: `node scripts/make-sfx.mjs` (pop, click, swipe, chime, ding).
+
+## 5. Phiên âm giọng Edge (từ điển `src/lexicon.json`)
+Người dùng đã chốt: test case → "tét cây" (và "case" đứng riêng → "cây"), Spec Pack → "pếch pách", Project → "prồ chéch", Alert Center → "ờ lớt xen tờ", 360 Plus → "ba sáu mươi plớt", Automation → "âu tô mây sần". Còn lại do tôi chọn, **chưa ai nghe kiểm**: QA "kiu ây", BA "bi ây", AI "ây ai", ChatGPT "chát gi pi ti", Collects "cô lếch", Download "đao lốt", review "ri viu", team "tim". Mới thêm cho clip 2, cũng chưa kiểm: Academy "a ca đê mi", quiz "quýt", Mentor "men tơ". Chỉ đổi đúng từ in hoa QA/BA/AI (để "ba", "ai" tiếng Việt không bị đổi).
+
+## 6. Clip 1: lời và phụ đề (từ `script.json`)
+Hook khung 0: "Test case / còn **thiếu** gì?" (hết ở khung 60). Giọng vào khung 56.
+
+| # | Lời (say) | Phụ đề (sub) | Nghỉ sau (s) |
+|---|---|---|---|
+| 1 | Hệ thống 360 Plus ngày càng nhiều tính năng. | 360 Plus ngày / càng *nhiều tính năng* | 0.4 |
+| 2 | Với mỗi tính năng, QA cần biết đã có case nào, và còn thiếu gì. | Đã có case nào? / Còn *thiếu* gì? | 0.4 |
+| 3 | Khi yêu cầu thay đổi, case cũng phải cập nhật. | Yêu cầu đổi, / case *cập nhật* | 0.4 |
+| 4 | AI giúp chuẩn bị bản nháp nhanh hơn. | AI chuẩn bị / *bản nháp* nhanh hơn | 0.7 |
+| 5 | Đầu tiên, QA tạo một Project trong ChatGPT, và gắn quy chuẩn viết test case của team. | Project ChatGPT / + *quy chuẩn* của team | 0.4 |
+| 6 | Với Alert Center, QA đưa vào Spec Pack gồm yêu cầu, giao diện và các quy tắc. | Spec Pack / *Alert Center* | 0.4 |
+| 7 | AI viết test case, và ghi nguồn cho từng kỳ vọng. | Mỗi kỳ vọng / đều có *nguồn* | 0.7 |
+| 8 | Nếu Spec Pack còn thiếu thông tin, AI liệt kê câu hỏi thay vì tự giả định. | Thiếu thông tin? / AI *hỏi lại* | 0.35 |
+| 9 | Ví dụ: người dùng chọn Hủy trước khi lưu thì sao? | Chọn *Hủy* trước / khi lưu thì sao? | 0.4 |
+| 10 | QA trao đổi với BA, rồi ghi câu trả lời và nguồn xác nhận vào test case. | BA trả lời, / ghi *nguồn xác nhận* | 0.7 |
+| 11 | Cuối cùng, QA review phạm vi, các bước và kết quả mong đợi, rồi bàn giao cho team automation. | QA review rồi / *bàn giao* automation | 0.6 |
+| 12 | AI hỗ trợ soạn thảo. QA và BA xác nhận, và chịu trách nhiệm kết quả cuối. | AI soạn thảo. / QA và BA *xác nhận* | 0.4 |
+
+Cảnh: A (câu 1–4) bảng danh mục tính năng + AI soạn nháp; B (5–7) Project ChatGPT, Spec Pack, bảng test case có cột Nguồn (nhấc cột Nguồn ở câu 7); C (8–10) câu hỏi "Hủy trước khi lưu", BA trả lời, test case cập nhật (nhấc thẻ câu hỏi ở câu 9); D (11–12) QA review 3 mục, bàn giao automation, hai thẻ vai trò; thẻ cuối: logo 360 xoay, "360° Plus", "AI soạn nháp, QA và BA xác nhận", viên "Thử với một nhóm tính năng", nút "Thử quy trình test case" (chữ CTA là tôi tự đặt, chưa có trang web).
+
+## 7. Clip 2: lời nháp và kế hoạch cảnh
+Hook: "QA mới vào team, / học từ **đâu**?". Concept riêng: **lộ trình 3 tuần** (đường đi/tiến độ Tuần 1 → 2 → 3). Khác concept bảng kiểm kê của clip 1.
+
+| # | Lời (say) | Phụ đề (sub) | Nghỉ sau (s) |
+|---|---|---|---|
+| 1 | Một QA mới vừa vào team: hệ thống nhiều tính năng, tài liệu thì rất nhiều. | QA mới vào team, / *nhiều* thứ cần học | 0.4 |
+| 2 | Người hướng dẫn đặt mục tiêu tuần đầu, và giới thiệu QA Academy. | Mục tiêu tuần đầu / + *QA Academy* | 0.4 |
+| 3 | Bạn ấy chọn Collects làm phần học đầu tiên. | Phần đầu tiên: / *Collects* | 0.7 |
+| 4 | Mỗi ngày: học một nội dung, thực hành, rồi làm quiz ngắn. | Học, thực hành, / làm *quiz* ngắn | 0.4 |
+| 5 | AI chỉ ra điểm cần ôn, và gợi ý bài học tiếp theo. | AI chỉ điểm *cần ôn* / gợi ý bài *tiếp theo* | 0.7 |
+| 6 | Quiz về Download: hai tài khoản cùng mở một ảnh. | Cùng một ảnh, / hai tài khoản | 0.35 |
+| 7 | Tài khoản A thấy nút Download, tài khoản B thì không. | A thấy *Download* / B thì *không* | 0.5 |
+| 8 | Bạn ấy trả lời: so sánh vai trò và quyền Download. | So sánh *vai trò* / và *quyền* | 0.4 |
+| 9 | AI góp ý thêm: kiểm tra cả Project và ngữ cảnh. | Kiểm tra cả *Project* / và *ngữ cảnh* | 0.7 |
+| 10 | Cuối tuần, QA mới trình bày lại một luồng đã thực hành, cùng người hướng dẫn chọn mục tiêu tuần sau. | Cuối tuần: / chọn *mục tiêu* mới | 0.7 |
+| 11 | Tuần hai, tình huống nhiều điều kiện hơn. Học, quiz, rồi xác minh trên môi trường training. | Tuần hai: / nhiều *điều kiện* hơn | 0.7 |
+| 12 | Tuần ba, nhận một nhiệm vụ nhỏ: đọc yêu cầu, đề xuất test case, chạy thử một luồng. | Tuần ba: / *nhiệm vụ nhỏ* | 0.4 |
+| 13 | Xong thì trình bày bài làm và bằng chứng cho người hướng dẫn review. | Trình bày *bằng chứng* / để review | 0.7 |
+| 14 | Team có thể thử với một nhóm tính năng, rồi dựa vào kết quả thực tế để điều chỉnh. | Thử một nhóm tính năng, / rồi *điều chỉnh* | 0.4 |
+
+Kế hoạch cảnh (chưa dựng):
+- Thanh tiến độ "Tuần 1 · Tuần 2 · Tuần 3" cố định ở y ≈ 520–600, tuần hiện tại sáng lên, xuyên suốt clip.
+- Câu 1–3: đống tài liệu chồng lên, thẻ QA Academy với "Mục tiêu tuần đầu", danh sách phần học, chọn Collects.
+- Câu 4–5: vòng ngày Học → Thực hành → Quiz (3 vòng tròn nối nhau, bước đang chạy sáng lên), thẻ AI "Điểm cần ôn" + "Bài tiếp theo".
+- Câu 6–9: quiz Download: hai thẻ tài khoản A và B cùng một ảnh, A có nút Download, B không (nhấc cặp này ở câu 7), bong bóng trả lời của QA, góp ý của AI (chip Project, ngữ cảnh).
+- Câu 10: cuối tuần, QA mới và người hướng dẫn xem lại (nội dung đã học, kết quả quiz, điểm còn vướng) → mục tiêu tuần sau.
+- Câu 11: tuần 2, chip điều kiện (vai trò, Project, ngữ cảnh), Học → Quiz → Xác minh, nhãn "Môi trường training".
+- Câu 12–13: tuần 3, nhiệm vụ nhỏ (đọc yêu cầu, đề xuất test case, chạy thử một luồng) rồi trình bày bằng chứng cho người hướng dẫn review.
+- Câu 14: đề xuất thử một nhóm tính năng, rồi điều chỉnh. Thẻ cuối dùng lại `EndCard` (đổi tagline/viên/CTA).
+- Đừng bịa số hay kết quả: kịch bản không có con số nào; mọi giao diện là minh họa dựng bằng code, gắn nhãn "Minh họa".
+
+## 8. Quy tắc thiết kế đã chốt (chi tiết ở `STYLE_PROMPT.md`)
+- Nền sáng ấm `#FAF8F4`, thẻ trắng, chữ `#1F2429`, màu nhấn chàm `#3E5192 → #6076C2` (bộ mặc định; người dùng chưa đưa bộ màu riêng). Logo thật màu xanh dương sáng hơn bộ này: hỏi người dùng có muốn đổi bộ màu theo logo không.
+- Vùng an toàn x 140–940, y 170–1630, tâm 540. Phụ đề ở top 190 (viên tròn, chữ 60, từng chữ nảy lên). Hook 76 px, ≤7 chữ.
+- Chuyển động: `snap` cho gần như mọi thứ, `pop` chỉ cho logo và nút. Đã có: cảnh trượt vào/ra + đẩy nhẹ, thẻ bay vào kèm nhấp nhô, thanh mờ mọc dài có ánh sáng lướt, tick vẽ nét, chấm "AI đang xử lý", chip rung, lấp lánh, pháo giấy ở thẻ cuối, nền có vệt màu và hình trôi, con trỏ chuột bấm có vòng sóng, âm hiệu khớp hình. Nhấc (Lift) tối đa 1–3 lần/clip.
+- Nhạc: tự tạo bằng code (118 bpm, C trưởng), hạ xuống 0,28 khi có lời. Con trỏ và chip phải nhìn lại bằng mắt vì vị trí là ước lượng.
+
+## 9. Chưa kiểm chứng / còn mở
+- Giọng mới chưa có, phiên âm Edge chưa ai nghe kiểm (mục 5). Tôi không nghe được âm thanh: mọi nhận xét về giọng, nhạc, âm hiệu là của người dùng.
+- Clip 1 dài 65,6 s, vượt mức 20–30 s của style (người dùng chọn gộp thành 2 clip). Hook không có con số vì kịch bản không có số.
+- Nhạc tự tạo và âm hiệu mới chỉ được người dùng nghe qua file mẫu; tiếng "xẹt" cũ đã đổi thành "swipe" tonal, chưa nghe lại trong video.
+- Nhạc cũ (`Workspace/thu_video_media/music.wav`) đã thôi dùng; giấy phép của nó chưa từng kiểm.
+- Logo-wordmark chưa dùng; thẻ cuối dùng icon + chữ "360° Plus".
+- Lệnh shell: tránh `node -e` hoặc heredoc chứa ký tự `\` (bị ăn mất), dùng công cụ Write cho file có regex. Sheet dùng `Sequence from={-frame}` vì `Freeze` không đổi khung trong tờ này.
+- Quy tắc repo: commit + push sau mỗi batch xong (file `COMMIT.md` toàn cục), chỉ stage file của batch; không commit MP4 (để ở `Reports/`).

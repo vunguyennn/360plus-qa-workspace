@@ -1,0 +1,93 @@
+{
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+10%",
+  "voiceStart": 56,
+  "hook": "QA mới vào team,|học từ *đâu*?",
+  "hookUntil": 60,
+  "sentences": [
+    {
+      "role": "dẫn",
+      "say": "Một QA mới vừa vào team: hệ thống nhiều tính năng, tài liệu thì rất nhiều.",
+      "sub": "QA mới vào team,|*nhiều* thứ cần học",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
+      "say": "Người hướng dẫn đặt mục tiêu tuần đầu, và giới thiệu QA Academy.",
+      "sub": "Mục tiêu tuần đầu|+ *QA Academy*",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
+      "say": "Bạn ấy chọn Collects làm phần học đầu tiên.",
+      "sub": "Phần đầu tiên:|*Collects*",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Mỗi ngày: học một nội dung, thực hành, rồi làm quiz ngắn.",
+      "sub": "Học, thực hành,|làm *quiz* ngắn",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
+      "say": "AI chỉ ra điểm cần ôn, và gợi ý bài học tiếp theo.",
+      "sub": "AI chỉ điểm *cần ôn*|gợi ý bài *tiếp theo*",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Quiz về Download: hai tài khoản cùng mở một ảnh.",
+      "sub": "Cùng một ảnh,|hai tài khoản",
+      "gap": 0.35
+    },
+    {
+      "role": "dẫn",
+      "say": "Tài khoản A thấy nút Download, tài khoản B thì không.",
+      "sub": "A thấy *Download*|B thì *không*",
+      "gap": 0.5
+    },
+    {
+      "role": "dẫn",
+      "say": "Bạn ấy trả lời: so sánh vai trò và quyền Download.",
+      "sub": "So sánh *vai trò*|và *quyền*",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
+      "say": "AI góp ý thêm: kiểm tra cả Project và ngữ cảnh.",
+      "sub": "Kiểm tra cả *Project*|và *ngữ cảnh*",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Cuối tuần, QA mới trình bày lại một luồng đã thực hành, cùng người hướng dẫn chọn mục tiêu tuần sau.",
+      "sub": "Cuối tuần:|chọn *mục tiêu* mới",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Tuần hai, tình huống nhiều điều kiện hơn. Học, quiz, rồi xác minh trên môi trường training.",
+      "sub": "Tuần hai:|nhiều *điều kiện* hơn",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Tuần ba, nhận một nhiệm vụ nhỏ: đọc yêu cầu, đề xuất test case, chạy thử một luồng.",
+      "sub": "Tuần ba:|*nhiệm vụ nhỏ*",
+      "gap": 0.4
+    },
+    {
+      "role": "dẫn",
+      "say": "Xong thì trình bày bài làm và bằng chứng cho người hướng dẫn review.",
+      "sub": "Trình bày *bằng chứng*|để review",
+      "gap": 0.7
+    },
+    {
+      "role": "dẫn",
+      "say": "Team có thể thử với một nhóm tính năng, rồi dựa vào kết quả thực tế để điều chỉnh.",
+      "sub": "Thử một nhóm tính năng,|rồi *điều chỉnh*",
+      "gap": 0.4
+    }
+  ]
+}
