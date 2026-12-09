@@ -1,5 +1,12 @@
 # Handoff · video Shorts 360 Plus QA (Remotion)
 
+## Bản testcase mở rộng · 2026-12-09
+
+- Bản hiện tại dùng 12 đoạn lời đã duyệt trong `src/clips/testcase/script.json`, giọng Edge `vi-VN-HoaiMyNeural` ở tốc độ `+10%`. Tổng cộng 3.775 khung ở 30 fps.
+- Câu chuyện bám theo thao tác Hủy trong Alert Center: xác định điều chưa rõ, xác nhận với BA, ghi test case và bàn giao. “Ca sáng” và “Ca chiều” là dữ liệu ví dụ, câu trả lời của BA là giả định trong kịch bản.
+- Tạo lại giọng bằng `node scripts/tts.mjs testcase`. Tờ kiểm bố cục dùng composition `testcase-sheet` với 16 khung. Render MP4 bằng `npx remotion render src/index.ts testcase out/testcase-expanded.mp4 --codec=h264 --crf=18`.
+- Bản giao đặt tại `Reports/360Plus_Short_TestCase_HoaiMy_Expanded.mp4` và `Reports/360Plus_Short_TestCase_HoaiMy_Expanded_Thumbnail.jpg`.
+
 Viết 2026-12-09. Đọc file này trước, rồi làm tiếp. Mọi thứ nằm trong `F:\Claude\Workspace\qa-shorts` (đã commit và push, trừ ghi chú ở mục 8).
 
 ## 1. Người dùng muốn gì
