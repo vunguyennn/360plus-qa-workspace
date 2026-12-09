@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCurrentFrame, interpolate, Img, staticFile } from 'remotion';
 import { snap, pop } from '../anim';
+import { Confetti } from './Fx';
 import { theme, grad, safe, W, H } from '../theme';
 
 export const END_FRAMES = 100;
@@ -29,6 +30,7 @@ export const EndCard: React.FC<{
   const beat = 1 + Math.max(0, Math.sin((f - 60) / 9)) * 0.025 * (f > 60 ? 1 : 0);
   return (
     <div style={{ position: 'absolute', inset: 0, width: W, height: H, background: theme.bg, opacity: bg, zIndex: 60 }}>
+      <Confetti x={540} y={560} from={start + 6} />
       <div style={{ position: 'absolute', top: 470, left: 0, width: W, display: 'flex', justifyContent: 'center' }}>
         <div style={{ transform: `scale(${lp}) rotate(${rot}deg)` }}>
           <Logo size={216} />

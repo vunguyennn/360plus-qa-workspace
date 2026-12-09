@@ -1,4 +1,6 @@
 import React from 'react';
+import { useCurrentFrame } from 'remotion';
+import { snap } from '../anim';
 import { theme, grad } from '../theme';
 
 export const Card: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
@@ -72,10 +74,42 @@ export const Txt: React.FC<{
   </div>
 );
 
-// Skeleton text line.
-export const Bar: React.FC<{ w: number | string; h?: number; style?: React.CSSProperties }> = ({ w, h = 18, style }) => (
-  <div style={{ width: w, height: h, borderRadius: h, background: theme.line, ...style }} />
-);
+// Skeleton text line: grows in (when `from` is given) and carries a moving shimmer.
+export const Bar: React.FC<{ w: number | string; h?: number; from?: number; style?: React.CSSProperties }> = ({
+  w,
+  h = 18,
+  from,
+  style,
+}) => {
+  const f = useCurrentFrame();
+  const g = from === undefined ? 1 : snap(f - from, 16);
+  const width = typeof w === 'number' ? w * g : w;
+  return (
+    <div
+      style={{
+        width,
+        height: h,
+        borderRadius: h,
+        background: theme.line,
+        position: 'relative',
+        overflow: 'hidden',
+        opacity: Math.min(1, g * 3),
+        ...style,
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          left: `${((f * 1.7) % 150) - 30}%`,
+          width: '30%',
+          background: 'linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,0.7), rgba(255,255,255,0))',
+        }}
+      />
+    </div>
+  );
+};
 
 export const IconBox: React.FC<{ size?: number; children: React.ReactNode; tone?: 'grad' | 'soft' | 'ok' | 'warn' }> = ({
   size = 76,
@@ -102,9 +136,16 @@ export const IconBox: React.FC<{ size?: number; children: React.ReactNode; tone?
 };
 
 const sv = { fill: 'none', strokeWidth: 3.2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-export const IcCheck: React.FC<{ size?: number; color?: string }> = ({ size = 36, color = '#fff' }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" {...sv} stroke={color}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-);
+// With `from` the tick is drawn on, stroke by stroke.
+export const IcCheck: React.FC<{ size?: number; color?: string; from?: number }> = ({ size = 36, color = '#fff', from }) => {
+  const f = useCurrentFrame();
+  const p = from === undefined ? 1 : snap(f - from, 12);
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...sv} stroke={color}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray={22} strokeDashoffset={22 * (1 - p)} />
+    </svg>
+  );
+};
 export const IcDoc: React.FC<{ size?: number; color?: string }> = ({ size = 36, color = '#fff' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" {...sv} stroke={color}>
     <path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" />

@@ -6,14 +6,16 @@ import { Sub } from '../../kit/Sub';
 import { Hook } from '../../kit/Hook';
 import { EndCard } from '../../kit/EndCard';
 import { VoiceTrack } from '../../kit/VoiceTrack';
+import { Backdrop } from '../../kit/Fx';
 import { Scenes } from './Scenes';
 import { SUBS, HOOK, HOOK_UNTIL, T } from './script';
 
 export const TESTCASE_FRAMES = T.total;
-export const TESTCASE_SHEET = [0, 250, 470, 620, 950, 1230, 1560, 1900];
+export const TESTCASE_SHEET = [90, 250, 470, 770, 1030, 1185, 1500, 1900];
 
 export const TestcaseClip: React.FC<{ silent?: boolean }> = ({ silent }) => (
   <AbsoluteFill style={{ background: theme.bg, fontFamily }}>
+    <Backdrop />
     <Scenes />
     <Hook text={HOOK} until={HOOK_UNTIL} />
     <Sub lines={SUBS} hideUntil={HOOK_UNTIL} />
