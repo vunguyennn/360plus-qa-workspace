@@ -13,7 +13,7 @@ Viết 2026-12-09. Đọc file này trước, rồi làm tiếp. Mọi thứ n�
 | Việc | Trạng thái |
 |---|---|
 | Clip 1 test case | Xong bản nháp, 65,6 s: `Reports/360Plus_Short_TestCase_Draft.mp4` (+ `..._Thumbnail.jpg`). Giọng Edge HoaiMy. Người dùng đang xem và duyệt. |
-| Giọng mới cho clip 1 | **Chưa làm.** Việc tiếp theo, xem mục 3. |
+| Giọng mới cho clip 1 | **Đã làm 2026-12-09**: giọng Tram ElevenLabs (không phải Voicebox: Voicebox chưa có tiếng Việt). 12 câu `public/testcase/s01..s12.mp3`, bản Edge cũ nằm trong git. Render: `Reports/360Plus_Short_TestCase_Tram.mp4` (65,2 s, đã kiểm giải mã). Chờ người dùng nghe. Lời giữ nguyên chữ gốc (không dùng phiên âm lexicon Edge); nếu Tram đọc sai QA/BA/AI/Spec Pack thì cần tạo lại câu đó. Tạo trên ElevenLabs qua Chrome, tốn nhiều hơn 1 credit/ký tự (12 câu, 761 ký tự, gói free). |
 | Clip 2 training | **Chưa dựng.** Đã có lời nháp `src/clips/training/script.json` (14 câu) và kế hoạch cảnh ở mục 7. |
 
 ## 3. Việc cần làm ngay: thay giọng mới vào clip 1 (rồi dùng cho clip 2)
