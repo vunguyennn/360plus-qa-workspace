@@ -2,125 +2,125 @@
  "items": [
   {
    "start": 56,
-   "dur": 150,
+   "dur": 153,
    "file": "s01.mp3"
   },
   {
-   "start": 218,
-   "dur": 136,
+   "start": 220,
+   "dur": 150,
    "file": "s02.mp3"
   },
   {
-   "start": 365,
-   "dur": 134,
+   "start": 382,
+   "dur": 127,
    "file": "s03.mp3"
   },
   {
-   "start": 511,
-   "dur": 92,
+   "start": 520,
+   "dur": 78,
    "file": "s04.mp3"
   },
   {
-   "start": 623,
-   "dur": 235,
+   "start": 619,
+   "dur": 225,
    "file": "s05.mp3"
   },
   {
-   "start": 873,
-   "dur": 129,
+   "start": 858,
+   "dur": 127,
    "file": "s06.mp3"
   },
   {
-   "start": 1013,
-   "dur": 135,
+   "start": 996,
+   "dur": 134,
    "file": "s07.mp3"
   },
   {
-   "start": 1160,
-   "dur": 121,
+   "start": 1141,
+   "dur": 109,
    "file": "s08.mp3"
   },
   {
-   "start": 1301,
-   "dur": 149,
+   "start": 1271,
+   "dur": 155,
    "file": "s09.mp3"
   },
   {
-   "start": 1464,
-   "dur": 139,
+   "start": 1441,
+   "dur": 148,
    "file": "s10.mp3"
   },
   {
-   "start": 1615,
-   "dur": 137,
+   "start": 1600,
+   "dur": 138,
    "file": "s11.mp3"
   },
   {
-   "start": 1767,
-   "dur": 86,
+   "start": 1753,
+   "dur": 81,
    "file": "s12.mp3"
   },
   {
-   "start": 1874,
-   "dur": 105,
+   "start": 1855,
+   "dur": 98,
    "file": "s13.mp3"
   },
   {
-   "start": 1989,
-   "dur": 111,
+   "start": 1963,
+   "dur": 98,
    "file": "s14.mp3"
   },
   {
-   "start": 2114,
-   "dur": 115,
+   "start": 2075,
+   "dur": 105,
    "file": "s15.mp3"
   },
   {
-   "start": 2240,
-   "dur": 121,
+   "start": 2191,
+   "dur": 117,
    "file": "s16.mp3"
   },
   {
-   "start": 2382,
-   "dur": 119,
+   "start": 2328,
+   "dur": 117,
    "file": "s17.mp3"
   },
   {
-   "start": 2512,
-   "dur": 123,
+   "start": 2456,
+   "dur": 129,
    "file": "s18.mp3"
   },
   {
-   "start": 2656,
-   "dur": 170,
+   "start": 2605,
+   "dur": 181,
    "file": "s19.mp3"
   },
   {
-   "start": 2846,
-   "dur": 191,
+   "start": 2807,
+   "dur": 193,
    "file": "s20.mp3"
   },
   {
-   "start": 3058,
-   "dur": 175,
+   "start": 3021,
+   "dur": 174,
    "file": "s21.mp3"
   },
   {
-   "start": 3244,
-   "dur": 120,
+   "start": 3207,
+   "dur": 107,
    "file": "s22.mp3"
   },
   {
-   "start": 3385,
-   "dur": 159,
+   "start": 3335,
+   "dur": 165,
    "file": "s23.mp3"
   },
   {
-   "start": 3559,
-   "dur": 150,
+   "start": 3514,
+   "dur": 134,
    "file": "s24.mp3"
   }
  ],
- "endStart": 3723,
- "total": 3823
+ "endStart": 3662,
+ "total": 3762
 }
