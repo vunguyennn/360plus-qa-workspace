@@ -37,11 +37,15 @@ const tau = 2 * Math.PI;
 render('pop', 0.16, (t) => Math.sin(tau * (320 * t + (400 / 28) * (1 - Math.exp(-28 * t)))) * Math.exp(-t * 26) * 0.8);
 // click: tiny tick
 render('click', 0.07, (t) => (Math.sin(tau * 1800 * t) * 0.5 + rnd() * 0.3) * Math.exp(-t * 90) * 0.8);
-// whoosh: noise swept through a rising then falling band
-render('whoosh', 0.45, (t, u) => {
-  const env = Math.sin(Math.PI * u) ** 2;
-  const f = 400 + 2600 * Math.sin(Math.PI * u);
-  return rnd() * 0.45 * env * (0.6 + 0.4 * Math.sin(tau * f * t * 0.02)) + Math.sin(tau * f * 0.25 * t) * 0.05 * env;
+// swipe: clean tonal glide up (no noise) ending in a soft marimba "bloop", for scene changes
+render('swipe', 0.4, (t) => {
+  const T = 0.2;
+  const g = Math.min(t, T);
+  const phase = tau * (360 * g + ((900 - 360) * g * g) / (2 * T)) + (t > T ? tau * 900 * (t - T) : 0);
+  const glide = t < T ? Math.sin(Math.PI * (t / T)) ** 1.5 : 0;
+  const tone = (Math.sin(phase) + 0.25 * Math.sin(2 * phase)) * glide * 0.35;
+  const bloop = t > T - 0.02 ? Math.sin(tau * 784 * (t - T + 0.02)) * Math.exp(-(t - T + 0.02) * 22) * Math.min(1, (t - T + 0.02) / 0.004) * 0.45 : 0;
+  return tone + bloop;
 });
 // chime: two bell notes (E6 then A6)
 render('chime', 0.7, (t) => {

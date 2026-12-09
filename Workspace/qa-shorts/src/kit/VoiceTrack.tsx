@@ -3,7 +3,7 @@ import { Sequence, staticFile, interpolate, useCurrentFrame } from 'remotion';
 import { Audio } from '@remotion/media';
 
 export type VoiceItem = { start: number; dur: number; file: string };
-export type Sfx = { at: number; name: 'pop' | 'click' | 'whoosh' | 'chime' | 'ding'; vol?: number };
+export type Sfx = { at: number; name: 'pop' | 'click' | 'swipe' | 'chime' | 'ding'; vol?: number };
 
 // Voice per sentence + music ducked to 0.28 while talking (6-frame ramps), faded out at the end.
 export const VoiceTrack: React.FC<{
