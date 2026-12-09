@@ -93,7 +93,7 @@ Kế hoạch cảnh (chưa dựng):
 - Câu 11: tuần 2, chip điều kiện (vai trò, Project, ngữ cảnh), Học → Quiz → Xác minh, nhãn "Môi trường training".
 - Câu 12–13: tuần 3, nhiệm vụ nhỏ (đọc yêu cầu, đề xuất test case, chạy thử một luồng) rồi trình bày bằng chứng cho người hướng dẫn review.
 - Câu 14: đề xuất thử một nhóm tính năng, rồi điều chỉnh. Thẻ cuối dùng lại `EndCard` (đổi tagline/viên/CTA).
-- Đừng bịa số hay kết quả: kịch bản không có con số nào; mọi giao diện là minh họa dựng bằng code, gắn nhãn "Minh họa".
+- Đừng bịa số hay kết quả: kịch bản không có con số nào; mọi giao diện là minh họa dựng bằng code,.
 
 ## 8. Quy tắc thiết kế đã chốt (chi tiết ở `STYLE_PROMPT.md`)
 - Nền sáng ấm `#FAF8F4`, thẻ trắng, chữ `#1F2429`, màu nhấn chàm `#3E5192 → #6076C2` (bộ mặc định; người dùng chưa đưa bộ màu riêng). Logo thật màu xanh dương sáng hơn bộ này: hỏi người dùng có muốn đổi bộ màu theo logo không.

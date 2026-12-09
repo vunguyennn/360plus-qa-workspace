@@ -359,11 +359,11 @@ const SceneR: React.FC = () => {
           <IconBox size={84} tone="warn"><IcSpark size={44} color={theme.warn} /></IconBox>
           <div>
             <Txt size={34} color={theme.warn}>Rule của Project</Txt>
-            <Txt size={46}>AI không tự cập nhật kiến thức</Txt>
+            <Txt size={38}>AI không tự cập nhật kiến thức</Txt>
           </div>
         </div>
       </In>
-      <In from={nw(10).start} dx={150} rot={2} bob={1} box={{ x: 140, y: 880, w: 800, h: 190 }}>
+      <In from={nw(10).start} dx={150} rot={2} bob={1} box={{ x: 140, y: 880, w: 800, h: 250 }}>
         <Card style={{ width: '100%', height: '100%', transform: `translateX(${shake}px)` }}>
           <div style={{ position: 'absolute', left: 28, top: 24, display: 'flex', alignItems: 'center', gap: 18 }}>
             <IconBox size={64}><IcPerson size={36} /></IconBox>
@@ -372,7 +372,7 @@ const SceneR: React.FC = () => {
           <Txt size={42} style={{ position: 'absolute', left: 28, top: 104, width: 744 }}>Workspace Admin không có quyền thấy Settings</Txt>
         </Card>
       </In>
-      <In from={nw(11).start} dx={-150} rot={-2} bob={2} box={{ x: 140, y: 1100, w: 800, h: 250 }}>
+      <In from={nw(11).start} dx={-150} rot={-2} bob={2} box={{ x: 140, y: 1160, w: 800, h: 250 }}>
         <Card style={{ width: '100%', height: '100%', border: `4px solid ${theme.warn}` }}>
           <div style={{ position: 'absolute', left: 28, top: 24, display: 'flex', alignItems: 'center', gap: 18 }}>
             <IconBox size={64}><IcSpark size={36} /></IconBox>
@@ -388,7 +388,7 @@ const SceneR: React.FC = () => {
           </div>
         </Card>
       </In>
-      <In from={nw(12).start} dy={50} bob={1.6} box={{ x: 140, y: 1380, w: 800, h: 180 }}>
+      <In from={nw(12).start} dy={50} bob={1.6} box={{ x: 140, y: 1440, w: 800, h: 180 }}>
         <Card style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: '0 30px', gap: 24 }}>
           <IconBox size={84} tone="ok"><IcCheck size={44} color={theme.ok} from={nw(12).start + 26} /></IconBox>
           <div>
@@ -397,7 +397,7 @@ const SceneR: React.FC = () => {
           </div>
         </Card>
       </In>
-      <Sparkles x={250} y={1450} from={nw(12).start + 28} n={7} />
+      <Sparkles x={250} y={1510} from={nw(12).start + 28} n={7} />
     </Scene>
   );
 };
@@ -693,12 +693,5 @@ export const Scenes: React.FC = () => (
     <SceneF />
     <SceneH />
     <SceneG />
-    <MinhHoa />
   </>
-);
-
-const MinhHoa: React.FC = () => (
-  <div style={{ position: 'absolute', left: 0, top: 1604, width: 1080, textAlign: 'center', fontSize: 28, fontWeight: 600, color: theme.sub, opacity: 0.75, letterSpacing: '-0.01em' }}>
-    Minh họa
-  </div>
 );
