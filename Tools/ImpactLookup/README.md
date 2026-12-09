@@ -16,7 +16,7 @@ Open [Impact Lookup on loopback](http://127.0.0.1:4318/). Stop with Ctrl+C. Rest
 
 1. Enter a numeric Bug/Task ID or paste an Appvity Azure DevOps work item link. Examples from the snapshot include `161201`, `164148` and `164054`.
 2. Start with Repro Steps for a Bug or Acceptance Criteria for a Task. Select a downstream surface to see the reason and its map citation.
-3. Review candidate test cases and copy the selected IDs to the current regression workflow. Suggested cases are title matches from the existing cache. Confirm the original test steps and expected result before execution.
+3. Review candidate test cases and copy the selected IDs to the current regression workflow. **Kiểm tay từ scope QA** presents a source-backed check separately when specific conditions need manual scoping. Confirm the original test steps and expected result before execution.
 
 Coverage includes the topics in [catalog.mjs](catalog.mjs). If a topic is missing, the app returns the ticket and asks for a scope review. If there is no direct test-case match, the app keeps the original ticket available for manual retest planning.
 
@@ -30,5 +30,7 @@ node Tools/ImpactLookup/verify-browser.mjs
 ```
 
 Browser verification uses local Chrome via its DevTools Protocol against this pilot only. Set `IMPACT_CHROME` if Chrome is installed in another location. Set `IMPACT_SCREENSHOT_DIR` to an existing output directory to retain screenshots. The copy interaction uses a browser test stub to preserve the system clipboard.
+
+With the updated server running, use `node Tools/ImpactLookup/verify-benchmark.mjs` to check the fixed 10-item sample through HTTP. Its [rerun report](BENCHMARK_RETEST_2026-12-09.md) distinguishes existing cases from manual scope directions.
 
 [Plan](PLAN.md) · [Verification report](VERIFICATION.md) · [Resume checkpoint](../../knowledge/session-state/IMPACT_APP_2026-12-09.md)

@@ -142,6 +142,14 @@ try {
   assert.match(await evaluate('document.getElementById("search-error").textContent'), /Không có ID này trong snapshot/);
   assert.equal(await evaluate('document.activeElement.id'), 'query');
   uiChecks++;
+  await evaluate('document.getElementById("query").value = "163946"; document.getElementById("search").requestSubmit()');
+  await waitFor(() => evaluate('document.getElementById("ticket-meta").textContent.includes("Bug 163946")'), 'Previous Revisions profile did not load.');
+  await evaluate('document.querySelector("[data-area=area-2]").click()');
+  assert.match(await evaluate('document.getElementById("source").textContent'), /Retest_163946_Previous_Revisions/);
+  assert.equal(await evaluate('document.getElementById("manual-check").hidden'), false);
+  assert.match(await evaluate('document.getElementById("manual-check-text").textContent'), /timestamp/);
+  assert.match(await evaluate('document.getElementById("cases").textContent'), /OPERATIONAL-LOG-AUTO-046/);
+  uiChecks++;
   console.log(JSON.stringify({apiChecks, uiChecks, desktop, mobile}));
 } finally {
   if (send && ws?.readyState === WebSocket.OPEN) {

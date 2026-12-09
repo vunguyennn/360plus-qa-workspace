@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { topics } from './catalog.mjs';
+import { profiles } from './profiles.mjs';
 
 const mapPath = 'knowledge/360Plus_Impacted_Areas_Map.md';
 const casePath = 'knowledge/Test_Cases/cache/cases.tsv';
@@ -86,6 +87,29 @@ function suggestCases(candidates, topicWords, areaWords, focus = [], exclude = n
   return [...unique.values()];
 }
 
+function compactCase(item) {
+  const {id, title, priority, suite, line} = item;
+  return {id, title, priority, suite, source:{path:casePath, line}, reason:'Khớp thao tác hoặc điều kiện của phạm vi này.'};
+}
+
+function profileCases(candidates, matches) {
+  const used = new Set();
+  return matches.flatMap(pattern => {
+    const hit = candidates.find(item => !used.has(item.id) && pattern.test(item.title));
+    if (!hit) return [];
+    used.add(hit.id);
+    return [compactCase(hit)];
+  });
+}
+
+function profileSource(workspace, path) {
+  try { return lines(join(workspace, path)); }
+  catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
 export function loadLookup(workspace, snapshotRoot) {
   const index = join(workspace, itemPath);
   const items = new Map();
@@ -109,12 +133,17 @@ export function loadLookup(workspace, snapshotRoot) {
     caseCacheAvailable = false;
   }
   const sections = indexMap(workspace);
-  const data = {indexModifiedAt:statSync(index).mtime.toISOString(), caseCacheAvailable};
+  const data = {indexModifiedAt:statSync(index).mtime.toISOString(), caseCacheAvailable, engineRevision:'scope-profiles-v2'};
   const catalog = topics.map(topic => ({
     ...topic,
     cases:cases.filter(item => topic.suites.test(item.id + ' ' + item.suite)),
     section:sections.find(section => section.heading.startsWith(topic.heading))
   }));
+  const scopedProfiles = profiles.map(profile => ({
+    ...profile,
+    cases:cases.filter(item => profile.suites.test(item.id)),
+    sourceLines:profileSource(workspace, profile.source)
+  })).filter(profile => profile.sourceLines.length);
 
   return function lookup(id) {
     const item = items.get(id);
@@ -123,17 +152,18 @@ export function loadLookup(workspace, snapshotRoot) {
       return {httpStatus:422, code:'unsupported_type', message:'Ticket này có loại ' + item.type + '. Hãy chọn một Bug hoặc Task.'};
     }
     const parent = getParent(id, snapshotRoot, items);
+    const profile = scopedProfiles.find(entry => entry.match.test(item.title));
     const matches = catalog.filter(topic => topic.match.test(item.title));
     const parentMatches = matches.length || !parent?.title ? [] : catalog.filter(topic => topic.match.test(parent.title));
     const matchedTopics = (matches.length ? matches : parentMatches).slice(0, 2);
     const [topic] = matchedTopics;
-    const matchedFrom = topic ? matches.length ? 'ticket' : 'parent' : null;
+    const matchedFrom = profile ? 'ticket-profile' : topic ? matches.length ? 'ticket' : 'parent' : null;
     const flags = [];
     if (!caseCacheAvailable) flags.push('Thiếu TC cache. Vẫn có thể xem phạm vi và mở ticket để chọn case.');
     if (item.type === 'Task' && !parent) flags.push('Snapshot của Task chưa có liên kết cha. Phạm vi được gợi ý theo tiêu đề Task.');
     if (parent && !parent.title) flags.push('Snapshot có ID cha nhưng thiếu metadata để đối chiếu.');
-    if (!topic) flags.push('Chưa tìm thấy chủ đề trong bản đồ pilot. Đọc repro hoặc AC và xác định các màn hình liên quan trước khi chốt scope.');
-    if (matchedTopics.length > 1) flags.push('Phạm vi giao nhau với ' + matchedTopics[1].name + '. Kiểm tra điều kiện nào của từng luồng áp dụng cho ticket.');
+    if (!topic && !profile) flags.push('Chưa tìm thấy chủ đề trong bản đồ pilot. Đọc repro hoặc AC và xác định các màn hình liên quan trước khi chốt scope.');
+    if (!profile && matchedTopics.length > 1) flags.push('Phạm vi giao nhau với ' + matchedTopics[1].name + '. Kiểm tra điều kiện nào của từng luồng áp dụng cho ticket.');
     const ticketWords = words(item.title);
     const focus = scenarioSignals.filter(([signal]) => signal.test(item.title)).map(([, test]) => test);
     const conflictingCase = /operational log.*\btriggers?\b/i.test(item.title) ? /(?:does not|must not|never) trigger/i : null;
@@ -147,9 +177,26 @@ export function loadLookup(workspace, snapshotRoot) {
       reason:item.type === 'Bug' ? 'Mở ticket để lặp lại điều kiện và thao tác trong Repro Steps. Dùng Expected của ticket để kết luận.' :
         'Mở Task để đối chiếu với Acceptance Criteria hoặc mô tả được duyệt. Kiểm tra Story cha nếu tiêu chí nằm ở đó.',
       source:{label:'ADO ' + id + ' · ' + (item.type === 'Bug' ? 'Repro Steps' : 'Acceptance Criteria'), url:item.url},
-      cases:suggestCases(matchedTopics.flatMap(entry => entry.cases), ticketWords, /./, focus, conflictingCase)
+      cases:profile ? [] : suggestCases(matchedTopics.flatMap(entry => entry.cases), ticketWords, /./, focus, conflictingCase)
     };
     const areas = [primary];
+    if (profile) {
+      const picks = new Map();
+      for (const [index, area] of profile.areas.entries()) {
+        if (!profile.sourceLines[area.line - 1]?.trim()) continue;
+        const casesForArea = profileCases(profile.cases, area.matches);
+        for (const item of casesForArea) picks.set(item.id, item);
+        areas.push({
+          id:'area-' + (index + 1), name:area.name, level:'recorded', reason:area.reason,
+          source:{label:'Scope QA đã ghi nhận', path:profile.source, line:area.line},
+          manualCheck:area.check || null, cases:casesForArea
+        });
+      }
+      primary.cases = [...picks.values()].slice(0, 4);
+      if (areas.length === 1) flags.push('Thiếu dòng nguồn của scope QA. Mở ticket và xác nhận phạm vi trực tiếp.');
+      if (areas.some(area => area.manualCheck)) flags.push('Mục “Kiểm tay từ scope QA” là hướng dẫn đối chiếu từ report, chưa được gắn với mã TC.');
+      return {item, parent, topic:profile.name, matchedFrom, flags, areas, data};
+    }
     for (const [groupIndex, matched] of matchedTopics.entries()) {
       for (const [index, area] of matched.areas.entries()) {
         const section = area.heading ? sections.find(entry => entry.heading.startsWith(area.heading)) : matched.section;

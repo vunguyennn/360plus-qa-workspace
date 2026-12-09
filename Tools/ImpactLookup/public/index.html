@@ -65,10 +65,14 @@
             <p id="reason"></p>
             <p id="source"></p>
           </div>
+          <aside id="manual-check" class="manual-check" aria-label="Kiểm tay từ scope QA" hidden>
+            <strong>Kiểm tay từ scope QA</strong>
+            <p id="manual-check-text"></p>
+          </aside>
           <section aria-labelledby="cases-title">
             <h4 id="cases-title">Ca nên chạy</h4>
             <ul id="cases" class="case-list"></ul>
-            <p id="no-cases" class="empty-case" hidden>Chưa tìm thấy TC phù hợp trong cache. Dùng điều kiện trong nguồn để chọn hoặc bổ sung ca.</p>
+            <p id="no-cases" class="empty-case" hidden>Chưa tìm thấy TC phù hợp trong cache. Đối chiếu điều kiện trong nguồn để chọn hoặc bổ sung ca.</p>
           </section>
           <footer class="copy">
             <span id="selection-count" aria-live="polite"></span>

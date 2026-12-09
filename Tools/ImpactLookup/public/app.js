@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
-const levels = {direct:'Bắt đầu từ ticket', mapped:'Liên quan theo bản đồ', review:'Cần xác nhận'};
+const levels = {direct:'Bắt đầu từ ticket', mapped:'Liên quan theo bản đồ', review:'Cần xác nhận', recorded:'Scope QA đã ghi nhận'};
 const dateFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle:'medium', timeZone:'Asia/Ho_Chi_Minh'});
 let response;
 let currentArea;
@@ -60,6 +60,8 @@ function renderArea(requested, focus = false) {
   $('source').replaceChildren(document.createTextNode('Nguồn: '));
   if (area.source.url) $('source').append(makeLink(area.source.label, area.source.url, true));
   else $('source').append(document.createTextNode(area.source.label + ' · '), el('code', area.source.path + ':' + area.source.line));
+  $('manual-check').hidden = !area.manualCheck;
+  $('manual-check-text').textContent = area.manualCheck || '';
   $('cases').replaceChildren(...area.cases.map(item => {
     const line = el('li');
     const label = el('label');

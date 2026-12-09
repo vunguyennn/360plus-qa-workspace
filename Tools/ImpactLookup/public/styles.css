@@ -77,6 +77,8 @@ button:not(:disabled) { cursor: pointer; }
 .badge { font-size: .78rem; padding: .16rem .48rem; color: var(--blue); background: #e7f2f5; border-radius: .25rem; font-weight: 600; }
 .badge[data-level=review] { color: #805009; background: #fff0d6; }
 .explanation { padding: .66rem 0; max-width: 70ch; }
+.manual-check { border-left: 3px solid #327d93; background: #f0f8fa; padding: .45rem .62rem; margin: .1rem 0 .7rem; max-width: 70ch; }
+.manual-check p { margin-top: .2rem; }
 #source { margin-top: .25rem; color: var(--quiet); font-size: .82rem; overflow-wrap: anywhere; }
 .case-list { list-style: none; margin: .35rem 0 .1rem; padding: 0; }
 .case-list li { border-top: 1px solid var(--line); }
