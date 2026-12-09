@@ -1,30 +1,13 @@
 import React from 'react';
-import { useCurrentFrame, interpolate } from 'remotion';
+import { useCurrentFrame, interpolate, Img, staticFile } from 'remotion';
 import { snap, pop } from '../anim';
 import { theme, grad, safe, W, H } from '../theme';
 
 export const END_FRAMES = 100;
 
-// Placeholder wordmark (no logo file supplied): gradient rounded square with "360".
+// 360 Plus app icon (public/logo-icon.png, 216x216 transparent PNG), shown 1:1 so it stays sharp.
 const Logo: React.FC<{ size: number }> = ({ size }) => (
-  <div
-    style={{
-      width: size,
-      height: size,
-      borderRadius: size * 0.28,
-      background: grad,
-      color: '#fff',
-      fontSize: size * 0.4,
-      fontWeight: 800,
-      letterSpacing: '-0.05em',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      boxShadow: `0 20px 50px ${theme.shadow}`,
-    }}
-  >
-    360
-  </div>
+  <Img src={staticFile('logo-icon.png')} style={{ width: size, height: size, display: 'block' }} />
 );
 
 export const EndCard: React.FC<{
@@ -48,7 +31,7 @@ export const EndCard: React.FC<{
     <div style={{ position: 'absolute', inset: 0, width: W, height: H, background: theme.bg, opacity: bg, zIndex: 60 }}>
       <div style={{ position: 'absolute', top: 470, left: 0, width: W, display: 'flex', justifyContent: 'center' }}>
         <div style={{ transform: `scale(${lp}) rotate(${rot}deg)` }}>
-          <Logo size={230} />
+          <Logo size={216} />
         </div>
       </div>
       <div

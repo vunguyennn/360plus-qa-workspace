@@ -1,0 +1,21 @@
+{
+  "_note": "Spoken respelling for the Vietnamese voice. k = written term, v = what the TTS receives, cs = case-sensitive (so 'ba' = three and 'ai' = who stay untouched).",
+  "entries": [
+    { "k": "Alert Center", "v": "a lớt xen tờ" },
+    { "k": "Spec Pack", "v": "xờ pếch pách" },
+    { "k": "test case", "v": "tét kết" },
+    { "k": "ChatGPT", "v": "chát gi pi ti" },
+    { "k": "360 Plus", "v": "ba sáu không plớt" },
+    { "k": "Automation", "v": "ô tô mây sần" },
+    { "k": "automation", "v": "ô tô mây sần" },
+    { "k": "Project", "v": "prô jếch" },
+    { "k": "Collects", "v": "cô lếch" },
+    { "k": "Download", "v": "đao lốt" },
+    { "k": "review", "v": "ri viu" },
+    { "k": "team", "v": "tim" },
+    { "k": "case", "v": "kết" },
+    { "k": "QA", "v": "kiu ây", "cs": true },
+    { "k": "BA", "v": "bi ây", "cs": true },
+    { "k": "AI", "v": "ây ai", "cs": true }
+  ]
+}

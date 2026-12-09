@@ -19,7 +19,7 @@ export const TestcaseClip: React.FC<{ silent?: boolean }> = ({ silent }) => (
     <Sub lines={SUBS} hideUntil={HOOK_UNTIL} />
     <EndCard
       start={T.endStart}
-      brand="360 Plus"
+      brand="360° Plus"
       tagline="AI soạn nháp, QA và BA xác nhận"
       pill="Thử với một nhóm tính năng"
       cta="Thử quy trình test case"

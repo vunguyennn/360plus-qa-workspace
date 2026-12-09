@@ -2,65 +2,65 @@
  "items": [
   {
    "start": 56,
-   "dur": 103,
+   "dur": 98,
    "file": "s01.mp3"
   },
   {
-   "start": 170,
-   "dur": 144,
+   "start": 166,
+   "dur": 142,
    "file": "s02.mp3"
   },
   {
-   "start": 326,
+   "start": 320,
    "dur": 96,
    "file": "s03.mp3"
   },
   {
-   "start": 433,
-   "dur": 82,
+   "start": 427,
+   "dur": 83,
    "file": "s04.mp3"
   },
   {
-   "start": 536,
-   "dur": 159,
+   "start": 530,
+   "dur": 173,
    "file": "s05.mp3"
   },
   {
-   "start": 707,
-   "dur": 163,
+   "start": 714,
+   "dur": 170,
    "file": "s06.mp3"
   },
   {
-   "start": 881,
-   "dur": 108,
+   "start": 895,
+   "dur": 109,
    "file": "s07.mp3"
   },
   {
-   "start": 1010,
-   "dur": 141,
+   "start": 1025,
+   "dur": 144,
    "file": "s08.mp3"
   },
   {
-   "start": 1161,
+   "start": 1179,
    "dur": 105,
    "file": "s09.mp3"
   },
   {
-   "start": 1278,
-   "dur": 146,
+   "start": 1296,
+   "dur": 151,
    "file": "s10.mp3"
   },
   {
-   "start": 1445,
-   "dur": 193,
+   "start": 1468,
+   "dur": 190,
    "file": "s11.mp3"
   },
   {
-   "start": 1655,
-   "dur": 183,
+   "start": 1675,
+   "dur": 187,
    "file": "s12.mp3"
   }
  ],
- "endStart": 1852,
- "total": 1952
+ "endStart": 1876,
+ "total": 1976
 }

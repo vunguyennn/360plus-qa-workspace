@@ -3,6 +3,8 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { spoken } from './lexicon.mjs';
+import { synth } from './edge.mjs';
 const clip = process.argv[2];
 const root = resolve(import.meta.dirname, '..');
 const deps = resolve(root, '../thu_video_deps');
@@ -26,11 +28,7 @@ const items = [];
 script.sentences.forEach((s, i) => {
   const name = `s${String(i + 1).padStart(2, '0')}.mp3`;
   const file = resolve(outDir, name);
-  const r = spawnSync(edge, ['--voice', script.voice, `--rate=${script.rate}`, '--text', s.say, '--write-media', file], {
-    encoding: 'utf8',
-    env: { ...process.env, PYTHONPATH: deps },
-  });
-  if (r.status !== 0) throw new Error(`edge-tts failed on ${name}: ${r.stderr}`);
+  synth(spoken(s.say), script.voice, script.rate, file);
   const d = dur(file);
   items.push({ start: Math.round(t * FPS), dur: Math.ceil(d * FPS), file: name });
   t += d + s.gap;
