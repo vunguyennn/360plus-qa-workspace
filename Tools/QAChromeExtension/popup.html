@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360 Plus QA Runner</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <header><h1>360 Plus QA Runner</h1><p id="message" aria-live="polite"></p></header>
+  <section aria-label="Workbook import">
+    <label>Excel workbook <input id="workbook" type="file" accept=".xlsx"></label>
+    <label id="filter-row" hidden>Filter cases <input id="filter" type="search" placeholder="Case ID, sheet or title"></label>
+    <div id="cases"></div>
+    <button id="start" disabled>Start selected cases</button>
+  </section>
+  <section id="current" aria-label="Current run" hidden>
+    <h2>Current run</h2><p id="progress"></p><div id="results"></div>
+    <button id="export">Export run JSON</button>
+  </section>
+  <details><summary>Registered shortcuts</summary><ul id="shortcuts"></ul></details>
+</main>
+<script type="module" src="popup.mjs"></script>
+</html>

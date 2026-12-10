@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "360 Plus QA Runner",
+  "version": "0.1.0",
+  "minimum_chrome_version": "122",
+  "description": "Run a local Excel test suite and attach evidence in 360 Plus QA.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://qaweb360plus.360awareqa.com/*"],
+  "action": { "default_title": "360 Plus QA Runner", "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [{ "matches": ["https://qaweb360plus.360awareqa.com/*"], "js": ["content.js"] }],
+  "commands": {
+    "capture-evidence": { "description": "Capture evidence for the current case", "suggested_key": { "default": "Ctrl+Shift+7" } },
+    "draft-pass": { "description": "Mark the current case PASS as a draft", "suggested_key": { "default": "Ctrl+Shift+8" } },
+    "draft-fail": { "description": "Mark the current case FAIL as a draft", "suggested_key": { "default": "Ctrl+Shift+9" } }
+  }
+}
