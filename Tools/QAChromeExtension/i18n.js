@@ -118,7 +118,7 @@
     'Evidence: none captured': 'Bằng chứng: chưa có ảnh',
     'Open the signed-in 360 Plus QA tab first.': 'Hãy mở tab 360 Plus QA đã đăng nhập trước.',
     'Reload the QA tab and try again.': 'Tải lại tab QA rồi thử lại.',
-    'Close Smart Search or exit fullscreen, then try again.': 'Đóng Tìm kiếm thông minh hoặc thoát toàn màn hình, rồi thử lại.',
+    'Exit fullscreen, then try again.': 'Thoát toàn màn hình, rồi thử lại.',
     'The QA Runner controls are unavailable on this page.': 'Trang này không hiển thị được các nút của QA Runner.',
     'Could not save the language preference. Try again.': 'Không lưu được ngôn ngữ đã chọn. Hãy thử lại.',
     'Could not complete the action. Try again.': 'Không thực hiện được thao tác. Hãy thử lại.',

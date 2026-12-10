@@ -388,6 +388,60 @@ test('the result shelf opens on entry and completion while respecting an explici
   assert.equal(form.hidden, false);
 });
 
+test('continuing from the popup dismisses Smart Search and restores the current result shelf', async () => {
+  const content = source('content.js');
+  const getSection = (first, last) => content.slice(content.indexOf(first), content.indexOf(last));
+  const host = { style: { display: 'none' } };
+  const form = { hidden: false };
+  const focused = [];
+  let listener;
+  let searchVisible = true;
+  let dismissals = 0;
+  let fullscreen = false;
+  const context = {
+    chrome: { runtime: { id: 'runner', onMessage: { addListener: handler => { listener = handler; } } } },
+    run: { id: 'run-1' }, current: () => ({ id: 'QA-001' }), nativeSearch: true, host, form,
+    inFullscreen: () => fullscreen,
+    nativeButton: () => ({ click() {
+      dismissals++;
+      queueMicrotask(() => { searchVisible = false; });
+    } }),
+    requestAnimationFrame: callback => queueMicrotask(callback),
+    layout() { host.style.display = searchVisible || context.nativeSearch ? 'none' : 'block'; },
+    render() { context.layout(); },
+    focusResult() { focused.push('result'); },
+    find: () => ({ focus() { focused.push('next'); } })
+  };
+  vm.runInNewContext([
+    getSection('  function setSearch(', '  function focusResult('),
+    getSection('  chrome.runtime.onMessage.addListener(', '  const observer =')
+  ].join('\n'), context);
+
+  function continueCase(caseId = 'QA-001') {
+    return new Promise(resolve => {
+      const keepOpen = listener({ type: 'continue-current-case', runId: 'run-1', caseId }, { id: 'runner' }, resolve);
+      assert.equal(keepOpen, true);
+    });
+  }
+
+  assert.match((await continueCase('QA-002')).error, /current run changed/);
+  fullscreen = true;
+  assert.match((await continueCase()).error, /Exit fullscreen/);
+  fullscreen = false;
+  assert.equal(dismissals, 0);
+  assert.equal((await continueCase()).ok, true);
+  assert.equal(dismissals, 1);
+  assert.equal(host.style.display, 'block');
+  assert.equal(form.hidden, false);
+  assert.deepEqual(focused, ['result']);
+
+  form.hidden = true;
+  assert.equal((await continueCase()).ok, true);
+  assert.equal(dismissals, 1);
+  assert.equal(form.hidden, true);
+  assert.deepEqual(focused, ['result', 'next']);
+});
+
 test('the horizontal result shelf mounts above the QA workspace and falls back without moving host controls', () => {
   const content = source('content.js');
   const start = content.indexOf('  function mountShelf(');

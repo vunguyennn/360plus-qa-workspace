@@ -475,6 +475,26 @@
     layout();
   }
 
+  async function continueCurrentCase(message) {
+    if (run?.id !== message.runId || current()?.id !== message.caseId) {
+      return { error: 'The current run changed. Reopen the QA Runner popup.' };
+    }
+    if (inFullscreen()) return { error: 'Exit fullscreen, then try again.' };
+    if (nativeSearch) {
+      nativeButton()?.click();
+      setSearch(false);
+      await new Promise(requestAnimationFrame);
+      if (run?.id !== message.runId || current()?.id !== message.caseId) {
+        return { error: 'The current run changed. Reopen the QA Runner popup.' };
+      }
+    }
+    render();
+    if (host.style.display === 'none') return { error: 'The QA Runner controls are unavailable on this page.' };
+    if (form.hidden) find('[data-next]:not([hidden]), [data-result]').focus();
+    else focusResult();
+    return { ok: true };
+  }
+
   function focusResult() {
     const target = completed() ? find('[data-title]') : verdictButtons.find(button => button.getAttribute('aria-pressed') === 'true') ?? verdictButtons[0];
     target.focus();
@@ -614,19 +634,8 @@
     if (message.type === 'run-updated') { run = message.run; render(); }
     if (message.type === 'qa-error') errorMessage(message.error);
     if (message.type === 'continue-current-case') {
-      if (run?.id !== message.runId || current()?.id !== message.caseId) {
-        respond({ error: 'The current run changed. Reopen the QA Runner popup.' });
-      } else if (nativeSearch || inFullscreen()) {
-        respond({ error: 'Close Smart Search or exit fullscreen, then try again.' });
-      } else {
-        render();
-        if (host.style.display === 'none') respond({ error: 'The QA Runner controls are unavailable on this page.' });
-        else {
-          if (form.hidden) find('[data-next]:not([hidden]), [data-result]').focus();
-          else focusResult();
-          respond({ ok: true });
-        }
-      }
+      continueCurrentCase(message).then(respond, error => respond({ error: error.message }));
+      return true;
     }
     if (message.type === 'flush-run-draft') {
       if (run?.id !== message.runId) { respond({ error: 'The current run changed. Reopen the QA Runner popup.' }); return false; }
