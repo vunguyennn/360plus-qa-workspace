@@ -357,7 +357,7 @@
     if (item.id !== caseId || run.id !== runId) {
       clearTimeout(draftTimer);
       if (run.id !== runId) {
-        setResultOpen(false);
+        setResultOpen(true);
       }
       caseId = item.id;
       runId = run.id;

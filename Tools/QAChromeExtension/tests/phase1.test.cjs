@@ -324,22 +324,32 @@ test('expected checks keep source meaning, render ordered triggers, and show the
   assert.equal(list.rows[0].textContent, 'Both templates are selected after reopening');
 });
 
-test('a finished run opens its summary once and keeps an explicit close through repeat updates', () => {
+test('the result shelf opens on entry and completion while respecting an explicit close within a run', () => {
   const content = source('content.js');
   const getSection = (first, last) => content.slice(content.indexOf(first), content.indexOf(last));
   const elements = new Map();
   const form = { hidden: true };
   const context = {
-    form, caseId: 'QA-002', runId: 'first',
+    form, caseId: undefined, runId: undefined, draftTimer: undefined, draftFields: {},
+    dirty: {}, sending: {}, saveState: '', supportedPrimary: ['PASS', 'FAIL', 'NOT TESTED'], lastError: '',
     frame: { classList: { toggle() {} } },
     find(selector) {
-      if (!elements.has(selector)) elements.set(selector, { setAttribute(name, value) { this[name] = value; } });
+      if (!elements.has(selector)) elements.set(selector, {
+        classList: { toggle() {} }, setAttribute(name, value) { this[name] = value; }
+      });
       return elements.get(selector);
     },
-    t: text => text, layout() {}, setOverflowOpen() {}
+    t: text => text, layout() {}, setOverflowOpen() {}, clearTimeout() {}, renderExpected() {}, renderDraft() {}
   };
-  function finish(id) {
-    context.run = { id, workbook: 'fixture.xlsx', cases: [{ id: 'QA-002' }], index: 1, results: [{ caseId: 'QA-002', status: 'NOT TESTED' }] };
+  function showRun(id, index) {
+    const cases = [
+      { id: 'QA-001', title: 'First case', steps: ['First step'] },
+      { id: 'QA-002', title: 'Second case', steps: ['Second step'] }
+    ];
+    context.run = {
+      id, workbook: 'fixture.xlsx', cases, index, step: 0, draft: {}, evidence: [],
+      results: cases.slice(0, index).map(item => ({ caseId: item.id, status: 'NOT TESTED' }))
+    };
   }
   const { render, setResultOpen } = vm.runInNewContext([
     getSection('  const current =', '  const hasRunnerContext'),
@@ -347,16 +357,33 @@ test('a finished run opens its summary once and keeps an explicit close through 
     getSection('  function setResultOpen(', '  function setOverflowOpen('),
     '({ render, setResultOpen })'
   ].join('\n'), context);
-  finish('first');
+  showRun('first', 0);
   render();
   assert.equal(form.hidden, false);
-  assert.equal(context.find('[data-completion-count]').textContent, '1/1');
+  assert.equal(context.find('[data-result]')['aria-expanded'], 'true');
+  setResultOpen(false);
+  render();
+  assert.equal(form.hidden, true);
+  showRun('first', 1);
+  render();
+  assert.equal(form.hidden, true);
+  showRun('another', 0);
+  render();
+  assert.equal(form.hidden, false);
+  showRun('another', 1);
+  render();
+  assert.equal(form.hidden, false);
+  setResultOpen(false);
+  showRun('another', 2);
+  render();
+  assert.equal(form.hidden, false);
+  assert.equal(context.find('[data-completion-count]').textContent, '2/2');
   assert.equal(context.find('[data-completion-workbook]').textContent, 'fixture.xlsx');
   setResultOpen(false);
   render();
   assert.equal(form.hidden, true);
   assert.equal(context.find('[data-result]').textContent, 'View results');
-  finish('another');
+  showRun('first', 2);
   render();
   assert.equal(form.hidden, false);
 });
