@@ -6,6 +6,46 @@ const vm = require('node:vm');
 
 const source = name => readFileSync(join(__dirname, '..', name), 'utf8');
 
+test('guided steps require the pilot case and exact instruction at its workbook position', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('guided-steps.js'), context);
+  const { forStep } = context.qaRunnerGuidedSteps;
+  const steps = ['Sign in as Workspace Admin Test', 'Open Spaces > Projects > AI_QA_TEST project > Rules', 'Click New Rule',
+    'Enter Rule Name AI_QA_TEST_NS_<run ID>', 'Select the Note Submitted trigger', 'Select both templates', 'Save', 'Reopen the rule'];
+  const item = { id: 'RULES-NOTE-SUBMITTED-AUTO-003', steps };
+  assert.deepEqual(steps.map((_, index) => Boolean(forStep(item, index))), [false, true, true, true, true, true, true, false]);
+  assert.equal(forStep({ ...item, id: 'OTHER-AUTO-003' }, 2), undefined);
+  assert.equal(forStep({ ...item, steps: ['', '', 'Click Delete Rule'] }, 2), undefined);
+  assert.equal(forStep({ ...item, id: 'RULES-NOTE-SUBMITTED-AUTO-001', steps: [...steps.slice(0, 3), 'Read the Trigger Type options'] }, 3).allowNoTarget, true);
+});
+
+test('guided resolver rejects blocked, disabled, duplicated and out-of-scope click targets', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('guided-steps.js'), context);
+  const { forStep, resolve } = context.qaRunnerGuidedSteps;
+  const step = forStep({ id: 'RULES-NOTE-SUBMITTED-AUTO-001', steps: ['', '', 'Click New Rule'] }, 2);
+  const bounds = { left: 20, top: 20, right: 90, bottom: 40 };
+  const button = () => ({
+    innerText: 'New Rule', getAttribute: () => null, closest: () => null, matches: () => false,
+    querySelector: () => null, checkVisibility: () => true, getBoundingClientRect: () => bounds,
+    contains(hit) { return hit === this; }
+  });
+  const first = button();
+  const second = { ...button(), getBoundingClientRect: () => ({ ...bounds, top: 60, bottom: 90 }) };
+  const disabled = { ...button(), matches: () => true };
+  let matches = [first, disabled];
+  let covered = false;
+  const doc = { querySelectorAll: () => matches, elementFromPoint: (_, y) => covered ? null : y < 50 ? first : second };
+  const path = '/aware/projects/project/123/rules';
+  assert.equal(resolve(doc, step, null, path, 500, 500)?.top, 20);
+  assert.equal(resolve(doc, step, null, '/aware/manage/projects', 500, 500), undefined);
+  covered = true;
+  assert.equal(resolve(doc, step, null, path, 500, 500), undefined);
+  covered = false;
+  matches = [first, second];
+  assert.equal(resolve(doc, step, null, path, 500, 500), undefined);
+});
+
 function worker() {
   const listeners = {};
   const storage = {};

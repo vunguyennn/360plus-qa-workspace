@@ -1,6 +1,9 @@
 (() => {
   const languageKey = 'runner-language';
   const vi = {
+    'Hide click guidance': 'Tắt hướng dẫn vị trí click',
+    'Show click guidance': 'Bật hướng dẫn vị trí click',
+    'Click target unavailable. Follow the step manually.': 'Chưa tìm thấy vị trí click. Tiếp tục theo hướng dẫn của bước.',
     'Language': 'Ngôn ngữ',
     'Loading QA Runner…': 'Đang tải QA Runner…',
     'Active run': 'Phiên đang chạy',

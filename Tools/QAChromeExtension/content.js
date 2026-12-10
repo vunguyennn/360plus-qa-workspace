@@ -1,5 +1,6 @@
 (() => {
   const { languageKey, normalizeLanguage, translate, translateMarkup, errorText } = globalThis.qaRunnerI18n;
+  const guidedSteps = globalThis.qaRunnerGuidedSteps;
   let language = 'en';
   const t = (message, fields) => translate(language, message, fields);
   const host = document.createElement('div');
@@ -10,6 +11,8 @@
     .qa-root { color-scheme:light dark; --ink:light-dark(#172a25,#eaf5ef); --muted:light-dark(#465e54,#b4cbc1); --paper:light-dark(#fff,#142820); --mint:light-dark(#e7f6ef,#253f32); --line:light-dark(#a9c8bb,#629380); --accent:light-dark(#07594c,#a5e7d0); --on-accent:light-dark(#fff,#142820); color:var(--ink); font:14px/1.4 system-ui,sans-serif; }
     * { box-sizing:border-box; } [hidden] { display:none !important; }
     .strip { position:fixed; z-index:900; top:var(--strip-top); left:var(--strip-left); width:var(--strip-width); height:var(--strip-height); display:flex; align-items:center; gap:10px; padding:2px 7px; border:1px solid var(--line); border-radius:8px; background:var(--mint); pointer-events:auto; }
+    .in-rule-dialog .strip { position:relative; inset:auto; width:auto; min-height:54px; height:auto; margin:8px 8px 0; }
+    .in-rule-dialog .panel { display:none; }
     .identity { display:grid; flex:none; padding-inline-end:9px; border-inline-end:1px solid var(--line); line-height:1.2; }
     .step-copy { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; column-gap:6px; flex:1; min-width:0; line-height:1.2; }
     .counter { color:var(--muted); font-size:11px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -121,6 +124,7 @@
           <button type="button" data-overflow-toggle data-i18n-aria-label="More QA actions" aria-expanded="false" aria-controls="qa-strip-actions">…</button>
           <div class="strip-menu" id="qa-strip-actions" role="group" data-i18n-aria-label="More QA actions" hidden>
             <button type="button" data-search><span data-i18n="Search"></span><kbd aria-hidden="true">Ctrl+K</kbd></button>
+            <button type="button" data-guidance hidden></button>
           </div>
         </div>
       </div>
@@ -128,7 +132,7 @@
     <form class="panel" id="qa-horizontal-result" hidden data-i18n-aria-label="QA result">
       <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title tabindex="-1"></h2></div><button type="button" data-close data-i18n="Close"></button></div>
       <div class="work"><section class="instruction" data-i18n-aria-label="Current step and expected result">
-        <div class="step-card"><small class="hint" data-step-label></small><p data-step></p></div>
+        <div class="step-card"><small class="hint" data-step-label></small><p data-step></p><p class="hint" data-guide-status role="status" hidden></p></div>
         <section class="expected" data-i18n-aria-label="Expected Result"><h3 data-i18n="Expected Result"></h3><ol class="checks" data-expected></ol></section><p class="hint" data-data hidden></p>
       </section><div class="entry"><fieldset><legend data-i18n="Status"></legend>
         <div class="choices"><button type="button" data-verdict="PASS" aria-pressed="false"></button><button type="button" data-verdict="FAIL" aria-pressed="false"></button><button type="button" data-verdict="NOT TESTED" aria-pressed="false"></button></div>
@@ -151,6 +155,26 @@
   root.append(frame);
   document.documentElement.append(host);
   const find = selector => root.querySelector(selector);
+  const guideHost = document.createElement('div');
+  guideHost.setAttribute('aria-hidden', 'true');
+  guideHost.hidden = true;
+  guideHost.style.cssText = 'all:initial;display:none;position:fixed;inset:0;z-index:2147483647;pointer-events:none';
+  const guideRoot = guideHost.attachShadow({ mode: 'open' });
+  guideRoot.innerHTML = `
+    <style>
+      .ring,.arrow { position:absolute; box-sizing:border-box; pointer-events:none }
+      .ring { border:2px solid #007e70; border-radius:6px; outline:2px solid white }
+      .arrow { display:grid; place-items:center; width:30px; height:30px; border:2px solid white;
+        border-radius:50%; background:#07594c; color:white; font:700 21px/1 system-ui }
+      @media (forced-colors:active) {
+        .ring { border-color:Highlight; outline-color:Canvas }
+        .arrow { color:ButtonText; background:ButtonFace; border-color:ButtonText }
+      }
+    </style>
+    <div class="ring"></div><div class="arrow"></div>`;
+  document.documentElement.append(guideHost);
+  const guideRing = guideRoot.querySelector('.ring');
+  const guideArrow = guideRoot.querySelector('.arrow');
   const form = find('form');
   const overflow = find('.strip-overflow');
   const overflowToggle = find('[data-overflow-toggle]');
@@ -174,6 +198,9 @@
   let sending = {};
   let saveState = '';
   let capture;
+  let guidanceEnabled = true;
+  let ruleDialog;
+  let guideFrame;
   const current = () => run?.cases[run.index];
   const completed = () => Boolean(run?.cases.length && run.index === run.cases.length);
   const hasRunnerContext = () => Boolean(current()) || completed();
@@ -276,9 +303,61 @@
     frame.classList.toggle('floating', !docked);
     return docked ? toolbar : null;
   }
+  function hideGuide() {
+    if (!guideHost.hidden) guideHost.hidden = true;
+    guideHost.style.display = 'none';
+  }
+  function updateGuide() {
+    const item = current();
+    const step = guidedSteps.forStep(item, run?.step);
+    const toggle = find('[data-guidance]');
+    toggle.hidden = !guidedSteps.isPilot(item?.id);
+    toggle.textContent = t(guidanceEnabled ? 'Hide click guidance' : 'Show click guidance');
+    const status = find('[data-guide-status]');
+    const active = guidanceEnabled && Boolean(step);
+    const target = active && guidedSteps.resolve(document, step, ruleDialog, location.pathname, innerWidth, innerHeight);
+    status.hidden = !active || step.allowNoTarget || Boolean(target);
+    const message = status.hidden ? '' : t('Click target unavailable. Follow the step manually.');
+    if (status.textContent !== message) status.textContent = message;
+    if (!target) { hideGuide(); return; }
+    const { left, top, right, bottom } = target;
+    Object.assign(guideRing.style, { left: `${left}px`, top: `${top}px`, width: `${right - left}px`, height: `${bottom - top}px` });
+    const arrowSize = 30;
+    const gap = 6;
+    const x = (left + right - arrowSize) / 2;
+    const y = (top + bottom - arrowSize) / 2;
+    const positions = [
+      ['↓', x, top - arrowSize - gap],
+      ['→', left - arrowSize - gap, y],
+      ['↑', x, bottom + gap],
+      ['←', right + gap, y]
+    ];
+    const [symbol, arrowLeft, arrowTop] = positions.find(([, px, py]) =>
+      px >= 0 && py >= 0 && px + arrowSize <= innerWidth && py + arrowSize <= innerHeight) ?? [];
+    guideArrow.style.display = symbol ? '' : 'none';
+    if (symbol) {
+      guideArrow.textContent = symbol;
+      guideArrow.style.left = `${arrowLeft}px`;
+      guideArrow.style.top = `${arrowTop}px`;
+    }
+    if (guideHost.hidden) guideHost.hidden = false;
+    guideHost.style.display = 'block';
+  }
   function layout() {
     const show = hasRunnerContext() && !nativeSearch && !capture && !inFullscreen();
     if (!show) { hideRunner(); return; }
+    ruleDialog = guidedSteps.isPilot(current()?.id) ? guidedSteps.dialogSurface(document) : undefined;
+    frame.classList.toggle('in-rule-dialog', Boolean(ruleDialog));
+    find('[data-result]').hidden = Boolean(ruleDialog);
+    find('[data-search]').hidden = Boolean(ruleDialog);
+    if (ruleDialog) {
+      if (host.parentElement !== ruleDialog) ruleDialog.prepend(host);
+      frame.style.paddingTop = '0';
+      frame.classList.toggle('compact', ruleDialog.clientWidth < 580);
+      host.style.display = 'block';
+      updateGuide();
+      return;
+    }
     const anchor = searchAnchor();
     const rect = anchor?.getBoundingClientRect();
     if (!rect || rect.height < 18 || rect.height > 75 || rect.width < 250 || rect.width > innerWidth * .9 || rect.top < 0 || rect.top > 100) {
@@ -303,10 +382,12 @@
     frame.style.setProperty('--panel-top', `${top + height + 4}px`);
     frame.classList.toggle('compact', width < 445);
     host.style.display = 'block';
+    updateGuide();
   }
   function hideRunner() {
     setOverflowOpen(false);
     host.style.display = 'none';
+    hideGuide();
   }
   function inFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
   function renderDraft() {
@@ -556,6 +637,12 @@
 
   find('[data-back]').addEventListener('click', () => step(true));
   find('[data-next]').addEventListener('click', () => step(false));
+  find('[data-guidance]').addEventListener('click', () => {
+    guidanceEnabled = !guidanceEnabled;
+    setOverflowOpen(false);
+    overflowToggle.focus();
+    layout();
+  });
   find('[data-result]').addEventListener('click', () => { if (form.hidden) { setResultOpen(true); render(); focusResult(); } else closeResult(); });
   find('[data-close]').addEventListener('click', closeResult);
   overflowToggle.addEventListener('click', () => setOverflowOpen(overflowActions.hidden));
@@ -643,15 +730,27 @@
       return true;
     }
     if (message.type === 'prepare-capture') return prepareCapture(message.captureId, respond);
-    if (message.type === 'check-capture') respond({ ready: capture?.id === message.captureId && !captureError() && host.style.display === 'none', fullscreen: inFullscreen() });
+    if (message.type === 'check-capture') respond({ ready: capture?.id === message.captureId && !captureError() && host.style.display === 'none' && guideHost.hidden, fullscreen: inFullscreen() });
     if (message.type === 'restore-capture') { restoreCapture(message.captureId); respond({ ok: true }); }
   });
-  const observer = new MutationObserver(() => {
+  const observer = new MutationObserver(records => {
+    if (records.every(record => record.target === guideHost)) return;
     if (!hasRunnerContext() || mayRender) return;
     mayRender = true;
     requestAnimationFrame(() => { mayRender = false; layout(); });
   });
-  observer.observe(document.documentElement, { childList: true, characterData: true, subtree: true });
+  observer.observe(document.documentElement, { childList: true, characterData: true, subtree: true, attributes: true,
+    attributeFilter: ['aria-selected', 'aria-expanded', 'aria-hidden', 'aria-disabled', 'disabled', 'hidden'] });
+  function scheduleGuide() {
+    if (guideFrame || !guidanceEnabled || !guidedSteps.forStep(current(), run?.step)) return;
+    guideFrame = requestAnimationFrame(() => {
+      guideFrame = undefined;
+      if (host.style.display !== 'none') updateGuide();
+    });
+  }
+  document.addEventListener('scroll', scheduleGuide, { capture: true, passive: true });
+  document.addEventListener('transitionend', scheduleGuide);
+  document.addEventListener('animationend', scheduleGuide);
   window.addEventListener('resize', layout);
   document.addEventListener('fullscreenchange', layout);
   document.addEventListener('webkitfullscreenchange', layout);

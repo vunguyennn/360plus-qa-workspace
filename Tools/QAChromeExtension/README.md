@@ -11,6 +11,12 @@ Chrome Manifest V3 MVP for `https://qaweb360plus.360awareqa.com/`.
 6. **Evidence**, **Previous runs in this tab**, and **Registered shortcuts** are available below the main action. To check Camera RTMP fullscreen separately, use **Ctrl+Shift+7** in a QA tab with no active run. Open **Evidence → Standalone capture** in the popup and review the image and reported fullscreen state.
 7. Choose **English** or **Tiếng Việt** in the popup header. The choice stays in this Chrome profile and applies to the popup, execution strip, and result shelf. Workbook content, typed observations and exported status codes retain their original values. Chrome controls the language of its own extension settings and file picker.
 
+### Guided Steps pilot
+
+Cases `RULES-NOTE-SUBMITTED-AUTO-001` and `RULES-NOTE-SUBMITTED-AUTO-003` show a click arrow and outline when the current action has a unique, reachable control. Open your QA project to get guidance for **Rules** and **New Rule**. In the wizard, perform the application action yourself and use the Runner's **Next**. For case 001, enter a temporary QA rule name in **Details**, then follow the arrow to the wizard's **Next** to read the trigger options. Cancel the wizard after the check. For case 003, choose your two intended templates and reopen the rule manually. The Save step points to **Save but Don't Activate** when that option is available.
+
+Use **… → Hide click guidance** to turn off the arrow for the current page. If the target is unavailable, follow the workbook instruction. **Capture evidence** and **Ctrl+Shift+7** temporarily hide the arrow and outline, including when the Runner is inside the rule wizard.
+
 The Excel importer handles local `.xlsx` OOXML worksheets with a case ID, title, steps and expected result header. Case rows preserve the source sheet and row. The extension reads the file locally and stores runs and evidence in the Chrome profile. FAIL requires evidence. Screenshot capture records the current step and whether the tab reported fullscreen at capture time. Known credential screens block capture. Review is still required because the extension cannot verify all sensitive pixels or that an RTMP frame contains playable content.
 
 Run local regression tests with `node --test --test-isolation=none Tools/QAChromeExtension/tests/phase1.test.cjs` from the workspace root.
