@@ -17,6 +17,9 @@ test('guided steps require the pilot case and exact instruction at its workbook 
   assert.equal(forStep({ ...item, id: 'OTHER-AUTO-003' }, 2), undefined);
   assert.equal(forStep({ ...item, steps: ['', '', 'Click Delete Rule'] }, 2), undefined);
   assert.equal(forStep({ ...item, id: 'RULES-NOTE-SUBMITTED-AUTO-001', steps: [...steps.slice(0, 3), 'Read the Trigger Type options'] }, 3).allowNoTarget, true);
+  const templateCheck = { id: 'RULES-NOTE-SUBMITTED-AUTO-002', steps: steps.slice(0, 5) };
+  assert.deepEqual(templateCheck.steps.map((_, index) => Boolean(forStep(templateCheck, index))), [false, true, true, true, true]);
+  assert.equal(forStep(templateCheck, 4).targets.at(-1).name.test('Select Note Templates'), true);
 });
 
 test('guided resolver rejects blocked, disabled, duplicated and out-of-scope click targets', () => {
@@ -44,6 +47,9 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   covered = false;
   matches = [first, second];
   assert.equal(resolve(doc, step, null, path, 500, 500), undefined);
+  const offscreen = { ...button(), getBoundingClientRect: () => ({ ...bounds, top: 520, bottom: 540 }) };
+  matches = [offscreen];
+  assert.equal(resolve(doc, step, null, path, 500, 500)?.scrollTo, offscreen);
 });
 
 function worker() {

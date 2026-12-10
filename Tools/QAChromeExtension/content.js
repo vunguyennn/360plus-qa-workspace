@@ -201,6 +201,8 @@
   let guidanceEnabled = true;
   let ruleDialog;
   let guideFrame;
+  let guideScrollContext;
+  let scrolledTargets = new WeakSet();
   const current = () => run?.cases[run.index];
   const completed = () => Boolean(run?.cases.length && run.index === run.cases.length);
   const hasRunnerContext = () => Boolean(current()) || completed();
@@ -316,10 +318,20 @@
     const status = find('[data-guide-status]');
     const active = guidanceEnabled && Boolean(step);
     const target = active && guidedSteps.resolve(document, step, ruleDialog, location.pathname, innerWidth, innerHeight);
-    status.hidden = !active || step.allowNoTarget || Boolean(target);
+    const scrollContext = `${run?.id}:${item?.id}:${run?.step}:${location.pathname}`;
+    if (guideScrollContext !== scrollContext) {
+      guideScrollContext = scrollContext;
+      scrolledTargets = new WeakSet();
+    }
+    if (target?.scrollTo && !scrolledTargets.has(target.scrollTo)) {
+      scrolledTargets.add(target.scrollTo);
+      target.scrollTo.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      scheduleGuide();
+    }
+    status.hidden = !active || step.allowNoTarget || Boolean(target && !target.scrollTo);
     const message = status.hidden ? '' : t('Click target unavailable. Follow the step manually.');
     if (status.textContent !== message) status.textContent = message;
-    if (!target) { hideGuide(); return; }
+    if (!target || target.scrollTo) { hideGuide(); return; }
     const { left, top, right, bottom } = target;
     Object.assign(guideRing.style, { left: `${left}px`, top: `${top}px`, width: `${right - left}px`, height: `${bottom - top}px` });
     const arrowSize = 30;
@@ -751,6 +763,8 @@
   document.addEventListener('scroll', scheduleGuide, { capture: true, passive: true });
   document.addEventListener('transitionend', scheduleGuide);
   document.addEventListener('animationend', scheduleGuide);
+  document.addEventListener('change', scheduleGuide);
+  document.addEventListener('input', scheduleGuide);
   window.addEventListener('resize', layout);
   document.addEventListener('fullscreenchange', layout);
   document.addEventListener('webkitfullscreenchange', layout);

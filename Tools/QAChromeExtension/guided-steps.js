@@ -1,26 +1,35 @@
 (() => {
   const case001 = 'RULES-NOTE-SUBMITTED-AUTO-001';
+  const case002 = 'RULES-NOTE-SUBMITTED-AUTO-002';
   const case003 = 'RULES-NOTE-SUBMITTED-AUTO-003';
   const navigation = 'Open Spaces > Projects > AI_QA_TEST project > Rules';
   const buttons = 'button, [role="button"], [role="tab"], a[href]';
   const dialogContainers = 'mat-mdc-dialog-container, [role="dialog"]';
+  const nameField = { selector: 'input[data-testid="create-new-rule-input-name"]', dialog: true };
+  const noteSubmitted = { selector: 'mat-radio-button, [role="radio"]', name: /^Note Submitted(?:\s+NEW)?$/i, dialog: true };
+  const noteTemplates = { selector: 'mat-select, [role="combobox"]', name: /^(?:Select )?Note Templates$/i, dialog: true, collapsed: true };
+  const wizardNext = { selector: buttons, name: /^Next$/i, tab: 'Details', dialog: true };
 
   const steps = {
-    1: { text: navigation, targets: [{ selector: buttons, name: /^Rules$/i, project: true }] },
+    1: {
+      text: navigation,
+      targets: [
+        { selector: '[data-testid^="sidebar-item-link-"][data-testid$="_rules"]', name: /^Rules$/i, project: true },
+        { selector: '[data-testid="project-list-name-cell"]', name: /^AI_QA_TEST(?:_|$)/i, projectList: true, requireUnique: true },
+        { selector: 'input[data-testid="project-list-search-input"]', projectList: true },
+        { selector: 'mat-sidenav [data-testid="sidebar-item-link-_aware_manage_projects"]', outsideProject: true },
+        { selector: '[data-testid="sidebar-item-dropdown-manage"]', outsideProject: true }
+      ]
+    },
     2: { text: 'Click New Rule', targets: [{ selector: buttons, name: /^New Rule$/i, project: true }] },
-    3: { text: 'Enter Rule Name AI_QA_TEST_NS_<run ID>', targets: [{ selector: 'input[data-testid="create-new-rule-input-name"]', dialog: true }] },
+    3: { text: 'Enter Rule Name AI_QA_TEST_NS_<run ID>', targets: [nameField] },
     4: {
       text: 'Select the Note Submitted trigger',
-      targets: [
-        { selector: 'mat-radio-button, [role="radio"]', name: /^Note Submitted(?:\s+NEW)?$/i, dialog: true },
-        { selector: buttons, name: /^Next$/i, tab: 'Details', dialog: true }
-      ]
+      targets: [{ ...noteSubmitted, unchecked: true }, wizardNext]
     },
     5: {
       text: 'Select both templates',
-      targets: [
-        { selector: 'mat-select, [role="combobox"]', name: /^(?:Select )?Note Templates$/i, dialog: true, collapsed: true }
-      ]
+      targets: [noteTemplates]
     },
     6: {
       text: 'Save',
@@ -33,16 +42,21 @@
   const readTriggers = {
     text: 'Read the Trigger Type options',
     allowNoTarget: true,
-    targets: [{ selector: buttons, name: /^Next$/i, tab: 'Details', dialog: true }]
+    targets: [wizardNext, { ...nameField, empty: true, tab: 'Details' }]
   };
+  const inspectTemplates = { ...steps[4], targets: [...steps[4].targets, { ...noteTemplates, tab: 'Trigger' }] };
 
   const normalize = value => value?.replace(/\s+/g, ' ').trim();
   const projectPath = /^\/aware\/projects\/project\/\d+(?:\/|$)/;
-  const isPilot = id => id === case001 || id === case003;
+  const projectListPath = /^\/aware\/manage\/projects\/?$/;
+  const isPilot = id => id === case001 || id === case002 || id === case003;
 
   function forStep(item, index) {
     if (!isPilot(item?.id) || (item.id === case001 && index > 3)) return;
-    const step = item.id === case001 && index === 3 ? readTriggers : steps[index];
+    if (item.id === case002 && index > 4) return;
+    let step = steps[index];
+    if (item.id === case001 && index === 3) step = readTriggers;
+    if (item.id === case002 && index === 4) step = inspectTemplates;
     if (step && normalize(item.steps[index]) === step.text) return step;
   }
 
@@ -60,17 +74,32 @@
     return [node.getAttribute('aria-label'), referenced, formLabel, node.innerText].map(normalize).filter(Boolean);
   }
 
-  function visibleRect(doc, node, width, height) {
+  function targetPosition(doc, node, width, height) {
     if (node.closest('[hidden], [inert], [aria-hidden="true"], [aria-disabled="true"], [disabled]') ||
         node.matches(':disabled, .mat-mdc-radio-disabled, .mat-mdc-select-disabled') ||
         node.querySelector('input[type="radio"]:disabled') ||
         !node.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
     const bounds = node.getBoundingClientRect();
-    const left = Math.max(0, bounds.left);
-    const top = Math.max(0, bounds.top);
-    const right = Math.min(width, bounds.right);
-    const bottom = Math.min(height, bounds.bottom);
-    if (right <= left || bottom <= top) return;
+    if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) return;
+    let left = Math.max(0, bounds.left);
+    let top = Math.max(0, bounds.top);
+    let right = Math.min(width, bounds.right);
+    let bottom = Math.min(height, bounds.bottom);
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      const style = doc.defaultView.getComputedStyle(parent);
+      const clips = /^(auto|scroll|hidden|clip)$/;
+      if (!clips.test(style.overflowX) && !clips.test(style.overflowY)) continue;
+      const area = parent.getBoundingClientRect();
+      if (clips.test(style.overflowX)) {
+        left = Math.max(left, area.left);
+        right = Math.min(right, area.right);
+      }
+      if (clips.test(style.overflowY)) {
+        top = Math.max(top, area.top);
+        bottom = Math.min(bottom, area.bottom);
+      }
+    }
+    if (right <= left || bottom <= top) return { scrollTo: node };
     const hit = doc.elementFromPoint((left + right) / 2, (top + bottom) / 2);
     if (!node.contains(hit)) return;
     return { left, top, right, bottom };
@@ -80,6 +109,8 @@
     if (!step) return;
     for (const target of step.targets) {
       if (target.project && (!projectPath.test(pathname) || dialog)) continue;
+      if (target.projectList && (!projectListPath.test(pathname) || dialog)) continue;
+      if (target.outsideProject && (projectPath.test(pathname) || projectListPath.test(pathname) || dialog)) continue;
       const scope = target.dialog ? dialog : doc;
       if (!scope) continue;
       if (target.tab) {
@@ -89,9 +120,12 @@
       }
       const matches = [...scope.querySelectorAll(target.selector)].filter(node =>
         (!target.collapsed || node.getAttribute('aria-expanded') !== 'true') &&
+        (!target.unchecked || (node.getAttribute('aria-checked') !== 'true' && !node.querySelector('input[type="radio"]:checked'))) &&
+        (!target.empty || !node.value?.trim()) &&
         (!target.name || names(doc, node).some(name => target.name.test(name))));
-      const visible = matches.map(node => visibleRect(doc, node, width, height)).filter(Boolean);
-      if (visible.length) return visible.length === 1 ? visible[0] : undefined;
+      if (target.requireUnique && matches.length !== 1) continue;
+      const locations = matches.map(node => targetPosition(doc, node, width, height)).filter(Boolean);
+      if (locations.length) return locations.length === 1 ? locations[0] : undefined;
     }
   }
 
