@@ -16,6 +16,9 @@
     .bar-step,.bar-title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .bar-step { font-weight:700; }
     .bar-title { grid-column:1 / -1; color:var(--muted); font-size:12px; }
+    .qa-root:not(.completed) .step-copy { flex:0 1 auto; }
+    .qa-root:not(.completed) .bar-step { font-size:17px; line-height:20px; }
+    .qa-root:not(.completed) .bar-title { font-size:13px; line-height:15px; }
     .strip-actions { display:flex; flex:none; align-items:center; gap:4px; }
     .strip-actions button { min-height:28px; }
     .strip-actions [data-back],.strip-actions [data-overflow-toggle] { min-width:28px; font-size:16px; line-height:1; }
@@ -81,7 +84,7 @@
     [role=alert] { color:light-dark(#9b2540,#ffaec0); }
     .compact .identity { display:none; }
     .compact .strip { gap:5px; padding-inline:5px; }
-    .compact:not(.completed) .bar-step { grid-area:1 / 1 / 2 / -1; font-size:13px; }
+    .compact:not(.completed) .bar-step { grid-area:1 / 1 / 2 / -1; font-size:16px; }
     .compact .step-copy .counter { grid-area:2 / 1; }
     .compact:not(.completed) .bar-title { grid-area:2 / 2; }
     .compact .strip-actions { gap:2px; }
@@ -271,23 +274,21 @@
       hideRunner();
       return;
     }
-    let strip = stripBounds(anchor, rect);
-    if (!strip) { hideRunner(); return; }
-    if (completed()) {
-      const width = Math.min(strip.width, Math.max(rect.width, 530));
-      const right = strip.left + strip.width;
-      const center = rect.left + rect.width / 2;
-      strip = { left: Math.max(strip.left, Math.min(center - width / 2, right - width)), width };
-    }
+    const available = stripBounds(anchor, rect);
+    if (!available) { hideRunner(); return; }
+    const finished = completed();
+    const width = Math.min(available.width, Math.max(rect.width, finished ? 530 : 620));
+    const center = rect.left + rect.width / 2;
+    const left = Math.max(available.left, Math.min(center - width / 2, available.left + available.width - width));
     mountShelf(anchor);
-    const height = Math.max(rect.height, 36);
+    const height = Math.max(rect.height, finished ? 36 : 42);
     const top = Math.max(0, rect.top + (rect.height - height) / 2);
-    frame.style.setProperty('--strip-left', `${strip.left}px`);
+    frame.style.setProperty('--strip-left', `${left}px`);
     frame.style.setProperty('--strip-top', `${top}px`);
-    frame.style.setProperty('--strip-width', `${strip.width}px`);
+    frame.style.setProperty('--strip-width', `${width}px`);
     frame.style.setProperty('--strip-height', `${height}px`);
     frame.style.setProperty('--panel-top', `${top + height + 4}px`);
-    frame.classList.toggle('compact', strip.width < 445);
+    frame.classList.toggle('compact', width < 445);
     host.style.display = 'block';
   }
   function hideRunner() {
