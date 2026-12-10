@@ -65,14 +65,25 @@
     fieldset { min-width:0; margin:0; padding:0; border:0; } legend { font-weight:650;margin-bottom:4px; }
     summary { cursor:pointer; width:fit-content; } .hint { font-size:12px;color:var(--muted); }
     .foot { justify-content:space-between; border-top:1px solid var(--line); margin-top:9px;padding-top:8px; }
-    .qa-root.completed :is(.work,.foot,[data-back],[data-next]), .qa-root:not(.completed) [data-completion] { display:none; }
-    [data-completion] { display:grid; gap:4px; }
+    .qa-root.completed :is(.identity,.work,.foot,[data-back],[data-next],[data-step-count],[data-panel-case]), .qa-root:not(.completed) [data-completion] { display:none; }
+    .completed .strip { background:var(--paper); }
+    .completed .bar-step { grid-column:1 / -1; font-size:17px; line-height:18px; }
+    .completed .bar-title { grid-column:1 / -1; font-size:13px; line-height:14px; }
+    .completed .panel { width:min(calc(100% - 24px),680px); }
+    .completed .panel h2 { font-size:17px; }
+    .completed [data-result] { font-size:13px; }
+    [data-completion] { display:grid; gap:8px; }
+    .completion-details { display:flex; flex-wrap:wrap; gap:8px 24px; margin:0; }
+    .completion-details > div { min-width:0; }
+    .completion-details dt { font-size:13px; color:var(--muted); }
+    .completion-details dd { margin:1px 0 0; font-weight:650; overflow-wrap:anywhere; }
+    [data-completion-count] { color:var(--accent); font-variant-numeric:tabular-nums; }
     [role=alert] { color:light-dark(#9b2540,#ffaec0); }
     .compact .identity { display:none; }
     .compact .strip { gap:5px; padding-inline:5px; }
-    .compact .bar-step { grid-area:1 / 1 / 2 / -1; font-size:13px; }
+    .compact:not(.completed) .bar-step { grid-area:1 / 1 / 2 / -1; font-size:13px; }
     .compact .step-copy .counter { grid-area:2 / 1; }
-    .compact .bar-title { grid-area:2 / 2; }
+    .compact:not(.completed) .bar-title { grid-area:2 / 2; }
     .compact .strip-actions { gap:2px; }
     .compact [data-next] .finish-label { display:none; }
     .qa-root:not(.compact) .finish-icon { display:none; }
@@ -92,7 +103,7 @@
       <div class="strip-actions">
         <button type="button" data-back data-i18n-aria-label="Previous QA step">‹</button>
         <button type="button" class="primary" data-next><span data-next-label></span><span class="finish-icon" data-finish-icon aria-hidden="true" hidden>✓</span></button>
-        <button type="button" data-result data-i18n="Result" aria-expanded="false" aria-controls="qa-horizontal-result"></button>
+        <button type="button" data-result aria-expanded="false" aria-controls="qa-horizontal-result"></button>
         <div class="strip-overflow">
           <button type="button" data-overflow-toggle data-i18n-aria-label="More QA actions" aria-expanded="false" aria-controls="qa-strip-actions">…</button>
           <div class="strip-menu" id="qa-strip-actions" role="group" data-i18n-aria-label="More QA actions" hidden>
@@ -117,7 +128,13 @@
       <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
       <p role="alert" hidden></p></div></div>
       <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
-      <div data-completion><p data-completion-count></p><p class="hint" data-i18n="Open Evidence → Results & export in the Chrome popup to review the saved results."></p></div>
+      <div data-completion>
+        <dl class="completion-details">
+          <div><dt data-i18n="Cases saved"></dt><dd data-completion-count></dd></div>
+          <div><dt>Workbook</dt><dd data-completion-workbook></dd></div>
+        </dl>
+        <p class="hint" data-i18n="Open Evidence → Results & export in the Chrome popup to review the saved results."></p>
+      </div>
     </form>`;
   root.append(frame);
   document.documentElement.append(host);
@@ -149,7 +166,7 @@
   let manualClean = false;
   let capture;
   const current = () => run?.cases[run.index];
-  const completed = () => Boolean(run && run.id === runId && run.cases.length > 0 && run.index === run.cases.length);
+  const completed = () => Boolean(run?.cases.length && run.index === run.cases.length);
   const hasRunnerContext = () => Boolean(current()) || completed();
 
   function expectedPoints(expected) {
@@ -258,8 +275,14 @@
       hideRunner();
       return;
     }
-    const strip = stripBounds(anchor, rect);
+    let strip = stripBounds(anchor, rect);
     if (!strip) { hideRunner(); return; }
+    if (completed()) {
+      const width = Math.min(strip.width, Math.max(rect.width, 530));
+      const right = strip.left + strip.width;
+      const center = rect.left + rect.width / 2;
+      strip = { left: Math.max(strip.left, Math.min(center - width / 2, right - width)), width };
+    }
     mountShelf(anchor);
     const height = Math.max(rect.height, 36);
     const top = Math.max(0, rect.top + (rect.height - height) / 2);
@@ -296,24 +319,23 @@
     frame.classList.toggle('completed', finished);
     if (!item) {
       if (finished) {
-        if (caseId !== undefined) {
+        if (caseId !== undefined || run.id !== runId) {
+          if (run.id !== runId) manualClean = false;
           form.scrollTop = 0;
           setOverflowOpen(false);
+          setResultOpen(true);
         }
         caseId = undefined;
+        runId = run.id;
         const title = t('Run complete');
-        const count = t('{saved} of {total} cases saved', { saved: run.results.length, total: run.cases.length });
-        find('[data-case]').textContent = 'QA';
-        find('[data-case]').removeAttribute('title');
-        find('[data-case-count]').textContent = count;
-        find('[data-step-count]').textContent = '';
-        find('[data-bar-step]').textContent = title;
-        find('[data-bar-step]').title = title;
+        const barStep = find('[data-bar-step]');
+        if (barStep.textContent !== title) barStep.textContent = title;
+        barStep.title = title;
         find('[data-bar-title]').textContent = run.workbook ?? '';
         find('[data-bar-title]').title = run.workbook ?? '';
-        find('[data-panel-case]').textContent = run.workbook ?? '';
-        find('[data-title]').textContent = title;
-        find('[data-completion-count]').textContent = count;
+        find('[data-title]').textContent = t('Run results');
+        find('[data-completion-count]').textContent = `${run.results.length}/${run.cases.length}`;
+        find('[data-completion-workbook]').textContent = run.workbook ?? '';
         layout();
       } else {
         setResultOpen(false);
@@ -466,7 +488,9 @@
   }
   function setResultOpen(open) {
     form.hidden = !open;
-    find('[data-result]').setAttribute('aria-expanded', String(open));
+    const button = find('[data-result]');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = t(completed() ? (open ? 'Hide results' : 'View results') : 'Result');
   }
   function setOverflowOpen(open) {
     if (overflowActions.hidden === !open) return;
@@ -645,6 +669,7 @@
     language = normalizeLanguage(value);
     host.lang = language;
     translateMarkup(root, language);
+    setResultOpen(!form.hidden);
     for (const button of verdictButtons) button.textContent = t(button.dataset.verdict);
     const button = find('[data-capture]');
     button.textContent = t(button.disabled ? 'Capturing…' : 'Capture evidence');

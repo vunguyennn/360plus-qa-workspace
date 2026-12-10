@@ -324,6 +324,43 @@ test('expected checks keep source meaning, render ordered triggers, and show the
   assert.equal(list.rows[0].textContent, 'Both templates are selected after reopening');
 });
 
+test('a finished run opens its summary once and keeps an explicit close through repeat updates', () => {
+  const content = source('content.js');
+  const getSection = (first, last) => content.slice(content.indexOf(first), content.indexOf(last));
+  const elements = new Map();
+  const form = { hidden: true };
+  const context = {
+    form, caseId: 'QA-002', runId: 'first', manualClean: false,
+    frame: { classList: { toggle() {} } },
+    find(selector) {
+      if (!elements.has(selector)) elements.set(selector, { setAttribute(name, value) { this[name] = value; } });
+      return elements.get(selector);
+    },
+    t: text => text, layout() {}, setOverflowOpen() {}
+  };
+  function finish(id) {
+    context.run = { id, workbook: 'fixture.xlsx', cases: [{ id: 'QA-002' }], index: 1, results: [{ caseId: 'QA-002', status: 'NOT TESTED' }] };
+  }
+  const { render, setResultOpen } = vm.runInNewContext([
+    getSection('  const current =', '  const hasRunnerContext'),
+    getSection('  function render() {', '  function errorMessage('),
+    getSection('  function setResultOpen(', '  function setOverflowOpen('),
+    '({ render, setResultOpen })'
+  ].join('\n'), context);
+  finish('first');
+  render();
+  assert.equal(form.hidden, false);
+  assert.equal(context.find('[data-completion-count]').textContent, '1/1');
+  assert.equal(context.find('[data-completion-workbook]').textContent, 'fixture.xlsx');
+  setResultOpen(false);
+  render();
+  assert.equal(form.hidden, true);
+  assert.equal(context.find('[data-result]').textContent, 'View results');
+  finish('another');
+  render();
+  assert.equal(form.hidden, false);
+});
+
 test('the horizontal result shelf mounts above the QA workspace and falls back without moving host controls', () => {
   const content = source('content.js');
   const start = content.indexOf('  function mountShelf(');
