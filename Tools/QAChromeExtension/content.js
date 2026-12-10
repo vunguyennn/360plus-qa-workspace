@@ -9,8 +9,21 @@
   styles.textContent = `
     .qa-root { color-scheme:light dark; --ink:light-dark(#172a25,#eaf5ef); --muted:light-dark(#465e54,#b4cbc1); --paper:light-dark(#fff,#142820); --mint:light-dark(#e7f6ef,#253f32); --line:light-dark(#a9c8bb,#629380); --accent:light-dark(#07594c,#a5e7d0); --on-accent:light-dark(#fff,#142820); color:var(--ink); font:14px/1.4 system-ui,sans-serif; }
     * { box-sizing:border-box; } [hidden] { display:none !important; }
-    .strip { position:fixed; z-index:900; top:var(--strip-top); left:var(--strip-left); width:var(--strip-width); height:var(--strip-height); display:flex; align-items:center; gap:8px; min-width:0; padding:3px 7px; border:1px solid var(--line); border-radius:8px; background:var(--mint); pointer-events:auto; }
-    .step { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .strip { position:fixed; z-index:900; top:var(--strip-top); left:var(--strip-left); width:var(--strip-width); height:var(--strip-height); display:flex; align-items:center; gap:10px; padding:2px 7px; border:1px solid var(--line); border-radius:8px; background:var(--mint); pointer-events:auto; }
+    .identity { display:grid; flex:none; padding-inline-end:9px; border-inline-end:1px solid var(--line); line-height:1.2; }
+    .step-copy { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; column-gap:6px; flex:1; min-width:0; line-height:1.2; }
+    .counter { color:var(--muted); font-size:11px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .bar-step,.bar-title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .bar-step { font-weight:700; }
+    .bar-title { grid-column:1 / -1; color:var(--muted); font-size:12px; }
+    .strip-actions { display:flex; flex:none; align-items:center; gap:4px; }
+    .strip-actions button { min-height:28px; }
+    .strip-actions [data-back],.strip-actions [data-overflow-toggle] { min-width:28px; font-size:16px; line-height:1; border-color:transparent; background:transparent; }
+    .strip-actions button:hover:not(:disabled),.strip-actions [aria-expanded=true] { border-color:var(--accent); }
+    .strip-overflow { position:relative; }
+    .strip-menu { position:absolute; inset-block-start:calc(100% + 4px); inset-inline-end:0; display:grid; min-width:144px; padding:4px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 4px 14px light-dark(#14282022,#0007); }
+    .strip-menu button { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:start; border-color:transparent; }
+    .strip-menu kbd { color:var(--muted); font:inherit; font-size:11px; }
     .case-ref { color:var(--accent); font-size:12px; white-space:nowrap; } small { font-size:12px; }
     button, textarea, input { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
     button { padding:3px 6px; white-space:nowrap; cursor:pointer; }
@@ -39,7 +52,14 @@
     summary { cursor:pointer; width:fit-content; } .hint { font-size:12px;color:var(--muted); }
     .foot { justify-content:space-between; border-top:1px solid var(--line); margin-top:9px;padding-top:8px; }
     [role=alert] { color:light-dark(#9b2540,#ffaec0); }
-    .compact .counter, .compact .wide-control { display:none; }
+    .compact .identity { display:none; }
+    .compact .strip { gap:5px; padding-inline:5px; }
+    .compact .bar-step { grid-area:1 / 1 / 2 / -1; font-size:13px; }
+    .compact .step-copy .counter { grid-area:2 / 1; }
+    .compact .bar-title { grid-area:2 / 2; }
+    .compact .strip-actions { gap:2px; }
+    .compact [data-next] .finish-label { display:none; }
+    .qa-root:not(.compact) .finish-icon { display:none; }
     @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} .panel {max-height:55vh} }
   `;
   root.append(styles);
@@ -47,12 +67,24 @@
   frame.className = 'qa-root';
   frame.innerHTML = `
     <div class="strip" role="group" aria-label="360 Plus QA runner">
-      <b class="case-ref" data-case></b><span class="step" data-bar-title></span><small class="counter" data-count></small>
-      <button type="button" data-back data-i18n-aria-label="Previous QA step">‹</button>
-      <button type="button" data-next>Next</button>
-      <button type="button" data-result data-i18n="Result" aria-expanded="false" aria-controls="qa-horizontal-result"></button>
-      <button type="button" data-search data-i18n="Search"></button>
-      <button type="button" data-clean class="wide-control" data-i18n="Clean view" data-i18n-title="Hide QA for a clean view. Press Escape to restore it."></button>
+      <div class="identity"><b class="case-ref" data-case></b><small class="counter" data-case-count></small></div>
+      <div class="step-copy">
+        <span class="counter" data-step-count></span>
+        <strong class="bar-step" data-bar-step aria-live="polite"></strong>
+        <span class="bar-title" data-bar-title></span>
+      </div>
+      <div class="strip-actions">
+        <button type="button" data-back data-i18n-aria-label="Previous QA step">‹</button>
+        <button type="button" class="primary" data-next><span data-next-label></span><span class="finish-icon" data-finish-icon aria-hidden="true" hidden>✓</span></button>
+        <button type="button" data-result data-i18n="Result" aria-expanded="false" aria-controls="qa-horizontal-result"></button>
+        <div class="strip-overflow">
+          <button type="button" data-overflow-toggle data-i18n-aria-label="More QA actions" aria-expanded="false" aria-controls="qa-strip-actions">…</button>
+          <div class="strip-menu" id="qa-strip-actions" role="group" data-i18n-aria-label="More QA actions" hidden>
+            <button type="button" data-search><span data-i18n="Search"></span><kbd aria-hidden="true">Ctrl+K</kbd></button>
+            <button type="button" data-clean data-i18n="Clean view" data-i18n-title="Hide QA for a clean view. Press Escape to restore it."></button>
+          </div>
+        </div>
+      </div>
     </div>
     <form class="panel" id="qa-horizontal-result" hidden data-i18n-aria-label="QA result">
       <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title></h2></div><button type="button" data-close data-i18n="Close"></button></div>
@@ -68,12 +100,15 @@
       <label data-reason hidden><span data-i18n="Reason (required)"></span><textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
       <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
       <p role="alert" hidden></p></div></div>
-      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="button" data-save-draft data-i18n="Save draft"></button><button type="submit" class="primary" data-i18n="Save and advance"></button><button type="button" data-clean data-i18n="Clean view"></button></div></div>
+      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="button" data-save-draft data-i18n="Save draft"></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
     </form>`;
   root.append(frame);
   document.documentElement.append(host);
   const find = selector => root.querySelector(selector);
   const form = find('form');
+  const overflow = find('.strip-overflow');
+  const overflowToggle = find('[data-overflow-toggle]');
+  const overflowActions = find('#qa-strip-actions');
   const actual = find('[data-field="actual"]');
   const reason = find('[data-field="reason"]');
   const bugId = find('[data-field="bugId"]');
@@ -95,7 +130,6 @@
   let sending = {};
   let saveState = '';
   let manualClean = false;
-  let cleanTrigger;
   let capture;
   const current = () => run?.cases[run.index];
 
@@ -198,23 +232,29 @@
   }
   function layout() {
     const show = current() && !nativeSearch && !manualClean && !capture && !inFullscreen();
-    if (!show) { host.style.display = 'none'; return; }
+    if (!show) { hideRunner(); return; }
     const anchor = searchAnchor();
     const rect = anchor?.getBoundingClientRect();
     if (!rect || rect.height < 18 || rect.height > 75 || rect.width < 250 || rect.width > innerWidth * .9 || rect.top < 0 || rect.top > 100) {
-      host.style.display = 'none';
+      hideRunner();
       return;
     }
     const strip = stripBounds(anchor, rect);
-    if (!strip) { host.style.display = 'none'; return; }
+    if (!strip) { hideRunner(); return; }
     mountShelf(anchor);
+    const height = Math.max(rect.height, 36);
+    const top = Math.max(0, rect.top + (rect.height - height) / 2);
     frame.style.setProperty('--strip-left', `${strip.left}px`);
-    frame.style.setProperty('--strip-top', `${rect.top}px`);
+    frame.style.setProperty('--strip-top', `${top}px`);
     frame.style.setProperty('--strip-width', `${strip.width}px`);
-    frame.style.setProperty('--strip-height', `${rect.height}px`);
-    frame.style.setProperty('--panel-top', `${rect.bottom + 4}px`);
-    frame.classList.toggle('compact', strip.width < 560);
+    frame.style.setProperty('--strip-height', `${height}px`);
+    frame.style.setProperty('--panel-top', `${top + height + 4}px`);
+    frame.classList.toggle('compact', strip.width < 445);
     host.style.display = 'block';
+  }
+  function hideRunner() {
+    setOverflowOpen(false);
+    host.style.display = 'none';
   }
   function inFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
   function renderDraft() {
@@ -233,7 +273,7 @@
   }
   function render() {
     const item = current();
-    if (!item) { host.style.display = 'none'; caseId = undefined; return; }
+    if (!item) { hideRunner(); caseId = undefined; return; }
     if (item.id !== caseId || run.id !== runId) {
       clearTimeout(draftTimer);
       if (run.id !== runId) manualClean = false;
@@ -245,6 +285,7 @@
       for (const [key, input] of Object.entries(draftFields)) input.value = run.draft[key] ?? '';
       find('[data-more]').open = Boolean(run.draft.status && !supportedPrimary.includes(run.draft.status));
       setResultOpen(false);
+      setOverflowOpen(false);
       renderExpected(item.expected ?? '');
       lastError = '';
     }
@@ -253,16 +294,28 @@
     find('[data-case]').textContent = `QA ${item.id.split('-').at(-1)}`;
     find('[data-case]').title = item.id;
     find('[data-panel-case]').textContent = item.id;
-    find('[data-count]').textContent = t('Case {current}/{total} · Step {step}/{steps}', {
-      current: run.index + 1, total: run.cases.length, step: Math.min(run.step + 1, item.steps.length), steps: item.steps.length
-    });
-    find('[data-bar-title]').textContent = form.hidden ? text : item.title;
-    find('[data-bar-title]').title = form.hidden ? text : item.title;
+    find('[data-case-count]').textContent = t('Case {current}/{total}', { current: run.index + 1, total: run.cases.length });
+    find('[data-step-count]').textContent = run.step < item.steps.length
+      ? t('Step {step}/{total}', { step: run.step + 1, total: item.steps.length })
+      : t('Steps complete');
+    const barStep = find('[data-bar-step]');
+    if (barStep.textContent !== text) barStep.textContent = text;
+    barStep.title = text;
+    const barTitle = find('[data-bar-title]');
+    barTitle.textContent = item.title;
+    barTitle.title = item.title;
     find('[data-step-label]').textContent = run.step < item.steps.length ? t('Step {step} of {total}', { step: run.step + 1, total: item.steps.length }) : t('Steps complete');
     find('[data-step]').textContent = text;
     find('[data-back]').disabled = run.step === 0;
-    find('[data-next]').hidden = run.step >= item.steps.length;
-    find('[data-next]').textContent = t(run.step === item.steps.length - 1 ? 'Finish steps' : 'Next');
+    const next = find('[data-next]');
+    const lastStep = run.step === item.steps.length - 1;
+    const nextLabel = t(lastStep ? 'Finish steps' : 'Next');
+    next.hidden = run.step >= item.steps.length;
+    next.setAttribute('aria-label', nextLabel);
+    next.title = nextLabel;
+    find('[data-next-label]').textContent = nextLabel;
+    find('[data-next-label]').classList.toggle('finish-label', lastStep);
+    find('[data-finish-icon]').hidden = !lastStep;
     find('[data-title]').textContent = item.title;
     find('[data-data]').hidden = !item.data || item.data === '-';
     find('[data-data]').textContent = t('Test Data: {data}', { data: item.data });
@@ -360,6 +413,11 @@
     form.hidden = !open;
     find('[data-result]').setAttribute('aria-expanded', String(open));
   }
+  function setOverflowOpen(open) {
+    if (overflowActions.hidden === !open) return;
+    overflowActions.hidden = !open;
+    overflowToggle.setAttribute('aria-expanded', String(open));
+  }
   function closeResult() {
     setResultOpen(false);
     render();
@@ -408,9 +466,9 @@
   find('[data-next]').addEventListener('click', () => step(false));
   find('[data-result]').addEventListener('click', () => { if (form.hidden) { setResultOpen(true); render(); focusResult(); } else closeResult(); });
   find('[data-close]').addEventListener('click', closeResult);
-  for (const button of root.querySelectorAll('[data-clean]')) button.addEventListener('click', () => {
+  overflowToggle.addEventListener('click', () => setOverflowOpen(overflowActions.hidden));
+  find('[data-clean]').addEventListener('click', () => {
     manualClean = true;
-    cleanTrigger = button;
     layout();
     flushDraft().catch(errorMessage);
   });
@@ -474,12 +532,21 @@
     } else if (event.key === 'Escape' && manualClean && !inFullscreen()) {
       manualClean = false;
       layout();
-      cleanTrigger?.focus();
+      overflowToggle.focus();
+    } else if (event.key === 'Escape' && !overflowActions.hidden) {
+      setOverflowOpen(false);
+      overflowToggle.focus();
+      event.stopPropagation();
     } else if (event.key === 'Escape' && !form.hidden && form.contains(root.activeElement)) {
       closeResult();
     }
   }, true);
+  function dismissOverflowOutside(event) {
+    if (!overflowActions.hidden && !event.composedPath().includes(overflow)) setOverflowOpen(false);
+  }
+  document.addEventListener('focusin', dismissOverflowOutside, true);
   document.addEventListener('pointerdown', event => {
+    dismissOverflowOutside(event);
     if (!nativeSearch || !fallbackSearch || event.target.closest('#smartsearch-esc-button') || searchAnchor()?.contains(event.target)) return;
     fallbackSearch = false;
     setTimeout(() => setSearch(false), 0);
