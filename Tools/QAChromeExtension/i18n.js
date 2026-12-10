@@ -84,8 +84,6 @@
     'Result': 'Kết quả',
     'More QA actions': 'Thao tác QA khác',
     'Search': 'Tìm kiếm',
-    'Clean view': 'Ẩn Runner',
-    'Hide QA for a clean view. Press Escape to restore it.': 'Ẩn Runner để xem rõ trang. Nhấn Escape để hiện lại.',
     'QA result': 'Kết quả kiểm thử',
     'Close': 'Đóng',
     'Current step and expected result': 'Bước hiện tại và kết quả mong đợi',

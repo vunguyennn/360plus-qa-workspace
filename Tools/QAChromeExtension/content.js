@@ -108,7 +108,6 @@
           <button type="button" data-overflow-toggle data-i18n-aria-label="More QA actions" aria-expanded="false" aria-controls="qa-strip-actions">…</button>
           <div class="strip-menu" id="qa-strip-actions" role="group" data-i18n-aria-label="More QA actions" hidden>
             <button type="button" data-search><span data-i18n="Search"></span><kbd aria-hidden="true">Ctrl+K</kbd></button>
-            <button type="button" data-clean data-i18n="Clean view" data-i18n-title="Hide QA for a clean view. Press Escape to restore it."></button>
           </div>
         </div>
       </div>
@@ -154,8 +153,6 @@
   let caseId;
   let runId;
   let nativeSearch = false;
-  let fallbackSearch = false;
-  let polling = false;
   let mayRender = false;
   let lastError = '';
   let draftTimer;
@@ -163,7 +160,6 @@
   let draftSend;
   let sending = {};
   let saveState = '';
-  let manualClean = false;
   let capture;
   const current = () => run?.cases[run.index];
   const completed = () => Boolean(run?.cases.length && run.index === run.cases.length);
@@ -267,7 +263,7 @@
     frame.classList.toggle('floating', !docked);
   }
   function layout() {
-    const show = hasRunnerContext() && !nativeSearch && !manualClean && !capture && !inFullscreen();
+    const show = hasRunnerContext() && !nativeSearch && !capture && !inFullscreen();
     if (!show) { hideRunner(); return; }
     const anchor = searchAnchor();
     const rect = anchor?.getBoundingClientRect();
@@ -320,7 +316,6 @@
     if (!item) {
       if (finished) {
         if (caseId !== undefined || run.id !== runId) {
-          if (run.id !== runId) manualClean = false;
           form.scrollTop = 0;
           setOverflowOpen(false);
           setResultOpen(true);
@@ -348,7 +343,6 @@
     if (item.id !== caseId || run.id !== runId) {
       clearTimeout(draftTimer);
       if (run.id !== runId) {
-        manualClean = false;
         setResultOpen(false);
       }
       caseId = item.id;
@@ -465,21 +459,6 @@
   function setSearch(open) {
     nativeSearch = open;
     layout();
-    if (!open || polling) return;
-    polling = true;
-    const until = Date.now() + 900;
-    const check = () => {
-      if (!nativeSearch || !hasRunnerContext()) { polling = false; return; }
-      const button = nativeButton();
-      const box = searchAnchor();
-      const field = box?.querySelector('input');
-      const shortcutVisible = /ctrl\s*k|cmd\s*k/i.test(button?.textContent ?? '');
-      if (Date.now() > until && shortcutVisible && document.activeElement !== field) {
-        polling = false;
-        setSearch(false);
-      } else setTimeout(check, 200);
-    };
-    setTimeout(check, 200);
   }
 
   function focusResult() {
@@ -546,17 +525,11 @@
   find('[data-result]').addEventListener('click', () => { if (form.hidden) { setResultOpen(true); render(); focusResult(); } else closeResult(); });
   find('[data-close]').addEventListener('click', closeResult);
   overflowToggle.addEventListener('click', () => setOverflowOpen(overflowActions.hidden));
-  find('[data-clean]').addEventListener('click', () => {
-    manualClean = true;
-    layout();
-    flushDraft().catch(errorMessage);
-  });
   find('[data-search]').addEventListener('click', () => {
     const button = nativeButton();
     if (!button) return;
     setSearch(true);
     button.click();
-    fallbackSearch = true;
     searchAnchor()?.querySelector('input')?.focus();
   });
   find('[data-capture]').addEventListener('click', async event => {
@@ -598,17 +571,11 @@
     finally { submit.disabled = false; }
   });
   window.addEventListener('keydown', event => {
-    if (!hasRunnerContext()) return;
-    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k') {
-      fallbackSearch = false;
-      setSearch(true);
-    } else if (event.key === 'Escape' && nativeSearch) {
-      fallbackSearch = false;
+    if (event.key === 'Escape' && nativeSearch) {
       setTimeout(() => setSearch(false), 0);
-    } else if (event.key === 'Escape' && manualClean && !inFullscreen()) {
-      manualClean = false;
-      layout();
-      overflowToggle.focus();
+    } else if (!hasRunnerContext()) return;
+    else if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k') {
+      setSearch(true);
     } else if (event.key === 'Escape' && !overflowActions.hidden) {
       setOverflowOpen(false);
       overflowToggle.focus();
@@ -621,11 +588,12 @@
     if (!overflowActions.hidden && !event.composedPath().includes(overflow)) setOverflowOpen(false);
   }
   document.addEventListener('focusin', dismissOverflowOutside, true);
-  document.addEventListener('pointerdown', event => {
-    dismissOverflowOutside(event);
-    if (!nativeSearch || !fallbackSearch || event.target.closest('#smartsearch-esc-button') || searchAnchor()?.contains(event.target)) return;
-    fallbackSearch = false;
-    setTimeout(() => setSearch(false), 0);
+  document.addEventListener('pointerdown', dismissOverflowOutside, true);
+  document.addEventListener('click', event => {
+    // Ignore the synthetic click from the Runner that opens Smart Search.
+    if (nativeSearch && event.isTrusted && nativeButton()?.contains(event.target)) {
+      setTimeout(() => setSearch(false), 0);
+    }
   }, true);
   chrome.runtime.onMessage.addListener((message, sender, respond) => {
     if (sender.id !== chrome.runtime.id) return;
@@ -637,7 +605,6 @@
       } else if (nativeSearch || inFullscreen()) {
         respond({ error: 'Close Smart Search or exit fullscreen, then try again.' });
       } else {
-        manualClean = false;
         render();
         if (host.style.display === 'none') respond({ error: 'The QA Runner controls are unavailable on this page.' });
         else {

@@ -330,7 +330,7 @@ test('a finished run opens its summary once and keeps an explicit close through 
   const elements = new Map();
   const form = { hidden: true };
   const context = {
-    form, caseId: 'QA-002', runId: 'first', manualClean: false,
+    form, caseId: 'QA-002', runId: 'first',
     frame: { classList: { toggle() {} } },
     find(selector) {
       if (!elements.has(selector)) elements.set(selector, { setAttribute(name, value) { this[name] = value; } });
