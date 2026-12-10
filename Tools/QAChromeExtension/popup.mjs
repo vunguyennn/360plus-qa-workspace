@@ -124,5 +124,21 @@ for (const command of await chrome.commands.getAll()) {
   li.textContent = `${command.shortcut || 'Unassigned'} · ${command.description}`;
   get('shortcuts').append(li);
 }
-try { run = await request('get-run'); showRun(); }
+try {
+  const [currentRun, check] = await Promise.all([request('get-run'), request('get-capture-check')]);
+  run = currentRun;
+  showRun();
+  if (check) {
+    const details = get('capture-check');
+    details.hidden = false;
+    details.querySelector('summary').textContent = `Standalone capture · ${check.fullscreen ? 'fullscreen' : 'viewport'} · ${new Date(check.at).toLocaleTimeString()}`;
+    details.querySelector('a').href = check.image;
+    details.addEventListener('toggle', () => {
+      if (!details.open) return;
+      const image = details.querySelector('img');
+      image.src = check.image;
+      image.hidden = false;
+    });
+  }
+}
 catch (error) { get('message').textContent = error.message; }

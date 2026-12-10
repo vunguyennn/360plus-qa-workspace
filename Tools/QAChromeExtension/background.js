@@ -3,6 +3,7 @@ const verdicts = ['PASS', 'FAIL', 'BLOCKED', 'NOT TESTED'];
 const queue = new Map();
 const tabKey = tabId => `run-for-tab:${tabId}`;
 const runKey = runId => `run:${runId}`;
+const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
 
 function qaTab(tab) {
@@ -36,9 +37,7 @@ async function publish(tabId, run, extra = {}) {
   return publicRun(run);
 }
 
-async function capture(tab, run) {
-  const activeCase = current(run);
-  if (!activeCase) throw new Error('Select an active case before capturing evidence.');
+async function takeScreenshot(tab) {
   const verify = async () => {
     const [active] = await chrome.tabs.query({ active: true, windowId: tab.windowId });
     if (qaTab(active).id !== tab.id || active.url !== tab.url) throw new Error('The 360 Plus tab changed. Capture again.');
@@ -48,8 +47,15 @@ async function capture(tab, run) {
   const image = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 88 });
   await verify();
   if (!image?.startsWith('data:image/jpeg;base64,')) throw new Error('Chrome did not return screenshot data.');
+  return { image, at: new Date().toISOString(), url: new URL(tab.url).pathname, fullscreen: context?.fullscreen === true };
+}
+
+async function capture(tab, run) {
+  const activeCase = current(run);
+  if (!activeCase) throw new Error('Select an active case before capturing evidence.');
+  const screenshot = await takeScreenshot(tab);
   const id = `${activeCase.id}-EV-${run.evidence.length + 1}`;
-  run.evidence.push({ id, caseId: activeCase.id, step: run.step + 1, image, at: new Date().toISOString(), url: new URL(tab.url).pathname, fullscreen: context?.fullscreen === true });
+  run.evidence.push({ id, caseId: activeCase.id, step: run.step + 1, ...screenshot });
   return publish(tab.id, run);
 }
 
@@ -58,6 +64,10 @@ async function handle(message, sender) {
   return exclusive(tab.id, async () => {
     const run = await load(tab.id);
     if (message.type === 'get-run') return publicRun(run);
+    if (message.type === 'get-capture-check') {
+      const key = diagnosticKey(tab.id);
+      return (await chrome.storage.local.get(key))[key] ?? null;
+    }
     if (message.type === 'start') {
       if (current(run)) throw new Error('Finish the active run before starting another.');
       if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
@@ -90,7 +100,7 @@ async function handle(message, sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
-  if (sender.id !== chrome.runtime.id || !['get-run', 'start', 'get-evidence', 'capture', 'step', 'draft', 'save'].includes(message?.type)) return false;
+  if (sender.id !== chrome.runtime.id || !['get-run', 'start', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });
@@ -101,9 +111,12 @@ chrome.commands.onCommand.addListener((command, candidate) => {
     const tab = qaTab(candidate ?? (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0]);
     await exclusive(tab.id, async () => {
       const run = await load(tab.id);
-      if (!current(run)) return;
-      if (command === 'capture-evidence') await capture(tab, run);
+      if (command === 'capture-evidence') {
+        if (current(run)) await capture(tab, run);
+        else await chrome.storage.local.set({ [diagnosticKey(tab.id)]: await takeScreenshot(tab) });
+      }
       else {
+        if (!current(run)) return;
         run.draft.status = command === 'draft-pass' ? 'PASS' : 'FAIL';
         await publish(tab.id, run);
       }
