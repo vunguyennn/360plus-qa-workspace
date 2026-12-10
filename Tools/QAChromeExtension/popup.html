@@ -6,12 +6,15 @@
 <link rel="stylesheet" href="popup.css">
 <main>
   <header><h1>360 Plus QA Runner</h1><p id="message" aria-live="polite"></p></header>
+  <p id="active-notice" role="status" hidden></p>
   <section aria-label="Workbook import">
     <label>Excel workbook <input id="workbook" type="file" accept=".xlsx"></label>
     <label id="filter-row" hidden>Filter cases <input id="filter" type="search" placeholder="Case ID, sheet or title"></label>
+    <div id="selection-actions" class="review-actions" hidden><button id="select-visible" type="button">Select all shown</button><button id="clear-selection" type="button">Clear selection</button><span id="selection-count" aria-live="polite"></span></div>
     <div id="cases"></div>
     <button id="start" disabled>Start selected cases</button>
   </section>
+  <details id="history" hidden><summary>Previous runs in this tab</summary><div id="history-runs"></div></details>
   <section id="current" aria-label="Current run" hidden>
     <h2>Current run</h2><p id="progress"></p><div id="results"></div>
     <p id="export-note" role="status"></p>

@@ -6,6 +6,11 @@ const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 let cases = [];
 let workbook = '';
 let run;
+let previous = [];
+let runLoaded = false;
+let loading = false;
+let switching = false;
+const activeCase = () => run?.cases[run.index];
 
 async function request(type, fields = {}) {
   const result = await chrome.runtime.sendMessage({ type, tabId: tab?.id, ...fields });
@@ -13,9 +18,13 @@ async function request(type, fields = {}) {
   return result.value;
 }
 
-function showSelection() {
+function visibleCases() {
   const query = get('filter').value.trim().toLowerCase();
-  const rows = cases.filter(item => `${item.id} ${item.title} ${item.sheet} ${item.priority}`.toLowerCase().includes(query)).map(item => {
+  return cases.filter(item => `${item.id} ${item.title} ${item.sheet} ${item.priority}`.toLowerCase().includes(query));
+}
+
+function showSelection() {
+  const rows = visibleCases().map(item => {
     const label = document.createElement('label');
     label.className = 'case';
     const check = document.createElement('input');
@@ -41,8 +50,18 @@ function showSelection() {
 
 function updateStart() {
   const button = get('start');
-  button.disabled = !selected.size || Boolean(run?.cases[run.index]);
-  button.textContent = selected.size ? `Start ${selected.size} selected case(s)` : 'Start selected cases';
+  const count = selected.size;
+  const active = activeCase();
+  button.disabled = !count || !runLoaded || loading || switching;
+  button.textContent = count ? `${active ? 'Pause current & start' : 'Start'} ${count} selected ${count === 1 ? 'case' : 'cases'}` : 'Start selected cases';
+  const notice = get('active-notice');
+  notice.hidden = !active;
+  notice.textContent = active ? `Active run: ${active.id} (${run.index + 1}/${run.cases.length}). Starting another run pauses this one and keeps its progress.` : '';
+  const shown = visibleCases();
+  get('selection-actions').hidden = !cases.length;
+  get('select-visible').disabled = !shown.some(item => !selected.has(item.id));
+  get('clear-selection').disabled = !count;
+  get('selection-count').textContent = `${count} selected · ${shown.length} shown`;
 }
 
 function download(blob, name) {
@@ -131,7 +150,7 @@ function evidenceReview(entry, details = document.createElement('details'), stan
 function showRun() {
   get('current').hidden = !run;
   if (!run) return;
-  const active = run.cases[run.index];
+  const active = activeCase();
   get('progress').textContent = active ? `${run.results.length}/${run.cases.length} saved · Current: ${active.id}` : `${run.results.length}/${run.cases.length} saved`;
   const records = run.results.map(result => {
     const line = document.createElement('p');
@@ -145,11 +164,50 @@ function showRun() {
   updateStart();
 }
 
+function showPreviousRuns() {
+  const rows = previous.map(item => {
+    const row = document.createElement('div');
+    row.className = 'result history-run';
+    const description = document.createElement('span');
+    description.textContent = `${item.workbook || 'Workbook'} · ${item.saved}/${item.total} saved · ${item.activeCaseId ? `Paused at ${item.activeCaseId}` : 'Completed'}`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.disabled = switching;
+    button.textContent = activeCase() ? `Pause current & ${item.activeCaseId ? 'resume' : 'open results'}` : item.activeCaseId ? 'Resume' : 'Open results';
+    button.addEventListener('click', () => changeRun('resume-run', { id: item.id }));
+    row.append(description, button);
+    return row;
+  });
+  get('history-runs').replaceChildren(...rows);
+  get('history').hidden = !rows.length;
+}
+
+async function changeRun(type, fields) {
+  if (switching || !runLoaded) return;
+  switching = true;
+  updateStart();
+  showPreviousRuns();
+  try {
+    run = await request(type, { expectedRunId: run?.id ?? null, pause: Boolean(activeCase()), ...fields });
+    const status = type === 'start' ? `Started ${run.cases.length} case(s). Return to the QA tab.` : activeCase() ? `Resumed ${activeCase().id}.` : `Opened saved results for ${run.workbook}.`;
+    get('message').textContent = status;
+    showRun();
+    previous = await request('get-previous-runs');
+  } catch (error) { get('message').textContent = error.message; }
+  finally {
+    switching = false;
+    updateStart();
+    showPreviousRuns();
+  }
+}
+
 get('workbook').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file) return;
   selected.clear();
   cases = [];
+  loading = true;
+  get('workbook').disabled = true;
   showSelection();
   get('filter-row').hidden = true;
   get('message').textContent = 'Reading workbook…';
@@ -161,16 +219,15 @@ get('workbook').addEventListener('change', async event => {
     get('message').textContent = `${cases.length} cases from ${file.name}${imported.malformed.length ? ` · Incomplete rows skipped: ${imported.malformed.join(', ')}` : ''}`;
     showSelection();
   } catch (error) { get('message').textContent = error.message; }
+  finally { loading = false; get('workbook').disabled = false; updateStart(); }
 });
 get('filter').addEventListener('input', showSelection);
-get('start').addEventListener('click', async () => {
-  get('start').disabled = true;
-  try {
-    run = await request('start', { workbook, cases: cases.filter(item => selected.has(item.id)) });
-    get('message').textContent = `Started ${run.cases.length} case(s). Return to the QA tab.`;
-    showRun();
-  } catch (error) { get('message').textContent = error.message; updateStart(); }
+get('select-visible').addEventListener('click', () => {
+  for (const item of visibleCases()) selected.add(item.id);
+  showSelection();
 });
+get('clear-selection').addEventListener('click', () => { selected.clear(); showSelection(); });
+get('start').addEventListener('click', () => changeRun('start', { workbook, cases: cases.filter(item => selected.has(item.id)) }));
 get('export').addEventListener('click', async () => {
   try {
     const reviewedRun = await request('export-run');
@@ -184,9 +241,13 @@ for (const command of await chrome.commands.getAll()) {
   get('shortcuts').append(li);
 }
 try {
-  const [currentRun, check] = await Promise.all([request('get-run'), request('get-capture-check')]);
+  const [currentRun, check, history] = await Promise.all([request('get-run'), request('get-capture-check'), request('get-previous-runs')]);
   run = currentRun;
+  previous = history;
+  runLoaded = true;
   showRun();
+  updateStart();
+  showPreviousRuns();
   if (check) {
     const details = get('capture-check');
     details.hidden = false;

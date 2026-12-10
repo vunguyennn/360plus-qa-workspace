@@ -4,6 +4,7 @@ const dispositions = ['NOT TESTED', 'BLOCKED', 'SKIPPED_ACTIVE_BUG', 'NEEDS CLAR
 const verdicts = [...executed, ...dispositions];
 const queue = new Map();
 const tabKey = tabId => `run-for-tab:${tabId}`;
+const historyKey = tabId => `previous-runs-for-tab:${tabId}`;
 const runKey = runId => `run:${runId}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
@@ -39,6 +40,27 @@ async function load(tabId) {
   if (!id) return null;
   const keyForRun = runKey(id);
   return (await chrome.storage.local.get(keyForRun))[keyForRun] ?? null;
+}
+
+async function previousRunIds(tabId) {
+  const key = historyKey(tabId);
+  return (await chrome.storage.local.get(key))[key] ?? [];
+}
+
+async function listPreviousRuns(tabId) {
+  const keys = (await previousRunIds(tabId)).map(runKey);
+  if (!keys.length) return [];
+  const records = await chrome.storage.local.get(keys);
+  return keys.flatMap(key => {
+    const run = records[key];
+    return run ? [{ id: run.id, workbook: run.workbook, saved: run.results.length, total: run.cases.length, activeCaseId: current(run)?.id }] : [];
+  });
+}
+
+async function switchRun(tabId, currentRun, nextRun, previousIds) {
+  const ids = previousIds.filter(id => id !== nextRun.id && id !== currentRun?.id);
+  if (currentRun) ids.unshift(currentRun.id);
+  return publish(tabId, nextRun, { [tabKey(tabId)]: nextRun.id, [historyKey(tabId)]: ids });
 }
 
 function publicRun(run) {
@@ -103,8 +125,17 @@ async function capture(tab, run) {
 
 async function handle(message, sender) {
   const tab = qaTab(sender.tab ?? await chrome.tabs.get(message.tabId));
+  const switching = message.type === 'start' || message.type === 'resume-run';
+  if (switching && message.pause === true) {
+    // The content script writes drafts through this worker, so wait before taking the tab lock.
+    let ready;
+    try { ready = await chrome.tabs.sendMessage(tab.id, { type: 'flush-run-draft', runId: message.expectedRunId }, { frameId: 0 }); }
+    catch { throw new Error('Reload the QA tab before pausing its current run.'); }
+    if (!ready?.ok) throw new Error(ready?.error || 'The current draft could not be saved.');
+  }
   return exclusive(tab.id, async () => {
     const run = await load(tab.id);
+    if (message.type === 'get-previous-runs') return listPreviousRuns(tab.id);
     if (message.type === 'get-run') {
       if (current(run) && run.draft.status === 'PASS' && run.draft.actual === undefined) {
         setDraftVerdict(run, 'PASS');
@@ -132,11 +163,20 @@ async function handle(message, sender) {
       return entry.review;
     }
     if (message.type === 'export-run') return exportRun(run);
-    if (message.type === 'start') {
-      if (current(run)) throw new Error('Finish the active run before starting another.');
+    if (switching) {
+      if ((message.expectedRunId ?? null) !== (run?.id ?? null)) throw new Error('The current run changed. Reopen the QA Runner popup.');
+      if (current(run) && message.pause !== true) throw new Error('Pause the active run before switching to another.');
+      const previousIds = await previousRunIds(tab.id);
+      if (message.type === 'resume-run') {
+        if (!previousIds.includes(message.id)) throw new Error('That saved run is unavailable in this tab.');
+        const key = runKey(message.id);
+        const previous = (await chrome.storage.local.get(key))[key];
+        if (!previous) throw new Error('That saved run is no longer available.');
+        return switchRun(tab.id, run, previous, previousIds);
+      }
       if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
       const next = { id: crypto.randomUUID(), workbook: message.workbook, cases: message.cases, index: 0, step: 0, results: [], evidence: [], draft: {}, startedAt: new Date().toISOString() };
-      return publish(tab.id, next, { [tabKey(tab.id)]: next.id });
+      return switchRun(tab.id, run, next, previousIds);
     }
     if (message.type === 'get-evidence') return run?.evidence.find(item => item.id === message.id) ?? null;
     const activeCase = current(run);
@@ -177,7 +217,7 @@ async function handle(message, sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
-  if (sender.id !== chrome.runtime.id || !['get-run', 'start', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run'].includes(message?.type)) return false;
+  if (sender.id !== chrome.runtime.id || !['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });

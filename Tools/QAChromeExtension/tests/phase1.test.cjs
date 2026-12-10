@@ -13,12 +13,12 @@ function worker() {
   const captureMessages = [];
   const image = 'data:image/jpeg;base64,AAAA';
   const tab = { id: 4, windowId: 1, url: 'https://qaweb360plus.360awareqa.com/aware/rules?token=example' };
-  const capture = { active: tab, failure: '', blocked: false, moved: false, restore: false };
+  const capture = { active: tab, failure: '', blocked: false, moved: false, restore: false, flushError: '' };
   const chrome = {
     runtime: { id: 'runner', onMessage: { addListener: callback => { listeners.request = callback; } } },
     commands: { onCommand: { addListener: callback => { listeners.command = callback; } } },
     storage: { local: {
-      get: async key => ({ [key]: structuredClone(storage[key]) }),
+      get: async keys => Object.fromEntries((Array.isArray(keys) ? keys : [keys]).map(key => [key, structuredClone(storage[key])])),
       set: async values => {
         if (capture.failure === 'storage') throw new Error('Storage quota');
         Object.assign(storage, structuredClone(values));
@@ -33,6 +33,7 @@ function worker() {
       query: async () => [capture.active],
       sendMessage: async (_, message) => {
         if (message.type === 'run-updated') { notifications.push(message); return; }
+        if (message.type === 'flush-run-draft') return capture.flushError ? { error: capture.flushError } : { ok: true };
         captureMessages.push(message);
         if (message.type === 'prepare-capture' && capture.blocked) return { error: 'Credential screen' };
         if (message.type === 'restore-capture') capture.restore = true;
@@ -143,6 +144,81 @@ test('standalone shortcut capture requires its own review and cannot inherit pri
   assert.match((await request('export-evidence', key)).error, /changed/);
   const { value: second } = await request('get-capture-check');
   assert.match((await request('export-evidence', { ...key, captureKey: second.captureId })).error, /Approve/);
+});
+
+test('an active run pauses explicitly, protects its draft, and can resume from popup history', async () => {
+  const { request, capture } = worker();
+  const first = await start(request);
+  await request('step', { ...first, from: 0 });
+  await request('draft', { ...first, actual: 'Observation to preserve' });
+  const next = { workbook: 'next.xlsx', cases: [{ id: 'QA-002', steps: ['Check template'], expected: 'Template is listed' }], expectedRunId: first.runId };
+  assert.match((await request('start', next)).error, /Pause/);
+  capture.flushError = 'Draft could not be saved';
+  assert.match((await request('start', { ...next, pause: true })).error, /Draft/);
+  assert.equal((await request('get-run')).value.id, first.runId);
+  capture.flushError = '';
+  const { value: second } = await request('start', { ...next, pause: true });
+  assert.equal(second.cases[0].id, 'QA-002');
+  assert.deepEqual(Array.from((await request('get-previous-runs')).value, run => run.id), [first.runId]);
+  assert.match((await request('resume-run', { id: first.runId, expectedRunId: 'stale', pause: true })).error, /changed/);
+  const { value: resumed } = await request('resume-run', { id: first.runId, expectedRunId: second.id, pause: true });
+  assert.equal(resumed.step, 1);
+  assert.equal(resumed.draft.actual, 'Observation to preserve');
+  assert.deepEqual(Array.from((await request('get-previous-runs')).value, run => run.id), [second.id]);
+});
+
+test('popup enables the explicit switch and selects only the rows shown by the filter', async () => {
+  const elements = new Map();
+  function element() {
+    return {
+      value: '', children: [], events: {},
+      addEventListener(type, handler) { this.events[type] = handler; },
+      append(...children) { this.children.push(...children); },
+      replaceChildren(...children) { this.children = children; }
+    };
+  }
+  function get(id) {
+    if (!elements.has(id)) elements.set(id, element());
+    return elements.get(id);
+  }
+  const fixture = [
+    { id: 'QA-001', sheet: 'Rules', title: 'Note Submitted', row: 2 },
+    { id: 'QA-002', sheet: 'Rules', title: 'Verify template', row: 3 },
+    { id: 'QA-003', sheet: 'Rules', title: 'Save template', row: 4 }
+  ];
+  let started;
+  const active = { id: 'old', workbook: 'old.xlsx', index: 0, cases: [fixture[0]], evidence: [], results: [] };
+  const chrome = {
+    tabs: { query: async () => [{ id: 3 }] },
+    commands: { getAll: async () => [] },
+    runtime: { sendMessage: async message => {
+      if (message.type === 'get-run') return { value: active };
+      if (message.type === 'get-previous-runs') return { value: [] };
+      if (message.type === 'start') {
+        started = message;
+        return { value: { ...active, id: 'new', cases: message.cases } };
+      }
+      return { value: null };
+    } }
+  };
+  const code = source('popup.mjs').replace(/^import .*\n/, '');
+  await vm.runInNewContext(`(async () => {${code}\n})()`, {
+    chrome, document: { getElementById: get, createElement: element },
+    readWorkbook: async () => ({ cases: fixture, malformed: [] })
+  });
+  assert.equal(get('start').disabled, true);
+  assert.match(get('active-notice').textContent, /Active run: QA-001/);
+  await get('workbook').events.change({ target: { files: [{ name: 'new.xlsx', arrayBuffer: async () => new ArrayBuffer(0) }] } });
+  get('filter').value = 'template';
+  get('filter').events.input();
+  get('select-visible').events.click();
+  assert.equal(get('start').disabled, false);
+  assert.equal(get('selection-count').textContent, '2 selected · 2 shown');
+  assert.equal(get('start').textContent, 'Pause current & start 2 selected cases');
+  await get('start').events.click();
+  assert.equal(started.expectedRunId, 'old');
+  assert.equal(started.pause, true);
+  assert.deepEqual(Array.from(started.cases, item => item.id), ['QA-002', 'QA-003']);
 });
 
 test('header bounds use the observed clock position and fall back safely', () => {

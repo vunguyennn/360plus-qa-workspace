@@ -161,6 +161,7 @@
     if (!item) { host.style.display = 'none'; caseId = undefined; return; }
     if (item.id !== caseId || run.id !== runId) {
       clearTimeout(draftTimer);
+      if (run.id !== runId) manualClean = false;
       caseId = item.id;
       runId = run.id;
       dirty = {};
@@ -393,6 +394,11 @@
     if (sender.id !== chrome.runtime.id) return;
     if (message.type === 'run-updated') { run = message.run; render(); }
     if (message.type === 'qa-error') errorMessage(message.error);
+    if (message.type === 'flush-run-draft') {
+      if (run?.id !== message.runId) { respond({ error: 'The current run changed. Reopen the QA Runner popup.' }); return false; }
+      flushDraft().then(() => respond({ ok: true }), error => respond({ error: error.message }));
+      return true;
+    }
     if (message.type === 'prepare-capture') return prepareCapture(message.captureId, respond);
     if (message.type === 'check-capture') respond({ ready: capture?.id === message.captureId && !captureError() && host.style.display === 'none', fullscreen: inFullscreen() });
     if (message.type === 'restore-capture') { restoreCapture(message.captureId); respond({ ok: true }); }
