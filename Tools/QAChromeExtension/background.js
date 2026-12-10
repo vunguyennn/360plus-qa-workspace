@@ -208,7 +208,6 @@ async function handle(message, sender) {
       const evidence = run.evidence.filter(item => item.caseId === activeCase.id && item.review?.status !== 'excluded').map(item => item.id);
       if (!verdicts.includes(message.status)) throw new Error('Choose a status.');
       if (executed.includes(message.status) && !actual) throw new Error('Enter Actual Result.');
-      if (executed.includes(message.status) && run.step < activeCase.steps.length) throw new Error('Finish the case steps before saving PASS or FAIL.');
       if (message.status === 'FAIL' && !evidence.length) throw new Error('Capture evidence before saving FAIL.');
       if (dispositions.includes(message.status) && !reason) throw new Error('Enter a reason for this status.');
       if (message.status === 'SKIPPED_ACTIVE_BUG' && !/^[1-9]\d*$/.test(bugId)) throw new Error('Enter the linked active Azure DevOps bug ID.');

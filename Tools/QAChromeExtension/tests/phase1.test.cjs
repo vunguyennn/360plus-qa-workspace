@@ -92,6 +92,31 @@ test('final step does not assign PASS; acknowledged status, reasons and drafts s
   assert.equal(run.cases[run.index].id, 'QA-003');
 });
 
+test('PASS and FAIL can save from any step and advance with their existing result requirements', async () => {
+  const { request } = worker();
+  const { value: run } = await request('start', { workbook: 'fixture.xlsx', cases: [
+    { id: 'QA-001', steps: ['Sign in', 'Open Rules', 'Click New Rule', 'Read trigger options'], expected: 'Note Submitted shows NEW' },
+    { id: 'QA-003', steps: ['Sign in', 'Open Rules'], expected: 'Both templates selected' }
+  ] });
+  const first = { runId: run.id, caseId: 'QA-001' };
+  await request('step', { ...first, from: 0 });
+  await request('step', { ...first, from: 1 });
+  assert.match((await request('save', { ...first, status: 'PASS', actual: '' })).error, /Actual Result/);
+  const { value: afterPass } = await request('save', { ...first, status: 'PASS', actual: 'Observed the NEW badge' });
+  assert.equal(afterPass.results[0].status, 'PASS');
+  assert.equal(afterPass.cases[afterPass.index].id, 'QA-003');
+  assert.equal(afterPass.step, 0);
+
+  const second = { runId: run.id, caseId: 'QA-003' };
+  const failure = { ...second, status: 'FAIL', actual: 'Expected template missing' };
+  assert.match((await request('save', failure)).error, /Capture evidence/);
+  await request('capture', second);
+  const { value: afterFail } = await request('save', failure);
+  assert.equal(afterFail.results[1].status, 'FAIL');
+  assert.equal(afterFail.results[1].evidence.length, 1);
+  assert.equal(afterFail.index, 2);
+});
+
 test('clean capture restores the view and enforces per-image review on JPEG and JSON exports', async () => {
   const { request, capture, captureMessages, storage, image } = worker();
   const meta = await start(request);
