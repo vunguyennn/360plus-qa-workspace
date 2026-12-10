@@ -112,7 +112,7 @@ function showHome() {
   open.textContent = t(active ? 'Start a new run' : 'Import workbook');
   open.classList.toggle('primary', !active);
   open.classList.toggle('text-button', Boolean(active));
-  open.disabled = switching;
+  open.disabled = loading || switching;
 }
 
 function download(blob, name) {
@@ -291,12 +291,7 @@ get('continue').addEventListener('click', async () => {
   } catch (error) { showError(error); }
   finally { switching = false; showHome(); }
 });
-get('open-import').addEventListener('click', () => {
-  importing = true;
-  showStatus('');
-  showHome();
-  get(cases.length ? 'filter' : 'choose').focus();
-});
+get('open-import').addEventListener('click', () => get('workbook').click());
 get('back').addEventListener('click', () => {
   importing = false;
   showStatus('');
@@ -307,12 +302,14 @@ get('choose').addEventListener('click', () => get('workbook').click());
 get('workbook').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file) return;
+  importing = true;
   selected.clear();
   cases = [];
   workbook = '';
   get('filter').value = '';
   loading = true;
   get('workbook').disabled = true;
+  showHome();
   showSelection();
   showStatus('Reading workbook…');
   try {
@@ -330,6 +327,7 @@ get('workbook').addEventListener('change', async event => {
     loading = false;
     get('workbook').disabled = false;
     get('workbook').value = '';
+    showHome();
     updateStart();
   }
 });

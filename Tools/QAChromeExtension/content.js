@@ -113,7 +113,7 @@
       <label data-reason hidden><span data-i18n="Reason (required)"></span><textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
       <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
       <p role="alert" hidden></p></div></div>
-      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="button" data-save-draft data-i18n="Save draft"></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
+      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
       <div data-completion><p data-completion-count></p><p class="hint" data-i18n="Open Evidence → Results & export in the Chrome popup to review the saved results."></p></div>
     </form>`;
   root.append(frame);
@@ -405,7 +405,7 @@
           saveState = Object.keys(dirty).length ? 'Unsaved changes' : 'Draft saved';
         }).catch(error => {
           if (caseId === savingCase) dirty = { ...patch, ...dirty };
-          saveState = 'Draft not saved · Retry Save draft';
+          saveState = 'Draft not saved · Edit a field to retry';
           throw error;
         }).finally(() => {
           sending = {};
@@ -539,10 +539,6 @@
     clearError();
     try { await flushDraft(); await send('capture'); } catch (error) { errorMessage(error); }
     finally { button.disabled = false; button.textContent = t('Capture evidence'); }
-  });
-  find('[data-save-draft]').addEventListener('click', () => {
-    if (!draftSend && !Object.keys(dirty).length && !run.draft.updatedAt) return;
-    flushDraft().catch(errorMessage);
   });
   for (const [field, input] of Object.entries(draftFields)) {
     input.addEventListener('input', () => editDraft({ [field]: input.value }));

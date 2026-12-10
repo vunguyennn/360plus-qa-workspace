@@ -202,6 +202,7 @@ test('popup enables the explicit switch and selects only the rows shown by the f
       addEventListener(type, handler) { this.events[type] = handler; },
       append(...children) { this.children.push(...children); },
       replaceChildren(...children) { this.children = children; },
+      click() { this.clicks = (this.clicks ?? 0) + 1; },
       focus() {}
     };
   }
@@ -252,8 +253,14 @@ test('popup enables the explicit switch and selects only the rows shown by the f
   assert.equal(closed, true);
   assert.equal(started, undefined);
   get('open-import').events.click();
-  assert.equal(get('active-notice').hidden, false);
+  assert.equal(get('workbook').clicks, 1);
+  assert.equal(get('import').hidden, true);
+  await get('workbook').events.change({ target: { files: [] } });
+  assert.equal(get('import').hidden, true);
+  assert.equal(get('continue').hidden, false);
   await get('workbook').events.change({ target: { files: [{ name: 'new.xlsx', arrayBuffer: async () => new ArrayBuffer(0) }] } });
+  assert.equal(get('import').hidden, false);
+  assert.equal(get('active-notice').hidden, false);
   get('filter').value = 'template';
   get('filter').events.input();
   get('select-visible').events.click();
