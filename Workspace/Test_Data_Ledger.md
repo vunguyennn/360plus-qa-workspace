@@ -280,3 +280,5 @@ Build 5.0.0.1250. Move setting temporarily saved On to Off and restored On; afte
 - 2026-12-05 21:59 ICT | NAMCONV P-20261205-19 | QA 5.0.0.1251 | Main Map toolbar Edit mode clicked twice; active state not verified, no item edited. Temporary tab closed; initial world view loaded to local view without deliberate pan or zoom. Historical pre-P-09 map extent unknown; restoration unverified. No data or shared setting changed.
 
 - 2026-12-05 22:18 ICT | NAMCONV P-20261205-20 | QA 5.0.0.1251 | Dashboard Smartphone Move without Archive preview only; cancelled without Save, no device or setting changed, no command or notification. Temporary tabs closed; historical Main Map extent unknown.
+
+- 2026-12-10 | Note Submitted extension verification | QA 5.1.0.1282 | AI_QA_TEST_NS_1210 created inactive in project 29217 for case 003, reopened, then deleted after user confirmation. Rules returned to 0 of 0. No send.
