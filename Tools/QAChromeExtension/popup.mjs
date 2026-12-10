@@ -54,6 +54,80 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function updateExport() {
+  const pending = run?.evidence.filter(entry => !['approved', 'excluded'].includes(entry.review?.status)).length ?? 0;
+  get('export').disabled = !run || pending > 0;
+  get('export-note').textContent = pending ? `${pending} screenshot(s) need review or exclusion before export.` : '';
+}
+
+function evidenceReview(entry, details = document.createElement('details'), standalone = false) {
+  const summary = document.createElement('summary');
+  const title = standalone ? 'Standalone capture' : entry.id;
+  const describe = () => { summary.textContent = `${title} · ${entry.fullscreen ? 'fullscreen' : 'viewport'} · ${entry.review?.status || 'Needs review'}`; };
+  const fields = { id: entry.id, standalone, captureKey: entry.captureId ?? entry.at };
+  let loading = false;
+  describe();
+  details.append(summary);
+  details.addEventListener('toggle', async () => {
+    if (!details.open || loading || details.childElementCount > 1) return;
+    loading = true;
+    try {
+      const stored = standalone ? await request('get-capture-check') : await request('get-evidence', { id: entry.id });
+      if (!stored || (stored.captureId ?? stored.at) !== fields.captureKey) throw new Error('Screenshot changed. Reopen the popup.');
+      const image = document.createElement('img');
+      image.alt = `Evidence preview for ${title}`;
+      const guidance = document.createElement('p');
+      guidance.textContent = 'Check the image for credentials, tokens or personal data. Exclude it if it should not leave this profile.';
+      const actions = document.createElement('div');
+      actions.className = 'review-actions';
+      const makeButton = label => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        return button;
+      };
+      const approve = makeButton('Approve for export');
+      const exclude = makeButton('Exclude from export');
+      const save = makeButton('Save screenshot');
+      let loaded = false;
+      const refresh = () => {
+        approve.disabled = !loaded || entry.review?.status === 'approved';
+        exclude.disabled = entry.review?.status === 'excluded';
+        save.disabled = !loaded || entry.review?.status !== 'approved';
+        describe();
+      };
+      async function review(decision) {
+        approve.disabled = exclude.disabled = save.disabled = true;
+        try {
+          entry.review = await request('review-evidence', { ...fields, review: decision });
+          updateExport();
+          get('message').textContent = decision === 'approved' ? 'Screenshot approved for export.' : 'Screenshot excluded from export.';
+        } catch (error) { get('message').textContent = error.message; }
+        finally { refresh(); }
+      }
+      approve.addEventListener('click', () => review('approved'));
+      exclude.addEventListener('click', () => review('excluded'));
+      save.addEventListener('click', async () => {
+        try {
+          const imageData = await request('export-evidence', fields);
+          const link = document.createElement('a');
+          link.href = imageData;
+          link.download = `${standalone ? '360-plus-capture-check' : entry.id}.jpg`;
+          link.click();
+        } catch (error) { get('message').textContent = error.message; }
+      });
+      image.addEventListener('load', () => { loaded = true; refresh(); });
+      image.addEventListener('error', () => { get('message').textContent = 'The screenshot preview could not be loaded. Exclude it or capture again.'; });
+      actions.append(approve, exclude, save);
+      details.append(image, guidance, actions);
+      refresh();
+      image.src = stored.image;
+    } catch (error) { get('message').textContent = error.message; }
+    finally { loading = false; }
+  });
+  return details;
+}
+
 function showRun() {
   get('current').hidden = !run;
   if (!run) return;
@@ -62,32 +136,12 @@ function showRun() {
   const records = run.results.map(result => {
     const line = document.createElement('p');
     line.className = 'result';
-    line.textContent = `${result.caseId} · ${result.status} · ${result.actual}`;
+    line.textContent = [result.caseId, result.status, result.actual, result.reason, result.bugId && `Bug ${result.bugId}`].filter(Boolean).join(' · ');
     return line;
   });
-  const evidence = run.evidence.map(entry => {
-    const details = document.createElement('details');
-    const summary = document.createElement('summary');
-    summary.textContent = `${entry.id} · ${entry.fullscreen ? 'fullscreen' : 'viewport'}`;
-    details.append(summary);
-    details.addEventListener('toggle', async () => {
-      if (!details.open || details.childElementCount > 1) return;
-      try {
-        const stored = await request('get-evidence', { id: entry.id });
-        if (!stored) throw new Error('Evidence is unavailable.');
-        const image = document.createElement('img');
-        image.src = stored.image;
-        image.alt = entry.id;
-        const link = document.createElement('a');
-        link.href = stored.image;
-        link.download = `${entry.id}.jpg`;
-        link.textContent = 'Save screenshot';
-        details.append(image, link);
-      } catch (error) { get('message').textContent = error.message; }
-    });
-    return details;
-  });
+  const evidence = run.evidence.map(entry => evidenceReview(entry));
   get('results').replaceChildren(...records, ...evidence);
+  updateExport();
   updateStart();
 }
 
@@ -117,7 +171,12 @@ get('start').addEventListener('click', async () => {
     showRun();
   } catch (error) { get('message').textContent = error.message; updateStart(); }
 });
-get('export').addEventListener('click', () => download(new Blob([JSON.stringify(run, null, 2)], { type: 'application/json' }), `360-plus-qa-${run.id}.json`));
+get('export').addEventListener('click', async () => {
+  try {
+    const reviewedRun = await request('export-run');
+    download(new Blob([JSON.stringify(reviewedRun, null, 2)], { type: 'application/json' }), `360-plus-qa-${reviewedRun.id}.json`);
+  } catch (error) { get('message').textContent = error.message; }
+});
 for (const command of await chrome.commands.getAll()) {
   if (!command.description) continue;
   const li = document.createElement('li');
@@ -131,14 +190,7 @@ try {
   if (check) {
     const details = get('capture-check');
     details.hidden = false;
-    details.querySelector('summary').textContent = `Standalone capture · ${check.fullscreen ? 'fullscreen' : 'viewport'} · ${new Date(check.at).toLocaleTimeString()}`;
-    details.querySelector('a').href = check.image;
-    details.addEventListener('toggle', () => {
-      if (!details.open) return;
-      const image = details.querySelector('img');
-      image.src = check.image;
-      image.hidden = false;
-    });
+    evidenceReview(check, details, true);
   }
 }
 catch (error) { get('message').textContent = error.message; }

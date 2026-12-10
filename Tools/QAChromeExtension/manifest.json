@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "360 Plus QA Runner",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "minimum_chrome_version": "122",
   "description": "Run a local Excel test suite and attach evidence in 360 Plus QA.",
   "permissions": ["activeTab", "storage"],

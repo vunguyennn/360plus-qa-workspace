@@ -32,3 +32,5 @@ The Runner helps a manual QA engineer follow a workbook case while operating 360
 ## Review map
 
 [Current state](02-current-state-analysis.md) · [UX audit](03-ui-ux-audit.md) · [Journeys](04-user-journeys.md) · [Requirements](05-functional-requirements.md) · [UX specification](06-ui-ux-specification.md) · [Wireframes](07-wireframes.md) · [Backlog](08-product-backlog.md) · [Decisions](09-open-questions.md) · [Roadmap](10-implementation-roadmap.md)
+
+[Approved Phase 1 handoff](11-phase-1-handoff.md)

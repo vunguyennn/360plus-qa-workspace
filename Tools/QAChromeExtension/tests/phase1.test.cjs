@@ -1,0 +1,169 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const { test } = require('node:test');
+const vm = require('node:vm');
+
+const source = name => readFileSync(join(__dirname, '..', name), 'utf8');
+
+function worker() {
+  const listeners = {};
+  const storage = {};
+  const notifications = [];
+  const captureMessages = [];
+  const image = 'data:image/jpeg;base64,AAAA';
+  const tab = { id: 4, windowId: 1, url: 'https://qaweb360plus.360awareqa.com/aware/rules?token=example' };
+  const capture = { active: tab, failure: '', blocked: false, moved: false, restore: false };
+  const chrome = {
+    runtime: { id: 'runner', onMessage: { addListener: callback => { listeners.request = callback; } } },
+    commands: { onCommand: { addListener: callback => { listeners.command = callback; } } },
+    storage: { local: {
+      get: async key => ({ [key]: structuredClone(storage[key]) }),
+      set: async values => {
+        if (capture.failure === 'storage') throw new Error('Storage quota');
+        Object.assign(storage, structuredClone(values));
+      }
+    } },
+    tabs: {
+      onActivated: {
+        addListener: callback => { capture.activation = callback; },
+        removeListener: () => { delete capture.activation; }
+      },
+      get: async () => tab,
+      query: async () => [capture.active],
+      sendMessage: async (_, message) => {
+        if (message.type === 'run-updated') { notifications.push(message); return; }
+        captureMessages.push(message);
+        if (message.type === 'prepare-capture' && capture.blocked) return { error: 'Credential screen' };
+        if (message.type === 'restore-capture') capture.restore = true;
+        return { ready: true, fullscreen: message.type !== 'check-capture' || !capture.moved };
+      },
+      captureVisibleTab: async () => {
+        if (capture.failure === 'image') throw new Error('Capture failed');
+        if (capture.switched) capture.activation({ windowId: tab.windowId, tabId: tab.id + 1 });
+        return image;
+      }
+    },
+    action: { setBadgeBackgroundColor: async () => {}, setBadgeText: async ({ text }) => listeners.badge?.(text) }
+  };
+  vm.runInNewContext(source('background.js'), { chrome, URL, crypto });
+  const request = (type, fields = {}) => new Promise(resolve => listeners.request({ type, tabId: tab.id, ...fields }, { id: 'runner' }, resolve));
+  const shortcut = command => new Promise(resolve => { listeners.badge = resolve; listeners.command(command, tab); });
+  return { request, shortcut, storage, notifications, capture, captureMessages, image };
+}
+
+async function start(request) {
+  const { value } = await request('start', { workbook: 'fixture.xlsx', cases: [
+    { id: 'QA-001', steps: ['Check first'], expected: 'Expected only after explicit PASS' },
+    { id: 'QA-003', steps: ['Check second'], expected: 'Two templates' }
+  ] });
+  return { runId: value.id, caseId: 'QA-001' };
+}
+
+test('final step does not assign PASS; acknowledged status, reasons and drafts survive reread', async () => {
+  const { request, capture, notifications, storage } = worker();
+  const meta = await start(request);
+  await request('step', { ...meta, from: 0 });
+  assert.equal((await request('get-run')).value.draft.status, undefined);
+  assert.match((await request('save', { ...meta })).error, /Choose/);
+  let { value: run } = await request('draft', { ...meta, status: 'PASS' });
+  assert.equal(run.draft.actual, 'Expected only after explicit PASS');
+  assert.ok(run.draft.updatedAt);
+  run = (await request('draft', { ...meta, status: 'BLOCKED' })).value;
+  assert.equal(run.draft.actual, '');
+  assert.match((await request('save', { ...meta, status: 'NOT TESTED' })).error, /reason/);
+  assert.match((await request('save', { ...meta, status: 'NEEDS CLARIFICATION' })).error, /reason/);
+  assert.match((await request('save', { ...meta, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: 'invalid' })).error, /bug ID/);
+  capture.failure = 'storage';
+  const published = notifications.length;
+  assert.match((await request('draft', { ...meta, actual: 'Unsaved edit' })).error, /quota/);
+  assert.equal(notifications.length, published);
+  assert.equal(storage['run:' + meta.runId].draft.actual, '');
+  capture.failure = '';
+  capture.switched = true;
+  assert.match((await request('capture', meta)).error, /tab changed/);
+  capture.switched = false;
+  run = (await request('draft', { ...meta, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '162237' })).value;
+  assert.equal(run.draft.reason, 'Known issue');
+  assert.equal((await request('get-run')).value.draft.bugId, '162237');
+  run = (await request('save', { ...meta, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '162237' })).value;
+  assert.equal(run.results[0].bugId, '162237');
+  assert.equal(run.cases[run.index].id, 'QA-003');
+});
+
+test('clean capture restores the view and enforces per-image review on JPEG and JSON exports', async () => {
+  const { request, capture, captureMessages, storage, image } = worker();
+  const meta = await start(request);
+  capture.blocked = true;
+  assert.match((await request('capture', meta)).error, /Credential/);
+  assert.equal(capture.restore, true);
+  capture.blocked = false;
+  capture.failure = 'image';
+  capture.restore = false;
+  assert.match((await request('capture', meta)).error, /Capture failed/);
+  assert.equal(capture.restore, true);
+  capture.failure = '';
+  capture.moved = true;
+  assert.match((await request('capture', meta)).error, /view changed/);
+  assert.equal((await request('get-run')).value.evidence.length, 0);
+  capture.moved = false;
+  const { value: captured } = await request('capture', meta);
+  assert.deepEqual(captureMessages.slice(-3).map(message => message.type), ['prepare-capture', 'check-capture', 'restore-capture']);
+  const first = captured.evidence[0];
+  const keys = { id: first.id, captureKey: first.captureId };
+  assert.equal(first.image, undefined);
+  assert.equal(first.fullscreen, true);
+  assert.equal((await request('get-evidence', keys)).value.image, image);
+  assert.match((await request('export-evidence', keys)).error, /Approve/);
+  assert.match((await request('export-run')).error, /Review/);
+  assert.match((await request('review-evidence', { ...keys, captureKey: 'stale', review: 'approved' })).error, /changed/);
+  await request('review-evidence', { ...keys, review: 'approved' });
+  assert.equal((await request('export-evidence', keys)).value, image);
+  await request('step', { ...meta, from: 0 });
+  await request('save', { ...meta, status: 'FAIL', actual: 'Observed difference' });
+  storage['run:' + meta.runId].evidence[0].url = '/link/secret';
+  assert.doesNotMatch(JSON.stringify((await request('export-run')).value), /\/link\/secret|base64/);
+  await request('review-evidence', { ...keys, review: 'excluded' });
+  assert.match((await request('export-evidence', keys)).error, /Approve/);
+  const { value: final } = await request('export-run');
+  assert.equal(final.evidence.length, 0);
+  assert.equal(final.results[0].evidence.length, 0);
+  assert.equal(storage['run:' + meta.runId].evidence.length, 1);
+});
+
+test('standalone shortcut capture requires its own review and cannot inherit prior approval', async () => {
+  const { request, shortcut, image } = worker();
+  assert.equal(await shortcut('capture-evidence'), 'EV');
+  const { value: first } = await request('get-capture-check');
+  const key = { standalone: true, captureKey: first.captureId };
+  assert.match((await request('export-evidence', key)).error, /Approve/);
+  await request('review-evidence', { ...key, review: 'approved' });
+  assert.equal((await request('export-evidence', key)).value, image);
+  assert.equal(await shortcut('capture-evidence'), 'EV');
+  assert.match((await request('export-evidence', key)).error, /changed/);
+  const { value: second } = await request('get-capture-check');
+  assert.match((await request('export-evidence', { ...key, captureKey: second.captureId })).error, /Approve/);
+});
+
+test('header bounds use the observed clock position and fall back safely', () => {
+  const content = source('content.js');
+  const start = content.indexOf('  function stripBounds(');
+  const end = content.indexOf('  function layout()', start);
+  const bounds = (left, right, top, bottom) => ({ left, right, top, bottom, height: bottom - top, width: right - left });
+  const element = (rect, textContent = '', kind = 'div') => ({ getBoundingClientRect: () => rect, textContent, childElementCount: 0, matches: selector => selector.split(', ').includes(kind) });
+  const search = bounds(594, 1432, 9, 51);
+  const logo = element(bounds(24, 144, 18, 42));
+  const fullscreen = element(bounds(1869, 1909, 10, 50), '', 'button');
+  const player = element(bounds(1490, 1510, 410, 440), '', 'button');
+  const clock = element(bounds(1799, 1861, 17, 43), '20:40:00');
+  let obstacles = [fullscreen, clock];
+  const header = { contains: () => true, getBoundingClientRect: () => bounds(0, 2133, 0, 90), querySelectorAll: () => obstacles };
+  const anchor = { contains: () => false, parentElement: header };
+  const document = { querySelectorAll: selector => selector.startsWith('img') ? [logo] : [player, fullscreen] };
+  const stripBounds = vm.runInNewContext(`${content.slice(start, end)}\nstripBounds`, { document, getComputedStyle: () => ({ visibility: 'visible' }) });
+  assert.deepEqual({ ...stripBounds(anchor, search) }, { left: 156, width: 1631 });
+  obstacles = [fullscreen, element(bounds(1200, 1240, 15, 45), '', 'button')];
+  assert.equal(stripBounds(anchor, search), null);
+  obstacles = [fullscreen];
+  assert.equal(stripBounds(anchor, search).width, 1701);
+});

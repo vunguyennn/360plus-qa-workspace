@@ -1,5 +1,7 @@
 const qaOrigin = 'https://qaweb360plus.360awareqa.com';
-const verdicts = ['PASS', 'FAIL', 'BLOCKED', 'NOT TESTED'];
+const executed = ['PASS', 'FAIL'];
+const dispositions = ['NOT TESTED', 'BLOCKED', 'SKIPPED_ACTIVE_BUG', 'NEEDS CLARIFICATION'];
+const verdicts = [...executed, ...dispositions];
 const queue = new Map();
 const tabKey = tabId => `run-for-tab:${tabId}`;
 const runKey = runId => `run:${runId}`;
@@ -40,7 +42,19 @@ async function load(tabId) {
 }
 
 function publicRun(run) {
-  return run && { ...run, evidence: run.evidence.map(({ image, ...metadata }) => metadata) };
+  return run && { ...run, evidence: run.evidence.map(({ image, url, ...metadata }) => metadata) };
+}
+
+function exportRun(run) {
+  if (!run) throw new Error('No run to export.');
+  if (run.evidence.some(entry => !['approved', 'excluded'].includes(entry.review?.status))) {
+    throw new Error('Review each screenshot or exclude it before exporting.');
+  }
+  const manifest = publicRun(run);
+  manifest.evidence = manifest.evidence.filter(entry => entry.review.status === 'approved');
+  const approved = new Set(manifest.evidence.map(entry => entry.id));
+  manifest.results = manifest.results.map(result => ({ ...result, evidence: result.evidence.filter(id => approved.has(id)) }));
+  return manifest;
 }
 
 async function publish(tabId, run, extra = {}) {
@@ -50,16 +64,32 @@ async function publish(tabId, run, extra = {}) {
 }
 
 async function takeScreenshot(tab) {
+  let switchedTab = false;
+  const trackActivation = event => {
+    if (event.windowId === tab.windowId && event.tabId !== tab.id) switchedTab = true;
+  };
   const verify = async () => {
     const [active] = await chrome.tabs.query({ active: true, windowId: tab.windowId });
-    if (qaTab(active).id !== tab.id || active.url !== tab.url) throw new Error('The 360 Plus tab changed. Capture again.');
+    if (switchedTab || qaTab(active).id !== tab.id || active.url !== tab.url) throw new Error('The 360 Plus tab changed. Capture again.');
   };
-  await verify();
-  const context = await chrome.tabs.sendMessage(tab.id, { type: 'capture-context' });
-  const image = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 88 });
-  await verify();
-  if (!image?.startsWith('data:image/jpeg;base64,')) throw new Error('Chrome did not return screenshot data.');
-  return { image, at: new Date().toISOString(), url: new URL(tab.url).pathname, fullscreen: context?.fullscreen === true };
+  const captureId = crypto.randomUUID();
+  const message = type => chrome.tabs.sendMessage(tab.id, { type, captureId }, { frameId: 0 });
+  chrome.tabs.onActivated.addListener(trackActivation);
+  try {
+    await verify();
+    const context = await message('prepare-capture');
+    if (!context?.ready) throw new Error(context?.error || 'Could not hide the Runner before capture.');
+    await verify();
+    const image = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 88 });
+    await verify();
+    const after = await message('check-capture');
+    if (!after?.ready || after.fullscreen !== context.fullscreen) throw new Error('The capture view changed. Capture again.');
+    if (!image?.startsWith('data:image/jpeg;base64,')) throw new Error('Chrome did not return screenshot data.');
+    return { captureId, image, at: new Date().toISOString(), fullscreen: context.fullscreen };
+  } finally {
+    chrome.tabs.onActivated.removeListener(trackActivation);
+    await message('restore-capture').catch(() => {});
+  }
 }
 
 async function capture(tab, run) {
@@ -86,6 +116,22 @@ async function handle(message, sender) {
       const key = diagnosticKey(tab.id);
       return (await chrome.storage.local.get(key))[key] ?? null;
     }
+    if (message.type === 'review-evidence' || message.type === 'export-evidence') {
+      const key = diagnosticKey(tab.id);
+      const entry = message.standalone ? (await chrome.storage.local.get(key))[key] : run?.evidence.find(item => item.id === message.id);
+      const captureKey = entry?.captureId ?? entry?.at;
+      if (!entry || captureKey !== message.captureKey) throw new Error('The screenshot changed. Reopen its preview.');
+      if (message.type === 'export-evidence') {
+        if (entry.review?.status !== 'approved') throw new Error('Approve the screenshot before saving it.');
+        return entry.image;
+      }
+      if (!['approved', 'excluded'].includes(message.review)) throw new Error('Choose an evidence review decision.');
+      entry.review = { status: message.review, at: new Date().toISOString() };
+      if (message.standalone) await chrome.storage.local.set({ [key]: entry });
+      else await publish(tab.id, run);
+      return entry.review;
+    }
+    if (message.type === 'export-run') return exportRun(run);
     if (message.type === 'start') {
       if (current(run)) throw new Error('Finish the active run before starting another.');
       if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
@@ -104,16 +150,24 @@ async function handle(message, sender) {
         run.draft.actual = message.actual.slice(0, 4000);
         delete run.draft.actualFromExpected;
       }
+      if (typeof message.reason === 'string') run.draft.reason = message.reason.slice(0, 1000);
+      if (typeof message.bugId === 'string') run.draft.bugId = message.bugId.slice(0, 30);
       if (verdicts.includes(message.status) || message.status === '') setDraftVerdict(run, message.status);
+      run.draft.updatedAt = new Date().toISOString();
     } else if (message.type === 'save') {
       const copied = message.status === 'PASS' && run.draft.actualFromExpected && message.actual === run.draft.actual;
       let actual = typeof message.actual === 'string' ? message.actual.trim().slice(0, 4000) : '';
       if (copied) actual = run.draft.actual;
-      const evidence = run.evidence.filter(item => item.caseId === activeCase.id).map(item => item.id);
-      if (!actual || !verdicts.includes(message.status)) throw new Error('Enter Actual Result and choose a status.');
-      if (['PASS', 'FAIL'].includes(message.status) && run.step < activeCase.steps.length) throw new Error('Finish the case steps before saving PASS or FAIL.');
+      const reason = typeof message.reason === 'string' ? message.reason.trim().slice(0, 1000) : '';
+      const bugId = typeof message.bugId === 'string' ? message.bugId.trim().slice(0, 30) : '';
+      const evidence = run.evidence.filter(item => item.caseId === activeCase.id && item.review?.status !== 'excluded').map(item => item.id);
+      if (!verdicts.includes(message.status)) throw new Error('Choose a status.');
+      if (executed.includes(message.status) && !actual) throw new Error('Enter Actual Result.');
+      if (executed.includes(message.status) && run.step < activeCase.steps.length) throw new Error('Finish the case steps before saving PASS or FAIL.');
       if (message.status === 'FAIL' && !evidence.length) throw new Error('Capture evidence before saving FAIL.');
-      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, ...(copied ? { actualSource: 'Expected Result' } : {}), at: new Date().toISOString() });
+      if (dispositions.includes(message.status) && !reason) throw new Error('Enter a reason for this status.');
+      if (message.status === 'SKIPPED_ACTIVE_BUG' && !/^[1-9]\d*$/.test(bugId)) throw new Error('Enter the linked active Azure DevOps bug ID.');
+      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, ...(dispositions.includes(message.status) ? { reason } : {}), ...(message.status === 'SKIPPED_ACTIVE_BUG' ? { bugId } : {}), ...(copied ? { actualSource: 'Expected Result' } : {}), at: new Date().toISOString() });
       run.index++;
       run.step = 0;
       run.draft = {};
@@ -123,7 +177,7 @@ async function handle(message, sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
-  if (sender.id !== chrome.runtime.id || !['get-run', 'start', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save'].includes(message?.type)) return false;
+  if (sender.id !== chrome.runtime.id || !['get-run', 'start', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });
@@ -137,10 +191,10 @@ chrome.commands.onCommand.addListener((command, candidate) => {
       if (command === 'capture-evidence') {
         if (current(run)) await capture(tab, run);
         else await chrome.storage.local.set({ [diagnosticKey(tab.id)]: await takeScreenshot(tab) });
-      }
-      else {
+      } else {
         if (!current(run)) return;
         setDraftVerdict(run, command === 'draft-pass' ? 'PASS' : 'FAIL');
+        run.draft.updatedAt = new Date().toISOString();
         await publish(tab.id, run);
       }
       await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#166451' });
