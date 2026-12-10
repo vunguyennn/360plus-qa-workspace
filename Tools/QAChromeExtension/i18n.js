@@ -62,6 +62,8 @@
     '{count} to review': '{count} ảnh cần duyệt',
     'Paused at {id}': 'Tạm dừng ở ca {id}',
     'Completed': 'Hoàn tất',
+    'Run complete': 'Đã hoàn tất phiên',
+    'Open Evidence → Results & export in the Chrome popup to review the saved results.': 'Mở Bằng chứng → Kết quả và xuất dữ liệu trong popup Chrome để xem các kết quả đã lưu.',
     'Pause current & resume': 'Tạm dừng phiên hiện tại và tiếp tục phiên này',
     'Pause current & open results': 'Tạm dừng phiên hiện tại và mở kết quả',
     'Open results': 'Mở kết quả',

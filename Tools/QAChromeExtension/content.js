@@ -28,7 +28,15 @@
     button, textarea, input { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
     button { padding:3px 6px; white-space:nowrap; cursor:pointer; }
     button:disabled { opacity:.55; }
-    button[aria-pressed=true], .primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+    .primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+    [data-verdict="PASS"] { --verdict-color:light-dark(#12663d,#8ce1a8); }
+    [data-verdict="FAIL"] { --verdict-color:light-dark(#a72840,#ff9da9); }
+    [data-verdict="NOT TESTED"] { --verdict-color:light-dark(#4f6477,#bacbd9); }
+    [data-verdict="BLOCKED"] { --verdict-color:light-dark(#794b00,#f8cf79); }
+    [data-verdict="SKIPPED_ACTIVE_BUG"] { --verdict-color:light-dark(#175e86,#8fd6ff); }
+    [data-verdict="NEEDS CLARIFICATION"] { --verdict-color:light-dark(#66429b,#d4b4ff); }
+    [data-verdict] { color:var(--verdict-color); background:color-mix(in srgb,var(--verdict-color) 9%,var(--paper)); border-color:var(--verdict-color); }
+    [data-verdict][aria-pressed=true] { background:var(--verdict-color); color:var(--paper); box-shadow:inset 0 0 0 1px currentColor; }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .panel { width:min(calc(100% - 24px),1140px); max-height:45vh; margin:6px auto; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); pointer-events:auto; }
     .floating .panel { position:fixed; z-index:899; top:var(--panel-top); left:50%; transform:translateX(-50%); width:min(calc(100vw - 24px),840px); margin:0; }
@@ -51,6 +59,8 @@
     fieldset { min-width:0; margin:0; padding:0; border:0; } legend { font-weight:650;margin-bottom:4px; }
     summary { cursor:pointer; width:fit-content; } .hint { font-size:12px;color:var(--muted); }
     .foot { justify-content:space-between; border-top:1px solid var(--line); margin-top:9px;padding-top:8px; }
+    .qa-root.completed :is(.work,.foot,[data-back],[data-next]), .qa-root:not(.completed) [data-completion] { display:none; }
+    [data-completion] { display:grid; gap:4px; }
     [role=alert] { color:light-dark(#9b2540,#ffaec0); }
     .compact .identity { display:none; }
     .compact .strip { gap:5px; padding-inline:5px; }
@@ -101,6 +111,7 @@
       <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
       <p role="alert" hidden></p></div></div>
       <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="button" data-save-draft data-i18n="Save draft"></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
+      <div data-completion><p data-completion-count></p><p class="hint" data-i18n="Open Evidence → Results & export in the Chrome popup to review the saved results."></p></div>
     </form>`;
   root.append(frame);
   document.documentElement.append(host);
@@ -132,6 +143,8 @@
   let manualClean = false;
   let capture;
   const current = () => run?.cases[run.index];
+  const completed = () => Boolean(run && run.id === runId && run.cases.length > 0 && run.index === run.cases.length);
+  const hasRunnerContext = () => Boolean(current()) || completed();
 
   function expectedPoints(expected) {
     const lines = expected.trim().split(/\r?\n|\s+\/\s+(?=\d+[.)]\s)/).map(line => line.trim()).filter(Boolean);
@@ -231,7 +244,7 @@
     frame.classList.toggle('floating', !docked);
   }
   function layout() {
-    const show = current() && !nativeSearch && !manualClean && !capture && !inFullscreen();
+    const show = hasRunnerContext() && !nativeSearch && !manualClean && !capture && !inFullscreen();
     if (!show) { hideRunner(); return; }
     const anchor = searchAnchor();
     const rect = anchor?.getBoundingClientRect();
@@ -273,7 +286,37 @@
   }
   function render() {
     const item = current();
-    if (!item) { setResultOpen(false); hideRunner(); caseId = undefined; return; }
+    const finished = completed();
+    frame.classList.toggle('completed', finished);
+    if (!item) {
+      if (finished) {
+        if (caseId !== undefined) {
+          form.scrollTop = 0;
+          setOverflowOpen(false);
+        }
+        caseId = undefined;
+        const title = t('Run complete');
+        const count = t('{saved} of {total} cases saved', { saved: run.results.length, total: run.cases.length });
+        find('[data-case]').textContent = 'QA';
+        find('[data-case]').removeAttribute('title');
+        find('[data-case-count]').textContent = count;
+        find('[data-step-count]').textContent = '';
+        find('[data-bar-step]').textContent = title;
+        find('[data-bar-step]').title = title;
+        find('[data-bar-title]').textContent = run.workbook ?? '';
+        find('[data-bar-title]').title = run.workbook ?? '';
+        find('[data-panel-case]').textContent = run.workbook ?? '';
+        find('[data-title]').textContent = title;
+        find('[data-completion-count]').textContent = count;
+        layout();
+      } else {
+        setResultOpen(false);
+        hideRunner();
+        caseId = undefined;
+        runId = undefined;
+      }
+      return;
+    }
     if (item.id !== caseId || run.id !== runId) {
       clearTimeout(draftTimer);
       if (run.id !== runId) {
@@ -336,7 +379,7 @@
   }
   function errorMessage(error) {
     lastError = String(error.message ?? error);
-    if (!nativeSearch) setResultOpen(true);
+    if (current() && !nativeSearch) setResultOpen(true);
     render();
   }
   async function send(type, fields = {}) {
@@ -398,7 +441,7 @@
     polling = true;
     const until = Date.now() + 900;
     const check = () => {
-      if (!nativeSearch || !current()) { polling = false; return; }
+      if (!nativeSearch || !hasRunnerContext()) { polling = false; return; }
       const button = nativeButton();
       const box = searchAnchor();
       const field = box?.querySelector('input');
@@ -411,7 +454,10 @@
     setTimeout(check, 200);
   }
 
-  function focusResult() { (verdictButtons.find(button => button.getAttribute('aria-pressed') === 'true') ?? verdictButtons[0]).focus(); }
+  function focusResult() {
+    const target = completed() ? find('[data-title]') : verdictButtons.find(button => button.getAttribute('aria-pressed') === 'true') ?? verdictButtons[0];
+    target.focus();
+  }
   function setResultOpen(open) {
     form.hidden = !open;
     find('[data-result]').setAttribute('aria-expanded', String(open));
@@ -503,7 +549,7 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const submit = find('button[type="submit"]');
-    if (submit.disabled) return;
+    if (submit.disabled || !current()) return;
     submit.disabled = true;
     clearError();
     const initialCase = caseId;
@@ -521,12 +567,12 @@
         return rejectResult('Capture evidence before saving FAIL.', find('[data-capture]'));
       }
       await send('save', { status, actual: actual.value, reason: reason.value, bugId: bugId.value });
-      if (current() && !form.hidden && host.style.display !== 'none') find('[data-title]').focus({ preventScroll: true });
+      if (!form.hidden && host.style.display !== 'none') find('[data-title]').focus({ preventScroll: true });
     } catch (error) { errorMessage(error); }
     finally { submit.disabled = false; }
   });
   window.addEventListener('keydown', event => {
-    if (!current()) return;
+    if (!hasRunnerContext()) return;
     if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k') {
       fallbackSearch = false;
       setSearch(true);
@@ -585,7 +631,7 @@
     if (message.type === 'restore-capture') { restoreCapture(message.captureId); respond({ ok: true }); }
   });
   const observer = new MutationObserver(() => {
-    if (!current() || mayRender) return;
+    if (!hasRunnerContext() || mayRender) return;
     mayRender = true;
     requestAnimationFrame(() => { mayRender = false; layout(); });
   });
