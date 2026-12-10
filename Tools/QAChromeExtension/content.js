@@ -1,42 +1,62 @@
 (() => {
   const host = document.createElement('div');
-  host.style.cssText = 'all:initial;position:fixed;z-index:900;display:none;pointer-events:none';
+  host.style.cssText = 'all:initial;display:none;flex:none;pointer-events:none';
   const root = host.attachShadow({ mode: 'open' });
   const styles = document.createElement('style');
   styles.textContent = `
-    .qa-root { color-scheme:light dark; --ink:light-dark(#172a25,#eaf5ef); --paper:light-dark(#fff,#142820); --mint:light-dark(#e7f6ef,#253f32); --line:light-dark(#80ac9a,#629380); --accent:light-dark(#07594c,#a5e7d0); --on-accent:light-dark(#fff,#142820); position:relative; height:100%; color:var(--ink); font:14px/1.4 system-ui,sans-serif; }
+    .qa-root { color-scheme:light dark; --ink:light-dark(#172a25,#eaf5ef); --muted:light-dark(#465e54,#b4cbc1); --paper:light-dark(#fff,#142820); --mint:light-dark(#e7f6ef,#253f32); --line:light-dark(#a9c8bb,#629380); --accent:light-dark(#07594c,#a5e7d0); --on-accent:light-dark(#fff,#142820); color:var(--ink); font:14px/1.4 system-ui,sans-serif; }
     * { box-sizing:border-box; } [hidden] { display:none !important; }
-    .strip { display:flex; align-items:center; gap:5px; width:100%; height:100%; min-width:0; padding:2px 5px; border:1px solid var(--line); border-radius:6px; background:var(--mint); pointer-events:auto; }
+    .strip { position:fixed; z-index:900; top:var(--strip-top); left:var(--strip-left); width:var(--strip-width); height:var(--strip-height); display:flex; align-items:center; gap:8px; min-width:0; padding:3px 7px; border:1px solid var(--line); border-radius:8px; background:var(--mint); pointer-events:auto; }
     .step { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    b, small { white-space:nowrap; } small { font-size:11px; }
+    .case-ref { color:var(--accent); font-size:12px; white-space:nowrap; } small { font-size:12px; }
     button, textarea, input { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
     button { padding:3px 6px; white-space:nowrap; cursor:pointer; }
     button:disabled { opacity:.55; }
     button[aria-pressed=true], .primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    .panel { position:fixed; top:var(--panel-top); right:var(--panel-right); width:min(calc(100vw - 24px),560px); max-height:65vh; overflow:auto; padding:12px; border:1px solid var(--line); border-radius:7px; background:var(--paper); pointer-events:auto; }
-    .panel p { margin:0 0 6px; white-space:pre-wrap; } .panel label { display:block; margin-bottom:6px; }
-    textarea, input { display:block; width:100%; margin-top:3px; padding:5px; } .actions, .choices { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:5px 0; }
-    fieldset { min-width:0; margin:0 0 8px; padding:0; border:0; } legend { font-weight:650; }
-    summary { cursor:pointer; width:fit-content; } .hint { font-size:12px; }
+    .panel { width:min(calc(100% - 24px),1140px); max-height:45vh; margin:6px auto; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); pointer-events:auto; }
+    .floating .panel { position:fixed; z-index:899; top:var(--panel-top); left:50%; transform:translateX(-50%); width:min(calc(100vw - 24px),840px); margin:0; }
+    .panel h2,.panel h3,.panel p { margin:0; } .panel h2 { font-size:15px; } .panel h3 { color:var(--accent);font-size:14px; }
+    .panel-heading,.actions,.choices,.foot { display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px; }
+    .panel-heading { justify-content:space-between; margin-bottom:10px; }
+    .work { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start; }
+    .instruction,.entry,.expected { display:grid;gap:7px;min-width:0; }
+    .step-card { background:var(--mint); border-radius:7px; padding:7px 9px; overflow-wrap:anywhere; }
+    .expected { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+    .checks { margin:0;padding-inline-start:20px;display:grid;gap:6px; }
+    .checks li { white-space:pre-wrap;overflow-wrap:anywhere; }
+    .checks li::marker { color:var(--accent);font-weight:700; }
+    .sequence { display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
+    .sequence span,.badge { padding:2px 5px; border-radius:5px; background:var(--mint); color:var(--accent); font-size:12px; }
+    .sequence .target { background:var(--accent);color:var(--on-accent);font-weight:700; }
+    .badge { font-weight:700;text-transform:uppercase; }
+    .panel label { display:block;font-weight:600; }
+    textarea, input { display:block; width:100%; margin-top:3px; padding:5px; }
+    fieldset { min-width:0; margin:0; padding:0; border:0; } legend { font-weight:650;margin-bottom:4px; }
+    summary { cursor:pointer; width:fit-content; } .hint { font-size:12px;color:var(--muted); }
+    .foot { justify-content:space-between; border-top:1px solid var(--line); margin-top:9px;padding-top:8px; }
     [role=alert] { color:light-dark(#9b2540,#ffaec0); }
     .compact .counter, .compact .wide-control { display:none; }
+    @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} .panel {max-height:55vh} }
   `;
   root.append(styles);
   const frame = document.createElement('div');
   frame.className = 'qa-root';
   frame.innerHTML = `
     <div class="strip" role="group" aria-label="360 Plus QA runner">
-      <b data-case></b><small class="counter" data-count></small><span class="step" data-step></span>
+      <b class="case-ref" data-case></b><span class="step" data-bar-title></span><small class="counter" data-count></small>
       <button type="button" data-back aria-label="Previous QA step">‹</button>
       <button type="button" data-next>Next</button>
-      <button type="button" data-result>Result</button>
+      <button type="button" data-result aria-expanded="false" aria-controls="qa-horizontal-result">Result</button>
       <button type="button" data-search>Search</button>
       <button type="button" data-clean class="wide-control" title="Hide QA for a clean view. Press Escape to restore it.">Clean view</button>
     </div>
-    <form class="panel" hidden aria-label="QA result">
-      <p data-title></p><p data-data hidden></p><p data-expected></p>
-      <fieldset><legend>Status</legend>
+    <form class="panel" id="qa-horizontal-result" hidden aria-label="QA result">
+      <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title></h2></div><button type="button" data-close>Close</button></div>
+      <div class="work"><section class="instruction" aria-label="Current step and expected result">
+        <div class="step-card"><small class="hint" data-step-label></small><p data-step></p></div>
+        <section class="expected" aria-label="Expected Result"><h3>Expected Result</h3><ol class="checks" data-expected></ol></section><p class="hint" data-data hidden></p>
+      </section><div class="entry"><fieldset><legend>Status</legend>
         <div class="choices"><button type="button" data-verdict="PASS" aria-pressed="false">PASS</button><button type="button" data-verdict="FAIL" aria-pressed="false">FAIL</button><button type="button" data-verdict="NOT TESTED" aria-pressed="false">NOT TESTED</button></div>
         <details data-more><summary>More statuses</summary><div class="choices"><button type="button" data-verdict="BLOCKED" aria-pressed="false">BLOCKED</button><button type="button" data-verdict="SKIPPED_ACTIVE_BUG" aria-pressed="false">SKIPPED_ACTIVE_BUG</button><button type="button" data-verdict="NEEDS CLARIFICATION" aria-pressed="false">NEEDS CLARIFICATION</button></div></details>
       </fieldset>
@@ -44,8 +64,8 @@
       <p class="hint" data-copied hidden>Copied from Expected Result. You can edit it.</p>
       <label data-reason hidden>Reason (required) <textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
       <label data-bug hidden>Active Azure DevOps bug ID (required) <input data-field="bugId" inputmode="numeric" maxlength="30"></label>
-      <p data-evidence></p><p class="hint" data-draft role="status"></p><p role="alert" hidden></p>
-      <div class="actions"><button type="button" data-capture>Capture evidence</button><button type="button" data-save-draft>Save draft</button><button type="submit" class="primary">Save and advance</button><button type="button" data-clean>Clean view</button><button type="button" data-close>Close</button></div>
+      <p role="alert" hidden></p></div></div>
+      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture>Capture evidence</button><button type="button" data-save-draft>Save draft</button><button type="submit" class="primary">Save and advance</button><button type="button" data-clean>Clean view</button></div></div>
     </form>`;
   root.append(frame);
   document.documentElement.append(host);
@@ -75,6 +95,49 @@
   let cleanTrigger;
   let capture;
   const current = () => run?.cases[run.index];
+
+  function expectedPoints(expected) {
+    const lines = expected.trim().split(/\r?\n|\s+\/\s+(?=\d+[.)]\s)/).map(line => line.trim()).filter(Boolean);
+    const bullet = /^(?:\d+[.)]|[-*•])\s+/;
+    if (!lines.some(line => bullet.test(line))) return lines;
+    const points = [];
+    for (const line of lines) {
+      if (bullet.test(line) || !points.length) points.push(line.replace(bullet, ''));
+      else points[points.length - 1] += `\n${line}`;
+    }
+    return points;
+  }
+  function renderExpected(expected) {
+    const points = expectedPoints(expected);
+    const labels = points.map(point => /^(.+?)\s+shows (?:the )?["“']([^"”']+)["”'] (status|badge)\.?$/i.exec(point));
+    const targets = new Set(labels.filter(Boolean).map(label => label[1].toLowerCase()));
+    const rows = points.map((point, pointIndex) => {
+      const row = document.createElement('li');
+      const order = /^Order:\s*(.+)$/i.exec(point);
+      const label = labels[pointIndex];
+      if (order && order[1].includes(',') && !/[()]/.test(order[1])) {
+        const sequence = document.createElement('div');
+        sequence.className = 'sequence';
+        const terms = order[1].split(',').map(term => term.trim());
+        row.append('Order');
+        terms.forEach((term, index) => {
+          if (index) sequence.append(' › ');
+          const chip = document.createElement('span');
+          if (targets.has(term.toLowerCase())) chip.className = 'target';
+          chip.textContent = term;
+          sequence.append(chip);
+        });
+        row.append(sequence);
+      } else if (label) {
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = label[2];
+        row.append(`${label[1]} shows `, badge, ` ${label[3]}`);
+      } else row.textContent = point;
+      return row;
+    });
+    find('[data-expected]').replaceChildren(...rows);
+  }
 
   function nativeButton() { return document.getElementById('smartsearch-esc-button'); }
   function searchAnchor() {
@@ -119,6 +182,17 @@
     if (left > search.left || right < search.right) return search;
     return { left, width: right - left };
   }
+  function mountShelf(anchor) {
+    const toolbar = anchor.closest('ts-primary-toolbar');
+    const next = toolbar?.nextElementSibling;
+    const workspace = next === host ? host.nextElementSibling : next;
+    const parent = toolbar?.parentElement && getComputedStyle(toolbar.parentElement);
+    const docked = workspace?.matches('mat-sidenav-container') && parent?.display === 'flex' && parent.flexDirection === 'column';
+    if (docked) {
+      if (next !== host) toolbar.after(host);
+    } else if (host.parentElement !== document.documentElement) document.documentElement.append(host);
+    frame.classList.toggle('floating', !docked);
+  }
   function layout() {
     const show = current() && !nativeSearch && !manualClean && !capture && !inFullscreen();
     if (!show) { host.style.display = 'none'; return; }
@@ -130,14 +204,12 @@
     }
     const strip = stripBounds(anchor, rect);
     if (!strip) { host.style.display = 'none'; return; }
-    host.style.left = `${strip.left}px`;
-    host.style.top = `${rect.top}px`;
-    host.style.width = `${strip.width}px`;
-    host.style.height = `${rect.height}px`;
+    mountShelf(anchor);
+    frame.style.setProperty('--strip-left', `${strip.left}px`);
+    frame.style.setProperty('--strip-top', `${rect.top}px`);
+    frame.style.setProperty('--strip-width', `${strip.width}px`);
+    frame.style.setProperty('--strip-height', `${rect.height}px`);
     frame.style.setProperty('--panel-top', `${rect.bottom + 4}px`);
-    const outside = innerWidth - strip.left - strip.width;
-    const maxRight = Math.max(12, innerWidth - 572);
-    frame.style.setProperty('--panel-right', `${Math.min(maxRight, Math.max(12, outside))}px`);
     frame.classList.toggle('compact', strip.width < 560);
     host.style.display = 'block';
   }
@@ -169,26 +241,31 @@
       saveState = '';
       for (const [key, input] of Object.entries(draftFields)) input.value = run.draft[key] ?? '';
       find('[data-more]').open = Boolean(run.draft.status && !supportedPrimary.includes(run.draft.status));
-      form.hidden = true;
+      setResultOpen(false);
+      renderExpected(item.expected ?? '');
       lastError = '';
     }
     renderDraft();
     const text = item.steps[run.step] ?? 'Record Actual Result and status.';
     find('[data-case]').textContent = `QA ${item.id.split('-').at(-1)}`;
     find('[data-case]').title = item.id;
-    find('[data-count]').textContent = `${run.index + 1}/${run.cases.length} · ${Math.min(run.step + 1, item.steps.length)}/${item.steps.length}`;
+    find('[data-panel-case]').textContent = item.id;
+    find('[data-count]').textContent = `Case ${run.index + 1}/${run.cases.length} · Step ${Math.min(run.step + 1, item.steps.length)}/${item.steps.length}`;
+    find('[data-bar-title]').textContent = form.hidden ? text : item.title;
+    find('[data-bar-title]').title = form.hidden ? text : item.title;
+    find('[data-step-label]').textContent = run.step < item.steps.length ? `Step ${run.step + 1} of ${item.steps.length}` : 'Steps complete';
     find('[data-step]').textContent = text;
-    find('[data-step]').title = text;
     find('[data-back]').disabled = run.step === 0;
     find('[data-next]').hidden = run.step >= item.steps.length;
     find('[data-next]').textContent = run.step === item.steps.length - 1 ? 'Finish steps' : 'Next';
-    find('[data-title]').textContent = `${item.id} · ${item.title}\n${text}`;
+    find('[data-title]').textContent = item.title;
     find('[data-data]').hidden = !item.data || item.data === '-';
     find('[data-data]').textContent = `Test Data: ${item.data}`;
-    find('[data-expected]').textContent = `Expected Result:\n${item.expected}`;
     const evidence = run.evidence.filter(entry => entry.caseId === item.id && entry.review?.status !== 'excluded');
     const pending = evidence.filter(entry => entry.review?.status !== 'approved').length;
-    find('[data-evidence]').textContent = evidence.length ? `Evidence: ${evidence.length} attached${pending ? ` · ${pending} need review in the Chrome popup` : ''}` : 'Evidence: none captured';
+    const evidenceStatus = evidence.length ? `Evidence: ${evidence.length} attached${pending ? ` · ${pending} need review in the Chrome popup` : ''}` : 'Evidence: none captured';
+    const evidenceFeedback = find('[data-evidence]');
+    if (evidenceFeedback.textContent !== evidenceStatus) evidenceFeedback.textContent = evidenceStatus;
     const alert = find('[role="alert"]');
     alert.hidden = !lastError;
     alert.textContent = lastError;
@@ -196,7 +273,7 @@
   }
   function errorMessage(error) {
     lastError = String(error.message ?? error);
-    if (!nativeSearch) form.hidden = false;
+    if (!nativeSearch) setResultOpen(true);
     render();
   }
   async function send(type, fields = {}) {
@@ -248,7 +325,7 @@
     try {
       await flushDraft();
       await send('step', { from: run.step, back });
-      if (current() && run.step === current().steps.length) { form.hidden = false; focusResult(); }
+      if (current() && run.step === current().steps.length) { setResultOpen(true); render(); focusResult(); }
     } catch (error) { errorMessage(error); }
   }
   function setSearch(open) {
@@ -272,8 +349,13 @@
   }
 
   function focusResult() { (verdictButtons.find(button => button.getAttribute('aria-pressed') === 'true') ?? verdictButtons[0]).focus(); }
+  function setResultOpen(open) {
+    form.hidden = !open;
+    find('[data-result]').setAttribute('aria-expanded', String(open));
+  }
   function closeResult() {
-    form.hidden = true;
+    setResultOpen(false);
+    render();
     find('[data-result]').focus();
     flushDraft().catch(errorMessage);
   }
@@ -317,7 +399,7 @@
 
   find('[data-back]').addEventListener('click', () => step(true));
   find('[data-next]').addEventListener('click', () => step(false));
-  find('[data-result]').addEventListener('click', () => { if (form.hidden) { form.hidden = false; focusResult(); } else closeResult(); });
+  find('[data-result]').addEventListener('click', () => { if (form.hidden) { setResultOpen(true); render(); focusResult(); } else closeResult(); });
   find('[data-close]').addEventListener('click', closeResult);
   for (const button of root.querySelectorAll('[data-clean]')) button.addEventListener('click', () => {
     manualClean = true;
@@ -333,8 +415,13 @@
     fallbackSearch = true;
     searchAnchor()?.querySelector('input')?.focus();
   });
-  find('[data-capture]').addEventListener('click', async () => {
+  find('[data-capture]').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.textContent = 'Capturing…';
+    clearError();
     try { await flushDraft(); await send('capture'); } catch (error) { errorMessage(error); }
+    finally { button.disabled = false; button.textContent = 'Capture evidence'; }
   });
   find('[data-save-draft]').addEventListener('click', () => {
     if (!draftSend && !Object.keys(dirty).length && !run.draft.updatedAt) return;

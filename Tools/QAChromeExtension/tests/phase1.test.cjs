@@ -108,19 +108,20 @@ test('clean capture restores the view and enforces per-image review on JPEG and 
   assert.match((await request('capture', meta)).error, /view changed/);
   assert.equal((await request('get-run')).value.evidence.length, 0);
   capture.moved = false;
+  await request('step', { ...meta, from: 0 });
   const { value: captured } = await request('capture', meta);
   assert.deepEqual(captureMessages.slice(-3).map(message => message.type), ['prepare-capture', 'check-capture', 'restore-capture']);
   const first = captured.evidence[0];
   const keys = { id: first.id, captureKey: first.captureId };
   assert.equal(first.image, undefined);
   assert.equal(first.fullscreen, true);
+  assert.equal(first.step, 1);
   assert.equal((await request('get-evidence', keys)).value.image, image);
   assert.match((await request('export-evidence', keys)).error, /Approve/);
   assert.match((await request('export-run')).error, /Review/);
   assert.match((await request('review-evidence', { ...keys, captureKey: 'stale', review: 'approved' })).error, /changed/);
   await request('review-evidence', { ...keys, review: 'approved' });
   assert.equal((await request('export-evidence', keys)).value, image);
-  await request('step', { ...meta, from: 0 });
   await request('save', { ...meta, status: 'FAIL', actual: 'Observed difference' });
   storage['run:' + meta.runId].evidence[0].url = '/link/secret';
   assert.doesNotMatch(JSON.stringify((await request('export-run')).value), /\/link\/secret|base64/);
@@ -242,4 +243,59 @@ test('header bounds use the observed clock position and fall back safely', () =>
   assert.equal(stripBounds(anchor, search), null);
   obstacles = [fullscreen];
   assert.equal(stripBounds(anchor, search).width, 1701);
+});
+
+test('expected checks keep source meaning, render ordered triggers, and show the badge separately', () => {
+  const content = source('content.js');
+  const start = content.indexOf('  function expectedPoints(');
+  const end = content.indexOf('  function nativeButton()', start);
+  const node = () => ({ children: [], textContent: '', append(...children) { this.children.push(...children); } });
+  const list = { replaceChildren(...children) { this.rows = children; } };
+  const api = vm.runInNewContext(`${content.slice(start, end)}\n({ expectedPoints, renderExpected })`, {
+    document: { createElement: node }, find: () => list
+  });
+  assert.deepEqual(Array.from(api.expectedPoints('1. Label "Note Templates"\n2. Placeholder "Select Note Templates"\n3. Not required\n4. Lists available templates')), [
+    'Label "Note Templates"', 'Placeholder "Select Note Templates"', 'Not required', 'Lists available templates'
+  ]);
+  assert.deepEqual(Array.from(api.expectedPoints('• Stored value remains\nafter reload\n• Two templates selected')), ['Stored value remains\nafter reload', 'Two templates selected']);
+  api.renderExpected('1. Order: Check-in, Collect, Note Submitted, Geofence, Proximity, Route, SOS, Device Specific, FEMA IPAWS / 2. Note Submitted shows the "New" status');
+  assert.equal(list.rows.length, 2);
+  const sequence = list.rows[0].children[1];
+  assert.equal(sequence.children.filter(child => typeof child !== 'string').length, 9);
+  const target = sequence.children.find(child => child.className === 'target');
+  assert.equal(target.textContent, 'Note Submitted');
+  assert.equal(list.rows[1].children[1].textContent, 'New');
+  api.renderExpected('1. Both templates are selected after reopening');
+  assert.equal(list.rows[0].textContent, 'Both templates are selected after reopening');
+});
+
+test('the horizontal result shelf mounts above the QA workspace and falls back without moving host controls', () => {
+  const content = source('content.js');
+  const start = content.indexOf('  function mountShelf(');
+  const end = content.indexOf('  function layout()', start);
+  const classes = {};
+  const root = { append(element) { element.parentElement = root; } };
+  const host = { parentElement: root };
+  const frame = { classList: { toggle: (name, value) => { classes[name] = value; } } };
+  const workspace = { matches: selector => selector === 'mat-sidenav-container' };
+  const parent = {};
+  let mounts = 0;
+  const toolbar = { parentElement: parent, nextElementSibling: workspace, after(element) {
+    mounts++;
+    element.parentElement = parent;
+    element.nextElementSibling = workspace;
+    this.nextElementSibling = element;
+  } };
+  let matched = toolbar;
+  const anchor = { closest: () => matched };
+  const mountShelf = vm.runInNewContext(`${content.slice(start, end)}\nmountShelf`, { host, frame, document: { documentElement: root }, getComputedStyle: () => ({ display: 'flex', flexDirection: 'column' }) });
+  mountShelf(anchor);
+  mountShelf(anchor);
+  assert.equal(mounts, 1);
+  assert.equal(host.nextElementSibling, workspace);
+  assert.equal(classes.floating, false);
+  matched = null;
+  mountShelf(anchor);
+  assert.equal(host.parentElement, root);
+  assert.equal(classes.floating, true);
 });

@@ -102,7 +102,12 @@ async function takeScreenshot(tab) {
     const context = await message('prepare-capture');
     if (!context?.ready) throw new Error(context?.error || 'Could not hide the Runner before capture.');
     await verify();
-    const image = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 88 });
+    let image;
+    try { image = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 88 }); }
+    catch (error) {
+      if (/activeTab|permission/i.test(error.message)) throw new Error('Open QA Runner from the Chrome toolbar on this tab, then retry Capture evidence.');
+      throw error;
+    }
     await verify();
     const after = await message('check-capture');
     if (!after?.ready || after.fullscreen !== context.fullscreen) throw new Error('The capture view changed. Capture again.');
@@ -119,7 +124,7 @@ async function capture(tab, run) {
   if (!activeCase) throw new Error('Select an active case before capturing evidence.');
   const screenshot = await takeScreenshot(tab);
   const id = `${activeCase.id}-EV-${run.evidence.length + 1}`;
-  run.evidence.push({ id, caseId: activeCase.id, step: run.step + 1, ...screenshot });
+  run.evidence.push({ id, caseId: activeCase.id, step: Math.min(run.step + 1, activeCase.steps.length), ...screenshot });
   return publish(tab.id, run);
 }
 
