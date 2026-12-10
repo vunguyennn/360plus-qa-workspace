@@ -8,7 +8,6 @@
   --muted: light-dark(#52665e, #acc2b7);
   --line: light-dark(#dce7e1, #385044);
   --action: light-dark(#08594b, #a0e6ce);
-  --on-action: light-dark(#fff, #132d25);
   --attention: light-dark(#f9f1db, #463825);
   --on-attention: light-dark(#624915, #f8e2a3);
   font: 14px/1.4 system-ui, sans-serif;
@@ -28,12 +27,13 @@ section { display: grid; gap: 8px; padding: 12px; border-radius: 10px; backgroun
 .muted, small, #message { color: var(--muted); font-size: 12px; }
 #message:empty, #workbook-name:empty, #export-note:empty, #cases:empty { display: none; }
 
-button, input, select { font: inherit; }
-button, select { padding: 7px 10px; min-height: 34px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); }
-button { cursor: pointer; font-weight: 600; }
+input, select { font: inherit; }
+select { padding: 7px 10px; min-height: 34px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); }
+button { padding: 7px 10px; min-height: 34px; border: 2px solid transparent; border-radius: 7px; background: var(--button-fill, #52665e); color: #fff; font: 700 12px/1.2 system-ui, sans-serif; overflow-wrap: anywhere; cursor: pointer; }
+button:enabled:hover { filter: brightness(.92); }
 button:disabled { opacity: .55; cursor: default; }
-button.primary { min-height: 42px; color: var(--on-action); background: var(--action); border-color: var(--action); }
-.text-button { justify-self: start; border: 0; min-height: 28px; padding: 2px 0; background: transparent; color: var(--action); }
+button.primary { min-height: 42px; --button-fill: #07594c; }
+.text-button { justify-self: start; min-height: 28px; padding: 4px 8px; }
 button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 progress { display: block; width: 100%; height: 8px; accent-color: var(--action); }
 #saved-count { margin-top: 4px; }

@@ -18,25 +18,28 @@
     .bar-title { grid-column:1 / -1; color:var(--muted); font-size:12px; }
     .strip-actions { display:flex; flex:none; align-items:center; gap:4px; }
     .strip-actions button { min-height:28px; }
-    .strip-actions [data-back],.strip-actions [data-overflow-toggle] { min-width:28px; font-size:16px; line-height:1; border-color:transparent; background:transparent; }
-    .strip-actions button:hover:not(:disabled),.strip-actions [aria-expanded=true] { border-color:var(--accent); }
+    .strip-actions [data-back],.strip-actions [data-overflow-toggle] { min-width:28px; font-size:16px; line-height:1; }
     .strip-overflow { position:relative; }
     .strip-menu { position:absolute; inset-block-start:calc(100% + 4px); inset-inline-end:0; display:grid; min-width:144px; padding:4px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 4px 14px light-dark(#14282022,#0007); }
-    .strip-menu button { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:start; border-color:transparent; }
-    .strip-menu kbd { color:var(--muted); font:inherit; font-size:11px; }
+    .strip-menu button { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:start; }
+    .strip-menu kbd { font:inherit; font-size:11px; }
     .case-ref { color:var(--accent); font-size:12px; white-space:nowrap; } small { font-size:12px; }
-    button, textarea, input { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
-    button { padding:3px 6px; white-space:nowrap; cursor:pointer; }
-    button:disabled { opacity:.55; }
-    .primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
-    [data-verdict="PASS"] { --verdict-color:light-dark(#12663d,#8ce1a8); }
-    [data-verdict="FAIL"] { --verdict-color:light-dark(#a72840,#ff9da9); }
-    [data-verdict="NOT TESTED"] { --verdict-color:light-dark(#4f6477,#bacbd9); }
-    [data-verdict="BLOCKED"] { --verdict-color:light-dark(#794b00,#f8cf79); }
-    [data-verdict="SKIPPED_ACTIVE_BUG"] { --verdict-color:light-dark(#175e86,#8fd6ff); }
-    [data-verdict="NEEDS CLARIFICATION"] { --verdict-color:light-dark(#66429b,#d4b4ff); }
-    [data-verdict] { color:var(--verdict-color); background:color-mix(in srgb,var(--verdict-color) 9%,var(--paper)); border-color:var(--verdict-color); }
-    [data-verdict][aria-pressed=true] { background:var(--verdict-color); color:var(--paper); box-shadow:inset 0 0 0 1px currentColor; }
+    textarea, input { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
+    button { min-height:26px; padding:3px 8px; border:2px solid transparent; border-radius:7px; background:var(--button-fill,#52665e); color:#fff; font:700 12px/1.2 system-ui,sans-serif; overflow-wrap:anywhere; cursor:pointer; }
+    button:enabled:hover { filter:brightness(.92); }
+    button:disabled { opacity:.55; cursor:default; }
+    .primary { --button-fill:#07594c; }
+    [data-verdict="PASS"] { --button-fill:#16803c; }
+    [data-verdict="FAIL"] { --button-fill:#c73532; }
+    [data-verdict="NOT TESTED"] { --button-fill:#4f6477; }
+    [data-verdict="BLOCKED"] { --button-fill:#794b00; }
+    [data-verdict="SKIPPED_ACTIVE_BUG"] { --button-fill:#175e86; }
+    [data-verdict="NEEDS CLARIFICATION"] { --button-fill:#66429b; }
+    [data-verdict] { min-inline-size:90px; max-inline-size:100%; }
+    button:is([aria-pressed=true],[aria-expanded=true]) { border-color:currentColor; box-shadow:0 0 0 1px var(--button-fill,#52665e); }
+    @media (forced-colors:active) {
+      button:is([aria-pressed=true],[aria-expanded=true]) { border-color:Highlight; }
+    }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .panel { width:min(calc(100% - 24px),1140px); max-height:45vh; margin:6px auto; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); pointer-events:auto; }
     .floating .panel { position:fixed; z-index:899; top:var(--panel-top); left:50%; transform:translateX(-50%); width:min(calc(100vw - 24px),840px); margin:0; }
