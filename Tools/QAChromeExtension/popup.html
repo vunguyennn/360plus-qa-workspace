@@ -5,23 +5,54 @@
 <title>360 Plus QA Runner</title>
 <link rel="stylesheet" href="popup.css">
 <main>
-  <header><h1>360 Plus QA Runner</h1><p id="message" aria-live="polite"></p></header>
-  <p id="active-notice" role="status" hidden></p>
-  <section aria-label="Workbook import">
-    <label>Excel workbook <input id="workbook" type="file" accept=".xlsx"></label>
-    <label id="filter-row" hidden>Filter cases <input id="filter" type="search" placeholder="Case ID, sheet or title"></label>
-    <div id="selection-actions" class="review-actions" hidden><button id="select-visible" type="button">Select all shown</button><button id="clear-selection" type="button">Clear selection</button><span id="selection-count" aria-live="polite"></span></div>
+  <header>
+    <h1>360 Plus QA Runner</h1>
+    <select id="language" data-i18n-aria-label="Language" disabled><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select>
+  </header>
+  <p id="message" role="status"></p>
+  <section id="home" aria-labelledby="home-title" hidden>
+    <p id="active-label" class="eyebrow" data-i18n="Active run" hidden></p>
+    <h2 id="home-title"></h2>
+    <p id="home-detail" class="muted"></p>
+    <div id="home-progress" hidden>
+      <progress id="run-progress" data-i18n-aria-label="Run progress"></progress>
+      <p id="saved-count" class="muted"></p>
+    </div>
+    <button class="primary" id="continue" type="button" data-i18n="Continue current case" hidden></button>
+    <button id="open-import" type="button"></button>
+  </section>
+  <section id="import" aria-labelledby="import-title" hidden>
+    <button id="back" class="text-button" type="button" data-i18n="Back"></button>
+    <h2 id="import-title" data-i18n="Import workbook"></h2>
+    <p id="active-notice" class="muted" data-i18n="Starting a new run pauses the current run and keeps its progress." hidden></p>
+    <input id="workbook" type="file" accept=".xlsx" hidden>
+    <button id="choose" type="button"></button>
+    <p id="workbook-name" class="muted"></p>
+    <label id="filter-row" hidden><span data-i18n="Filter cases"></span><input id="filter" type="search" data-i18n-placeholder="Case ID, sheet or title"></label>
+    <div id="selection-actions" class="review-actions" hidden>
+      <button id="select-visible" type="button" data-i18n="Select all shown"></button>
+      <button id="clear-selection" type="button" data-i18n="Clear selection"></button>
+      <span id="selection-count" class="muted" aria-live="polite"></span>
+    </div>
     <div id="cases"></div>
-    <button id="start" disabled>Start selected cases</button>
+    <button class="primary" id="start" type="button" hidden disabled></button>
   </section>
-  <details id="history" hidden><summary>Previous runs in this tab</summary><div id="history-runs"></div></details>
-  <section id="current" aria-label="Current run" hidden>
-    <h2>Current run</h2><p id="progress"></p><div id="results"></div>
-    <p id="export-note" role="status"></p>
-    <button id="export">Export run JSON</button>
-  </section>
-  <details id="capture-check" hidden></details>
-  <details><summary>Registered shortcuts</summary><ul id="shortcuts"></ul></details>
+  <footer>
+    <details id="evidence" hidden>
+      <summary><span data-i18n="Evidence"></span> <span id="evidence-count" class="count" hidden></span></summary>
+      <div id="evidence-items"></div>
+      <details id="capture-check" hidden></details>
+      <details id="current" hidden>
+        <summary data-i18n="Results & export"></summary>
+        <div id="results"></div>
+        <p id="export-note" class="muted" role="status"></p>
+        <button id="export" type="button" data-i18n="Export run JSON"></button>
+      </details>
+    </details>
+    <details id="history" hidden><summary data-i18n="Previous runs in this tab"></summary><div id="history-runs"></div></details>
+    <details><summary data-i18n="Registered shortcuts"></summary><ul id="shortcuts"></ul></details>
+  </footer>
 </main>
+<script src="i18n.js"></script>
 <script type="module" src="popup.mjs"></script>
 </html>

@@ -1,0 +1,6 @@
+{
+  "extensionDescription": { "message": "Run a local Excel test suite and attach evidence in 360 Plus QA." },
+  "captureEvidence": { "message": "Capture evidence for the current case" },
+  "draftPass": { "message": "Mark the current case PASS as a draft" },
+  "draftFail": { "message": "Mark the current case FAIL as a draft" }
+}

@@ -1,0 +1,6 @@
+{
+  "extensionDescription": { "message": "Chạy các ca kiểm thử từ workbook Excel và đính kèm bằng chứng trong 360 Plus QA." },
+  "captureEvidence": { "message": "Chụp bằng chứng cho ca hiện tại" },
+  "draftPass": { "message": "Lưu nháp kết quả Đạt cho ca hiện tại" },
+  "draftFail": { "message": "Lưu nháp kết quả Không đạt cho ca hiện tại" }
+}

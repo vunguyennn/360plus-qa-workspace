@@ -1,4 +1,7 @@
 (() => {
+  const { languageKey, normalizeLanguage, translate, translateMarkup, errorText } = globalThis.qaRunnerI18n;
+  let language = 'en';
+  const t = (message, fields) => translate(language, message, fields);
   const host = document.createElement('div');
   host.style.cssText = 'all:initial;display:none;flex:none;pointer-events:none';
   const root = host.attachShadow({ mode: 'open' });
@@ -45,27 +48,27 @@
   frame.innerHTML = `
     <div class="strip" role="group" aria-label="360 Plus QA runner">
       <b class="case-ref" data-case></b><span class="step" data-bar-title></span><small class="counter" data-count></small>
-      <button type="button" data-back aria-label="Previous QA step">‹</button>
+      <button type="button" data-back data-i18n-aria-label="Previous QA step">‹</button>
       <button type="button" data-next>Next</button>
-      <button type="button" data-result aria-expanded="false" aria-controls="qa-horizontal-result">Result</button>
-      <button type="button" data-search>Search</button>
-      <button type="button" data-clean class="wide-control" title="Hide QA for a clean view. Press Escape to restore it.">Clean view</button>
+      <button type="button" data-result data-i18n="Result" aria-expanded="false" aria-controls="qa-horizontal-result"></button>
+      <button type="button" data-search data-i18n="Search"></button>
+      <button type="button" data-clean class="wide-control" data-i18n="Clean view" data-i18n-title="Hide QA for a clean view. Press Escape to restore it."></button>
     </div>
-    <form class="panel" id="qa-horizontal-result" hidden aria-label="QA result">
-      <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title></h2></div><button type="button" data-close>Close</button></div>
-      <div class="work"><section class="instruction" aria-label="Current step and expected result">
+    <form class="panel" id="qa-horizontal-result" hidden data-i18n-aria-label="QA result">
+      <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title></h2></div><button type="button" data-close data-i18n="Close"></button></div>
+      <div class="work"><section class="instruction" data-i18n-aria-label="Current step and expected result">
         <div class="step-card"><small class="hint" data-step-label></small><p data-step></p></div>
-        <section class="expected" aria-label="Expected Result"><h3>Expected Result</h3><ol class="checks" data-expected></ol></section><p class="hint" data-data hidden></p>
-      </section><div class="entry"><fieldset><legend>Status</legend>
-        <div class="choices"><button type="button" data-verdict="PASS" aria-pressed="false">PASS</button><button type="button" data-verdict="FAIL" aria-pressed="false">FAIL</button><button type="button" data-verdict="NOT TESTED" aria-pressed="false">NOT TESTED</button></div>
-        <details data-more><summary>More statuses</summary><div class="choices"><button type="button" data-verdict="BLOCKED" aria-pressed="false">BLOCKED</button><button type="button" data-verdict="SKIPPED_ACTIVE_BUG" aria-pressed="false">SKIPPED_ACTIVE_BUG</button><button type="button" data-verdict="NEEDS CLARIFICATION" aria-pressed="false">NEEDS CLARIFICATION</button></div></details>
+        <section class="expected" data-i18n-aria-label="Expected Result"><h3 data-i18n="Expected Result"></h3><ol class="checks" data-expected></ol></section><p class="hint" data-data hidden></p>
+      </section><div class="entry"><fieldset><legend data-i18n="Status"></legend>
+        <div class="choices"><button type="button" data-verdict="PASS" aria-pressed="false"></button><button type="button" data-verdict="FAIL" aria-pressed="false"></button><button type="button" data-verdict="NOT TESTED" aria-pressed="false"></button></div>
+        <details data-more><summary data-i18n="More statuses"></summary><div class="choices"><button type="button" data-verdict="BLOCKED" aria-pressed="false"></button><button type="button" data-verdict="SKIPPED_ACTIVE_BUG" aria-pressed="false"></button><button type="button" data-verdict="NEEDS CLARIFICATION" aria-pressed="false"></button></div></details>
       </fieldset>
-      <label>Actual Result <textarea data-field="actual" rows="3" maxlength="4000"></textarea></label>
-      <p class="hint" data-copied hidden>Copied from Expected Result. You can edit it.</p>
-      <label data-reason hidden>Reason (required) <textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
-      <label data-bug hidden>Active Azure DevOps bug ID (required) <input data-field="bugId" inputmode="numeric" maxlength="30"></label>
+      <label><span data-i18n="Actual Result"></span><textarea data-field="actual" rows="3" maxlength="4000"></textarea></label>
+      <p class="hint" data-copied data-i18n="Copied from Expected Result. You can edit it." hidden></p>
+      <label data-reason hidden><span data-i18n="Reason (required)"></span><textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
+      <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
       <p role="alert" hidden></p></div></div>
-      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture>Capture evidence</button><button type="button" data-save-draft>Save draft</button><button type="submit" class="primary">Save and advance</button><button type="button" data-clean>Clean view</button></div></div>
+      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="button" data-save-draft data-i18n="Save draft"></button><button type="submit" class="primary" data-i18n="Save and advance"></button><button type="button" data-clean data-i18n="Clean view"></button></div></div>
     </form>`;
   root.append(frame);
   document.documentElement.append(host);
@@ -224,7 +227,7 @@
     find('[data-reason]').hidden = !draft.status || executed.includes(draft.status);
     find('[data-bug]').hidden = draft.status !== 'SKIPPED_ACTIVE_BUG';
     find('[data-copied]').hidden = !draft.actualFromExpected || 'actual' in dirty || 'actual' in sending;
-    const message = saveState || (run.draft.updatedAt ? 'Draft saved' : '');
+    const message = t(saveState || (run.draft.updatedAt ? 'Draft saved' : ''));
     const feedback = find('[data-draft]');
     if (feedback.textContent !== message) feedback.textContent = message;
   }
@@ -246,29 +249,33 @@
       lastError = '';
     }
     renderDraft();
-    const text = item.steps[run.step] ?? 'Record Actual Result and status.';
+    const text = item.steps[run.step] ?? t('Record Actual Result and status.');
     find('[data-case]').textContent = `QA ${item.id.split('-').at(-1)}`;
     find('[data-case]').title = item.id;
     find('[data-panel-case]').textContent = item.id;
-    find('[data-count]').textContent = `Case ${run.index + 1}/${run.cases.length} · Step ${Math.min(run.step + 1, item.steps.length)}/${item.steps.length}`;
+    find('[data-count]').textContent = t('Case {current}/{total} · Step {step}/{steps}', {
+      current: run.index + 1, total: run.cases.length, step: Math.min(run.step + 1, item.steps.length), steps: item.steps.length
+    });
     find('[data-bar-title]').textContent = form.hidden ? text : item.title;
     find('[data-bar-title]').title = form.hidden ? text : item.title;
-    find('[data-step-label]').textContent = run.step < item.steps.length ? `Step ${run.step + 1} of ${item.steps.length}` : 'Steps complete';
+    find('[data-step-label]').textContent = run.step < item.steps.length ? t('Step {step} of {total}', { step: run.step + 1, total: item.steps.length }) : t('Steps complete');
     find('[data-step]').textContent = text;
     find('[data-back]').disabled = run.step === 0;
     find('[data-next]').hidden = run.step >= item.steps.length;
-    find('[data-next]').textContent = run.step === item.steps.length - 1 ? 'Finish steps' : 'Next';
+    find('[data-next]').textContent = t(run.step === item.steps.length - 1 ? 'Finish steps' : 'Next');
     find('[data-title]').textContent = item.title;
     find('[data-data]').hidden = !item.data || item.data === '-';
-    find('[data-data]').textContent = `Test Data: ${item.data}`;
+    find('[data-data]').textContent = t('Test Data: {data}', { data: item.data });
     const evidence = run.evidence.filter(entry => entry.caseId === item.id && entry.review?.status !== 'excluded');
     const pending = evidence.filter(entry => entry.review?.status !== 'approved').length;
-    const evidenceStatus = evidence.length ? `Evidence: ${evidence.length} attached${pending ? ` · ${pending} need review in the Chrome popup` : ''}` : 'Evidence: none captured';
+    const evidenceStatus = evidence.length ? [t('Evidence: {count} attached', { count: evidence.length }),
+      pending && t('{count} need review in the Chrome popup', { count: pending })
+    ].filter(Boolean).join(' · ') : t('Evidence: none captured');
     const evidenceFeedback = find('[data-evidence]');
     if (evidenceFeedback.textContent !== evidenceStatus) evidenceFeedback.textContent = evidenceStatus;
     const alert = find('[role="alert"]');
     alert.hidden = !lastError;
-    alert.textContent = lastError;
+    alert.textContent = lastError ? errorText(language, lastError) : '';
     layout();
   }
   function errorMessage(error) {
@@ -418,10 +425,10 @@
   find('[data-capture]').addEventListener('click', async event => {
     const button = event.currentTarget;
     button.disabled = true;
-    button.textContent = 'Capturing…';
+    button.textContent = t('Capturing…');
     clearError();
     try { await flushDraft(); await send('capture'); } catch (error) { errorMessage(error); }
-    finally { button.disabled = false; button.textContent = 'Capture evidence'; }
+    finally { button.disabled = false; button.textContent = t('Capture evidence'); }
   });
   find('[data-save-draft]').addEventListener('click', () => {
     if (!draftSend && !Object.keys(dirty).length && !run.draft.updatedAt) return;
@@ -481,6 +488,22 @@
     if (sender.id !== chrome.runtime.id) return;
     if (message.type === 'run-updated') { run = message.run; render(); }
     if (message.type === 'qa-error') errorMessage(message.error);
+    if (message.type === 'continue-current-case') {
+      if (run?.id !== message.runId || current()?.id !== message.caseId) {
+        respond({ error: 'The current run changed. Reopen the QA Runner popup.' });
+      } else if (nativeSearch || inFullscreen()) {
+        respond({ error: 'Close Smart Search or exit fullscreen, then try again.' });
+      } else {
+        manualClean = false;
+        render();
+        if (host.style.display === 'none') respond({ error: 'The QA Runner controls are unavailable on this page.' });
+        else {
+          if (form.hidden) find('[data-next]:not([hidden]), [data-result]').focus();
+          else focusResult();
+          respond({ ok: true });
+        }
+      }
+    }
     if (message.type === 'flush-run-draft') {
       if (run?.id !== message.runId) { respond({ error: 'The current run changed. Reopen the QA Runner popup.' }); return false; }
       flushDraft().then(() => respond({ ok: true }), error => respond({ error: error.message }));
@@ -499,5 +522,24 @@
   window.addEventListener('resize', layout);
   document.addEventListener('fullscreenchange', layout);
   document.addEventListener('webkitfullscreenchange', layout);
+  function applyLanguage(value) {
+    language = normalizeLanguage(value);
+    host.lang = language;
+    translateMarkup(root, language);
+    for (const button of verdictButtons) button.textContent = t(button.dataset.verdict);
+    const button = find('[data-capture]');
+    button.textContent = t(button.disabled ? 'Capturing…' : 'Capture evidence');
+    render();
+  }
+  let preferenceChanged = false;
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes[languageKey]) return;
+    preferenceChanged = true;
+    applyLanguage(changes[languageKey].newValue);
+  });
+  applyLanguage(language);
+  chrome.storage.local.get(languageKey).then(preference => {
+    if (!preferenceChanged) applyLanguage(preference[languageKey]);
+  }).catch(() => {});
   invoke('get-run');
 })();

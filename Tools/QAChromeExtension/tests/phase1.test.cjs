@@ -198,9 +198,11 @@ test('popup enables the explicit switch and selects only the rows shown by the f
   function element() {
     return {
       value: '', children: [], events: {},
+      classList: { toggle() {} },
       addEventListener(type, handler) { this.events[type] = handler; },
       append(...children) { this.children.push(...children); },
-      replaceChildren(...children) { this.children = children; }
+      replaceChildren(...children) { this.children = children; },
+      focus() {}
     };
   }
   function get(id) {
@@ -213,10 +215,17 @@ test('popup enables the explicit switch and selects only the rows shown by the f
     { id: 'QA-003', sheet: 'Rules', title: 'Save template', row: 4 }
   ];
   let started;
+  let continued;
+  let closed = false;
+  const preferences = {};
   const active = { id: 'old', workbook: 'old.xlsx', index: 0, cases: [fixture[0]], evidence: [], results: [] };
   const chrome = {
-    tabs: { query: async () => [{ id: 3 }] },
+    tabs: { query: async () => [{ id: 3 }], sendMessage: async (_, message) => { continued = message; return { ok: true }; } },
     commands: { getAll: async () => [] },
+    storage: {
+      onChanged: { addListener() {} },
+      local: { get: async () => preferences, set: async values => Object.assign(preferences, values) }
+    },
     runtime: { sendMessage: async message => {
       if (message.type === 'get-run') return { value: active };
       if (message.type === 'get-previous-runs') return { value: [] };
@@ -228,19 +237,33 @@ test('popup enables the explicit switch and selects only the rows shown by the f
     } }
   };
   const code = source('popup.mjs').replace(/^import .*\n/, '');
-  await vm.runInNewContext(`(async () => {${code}\n})()`, {
-    chrome, document: { getElementById: get, createElement: element },
+  await vm.runInNewContext(`${source('i18n.js')}\n(async () => {${code}\n})()`, {
+    chrome,
+    document: { getElementById: get, createElement: element, querySelectorAll: () => [], documentElement: {} },
+    window: { close() { closed = true; } },
     readWorkbook: async () => ({ cases: fixture, malformed: [] })
   });
   assert.equal(get('start').disabled, true);
-  assert.match(get('active-notice').textContent, /Active run: QA-001/);
+  assert.equal(get('home-detail').textContent, 'QA-001');
+  assert.equal(get('continue').hidden, false);
+  assert.equal(get('import').hidden, true);
+  await get('continue').events.click();
+  assert.deepEqual({ ...continued }, { type: 'continue-current-case', runId: 'old', caseId: 'QA-001' });
+  assert.equal(closed, true);
+  assert.equal(started, undefined);
+  get('open-import').events.click();
+  assert.equal(get('active-notice').hidden, false);
   await get('workbook').events.change({ target: { files: [{ name: 'new.xlsx', arrayBuffer: async () => new ArrayBuffer(0) }] } });
   get('filter').value = 'template';
   get('filter').events.input();
   get('select-visible').events.click();
   assert.equal(get('start').disabled, false);
   assert.equal(get('selection-count').textContent, '2 selected · 2 shown');
-  assert.equal(get('start').textContent, 'Pause current & start 2 selected cases');
+  assert.equal(get('start').textContent, 'Pause current & start 2 cases');
+  get('language').value = 'vi';
+  await get('language').events.change();
+  assert.equal(preferences['runner-language'], 'vi');
+  assert.equal(get('start').textContent, 'Tạm dừng phiên hiện tại và chạy 2 ca');
   await get('start').events.click();
   assert.equal(started.expectedRunId, 'old');
   assert.equal(started.pause, true);

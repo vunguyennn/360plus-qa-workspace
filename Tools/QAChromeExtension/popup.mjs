@@ -1,16 +1,33 @@
 import { readWorkbook } from './workbook.mjs';
 
 const get = id => document.getElementById(id);
+const { languageKey, normalizeLanguage, translate, translateMarkup, errorText } = globalThis.qaRunnerI18n;
+let language = 'en';
+const t = (message, fields) => translate(language, message, fields);
 const selected = new Set();
+const evidenceLabels = new WeakMap();
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 let cases = [];
 let workbook = '';
 let run;
 let previous = [];
+let commands = [];
+let statusText = () => '';
 let runLoaded = false;
 let loading = false;
 let switching = false;
+let importing = false;
 const activeCase = () => run?.cases[run.index];
+
+function showStatus(message, fields) {
+  statusText = () => message ? t(message, fields) : '';
+  get('message').textContent = statusText();
+}
+
+function showError(error) {
+  statusText = () => errorText(language, error.message ?? error);
+  get('message').textContent = statusText();
+}
 
 async function request(type, fields = {}) {
   const result = await chrome.runtime.sendMessage({ type, tabId: tab?.id, ...fields });
@@ -39,12 +56,13 @@ function showSelection() {
     const id = document.createElement('strong');
     id.textContent = item.id;
     const details = document.createElement('small');
-    details.textContent = `${item.title} · ${item.sheet} · row ${item.row}`;
+    details.textContent = `${item.title} · ${item.sheet} · ${t('Row {row}', { row: item.row })}`;
     content.append(id, details);
     label.append(check, content);
     return label;
   });
   get('cases').replaceChildren(...rows);
+  if (cases.length && !rows.length) get('cases').textContent = t('No cases match this filter.');
   updateStart();
 }
 
@@ -53,15 +71,48 @@ function updateStart() {
   const count = selected.size;
   const active = activeCase();
   button.disabled = !count || !runLoaded || loading || switching;
-  button.textContent = count ? `${active ? 'Pause current & start' : 'Start'} ${count} selected ${count === 1 ? 'case' : 'cases'}` : 'Start selected cases';
-  const notice = get('active-notice');
-  notice.hidden = !active;
-  notice.textContent = active ? `Active run: ${active.id} (${run.index + 1}/${run.cases.length}). Starting another run pauses this one and keeps its progress.` : '';
+  button.hidden = !cases.length;
+  const action = active ? 'Pause current & start' : 'Start';
+  button.textContent = count ? t(`${action} {count} ${count === 1 ? 'case' : 'cases'}`, { count }) : t('Start selected cases');
+  get('active-notice').hidden = !active;
+  get('choose').disabled = loading || switching;
+  get('choose').textContent = t(cases.length ? 'Change workbook' : 'Choose workbook');
+  get('choose').classList.toggle('primary', !cases.length);
+  get('back').disabled = switching;
+  get('filter-row').hidden = !cases.length;
+  get('workbook-name').textContent = workbook;
   const shown = visibleCases();
   get('selection-actions').hidden = !cases.length;
   get('select-visible').disabled = !shown.some(item => !selected.has(item.id));
   get('clear-selection').disabled = !count;
-  get('selection-count').textContent = `${count} selected · ${shown.length} shown`;
+  get('selection-count').textContent = t('{count} selected · {shown} shown', { count, shown: shown.length });
+}
+
+function savedCount(saved, total) {
+  return t('{saved} of {total} cases saved', { saved, total });
+}
+
+function showHome() {
+  const active = activeCase();
+  get('home').hidden = !runLoaded || importing;
+  get('import').hidden = !runLoaded || !importing;
+  get('active-label').hidden = !active;
+  get('home-title').textContent = active ? active.title || active.id : t(run ? 'Start a run' : 'Start your first run');
+  get('home-detail').textContent = active ? active.id : t('Import an Excel workbook and choose which test cases to run.');
+  get('home-progress').hidden = !active;
+  if (active) {
+    get('run-progress').max = run.cases.length;
+    get('run-progress').value = run.results.length;
+    get('saved-count').textContent = savedCount(run.results.length, run.cases.length);
+  }
+  const continueButton = get('continue');
+  continueButton.hidden = !active;
+  continueButton.disabled = switching;
+  const open = get('open-import');
+  open.textContent = t(active ? 'Start a new run' : 'Import workbook');
+  open.classList.toggle('primary', !active);
+  open.classList.toggle('text-button', Boolean(active));
+  open.disabled = switching;
 }
 
 function download(blob, name) {
@@ -76,15 +127,24 @@ function download(blob, name) {
 function updateExport() {
   const pending = run?.evidence.filter(entry => !['approved', 'excluded'].includes(entry.review?.status)).length ?? 0;
   get('export').disabled = !run || pending > 0;
-  get('export-note').textContent = pending ? `${pending} screenshot(s) need review or exclusion before export.` : '';
+  get('export-note').textContent = pending ? t(`Review or exclude {count} ${pending === 1 ? 'screenshot' : 'screenshots'} before export.`, { count: pending }) : '';
+  get('evidence-count').hidden = !pending;
+  get('evidence-count').textContent = t('{count} to review', { count: pending });
 }
 
 function evidenceReview(entry, details = document.createElement('details'), standalone = false) {
   const summary = document.createElement('summary');
-  const title = standalone ? 'Standalone capture' : entry.id;
-  const describe = () => { summary.textContent = `${title} · ${entry.fullscreen ? 'fullscreen' : 'viewport'} · ${entry.review?.status || 'Needs review'}`; };
+  const title = () => standalone ? t('Standalone capture') : entry.id;
+  const describe = () => {
+    const status = { approved: 'Approved', excluded: 'Excluded' }[entry.review?.status] ?? 'Needs review';
+    summary.textContent = `${title()} · ${t(entry.fullscreen ? 'Fullscreen' : 'Viewport')} · ${t(status)}`;
+    const image = details.querySelector('img');
+    if (image) image.alt = t('Evidence preview for {title}', { title: title() });
+  };
   const fields = { id: entry.id, standalone, captureKey: entry.captureId ?? entry.at };
   let loading = false;
+  details.dataset.evidencePreview = '';
+  evidenceLabels.set(details, describe);
   describe();
   details.append(summary);
   details.addEventListener('toggle', async () => {
@@ -94,15 +154,14 @@ function evidenceReview(entry, details = document.createElement('details'), stan
       const stored = standalone ? await request('get-capture-check') : await request('get-evidence', { id: entry.id });
       if (!stored || (stored.captureId ?? stored.at) !== fields.captureKey) throw new Error('Screenshot changed. Reopen the popup.');
       const image = document.createElement('img');
-      image.alt = `Evidence preview for ${title}`;
       const guidance = document.createElement('p');
-      guidance.textContent = 'Check the image for credentials, tokens or personal data. Exclude it if it should not leave this profile.';
+      guidance.dataset.i18n = 'Check the image for credentials, tokens or personal data. Exclude it if it should not leave this profile.';
       const actions = document.createElement('div');
       actions.className = 'review-actions';
       const makeButton = label => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = label;
+        button.dataset.i18n = label;
         return button;
       };
       const approve = makeButton('Approve for export');
@@ -120,8 +179,8 @@ function evidenceReview(entry, details = document.createElement('details'), stan
         try {
           entry.review = await request('review-evidence', { ...fields, review: decision });
           updateExport();
-          get('message').textContent = decision === 'approved' ? 'Screenshot approved for export.' : 'Screenshot excluded from export.';
-        } catch (error) { get('message').textContent = error.message; }
+          showStatus(decision === 'approved' ? 'Screenshot approved for export.' : 'Screenshot excluded from export.');
+        } catch (error) { showError(error); }
         finally { refresh(); }
       }
       approve.addEventListener('click', () => review('approved'));
@@ -133,33 +192,40 @@ function evidenceReview(entry, details = document.createElement('details'), stan
           link.href = imageData;
           link.download = `${standalone ? '360-plus-capture-check' : entry.id}.jpg`;
           link.click();
-        } catch (error) { get('message').textContent = error.message; }
+        } catch (error) { showError(error); }
       });
       image.addEventListener('load', () => { loaded = true; refresh(); });
-      image.addEventListener('error', () => { get('message').textContent = 'The screenshot preview could not be loaded. Exclude it or capture again.'; });
+      image.addEventListener('error', () => showStatus('The screenshot preview could not be loaded. Exclude it or capture again.'));
       actions.append(approve, exclude, save);
       details.append(image, guidance, actions);
+      translateMarkup(details, language);
       refresh();
       image.src = stored.image;
-    } catch (error) { get('message').textContent = error.message; }
+    } catch (error) { showError(error); }
     finally { loading = false; }
   });
   return details;
 }
 
-function showRun() {
-  get('current').hidden = !run;
-  if (!run) return;
-  const active = activeCase();
-  get('progress').textContent = active ? `${run.results.length}/${run.cases.length} saved · Current: ${active.id}` : `${run.results.length}/${run.cases.length} saved`;
-  const records = run.results.map(result => {
+function showResults() {
+  const records = (run?.results ?? []).map(result => {
     const line = document.createElement('p');
     line.className = 'result';
-    line.textContent = [result.caseId, result.status, result.actual, result.reason, result.bugId && `Bug ${result.bugId}`].filter(Boolean).join(' · ');
+    line.textContent = [result.caseId, t(result.status), result.actual, result.reason, result.bugId && t('Bug {id}', { id: result.bugId })].filter(Boolean).join(' · ');
     return line;
   });
-  const evidence = run.evidence.map(entry => evidenceReview(entry));
-  get('results').replaceChildren(...records, ...evidence);
+  get('results').replaceChildren(...records);
+  if (!records.length) get('results').textContent = t('No results saved.');
+}
+
+function showRun() {
+  get('current').hidden = !run;
+  get('evidence').hidden = !run && get('capture-check').hidden;
+  const evidence = (run?.evidence ?? []).map(entry => evidenceReview(entry));
+  get('evidence-items').replaceChildren(...evidence);
+  if (run && !evidence.length) get('evidence-items').textContent = t('No screenshots captured.');
+  showHome();
+  showResults();
   updateExport();
   updateStart();
 }
@@ -169,11 +235,11 @@ function showPreviousRuns() {
     const row = document.createElement('div');
     row.className = 'result history-run';
     const description = document.createElement('span');
-    description.textContent = `${item.workbook || 'Workbook'} · ${item.saved}/${item.total} saved · ${item.activeCaseId ? `Paused at ${item.activeCaseId}` : 'Completed'}`;
+    description.textContent = `${item.workbook || t('Workbook')} · ${savedCount(item.saved, item.total)} · ${item.activeCaseId ? t('Paused at {id}', { id: item.activeCaseId }) : t('Completed')}`;
     const button = document.createElement('button');
     button.type = 'button';
     button.disabled = switching;
-    button.textContent = activeCase() ? `Pause current & ${item.activeCaseId ? 'resume' : 'open results'}` : item.activeCaseId ? 'Resume' : 'Open results';
+    button.textContent = activeCase() ? t(item.activeCaseId ? 'Pause current & resume' : 'Pause current & open results') : t(item.activeCaseId ? 'Resume' : 'Open results');
     button.addEventListener('click', () => changeRun('resume-run', { id: item.id }));
     row.append(description, button);
     return row;
@@ -186,40 +252,86 @@ async function changeRun(type, fields) {
   if (switching || !runLoaded) return;
   switching = true;
   updateStart();
+  showHome();
   showPreviousRuns();
   try {
     run = await request(type, { expectedRunId: run?.id ?? null, pause: Boolean(activeCase()), ...fields });
-    const status = type === 'start' ? `Started ${run.cases.length} case(s). Return to the QA tab.` : activeCase() ? `Resumed ${activeCase().id}.` : `Opened saved results for ${run.workbook}.`;
-    get('message').textContent = status;
+    importing = false;
+    if (type === 'start') {
+      cases = [];
+      workbook = '';
+      selected.clear();
+      get('filter').value = '';
+      showSelection();
+      showStatus('Started {count} case(s). Return to the QA tab.', { count: run.cases.length });
+    } else if (activeCase()) showStatus('Resumed {id}.', { id: activeCase().id });
+    else showStatus('Opened saved results for {workbook}.', { workbook: run.workbook });
     showRun();
     previous = await request('get-previous-runs');
-  } catch (error) { get('message').textContent = error.message; }
+  } catch (error) { showError(error); }
   finally {
     switching = false;
     updateStart();
+    showHome();
     showPreviousRuns();
   }
 }
 
+get('continue').addEventListener('click', async () => {
+  if (switching || !activeCase()) return;
+  switching = true;
+  showHome();
+  showStatus('');
+  try {
+    const response = await chrome.tabs.sendMessage(tab.id, {
+      type: 'continue-current-case', runId: run.id, caseId: activeCase().id
+    }, { frameId: 0 }).catch(() => { throw new Error('Reload the QA tab and try again.'); });
+    if (!response?.ok) throw new Error(response?.error || 'Reload the QA tab and try again.');
+    window.close();
+  } catch (error) { showError(error); }
+  finally { switching = false; showHome(); }
+});
+get('open-import').addEventListener('click', () => {
+  importing = true;
+  showStatus('');
+  showHome();
+  get(cases.length ? 'filter' : 'choose').focus();
+});
+get('back').addEventListener('click', () => {
+  importing = false;
+  showStatus('');
+  showHome();
+  get(activeCase() ? 'continue' : 'open-import').focus();
+});
+get('choose').addEventListener('click', () => get('workbook').click());
 get('workbook').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file) return;
   selected.clear();
   cases = [];
+  workbook = '';
+  get('filter').value = '';
   loading = true;
   get('workbook').disabled = true;
   showSelection();
-  get('filter-row').hidden = true;
-  get('message').textContent = 'Reading workbook…';
+  showStatus('Reading workbook…');
   try {
     const imported = await readWorkbook(await file.arrayBuffer());
     cases = imported.cases;
     workbook = file.name;
-    get('filter-row').hidden = false;
-    get('message').textContent = `${cases.length} cases from ${file.name}${imported.malformed.length ? ` · Incomplete rows skipped: ${imported.malformed.join(', ')}` : ''}`;
+    statusText = () => [t('{count} cases from {file}', { count: cases.length, file: file.name }),
+      imported.malformed.length && t('Incomplete rows skipped: {ids}', { ids: imported.malformed.join(', ') })
+    ].filter(Boolean).join(' · ');
+    get('message').textContent = statusText();
     showSelection();
-  } catch (error) { get('message').textContent = error.message; }
-  finally { loading = false; get('workbook').disabled = false; updateStart(); }
+    if (importing) get('filter').focus();
+  } catch (error) { showError(error); }
+  finally {
+    loading = false;
+    get('workbook').disabled = false;
+    get('workbook').value = '';
+    updateStart();
+  }
 });
 get('filter').addEventListener('input', showSelection);
 get('select-visible').addEventListener('click', () => {
@@ -232,26 +344,71 @@ get('export').addEventListener('click', async () => {
   try {
     const reviewedRun = await request('export-run');
     download(new Blob([JSON.stringify(reviewedRun, null, 2)], { type: 'application/json' }), `360-plus-qa-${reviewedRun.id}.json`);
-  } catch (error) { get('message').textContent = error.message; }
+  } catch (error) { showError(error); }
 });
-for (const command of await chrome.commands.getAll()) {
-  if (!command.description) continue;
-  const li = document.createElement('li');
-  li.textContent = `${command.shortcut || 'Unassigned'} · ${command.description}`;
-  get('shortcuts').append(li);
+function showShortcuts() {
+  const labels = {
+    'capture-evidence': 'Capture evidence for the current case',
+    'draft-pass': 'Mark the current case PASS as a draft',
+    'draft-fail': 'Mark the current case FAIL as a draft'
+  };
+  get('shortcuts').replaceChildren(...commands.filter(command => labels[command.name]).map(command => {
+    const item = document.createElement('li');
+    item.textContent = `${command.shortcut || t('Unassigned')} · ${t(labels[command.name])}`;
+    return item;
+  }));
 }
+function applyLanguage(value) {
+  language = normalizeLanguage(value);
+  document.documentElement.lang = language;
+  get('language').value = language;
+  translateMarkup(document, language);
+  showHome();
+  showSelection();
+  showResults();
+  showPreviousRuns();
+  showShortcuts();
+  updateExport();
+  if (run && !run.evidence.length) get('evidence-items').textContent = t('No screenshots captured.');
+  for (const node of document.querySelectorAll('[data-evidence-preview]')) evidenceLabels.get(node)?.();
+  get('message').textContent = statusText();
+}
+const languageSelect = get('language');
+let preferenceChanged = false;
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes[languageKey]) return;
+  preferenceChanged = true;
+  applyLanguage(changes[languageKey].newValue);
+});
+languageSelect.addEventListener('change', async () => {
+  const next = languageSelect.value;
+  languageSelect.disabled = true;
+  try {
+    await chrome.storage.local.set({ [languageKey]: next });
+    if (language !== next) applyLanguage(next);
+  } catch {
+    languageSelect.value = language;
+    showStatus('Could not save the language preference. Try again.');
+  } finally { languageSelect.disabled = false; }
+});
+showStatus('Loading QA Runner…');
+const preference = await chrome.storage.local.get(languageKey).catch(() => ({}));
+if (!preferenceChanged) applyLanguage(preference[languageKey]);
+languageSelect.disabled = false;
+commands = await chrome.commands.getAll().catch(() => []);
+showShortcuts();
 try {
   const [currentRun, check, history] = await Promise.all([request('get-run'), request('get-capture-check'), request('get-previous-runs')]);
   run = currentRun;
   previous = history;
   runLoaded = true;
-  showRun();
-  updateStart();
-  showPreviousRuns();
   if (check) {
     const details = get('capture-check');
     details.hidden = false;
     evidenceReview(check, details, true);
   }
+  showRun();
+  showPreviousRuns();
+  showStatus('');
 }
-catch (error) { get('message').textContent = error.message; }
+catch (error) { showError(error); }
