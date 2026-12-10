@@ -16,9 +16,11 @@
     .bar-step,.bar-title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .bar-step { font-weight:700; }
     .bar-title { grid-column:1 / -1; color:var(--muted); font-size:12px; }
-    .qa-root:not(.completed) .step-copy { flex:0 1 auto; }
-    .qa-root:not(.completed) .bar-step { font-size:17px; line-height:20px; }
-    .qa-root:not(.completed) .bar-title { font-size:13px; line-height:15px; }
+    .qa-root:not(.completed) .strip { padding:6px 10px; }
+    .qa-root:not(.completed) .counter { font-size:13px; }
+    .qa-root:not(.completed) [data-step-count] { color:var(--accent); }
+    .qa-root:not(.completed) .bar-step { font-size:20px; line-height:23px; }
+    .qa-root:not(.completed) .bar-title { font-size:14px; line-height:19px; }
     .strip-actions { display:flex; flex:none; align-items:center; gap:4px; }
     .strip-actions button { min-height:28px; }
     .strip-actions [data-back],.strip-actions [data-overflow-toggle] { min-width:28px; font-size:16px; line-height:1; }
@@ -32,6 +34,13 @@
     button:enabled:hover { filter:brightness(.92); }
     button:disabled { opacity:.55; cursor:default; }
     .primary { --button-fill:#07594c; }
+    .qa-root:not(.completed) .strip-actions { gap:5px; }
+    .qa-root:not(.completed) :is([data-back],[data-next],[data-result],[data-overflow-toggle]) { min-height:36px; font-size:14px; white-space:nowrap; }
+    .qa-root:not(.completed) :is([data-back],[data-overflow-toggle]) { min-width:34px; font-size:19px; }
+    .qa-root:not(.completed) :is([data-back],[data-result]) { background:var(--paper); color:var(--ink); border:1px solid var(--line); }
+    .qa-root:not(.completed) [data-result][aria-expanded=true] { border-color:var(--accent); box-shadow:none; }
+    .next-arrow { margin-inline-start:6px; }
+    .finish-label ~ .next-arrow, .compact .next-arrow { display:none; }
     [data-verdict="PASS"] { --button-fill:#16803c; }
     [data-verdict="FAIL"] { --button-fill:#c73532; }
     [data-verdict="NOT TESTED"] { --button-fill:#4f6477; }
@@ -84,10 +93,11 @@
     [role=alert] { color:light-dark(#9b2540,#ffaec0); }
     .compact .identity { display:none; }
     .compact .strip { gap:5px; padding-inline:5px; }
-    .compact:not(.completed) .bar-step { grid-area:1 / 1 / 2 / -1; font-size:16px; }
+    .compact:not(.completed) .strip { padding-inline:6px; }
+    .compact:not(.completed) .bar-step { grid-area:1 / 1 / 2 / -1; }
     .compact .step-copy .counter { grid-area:2 / 1; }
     .compact:not(.completed) .bar-title { grid-area:2 / 2; }
-    .compact .strip-actions { gap:2px; }
+    .qa-root.compact .strip-actions { gap:3px; }
     .compact [data-next] .finish-label { display:none; }
     .qa-root:not(.compact) .finish-icon { display:none; }
     @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} .panel {max-height:55vh} }
@@ -105,7 +115,7 @@
       </div>
       <div class="strip-actions">
         <button type="button" data-back data-i18n-aria-label="Previous QA step">‹</button>
-        <button type="button" class="primary" data-next><span data-next-label></span><span class="finish-icon" data-finish-icon aria-hidden="true" hidden>✓</span></button>
+        <button type="button" class="primary" data-next><span data-next-label></span><span class="next-arrow" aria-hidden="true">→</span><span class="finish-icon" data-finish-icon aria-hidden="true" hidden>✓</span></button>
         <button type="button" data-result aria-expanded="false" aria-controls="qa-horizontal-result"></button>
         <div class="strip-overflow">
           <button type="button" data-overflow-toggle data-i18n-aria-label="More QA actions" aria-expanded="false" aria-controls="qa-strip-actions">…</button>
@@ -264,6 +274,7 @@
       if (next !== host) toolbar.after(host);
     } else if (host.parentElement !== document.documentElement) document.documentElement.append(host);
     frame.classList.toggle('floating', !docked);
+    return docked ? toolbar : null;
   }
   function layout() {
     const show = hasRunnerContext() && !nativeSearch && !capture && !inFullscreen();
@@ -277,12 +288,14 @@
     const available = stripBounds(anchor, rect);
     if (!available) { hideRunner(); return; }
     const finished = completed();
-    const width = Math.min(available.width, Math.max(rect.width, finished ? 530 : 620));
+    const width = Math.min(available.width, Math.max(rect.width, finished ? 530 : 760));
     const center = rect.left + rect.width / 2;
     const left = Math.max(available.left, Math.min(center - width / 2, available.left + available.width - width));
-    mountShelf(anchor);
-    const height = Math.max(rect.height, finished ? 36 : 42);
+    const toolbar = mountShelf(anchor);
+    const height = Math.max(rect.height, finished ? 36 : 58);
     const top = Math.max(0, rect.top + (rect.height - height) / 2);
+    const overhang = toolbar && !finished ? Math.max(0, top + height - toolbar.getBoundingClientRect().bottom) : 0;
+    frame.style.paddingTop = `${overhang}px`;
     frame.style.setProperty('--strip-left', `${left}px`);
     frame.style.setProperty('--strip-top', `${top}px`);
     frame.style.setProperty('--strip-width', `${width}px`);
