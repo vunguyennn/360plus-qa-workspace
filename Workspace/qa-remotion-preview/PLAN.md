@@ -156,4 +156,18 @@ Composition `QATraining` minh họa Project ChatGPT, rule test case, Spec Pack, 
 ### Kịch bản duyệt 09-12 · Bản hình minh họa
 Composition `QAApproved`, dữ liệu kịch bản và shot list `src/approved-story.js`, khung tự vẽ `src/qa-approved.jsx`. 12 phân đoạn, 41 nhịp: 00:00 giới thiệu; 00:20 rà case; 00:43 Project/rule/Spec Pack; 01:06 QA review, hỏi BA; 01:31 lợi ích; 01:44 giới thiệu training; 02:09 học/thực hành/quiz; 02:36 quiz Download/gợi ý học tiếp; 03:05 review tuần 1; 03:34 tuần 2; 04:05 tuần 3; 04:33 đo thử nghiệm. Giao diện ChatGPT/Excel/Collects đều do mã tự vẽ, dữ liệu minh họa. Render `npx remotion render src/index.jsx QAApproved out/qa-approved-picture-v2.mp4 --codec=h264 --muted`, rồi `./export-approved-preview.ps1` ghép nhạc và hiệu ứng. Bản hình có phụ đề toàn bộ script, chưa có giọng mới; không dùng lời cũ vì không khớp nội dung. Cần thu lời HoaiMy rồi căn lại thời lượng phụ đề theo file thu.
 
+### Hoài My V3 · Onboarding và review cuối kỳ
+
+`training-hoaimy-v3.md` chứa lời dẫn và `training-v3-scenes.json` liên kết từng nhóm câu với cảnh. Edge TTS dùng `vi-VN-HoaiMyNeural` với rate `-10%`. Timestamp từng từ từ Edge TTS được dùng cho cả phụ đề trên hình và file SRT. Danh sách cảnh dùng đoạn quay thật `public/academy-collects.mp4` từ QA Academy và đồ họa cho quy trình review. Nhạc lấy từ `../thu_video_media/music.wav`. Giữ các tệp quay và nhạc để tái tạo bản dựng. Có thể dùng cache thu âm hoặc thu lại khi có quyền gửi lời dẫn.
+
+Chạy từ `Workspace/qa-remotion-preview` với Python có `edge_tts` và FFmpeg tại `../thu_video_deps`. Chạy `python build-training-v3.py --cached-only` để dùng lại bản thu tại `out/hoaimy-v3`. Chạy cùng lệnh bỏ `--cached-only` để thu lại qua Edge TTS khi có quyền gửi lời dẫn. Sau đó chạy:
+
+```powershell
+node node_modules/@remotion/cli/remotion-cli.js render src/training-v3.jsx QATrainingV3 out/hoaimy-v3/picture.mp4 --props=out/hoaimy-v3/timing.json --concurrency=4 --codec=h264 --x264-preset=veryfast --crf=19 --muted
+./export-training-v3.ps1
+```
+
+Đích xuất là `Reports/360Plus_QA_AI_Training_HoaiMy_V3.mp4` và `.srt`. Timeline lời dẫn có 39 cảnh và 56 đoạn phụ đề ở 24 fps, dài 335,250 giây. Các mốc tính theo bản thu gồm Collects (02:44), bắt đầu tuần 3 (03:20), bắt đầu review tuần 8 (04:18), agenda (04:37) và đề xuất Pass/Fail (05:06). Giấy phép Remotion trong `node_modules/remotion/LICENSE.md` phân điều kiện theo loại và quy mô tổ chức. Trạng thái giấy phép của team chưa được xác minh.
+
+Đã giải mã toàn bộ bản xuất và xác nhận 8.046 khung H.264 ở 1280 × 720 cùng luồng AAC dài 335,250 giây. SRT trùng toàn bộ 56 cue của timeline đã dựng. Đã đối chiếu các cue với waveform lời dẫn và xem sáu khung xuất đại diện. Chưa nghe rà phát âm thủ công.
 

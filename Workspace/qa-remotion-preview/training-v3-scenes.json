@@ -1,0 +1,59 @@
+[
+  [
+    [0, "Hai việc đội QA cần làm", "Cập nhật test case", "Onboarding QA mới"],
+    [2, "Hai cách dùng AI", "Test case có nguồn", "QA Academy · 2 tháng"]
+  ],
+  [
+    [0, "Project cho Alert Center", "Project Instructions", "Quy chuẩn viết test case"],
+    [1, "Spec Pack", "Yêu cầu đã duyệt", "Giao diện · Quy tắc · Phạm vi ảnh hưởng"],
+    [2, "AI soạn bản nháp", "Steps · Expected Result", "Nguồn đối chiếu"],
+    [3, "QA review", "AC áp dụng cho build", "Coverage · Steps · Bàn giao automation"]
+  ],
+  [
+    [0, "Hủy trước khi lưu", "Giá trị nào được giữ?", "Đối chiếu yêu cầu đã duyệt"],
+    [1, "Câu trả lời của AI", "Needs Confirmation", "Nêu điều cần QA Lead hoặc PM xác nhận"],
+    [2, "Knowledge Gaps", "NEEDS_CLARIFICATION", "Để mở Expected Result"],
+    [3, "Đối chiếu nguồn", "Giữ lại điểm mâu thuẫn", "Tài liệu cũ · Yêu cầu đang áp dụng"],
+    [4, "Sau khi được xác nhận", "Cập nhật Expected Result và nguồn", "Checklist và bug cũ giúp mở rộng coverage"]
+  ],
+  [
+    [0, "360 Plus QA Academy", "Project Instructions · AI Mentor", "Knowledge Hub · Nguồn và phiên bản"],
+    [1, "Kiểm tra trước khi chia sẻ", "Danh sách nguồn", "Dẫn đúng file và mục"],
+    [4, "Kiểm tra cách AI phản hồi", "Nêu phần thiếu AC", "Đợi người học rồi mới chấm quiz"]
+  ],
+  [
+    [0, "Chuẩn bị trước định hướng", "Đọc company handbook", "Ghi câu hỏi cho PM"],
+    [1, "Gặp PM · 45–60 phút", "Dự án và task mẫu", "Nhận việc → Test → Báo bug → Retest"],
+    [2, "Sau buổi định hướng", "Dự án · QA Lead · Task đầu tiên", "Theo dõi tiến độ · Báo blocker"]
+  ],
+  [
+    [0, "Bắt đầu từ nền tảng", "Navigation · Workspace · Roles", "Module được giao"],
+    [1, "Hỏi AI Mentor về Collects", "Tìm ảnh đã thu thập", "Đối chiếu tài liệu · Thử trên QA", "academy-collects.mp4"],
+    [2, "Quiz về quyền Download", "Hai tài khoản · Hai kết quả", "Role · Permission · Project"],
+    [3, "Demo workflow cho QA Lead", "Các bước và điều kiện chạy", "Vai trò và quyền cần có"],
+    [4, "Câu hỏi phát sinh khi làm task", "Comment trên work item", "Tag QA Lead hoặc PM"],
+    [5, "Câu hỏi khi tự học", "Kênh onboarding", "Ghi lại điểm cần xác nhận"]
+  ],
+  [
+    [0, "Tuần 3 · Đọc task và bug", "Task · AC và phạm vi test", "Bug · Môi trường, repro, Expected và Actual"],
+    [3, "Tuần 4 · Viết test case", "Feedback giữa kỳ · 20–30 phút", "Áp dụng 2–3 góp ý vào task kế tiếp"],
+    [5, "Tuần 5 · Thực thi test", "Build · Kết quả · Evidence", "Lý do của case bị block"],
+    [7, "Tuần 6 · Báo bug và retest", "Lead review trước khi đăng", "Retest và cập nhật trạng thái"],
+    [9, "Tuần 7 · Phụ trách một task nhỏ", "Test và cập nhật tiến độ", "Báo blocker · Tổng hợp rủi ro"]
+  ],
+  [
+    [0, "Tuần 8 · Review thử việc", "Gặp trực tiếp QA Lead và PM", "Gửi nội dung, tiêu chí trước 2–3 ngày làm việc"],
+    [1, "Chuẩn bị task và evidence", "AC · Test case · Kết quả chạy", "Ví dụ đã áp dụng góp ý tuần 4"],
+    [3, "Buổi review · Khoảng 35 phút", "10′ QA mới · 15′ QA Lead", "10′ PM"],
+    [4, "10 phút · QA mới", "Tóm tắt task và case ưu tiên", "Kết quả · Điểm còn vướng"],
+    [5, "15 phút · QA Lead", "Chọn case theo rủi ro", "Evidence · Bug report · Retest"],
+    [6, "10 phút · PM", "Cập nhật tiến độ · Báo blocker", "Đổi ưu tiên · Áp dụng feedback"],
+    [7, "Quiz để tự ôn", "Bộ 30 câu", "25/30 là mốc tham khảo nếu áp dụng"],
+    [9, "Đề xuất Pass hoặc Fail", "Căn cứ từ task và evidence", "Nếu chưa đạt, ghi tiêu chí và ví dụ"]
+  ],
+  [
+    [0, "Thẩm quyền chốt kết quả", "PM và QA Lead xác nhận trước", "Theo quy trình công ty"],
+    [1, "Biên bản review", "Ngày · Người tham gia · Task và evidence", "Nhận xét · Kết quả và lý do"],
+    [2, "Thử nghiệm và đo kết quả", "Coverage của một nhóm tính năng", "Khả năng tự phụ trách task"]
+  ]
+]
