@@ -32,7 +32,7 @@
     <form class="panel" hidden aria-label="QA result">
       <p data-title></p><p data-data hidden></p><p data-expected></p>
       <label>Actual Result <textarea rows="3" maxlength="4000"></textarea></label>
-      <label>Status <select><option value="">Choose status</option><option>PASS</option><option>FAIL</option><option>BLOCKED</option><option>NOT TESTED</option></select></label>
+      <label>Status <select><option>PASS</option><option>FAIL</option><option>NOT TESTED</option></select></label>
       <p data-evidence></p><p role="alert" hidden></p>
       <div class="actions"><button type="button" data-capture>Capture evidence</button><button type="submit">Save and advance</button><button type="button" data-close>Close</button></div>
     </form>`;
@@ -44,7 +44,6 @@
   const status = find('select');
   let run;
   let caseId;
-  let anchor;
   let nativeSearch = false;
   let fallbackSearch = false;
   let polling = false;
@@ -63,18 +62,35 @@
     }
     return null;
   }
+  function stripBounds(search) {
+    const centerY = search.top + search.height / 2;
+    const onHeaderRow = rect => rect.width > 0 && rect.top <= centerY && rect.bottom >= centerY;
+    const logo = [...document.querySelectorAll('img[alt="Logo"]')]
+      .map(element => element.getBoundingClientRect())
+      .find(rect => onHeaderRow(rect) && rect.right <= search.left);
+    const fullscreen = [...document.querySelectorAll('button[aria-label="Fullscreen"], button[aria-label="Exit Fullscreen"]')]
+      .map(element => element.getBoundingClientRect())
+      .filter(rect => onHeaderRow(rect) && rect.left >= search.right)
+      .sort((a, b) => a.left - b.left)[0];
+    if (!logo || !fullscreen) return search;
+    const gap = 12;
+    const left = logo.right + gap;
+    const right = fullscreen.left - gap;
+    if (left > search.left || right < search.right) return search;
+    return { left, width: right - left };
+  }
   function layout() {
     const show = current() && !nativeSearch && !document.fullscreenElement && !document.webkitFullscreenElement;
     if (!show) { host.style.display = 'none'; return; }
-    anchor = searchAnchor();
-    const rect = anchor?.getBoundingClientRect();
+    const rect = searchAnchor()?.getBoundingClientRect();
     if (!rect || rect.height < 18 || rect.height > 75 || rect.width < 210 || rect.width > innerWidth * .9 || rect.top < 0 || rect.top > 100) {
       host.style.display = 'none';
       return;
     }
-    host.style.left = `${rect.left}px`;
+    const strip = stripBounds(rect);
+    host.style.left = `${strip.left}px`;
     host.style.top = `${rect.top}px`;
-    host.style.width = `${rect.width}px`;
+    host.style.width = `${strip.width}px`;
     host.style.height = `${rect.height}px`;
     host.style.display = 'block';
   }
