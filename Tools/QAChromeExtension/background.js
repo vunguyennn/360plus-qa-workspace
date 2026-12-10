@@ -6,6 +6,18 @@ const runKey = runId => `run:${runId}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
 
+function setDraftVerdict(run, status) {
+  const draft = run.draft;
+  draft.status = status;
+  if (status === 'PASS' && !draft.actual?.trim()) {
+    draft.actual = current(run).expected;
+    draft.actualFromExpected = true;
+  } else if (status !== 'PASS' && draft.actualFromExpected) {
+    draft.actual = '';
+    delete draft.actualFromExpected;
+  }
+}
+
 function qaTab(tab) {
   if (!Number.isInteger(tab?.id) || !tab.url || new URL(tab.url).origin !== qaOrigin) throw new Error('Open the signed-in 360 Plus QA tab first.');
   return tab;
@@ -63,7 +75,13 @@ async function handle(message, sender) {
   const tab = qaTab(sender.tab ?? await chrome.tabs.get(message.tabId));
   return exclusive(tab.id, async () => {
     const run = await load(tab.id);
-    if (message.type === 'get-run') return publicRun(run);
+    if (message.type === 'get-run') {
+      if (current(run) && run.draft.status === 'PASS' && run.draft.actual === undefined) {
+        setDraftVerdict(run, 'PASS');
+        return publish(tab.id, run);
+      }
+      return publicRun(run);
+    }
     if (message.type === 'get-capture-check') {
       const key = diagnosticKey(tab.id);
       return (await chrome.storage.local.get(key))[key] ?? null;
@@ -82,15 +100,20 @@ async function handle(message, sender) {
       if (run.step !== message.from) throw new Error('The current step changed.');
       run.step = Math.min(activeCase.steps.length, Math.max(0, run.step + (message.back ? -1 : 1)));
     } else if (message.type === 'draft') {
-      if (typeof message.actual === 'string') run.draft.actual = message.actual.slice(0, 4000);
-      if (verdicts.includes(message.status) || message.status === '') run.draft.status = message.status;
+      if (typeof message.actual === 'string' && (message.status === undefined || message.actual !== (run.draft.actual ?? ''))) {
+        run.draft.actual = message.actual.slice(0, 4000);
+        delete run.draft.actualFromExpected;
+      }
+      if (verdicts.includes(message.status) || message.status === '') setDraftVerdict(run, message.status);
     } else if (message.type === 'save') {
-      const actual = typeof message.actual === 'string' ? message.actual.trim().slice(0, 4000) : '';
+      const copied = message.status === 'PASS' && run.draft.actualFromExpected && message.actual === run.draft.actual;
+      let actual = typeof message.actual === 'string' ? message.actual.trim().slice(0, 4000) : '';
+      if (copied) actual = run.draft.actual;
       const evidence = run.evidence.filter(item => item.caseId === activeCase.id).map(item => item.id);
       if (!actual || !verdicts.includes(message.status)) throw new Error('Enter Actual Result and choose a status.');
       if (['PASS', 'FAIL'].includes(message.status) && run.step < activeCase.steps.length) throw new Error('Finish the case steps before saving PASS or FAIL.');
       if (message.status === 'FAIL' && !evidence.length) throw new Error('Capture evidence before saving FAIL.');
-      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, at: new Date().toISOString() });
+      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, ...(copied ? { actualSource: 'Expected Result' } : {}), at: new Date().toISOString() });
       run.index++;
       run.step = 0;
       run.draft = {};
@@ -117,7 +140,7 @@ chrome.commands.onCommand.addListener((command, candidate) => {
       }
       else {
         if (!current(run)) return;
-        run.draft.status = command === 'draft-pass' ? 'PASS' : 'FAIL';
+        setDraftVerdict(run, command === 'draft-pass' ? 'PASS' : 'FAIL');
         await publish(tab.id, run);
       }
       await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#166451' });

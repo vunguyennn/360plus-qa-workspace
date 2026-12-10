@@ -162,7 +162,13 @@
     clearTimeout(draftTimer);
     draftTimer = setTimeout(() => invoke('draft', { actual: actual.value }), 280);
   });
-  status.addEventListener('change', () => invoke('draft', { status: status.value }));
+  status.addEventListener('change', async () => {
+    clearTimeout(draftTimer);
+    const save = form.querySelector('button[type="submit"]');
+    save.disabled = status.disabled = true;
+    try { await invoke('draft', { status: status.value, actual: actual.value }); }
+    finally { save.disabled = status.disabled = false; }
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     clearTimeout(draftTimer);
