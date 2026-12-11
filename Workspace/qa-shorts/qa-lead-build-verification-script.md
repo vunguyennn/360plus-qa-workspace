@@ -4,7 +4,7 @@
 
 Phát nguyên bản đã duyệt. Câu chuyện kết ở chỗ BA xác nhận hành vi và QA có một test case đủ rõ để chạy và kiểm chứng.
 
-**Phần 2 · QA xác minh build với Codex (~9–12 phút, gồm đoạn nối)**
+**Phần 2 · QA xác minh build với Codex (~10–13 phút, gồm đoạn nối)**
 
 Ví dụ phần này là một task về Broadcast Event. Hội thoại, giờ chạy và kết quả build là minh họa. Tên các build trong cảnh là Build A và Build B.
 
@@ -42,7 +42,7 @@ Codex đọc tới chữ “tương lai” và ghi thêm một điều người 
 
 **Lời dẫn**
 
-Codex rà những chỗ còn thiếu hoặc mô tả chưa khớp giữa các nguồn. Chẳng hạn, tài liệu nói giờ gửi phải ở tương lai, còn ranh giới ngay sát giờ hiện tại chưa được mô tả đủ để viết kỳ vọng cụ thể. QA nhờ BA làm rõ cách xử lý khi người dùng chọn đúng phút hiện tại. Trong lúc chờ, Codex chuẩn bị các case có kỳ vọng rõ bằng cách chọn giờ cách xa mốc hiện tại.
+Codex rà những chỗ còn thiếu hoặc mô tả chưa khớp giữa các nguồn. Nếu hai tài liệu đưa ra hai cách xử lý khác nhau, Codex dẫn cả hai đoạn vào câu hỏi để BA xác nhận quy tắc áp dụng. Chẳng hạn, tài liệu nói giờ gửi phải ở tương lai, còn ranh giới ngay sát giờ hiện tại chưa được mô tả đủ để viết kỳ vọng cụ thể. QA nhờ BA làm rõ cách xử lý khi người dùng chọn đúng phút hiện tại. Trong lúc chờ, Codex chuẩn bị các case có kỳ vọng rõ bằng cách chọn giờ cách xa mốc hiện tại.
 
 Giả sử form hiển thị 14 giờ nhưng đồng hồ đã là 14 giờ 00 phút 20 giây. Nếu người dùng chọn đúng 14 giờ, giao diện phải xử lý theo phút hiển thị hay theo thời điểm thực? QA để câu hỏi đó trong task để BA trả lời. Còn với 13 giờ 30 và 14 giờ 30, khoảng cách đủ lớn để kiểm tra hai phía của mốc hiện tại ngay trong lượt chạy này.
 
@@ -54,6 +54,8 @@ Giả sử form hiển thị 14 giờ nhưng đồng hồ đã là 14 giờ 00 p
 
 Codex đối chiếu yêu cầu với bộ case Broadcast Event hiện có. QA ưu tiên kiểm tra giờ đã qua và giờ hợp lệ trong tương lai. Cùng biểu mẫu đó có Save as Draft, nên QA chọn thêm một case regression để xác nhận vẫn lưu nháp được khi chưa nhập ngày giờ. Nhóm này cho phép QA phản hồi sớm về phần thay đổi của build.
 
+Trong workbook minh họa, case giờ đã qua chỉ kiểm kết quả ở cuối luồng. Codex đánh dấu một điểm còn thiếu trong coverage. Sau khi nhập giờ đã qua, thông báo có xuất hiện ngay tại trường ngày giờ không? QA đưa điểm kiểm tra này vào nhóm ưu tiên vì đó là hành vi người dùng cần thấy trên build mới.
+
 QA giải thích vì sao cần cả ba case. Nếu form nhận giờ đã qua mà không báo lỗi, người dùng thiếu phản hồi tại bước nhập. Nếu form báo lỗi cả với giờ hợp lệ, người dùng có thể bị chặn ngay ở luồng chính. Còn nếu quy tắc mới vô tình áp dụng cả cho bản nháp, người dùng đang soạn dở có thể mất cách lưu công việc để quay lại sau.
 
 *Hình ảnh — Hiện ba case ưu tiên gồm giờ đã qua, giờ tương lai và lưu nháp chưa có ngày giờ. Đánh dấu trường hợp sát giờ hiện tại là “Chờ BA”.*
@@ -62,7 +64,7 @@ QA giải thích vì sao cần cả ba case. Nếu form nhận giờ đã qua m�
 
 **Lời dẫn**
 
-Codex dùng template của QA Team để soạn bộ case cho lần xác minh. Ví dụ, nếu đồng hồ QA đang là 14 giờ theo múi giờ của tài khoản, case giờ đã qua nhập 13 giờ 30 và chờ thấy lỗi “Scheduled date and time must be in the future”. Case giờ hợp lệ nhập 14 giờ 30 và kiểm tra giao diện chấp nhận giá trị. Case lưu nháp chọn Schedule for Later, để trống giờ, bấm Save as Draft rồi mở lại để kiểm tra bản nháp.
+Codex dùng template và quy chuẩn chung của QA Team để soạn bộ case cho lần xác minh. Mỗi case ghi điều kiện đầu vào, dữ liệu, bước thao tác, kết quả mong đợi và nguồn của kỳ vọng. Ví dụ, nếu đồng hồ QA đang là 14 giờ theo múi giờ của tài khoản, case giờ đã qua nhập 13 giờ 30 và chờ thấy lỗi “Scheduled date and time must be in the future”. Case giờ hợp lệ nhập 14 giờ 30 và kiểm tra giao diện chấp nhận giá trị. Case lưu nháp chọn Schedule for Later, để trống giờ, bấm Save as Draft rồi mở lại để kiểm tra bản nháp.
 
 Khi nhìn qua workbook, QA thấy mỗi case có một điểm kết luận riêng. Với giờ đã qua, nhìn vào thông báo ngay tại trường ngày giờ. Với giờ tương lai, xác nhận form chấp nhận giá trị. Với lưu nháp, tìm lại đúng event và mở nó ra. Cùng một form, nhưng QA sẽ cần ba loại kết quả để trả lời ba câu hỏi khác nhau.
 
@@ -72,7 +74,7 @@ Khi nhìn qua workbook, QA thấy mỗi case có một điểm kết luận riê
 
 **Lời dẫn**
 
-QA rà nhanh nhóm ưu tiên. Đồng hồ tham chiếu và múi giờ có khớp tài khoản test không? Dữ liệu Broadcast Event nào dùng cho mỗi case? Bằng chứng cần chụp ở bước nào? QA duyệt phạm vi kiểm tra xác thực ngày giờ và lưu nháp trên môi trường QA. Case giờ tương lai dừng ở bước xác thực giá trị trên form.
+QA rà nhanh nhóm ưu tiên theo bốn mục. Phạm vi kiểm thử, các bước, dữ liệu test và kết quả mong đợi. Đồng hồ tham chiếu và múi giờ có khớp tài khoản test không? Dữ liệu Broadcast Event nào dùng cho mỗi case? Bằng chứng cần chụp ở bước nào? QA duyệt phạm vi kiểm tra xác thực ngày giờ và lưu nháp trên môi trường QA. Case giờ tương lai dừng ở bước xác thực giá trị trên form.
 
 Trước khi chạy, QA chốt với Codex. “Báo cáo giúp mình giờ trên form, giờ tham chiếu và kết quả trong cùng một dòng. Nếu thấy sai, cho mình ảnh tại đúng bước đó.” Đến lúc nhận báo cáo, QA có thể mở thẳng bằng chứng và kiểm tra lại tình huống.
 
@@ -108,7 +110,7 @@ Khi mở báo cáo, QA thấy ngay dòng cần xem trước. Trên cùng một d
 
 **Lời dẫn**
 
-Codex đưa các điểm bất thường vào phần cần QA xác minh và soạn nháp Bug Report khi có đủ bước tái hiện. QA chọn từng phát hiện, kiểm tra điều kiện chạy và đối chiếu với yêu cầu.
+Codex đưa các điểm bất thường vào phần cần QA xác minh và soạn nháp Bug Report khi có đủ bước tái hiện. Bản nháp ghi build, múi giờ, bước nhập, thông báo mong đợi, kết quả thực tế và ảnh tại thời điểm chạy. QA chọn từng phát hiện, kiểm tra điều kiện chạy và đối chiếu với yêu cầu.
 
 Với phát hiện về giờ đã qua, QA kiểm tra múi giờ, nhập lại một thời điểm trong quá khứ và đối chiếu với quy tắc xác thực. Nếu vẫn thiếu thông báo lỗi, QA xác nhận bug và kiểm tra ticket trùng.
 
@@ -138,7 +140,7 @@ Khi dev gửi bản sửa, Codex ghi nhận build mới và chọn một thời 
 
 QA dùng báo cáo để phản hồi task trong ngày. Báo cáo nêu build đã kiểm tra, nhóm case đã chạy, phát hiện đã được QA xác minh và các mục còn chờ. Khi có build sửa, QA bổ sung kết quả retest bên cạnh lần chạy ban đầu. Bộ case, nguồn xác nhận, ticket và bằng chứng được lưu lại để lần sau team có thể bắt đầu từ những gì đã biết.
 
-Nhìn lại báo cáo, người đọc có thể theo dõi từng mốc. Trên Build A, QA xác nhận thiếu thông báo khi nhập giờ đã qua. Trên Build B, QA xác nhận thông báo đã hiện và hai luồng liên quan vẫn qua kiểm tra. Câu hỏi về đúng phút hiện tại vẫn dành cho BA. Khi có câu trả lời, team cập nhật kỳ vọng vào case ranh giới và dùng lại ở lượt chạy sau.
+Nhìn lại báo cáo, người đọc có thể theo dõi từng mốc. Trên Build A, QA xác nhận thiếu thông báo khi nhập giờ đã qua. Trên Build B, QA xác nhận thông báo đã hiện và hai luồng liên quan vẫn qua kiểm tra. QA cập nhật case giờ đã qua trong workbook với điểm kiểm tra thông báo ngay tại bước nhập. Câu hỏi về đúng phút hiện tại vẫn dành cho BA. Khi có câu trả lời, team cập nhật kỳ vọng vào case ranh giới. Khi release tiếp theo thay đổi form Schedule, QA có thể lấy bộ case này ra chạy lại.
 
 *Hình ảnh — Một bản tóm tắt theo build có phạm vi đã kiểm tra, kết luận của QA và các mục cần theo dõi.*
 
