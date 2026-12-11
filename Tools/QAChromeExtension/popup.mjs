@@ -96,7 +96,6 @@ function updateStart() {
   get('choose').disabled = loading || switching;
   get('choose').textContent = t(cases.length ? 'Change workbook' : 'Choose workbook');
   get('import-title').textContent = t(cases.length ? 'Choose test cases' : 'Import workbook');
-  get('back').disabled = switching;
   get('filter-row').hidden = !cases.length;
   get('workbook-detail').hidden = !cases.length;
   get('workbook-name').textContent = workbook;
@@ -320,13 +319,6 @@ get('continue').addEventListener('click', async () => {
   finally { switching = false; showHome(); }
 });
 get('open-import').addEventListener('click', () => get('workbook').click());
-get('back').addEventListener('click', () => {
-  importing = false;
-  priorityMenu.open = false;
-  showStatus('');
-  showHome();
-  get(activeCase() ? 'continue' : 'open-import').focus();
-});
 get('choose').addEventListener('click', () => get('workbook').click());
 get('workbook').addEventListener('change', async event => {
   const file = event.target.files[0];

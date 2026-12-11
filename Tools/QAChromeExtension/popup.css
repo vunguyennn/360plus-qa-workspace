@@ -60,7 +60,7 @@ input[type=search] { display: block; width: 100%; margin-top: 4px; padding: 7px;
 #cases { max-height: 270px; overflow: auto; }
 .case { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; min-height: 44px; padding: 7px 4px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .case:has(input:checked) { background: var(--soft); }
-.case-title { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.case-title { display: block; font-size: 14px; font-weight: 400; line-height: 1.4; }
 .case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; margin-top: 2px; }
 .case-priority { padding: 0 5px; border-radius: 5px; background: var(--soft); font-weight: 650; }
 .case-priority[data-level=critical] { color: light-dark(#8b293b,#ffc5ce); background: light-dark(#fbe4e6,#54303a); }

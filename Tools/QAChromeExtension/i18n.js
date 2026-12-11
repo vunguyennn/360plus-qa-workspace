@@ -17,7 +17,6 @@
     'Excel workbook': 'Workbook Excel',
     'Choose workbook': 'Chọn workbook',
     'Change workbook': 'Đổi workbook',
-    'Back': 'Quay lại',
     'Choose test cases': 'Chọn ca kiểm thử',
     'Find cases': 'Tìm ca',
     'Priority': 'Priority',
