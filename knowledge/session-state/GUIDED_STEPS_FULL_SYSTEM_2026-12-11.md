@@ -1,6 +1,6 @@
 # Guided Steps full-system checkpoint
 
-Updated 2026-12-11 ICT. Status IN PROGRESS. The pilot and rollout are pending live verification.
+Updated 2026-12-11 ICT. Status IN PROGRESS. The Devices pilot workbook and import inventory are ready. Live verification awaits the shared Chrome tab.
 
 ## Resume here
 
@@ -18,7 +18,7 @@ Updated 2026-12-11 ICT. Status IN PROGRESS. The pilot and rollout are pending li
 | Chrome | The separate Chrome profile named `QA` did not have QA Runner. The user chose their existing Runner profile and requested browser-tab control only. |
 | Pilot case | `MANAGE-DEVICES-AUTO-006`, step 3 of 3, `Open filters and New Device`. Source [Manage Devices workbook](../../Test%20Cases/Manage_Devices_Automation_Test_Cases.xlsx). Built-in guidance expects `/aware/manage/devices` and `buttonLabel` → `New Device`. [Pilot mapping](../../Tools/QAChromeExtension/examples/manage-devices-pilot.json). |
 | Live verdicts | Arrow and Chrome restart persistence are **BLOCKED** pending the shared tab with the proper active case. The earlier blank page recovered in the separate QA profile. No correct live arrow was observed. |
-| Workbook rollout | Initial inventory found 36 tracked `.xlsx` files under `Test Cases`, of which 30 match `*Automation_Test_Cases.xlsx`. Six other files need import-eligibility checks. No workbook was updated in the previous passes and no rollout cases have been signed off. |
+| Workbook rollout | Audited all 36 tracked XLSX files with Runner's production parser and an offline XML DOM adapter. 34 imported locally, for 5,318 cases and 40,144 steps. Two single-column Markdown indices lack executable steps and standalone expected results. The Devices workbook now has 2 matching `Guided Steps` rows. Live module sign-off is pending. |
 | Test data and ADO | No synthetic records or ADO changes for this Guided Steps effort. No previous defect exclusion is recorded. Check relevant existing bugs before executing each new live batch. |
 
 ## Pilot Devices on the live QA site
@@ -30,6 +30,8 @@ Updated 2026-12-11 ICT. Status IN PROGRESS. The pilot and rollout are pending li
 | D3. Confirm profile persistence | Ask the user to exit Chrome completely, reopen the same Runner profile, return to Devices and choose **Continue current case** or reopen the same saved run. Check the newly shared tab and repeat D2. | Same saved run, case and step resume. The arrow and outline target **New Device** without importing the workbook or JSON again. Tab reload is a separate outcome. If reopening a new run is the only observable result, profile persistence remains unverified. |
 
 The built-in Devices hint proves guidance on input that matches the shipped pilot. To prove that an **imported** mapping survives, use the Devices workbook with an embedded `Guided Steps` row, confirm the popup reports the row matched, and verify the saved run was created from that workbook. Where the default hint could mask a lost mapping, add a separate persistence check with a workbook-only hint for a simple read-only control whose instruction has no automatic hint and whose case has no built-in hint. Record that hint visibly before and after a full Chrome restart on the same run.
+
+The updated Devices workbook includes two rows for **New Device** on `/aware/manage/devices`. Case `MANAGE-DEVICES-AUTO-006` step 3 matches the built-in hint. Case `MANAGE-DEVICES-AUTO-021` step 3 (`Open New Device > LBS tracker`) only gets this hint from the workbook. Queue both in the pilot run. For D3, first capture the resumed 006 step 3 and target geometry. Then inspect the 021 step 3 arrow in the same resumed run as the independent check of the imported mapping. Record the 021 arrow before restart in a separate baseline run if the Runner's sequential queue prevents viewing it and returning to active 006 in the pilot run. Leave the LBS tracker action open in the ledger until verified in its actual dialog state.
 
 ## Full-system rollout plan
 
@@ -48,4 +50,13 @@ Keep one ledger row per tested or pending action with `Workbook`, `Module`, `Cas
 
 Update this section at milestones only. Record the workbook and row ranges completed, source revision, separate Devices D1–D3 verdicts, verified route/control states, report or evidence paths, next workbook and first unchecked case-step. Run results remain local unless the user separately asks to publish test evidence or file a bug.
 
-**Next action:** Obtain the existing-Runner Devices tab at step 3 through @Chrome, verify D1 and D2, then have the user restart Chrome for D3. In parallel with any wait for the tab, build the workbook inventory and classify Devices actions from the team cache.
+### Batch 1. Local import inventory and Devices pilot preparation
+
+- Runner source `e750725`. Re-ran the existing extension suite and observed 20/20 passing. The restarted profile simulation ran locally. D1 (build, route, case, and target), D2 (arrow and outline), and D3 (full Chrome restart and imported mapping) are **BLOCKED** while the shared tab is pending. The pilot build and run identity still need to be read in the shared tab.
+- [Workbook import inventory](../../Reports/Guided_Steps_Rollout_20261211/Workbook_Import_Inventory.csv) covers all 36 files, including 4 non-Automation workbooks accepted and 2 rejected. `User test case.xlsx` and `map element test case.xlsx` are one-column Markdown indices. Their referenced spec files were not found among the tracked paths searched. Obtain executable source steps and expected results for these suites before treating them as Runner workbooks.
+- [Step review queue](../../Reports/Guided_Steps_Rollout_20261211/Step_Review_Queue.csv) records all 40,144 imported steps, with 24,961 flagged by a preliminary action heuristic and 1,986 having a Runner hint. These counts describe parser output and review candidates. Click eligibility, host, and QA control state still require review. The next workbook after Devices is `Sites_Grid_Automation_Test_Cases.xlsx`, starting at its first imported step in the queue.
+- [Devices action ledger](../../Reports/Guided_Steps_Rollout_20261211/Devices_Action_Ledger.csv) covers all 51 cases and 182 source steps. The offline review produced 214 provisional actions. Two pilot target actions are **BLOCKED** and the remaining 212 are **NOT TESTED**. Compound steps and alternatives require QA confirmation before editing the source steps.
+- [Devices workbook](../../Test%20Cases/Manage_Devices_Automation_Test_Cases.xlsx) locally imports with 51 cases, 182 steps, 2 matched guidance rows and 0 guidance issues. The original 10 worksheets and their XML package parts were preserved. Case `006` is on `Device List` row 7. Case `021` is on `Overview` row 5. Both mappings reuse the previously observed **New Device** button. Filter is a separate action within 006 step 3 and has no pilot mapping.
+- The read-only ADO query for Runner and Devices pilot defects timed out. No live defect exclusion has been confirmed. No QA records or ADO items were changed.
+
+**Next action:** Obtain the @Chrome Devices tab from the Runner profile after the user imports the updated workbook, queues `006` and `021`, and reaches `006` step 3/3. Check related bugs, record build and viewport, measure and capture the real arrow and outline on **New Device**, then verify the same run after the user restarts Chrome. Keep D3 open until the workbook-only mapping has also been observed in the resumed run. After the pilot, continue the Devices action ledger from `MANAGE-DEVICES-AUTO-001` step 2 action 1, then verify the subsequent modules against the step review queue.
