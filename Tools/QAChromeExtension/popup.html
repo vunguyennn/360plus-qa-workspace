@@ -51,6 +51,16 @@
       <button id="clear-selection" class="quiet-button" type="button" data-i18n="Clear selection"></button>
     </div>
     <div id="cases"></div>
+    <details id="guidance-import" hidden>
+      <summary data-i18n="Guided Steps configuration"></summary>
+      <input id="guidance-file" type="file" accept=".json,application/json" hidden>
+      <div class="review-actions">
+        <button id="choose-guidance" type="button" data-i18n="Import guidance JSON"></button>
+        <button id="clear-guidance" class="quiet-button" type="button" data-i18n="Clear guidance configuration" hidden></button>
+      </div>
+      <p class="muted" id="guidance-status" role="status"></p>
+      <ul class="muted" id="guidance-issues" hidden></ul>
+    </details>
     <div id="selection-footer" hidden>
       <span id="selection-count" class="muted" aria-live="polite"></span>
       <button class="primary" id="start" type="button" disabled></button>
@@ -73,5 +83,6 @@
   </footer>
 </main>
 <script src="i18n.js"></script>
+<script src="guided-steps.js"></script>
 <script type="module" src="popup.mjs"></script>
 </html>

@@ -50,8 +50,63 @@
   const projectPath = /^\/aware\/projects\/project\/\d+(?:\/|$)/;
   const projectListPath = /^\/aware\/manage\/projects\/?$/;
   const isPilot = id => id === case001 || id === case002 || id === case003;
+  const cleanPath = path => path.replace(/\/+$/, '') || '/';
+
+  function configuredStep(entry) {
+    if (!entry || typeof entry.instruction !== 'string' || !entry.instruction.trim() || entry.instruction.length > 1000 ||
+        typeof entry.path !== 'string' || entry.path.length > 240 || !/^\/aware(?:\/[A-Za-z0-9._~-]+)*\/?$/.test(entry.path) ||
+        entry.path.split('/').some(part => part === '.' || part === '..')) return;
+    const target = entry.target;
+    if (target?.kind === 'testId' && typeof target.value === 'string' && /^[A-Za-z0-9_.:-]{1,160}$/.test(target.value)) {
+      return { path: cleanPath(entry.path), visibleOnly: true, targets: [{ selector: `[data-testid="${target.value}"]` }] };
+    }
+    if (target?.kind === 'buttonLabel' && typeof target.value === 'string' && target.value.trim() && target.value.length <= 160) {
+      return { path: cleanPath(entry.path), visibleOnly: true, targets: [{ selector: 'button, [role="button"]', exactName: normalize(target.value) }] };
+    }
+  }
+
+  function readConfig(text, cases) {
+    let config;
+    try { config = JSON.parse(text); }
+    catch { throw new Error('Guidance file is not valid JSON.'); }
+    if (config?.version !== 1 || !Array.isArray(config.steps) || !config.steps.length || config.steps.length > 500) {
+      throw new Error('Use guidance version 1 with 1–500 steps.');
+    }
+    const casesById = new Map(cases.map(item => [item.id, item]));
+    const matches = new Map();
+    const issues = [];
+    for (const [row, entry] of config.steps.entries()) {
+      if (typeof entry?.caseId !== 'string' || !Number.isSafeInteger(entry.step) || entry.step < 1 || !configuredStep(entry)) {
+        issues.push({ row: row + 1, issue: 'Invalid case, step, path or target.' });
+        continue;
+      }
+      const item = casesById.get(entry.caseId);
+      if (!item || normalize(item.steps[entry.step - 1]) !== normalize(entry.instruction)) {
+        issues.push({ row: row + 1, issue: 'Case, step or instruction does not match the workbook.' });
+        continue;
+      }
+      const key = `${entry.caseId}:${entry.step}`;
+      if (!matches.has(key)) matches.set(key, []);
+      matches.get(key).push({ row: row + 1, entry });
+    }
+    const guidance = new Map();
+    for (const group of matches.values()) {
+      if (group.length > 1) {
+        for (const { row } of group) issues.push({ row, issue: 'Duplicate case and step. All duplicates were ignored.' });
+        continue;
+      }
+      const { entry } = group[0];
+      if (!guidance.has(entry.caseId)) guidance.set(entry.caseId, {});
+      guidance.get(entry.caseId)[entry.step - 1] = { instruction: normalize(entry.instruction), path: cleanPath(entry.path),
+        target: { kind: entry.target.kind, value: entry.target.value } };
+    }
+    return { guidance, issues: issues.sort((a, b) => a.row - b.row) };
+  }
 
   function forStep(item, index) {
+    const entry = item?.guidance?.[index];
+    const configured = entry && configuredStep(entry);
+    if (configured && normalize(item.steps[index]) === normalize(entry.instruction)) return configured;
     if (!isPilot(item?.id) || (item.id === case001 && index > 3)) return;
     if (item.id === case002 && index > 4) return;
     let step = steps[index];
@@ -106,7 +161,7 @@
   }
 
   function resolve(doc, step, dialog, pathname, width, height) {
-    if (!step) return;
+    if (!step || (step.path && step.path !== cleanPath(pathname))) return;
     for (const target of step.targets) {
       if (target.project && (!projectPath.test(pathname) || dialog)) continue;
       if (target.projectList && (!projectListPath.test(pathname) || dialog)) continue;
@@ -122,12 +177,14 @@
         (!target.collapsed || node.getAttribute('aria-expanded') !== 'true') &&
         (!target.unchecked || (node.getAttribute('aria-checked') !== 'true' && !node.querySelector('input[type="radio"]:checked'))) &&
         (!target.empty || !node.value?.trim()) &&
-        (!target.name || names(doc, node).some(name => target.name.test(name))));
+        (!target.name || names(doc, node).some(name => target.name.test(name))) &&
+        (!target.exactName || names(doc, node).includes(target.exactName)));
       if (target.requireUnique && matches.length !== 1) continue;
-      const locations = matches.map(node => targetPosition(doc, node, width, height)).filter(Boolean);
+      const locations = matches.map(node => targetPosition(doc, node, width, height))
+        .filter(location => location && (!step.visibleOnly || !location.scrollTo));
       if (locations.length) return locations.length === 1 ? locations[0] : undefined;
     }
   }
 
-  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve };
+  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve, readConfig };
 })();

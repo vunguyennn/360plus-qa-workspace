@@ -338,7 +338,7 @@
     const item = current();
     const step = guidedSteps.forStep(item, run?.step);
     const toggle = find('[data-guidance]');
-    toggle.hidden = !guidedSteps.isPilot(item?.id);
+    toggle.hidden = !guidedSteps.isPilot(item?.id) && !item?.guidance;
     toggle.textContent = t(guidanceEnabled ? 'Hide click guidance' : 'Show click guidance');
     const status = find('[data-guide-status]');
     const active = guidanceEnabled && Boolean(step);

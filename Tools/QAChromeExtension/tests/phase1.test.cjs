@@ -22,6 +22,43 @@ test('guided steps require the pilot case and exact instruction at its workbook 
   assert.equal(forStep(templateCheck, 4).targets.at(-1).name.test('Select Note Templates'), true);
 });
 
+test('configured guidance matches exact workbook steps and requires a unique reachable control on its path', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('guided-steps.js'), context);
+  const { readConfig, forStep, resolve } = context.qaRunnerGuidedSteps;
+  const item = { id: 'DEV-101', steps: ['Open Devices', 'Review device filters', 'Check status'] };
+  const entry = { caseId: item.id, step: 1, instruction: 'Open   Devices', path: '/aware/manage/devices/',
+    target: { kind: 'testId', value: 'device-open-control' } };
+  const label = { ...entry, step: 2, instruction: item.steps[1], target: { kind: 'buttonLabel', value: 'Filter devices' } };
+  const { guidance, issues } = readConfig(JSON.stringify({ version: 1, steps: [entry, label,
+    { ...entry, instruction: 'Run stale instructions' }, { ...entry, path: '/aware/manage?query=value' },
+    { ...entry, target: { kind: 'testId', value: 'injection"]' } },
+    { ...entry, step: 3, instruction: item.steps[2] }, { ...entry, step: 3, instruction: item.steps[2] }] }), [item]);
+  assert.deepEqual(Object.keys(guidance.get(item.id)), ['0', '1']);
+  assert.deepEqual(Array.from(issues, issue => issue.row), [3, 4, 5, 6, 7]);
+  assert.throws(() => readConfig('{broken', [item]), /valid JSON/);
+  const configured = { ...item, guidance: guidance.get(item.id) };
+  const step = forStep(configured, 0);
+  assert.equal(step.path, '/aware/manage/devices');
+  assert.equal(forStep({ ...configured, steps: ['Renamed'] }, 0), undefined);
+  const node = {
+    innerText: 'Filter devices', getAttribute: () => null, closest: () => null, matches: () => false,
+    querySelector: () => null, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left: 10, top: 10, right: 80, bottom: 36 }), contains: element => element === node
+  };
+  let nodes = [node];
+  const doc = { querySelectorAll: () => nodes, elementFromPoint: () => node };
+  assert.equal(resolve(doc, step, null, '/aware/manage/devices/', 100, 100)?.left, 10);
+  assert.equal(resolve(doc, step, null, '/aware/manage/other', 100, 100), undefined);
+  assert.equal(resolve(doc, forStep(configured, 1), null, '/aware/manage/devices', 100, 100)?.left, 10);
+  node.innerText = 'Filter devices now';
+  assert.equal(resolve(doc, forStep(configured, 1), null, '/aware/manage/devices', 100, 100), undefined);
+  nodes.push({ ...node, contains: () => true });
+  assert.equal(resolve(doc, step, null, '/aware/manage/devices', 100, 100), undefined);
+  nodes = [{ ...node, getBoundingClientRect: () => ({ left: 101, top: 10, right: 150, bottom: 40 }) }];
+  assert.equal(resolve(doc, step, null, '/aware/manage/devices', 100, 100), undefined);
+});
+
 test('guided resolver rejects blocked, disabled, duplicated and out-of-scope click targets', () => {
   const context = vm.createContext({});
   vm.runInContext(source('guided-steps.js'), context);
@@ -401,7 +438,7 @@ test('the popup combines priority and text filters without losing selected cases
   const fixture = [
     { id: 'QA-001', sheet: 'Rules', title: 'Note Submitted', priority: 'Critical', row: 2 },
     { id: 'QA-002', sheet: 'Rules', title: 'Verify template', priority: ' High ', row: 3 },
-    { id: 'QA-003', sheet: 'Rules', title: 'Save template', priority: 'MEDIUM', row: 4 },
+    { id: 'QA-003', sheet: 'Rules', title: 'Save template', priority: 'MEDIUM', row: 4, steps: ['Save template'] },
     { id: 'QA-004', sheet: 'Rules', title: 'Remove template', priority: 'Low', row: 5 },
     { id: 'QA-005', sheet: 'Rules', title: 'Reload template', row: 6 }
   ];
@@ -435,7 +472,7 @@ test('the popup combines priority and text filters without losing selected cases
     } }
   };
   const code = source('popup.mjs').replace(/^import .*\n/, '');
-  const openPopup = () => vm.runInNewContext(`${source('i18n.js')}\n(async () => {${code}\n})()`, {
+  const openPopup = () => vm.runInNewContext(`${source('i18n.js')}\n${source('guided-steps.js')}\n(async () => {${code}\n})()`, {
     chrome,
     document: { getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {}, documentElement: {} },
     window: { close() { closed = true; } },
@@ -460,6 +497,14 @@ test('the popup combines priority and text filters without losing selected cases
   assert.equal(get('import').hidden, false);
   assert.equal(get('active-notice').hidden, false);
   assert.equal(get('cases').children.length, 5);
+  const guidanceFile = get('guidance-file');
+  guidanceFile.files = [{ name: 'guidance.json', size: 240, text: async () => JSON.stringify({ version: 1, steps: [
+    { caseId: 'QA-003', step: 1, instruction: 'Save template', path: '/aware/manage/rules', target: { kind: 'buttonLabel', value: 'Save' } },
+    { caseId: 'QA-099', step: 1, instruction: 'Save template', path: '/aware/manage/rules', target: { kind: 'buttonLabel', value: 'Save' } }
+  ] }) }];
+  await guidanceFile.events.change({ target: guidanceFile });
+  assert.match(get('guidance-status').textContent, /1 guidance step/);
+  assert.equal(get('guidance-issues').children.length, 1);
   function check(id, checked) {
     const input = get(id);
     input.checked = checked;
@@ -497,6 +542,8 @@ test('the popup combines priority and text filters without losing selected cases
   assert.equal(started.expectedRunId, 'old');
   assert.equal(started.pause, true);
   assert.deepEqual(Array.from(started.cases, item => item.id), ['QA-001', 'QA-003']);
+  assert.equal(started.cases[0].guidance, undefined);
+  assert.equal(started.cases[1].guidance[0].target.value, 'Save');
 
   elements.clear();
   currentRun = null;

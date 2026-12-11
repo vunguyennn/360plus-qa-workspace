@@ -19,6 +19,35 @@ Cases `RULES-NOTE-SUBMITTED-AUTO-001` through `RULES-NOTE-SUBMITTED-AUTO-003` sh
 
 Use **… → Hide click guidance** to turn off the arrow for the current page. If the target is unavailable, follow the workbook instruction. **Capture evidence** and **Ctrl+Shift+7** temporarily hide the arrow and outline, including when the Runner is inside the rule wizard.
 
+### Configure Guided Steps for another workbook
+
+After importing the workbook, open **Guided Steps configuration → Import guidance JSON**. The popup shows matching steps and explains rejected entries. Start the selected cases to save their matching guidance into the run. The same guidance is used when the run resumes in another tab or after Chrome restarts.
+
+Use the following format and replace the illustrative values with the workbook's actual Case ID, 1-based step number, step text and the target on the QA page. `path` is the exact `/aware` pathname without any query or fragment. `target.kind` accepts `testId` for an exact `data-testid` or `buttonLabel` for an exact visible or accessible button label. Whitespace between words is normalized in step text and labels. Use one entry per Case ID and step.
+
+```json
+{
+  "version": 1,
+  "steps": [
+    {
+      "caseId": "QA-101",
+      "step": 2,
+      "instruction": "Open Devices",
+      "path": "/aware/manage/devices",
+      "target": { "kind": "testId", "value": "example-devices-control" }
+    }
+  ]
+}
+```
+
+The Runner highlights only a uniquely visible, enabled and uncovered target on the configured path. An unmatched or offscreen target leaves the step available for manual execution. A matched configuration takes precedence over built-in guidance for that step. The Note Submitted pilot remains available for steps without a matched entry.
+
+Implementation plan for RUN-REQ-09:
+
+1. Import and validate an optional versioned JSON mapping after workbook selection. Save matched mappings with selected cases.
+2. Reuse the existing arrow, outline and **Hide click guidance** control. Verify no highlight for the wrong path, stale instructions, duplicate visible targets, disabled controls and covered elements.
+3. Pilot on a second module using the actual workbook and approved QA tab. Verify that a selected case resumes with its mapping across tabs and after a Chrome restart, and that the workbook runs with manual steps when guidance is absent.
+
 The Excel importer handles local `.xlsx` OOXML worksheets with a case ID, title, steps and expected result header. Case rows preserve the source sheet and row. The extension reads the file locally and stores runs and evidence in the Chrome profile. FAIL requires evidence. Screenshot capture records the current step and whether the tab reported fullscreen at capture time. Known credential screens block capture. Review is still required because the extension cannot verify all sensitive pixels or that an RTMP frame contains playable content.
 
 Run local regression tests with `node --test --test-isolation=none Tools/QAChromeExtension/tests/phase1.test.cjs` from the workspace root.

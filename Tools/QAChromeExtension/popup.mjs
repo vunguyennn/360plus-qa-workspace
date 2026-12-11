@@ -20,6 +20,7 @@ let runLoaded = false;
 let loading = false;
 let switching = false;
 let importing = false;
+let guidance;
 const activeCase = () => run?.cases[run.index];
 const recoverable = () => previous.find(item => item.activeCaseId);
 
@@ -112,6 +113,28 @@ function updateStart() {
   get('select-visible').indeterminate = selectedShown > 0 && selectedShown < shown.length;
   get('clear-selection').disabled = !count;
   get('selection-count').textContent = hidden ? t('{count} selected · {hidden} outside filters', { count, hidden }) : t('{count} selected', { count });
+  showGuidance();
+}
+
+function showGuidance() {
+  get('guidance-import').hidden = !cases.length;
+  get('choose-guidance').disabled = loading || switching;
+  get('clear-guidance').hidden = !guidance;
+  get('clear-guidance').disabled = loading || switching;
+  const issues = get('guidance-issues');
+  const count = guidance ? [...guidance.guidance.values()].reduce((sum, item) => sum + Object.keys(item).length, 0) : 0;
+  get('guidance-status').textContent = guidance ? `${guidance.name} · ${t('{count} guidance step(s) matched', { count })}` : '';
+  issues.hidden = !guidance?.issues.length;
+  issues.replaceChildren(...(guidance?.issues ?? []).slice(0, 8).map(({ row, issue }) => {
+    const line = document.createElement('li');
+    line.textContent = t('Entry {row}: {issue}', { row, issue: t(issue) });
+    return line;
+  }));
+  if (guidance?.issues.length > 8) {
+    const line = document.createElement('li');
+    line.textContent = t('{count} more entries ignored', { count: guidance.issues.length - 8 });
+    issues.append(line);
+  }
 }
 
 function savedCount(saved, total) {
@@ -302,6 +325,7 @@ async function changeRun(type, fields) {
     if (type === 'start') {
       cases = [];
       workbook = '';
+      guidance = undefined;
       selected.clear();
       get('filter').value = '';
       resetPriorityFilters();
@@ -355,6 +379,7 @@ get('workbook').addEventListener('change', async event => {
   selected.clear();
   cases = [];
   workbook = '';
+  guidance = undefined;
   get('filter').value = '';
   resetPriorityFilters();
   loading = true;
@@ -414,7 +439,32 @@ get('select-visible').addEventListener('change', event => {
   showSelection();
 });
 get('clear-selection').addEventListener('click', () => { selected.clear(); showSelection(); });
-get('start').addEventListener('click', () => changeRun('start', { workbook, cases: cases.filter(item => selected.has(item.id)) }));
+get('choose-guidance').addEventListener('click', () => get('guidance-file').click());
+get('clear-guidance').addEventListener('click', () => { guidance = undefined; showGuidance(); get('choose-guidance').focus(); });
+get('guidance-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file || loading || switching) return;
+  loading = true;
+  updateStart();
+  showStatus('');
+  try {
+    if (file.size > 256 * 1024) throw new Error('Guidance files must be 256 KB or smaller.');
+    const parsed = globalThis.qaRunnerGuidedSteps.readConfig(await file.text(), cases);
+    guidance = { ...parsed, name: file.name };
+  } catch (error) { showStatus(error.message); }
+  finally {
+    get('guidance-file').value = '';
+    loading = false;
+    updateStart();
+  }
+});
+get('start').addEventListener('click', () => changeRun('start', {
+  workbook,
+  cases: cases.filter(item => selected.has(item.id)).map(item => {
+    const hints = guidance?.guidance.get(item.id);
+    return hints ? { ...item, guidance: hints } : item;
+  })
+}));
 get('export').addEventListener('click', async () => {
   try {
     const reviewedRun = await request('export-run');
