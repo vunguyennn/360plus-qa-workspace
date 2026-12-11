@@ -42,6 +42,8 @@ Use the following format and replace the illustrative values with the workbook's
 
 The Runner highlights only a uniquely visible, enabled and uncovered target on the configured path. An unmatched or offscreen target leaves the step available for manual execution. A matched configuration takes precedence over built-in guidance for that step. The Note Submitted pilot remains available for steps without a matched entry.
 
+The [Manage Devices pilot mapping](examples/manage-devices-pilot.json) uses case `MANAGE-DEVICES-AUTO-006`, step 3, from `Test Cases/Manage_Devices_Automation_Test_Cases.xlsx`. It targets the **New Device** part of the instruction. The path and button label still need verification on a signed-in QA tab.
+
 Implementation plan for RUN-REQ-09:
 
 1. Import and validate an optional versioned JSON mapping after workbook selection. Save matched mappings with selected cases.

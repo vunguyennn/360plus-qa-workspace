@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "caseId": "MANAGE-DEVICES-AUTO-006",
+      "step": 3,
+      "instruction": "Open filters and New Device",
+      "path": "/aware/manage/devices",
+      "target": { "kind": "buttonLabel", "value": "New Device" }
+    }
+  ]
+}
