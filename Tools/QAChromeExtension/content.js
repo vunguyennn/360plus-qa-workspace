@@ -84,6 +84,10 @@
     fieldset { min-width:0; margin:0; padding:0; border:0; } legend { font-weight:650;margin-bottom:4px; }
     summary { cursor:pointer; width:fit-content; } .hint { font-size:12px;color:var(--muted); }
     .foot { justify-content:space-between; border-top:1px solid var(--line); margin-top:9px;padding-top:8px; }
+    .capture-actions { position:relative;display:inline-flex; }
+    .capture-actions [data-capture] { border-start-end-radius:0;border-end-end-radius:0; }
+    .capture-actions [data-capture-menu] { border-start-start-radius:0;border-end-start-radius:0;margin-inline-start:1px; }
+    .capture-options { position:absolute;z-index:2;inset-inline-start:0;bottom:calc(100% + 4px);width:max-content;max-width:calc(100vw - 54px);padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:7px;box-shadow:0 4px 14px #0002; }
     .qa-root.completed :is(.identity,.work,.foot,[data-back],[data-next],[data-step-count],[data-panel-case]), .qa-root:not(.completed) [data-completion] { display:none; }
     .completed .strip { background:var(--paper); }
     .completed .bar-step { grid-column:1 / -1; font-size:17px; line-height:18px; }
@@ -158,7 +162,10 @@
         </div>
       </details>
       <p role="alert" hidden></p></div></div>
-      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
+      <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions">
+        <div class="capture-actions"><button type="button" data-capture></button><button type="button" data-capture-menu aria-controls="qa-capture-options" aria-expanded="false" data-i18n-aria-label="Capture options">▾</button>
+          <div class="capture-options" id="qa-capture-options" hidden><button type="button" data-annotate data-i18n="Capture with annotations"></button></div></div>
+        <button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
       <div data-completion>
         <dl class="completion-details">
           <div><dt data-i18n="Cases saved"></dt><dd data-completion-count></dd></div>
@@ -215,6 +222,7 @@
   let sending = {};
   let saveState = '';
   let capture;
+  let annotation;
   let guidanceEnabled = true;
   let ruleDialog;
   let guideFrame;
@@ -373,7 +381,7 @@
     guideHost.style.display = 'block';
   }
   function layout() {
-    const show = hasRunnerContext() && !nativeSearch && !capture && !inFullscreen();
+    const show = hasRunnerContext() && !nativeSearch && !capture && !annotation && !inFullscreen();
     if (!show) { hideRunner(); return; }
     ruleDialog = guidedSteps.isPilot(current()?.id) ? guidedSteps.dialogSurface(document) : undefined;
     frame.classList.toggle('in-rule-dialog', Boolean(ruleDialog));
@@ -640,16 +648,57 @@
     if (document.visibilityState !== 'visible') return 'Make the QA tab visible before capturing.';
     return '';
   }
+  function setCaptureMenu(open) {
+    find('#qa-capture-options').hidden = !open;
+    find('[data-capture-menu]').setAttribute('aria-expanded', String(open));
+  }
+  function annotationIsCurrent() {
+    return annotation && annotation.runId === run?.id && annotation.caseId === current()?.id && annotation.step === run?.step &&
+      annotation.url === location.href && annotation.width === innerWidth && annotation.height === innerHeight && !inFullscreen();
+  }
+  function closeAnnotation() {
+    annotation?.editor.close();
+    annotation = undefined;
+    render();
+    if (!form.hidden && host.style.display !== 'none') find('[data-capture-menu]').focus({ preventScroll: true });
+  }
+  function startAnnotation() {
+    setCaptureMenu(false);
+    if (annotation || capture || !current()) return;
+    const error = captureError();
+    if (error) return errorMessage(error);
+    clearError();
+    const state = { runId: run.id, caseId: current().id, step: run.step, url: location.href, width: innerWidth, height: innerHeight };
+    state.editor = globalThis.qaRunnerAnnotation.createAnnotation({ translate: t, onCancel: closeAnnotation, async onSave() {
+      try {
+        await flushDraft();
+        if (annotation !== state || !annotationIsCurrent()) throw new Error('The capture view changed. Capture again.');
+        await send('capture', { annotated: true, from: state.step });
+        if (annotation === state) closeAnnotation();
+      } catch (failure) {
+        if (annotation === state) state.editor.error(errorText(language, failure.message));
+        else if (current()) errorMessage(failure);
+      }
+    } });
+    annotation = state;
+    layout();
+  }
   function restoreCapture(id) {
     if (capture?.id !== id) return;
     clearTimeout(capture.timer);
+    if (capture.annotated) annotation?.editor.capturing(false);
     capture = undefined;
     layout();
   }
-  function prepareCapture(id, respond) {
+  function prepareCapture(id, annotated, respond) {
     const error = captureError();
     if (error || capture) { respond({ error: error || 'Another capture is already running.' }); return false; }
-    capture = { id, timer: setTimeout(() => restoreCapture(id), 8000) };
+    if (annotated ? !annotationIsCurrent() || !annotation.editor.ready() : Boolean(annotation)) {
+      respond({ error: annotated ? 'The capture view changed. Capture again.' : 'Finish or cancel your annotation first.' });
+      return false;
+    }
+    capture = { id, annotated, timer: setTimeout(() => restoreCapture(id), 8000) };
+    if (annotated) annotation.editor.capturing(true);
     layout();
     const deadline = setTimeout(() => {
       restoreCapture(id);
@@ -659,7 +708,7 @@
       if (capture?.id !== id) return;
       clearTimeout(deadline);
       const viewError = captureError();
-      if (viewError) { restoreCapture(id); respond({ error: viewError }); }
+      if (viewError || (annotated && !annotationIsCurrent())) { restoreCapture(id); respond({ error: viewError || 'The capture view changed. Capture again.' }); }
       else respond({ ready: true, fullscreen: inFullscreen() });
     }));
     return true;
@@ -703,12 +752,19 @@
   });
   find('[data-capture]').addEventListener('click', async event => {
     const button = event.currentTarget;
+    setCaptureMenu(false);
     button.disabled = true;
     button.textContent = t('Capturing…');
     clearError();
     try { await flushDraft(); await send('capture'); } catch (error) { errorMessage(error); }
     finally { button.disabled = false; button.textContent = t('Capture evidence'); }
   });
+  find('[data-capture-menu]').addEventListener('click', () => {
+    const open = find('#qa-capture-options').hidden;
+    setCaptureMenu(open);
+    if (open) find('[data-annotate]').focus();
+  });
+  find('[data-annotate]').addEventListener('click', startAnnotation);
   for (const [field, input] of Object.entries(draftFields)) {
     const isEnvironment = field === 'environment';
     input.addEventListener(isEnvironment ? 'change' : 'input', () => editDraft({ [field]: input.value }, isEnvironment));
@@ -752,6 +808,20 @@
     finally { submit.disabled = false; }
   });
   window.addEventListener('keydown', event => {
+    if (annotation) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!annotation.editor.ready()) closeAnnotation();
+      }
+      return;
+    }
+    if (event.key === 'Escape' && !find('#qa-capture-options').hidden) {
+      setCaptureMenu(false);
+      find('[data-capture-menu]').focus();
+      event.stopPropagation();
+      return;
+    }
     if (event.key === 'Escape' && nativeSearch) {
       setTimeout(() => setSearch(false), 0);
     } else if (!hasRunnerContext()) return;
@@ -770,6 +840,9 @@
   }
   document.addEventListener('focusin', dismissOverflowOutside, true);
   document.addEventListener('pointerdown', dismissOverflowOutside, true);
+  document.addEventListener('pointerdown', event => {
+    if (!find('#qa-capture-options').hidden && !event.composedPath().includes(find('.capture-actions'))) setCaptureMenu(false);
+  }, true);
   document.addEventListener('click', event => {
     // Ignore the synthetic click from the Runner that opens Smart Search.
     if (nativeSearch && event.isTrusted && nativeButton()?.contains(event.target)) {
@@ -778,7 +851,11 @@
   }, true);
   chrome.runtime.onMessage.addListener((message, sender, respond) => {
     if (sender.id !== chrome.runtime.id) return;
-    if (message.type === 'run-updated') { run = message.run; render(); }
+    if (message.type === 'run-updated') {
+      run = message.run;
+      if (annotation && !annotationIsCurrent()) closeAnnotation();
+      else render();
+    }
     if (message.type === 'qa-error') errorMessage(message.error);
     if (message.type === 'continue-current-case') {
       continueCurrentCase(message).then(respond, error => respond({ error: error.message }));
@@ -789,8 +866,9 @@
       flushDraft().then(() => respond({ ok: true }), error => respond({ error: error.message }));
       return true;
     }
-    if (message.type === 'prepare-capture') return prepareCapture(message.captureId, respond);
-    if (message.type === 'check-capture') respond({ ready: capture?.id === message.captureId && !captureError() && host.style.display === 'none' && guideHost.hidden, fullscreen: inFullscreen() });
+    if (message.type === 'prepare-capture') return prepareCapture(message.captureId, message.annotated === true, respond);
+    if (message.type === 'check-capture') respond({ ready: capture?.id === message.captureId && !captureError() && host.style.display === 'none' && guideHost.hidden &&
+      (!capture.annotated || (annotationIsCurrent() && annotation.editor.cleanFrame())), fullscreen: inFullscreen() });
     if (message.type === 'restore-capture') { restoreCapture(message.captureId); respond({ ok: true }); }
   });
   const observer = new MutationObserver(records => {
@@ -814,6 +892,17 @@
   document.addEventListener('change', scheduleGuide);
   document.addEventListener('input', scheduleGuide);
   window.addEventListener('resize', layout);
+  function cancelAnnotationOnViewChange() {
+    if (!annotation) return;
+    closeAnnotation();
+    if (current()) errorMessage('The capture view changed. Capture again.');
+  }
+  for (const event of ['resize', 'popstate', 'hashchange', 'fullscreenchange', 'webkitfullscreenchange']) {
+    window.addEventListener(event, cancelAnnotationOnViewChange);
+  }
+  document.addEventListener('scroll', () => {
+    if (annotation?.editor.hasMarks()) cancelAnnotationOnViewChange();
+  }, { capture: true, passive: true });
   document.addEventListener('fullscreenchange', layout);
   document.addEventListener('webkitfullscreenchange', layout);
   function applyLanguage(value) {

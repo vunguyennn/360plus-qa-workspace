@@ -119,7 +119,7 @@ async function flushTab(tabId, runId, allowMissing) {
   if (!reply?.ok) throw new Error(reply?.error || 'The current draft could not be saved.');
 }
 
-async function takeScreenshot(tab) {
+async function takeScreenshot(tab, annotated = false) {
   let switchedTab = false;
   const trackActivation = event => {
     if (event.windowId === tab.windowId && event.tabId !== tab.id) switchedTab = true;
@@ -129,7 +129,7 @@ async function takeScreenshot(tab) {
     if (switchedTab || qaTab(active).id !== tab.id || active.url !== tab.url) throw new Error('The 360 Plus tab changed. Capture again.');
   };
   const captureId = crypto.randomUUID();
-  const message = type => chrome.tabs.sendMessage(tab.id, { type, captureId }, { frameId: 0 });
+  const message = type => chrome.tabs.sendMessage(tab.id, { type, captureId, ...(annotated ? { annotated } : {}) }, { frameId: 0 });
   chrome.tabs.onActivated.addListener(trackActivation);
   try {
     await verify();
@@ -153,12 +153,13 @@ async function takeScreenshot(tab) {
   }
 }
 
-async function capture(tab, run) {
+async function capture(tab, run, annotated = false) {
   const activeCase = current(run);
   if (!activeCase) throw new Error('Select an active case before capturing evidence.');
-  const screenshot = await takeScreenshot(tab);
+  const screenshot = await takeScreenshot(tab, annotated);
   const id = `${activeCase.id}-EV-${run.evidence.length + 1}`;
-  run.evidence.push({ id, caseId: activeCase.id, step: Math.min(run.step + 1, activeCase.steps.length), ...screenshot });
+  run.evidence.push({ id, caseId: activeCase.id, step: Math.min(run.step + 1, activeCase.steps.length), ...screenshot,
+    ...(annotated ? { annotated: true } : {}) });
   return publish(tab.id, run);
 }
 
@@ -297,7 +298,10 @@ async function handle(message, sender) {
     if (message.type === 'get-evidence') return run?.evidence.find(item => item.id === message.id) ?? null;
     const activeCase = current(run);
     if (!activeCase || run.id !== message.runId || activeCase.id !== message.caseId) throw new Error('This case is no longer active.');
-    if (message.type === 'capture') return capture(tab, run);
+    if (message.type === 'capture') {
+      if (message.annotated && message.from !== run.step) throw new Error('The current step changed.');
+      return capture(tab, run, message.annotated === true);
+    }
     let context;
     if (message.type === 'step') {
       if (run.step !== message.from) throw new Error('The current step changed.');

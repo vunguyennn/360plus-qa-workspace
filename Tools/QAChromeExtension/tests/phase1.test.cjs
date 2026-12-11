@@ -208,6 +208,33 @@ test('clean capture restores the view and enforces per-image review on JPEG and 
   assert.equal(storage['run:' + meta.runId].evidence.length, 1);
 });
 
+test('annotated evidence uses the capture handshake and stays pending on the same case and step', async () => {
+  const { request, captureMessages, capture } = worker();
+  const meta = await start(request);
+  await request('draft', { ...meta, actual: 'Keep my observation' });
+  assert.match((await request('capture', { ...meta, annotated: true, from: 1 })).error, /step changed/);
+  assert.equal(captureMessages.length, 0);
+  capture.failure = 'image';
+  assert.match((await request('capture', { ...meta, annotated: true, from: 0 })).error, /Capture failed/);
+  assert.equal(captureMessages.at(-1).type, 'restore-capture');
+  assert.equal((await request('get-run')).value.evidence.length, 0);
+  capture.failure = '';
+  captureMessages.length = 0;
+  const { value } = await request('capture', { ...meta, annotated: true, from: 0 });
+  assert.deepEqual(captureMessages.map(message => [message.type, message.annotated]), [
+    ['prepare-capture', true], ['check-capture', true], ['restore-capture', true]
+  ]);
+  assert.equal(value.index, 0);
+  assert.equal(value.step, 0);
+  assert.equal(value.draft.actual, 'Keep my observation');
+  const [entry] = value.evidence;
+  assert.equal(entry.caseId, meta.caseId);
+  assert.equal(entry.step, 1);
+  assert.equal(entry.annotated, true);
+  assert.equal(entry.review, undefined);
+  assert.match((await request('export-run')).error, /Review/);
+});
+
 test('completed reports reopen by run ID and only export reviewed evidence, with case and step intact', async () => {
   const { request, storage } = worker();
   const meta = await start(request);

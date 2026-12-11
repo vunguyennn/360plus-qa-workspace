@@ -26,3 +26,7 @@ Run local regression tests with `node --test --test-isolation=none Tools/QAChrom
 Choose **View report** in the completion summary or in **Saved runs in this Chrome profile**. The report opens in a separate tab. Select a status in **Summary** to filter **Test Results**. Use **Evidence** to approve or exclude screenshots. You can attach a PNG or JPEG for a FAIL case when it needs replacement evidence. Review the new attachment before exporting.
 
 **Download HTML report** creates a standalone English file with Summary, Test Results and embedded approved Evidence. Pending reviews and FAIL cases without approved evidence block export. The downloaded report works offline, including search and status filters.
+
+### Annotated evidence
+
+Open **Capture evidence ▾ → Capture with annotations** from the active result shelf. Use the toolbar on the left to draw an oval, rectangle or arrow, or type and place text. Choose a color and line width and use Undo/Redo while editing. **Capture & save** hides the toolbar, captures the marked page, and returns to the current case. The image is attached to the current step and needs review before export. **Cancel** or **Esc** returns to the case without adding an image. The main **Capture evidence** button still captures the clean view in one click.
