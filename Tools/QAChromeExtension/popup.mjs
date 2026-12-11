@@ -137,6 +137,7 @@ function showHome() {
     get('saved-count').textContent = savedCount(saved, total);
   }
   const continueButton = get('continue');
+  get('open-report').hidden = !run || Boolean(active);
   continueButton.hidden = !active && !restore;
   continueButton.disabled = switching;
   const open = get('open-import');
@@ -276,6 +277,13 @@ function showPreviousRuns() {
     button.textContent = activeCase() ? t(item.activeCaseId ? 'Pause current & resume' : 'Pause current & open results') : t(item.activeCaseId ? 'Resume' : 'Open results');
     button.addEventListener('click', () => changeRun('resume-run', { id: item.id }));
     row.append(description, button);
+    if (!item.activeCaseId) {
+      const report = document.createElement('button');
+      report.type = 'button';
+      report.textContent = t('View report');
+      report.addEventListener('click', () => openReport(item.id));
+      row.append(report);
+    }
     return row;
   });
   get('history-runs').replaceChildren(...rows);
@@ -312,6 +320,12 @@ async function changeRun(type, fields) {
   }
 }
 
+async function openReport(runId) {
+  try { await request('open-report', { runId }); }
+  catch (error) { showError(error); }
+}
+
+get('open-report').addEventListener('click', () => openReport(run?.id));
 get('continue').addEventListener('click', async () => {
   if (switching || (!activeCase() && !recoverable())) return;
   switching = true;

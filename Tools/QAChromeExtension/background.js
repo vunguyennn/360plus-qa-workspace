@@ -10,6 +10,7 @@ const environments = new Set(['QA', 'QA2', 'DEV', 'DEMO', 'IO']);
 const runKey = runId => `run:${runId}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
+const reportImage = /^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/;
 
 function setDraftVerdict(run, status) {
   const draft = run.draft;
@@ -161,6 +162,67 @@ async function capture(tab, run) {
   return publish(tab.id, run);
 }
 
+async function completedRun(id) {
+  const run = typeof id === 'string' && await load(id);
+  if (!run?.cases.length || run.index !== run.cases.length || run.results.length !== run.cases.length) {
+    throw new Error('Complete the run before opening its report.');
+  }
+  return run;
+}
+
+function reportData(run, exporting = false) {
+  const evidence = run.evidence.filter(entry => !exporting || entry.review?.status === 'approved')
+    .map(({ id, caseId, step, at, image, review, captureId }) => ({ id, caseId, step, at, image, review, captureKey: captureId ?? at }));
+  return {
+    id: run.id, workbook: run.workbook, startedAt: run.startedAt,
+    completedAt: run.results.at(-1)?.at,
+    cases: run.cases.map(({ id, title, priority, sheet, row, expected, steps }) => ({ id, title, priority, sheet, row, expected, stepCount: steps.length })),
+    results: run.results.map(({ caseId, status, actual, reason, bugId, environment, project, build, at }) =>
+      ({ caseId, status, actual, reason, bugId, environment, project, build, at })),
+    evidence
+  };
+}
+
+async function handleReport(message) {
+  const run = await completedRun(message.runId);
+  if (message.type === 'open-report') {
+    await chrome.tabs.create({ url: chrome.runtime.getURL(`report.html?run=${encodeURIComponent(run.id)}`) });
+    return true;
+  }
+  if (message.type === 'export-report') {
+    if (run.evidence.some(entry => !['approved', 'excluded'].includes(entry.review?.status))) {
+      throw new Error('Review or exclude every screenshot before exporting.');
+    }
+    const approvedCases = new Set(run.evidence.filter(entry => entry.review?.status === 'approved' && reportImage.test(entry.image)).map(entry => entry.caseId));
+    const missing = run.results.filter(result => result.status === 'FAIL' && !approvedCases.has(result.caseId));
+    if (missing.length) throw new Error(`Approved evidence required: ${missing.map(result => result.caseId).join(', ')}`);
+    return reportData(run, true);
+  }
+  if (message.type === 'report-review') {
+    const entry = run.evidence.find(item => item.id === message.id);
+    if (!entry || (entry.captureId ?? entry.at) !== message.captureKey) throw new Error('The screenshot changed. Reopen its preview.');
+    if (!['approved', 'excluded'].includes(message.review)) throw new Error('Choose an evidence review decision.');
+    entry.review = { status: message.review, at: new Date().toISOString() };
+  }
+  if (message.type === 'report-attach') {
+    const item = run.cases.find(candidate => candidate.id === message.caseId);
+    if (!item || !run.results.some(result => result.caseId === item.id && result.status === 'FAIL')) throw new Error('Choose a failed case.');
+    if (!Number.isInteger(message.step) || message.step < 1 || message.step > item.steps.length) throw new Error('Enter a valid case step.');
+    if (typeof message.image !== 'string' || message.image.length > 2_800_000 || !reportImage.test(message.image)) {
+      throw new Error('Choose a PNG or JPEG image under 2 MB.');
+    }
+    const id = `${item.id}-EV-${run.evidence.length + 1}`;
+    run.evidence.push({ id, caseId: item.id, step: message.step, at: new Date().toISOString(), image: message.image });
+    run.results.find(result => result.caseId === item.id).evidence.push(id);
+  }
+  if (message.type === 'report-review' || message.type === 'report-attach') {
+    await persist(run);
+    const owner = ownerOf(await bindings(), run.id);
+    if (owner) await notify(owner, run);
+  }
+  return reportData(run);
+}
+
 async function handle(message, sender) {
   const tab = qaTab(sender.tab ?? await chrome.tabs.get(message.tabId));
   const switching = message.type === 'start' || message.type === 'resume-run';
@@ -288,7 +350,12 @@ async function handle(message, sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
-  if (sender.id !== chrome.runtime.id || !['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run'].includes(message?.type)) return false;
+  if (sender.id !== chrome.runtime.id) return false;
+  if (['open-report', 'get-report', 'export-report', 'report-review', 'report-attach'].includes(message?.type)) {
+    exclusive(() => handleReport(message)).then(value => respond({ value }), error => respond({ error: error.message }));
+    return true;
+  }
+  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });
