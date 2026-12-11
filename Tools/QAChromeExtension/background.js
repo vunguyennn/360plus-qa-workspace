@@ -2,9 +2,9 @@ const qaOrigin = 'https://qaweb360plus.360awareqa.com';
 const executed = ['PASS', 'FAIL'];
 const dispositions = ['NOT TESTED', 'BLOCKED', 'SKIPPED_ACTIVE_BUG', 'NEEDS CLARIFICATION'];
 const verdicts = [...executed, ...dispositions];
-const queue = new Map();
-const tabKey = tabId => `run-for-tab:${tabId}`;
-const historyKey = tabId => `previous-runs-for-tab:${tabId}`;
+let pending = Promise.resolve();
+const bindingsKey = 'qa-run-bindings';
+const profileRunsKey = 'qa-profile-runs';
 const runKey = runId => `run:${runId}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
@@ -26,41 +26,38 @@ function qaTab(tab) {
   return tab;
 }
 
-function exclusive(tabId, task) {
-  const next = (queue.get(tabId) ?? Promise.resolve()).catch(() => {}).then(task);
-  queue.set(tabId, next);
-  const clear = () => { if (queue.get(tabId) === next) queue.delete(tabId); };
-  next.then(clear, clear);
+function exclusive(task) {
+  const next = pending.then(task);
+  pending = next.catch(() => {});
   return next;
 }
 
-async function load(tabId) {
-  const key = tabKey(tabId);
-  const id = (await chrome.storage.local.get(key))[key];
+async function bindings() {
+  return (await chrome.storage.session.get(bindingsKey))[bindingsKey] ?? {};
+}
+
+async function load(id) {
   if (!id) return null;
-  const keyForRun = runKey(id);
-  return (await chrome.storage.local.get(keyForRun))[keyForRun] ?? null;
+  const key = runKey(id);
+  return (await chrome.storage.local.get(key))[key] ?? null;
 }
 
-async function previousRunIds(tabId) {
-  const key = historyKey(tabId);
-  return (await chrome.storage.local.get(key))[key] ?? [];
+function summarize(run) {
+  const item = current(run);
+  return { id: run.id, workbook: run.workbook, saved: run.results.length, total: run.cases.length,
+    activeCaseId: item?.id, activeCaseTitle: item?.title, updatedAt: run.updatedAt ?? run.startedAt };
 }
 
-async function listPreviousRuns(tabId) {
-  const keys = (await previousRunIds(tabId)).map(runKey);
-  if (!keys.length) return [];
-  const records = await chrome.storage.local.get(keys);
-  return keys.flatMap(key => {
-    const run = records[key];
-    return run ? [{ id: run.id, workbook: run.workbook, saved: run.results.length, total: run.cases.length, activeCaseId: current(run)?.id }] : [];
-  });
-}
-
-async function switchRun(tabId, currentRun, nextRun, previousIds) {
-  const ids = previousIds.filter(id => id !== nextRun.id && id !== currentRun?.id);
-  if (currentRun) ids.unshift(currentRun.id);
-  return publish(tabId, nextRun, { [tabKey(tabId)]: nextRun.id, [historyKey(tabId)]: ids });
+async function profileRuns() {
+  const stored = (await chrome.storage.local.get(profileRunsKey))[profileRunsKey];
+  if (stored) return stored;
+  const records = await chrome.storage.local.get(null);
+  const migrated = Object.entries(records)
+    .filter(([key, run]) => key === runKey(run?.id) && run?.cases?.length)
+    .map(([, run]) => summarize(run))
+    .sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''));
+  await chrome.storage.local.set({ [profileRunsKey]: migrated });
+  return migrated;
 }
 
 function publicRun(run) {
@@ -79,10 +76,32 @@ function exportRun(run) {
   return manifest;
 }
 
-async function publish(tabId, run, extra = {}) {
-  await chrome.storage.local.set({ [runKey(run.id)]: run, ...extra });
-  await chrome.tabs.sendMessage(tabId, { type: 'run-updated', run: publicRun(run) }).catch(() => {});
+function notify(tabId, run) {
+  return chrome.tabs.sendMessage(Number(tabId), { type: 'run-updated', run: publicRun(run) }, { frameId: 0 }).catch(() => {});
+}
+
+async function persist(run) {
+  const history = await profileRuns();
+  run.updatedAt = new Date().toISOString();
+  await chrome.storage.local.set({ [runKey(run.id)]: run, [profileRunsKey]: [summarize(run), ...history.filter(item => item.id !== run.id)] });
+}
+
+async function publish(tabId, run) {
+  await persist(run);
+  await notify(tabId, run);
   return publicRun(run);
+}
+
+const ownerOf = (attached, id) => Object.keys(attached).find(tabId => attached[tabId] === id);
+
+async function flushTab(tabId, runId, allowMissing) {
+  let reply;
+  try { reply = await chrome.tabs.sendMessage(Number(tabId), { type: 'flush-run-draft', runId }, { frameId: 0 }); }
+  catch (error) {
+    if (allowMissing && /receiving end does not exist|no tab with id/i.test(error.message)) return;
+    throw new Error('Reload the QA tab before pausing its current run.');
+  }
+  if (!reply?.ok) throw new Error(reply?.error || 'The current draft could not be saved.');
 }
 
 async function takeScreenshot(tab) {
@@ -131,16 +150,22 @@ async function capture(tab, run) {
 async function handle(message, sender) {
   const tab = qaTab(sender.tab ?? await chrome.tabs.get(message.tabId));
   const switching = message.type === 'start' || message.type === 'resume-run';
-  if (switching && message.pause === true) {
-    // The content script writes drafts through this worker, so wait before taking the tab lock.
-    let ready;
-    try { ready = await chrome.tabs.sendMessage(tab.id, { type: 'flush-run-draft', runId: message.expectedRunId }, { frameId: 0 }); }
-    catch { throw new Error('Reload the QA tab before pausing its current run.'); }
-    if (!ready?.ok) throw new Error(ready?.error || 'The current draft could not be saved.');
+  let sourceTab;
+  if (switching) {
+    const attached = await bindings();
+    if (message.type === 'resume-run') sourceTab = ownerOf(attached, message.id);
+    // Drafts use the same worker queue, so flush them before acquiring the lock.
+    if (message.pause === true && attached[tab.id] === message.expectedRunId) {
+      await flushTab(tab.id, message.expectedRunId, true);
+    }
+    if (sourceTab && Number(sourceTab) !== tab.id && current(await load(message.id))) {
+      await flushTab(sourceTab, message.id, true);
+    }
   }
-  return exclusive(tab.id, async () => {
-    const run = await load(tab.id);
-    if (message.type === 'get-previous-runs') return listPreviousRuns(tab.id);
+  return exclusive(async () => {
+    const attached = await bindings();
+    if (message.type === 'get-previous-runs') return (await profileRuns()).filter(item => item.id !== attached[tab.id]);
+    const run = await load(attached[tab.id]);
     if (message.type === 'get-run') {
       if (current(run) && run.draft.status === 'PASS' && run.draft.actual === undefined) {
         setDraftVerdict(run, 'PASS');
@@ -171,17 +196,22 @@ async function handle(message, sender) {
     if (switching) {
       if ((message.expectedRunId ?? null) !== (run?.id ?? null)) throw new Error('The current run changed. Reopen the QA Runner popup.');
       if (current(run) && message.pause !== true) throw new Error('Pause the active run before switching to another.');
-      const previousIds = await previousRunIds(tab.id);
+      let next;
       if (message.type === 'resume-run') {
-        if (!previousIds.includes(message.id)) throw new Error('That saved run is unavailable in this tab.');
-        const key = runKey(message.id);
-        const previous = (await chrome.storage.local.get(key))[key];
-        if (!previous) throw new Error('That saved run is no longer available.');
-        return switchRun(tab.id, run, previous, previousIds);
+        if (ownerOf(attached, message.id) !== sourceTab) throw new Error('The current run changed. Reopen the QA Runner popup.');
+        next = await load(message.id);
+        if (!next) throw new Error('That saved run is no longer available.');
+        if (sourceTab) delete attached[sourceTab];
+      } else {
+        if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
+        next = { id: crypto.randomUUID(), workbook: message.workbook, cases: message.cases, index: 0, step: 0, results: [], evidence: [], draft: {}, startedAt: new Date().toISOString() };
+        await persist(next);
       }
-      if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
-      const next = { id: crypto.randomUUID(), workbook: message.workbook, cases: message.cases, index: 0, step: 0, results: [], evidence: [], draft: {}, startedAt: new Date().toISOString() };
-      return switchRun(tab.id, run, next, previousIds);
+      attached[tab.id] = next.id;
+      await chrome.storage.session.set({ [bindingsKey]: attached });
+      if (sourceTab && Number(sourceTab) !== tab.id) await notify(sourceTab, null);
+      await notify(tab.id, next);
+      return publicRun(next);
     }
     if (message.type === 'get-evidence') return run?.evidence.find(item => item.id === message.id) ?? null;
     const activeCase = current(run);
@@ -197,6 +227,8 @@ async function handle(message, sender) {
       }
       if (typeof message.reason === 'string') run.draft.reason = message.reason.slice(0, 1000);
       if (typeof message.bugId === 'string') run.draft.bugId = message.bugId.slice(0, 30);
+      if (typeof message.project === 'string') run.draft.project = message.project.slice(0, 200);
+      if (typeof message.build === 'string') run.draft.build = message.build.slice(0, 80);
       if (verdicts.includes(message.status) || message.status === '') setDraftVerdict(run, message.status);
       run.draft.updatedAt = new Date().toISOString();
     } else if (message.type === 'save') {
@@ -211,10 +243,16 @@ async function handle(message, sender) {
       if (message.status === 'FAIL' && !evidence.length) throw new Error('Capture evidence before saving FAIL.');
       if (dispositions.includes(message.status) && !reason) throw new Error('Enter a reason for this status.');
       if (message.status === 'SKIPPED_ACTIVE_BUG' && !/^[1-9]\d*$/.test(bugId)) throw new Error('Enter the linked active Azure DevOps bug ID.');
-      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, ...(dispositions.includes(message.status) ? { reason } : {}), ...(message.status === 'SKIPPED_ACTIVE_BUG' ? { bugId } : {}), ...(copied ? { actualSource: 'Expected Result' } : {}), at: new Date().toISOString() });
+      const project = typeof message.project === 'string' ? message.project.trim().slice(0, 200) : '';
+      const build = typeof message.build === 'string' ? message.build.trim().slice(0, 80) : '';
+      if (!project || !build) throw new Error('Enter the project and the build shown in About.');
+      const { origin, pathname } = new URL(tab.url);
+      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, project, build, url: origin + pathname,
+        ...(dispositions.includes(message.status) ? { reason } : {}), ...(message.status === 'SKIPPED_ACTIVE_BUG' ? { bugId } : {}),
+        ...(copied ? { actualSource: 'Expected Result' } : {}), at: new Date().toISOString() });
       run.index++;
       run.step = 0;
-      run.draft = {};
+      run.draft = { project, build };
     } else throw new Error('Unknown QA command.');
     return publish(tab.id, run);
   });
@@ -230,8 +268,9 @@ chrome.commands.onCommand.addListener((command, candidate) => {
   if (!['capture-evidence', 'draft-pass', 'draft-fail'].includes(command)) return;
   (async () => {
     const tab = qaTab(candidate ?? (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0]);
-    await exclusive(tab.id, async () => {
-      const run = await load(tab.id);
+    await exclusive(async () => {
+      const attached = await bindings();
+      const run = await load(attached[tab.id]);
       if (command === 'capture-evidence') {
         if (current(run)) await capture(tab, run);
         else await chrome.storage.local.set({ [diagnosticKey(tab.id)]: await takeScreenshot(tab) });

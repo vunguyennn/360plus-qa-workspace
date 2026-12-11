@@ -21,6 +21,7 @@ let loading = false;
 let switching = false;
 let importing = false;
 const activeCase = () => run?.cases[run.index];
+const recoverable = () => previous.find(item => item.activeCaseId);
 
 function showStatus(message, fields) {
   statusText = () => message ? t(message, fields) : '';
@@ -119,25 +120,29 @@ function savedCount(saved, total) {
 
 function showHome() {
   const active = activeCase();
+  const restore = !active && recoverable();
   get('home').hidden = !runLoaded || importing;
   get('import').hidden = !runLoaded || !importing;
   get('runner-footer').hidden = importing;
-  get('active-label').hidden = !active;
-  get('home-title').textContent = active ? active.title || active.id : t(run ? 'Start a run' : 'Start your first run');
-  get('home-detail').textContent = active ? active.id : t('Import an Excel workbook and choose which test cases to run.');
-  get('home-progress').hidden = !active;
-  if (active) {
-    get('run-progress').max = run.cases.length;
-    get('run-progress').value = run.results.length;
-    get('saved-count').textContent = savedCount(run.results.length, run.cases.length);
+  get('active-label').hidden = !active && !restore;
+  get('active-label').textContent = t(active ? 'Active run' : 'Saved run');
+  get('home-title').textContent = active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t(run ? 'Start a run' : 'Start your first run');
+  get('home-detail').textContent = active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook and choose which test cases to run.');
+  get('home-progress').hidden = !active && !restore;
+  if (active || restore) {
+    const total = active ? run.cases.length : restore.total;
+    const saved = active ? run.results.length : restore.saved;
+    get('run-progress').max = total;
+    get('run-progress').value = saved;
+    get('saved-count').textContent = savedCount(saved, total);
   }
   const continueButton = get('continue');
-  continueButton.hidden = !active;
+  continueButton.hidden = !active && !restore;
   continueButton.disabled = switching;
   const open = get('open-import');
-  open.textContent = t(active ? 'Start a new run' : 'Import workbook');
-  open.classList.toggle('primary', !active);
-  open.classList.toggle('text-button', Boolean(active));
+  open.textContent = t(active || restore ? 'Start a new run' : 'Import workbook');
+  open.classList.toggle('primary', !active && !restore);
+  open.classList.toggle('text-button', Boolean(active || restore));
   open.disabled = loading || switching;
 }
 
@@ -237,7 +242,9 @@ function showResults() {
   const records = (run?.results ?? []).map(result => {
     const line = document.createElement('p');
     line.className = 'result';
-    line.textContent = [result.caseId, t(result.status), result.actual, result.reason, result.bugId && t('Bug {id}', { id: result.bugId })].filter(Boolean).join(' · ');
+    line.textContent = [result.caseId, t(result.status), result.project && t('Project: {project}', { project: result.project }),
+      result.build && t('Build: {build}', { build: result.build }), result.actual, result.reason,
+      result.bugId && t('Bug {id}', { id: result.bugId })].filter(Boolean).join(' · ');
     return line;
   });
   get('results').replaceChildren(...records);
@@ -305,11 +312,17 @@ async function changeRun(type, fields) {
 }
 
 get('continue').addEventListener('click', async () => {
-  if (switching || !activeCase()) return;
+  if (switching || (!activeCase() && !recoverable())) return;
   switching = true;
   showHome();
   showStatus('');
   try {
+    if (!activeCase()) {
+      run = await request('resume-run', { id: recoverable().id, expectedRunId: run?.id ?? null });
+      previous = previous.filter(item => item.id !== run.id);
+      showRun();
+      showPreviousRuns();
+    }
     const response = await chrome.tabs.sendMessage(tab.id, {
       type: 'continue-current-case', runId: run.id, caseId: activeCase().id
     }, { frameId: 0 }).catch(() => { throw new Error('Reload the QA tab and try again.'); });

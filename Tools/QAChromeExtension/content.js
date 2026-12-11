@@ -66,6 +66,7 @@
     .panel-heading { justify-content:space-between; margin-bottom:10px; }
     .work { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start; }
     .instruction,.entry,.expected { display:grid;gap:7px;min-width:0; }
+    .result-context { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
     .step-card { background:var(--mint); border-radius:7px; padding:7px 9px; overflow-wrap:anywhere; }
     .expected { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
     .checks { margin:0;padding-inline-start:20px;display:grid;gap:6px; }
@@ -104,6 +105,7 @@
     .compact [data-next] .finish-label { display:none; }
     .qa-root:not(.compact) .finish-icon { display:none; }
     @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} .panel {max-height:55vh} }
+    @media (max-width:420px) { .result-context {grid-template-columns:minmax(0,1fr)} }
   `;
   root.append(styles);
   const frame = document.createElement('div');
@@ -142,6 +144,10 @@
       <p class="hint" data-copied data-i18n="Copied from Expected Result. You can edit it." hidden></p>
       <label data-reason hidden><span data-i18n="Reason (required)"></span><textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
       <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
+      <div class="result-context">
+        <label><span data-i18n="Project"></span><input data-field="project" maxlength="200"></label>
+        <label><span data-i18n="Build (Avatar > About)"></span><input data-field="build" maxlength="80"></label>
+      </div>
       <p role="alert" hidden></p></div></div>
       <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
       <div data-completion>
@@ -182,7 +188,9 @@
   const actual = find('[data-field="actual"]');
   const reason = find('[data-field="reason"]');
   const bugId = find('[data-field="bugId"]');
-  const draftFields = { actual, reason, bugId };
+  const project = find('[data-field="project"]');
+  const build = find('[data-field="build"]');
+  const draftFields = { actual, reason, bugId, project, build };
   const verdictButtons = [...root.querySelectorAll('[data-verdict]')];
   const supportedPrimary = ['PASS', 'FAIL', 'NOT TESTED'];
   const executed = ['PASS', 'FAIL'];
@@ -512,7 +520,9 @@
     render();
   }
   async function send(type, fields = {}) {
-    const response = await chrome.runtime.sendMessage({ type, runId: run?.id, caseId: current()?.id, ...fields });
+    const requestedRunId = run?.id;
+    const response = await chrome.runtime.sendMessage({ type, runId: requestedRunId, caseId: current()?.id, ...fields });
+    if (run?.id !== requestedRunId) return;
     if (response?.error) throw new Error(response.error);
     if (response && 'value' in response) { run = response.value; render(); }
   }
@@ -677,6 +687,9 @@
     input.addEventListener('input', () => editDraft({ [field]: input.value }));
     input.addEventListener('blur', () => flushDraft().catch(errorMessage));
   }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushDraft().catch(errorMessage);
+  });
   for (const button of verdictButtons) button.addEventListener('click', () => editDraft({ status: button.dataset.verdict }, true));
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -698,7 +711,22 @@
       if (status === 'FAIL' && !run.evidence.some(entry => entry.caseId === caseId && entry.review?.status !== 'excluded')) {
         return rejectResult('Capture evidence before saving FAIL.', find('[data-capture]'));
       }
-      await send('save', { status, actual: actual.value, reason: reason.value, bugId: bugId.value });
+      if (!project.value.trim()) return rejectResult('Enter the project and the build shown in About.', project);
+      if (!build.value.trim()) return rejectResult('Enter the project and the build shown in About.', build);
+      const previous = run.results.at(-1);
+      if (previous?.project && previous.build) {
+        const projectPath = path => path.match(/^\/aware\/projects\/project\/[^/]+/i)?.[0];
+        const oldPath = previous.url && projectPath(new URL(previous.url).pathname);
+        const newPath = projectPath(location.pathname);
+        const changedProjectPage = oldPath && newPath && oldPath !== newPath;
+        const nextProject = project.value.trim();
+        const nextBuild = build.value.trim();
+        if ((changedProjectPage || previous.project !== nextProject || previous.build !== nextBuild) &&
+            !window.confirm(t('Confirm the project and build before saving.\nPrevious: {oldProject} · {oldBuild}\nCurrent: {project} · {build}', {
+              oldProject: previous.project, oldBuild: previous.build, project: nextProject, build: nextBuild
+            }))) return;
+      }
+      await send('save', { status, actual: actual.value, reason: reason.value, bugId: bugId.value, project: project.value, build: build.value });
       if (!form.hidden && host.style.display !== 'none') find('[data-title]').focus({ preventScroll: true });
     } catch (error) { errorMessage(error); }
     finally { submit.disabled = false; }
