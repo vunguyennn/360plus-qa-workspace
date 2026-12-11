@@ -249,7 +249,7 @@ export const Chat: React.FC<HP & { v: ChatV }> = ({ t, u, v }) => {
           <Robot x={690} y={340} s={0.95} t={t} talk={u > 0.45 && u < 0.85} />
           <Bubble x={90} y={250} w={470} h={250} tail="r">
             <Ic n="spark" x={24} y={22} size={40} color={C.gradTo} />
-            <Pill x={80} y={20} text="Dựa trên Project" size={20} />
+            <Pill x={80} y={20} text="Dựa trên tài liệu" size={20} />
             <Bars x={26} y={96} w={400} n={3} gap={22} />
             {[0, 1].map((i) => (
               <g key={i} transform={`translate(${26 + i * 214} 176)`}>

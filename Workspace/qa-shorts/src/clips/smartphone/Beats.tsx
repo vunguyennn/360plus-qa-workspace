@@ -7,6 +7,7 @@ import {
   ChipRow, Hello, EnvDesk, Handbook, Org, Assign, AcaProject, AcaHub, AcaMentor, PromptStep, FiveQ, LapList, LapOpen, LapMenu, LapEdit,
   Pair2, D, DocLap, AskCard, Hand, Choose, Thumbs, Lanes, Gauge, Balance, TimeBar, Envelope, Restore, Ramp, Calendar, Plan, Update,
 } from './Vig';
+import { GptProject, GptCompare } from './Vig3';
 import {
   LeadTest, QuizBot, QuizAsk, Explain, Variant, Review2, Reviewer, Receiver, Authority, DocCheck, GapBoard, Channel, PointUpdate,
   WeekSheet, Compare, BugRead, Missing, ScreenFlow, Shutter, Tabs, MentorDoc,
@@ -30,7 +31,7 @@ export const BEATS: BeatDef[][] = [
   /* 1 Bài học đầu tiên */ [[0, (p) => <Cycle {...p} icons={['book', 'laptop', 'chat']} labels={['Học', 'Thực hành', 'Giải thích']} />]],
   /* 2 Định hướng cùng PM */ [[0, (p) => <Handbook {...p} />], [1, (p) => <Meet {...p} v="pm" />]],
   /* 3 Nhiệm vụ đầu tiên */ [[0, (p) => <Org {...p} />], [1, (p) => <Assign {...p} />], [2, (p) => <EnvDesk {...p} />]],
-  /* 4 360 Plus QA Academy */ [[0, (p) => <AcaProject {...p} />], [1, (p) => <AcaHub {...p} />], [2, (p) => <AcaMentor {...p} />]],
+  /* 4 360 Plus QA Academy */ [[0, (p) => <Hand {...p} from="lead" icon="chat" text="ChatGPT" />], [1, (p) => <GptProject {...p} />], [2, (p) => <GptCompare {...p} />], [3, (p) => <AcaHub {...p} />], [4, (p) => <AcaMentor {...p} />]],
   /* 5 QA Lead kiểm tra AI Mentor */ [[0, (p) => <LeadTest {...p} />], [1, (p) => <g><Note u={p.u} title="Ba câu hỏi" rows={[['doc', 'Có đáp án rõ'], ['question', 'Thiếu yêu cầu'], ['chat', 'Yêu cầu ra quiz']]} /></g>], [2, (p) => <Meet {...p} v="check" />]],
   /* 6 Bắt đầu từ câu hỏi */ [[0, (p) => <Chat {...p} v="ask" />]],
   /* 7 Prompt cho AI QA Mentor */ [[0, (p) => <PromptStep {...p} k={0} />], [1, (p) => <PromptStep {...p} k={1} />], [2, (p) => <PromptStep {...p} k={2} />], [3, (p) => <PromptStep {...p} k={3} />]],

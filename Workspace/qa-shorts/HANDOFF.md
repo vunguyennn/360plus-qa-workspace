@@ -140,3 +140,4 @@ Kế hoạch cảnh (chưa dựng):
 - `Beats.tsx`: mỗi cảnh chia thành các "beat" theo câu thoại (155 beat tổng, mốc theo `timing.json`), đổi hình đúng lúc câu mới bắt đầu. Cắt giữa câu: tham số thứ 3 (offset frame).
 - Xem trước: `npx remotion still src/index.ts smartphone-hero-N out/hero-N.png` (N = 0..8, 18 beat/tờ). Render: `node scripts/v6-render.mjs`.
 - Bản giao: `Reports/360Plus_QA_Smartphone_V6_Shorts_EdgeTTS_Web.mp4` (+ .srt, _Thumbnail.jpg).
+- 2026-12-11: đoạn 02 sửa script: QA Lead đưa quyền ChatGPT, "project 360 Plus QA Academy" là project trong ChatGPT, không phải project trên trang 360 Plus (source.md, storyboard.json, lexicon "ChatGPT"). Hình mới `Vig3.tsx` (GptProject, GptCompare) + `GptApp` trong web.tsx. 157 câu, 14:22.

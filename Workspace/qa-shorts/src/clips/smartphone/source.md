@@ -14,13 +14,13 @@ Sau buổi gặp, bạn biết mình phụ trách phần nào, ai là QA Lead, t
 
 ## 02. 360 Plus QA Academy
 
-Bạn truy cập Project 360 Plus QA Academy. Trong Project, Knowledge Hub tập hợp tài liệu theo từng tính năng. AI QA Mentor giúp bạn tìm đúng phần tài liệu, giải thích thuật ngữ và đặt câu hỏi sau khi bạn thực hành.
+QA Lead đưa cho bạn quyền dùng ChatGPT. Trong ChatGPT có project 360 Plus QA Academy. Đây là project của ChatGPT, không phải project trong trang 360 Plus. Trong project này, Knowledge Hub tập hợp tài liệu theo từng tính năng. AI QA Mentor giúp bạn tìm đúng phần tài liệu, giải thích thuật ngữ và đặt câu hỏi sau khi bạn thực hành.
 
-Trước khi bàn giao Project, QA Lead kiểm tra AI Mentor bằng ba câu hỏi. Một câu có đáp án rõ trong tài liệu, một câu về hành vi còn thiếu yêu cầu và một câu yêu cầu AI ra quiz. Lead xem AI có dẫn đúng nguồn, chỉ ra điều cần xác nhận và chờ người học trả lời rồi mới góp ý hay không.
+Trước khi bàn giao project ChatGPT, QA Lead kiểm tra AI Mentor bằng ba câu hỏi. Một câu có đáp án rõ trong tài liệu, một câu về hành vi còn thiếu yêu cầu và một câu yêu cầu AI ra quiz. Lead xem AI có dẫn đúng nguồn, chỉ ra điều cần xác nhận và chờ người học trả lời rồi mới góp ý hay không.
 
 Khi bắt đầu với Smartphone, bạn có thể hỏi:
 
-> Em mới tìm hiểu Devices > Smartphone. Dựa trên tài liệu của Project, hãy giải thích màn hình này dùng để làm gì. Cho em biết người dùng có thể làm gì từ danh sách, chi tiết và các thao tác quản lý được tài liệu mô tả. Với mỗi nhóm, dẫn tên tài liệu, mục cần đọc và điều kiện cần kiểm tra khi thực hành.
+> Em mới tìm hiểu Devices > Smartphone. Dựa trên tài liệu của project này, hãy giải thích màn hình này dùng để làm gì. Cho em biết người dùng có thể làm gì từ danh sách, chi tiết và các thao tác quản lý được tài liệu mô tả. Với mỗi nhóm, dẫn tên tài liệu, mục cần đọc và điều kiện cần kiểm tra khi thực hành.
 
 Bạn mở các mục AI dẫn, đối chiếu với màn hình QA và ghi lại ba điều cho mỗi chức năng. Chức năng đó dùng để làm gì, thực hiện ở đâu và cần điều kiện gì. Bản ghi này giúp bạn chọn thứ tự học và chuẩn bị cho lần demo đầu tiên.
 

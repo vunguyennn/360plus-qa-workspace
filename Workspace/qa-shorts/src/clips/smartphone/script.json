@@ -146,22 +146,33 @@
    "headline": "360 Plus QA Academy",
    "kind": "flow",
    "points": [
-    "Project",
-    "Knowledge Hub",
-    "AI QA Mentor"
+    "Project trong ChatGPT",
+    "Không phải project 360 Plus"
    ],
    "pause": 0,
    "sentences": [
     {
-     "say": "Bạn truy cập Project 360 Plus QA Academy.",
+     "say": "QA Lead đưa cho bạn quyền dùng ChatGPT.",
      "caption": [
-      "Bạn truy cập Project 360 Plus QA Academy."
+      "QA Lead đưa cho bạn quyền dùng ChatGPT."
      ]
     },
     {
-     "say": "Trong Project, Knowledge Hub tập hợp tài liệu theo từng tính năng.",
+     "say": "Trong ChatGPT có project 360 Plus QA Academy.",
      "caption": [
-      "Trong Project, Knowledge Hub tập hợp tài liệu theo từng tính năng."
+      "Trong ChatGPT có project 360 Plus QA Academy."
+     ]
+    },
+    {
+     "say": "Đây là project của ChatGPT, không phải project trong trang 360 Plus.",
+     "caption": [
+      "Đây là project của ChatGPT, không phải project trong trang 360 Plus."
+     ]
+    },
+    {
+     "say": "Trong project này, Knowledge Hub tập hợp tài liệu theo từng tính năng.",
+     "caption": [
+      "Trong project này, Knowledge Hub tập hợp tài liệu theo từng tính năng."
      ]
     },
     {
@@ -187,9 +198,9 @@
    "pause": 0,
    "sentences": [
     {
-     "say": "Trước khi bàn giao Project, QA Lead kiểm tra AI Mentor bằng ba câu hỏi.",
+     "say": "Trước khi bàn giao project ChatGPT, QA Lead kiểm tra AI Mentor bằng ba câu hỏi.",
      "caption": [
-      "Trước khi bàn giao Project, QA Lead kiểm tra AI Mentor bằng ba câu hỏi."
+      "Trước khi bàn giao project ChatGPT, QA Lead kiểm tra AI Mentor bằng ba câu hỏi."
      ]
     },
     {
@@ -247,9 +258,9 @@
      ]
     },
     {
-     "say": "Dựa trên tài liệu của Project, hãy giải thích màn hình này dùng để làm gì.",
+     "say": "Dựa trên tài liệu của project này, hãy giải thích màn hình này dùng để làm gì.",
      "caption": [
-      "Dựa trên tài liệu của Project, hãy giải thích màn hình này dùng để làm gì."
+      "Dựa trên tài liệu của project này, hãy giải thích màn hình này dùng để làm gì."
      ]
     },
     {

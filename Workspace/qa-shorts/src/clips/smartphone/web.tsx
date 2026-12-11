@@ -157,6 +157,43 @@ export const App: React.FC<AppProps> = ({
   </g>
 );
 
+/* A chat-assistant web app (generic mock of the ChatGPT page): sidebar with projects, chat area. */
+export const GptApp: React.FC<{ hi?: number; inProject?: boolean; cur?: { x: number; y: number; tap?: number } | null }> = ({ hi = 1, inProject, cur }) => (
+  <g>
+    <rect width={APP_W} height={APP_H} fill="#fff" />
+    <rect width={176} height={APP_H} fill="#F3F4F8" />
+    <text x={18} y={30} dominantBaseline="central" fontSize={22} fontWeight={800} fill={C.ink} letterSpacing="-0.02em">ChatGPT</text>
+    <rect x={14} y={56} width={148} height={32} rx={12} fill="#fff" stroke={C.line} strokeWidth={2} />
+    <Ic n="edit" x={24} y={62} size={20} color={C.sub} sw={2.6} /><rect x={54} y={68} width={70} height={8} rx={4} fill={C.line} />
+    <rect x={18} y={104} width={60} height={8} rx={4} fill={C.sub} opacity={0.5} />
+    {[0, 1, 2].map((i) => (
+      <g key={i} transform={`translate(14 ${122 + i * 44})`}>
+        <rect width={148} height={36} rx={12} fill={i === hi ? '#fff' : 'none'} stroke={i === hi ? C.gradTo : 'none'} strokeWidth={3} />
+        <Ic n="folder" x={10} y={7} size={22} color={i === hi ? C.primary : C.sub} sw={2.4} />
+        <rect x={42} y={14} width={i === hi ? 86 : 60 + i * 16} height={8} rx={4} fill={i === hi ? C.primary : C.line} />
+      </g>
+    ))}
+    <rect x={18} y={262} width={50} height={8} rx={4} fill={C.sub} opacity={0.5} />
+    {[0, 1].map((i) => <rect key={i} x={18} y={286 + i * 28} width={110 - i * 20} height={8} rx={4} fill={C.line} />)}
+    {inProject ? (
+      <g>
+        <Ic n="folder" x={200} y={22} size={26} color={C.primary} sw={2.4} />
+        <text x={236} y={36} dominantBaseline="central" fontSize={22} fontWeight={800} fill={C.ink} letterSpacing="-0.02em">360 Plus QA Academy</text>
+        {[0, 1, 2].map((i) => <rect key={i} x={200} y={90 + i * 40} width={i === 1 ? 300 : 380} height={12} rx={6} fill={i === 1 ? C.gradTo : C.line} opacity={i === 1 ? 0.6 : 1} />)}
+      </g>
+    ) : (
+      <g>
+        <rect x={286} y={110} width={200} height={14} rx={7} fill={C.line} />
+        <rect x={236} y={140} width={300} height={10} rx={5} fill={C.line} opacity={0.7} />
+      </g>
+    )}
+    <rect x={200} y={APP_H - 74} width={376} height={48} rx={24} fill="#fff" stroke={C.line} strokeWidth={3} />
+    <rect x={222} y={APP_H - 54} width={150} height={8} rx={4} fill={C.line} />
+    <circle cx={548} cy={APP_H - 50} r={16} fill={C.primary} /><Ic n="arrow" x={540} y={APP_H - 58} size={16} color="#fff" sw={3.4} />
+    {cur && <Cursor x={cur.x} y={cur.y} tap={cur.tap ?? 0} />}
+  </g>
+);
+
 /* Laptop that shows the app. (lx, ly) is the lid's top-left in the hero frame. */
 export const Lap: React.FC<{ t: number; x?: number; y?: number; s?: number; r?: number } & AppProps> = ({ t, x = 86, y = 100, s = 1, r = 0, ...app }) => (
   <g transform={`translate(${x + 314 * (1 - s)} ${y + 200 * (1 - s)}) scale(${s}) rotate(${r} 314 200)`}>

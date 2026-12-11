@@ -2,6 +2,7 @@
   "_note": "Respelling for the Smartphone clip only (added on top of src/lexicon.json). NOT yet checked by ear: the user must listen to the pronunciation check and correct any term.",
   "entries": [
     { "k": "PM", "v": "pi em", "cs": true },
+    { "k": "ChatGPT", "v": "chát gi pi ti" },
     { "k": "Lead", "v": "lít", "cs": true },
     { "k": "Smartphone", "v": "smát phôn" },
     { "k": "smartphone", "v": "smát phôn" },
