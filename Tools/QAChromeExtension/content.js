@@ -60,13 +60,16 @@
     }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .panel { width:min(calc(100% - 24px),1140px); max-height:45vh; margin:6px auto; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); pointer-events:auto; }
+    .qa-root:not(.completed) .panel { max-height:min(65dvh,calc(100dvh - var(--panel-top,0px) - 12px)); }
     .floating .panel { position:fixed; z-index:899; top:var(--panel-top); left:50%; transform:translateX(-50%); width:min(calc(100vw - 24px),840px); margin:0; }
     .panel h2,.panel h3,.panel p { margin:0; } .panel h2 { font-size:15px; } .panel h3 { color:var(--accent);font-size:14px; }
     .panel-heading,.actions,.choices,.foot { display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px; }
     .panel-heading { justify-content:space-between; margin-bottom:10px; }
     .work { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start; }
     .instruction,.entry,.expected { display:grid;gap:7px;min-width:0; }
-    .result-context { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
+    .result-context summary { display:list-item;width:100%;min-height:28px;padding:4px 0;color:var(--accent);font-size:13px;font-weight:600;list-style-position:inside;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .result-context-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:4px; }
+    .result-context:not([open]) .result-context-fields { display:none; }
     .step-card { background:var(--mint); border-radius:7px; padding:7px 9px; overflow-wrap:anywhere; }
     .expected { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
     .checks { margin:0;padding-inline-start:20px;display:grid;gap:6px; }
@@ -105,7 +108,7 @@
     .compact [data-next] .finish-label { display:none; }
     .qa-root:not(.compact) .finish-icon { display:none; }
     @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} .panel {max-height:55vh} }
-    @media (max-width:420px) { .result-context {grid-template-columns:minmax(0,1fr)} }
+    @media (max-width:420px) { .result-context-fields {grid-template-columns:minmax(0,1fr)} }
   `;
   root.append(styles);
   const frame = document.createElement('div');
@@ -144,13 +147,16 @@
       <p class="hint" data-copied data-i18n="Copied from Expected Result. You can edit it." hidden></p>
       <label data-reason hidden><span data-i18n="Reason (required)"></span><textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
       <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
-      <div class="result-context">
-        <label><span data-i18n="Environment"></span><select data-field="environment">
-          <option value="" disabled data-i18n="Choose an environment"></option>
-          <option>QA</option><option>QA2</option><option>DEV</option><option>DEMO</option><option>IO</option>
-        </select></label>
-        <label><span data-i18n="Build (Avatar > About)"></span><input data-field="build" maxlength="80"></label>
-      </div>
+      <details class="result-context" data-context>
+        <summary data-context-summary></summary>
+        <div class="result-context-fields">
+          <label><span data-i18n="Environment"></span><select data-field="environment">
+            <option value="" disabled data-i18n="Choose an environment"></option>
+            <option>QA</option><option>QA2</option><option>DEV</option><option>DEMO</option><option>IO</option>
+          </select></label>
+          <label><span data-i18n="Build (Avatar > About)"></span><input data-field="build" maxlength="80"></label>
+        </div>
+      </details>
       <p role="alert" hidden></p></div></div>
       <div class="foot"><div><p class="hint" data-evidence role="status"></p><p class="hint" data-draft role="status"></p></div><div class="actions"><button type="button" data-capture></button><button type="submit" class="primary" data-i18n="Save and advance"></button></div></div>
       <div data-completion>
@@ -419,6 +425,9 @@
     for (const [key, input] of Object.entries(draftFields)) {
       if (root.activeElement !== input) input.value = draft[key] ?? '';
     }
+    const summary = find('[data-context-summary]');
+    const context = [draft.environment?.trim() || t('Environment missing'), draft.build?.trim() ? t('Build {build}', { build: draft.build.trim() }) : t('Build missing')].join(' · ');
+    if (summary.textContent !== context) summary.textContent = summary.title = context;
     for (const button of verdictButtons) button.setAttribute('aria-pressed', String(button.dataset.verdict === draft.status));
     find('[data-reason]').hidden = !draft.status || executed.includes(draft.status);
     find('[data-bug]').hidden = draft.status !== 'SKIPPED_ACTIVE_BUG';
@@ -469,6 +478,7 @@
       sending = {};
       saveState = '';
       for (const [key, input] of Object.entries(draftFields)) input.value = run.draft[key] ?? '';
+      find('[data-context]').open = false;
       find('[data-more]').open = Boolean(run.draft.status && !supportedPrimary.includes(run.draft.status));
       setOverflowOpen(false);
       renderExpected(item.expected ?? '');
@@ -656,6 +666,8 @@
   }
   function rejectResult(message, control) {
     errorMessage(message);
+    const context = control.closest('[data-context]');
+    if (context) context.open = true;
     control.setAttribute('aria-invalid', 'true');
     control.focus();
   }
