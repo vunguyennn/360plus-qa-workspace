@@ -146,60 +146,64 @@ Quay lại tin nhắn của dev lúc 14 giờ. Đến giờ phản hồi, QA có
 
 Ở lần chạy này, Codex có thể đối chiếu kết quả vì từng case đã ghi rõ cần kiểm tra ở đâu và hành vi mong đợi là gì. Vậy lúc mới viết case, nếu tài liệu chưa nói rõ hành vi cần kiểm tra thì sao?
 
-Mình chuyển sang một ví dụ trong Alert Center. Tài liệu nói nút Hủy đóng hộp thoại, nhưng còn một câu hỏi về dữ liệu. Hãy xem QA biến câu hỏi đó thành một test case có thể chạy và kiểm chứng như thế nào.
+# Phần 2 — Xây dựng test case Broadcast Event với AI
 
-*Hình ảnh — Từ báo cáo Broadcast Event, phóng vào cột Expected Result. Chuyển sang workbook Alert Center và hiện thẻ “Phần 2 · Xây dựng test case với AI”.*
+## Mở đầu — Bấm Cancel rồi, bản nháp còn tên nào?
 
-# Phần 2 — Xây dựng test case với AI
+**Lời dẫn**
 
-*Phát lời và hình của video Test Case gốc sau đoạn nối. Toàn bộ 17 đoạn lời gốc được chép dưới đây để review.*
+Mình vẫn ở Broadcast Event. Lần này, bạn mở một event đang ở trạng thái Draft, có tiêu đề “Diễn tập ca sáng”. Bạn đổi tiêu đề thành “Diễn tập ca chiều”, rồi bấm Cancel trong form chỉnh sửa. Khi mở lại cùng bản nháp, bạn nghĩ tiêu đề nào sẽ hiện?
 
-## Mở đầu — Bấm Hủy rồi, dữ liệu đâu?
+Giả sử tài liệu chỉ nói rằng nút Cancel đóng form. Một case có thể Pass ở bước form đóng, trong khi QA vẫn chưa biết tiêu đề đã nhập có được giữ lại hay không. Đó là khoảng trống team cần làm rõ trước khi viết kết quả mong đợi.
 
-Bạn vừa sửa một trường trong Alert Center, rồi bấm Hủy trước khi lưu. Nếu mở lại, bạn sẽ thấy giá trị cũ hay giá trị vừa nhập?
+Khi một yêu cầu thay đổi, QA cần biết case nào còn dùng được, case nào cần cập nhật và tình huống nào chưa có ai kiểm tra. Mình sẽ theo dõi đúng câu hỏi về tiêu đề bản nháp để xem AI hỗ trợ QA làm từng việc đó như thế nào.
 
-Câu hỏi nghe đơn giản. Nhưng nếu yêu cầu chỉ nói “có nút Hủy”, QA vẫn chưa biết phải kiểm tra điều gì sau khi bấm.
-
-Khi hệ thống 360 Plus có thêm tính năng, những khoảng trống như vậy rất dễ bị bỏ qua. QA cần biết test case nào đã có, case nào cần sửa, và tình huống nào chưa được kiểm tra.
+*Hình ảnh — Phóng vào cột Expected Result trong báo cáo phần 1. Chuyển sang danh sách Broadcast Events, mở bản nháp và tô sáng trường Title trên cửa sổ web.*
 
 ## Đối chiếu Spec Pack với bộ case hiện có
 
-Để bắt đầu, QA tạo một Project trong ChatGPT và gắn quy chuẩn viết test case của team. Sau đó, QA đưa vào Spec Pack của Alert Center cùng các test case hiện có.
+Để bắt đầu, QA tạo một Project trong ChatGPT và gắn quy chuẩn viết test case của team. Sau đó, QA đưa vào Spec Pack của Broadcast Event cùng các test case hiện có về chỉnh sửa và lưu bản nháp.
 
 AI đối chiếu hai nguồn để đề xuất case nên giữ, case cần cập nhật và case còn thiếu. Với mỗi kết quả mong đợi, AI ghi rõ yêu cầu hoặc quy tắc làm căn cứ.
 
-Ví dụ, một case cũ đã kiểm tra nút Hủy đóng hộp thoại. Khi đối chiếu các bước, AI thấy case dừng ở đó. QA vẫn cần kiểm tra giá trị sau khi mở lại.
+Trong workbook minh họa, case cũ đã kiểm tra rằng bấm Cancel sẽ đóng form. AI đề xuất giữ bước đó và bổ sung một điểm kiểm tra sau khi mở lại đúng bản nháp. Dòng mới cần ghi rõ trường Title phải hiển thị giá trị nào, nên AI đặt câu hỏi để QA xác nhận kỳ vọng.
+
+*Hình ảnh — Hiện Spec Pack cạnh workbook. Tô sáng bước “Đóng form” đã có và ô Expected Result còn chờ xác nhận cho bước mở lại.*
 
 ## Làm rõ kỳ vọng với BA
 
-Quay lại nút Hủy. AI có thể viết sẵn các bước: mở một mục có dữ liệu, sửa một trường, bấm Hủy rồi mở lại mục đó.
+AI có thể soạn trước các bước. Mở một Broadcast Event đang ở trạng thái Draft, ghi nhận tiêu đề hiện tại, nhập tiêu đề mới, bấm Cancel rồi mở lại đúng bản nháp đó.
 
-Đến phần kết quả mong đợi, nếu tài liệu chưa nói dữ liệu có được giữ hay không, AI ghi lại câu hỏi để QA xác nhận với BA.
+Đến phần kết quả mong đợi, AI đối chiếu quy tắc đang có. Nếu tài liệu chỉ mô tả việc đóng form, AI ghi lại phần còn thiếu để QA xác nhận với BA.
 
-Câu hỏi cần chỉ rõ người dùng đã sửa dữ liệu, chưa bấm Lưu và sẽ mở lại đúng mục vừa sửa. Như vậy, BA có thể trả lời cho đúng tình huống.
+Câu hỏi cần nêu rõ bản nháp đã tồn tại, người dùng chỉ đổi Title, chưa bấm Save as Draft và sẽ mở lại chính bản nháp đó. Như vậy, BA có đủ điều kiện để trả lời cho tình huống đang kiểm tra.
 
-QA hỏi cụ thể: “Sau khi bấm Hủy rồi mở lại mục, trường vừa sửa phải hiện giá trị nào?” Giả sử BA xác nhận rằng thay đổi chưa lưu sẽ bị bỏ và giá trị cũ vẫn còn.
+QA hỏi cụ thể. “Nếu đổi tiêu đề bản nháp từ ‘Diễn tập ca sáng’ thành ‘Diễn tập ca chiều’, bấm Cancel rồi mở lại cùng bản nháp, trường Title phải hiện gì?” Trong ví dụ này, BA xác nhận thay đổi chưa lưu sẽ bị bỏ. Khi mở lại, Title vẫn là “Diễn tập ca sáng” và event vẫn ở trạng thái Draft.
+
+*Hình ảnh — Đặt hai tiêu đề cạnh câu hỏi gửi BA. Sau khi hiện câu trả lời minh họa, điền tiêu đề cũ và trạng thái Draft vào workbook.*
 
 ## Hoàn thiện test case và bàn giao
 
-Lúc đó, QA mới ghi kết quả mong đợi vào test case. Ví dụ, đổi “Ca sáng” thành “Ca chiều”, bấm Hủy rồi mở lại. Trường đó phải vẫn hiển thị “Ca sáng”.
+QA cập nhật Expected Result theo câu trả lời của BA. Sau khi bấm Cancel, form đóng. Khi mở lại đúng event, trường Title hiển thị “Diễn tập ca sáng” và trạng thái vẫn là Draft. Hai điểm kiểm tra nằm ở hai bước để người chạy ghi được chính xác điều gì đã xảy ra.
 
-Khi chạy case, QA kiểm tra giá trị ban đầu là “Ca sáng” và trường đã hiện “Ca chiều” trước khi bấm Hủy. Hai bước này giúp xác nhận thao tác sửa đã diễn ra.
+Khi chuẩn bị case, QA ghi ID của event mẫu để người chạy mở lại đúng bản nháp. Người chạy kiểm tra giá trị ban đầu và xác nhận form đã hiện “Diễn tập ca chiều” trước khi bấm Cancel. Nhờ vậy, ảnh ở bước mở lại có thể đối chiếu với đúng bản ghi và đúng thao tác.
 
-QA lưu kèm nguồn xác nhận của BA và rà thêm một tình huống để đối chiếu: nếu bấm Lưu, cần kiểm tra gì khi mở lại? Kết quả của trường hợp này cũng phải có căn cứ riêng.
+QA lưu kèm nguồn xác nhận của BA và rà thêm tình huống bấm Save as Draft. Nếu yêu cầu của luồng lưu xác nhận tiêu đề mới phải được giữ, case này sẽ mở lại bản nháp và kiểm tra Title là “Diễn tập ca chiều”, cùng trạng thái Draft.
 
-QA viết Hủy và Lưu thành hai case riêng, mỗi case bắt đầu từ dữ liệu đã chuẩn bị. Khi một case thất bại, team biết chính xác thao tác nào cho kết quả sai.
+QA viết Cancel và Save as Draft thành hai case riêng, mỗi case bắt đầu với dữ liệu mẫu độc lập. Khi một case thất bại, team biết chính xác thao tác nào dẫn đến kết quả sai. Cả hai case đều kết thúc ở trạng thái Draft trong ví dụ này.
 
-Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu đầu vào, các bước và kết quả mong đợi. Người nhận cần biết bắt đầu ở đâu và nhìn vào đâu để kết luận case đạt hay không.
+Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu đầu vào, các bước và kết quả mong đợi. Người nhận cần biết mở event nào, quan sát gì ngay sau khi lưu hoặc hủy chỉnh sửa và kiểm tra trường nào khi mở lại.
 
-Với case Hủy, điểm kiểm tra cuối là giá trị của trường sau khi mở lại. Nếu thấy “Ca chiều”, team ghi rõ giá trị thực tế và đính kèm ảnh tại bước đó.
+Với case Cancel, nếu mở lại vẫn thấy “Diễn tập ca chiều”, team ghi rõ giá trị thực tế và đính kèm ảnh tại đúng bước. Người review có thể dùng ID và nguồn xác nhận của BA để đối chiếu một lần nữa.
 
 AI giúp QA soạn nhanh hơn và chỉ ra chỗ còn thiếu. BA xác nhận hành vi mong đợi, còn QA biến câu trả lời đó thành một test case có thể chạy và kiểm chứng.
+
+*Hình ảnh — Trên hai cửa sổ web, minh họa Cancel rồi mở lại thấy tiêu đề cũ và Save as Draft rồi mở lại thấy tiêu đề mới. Hiện hai dòng test case, ID mẫu và nguồn kỳ vọng tương ứng.*
 
 ## Lời kết — Từ yêu cầu đến bằng chứng
 
 **Lời dẫn**
 
-Với Broadcast Event, QA phản hồi build bằng kết quả có bằng chứng. Với Alert Center, QA tạo được một test case mà người khác có thể chạy lại. Khi yêu cầu thay đổi ở release sau, team có thể mở lại case, xem nguồn của kỳ vọng và biết chính xác cần xác minh điều gì trên build mới.
+Trong phần đầu, QA đọc báo cáo để xác minh hành vi lên lịch của Broadcast Event trên một build mới. Sang phần hai, QA làm rõ kỳ vọng và viết case cho thao tác sửa bản nháp của cùng tính năng. Khi yêu cầu thay đổi ở release sau, team có thể mở lại workbook, xem nguồn của từng kỳ vọng và chọn đúng case để chạy lại.
 
-*Hình ảnh — Hiện cạnh nhau báo cáo Broadcast Event và test case Alert Center. Làm nổi bật đường đi “Yêu cầu → Expected Result → Actual Result → Kết luận QA”.*
+*Hình ảnh — Hiện cạnh nhau báo cáo Schedule for Later và workbook test case chỉnh sửa bản nháp Broadcast Event. Làm nổi bật đường đi “Yêu cầu → Expected Result → Actual Result → Kết luận QA”.*
