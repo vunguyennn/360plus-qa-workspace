@@ -60,6 +60,7 @@ function showSelection() {
     });
     const content = document.createElement('span');
     const title = document.createElement('span');
+    title.className = 'case-title';
     title.textContent = item.title;
     const metadata = document.createElement('span');
     metadata.className = 'case-meta';
