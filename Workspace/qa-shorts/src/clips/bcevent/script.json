@@ -1,0 +1,2105 @@
+{
+ "voice": "vi-VN-HoaiMyNeural",
+ "rate": "+10%",
+ "voiceStart": 56,
+ "scenes": [
+  {
+   "section": "Build mới lên QA",
+   "step": "",
+   "part": 1,
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Tin nhắn lúc 14 giờ",
+   "kind": "msg",
+   "points": [
+    "Build mới lên QA",
+    "Phản hồi trước 15:30"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Đúng 14 giờ, QA nhận được tin nhắn từ dev.",
+     "caption": [
+      "Đúng 14 giờ, QA nhận được tin nhắn từ dev."
+     ]
+    },
+    {
+     "say": "“Build mới lên QA rồi.",
+     "caption": [
+      "“Build mới lên QA rồi."
+     ]
+    },
+    {
+     "say": "Phần Schedule for Later của Broadcast Event thay đổi.",
+     "caption": [
+      "Phần Schedule for Later của Broadcast Event thay đổi."
+     ]
+    },
+    {
+     "say": "Trước 15 giờ 30, cho mình biết chỗ nào cần sửa tiếp nhé.”",
+     "caption": [
+      "Trước 15 giờ 30, cho mình biết chỗ nào cần sửa tiếp nhé.”"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Build mới lên QA",
+   "step": "",
+   "part": 1,
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Còn một tiếng rưỡi",
+   "kind": "time",
+   "points": [
+    "Cần bằng chứng",
+    "10 bước theo dõi"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Còn một tiếng rưỡi để phản hồi.",
+     "caption": [
+      "Còn một tiếng rưỡi để phản hồi."
+     ]
+    },
+    {
+     "say": "QA cần đủ bằng chứng để chỉ ra bước nào hoạt động đúng, bước nào dev cần xem lại.",
+     "caption": [
+      "QA cần đủ bằng chứng để chỉ ra bước nào hoạt động đúng, bước nào dev cần xem lại."
+     ]
+    },
+    {
+     "say": "Mình sẽ theo dõi task này qua 10 bước, từ lúc đọc yêu cầu đến lúc QA xác nhận bản sửa.",
+     "caption": [
+      "Mình sẽ theo dõi task này qua 10 bước, từ lúc đọc yêu cầu đến lúc QA xác nhận bản sửa."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Build mới lên QA",
+   "step": "",
+   "part": 1,
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Hai nút quen thuộc",
+   "kind": "form",
+   "points": [
+    "Schedule for Later",
+    "Save as Draft"
+   ],
+   "pause": 2.5,
+   "sentences": [
+    {
+     "say": "QA mở task trong Azure DevOps rồi mở form Broadcast Event trên trang 360 Plus.",
+     "caption": [
+      "QA mở task trong Azure DevOps rồi mở form Broadcast Event trên trang 360 Plus."
+     ]
+    },
+    {
+     "say": "Trên màn hình có hai lựa chọn khá quen: Schedule for Later và Save as Draft.",
+     "caption": [
+      "Trên màn hình có hai lựa chọn khá quen: Schedule for Later và Save as Draft."
+     ]
+    },
+    {
+     "say": "Chỉ nhìn hai nút này, bạn thử đoán xem.",
+     "caption": [
+      "Chỉ nhìn hai nút này, bạn thử đoán xem."
+     ]
+    },
+    {
+     "say": "Nếu chưa có giờ gửi, bấm lưu nháp được thì đó có phải là lỗi không?",
+     "caption": [
+      "Nếu chưa có giờ gửi, bấm lưu nháp được thì đó có phải là lỗi không?"
+     ]
+    },
+    {
+     "say": "Còn nếu đã 14 giờ mà form vẫn nhận 13 giờ 30, bạn cần nhìn thấy gì để kết luận build có vấn đề?",
+     "caption": [
+      "Còn nếu đã 14 giờ mà form vẫn nhận 13 giờ 30,",
+      "bạn cần nhìn thấy gì để kết luận build có vấn đề?"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Build mới lên QA",
+   "step": "",
+   "part": 1,
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Ba việc cần kiểm tra",
+   "kind": "list",
+   "points": [
+    "Giờ hợp lệ",
+    "Báo lỗi giờ đã qua",
+    "Lưu nháp"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA cần kiểm tra ba việc trước hạn phản hồi.",
+     "caption": [
+      "QA cần kiểm tra ba việc trước hạn phản hồi."
+     ]
+    },
+    {
+     "say": "Người dùng còn chọn được giờ gửi hợp lệ không?",
+     "caption": [
+      "Người dùng còn chọn được giờ gửi hợp lệ không?"
+     ]
+    },
+    {
+     "say": "Giao diện có báo lỗi khi nhập giờ đã qua không?",
+     "caption": [
+      "Giao diện có báo lỗi khi nhập giờ đã qua không?"
+     ]
+    },
+    {
+     "say": "Và người đang soạn dở event còn lưu nháp được không?",
+     "caption": [
+      "Và người đang soạn dở event còn lưu nháp được không?"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Build mới lên QA",
+   "step": "",
+   "part": 1,
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Giao việc cho Codex",
+   "kind": "flow",
+   "points": [
+    "Chuẩn bị case",
+    "Chạy nhóm ưu tiên",
+    "Một báo cáo"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA giao cho Codex, công cụ AI trợ lý của team, một việc cụ thể.",
+     "caption": [
+      "QA giao cho Codex, công cụ AI trợ lý của team, một việc cụ thể."
+     ]
+    },
+    {
+     "say": "Đọc yêu cầu, chuẩn bị bộ case cho build này, chạy nhóm ưu tiên và đưa về một báo cáo để QA xác minh.",
+     "caption": [
+      "Đọc yêu cầu, chuẩn bị bộ case cho build này,",
+      "chạy nhóm ưu tiên và đưa về một báo cáo để QA xác minh."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Requirement Analysis",
+   "step": "01",
+   "part": 1,
+   "secIdx": 2,
+   "week": 0,
+   "headline": "Đọc yêu cầu cùng Codex",
+   "kind": "docs",
+   "points": [
+    "User Story · AC",
+    "Giờ gửi ở tương lai",
+    "Múi giờ User Profile"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA đưa cho Codex User Story, tiêu chí chấp nhận, mockup, business rules và tài liệu liên quan.",
+     "caption": [
+      "QA đưa cho Codex User Story, tiêu chí chấp nhận,",
+      "mockup, business rules và tài liệu liên quan."
+     ]
+    },
+    {
+     "say": "Trong ví dụ Broadcast Event, người dùng chọn Schedule for Later để đặt giờ gửi.",
+     "caption": [
+      "Trong ví dụ Broadcast Event, người dùng chọn Schedule for Later để đặt giờ gửi."
+     ]
+    },
+    {
+     "say": "Thời điểm lên lịch phải nằm trong tương lai.",
+     "caption": [
+      "Thời điểm lên lịch phải nằm trong tương lai."
+     ]
+    },
+    {
+     "say": "Nếu nhập giờ đã qua, giao diện phải hiện lỗi.",
+     "caption": [
+      "Nếu nhập giờ đã qua, giao diện phải hiện lỗi."
+     ]
+    },
+    {
+     "say": "Codex đối chiếu thêm múi giờ trong User Profile và quy tắc Save as Draft để biết mỗi kỳ vọng lấy từ đâu.",
+     "caption": [
+      "Codex đối chiếu thêm múi giờ trong User Profile và",
+      "quy tắc Save as Draft để biết mỗi kỳ vọng lấy từ đâu."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Requirement Analysis",
+   "step": "01",
+   "part": 1,
+   "secIdx": 2,
+   "week": 0,
+   "headline": "Tương lai theo đồng hồ nào?",
+   "kind": "clock",
+   "points": [
+    "Giờ tham chiếu",
+    "Múi giờ tài khoản"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex đọc tới chữ “tương lai” và ghi thêm một điều người chạy cần biết.",
+     "caption": [
+      "Codex đọc tới chữ “tương lai” và ghi thêm một điều người chạy cần biết."
+     ]
+    },
+    {
+     "say": "Tương lai tính theo đồng hồ nào?",
+     "caption": [
+      "Tương lai tính theo đồng hồ nào?"
+     ]
+    },
+    {
+     "say": "Nếu nhìn giờ trên máy rồi nhập vào form mà tài khoản QA đang ở múi giờ khác, một giá trị trông như đã qua có thể vẫn hợp lệ với tài khoản đó.",
+     "caption": [
+      "Nếu nhìn giờ trên máy rồi nhập vào form mà tài khoản QA đang ở múi giờ khác,",
+      "một giá trị trông như đã qua có thể vẫn hợp lệ với tài khoản đó."
+     ]
+    },
+    {
+     "say": "QA yêu cầu ghi cả giờ tham chiếu và múi giờ vào case.",
+     "caption": [
+      "QA yêu cầu ghi cả giờ tham chiếu và múi giờ vào case."
+     ]
+    },
+    {
+     "say": "Khi QA xem lại, họ sẽ dùng được đúng mốc so sánh.",
+     "caption": [
+      "Khi QA xem lại, họ sẽ dùng được đúng mốc so sánh."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Requirement Clarification",
+   "step": "02",
+   "part": 1,
+   "secIdx": 3,
+   "week": 0,
+   "headline": "Làm rõ với BA",
+   "kind": "doc",
+   "points": [
+    "Hai nguồn lệch nhau",
+    "Câu hỏi cho BA"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex rà những chỗ còn thiếu hoặc mô tả chưa khớp giữa các nguồn.",
+     "caption": [
+      "Codex rà những chỗ còn thiếu hoặc mô tả chưa khớp giữa các nguồn."
+     ]
+    },
+    {
+     "say": "Nếu hai tài liệu đưa ra hai cách xử lý khác nhau, Codex dẫn cả hai đoạn vào câu hỏi để BA xác nhận quy tắc áp dụng.",
+     "caption": [
+      "Nếu hai tài liệu đưa ra hai cách xử lý khác nhau,",
+      "Codex dẫn cả hai đoạn vào câu hỏi để BA xác nhận quy tắc áp dụng."
+     ]
+    },
+    {
+     "say": "Chẳng hạn, tài liệu nói giờ gửi phải ở tương lai, còn ranh giới ngay sát giờ hiện tại chưa được mô tả đủ để viết kỳ vọng cụ thể.",
+     "caption": [
+      "Chẳng hạn, tài liệu nói giờ gửi phải ở tương lai,",
+      "còn ranh giới ngay sát giờ hiện tại chưa được mô tả đủ để viết kỳ vọng cụ thể."
+     ]
+    },
+    {
+     "say": "QA nhờ BA làm rõ cách xử lý khi người dùng chọn đúng phút hiện tại.",
+     "caption": [
+      "QA nhờ BA làm rõ cách xử lý khi người dùng chọn đúng phút hiện tại."
+     ]
+    },
+    {
+     "say": "Trong lúc chờ, Codex chuẩn bị các case có kỳ vọng rõ bằng cách chọn giờ cách xa mốc hiện tại.",
+     "caption": [
+      "Trong lúc chờ, Codex chuẩn bị các case có kỳ",
+      "vọng rõ bằng cách chọn giờ cách xa mốc hiện tại."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Requirement Clarification",
+   "step": "02",
+   "part": 1,
+   "secIdx": 3,
+   "week": 0,
+   "headline": "Đúng phút hiện tại",
+   "kind": "clock",
+   "points": [
+    "Chờ BA",
+    "13:30 và 14:30 chạy ngay"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Giả sử form hiển thị 14 giờ nhưng đồng hồ đã là 14 giờ 00 phút 20 giây.",
+     "caption": [
+      "Giả sử form hiển thị 14 giờ nhưng đồng hồ đã là 14 giờ 00 phút 20 giây."
+     ]
+    },
+    {
+     "say": "Nếu người dùng chọn đúng 14 giờ, giao diện phải xử lý theo phút hiển thị hay theo thời điểm thực?",
+     "caption": [
+      "Nếu người dùng chọn đúng 14 giờ, giao diện phải",
+      "xử lý theo phút hiển thị hay theo thời điểm thực?"
+     ]
+    },
+    {
+     "say": "QA để câu hỏi đó trong task để BA trả lời.",
+     "caption": [
+      "QA để câu hỏi đó trong task để BA trả lời."
+     ]
+    },
+    {
+     "say": "Còn với 13 giờ 30 và 14 giờ 30, khoảng cách đủ lớn để kiểm tra hai phía của mốc hiện tại ngay trong lượt chạy này.",
+     "caption": [
+      "Còn với 13 giờ 30 và 14 giờ 30, khoảng cách đủ lớn để kiểm",
+      "tra hai phía của mốc hiện tại ngay trong lượt chạy này."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Coverage Analysis",
+   "step": "03",
+   "part": 1,
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Độ phủ ưu tiên",
+   "kind": "cases",
+   "points": [
+    "Giờ đã qua",
+    "Giờ tương lai",
+    "Lưu nháp"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex đối chiếu yêu cầu với bộ case Broadcast Event hiện có.",
+     "caption": [
+      "Codex đối chiếu yêu cầu với bộ case Broadcast Event hiện có."
+     ]
+    },
+    {
+     "say": "QA ưu tiên kiểm tra giờ đã qua và giờ hợp lệ trong tương lai.",
+     "caption": [
+      "QA ưu tiên kiểm tra giờ đã qua và giờ hợp lệ trong tương lai."
+     ]
+    },
+    {
+     "say": "Cùng biểu mẫu đó có Save as Draft, nên QA chọn thêm một case regression để xác nhận vẫn lưu nháp được khi chưa nhập ngày giờ.",
+     "caption": [
+      "Cùng biểu mẫu đó có Save as Draft, nên QA chọn thêm một case",
+      "regression để xác nhận vẫn lưu nháp được khi chưa nhập ngày giờ."
+     ]
+    },
+    {
+     "say": "Nhóm này cho phép QA phản hồi sớm về phần thay đổi của build.",
+     "caption": [
+      "Nhóm này cho phép QA phản hồi sớm về phần thay đổi của build."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Coverage Analysis",
+   "step": "03",
+   "part": 1,
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Một điểm còn thiếu",
+   "kind": "sheet",
+   "points": [
+    "Báo lỗi ngay tại trường",
+    "Vào nhóm ưu tiên"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong workbook minh họa, case giờ đã qua chỉ kiểm kết quả ở cuối luồng.",
+     "caption": [
+      "Trong workbook minh họa, case giờ đã qua chỉ kiểm kết quả ở cuối luồng."
+     ]
+    },
+    {
+     "say": "Codex đánh dấu một điểm còn thiếu trong coverage.",
+     "caption": [
+      "Codex đánh dấu một điểm còn thiếu trong coverage."
+     ]
+    },
+    {
+     "say": "Sau khi nhập giờ đã qua, thông báo có xuất hiện ngay tại trường ngày giờ không?",
+     "caption": [
+      "Sau khi nhập giờ đã qua, thông báo có xuất hiện ngay tại trường ngày giờ không?"
+     ]
+    },
+    {
+     "say": "QA đưa điểm kiểm tra này vào nhóm ưu tiên vì đó là hành vi người dùng cần thấy trên build mới.",
+     "caption": [
+      "QA đưa điểm kiểm tra này vào nhóm ưu tiên vì đó",
+      "là hành vi người dùng cần thấy trên build mới."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Coverage Analysis",
+   "step": "03",
+   "part": 1,
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Vì sao cần ba case",
+   "kind": "list",
+   "points": [
+    "Thiếu báo lỗi",
+    "Chặn luồng chính",
+    "Mất lưu nháp"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA giải thích vì sao cần cả ba case.",
+     "caption": [
+      "QA giải thích vì sao cần cả ba case."
+     ]
+    },
+    {
+     "say": "Nếu form nhận giờ đã qua mà không báo lỗi, người dùng thiếu phản hồi tại bước nhập.",
+     "caption": [
+      "Nếu form nhận giờ đã qua mà không báo lỗi, người dùng thiếu phản hồi tại bước nhập."
+     ]
+    },
+    {
+     "say": "Nếu form báo lỗi cả với giờ hợp lệ, người dùng có thể bị chặn ngay ở luồng chính.",
+     "caption": [
+      "Nếu form báo lỗi cả với giờ hợp lệ, người dùng có thể bị chặn ngay ở luồng chính."
+     ]
+    },
+    {
+     "say": "Còn nếu quy tắc mới vô tình áp dụng cả cho bản nháp, người dùng đang soạn dở có thể mất cách lưu công việc để quay lại sau.",
+     "caption": [
+      "Còn nếu quy tắc mới vô tình áp dụng cả cho bản nháp,",
+      "người dùng đang soạn dở có thể mất cách lưu công việc để quay lại sau."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Case Generation",
+   "step": "04",
+   "part": 1,
+   "secIdx": 5,
+   "week": 0,
+   "headline": "Soạn case theo template",
+   "kind": "cases",
+   "points": [
+    "13:30 · lỗi",
+    "14:30 · hợp lệ",
+    "Lưu nháp · mở lại"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex dùng template và quy chuẩn chung của QA Team để soạn bộ case cho lần xác minh.",
+     "caption": [
+      "Codex dùng template và quy chuẩn chung của QA Team để soạn bộ case cho lần xác minh."
+     ]
+    },
+    {
+     "say": "Mỗi case ghi điều kiện đầu vào, dữ liệu, bước thao tác, kết quả mong đợi và nguồn của kỳ vọng.",
+     "caption": [
+      "Mỗi case ghi điều kiện đầu vào, dữ liệu,",
+      "bước thao tác, kết quả mong đợi và nguồn của kỳ vọng."
+     ]
+    },
+    {
+     "say": "Ví dụ, nếu đồng hồ QA đang là 14 giờ theo múi giờ của tài khoản, case giờ đã qua nhập 13 giờ 30 và chờ thấy lỗi “Scheduled date and time must be in the future”.",
+     "caption": [
+      "Ví dụ, nếu đồng hồ QA đang là 14 giờ theo múi giờ của tài khoản, case giờ đã qua",
+      "nhập 13 giờ 30 và chờ thấy lỗi “Scheduled date and time must be in the future”."
+     ]
+    },
+    {
+     "say": "Case giờ hợp lệ nhập 14 giờ 30 và kiểm tra giao diện chấp nhận giá trị.",
+     "caption": [
+      "Case giờ hợp lệ nhập 14 giờ 30 và kiểm tra giao diện chấp nhận giá trị."
+     ]
+    },
+    {
+     "say": "Case lưu nháp chọn Schedule for Later, để trống giờ, bấm Save as Draft rồi mở lại để kiểm tra bản nháp.",
+     "caption": [
+      "Case lưu nháp chọn Schedule for Later, để trống giờ,",
+      "bấm Save as Draft rồi mở lại để kiểm tra bản nháp."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Case Generation",
+   "step": "04",
+   "part": 1,
+   "secIdx": 5,
+   "week": 0,
+   "headline": "Ba loại kết quả",
+   "kind": "form",
+   "points": [
+    "Thông báo",
+    "Form chấp nhận",
+    "Bản nháp"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi nhìn qua workbook, QA thấy mỗi case có một điểm kết luận riêng.",
+     "caption": [
+      "Khi nhìn qua workbook, QA thấy mỗi case có một điểm kết luận riêng."
+     ]
+    },
+    {
+     "say": "Với giờ đã qua, nhìn vào thông báo ngay tại trường ngày giờ.",
+     "caption": [
+      "Với giờ đã qua, nhìn vào thông báo ngay tại trường ngày giờ."
+     ]
+    },
+    {
+     "say": "Với giờ tương lai, xác nhận form chấp nhận giá trị.",
+     "caption": [
+      "Với giờ tương lai, xác nhận form chấp nhận giá trị."
+     ]
+    },
+    {
+     "say": "Với lưu nháp, tìm lại đúng event và mở nó ra.",
+     "caption": [
+      "Với lưu nháp, tìm lại đúng event và mở nó ra."
+     ]
+    },
+    {
+     "say": "Cùng một form, nhưng QA sẽ cần ba loại kết quả để trả lời ba câu hỏi khác nhau.",
+     "caption": [
+      "Cùng một form, nhưng QA sẽ cần ba loại kết quả để trả lời ba câu hỏi khác nhau."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "QA Review & Approval",
+   "step": "05",
+   "part": 1,
+   "secIdx": 6,
+   "week": 0,
+   "headline": "QA duyệt nhóm ưu tiên",
+   "kind": "list",
+   "points": [
+    "Phạm vi",
+    "Dữ liệu",
+    "Múi giờ",
+    "Bằng chứng"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA rà nhanh nhóm ưu tiên theo bốn mục.",
+     "caption": [
+      "QA rà nhanh nhóm ưu tiên theo bốn mục."
+     ]
+    },
+    {
+     "say": "Phạm vi kiểm thử, các bước, dữ liệu test và kết quả mong đợi.",
+     "caption": [
+      "Phạm vi kiểm thử, các bước, dữ liệu test và kết quả mong đợi."
+     ]
+    },
+    {
+     "say": "Đồng hồ tham chiếu và múi giờ có khớp tài khoản test không?",
+     "caption": [
+      "Đồng hồ tham chiếu và múi giờ có khớp tài khoản test không?"
+     ]
+    },
+    {
+     "say": "Dữ liệu Broadcast Event nào dùng cho mỗi case?",
+     "caption": [
+      "Dữ liệu Broadcast Event nào dùng cho mỗi case?"
+     ]
+    },
+    {
+     "say": "Bằng chứng cần chụp ở bước nào?",
+     "caption": [
+      "Bằng chứng cần chụp ở bước nào?"
+     ]
+    },
+    {
+     "say": "QA duyệt phạm vi kiểm tra xác thực ngày giờ và lưu nháp trên môi trường QA.",
+     "caption": [
+      "QA duyệt phạm vi kiểm tra xác thực ngày giờ và lưu nháp trên môi trường QA."
+     ]
+    },
+    {
+     "say": "Case giờ tương lai dừng ở bước xác thực giá trị trên form.",
+     "caption": [
+      "Case giờ tương lai dừng ở bước xác thực giá trị trên form."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "QA Review & Approval",
+   "step": "05",
+   "part": 1,
+   "secIdx": 6,
+   "week": 0,
+   "headline": "Chốt cách báo cáo",
+   "kind": "report",
+   "points": [
+    "Một dòng đủ ba giờ",
+    "Ảnh đúng bước"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trước khi chạy, QA chốt với Codex.",
+     "caption": [
+      "Trước khi chạy, QA chốt với Codex."
+     ]
+    },
+    {
+     "say": "“Báo cáo giúp mình giờ trên form, giờ tham chiếu và kết quả trong cùng một dòng.",
+     "caption": [
+      "“Báo cáo giúp mình giờ trên form, giờ tham chiếu và kết quả trong cùng một dòng."
+     ]
+    },
+    {
+     "say": "Nếu thấy sai, cho mình ảnh tại đúng bước đó.”",
+     "caption": [
+      "Nếu thấy sai, cho mình ảnh tại đúng bước đó.”"
+     ]
+    },
+    {
+     "say": "Đến lúc nhận báo cáo, QA có thể mở thẳng bằng chứng và kiểm tra lại tình huống.",
+     "caption": [
+      "Đến lúc nhận báo cáo, QA có thể mở thẳng bằng chứng và kiểm tra lại tình huống."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "AI Browser Control",
+   "step": "06",
+   "part": 1,
+   "secIdx": 7,
+   "week": 0,
+   "headline": "Codex mở môi trường QA",
+   "kind": "form",
+   "points": [
+    "Browser Control",
+    "Build A",
+    "Giờ và múi giờ"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex mở môi trường QA bằng Browser Control, ghi nhận Build A, giờ hiện tại và múi giờ của tài khoản.",
+     "caption": [
+      "Codex mở môi trường QA bằng Browser Control,",
+      "ghi nhận Build A, giờ hiện tại và múi giờ của tài khoản."
+     ]
+    },
+    {
+     "say": "Trên Broadcast Event mẫu, Codex chọn Schedule for Later và nhập 13 giờ 30 khi đồng hồ đang là 14 giờ.",
+     "caption": [
+      "Trên Broadcast Event mẫu, Codex chọn Schedule for",
+      "Later và nhập 13 giờ 30 khi đồng hồ đang là 14 giờ."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "AI Browser Control",
+   "step": "06",
+   "part": 1,
+   "secIdx": 7,
+   "week": 0,
+   "headline": "Vùng báo lỗi trống",
+   "kind": "form",
+   "points": [
+    "Nhập 13:30",
+    "Không có thông báo"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Nhìn vào vùng ngay bên dưới ô giờ gửi.",
+     "caption": [
+      "Nhìn vào vùng ngay bên dưới ô giờ gửi."
+     ]
+    },
+    {
+     "say": "Theo yêu cầu, đây là lúc phải thấy thông báo “Scheduled date and time must be in the future”.",
+     "caption": [
+      "Theo yêu cầu, đây là lúc phải thấy thông báo",
+      "“Scheduled date and time must be in the future”."
+     ]
+    },
+    {
+     "say": "Codex hoàn tất bước nhập.",
+     "caption": [
+      "Codex hoàn tất bước nhập."
+     ]
+    },
+    {
+     "say": "Ô giờ vẫn giữ 13 giờ 30.",
+     "caption": [
+      "Ô giờ vẫn giữ 13 giờ 30."
+     ]
+    },
+    {
+     "say": "Vùng báo lỗi trống.",
+     "caption": [
+      "Vùng báo lỗi trống."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "AI Browser Control",
+   "step": "06",
+   "part": 1,
+   "secIdx": 7,
+   "week": 0,
+   "headline": "Ghi đúng điều quan sát",
+   "kind": "report",
+   "points": [
+    "Actual",
+    "Dừng trước khi lên lịch"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex ghi lại chính xác điều vừa quan sát được.",
+     "caption": [
+      "Codex ghi lại chính xác điều vừa quan sát được."
+     ]
+    },
+    {
+     "say": "“Form nhận 13 giờ 30 và không hiển thị lỗi tại bước nhập.”",
+     "caption": [
+      "“Form nhận 13 giờ 30 và không hiển thị lỗi tại bước nhập.”"
+     ]
+    },
+    {
+     "say": "Kết quả này giúp QA khoanh đúng chỗ cần kiểm tra.",
+     "caption": [
+      "Kết quả này giúp QA khoanh đúng chỗ cần kiểm tra."
+     ]
+    },
+    {
+     "say": "Case kiểm tra giờ trên form dừng ở đây, trước bước xác nhận lên lịch.",
+     "caption": [
+      "Case kiểm tra giờ trên form dừng ở đây, trước bước xác nhận lên lịch."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "AI Browser Control",
+   "step": "06",
+   "part": 1,
+   "secIdx": 7,
+   "week": 0,
+   "headline": "Hai case còn lại",
+   "kind": "form",
+   "points": [
+    "14:30 · chấp nhận",
+    "Lưu nháp · mở lại"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Ở case tiếp theo, Codex nhập 14 giờ 30.",
+     "caption": [
+      "Ở case tiếp theo, Codex nhập 14 giờ 30."
+     ]
+    },
+    {
+     "say": "Form chấp nhận giờ tương lai.",
+     "caption": [
+      "Form chấp nhận giờ tương lai."
+     ]
+    },
+    {
+     "say": "Với case lưu nháp, Codex để trống ngày giờ, bấm Save as Draft rồi mở lại được event ở trạng thái Draft.",
+     "caption": [
+      "Với case lưu nháp, Codex để trống ngày giờ,",
+      "bấm Save as Draft rồi mở lại được event ở trạng thái Draft."
+     ]
+    },
+    {
+     "say": "Tới đây, báo cáo có một điểm không khớp kỳ vọng và hai kết quả cần được đọc theo đúng phạm vi của từng case.",
+     "caption": [
+      "Tới đây, báo cáo có một điểm không khớp kỳ vọng và hai",
+      "kết quả cần được đọc theo đúng phạm vi của từng case."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Results & Evidence",
+   "step": "07",
+   "part": 1,
+   "secIdx": 8,
+   "week": 0,
+   "headline": "Kết quả theo build",
+   "kind": "report",
+   "points": [
+    "Fail · Pass · Pass",
+    "Blocked có lý do",
+    "Chờ BA"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex ghi từng kết quả theo build.",
+     "caption": [
+      "Codex ghi từng kết quả theo build."
+     ]
+    },
+    {
+     "say": "Case giờ đã qua là Fail vì không có thông báo lỗi.",
+     "caption": [
+      "Case giờ đã qua là Fail vì không có thông báo lỗi."
+     ]
+    },
+    {
+     "say": "Case giờ tương lai là Pass trong phạm vi xác thực trên form.",
+     "caption": [
+      "Case giờ tương lai là Pass trong phạm vi xác thực trên form."
+     ]
+    },
+    {
+     "say": "Case lưu nháp là Pass vì mở lại được đúng bản nháp.",
+     "caption": [
+      "Case lưu nháp là Pass vì mở lại được đúng bản nháp."
+     ]
+    },
+    {
+     "say": "Với case bị chặn do thiếu điều kiện chạy, báo cáo ghi Blocked và nêu lý do.",
+     "caption": [
+      "Với case bị chặn do thiếu điều kiện chạy, báo cáo ghi Blocked và nêu lý do."
+     ]
+    },
+    {
+     "say": "Case sát giờ hiện tại vẫn chờ BA.",
+     "caption": [
+      "Case sát giờ hiện tại vẫn chờ BA."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Results & Evidence",
+   "step": "07",
+   "part": 1,
+   "secIdx": 8,
+   "week": 0,
+   "headline": "Dòng cần xem trước",
+   "kind": "report",
+   "points": [
+    "Expected · Actual",
+    "Ảnh tại bước nhập"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi mở báo cáo, QA thấy ngay dòng cần xem trước.",
+     "caption": [
+      "Khi mở báo cáo, QA thấy ngay dòng cần xem trước."
+     ]
+    },
+    {
+     "say": "Trên cùng một dòng có Expected, Actual, giờ tham chiếu, múi giờ, build và ảnh tại bước nhập.",
+     "caption": [
+      "Trên cùng một dòng có Expected, Actual, giờ tham chiếu, múi giờ, build và ảnh tại bước nhập."
+     ]
+    },
+    {
+     "say": "QA ưu tiên xác minh dòng đó.",
+     "caption": [
+      "QA ưu tiên xác minh dòng đó."
+     ]
+    },
+    {
+     "say": "Kết quả Fail đã có bằng chứng, còn kết luận về bug sẽ đến sau khi QA kiểm tra.",
+     "caption": [
+      "Kết quả Fail đã có bằng chứng, còn kết luận về bug sẽ đến sau khi QA kiểm tra."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bug Reporting & QA Verification",
+   "step": "08",
+   "part": 1,
+   "secIdx": 9,
+   "week": 0,
+   "headline": "Nháp Bug Report",
+   "kind": "bug",
+   "points": [
+    "Build · múi giờ",
+    "Bước tái hiện",
+    "Ảnh"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Codex đưa các điểm bất thường vào phần cần QA xác minh và soạn nháp Bug Report khi có đủ bước tái hiện.",
+     "caption": [
+      "Codex đưa các điểm bất thường vào phần cần QA xác",
+      "minh và soạn nháp Bug Report khi có đủ bước tái hiện."
+     ]
+    },
+    {
+     "say": "Bản nháp ghi build, múi giờ, bước nhập, thông báo mong đợi, kết quả thực tế và ảnh tại thời điểm chạy.",
+     "caption": [
+      "Bản nháp ghi build, múi giờ, bước nhập, thông báo mong đợi,",
+      "kết quả thực tế và ảnh tại thời điểm chạy."
+     ]
+    },
+    {
+     "say": "QA chọn từng phát hiện, kiểm tra điều kiện chạy và đối chiếu với yêu cầu.",
+     "caption": [
+      "QA chọn từng phát hiện, kiểm tra điều kiện chạy và đối chiếu với yêu cầu."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bug Reporting & QA Verification",
+   "step": "08",
+   "part": 1,
+   "secIdx": 9,
+   "week": 0,
+   "headline": "QA xác minh",
+   "kind": "form",
+   "points": [
+    "Nhập lại giờ đã qua",
+    "Kiểm tra trùng"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Với phát hiện về giờ đã qua, QA kiểm tra múi giờ, nhập lại một thời điểm trong quá khứ và đối chiếu với quy tắc xác thực.",
+     "caption": [
+      "Với phát hiện về giờ đã qua, QA kiểm tra múi giờ,",
+      "nhập lại một thời điểm trong quá khứ và đối chiếu với quy tắc xác thực."
+     ]
+    },
+    {
+     "say": "Nếu vẫn thiếu thông báo lỗi, QA xác nhận bug và kiểm tra ticket trùng.",
+     "caption": [
+      "Nếu vẫn thiếu thông báo lỗi, QA xác nhận bug và kiểm tra ticket trùng."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bug Reporting & QA Verification",
+   "step": "08",
+   "part": 1,
+   "secIdx": 9,
+   "week": 0,
+   "headline": "Build A thiếu thông báo",
+   "kind": "form",
+   "points": [
+    "Vẫn không thấy lỗi"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong lần xác minh minh họa, QA nhập lại giờ đã qua và vẫn không thấy lỗi.",
+     "caption": [
+      "Trong lần xác minh minh họa, QA nhập lại giờ đã qua và vẫn không thấy lỗi."
+     ]
+    },
+    {
+     "say": "Kết luận đầu tiên đã rõ.",
+     "caption": [
+      "Kết luận đầu tiên đã rõ."
+     ]
+    },
+    {
+     "say": "Build A thiếu thông báo xác thực ở bước nhập giờ.",
+     "caption": [
+      "Build A thiếu thông báo xác thực ở bước nhập giờ."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bug Reporting & QA Verification",
+   "step": "08",
+   "part": 1,
+   "secIdx": 9,
+   "week": 0,
+   "headline": "Lưu nháp là đúng",
+   "kind": "compare",
+   "points": [
+    "Lên lịch cần giờ hợp lệ",
+    "Lưu nháp giữ việc dở"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Còn câu hỏi lúc đầu video thì sao?",
+     "caption": [
+      "Còn câu hỏi lúc đầu video thì sao?"
+     ]
+    },
+    {
+     "say": "Form cho lưu bản nháp khi chưa nhập ngày giờ.",
+     "caption": [
+      "Form cho lưu bản nháp khi chưa nhập ngày giờ."
+     ]
+    },
+    {
+     "say": "Nhìn nhanh, hai tình huống đều liên quan đến một trường ngày giờ chưa đạt điều kiện để lên lịch.",
+     "caption": [
+      "Nhìn nhanh, hai tình huống đều liên quan đến một",
+      "trường ngày giờ chưa đạt điều kiện để lên lịch."
+     ]
+    },
+    {
+     "say": "QA mở quy tắc Save as Draft và chỉ ra sự khác nhau giữa hai thao tác.",
+     "caption": [
+      "QA mở quy tắc Save as Draft và chỉ ra sự khác nhau giữa hai thao tác."
+     ]
+    },
+    {
+     "say": "Lên lịch cần một thời điểm hợp lệ.",
+     "caption": [
+      "Lên lịch cần một thời điểm hợp lệ."
+     ]
+    },
+    {
+     "say": "Lưu nháp cho phép người dùng giữ nội dung đang làm dở.",
+     "caption": [
+      "Lưu nháp cho phép người dùng giữ nội dung đang làm dở."
+     ]
+    },
+    {
+     "say": "Vì vậy, dòng “Lưu nháp chưa có giờ gửi” được xác nhận là hành vi đúng.",
+     "caption": [
+      "Vì vậy, dòng “Lưu nháp chưa có giờ gửi” được xác nhận là hành vi đúng."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bug Reporting & QA Verification",
+   "step": "08",
+   "part": 1,
+   "secIdx": 9,
+   "week": 0,
+   "headline": "Phản hồi cho dev",
+   "kind": "msg",
+   "points": [
+    "Bước tái hiện",
+    "Ảnh đính kèm",
+    "Lưu nháp vẫn đúng"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong phản hồi cho dev, QA nêu đúng lỗi cần xem.",
+     "caption": [
+      "Trong phản hồi cho dev, QA nêu đúng lỗi cần xem."
+     ]
+    },
+    {
+     "say": "“Build A thiếu thông báo khi nhập giờ đã qua.",
+     "caption": [
+      "“Build A thiếu thông báo khi nhập giờ đã qua."
+     ]
+    },
+    {
+     "say": "Mình đã đính kèm bước tái hiện và ảnh.",
+     "caption": [
+      "Mình đã đính kèm bước tái hiện và ảnh."
+     ]
+    },
+    {
+     "say": "Luồng lưu nháp vẫn hoạt động theo yêu cầu.”",
+     "caption": [
+      "Luồng lưu nháp vẫn hoạt động theo yêu cầu.”"
+     ]
+    },
+    {
+     "say": "Dev có thể bắt đầu từ đúng vị trí trên form.",
+     "caption": [
+      "Dev có thể bắt đầu từ đúng vị trí trên form."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Retest & Regression",
+   "step": "09",
+   "part": 1,
+   "secIdx": 10,
+   "week": 0,
+   "headline": "Dev gửi bản sửa",
+   "kind": "form",
+   "points": [
+    "Build B",
+    "Retest giờ đã qua"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi dev gửi bản sửa, Codex ghi nhận build mới và chọn một thời điểm đã qua so với giờ chạy retest.",
+     "caption": [
+      "Khi dev gửi bản sửa, Codex ghi nhận build mới và",
+      "chọn một thời điểm đã qua so với giờ chạy retest."
+     ]
+    },
+    {
+     "say": "Lần này, giao diện hiện đúng thông báo lỗi.",
+     "caption": [
+      "Lần này, giao diện hiện đúng thông báo lỗi."
+     ]
+    },
+    {
+     "say": "Codex kiểm tra thêm thời điểm hợp lệ trong tương lai và lưu nháp chưa có giờ gửi.",
+     "caption": [
+      "Codex kiểm tra thêm thời điểm hợp lệ trong tương lai và lưu nháp chưa có giờ gửi."
+     ]
+    },
+    {
+     "say": "QA xem bằng chứng của từng case rồi cập nhật kết quả retest và regression.",
+     "caption": [
+      "QA xem bằng chứng của từng case rồi cập nhật kết quả retest và regression."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Retest & Regression",
+   "step": "09",
+   "part": 1,
+   "secIdx": 10,
+   "week": 0,
+   "headline": "Build A và Build B",
+   "kind": "compare",
+   "points": [
+    "Vùng báo lỗi",
+    "Hai case regression"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Đây là lúc QA đặt hai ảnh cạnh nhau.",
+     "caption": [
+      "Đây là lúc QA đặt hai ảnh cạnh nhau."
+     ]
+    },
+    {
+     "say": "Trên Build A, vùng dưới ô giờ gửi trống.",
+     "caption": [
+      "Trên Build A, vùng dưới ô giờ gửi trống."
+     ]
+    },
+    {
+     "say": "Trên Build B, thông báo lỗi xuất hiện tại đúng bước.",
+     "caption": [
+      "Trên Build B, thông báo lỗi xuất hiện tại đúng bước."
+     ]
+    },
+    {
+     "say": "QA mở thêm hai dòng regression để xác nhận form vẫn nhận giờ tương lai và bản nháp chưa có giờ gửi vẫn mở lại được.",
+     "caption": [
+      "QA mở thêm hai dòng regression để xác nhận form vẫn nhận",
+      "giờ tương lai và bản nháp chưa có giờ gửi vẫn mở lại được."
+     ]
+    },
+    {
+     "say": "Mỗi kết luận đều có bằng chứng của đúng build.",
+     "caption": [
+      "Mỗi kết luận đều có bằng chứng của đúng build."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Summary & Knowledge Update",
+   "step": "10",
+   "part": 1,
+   "secIdx": 11,
+   "week": 0,
+   "headline": "Báo cáo trong ngày",
+   "kind": "report",
+   "points": [
+    "Build · nhóm case",
+    "Phát hiện đã xác minh",
+    "Mục chờ"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA dùng báo cáo để phản hồi task trong ngày.",
+     "caption": [
+      "QA dùng báo cáo để phản hồi task trong ngày."
+     ]
+    },
+    {
+     "say": "Báo cáo nêu build đã kiểm tra, nhóm case đã chạy, phát hiện đã được QA xác minh và các mục còn chờ.",
+     "caption": [
+      "Báo cáo nêu build đã kiểm tra, nhóm case đã chạy,",
+      "phát hiện đã được QA xác minh và các mục còn chờ."
+     ]
+    },
+    {
+     "say": "Khi có build sửa, QA bổ sung kết quả retest bên cạnh lần chạy ban đầu.",
+     "caption": [
+      "Khi có build sửa, QA bổ sung kết quả retest bên cạnh lần chạy ban đầu."
+     ]
+    },
+    {
+     "say": "Bộ case, nguồn xác nhận, ticket và bằng chứng được lưu lại để lần sau team có thể bắt đầu từ những gì đã biết.",
+     "caption": [
+      "Bộ case, nguồn xác nhận, ticket và bằng chứng được lưu",
+      "lại để lần sau team có thể bắt đầu từ những gì đã biết."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Test Summary & Knowledge Update",
+   "step": "10",
+   "part": 1,
+   "secIdx": 11,
+   "week": 0,
+   "headline": "Lưu lại cho lần sau",
+   "kind": "sheet",
+   "points": [
+    "Case · nguồn · ticket",
+    "Bằng chứng",
+    "Chạy lại"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Nhìn lại báo cáo, người đọc có thể theo dõi từng mốc.",
+     "caption": [
+      "Nhìn lại báo cáo, người đọc có thể theo dõi từng mốc."
+     ]
+    },
+    {
+     "say": "Trên Build A, QA xác nhận thiếu thông báo khi nhập giờ đã qua.",
+     "caption": [
+      "Trên Build A, QA xác nhận thiếu thông báo khi nhập giờ đã qua."
+     ]
+    },
+    {
+     "say": "Trên Build B, QA xác nhận thông báo đã hiện và hai luồng liên quan vẫn qua kiểm tra.",
+     "caption": [
+      "Trên Build B, QA xác nhận thông báo đã hiện và hai luồng liên quan vẫn qua kiểm tra."
+     ]
+    },
+    {
+     "say": "QA cập nhật case giờ đã qua trong workbook với điểm kiểm tra thông báo ngay tại bước nhập.",
+     "caption": [
+      "QA cập nhật case giờ đã qua trong workbook với điểm kiểm tra thông báo ngay tại bước nhập."
+     ]
+    },
+    {
+     "say": "Câu hỏi về đúng phút hiện tại vẫn dành cho BA.",
+     "caption": [
+      "Câu hỏi về đúng phút hiện tại vẫn dành cho BA."
+     ]
+    },
+    {
+     "say": "Khi có câu trả lời, team cập nhật kỳ vọng vào case ranh giới.",
+     "caption": [
+      "Khi có câu trả lời, team cập nhật kỳ vọng vào case ranh giới."
+     ]
+    },
+    {
+     "say": "Khi release tiếp theo thay đổi form Schedule, QA có thể lấy bộ case này ra chạy lại.",
+     "caption": [
+      "Khi release tiếp theo thay đổi form Schedule, QA có thể lấy bộ case này ra chạy lại."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Khép lại phần 1",
+   "step": "",
+   "part": 1,
+   "secIdx": 12,
+   "week": 0,
+   "headline": "Quay lại 14 giờ",
+   "kind": "msg",
+   "points": [
+    "Chỉ đúng chỗ cần sửa",
+    "Kèm ảnh",
+    "Nêu rõ phạm vi"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Quay lại tin nhắn của dev lúc 14 giờ.",
+     "caption": [
+      "Quay lại tin nhắn của dev lúc 14 giờ."
+     ]
+    },
+    {
+     "say": "Đến giờ phản hồi, QA có thể chỉ đúng chỗ cần sửa, gửi kèm ảnh và nói rõ phạm vi đã kiểm.",
+     "caption": [
+      "Đến giờ phản hồi, QA có thể chỉ đúng chỗ cần sửa, gửi kèm ảnh và nói rõ phạm vi đã kiểm."
+     ]
+    },
+    {
+     "say": "Khi xem lại báo cáo, cả team biết Build A thiếu thông báo tại bước nhập giờ đã qua, Build B đã hiện đúng thông báo, còn trường hợp sát giờ hiện tại vẫn chờ BA.",
+     "caption": [
+      "Khi xem lại báo cáo, cả team biết Build A thiếu thông báo tại bước nhập giờ đã qua,",
+      "Build B đã hiện đúng thông báo, còn trường hợp sát giờ hiện tại vẫn chờ BA."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Khép lại phần 1",
+   "step": "",
+   "part": 1,
+   "secIdx": 12,
+   "week": 0,
+   "headline": "Nếu tài liệu chưa rõ?",
+   "kind": "ask",
+   "points": [
+    "Case ghi rõ cần kiểm gì",
+    "Hành vi chưa nói rõ?"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Ở lần chạy này, Codex có thể đối chiếu kết quả vì từng case đã ghi rõ cần kiểm tra ở đâu và hành vi mong đợi là gì.",
+     "caption": [
+      "Ở lần chạy này, Codex có thể đối chiếu kết quả vì từng case",
+      "đã ghi rõ cần kiểm tra ở đâu và hành vi mong đợi là gì."
+     ]
+    },
+    {
+     "say": "Vậy lúc mới viết case, nếu tài liệu chưa nói rõ hành vi cần kiểm tra thì sao?",
+     "caption": [
+      "Vậy lúc mới viết case, nếu tài liệu chưa nói rõ hành vi cần kiểm tra thì sao?"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bản sao đã được tạo chưa?",
+   "step": "",
+   "part": 2,
+   "secIdx": 13,
+   "week": 0,
+   "headline": "Bấm Make a Copy",
+   "kind": "form",
+   "points": [
+    "Quick Actions",
+    "Bản Draft đã tạo chưa?"
+   ],
+   "pause": 3,
+   "sentences": [
+    {
+     "say": "Mình vẫn ở Broadcast Event.",
+     "caption": [
+      "Mình vẫn ở Broadcast Event."
+     ]
+    },
+    {
+     "say": "Lần này, requirement ghi người dùng có thể “Copy a Broadcast”.",
+     "caption": [
+      "Lần này, requirement ghi người dùng có thể “Copy a Broadcast”."
+     ]
+    },
+    {
+     "say": "Trên trang 360 Plus, thao tác này nằm trong Quick Actions và có tên Make a Copy.",
+     "caption": [
+      "Trên trang 360 Plus, thao tác này nằm trong Quick Actions và có tên Make a Copy."
+     ]
+    },
+    {
+     "say": "Bạn chọn một Broadcast Event mẫu có tiêu đề “Diễn tập ca sáng” và bấm nút đó.",
+     "caption": [
+      "Bạn chọn một Broadcast Event mẫu có tiêu đề “Diễn tập ca sáng” và bấm nút đó."
+     ]
+    },
+    {
+     "say": "Theo bạn, hệ thống đã tạo một bản Draft mới ngay lúc bấm, hay mới mở form để người dùng kiểm tra thông tin rồi lưu?",
+     "caption": [
+      "Theo bạn, hệ thống đã tạo một bản Draft mới ngay lúc bấm,",
+      "hay mới mở form để người dùng kiểm tra thông tin rồi lưu?"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bản sao đã được tạo chưa?",
+   "step": "",
+   "part": 2,
+   "secIdx": 13,
+   "week": 0,
+   "headline": "Khoảng trống sau cú bấm",
+   "kind": "compare",
+   "points": [
+    "Chỉ nêu tên thao tác",
+    "Chưa biết dữ liệu đổi gì"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Requirement trong ví dụ chỉ nêu tên thao tác.",
+     "caption": [
+      "Requirement trong ví dụ chỉ nêu tên thao tác."
+     ]
+    },
+    {
+     "say": "Cả hai cách xử lý đều có thể đưa người dùng đến form chỉnh sửa, nên nhìn thấy form mở lên vẫn chưa đủ để biết một bản ghi mới đã được tạo hay chưa.",
+     "caption": [
+      "Cả hai cách xử lý đều có thể đưa người dùng đến form chỉnh sửa,",
+      "nên nhìn thấy form mở lên vẫn chưa đủ để biết một bản ghi mới đã được tạo hay chưa."
+     ]
+    },
+    {
+     "say": "Khoảng trống nằm ngay sau cú bấm Make a Copy.",
+     "caption": [
+      "Khoảng trống nằm ngay sau cú bấm Make a Copy."
+     ]
+    },
+    {
+     "say": "QA cần biết lúc đó dữ liệu đã thay đổi thế nào để viết kết quả mong đợi.",
+     "caption": [
+      "QA cần biết lúc đó dữ liệu đã thay đổi thế nào để viết kết quả mong đợi."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Bản sao đã được tạo chưa?",
+   "step": "",
+   "part": 2,
+   "secIdx": 13,
+   "week": 0,
+   "headline": "Khi yêu cầu thay đổi",
+   "kind": "list",
+   "points": [
+    "Case còn dùng",
+    "Case cần cập nhật",
+    "Chưa ai kiểm"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi một yêu cầu thay đổi, QA cần biết case nào còn dùng được, case nào cần cập nhật và tình huống nào chưa có ai kiểm tra.",
+     "caption": [
+      "Khi một yêu cầu thay đổi, QA cần biết case nào còn dùng được,",
+      "case nào cần cập nhật và tình huống nào chưa có ai kiểm tra."
+     ]
+    },
+    {
+     "say": "Mình sẽ theo dõi câu hỏi về thời điểm tạo bản sao để xem AI giúp QA biến một dòng requirement thành test case như thế nào.",
+     "caption": [
+      "Mình sẽ theo dõi câu hỏi về thời điểm tạo bản sao để xem AI",
+      "giúp QA biến một dòng requirement thành test case như thế nào."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Đối chiếu Spec Pack với bộ case",
+   "step": "",
+   "part": 2,
+   "secIdx": 14,
+   "week": 0,
+   "headline": "Chuẩn bị cho AI",
+   "kind": "gpt",
+   "points": [
+    "Project trong ChatGPT",
+    "Quy chuẩn test case",
+    "Spec Pack và case hiện có"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Để bắt đầu, QA tạo một Project trong ChatGPT và gắn quy chuẩn viết test case của team.",
+     "caption": [
+      "Để bắt đầu, QA tạo một Project trong ChatGPT và gắn quy chuẩn viết test case của team."
+     ]
+    },
+    {
+     "say": "Sau đó, QA đưa vào Spec Pack của Broadcast Event cùng các test case hiện có về Quick Actions, sao chép event và lưu bản nháp.",
+     "caption": [
+      "Sau đó, QA đưa vào Spec Pack của Broadcast Event cùng các test",
+      "case hiện có về Quick Actions, sao chép event và lưu bản nháp."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Đối chiếu Spec Pack với bộ case",
+   "step": "",
+   "part": 2,
+   "secIdx": 14,
+   "week": 0,
+   "headline": "AI đối chiếu hai nguồn",
+   "kind": "cases",
+   "points": [
+    "Giữ",
+    "Cập nhật",
+    "Còn thiếu"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "AI đối chiếu hai nguồn để đề xuất case nên giữ, case cần cập nhật và case còn thiếu.",
+     "caption": [
+      "AI đối chiếu hai nguồn để đề xuất case nên giữ, case cần cập nhật và case còn thiếu."
+     ]
+    },
+    {
+     "say": "Với mỗi kết quả mong đợi, AI ghi rõ yêu cầu hoặc quy tắc làm căn cứ.",
+     "caption": [
+      "Với mỗi kết quả mong đợi, AI ghi rõ yêu cầu hoặc quy tắc làm căn cứ."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Đối chiếu Spec Pack với bộ case",
+   "step": "",
+   "part": 2,
+   "secIdx": 14,
+   "week": 0,
+   "headline": "Phần còn thiếu",
+   "kind": "sheet",
+   "points": [
+    "Chỉ kiểm form mở",
+    "Draft và ID riêng?",
+    "Chờ BA"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong workbook minh họa, case cũ chỉ kiểm rằng chọn Make a Copy thì form chỉnh sửa mở ra.",
+     "caption": [
+      "Trong workbook minh họa, case cũ chỉ kiểm rằng chọn Make a Copy thì form chỉnh sửa mở ra."
+     ]
+    },
+    {
+     "say": "AI đánh dấu phần còn thiếu.",
+     "caption": [
+      "AI đánh dấu phần còn thiếu."
+     ]
+    },
+    {
+     "say": "Ngay sau thao tác, danh sách có thêm một Draft chưa?",
+     "caption": [
+      "Ngay sau thao tác, danh sách có thêm một Draft chưa?"
+     ]
+    },
+    {
+     "say": "Bản đó có ID riêng không?",
+     "caption": [
+      "Bản đó có ID riêng không?"
+     ]
+    },
+    {
+     "say": "AI giữ điểm kiểm tra mở form trong bản nháp test case và đánh dấu hành vi tạo bản ghi là mục chờ BA xác nhận.",
+     "caption": [
+      "AI giữ điểm kiểm tra mở form trong bản nháp test case",
+      "và đánh dấu hành vi tạo bản ghi là mục chờ BA xác nhận."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Làm rõ kỳ vọng với BA",
+   "step": "",
+   "part": 2,
+   "secIdx": 15,
+   "week": 0,
+   "headline": "AI soạn trước các bước",
+   "kind": "flow",
+   "points": [
+    "Ghi ID event gốc",
+    "Make a Copy",
+    "Dừng trước Save as Draft"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "AI có thể soạn trước các bước.",
+     "caption": [
+      "AI có thể soạn trước các bước."
+     ]
+    },
+    {
+     "say": "Chọn một Broadcast Event mẫu, ghi nhận ID của event gốc, mở Quick Actions rồi bấm Make a Copy.",
+     "caption": [
+      "Chọn một Broadcast Event mẫu, ghi nhận ID của event gốc,",
+      "mở Quick Actions rồi bấm Make a Copy."
+     ]
+    },
+    {
+     "say": "Dừng trước Save as Draft để quan sát ngay tác động của thao tác sao chép.",
+     "caption": [
+      "Dừng trước Save as Draft để quan sát ngay tác động của thao tác sao chép."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Làm rõ kỳ vọng với BA",
+   "step": "",
+   "part": 2,
+   "secIdx": 15,
+   "week": 0,
+   "headline": "Kết quả mong đợi",
+   "kind": "doc",
+   "points": [
+    "Quy tắc liên quan",
+    "Cần yêu cầu đã xác nhận"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Đến phần kết quả mong đợi, AI đối chiếu các quy tắc liên quan.",
+     "caption": [
+      "Đến phần kết quả mong đợi, AI đối chiếu các quy tắc liên quan."
+     ]
+    },
+    {
+     "say": "Ghi nhận từ một lần chạy trước có thể giúp QA biết cần kiểm tra ở đâu.",
+     "caption": [
+      "Ghi nhận từ một lần chạy trước có thể giúp QA biết cần kiểm tra ở đâu."
+     ]
+    },
+    {
+     "say": "Câu trả lời về hành vi mong đợi vẫn cần dựa trên yêu cầu đã được xác nhận.",
+     "caption": [
+      "Câu trả lời về hành vi mong đợi vẫn cần dựa trên yêu cầu đã được xác nhận."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Làm rõ kỳ vọng với BA",
+   "step": "",
+   "part": 2,
+   "secIdx": 15,
+   "week": 0,
+   "headline": "Câu hỏi gửi BA",
+   "kind": "ask",
+   "points": [
+    "Đã tạo ngay chưa?",
+    "Trạng thái gì?",
+    "Form nào mở?"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA gửi một câu hỏi đủ cụ thể để BA trả lời.",
+     "caption": [
+      "QA gửi một câu hỏi đủ cụ thể để BA trả lời."
+     ]
+    },
+    {
+     "say": "“Ngay sau khi người dùng bấm Make a Copy một lần và chưa bấm Save as Draft, hệ thống đã tạo bản sao có ID riêng chưa?",
+     "caption": [
+      "“Ngay sau khi người dùng bấm Make a Copy một lần và chưa bấm",
+      "Save as Draft, hệ thống đã tạo bản sao có ID riêng chưa?"
+     ]
+    },
+    {
+     "say": "Nếu đã tạo, bản sao phải có trạng thái gì và form nào phải mở?”",
+     "caption": [
+      "Nếu đã tạo, bản sao phải có trạng thái gì và form nào phải mở?”"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Làm rõ kỳ vọng với BA",
+   "step": "",
+   "part": 2,
+   "secIdx": 15,
+   "week": 0,
+   "headline": "BA xác nhận (minh họa)",
+   "kind": "flow",
+   "points": [
+    "Draft mới có ID riêng",
+    "Mở form Details",
+    "Bản gốc giữ nguyên"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Giả sử BA xác nhận trong tình huống minh họa này rằng bấm Make a Copy sẽ tạo ngay một event mới ở trạng thái Draft, rồi mở form Details của bản sao để người dùng chỉnh sửa.",
+     "caption": [
+      "Giả sử BA xác nhận trong tình huống minh họa này rằng bấm",
+      "Make a Copy sẽ tạo ngay một event mới ở trạng thái Draft,",
+      "rồi mở form Details của bản sao để người dùng chỉnh sửa."
+     ]
+    },
+    {
+     "say": "Bản gốc vẫn giữ nguyên.",
+     "caption": [
+      "Bản gốc vẫn giữ nguyên."
+     ]
+    },
+    {
+     "say": "QA lưu câu trả lời cùng nguồn xác nhận.",
+     "caption": [
+      "QA lưu câu trả lời cùng nguồn xác nhận."
+     ]
+    },
+    {
+     "say": "Những câu hỏi khác, như trường nào được sao chép, có thể được ghi riêng nếu tài liệu cũng chưa mô tả đủ.",
+     "caption": [
+      "Những câu hỏi khác, như trường nào được sao chép,",
+      "có thể được ghi riêng nếu tài liệu cũng chưa mô tả đủ."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Hoàn thiện test case, bàn giao",
+   "step": "",
+   "part": 2,
+   "secIdx": 16,
+   "week": 0,
+   "headline": "Cập nhật Expected Result",
+   "kind": "compare",
+   "points": [
+    "Form Details mở",
+    "Danh sách có Draft mới"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA cập nhật Expected Result theo câu trả lời của BA.",
+     "caption": [
+      "QA cập nhật Expected Result theo câu trả lời của BA."
+     ]
+    },
+    {
+     "say": "Ngay sau một lần bấm Make a Copy, form Details của bản sao mở ra.",
+     "caption": [
+      "Ngay sau một lần bấm Make a Copy, form Details của bản sao mở ra."
+     ]
+    },
+    {
+     "say": "Trước khi bấm Save as Draft, QA kiểm tra danh sách Broadcast Events ở tab khác và tìm đúng một bản Draft mới có ID khác ID gốc.",
+     "caption": [
+      "Trước khi bấm Save as Draft, QA kiểm tra danh sách Broadcast",
+      "Events ở tab khác và tìm đúng một bản Draft mới có ID khác ID gốc."
+     ]
+    },
+    {
+     "say": "Có thể tải lại danh sách ở tab kiểm tra để xác nhận bản ghi đã được lưu.",
+     "caption": [
+      "Có thể tải lại danh sách ở tab kiểm tra để xác nhận bản ghi đã được lưu."
+     ]
+    },
+    {
+     "say": "Hai điểm kiểm tra cho biết cả giao diện đã mở đúng form và thao tác đã tạo bản ghi thật.",
+     "caption": [
+      "Hai điểm kiểm tra cho biết cả giao diện đã mở đúng form và thao tác đã tạo bản ghi thật."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Hoàn thiện test case, bàn giao",
+   "step": "",
+   "part": 2,
+   "secIdx": 16,
+   "week": 0,
+   "headline": "Đối chiếu bằng ID",
+   "kind": "compare",
+   "points": [
+    "ID event gốc",
+    "ID bản sao",
+    "Danh sách trước và sau"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi chuẩn bị case, QA ghi ID và trạng thái của event gốc, đồng thời đối chiếu danh sách trước và sau thao tác.",
+     "caption": [
+      "Khi chuẩn bị case, QA ghi ID và trạng thái của event gốc,",
+      "đồng thời đối chiếu danh sách trước và sau thao tác."
+     ]
+    },
+    {
+     "say": "Người chạy dựa vào ID để phân biệt hai bản ghi, kể cả khi tiêu đề trùng nhau.",
+     "caption": [
+      "Người chạy dựa vào ID để phân biệt hai bản ghi, kể cả khi tiêu đề trùng nhau."
+     ]
+    },
+    {
+     "say": "Bằng chứng ở bước này thể hiện bản Draft mới và cho thấy người chạy chưa thực hiện bước lưu.",
+     "caption": [
+      "Bằng chứng ở bước này thể hiện bản Draft mới và cho thấy người chạy chưa thực hiện bước lưu."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Hoàn thiện test case, bàn giao",
+   "step": "",
+   "part": 2,
+   "secIdx": 16,
+   "week": 0,
+   "headline": "Kiểm tra bản gốc",
+   "kind": "form",
+   "points": [
+    "Mở lại bằng ID gốc",
+    "Tiêu đề và trạng thái"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA lưu kèm nguồn xác nhận của BA và viết thêm một case kiểm tra bản gốc sau khi tạo bản sao.",
+     "caption": [
+      "QA lưu kèm nguồn xác nhận của BA và viết thêm một case kiểm tra bản gốc sau khi tạo bản sao."
+     ]
+    },
+    {
+     "say": "Người chạy mở lại event bằng ID gốc, đối chiếu tiêu đề và trạng thái với giá trị đã ghi trước khi sao chép.",
+     "caption": [
+      "Người chạy mở lại event bằng ID gốc, đối chiếu tiêu đề",
+      "và trạng thái với giá trị đã ghi trước khi sao chép."
+     ]
+    },
+    {
+     "say": "Case này giúp team phát hiện tình huống tạo được Draft mới nhưng vô tình làm thay đổi bản ghi gốc.",
+     "caption": [
+      "Case này giúp team phát hiện tình huống tạo được",
+      "Draft mới nhưng vô tình làm thay đổi bản ghi gốc."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Hoàn thiện test case, bàn giao",
+   "step": "",
+   "part": 2,
+   "secIdx": 16,
+   "week": 0,
+   "headline": "Hai case riêng",
+   "kind": "cases",
+   "points": [
+    "Thời điểm tạo",
+    "Dữ liệu bản gốc",
+    "Event mẫu riêng"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA ghi hai kỳ vọng thành hai case riêng.",
+     "caption": [
+      "QA ghi hai kỳ vọng thành hai case riêng."
+     ]
+    },
+    {
+     "say": "Case đầu kiểm thời điểm tạo và trạng thái bản sao.",
+     "caption": [
+      "Case đầu kiểm thời điểm tạo và trạng thái bản sao."
+     ]
+    },
+    {
+     "say": "Case sau kiểm dữ liệu của bản gốc.",
+     "caption": [
+      "Case sau kiểm dữ liệu của bản gốc."
+     ]
+    },
+    {
+     "say": "Mỗi case bắt đầu từ event mẫu đã chuẩn bị, để kết quả của lần sao chép trước không làm nhiễu lần chạy tiếp theo.",
+     "caption": [
+      "Mỗi case bắt đầu từ event mẫu đã chuẩn bị,",
+      "để kết quả của lần sao chép trước không làm nhiễu lần chạy tiếp theo."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Hoàn thiện test case, bàn giao",
+   "step": "",
+   "part": 2,
+   "secIdx": 16,
+   "week": 0,
+   "headline": "Bàn giao cho automation",
+   "kind": "list",
+   "points": [
+    "Dữ liệu đầu vào",
+    "Điểm dừng",
+    "ID đối chiếu"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu đầu vào, các bước và kết quả mong đợi.",
+     "caption": [
+      "Trước khi bàn giao cho team automation,",
+      "QA kiểm tra lại dữ liệu đầu vào, các bước và kết quả mong đợi."
+     ]
+    },
+    {
+     "say": "Người nhận cần biết bấm Make a Copy ở event nào, dừng ở đâu và dùng ID nào để đối chiếu bản sao với bản gốc.",
+     "caption": [
+      "Người nhận cần biết bấm Make a Copy ở event nào,",
+      "dừng ở đâu và dùng ID nào để đối chiếu bản sao với bản gốc."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Hoàn thiện test case, bàn giao",
+   "step": "",
+   "part": 2,
+   "secIdx": 16,
+   "week": 0,
+   "headline": "Khi Actual lệch Expected",
+   "kind": "compare",
+   "points": [
+    "Expected: Draft ngay",
+    "Actual: sau khi lưu",
+    "Ảnh trước và sau"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Giả sử form mở đúng nhưng QA chỉ tìm được bản Draft sau khi bấm Save as Draft.",
+     "caption": [
+      "Giả sử form mở đúng nhưng QA chỉ tìm được bản Draft sau khi bấm Save as Draft."
+     ]
+    },
+    {
+     "say": "Báo cáo cần ghi chính xác chỗ lệch.",
+     "caption": [
+      "Báo cáo cần ghi chính xác chỗ lệch."
+     ]
+    },
+    {
+     "say": "Expected là bản Draft đã tồn tại ngay sau Make a Copy.",
+     "caption": [
+      "Expected là bản Draft đã tồn tại ngay sau Make a Copy."
+     ]
+    },
+    {
+     "say": "Actual là bản Draft chỉ xuất hiện sau bước lưu.",
+     "caption": [
+      "Actual là bản Draft chỉ xuất hiện sau bước lưu."
+     ]
+    },
+    {
+     "say": "Ảnh trước và sau bước lưu giúp người review xác minh thời điểm bản ghi được tạo.",
+     "caption": [
+      "Ảnh trước và sau bước lưu giúp người review xác minh thời điểm bản ghi được tạo."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Hoàn thiện test case, bàn giao",
+   "step": "",
+   "part": 2,
+   "secIdx": 16,
+   "week": 0,
+   "headline": "AI soạn, BA xác nhận",
+   "kind": "flow",
+   "points": [
+    "AI chỉ chỗ thiếu",
+    "BA xác nhận",
+    "QA viết case chạy được"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "AI giúp QA soạn nhanh hơn và chỉ ra chỗ còn thiếu.",
+     "caption": [
+      "AI giúp QA soạn nhanh hơn và chỉ ra chỗ còn thiếu."
+     ]
+    },
+    {
+     "say": "BA xác nhận hành vi mong đợi, còn QA biến câu trả lời đó thành một test case có thể chạy và kiểm chứng.",
+     "caption": [
+      "BA xác nhận hành vi mong đợi, còn QA biến câu trả lời",
+      "đó thành một test case có thể chạy và kiểm chứng."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Từ yêu cầu đến bằng chứng",
+   "step": "",
+   "part": 2,
+   "secIdx": 17,
+   "week": 0,
+   "headline": "Từ yêu cầu đến bằng chứng",
+   "kind": "flow",
+   "points": [
+    "Yêu cầu",
+    "Expected",
+    "Actual",
+    "Kết luận QA"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong phần đầu, QA đọc báo cáo để xác minh hành vi lên lịch của Broadcast Event trên một build mới.",
+     "caption": [
+      "Trong phần đầu, QA đọc báo cáo để xác minh hành vi",
+      "lên lịch của Broadcast Event trên một build mới."
+     ]
+    },
+    {
+     "say": "Sang phần hai, QA làm rõ điều gì phải xảy ra ngay sau Make a Copy và viết test case cho hành vi đó.",
+     "caption": [
+      "Sang phần hai, QA làm rõ điều gì phải xảy ra ngay",
+      "sau Make a Copy và viết test case cho hành vi đó."
+     ]
+    },
+    {
+     "say": "Khi yêu cầu thay đổi ở release sau, team có thể mở lại workbook, xem nguồn của từng kỳ vọng và chọn đúng case để chạy lại.",
+     "caption": [
+      "Khi yêu cầu thay đổi ở release sau, team có thể mở lại workbook,",
+      "xem nguồn của từng kỳ vọng và chọn đúng case để chạy lại."
+     ]
+    }
+   ]
+  }
+ ]
+}

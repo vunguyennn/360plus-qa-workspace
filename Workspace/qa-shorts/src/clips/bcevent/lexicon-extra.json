@@ -1,0 +1,293 @@
+{
+ "_note": "Respelling for the Broadcast Event clip (on top of src/lexicon.json). NOT yet checked by ear: the user must listen and correct.",
+ "entries": [
+  {
+   "k": "PM",
+   "v": "pi em",
+   "cs": true
+  },
+  {
+   "k": "ChatGPT",
+   "v": "chát gi pi ti"
+  },
+  {
+   "k": "Lead",
+   "v": "lít",
+   "cs": true
+  },
+  {
+   "k": "Smartphone",
+   "v": "smát phôn"
+  },
+  {
+   "k": "smartphone",
+   "v": "smát phôn"
+  },
+  {
+   "k": "Devices",
+   "v": "đi vai xịt"
+  },
+  {
+   "k": "task",
+   "v": "tách"
+  },
+  {
+   "k": "work item",
+   "v": "uốc ai tờm"
+  },
+  {
+   "k": "bug",
+   "v": "bấc"
+  },
+  {
+   "k": "build",
+   "v": "bin"
+  },
+  {
+   "k": "blocker",
+   "v": "blóc cơ"
+  },
+  {
+   "k": "retest",
+   "v": "ri tét"
+  },
+  {
+   "k": "evidence",
+   "v": "ép vi đần"
+  },
+  {
+   "k": "demo",
+   "v": "đe mô"
+  },
+  {
+   "k": "feedback",
+   "v": "phít bách"
+  },
+  {
+   "k": "handbook",
+   "v": "hen búc"
+  },
+  {
+   "k": "onboarding",
+   "v": "on boóc đinh"
+  },
+  {
+   "k": "Knowledge Hub",
+   "v": "nó lịch hấp"
+  },
+  {
+   "k": "Knowledge Gaps",
+   "v": "nó lịch ghép"
+  },
+  {
+   "k": "Learning Path",
+   "v": "lơ ning pát"
+  },
+  {
+   "k": "Foundation",
+   "v": "phao đây sần"
+  },
+  {
+   "k": "Core Features",
+   "v": "co phi chờ"
+  },
+  {
+   "k": "Business Rules",
+   "v": "bít nịt run"
+  },
+  {
+   "k": "Advanced",
+   "v": "át van"
+  },
+  {
+   "k": "Acceptance Criteria",
+   "v": "ếch xép tần crai tia ria"
+  },
+  {
+   "k": "Needs Confirmation",
+   "v": "nít con phơ mây sần"
+  },
+  {
+   "k": "Needs Clarification",
+   "v": "nít cla ri phi kây sần"
+  },
+  {
+   "k": "Pass",
+   "v": "pát"
+  },
+  {
+   "k": "Fail",
+   "v": "phêu"
+  },
+  {
+   "k": "AI Mentor",
+   "v": "ây ai men tơ"
+  },
+  {
+   "k": "Broadcast Events",
+   "v": "brót cát i vần"
+  },
+  {
+   "k": "Broadcast Event",
+   "v": "brót cát i vần"
+  },
+  {
+   "k": "Broadcast",
+   "v": "brót cát"
+  },
+  {
+   "k": "Scheduled date and time must be in the future",
+   "v": "ske đu lờ đết đây và tai mớt bi in đờ phiu chờ"
+  },
+  {
+   "k": "Schedule for Later",
+   "v": "ske đu lơ pho lây tơ"
+  },
+  {
+   "k": "Schedule",
+   "v": "ske đu"
+  },
+  {
+   "k": "Save as Draft",
+   "v": "sây ve ét đráp"
+  },
+  {
+   "k": "Draft",
+   "v": "đráp"
+  },
+  {
+   "k": "Codex",
+   "v": "cô đếch"
+  },
+  {
+   "k": "Browser Control",
+   "v": "brao dơ con trôn"
+  },
+  {
+   "k": "User Story",
+   "v": "diu dơ sờ tô ri"
+  },
+  {
+   "k": "User Profile",
+   "v": "diu dơ prô phai"
+  },
+  {
+   "k": "mockup",
+   "v": "móc ắp"
+  },
+  {
+   "k": "workbook",
+   "v": "uốc búc"
+  },
+  {
+   "k": "Expected Result",
+   "v": "ếch xép tít ri dơn"
+  },
+  {
+   "k": "Expected",
+   "v": "ếch xép tít"
+  },
+  {
+   "k": "Actual",
+   "v": "ách chu ồ"
+  },
+  {
+   "k": "Blocked",
+   "v": "blóc"
+  },
+  {
+   "k": "regression",
+   "v": "ri gré sần"
+  },
+  {
+   "k": "Build A",
+   "v": "bin ây"
+  },
+  {
+   "k": "Build B",
+   "v": "bin bi"
+  },
+  {
+   "k": "Quick Actions",
+   "v": "quích ếch sần"
+  },
+  {
+   "k": "Make a Copy",
+   "v": "mếch ơ cóp pi"
+  },
+  {
+   "k": "Copy a Broadcast",
+   "v": "cóp pi ơ brót cát"
+  },
+  {
+   "k": "Details",
+   "v": "đi tê"
+  },
+  {
+   "k": "requirement",
+   "v": "ri quai mần"
+  },
+  {
+   "k": "Requirement",
+   "v": "ri quai mần"
+  },
+  {
+   "k": "Azure DevOps",
+   "v": "a duơ đép óp"
+  },
+  {
+   "k": "ADO",
+   "v": "ây đi ô"
+  },
+  {
+   "k": "Coverage",
+   "v": "cáp vơ rịch"
+  },
+  {
+   "k": "coverage",
+   "v": "cáp vơ rịch"
+  },
+  {
+   "k": "Report",
+   "v": "ri pót"
+  },
+  {
+   "k": "ticket",
+   "v": "tích két"
+  },
+  {
+   "k": "template",
+   "v": "tem plết"
+  },
+  {
+   "k": "release",
+   "v": "ri lít"
+  },
+  {
+   "k": "Dev",
+   "v": "đép"
+  },
+  {
+   "k": "dev",
+   "v": "đép"
+  },
+  {
+   "k": "tab",
+   "v": "táp"
+  },
+  {
+   "k": "Test Case",
+   "v": "tét cây"
+  },
+  {
+   "k": "ID",
+   "v": "ai đi",
+   "cs": true
+  },
+  {
+   "k": "AC",
+   "v": "ây xi",
+   "cs": true
+  }
+ ]
+}

@@ -164,3 +164,10 @@ Quy trình chuẩn cho video mới / sửa video (clip dựng theo cùng khuôn 
 1. Sửa `src/clips/<clip>/source.md` + `storyboard.json` → `node scripts/v6-prep.mjs` (tách cảnh/câu; script hiện cố định clip smartphone, clip mới cần sao chép/ tham số hóa) → `node scripts/v6-tts.mjs` (giọng; cần Python Codex runtime).
 2. Xóa audio/picture/bản cuối cũ (xem mục 1 ở trên) → viết hình theo beat (`Beats.tsx`) → xem tờ khung → `node scripts/v6-render.mjs` (chạy nền, mất mạng thì chạy lại).
 3. Kiểm tra: thời lượng, 1080×1920 30 fps, decode `-xerror`, volume ≈ −18.8 dB, đồng bộ sóng âm, khung hình mẫu. Copy sang `Reports/` với tên mới, commit + push mã nguồn (không MP4), báo trung thực phần chưa kiểm chứng.
+
+## Clip `bcevent` — Xác minh build Broadcast Event + test case Make a Copy (2026-12-11)
+- Script gốc: `broadcast-event-testcase-script.md` → `src/clips/bcevent/source.md` (đã sửa tên gọi cho đúng quy tắc: "trang 360 Plus", "Azure DevOps", "Codex, công cụ AI trợ lý của team"; rút gọn một số tiêu đề).
+- Pipeline v6 giờ nhận `--clip <tên>` (mặc định `smartphone`): `node scripts/v6-prep.mjs --clip bcevent`, `v6-tts.mjs`, `v6-render.mjs`. Storyboard dạng `{pauses, scenes}`; chapters có `step` và `part`.
+- Hình: `Bc.tsx` (màn Broadcast Events vẽ tay), `Bc2.tsx` (các vignette), `Beats.tsx` (51 cảnh). Xem `bcevent-hero-0..8` trước khi render.
+- Kết quả: 200 câu, 17:01, 1080x1920 30fps, −18.9 dB, lệch âm 43 ms cố định. Phát âm lexicon (Codex, Broadcast Event, Schedule for Later, Make a Copy, ADO...) CHƯA nghe thử.
+- Nhớ: sau khi sửa script/TTS, xóa `out/bcevent/audio.aac`, `picture.mp4` và file cuối trước khi render.

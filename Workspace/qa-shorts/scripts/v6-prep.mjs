@@ -1,13 +1,17 @@
 // Split the V6 Smartphone onboarding script into scenes and sentences.
 // Reads src/clips/smartphone/source.md + storyboard.json, writes src/clips/smartphone/script.json.
-// Usage: node scripts/v6-prep.mjs
+// Usage: node scripts/v6-prep.mjs [--clip smartphone|bcevent]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const dir = resolve(root, 'src/clips/smartphone');
+const argv = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const CLIP = argv('--clip', 'smartphone');
+const dir = resolve(root, `src/clips/${CLIP}`);
 const md = readFileSync(resolve(dir, 'source.md'), 'utf8');
-const story = JSON.parse(readFileSync(resolve(dir, 'storyboard.json'), 'utf8'));
+const sb = JSON.parse(readFileSync(resolve(dir, 'storyboard.json'), 'utf8'));
+const story = Array.isArray(sb) ? sb : sb.scenes;
+const pauses = Array.isArray(sb) ? {} : sb.pauses ?? {};
 
 const CAPTION_MAX = 92;
 
@@ -39,20 +43,23 @@ const chunk = (s) => {
 
 const scenes = [];
 let section = '';
+let step = '';
 let secIdx = 0;
+let partNo = 0;
 let week = 0;
 let i = 0;
 for (let part of md.split(/\n\s*\n/)) {
   part = part.trim();
   let m;
-  if ((m = /^## (\d\d)\. (.+)$/.exec(part))) { section = m[2]; secIdx = +m[1]; week = 0; continue; }
+  if ((m = /^# Phần (\d) — /.exec(part))) { partNo = +m[1]; continue; }
+  if ((m = /^## (?:(\d\d)\. )?(.+)$/.exec(part))) { section = m[2]; step = m[1] ?? ''; secIdx++; week = 0; continue; }
   if ((m = /^### Tuần (\d) — (.+)$/.exec(part))) { week = +m[1]; continue; }
-  if (!section || !part || part.startsWith('#') || part.startsWith('*')) continue;
+  if (!section || !part || part.startsWith('#') || part.startsWith('*') || part.startsWith('**Lời dẫn**')) continue;
   const narration = part.replace(/^> /, '').replace(/\n/g, ' ');
   const [headline, kind, ...points] = story[i++];
   scenes.push({
-    section, secIdx, week, headline, kind, points,
-    pause: narration.startsWith('AI hỏi:') ? 3 : 0,
+    section, step, part: partNo, secIdx, week, headline, kind, points,
+    pause: pauses[scenes.length] ?? (narration.startsWith('AI hỏi:') ? 3 : 0),
     sentences: sentences(narration).map((say) => ({ say, caption: chunk(say) })),
   });
 }

@@ -1,6 +1,6 @@
 // Edge TTS narration for the V6 Smartphone clip: one mp3 per sentence (cached), one narration.wav
 // with every sentence at its exact position, timing.json, subtitles and chapter metadata.
-// Usage: node scripts/v6-tts.mjs            (synthesize missing sentences, then build)
+// Usage: node scripts/v6-tts.mjs [--clip smartphone|bcevent]  (synthesize missing sentences, then build)
 //        node scripts/v6-tts.mjs --build     (rebuild timing/wav from cached mp3 only)
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -13,8 +13,10 @@ const deps = resolve(root, '../thu_video_deps');
 const PY = ['F:/AI-Workspace/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'].find((p) => existsSync(p));
 if (!PY) throw new Error('No Python interpreter found for edge_tts');
 const ffmpeg = resolve(deps, 'imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe');
-const clipDir = resolve(root, 'src/clips/smartphone');
-const pub = resolve(root, 'public/smartphone');
+const argv = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const CLIP = argv('--clip', 'smartphone');
+const clipDir = resolve(root, `src/clips/${CLIP}`);
+const pub = resolve(root, `public/${CLIP}`);
 const outDir = resolve(root, 'out');
 mkdirSync(pub, { recursive: true });
 mkdirSync(outDir, { recursive: true });
@@ -142,7 +144,7 @@ const chapters = [];
 scenes.forEach((s, i) => {
   const sc = script.scenes[i];
   const last = chapters[chapters.length - 1];
-  if (!last || last.secIdx !== sc.secIdx) chapters.push({ secIdx: sc.secIdx, title: sc.section, start: s.start, end: s.end });
+  if (!last || last.secIdx !== sc.secIdx) chapters.push({ secIdx: sc.secIdx, title: sc.section, step: sc.step ?? '', part: sc.part ?? 0, start: s.start, end: s.end });
   else last.end = s.end;
 });
 chapters[0].start = 0;
@@ -156,9 +158,9 @@ const ts = (f) => {
 };
 let idx = 0;
 const srt = scenes.flatMap((s) => s.sentences.flatMap((x) => x.chunks)).map((c) => `${++idx}\n${ts(c.start)} --> ${ts(c.end)}\n${c.text}\n`);
-writeFileSync(resolve(outDir, 'smartphone.srt'), srt.join('\n'));
-const meta = [';FFMETADATA1', ...chapters.flatMap((c) => ['[CHAPTER]', 'TIMEBASE=1/1000', `START=${Math.round((c.start / FPS) * 1000)}`, `END=${Math.round(((c.end ?? total) / FPS) * 1000)}`, `title=${String(c.secIdx).padStart(2, '0')}. ${c.title}`])];
-writeFileSync(resolve(outDir, 'smartphone.chapters.txt'), meta.join('\n') + '\n');
+writeFileSync(resolve(outDir, `${CLIP}.srt`), srt.join('\n'));
+const meta = [';FFMETADATA1', ...chapters.flatMap((c) => ['[CHAPTER]', 'TIMEBASE=1/1000', `START=${Math.round((c.start / FPS) * 1000)}`, `END=${Math.round(((c.end ?? total) / FPS) * 1000)}`, `title=${c.step ? c.step + '. ' : String(c.secIdx).padStart(2, '0') + '. '}${c.title}`])];
+writeFileSync(resolve(outDir, `${CLIP}.chapters.txt`), meta.join('\n') + '\n');
 
 const speech = scenes.reduce((a, s) => a + s.sentences.reduce((b, x) => b + (x.end - x.start), 0), 0) / FPS;
 console.log(`${flat.length} sentences · speech ${speech.toFixed(0)} s · total ${(total / FPS / 60).toFixed(2)} min (${total} frames) · ${chapters.length} chapters`);
