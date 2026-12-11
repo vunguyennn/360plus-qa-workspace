@@ -68,6 +68,10 @@ export const SMARTPHONE_SHEET = [
   T.endStart + 80,
 ];
 
+// Every scene at ~85% of its narration, in three sheets of 18 (for visual review).
+const at85 = (s: (typeof SC)[number]) => s.t0 + Math.round((s.speechEnd - s.t0) * 0.85);
+export const SMARTPHONE_ALL = [SC.slice(0, 18), SC.slice(18, 36), SC.slice(36)].map((g) => g.map(at85));
+
 export const SmartphoneClip: React.FC<{ silent?: boolean }> = ({ silent }) => (
   <AbsoluteFill style={{ background: theme.bg, fontFamily }}>
     <Backdrop />

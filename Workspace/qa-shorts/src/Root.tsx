@@ -3,7 +3,7 @@ import { Composition, Sequence, AbsoluteFill } from 'remotion';
 import { W, H, FPS } from './theme';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
 import { TrainingClip, TRAINING_FRAMES, TRAINING_SHEET } from './clips/training';
-import { SmartphoneClip, SMARTPHONE_FRAMES, SMARTPHONE_SHEET } from './clips/smartphone';
+import { SmartphoneClip, SMARTPHONE_FRAMES, SMARTPHONE_SHEET, SMARTPHONE_ALL } from './clips/smartphone';
 
 const SCALE = 0.3;
 const sheetW = Math.round(4 * (W * SCALE + 10) + 10);
@@ -60,5 +60,16 @@ export const Root: React.FC = () => (
       fps={FPS}
       durationInFrames={1}
     />
+    {SMARTPHONE_ALL.map((fr, i) => (
+      <Composition
+        key={i}
+        id={`smartphone-all-${i}`}
+        component={() => <Sheet Clip={SmartphoneClip} frames={fr} />}
+        width={sheetW}
+        height={sheetH(fr.length)}
+        fps={FPS}
+        durationInFrames={1}
+      />
+    ))}
   </>
 );

@@ -129,3 +129,8 @@ Kế hoạch cảnh (chưa dựng):
 - Quy trình: `node scripts/v6-prep.mjs` (tách cảnh/câu) → `node scripts/v6-tts.mjs` (giọng từng câu, `narration.wav`, timing, SRT, chương; cần Python của Codex runtime vì `edge-tts.exe` trỏ tới Python đã dời) → `node scripts/v6-render.mjs` (render 11 đoạn có thể chạy tiếp, ghép tiếng + chương). Tờ khung: composition `smartphone-sheet`.
 - Phiên âm riêng clip: `src/clips/smartphone/lexicon-extra.json`, CHƯA ai nghe kiểm (Smartphone, Devices, task, bug, build, evidence, Acceptance Criteria...). Hình giao diện là minh họa dựng bằng code, có nhãn "Minh họa".
 - Bản giao: `Reports/360Plus_QA_Smartphone_V6_Shorts_EdgeTTS.mp4` (+ `.srt`, `_Thumbnail.jpg`).
+
+### Smartphone V6 · bản minh họa (2026-12-11)
+- Mỗi cảnh có một minh họa SVG động riêng (`art.tsx` bộ vẽ; `Heroes.tsx`, `Heroes2.tsx` các minh họa; `Scenes.tsx` bảng 52 cảnh → minh họa, thẻ chữ ngắn bên dưới). Giọng và nhịp giữ nguyên.
+- Tờ khung review cả 52 cảnh: composition `smartphone-all-0|1|2`. Render lại: `node scripts/v6-render.mjs` (chạy tiếp được; cần mạng vì font Google tải lúc render, mất mạng sẽ hỏng một đoạn, chạy lại là xong).
+- Bản giao: `Reports/360Plus_QA_Smartphone_V6_Shorts_EdgeTTS_Illustrated.mp4` (+ `.srt`, `_Thumbnail.jpg`). Bản cũ (chỉ thẻ chữ) vẫn còn cạnh đó.
