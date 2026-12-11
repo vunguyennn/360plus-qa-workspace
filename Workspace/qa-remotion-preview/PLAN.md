@@ -171,3 +171,17 @@ node node_modules/@remotion/cli/remotion-cli.js render src/training-v3.jsx QATra
 
 Đã giải mã toàn bộ bản xuất và xác nhận 8.046 khung H.264 ở 1280 × 720 cùng luồng AAC dài 335,250 giây. SRT trùng toàn bộ 56 cue của timeline đã dựng. Đã đối chiếu các cue với waveform lời dẫn và xem sáu khung xuất đại diện. Chưa nghe rà phát âm thủ công.
 
+### Hoài My V6 · Onboarding 360 Plus QA Academy
+
+Kịch bản `training-hoaimy-v6.md` giữ tám mục review của lead. Storyboard `training-v6-scenes.json` gồm 52 cảnh. Devices > Smartphone xuất hiện xuyên suốt, với sơ đồ minh họa, câu hỏi, lộ trình 8 tuần, tình huống thực hành và review cuối kỳ. Đồ họa dùng dữ liệu ví dụ.
+
+Chạy từ thư mục này bằng Python có `edge_tts`. `python build-training-v6.py` thu bằng `vi-VN-HoaiMyNeural` qua Edge TTS khi người dùng cho phép gửi lời dẫn. Dùng `--recover` để thu lại đoạn thiếu bằng các phần ngắn hơn, hoặc `--cached-only` để dùng bản thu trong `out/hoaimy-v6`. Pipeline lấy timestamp từng từ để căn cảnh, 162 đoạn phụ đề và khoảng dừng quiz, sau đó xuất `timing.json`, `narration.wav` và `training.srt`.
+
+```powershell
+./render-training-v6.ps1
+```
+
+Remotion render các thời điểm hình hoặc phụ đề đổi trên timeline 24 fps. FFmpeg giữ mỗi khung theo đúng thời lượng đã tính từ bản thu. Nhạc dùng `../thu_video_media/music.wav` và hạ âm lượng khi có lời đọc. Bản xuất đến `Reports/360Plus_QA_Training_HoaiMy_V6.mp4` và `.srt`. MP4 có tám chapter trùng thứ tự các mục trong kịch bản. Giấy phép Remotion trong package phân theo loại và quy mô tổ chức. Trạng thái giấy phép của team chưa xác minh.
+
+Đã xuất và giải mã toàn bộ H.264 1280 × 720, 24 fps, 23.060 khung, cùng luồng AAC. Thời lượng 960,833 giây. Practical QA Training bắt đầu ở 06:34 và Final Assessment ở 13:56. Đã xác minh đủ tám chapter trong MP4, timeline đủ tám tuần, 162 đoạn phụ đề xuất hiện trên hình và đồng bộ với waveform. Đã xem khung đại diện của cả tám mục và tám tuần. Chưa nghe rà cách phát âm thuật ngữ thủ công.
+
