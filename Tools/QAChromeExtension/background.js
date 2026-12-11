@@ -5,6 +5,8 @@ const verdicts = [...executed, ...dispositions];
 let pending = Promise.resolve();
 const bindingsKey = 'qa-run-bindings';
 const profileRunsKey = 'qa-profile-runs';
+const contextKey = 'qa-result-context';
+const environments = new Set(['QA', 'QA2', 'DEV', 'DEMO', 'IO']);
 const runKey = runId => `run:${runId}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
@@ -60,6 +62,17 @@ async function profileRuns() {
   return migrated;
 }
 
+async function rememberedContext() {
+  const context = (await chrome.storage.local.get(contextKey))[contextKey];
+  if (context) return context;
+  for (const item of await profileRuns()) {
+    const run = await load(item.id);
+    const build = run?.draft?.build?.trim() || run?.results.at(-1)?.build?.trim();
+    if (build) return { build };
+  }
+  return {};
+}
+
 function publicRun(run) {
   return run && { ...run, evidence: run.evidence.map(({ image, url, ...metadata }) => metadata) };
 }
@@ -80,14 +93,15 @@ function notify(tabId, run) {
   return chrome.tabs.sendMessage(Number(tabId), { type: 'run-updated', run: publicRun(run) }, { frameId: 0 }).catch(() => {});
 }
 
-async function persist(run) {
+async function persist(run, context) {
   const history = await profileRuns();
   run.updatedAt = new Date().toISOString();
-  await chrome.storage.local.set({ [runKey(run.id)]: run, [profileRunsKey]: [summarize(run), ...history.filter(item => item.id !== run.id)] });
+  await chrome.storage.local.set({ [runKey(run.id)]: run, [profileRunsKey]: [summarize(run), ...history.filter(item => item.id !== run.id)],
+    ...(context && { [contextKey]: context }) });
 }
 
-async function publish(tabId, run) {
-  await persist(run);
+async function publish(tabId, run, context) {
+  await persist(run, context);
   await notify(tabId, run);
   return publicRun(run);
 }
@@ -201,10 +215,15 @@ async function handle(message, sender) {
         if (ownerOf(attached, message.id) !== sourceTab) throw new Error('The current run changed. Reopen the QA Runner popup.');
         next = await load(message.id);
         if (!next) throw new Error('That saved run is no longer available.');
+        if (current(next) && (next.draft.environment === undefined || next.draft.build === undefined)) {
+          next.draft = { ...await rememberedContext(), ...next.draft };
+          await persist(next);
+        }
         if (sourceTab) delete attached[sourceTab];
       } else {
         if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
-        next = { id: crypto.randomUUID(), workbook: message.workbook, cases: message.cases, index: 0, step: 0, results: [], evidence: [], draft: {}, startedAt: new Date().toISOString() };
+        next = { id: crypto.randomUUID(), workbook: message.workbook, cases: message.cases, index: 0, step: 0, results: [], evidence: [],
+          draft: await rememberedContext(), startedAt: new Date().toISOString() };
         await persist(next);
       }
       attached[tab.id] = next.id;
@@ -217,6 +236,7 @@ async function handle(message, sender) {
     const activeCase = current(run);
     if (!activeCase || run.id !== message.runId || activeCase.id !== message.caseId) throw new Error('This case is no longer active.');
     if (message.type === 'capture') return capture(tab, run);
+    let context;
     if (message.type === 'step') {
       if (run.step !== message.from) throw new Error('The current step changed.');
       run.step = Math.min(activeCase.steps.length, Math.max(0, run.step + (message.back ? -1 : 1)));
@@ -227,8 +247,15 @@ async function handle(message, sender) {
       }
       if (typeof message.reason === 'string') run.draft.reason = message.reason.slice(0, 1000);
       if (typeof message.bugId === 'string') run.draft.bugId = message.bugId.slice(0, 30);
-      if (typeof message.project === 'string') run.draft.project = message.project.slice(0, 200);
+      if (message.environment !== undefined) {
+        if (!environments.has(message.environment)) throw new Error('Choose an environment.');
+        run.draft.environment = message.environment;
+      }
       if (typeof message.build === 'string') run.draft.build = message.build.slice(0, 80);
+      const build = typeof message.build === 'string' ? run.draft.build.trim() : '';
+      if (message.environment || build) {
+        context = { ...await rememberedContext(), ...(message.environment && { environment: message.environment }), ...(build && { build }) };
+      }
       if (verdicts.includes(message.status) || message.status === '') setDraftVerdict(run, message.status);
       run.draft.updatedAt = new Date().toISOString();
     } else if (message.type === 'save') {
@@ -243,18 +270,20 @@ async function handle(message, sender) {
       if (message.status === 'FAIL' && !evidence.length) throw new Error('Capture evidence before saving FAIL.');
       if (dispositions.includes(message.status) && !reason) throw new Error('Enter a reason for this status.');
       if (message.status === 'SKIPPED_ACTIVE_BUG' && !/^[1-9]\d*$/.test(bugId)) throw new Error('Enter the linked active Azure DevOps bug ID.');
-      const project = typeof message.project === 'string' ? message.project.trim().slice(0, 200) : '';
+      const environment = message.environment;
       const build = typeof message.build === 'string' ? message.build.trim().slice(0, 80) : '';
-      if (!project || !build) throw new Error('Enter the project and the build shown in About.');
+      if (!environments.has(environment)) throw new Error('Choose an environment.');
+      if (!build) throw new Error('Enter the build shown in About.');
       const { origin, pathname } = new URL(tab.url);
-      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, project, build, url: origin + pathname,
+      run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, environment, build, url: origin + pathname,
         ...(dispositions.includes(message.status) ? { reason } : {}), ...(message.status === 'SKIPPED_ACTIVE_BUG' ? { bugId } : {}),
         ...(copied ? { actualSource: 'Expected Result' } : {}), at: new Date().toISOString() });
       run.index++;
       run.step = 0;
-      run.draft = { project, build };
+      context = { environment, build };
+      run.draft = { ...context };
     } else throw new Error('Unknown QA command.');
-    return publish(tab.id, run);
+    return publish(tab.id, run, context);
   });
 }
 
