@@ -242,7 +242,8 @@ function showResults() {
   const records = (run?.results ?? []).map(result => {
     const line = document.createElement('p');
     line.className = 'result';
-    line.textContent = [result.caseId, t(result.status), result.project && t('Project: {project}', { project: result.project }),
+    const context = result.environment ? t('Environment: {environment}', { environment: result.environment }) : result.project && t('Project: {project}', { project: result.project });
+    line.textContent = [result.caseId, t(result.status), context,
       result.build && t('Build: {build}', { build: result.build }), result.actual, result.reason,
       result.bugId && t('Bug {id}', { id: result.bugId })].filter(Boolean).join(' · ');
     return line;

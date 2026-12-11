@@ -32,7 +32,7 @@
     .strip-menu button { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:start; }
     .strip-menu kbd { color:var(--muted); font:inherit; font-size:11px; padding:1px 4px; border:1px solid var(--line); border-radius:4px; white-space:nowrap; }
     .case-ref { color:var(--accent); font-size:12px; white-space:nowrap; } small { font-size:12px; }
-    textarea, input { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
+    textarea, input, select { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
     button { min-height:26px; padding:3px 8px; border:2px solid transparent; border-radius:7px; background:var(--button-fill,#52665e); color:#fff; font:700 12px/1.2 system-ui,sans-serif; overflow-wrap:anywhere; cursor:pointer; }
     button:enabled:hover { filter:brightness(.92); }
     button:disabled { opacity:.55; cursor:default; }
@@ -77,7 +77,7 @@
     .sequence .target { background:var(--accent);color:var(--on-accent);font-weight:700; }
     .badge { font-weight:700;text-transform:uppercase; }
     .panel label { display:block;font-weight:600; }
-    textarea, input { display:block; width:100%; margin-top:3px; padding:5px; }
+    textarea, input, select { display:block; width:100%; margin-top:3px; padding:5px; }
     fieldset { min-width:0; margin:0; padding:0; border:0; } legend { font-weight:650;margin-bottom:4px; }
     summary { cursor:pointer; width:fit-content; } .hint { font-size:12px;color:var(--muted); }
     .foot { justify-content:space-between; border-top:1px solid var(--line); margin-top:9px;padding-top:8px; }
@@ -145,7 +145,10 @@
       <label data-reason hidden><span data-i18n="Reason (required)"></span><textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
       <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
       <div class="result-context">
-        <label><span data-i18n="Project"></span><input data-field="project" maxlength="200"></label>
+        <label><span data-i18n="Environment"></span><select data-field="environment">
+          <option value="" disabled data-i18n="Choose an environment"></option>
+          <option>QA</option><option>QA2</option><option>DEV</option><option>DEMO</option><option>IO</option>
+        </select></label>
         <label><span data-i18n="Build (Avatar > About)"></span><input data-field="build" maxlength="80"></label>
       </div>
       <p role="alert" hidden></p></div></div>
@@ -188,9 +191,9 @@
   const actual = find('[data-field="actual"]');
   const reason = find('[data-field="reason"]');
   const bugId = find('[data-field="bugId"]');
-  const project = find('[data-field="project"]');
+  const environment = find('[data-field="environment"]');
   const build = find('[data-field="build"]');
-  const draftFields = { actual, reason, bugId, project, build };
+  const draftFields = { actual, reason, bugId, environment, build };
   const verdictButtons = [...root.querySelectorAll('[data-verdict]')];
   const supportedPrimary = ['PASS', 'FAIL', 'NOT TESTED'];
   const executed = ['PASS', 'FAIL'];
@@ -684,7 +687,8 @@
     finally { button.disabled = false; button.textContent = t('Capture evidence'); }
   });
   for (const [field, input] of Object.entries(draftFields)) {
-    input.addEventListener('input', () => editDraft({ [field]: input.value }));
+    const isEnvironment = field === 'environment';
+    input.addEventListener(isEnvironment ? 'change' : 'input', () => editDraft({ [field]: input.value }, isEnvironment));
     input.addEventListener('blur', () => flushDraft().catch(errorMessage));
   }
   document.addEventListener('visibilitychange', () => {
@@ -711,22 +715,15 @@
       if (status === 'FAIL' && !run.evidence.some(entry => entry.caseId === caseId && entry.review?.status !== 'excluded')) {
         return rejectResult('Capture evidence before saving FAIL.', find('[data-capture]'));
       }
-      if (!project.value.trim()) return rejectResult('Enter the project and the build shown in About.', project);
-      if (!build.value.trim()) return rejectResult('Enter the project and the build shown in About.', build);
+      if (!environment.value) return rejectResult('Choose an environment.', environment);
+      const selectedBuild = build.value.trim();
+      if (!selectedBuild) return rejectResult('Enter the build shown in About.', build);
       const previous = run.results.at(-1);
-      if (previous?.project && previous.build) {
-        const projectPath = path => path.match(/^\/aware\/projects\/project\/[^/]+/i)?.[0];
-        const oldPath = previous.url && projectPath(new URL(previous.url).pathname);
-        const newPath = projectPath(location.pathname);
-        const changedProjectPage = oldPath && newPath && oldPath !== newPath;
-        const nextProject = project.value.trim();
-        const nextBuild = build.value.trim();
-        if ((changedProjectPage || previous.project !== nextProject || previous.build !== nextBuild) &&
-            !window.confirm(t('Confirm the project and build before saving.\nPrevious: {oldProject} · {oldBuild}\nCurrent: {project} · {build}', {
-              oldProject: previous.project, oldBuild: previous.build, project: nextProject, build: nextBuild
-            }))) return;
-      }
-      await send('save', { status, actual: actual.value, reason: reason.value, bugId: bugId.value, project: project.value, build: build.value });
+      if (previous?.environment && previous.build && (previous.environment !== environment.value || previous.build !== selectedBuild) &&
+          !window.confirm(t('Confirm the environment and build before saving.\nPrevious: {oldEnvironment} · {oldBuild}\nCurrent: {environment} · {build}', {
+            oldEnvironment: previous.environment, oldBuild: previous.build, environment: environment.value, build: selectedBuild
+          }))) return;
+      await send('save', { status, actual: actual.value, reason: reason.value, bugId: bugId.value, environment: environment.value, build: selectedBuild });
       if (!form.hidden && host.style.display !== 'none') find('[data-title]').focus({ preventScroll: true });
     } catch (error) { errorMessage(error); }
     finally { submit.disabled = false; }

@@ -52,7 +52,7 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   assert.equal(resolve(doc, step, null, path, 500, 500)?.scrollTo, offscreen);
 });
 
-const environment = { project: 'AI_QA_TEST_Project', build: '5.0.0.1200' };
+const environment = { environment: 'QA', build: '5.0.0.1200' };
 
 function worker(storage = {}) {
   const listeners = {};
@@ -269,27 +269,52 @@ test('profile recovery transfers ownership and preserves a saved step, draft, an
   assert.equal(saved.cases[saved.index].id, meta.caseId);
   assert.equal(saved.step, 1);
   assert.equal(saved.draft.actual, 'Preserve this observation');
-  assert.equal(saved.draft.project, environment.project);
+  assert.equal(saved.draft.environment, environment.environment);
   assert.equal(saved.draft.build, environment.build);
   assert.equal((await reopened('export-evidence', { id, captureKey: captureId })).value, image);
 });
 
-test('legacy runs are discoverable and each new result snapshots its own project and build', async () => {
-  const legacy = { id: 'legacy', workbook: 'old.xlsx', index: 0, step: 0, draft: {}, evidence: [], results: [],
-    cases: [{ id: 'QA-001', steps: ['First'] }, { id: 'QA-002', steps: ['Second'] }] };
+test('legacy results keep their project while new results snapshot environment and build', async () => {
+  const priorResult = { caseId: 'QA-000', status: 'PASS', project: 'Old QA project', build: '5.0.0.1199', evidence: [] };
+  const legacy = { id: 'legacy', workbook: 'old.xlsx', index: 1, step: 0, draft: { project: priorResult.project }, evidence: [], results: [priorResult],
+    cases: [{ id: 'QA-000', steps: ['Original'] }, { id: 'QA-001', steps: ['First'] }, { id: 'QA-002', steps: ['Second'] }] };
   const { request } = worker({ 'run:legacy': legacy, 'run-for-tab:4': 'legacy' });
   assert.equal((await request('get-previous-runs')).value[0].id, legacy.id);
-  assert.equal((await request('resume-run', { id: legacy.id })).value.id, legacy.id);
+  const { value: resumed } = await request('resume-run', { id: legacy.id });
+  assert.equal(resumed.id, legacy.id);
+  assert.equal(resumed.draft.environment, undefined);
+  assert.equal(resumed.draft.build, priorResult.build);
   const save = { runId: legacy.id, caseId: 'QA-001', status: 'PASS', actual: 'Observed' };
-  assert.match((await request('save', { ...save, project: '', build: '' })).error, /project and the build/);
+  assert.match((await request('save', { ...save, environment: 'PROD' })).error, /Choose an environment/);
+  assert.match((await request('save', { ...save, build: '' })).error, /build shown in About/);
   const { value: first } = await request('save', save);
-  assert.equal(first.draft.project, environment.project);
+  assert.equal(first.draft.environment, environment.environment);
   assert.equal(first.draft.build, environment.build);
-  const secondEnvironment = { project: 'Another QA project', build: '5.0.0.1201' };
+  const secondEnvironment = { environment: 'QA2', build: '5.0.0.1201' };
   await request('save', { ...save, caseId: 'QA-002', ...secondEnvironment });
   const { value: exported } = await request('export-run');
-  assert.deepEqual(Array.from(exported.results, result => ({ project: result.project, build: result.build })), [environment, secondEnvironment]);
-  assert.equal(exported.results[1].url, 'https://qaweb360plus.360awareqa.com/aware/rules');
+  assert.equal(exported.results[0].project, priorResult.project);
+  assert.equal(exported.results[0].environment, undefined);
+  assert.deepEqual(Array.from(exported.results.slice(1), result => ({ environment: result.environment, build: result.build })), [environment, secondEnvironment]);
+  assert.equal(exported.results[2].url, 'https://qaweb360plus.360awareqa.com/aware/rules');
+});
+
+test('valid environment and build edits become profile defaults before a result is saved', async () => {
+  const first = worker();
+  const meta = await start(first.request);
+  for (const environment of ['QA', 'QA2', 'DEV', 'DEMO', 'IO']) {
+    assert.equal((await first.request('draft', { ...meta, environment })).value.draft.environment, environment);
+  }
+  assert.equal((await first.request('draft', { ...meta, build: ' 5.1.0.1284 ' })).value.draft.build, ' 5.1.0.1284 ');
+  assert.match((await first.request('draft', { ...meta, environment: 'PROD' })).error, /Choose an environment/);
+  await first.request('draft', { ...meta, build: '' });
+  const reopened = worker(first.storage);
+  const next = await start(reopened.request);
+  const { value } = await reopened.request('get-run');
+  assert.equal(value.id, next.runId);
+  assert.equal(value.draft.environment, 'IO');
+  assert.equal(value.draft.build, '5.1.0.1284');
+  assert.equal(value.results.length, 0);
 });
 
 test('the popup combines priority and text filters without losing selected cases outside the view', async () => {
