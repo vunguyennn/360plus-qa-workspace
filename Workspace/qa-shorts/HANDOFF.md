@@ -141,3 +141,11 @@ Kế hoạch cảnh (chưa dựng):
 - Xem trước: `npx remotion still src/index.ts smartphone-hero-N out/hero-N.png` (N = 0..8, 18 beat/tờ). Render: `node scripts/v6-render.mjs`.
 - Bản giao: `Reports/360Plus_QA_Smartphone_V6_Shorts_EdgeTTS_Web.mp4` (+ .srt, _Thumbnail.jpg).
 - 2026-12-11: đoạn 02 sửa script: QA Lead đưa quyền ChatGPT, "project 360 Plus QA Academy" là project trong ChatGPT, không phải project trên trang 360 Plus (source.md, storyboard.json, lexicon "ChatGPT"). Hình mới `Vig3.tsx` (GptProject, GptCompare) + `GptApp` trong web.tsx. 157 câu, 14:22.
+
+## Video Test Case và Broadcast Event liền mạch
+
+- Kịch bản phần Broadcast Event lấy từ `qa-lead-build-verification-script.md`. Cảnh, phụ đề ngắn và thời gian nằm trong `src/clips/broadcast-verification`. Giao diện web, build và kết quả là minh họa.
+- Tạo tiếng Hoài My với `scripts/broadcast-narration.py` bằng Python của Codex runtime, đặt `PYTHONPATH` trỏ tới `Workspace/thu_video_deps`. Script đọc toàn bộ lời dẫn từ Markdown và lưu cache audio trong `out/broadcast`.
+- Bộ minh họa dự án dùng laptop và cửa sổ web, tạo bằng `scripts/broadcast-artwork.py` (Pillow) vào `public/broadcast-verification`. Các mốc thao tác Broadcast Event dùng hình minh họa có nhãn trên cửa sổ.
+- Dùng `node scripts/render-broadcast.mjs --sheet` để xem bố cục. Chạy `node scripts/render-broadcast.mjs` để dựng chuyển động, ghép lời và nhạc, nối sau `Reports/360Plus_Short_TestCase_HoaiMy_3Min.mp4` bằng stream copy. Đầu ra duy nhất là `Reports/360Plus_QA_TestCase_BroadcastEvent.mp4`, 1080×1920, 30 fps, có chương để xem lại từng bước.
+- LƯU Ý khi sửa script: `v6-render.mjs` KHÔNG tự dựng lại audio nếu `out/smartphone/audio.aac` còn tồn tại. Sau `v6-tts.mjs` luôn xóa `out/smartphone/audio.aac` (và picture.mp4, bản cuối) trước khi chạy render, nếu không giọng sẽ lệch so với phụ đề (lỗi xảy ra 2026-12-11, bản v2).
