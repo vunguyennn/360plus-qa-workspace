@@ -6,7 +6,7 @@ Phát nguyên bản đã duyệt. Câu chuyện kết ở chỗ BA xác nhận h
 
 **Phần 2 · QA Lead xác minh build với Codex (~6–8 phút, gồm đoạn nối)**
 
-Cùng màn hình Alert Center, ở một task tiếp theo. Dữ liệu, yêu cầu và kết quả trong phần này là minh họa.
+Ví dụ phần này là một task về Broadcast Event. Dữ liệu và kết quả chạy là minh họa.
 
 ## Đoạn nối — Từ workbook đến một build cần phản hồi
 
@@ -14,65 +14,65 @@ Cùng màn hình Alert Center, ở một task tiếp theo. Dữ liệu, yêu c�
 
 Ở phần vừa rồi, QA đã làm rõ một câu hỏi về nút Hủy và lưu cách kiểm tra vào workbook. Case đó giúp người chạy biết phải nhìn vào đâu để kết luận.
 
-Sang task tiếp theo, đội dev gửi một build có thay đổi ở màn hình chỉnh sửa Alert Center. Task cần phản hồi trong ngày. QA Lead cần biết ngay ba việc. Luồng chính có chạy đúng không? Thay đổi có ảnh hưởng đến hành vi đang dùng không? Và nếu có điểm bất thường, QA cần xem bằng chứng nào trước?
+Giờ chuyển sang một task khác. Đội dev vừa gửi build có thay đổi ở bước lên lịch Broadcast Event và cần phản hồi trong ngày. QA Lead cần biết người dùng còn chọn được giờ gửi hợp lệ không, hệ thống có chặn giờ đã qua không và thay đổi có ảnh hưởng đến việc lưu nháp hay không.
 
 QA Lead mở task và giao cho Codex một việc cụ thể. Đọc yêu cầu, chuẩn bị bộ case cho build này, chạy nhóm ưu tiên và đưa về một báo cáo để QA xác minh.
 
-*Hình ảnh — Từ dòng case Hủy trong workbook, chuyển sang User Story và thông báo build mới. Thẻ tiêu đề “Phần 2 · Xác minh build với Codex”.*
+*Hình ảnh — Khép workbook của phần một. Mở User Story “Broadcast Event · Schedule for Later” cạnh thông báo build mới. Thẻ tiêu đề “Phần 2 · Xác minh build với Codex”.*
 
 ## 01. Requirement Analysis
 
 **Lời dẫn**
 
-QA Lead đưa cho Codex User Story, tiêu chí chấp nhận, mockup, business rules và tài liệu liên quan. Trong task minh họa, người có quyền chỉnh sửa có thể đổi tên bản ghi. Sau khi Lưu và mở lại, tên mới phải còn. Codex tóm tắt phạm vi thay đổi, nguồn của từng kỳ vọng và những phần cũ có thể bị ảnh hưởng, như nút Hủy và quyền chỉnh sửa.
+QA Lead đưa cho Codex User Story, tiêu chí chấp nhận, mockup, business rules và tài liệu liên quan. Trong ví dụ Broadcast Event, người dùng chọn Schedule for Later để đặt giờ gửi. Thời điểm lên lịch phải nằm trong tương lai. Nếu nhập giờ đã qua, giao diện phải hiện lỗi. Codex đối chiếu thêm múi giờ trong User Profile và quy tắc Save as Draft để biết mỗi kỳ vọng lấy từ đâu.
 
-*Hình ảnh — Từ task, tô sáng ba mục “Lưu tên mới”, “Hủy thay đổi chưa lưu” và “Quyền chỉnh sửa”.*
+*Hình ảnh — Tô sáng Schedule for Later, quy tắc thời điểm phải ở tương lai và múi giờ của người dùng.*
 
 ## 02. Requirement Clarification
 
 **Lời dẫn**
 
-Codex rà những chỗ còn thiếu hoặc mô tả chưa khớp giữa các nguồn. Ví dụ, task chưa nói xử lý thế nào khi tên mới trùng với tên đã có. Codex soạn câu hỏi để Lead trao đổi với BA và đánh dấu case tên trùng đang chờ xác nhận. Trong lúc chờ, nhóm vẫn có thể kiểm tra luồng đổi tên hợp lệ và hành vi Hủy đã được xác nhận ở phần trước.
+Codex rà những chỗ còn thiếu hoặc mô tả chưa khớp giữa các nguồn. Chẳng hạn, tài liệu nói giờ gửi phải ở tương lai, còn ranh giới ngay sát giờ hiện tại chưa được mô tả đủ để viết kỳ vọng cụ thể. Lead nhờ BA làm rõ cách xử lý khi người dùng chọn đúng phút hiện tại. Trong lúc chờ, Codex chuẩn bị các case có kỳ vọng rõ bằng cách chọn giờ cách xa mốc hiện tại.
 
-*Hình ảnh — Đưa câu hỏi tên trùng vào mục chờ BA. Hai luồng đã rõ vẫn nằm trong danh sách cần xác minh build.*
+*Hình ảnh — Đưa trường hợp “đúng phút hiện tại” vào mục chờ BA. Giữ hai trường hợp giờ đã qua và giờ tương lai trong nhóm cần chạy.*
 
 ## 03. Test Coverage Analysis
 
 **Lời dẫn**
 
-Codex đối chiếu yêu cầu mới với bộ case hiện có. Case Hủy ở phần một được đưa vào nhóm regression vì dùng cùng form chỉnh sửa. Luồng Lưu tên mới là ưu tiên của task. Quyền chỉnh sửa cũng có điểm kiểm tra riêng. Lead chốt nhóm cần chạy trước để phản hồi build, rồi theo dõi các case còn lại trong cùng báo cáo.
+Codex đối chiếu yêu cầu với bộ case Broadcast Event hiện có. Lead ưu tiên kiểm tra giờ đã qua và giờ hợp lệ trong tương lai. Cùng biểu mẫu đó có Save as Draft, nên Lead chọn thêm một case regression để xác nhận vẫn lưu nháp được khi chưa nhập ngày giờ. Nhóm này cho phép Lead phản hồi sớm về phần thay đổi của build.
 
-*Hình ảnh — Bảng ưu tiên gồm Lưu tên mới, Hủy và quyền chỉnh sửa. Tên trùng có trạng thái “Chờ BA”.*
+*Hình ảnh — Hiện ba case ưu tiên gồm giờ đã qua, giờ tương lai và lưu nháp chưa có ngày giờ. Đánh dấu trường hợp sát giờ hiện tại là “Chờ BA”.*
 
 ## 04. Test Case Generation
 
 **Lời dẫn**
 
-Codex dùng template của QA Team để soạn bộ case cho lần xác minh này. Mỗi case ghi dữ liệu đầu vào, quyền của tài khoản, thao tác, kết quả mong đợi và nguồn. Case Lưu yêu cầu đổi sang “Ca chiều”, bấm Lưu, rồi mở lại để kiểm tra tên. Case Hủy dùng bản ghi mẫu riêng để kết quả của case Lưu không ảnh hưởng đến lần chạy sau.
+Codex dùng template của QA Team để soạn bộ case cho lần xác minh. Ví dụ, nếu đồng hồ QA đang là 14 giờ theo múi giờ của tài khoản, case giờ đã qua nhập 13 giờ 30 và chờ thấy lỗi “Scheduled date and time must be in the future”. Case giờ hợp lệ nhập 14 giờ 30 và kiểm tra giao diện chấp nhận giá trị. Case lưu nháp chọn Schedule for Later, để trống giờ, bấm Save as Draft rồi mở lại để kiểm tra bản nháp.
 
-*Hình ảnh — Hai dòng Lưu và Hủy trong workbook. Làm nổi bật bản ghi mẫu, bước mở lại và giá trị mong đợi của từng dòng.*
+*Hình ảnh — Đặt mốc giờ hiện tại 14:00 cạnh hai giá trị test 13:30 và 14:30. Hiện bước mở lại của case lưu nháp.*
 
 ## 05. QA Review & Approval
 
 **Lời dẫn**
 
-QA Lead rà nhanh nhóm ưu tiên. Case nào kiểm đúng tiêu chí của task? Tài khoản và dữ liệu mẫu đã sẵn sàng chưa? Người chạy phải nhìn vào đâu để kết luận? Lead duyệt phạm vi đã rõ và thống nhất yêu cầu Codex ghi lại build, kết quả thực tế và bằng chứng cho từng case được chạy.
+QA Lead rà nhanh nhóm ưu tiên. Đồng hồ tham chiếu và múi giờ có khớp tài khoản test không? Dữ liệu Broadcast Event nào dùng cho mỗi case? Bằng chứng cần chụp ở bước nào? Lead duyệt phạm vi kiểm tra xác thực ngày giờ và lưu nháp trên môi trường QA. Case giờ tương lai dừng ở bước xác thực giá trị trên form.
 
-*Hình ảnh — Lead duyệt nhóm case cho lần chạy đầu. Giữ mục tên trùng trong danh sách chờ BA.*
+*Hình ảnh — Lead duyệt nhóm case và xác nhận múi giờ tham chiếu. Hiện điểm dừng của case giờ tương lai.*
 
 ## 06. AI Browser Control
 
 **Lời dẫn**
 
-Codex mở môi trường QA bằng Browser Control, ghi nhận build và chạy từng case được duyệt. Với case Lưu, Codex mở đúng bản ghi mẫu, nhập “Ca chiều” và bấm Lưu. Giao diện báo đã lưu. Codex tiếp tục mở lại bản ghi để kiểm tra dữ liệu thực tế. Ở build minh họa này, tên vẫn là “Ca sáng”.
+Codex mở môi trường QA bằng Browser Control, ghi nhận build, giờ hiện tại và múi giờ của tài khoản. Trên Broadcast Event mẫu, Codex chọn Schedule for Later và nhập 13 giờ 30 khi đồng hồ đang là 14 giờ. Theo yêu cầu, hệ thống phải hiện lỗi ngay khi nhập giờ đã qua. Ở build minh họa này, ô giờ nhận giá trị và thông báo lỗi không xuất hiện.
 
-*Hình ảnh — Cho thấy thông báo Lưu thành công rồi giữ khung hình ở trường Name sau khi mở lại.*
+*Hình ảnh — Đặt đồng hồ lúc chạy và trường Schedule cạnh nhau. Giữ khung ở vị trí dự kiến hiển thị thông báo lỗi.*
 
 ## 07. Test Results & Evidence
 
 **Lời dẫn**
 
-Codex ghi từng kết quả theo build. Case Lưu có Actual là “Ca sáng”, dù Expected là “Ca chiều”. Case Hủy có kết quả riêng. Nếu thiếu tài khoản cần thiết để kiểm tra quyền, case đó là Blocked và ghi rõ điều kiện còn thiếu. Báo cáo kèm bước tái hiện, giá trị thực tế và ảnh tại điểm cần đối chiếu để QA có thể xem các phát hiện ảnh hưởng đến task trước.
+Codex ghi từng kết quả theo build. Case giờ đã qua là Fail vì không có thông báo lỗi. Case giờ tương lai là Pass trong phạm vi xác thực trên form. Case lưu nháp có kết quả riêng dựa trên việc mở lại bản nháp. Với case bị chặn do thiếu điều kiện chạy, báo cáo ghi Blocked và nêu lý do. Ảnh của case Fail cho QA thấy giờ tham chiếu, múi giờ và giá trị Codex đã nhập.
 
 *Hình ảnh — Mở báo cáo. Hiện Pass, Fail và Blocked ở cấp test case, kèm build và liên kết bằng chứng.*
 
@@ -82,19 +82,19 @@ Codex ghi từng kết quả theo build. Case Lưu có Actual là “Ca sáng”
 
 Codex đưa các điểm bất thường vào phần cần QA xác minh và soạn nháp Bug Report khi có đủ bước tái hiện. QA chọn từng phát hiện, kiểm tra điều kiện chạy và đối chiếu với yêu cầu.
 
-Với lỗi lưu tên, QA chạy lại bằng tài khoản có quyền chỉnh sửa. Giao diện vẫn báo lưu thành công nhưng mở lại vẫn thấy tên cũ. QA đối chiếu tiêu chí chấp nhận, xác nhận lỗi và kiểm tra ticket trùng.
+Với phát hiện về giờ đã qua, QA kiểm tra múi giờ, nhập lại một thời điểm trong quá khứ và đối chiếu với quy tắc xác thực. Nếu vẫn thiếu thông báo lỗi, QA xác nhận bug và kiểm tra ticket trùng.
 
-Một ghi nhận khác là tài khoản chỉ có quyền xem không thấy nút chỉnh sửa. QA đối chiếu business rule và xác nhận đây là hành vi đúng. QA ghi kết luận cho cả hai phát hiện. Phần thiếu bằng chứng hoặc còn chờ BA được theo dõi riêng.
+Một ghi nhận khác là hệ thống cho lưu bản nháp dù chưa nhập ngày giờ. QA đối chiếu quy tắc Save as Draft và xác nhận đây là hành vi đúng. Thời điểm gửi là điều kiện để lên lịch. Bản nháp vẫn có thể được lưu để người dùng hoàn thiện sau. Báo cáo ghi rõ kết luận của QA cho từng phát hiện.
 
-*Hình ảnh — Hai phát hiện đặt cạnh nhau. “Tên cũ sau khi Lưu” đi tới “QA xác nhận bug”. “Tài khoản View không thấy Edit” đi tới “Đúng theo quyền”.*
+*Hình ảnh — Đặt hai phát hiện cạnh nhau. “Giờ đã qua không báo lỗi” đi tới “QA xác nhận bug”. “Lưu nháp chưa có giờ gửi” đi tới “Đúng theo quy tắc”.*
 
 ## 09. Retest & Regression
 
 **Lời dẫn**
 
-Khi dev gửi bản sửa, Codex ghi nhận build mới và chạy lại case Lưu. Lần này, mở lại bản ghi thấy “Ca chiều”. Codex chạy thêm case Hủy vì phần sửa liên quan tới cùng form. QA xem bằng chứng của hai case rồi cập nhật kết quả retest và regression.
+Khi dev gửi bản sửa, Codex ghi nhận build mới và chọn một thời điểm đã qua so với giờ chạy retest. Lần này, giao diện hiện đúng thông báo lỗi. Codex kiểm tra thêm thời điểm hợp lệ trong tương lai và lưu nháp chưa có giờ gửi. QA xem bằng chứng của từng case rồi cập nhật kết quả retest và regression.
 
-*Hình ảnh — So sánh kết quả Lưu giữa hai build. Hiện case Hủy ở một dòng riêng.*
+*Hình ảnh — So sánh trường giờ gửi giữa hai build. Hiện kết quả retest và hai case regression ở các dòng riêng.*
 
 ## 10. Test Summary & Knowledge Update
 
@@ -108,6 +108,6 @@ Lead dùng báo cáo để phản hồi task trong ngày. Báo cáo nêu build �
 
 **Lời dẫn**
 
-Ở phần một, câu hỏi “Bấm Hủy rồi mở lại thấy gì?” đã trở thành một test case có căn cứ. Ở phần hai, QA Lead dùng lại case đó khi một build mới thay đổi cùng màn hình, đồng thời giao Codex soạn và chạy các case cần cho task mới. Kết quả Lead nhận về là một báo cáo có thể kiểm tra ngay. QA xác nhận phát hiện nào là bug, hành vi nào đúng yêu cầu và phần nào còn chờ thêm thông tin.
+Ở phần một, câu hỏi “Bấm Hủy rồi mở lại thấy gì?” đã trở thành một test case có căn cứ. Sang Broadcast Event, QA Lead áp dụng cùng cách xác định kỳ vọng cho một task cần phản hồi trong ngày. Codex đọc yêu cầu, chuẩn bị case, chạy trên trình duyệt và đưa bằng chứng về báo cáo. Nhờ đó, Lead biết build đã được kiểm tra đến đâu và QA có thể xác nhận ngay phát hiện nào là bug, hành vi nào đúng yêu cầu và phần nào còn chờ thêm thông tin.
 
-*Hình ảnh — Hiện lại case Hủy từ phần một cạnh báo cáo build ở phần hai. Làm nổi bật cùng một mã case.*
+*Hình ảnh — Đặt test case từ phần một cạnh báo cáo Broadcast Event ở phần hai. Làm nổi bật chuỗi “Nguồn yêu cầu → Expected → Actual → Kết luận QA”.*
