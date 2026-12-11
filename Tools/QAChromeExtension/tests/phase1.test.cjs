@@ -208,6 +208,43 @@ test('clean capture restores the view and enforces per-image review on JPEG and 
   assert.equal(storage['run:' + meta.runId].evidence.length, 1);
 });
 
+test('completed reports reopen by run ID and only export reviewed evidence, with case and step intact', async () => {
+  const { request, storage } = worker();
+  const meta = await start(request);
+  assert.match((await request('get-report', meta)).error, /Complete the run/);
+  await request('capture', meta);
+  await request('save', { ...meta, status: 'FAIL', actual: '<script>alert(1)</script>' });
+  await request('save', { ...meta, caseId: 'QA-003', status: 'BLOCKED', reason: 'Fixture unavailable' });
+  const reopened = worker(storage).request;
+  assert.equal((await reopened('get-run')).value, null);
+  const { value: report } = await reopened('get-report', meta);
+  assert.equal(report.results.length, 2);
+  const [original] = report.evidence;
+  assert.match((await reopened('export-report', meta)).error, /Review or exclude/);
+  assert.match((await reopened('report-review', { ...meta, id: original.id, captureKey: 'stale', review: 'excluded' })).error, /changed/);
+  await reopened('report-review', { ...meta, id: original.id, captureKey: original.captureKey, review: 'excluded' });
+  assert.match((await reopened('export-report', meta)).error, /QA-001/);
+  const image = 'data:image/png;base64,BBB=';
+  assert.match((await reopened('report-attach', { ...meta, step: 2, image })).error, /valid case step/);
+  const { value: updated } = await reopened('report-attach', { ...meta, step: 1, image });
+  const added = updated.evidence.at(-1);
+  assert.match((await reopened('export-report', meta)).error, /Review or exclude/);
+  await reopened('report-review', { ...meta, id: added.id, captureKey: added.captureKey, review: 'approved' });
+  const { value: exported } = await reopened('export-report', meta);
+  assert.equal(exported.evidence.length, 1);
+  assert.equal(exported.evidence[0].caseId, 'QA-001');
+  assert.equal(exported.evidence[0].step, 1);
+  const { exportHtml, reportStatus } = await import('../report-format.mjs');
+  assert.equal(reportStatus(exported).counts.FAIL, 1);
+  assert.equal(reportStatus(exported).counts.BLOCKED, 1);
+  const html = exportHtml(exported, '');
+  assert.match(html, /Summary.*Test Results.*Evidence/);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(html, /data:image\/png;base64,BBB=/);
+  assert.doesNotMatch(html, /data:image\/jpeg/);
+  assert.equal(exportHtml((await reopened('export-report', meta)).value, ''), html);
+});
+
 test('standalone shortcut capture requires its own review and cannot inherit prior approval', async () => {
   const { request, shortcut, image } = worker();
   assert.equal(await shortcut('capture-evidence'), 'EV');

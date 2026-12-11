@@ -20,3 +20,9 @@ Use **… → Hide click guidance** to turn off the arrow for the current page. 
 The Excel importer handles local `.xlsx` OOXML worksheets with a case ID, title, steps and expected result header. Case rows preserve the source sheet and row. The extension reads the file locally and stores runs and evidence in the Chrome profile. FAIL requires evidence. Screenshot capture records the current step and whether the tab reported fullscreen at capture time. Known credential screens block capture. Review is still required because the extension cannot verify all sensitive pixels or that an RTMP frame contains playable content.
 
 Run local regression tests with `node --test --test-isolation=none Tools/QAChromeExtension/tests/phase1.test.cjs` from the workspace root.
+
+### Completed run reports
+
+Choose **View report** in the completion summary or in **Saved runs in this Chrome profile**. The report opens in a separate tab. Select a status in **Summary** to filter **Test Results**. Use **Evidence** to approve or exclude screenshots. You can attach a PNG or JPEG for a FAIL case when it needs replacement evidence. Review the new attachment before exporting.
+
+**Download HTML report** creates a standalone English file with Summary, Test Results and embedded approved Evidence. Pending reviews and FAIL cases without approved evidence block export. The downloaded report works offline, including search and status filters.

@@ -8,6 +8,8 @@
     'Loading QA Runner…': 'Đang tải QA Runner…',
     'Active run': 'Phiên đang chạy',
     'Saved run': 'Phiên đã lưu',
+    'View report': 'Xem báo cáo',
+    'Could not open the report. Try again.': 'Không mở được báo cáo. Hãy thử lại.',
     'Environment': 'Môi trường',
     'Environment missing': 'Chưa chọn môi trường',
     'Build {build}': 'Build {build}',

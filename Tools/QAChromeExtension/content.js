@@ -164,7 +164,7 @@
           <div><dt data-i18n="Cases saved"></dt><dd data-completion-count></dd></div>
           <div><dt>Workbook</dt><dd data-completion-workbook></dd></div>
         </dl>
-        <p class="hint" data-i18n="Open Evidence → Results & export in the Chrome popup to review the saved results."></p>
+        <div class="actions"><button type="button" class="primary" data-open-report data-i18n="View report"></button><span class="hint" data-report-error role="status"></span></div>
       </div>
     </form>`;
   root.append(frame);
@@ -682,6 +682,17 @@
   });
   find('[data-result]').addEventListener('click', () => { if (form.hidden) { setResultOpen(true); render(); focusResult(); } else closeResult(); });
   find('[data-close]').addEventListener('click', closeResult);
+  find('[data-open-report]').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    const feedback = find('[data-report-error]');
+    button.disabled = true;
+    feedback.textContent = '';
+    try {
+      const response = await chrome.runtime.sendMessage({ type: 'open-report', runId: run?.id });
+      if (!response?.value) throw new Error(response?.error || 'Could not open the report. Try again.');
+    } catch (error) { feedback.textContent = errorText(language, error.message); }
+    finally { button.disabled = false; }
+  });
   overflowToggle.addEventListener('click', () => setOverflowOpen(overflowActions.hidden));
   find('[data-search]').addEventListener('click', () => {
     const button = nativeButton();
