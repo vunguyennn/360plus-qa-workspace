@@ -2,6 +2,8 @@
 
 Chrome Manifest V3 MVP for `https://qaweb360plus.360awareqa.com/`.
 
+See [the next release backlog](REQUIREMENTS.md) for the workflow review, proposed requirements and acceptance criteria.
+
 1. In the Chrome profile used for QA, open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select this folder. Reload the existing 360 Plus QA tab.
 2. Open **360 Plus QA Runner** from the Chrome toolbar. Use **Continue current case** to return to the active case. **Import workbook** and **Start a new run** open the file picker directly. Select `Test Cases/Rules_Note_Submitted_Automation_Test_Cases.xlsx`. Filter by case ID and select `RULES-NOTE-SUBMITTED-AUTO-001` and `RULES-NOTE-SUBMITTED-AUTO-003`. Start the selected cases. The queue uses workbook order.
    Open **Priority** to filter by any combination of Critical, High, Medium and Low. **Select all shown** toggles cases in the current view. Selections outside the filter stay in the queue and are counted next to **Start**. With a run already active, **Pause current & start** saves pending draft changes before switching. In a different QA tab or after restarting Chrome, **Continue current case** offers the most recently updated unfinished run when the tab has no active case. **Saved runs in this Chrome profile** lets you pick another run or reopen completed results. Resuming moves the Runner to the current tab and restores the saved step, draft, and evidence.
