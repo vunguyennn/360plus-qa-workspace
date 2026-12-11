@@ -5,69 +5,12 @@ import { theme, grad } from '../../theme';
 import { In } from '../../kit/In';
 import { Txt } from '../../kit/ui';
 import { SC, CHAPTERS, appear, sceneAt, Sc } from './data';
-import { Tour, Desk, Meet, Academy, Chat, Stairs, Cycle, HP } from './Heroes';
-import { TwoPhones, ListDetail, DocGap, BugCard, SheetHero, Blocker, Retest, Kanban, Package, Notebook, Road, Goal } from './Heroes2';
+import { BEATS } from './Beats';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const X0 = 140;
 const CW = 800;
 const Y0 = 630;
-
-// One illustration per scene (index = scene number in the script).
-const HERO: ((p: HP) => React.ReactNode)[] = [
-  /* 0 */ (p) => <Tour {...p} />,
-  /* 1 */ (p) => <Cycle {...p} icons={['book', 'phone', 'chat']} labels={['Học', 'Thực hành', 'Giải thích']} />,
-  /* 2 */ (p) => <Meet {...p} v="pm" />,
-  /* 3 */ (p) => <Desk {...p} />,
-  /* 4 */ (p) => <Academy {...p} />,
-  /* 5 */ (p) => <Meet {...p} v="check" />,
-  /* 6 */ (p) => <Chat {...p} v="ask" />,
-  /* 7 */ (p) => <Chat {...p} v="prompt" />,
-  /* 8 */ (p) => <ListDetail {...p} v="docscreen" />,
-  /* 9 */ (p) => <Stairs {...p} level={-1} />,
-  /* 10 */ (p) => <Stairs {...p} level={0} />,
-  /* 11 */ (p) => <Stairs {...p} level={1} />,
-  /* 12 */ (p) => <Stairs {...p} level={2} />,
-  /* 13 */ (p) => <Stairs {...p} level={3} />,
-  /* 14 */ (p) => <Stairs {...p} level={4} />,
-  /* 15 */ (p) => <Goal {...p} />,
-  /* 16 */ (p) => <Cycle {...p} icons={['book', 'phone', 'search']} labels={['Đọc nguồn', 'Mở Smartphone', 'Đối chiếu']} center="doc" />,
-  /* 17 */ (p) => <TwoPhones {...p} v="quiz" />,
-  /* 18 */ (p) => <TwoPhones {...p} v="feedback" />,
-  /* 19 */ (p) => <Notebook {...p} v="wrap" />,
-  /* 20 */ (p) => <ListDetail {...p} v="stale" />,
-  /* 21 */ (p) => <DocGap {...p} />,
-  /* 22 */ (p) => <Chat {...p} v="ticket" />,
-  /* 23 */ (p) => <Chat {...p} v="when" />,
-  /* 24 */ (p) => <Meet {...p} v="tag" />,
-  /* 25 */ (p) => <Road {...p} v="weeks" />,
-  /* 26 */ (p) => <Tour {...p} labels={['Xem', 'Mở', 'Quản lý']} />,
-  /* 27 */ (p) => <Meet {...p} v="demo" />,
-  /* 28 */ (p) => <Tour {...p} mode="edit" />,
-  /* 29 */ (p) => <TwoPhones {...p} v="quiz" />,
-  /* 30 */ (p) => <ListDetail {...p} v="ac" />,
-  /* 31 */ (p) => <BugCard {...p} />,
-  /* 32 */ (p) => <SheetHero {...p} v="cases" />,
-  /* 33 */ (p) => <Meet {...p} v="feedback" />,
-  /* 34 */ (p) => <SheetHero {...p} v="update" />,
-  /* 35 */ (p) => <ListDetail {...p} v="match" />,
-  /* 36 */ (p) => <Blocker {...p} />,
-  /* 37 */ (p) => <ListDetail {...p} v="bug" />,
-  /* 38 */ (p) => <Retest {...p} />,
-  /* 39 */ (p) => <Kanban {...p} />,
-  /* 40 */ (p) => <Meet {...p} v="priority" />,
-  /* 41 */ (p) => <Package {...p} />,
-  /* 42 */ (p) => <SheetHero {...p} v="ba" />,
-  /* 43 */ (p) => <Notebook {...p} v="track" />,
-  /* 44 */ (p) => <ListDetail {...p} v="match" />,
-  /* 45 */ (p) => <Cycle {...p} icons={['question', 'phone', 'edit']} labels={['Quiz', 'Chạy lại', 'Ghi chú']} center="loop" />,
-  /* 46 */ (p) => <Meet {...p} v="final" />,
-  /* 47 */ (p) => <Meet {...p} v="present" />,
-  /* 48 */ (p) => <Meet {...p} v="lead" />,
-  /* 49 */ (p) => <Meet {...p} v="pmq" />,
-  /* 50 */ (p) => <Meet {...p} v="verdict" />,
-  /* 51 */ (p) => <Road {...p} v="journey" />,
-];
 
 // Short tags under the illustration (the points of the storyboard).
 const Tags: React.FC<{ s: Sc }> = ({ s }) => {
@@ -103,15 +46,25 @@ const Tags: React.FC<{ s: Sc }> = ({ s }) => {
 
 const Hero: React.FC<{ s: Sc }> = ({ s }) => {
   const f = useCurrentFrame();
-  const t = f - s.t0;
-  const u = Math.max(0, Math.min(1, t / Math.max(60, s.speechEnd - s.t0)));
-  const pz = s.pause ? Math.max(0, Math.min(1, (f - s.speechEnd) / Math.max(1, s.end - 14 - s.speechEnd))) : 0;
-  const Make = HERO[s.idx] ?? HERO[0];
+  const beats = BEATS[s.idx];
+  const starts = beats.map(([si, , off], i) => (i === 0 ? s.t0 : s.sentences[si].start + (off ?? 0)));
+  let j = 0;
+  for (let i = 0; i < beats.length; i++) if (f >= starts[i]) j = i;
+  const endOf = (i: number) => (i + 1 < beats.length ? starts[i + 1] : s.pause ? s.end - 14 : s.speechEnd);
+  const draw = (i: number, frame: number) => {
+    const t = Math.max(0, frame - starts[i]);
+    const u = Math.max(0, Math.min(1, t / Math.max(40, endOf(i) - starts[i])));
+    const pz = s.pause && i === beats.length - 1 ? Math.max(0, Math.min(1, (frame - s.speechEnd) / Math.max(1, s.end - 14 - s.speechEnd))) : 0;
+    return beats[i][1]({ t, u, pz });
+  };
+  const since = f - starts[j];
+  const inn = j === 0 ? 1 : Math.min(1, since / 8);
   return (
     <svg width={CW} height={600} viewBox="0 0 800 600" style={{ position: 'absolute', left: X0, top: Y0, overflow: 'visible', transform: 'scale(1.1)', transformOrigin: '50% 45%' }}>
       <circle cx={400} cy={300} r={290} fill={theme.soft} opacity={0.65} />
       <ellipse cx={400} cy={575} rx={300} ry={16} fill="rgba(31,36,41,0.06)" />
-      {Make({ t, u, pz })}
+      {j > 0 && since < 8 && <g opacity={1 - inn}>{draw(j - 1, starts[j] - 1)}</g>}
+      <g opacity={inn} transform={`translate(${(1 - inn) * 24} 0)`}>{draw(j, f)}</g>
     </svg>
   );
 };

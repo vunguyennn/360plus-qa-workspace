@@ -1,3 +1,4 @@
+import { BEATS } from './Beats';
 import React from 'react';
 import { AbsoluteFill, Sequence, staticFile, interpolate, useCurrentFrame } from 'remotion';
 import { Audio } from '@remotion/media';
@@ -68,9 +69,16 @@ export const SMARTPHONE_SHEET = [
   T.endStart + 80,
 ];
 
-// Every scene at ~85% of its narration, in three sheets of 18 (for visual review).
-const at85 = (s: (typeof SC)[number]) => s.t0 + Math.round((s.speechEnd - s.t0) * 0.85);
-export const SMARTPHONE_ALL = [SC.slice(0, 18), SC.slice(18, 36), SC.slice(36)].map((g) => g.map(at85));
+// Every beat (one illustration per group of sentences) at ~80% of its length, for visual review.
+export const SMARTPHONE_BEATS: { scene: number; beat: number; frame: number }[] = SC.flatMap((s) => {
+  const b = BEATS[s.idx];
+  const st = b.map(([si, , off], i) => (i === 0 ? s.t0 : s.sentences[si].start + (off ?? 0)));
+  return b.map((_, i) => {
+    const end = i + 1 < b.length ? st[i + 1] : s.pause ? s.end - 14 : s.speechEnd;
+    return { scene: s.idx, beat: i, frame: Math.round(st[i] + (end - st[i]) * 0.8) };
+  });
+});
+export const SMARTPHONE_ALL = [] as number[][];
 
 export const SmartphoneClip: React.FC<{ silent?: boolean }> = ({ silent }) => (
   <AbsoluteFill style={{ background: theme.bg, fontFamily }}>

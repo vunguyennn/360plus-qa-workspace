@@ -1,108 +1,6 @@
 import React from 'react';
-import { C, Ap, Fl, Ic, Card, Bars, Pill, Label, Bubble, Badge, Person, Robot, Phone, ListScreen, DetailScreen, Doc, Folder, Sheet, Magnifier, Ladybug, prog } from './art';
-import type { HP } from './Heroes';
-
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const Au: React.FC<{ u: number; at: number; dx?: number; dy?: number; sc?: number; children?: React.ReactNode }> = ({ u, at, dx, dy, sc, children }) => (
-  <Ap t={u * 100} d={at * 100} k={3} dx={dx} dy={dy} sc={sc}>{children}</Ap>
-);
-
-/* ───────── two phones with the same name (quiz / feedback) ───────── */
-export const TwoPhones: React.FC<HP & { v: 'quiz' | 'feedback' }> = ({ t, u, pz = 0, v }) => {
-  const sweep = prog(u, 0.2, 0.75);
-  const onA = sweep < 0.5;
-  const hiId = v === 'feedback' ? u > 0.25 : sweep > 0.15;
-  const mx = lerp(250, 560, sweep);
-  return (
-    <g>
-      <Au u={u} at={0.02} dx={-30}>
-        <Fl t={t} amp={4}><Phone x={90} y={70} w={240} h={470} r={-3}><DetailScreen w={220} h={450} name="Smartphone" id="ID 4F2A" hiId={hiId && (v === 'feedback' || onA)} fields={2} /></Phone></Fl>
-      </Au>
-      <Au u={u} at={0.1} dx={30}>
-        <Fl t={t} amp={4} ph={2}><Phone x={470} y={70} w={240} h={470} r={3}><DetailScreen w={220} h={450} name="Smartphone" id="ID 9C71" hiId={hiId && (v === 'feedback' || !onA)} fields={2} /></Phone></Fl>
-      </Au>
-      <Au u={u} at={0.08} sc={0.5}><g transform="translate(400 90)"><circle r={42} fill={C.warnBg} stroke={C.warn} strokeWidth={4} /><Ic n="question" x={-21} y={-21} size={42} color={C.warn} sw={3} /></g></Au>
-      {v === 'quiz' ? (
-        <>
-          {u > 0.15 && u < 0.8 && <g transform={`translate(${mx - 60} ${lerp(318, 322, 0.5)})`}><Magnifier x={0} y={0} s={0.9} r={-8} /></g>}
-          {pz > 0 && (
-            <Ap t={pz * 100} d={0} k={4}>
-              <g transform="translate(400 560)">
-                <circle r={38} fill="#fff" stroke={C.line} strokeWidth={3} />
-                <circle r={28} fill="none" stroke={C.line} strokeWidth={8} />
-                <circle r={28} fill="none" stroke={C.gradTo} strokeWidth={8} strokeLinecap="round" strokeDasharray={2 * Math.PI * 28} strokeDashoffset={2 * Math.PI * 28 * pz} transform="rotate(-90)" />
-              </g>
-            </Ap>
-          )}
-        </>
-      ) : (
-        <Au u={u} at={0.4} dy={-20}>
-          <g transform="translate(400 500)"><Robot x={0} y={0} s={0.55} t={t} talk /></g>
-          <Bubble x={250} y={440} w={300} h={80} tail="b"><Ic n="link" x={22} y={18} size={44} color={C.primary} /><Label x={190} y={50} text="Ghi cả ID" size={26} /></Bubble>
-        </Au>
-      )}
-    </g>
-  );
-};
-
-/* ───────── list phone + detail phone ───────── */
-export type LDV = 'stale' | 'bug' | 'match' | 'docscreen' | 'ac';
-export const ListDetail: React.FC<HP & { v: LDV }> = ({ t, u, v }) => {
-  const changed = v === 'stale' || v === 'bug';
-  if (v === 'docscreen') {
-    return (
-      <g>
-        <Au u={u} at={0.02} dx={-30}><Doc x={30} y={50} w={260} h={420} lines={10} hi={[1, 2, 5, 6, 8]} title="Tài liệu" /></Au>
-        <Au u={u} at={0.1} dx={30}><Fl t={t} amp={4}><Phone x={470} y={40} w={250} h={500}><ListScreen w={230} h={480} hi={1} rows={5} /></Phone></Fl></Au>
-        {[
-          [290, 130, 490, 200, 'target', 0.3],
-          [290, 220, 490, 300, 'phone', 0.5],
-          [290, 330, 490, 420, 'lock', 0.7],
-        ].map(([x1, y1, x2, y2, ic, at], i) => (
-          <Au key={i} u={u} at={at as number}>
-            <path d={`M${x1} ${y1} C${(x1 as number) + 90} ${y1}, ${(x2 as number) - 90} ${y2}, ${x2} ${y2}`} fill="none" stroke={C.gradTo} strokeWidth={5} strokeDasharray="2 12" strokeLinecap="round" />
-            <g transform={`translate(${((x1 as number) + (x2 as number)) / 2} ${((y1 as number) + (y2 as number)) / 2})`}><circle r={30} fill="#fff" stroke={C.gradTo} strokeWidth={3} /><Ic n={ic as string} x={-17} y={-17} size={34} /></g>
-          </Au>
-        ))}
-      </g>
-    );
-  }
-  if (v === 'ac') {
-    return (
-      <g>
-        <Au u={u} at={0.02} dx={-30}><Doc x={20} y={90} w={250} h={380} lines={9} hi={[1, 2, 6]} title="AC" /></Au>
-        <Au u={u} at={0.25} dx={30}><Phone x={330} y={60} w={200} h={400} r={-3}><ListScreen w={180} h={380} hi={1} rows={4} /></Phone></Au>
-        <Au u={u} at={0.45} dx={30}><Phone x={570} y={100} w={200} h={400} r={3}><DetailScreen w={180} h={380} value="Mới" changed fields={2} /></Phone></Au>
-        {u > 0.65 && <Au u={u} at={0.7} sc={0.4}><g transform="translate(450 540)"><circle r={36} fill={C.hookKey} /><Ic n="question" x={-18} y={-18} size={36} color={C.ink} sw={3} /></g></Au>}
-        <Au u={u} at={0.2}><Label x={430} y={40} text="Ảnh hưởng ở đâu?" size={30} color={C.primary} /></Au>
-      </g>
-    );
-  }
-  return (
-    <g>
-      <Au u={u} at={0.02} dx={-30}>
-        <Fl t={t} amp={4}><Phone x={90} y={70} w={240} h={470} r={-3}><ListScreen w={220} h={450} hi={1} rows={5} stale={changed} tag={v === 'match'} ids={['ID 4F2A']} /></Phone></Fl>
-      </Au>
-      <Au u={u} at={0.15} dx={30}>
-        <Fl t={t} amp={4} ph={2}><Phone x={470} y={70} w={240} h={470} r={3}><DetailScreen w={220} h={450} value={changed ? 'Giá trị mới' : undefined} changed={changed} hiId={v === 'match'} fields={2} /></Phone></Fl>
-      </Au>
-      {v === 'match' ? (
-        <>
-          <Au u={u} at={0.4} sc={0.4}><g transform="translate(400 300)"><circle r={40} fill={C.hookKey} /><Ic n="link" x={-22} y={-22} size={44} color={C.ink} sw={2.8} /></g></Au>
-          <Au u={u} at={0.3} sc={0.4}><Ic n="camera" x={266} y={60} size={50} color={C.primary} fill="#fff" /></Au>
-          <Au u={u} at={0.55} sc={0.4}><Ic n="camera" x={650} y={60} size={50} color={C.primary} fill="#fff" /></Au>
-          {Math.floor(u * 40) % 8 === 0 && u > 0.3 && <rect x={90} y={70} width={240} height={470} rx={46} fill="#fff" opacity={0.5} />}
-        </>
-      ) : (
-        <>
-          <Au u={u} at={0.45} sc={0.4}><g transform="translate(400 280)"><circle r={38} fill={v === 'bug' ? C.coralBg : C.warnBg} stroke={v === 'bug' ? C.coral : C.warn} strokeWidth={4} /><Ic n={v === 'bug' ? 'x' : 'clock'} x={-20} y={-20} size={40} color={v === 'bug' ? C.coral : C.warn} sw={3.2} /></g></Au>
-          <Au u={u} at={0.3}><Pill x={330} y={20} text="giá trị mới" fill={C.okBg} color={C.ok} size={22} /></Au>
-          {v === 'bug' && <Au u={u} at={0.6} sc={0.4}><Ladybug x={400} y={560} s={0.9} /></Au>}
-        </>
-      )}
-    </g>
-  );
-};
+import { C, Ap, Fl, Ic, Card, Bars, Pill, Label, Bubble, Badge, Person, Robot, Doc, Folder, Sheet, Magnifier, Ladybug, prog } from './art';
+import { HP, lerp, Au } from './web';
 
 /* ───────── documents: needs-confirmation, bug card ───────── */
 export const DocGap: React.FC<HP> = ({ t, u }) => (
@@ -186,37 +84,6 @@ export const SheetHero: React.FC<HP & { v: 'cases' | 'update' | 'ba' }> = ({ t, 
   );
 };
 
-/* ───────── blocker ───────── */
-export const Blocker: React.FC<HP> = ({ t, u }) => (
-  <g>
-    <Au u={u} at={0.02} dx={-30}>
-      <g transform="translate(70 70)">
-        <rect width={230} height={450} rx={44} fill={C.soft} stroke={C.gradTo} strokeWidth={5} strokeDasharray="14 12" />
-        <Ic n="phone" x={65} y={150} size={100} color={C.gradTo} sw={1.6} />
-        <Label x={115} y={330} text="Thiếu thiết bị mẫu" size={22} color={C.sub} />
-      </g>
-    </Au>
-    <Au u={u} at={0.2} sc={0.4}><g transform="translate(300 100)"><Ic n="stop" x={-34} y={-34} size={68} color="#fff" fill={C.coral} sw={2} /><Ic n="x" x={-16} y={-16} size={32} color="#fff" sw={3.6} /></g></Au>
-    <Au u={u} at={0.4} dx={40}><Person x={560} y={170} s={0.8} style="long" skin={C.skin2} hair={C.hair2} shirt={C.ok} /><Bubble x={440} y={20} w={96} h={72} tail="b"><Ic n="bell" x={26} y={14} size={44} color={C.warn} /></Bubble></Au>
-    <Au u={u} at={0.65} dy={30}><Fl t={t} amp={4}><Phone x={520} y={300} w={170} h={290} r={4}><ListScreen w={150} h={270} hi={1} rows={3} /></Phone></Fl></Au>
-    {u > 0.8 && <Au u={u} at={0.82} sc={0.4}><Badge x={700} y={310} n="check" r={26} /></Au>}
-  </g>
-);
-
-/* ───────── retest on a new build ───────── */
-export const Retest: React.FC<HP> = ({ t, u }) => (
-  <g>
-    <g transform={`rotate(${t * 1.6} 400 300)`} opacity={0.9}>
-      <circle cx={400} cy={300} r={250} fill="none" stroke={C.gradTo} strokeWidth={6} strokeDasharray="6 22" strokeLinecap="round" />
-    </g>
-    <Au u={u} at={0.02} sc={0.8}><Phone x={290} y={50} w={220} h={440}><ListScreen w={200} h={420} hi={1} rows={4} /></Phone></Au>
-    <Au u={u} at={0.1} dy={-20}><Pill x={280} y={500} text="Build mới" fill={C.hookKey} color={C.ink} size={30} /></Au>
-    <Au u={u} at={0.45} dx={-30}><g transform="translate(110 200)"><circle r={52} fill="#fff" stroke={C.ok} strokeWidth={4} /><Ic n="list" x={-24} y={-24} size={48} color={C.ok} /><Badge x={38} y={-38} n="check" r={20} /></g></Au>
-    <Au u={u} at={0.7} dx={30}><g transform="translate(690 200)"><circle r={52} fill="#fff" stroke={C.ok} strokeWidth={4} /><Ic n="doc" x={-24} y={-24} size={48} color={C.ok} /><Badge x={38} y={-38} n="check" r={20} /></g></Au>
-    <Au u={u} at={0.05}><g transform="translate(130 460)"><Ic n="loop" size={56} color={C.primary} sw={2.6} /></g></Au>
-  </g>
-);
-
 /* ───────── small task board ───────── */
 export const Kanban: React.FC<HP> = ({ t, u }) => {
   const cols = ['Cần làm', 'Đang làm', 'Xong'];
@@ -243,7 +110,7 @@ export const Kanban: React.FC<HP> = ({ t, u }) => {
         <g transform={`translate(${cx + 18} ${120 + Math.sin(k * Math.PI) * -10}) rotate(${Math.sin(k * 6) * 3})`}>
           <rect y={6} width={200} height={92} rx={16} fill="rgba(31,36,41,0.14)" />
           <rect width={200} height={92} rx={16} fill="#fff" stroke={C.gradTo} strokeWidth={4} />
-          <Ic n="phone" x={14} y={14} size={34} />
+          <Ic n="laptop" x={14} y={14} size={34} />
           <Bars x={60} y={24} w={120} n={2} gap={16} h={9} />
           <rect x={16} y={70} width={168} height={8} rx={4} fill={C.line} /><rect x={16} y={70} width={168 * prog(k, 0, 2)} height={8} rx={4} fill={C.ok} />
         </g>
@@ -320,7 +187,7 @@ export const Notebook: React.FC<HP & { v: 'wrap' | 'track' }> = ({ t, u, v }) =>
 /* ───────── roads: eight weeks, and the whole journey ───────── */
 export const Road: React.FC<HP & { v: 'weeks' | 'journey' }> = ({ t, u, v }) => {
   const n = v === 'weeks' ? 8 : 4;
-  const pts = Array.from({ length: n }, (_, i) => [70 + (i * 660) / (n - 1), 330 + (i % 2 ? -70 : 70) + (v === 'journey' ? (i % 2 ? -10 : 10) : 0)] as const);
+  const pts = Array.from({ length: n }, (_, i) => [(v === 'journey' ? 120 : 70) + (i * (v === 'journey' ? 560 : 660)) / (n - 1), 330 + (i % 2 ? -70 : 70) + (v === 'journey' ? (i % 2 ? -10 : 10) : 0)] as const);
   const cur = Math.min(n - 1, u * n * 1.05);
   const wi = Math.floor(cur);
   const wx = lerp(pts[wi][0], pts[Math.min(n - 1, wi + 1)][0], cur - wi);
@@ -343,9 +210,9 @@ export const Road: React.FC<HP & { v: 'weeks' | 'journey' }> = ({ t, u, v }) => 
           </Ap>
         );
       })}
-      <g transform={`translate(${wx} ${wy - (v === 'weeks' ? 98 : 150)})`}><Fl t={t} amp={4}><Person x={0} y={0} s={0.5} style="bun" mouth="open" /></Fl></g>
+      <g transform={`translate(${wx} ${wy - (v === 'weeks' ? 118 : 160)})`}><Fl t={t} amp={4}><Person x={0} y={0} s={0.5} style="bun" mouth="open" /></Fl></g>
       {v === 'weeks' && <Ap t={t} d={20}><g transform="translate(640 60)"><Ic n="trophy" size={72} color={C.warn} fill={C.hookKey} sw={2} /></g></Ap>}
-      {v === 'weeks' && <Ap t={t} d={10}><g transform="translate(60 60)"><Ic n="phone" size={64} color={C.primary} sw={2.2} /></g></Ap>}
+      {v === 'weeks' && <Ap t={t} d={10}><g transform="translate(60 60)"><Ic n="laptop" size={64} color={C.primary} sw={2.2} /></g></Ap>}
     </g>
   );
 };
@@ -358,7 +225,7 @@ export const Goal: React.FC<HP> = ({ t, u }) => {
       <Ap t={t} d={0} sc={0.6}>
         {[250, 190, 130, 70].map((r, i) => <circle key={r} cx={400} cy={300} r={r} fill={i % 2 ? C.soft : '#fff'} stroke={C.line} strokeWidth={4} />)}
       </Ap>
-      <Ap t={t} d={8}><g transform="translate(372 270)"><Ic n="phone" size={56} color={C.primary} sw={2.6} /></g></Ap>
+      <Ap t={t} d={8}><g transform="translate(372 270)"><Ic n="laptop" size={56} color={C.primary} sw={2.6} /></g></Ap>
       {u > 0.25 && (
         <g transform={`translate(${lerp(720, 400, dart)} ${lerp(40, 296, dart)}) rotate(-135)`} opacity={dart > 0 ? 1 : 0}>
           <path d="M0 0 H110" stroke={C.ink} strokeWidth={6} strokeLinecap="round" />

@@ -134,3 +134,9 @@ Kế hoạch cảnh (chưa dựng):
 - Mỗi cảnh có một minh họa SVG động riêng (`art.tsx` bộ vẽ; `Heroes.tsx`, `Heroes2.tsx` các minh họa; `Scenes.tsx` bảng 52 cảnh → minh họa, thẻ chữ ngắn bên dưới). Giọng và nhịp giữ nguyên.
 - Tờ khung review cả 52 cảnh: composition `smartphone-all-0|1|2`. Render lại: `node scripts/v6-render.mjs` (chạy tiếp được; cần mạng vì font Google tải lúc render, mất mạng sẽ hỏng một đoạn, chạy lại là xong).
 - Bản giao: `Reports/360Plus_QA_Smartphone_V6_Shorts_EdgeTTS_Illustrated.mp4` (+ `.srt`, `_Thumbnail.jpg`). Bản cũ (chỉ thẻ chữ) vẫn còn cạnh đó.
+
+### Smartphone V6 · bản web/laptop, 155 hình (2026-12-11)
+- Mọi màn hình giao diện là laptop/cửa sổ trình duyệt (360 Plus web), không còn icon điện thoại. Bộ vẽ web: `web.tsx` (Laptop, App list/detail/menu, Win, Chain, Note, Chip). Minh họa: `Vig.tsx`, `Vig2.tsx`, `Heroes*.tsx`.
+- `Beats.tsx`: mỗi cảnh chia thành các "beat" theo câu thoại (155 beat tổng, mốc theo `timing.json`), đổi hình đúng lúc câu mới bắt đầu. Cắt giữa câu: tham số thứ 3 (offset frame).
+- Xem trước: `npx remotion still src/index.ts smartphone-hero-N out/hero-N.png` (N = 0..8, 18 beat/tờ). Render: `node scripts/v6-render.mjs`.
+- Bản giao: `Reports/360Plus_QA_Smartphone_V6_Shorts_EdgeTTS_Web.mp4` (+ .srt, _Thumbnail.jpg).

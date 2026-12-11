@@ -3,7 +3,7 @@ import { Composition, Sequence, AbsoluteFill } from 'remotion';
 import { W, H, FPS } from './theme';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
 import { TrainingClip, TRAINING_FRAMES, TRAINING_SHEET } from './clips/training';
-import { SmartphoneClip, SMARTPHONE_FRAMES, SMARTPHONE_SHEET, SMARTPHONE_ALL } from './clips/smartphone';
+import { SmartphoneClip, SMARTPHONE_FRAMES, SMARTPHONE_SHEET, SMARTPHONE_ALL, SMARTPHONE_BEATS } from './clips/smartphone';
 
 const SCALE = 0.3;
 const sheetW = Math.round(4 * (W * SCALE + 10) + 10);
@@ -30,6 +30,20 @@ const Sheet: React.FC<{ Clip: React.FC<{ silent?: boolean }>; frames: number[] }
     ))}
   </AbsoluteFill>
 );
+
+const HeroSheet: React.FC<{ frames: number[] }> = ({ frames }) => (
+  <AbsoluteFill style={{ background: '#cfd3d9' }}>
+    {frames.map((fr, i) => (
+      <div key={i} style={{ position: 'absolute', left: 10 + (i % 3) * 450, top: 10 + Math.floor(i / 3) * 430, width: 440, height: 420, overflow: 'hidden', background: '#fff' }}>
+        <div style={{ width: W, height: H, transform: 'translate(-50px, -295px) scale(0.5)', transformOrigin: '0 0', position: 'relative' }}>
+          <Sequence from={-fr} layout="none"><SmartphoneClip silent /></Sequence>
+        </div>
+      </div>
+    ))}
+  </AbsoluteFill>
+);
+const HS_N = 18;
+const HS_COUNT = Math.ceil(SMARTPHONE_BEATS.length / HS_N);
 
 export const Root: React.FC = () => (
   <>
@@ -60,16 +74,11 @@ export const Root: React.FC = () => (
       fps={FPS}
       durationInFrames={1}
     />
-    {SMARTPHONE_ALL.map((fr, i) => (
-      <Composition
-        key={i}
-        id={`smartphone-all-${i}`}
-        component={() => <Sheet Clip={SmartphoneClip} frames={fr} />}
-        width={sheetW}
-        height={sheetH(fr.length)}
-        fps={FPS}
-        durationInFrames={1}
-      />
-    ))}
+    {Array.from({ length: HS_COUNT }, (_, i) => {
+      const fr = SMARTPHONE_BEATS.slice(i * HS_N, (i + 1) * HS_N).map((b) => b.frame);
+      return (
+        <Composition key={i} id={`smartphone-hero-${i}`} component={() => <HeroSheet frames={fr} />} width={1360} height={Math.ceil(fr.length / 3) * 430 + 10} fps={FPS} durationInFrames={1} />
+      );
+    })}
   </>
 );

@@ -1,80 +1,14 @@
 import React from 'react';
-import { C, Ap, Fl, At, Ic, Card, Bars, Pill, Label, Bubble, Badge, Person, Robot, Phone, ListScreen, DetailScreen, Cursor, Doc, Folder, Sheet, Magnifier, prog } from './art';
+import { C, Ap, Fl, Ic, Card, Bars, Pill, Label, Bubble, Badge, Person, Robot, Cursor, Doc, Folder, Magnifier, prog } from './art';
+import { HP, lerp, Au } from './web';
+export type { HP };
 
-export type HP = { t: number; u: number; pz?: number };
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-// Appear when the scene has played `at` (0..1) of its narration.
-const Au: React.FC<{ u: number; at: number; dx?: number; dy?: number; sc?: number; children?: React.ReactNode }> = ({ u, at, dx, dy, sc, children }) => (
-  <Ap t={u * 100} d={at * 100} k={3} dx={dx} dy={dy} sc={sc}>{children}</Ap>
-);
-
-const Callout: React.FC<{ x: number; y: number; icon: string; label: string; lit?: boolean; color?: string }> = ({ x, y, icon, label, lit, color = C.primary }) => (
+export const Callout: React.FC<{ x: number; y: number; icon: string; label: string; lit?: boolean; color?: string }> = ({ x, y, icon, label, lit, color = C.primary }) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={48} cy={4} fill="rgba(31,36,41,0.10)" />
     <circle r={48} fill={lit ? color : '#fff'} stroke={lit ? color : C.line} strokeWidth={3} />
     <Ic n={icon} x={-23} y={-23} size={46} color={lit ? '#fff' : color} sw={2.6} />
     <Label x={0} y={92} text={label} size={27} />
-  </g>
-);
-
-/* ───────── phone list → detail, and the edit/save/reopen flow ───────── */
-export const Tour: React.FC<HP & { mode?: 'tour' | 'edit'; labels?: string[] }> = ({ t, u, mode = 'tour', labels = ['Danh sách', 'Chi tiết', 'Thao tác'] }) => {
-  if (mode === 'edit') {
-    const changed = u > 0.3;
-    const saved = u > 0.56;
-    const reopened = u > 0.78;
-    return (
-      <g>
-        <Fl t={t} amp={4}>
-          <Phone x={270} y={30} w={260} h={540}>
-            <DetailScreen w={240} h={520} value={changed ? 'Giá trị B' : 'Giá trị A'} changed={changed} saved={saved} hiId />
-          </Phone>
-        </Fl>
-        {changed && !saved && <Cursor x={lerp(470, 400, prog(u, 0.3, 0.5))} y={lerp(300, 505, prog(u, 0.3, 0.5))} tap={prog(u, 0.5, 0.56)} />}
-        <Callout x={110} y={150} icon="doc" label="Ghi ban đầu" lit={u < 0.3} />
-        <Callout x={110} y={380} icon="edit" label="Thao tác" lit={u >= 0.3 && u < 0.7} />
-        <Callout x={690} y={265} icon="eye" label="Mở lại" lit={u >= 0.7} color={C.ok} />
-        {reopened && <Ap t={t} d={0} sc={0.6}><Badge x={520} y={90} n="check" r={34} /></Ap>}
-      </g>
-    );
-  }
-  const slide = prog(u, 0.42, 0.52);
-  const mv = prog(u, 0.08, 0.34);
-  return (
-    <g>
-      <Fl t={t} amp={4}>
-        <Phone x={270} y={30} w={260} h={540}>
-          <g transform={`translate(${-slide * 240} 0)`}><ListScreen w={240} h={520} hi={u > 0.3 ? 1 : -1} rows={6} /></g>
-          <g transform={`translate(${(1 - slide) * 240} 0)`}><DetailScreen w={240} h={520} /></g>
-        </Phone>
-      </Fl>
-      {slide < 0.05 && <Cursor x={lerp(560, 410, mv)} y={lerp(500, 296, mv)} tap={prog(u, 0.36, 0.46)} />}
-      <Au u={u} at={0.05} dx={-30}><Callout x={110} y={150} icon="search" label={labels[0]} lit={u < 0.45} /></Au>
-      <Au u={u} at={0.5} dx={30}><Callout x={690} y={265} icon="doc" label={labels[1]} lit={u >= 0.5 && u < 0.8} /></Au>
-      <Au u={u} at={0.72} dx={-30}><Callout x={110} y={400} icon="edit" label={labels[2]} lit={u >= 0.8} /></Au>
-    </g>
-  );
-};
-
-/* ───────── first task: QA at the desk ───────── */
-export const Desk: React.FC<HP> = ({ t, u }) => (
-  <g>
-    <rect x={40} y={470} width={720} height={26} rx={13} fill={C.sky} />
-    <Fl t={t} amp={3}><Person x={300} y={260} s={1.5} style="bun" skin={C.skin2} hair={C.hair2} mouth={u > 0.5 ? 'open' : 'smile'} /></Fl>
-    <g>
-      <rect x={196} y={350} width={208} height={128} rx={14} fill={C.navy2} />
-      <rect x={204} y={358} width={192} height={112} rx={8} fill={C.gradTo} opacity={0.25} />
-      <Ic n="spark" x={278} y={388} size={44} color="#fff" sw={2.6} />
-      <rect x={168} y={474} width={264} height={12} rx={6} fill="#C9CFE0" />
-    </g>
-    <Au u={u} at={0.1} dx={40}>
-      <Phone x={520} y={170} w={170} h={330} r={6}>
-        <ListScreen w={150} h={310} hi={u > 0.6 ? 1 : -1} rows={3} />
-      </Phone>
-    </Au>
-    <Au u={u} at={0.3} dy={-20}><Bubble x={470} y={30} w={230} h={92} tail="b"><Ic n="person" x={20} y={26} size={40} color={C.primary} /><Label x={138} y={64} text="Tài khoản QA" size={26} /></Bubble></Au>
-    <Au u={u} at={0.5} dy={-20}><Pill x={60} y={70} text="Môi trường QA" fill={C.okBg} color={C.ok} size={26} /></Au>
-    <Au u={u} at={0.7} dy={-20}><Pill x={90} y={140} text="Thiết bị mẫu" fill={C.warnBg} color={C.warn} size={26} /></Au>
   </g>
 );
 
@@ -85,7 +19,7 @@ const LOOK = {
   lead: { skin: C.skin3, hair: C.hair1, shirt: C.warn, style: 'short' as const, tie: true },
 };
 const ROLE = { qa: 'QA mới', pm: 'PM', lead: 'QA Lead' };
-const Who: React.FC<{ k: 'qa' | 'pm' | 'lead'; x: number; y: number; s?: number; flip?: boolean; say?: string; talk?: boolean; t: number; u: number; at?: number }> = ({
+export const Who: React.FC<{ k: 'qa' | 'pm' | 'lead'; x: number; y: number; s?: number; flip?: boolean; say?: string; talk?: boolean; t: number; u: number; at?: number }> = ({
   k, x, y, s = 1.2, flip, say, talk, t, u, at = 0.05,
 }) => (
   <Au u={u} at={at} dy={24}>
@@ -100,7 +34,7 @@ const Who: React.FC<{ k: 'qa' | 'pm' | 'lead'; x: number; y: number; s?: number;
     )}
   </Au>
 );
-const Timer: React.FC<{ x: number; y: number; min: number; u: number }> = ({ x, y, min, u }) => {
+export const Timer: React.FC<{ x: number; y: number; min: number; u: number }> = ({ x, y, min, u }) => {
   const R = 50;
   const Cc = 2 * Math.PI * R;
   return (
@@ -137,7 +71,7 @@ export const Meet: React.FC<HP & { v: MeetV }> = ({ t, u, v }) => {
       <g>
         <Au u={u} at={0.1} dy={30}>
           <Card x={270} y={110} w={260} h={250} r={22}>
-            <Pill x={20} y={16} text="Dự án" fill={C.soft} size={20} />
+            <Pill x={20} y={16} text="Dự án" fill={C.soft} size={24} />
             {[0, 1, 2].map((c) => (
               <g key={c} transform={`translate(${16 + c * 82} 76)`}>
                 <rect width={72} height={150} rx={12} fill={C.soft} />
@@ -173,7 +107,7 @@ export const Meet: React.FC<HP & { v: MeetV }> = ({ t, u, v }) => {
   if (v === 'demo' || v === 'present')
     return (
       <g>
-        <Who k="qa" x={140} y={270} say={v === 'demo' ? 'flag' : 'phone'} talk={talk} t={t} u={u} />
+        <Who k="qa" x={140} y={270} say={v === 'demo' ? 'flag' : 'laptop'} talk={talk} t={t} u={u} />
         <Au u={u} at={0.1} dy={30}><MiniScreen x={260} y={90} w={320} h={230} hi={u > 0.5 ? 2 : 1} u={u} /></Au>
         <Who k="lead" x={680} y={290} s={1.05} flip say="question" t={t} u={u} at={0.3} />
         {v === 'present' && <Au u={u} at={0.05}><Timer x={420} y={440} min={10} u={u} /></Au>}
@@ -228,7 +162,7 @@ export const Meet: React.FC<HP & { v: MeetV }> = ({ t, u, v }) => {
         <Who k="pm" x={150} y={250} say="bell" talk={talk} t={t} u={u} />
         <Au u={u} at={0.1} dy={30}>
           <Card x={320} y={60} w={420} h={400} r={26}>
-            <Pill x={24} y={20} text="Ưu tiên" fill={C.soft} size={22} />
+            <Pill x={24} y={20} text="Ưu tiên" fill={C.soft} size={26} />
             {items.map(([ic, lb, col], i) => (
               <g key={lb} transform={`translate(24 ${slots[ord[i][0]] + 36 + (slots[ord[i][1]] - slots[ord[i][0]]) * sw - 96 + 60})`}>
                 <rect width={372} height={96} rx={20} fill={i === 2 && sw > 0.5 ? C.soft : '#fff'} stroke={i === 2 && sw > 0.5 ? C.gradTo : C.line} strokeWidth={3} />
@@ -308,7 +242,7 @@ export const Chat: React.FC<HP & { v: ChatV }> = ({ t, u, v }) => {
           <Bubble x={200} y={40} w={420} h={140} tail="l" fill={C.soft} stroke={C.gradTo}>
             <Ic n="question" x={26} y={28} size={56} color={C.primary} sw={2.8} />
             <Bars x={108} y={42} w={270} n={2} gap={20} h={12} color={C.gradTo} />
-            <Ic n="phone" x={500} y={44} size={50} color={C.primary} />
+            <Ic n="laptop" x={500} y={44} size={50} color={C.primary} />
           </Bubble>
         </Au>
         <Au u={u} at={0.4} dx={30}>
@@ -401,18 +335,18 @@ export const Chat: React.FC<HP & { v: ChatV }> = ({ t, u, v }) => {
           </g>
         </Au>
       ))}
-      <Au u={u} at={0.66} dy={20}><Person x={400} y={490} s={0.5} style="short" skin={C.skin3} shirt={C.warn} tie /></Au>
+      
     </g>
   );
 };
 
 /* ───────── five levels as stairs ───────── */
-const LV_ICONS = ['phone', 'search', 'shield', 'doc', 'layers'];
+const LV_ICONS = ['laptop', 'search', 'shield', 'doc', 'layers'];
 const LV_NAMES = ['Foundation', 'Core', 'Rules', 'QA Test', 'Advanced'];
 export const Stairs: React.FC<HP & { level: number }> = ({ t, u, level }) => {
   const cur = level >= 0 ? level : Math.min(4, Math.floor(u * 5.2));
   const stepX = (i: number) => 48 + i * 142;
-  const stepTop = (i: number) => 470 - i * 70;
+  const stepTop = (i: number) => 410 - i * 66;
   const wx = level >= 0 ? stepX(cur) + 63 : lerp(stepX(Math.max(0, cur)) + 63, stepX(Math.min(4, cur)) + 63, 0);
   return (
     <g>
@@ -425,7 +359,7 @@ export const Stairs: React.FC<HP & { level: number }> = ({ t, u, level }) => {
             <rect x={stepX(i)} y={top + 8} width={126} height={600 - top - 40} rx={16} fill="rgba(31,36,41,0.10)" />
             <rect x={stepX(i)} y={top} width={126} height={600 - top - 40} rx={16} fill={lit ? C.primary : done ? C.okBg : C.soft} stroke={lit ? C.primary : done ? C.ok : C.line} strokeWidth={3} />
             <Ic n={done ? 'check' : LV_ICONS[i]} x={stepX(i) + 38} y={top + 18} size={50} color={lit ? '#fff' : done ? C.ok : C.primary} sw={2.8} />
-            <Label x={stepX(i) + 63} y={top + 98} text={LV_NAMES[i]} size={20} color={lit ? '#fff' : done ? C.ok : C.sub} />
+            <Label x={stepX(i) + 63} y={top + 98} text={LV_NAMES[i]} size={i === 0 ? 19 : 22} color={lit ? '#fff' : done ? C.ok : C.sub} />
             <Label x={stepX(i) + 63} y={top + 130} text={String(i + 1)} size={34} color={lit ? C.hookKey : C.line} />
           </Ap>
         );
@@ -437,7 +371,7 @@ export const Stairs: React.FC<HP & { level: number }> = ({ t, u, level }) => {
 };
 
 /* ───────── three-step cycle ───────── */
-export const Cycle: React.FC<HP & { icons: string[]; labels: string[]; center?: string }> = ({ t, u, icons, labels, center = 'phone' }) => {
+export const Cycle: React.FC<HP & { icons: string[]; labels: string[]; center?: string }> = ({ t, u, icons, labels, center = 'laptop' }) => {
   const P = [[400, 110], [640, 420], [160, 420]];
   const cur = Math.min(2, Math.floor(u * 3.2));
   return (
