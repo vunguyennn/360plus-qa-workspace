@@ -5,6 +5,9 @@ const { languageKey, normalizeLanguage, translate, translateMarkup, errorText } 
 let language = 'en';
 const t = (message, fields) => translate(language, message, fields);
 const selected = new Set();
+const priorityFilters = new Set();
+const priorityInputs = ['critical', 'high', 'medium', 'low'].map(level => [level, get(`priority-${level}`)]);
+const priorityMenu = get('priority-menu');
 const evidenceLabels = new WeakMap();
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 let cases = [];
@@ -35,9 +38,12 @@ async function request(type, fields = {}) {
   return result.value;
 }
 
+const priorityOf = item => (item.priority ?? '').trim().toLowerCase();
+
 function visibleCases() {
   const query = get('filter').value.trim().toLowerCase();
-  return cases.filter(item => `${item.id} ${item.title} ${item.sheet} ${item.priority}`.toLowerCase().includes(query));
+  return cases.filter(item => (!priorityFilters.size || priorityFilters.has(priorityOf(item))) &&
+    `${item.id} ${item.title} ${item.sheet} ${item.priority ?? ''}`.toLowerCase().includes(query));
 }
 
 function showSelection() {
@@ -53,11 +59,22 @@ function showSelection() {
       updateStart();
     });
     const content = document.createElement('span');
-    const id = document.createElement('strong');
+    const title = document.createElement('span');
+    title.textContent = item.title;
+    const metadata = document.createElement('span');
+    metadata.className = 'case-meta';
+    const id = document.createElement('small');
     id.textContent = item.id;
-    const details = document.createElement('small');
-    details.textContent = `${item.title} · ${item.sheet} · ${t('Row {row}', { row: item.row })}`;
-    content.append(id, details);
+    metadata.append(id);
+    if (item.priority?.trim()) {
+      const priority = document.createElement('small');
+      priority.className = 'case-priority';
+      priority.dataset.level = priorityOf(item);
+      priority.textContent = item.priority.trim();
+      metadata.append(priority);
+    }
+    content.append(title, metadata);
+    label.title = `${item.sheet} · ${t('Row {row}', { row: item.row })}`;
     label.append(check, content);
     return label;
   });
@@ -71,21 +88,29 @@ function updateStart() {
   const count = selected.size;
   const active = activeCase();
   button.disabled = !count || !runLoaded || loading || switching;
-  button.hidden = !cases.length;
+  get('selection-footer').hidden = !cases.length;
   const action = active ? 'Pause current & start' : 'Start';
   button.textContent = count ? t(`${action} {count} ${count === 1 ? 'case' : 'cases'}`, { count }) : t('Start selected cases');
   get('active-notice').hidden = !active;
   get('choose').disabled = loading || switching;
   get('choose').textContent = t(cases.length ? 'Change workbook' : 'Choose workbook');
-  get('choose').classList.toggle('primary', !cases.length);
+  get('import-title').textContent = t(cases.length ? 'Choose test cases' : 'Import workbook');
   get('back').disabled = switching;
   get('filter-row').hidden = !cases.length;
+  get('workbook-detail').hidden = !cases.length;
   get('workbook-name').textContent = workbook;
+  get('workbook-count').textContent = t(cases.length === 1 ? '{count} case' : '{count} cases', { count: cases.length });
+  get('priority-caption').textContent = priorityFilters.size ? t('Priority · {count}', { count: priorityFilters.size }) : t('Priority');
+  get('clear-priority').disabled = !priorityFilters.size;
   const shown = visibleCases();
+  const selectedShown = shown.filter(item => selected.has(item.id)).length;
+  const hidden = count - selectedShown;
   get('selection-actions').hidden = !cases.length;
-  get('select-visible').disabled = !shown.some(item => !selected.has(item.id));
+  get('select-visible').disabled = !shown.length;
+  get('select-visible').checked = shown.length > 0 && shown.length === selectedShown;
+  get('select-visible').indeterminate = selectedShown > 0 && selectedShown < shown.length;
   get('clear-selection').disabled = !count;
-  get('selection-count').textContent = t('{count} selected · {shown} shown', { count, shown: shown.length });
+  get('selection-count').textContent = hidden ? t('{count} selected · {hidden} outside filters', { count, hidden }) : t('{count} selected', { count });
 }
 
 function savedCount(saved, total) {
@@ -96,6 +121,7 @@ function showHome() {
   const active = activeCase();
   get('home').hidden = !runLoaded || importing;
   get('import').hidden = !runLoaded || !importing;
+  get('runner-footer').hidden = importing;
   get('active-label').hidden = !active;
   get('home-title').textContent = active ? active.title || active.id : t(run ? 'Start a run' : 'Start your first run');
   get('home-detail').textContent = active ? active.id : t('Import an Excel workbook and choose which test cases to run.');
@@ -262,6 +288,7 @@ async function changeRun(type, fields) {
       workbook = '';
       selected.clear();
       get('filter').value = '';
+      resetPriorityFilters();
       showSelection();
       showStatus('Started {count} case(s). Return to the QA tab.', { count: run.cases.length });
     } else if (activeCase()) showStatus('Resumed {id}.', { id: activeCase().id });
@@ -294,6 +321,7 @@ get('continue').addEventListener('click', async () => {
 get('open-import').addEventListener('click', () => get('workbook').click());
 get('back').addEventListener('click', () => {
   importing = false;
+  priorityMenu.open = false;
   showStatus('');
   showHome();
   get(activeCase() ? 'continue' : 'open-import').focus();
@@ -307,6 +335,7 @@ get('workbook').addEventListener('change', async event => {
   cases = [];
   workbook = '';
   get('filter').value = '';
+  resetPriorityFilters();
   loading = true;
   get('workbook').disabled = true;
   showHome();
@@ -316,10 +345,7 @@ get('workbook').addEventListener('change', async event => {
     const imported = await readWorkbook(await file.arrayBuffer());
     cases = imported.cases;
     workbook = file.name;
-    statusText = () => [t('{count} cases from {file}', { count: cases.length, file: file.name }),
-      imported.malformed.length && t('Incomplete rows skipped: {ids}', { ids: imported.malformed.join(', ') })
-    ].filter(Boolean).join(' · ');
-    get('message').textContent = statusText();
+    showStatus(imported.malformed.length ? 'Incomplete rows skipped: {ids}' : '', { ids: imported.malformed.join(', ') });
     showSelection();
     if (importing) get('filter').focus();
   } catch (error) { showError(error); }
@@ -332,8 +358,38 @@ get('workbook').addEventListener('change', async event => {
   }
 });
 get('filter').addEventListener('input', showSelection);
-get('select-visible').addEventListener('click', () => {
-  for (const item of visibleCases()) selected.add(item.id);
+function resetPriorityFilters() {
+  priorityFilters.clear();
+  for (const [, input] of priorityInputs) input.checked = false;
+  priorityMenu.open = false;
+}
+for (const [level, input] of priorityInputs) {
+  input.addEventListener('change', () => {
+    if (input.checked) priorityFilters.add(level);
+    else priorityFilters.delete(level);
+    showSelection();
+  });
+}
+get('clear-priority').addEventListener('click', () => {
+  resetPriorityFilters();
+  showSelection();
+  get('priority-caption').parentElement.focus();
+});
+priorityMenu.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !priorityMenu.open) return;
+  event.preventDefault();
+  event.stopPropagation();
+  priorityMenu.open = false;
+  get('priority-caption').parentElement.focus();
+});
+document.addEventListener('click', event => {
+  if (priorityMenu.open && !priorityMenu.contains(event.target)) priorityMenu.open = false;
+});
+get('select-visible').addEventListener('change', event => {
+  for (const item of visibleCases()) {
+    if (event.target.checked) selected.add(item.id);
+    else selected.delete(item.id);
+  }
   showSelection();
 });
 get('clear-selection').addEventListener('click', () => { selected.clear(); showSelection(); });

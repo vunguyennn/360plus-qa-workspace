@@ -239,11 +239,11 @@ test('an active run pauses explicitly, protects its draft, and can resume from p
   assert.deepEqual(Array.from((await request('get-previous-runs')).value, run => run.id), [second.id]);
 });
 
-test('popup enables the explicit switch and selects only the rows shown by the filter', async () => {
+test('the popup combines priority and text filters without losing selected cases outside the view', async () => {
   const elements = new Map();
   function element() {
     return {
-      value: '', children: [], events: {},
+      value: '', children: [], events: {}, dataset: {}, parentElement: { focus() {} },
       classList: { toggle() {} },
       addEventListener(type, handler) { this.events[type] = handler; },
       append(...children) { this.children.push(...children); },
@@ -257,9 +257,11 @@ test('popup enables the explicit switch and selects only the rows shown by the f
     return elements.get(id);
   }
   const fixture = [
-    { id: 'QA-001', sheet: 'Rules', title: 'Note Submitted', row: 2 },
-    { id: 'QA-002', sheet: 'Rules', title: 'Verify template', row: 3 },
-    { id: 'QA-003', sheet: 'Rules', title: 'Save template', row: 4 }
+    { id: 'QA-001', sheet: 'Rules', title: 'Note Submitted', priority: 'Critical', row: 2 },
+    { id: 'QA-002', sheet: 'Rules', title: 'Verify template', priority: ' High ', row: 3 },
+    { id: 'QA-003', sheet: 'Rules', title: 'Save template', priority: 'MEDIUM', row: 4 },
+    { id: 'QA-004', sheet: 'Rules', title: 'Remove template', priority: 'Low', row: 5 },
+    { id: 'QA-005', sheet: 'Rules', title: 'Reload template', row: 6 }
   ];
   let started;
   let continued;
@@ -286,7 +288,7 @@ test('popup enables the explicit switch and selects only the rows shown by the f
   const code = source('popup.mjs').replace(/^import .*\n/, '');
   await vm.runInNewContext(`${source('i18n.js')}\n(async () => {${code}\n})()`, {
     chrome,
-    document: { getElementById: get, createElement: element, querySelectorAll: () => [], documentElement: {} },
+    document: { getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {}, documentElement: {} },
     window: { close() { closed = true; } },
     readWorkbook: async () => ({ cases: fixture, malformed: [] })
   });
@@ -307,11 +309,35 @@ test('popup enables the explicit switch and selects only the rows shown by the f
   await get('workbook').events.change({ target: { files: [{ name: 'new.xlsx', arrayBuffer: async () => new ArrayBuffer(0) }] } });
   assert.equal(get('import').hidden, false);
   assert.equal(get('active-notice').hidden, false);
+  assert.equal(get('cases').children.length, 5);
+  function check(id, checked) {
+    const input = get(id);
+    input.checked = checked;
+    input.events.change({ target: input });
+  }
+  check('priority-critical', true);
+  check('priority-high', true);
+  assert.equal(get('priority-caption').textContent, 'Priority · 2');
+  assert.equal(get('cases').children.length, 2);
+  check('select-visible', true);
   get('filter').value = 'template';
   get('filter').events.input();
-  get('select-visible').events.click();
+  assert.equal(get('cases').children.length, 1);
+  assert.equal(get('selection-count').textContent, '2 selected · 1 outside filters');
+  check('select-visible', false);
+  check('priority-high', false);
+  check('priority-medium', true);
+  check('priority-low', true);
+  assert.equal(get('cases').children.length, 2);
+  const [medium] = get('cases').children[0].children;
+  medium.checked = true;
+  medium.events.change();
+  assert.equal(get('select-visible').indeterminate, true);
+  get('clear-priority').events.click();
+  assert.equal(get('cases').children.length, 4);
+  assert.equal(get('priority-low').checked, false);
   assert.equal(get('start').disabled, false);
-  assert.equal(get('selection-count').textContent, '2 selected · 2 shown');
+  assert.equal(get('selection-count').textContent, '2 selected · 1 outside filters');
   assert.equal(get('start').textContent, 'Pause current & start 2 cases');
   get('language').value = 'vi';
   await get('language').events.change();
@@ -320,7 +346,7 @@ test('popup enables the explicit switch and selects only the rows shown by the f
   await get('start').events.click();
   assert.equal(started.expectedRunId, 'old');
   assert.equal(started.pause, true);
-  assert.deepEqual(Array.from(started.cases, item => item.id), ['QA-002', 'QA-003']);
+  assert.deepEqual(Array.from(started.cases, item => item.id), ['QA-001', 'QA-003']);
 });
 
 test('header bounds use the observed clock position and fall back safely', () => {

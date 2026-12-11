@@ -22,22 +22,41 @@
     <button id="open-import" type="button"></button>
   </section>
   <section id="import" aria-labelledby="import-title" hidden>
-    <button id="back" class="text-button" type="button" data-i18n="Back"></button>
-    <h2 id="import-title" data-i18n="Import workbook"></h2>
+    <div class="import-heading">
+      <button id="back" class="text-button quiet-button" type="button" data-i18n="Back"></button>
+      <h2 id="import-title"></h2>
+      <button id="choose" class="quiet-button" type="button"></button>
+    </div>
+    <div id="workbook-detail" class="muted" hidden><span id="workbook-name"></span><span id="workbook-count"></span></div>
     <p id="active-notice" class="muted" data-i18n="Starting a new run pauses the current run and keeps its progress." hidden></p>
     <input id="workbook" type="file" accept=".xlsx" hidden>
-    <button id="choose" type="button"></button>
-    <p id="workbook-name" class="muted"></p>
-    <label id="filter-row" hidden><span data-i18n="Filter cases"></span><input id="filter" type="search" data-i18n-placeholder="Case ID, sheet or title"></label>
-    <div id="selection-actions" class="review-actions" hidden>
-      <button id="select-visible" type="button" data-i18n="Select all shown"></button>
-      <button id="clear-selection" type="button" data-i18n="Clear selection"></button>
-      <span id="selection-count" class="muted" aria-live="polite"></span>
+    <div id="filter-row" hidden>
+      <label><span data-i18n="Find cases"></span><input id="filter" type="search" data-i18n-placeholder="Case ID, sheet or title"></label>
+      <details id="priority-menu">
+        <summary><span id="priority-caption"></span><span aria-hidden="true"> ▾</span></summary>
+        <div class="priority-options">
+          <fieldset>
+            <legend class="sr-only" data-i18n="Priority"></legend>
+            <label><input type="checkbox" id="priority-critical"> Critical</label>
+            <label><input type="checkbox" id="priority-high"> High</label>
+            <label><input type="checkbox" id="priority-medium"> Medium</label>
+            <label><input type="checkbox" id="priority-low"> Low</label>
+          </fieldset>
+          <button id="clear-priority" class="quiet-button" type="button" data-i18n="Clear priority filter"></button>
+        </div>
+      </details>
+    </div>
+    <div id="selection-actions" hidden>
+      <label><input id="select-visible" type="checkbox"> <span data-i18n="Select all shown"></span></label>
+      <button id="clear-selection" class="quiet-button" type="button" data-i18n="Clear selection"></button>
     </div>
     <div id="cases"></div>
-    <button class="primary" id="start" type="button" hidden disabled></button>
+    <div id="selection-footer" hidden>
+      <span id="selection-count" class="muted" aria-live="polite"></span>
+      <button class="primary" id="start" type="button" disabled></button>
+    </div>
   </section>
-  <footer>
+  <footer id="runner-footer">
     <details id="evidence" hidden>
       <summary><span data-i18n="Evidence"></span> <span id="evidence-count" class="count" hidden></span></summary>
       <div id="evidence-items"></div>
