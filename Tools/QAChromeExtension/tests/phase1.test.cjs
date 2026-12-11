@@ -14,12 +14,42 @@ test('guided steps require the pilot case and exact instruction at its workbook 
     'Enter Rule Name AI_QA_TEST_NS_<run ID>', 'Select the Note Submitted trigger', 'Select both templates', 'Save', 'Reopen the rule'];
   const item = { id: 'RULES-NOTE-SUBMITTED-AUTO-003', steps };
   assert.deepEqual(steps.map((_, index) => Boolean(forStep(item, index))), [false, true, true, true, true, true, true, false]);
-  assert.equal(forStep({ ...item, id: 'OTHER-AUTO-003' }, 2), undefined);
+  assert.equal(forStep({ ...item, id: 'OTHER-AUTO-003' }, 2).targets[0].exactName, 'New Rule');
   assert.equal(forStep({ ...item, steps: ['', '', 'Click Delete Rule'] }, 2), undefined);
   assert.equal(forStep({ ...item, id: 'RULES-NOTE-SUBMITTED-AUTO-001', steps: [...steps.slice(0, 3), 'Read the Trigger Type options'] }, 3).allowNoTarget, true);
   const templateCheck = { id: 'RULES-NOTE-SUBMITTED-AUTO-002', steps: steps.slice(0, 5) };
   assert.deepEqual(templateCheck.steps.map((_, index) => Boolean(forStep(templateCheck, index))), [false, true, true, true, true]);
   assert.equal(forStep(templateCheck, 4).targets.at(-1).name.test('Select Note Templates'), true);
+});
+
+test('ordinary workbooks guide a single click and preserve manual execution for ambiguous instructions or controls', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('guided-steps.js'), context);
+  const { forStep, resolve } = context.qaRunnerGuidedSteps;
+  const item = { id: 'OTHER-101', steps: ['Click the “New Device” button.', 'Bấm Lưu.', 'Click Filters and New Device',
+    'Click Filters then click “New Device”', 'Verify New Device', 'Click to proceed'] };
+  assert.equal(forStep(item, 0).targets[0].exactName, 'New Device');
+  assert.equal(forStep(item, 1).targets[0].exactName, 'Lưu');
+  for (const index of [2, 3, 4, 5]) assert.equal(forStep(item, index), undefined);
+  const button = (innerText, left) => ({
+    innerText, getAttribute: () => null, closest: () => null, matches: () => false, querySelector: () => null,
+    checkVisibility: () => true, getBoundingClientRect: () => ({ left, top: 10, right: left + 25, bottom: 40 }),
+    contains(hit) { return hit === this; }
+  });
+  const first = button('NEW DEVICE', 10);
+  const second = button('New Device', 50);
+  let controls = [first, button('New Device Details', 50)];
+  const doc = { querySelectorAll: () => controls, elementFromPoint: x => x < 40 ? first : second };
+  const step = forStep(item, 0);
+  assert.equal(resolve(doc, step, null, '/aware/manage/devices', 100, 100)?.left, 10);
+  controls = [first, second];
+  assert.equal(resolve(doc, step, null, '/aware/manage/devices', 100, 100), undefined);
+
+  const pilot = { id: 'MANAGE-DEVICES-AUTO-006', steps: ['', '', 'Open filters and New Device'] };
+  const deviceHint = forStep(pilot, 2);
+  const example = JSON.parse(source('examples/manage-devices-pilot.json')).steps[0];
+  assert.equal(deviceHint.path, example.path);
+  assert.equal(deviceHint.targets[0].exactName, example.target.value);
 });
 
 test('configured guidance matches exact workbook steps and requires a unique reachable control on its path', () => {
@@ -142,7 +172,8 @@ function worker(storage = {}) {
 
 async function start(request) {
   const { value } = await request('start', { workbook: 'fixture.xlsx', cases: [
-    { id: 'QA-001', steps: ['Check first'], expected: 'Expected only after explicit PASS' },
+    { id: 'QA-001', steps: ['Check first'], expected: 'Expected only after explicit PASS',
+      guidance: { 0: { instruction: 'Check first', path: '/aware/manage/devices', target: { kind: 'buttonLabel', value: 'New Device' } } } },
     { id: 'QA-003', steps: ['Check second'], expected: 'Two templates' }
   ] });
   return { runId: value.id, caseId: 'QA-001' };
@@ -369,6 +400,7 @@ test('profile recovery transfers ownership and preserves a saved step, draft, an
   const { value: saved } = await reopened('resume-run', { id: meta.runId });
   assert.equal(saved.cases[saved.index].id, meta.caseId);
   assert.equal(saved.step, 1);
+  assert.equal(saved.cases[saved.index].guidance[0].target.value, 'New Device');
   assert.equal(saved.draft.actual, 'Preserve this observation');
   assert.equal(saved.draft.environment, environment.environment);
   assert.equal(saved.draft.build, environment.build);
@@ -476,7 +508,10 @@ test('the popup combines priority and text filters without losing selected cases
     chrome,
     document: { getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {}, documentElement: {} },
     window: { close() { closed = true; } },
-    readWorkbook: async () => ({ cases: fixture, malformed: [] })
+    readWorkbook: async () => ({ cases: fixture, malformed: [], guidanceRows: [
+      { row: 2, entry: { caseId: 'qa-003', step: 1, instruction: 'Save template', path: '/aware/projects/project/:id/rules',
+        target: { kind: 'testId', value: 'embedded-save' } } }
+    ] })
   });
   await openPopup();
   assert.equal(get('start').disabled, true);
@@ -497,6 +532,8 @@ test('the popup combines priority and text filters without losing selected cases
   assert.equal(get('import').hidden, false);
   assert.equal(get('active-notice').hidden, false);
   assert.equal(get('cases').children.length, 5);
+  assert.match(get('guidance-status').textContent, /Guided Steps sheet · 1 guidance step/);
+  assert.equal(get('guidance-coverage').textContent, '1 of 1 workbook steps have click guidance');
   const guidanceFile = get('guidance-file');
   guidanceFile.files = [{ name: 'guidance.json', size: 240, text: async () => JSON.stringify({ version: 1, steps: [
     { caseId: 'QA-003', step: 1, instruction: 'Save template', path: '/aware/manage/rules', target: { kind: 'buttonLabel', value: 'Save' } },

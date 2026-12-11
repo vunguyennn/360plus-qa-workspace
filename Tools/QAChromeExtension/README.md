@@ -19,7 +19,21 @@ Cases `RULES-NOTE-SUBMITTED-AUTO-001` through `RULES-NOTE-SUBMITTED-AUTO-003` sh
 
 Use **… → Hide click guidance** to turn off the arrow for the current page. If the target is unavailable, follow the workbook instruction. **Capture evidence** and **Ctrl+Shift+7** temporarily hide the arrow and outline, including when the Runner is inside the rule wizard.
 
-### Configure Guided Steps for another workbook
+### Guide clicks from an imported workbook
+
+Import the workbook, select the cases, and start the run. A step like `Click New Device` or `Bấm “Lưu”` highlights the uniquely visible, enabled and reachable control with that exact label. The highlight follows the active step. The original step text stays visible, and the tester performs each click.
+
+For steps with several actions, write one click per numbered step to guide each action in order. For icon-only buttons, repeated labels, or steps whose instructions must stay bundled, add a `Guided Steps` worksheet in the same workbook. Use one row per guided case step with these headers.
+
+| Case ID | Step | Instruction | Path | Target Kind | Target Value |
+|---|---:|---|---|---|---|
+| MANAGE-DEVICES-AUTO-006 | 3 | Open filters and New Device | `/aware/manage/devices` | `buttonLabel` | New Device |
+
+Use a 1-based step number and copy its exact instruction without the numbering. `testId` matches an exact `data-testid`. `buttonLabel` matches a button label. `controlLabel` also covers links, tabs, menu items and form controls. Use the exact `/aware` pathname without query or fragment. A `:id` segment matches one numeric ID, as in `/aware/projects/project/:id/rules`. The import summary reports matched rows, guidance coverage across the workbook, and issues with the corresponding workbook row numbers. Coverage counts steps with an available hint. The Runner checks whether the target is reachable on the live page when the step opens.
+
+The existing Manage Devices workbook has built-in guidance for the example step above. Its highlight is scoped to the Devices page. If a target is missing, covered, offscreen, disabled, or ambiguous, the tester can continue from the instruction shown in the Runner.
+
+### Import an optional JSON override
 
 After importing the workbook, open **Guided Steps configuration → Import guidance JSON**. The popup shows matching steps and explains rejected entries. Start the selected cases to save their matching guidance into the run. The same guidance is used when the run resumes in another tab or after Chrome restarts.
 
@@ -40,15 +54,7 @@ Use the following format and replace the illustrative values with the workbook's
 }
 ```
 
-The Runner highlights only a uniquely visible, enabled and uncovered target on the configured path. An unmatched or offscreen target leaves the step available for manual execution. A matched configuration takes precedence over built-in guidance for that step. The Note Submitted pilot remains available for steps without a matched entry.
-
-The [Manage Devices pilot mapping](examples/manage-devices-pilot.json) uses case `MANAGE-DEVICES-AUTO-006`, step 3, from `Test Cases/Manage_Devices_Automation_Test_Cases.xlsx`. It targets the **New Device** part of the instruction. The path and button label still need verification on a signed-in QA tab.
-
-Implementation plan for RUN-REQ-09:
-
-1. Import and validate an optional versioned JSON mapping after workbook selection. Save matched mappings with selected cases.
-2. Reuse the existing arrow, outline and **Hide click guidance** control. Verify no highlight for the wrong path, stale instructions, duplicate visible targets, disabled controls and covered elements.
-3. Pilot on a second module using the actual workbook and approved QA tab. Verify that a selected case resumes with its mapping across tabs and after a Chrome restart, and that the workbook runs with manual steps when guidance is absent.
+For each step, the Runner uses a matched JSON override first, then a matched `Guided Steps` row, then built-in pilot guidance or a single-click instruction it can resolve by label. Imported mappings are saved with the selected cases and restored when resuming the run. The [Manage Devices JSON example](examples/manage-devices-pilot.json) can also be used to verify the override workflow.
 
 The Excel importer handles local `.xlsx` OOXML worksheets with a case ID, title, steps and expected result header. Case rows preserve the source sheet and row. The extension reads the file locally and stores runs and evidence in the Chrome profile. FAIL requires evidence. Screenshot capture records the current step and whether the tab reported fullscreen at capture time. Known credential screens block capture. Review is still required because the extension cannot verify all sensitive pixels or that an RTMP frame contains playable content.
 

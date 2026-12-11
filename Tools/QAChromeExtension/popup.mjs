@@ -21,6 +21,8 @@ let loading = false;
 let switching = false;
 let importing = false;
 let guidance;
+let workbookGuidance;
+let guidanceCoverage;
 const activeCase = () => run?.cases[run.index];
 const recoverable = () => previous.find(item => item.activeCaseId);
 
@@ -122,19 +124,43 @@ function showGuidance() {
   get('clear-guidance').hidden = !guidance;
   get('clear-guidance').disabled = loading || switching;
   const issues = get('guidance-issues');
-  const count = guidance ? [...guidance.guidance.values()].reduce((sum, item) => sum + Object.keys(item).length, 0) : 0;
-  get('guidance-status').textContent = guidance ? `${guidance.name} · ${t('{count} guidance step(s) matched', { count })}` : '';
-  issues.hidden = !guidance?.issues.length;
-  issues.replaceChildren(...(guidance?.issues ?? []).slice(0, 8).map(({ row, issue }) => {
+  get('guidance-coverage').textContent = guidanceCoverage
+    ? t('{guided} of {total} workbook steps have click guidance', guidanceCoverage) : '';
+  const sources = [workbookGuidance, guidance].filter(Boolean);
+  get('guidance-status').textContent = sources.map(source => {
+    const count = [...source.guidance.values()].reduce((sum, item) => sum + Object.keys(item).length, 0);
+    return `${source.name} · ${t('{count} guidance step(s) matched', { count })}`;
+  }).join(' | ');
+  const entries = sources.flatMap(source => source.issues.map(issue => ({ ...issue, name: source.name })));
+  issues.hidden = !entries.length;
+  issues.replaceChildren(...entries.slice(0, 8).map(({ row, issue, name }) => {
     const line = document.createElement('li');
-    line.textContent = t('Entry {row}: {issue}', { row, issue: t(issue) });
+    line.textContent = `${name} · ${t('Entry {row}: {issue}', { row, issue: t(issue) })}`;
     return line;
   }));
-  if (guidance?.issues.length > 8) {
+  if (entries.length > 8) {
     const line = document.createElement('li');
-    line.textContent = t('{count} more entries ignored', { count: guidance.issues.length - 8 });
+    line.textContent = t('{count} more entries ignored', { count: entries.length - 8 });
     issues.append(line);
   }
+}
+
+function caseWithGuidance(item) {
+  const embedded = workbookGuidance?.guidance.get(item.id);
+  const overrides = guidance?.guidance.get(item.id);
+  return embedded || overrides ? { ...item, guidance: { ...embedded, ...overrides } } : item;
+}
+
+function countGuidance() {
+  const { forStep } = globalThis.qaRunnerGuidedSteps;
+  let total = 0;
+  let guided = 0;
+  for (const item of cases) {
+    const configured = caseWithGuidance(item);
+    total += item.steps?.length ?? 0;
+    guided += item.steps?.filter((_, index) => forStep(configured, index)).length ?? 0;
+  }
+  guidanceCoverage = total ? { guided, total } : undefined;
 }
 
 function savedCount(saved, total) {
@@ -326,6 +352,8 @@ async function changeRun(type, fields) {
       cases = [];
       workbook = '';
       guidance = undefined;
+      workbookGuidance = undefined;
+      guidanceCoverage = undefined;
       selected.clear();
       get('filter').value = '';
       resetPriorityFilters();
@@ -380,6 +408,8 @@ get('workbook').addEventListener('change', async event => {
   cases = [];
   workbook = '';
   guidance = undefined;
+  workbookGuidance = undefined;
+  guidanceCoverage = undefined;
   get('filter').value = '';
   resetPriorityFilters();
   loading = true;
@@ -391,6 +421,11 @@ get('workbook').addEventListener('change', async event => {
     const imported = await readWorkbook(await file.arrayBuffer());
     cases = imported.cases;
     workbook = file.name;
+    if (imported.guidanceRows?.length) {
+      const parsed = globalThis.qaRunnerGuidedSteps.matchEntries(imported.guidanceRows, cases);
+      workbookGuidance = { ...parsed, name: t('Guided Steps sheet') };
+    }
+    countGuidance();
     showStatus(imported.malformed.length ? 'Incomplete rows skipped: {ids}' : '', { ids: imported.malformed.join(', ') });
     showSelection();
     if (importing) get('filter').focus();
@@ -440,7 +475,12 @@ get('select-visible').addEventListener('change', event => {
 });
 get('clear-selection').addEventListener('click', () => { selected.clear(); showSelection(); });
 get('choose-guidance').addEventListener('click', () => get('guidance-file').click());
-get('clear-guidance').addEventListener('click', () => { guidance = undefined; showGuidance(); get('choose-guidance').focus(); });
+get('clear-guidance').addEventListener('click', () => {
+  guidance = undefined;
+  countGuidance();
+  showGuidance();
+  get('choose-guidance').focus();
+});
 get('guidance-file').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file || loading || switching) return;
@@ -451,6 +491,7 @@ get('guidance-file').addEventListener('change', async event => {
     if (file.size > 256 * 1024) throw new Error('Guidance files must be 256 KB or smaller.');
     const parsed = globalThis.qaRunnerGuidedSteps.readConfig(await file.text(), cases);
     guidance = { ...parsed, name: file.name };
+    countGuidance();
   } catch (error) { showStatus(error.message); }
   finally {
     get('guidance-file').value = '';
@@ -460,10 +501,7 @@ get('guidance-file').addEventListener('change', async event => {
 });
 get('start').addEventListener('click', () => changeRun('start', {
   workbook,
-  cases: cases.filter(item => selected.has(item.id)).map(item => {
-    const hints = guidance?.guidance.get(item.id);
-    return hints ? { ...item, guidance: hints } : item;
-  })
+  cases: cases.filter(item => selected.has(item.id)).map(caseWithGuidance)
 }));
 get('export').addEventListener('click', async () => {
   try {

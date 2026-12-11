@@ -2,8 +2,14 @@
   const case001 = 'RULES-NOTE-SUBMITTED-AUTO-001';
   const case002 = 'RULES-NOTE-SUBMITTED-AUTO-002';
   const case003 = 'RULES-NOTE-SUBMITTED-AUTO-003';
+  const devicesCase = 'MANAGE-DEVICES-AUTO-006';
+  const devicesStep = {
+    instruction: 'Open filters and New Device', path: '/aware/manage/devices',
+    target: { kind: 'buttonLabel', value: 'New Device' }
+  };
   const navigation = 'Open Spaces > Projects > AI_QA_TEST project > Rules';
   const buttons = 'button, [role="button"], [role="tab"], a[href]';
+  const controls = `${buttons}, input:not([type="hidden"]), select, textarea, [role="menuitem"], [role="option"], [role="checkbox"], [role="radio"], [role="switch"], [role="combobox"]`;
   const dialogContainers = 'mat-mdc-dialog-container, [role="dialog"]';
   const nameField = { selector: 'input[data-testid="create-new-rule-input-name"]', dialog: true };
   const noteSubmitted = { selector: 'mat-radio-button, [role="radio"]', name: /^Note Submitted(?:\s+NEW)?$/i, dialog: true };
@@ -52,16 +58,28 @@
   const isPilot = id => id === case001 || id === case002 || id === case003;
   const cleanPath = path => path.replace(/\/+$/, '') || '/';
 
+  function inferredTarget(instruction) {
+    const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
+    if (!action) return;
+    const label = action[1];
+    const quoted = label.match(/^(?:"([^"\n]+)"|“([^”\n]+)”|`([^`\n]+)`)(?:\s+(?:button|link|tab))?$/i);
+    if (quoted) return normalize(quoted[1] ?? quoted[2] ?? quoted[3]);
+    if (label.length > 80 || !/^[\p{L}\p{N}][\p{L}\p{N}\s'_–-]*$/u.test(label) ||
+        /\b(?:and|then|or|twice|after|before|to|until|if)\b|(?:^|\s)(?:và|rồi|hoặc)(?:\s|$)/iu.test(label)) return;
+    return label;
+  }
+
   function configuredStep(entry) {
     if (!entry || typeof entry.instruction !== 'string' || !entry.instruction.trim() || entry.instruction.length > 1000 ||
-        typeof entry.path !== 'string' || entry.path.length > 240 || !/^\/aware(?:\/[A-Za-z0-9._~-]+)*\/?$/.test(entry.path) ||
+        typeof entry.path !== 'string' || entry.path.length > 240 || !/^\/aware(?:\/(?:[A-Za-z0-9._~-]+|:id))*\/?$/.test(entry.path) ||
         entry.path.split('/').some(part => part === '.' || part === '..')) return;
     const target = entry.target;
     if (target?.kind === 'testId' && typeof target.value === 'string' && /^[A-Za-z0-9_.:-]{1,160}$/.test(target.value)) {
       return { path: cleanPath(entry.path), visibleOnly: true, targets: [{ selector: `[data-testid="${target.value}"]` }] };
     }
-    if (target?.kind === 'buttonLabel' && typeof target.value === 'string' && target.value.trim() && target.value.length <= 160) {
-      return { path: cleanPath(entry.path), visibleOnly: true, targets: [{ selector: 'button, [role="button"]', exactName: normalize(target.value) }] };
+    if (['buttonLabel', 'controlLabel'].includes(target?.kind) && typeof target.value === 'string' && target.value.trim() && target.value.length <= 160) {
+      const selector = target.kind === 'buttonLabel' ? 'button, [role="button"]' : controls;
+      return { path: cleanPath(entry.path), visibleOnly: true, targets: [{ selector, exactName: normalize(target.value) }] };
     }
   }
 
@@ -72,22 +90,26 @@
     if (config?.version !== 1 || !Array.isArray(config.steps) || !config.steps.length || config.steps.length > 500) {
       throw new Error('Use guidance version 1 with 1–500 steps.');
     }
-    const casesById = new Map(cases.map(item => [item.id, item]));
+    return matchEntries(config.steps.map((entry, index) => ({ entry, row: index + 1 })), cases);
+  }
+
+  function matchEntries(rows, cases) {
+    const casesById = new Map(cases.map(item => [item.id.toUpperCase(), item]));
     const matches = new Map();
     const issues = [];
-    for (const [row, entry] of config.steps.entries()) {
+    for (const { row, entry, issue } of rows) {
       if (typeof entry?.caseId !== 'string' || !Number.isSafeInteger(entry.step) || entry.step < 1 || !configuredStep(entry)) {
-        issues.push({ row: row + 1, issue: 'Invalid case, step, path or target.' });
+        issues.push({ row, issue: issue ?? 'Invalid case, step, path or target.' });
         continue;
       }
-      const item = casesById.get(entry.caseId);
+      const item = casesById.get(entry.caseId.toUpperCase());
       if (!item || normalize(item.steps[entry.step - 1]) !== normalize(entry.instruction)) {
-        issues.push({ row: row + 1, issue: 'Case, step or instruction does not match the workbook.' });
+        issues.push({ row, issue: 'Case, step or instruction does not match the workbook.' });
         continue;
       }
-      const key = `${entry.caseId}:${entry.step}`;
+      const key = `${item.id}:${entry.step}`;
       if (!matches.has(key)) matches.set(key, []);
-      matches.get(key).push({ row: row + 1, entry });
+      matches.get(key).push({ row, entry, caseId: item.id });
     }
     const guidance = new Map();
     for (const group of matches.values()) {
@@ -95,24 +117,30 @@
         for (const { row } of group) issues.push({ row, issue: 'Duplicate case and step. All duplicates were ignored.' });
         continue;
       }
-      const { entry } = group[0];
-      if (!guidance.has(entry.caseId)) guidance.set(entry.caseId, {});
-      guidance.get(entry.caseId)[entry.step - 1] = { instruction: normalize(entry.instruction), path: cleanPath(entry.path),
+      const { entry, caseId } = group[0];
+      if (!guidance.has(caseId)) guidance.set(caseId, {});
+      guidance.get(caseId)[entry.step - 1] = { instruction: normalize(entry.instruction), path: cleanPath(entry.path),
         target: { kind: entry.target.kind, value: entry.target.value } };
     }
     return { guidance, issues: issues.sort((a, b) => a.row - b.row) };
   }
 
   function forStep(item, index) {
+    const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
-    if (configured && normalize(item.steps[index]) === normalize(entry.instruction)) return configured;
-    if (!isPilot(item?.id) || (item.id === case001 && index > 3)) return;
-    if (item.id === case002 && index > 4) return;
-    let step = steps[index];
-    if (item.id === case001 && index === 3) step = readTriggers;
-    if (item.id === case002 && index === 4) step = inspectTemplates;
-    if (step && normalize(item.steps[index]) === step.text) return step;
+    if (configured && instruction === normalize(entry.instruction)) return configured;
+    if (item?.id === devicesCase && index === 2 && instruction === devicesStep.instruction) return configuredStep(devicesStep);
+    if (isPilot(item?.id)) {
+      if ((item.id === case001 && index > 3) || (item.id === case002 && index > 4)) return;
+      let step = steps[index];
+      if (item.id === case001 && index === 3) step = readTriggers;
+      if (item.id === case002 && index === 4) step = inspectTemplates;
+      if (step && instruction === step.text) return step;
+      return;
+    }
+    const label = inferredTarget(instruction);
+    if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
 
   function dialogSurface(doc) {
@@ -126,7 +154,8 @@
   function names(doc, node) {
     const referenced = node.getAttribute('aria-labelledby')?.split(/\s+/).map(id => doc.getElementById(id)?.textContent).join(' ');
     const formLabel = node.closest('mat-form-field')?.querySelector('mat-label, label')?.textContent;
-    return [node.getAttribute('aria-label'), referenced, formLabel, node.innerText].map(normalize).filter(Boolean);
+    const nativeLabel = node.labels && Array.from(node.labels, label => label.textContent).join(' ');
+    return [node.getAttribute('aria-label'), referenced, nativeLabel, formLabel, node.innerText].map(normalize).filter(Boolean);
   }
 
   function targetPosition(doc, node, width, height) {
@@ -161,7 +190,13 @@
   }
 
   function resolve(doc, step, dialog, pathname, width, height) {
-    if (!step || (step.path && step.path !== cleanPath(pathname))) return;
+    if (!step) return;
+    if (step.path) {
+      const pattern = step.path.split('/');
+      const actual = cleanPath(pathname).split('/');
+      if (pattern.length !== actual.length || !pattern.every((part, index) =>
+        part === ':id' ? /^\d+$/.test(actual[index]) : part === actual[index])) return;
+    }
     for (const target of step.targets) {
       if (target.project && (!projectPath.test(pathname) || dialog)) continue;
       if (target.projectList && (!projectListPath.test(pathname) || dialog)) continue;
@@ -178,7 +213,8 @@
         (!target.unchecked || (node.getAttribute('aria-checked') !== 'true' && !node.querySelector('input[type="radio"]:checked'))) &&
         (!target.empty || !node.value?.trim()) &&
         (!target.name || names(doc, node).some(name => target.name.test(name))) &&
-        (!target.exactName || names(doc, node).includes(target.exactName)));
+        (!target.exactName || names(doc, node).some(name => target.ignoreCase
+          ? name.toLowerCase() === target.exactName.toLowerCase() : name === target.exactName)));
       if (target.requireUnique && matches.length !== 1) continue;
       const locations = matches.map(node => targetPosition(doc, node, width, height))
         .filter(location => location && (!step.visibleOnly || !location.scrollTo));
@@ -186,5 +222,5 @@
     }
   }
 
-  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve, readConfig };
+  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve, readConfig, matchEntries };
 })();

@@ -69,6 +69,12 @@ const fields = {
   expected: ['expectedresult', 'expectedresults', 'expected', 'expectedoutcome'],
   data: ['testdata', 'data', 'preconditions'], priority: ['priority', 'testpriority']
 };
+const guidanceFields = ['Case ID', 'Step', 'Instruction', 'Path', 'Target Kind', 'Target Value'];
+
+function readGuidanceRow(values, columns, row) {
+  const [caseId, step, instruction, path, kind, value] = columns.map(column => values.get(column) ?? '');
+  return { row, entry: { caseId, step: /^\d+$/.test(step) ? Number(step) : NaN, instruction, path, target: { kind, value } } };
+}
 
 export function splitSteps(value) {
   return value.split(/(?:\r?\n\s*|\s+\/\s+)(?=\d+[.)]\s)|\r?\n/)
@@ -88,11 +94,13 @@ export async function readWorkbook(buffer) {
   const shared = sharedXml ? nodes(parseXml(sharedXml), 'si').map(readText) : [];
   const cases = [];
   const malformed = [];
+  const guidanceRows = [];
   const seen = new Set();
   for (const sheet of nodes(workbook, 'sheet')) {
     const sheetName = sheet.getAttribute('name');
     const relationId = [...sheet.attributes].find(attribute => attribute.localName === 'id')?.value;
     if (!targets.has(relationId)) continue;
+    const isGuidance = normalize(sheetName) === 'guidedsteps';
     let columns;
     for (const row of nodes(parseXml(await get(targets.get(relationId))), 'row')) {
       const values = new Map(nodes(row, 'c').map(cell => {
@@ -101,6 +109,19 @@ export async function readWorkbook(buffer) {
         const type = cell.getAttribute('t');
         return [column, (type === 's' ? shared[Number(value)] ?? '' : type === 'inlineStr' ? readText(cell) : value).trim()];
       }));
+      const rowNumber = Number(row.getAttribute('r'));
+      if (isGuidance) {
+        if (![...values.values()].some(Boolean)) continue;
+        if (!columns) {
+          const headers = new Map([...values].map(([column, value]) => [normalize(value), column]));
+          columns = guidanceFields.map(field => headers.get(normalize(field)));
+          if (columns.some(column => !column)) {
+            guidanceRows.push({ row: rowNumber, issue: 'Guided Steps sheet is missing required headers.' });
+            break;
+          }
+        } else guidanceRows.push(readGuidanceRow(values, columns, rowNumber));
+        continue;
+      }
       const headers = Object.fromEntries(Object.entries(fields).map(([key, aliases]) => [key, [...values].find(([, value]) => aliases.includes(normalize(value)))?.[0]]));
       if (headers.id && headers.title && headers.steps && headers.expected) { columns = headers; continue; }
       if (!columns) continue;
@@ -111,9 +132,9 @@ export async function readWorkbook(buffer) {
       seen.add(key);
       const steps = splitSteps(record.steps);
       if (!record.title || !steps.length || !record.expected) { malformed.push(record.id); continue; }
-      cases.push({ ...record, steps, sheet: sheetName, row: Number(row.getAttribute('r')) });
+      cases.push({ ...record, steps, sheet: sheetName, row: rowNumber });
     }
   }
   if (!cases.length) throw new Error('No complete test case rows found. Check the workbook headers.');
-  return { cases, malformed };
+  return { cases, malformed, guidanceRows };
 }
