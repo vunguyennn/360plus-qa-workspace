@@ -148,62 +148,62 @@ Quay lại tin nhắn của dev lúc 14 giờ. Đến giờ phản hồi, QA có
 
 # Phần 2 — Xây dựng test case Broadcast Event với AI
 
-## Mở đầu — Bấm Cancel rồi, bản nháp còn tên nào?
+## Mở đầu — Bấm Copy rồi, bản sao đã được tạo chưa?
 
 **Lời dẫn**
 
-Mình vẫn ở Broadcast Event. Lần này, bạn mở một event đang ở trạng thái Draft, có tiêu đề “Diễn tập ca sáng”. Bạn đổi tiêu đề thành “Diễn tập ca chiều”, rồi bấm Cancel trong form chỉnh sửa. Khi mở lại cùng bản nháp, bạn nghĩ tiêu đề nào sẽ hiện?
+Mình vẫn ở Broadcast Event. Lần này, requirement ghi người dùng có thể “Copy a Broadcast”. Trên giao diện, thao tác này nằm trong Quick Actions và có tên Make a Copy. Bạn chọn một Broadcast Event mẫu có tiêu đề “Diễn tập ca sáng” và bấm nút đó. Theo bạn, hệ thống đã tạo một bản Draft mới ngay lúc bấm, hay mới mở form để người dùng kiểm tra thông tin rồi lưu?
 
-Giả sử tài liệu chỉ nói rằng nút Cancel đóng form. Một case có thể Pass ở bước form đóng, trong khi QA vẫn chưa biết tiêu đề đã nhập có được giữ lại hay không. Đó là khoảng trống team cần làm rõ trước khi viết kết quả mong đợi.
+Requirement trong ví dụ chỉ nêu tên thao tác. Cả hai cách xử lý đều có thể đưa người dùng đến form chỉnh sửa, nên nhìn thấy form mở lên vẫn chưa đủ để biết một bản ghi mới đã được tạo hay chưa. Khoảng trống nằm ngay sau cú bấm Make a Copy. QA cần biết lúc đó dữ liệu đã thay đổi thế nào để viết kết quả mong đợi.
 
-Khi một yêu cầu thay đổi, QA cần biết case nào còn dùng được, case nào cần cập nhật và tình huống nào chưa có ai kiểm tra. Mình sẽ theo dõi đúng câu hỏi về tiêu đề bản nháp để xem AI hỗ trợ QA làm từng việc đó như thế nào.
+Khi một yêu cầu thay đổi, QA cần biết case nào còn dùng được, case nào cần cập nhật và tình huống nào chưa có ai kiểm tra. Mình sẽ theo dõi câu hỏi về thời điểm tạo bản sao để xem AI giúp QA biến một dòng requirement thành test case như thế nào.
 
-*Hình ảnh — Phóng vào cột Expected Result trong báo cáo phần 1. Chuyển sang danh sách Broadcast Events, mở bản nháp và tô sáng trường Title trên cửa sổ web.*
+*Hình ảnh — Phóng vào cột Expected Result trong báo cáo phần 1. Chuyển sang danh sách Broadcast Events trên laptop, mở Quick Actions và làm nổi bật Make a Copy. Dừng một nhịp ở câu hỏi “Bản Draft đã được tạo chưa?”.*
 
 ## Đối chiếu Spec Pack với bộ case hiện có
 
-Để bắt đầu, QA tạo một Project trong ChatGPT và gắn quy chuẩn viết test case của team. Sau đó, QA đưa vào Spec Pack của Broadcast Event cùng các test case hiện có về chỉnh sửa và lưu bản nháp.
+Để bắt đầu, QA tạo một Project trong ChatGPT và gắn quy chuẩn viết test case của team. Sau đó, QA đưa vào Spec Pack của Broadcast Event cùng các test case hiện có về Quick Actions, sao chép event và lưu bản nháp.
 
 AI đối chiếu hai nguồn để đề xuất case nên giữ, case cần cập nhật và case còn thiếu. Với mỗi kết quả mong đợi, AI ghi rõ yêu cầu hoặc quy tắc làm căn cứ.
 
-Trong workbook minh họa, case cũ đã kiểm tra rằng bấm Cancel sẽ đóng form. AI đề xuất giữ bước đó và bổ sung một điểm kiểm tra sau khi mở lại đúng bản nháp. Dòng mới cần ghi rõ trường Title phải hiển thị giá trị nào, nên AI đặt câu hỏi để QA xác nhận kỳ vọng.
+Trong workbook minh họa, case cũ chỉ kiểm rằng chọn Make a Copy thì form chỉnh sửa mở ra. AI đánh dấu phần còn thiếu. Ngay sau thao tác, danh sách có thêm một Draft chưa? Bản đó có ID riêng không? AI giữ điểm kiểm tra mở form trong bản nháp test case và đánh dấu hành vi tạo bản ghi là mục chờ BA xác nhận.
 
-*Hình ảnh — Hiện Spec Pack cạnh workbook. Tô sáng bước “Đóng form” đã có và ô Expected Result còn chờ xác nhận cho bước mở lại.*
+*Hình ảnh — Hiện requirement “Copy a Broadcast” cạnh workbook. Tô sáng kiểm tra “Form chỉnh sửa mở” và ô Expected Result còn trống ở bước kiểm tra bản ghi mới.*
 
 ## Làm rõ kỳ vọng với BA
 
-AI có thể soạn trước các bước. Mở một Broadcast Event đang ở trạng thái Draft, ghi nhận tiêu đề hiện tại, nhập tiêu đề mới, bấm Cancel rồi mở lại đúng bản nháp đó.
+AI có thể soạn trước các bước. Chọn một Broadcast Event mẫu, ghi nhận ID của event gốc, mở Quick Actions rồi bấm Make a Copy. Dừng trước Save as Draft để quan sát ngay tác động của thao tác sao chép.
 
-Đến phần kết quả mong đợi, AI đối chiếu quy tắc đang có. Nếu tài liệu chỉ mô tả việc đóng form, AI ghi lại phần còn thiếu để QA xác nhận với BA.
+Đến phần kết quả mong đợi, AI đối chiếu các quy tắc liên quan. Ghi nhận từ một lần chạy trước có thể giúp QA biết cần kiểm tra ở đâu. Câu trả lời về hành vi mong đợi vẫn cần dựa trên yêu cầu đã được xác nhận.
 
-Câu hỏi cần nêu rõ bản nháp đã tồn tại, người dùng chỉ đổi Title, chưa bấm Save as Draft và sẽ mở lại chính bản nháp đó. Như vậy, BA có đủ điều kiện để trả lời cho tình huống đang kiểm tra.
+QA gửi một câu hỏi đủ cụ thể để BA trả lời. “Ngay sau khi người dùng bấm Make a Copy một lần và chưa bấm Save as Draft, hệ thống đã tạo bản sao có ID riêng chưa? Nếu đã tạo, bản sao phải có trạng thái gì và form nào phải mở?”
 
-QA hỏi cụ thể. “Nếu đổi tiêu đề bản nháp từ ‘Diễn tập ca sáng’ thành ‘Diễn tập ca chiều’, bấm Cancel rồi mở lại cùng bản nháp, trường Title phải hiện gì?” Trong ví dụ này, BA xác nhận thay đổi chưa lưu sẽ bị bỏ. Khi mở lại, Title vẫn là “Diễn tập ca sáng” và event vẫn ở trạng thái Draft.
+Giả sử BA xác nhận trong tình huống minh họa này rằng bấm Make a Copy sẽ tạo ngay một event mới ở trạng thái Draft, rồi mở form Details của bản sao để người dùng chỉnh sửa. Bản gốc vẫn giữ nguyên. QA lưu câu trả lời cùng nguồn xác nhận. Những câu hỏi khác, như trường nào được sao chép, có thể được ghi riêng nếu tài liệu cũng chưa mô tả đủ.
 
-*Hình ảnh — Đặt hai tiêu đề cạnh câu hỏi gửi BA. Sau khi hiện câu trả lời minh họa, điền tiêu đề cũ và trạng thái Draft vào workbook.*
+*Hình ảnh — Hiện câu hỏi gửi BA, rồi minh họa timeline “Bấm Make a Copy → Bản sao có ID riêng ở trạng thái Draft → Mở Details”. Gắn nhãn “Xác nhận minh họa” cho câu trả lời.*
 
 ## Hoàn thiện test case và bàn giao
 
-QA cập nhật Expected Result theo câu trả lời của BA. Sau khi bấm Cancel, form đóng. Khi mở lại đúng event, trường Title hiển thị “Diễn tập ca sáng” và trạng thái vẫn là Draft. Hai điểm kiểm tra nằm ở hai bước để người chạy ghi được chính xác điều gì đã xảy ra.
+QA cập nhật Expected Result theo câu trả lời của BA. Ngay sau một lần bấm Make a Copy, form Details của bản sao mở ra. Trước khi bấm Save as Draft, QA kiểm tra danh sách Broadcast Events ở tab khác và tìm đúng một bản Draft mới có ID khác ID gốc. Có thể tải lại danh sách ở tab kiểm tra để xác nhận bản ghi đã được lưu. Hai điểm kiểm tra cho biết cả giao diện đã mở đúng form và thao tác đã tạo bản ghi thật.
 
-Khi chuẩn bị case, QA ghi ID của event mẫu để người chạy mở lại đúng bản nháp. Người chạy kiểm tra giá trị ban đầu và xác nhận form đã hiện “Diễn tập ca chiều” trước khi bấm Cancel. Nhờ vậy, ảnh ở bước mở lại có thể đối chiếu với đúng bản ghi và đúng thao tác.
+Khi chuẩn bị case, QA ghi ID và trạng thái của event gốc, đồng thời đối chiếu danh sách trước và sau thao tác. Người chạy dựa vào ID để phân biệt hai bản ghi, kể cả khi tiêu đề trùng nhau. Bằng chứng ở bước này thể hiện bản Draft mới và cho thấy người chạy chưa thực hiện bước lưu.
 
-QA lưu kèm nguồn xác nhận của BA và rà thêm tình huống bấm Save as Draft. Nếu yêu cầu của luồng lưu xác nhận tiêu đề mới phải được giữ, case này sẽ mở lại bản nháp và kiểm tra Title là “Diễn tập ca chiều”, cùng trạng thái Draft.
+QA lưu kèm nguồn xác nhận của BA và viết thêm một case kiểm tra bản gốc sau khi tạo bản sao. Người chạy mở lại event bằng ID gốc, đối chiếu tiêu đề và trạng thái với giá trị đã ghi trước khi sao chép. Case này giúp team phát hiện tình huống tạo được Draft mới nhưng vô tình làm thay đổi bản ghi gốc.
 
-QA viết Cancel và Save as Draft thành hai case riêng, mỗi case bắt đầu với dữ liệu mẫu độc lập. Khi một case thất bại, team biết chính xác thao tác nào dẫn đến kết quả sai. Cả hai case đều kết thúc ở trạng thái Draft trong ví dụ này.
+QA ghi hai kỳ vọng thành hai case riêng. Case đầu kiểm thời điểm tạo và trạng thái bản sao. Case sau kiểm dữ liệu của bản gốc. Mỗi case bắt đầu từ event mẫu đã chuẩn bị, để kết quả của lần sao chép trước không làm nhiễu lần chạy tiếp theo.
 
-Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu đầu vào, các bước và kết quả mong đợi. Người nhận cần biết mở event nào, quan sát gì ngay sau khi lưu hoặc hủy chỉnh sửa và kiểm tra trường nào khi mở lại.
+Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu đầu vào, các bước và kết quả mong đợi. Người nhận cần biết bấm Make a Copy ở event nào, dừng ở đâu và dùng ID nào để đối chiếu bản sao với bản gốc.
 
-Với case Cancel, nếu mở lại vẫn thấy “Diễn tập ca chiều”, team ghi rõ giá trị thực tế và đính kèm ảnh tại đúng bước. Người review có thể dùng ID và nguồn xác nhận của BA để đối chiếu một lần nữa.
+Giả sử form mở đúng nhưng QA chỉ tìm được bản Draft sau khi bấm Save as Draft. Báo cáo cần ghi chính xác chỗ lệch. Expected là bản Draft đã tồn tại ngay sau Make a Copy. Actual là bản Draft chỉ xuất hiện sau bước lưu. Ảnh trước và sau bước lưu giúp người review xác minh thời điểm bản ghi được tạo.
 
 AI giúp QA soạn nhanh hơn và chỉ ra chỗ còn thiếu. BA xác nhận hành vi mong đợi, còn QA biến câu trả lời đó thành một test case có thể chạy và kiểm chứng.
 
-*Hình ảnh — Trên hai cửa sổ web, minh họa Cancel rồi mở lại thấy tiêu đề cũ và Save as Draft rồi mở lại thấy tiêu đề mới. Hiện hai dòng test case, ID mẫu và nguồn kỳ vọng tương ứng.*
+*Hình ảnh — Đặt hai cửa sổ web cạnh nhau. Một cửa sổ đang mở form Details của bản sao trước bước lưu. Cửa sổ kia cho thấy ID gốc và ID Draft mới. Sau đó hiện hai dòng test case và nguồn kỳ vọng tương ứng.*
 
 ## Lời kết — Từ yêu cầu đến bằng chứng
 
 **Lời dẫn**
 
-Trong phần đầu, QA đọc báo cáo để xác minh hành vi lên lịch của Broadcast Event trên một build mới. Sang phần hai, QA làm rõ kỳ vọng và viết case cho thao tác sửa bản nháp của cùng tính năng. Khi yêu cầu thay đổi ở release sau, team có thể mở lại workbook, xem nguồn của từng kỳ vọng và chọn đúng case để chạy lại.
+Trong phần đầu, QA đọc báo cáo để xác minh hành vi lên lịch của Broadcast Event trên một build mới. Sang phần hai, QA làm rõ điều gì phải xảy ra ngay sau Make a Copy và viết test case cho hành vi đó. Khi yêu cầu thay đổi ở release sau, team có thể mở lại workbook, xem nguồn của từng kỳ vọng và chọn đúng case để chạy lại.
 
-*Hình ảnh — Hiện cạnh nhau báo cáo Schedule for Later và workbook test case chỉnh sửa bản nháp Broadcast Event. Làm nổi bật đường đi “Yêu cầu → Expected Result → Actual Result → Kết luận QA”.*
+*Hình ảnh — Hiện cạnh nhau báo cáo Schedule for Later và workbook test case Make a Copy. Làm nổi bật đường đi “Yêu cầu → Expected Result → Actual Result → Kết luận QA”.*
