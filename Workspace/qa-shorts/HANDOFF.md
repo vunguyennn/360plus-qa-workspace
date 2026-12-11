@@ -122,3 +122,10 @@ Kế hoạch cảnh (chưa dựng):
 - Logo-wordmark chưa dùng; thẻ cuối dùng icon + chữ "360° Plus".
 - Lệnh shell: tránh `node -e` hoặc heredoc chứa ký tự `\` (bị ăn mất), dùng công cụ Write cho file có regex. Sheet dùng `Sequence from={-frame}` vì `Freeze` không đổi khung trong tờ này.
 - Quy tắc repo: commit + push sau mỗi batch xong (file `COMMIT.md` toàn cục), chỉ stage file của batch; không commit MP4 (để ở `Reports/`).
+
+## Bản Smartphone V6 · 2026-12-11
+
+- Clip `smartphone`: kịch bản V6 (8 chương, 52 cảnh, 155 câu) dựng theo style Shorts 1080×1920, 30 fps, 14:12. Giọng Edge `vi-VN-HoaiMyNeural` +10%. Nguồn: `src/clips/smartphone/source.md` + `storyboard.json`.
+- Quy trình: `node scripts/v6-prep.mjs` (tách cảnh/câu) → `node scripts/v6-tts.mjs` (giọng từng câu, `narration.wav`, timing, SRT, chương; cần Python của Codex runtime vì `edge-tts.exe` trỏ tới Python đã dời) → `node scripts/v6-render.mjs` (render 11 đoạn có thể chạy tiếp, ghép tiếng + chương). Tờ khung: composition `smartphone-sheet`.
+- Phiên âm riêng clip: `src/clips/smartphone/lexicon-extra.json`, CHƯA ai nghe kiểm (Smartphone, Devices, task, bug, build, evidence, Acceptance Criteria...). Hình giao diện là minh họa dựng bằng code, có nhãn "Minh họa".
+- Bản giao: `Reports/360Plus_QA_Smartphone_V6_Shorts_EdgeTTS.mp4` (+ `.srt`, `_Thumbnail.jpg`).

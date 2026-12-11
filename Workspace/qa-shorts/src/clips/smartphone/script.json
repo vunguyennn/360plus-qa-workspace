@@ -1,0 +1,1754 @@
+{
+ "voice": "vi-VN-HoaiMyNeural",
+ "rate": "+10%",
+ "voiceStart": 56,
+ "scenes": [
+  {
+   "section": "Onboarding & Orientation",
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Mở Devices > Smartphone",
+   "kind": "device",
+   "points": [
+    "Danh sách thiết bị",
+    "Chi tiết thiết bị",
+    "Thao tác theo điều kiện"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Ngày đầu vào đội QA 360 Plus, bạn được giao tìm hiểu Devices > Smartphone.",
+     "caption": [
+      "Ngày đầu vào đội QA 360 Plus, bạn được giao tìm hiểu Devices > Smartphone."
+     ]
+    },
+    {
+     "say": "Bạn mở màn hình và thấy một danh sách thiết bị.",
+     "caption": [
+      "Bạn mở màn hình và thấy một danh sách thiết bị."
+     ]
+    },
+    {
+     "say": "Từ đây, người dùng có thể làm những việc gì?",
+     "caption": [
+      "Từ đây, người dùng có thể làm những việc gì?"
+     ]
+    },
+    {
+     "say": "Họ xem được gì ngay trên danh sách?",
+     "caption": [
+      "Họ xem được gì ngay trên danh sách?"
+     ]
+    },
+    {
+     "say": "Khi nào họ cần mở chi tiết?",
+     "caption": [
+      "Khi nào họ cần mở chi tiết?"
+     ]
+    },
+    {
+     "say": "Những thao tác nào cần quyền hoặc điều kiện riêng?",
+     "caption": [
+      "Những thao tác nào cần quyền hoặc điều kiện riêng?"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Onboarding & Orientation",
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Bài học đầu tiên",
+   "kind": "flow",
+   "points": [
+    "Tìm hiểu chức năng",
+    "Thực hành một luồng",
+    "Giải thích lại"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Đó là những câu hỏi bạn sẽ đi qua trong bài học đầu tiên.",
+     "caption": [
+      "Đó là những câu hỏi bạn sẽ đi qua trong bài học đầu tiên."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Onboarding & Orientation",
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Định hướng cùng PM",
+   "kind": "flow",
+   "points": [
+    "Dự án được giao",
+    "Nhận việc · Cập nhật",
+    "Blocker · Bàn giao"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong một đến hai ngày đầu, bạn đọc company handbook, ghi lại câu hỏi rồi gặp PM.",
+     "caption": [
+      "Trong một đến hai ngày đầu, bạn đọc company handbook, ghi lại câu hỏi rồi gặp PM."
+     ]
+    },
+    {
+     "say": "PM giới thiệu các dự án công ty đang triển khai, giải thích mục tiêu của dự án bạn được giao và dùng một task mẫu để minh họa cách team nhận việc, cập nhật tiến độ, báo blocker và theo dõi đến lúc bàn giao.",
+     "caption": [
+      "PM giới thiệu các dự án công ty đang triển khai, giải thích mục tiêu",
+      "của dự án bạn được giao và dùng một task mẫu để minh họa cách team nhận việc,",
+      "cập nhật tiến độ, báo blocker và theo dõi đến lúc bàn giao."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Onboarding & Orientation",
+   "secIdx": 1,
+   "week": 0,
+   "headline": "Nhiệm vụ đầu tiên",
+   "kind": "device",
+   "points": [
+    "Khám phá Smartphone",
+    "Môi trường QA",
+    "Tài khoản và thiết bị mẫu"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Sau buổi gặp, bạn biết mình phụ trách phần nào, ai là QA Lead, task được theo dõi ở đâu và cần liên hệ ai khi gặp vướng mắc.",
+     "caption": [
+      "Sau buổi gặp, bạn biết mình phụ trách phần nào, ai là QA Lead,",
+      "task được theo dõi ở đâu và cần liên hệ ai khi gặp vướng mắc."
+     ]
+    },
+    {
+     "say": "QA Lead giao cho bạn một bài thực hành vừa sức: khám phá các chức năng của Smartphone, chọn một luồng để tự làm và demo lại.",
+     "caption": [
+      "QA Lead giao cho bạn một bài thực hành vừa sức:",
+      "khám phá các chức năng của Smartphone, chọn một luồng để tự làm và demo lại."
+     ]
+    },
+    {
+     "say": "Bạn được chỉ định môi trường QA, tài khoản và thiết bị mẫu để bắt đầu.",
+     "caption": [
+      "Bạn được chỉ định môi trường QA, tài khoản và thiết bị mẫu để bắt đầu."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "360 Plus QA Academy",
+   "secIdx": 2,
+   "week": 0,
+   "headline": "360 Plus QA Academy",
+   "kind": "flow",
+   "points": [
+    "Project",
+    "Knowledge Hub",
+    "AI QA Mentor"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn truy cập Project 360 Plus QA Academy.",
+     "caption": [
+      "Bạn truy cập Project 360 Plus QA Academy."
+     ]
+    },
+    {
+     "say": "Trong Project, Knowledge Hub tập hợp tài liệu theo từng tính năng.",
+     "caption": [
+      "Trong Project, Knowledge Hub tập hợp tài liệu theo từng tính năng."
+     ]
+    },
+    {
+     "say": "AI QA Mentor giúp bạn tìm đúng phần tài liệu, giải thích thuật ngữ và đặt câu hỏi sau khi bạn thực hành.",
+     "caption": [
+      "AI QA Mentor giúp bạn tìm đúng phần tài liệu,",
+      "giải thích thuật ngữ và đặt câu hỏi sau khi bạn thực hành."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "360 Plus QA Academy",
+   "secIdx": 2,
+   "week": 0,
+   "headline": "QA Lead kiểm tra AI Mentor",
+   "kind": "flow",
+   "points": [
+    "Dẫn đúng nguồn",
+    "Nhận diện chỗ thiếu",
+    "Chờ trả lời quiz"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trước khi bàn giao Project, QA Lead kiểm tra AI Mentor bằng ba câu hỏi.",
+     "caption": [
+      "Trước khi bàn giao Project, QA Lead kiểm tra AI Mentor bằng ba câu hỏi."
+     ]
+    },
+    {
+     "say": "Một câu có đáp án rõ trong tài liệu, một câu về hành vi còn thiếu yêu cầu và một câu yêu cầu AI ra quiz.",
+     "caption": [
+      "Một câu có đáp án rõ trong tài liệu, một câu về hành",
+      "vi còn thiếu yêu cầu và một câu yêu cầu AI ra quiz."
+     ]
+    },
+    {
+     "say": "Lead xem AI có dẫn đúng nguồn, chỉ ra điều cần xác nhận và chờ người học trả lời rồi mới góp ý hay không.",
+     "caption": [
+      "Lead xem AI có dẫn đúng nguồn, chỉ ra điều cần xác",
+      "nhận và chờ người học trả lời rồi mới góp ý hay không."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "360 Plus QA Academy",
+   "secIdx": 2,
+   "week": 0,
+   "headline": "Bắt đầu từ câu hỏi về Smartphone",
+   "kind": "prompt",
+   "points": [
+    "Màn hình phục vụ việc gì?",
+    "Người dùng làm được gì?"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi bắt đầu với Smartphone, bạn có thể hỏi:",
+     "caption": [
+      "Khi bắt đầu với Smartphone, bạn có thể hỏi:"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "360 Plus QA Academy",
+   "secIdx": 2,
+   "week": 0,
+   "headline": "Prompt cho AI QA Mentor",
+   "kind": "prompt",
+   "points": [
+    "Giải thích danh sách, chi tiết và thao tác quản lý",
+    "Dẫn tài liệu, mục cần đọc và điều kiện thực hành"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Em mới tìm hiểu Devices > Smartphone.",
+     "caption": [
+      "Em mới tìm hiểu Devices > Smartphone."
+     ]
+    },
+    {
+     "say": "Dựa trên tài liệu của Project, hãy giải thích màn hình này dùng để làm gì.",
+     "caption": [
+      "Dựa trên tài liệu của Project, hãy giải thích màn hình này dùng để làm gì."
+     ]
+    },
+    {
+     "say": "Cho em biết người dùng có thể làm gì từ danh sách, chi tiết và các thao tác quản lý được tài liệu mô tả.",
+     "caption": [
+      "Cho em biết người dùng có thể làm gì từ danh sách,",
+      "chi tiết và các thao tác quản lý được tài liệu mô tả."
+     ]
+    },
+    {
+     "say": "Với mỗi nhóm, dẫn tên tài liệu, mục cần đọc và điều kiện cần kiểm tra khi thực hành.",
+     "caption": [
+      "Với mỗi nhóm, dẫn tên tài liệu, mục cần đọc và điều kiện cần kiểm tra khi thực hành."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "360 Plus QA Academy",
+   "secIdx": 2,
+   "week": 0,
+   "headline": "Đối chiếu tài liệu với màn hình",
+   "kind": "flow",
+   "points": [
+    "Mục đích",
+    "Nơi thực hiện",
+    "Điều kiện cần có"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn mở các mục AI dẫn, đối chiếu với màn hình QA và ghi lại ba điều cho mỗi chức năng.",
+     "caption": [
+      "Bạn mở các mục AI dẫn, đối chiếu với màn hình QA và ghi lại ba điều cho mỗi chức năng."
+     ]
+    },
+    {
+     "say": "Chức năng đó dùng để làm gì, thực hiện ở đâu và cần điều kiện gì.",
+     "caption": [
+      "Chức năng đó dùng để làm gì, thực hiện ở đâu và cần điều kiện gì."
+     ]
+    },
+    {
+     "say": "Bản ghi này giúp bạn chọn thứ tự học và chuẩn bị cho lần demo đầu tiên.",
+     "caption": [
+      "Bản ghi này giúp bạn chọn thứ tự học và chuẩn bị cho lần demo đầu tiên."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Path",
+   "secIdx": 3,
+   "week": 0,
+   "headline": "Năm cấp độ học Smartphone",
+   "kind": "path",
+   "points": [
+    "Learning Path"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA Academy chia việc học thành năm cấp độ.",
+     "caption": [
+      "QA Academy chia việc học thành năm cấp độ."
+     ]
+    },
+    {
+     "say": "Với cùng một tính năng Smartphone, mỗi cấp độ giúp bạn trả lời một nhóm câu hỏi khác nhau.",
+     "caption": [
+      "Với cùng một tính năng Smartphone, mỗi cấp độ giúp bạn trả lời một nhóm câu hỏi khác nhau."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Path",
+   "secIdx": 3,
+   "week": 0,
+   "headline": "Foundation",
+   "kind": "path",
+   "points": [
+    "Đi vào Smartphone",
+    "Nhận diện thiết bị mẫu"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Foundation.",
+     "caption": [
+      "Foundation."
+     ]
+    },
+    {
+     "say": "Bạn học cách vào Devices > Smartphone, làm quen với thuật ngữ trên màn hình và biết dùng thông tin nào để nhận diện thiết bị mẫu.",
+     "caption": [
+      "Bạn học cách vào Devices > Smartphone, làm quen với thuật ngữ trên",
+      "màn hình và biết dùng thông tin nào để nhận diện thiết bị mẫu."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Path",
+   "secIdx": 3,
+   "week": 0,
+   "headline": "Core Features",
+   "kind": "path",
+   "points": [
+    "Tìm · Mở · Đọc",
+    "Thực hành quản lý"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Core Features.",
+     "caption": [
+      "Core Features."
+     ]
+    },
+    {
+     "say": "Bạn khám phá các chức năng được tài liệu mô tả.",
+     "caption": [
+      "Bạn khám phá các chức năng được tài liệu mô tả."
+     ]
+    },
+    {
+     "say": "Bạn thực hành tìm thiết bị, mở chi tiết, đọc thông tin và chọn một thao tác quản lý đã được hướng dẫn để làm thử.",
+     "caption": [
+      "Bạn thực hành tìm thiết bị, mở chi tiết, đọc thông tin và",
+      "chọn một thao tác quản lý đã được hướng dẫn để làm thử."
+     ]
+    },
+    {
+     "say": "Sau đó, bạn demo lại một luồng hoàn chỉnh cho QA Lead.",
+     "caption": [
+      "Sau đó, bạn demo lại một luồng hoàn chỉnh cho QA Lead."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Path",
+   "secIdx": 3,
+   "week": 0,
+   "headline": "Business Rules",
+   "kind": "path",
+   "points": [
+    "Quyền và trạng thái",
+    "Kết quả hiển thị ở đâu"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Business Rules.",
+     "caption": [
+      "Business Rules."
+     ]
+    },
+    {
+     "say": "Bạn tìm hiểu ai được thực hiện thao tác, cần dữ liệu hoặc trạng thái gì và sau khi thao tác thì kiểm tra kết quả ở đâu.",
+     "caption": [
+      "Bạn tìm hiểu ai được thực hiện thao tác, cần dữ liệu hoặc",
+      "trạng thái gì và sau khi thao tác thì kiểm tra kết quả ở đâu."
+     ]
+    },
+    {
+     "say": "Nếu tài liệu chưa nói rõ điều kiện nào, bạn ghi lại để xác nhận.",
+     "caption": [
+      "Nếu tài liệu chưa nói rõ điều kiện nào, bạn ghi lại để xác nhận."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Path",
+   "secIdx": 3,
+   "week": 0,
+   "headline": "QA Testing",
+   "kind": "path",
+   "points": [
+    "Phân tích AC",
+    "Viết và chạy Test Case"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA Testing.",
+     "caption": [
+      "QA Testing."
+     ]
+    },
+    {
+     "say": "Bạn lấy một yêu cầu cụ thể về Smartphone, phân tích Acceptance Criteria, chuẩn bị dữ liệu, viết Test Case và chạy trên môi trường QA.",
+     "caption": [
+      "Bạn lấy một yêu cầu cụ thể về Smartphone, phân tích Acceptance Criteria,",
+      "chuẩn bị dữ liệu, viết Test Case và chạy trên môi trường QA."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Path",
+   "secIdx": 3,
+   "week": 0,
+   "headline": "Advanced QA",
+   "kind": "path",
+   "points": [
+    "Khoanh vùng sai khác",
+    "Evidence · Retest"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Advanced QA.",
+     "caption": [
+      "Advanced QA."
+     ]
+    },
+    {
+     "say": "Bạn tập nhìn một thay đổi qua nhiều bước và nhiều màn hình.",
+     "caption": [
+      "Bạn tập nhìn một thay đổi qua nhiều bước và nhiều màn hình."
+     ]
+    },
+    {
+     "say": "Ví dụ, nếu thông tin của cùng một smartphone hiển thị khác nhau ở danh sách và chi tiết, bạn học cách khoanh vùng, thu evidence và chọn phần cần retest khi có bản sửa.",
+     "caption": [
+      "Ví dụ, nếu thông tin của cùng một smartphone hiển thị khác nhau ở danh sách và chi tiết,",
+      "bạn học cách khoanh vùng, thu evidence và chọn phần cần retest khi có bản sửa."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Daily Learning with AI",
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Mục tiêu của buổi học",
+   "kind": "device",
+   "points": [
+    "Tìm smartphone mẫu",
+    "Giải thích cách nhận diện"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Mỗi buổi, bạn chọn một mục tiêu đủ nhỏ để học và thực hành ngay.",
+     "caption": [
+      "Mỗi buổi, bạn chọn một mục tiêu đủ nhỏ để học và thực hành ngay."
+     ]
+    },
+    {
+     "say": "Hôm nay, mục tiêu là tìm đúng smartphone mẫu và giải thích mình đã nhận diện thiết bị bằng cách nào.",
+     "caption": [
+      "Hôm nay, mục tiêu là tìm đúng smartphone mẫu và giải",
+      "thích mình đã nhận diện thiết bị bằng cách nào."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Daily Learning with AI",
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Đọc nguồn rồi tự thực hành",
+   "kind": "flow",
+   "points": [
+    "Mở Smartphone",
+    "Tìm thiết bị",
+    "Đối chiếu chi tiết"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn nhờ AI Mentor chỉ phần tài liệu cần đọc, rồi tự mở Smartphone trên môi trường QA.",
+     "caption": [
+      "Bạn nhờ AI Mentor chỉ phần tài liệu cần đọc, rồi tự mở Smartphone trên môi trường QA."
+     ]
+    },
+    {
+     "say": "Bạn tìm thiết bị, mở chi tiết và đối chiếu thông tin mình dùng để nhận diện.",
+     "caption": [
+      "Bạn tìm thiết bị, mở chi tiết và đối chiếu thông tin mình dùng để nhận diện."
+     ]
+    },
+    {
+     "say": "Sau đó, bạn yêu cầu một câu quiz.",
+     "caption": [
+      "Sau đó, bạn yêu cầu một câu quiz."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Daily Learning with AI",
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Quiz · Hai smartphone trùng tên",
+   "kind": "quiz",
+   "points": [
+    "Em sẽ kiểm tra gì trước khi thao tác?"
+   ],
+   "pause": 3,
+   "sentences": [
+    {
+     "say": "AI hỏi: “Nếu hai smartphone có cùng tên hiển thị, em sẽ kiểm tra gì trước khi thao tác trên một thiết bị?”",
+     "caption": [
+      "AI hỏi: “Nếu hai smartphone có cùng tên hiển thị,",
+      "em sẽ kiểm tra gì trước khi thao tác trên một thiết bị?”"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Daily Learning with AI",
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Feedback từ AI Mentor",
+   "kind": "compare",
+   "points": [
+    "Tên hiển thị",
+    "Thông tin nhận diện",
+    "Xác nhận đúng thiết bị"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn trả lời rằng mình sẽ đối chiếu thêm thông tin nhận diện từ dữ liệu mẫu và kiểm tra lại sau khi mở chi tiết.",
+     "caption": [
+      "Bạn trả lời rằng mình sẽ đối chiếu thêm thông tin nhận",
+      "diện từ dữ liệu mẫu và kiểm tra lại sau khi mở chi tiết."
+     ]
+    },
+    {
+     "say": "AI góp ý: khi ghi kết quả, hãy ghi cả thông tin đã dùng để phân biệt hai thiết bị.",
+     "caption": [
+      "AI góp ý: khi ghi kết quả, hãy ghi cả thông tin đã dùng để phân biệt hai thiết bị."
+     ]
+    },
+    {
+     "say": "Người review có thể dùng thông tin đó để làm lại đúng luồng.",
+     "caption": [
+      "Người review có thể dùng thông tin đó để làm lại đúng luồng."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Daily Learning with AI",
+   "secIdx": 4,
+   "week": 0,
+   "headline": "Tổng kết cuối buổi",
+   "kind": "flow",
+   "points": [
+    "Đã làm được",
+    "Câu hỏi còn mở",
+    "Bài thực hành kế tiếp"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Cuối buổi, bạn ghi một việc đã làm được, một câu hỏi còn mở và việc sẽ học tiếp.",
+     "caption": [
+      "Cuối buổi, bạn ghi một việc đã làm được, một câu hỏi còn mở và việc sẽ học tiếp."
+     ]
+    },
+    {
+     "say": "Ví dụ, ngày mai bạn muốn tìm hiểu một thao tác quản lý Smartphone và cách kiểm tra kết quả sau khi thực hiện.",
+     "caption": [
+      "Ví dụ, ngày mai bạn muốn tìm hiểu một thao tác quản lý",
+      "Smartphone và cách kiểm tra kết quả sau khi thực hiện."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Questions & Clarification",
+   "secIdx": 5,
+   "week": 0,
+   "headline": "Yêu cầu đang thiếu một điều kiện",
+   "kind": "compare",
+   "points": [
+    "Chi tiết sau khi lưu",
+    "Danh sách cập nhật khi nào?"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Giả sử khi đọc một task Smartphone, bạn thấy tài liệu nói thông tin mới phải xuất hiện trên trang chi tiết sau khi lưu.",
+     "caption": [
+      "Giả sử khi đọc một task Smartphone, bạn thấy tài liệu nói",
+      "thông tin mới phải xuất hiện trên trang chi tiết sau khi lưu."
+     ]
+    },
+    {
+     "say": "Danh sách cũng hiển thị thông tin đó, nhưng bạn chưa tìm được yêu cầu nói danh sách cập nhật vào lúc nào.",
+     "caption": [
+      "Danh sách cũng hiển thị thông tin đó, nhưng bạn chưa",
+      "tìm được yêu cầu nói danh sách cập nhật vào lúc nào."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Questions & Clarification",
+   "secIdx": 5,
+   "week": 0,
+   "headline": "Needs Confirmation",
+   "kind": "flow",
+   "points": [
+    "Hỏi AI Mentor",
+    "Đối chiếu nguồn",
+    "Ghi điểm cần xác nhận"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn hỏi AI Mentor nguồn nào mô tả hành vi trên danh sách.",
+     "caption": [
+      "Bạn hỏi AI Mentor nguồn nào mô tả hành vi trên danh sách."
+     ]
+    },
+    {
+     "say": "Sau đó, bạn mở tài liệu được dẫn và kiểm tra lại.",
+     "caption": [
+      "Sau đó, bạn mở tài liệu được dẫn và kiểm tra lại."
+     ]
+    },
+    {
+     "say": "Nếu nguồn chỉ mô tả trang chi tiết, AI ghi Needs Confirmation, chỉ rõ điều đã có căn cứ và phần cần QA Lead xác nhận.",
+     "caption": [
+      "Nếu nguồn chỉ mô tả trang chi tiết, AI ghi Needs Confirmation,",
+      "chỉ rõ điều đã có căn cứ và phần cần QA Lead xác nhận."
+     ]
+    },
+    {
+     "say": "Nếu team theo dõi câu hỏi này trong Knowledge Gaps, mục đó mang trạng thái Needs Clarification.",
+     "caption": [
+      "Nếu team theo dõi câu hỏi này trong Knowledge Gaps,",
+      "mục đó mang trạng thái Needs Clarification."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Questions & Clarification",
+   "secIdx": 5,
+   "week": 0,
+   "headline": "Hỏi ngay trên work item",
+   "kind": "prompt",
+   "points": [
+    "Đặt câu hỏi cùng task Smartphone",
+    "Đính kèm nguồn đang có"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Với câu hỏi gắn với task, bạn ghi ngay trên work item:",
+     "caption": [
+      "Với câu hỏi gắn với task, bạn ghi ngay trên work item:"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Questions & Clarification",
+   "secIdx": 5,
+   "week": 0,
+   "headline": "Xác nhận thời điểm cập nhật",
+   "kind": "prompt",
+   "points": [
+    "Danh sách có cần hiện giá trị mới?",
+    "Ngay sau khi lưu hay sau khi tải lại?"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Em tìm thấy yêu cầu cập nhật giá trị ở chi tiết Smartphone.",
+     "caption": [
+      "Em tìm thấy yêu cầu cập nhật giá trị ở chi tiết Smartphone."
+     ]
+    },
+    {
+     "say": "Sau khi lưu, danh sách có cần hiển thị giá trị mới không?",
+     "caption": [
+      "Sau khi lưu, danh sách có cần hiển thị giá trị mới không?"
+     ]
+    },
+    {
+     "say": "Nếu có, mình kiểm tra ngay sau khi lưu hay sau khi tải lại danh sách?",
+     "caption": [
+      "Nếu có, mình kiểm tra ngay sau khi lưu hay sau khi tải lại danh sách?"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Questions & Clarification",
+   "secIdx": 5,
+   "week": 0,
+   "headline": "Đưa câu trả lời về đúng chỗ",
+   "kind": "flow",
+   "points": [
+    "Tag QA Lead hoặc PM",
+    "Lưu xác nhận trên task",
+    "Tự học: kênh onboarding"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn tag QA Lead, hoặc PM nếu câu hỏi liên quan đến phạm vi hay ưu tiên của task.",
+     "caption": [
+      "Bạn tag QA Lead, hoặc PM nếu câu hỏi liên quan đến phạm vi hay ưu tiên của task."
+     ]
+    },
+    {
+     "say": "Khi có xác nhận, bạn ghi lại câu trả lời và nguồn để người review dùng chung một kỳ vọng.",
+     "caption": [
+      "Khi có xác nhận, bạn ghi lại câu trả lời và nguồn để người review dùng chung một kỳ vọng."
+     ]
+    },
+    {
+     "say": "Với câu hỏi phát sinh khi tự học, bạn dùng kênh onboarding đã thống nhất.",
+     "caption": [
+      "Với câu hỏi phát sinh khi tự học, bạn dùng kênh onboarding đã thống nhất."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 0,
+   "headline": "Tám tuần thực hành với Smartphone",
+   "kind": "week",
+   "points": [
+    "Từ khám phá tính năng",
+    "Đến tự phụ trách task"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bây giờ, mình sẽ đi qua tám tuần thực hành.",
+     "caption": [
+      "Bây giờ, mình sẽ đi qua tám tuần thực hành."
+     ]
+    },
+    {
+     "say": "Bạn bắt đầu bằng việc khám phá các chức năng của Smartphone, rồi dần dùng kiến thức đó để làm một task thực tế.",
+     "caption": [
+      "Bạn bắt đầu bằng việc khám phá các chức năng của Smartphone,",
+      "rồi dần dùng kiến thức đó để làm một task thực tế."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 1,
+   "headline": "Khám phá màn hình Smartphone",
+   "kind": "device",
+   "points": [
+    "Danh sách",
+    "Chi tiết",
+    "Thao tác đang có"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Sau buổi định hướng, bạn mở danh sách Smartphone và ghi lại những việc người dùng có thể làm ở đó.",
+     "caption": [
+      "Sau buổi định hướng, bạn mở danh sách Smartphone",
+      "và ghi lại những việc người dùng có thể làm ở đó."
+     ]
+    },
+    {
+     "say": "Tiếp theo, bạn mở một thiết bị mẫu để xem chi tiết bổ sung những thông tin gì.",
+     "caption": [
+      "Tiếp theo, bạn mở một thiết bị mẫu để xem chi tiết bổ sung những thông tin gì."
+     ]
+    },
+    {
+     "say": "Cuối cùng, bạn rà các thao tác đang có với tài khoản được giao và tra tài liệu để hiểu mục đích của từng thao tác.",
+     "caption": [
+      "Cuối cùng, bạn rà các thao tác đang có với tài khoản được",
+      "giao và tra tài liệu để hiểu mục đích của từng thao tác."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 1,
+   "headline": "Demo cuối tuần đầu",
+   "kind": "flow",
+   "points": [
+    "Chỉ đường vào",
+    "Tìm thiết bị",
+    "Ghi điều cần hỏi"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Cuối tuần, bạn thử giới thiệu màn hình cho một người chưa từng dùng.",
+     "caption": [
+      "Cuối tuần, bạn thử giới thiệu màn hình cho một người chưa từng dùng."
+     ]
+    },
+    {
+     "say": "Bạn chỉ đường vào, tìm thiết bị mẫu và giải thích khi nào cần mở chi tiết.",
+     "caption": [
+      "Bạn chỉ đường vào, tìm thiết bị mẫu và giải thích khi nào cần mở chi tiết."
+     ]
+    },
+    {
+     "say": "Với thao tác chưa hiểu, bạn ghi rõ mình đã xem nguồn nào và còn cần QA Lead giải thích điều gì.",
+     "caption": [
+      "Với thao tác chưa hiểu, bạn ghi rõ mình đã xem",
+      "nguồn nào và còn cần QA Lead giải thích điều gì."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 2,
+   "headline": "Thực hành một luồng đầy đủ",
+   "kind": "device",
+   "points": [
+    "Ghi điều kiện ban đầu",
+    "Thực hiện thao tác",
+    "Mở lại để xác minh"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn chọn một luồng để làm từ đầu đến cuối.",
+     "caption": [
+      "Bạn chọn một luồng để làm từ đầu đến cuối."
+     ]
+    },
+    {
+     "say": "Hãy thử tìm đúng smartphone mẫu, mở chi tiết, rồi thực hành một thao tác quản lý mà QA Lead đã hướng dẫn.",
+     "caption": [
+      "Hãy thử tìm đúng smartphone mẫu, mở chi tiết,",
+      "rồi thực hành một thao tác quản lý mà QA Lead đã hướng dẫn."
+     ]
+    },
+    {
+     "say": "Trước khi làm, bạn ghi lại thông tin nhận diện và giá trị ban đầu.",
+     "caption": [
+      "Trước khi làm, bạn ghi lại thông tin nhận diện và giá trị ban đầu."
+     ]
+    },
+    {
+     "say": "Sau khi hoàn tất, bạn mở lại thiết bị để kiểm tra kết quả.",
+     "caption": [
+      "Sau khi hoàn tất, bạn mở lại thiết bị để kiểm tra kết quả."
+     ]
+    },
+    {
+     "say": "Nếu bài thực hành yêu cầu hoàn nguyên dữ liệu mẫu, bạn thực hiện và kiểm tra lại.",
+     "caption": [
+      "Nếu bài thực hành yêu cầu hoàn nguyên dữ liệu mẫu, bạn thực hiện và kiểm tra lại."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 2,
+   "headline": "Demo và tình huống trùng tên",
+   "kind": "quiz",
+   "points": [
+    "Em phát hiện mở nhầm thiết bị ở bước nào?",
+    "Đối chiếu thông tin nhận diện"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi demo, QA Lead hỏi: “Nếu em mở nhầm một smartphone trùng tên, em phát hiện ở bước nào?”",
+     "caption": [
+      "Khi demo, QA Lead hỏi: “Nếu em mở nhầm một smartphone trùng tên, em phát hiện ở bước nào?”"
+     ]
+    },
+    {
+     "say": "Bạn chỉ ra thông tin mình dùng để đối chiếu và giải thích kết quả cần quan sát sau thao tác.",
+     "caption": [
+      "Bạn chỉ ra thông tin mình dùng để đối chiếu và giải thích kết quả cần quan sát sau thao tác."
+     ]
+    },
+    {
+     "say": "Cuối buổi, Lead có thể giao thêm một biến thể với dữ liệu hoặc tài khoản khác, theo điều kiện của bài thực hành.",
+     "caption": [
+      "Cuối buổi, Lead có thể giao thêm một biến thể với dữ liệu",
+      "hoặc tài khoản khác, theo điều kiện của bài thực hành."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 3,
+   "headline": "Khoanh phạm vi của task",
+   "kind": "flow",
+   "points": [
+    "Đọc Acceptance Criteria",
+    "Xác định nơi bị ảnh hưởng",
+    "Làm rõ thời điểm cập nhật"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn tiếp tục học các chức năng của Smartphone, đồng thời đọc một task thật về cập nhật thông tin thiết bị.",
+     "caption": [
+      "Bạn tiếp tục học các chức năng của Smartphone,",
+      "đồng thời đọc một task thật về cập nhật thông tin thiết bị."
+     ]
+    },
+    {
+     "say": "Bạn đọc Acceptance Criteria để xác định thao tác bắt đầu ở đâu, dữ liệu nào thay đổi và cần xác minh ở màn hình nào.",
+     "caption": [
+      "Bạn đọc Acceptance Criteria để xác định thao tác bắt đầu ở đâu,",
+      "dữ liệu nào thay đổi và cần xác minh ở màn hình nào."
+     ]
+    },
+    {
+     "say": "Với yêu cầu chưa rõ về thời điểm cập nhật danh sách, bạn ghi câu hỏi trên task và theo dõi đến khi có xác nhận.",
+     "caption": [
+      "Với yêu cầu chưa rõ về thời điểm cập nhật danh sách,",
+      "bạn ghi câu hỏi trên task và theo dõi đến khi có xác nhận."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 3,
+   "headline": "Đọc lại một bug Smartphone",
+   "kind": "flow",
+   "points": [
+    "Môi trường và dữ liệu",
+    "Bước tái hiện",
+    "Expected · Actual"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn cũng đọc một bug cũ về Smartphone và thử kể lại cách tái hiện bằng lời của mình.",
+     "caption": [
+      "Bạn cũng đọc một bug cũ về Smartphone và thử kể lại cách tái hiện bằng lời của mình."
+     ]
+    },
+    {
+     "say": "Bạn xác định tài khoản, môi trường, thiết bị mẫu, kết quả thực tế và kết quả mong đợi.",
+     "caption": [
+      "Bạn xác định tài khoản, môi trường, thiết bị mẫu, kết quả thực tế và kết quả mong đợi."
+     ]
+    },
+    {
+     "say": "Nếu tình huống cũ có vẻ giống task đang làm, bạn đối chiếu lại dữ liệu, build và yêu cầu trước khi dùng nó làm căn cứ.",
+     "caption": [
+      "Nếu tình huống cũ có vẻ giống task đang làm, bạn đối chiếu lại dữ liệu,",
+      "build và yêu cầu trước khi dùng nó làm căn cứ."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 4,
+   "headline": "Viết Test Case cho hai nơi hiển thị",
+   "kind": "compare",
+   "points": [
+    "Mở lại chi tiết",
+    "Tải lại danh sách",
+    "Kỳ vọng đã được xác nhận"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Giả sử team đã xác nhận rằng giá trị mới phải còn đúng khi mở lại chi tiết và phải xuất hiện trên danh sách sau khi tải lại.",
+     "caption": [
+      "Giả sử team đã xác nhận rằng giá trị mới phải còn đúng khi mở",
+      "lại chi tiết và phải xuất hiện trên danh sách sau khi tải lại."
+     ]
+    },
+    {
+     "say": "Bạn viết Test Case để người khác có thể chọn đúng smartphone, làm lại cùng thao tác và biết cần kiểm tra gì ở từng nơi.",
+     "caption": [
+      "Bạn viết Test Case để người khác có thể chọn đúng smartphone,",
+      "làm lại cùng thao tác và biết cần kiểm tra gì ở từng nơi."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 4,
+   "headline": "Feedback giữa kỳ từ QA Lead",
+   "kind": "prompt",
+   "points": [
+    "Chọn đúng smartphone bằng cách nào?",
+    "Xác minh kết quả ở đâu?"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong buổi feedback, Lead hỏi: “Nếu có hai thiết bị trùng tên, anh sẽ chọn đúng bằng cách nào?",
+     "caption": [
+      "Trong buổi feedback, Lead hỏi: “Nếu có hai thiết",
+      "bị trùng tên, anh sẽ chọn đúng bằng cách nào?"
+     ]
+    },
+    {
+     "say": "Kết quả ‘cập nhật thành công’ của em sẽ được xác minh ở đâu?”",
+     "caption": [
+      "Kết quả ‘cập nhật thành công’ của em sẽ được xác minh ở đâu?”"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 4,
+   "headline": "Cập nhật Test Case sau feedback",
+   "kind": "flow",
+   "points": [
+    "Thêm thông tin nhận diện",
+    "Ghi Expected theo từng nơi",
+    "Áp dụng vào task kế tiếp"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn bổ sung thông tin nhận diện thiết bị và viết riêng kết quả mong đợi cho danh sách và chi tiết.",
+     "caption": [
+      "Bạn bổ sung thông tin nhận diện thiết bị và viết",
+      "riêng kết quả mong đợi cho danh sách và chi tiết."
+     ]
+    },
+    {
+     "say": "Cuối buổi, Lead chọn một task tiếp theo để bạn áp dụng góp ý.",
+     "caption": [
+      "Cuối buổi, Lead chọn một task tiếp theo để bạn áp dụng góp ý."
+     ]
+    },
+    {
+     "say": "Như vậy, ở lần review sau, hai người có thể nhìn vào bài làm mới để xem feedback đã được áp dụng thế nào.",
+     "caption": [
+      "Như vậy, ở lần review sau, hai người có thể nhìn vào",
+      "bài làm mới để xem feedback đã được áp dụng thế nào."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 5,
+   "headline": "Chạy test và lưu evidence",
+   "kind": "compare",
+   "points": [
+    "Chi tiết thiết bị",
+    "Dòng trên danh sách",
+    "Cùng thiết bị · Cùng build"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn ghi build, thông tin nhận diện smartphone, giá trị ban đầu và các điều kiện cần có.",
+     "caption": [
+      "Bạn ghi build, thông tin nhận diện smartphone, giá trị ban đầu và các điều kiện cần có."
+     ]
+    },
+    {
+     "say": "Khi chạy xong, bạn lưu evidence ở từng điểm xác minh.",
+     "caption": [
+      "Khi chạy xong, bạn lưu evidence ở từng điểm xác minh."
+     ]
+    },
+    {
+     "say": "Ví dụ, ảnh chi tiết cho thấy giá trị sau khi mở lại, còn ảnh danh sách cho thấy giá trị sau khi tải lại.",
+     "caption": [
+      "Ví dụ, ảnh chi tiết cho thấy giá trị sau khi mở lại,",
+      "còn ảnh danh sách cho thấy giá trị sau khi tải lại."
+     ]
+    },
+    {
+     "say": "Cả hai cùng có thông tin đủ để người review nhận ra đó là một thiết bị.",
+     "caption": [
+      "Cả hai cùng có thông tin đủ để người review nhận ra đó là một thiết bị."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 5,
+   "headline": "Blocker · Thiếu smartphone mẫu",
+   "kind": "flow",
+   "points": [
+    "Ghi điều kiện còn thiếu",
+    "Báo người hỗ trợ",
+    "Tiếp tục phần độc lập"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Giả sử đến lúc chạy, smartphone mẫu chưa có trong môi trường QA.",
+     "caption": [
+      "Giả sử đến lúc chạy, smartphone mẫu chưa có trong môi trường QA."
+     ]
+    },
+    {
+     "say": "Bạn ghi phần nào đang bị block, dữ liệu nào còn thiếu và ai đang hỗ trợ chuẩn bị.",
+     "caption": [
+      "Bạn ghi phần nào đang bị block, dữ liệu nào còn thiếu và ai đang hỗ trợ chuẩn bị."
+     ]
+    },
+    {
+     "say": "Trong lúc chờ, bạn có thể tiếp tục phần độc lập, chẳng hạn thực hành tìm và nhận diện một smartphone mẫu khác.",
+     "caption": [
+      "Trong lúc chờ, bạn có thể tiếp tục phần độc lập,",
+      "chẳng hạn thực hành tìm và nhận diện một smartphone mẫu khác."
+     ]
+    },
+    {
+     "say": "Khi đúng thiết bị đã sẵn sàng, bạn quay lại phần còn vướng và cập nhật kết quả cùng build đã chạy.",
+     "caption": [
+      "Khi đúng thiết bị đã sẵn sàng, bạn quay lại phần",
+      "còn vướng và cập nhật kết quả cùng build đã chạy."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 6,
+   "headline": "Báo bug Smartphone",
+   "kind": "compare",
+   "points": [
+    "Chi tiết đã có giá trị mới",
+    "Danh sách vẫn hiện giá trị cũ",
+    "Evidence · AC · Build"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Trong lần chạy, giả sử chi tiết đã hiện giá trị mới, còn danh sách vẫn hiện giá trị cũ sau khi tải lại.",
+     "caption": [
+      "Trong lần chạy, giả sử chi tiết đã hiện giá trị mới,",
+      "còn danh sách vẫn hiện giá trị cũ sau khi tải lại."
+     ]
+    },
+    {
+     "say": "Bạn kiểm tra lại hai màn hình đang nói về cùng một smartphone.",
+     "caption": [
+      "Bạn kiểm tra lại hai màn hình đang nói về cùng một smartphone."
+     ]
+    },
+    {
+     "say": "Sau đó, bạn soạn bug report với build, thiết bị mẫu, bước tái hiện, kết quả ở từng nơi, nguồn xác nhận kỳ vọng và evidence.",
+     "caption": [
+      "Sau đó, bạn soạn bug report với build, thiết bị mẫu, bước tái hiện,",
+      "kết quả ở từng nơi, nguồn xác nhận kỳ vọng và evidence."
+     ]
+    },
+    {
+     "say": "Bạn nhờ QA Lead review trước khi đăng.",
+     "caption": [
+      "Bạn nhờ QA Lead review trước khi đăng."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 6,
+   "headline": "Retest trên build mới",
+   "kind": "flow",
+   "points": [
+    "Lặp lại đúng luồng",
+    "Đối chiếu danh sách và chi tiết",
+    "Ghi lại từng kết quả"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Khi có bản sửa, bạn lặp lại luồng ban đầu trên build mới.",
+     "caption": [
+      "Khi có bản sửa, bạn lặp lại luồng ban đầu trên build mới."
+     ]
+    },
+    {
+     "say": "Bạn kiểm tra danh sách đã cập nhật đúng và mở lại chi tiết để xác nhận dữ liệu vẫn đúng.",
+     "caption": [
+      "Bạn kiểm tra danh sách đã cập nhật đúng và mở lại chi tiết để xác nhận dữ liệu vẫn đúng."
+     ]
+    },
+    {
+     "say": "Nếu danh sách đã được sửa nhưng chi tiết phát sinh vấn đề, bạn ghi riêng hai kết quả để team biết bước nào đã được xác minh và bước nào cần xử lý tiếp.",
+     "caption": [
+      "Nếu danh sách đã được sửa nhưng chi tiết phát sinh vấn đề, bạn ghi riêng hai",
+      "kết quả để team biết bước nào đã được xác minh và bước nào cần xử lý tiếp."
+     ]
+    },
+    {
+     "say": "Nếu task thật chưa phát sinh lỗi, QA Lead có thể dùng một bug mẫu về Smartphone để bạn thực hành.",
+     "caption": [
+      "Nếu task thật chưa phát sinh lỗi, QA Lead có thể",
+      "dùng một bug mẫu về Smartphone để bạn thực hành."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 7,
+   "headline": "Tự phụ trách một task nhỏ",
+   "kind": "flow",
+   "points": [
+    "Tóm tắt phạm vi",
+    "Ưu tiên theo rủi ro",
+    "Cập nhật tiến độ"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "QA Lead giao cho bạn một task Smartphone có phạm vi vừa sức.",
+     "caption": [
+      "QA Lead giao cho bạn một task Smartphone có phạm vi vừa sức."
+     ]
+    },
+    {
+     "say": "Bạn tự tóm tắt yêu cầu, chuẩn bị dữ liệu, chọn phần cần kiểm tra trước theo rủi ro và thống nhất mốc review với Lead.",
+     "caption": [
+      "Bạn tự tóm tắt yêu cầu, chuẩn bị dữ liệu, chọn phần cần kiểm",
+      "tra trước theo rủi ro và thống nhất mốc review với Lead."
+     ]
+    },
+    {
+     "say": "Trong quá trình làm, bạn chủ động cập nhật tiến độ và báo sớm khi thiếu điều kiện.",
+     "caption": [
+      "Trong quá trình làm, bạn chủ động cập nhật tiến độ và báo sớm khi thiếu điều kiện."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 7,
+   "headline": "PM đổi ưu tiên trước buổi demo",
+   "kind": "flow",
+   "points": [
+    "Tìm và mở smartphone trước",
+    "Báo phần còn mở",
+    "Ghi rủi ro khi bàn giao"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Giữa tuần, giả sử PM ưu tiên xác minh luồng tìm và mở smartphone vì sắp có buổi demo.",
+     "caption": [
+      "Giữa tuần, giả sử PM ưu tiên xác minh luồng tìm và mở smartphone vì sắp có buổi demo."
+     ]
+    },
+    {
+     "say": "Bạn điều chỉnh thứ tự, thực hiện phần ưu tiên và cập nhật ngay trên task.",
+     "caption": [
+      "Bạn điều chỉnh thứ tự, thực hiện phần ưu tiên và cập nhật ngay trên task."
+     ]
+    },
+    {
+     "say": "Khi bàn giao, bạn ghi rõ phần đã xác minh, phần còn mở và rủi ro của phần chưa hoàn tất.",
+     "caption": [
+      "Khi bàn giao, bạn ghi rõ phần đã xác minh, phần còn mở và rủi ro của phần chưa hoàn tất."
+     ]
+    },
+    {
+     "say": "Người tiếp nhận có thể đọc task và biết nên tiếp tục từ đâu.",
+     "caption": [
+      "Người tiếp nhận có thể đọc task và biết nên tiếp tục từ đâu."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 8,
+   "headline": "Chuẩn bị review tuần tám",
+   "kind": "review",
+   "points": [
+    "Yêu cầu và Test Case",
+    "Kết quả và evidence",
+    "Bug hoặc retest"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn chọn một task Smartphone để trình bày.",
+     "caption": [
+      "Bạn chọn một task Smartphone để trình bày."
+     ]
+    },
+    {
+     "say": "Bạn gom link yêu cầu, Test Case, kết quả chạy, evidence và bug report hoặc kết quả retest nếu có.",
+     "caption": [
+      "Bạn gom link yêu cầu, Test Case, kết quả chạy,",
+      "evidence và bug report hoặc kết quả retest nếu có."
+     ]
+    },
+    {
+     "say": "Nếu chưa có task đủ phù hợp, QA Lead có thể giao trước một story mẫu để bạn chuẩn bị.",
+     "caption": [
+      "Nếu chưa có task đủ phù hợp, QA Lead có thể giao trước một story mẫu để bạn chuẩn bị."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Practical QA Training",
+   "secIdx": 6,
+   "week": 8,
+   "headline": "Minh họa việc áp dụng feedback",
+   "kind": "compare",
+   "points": [
+    "Tuần 4 · Tên thiết bị",
+    "Tuần 7 · Nhận diện, build, evidence"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn cũng chọn một ví dụ cho thấy mình đã áp dụng feedback.",
+     "caption": [
+      "Bạn cũng chọn một ví dụ cho thấy mình đã áp dụng feedback."
+     ]
+    },
+    {
+     "say": "Chẳng hạn, mở lại bài tuần bốn và chỉ ra lúc đó bạn mới ghi tên thiết bị.",
+     "caption": [
+      "Chẳng hạn, mở lại bài tuần bốn và chỉ ra lúc đó bạn mới ghi tên thiết bị."
+     ]
+    },
+    {
+     "say": "Sau đó, mở task tuần bảy để cho thấy bạn đã thêm thông tin nhận diện, ghi build và liên kết evidence giữa danh sách với chi tiết.",
+     "caption": [
+      "Sau đó, mở task tuần bảy để cho thấy bạn đã thêm thông tin nhận diện,",
+      "ghi build và liên kết evidence giữa danh sách với chi tiết."
+     ]
+    },
+    {
+     "say": "Hai bài làm giúp Lead và PM nhìn thấy bạn đã thay đổi cách làm ở đâu và kết quả thay đổi ra sao.",
+     "caption": [
+      "Hai bài làm giúp Lead và PM nhìn thấy bạn đã thay",
+      "đổi cách làm ở đâu và kết quả thay đổi ra sao."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Progress & Feedback",
+   "secIdx": 7,
+   "week": 0,
+   "headline": "Theo dõi tiến độ học",
+   "kind": "flow",
+   "points": [
+    "Điều đã thực hành",
+    "Điều cần xác nhận",
+    "Việc tiếp theo"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Qua tám tuần, QA Lead theo dõi tiến độ từ các lần demo, cập nhật trên task và bài làm sau feedback.",
+     "caption": [
+      "Qua tám tuần, QA Lead theo dõi tiến độ từ các lần demo,",
+      "cập nhật trên task và bài làm sau feedback."
+     ]
+    },
+    {
+     "say": "Sau mỗi buổi học, bạn có thể ghi ngắn gọn: hôm nay đã thực hành được gì, còn điều gì cần xác nhận và bước tiếp theo là gì.",
+     "caption": [
+      "Sau mỗi buổi học, bạn có thể ghi ngắn gọn: hôm nay đã thực hành được gì,",
+      "còn điều gì cần xác nhận và bước tiếp theo là gì."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Progress & Feedback",
+   "secIdx": 7,
+   "week": 0,
+   "headline": "Evidence có thể đối chiếu",
+   "kind": "compare",
+   "points": [
+    "Ảnh danh sách",
+    "Ảnh chi tiết",
+    "Thiết bị · Build · Trình tự"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Ví dụ, ở lần đầu bạn gửi hai ảnh Smartphone nhưng người review chưa biết chúng có thuộc cùng một thiết bị hay không.",
+     "caption": [
+      "Ví dụ, ở lần đầu bạn gửi hai ảnh Smartphone nhưng người",
+      "review chưa biết chúng có thuộc cùng một thiết bị hay không."
+     ]
+    },
+    {
+     "say": "Lead góp ý bạn ghi thông tin nhận diện trước khi thao tác, rồi giữ thông tin đó xuyên suốt khi thu evidence.",
+     "caption": [
+      "Lead góp ý bạn ghi thông tin nhận diện trước khi thao tác,",
+      "rồi giữ thông tin đó xuyên suốt khi thu evidence."
+     ]
+    },
+    {
+     "say": "Ở task kế tiếp, Lead mở lại các ảnh và có thể tự đối chiếu được thiết bị, build và từng bước bạn đã thực hiện.",
+     "caption": [
+      "Ở task kế tiếp, Lead mở lại các ảnh và có thể tự đối",
+      "chiếu được thiết bị, build và từng bước bạn đã thực hiện."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Learning Progress & Feedback",
+   "secIdx": 7,
+   "week": 0,
+   "headline": "Ôn lại và thực hành lần nữa",
+   "kind": "flow",
+   "points": [
+    "Quiz về phần còn vướng",
+    "Chạy lại trên Smartphone",
+    "Cập nhật ghi chú"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Bạn cũng có thể nhờ AI Mentor tạo một quiz ngắn về phần mình còn vướng.",
+     "caption": [
+      "Bạn cũng có thể nhờ AI Mentor tạo một quiz ngắn về phần mình còn vướng."
+     ]
+    },
+    {
+     "say": "Nếu câu trả lời vẫn thiếu bước đối chiếu, hãy quay lại Smartphone, làm lại luồng và cập nhật ghi chú.",
+     "caption": [
+      "Nếu câu trả lời vẫn thiếu bước đối chiếu,",
+      "hãy quay lại Smartphone, làm lại luồng và cập nhật ghi chú."
+     ]
+    },
+    {
+     "say": "Buổi review tiếp theo sẽ dựa trên kết quả bạn vừa thực hành.",
+     "caption": [
+      "Buổi review tiếp theo sẽ dựa trên kết quả bạn vừa thực hành."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Final Assessment",
+   "secIdx": 8,
+   "week": 0,
+   "headline": "Final Assessment · Sau hai tháng",
+   "kind": "review",
+   "points": [
+    "Task Smartphone đã làm",
+    "Evidence và tiêu chí đã gửi"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Sau hai tháng, PM và QA Lead đánh giá năng lực của bạn dựa trên công việc thực tế.",
+     "caption": [
+      "Sau hai tháng, PM và QA Lead đánh giá năng lực của bạn dựa trên công việc thực tế."
+     ]
+    },
+    {
+     "say": "Trước buổi gặp, họ gửi nội dung, tiêu chí và thời lượng dự kiến để bạn chuẩn bị.",
+     "caption": [
+      "Trước buổi gặp, họ gửi nội dung, tiêu chí và thời lượng dự kiến để bạn chuẩn bị."
+     ]
+    },
+    {
+     "say": "Bạn có thể dùng task Smartphone đã chọn ở tuần tám và mở tài liệu, work item hoặc evidence trong lúc trình bày.",
+     "caption": [
+      "Bạn có thể dùng task Smartphone đã chọn ở tuần tám và mở tài liệu,",
+      "work item hoặc evidence trong lúc trình bày."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Final Assessment",
+   "secIdx": 8,
+   "week": 0,
+   "headline": "10 phút · QA mới trình bày",
+   "kind": "review",
+   "points": [
+    "Phạm vi và kết quả",
+    "Điểm còn vướng",
+    "Evidence ở hai màn hình"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Buổi review khoảng ba mươi lăm phút.",
+     "caption": [
+      "Buổi review khoảng ba mươi lăm phút."
+     ]
+    },
+    {
+     "say": "Mười phút đầu, bạn tóm tắt task, phạm vi, kết quả và phần còn vướng.",
+     "caption": [
+      "Mười phút đầu, bạn tóm tắt task, phạm vi, kết quả và phần còn vướng."
+     ]
+    },
+    {
+     "say": "Bạn có thể bắt đầu bằng cách giải thích vì sao mình kiểm tra cả danh sách và chi tiết, rồi mở evidence để minh họa.",
+     "caption": [
+      "Bạn có thể bắt đầu bằng cách giải thích vì sao mình kiểm",
+      "tra cả danh sách và chi tiết, rồi mở evidence để minh họa."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Final Assessment",
+   "secIdx": 8,
+   "week": 0,
+   "headline": "15 phút · QA Lead trao đổi",
+   "kind": "review",
+   "points": [
+    "Nhận diện đúng thiết bị",
+    "Căn cứ của Expected Result",
+    "Phạm vi retest"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Mười lăm phút tiếp theo, QA Lead hỏi về năng lực QA.",
+     "caption": [
+      "Mười lăm phút tiếp theo, QA Lead hỏi về năng lực QA."
+     ]
+    },
+    {
+     "say": "“Em đã xác định đúng smartphone bằng cách nào?",
+     "caption": [
+      "“Em đã xác định đúng smartphone bằng cách nào?"
+     ]
+    },
+    {
+     "say": "Yêu cầu nào dẫn đến kết quả mong đợi đó?",
+     "caption": [
+      "Yêu cầu nào dẫn đến kết quả mong đợi đó?"
+     ]
+    },
+    {
+     "say": "Nếu bản sửa chỉ xử lý một phần, em sẽ retest gì?”",
+     "caption": [
+      "Nếu bản sửa chỉ xử lý một phần, em sẽ retest gì?”"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Final Assessment",
+   "secIdx": 8,
+   "week": 0,
+   "headline": "10 phút · PM trao đổi",
+   "kind": "review",
+   "points": [
+    "Thời điểm báo blocker",
+    "Việc tiếp tục được",
+    "Cách đổi ưu tiên"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Mười phút cuối, PM hỏi về cách phối hợp.",
+     "caption": [
+      "Mười phút cuối, PM hỏi về cách phối hợp."
+     ]
+    },
+    {
+     "say": "“Khi thiếu thiết bị mẫu, em báo blocker lúc nào?",
+     "caption": [
+      "“Khi thiếu thiết bị mẫu, em báo blocker lúc nào?"
+     ]
+    },
+    {
+     "say": "Trong lúc chờ, em vẫn làm được phần nào?",
+     "caption": [
+      "Trong lúc chờ, em vẫn làm được phần nào?"
+     ]
+    },
+    {
+     "say": "Khi ưu tiên thay đổi, em đã cập nhật tiến độ ở đâu?”",
+     "caption": [
+      "Khi ưu tiên thay đổi, em đã cập nhật tiến độ ở đâu?”"
+     ]
+    },
+    {
+     "say": "Bạn có thể mở task và chỉ vào một cập nhật cụ thể.",
+     "caption": [
+      "Bạn có thể mở task và chỉ vào một cập nhật cụ thể."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Final Assessment",
+   "secIdx": 8,
+   "week": 0,
+   "headline": "Đánh giá và chốt kết quả",
+   "kind": "review",
+   "points": [
+    "Task và evidence trong kỳ",
+    "Quiz hỗ trợ tự ôn",
+    "Kết quả · Lý do · Biên bản"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Quiz trong Academy giúp bạn tự ôn trước buổi gặp.",
+     "caption": [
+      "Quiz trong Academy giúp bạn tự ôn trước buổi gặp."
+     ]
+    },
+    {
+     "say": "Nếu team áp dụng mốc hai mươi lăm trên ba mươi, điểm đó giúp xác định nội dung cần ôn thêm.",
+     "caption": [
+      "Nếu team áp dụng mốc hai mươi lăm trên ba mươi, điểm đó giúp xác định nội dung cần ôn thêm."
+     ]
+    },
+    {
+     "say": "Đề xuất Pass hoặc Fail dựa trên công việc và evidence trong cả kỳ.",
+     "caption": [
+      "Đề xuất Pass hoặc Fail dựa trên công việc và evidence trong cả kỳ."
+     ]
+    },
+    {
+     "say": "PM và QA Lead xác nhận trước ai có thẩm quyền chốt theo quy trình công ty.",
+     "caption": [
+      "PM và QA Lead xác nhận trước ai có thẩm quyền chốt theo quy trình công ty."
+     ]
+    },
+    {
+     "say": "Biên bản ghi kết quả, lý do, link evidence và ví dụ cụ thể cho tiêu chí còn thiếu, nếu có.",
+     "caption": [
+      "Biên bản ghi kết quả, lý do, link evidence và ví dụ cụ thể cho tiêu chí còn thiếu, nếu có."
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Final Assessment",
+   "secIdx": 8,
+   "week": 0,
+   "headline": "Từ bài học đầu tiên đến task thực tế",
+   "kind": "device",
+   "points": [
+    "Tìm hiểu chức năng",
+    "Thực hành và xác minh",
+    "Trình bày bằng evidence"
+   ],
+   "pause": 0,
+   "sentences": [
+    {
+     "say": "Ngày đầu, bạn mở Devices > Smartphone để tìm hiểu người dùng có thể làm gì.",
+     "caption": [
+      "Ngày đầu, bạn mở Devices > Smartphone để tìm hiểu người dùng có thể làm gì."
+     ]
+    },
+    {
+     "say": "Đến cuối hai tháng, bạn có thể dùng chính một task Smartphone để giải thích yêu cầu, trình bày cách kiểm thử, chỉ ra cách đã xử lý blocker và đưa evidence cho kết quả của mình.",
+     "caption": [
+      "Đến cuối hai tháng, bạn có thể dùng chính một task Smartphone",
+      "để giải thích yêu cầu, trình bày cách kiểm thử,",
+      "chỉ ra cách đã xử lý blocker và đưa evidence cho kết quả của mình."
+     ]
+    }
+   ]
+  }
+ ]
+}
