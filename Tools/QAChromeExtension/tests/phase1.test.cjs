@@ -52,9 +52,11 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   assert.equal(resolve(doc, step, null, path, 500, 500)?.scrollTo, offscreen);
 });
 
-function worker() {
+const environment = { project: 'AI_QA_TEST_Project', build: '5.0.0.1200' };
+
+function worker(storage = {}) {
   const listeners = {};
-  const storage = {};
+  const session = {};
   const notifications = [];
   const captureMessages = [];
   const image = 'data:image/jpeg;base64,AAAA';
@@ -63,8 +65,10 @@ function worker() {
   const chrome = {
     runtime: { id: 'runner', onMessage: { addListener: callback => { listeners.request = callback; } } },
     commands: { onCommand: { addListener: callback => { listeners.command = callback; } } },
-    storage: { local: {
-      get: async keys => Object.fromEntries((Array.isArray(keys) ? keys : [keys]).map(key => [key, structuredClone(storage[key])])),
+    storage: {
+      session: { get: async key => ({ [key]: structuredClone(session[key]) }), set: async values => Object.assign(session, structuredClone(values)) },
+      local: {
+      get: async keys => keys === null ? structuredClone(storage) : Object.fromEntries((Array.isArray(keys) ? keys : [keys]).map(key => [key, structuredClone(storage[key])])),
       set: async values => {
         if (capture.failure === 'storage') throw new Error('Storage quota');
         Object.assign(storage, structuredClone(values));
@@ -75,7 +79,7 @@ function worker() {
         addListener: callback => { capture.activation = callback; },
         removeListener: () => { delete capture.activation; }
       },
-      get: async () => tab,
+      get: async id => ({ ...tab, id }),
       query: async () => [capture.active],
       sendMessage: async (_, message) => {
         if (message.type === 'run-updated') { notifications.push(message); return; }
@@ -94,7 +98,7 @@ function worker() {
     action: { setBadgeBackgroundColor: async () => {}, setBadgeText: async ({ text }) => listeners.badge?.(text) }
   };
   vm.runInNewContext(source('background.js'), { chrome, URL, crypto });
-  const request = (type, fields = {}) => new Promise(resolve => listeners.request({ type, tabId: tab.id, ...fields }, { id: 'runner' }, resolve));
+  const request = (type, fields = {}) => new Promise(resolve => listeners.request({ type, tabId: tab.id, ...(type === 'save' ? environment : {}), ...fields }, { id: 'runner' }, resolve));
   const shortcut = command => new Promise(resolve => { listeners.badge = resolve; listeners.command(command, tab); });
   return { request, shortcut, storage, notifications, capture, captureMessages, image };
 }
@@ -239,6 +243,55 @@ test('an active run pauses explicitly, protects its draft, and can resume from p
   assert.deepEqual(Array.from((await request('get-previous-runs')).value, run => run.id), [second.id]);
 });
 
+test('profile recovery transfers ownership and preserves a saved step, draft, and reviewed image across browser sessions', async () => {
+  const { request, storage, image, notifications, capture } = worker();
+  const meta = await start(request);
+  await request('step', { ...meta, from: 0 });
+  await request('draft', { ...meta, actual: 'Preserve this observation', ...environment });
+  const { value: captured } = await request('capture', meta);
+  const { id, captureId } = captured.evidence[0];
+  await request('review-evidence', { id, captureKey: captureId, review: 'approved' });
+  assert.equal((await request('get-run', { tabId: 8 })).value, null);
+  assert.equal((await request('get-previous-runs', { tabId: 8 })).value[0].activeCaseId, meta.caseId);
+  capture.flushError = 'Draft could not be saved';
+  assert.match((await request('resume-run', { tabId: 8, id: meta.runId })).error, /Draft/);
+  assert.equal((await request('get-run')).value.id, meta.runId);
+  capture.flushError = '';
+  const transfers = await Promise.all([8, 9].map(tabId => request('resume-run', { tabId, id: meta.runId })));
+  assert.equal(transfers.filter(result => result.value).length, 1);
+  assert.equal((await request('get-run')).value, null);
+  assert.ok(notifications.some(message => message.run === null));
+  assert.match((await request('save', { ...meta, status: 'PASS', actual: 'Stale tab' })).error, /no longer active/);
+
+  const reopened = worker(storage).request;
+  assert.equal((await reopened('get-run')).value, null);
+  const { value: saved } = await reopened('resume-run', { id: meta.runId });
+  assert.equal(saved.cases[saved.index].id, meta.caseId);
+  assert.equal(saved.step, 1);
+  assert.equal(saved.draft.actual, 'Preserve this observation');
+  assert.equal(saved.draft.project, environment.project);
+  assert.equal(saved.draft.build, environment.build);
+  assert.equal((await reopened('export-evidence', { id, captureKey: captureId })).value, image);
+});
+
+test('legacy runs are discoverable and each new result snapshots its own project and build', async () => {
+  const legacy = { id: 'legacy', workbook: 'old.xlsx', index: 0, step: 0, draft: {}, evidence: [], results: [],
+    cases: [{ id: 'QA-001', steps: ['First'] }, { id: 'QA-002', steps: ['Second'] }] };
+  const { request } = worker({ 'run:legacy': legacy, 'run-for-tab:4': 'legacy' });
+  assert.equal((await request('get-previous-runs')).value[0].id, legacy.id);
+  assert.equal((await request('resume-run', { id: legacy.id })).value.id, legacy.id);
+  const save = { runId: legacy.id, caseId: 'QA-001', status: 'PASS', actual: 'Observed' };
+  assert.match((await request('save', { ...save, project: '', build: '' })).error, /project and the build/);
+  const { value: first } = await request('save', save);
+  assert.equal(first.draft.project, environment.project);
+  assert.equal(first.draft.build, environment.build);
+  const secondEnvironment = { project: 'Another QA project', build: '5.0.0.1201' };
+  await request('save', { ...save, caseId: 'QA-002', ...secondEnvironment });
+  const { value: exported } = await request('export-run');
+  assert.deepEqual(Array.from(exported.results, result => ({ project: result.project, build: result.build })), [environment, secondEnvironment]);
+  assert.equal(exported.results[1].url, 'https://qaweb360plus.360awareqa.com/aware/rules');
+});
+
 test('the popup combines priority and text filters without losing selected cases outside the view', async () => {
   const elements = new Map();
   function element() {
@@ -264,10 +317,13 @@ test('the popup combines priority and text filters without losing selected cases
     { id: 'QA-005', sheet: 'Rules', title: 'Reload template', row: 6 }
   ];
   let started;
+  let resumed;
   let continued;
   let closed = false;
   const preferences = {};
   const active = { id: 'old', workbook: 'old.xlsx', index: 0, cases: [fixture[0]], evidence: [], results: [] };
+  let currentRun = active;
+  let history = [];
   const chrome = {
     tabs: { query: async () => [{ id: 3 }], sendMessage: async (_, message) => { continued = message; return { ok: true }; } },
     commands: { getAll: async () => [] },
@@ -276,8 +332,12 @@ test('the popup combines priority and text filters without losing selected cases
       local: { get: async () => preferences, set: async values => Object.assign(preferences, values) }
     },
     runtime: { sendMessage: async message => {
-      if (message.type === 'get-run') return { value: active };
-      if (message.type === 'get-previous-runs') return { value: [] };
+      if (message.type === 'get-run') return { value: currentRun };
+      if (message.type === 'get-previous-runs') return { value: history };
+      if (message.type === 'resume-run') {
+        resumed = message;
+        return { value: active };
+      }
       if (message.type === 'start') {
         started = message;
         return { value: { ...active, id: 'new', cases: message.cases } };
@@ -286,12 +346,13 @@ test('the popup combines priority and text filters without losing selected cases
     } }
   };
   const code = source('popup.mjs').replace(/^import .*\n/, '');
-  await vm.runInNewContext(`${source('i18n.js')}\n(async () => {${code}\n})()`, {
+  const openPopup = () => vm.runInNewContext(`${source('i18n.js')}\n(async () => {${code}\n})()`, {
     chrome,
     document: { getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {}, documentElement: {} },
     window: { close() { closed = true; } },
     readWorkbook: async () => ({ cases: fixture, malformed: [] })
   });
+  await openPopup();
   assert.equal(get('start').disabled, true);
   assert.equal(get('home-detail').textContent, 'QA-001');
   assert.equal(get('continue').hidden, false);
@@ -347,6 +408,19 @@ test('the popup combines priority and text filters without losing selected cases
   assert.equal(started.expectedRunId, 'old');
   assert.equal(started.pause, true);
   assert.deepEqual(Array.from(started.cases, item => item.id), ['QA-001', 'QA-003']);
+
+  elements.clear();
+  currentRun = null;
+  history = [{ id: active.id, workbook: active.workbook, activeCaseId: fixture[0].id, activeCaseTitle: fixture[0].title, total: 1, saved: 0 }];
+  closed = false;
+  await openPopup();
+  assert.equal(get('continue').hidden, false);
+  assert.equal(get('home-title').textContent, fixture[0].title);
+  await get('continue').events.click();
+  assert.equal(resumed.id, active.id);
+  assert.equal(resumed.expectedRunId, null);
+  assert.equal(continued.runId, active.id);
+  assert.equal(closed, true);
 });
 
 test('header bounds use the observed clock position and fall back safely', () => {
