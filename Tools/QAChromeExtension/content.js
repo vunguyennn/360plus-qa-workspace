@@ -142,7 +142,7 @@
       <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title tabindex="-1"></h2></div><button type="button" data-close data-i18n="Close"></button></div>
       <div class="work"><section class="instruction" data-i18n-aria-label="Current step and expected result">
         <div class="step-card"><small class="hint" data-step-label></small><p data-step></p><p class="hint" data-guide-status role="status" hidden></p></div>
-        <section class="expected" data-i18n-aria-label="Expected Result"><h3 data-i18n="Expected Result"></h3><ol class="checks" data-expected></ol></section><p class="hint" data-data hidden></p>
+        <section class="expected" data-i18n-aria-label="Expected Result"><h3 data-i18n="Expected Result"></h3><ol class="checks" data-expected></ol></section>
       </section><div class="entry"><fieldset><legend data-i18n="Status"></legend>
         <div class="choices"><button type="button" data-verdict="PASS" aria-pressed="false"></button><button type="button" data-verdict="FAIL" aria-pressed="false"></button><button type="button" data-verdict="NOT TESTED" aria-pressed="false"></button></div>
         <details data-more><summary data-i18n="More statuses"></summary><div class="choices"><button type="button" data-verdict="BLOCKED" aria-pressed="false"></button><button type="button" data-verdict="SKIPPED_ACTIVE_BUG" aria-pressed="false"></button><button type="button" data-verdict="NEEDS CLARIFICATION" aria-pressed="false"></button></div></details>
@@ -521,8 +521,6 @@
     find('[data-next-label]').classList.toggle('finish-label', lastStep);
     find('[data-finish-icon]').hidden = !lastStep;
     find('[data-title]').textContent = item.title;
-    find('[data-data]').hidden = !item.data || item.data === '-';
-    find('[data-data]').textContent = t('Test Data: {data}', { data: item.data });
     const evidence = run.evidence.filter(entry => entry.caseId === item.id && entry.review?.status !== 'excluded');
     const pending = evidence.filter(entry => entry.review?.status !== 'approved').length;
     const evidenceStatus = evidence.length ? [t('Evidence: {count} attached', { count: evidence.length }),

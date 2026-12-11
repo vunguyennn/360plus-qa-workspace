@@ -166,7 +166,6 @@
     'Step {step}/{total}': 'Bước {step}/{total}',
     'Step {step} of {total}': 'Bước {step}/{total}',
     'Steps complete': 'Đã xong các bước',
-    'Test Data: {data}': 'Dữ liệu kiểm thử: {data}',
     'Evidence: {count} attached': 'Bằng chứng: đã đính kèm {count} ảnh',
     '{count} need review in the Chrome popup': '{count} ảnh cần duyệt trong popup Chrome',
     'Evidence: none captured': 'Bằng chứng: chưa có ảnh',
