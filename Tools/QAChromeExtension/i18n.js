@@ -11,6 +11,7 @@
     'Resume {id}': 'Tiếp tục {id}',
     'Pause current & resume {id}': 'Tạm dừng phiên hiện tại và tiếp tục {id}',
     'Saved Guided Step: {target}': 'Guided Step đã lưu: {target}',
+    'The catalog index is invalid.': 'Chỉ mục catalog không hợp lệ.',
     'The catalog workbook could not be loaded.': 'Không tải được workbook có sẵn.',
     'No cases found in the catalog workbook.': 'Không tìm thấy ca kiểm thử trong workbook có sẵn.',
     'The catalog workbook contains invalid Guided Steps.': 'Workbook có sẵn chứa Guided Steps không hợp lệ.',

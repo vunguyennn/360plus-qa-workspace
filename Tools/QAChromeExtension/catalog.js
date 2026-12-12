@@ -73,6 +73,7 @@
     const cases = new Map();
     let run;
     let entries;
+    let catalogError;
     let entry;
     let saved;
     let busy = false;
@@ -106,11 +107,15 @@
         fillCases();
         pendingLoad = Boolean(details.open && entry);
       }
-      const hide = !entry || suppressed;
+      const hide = (!entry && !catalogError) || suppressed;
       if (host.hidden !== hide) host.hidden = hide;
       if (hide) return;
       host.lang = language();
       globalThis.qaRunnerI18n.translateMarkup(root, language());
+      if (catalogError) {
+        feedback.textContent = globalThis.qaRunnerI18n.errorText(language(), catalogError);
+        return;
+      }
       if (title.textContent !== entry.title) title.textContent = entry.title;
       const several = shown.length > 1;
       workbookSelect.hidden = workbookLabel.hidden = !several;
@@ -189,7 +194,11 @@
     request('get-catalog').then(list => {
       entries = list;
       render(run, suppressedNow);
-    }).catch(() => {});
+    }).catch(error => {
+      catalogError = error.message;
+      details.open = true;
+      render(run, suppressedNow);
+    });
     return { render };
   }
 

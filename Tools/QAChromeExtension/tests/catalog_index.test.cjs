@@ -87,6 +87,14 @@ test('invalid JSON and HTTP errors return catalog errors', async () => {
   }
 });
 
+test('invalid catalog indexes report the specified error and an empty index is valid', async () => {
+  for (const body of ['not JSON', '{}', '{"workbooks": 5}']) {
+    const w = worker({}, async () => new Response(body));
+    assert.equal((await w.request('get-catalog')).error, 'The catalog index is invalid.');
+  }
+  assert.deepEqual(plain((await setup([]).request('get-catalog')).value), []);
+});
+
 test('loading an unknown workbook returns Unknown without fetching a workbook', async () => {
   let loads = 0;
   const w = worker({}, async url => {
@@ -116,7 +124,7 @@ test('catalog accepts only the aware path segment', async () => {
   assert.deepEqual(plain(value), [root]);
 });
 
-function catalogUi(load, previous = async () => []) {
+function catalogUi(load, previous = async () => [], catalogError) {
   const entries = [valid, { id: 'second', title: 'Second', file: 'second.xlsx', paths: ['/aware/second'] }];
   const nodes = {};
   class Node {
@@ -130,7 +138,7 @@ function catalogUi(load, previous = async () => []) {
   const location = { pathname: '/aware/home' };
   const sent = [];
   const context = { document: { createElement: () => new Node(), documentElement: { append() {} } }, Option, location,
-    chrome: { runtime: { sendMessage: async ({ type }) => ({ value: type === 'get-catalog' ? entries : await previous() }) } },
+    chrome: { runtime: { sendMessage: async ({ type }) => type === 'get-catalog' && catalogError ? { error: catalogError } : ({ value: type === 'get-catalog' ? entries : await previous() }) } },
     qaRunnerI18n: { translateMarkup() {}, errorText: (_, message) => message }, testLoad: load };
   context.globalThis = context;
   const code = source('catalog.js').replace(/  async function loadCases\(workbookId\) \{[\s\S]*?\n  \}\n\n  function create/, '  async function loadCases(workbookId) { return testLoad(workbookId); }\n\n  function create');
@@ -140,6 +148,13 @@ function catalogUi(load, previous = async () => []) {
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const item = id => ({ id, title: id });
+
+test('catalog index errors appear in the visible status', async () => {
+  const ui = catalogUi(async () => [], async () => [], 'The catalog index is invalid.');
+  await tick();
+  assert.equal(ui.nodes.details.open, true);
+  assert.equal(ui.nodes['[data-status]'].textContent, 'The catalog index is invalid.');
+});
 
 test('navigation refreshes an open catalog and cannot start a stale case', async () => {
   const ui = catalogUi(async id => [item(id)]);

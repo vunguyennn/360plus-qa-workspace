@@ -228,9 +228,14 @@ async function handleReport(message) {
 async function catalogIndex() {
   const response = await fetch(chrome.runtime.getURL('catalog/index.json'));
   if (!response.ok) throw new Error('The catalog workbook could not be loaded.');
-  const { workbooks } = await response.json();
+  let index;
+  try { index = await response.json(); }
+  catch { throw new Error('The catalog index is invalid.'); }
+  if (!index || typeof index !== 'object' || Array.isArray(index) || !Array.isArray(index.workbooks)) {
+    throw new Error('The catalog index is invalid.');
+  }
   const seen = new Set();
-  return (Array.isArray(workbooks) ? workbooks : []).filter(item =>
+  return index.workbooks.filter(item =>
     /^[a-z0-9-]+$/.test(item?.id) && typeof item.title === 'string' &&
     /^[\w.-]+\.xlsx$/.test(item.file) && Array.isArray(item.paths) &&
     item.paths.every(path => typeof path === 'string' && (path === '/aware' || path.startsWith('/aware/'))) &&
