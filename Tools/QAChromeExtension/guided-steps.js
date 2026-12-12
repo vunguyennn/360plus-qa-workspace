@@ -562,6 +562,14 @@
     ['Open autocomplete.', teamPass2Control('security', '[data-testid="controls-user-picker-add-user-input"]')],
     ['Open Show/Hide Columns.', teamPass2Control('security', '[data-testid="menu-columns-open-button"]')]
   ]);
+  // Team Details deep pass 2: further single controls observed in findings.md (route scoped, no record ids), checked after teamPass2Steps.
+  const teamDeepRoles = { visibleOnly: true, targets: [{ selector: '[data-testid="assigned-user-role-select"]',
+    within: /^\/aware\/teams\/team\/\d+\/(?:ad_groups|security)\/?$/ }] };
+  const teamDeepSteps = new Map([
+    ['Open Filters.', teamPass2Control('devices', '[data-testid="aware-device-list-filter-toggle-button"]')],
+    ['Open Role in a workspace with a custom role.', teamDeepRoles],
+    ['Open Role in a workspace with custom roles.', teamDeepRoles]
+  ]);
   const teamWatchAppName = teamPass2Control('devices', 'mat-dialog-container mat-select[formcontrolname="phoneAppInvite"]');
 
   // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
@@ -1126,6 +1134,8 @@
     if (item?.id === 'TEAM-DETAILS-AUTO-176' && instruction === 'Open App Name.') return teamWatchAppName;
     const teamPass2Step = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamPass2Steps.get(instruction);
     if (teamPass2Step && !(instruction === 'Select Innova PR500/510.' && index !== 5)) return teamPass2Step;
+    const teamDeepStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDeepSteps.get(instruction);
+    if (teamDeepStep) return teamDeepStep;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
     const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
