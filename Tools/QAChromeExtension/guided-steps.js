@@ -329,6 +329,17 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // Broadcast Events controls observed on the list route in findings.md.
+  const broadcastControl = selector => ({
+    path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true,
+    targets: [{ selector }]
+  });
+  const broadcastSteps = new Map([
+    ['Click New Broadcast Event (+)', broadcastControl('[data-testid="broadcast-list-new-button"]')],
+    ['Open Filter', broadcastControl('[data-testid="alerts-center-toolbar-filter-button"]')],
+    ['Open the Activity panel using the bell', broadcastControl('[data-testid="primary-toolbar-activity-button"]')]
+  ]);
+
   // Reports & Analytics controls observed in findings.md.
   const reportsAnalyticsSteps = new Map([
     ['Open Reports & Analytics', { visibleOnly: true, targets: [{
@@ -490,6 +501,8 @@
     if (subsiteGridStep) return subsiteGridStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
+    const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastSteps.get(instruction);
+    if (broadcastStep) return broadcastStep;
     const projectWorkbookStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectWorkbookSteps.get(instruction);
     if (projectWorkbookStep) return projectWorkbookStep;
     const label = inferredTarget(instruction);
