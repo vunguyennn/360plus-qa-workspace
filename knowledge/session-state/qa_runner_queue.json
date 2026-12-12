@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T19:00+07:00",
+  "updated": "2026-12-12T19:30+07:00",
   "build": "5.1.0.1294",
   "legend": "phase: P0 inventory, P1 probe, P2 hints+tests, P3 verify+ship, P4 checkpoint, done, queued. owner: claude|codex|agy|null",
   "workbooks": [
@@ -164,10 +164,16 @@
     "Open More needs a small-window run (resize is not allowed to helpers)",
     "STOP after round 7 (Vu will log in other Codex accounts, 3-4 parallel agents): see MASTER_PLAN section Multi-Codex mode"
   ],
-  "inflight": [],
+  "inflight": [
+    {
+      "agent": "agy1",
+      "id": "sites-grid-pass2-agy2-P1"
+    }
+  ],
   "merged_recent": [
     "Broadcast Events R5.0 (2f752e6)",
     "Subsite Details pass 2 (6a493b3)"
   ],
-  "codex_status": "out of credits 2026-12-12 18:55; relaunch audit-logs-view-page-pass3 (a1) and sites-grid-pass2b (a3)"
+  "codex_status": "out of credits 2026-12-12 18:55; relaunch audit-logs-view-page-pass3 (a1) and sites-grid-pass2b (a3)",
+  "catalog_workbooks": 36
 }

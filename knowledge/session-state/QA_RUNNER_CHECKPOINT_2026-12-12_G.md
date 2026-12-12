@@ -1,0 +1,7 @@
+# QA Runner checkpoint G (2026-12-12, commit after 4660980 + catalog; extension tests 184/184)
+Supersedes F. Codex a1..a4 still OUT OF CREDITS (Vu will say when refilled). Vu: run 1 Claude subagent + 2 agy; if agy runs out, Claude continues; Claude may open a new chat on its own when long.
+Merged since F: Interactive Dashboards R5.0 deep, Device Log Archive R5.0 deep (12 texts), Home Page deep, Broadcast Events Automation (agy), Team Details deep, catalog 36 workbooks (34 new, packaged in catalog/, test catalog_workbooks.test.cjs).
+Finding: inventory has-hint flags are stale; always check real forStep results before adding hints. Offline reuse of findings is now exhausted for most workbooks: further hints need new probes (Codex or agy Chrome lane port 9232).
+In flight: agy1 `F:\Claude_agy_work\sites-grid-pass2-agy2-P1` (Chrome probe, inv F:\Claude_agy_work\inv1\inventory_sites_grid.md; then P2 via runner_hints_agy.sh).
+P3 TODO for Vu: reload the unpacked extension, open 'Available workbooks' on a few pages, confirm workbooks load (real readWorkbook not run on the 34 new files) and arrows show. Skipped from catalog: Recipient Lists (filename with spaces), All_Dashboard duplicate prefix, Sites Grid (no prefix gate), Alert Center, Broadcast Response, Improved Navigation, Reach Portal, REST API, DEVSET.
+Retry when Codex returns: a1 audit-logs-view-page-pass3 P1 (9231), a3 sites-grid-pass2b P1 (9234), then Grid pass 2 for Subsite/Team, KML Network Links, Main Map more.
