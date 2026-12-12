@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Run one Codex CLI task under Vu's limits: up to 4 concurrent agents (a1..a4, env CODEX_AGENT, default a1; Vu 2026-12-12), one run per agent, medium effort, two allowed models,
+# Run one Codex CLI task under Vu's limits: up to 5 concurrent agents (a1..a5, env CODEX_AGENT, default a1; Vu 2026-12-12), one run per agent, medium effort, two allowed models,
 # user config/MCP/plugins ignored, workspace-write sandbox, only inside the scratch root OUTSIDE the repo
 # (default F:/Claude_codex_work).
 # Usage: codex-run.sh <luna|terra> <workdir> <brief-file> <log-file> [chrome]
 #   chrome: Chrome lane (rule codex-helpers): load the user config for the browser plugin, MCP azure-devops forced off.
-# Env: CODEX_AGENT=a1|a2|a3|a4 picks the agent lock (same CODEX_HOME/account; never read auth files).
+# Env: CODEX_AGENT=a1|a2|a3|a4|a5 picks the agent lock (same CODEX_HOME/account; never read auth files).
 # Exit: codex's own code; 64 bad slot/args/agent, 66 bad workdir/brief or workdir outside the scratch root, 75 busy.
 set -u
 [ $# -eq 4 ] || { [ $# -eq 5 ] && [ "$5" = chrome ]; } || { echo "usage: codex-run.sh <luna|terra> <workdir> <brief-file> <log-file> [chrome]" >&2; exit 64; }
@@ -36,7 +36,7 @@ wd_win=$(cd "$wd" && pwd -W 2>/dev/null || pwd)
 brief_abs=$(cd "$(dirname "$brief")" && pwd -W 2>/dev/null || pwd)/$(basename "$brief")
 codex="${CODEX:-$APPDATA/npm/codex}"
 agent="${CODEX_AGENT:-a1}"
-case "$agent" in a1|a2|a3|a4) ;; *) echo "CODEX_AGENT must be a1..a4" >&2; exit 64 ;; esac
+case "$agent" in a1|a2|a3|a4|a5) ;; *) echo "CODEX_AGENT must be a1..a5" >&2; exit 64 ;; esac
 lock="${CODEX_LOCK_DIR:-$HOME/.codex-locks}/codex-$agent.lock"
 mkdir -p "$(dirname "$lock")"
 if ! mkdir "$lock" 2>/dev/null; then
