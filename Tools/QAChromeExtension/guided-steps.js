@@ -549,6 +549,20 @@
 
   // Subsite Details controls observed in findings.md.
   const subsiteDetailsSteps = new Map([
+    ['Open New Dashboard.', { path: '/aware/subsites/subsite/:id/dashboards', visibleOnly: true,
+      targets: [{ selector: 'button[aria-label="New Dashboard"]' }] }],
+    ...['Open Show/Hide Columns.', 'Reopen Show/Hide Columns.'].map(text => [text, {
+      visibleOnly: true, targets: [{ selector: '[data-testid="menu-columns-open-button"]',
+        within: /^\/aware\/subsites\/subsite\/\d+\/(?:dashboards|devices|security)\/?$/ }]
+    }]),
+    ['Open Items per page.', { path: '/aware/subsites/subsite/:id/devices', visibleOnly: true,
+      targets: [{ selector: '[data-testid="paginator-page-size-trigger"]' }] }],
+    ...['Click the circular Create (+) button on the Rules page.', 'Click the circular Create (+) button.', 'Click the circular Create (+) button again.'].map(text => [text, {
+      path: '/aware/subsites/subsite/:id/rules', visibleOnly: true,
+      targets: [{ selector: '[data-testid="subsite-rules-button-addrulestosubsite"]' }]
+    }]),
+    ['Open Role.', { path: '/aware/subsites/subsite/:id/ad_groups', visibleOnly: true,
+      targets: [{ selector: '[data-testid="assigned-user-role-select"]' }] }],
     ['Navigate to Spaces > Subsites.', { visibleOnly: true, targets: [{
       selector: '[data-testid="sidebar-item-link-_aware_manage_subsites"]', within: awarePath,
       outside: /^\/aware\/manage\/subsites\/?$/
