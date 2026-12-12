@@ -1,19 +1,166 @@
 {
-  "updated": "2026-12-12T15:55+07:00",
+  "updated": "2026-12-12T16:15+07:00",
   "build": "5.1.0.1294",
   "legend": "phase: P0 inventory, P1 probe, P2 hints+tests, P3 verify+ship, P4 checkpoint, done, queued. owner: claude|codex|agy|null",
   "workbooks": [
-    {"id":"manage-devices","file":"Manage_Devices_Automation_Test_Cases.xlsx","phase":"P1","owner":"codex","scratch":"F:\\Claude_codex_work\\devprobe","note":"035 live-verified; Codex round 4 listing unguided steps + probing up to 15 targets (started 15:46)"},
-    {"id":"rules-note-submitted","file":"Rules_Note_Submitted_Automation_Test_Cases.xlsx","phase":"P3","owner":"claude","scratch":null,"note":"hints 001-008,012-013,019-020,030-032 + 009 Subsite; live-verified only 004 s2-5; 004 s5-7 needs fixture project; 021 Activity/010 SRA/011 RF NOT REACHABLE; 024 manual; popup preview unverified"},
-    {"id":"alert-center","file":"Alert_Center_Info_Action_Alerts_Automation_Test_Cases.xlsx","phase":"P2","owner":"agy","scratch":"F:\\Claude_agy_work\\alertmap","note":"agy round 4 mapping + hints from existing findings (started 15:46)"}
+    {
+      "id": "manage-devices",
+      "file": "Manage_Devices_Automation_Test_Cases.xlsx",
+      "phase": "P1-partial",
+      "owner": null,
+      "scratch": "F:\\Claude_codex_work\\devprobe",
+      "note": "035 live-verified; P0 done (51 cases/182 steps/71 hints/95 candidates). Probed Filter main-layout-filter-button and New Device aware-device-list-create-device-menu-button. 007-015 Config/SOS/Label steps NOT REACHABLE: need an AI_QA_TEST smartphone app>=4.7 (Vu to name one). Scratch F:\\Claude_codex_work\\devprobe"
+    },
+    {
+      "id": "rules-note-submitted",
+      "file": "Rules_Note_Submitted_Automation_Test_Cases.xlsx",
+      "phase": "P3",
+      "owner": "claude",
+      "scratch": null,
+      "note": "hints 001-008,012-013,019-020,030-032 + 009 Subsite; live-verified only 004 s2-5; 004 s5-7 needs fixture project; 021 Activity/010 SRA/011 RF NOT REACHABLE; 024 manual; popup preview unverified"
+    },
+    {
+      "id": "alert-center",
+      "file": "Alert_Center_Info_Action_Alerts_Automation_Test_Cases.xlsx",
+      "phase": "P2-partial",
+      "owner": null,
+      "scratch": "F:\\Claude_agy_work\\alertmap",
+      "note": "P0 done (30 cases/78 steps; 57 manual). Hints added: New Rule alias, Open Alert Center > Action Alerts (committed). Remaining need New Rule wizard Alert tab probe (needs typed fixture name: Claude/Vu). Scratch F:\\Claude_agy_work\\alertmap"
+    },
+    {
+      "id": "improved-navigation",
+      "file": "Improved_Navigation_Automation_Test_Cases.xlsx",
+      "phase": "P2",
+      "owner": "agy",
+      "scratch": "F:\\Claude_agy_work\\inv1 (inventory) + F:\\Claude_agy_work\\nav-probe (findings)",
+      "note": "P0 done 45 cases/140 steps/12 hints/34 candidates(25 distinct). P1 done by agy (collapse toggle primary-toolbar-toggle-compact-sidebar-button, sidebar-item-dropdown-* items, submenu close button); Open More NOT REACHABLE (needs small window). Next: P2 hints + tests, then P3 live."
+    },
+    {
+      "id": "projects-warrants-files-notes-rules-targets",
+      "file": "Projects_Warrants_Files_Notes_Rules_Targets_Automation_Test_Cases.xlsx",
+      "phase": "P1",
+      "owner": "null",
+      "scratch": "F:\\Claude_agy_work\\inv1",
+      "note": "P0 done 70 cases/174 steps/5 hints/62 candidates(32 distinct)"
+    },
+    {
+      "id": "sites-grid",
+      "file": "Sites_Grid_Automation_Test_Cases.xlsx",
+      "phase": "P1",
+      "owner": "null",
+      "scratch": "F:\\Claude_agy_work\\inv1",
+      "note": "P0 done 202 cases/1315 steps/100 hints/299 candidates(33 distinct)"
+    },
+    {
+      "id": "subsite-grid",
+      "file": "Subsite_Grid_Automation_Test_Cases.xlsx",
+      "phase": "P1",
+      "owner": "null",
+      "scratch": "F:\\Claude_agy_work\\inv1",
+      "note": "P0 done 282/1895/146 hints/473 candidates(38 distinct)"
+    },
+    {
+      "id": "team-grid",
+      "file": "Team_Grid_Automation_Test_Cases.xlsx",
+      "phase": "P1",
+      "owner": "null",
+      "scratch": "F:\\Claude_agy_work\\inv1",
+      "note": "P0 done 184/1177/69 hints/270 candidates(39 distinct)"
+    },
+    {
+      "id": "site-details",
+      "file": "Site_Details_Automation_Test_Cases.xlsx",
+      "phase": "P1",
+      "owner": "null",
+      "scratch": "F:\\Claude_codex_work\\inv2",
+      "note": "P0 done 677 cases/6002 steps/172 hints/2894 candidates (counts equal Team_Details: verify not a parser artifact)"
+    },
+    {
+      "id": "subsite-details",
+      "file": "Subsite_Details_Test_Cases_Grouped.xlsx",
+      "phase": "P1",
+      "owner": "null",
+      "scratch": "F:\\Claude_codex_work\\inv2",
+      "note": "P0 done 1193/10909/841 hints/6088 candidates"
+    },
+    {
+      "id": "team-details",
+      "file": "Team_Details_Automation_Test_Cases.xlsx",
+      "phase": "P1",
+      "owner": "null",
+      "scratch": "F:\\Claude_codex_work\\inv2",
+      "note": "P0 done 677/6002/172 hints/2894 candidates (same counts as Site_Details)"
+    },
+    {
+      "id": "user-test-case",
+      "file": "User test case.xlsx",
+      "phase": "needs-conversion",
+      "owner": "null",
+      "scratch": "F:\\Claude_codex_work\\inv2",
+      "note": "NOT Runner format (parser rejects); needs a converted copy before guided steps"
+    },
+    {
+      "id": "map-element-test-case",
+      "file": "map element test case.xlsx",
+      "phase": "needs-conversion",
+      "owner": "null",
+      "scratch": "F:\\Claude_codex_work\\inv2",
+      "note": "NOT Runner format; needs conversion"
+    }
   ],
   "queued_in_order": [
-    "Improved_Navigation","Projects_Warrants_Files_Notes_Rules_Targets","Sites_Grid","Subsite_Grid","Team_Grid","Site_Details","Subsite_Details_Test_Cases_Grouped","Team_Details","User test case","map element test case",
-    "Workspace_Settings","Alerts_Settings_Test_Cases_ALSET","Broadcast_Settings","Portal_Global_Settings_Workspaces_Reports","Encryption_Key_Test_Cases_ENCKEY","Reach_Portal_Licensing",
-    "Broadcast_Events","Broadcast_Event_Response","Audit_Logs_Broadcast_Events","Audit_Logs_View_Page",
-    "Map_Annotate_Pen_Enhanced","Map_Cesium_Bookmarks_RF_Playback","Route_Enhancements","Reports_Analytics","Export_Project_Data","Interactive_Dashboards","Operational_Log","Archive_Device_Log","Media_Player_Test_Cases_MEDIA","Push_To_Talk_Zello","Shell_Help_Search_Dashboards_Misc","ANZCTC_Icon_Set","REST_API_R5.0"
+    "Workspace_Settings",
+    "Alerts_Settings_Test_Cases_ALSET",
+    "Broadcast_Settings",
+    "Portal_Global_Settings_Workspaces_Reports",
+    "Encryption_Key_Test_Cases_ENCKEY",
+    "Reach_Portal_Licensing",
+    "Broadcast_Events",
+    "Broadcast_Event_Response",
+    "Audit_Logs_Broadcast_Events",
+    "Audit_Logs_View_Page",
+    "Map_Annotate_Pen_Enhanced",
+    "Map_Cesium_Bookmarks_RF_Playback",
+    "Route_Enhancements",
+    "Reports_Analytics",
+    "Export_Project_Data",
+    "Interactive_Dashboards",
+    "Operational_Log",
+    "Archive_Device_Log",
+    "Media_Player_Test_Cases_MEDIA",
+    "Push_To_Talk_Zello",
+    "Shell_Help_Search_Dashboards_Misc",
+    "ANZCTC_Icon_Set",
+    "REST_API_R5.0"
   ],
-  "helper_chrome": {"codex":{"port":9231,"profile":"F:\\Claude_codex_work\\chrome_profile"},"agy":{"port":9232,"profile":"F:\\Claude_agy_work\\chrome_profile"},"launch":"chrome.exe --remote-debugging-port=<port> --remote-debugging-address=127.0.0.1 --user-data-dir=<profile> --no-first-run https://qaweb360plus.360awareqa.com/ (Vu signs in once; extension does not load)"},
-  "commits_this_session": ["fbf8faa catalog fixes","1e30e28 Subsite hint","(next) catalog index error","0ea5ccc probe results + cdp.mjs"],
-  "open": ["reload extension then live-check 009,012,019,020,030-032 and catalog fixes","004 s5-7 fixture","020 Rule Subtitle question for BA","update codex/agy rule text for dedicated profiles","note 145 stray lines of other sessions in Workspace/QA_Build_Version.md committed in ba14949"]
+  "helper_chrome": {
+    "codex": {
+      "port": 9231,
+      "profile": "F:\\Claude_codex_work\\chrome_profile"
+    },
+    "agy": {
+      "port": 9232,
+      "profile": "F:\\Claude_agy_work\\chrome_profile"
+    },
+    "launch": "chrome.exe --remote-debugging-port=<port> --remote-debugging-address=127.0.0.1 --user-data-dir=<profile> --no-first-run https://qaweb360plus.360awareqa.com/ (Vu signs in once; extension does not load)"
+  },
+  "commits_this_session": [
+    "fbf8faa catalog fixes",
+    "1e30e28 Subsite hint",
+    "(next) catalog index error",
+    "0ea5ccc probe results + cdp.mjs",
+    "Alert Center hints commit",
+    "6c858c8 master plan"
+  ],
+  "open": [
+    "reload extension then live-check 009,012,019,020,030-032 and catalog fixes",
+    "004 s5-7 fixture",
+    "020 Rule Subtitle question for BA",
+    "update codex/agy rule text for dedicated profiles",
+    "note 145 stray lines of other sessions in Workspace/QA_Build_Version.md committed in ba14949",
+    "P1 probes for the Grid/Details/Projects workbooks from inventories (agy: inv1; Codex: inv2)",
+    "P2 hints for Improved Navigation",
+    "two workbooks need conversion before Runner use",
+    "Open More needs a small-window run (resize is not allowed to helpers)"
+  ]
 }
