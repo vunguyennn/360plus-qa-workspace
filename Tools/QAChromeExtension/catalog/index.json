@@ -11,6 +11,210 @@
       "title": "Rules Note Submitted",
       "file": "Rules_Note_Submitted_Automation_Test_Cases.xlsx",
       "paths": ["/aware/home", "/aware/manage/projects", "/aware/projects/project/:id/*"]
+    },
+    {
+      "id": "alerts-settings-alset",
+      "title": "Alerts Settings (ALSET)",
+      "file": "Alerts_Settings_Test_Cases_ALSET.xlsx",
+      "paths": ["/aware/home", "/aware/workspace-settings/general"]
+    },
+    {
+      "id": "anzctc-icon-set",
+      "title": "ANZCTC Icon Set",
+      "file": "ANZCTC_Icon_Set_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/projects/project/:id/controller"]
+    },
+    {
+      "id": "archive-device-log",
+      "title": "Archive Device Log",
+      "file": "Archive_Device_Log_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/devices/device/:id/log", "/aware/devices/device/:id/overview"]
+    },
+    {
+      "id": "audit-logs-broadcast-events",
+      "title": "Audit Logs Broadcast Events",
+      "file": "Audit_Logs_Broadcast_Events_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/home", "/aware/reports-and-analytics/record-management", "/aware/alerts-center/broadcast-events/list"]
+    },
+    {
+      "id": "audit-logs-view-page",
+      "title": "Audit Logs View Page",
+      "file": "Audit_Logs_View_Page_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/home", "/aware/reports-and-analytics/record-management"]
+    },
+    {
+      "id": "broadcast-events-automation",
+      "title": "Broadcast Events Automation",
+      "file": "Broadcast_Events_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/alerts-center/*"]
+    },
+    {
+      "id": "broadcast-templates-r50",
+      "title": "Broadcast Templates R5.0",
+      "file": "Broadcast_Events_Templates_Test_Cases_R5.0.xlsx",
+      "paths": ["/aware/home", "/aware/alerts-center/broadcast-events/list"]
+    },
+    {
+      "id": "broadcast-events-r50",
+      "title": "Broadcast Events R5.0",
+      "file": "Broadcast_Events_Test_Cases_R5.0.xlsx",
+      "paths": ["/aware/alerts-center/broadcast-events/list"]
+    },
+    {
+      "id": "broadcast-settings",
+      "title": "Broadcast Settings",
+      "file": "Broadcast_Settings_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/workspace-settings/templates/broadcasts", "/aware/workspace-settings/security-policies", "/aware/alerts-center/broadcast-events/list", "/aware/alerts-center/action-alerts", "/aware/reports-and-analytics/record-management"]
+    },
+    {
+      "id": "device-log-archive-r50",
+      "title": "Device Log Archive R5.0",
+      "file": "Device_Log_Archive_Test_Cases_R5.0.xlsx",
+      "paths": ["/aware/manage/devices", "/aware/devices/device/:id/log", "/aware/devices/device/:id/overview"]
+    },
+    {
+      "id": "encryption-key",
+      "title": "Encryption Key (ENCKEY)",
+      "file": "Encryption_Key_Test_Cases_ENCKEY.xlsx",
+      "paths": ["/aware/workspace-settings/general", "/aware/workspace-settings/templates", "/aware/workspace-settings/templates/device-forwarding"]
+    },
+    {
+      "id": "export-project-data",
+      "title": "Export Project Data",
+      "file": "Export_Project_Data_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/manage/projects"]
+    },
+    {
+      "id": "home-page-r50",
+      "title": "Home Page R5.0",
+      "file": "Home_Page_Test_Cases_R5.0.xlsx",
+      "paths": ["/aware/home"]
+    },
+    {
+      "id": "interactive-dashboards-automation",
+      "title": "Interactive Dashboards Automation",
+      "file": "Interactive_Dashboards_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/dashboards-list", "/aware/dashboards/dashboard/:id/interactive-dashboard", "/aware/projects/project/:id/dashboards/dashboard/:id/interactive-dashboard"]
+    },
+    {
+      "id": "interactive-dashboards-r50",
+      "title": "Interactive Dashboards R5.0",
+      "file": "Interactive_Dashboards_Test_Cases_R5.0.xlsx",
+      "paths": ["/aware/dashboards-list", "/aware/dashboards/dashboard/:id/interactive-dashboard"]
+    },
+    {
+      "id": "kml-network-links",
+      "title": "KML Network Links",
+      "file": "KML_Network_Links_Test_Cases.xlsx",
+      "paths": ["/aware/manage/kml-network-links"]
+    },
+    {
+      "id": "main-map",
+      "title": "Main Map",
+      "file": "Main_Map_Test_Cases_V3_5.xlsx",
+      "paths": ["/aware/map"]
+    },
+    {
+      "id": "map-annotate-pen",
+      "title": "Map Annotate Pen",
+      "file": "Map_Annotate_Pen_Enhanced_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/manage/map-elements", "/aware/projects/project/:id/controller"]
+    },
+    {
+      "id": "map-cesium-bookmarks",
+      "title": "Map Cesium Bookmarks and RF Playback",
+      "file": "Map_Cesium_Bookmarks_RF_Playback_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/map", "/aware/playback-mode"]
+    },
+    {
+      "id": "media-player",
+      "title": "Media Player (MEDIA)",
+      "file": "Media_Player_Test_Cases_MEDIA.xlsx",
+      "paths": ["/aware/workspace-settings/general", "/aware/reports-and-analytics/record-management"]
+    },
+    {
+      "id": "operational-log",
+      "title": "Operational Log",
+      "file": "Operational_Log_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/projects/project/:id/notes"]
+    },
+    {
+      "id": "portal-global-settings",
+      "title": "Portal Global Settings",
+      "file": "Portal_Global_Settings_Workspaces_Reports_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/home"]
+    },
+    {
+      "id": "projects-tabs",
+      "title": "Projects Tabs",
+      "file": "Projects_Warrants_Files_Notes_Rules_Targets_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/projects/project/:id/devices", "/aware/projects/project/:id/files", "/aware/projects/project/:id/projects", "/aware/projects/project/:id/security", "/aware/projects/project/:id/targets", "/aware/projects/project/:id/warrants"]
+    },
+    {
+      "id": "push-to-talk-zello",
+      "title": "Push To Talk Zello",
+      "file": "Push_To_Talk_Zello_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/manage/projects"]
+    },
+    {
+      "id": "reports-analytics",
+      "title": "Reports and Analytics",
+      "file": "Reports_Analytics_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/home", "/aware/collects", "/aware/reports-and-analytics/*"]
+    },
+    {
+      "id": "route-enhancements",
+      "title": "Route Enhancements",
+      "file": "Route_Enhancements_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/home", "/aware/manage/map-elements"]
+    },
+    {
+      "id": "shell-help-search-misc",
+      "title": "Shell, Help, Search, Dashboards, Misc",
+      "file": "Shell_Help_Search_Dashboards_Misc_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/home", "/aware/manage/users", "/aware/dashboards/dashboard/:id/split-view"]
+    },
+    {
+      "id": "site-details",
+      "title": "Site Details",
+      "file": "Site_Details_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/sites/site/:id/*"]
+    },
+    {
+      "id": "subsite-details",
+      "title": "Subsite Details",
+      "file": "Subsite_Details_Test_Cases_Grouped.xlsx",
+      "paths": ["/aware/subsites/subsite/:id/*"]
+    },
+    {
+      "id": "subsite-grid",
+      "title": "Subsite Grid",
+      "file": "Subsite_Grid_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/manage/subsites"]
+    },
+    {
+      "id": "team-details",
+      "title": "Team Details",
+      "file": "Team_Details_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/teams/team/:id/*"]
+    },
+    {
+      "id": "team-grid",
+      "title": "Team Grid",
+      "file": "Team_Grid_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/manage/teams"]
+    },
+    {
+      "id": "user-detail-r50",
+      "title": "User Detail R5.0",
+      "file": "User_Detail_Test_Cases_R5.0.xlsx",
+      "paths": ["/aware/users/user/:id/*"]
+    },
+    {
+      "id": "workspace-settings",
+      "title": "Workspace Settings",
+      "file": "Workspace_Settings_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/workspace-settings/general", "/aware/workspace-settings/security-policies", "/aware/workspace-settings/templates", "/aware/reports-and-analytics/report-subscriptions"]
     }
   ]
 }
