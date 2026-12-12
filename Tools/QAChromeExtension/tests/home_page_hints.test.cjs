@@ -54,7 +54,6 @@ test('compound, unmeasured, state-changing and judging steps remain manual', () 
     ['TC-HP-027', 'Re-open "..." -> check "Users" and "Devices".'],
     ['TC-HP-037', 'Click "New Project" button inside Empty State.'],
     ['TC-HP-080', 'Click Filter icon -> under "Timeframe" select "Today".'],
-    ['TC-HP-138', 'Open "Add Widgets" -> confirm all 10 tiles have highlighted border.'],
-    ['TC-HP-155', 'Click "X" on top-right of Chat Panel.']
+    ['TC-HP-138', 'Open "Add Widgets" -> confirm all 10 tiles have highlighted border.']
   ]) assert.equal(forStep({ id, steps: [text] }, 0), undefined, text);
 });

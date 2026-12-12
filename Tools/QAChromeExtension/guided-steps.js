@@ -961,6 +961,19 @@
   ]);
 
   const homePageSteps = new Map([
+    ...[
+      ['Click "[Project Plural]" tab (e.g., "Project Plural...") in Left Navigation Rail.', 'sidebar-item-link-_aware_manage_projects'],
+      ['Click "Alert Center" tab in Left Navigation Rail.', 'sidebar-item-dropdown-alertCenter'],
+      ['Click "Collects" tab in Left Navigation Rail.', 'sidebar-item-link-_aware_collects'],
+      ['Click "Dashboards" tab in Left Navigation Rail.', 'sidebar-item-link-_aware_dashboards-list'],
+      ['Click "Map" tab in Left Navigation Rail.', 'sidebar-item-link-_aware_map'],
+      ['Click "Reports" tab in Left Navigation Rail.', 'sidebar-item-dropdown-reportsAnalytics'],
+      ['Click "Manage" tab in Left Navigation Rail.', 'sidebar-item-dropdown-manage'],
+      ['Click "Settings" icon/tab at bottom-left of Left Navigation Rail.', 'sidebar-item-dropdown-_aware_workspace-settings'],
+      ['Click "X" on top-right of Chat Panel.', 'chat-panel-close-button'],
+      ['Close Chat Panel.', 'chat-panel-close-button'],
+      ['Close Activity Panel.', 'activity-panel-close-button']
+    ].map(([text, id]) => [text, { path: '/aware/home', visibleOnly: true, targets: [{ selector: `[data-testid="${id}"]` }] }]),
     ['Click top-right "Customize" button.', { path: '/aware/home', visibleOnly: true, targets: [{ selector: 'button[aria-label="Customize Dashboard"]' }] }],
     ['Click top-right "..." icon on "Snapshot" widget.', { path: '/aware/home', visibleOnly: true, targets: [{ selector: 'button[aria-label="Show/Hide Options"]' }] }],
     ...['Click "Home" icon/tab on Left Navigation Rail.', 'Click "Home" in Left Navigation Rail.', 'Click "Home" to return.'].map(text => [text, {
