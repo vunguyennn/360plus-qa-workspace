@@ -1,4 +1,4 @@
-﻿# NAMCONV summary (replaces reading NAMCONV_2026-12-07.md, 145 KB; read that only to look up one detail with grep)
+# NAMCONV summary (replaces reading NAMCONV_2026-12-07.md, 145 KB; read that only to look up one detail with grep)
 
 Written 2026-12-07 by Claude. Source: NAMCONV_2026-12-07.md entries (Codex sessions 1-4).
 
@@ -37,5 +37,11 @@ Cases inside R3/R4/R5 groups are matrix variants of a few templates: read one ca
 - B11 | Answer impact analysis and Open Questions updated; 10 answers assessed as PARTIAL, 9 specified unanswered questions unchanged; B09 workbook unchanged, all cases Not Run; follow-ups recorded in NAMCONV_B11_Answer_Impact_20261208.md.
 
 ## Probe log (2026-12-08, Codex probes for high-priority Q; one line per probe batch: id, report file, Qs, result)
+- P05 | Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_P05_20261208.md | Q-018/028/029/030/036/037/038 | INCOMPLETE: Dashboard Smartphone Move previews; Q-030 Smartphone four scopes and Tracker Team settable; Geofence duplicate attempted twice with original reread; Route creation cancelled; remaining matrix and combinations NOT PROBED; see checkpoint.
 - P01 | Reports/SpecPacks/NAMCONV_Claude/NAMCONV_Probe_P01_20261208.md | Q-028/029/030/031 | INCOMPLETE: browser access host unavailable; build and all UI observations not verified.
+
+- B12 | INCOMPLETE: B09 unchanged; Node template cannot import jszip because Workspace/namconv_dec07_artifact/node_modules points to an unavailable CodexPrimaryRuntime version. No B12 workbook, validator or Change List created; all 10 answers remain PARTIAL. Draft b12_edit.mjs is incomplete and must not be run as a finished batch. Next: restore a working Node dependency path, review each B11 proposal and Vu answer, then complete scoped edits and verification.
+
+- B12 | INCOMPLETE (review resumed): B11 and Vu answers reviewed; all ten Q remain PARTIAL. Existing draft script in Workspace/namconv_b12 does not cover all proposed templates and needs a case-by-case scope and Steps/Expected consistency review; it was not run. B09 remains unchanged; no B12 workbook or 39/39 verification completed. Next: inspect representative cases per template, implement only supported assertions, retain unresolved Q labels, record SKIPPED with reasons, and validate package and workbook.
+
 

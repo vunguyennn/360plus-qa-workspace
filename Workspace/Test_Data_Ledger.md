@@ -277,8 +277,154 @@ Build 5.0.0.1250. Move setting temporarily saved On to Off and restored On; afte
 
 2026-12-02, build 5.0.0.1250, QA URL, bug 164165 re-check (list deleted while used by a Draft): created list AI_QA_TEST_RL_BUG_DEL (1 Email) and Draft Broadcast Event "Test / Drill AlertAI_QA_TEST_RL_BUG_EVT" (Test / Drill, Low; Save as Draft, never sent), deleted the list, read the Draft Recipients step (row "Unknown Recipient List", Count 0), cancelled the dialog. RESTORED: the Draft and the list were deleted by me (event list back to 2 events; Recipient Lists grid 31 to 30); Audit Logs keep no line (Recipient List actions are not audited, bug 164155). Evidence in Reportsvidence_RECIP_UnknownList_20261202.
 
+- 2026-12-03: AI_QA_TEST_R49_PHONE_1203 (Smartphone 142841; project AI_QA_TEST_ROUTE_DEFAULTS_20261119) created in this run with Require Off, ID changed to AI_QA_TEST_R49_FA_EDIT_1203; retained temporarily for further verification, cleanup pending. Require restored On and re-read; Move remained On.
+
+- 2026-12-03: AI_QA_TEST_R49_CAM_1203 (Camera RTMP 23217, project AI_QA_TEST_ROUTE_DEFAULTS_20261119); created in this run. Current ID AI_QA_TEST_R49_CAM_OFF_1203; retained for further verification, cleanup pending.
+- 2026-12-03: AI_QA_TEST_R49_IP_1203 (Camera IP 23218, project AI_QA_TEST_ROUTE_DEFAULTS_20261119); created in this run with reserved non-working example.invalid RTSP URL; current ID AI_QA_TEST_R49_IP_EDIT_1203; retained for further verification, cleanup pending. No live stream verified.
+- Require changed On to Off and restored On twice, reload confirmed On; Move remained On.
+
+- 2026-12-03: AI_QA_TEST_R49_WATCH_1203 (Smartwatch 142842), AI_QA_TEST_R49_TRACKER_1203 (Tracker 142843) and AI_QA_TEST_R49_RTMPS_1203 (Camera 23219) created during this run in project AI_QA_TEST_ROUTE_DEFAULTS_20261119. Current Fixed Asset IDs AI_QA_TEST_R49_WATCH_EDIT, AI_QA_TEST_R49_TRACKER_EDIT, AI_QA_TEST_R49_RTMPS_EDIT respectively. Retained pending further checks and cleanup decision. Require restored On and re-read, Move On.
+`n- 2026-12-03 continuation: Camera RTMP 23221 AI_QA_TEST_DEVSET_R47_SITE_CAMERA_CREATE_941 created through Site with Require Off, in Blank Site 3 / Blank Subsite; Fixed Asset ID AI_QA_TEST_FA_R47_941. Retained for further verification; cleanup pending. Require restored On and confirmed after reload; Move On.
+
+- 2026-12-03 continuation 2: camera 23221 used for Site and Subsite Device Details; current ID AI_QA_TEST_FA_AFTER_835, retained. Require On / Move On confirmed after restore and reload.
+
+- 2026-12-03 continuation 3: camera 23221 retained; Fixed Asset ID now AI_QA_TEST_FA_R47_950. Require restored On, Move On after reload.
+
+- 2026-12-03 continuation 3: smartwatch 142842 retained; Fixed Asset ID now AI_QA_TEST_FA_AFTER_843; no cleanup.
+
+- 2026-12-03 continuation 3: smartwatch 142842 current Fixed Asset ID AI_QA_TEST_FA_AFTER_849; retained; no cleanup.
+
+- 2026-12-03: Smartphone 142889 AI_QA_TEST_DEVSET_R47_SITE_SMARTPHONE_CREATE_943 created in Site > Blank Subsite with ID AI_QA_TEST_FA_R47_943; retained for continuation, cleanup pending; Require restored On, Move On verified after reload.
+
+- 2026-12-03 Naming Convention Smartphone probe, QA https://qaweb360plus.360awareqa.com/, build 5.0.0.1250: original Unique Device On; Rename When Moved On; Parts Project/Subsite, Model, Not Used; preview Project/Subsite_Model; Unique Map Off. Completed: restored by Save and re-read from root; see final cleanup ledger entry below.
+- 2026-12-03 QA build 5.0.0.1250 Naming Convention Smartphone: Original values Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Probe Unique Device Off saved and re-read; restored On by Save and all values re-read from root, matching originals. RESIDUE: audit entries from Off and restore, not inspected. Synthetic Smartphones 143260, 143261, 143280, 143282 were deleted and each was observed Deleted on the list after reload; soft-deleted records remain. Original device search rtmp restored.
+
+- 2026-12-03 QA build 5.0.0.1250: Smartwatch probe stopped at user request. Created AI_QA_TEST_NAMCONV_SW_1203_REF ID 143312 in AI_QA_TEST_DEVSET_DEST_20261126, then deleted and verified Deleted after reload. Soft-deleted record and audit residue remain. Unique Device was On and no settings were changed; device search restored to rtmp.
+
+- 2026-12-03 | build 5.0.0.1250 | QA | Q36–Q38: Naming Convention originally Unique Device On, Rename On, parts Project/Subsite / Model / Not Used, Unique Map Off; Rename saved Off then restored On and all values reread after reload. Search restored to rtmp. RESIDUE: setting and Move audit entries; cameras 23325 and 23326 remain Active in AI_QA_TEST_DEVSET_DEST_20261126 pending cleanup; recoverability of Delete not established.
+
+- 2026-12-03 19:06 ICT | NAMR12 | QA build 5.0.0.1250 | Smartphone 143344 created, moved with Archive and deleted; archived copy 143345 deleted; both showed Deleted. Source AI_QA_TEST_DEVSET_DEST_20261126, destination AI_QA_TEST_ROUTE_DEFAULTS_20261119. RESIDUE: deleted records and audit entries. Search rtmp restored and re-read; no settings saved.
+
+- 2026-12-03 19:18 ICT | NAMCONV R13 | QA 5.0.0.1250 | Created Smartphone 143346 AI_QA_TEST_NAMCONV_R13_A in AI_QA_TEST_DEVSET_DEST_20261126, Active; cleanup pending. Original Naming: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Original Manage Devices search rtmp, page size 25.
+
+- 2026-12-03 19:23 ICT | NAMCONV R13 | QA build 5.0.0.1250 | Smartphone 143346 moved without Archive with generated duplicate under Unique Off, then deleted; Deleted reread after reload, existing 141125 remained Active. Naming Parts temporarily changed to Project/Subsite / Model / Target and Project/Subsite / Target / Model; Unique Device temporarily Off; original Unique On, Rename On, Project/Subsite / Model / Not Used and Unique Map Off restored via Save and reread after reload. Search rtmp restored and reread after reload. RESIDUE: deleted record and audit entries from setting changes, move and deletion.
+
+- 2026-12-03 19:30 ICT | NAMCONV P-NAM14 | QA 5.0.0.1250 | Created Smartphones 143347 and 143348; bulk Move with Archive created 143349 and 143350. All four Deleted and reread after reload. Unique Device temporarily Off, restored On via Save and reread after reload; Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off verified. Search rtmp restored and reread. RESIDUE: four deleted records and audit entries.
+
+- 2026-12-03: NAMCONV Smartwatch 143351 and its Archive copy 143352 created by interrupted prior probe; both soft-deleted on user-authorized continuation and each displayed Deleted after reload. Deleted and audit residue remains.
+
+- 2026-12-03 19:41 ICT NAMCONV R16 pre-probe: QA build 5.0.0.1250, signed-in Vu Nguyen Testing User 23; Naming baseline Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off; device search rtmp, page size 25. Record probe changes and restore by Save/reload.
+
+- 2026-12-03 R16: Smartphone 143353 AI_QA_TEST_NAM16_PHONE_A created Active in 00 Vu Project 06/25/2024. P-NAM16 settings Parts Target / Model / Project saved and restored to Project / Model / Not Used, reread after reload. Later Rename Device When Moved saved Off; browser disconnected before restore; RESTORE PENDING to On. Unique Device On, Unique Map Off. Device remains Active; delete and verify after reconnect. Search restore rtmp. Audit and soft-delete residue expected.
+
+- 2026-12-03 cleanup continuation: QA, build 5.0.0.1250; Rename Device When Moved Off restored On via Save and reread after reload. Unique Device On, parts Project/Subsite / Model / Not Used and Unique Map Off reread. Smartphone 143353 AI_QA_TEST_NAM16_PHONE_A soft-deleted; Deleted confirmed after reload. Search rtmp restored and reread. RESIDUE: audit entries and deleted device record remain.
+
+- 2026-12-03 P-NAM17 QA build 5.0.0.1250: Smartphone 143354 AI_QA_TEST_NAM17_PHONE created in 00 Vu Project 06/25/2024, moved without Archive to AI_QA_TEST_DEVSET_DEST_20261126, and soft-deleted; Deleted reread after reload. Rename Off saved for probe, restored On by Save and reread after reload; Unique Device On, Parts Project/Subsite / Model / Not Used, Unique Map Off reread. Search rtmp restored and reread. RESIDUE: audit entries and deleted device record.
+
+- 2026-12-03 20:26 ICT NAMCONV continuation: QA build 5.0.0.1250; Smartphone 143355 AI_QA_TEST_NAM18_PHONE_A created in 00 Vu Project 06/25/2024. Save showed prolonged progress; after Cancel the record appeared Active. Soft-deleted and confirmed Deleted after reload. Search rtmp restored and reread after reload. Naming baseline read only: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off. RESIDUE: deleted record and audit entries. No naming behavior probe was completed.
+
+- 2026-12-03 20:30 ICT NAMCONV pre-probe: QA 5.0.0.1250, account ntranhoang.vu@gmail.com. Created Smartphone 143356 AI_QA_TEST_NAM19_PHONE in 00 Vu Project 06/25/2024, Active; cleanup pending. Baseline Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off. Device search rtmp, page size 25. Restore and reread following probe.
+
+- 2026-12-03 P-NAM19: QA build 5.0.0.1250, Smartphone 143356 moved without Archive with manually entered duplicate under Rename Off / Unique Device Off; ID and name persisted at destination after reload. Both switches restored On via Save and reread after reload; Parts Project/Subsite / Model / Not Used and Unique Map Off reread. Fixture 143356 soft-deleted and reread Deleted; search rtmp restored and reread after reload. RESIDUE: audit entries and deleted record.
+
+- 2026-12-03 20:38 ICT NAMCONV pre-probe: QA build 5.0.0.1250, account ntranhoang.vu@gmail.com. New IP Camera 23331 AI_QA_TEST_NAM20_CAMERA with blank Serial input; list displays 23331. Cleanup pending. Baseline Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off; search rtmp, page size 25. Restore after probe.
+
+- 2026-12-03 P-NAM20 interrupted: QA build 5.0.0.1250; Camera 23331 AI_QA_TEST_NAM20_CAMERA created, Active at 00 Vu Project 06/25/2024; cleanup PENDING. Part 2 temporarily changed Model to IMEI/Serial then saved back to Model; restore Save shown but reload reread PENDING because Chrome access unavailable. Unique Device On, Rename On, Part 1 Project/Subsite, Part 3 Not Used, Unique Map Off were baseline. Device search rtmp restore PENDING. Audit residue remains.
+
+- 2026-12-03 NAMCONV continuation, QA build 5.0.0.1250: Camera 23331 AI_QA_TEST_NAM20_CAMERA was Active in 00 Vu Project 06/25/2024; Delete confirmed and dialog closed. After reload searches for original name/NAM20 and serial 23331 returned no results, including Deleted status filter; Deleted status NOT VERIFIED. Audit residue expected. Naming baseline reread after reload: Unique Device On, Rename On, Project/Subsite / Model / Not Used, Unique Map Off. Search rtmp restored and reread after reload, status filter cleared. P-NAM21 New Tracker LBS form cancelled without creating a record; no settings changed.
+
+- 2026-12-04 ICT | QA build 5.0.0.1250 | Naming Q-004: Part 3 Not Used -> Model -> Not Used, each change saved; restored after reload and reread Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off. Audit changes remain. KEPT per user: Smartphone AI_QA_TEST_NAM_1204_SP1, ID 143662, Active in AI_QA_TEST_DEVSET_DEST_20261126; no Move saved. Geofence form cancelled; no Geofence saved.
+
+- 2026-12-04 ICT | QA build 5.0.0.1250 | KEPT per user: Geofence AI_QA_TEST_NAM_1204_GF1, ID 57706, in AI_QA_TEST_DEVSET_DEST_20261126. Created under Unique Map Off; list displayed ID, name and project. Map Elements search restored empty.
+
+- 2026-12-04 ICT | QA 5.0.0.1250 | P-NAM-20261204-05: saved Parts Model / Model / Model; Smartphone 143662 moved without archive to AI_QA_TEST_ROUTE_DEFAULTS_20261119, name Smartphone_Smartphone_Smartphone, Active and re-read after reload; KEPT per user. Naming settings RESTORED and re-read after reload: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map Off, preview Project/Subsite_Model. Audit residue remains. Devices search restored AI_QA_TEST_NAM20_CAMERA.
+
+- 2026-12-04 ICT | QA 5.0.0.1250 | P-NAM-20261204-06: KEPT Geofence 57707 and existing 57706; both named AI_QA_TEST_NAM_1204_GF1 in AI_QA_TEST_DEVSET_DEST_20261126, confirmed after reload. Unique Map setting Off unchanged; list search restored empty.
+
+- 2026-12-04 ICT | QA 5.0.0.1250 | P-NAM-20261204-07: Geofence 57707 renamed AI_QA_TEST_NAM_1204_GF2 then back to AI_QA_TEST_NAM_1204_GF1 with Unique Map Off; reread after reload. Geofences 57706 and 57707 retained; audit changes remain. No shared setting changed.
+
+- 2026-12-04 ICT | QA 5.0.0.1250 | P-NAM-20261204-08: KEPT Geofence 57708 and existing 57706/57707, all AI_QA_TEST_NAM_1204_GF1 in AI_QA_TEST_DEVSET_DEST_20261126; Project Map Elements list confirmed all after reload. Setting was unchanged; Project search restored empty.
+
+- 2026-12-04 ICT | QA 5.0.0.1250 | P-NAM-20261204-09: KEPT Geofence 57709 created from Main Map with duplicate AI_QA_TEST_NAM_1204_GF1 under Unique Map Off, project AI_QA_TEST_DEVSET_DEST_20261126. Project list after reload also showed 57706–57708 with that name. Project search restored empty; no Naming setting changed. Main Map zoom was changed while drawing; exact original persistent map extent was not established.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-10 | QA Main Map right-click: created Geofence 57710 `AI_QA_TEST_NAM_1204_GF1` in `AI_QA_TEST_DEVSET_DEST_20261126`, same name as 57706–57709. KEPT per user; Manage search restored empty and reread; Naming settings unchanged; audit residue remains. Main Map original extent unknown.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-11 | Project 27400 Devices: observed Smartphone 143662 and editable Device Name via its Overview; no data saved. Project Devices remembered search restored to `AI_QA_TEST_R49_WATCH_1203`, visually reread.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-12 | Smartphone 143662 moved without Archive from `AI_QA_TEST_ROUTE_DEFAULTS_20261119` to `AI_QA_TEST_DEVSET_DEST_20261126`, renamed manually to `AI_QA_TEST_NAM_1204_PROJECT_MOVE`, Active after list reload. KEPT per user; searches restored to Project `AI_QA_TEST_R49_WATCH_1203` and Manage `AI_QA_TEST_NAM20_CAMERA`; no settings changed; audit residue remains.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-14 | Naming Parts: original Project/Subsite / Model / Not Used; temporary Part 3 IMEI/Serial, then Part 2 Not Used saved and reloaded; setting original restored via Save, reload, reread. Unique Device On, Rename On, Unique Map Off and preview Project/Subsite_Model matched original. Audit residue expected; audit not inspected.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-16 | Created Smartphone 143709 `AI_QA_TEST_NAM_1204_BULK1` and 143710 `AI_QA_TEST_NAM_1204_BULK2`, both Active at `AI_QA_TEST_DEVSET_DEST_20261126` after attempted bulk Move/reload. KEPT per user. Save became disabled after destination loaded in two attempts; no successful Move claimed. Search restored and visually verified; no Naming setting changed, audit residue remains.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-17 | Smartphones 143709 and 143710 bulk moved without Archive, Rename Off, to `AI_QA_TEST_ROUTE_DEFAULTS_20261119`; original IDs/names Active after reload; KEPT. Rename restored On and all Naming settings reread after reload. Manage search reset `AI_QA_TEST_NAM20_CAMERA` but reread pending; audit residue expected.
+
+- P-NAM-20261204-17 follow-up: Manage Devices search `AI_QA_TEST_NAM20_CAMERA` verified after reload; page size 25.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-18 | Geofence 57710 temporarily renamed `AI_QA_TEST_NAM_1204_GF_UNIQUE`; duplicate edit attempted under Unique Map On, reload kept unique name. Unique Map restored Off and all settings reread after reload; name restored `AI_QA_TEST_NAM_1204_GF1` and reread after reload; list search restored empty and reread. All fixtures retained; audit residue expected.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-19 | Project 29217 Map Elements > Geofence 57710: saved unique name then restored duplicate `AI_QA_TEST_NAM_1204_GF1` under Unique Map Off; each reread after reload. All fixtures retained; Project Map Elements and Project list search restored empty and reread; audit residue expected.
+
+- 2026-12-04 | build 5.0.0.1250 | P-NAM-20261204-20 | Smartphone 143662 moved without Archive from `AI_QA_TEST_DEVSET_DEST_20261126` to `AI_QA_TEST_ROUTE_DEFAULTS_20261119` with Rename Off / Unique On; same ID and `AI_QA_TEST_NAM_1204_PROJECT_MOVE` Active after reload, retained. Rename restored On; complete Naming baseline reread after reload. Manage search `AI_QA_TEST_NAM20_CAMERA` and Project 29217 Devices search empty reread after reload; audit residue expected.
+
+- 2026-12-05 | Naming P-20261205-02 | QA 5.0.0.1251 | Smartphone 143662 moved without Archive from AI_QA_TEST_ROUTE_DEFAULTS_20261119 to AI_QA_TEST_DEVSET_DEST_20261126 via Team Devices; name AI_QA_TEST_DEVSET_DEST_20261126_Smartphone, Active after reload. KEPT as requested. Team Devices search restored AI_QA_TEST_R49_TRACKER_1203 and reread. No settings changed; audit residue expected, not inspected.
+
+
+- 2026-12-05 | Naming P-20261205-03 | QA 5.0.0.1251 | Smartphone 143662 Team entry: temporary name AI_QA_TEST_NAM_1205_TEAM_EDIT saved and reread, then restored AI_QA_TEST_DEVSET_DEST_20261126_Smartphone and reread after reload. KEPT in AI_QA_TEST_DEVSET_DEST_20261126. Team search restored AI_QA_TEST_R49_TRACKER_1203 and reread; audit residue expected.
+
+
+- 2026-12-05 | Naming P-20261205-04 | QA 5.0.0.1251 | Unique Device On -> Off -> On by Save; baseline reread after reload: On, Rename On, Project/Subsite / Model / Not Used, Unique Map Off. Smartphone 143662 temporarily named AI_QA_TEST_NAM_1204_BULK1 then restored AI_QA_TEST_DEVSET_DEST_20261126_Smartphone; both reread after reload. KEPT; reference 143709 read after restore. Team and Manage searches restored and reread; audit residue expected.
+
+
+- 2026-12-05 | Naming P-20261205-05 | QA 5.0.0.1251 | Smartphone 143662 moved Team entry without Archive from AI_QA_TEST_DEVSET_DEST_20261126 to AI_QA_TEST_ROUTE_DEFAULTS_20261119; original name AI_QA_TEST_DEVSET_DEST_20261126_Smartphone and ID Active after reload. KEPT. Rename On -> Off -> On via Save; full baseline reread after reload. Team search restored AI_QA_TEST_R49_TRACKER_1203 and reread. Audit residue expected.
+
+
+- 2026-12-05 | Naming P-20261205-06 | QA 5.0.0.1251 | KEPT Geofence 57711 AI_QA_TEST_NAM_1205_PROJECT_UNIQUE at AI_QA_TEST_DEVSET_DEST_20261126, Project entry, Unique Map On; ID/name/project reread after reload. Existing 57706–57710 retained. Unique Map restored Off by Save/reload, full baseline reread. Project Map Elements search unchanged empty; audit residue expected.
+
+
+- 2026-12-05 P-NAM-20261205-07: Geofence 57711 Project duplicate-name Edit attempted under Unique Map On; after reload original AI_QA_TEST_NAM_1205_PROJECT_UNIQUE remained. Retained; settings restored; audit not inspected.
+
+- 2026-12-05 P-NAM-20261205-08: created Geofence 57712 AI_QA_TEST_NAM_1205_MAIN_UNIQUE through Main Map toolbar in AI_QA_TEST_DEVSET_DEST_20261126; retained and reread after reload. Settings restored, audit not inspected.
+
+- 2026-12-05 P-NAM-20261205-09: Site 28658 AI_QA_TEST_NAM_1205_SITE; child Subsite 40529 AI_QA_TEST_NAM_1205_SUBSITE; Geofence 57713 AI_QA_TEST_NAM_1204_GF1 at that Subsite. All created for this plan, retained; audit not inspected.
+
+- 2026-12-05 P-NAM-20261205-10: Geofence 57714 AI_QA_TEST_NAM_1205_SUB_UNIQUE created at synthetic Subsite 40529 after duplicate-name attempt under Unique On; retained and reread after reload; settings restored, audit not inspected.
+
+- 2026-12-05 P-NAM-20261205-11: Geofence 57714 temporarily duplicated 57713 name under Unique Off through Subsite Overview; restored AI_QA_TEST_NAM_1205_SUB_UNIQUE and reread after reload. Both retained, audit not inspected.
+
+- 2026-12-05 P-NAM-20261205-12: attempted Geofence 57714 duplicate-name Edit through Subsite under Unique On; original AI_QA_TEST_NAM_1205_SUB_UNIQUE remained after reload. Fixtures retained, settings restored; audit not inspected.
+
+- 2026-12-05 P-NAM-20261205-13: Geofence 57715 AI_QA_TEST_NAM_1204_GF1 created in Subsite 40529 alongside same-name 57713 under Unique Off; both retained and reread after reload, audit not inspected.
+2026-12-05 | NAMCONV P-NAM-20261205-14 | QA build 5.0.0.1251 | KEPT Smartphone 144112 `AI_QA_TEST_NAM_1205_SUB_PHONE`, Fixed Asset ID `AI_QA_TEST_NAM_1205_SUB_FAID`, Subsite 40529. Renamed to `AI_QA_TEST_NAM_1205_SUB_EDIT`, saved and reread after reload; original name restored by Save and reread after reload and in Subsite Devices list. Subsite Devices and Map Elements searches empty; original Map Elements tab restored. No Naming setting changed; audit residue expected, not inspected. No item deleted.
+2026-12-05 | NAMCONV P-NAM-20261205-15 | QA build 5.0.0.1251 | KEPT reference Smartphone 144113 `AI_QA_TEST_NAM_1205_SUB_REF`, Fixed Asset ID `AI_QA_TEST_NAM_1205_SUB_REF_FAID`, Subsite 40529. Subject 144112 duplicate edit was cancelled with Save disabled; after reload both IDs Active with original distinct names. Original Naming baseline reread before probe: Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model, Unique Map Off; no settings changed. Subsite Devices and Map Elements search empty, original Map Elements tab restored. Audit residue expected, not inspected; no item deleted.
+2026-12-05 | NAMCONV P-NAM-20261205-16 | QA build 5.0.0.1251 | Unique Device On changed Off by Save/reload, subject Smartphone 144112 temporarily saved as reference 144113 name; both IDs displayed Active with duplicate name after reload. Subject original `AI_QA_TEST_NAM_1205_SUB_PHONE` restored by Save/reload and reread. Unique Device On restored by Save/reload; Rename On, Parts Project/Subsite / Model / Not Used, preview Project/Subsite_Model and Unique Map Off reread. Both fixtures KEPT, Subsite Devices and Map Elements searches empty, original Map Elements tab restored. Audit residue expected, not inspected.
+2026-12-05 | NAMCONV P-NAM-20261205-17 | QA build 5.0.0.1251 | Site 28658 Devices > Smartphone 144112 saved temporary `AI_QA_TEST_NAM_1205_SITE_EDIT` and reread after reload; original `AI_QA_TEST_NAM_1205_SUB_PHONE` restored by Save/reload and reread. KEPT subject and reference. No Naming setting changed; Site Devices search empty, Manage Sites search `Blank Site 3` restored and reread, Subsite Map Elements search empty and original tab restored. Audit residue expected, not inspected.
+2026-12-05 | NAMCONV P-NAM-20261205-18 | QA build 5.0.0.1251 | Site Devices > Smartphone 144112 duplicate edit matching reference 144113 cancelled with Save disabled. Both Active IDs and original names reread after list reload; both KEPT. No Naming setting or search changed; Site Devices and Subsite Map Elements searches empty and original Map Elements tab restored. Audit not inspected.
+
 - 2026-12-05 21:59 ICT | NAMCONV P-20261205-19 | QA 5.0.0.1251 | Main Map toolbar Edit mode clicked twice; active state not verified, no item edited. Temporary tab closed; initial world view loaded to local view without deliberate pan or zoom. Historical pre-P-09 map extent unknown; restoration unverified. No data or shared setting changed.
 
 - 2026-12-05 22:18 ICT | NAMCONV P-20261205-20 | QA 5.0.0.1251 | Dashboard Smartphone Move without Archive preview only; cancelled without Save, no device or setting changed, no command or notification. Temporary tabs closed; historical Main Map extent unknown.
 
+- 2026-12-05 23:21 ICT | NAMCONV | QA build 5.0.0.1251 | Created Personal Split Screen Dashboard AI_QA_TEST_NAMCONV_DASH_20261205, ID 8558; retained per fixture policy. Widget selection cancelled and Edit Mode cancelled; no widget added. Smartphone creation was rejected before Save and the form was cancelled; no Smartphone created. No notifications sent.
+
+- 2026-12-05 23:25 ICT | NAMCONV | QA build 5.0.0.1251 | Created authorized Smartphone ID 144114 AI_QA_TEST_NAMCONV_DASH_PHONE_20261205, Active in AI_QA_TEST_DEVSET_DEST_20261126; Fixed Asset ID AI_QA_TEST_NAMCONV_DASH_ID_20261205. Added Device Tracker widget for that device to owned Personal Dashboard 8558 and saved. Direct widget Actions Menu > Move Device no-Archive preview selected AI_QA_TEST_NAM_1205_SUBSITE, generated AI_QA_TEST_NAM_1205_SUBSITE_Smartphone. Save rejected by automatic review; cancelled wizard. Device remains at source as last verified before wizard; reread to confirm. Manage Devices search was set back to AI_QA_TEST_NAM20_CAMERA but not independently reread; Dashboard list search was not changed. No notifications or device commands. Audit/history and dashboard/fixture retained.
+
+- 2026-12-05 23:29 ICT | NAMCONV | After cancelled Dashboard Move, Manage Devices reread ID 144114 Active, original AI_QA_TEST_NAMCONV_DASH_PHONE_20261205 at AI_QA_TEST_DEVSET_DEST_20261126. Manage Devices search restored to AI_QA_TEST_NAM20_CAMERA, reloaded and reread. Dashboard 8558 and widget retained; no Move Save, command or notification.
+
+- 2026-12-08 | NAMCONV P05 | QA 5.0.0.1251 | Dashboard 8558 and Smartphone fixture 144114 retained; Archive and no-Archive Move preview cancelled, duplicate name entry cancelled, no Move Save or shared setting change. Naming read Unique Device On, Rename On, Parts Project/Subsite / Model / Not Used, Unique Map On. RESTORED: Map address input cleared to its observed empty value; no reload verification. RESIDUE: Map extent before page finished loading unknown, restoration unverified; fixture persistence after Cancel not reread. No new test records.
+
+- 2026-12-08 | NAMCONV P05 continuation | QA 5.0.0.1251 | Fixture 144114 reread Active with original name at AI_QA_TEST_DEVSET_DEST_20261126 after P05 cancelled Move. Manage Devices search originally empty; searched fixture then cleared, empty reread after reload: RESTORED. No product or shared setting Save.
+
+- 2026-12-08 | P-NAM-20261208-04/05/06 | QA 5.0.0.1251 | Read-only Device Details for Smartphone 144112 via Site and Subsite, Smartphone 144114 via Team and Project, Tracker 142843 via Team; no field input or Save. RESTORED searches and reread after reload: Site list Blank Site 3, Subsite list Blank Subsite, Team Devices AI_QA_TEST_R49_TRACKER_1203, Project list 00 vu, Project Devices empty. No shared setting changed.
+
+- 2026-12-08 | P-NAM-20261208-07 | QA 5.0.0.1251 | Geofence 57714 original AI_QA_TEST_NAM_1205_SUB_UNIQUE; attempted duplicate name AI_QA_TEST_NAM_1204_GF1 twice via Save. RESTORED/UNCHANGED: original name reread after each reload; no successful persisted rename observed. RESIDUE: audit entries not inspected; whether rejected attempts produced audit is unknown. Unique Map On was read earlier in P05 and not changed by this agent.
+
+- 2026-12-08 | P-NAM-20261208-08 | QA 5.0.0.1251 | New Route AI_QA_TEST_NAM_P05_ROUTE_A wizard cancelled before Save; only one point was observed and Next disabled, no record created. Map Elements list search remained empty. RESIDUE: creation-map viewport changed during drawing; original extent not recorded, restoration unverified.
+
 - 2026-12-10 | Note Submitted extension verification | QA 5.1.0.1282 | AI_QA_TEST_NS_1210 created inactive in project 29217 for case 003, reopened, then deleted after user confirmation. Rules returned to 0 of 0. No send.
+
+## 2026-12-12 QA Runner probes (Codex a1..a4, read-only, QA URL, build 5.1.0.1294)
+- Home Page pass 2 probe (a3): Recently Visited gained Map and KML Network Links entries (navigation). RESIDUE, not restorable.
+- Reports Analytics probe (a1): History view switched to Split/Map and Collects to Split, both restored (List, Grid; aria-checked verified).
+- Audit Logs View Page retry probe: Entity Types option briefly set to Broadcast Event Response, restored to All and re-read.
+- Other probes only added View Page audit lines and closed tabs.

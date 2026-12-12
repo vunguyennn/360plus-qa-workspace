@@ -1,0 +1,6 @@
+# QA Runner checkpoint F (2026-12-12, extension tests 161/161)
+Supersedes E. Rules in D/B unchanged. Codex a1..a4 are OUT OF CREDITS since 18:55 ("workspace is out of credits", exit=1, no report). Per standing order they are stopped; resume when Vu refills: just relaunch the last P1s below.
+Merged since E: Team Details p2, Export Project Data p2, Reports Analytics p2, Device Log Archive R5.0 p2, Broadcast Settings p2, Operational Log p2, Home Page p2, Interactive Dashboards R5.0 p2. No hints (nothing merged): Workspace Settings p2, Main Map p2, Push-To-Talk Zello P1 (settings out of scope), Media Player p2 (already hinted).
+To relaunch (P1 failed, no output): a1 audit-logs-view-page-pass3 (inv Audit_Logs_View_Page_Automation_Test_Cases.md, port 9231); a3 sites-grid-pass2b (inv F:\Claude_agy_work\inv1\inventory_sites_grid.md, 9234). Inventory lookup tip: inventories are in F:\Claude_agy_work\inv*/ and F:\Claude_codex_work\{inv2,a2\settings-P0,a4\reports-misc-P0}; verify the file exists before dispatch (empty path = probe fails).
+Next: Sites/Subsite/Team Grid pass 2, KML Network Links, Main Map more, P3 catalog/index.json + packaged xlsx.
+Residue: see Workspace\Test_Data_Ledger.md (Recently Visited gained Map and KML Network Links).
