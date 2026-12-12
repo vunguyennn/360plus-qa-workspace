@@ -73,3 +73,66 @@ Status: implementation and offline checks complete for the shared Project Rules 
 | 025–029 | Keep triggering, recipient selection, assigning, creating tasks, forwarding, email work, and C2 commands manual. The existing generic Open 360 Plus hint in 027 is a text match only. |
 
 No workbook mapping rows were added. Use exact scoped selectors and a reachable target for any new arrow. Any compound step may guide the safe navigation entry while requiring the tester to complete the remaining actions.
+
+## Helper probe 2026-12-12 15:20-15:30 ICT (Codex port 9231, agy port 9232, dedicated Chrome profiles; OBSERVED-BY-HELPER, Claude re-check pending)
+### Probe results 2026-12-12 (helper-observed, Claude re-check pending)
+
+| Case/step | Route | Control | Selector | Unique / visible / enabled | Result |
+|---|---|---|---|---|---|
+| 001–007 s3, 030 s4 | `/aware/projects/project/17240/rules` | Add rule button | `[data-testid="projects-rules-add-rule-to-project-button"]` | 1 / Yes / yes | PROBED |
+| 002–004, 006–007 s4 | `/aware/projects/project/17240/rules` | Rule Name input | `[data-testid="create-new-rule-input-name"]` | 1 / Yes / yes | PROBED |
+| 002–004, 006–007 s5 | `/aware/projects/project/17240/rules` | Details Next (empty Name) | `[data-testid="create-new-rule-button-next-4"]` | 1 / Yes / disabled | PROBED |
+| 008 s1, 030–032 | `/aware/projects/project/17076/rules` | Rules sidebar link | `[data-testid="sidebar-item-link-_aware_projects_project_17076_rules"]` | — / — / — | PROBED |
+| 030–032 | `/aware/projects/project/17076/rules` | Rules search input | `input[data-testid="projects-rules-on-search-mode-input"]` | 1 / Yes / yes | PROBED |
+| 030–032 | `/aware/projects/project/17076/rules` | Column chooser | `button[data-testid="menu-columns-open-button"]` | 1 / Yes / yes | PROBED |
+| 030–032 | `/aware/projects/project/17076/rules` | Rule row | `tr[data-testid="projects-rules-open-rule-action"]` | 1 / Yes / yes | PROBED |
+| 030–032 | `/aware/projects/project/17076/rules` | Row actions (`...`) button | `button[data-testid="projects-rules-open-actions-menu-button"]` | 1 / Yes / yes | PROBED |
+| 030–032 | `/aware/projects/project/17076/rules` | Deactivate / Alert Forward / Delete | `[data-testid="projects-rules-quick-on-activate-0-button"]`, `[data-testid="projects-rules-alert-forward-rules-button"]`, `[data-testid="projects-rules-delete-rule-button"]` | — / — / yes | PROBED |
+| 009 s1 | `/aware/manage/subsites` | Subsites Plural link | `[data-testid="sidebar-item-link-_aware_manage_subsites"]` | — / — / — | PROBED |
+| 009 s1 | `/aware/subsites/subsite/19252/rules` | Rules tab link | `a[data-testid="subsite-detail-link-tab-link"]` | 7 (tabs) / — / — | PROBED |
+| 009 s1 | `/aware/subsites/subsite/19252/rules` | Search input | `input[data-testid="subsite-rules-input-quick-search-control"]` | 1 / Yes / yes | PROBED |
+| 009 s1 | `/aware/subsites/subsite/19252/rules` | Add rules (`+`) button | `button[data-testid="subsite-rules-button-addrulestosubsite"]` | 1 / Yes / yes | PROBED |
+| 009 s1 | `/aware/subsites/subsite/19252/rules` | Empty-state New Rule button | `button[data-testid="no-data-action-button"]` | 1 / Yes / yes | PROBED |
+| 010 s1 | `/aware/manage/*` | Spaces/SRA sidebar item | — | 0 / No / — | NOT REACHABLE — absent from `Manage` sidebar |
+| 011 s1 | `/aware/manage/*` | RF sidebar item | — | 0 / No / — | NOT REACHABLE — absent from `Manage` sidebar |
+| 012–013 s1–2 | `/aware/projects/project/17240/notes` | New Note | `[data-testid="project-detail-note-button-add"]` | 1 / Yes / yes | PROBED |
+| 012–013 s2 | `/aware/projects/project/17240/notes` | Standard | `[data-testid="project-detail-note-button-add-standard"]` | 1 / Yes / yes | PROBED |
+| 014–017 | `/aware/projects/project/17240/notes` | Operational Log | `[data-testid="project-detail-note-button-add-operational-log"]` | 1 / Yes / yes | PROBED |
+| 012–018 | sidebar | Alert Center | `[data-testid="sidebar-item-dropdown-alertCenter"]` | 1 / Yes / no `aria-disabled` | PROBED |
+| 012–019 | sidebar | Info Alerts | `[data-testid="sidebar-item-link-_aware_alerts-center_info-alerts"]` | 1 / Yes / no `aria-disabled` | PROBED |
+| 012–018, 032 s2 | sidebar | Action Alerts | `[data-testid="sidebar-item-link-_aware_alerts-center_action-alerts"]` | 1 / Yes / no `aria-disabled` | PROBED |
+| 012–018 | `/aware/alerts-center/info-alerts`, `/aware/alerts-center/action-alerts` | Search input | `input[placeholder="Search by device, rule name, rule title, trigger, or trigger condition"]` | 1 / Yes / yes | PROBED |
+| 019 s2 | `/aware/alerts-center/info-alerts` | Note Submitted header card | `[data-testid="shared-ts-widget-table-toggle-quick-filter-status-action"]` (text `Note Submitted`) | 10 total (1 text match) / Yes / no `disabled` | PROBED |
+| 020 s1 | `/aware/alerts-center/info-alerts` | Filter button | `[data-testid="alerts-center-toolbar-filter-button"]` | 1 / Yes / yes | PROBED |
+| 020 | `/aware/alerts-center/info-alerts` | Filter drawer | `[data-testid="info-alerts-filter-drawer"]` | 1 / Yes / — | PROBED |
+| 020 | `/aware/alerts-center/info-alerts` | Rule Name Select | `[data-testid="info-alerts-rule-name-filter-select"]` | 1 / Yes / `aria-disabled=false` | PROBED |
+| 020 | `/aware/alerts-center/info-alerts` | Rule Title Select | `[data-testid="info-alerts-rule-title-filter-select"]` | 1 / Yes / `aria-disabled=false` | PROBED |
+| 020 | `/aware/alerts-center/info-alerts` | Rule Subtitle field | — | 0 / No / — | NOT REACHABLE — absent from Info Alerts filter drawer |
+| 020 | `/aware/alerts-center/action-alerts` | Rule Name Select | `[data-testid="action-alerts-rule-name-filter-select"]` | 1 / Yes / `aria-disabled=false` | PROBED |
+| 020 | `/aware/alerts-center/action-alerts` | Rule Title Select | `[data-testid="action-alerts-rule-title-filter-select"]` | 1 / Yes / `aria-disabled=false` | PROBED |
+| 020 | `/aware/alerts-center/action-alerts` | Rule Subtitle field | — | 0 / No / — | NOT REACHABLE — absent from Action Alerts filter drawer |
+| 021, 033 | `/aware/projects/project/17076/*` | Project Activity tab | — | 0 / No / — | NOT REACHABLE — absent from project sidebar, Overview, Details, and Reports |
+| 021–024 | `/aware/projects/project/17076/dashboard` | Overview sidebar link | `[data-testid="sidebar-item-link-_aware_projects_project_17076_dashboard"]` | — / Yes / — | PROBED |
+| 021–024 | `/aware/projects/project/17076/dashboard` | Info Alerts / Action Alerts widgets | `mat-card[data-testid="project-detail-info-alerts-widget"]`, `mat-card[data-testid="project-detail-action-alerts-widget"]` | 1 each / Yes / yes | PROBED |
+| 021–024 | `/aware/projects/project/17076/dashboard` | Live Map / Collects / Insights widgets | `mat-card[data-testid="project-detail-dashboard-live-map-widget-desktop"]`, `[data-testid="latest-collects-card"]`, `[data-testid="project-detail-dashboard-insights-widget"]` | 1 each / Yes / yes | PROBED |
+| 021–024 | `/aware/projects/project/17076/dashboard` | Files widget buttons | `button[data-testid="controls-file-widget-upload-files-button"]`, `button[data-testid="controls-file-widget-search-form-button"]`, `[data-testid="controls-file-widget-on-preview-file-action"]` | — / Yes / — (preview: 36) | PROBED |
+| 021–024 | `/aware/home` | Recent Alerts filter component | `se-alerts-widget-filter[data-testid="recent-alerts-widget-filter"]` | 1 / Yes (after scroll) / yes | PROBED |
+| 021–024 | `/aware/home` | Recent Alerts filter button | `button[data-testid="alerts-widget-filter-trigger"]` | 1 / Yes (after scroll) / yes | PROBED |
+| 022–023 | `/aware/alerts/37882256/479939` | Alert Details title | `h3[data-testid="alerts-detail-title"]` | 1 / Yes / — | PROBED |
+| 022–023 | `/aware/alerts/37882256/479939` | Add Comment toolbar / activity buttons | `button[data-testid="alerts-details-btn-add-comment"]`, `button[data-testid="alert-activity-add-comment-button"]` | 1 each / Yes / yes | PROBED |
+| 022–023 | `/aware/alerts/37882256/479939` | Quick Actions / Comments History | `button[data-testid="main-secondary-toolbar-quick-actions-button"]`, `div[data-testid="alerts-activity-container"]` | 1 each / Yes / yes (button) | PROBED |
+| 022–023 | `/aware/alerts/37882256/479939` | Info Alerts breadcrumb link | `a[data-testid="breadcrumbs-link-/aware/alerts-center/info-alerts"]` | 1 / Yes / yes | PROBED |
+| 021–024 | `/aware/alerts-center/insights-and-kpis` | Insights & KPIs link | `[data-testid="sidebar-item-link-_aware_alerts-center_insights-and-kpis"]` | — / — / — | PROBED |
+| 021–024 | `/aware/alerts-center/insights-and-kpis` | Period & More Actions buttons | `button[aria-label="Previous"]`, `Next`, `Month`, `Quarter`, `Year`, `All`, `More Actions` | 1 each / Yes / yes | PROBED |
+| 021–024 | `/aware/alerts-center/insights-and-kpis` | Chart & Export buttons | `button[aria-label="Line Chart"]`, `Pie Chart`, `Export` | 2 each / Yes / yes | PROBED |
+
+### Discrepancies with `shared_rules.md`
+
+- **Rule Subtitle in alert filter drawers**: `shared_rules.md` lists probing `Rule Name, Rule Title, and Rule Subtitle` in the Alert filter panel (019–020). Both `[data-testid="info-alerts-filter-drawer"]` and the Action Alerts filter drawer contain only `Device Select`, `Rule Name Select`, and `Rule Title Select`; `Rule Subtitle` is absent from both drawers and appears only as an Info Alerts table column.
+- **Activity tab**: `shared_rules.md` references `Activity` (021–024) and `033 Activity item`. No `Activity` tab or sidebar item exists in the project sidebar, `Overview`, `Details`, or `Reports`.
+- **Spaces/SRA and RF**: `shared_rules.md` references `Spaces > Projects` and `009–011 Subsite/SRA/RF entry`. Neither `Spaces/SRA` nor `RF` exists in the `Manage` sidebar (which lists `Devices`, `KML Network Links`, `Live Links`, `Map Elements`, `FEMA IPAWS`, `Users`, `Sites qaweb360plus`, `Subsites Plural`, `Teams Flural`, `Project Plural Singu`).
+- **Insights > Alerts**: `shared_rules.md` refers to `Insights Alerts`. There is no top-level `Insights` sidebar item; it is `Alert Center > Insights & KPIs` (`/aware/alerts-center/insights-and-kpis`), separate from `Reports > Alerts` (`/aware/reports-and-analytics/alerts-report`).
+- **Alert Details**: `shared_rules.md` lists `Alerts details` / `alert-details selection 022–023`. Clicking an Info Alert row navigates to a full page (`/aware/alerts/<id>/<id>`) rather than a modal/drawer, with no Close button (return uses breadcrumb `a[data-testid="breadcrumbs-link-/aware/alerts-center/info-alerts"]`).
+- **Home Recent Alerts filter button**: `shared_rules.md` lists `Home Recent Alerts` as unprobed. On `/aware/home`, the widget sits below the fold (`y: 829` before scroll), its outer `div.card-widget` has no `data-testid`, and its filter uses `se-alerts-widget-filter[data-testid="recent-alerts-widget-filter"]` and `button[data-testid="alerts-widget-filter-trigger"]`.
+- **Project sidebar item list & Overview**: `shared_rules.md` refers to `Project Overview` alongside `Activity`. `Overview` is a project sidebar item (`/dashboard`), not a tab bar, and `sidebar-item-dropdown-_aware_manage_projects` contains 16 items: `Overview`, `Controller`, `Devices`, `Map Elements`, `Alerts`, `Collects`, `Files`, `Notes`, `Warrants`, `Target Plural`, `Dashboards`, `Reports`, `Details`, `Rules`, `Members Plural`, `Offline Maps`.
+- **Empty-state Rules New Rule text**: `shared_rules.md` states `New Rule` is an icon-only button (`projects-rules-add-rule-to-project-button`). On an empty project Rules page (`/aware/projects/project/17240/rules`), `New Rule` text was also displayed; on empty Subsite Rules (`/aware/subsites/subsite/19252/rules`), `button[data-testid="no-data-action-button"]` ("New Rule") is present.
