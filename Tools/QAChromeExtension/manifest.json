@@ -1,13 +1,18 @@
 {
   "manifest_version": 3,
   "name": "360 Plus QA Runner",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "minimum_chrome_version": "122",
   "default_locale": "en",
   "description": "__MSG_extensionDescription__",
   "permissions": ["activeTab", "storage"],
   "host_permissions": ["https://qaweb360plus.360awareqa.com/*"],
-  "action": { "default_title": "360 Plus QA Runner", "default_popup": "popup.html" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "360 Plus QA Runner",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
   "background": { "service_worker": "background.js", "type": "module" },
   "content_scripts": [{ "matches": ["https://qaweb360plus.360awareqa.com/*"], "js": ["i18n.js", "guided-steps.js", "annotation.js", "content.js"] }],
   "commands": {
