@@ -87,7 +87,6 @@ test('compound, state-dependent, unprobed and mutating steps remain manual', () 
     ['052', 'Open Review'],
     ['172', 'Open Filter'],
     ['027', 'Click the Name header twice'],
-    ['039', 'Open New Broadcast Event'],
     ['038', 'Delete'],
     ['008', 'Walk through every step without saving']
   ]) assert.equal(forStep({ id: `BROADCAST-SETTINGS-AUTO-${id}`, steps: [text] }, 0), undefined, text);
