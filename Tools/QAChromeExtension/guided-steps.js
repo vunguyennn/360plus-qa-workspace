@@ -342,6 +342,21 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // Interactive Dashboards controls observed in findings.md.
+  const interactiveDashboardRoute = /^\/aware\/(?:projects\/project\/\d+\/)?dashboards\/dashboard\/\d+\/interactive-dashboard\/?$/;
+  const dashboardControl = selector => ({ visibleOnly: true, targets: [{ selector, within: interactiveDashboardRoute }] });
+  const interactiveDashboardSteps = new Map([
+    ['Click New Dashboard (+)', { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: 'button[aria-label="New Dashboard"]' }] }],
+    ['Open Home', { visibleOnly: true, targets: [{ selector: 'a[data-testid="breadcrumbs-home-link"]', within: interactiveDashboardRoute, outside: /^\/aware\/home\/?$/ }] }],
+    ['Open Scope', dashboardControl('button[data-testid="scope-selector-trigger-button"]')],
+    ['Open Time', dashboardControl('button[data-testid="time-context-filter-trigger-button"]')],
+    ['Open Locations', dashboardControl('button[data-testid="locations-filter-trigger-button"]')],
+    ['Open View', dashboardControl('button[data-testid="interactive-dashboard-saved-view-trigger-button"]')],
+    ["Open the project's Dashboards", { visibleOnly: true, targets: [{ selector: 'a[data-testid^="sidebar-item-link-_aware_projects_project_"][data-testid$="_dashboards"]', within: /^\/aware\/projects\/project\/\d+(?:\/|$)/, outside: /^\/aware\/projects\/project\/\d+\/dashboards\/?$/ }] }],
+    ['Open Dashboards list', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }],
+    ['Open Dashboards', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
+  ]);
+
   // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
   const siteDetailsSteps = new Map([
     ...[['Devices', 'devices'], ['Subsites', 'subsites'], ['AD Groups', 'ad_groups'], ['Members', 'security']].map(([label, route]) => [
@@ -594,6 +609,8 @@
     if (broadcastStep) return broadcastStep;
     const projectWorkbookStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectWorkbookSteps.get(instruction);
     if (projectWorkbookStep) return projectWorkbookStep;
+    const interactiveDashboardStep = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardSteps.get(instruction);
+    if (interactiveDashboardStep) return interactiveDashboardStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
