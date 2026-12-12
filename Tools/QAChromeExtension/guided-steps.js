@@ -360,6 +360,13 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // Archive Device Log controls observed in findings.md.
+  const archiveDeviceLogSteps = new Map([
+    ['Open Filter', { path: '/aware/devices/device/:id/log', visibleOnly: true, targets: [{ selector: 'button', exactName: '1 filter applied' }] }],
+    ['Open the device Log', { path: '/aware/devices/device/:id/overview', visibleOnly: true, targets: [{ selector: 'a[data-testid="device-overview-tab-link"]', exactName: 'Log' }] }],
+    ['Open Record Management', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_reports-and-analytics_record-management"]', within: awarePath, outside: /^\/aware\/reports-and-analytics\/record-management\/?$/ }] }]
+  ]);
+
   const portalGlobalSettingsSteps = new Map([
     ['Open the workspace Map', { visibleOnly: true, targets: [{
       selector: 'a[data-testid="sidebar-item-link-_aware_map"]', within: awarePath, outside: mapPath
@@ -686,6 +693,8 @@
     if (configured && instruction === normalize(entry.instruction)) return configured;
     const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
     if (mapCesiumBookmarksStep) return mapCesiumBookmarksStep;
+    const archiveDeviceLogStep = item?.id?.startsWith('ARCHIVE-DEVICE-LOG-AUTO-') && archiveDeviceLogSteps.get(instruction);
+    if (archiveDeviceLogStep) return archiveDeviceLogStep;
     const portalGlobalSettingsStep = item?.id?.startsWith('PORTAL-AUTO-') && portalGlobalSettingsSteps.get(instruction);
     if (portalGlobalSettingsStep) return portalGlobalSettingsStep;
     const operationalLogStep = item?.id?.startsWith('OPERATIONAL-LOG-AUTO-') && operationalLogSteps.get(instruction);
