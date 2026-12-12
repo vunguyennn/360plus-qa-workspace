@@ -176,3 +176,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-10 | Guided Steps 0.4.15 case 002 smoke | QA Avatar > About: 5.1.0.1282 | Project search, Rules and Note Templates
 
 - 2026-12-12 | QA Runner catalog pilot | QA Avatar > About: 5.1.0.1294 | Manage > Devices
+
+- 2026-12-12 13:31 ICT | QA Runner Manage Devices Guided Steps rollout | QA Avatar > About: 5.1.0.1294 | Manage > Devices
