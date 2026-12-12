@@ -423,6 +423,23 @@
       targets: [{ selector: '[data-testid="subsite-list-button-new-subsite"]' }] }]
   ]);
 
+  // Subsite Details controls observed in findings.md.
+  const subsiteDetailsSteps = new Map([
+    ['Navigate to Spaces > Subsites.', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_manage_subsites"]', within: awarePath,
+      outside: /^\/aware\/manage\/subsites\/?$/
+    }] }],
+    ...[['Devices', 'devices', 'Devices'], ['Map Elements', 'map-elements', 'Map Elements'],
+      ['Rules', 'rules', 'Rules'], ['Dashboards', 'dashboards', 'Dashboards'],
+      ['AD Groups', 'ad_groups', 'AD Groups'], ['Members', 'security', 'Members Plural']].map(([label, route, name]) => [
+      'Select the ' + label + ' tab.', { visibleOnly: true, targets: [{
+        selector: '[data-testid="subsite-detail-link-tab-link"]', exactName: name,
+        within: /^\/aware\/subsites\/subsite\/\d+\/overview\/?$/,
+        outside: new RegExp('^/aware/subsites/subsite/\\d+/' + route + '/?$')
+      }] }
+    ])
+  ]);
+
   // Export Project Data row action observed on the Projects list in findings.md.
   const exportProjectDataSteps = new Map([
     ['Open Projects list > row Quick Actions', {
@@ -727,6 +744,8 @@
     if (alsetStep) return alsetStep;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
+    const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
+    if (subsiteDetailsStep) return subsiteDetailsStep;
     const teamGridStep = item?.id?.startsWith('TEAM-AUTO-') && teamGridSteps.get(instruction);
     if (teamGridStep) return teamGridStep;
     const sitesStep = sitesSteps.get(instruction);
