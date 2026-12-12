@@ -380,6 +380,16 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // Shell / Help / Search / Dashboards controls observed in findings.md.
+  const shellSteps = new Map([
+    ['Open Home', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_home"]', within: awarePath, outside: /^\/aware\/home\/?$/ }] }],
+    ['Open Dashboards', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: awarePath, outside: /^\/aware\/dashboards-list\/?$/ }] }],
+    ['Open Map', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_map"]', within: awarePath, outside: /^\/aware\/map\/?$/ }] }],
+    ['Open the main menu', { path: '/aware/home', visibleOnly: true, targets: [{ selector: '[data-testid="primary-toolbar-toggle-compact-sidebar-button"]', name: /^Expand$/i }] }],
+    ['Open dialog', { path: '/aware/manage/users', visibleOnly: true, targets: [{ selector: '[data-testid="manage-user-list-reset-pass-word-button"]' }] }],
+    ['Open device quick actions', { path: '/aware/dashboards/dashboard/:id/split-view', visibleOnly: true, targets: [{ selector: '[data-testid="map-devices-device-actions-menu-button"]' }] }]
+  ]);
+
   // Archive Device Log controls observed in findings.md.
   const archiveDeviceLogSteps = new Map([
     ['Open Filter', { path: '/aware/devices/device/:id/log', visibleOnly: true, targets: [{ selector: 'button', exactName: '1 filter applied' }] }],
@@ -789,6 +799,8 @@
     if (mediaStep) return mediaStep;
     const pushToTalkStep = item?.id?.startsWith('PTT-AUTO-') && pushToTalkSteps.get(instruction);
     if (pushToTalkStep) return pushToTalkStep;
+    const shellStep = item?.id?.startsWith('SHELL-UI-AUTO-') && shellSteps.get(instruction);
+    if (shellStep) return shellStep;
     const routeEnhancementsStep = item?.id?.startsWith('ROUTE-ENH-AUTO-') && routeEnhancementsSteps.get(instruction);
     if (routeEnhancementsStep) return routeEnhancementsStep;
     const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
