@@ -801,6 +801,14 @@
     ['Click the "Previous 30 Days" date chip.', { path: '/aware/reports-and-analytics/record-management', visibleOnly: true, targets: [{ selector: '[data-testid="controls-collect-date-range-previous30-days-action"]' }] }]
   ]);
 
+  const homePageSteps = new Map([
+    ['Click top-right "Customize" button.', { path: '/aware/home', visibleOnly: true, targets: [{ selector: 'button[aria-label="Customize Dashboard"]' }] }],
+    ['Click top-right "..." icon on "Snapshot" widget.', { path: '/aware/home', visibleOnly: true, targets: [{ selector: 'button[aria-label="Show/Hide Options"]' }] }],
+    ...['Click "Home" icon/tab on Left Navigation Rail.', 'Click "Home" in Left Navigation Rail.', 'Click "Home" to return.'].map(text => [text, {
+      visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_home"]', within: awarePath, outside: /^\/aware\/home\/?$/ }]
+    }])
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
@@ -808,6 +816,8 @@
     if (configured && instruction === normalize(entry.instruction)) return configured;
     const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
     if (mainMapStep) return mainMapStep;
+    const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
+    if (homePageStep) return homePageStep;
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
     if (mediaStep) return mediaStep;
     const pushToTalkStep = item?.id?.startsWith('PTT-AUTO-') && pushToTalkSteps.get(instruction);
