@@ -1021,6 +1021,14 @@
     if (navStep) return navStep;
     const reportsAnalyticsStep = item?.id?.startsWith('REPORTS-ANALYTICS-AUTO-') && reportsAnalyticsSteps.get(instruction);
     if (reportsAnalyticsStep) return reportsAnalyticsStep;
+    if (['REPORTS-ANALYTICS-AUTO-014', 'REPORTS-ANALYTICS-AUTO-015'].includes(item?.id) && instruction === 'Open the Split View tab') {
+      return { path: '/aware/reports-and-analytics/history-in-report', visibleOnly: true,
+        targets: [{ selector: 'button[role="radio"]:has(span[transloco="collects.txtSplit"])' }] };
+    }
+    if (item?.id === 'REPORTS-ANALYTICS-AUTO-028' && instruction === 'Open History map') {
+      return { path: '/aware/reports-and-analytics/history-in-report', visibleOnly: true,
+        targets: [{ selector: 'button[role="radio"]:has(span[transloco="collects.txtMap"])' }] };
+    }
     const subsiteGridStep = item?.id?.startsWith('SUBSITE-AUTO-') && subsiteGridSteps.get(instruction);
     if (subsiteGridStep) return subsiteGridStep;
     const alsetStep = item?.id?.startsWith('TC-ALSET-') && alsetSteps.get(instruction);
