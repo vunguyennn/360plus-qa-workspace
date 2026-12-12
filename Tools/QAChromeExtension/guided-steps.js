@@ -326,7 +326,9 @@
   const operationalLogSteps = new Map([
     ['Open New Note', operationalLogControl('button[data-testid="project-detail-note-button-add"]')],
     ['Open Show/Hide Columns', operationalLogControl('button[data-testid="menu-columns-open-button"]')],
-    ['Open the Log tab', operationalLogControl('[data-testid="project-operational-log-log-tab"]')]
+    ['Open the Log tab', operationalLogControl('[data-testid="project-operational-log-log-tab"]')],
+    ['Open the device filter', operationalLogControl('[data-testid="custom-select-input-trigger"]')],
+    ['Open Revisions', operationalLogControl('[data-testid="project-operational-log-entry-revisions"]')]
   ]);
 
   // Sites Grid targets probed on QA (sites_findings.md).

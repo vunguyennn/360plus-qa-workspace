@@ -42,8 +42,8 @@ test('operational log controls resolve only when present on a project Notes rout
 test('unreachable, compound, ambiguous and mutating steps stay manual', () => {
   for (const instruction of [
     'Open AI_QA_TEST_OL_Base (Operational Log with three entries, one with two collects)',
-    'Click New Note > Operational Log', 'Reopen', 'Open the device filter',
-    'Open Revisions', 'Open an entry and Revisions', 'Open Filter > Creator in Dark Mode',
+    'Click New Note > Operational Log', 'Reopen',
+    'Open an entry and Revisions', 'Open Filter > Creator in Dark Mode',
     'Open Filter > Creator', 'Save', 'Enter a note', 'Edit and save'
   ]) assert.equal(forStep({ id: 'OPERATIONAL-LOG-AUTO-023', steps: [instruction] }, 0), undefined, instruction);
 });
