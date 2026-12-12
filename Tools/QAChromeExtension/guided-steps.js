@@ -555,6 +555,33 @@
     ['Open items-per-page.', teamsPageSize]
   ]);
 
+  // Map Annotate Pen controls observed in findings.md.
+  const projectControllerPath = /^\/aware\/projects\/project\/\d+\/controller\/?$/;
+  const mapElementsPath = /^\/aware\/manage\/map-elements\/?$/;
+  const mapAnnotatePenSteps = new Map([
+    ['Open Controller > Annotations', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[title="Annotate"]', within: projectControllerPath },
+        {
+          selector: '[data-testid^="sidebar-item-link-_aware_projects_project_"][data-testid$="_controller"]',
+          within: projectPath, outside: projectControllerPath
+        }
+      ]
+    }],
+    ['Open Manage > Map Elements', {
+      visibleOnly: true,
+      targets: [
+        { selector: '[data-testid="sidebar-item-link-_aware_manage_map-elements"]', within: awarePath, outside: mapElementsPath },
+        { selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: mapElementsPath }
+      ]
+    }],
+    ['Open the annotation details', {
+      path: '/aware/manage/map-elements', visibleOnly: true,
+      targets: [{ selector: '[data-testid="map-element-list-area-name-cell"]', firstVisible: true }]
+    }]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -674,6 +701,8 @@
     if (projectWorkbookStep) return projectWorkbookStep;
     const interactiveDashboardStep = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardSteps.get(instruction);
     if (interactiveDashboardStep) return interactiveDashboardStep;
+    const mapAnnotatePenStep = item?.id?.startsWith('PEN-ANNOTATE-AUTO-') && mapAnnotatePenSteps.get(instruction);
+    if (mapAnnotatePenStep) return mapAnnotatePenStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
