@@ -440,6 +440,50 @@
     ['Navigate to last page.', subsiteGridControl('[data-testid="paginator-last"]')]
   ]);
 
+  // Team Grid targets probed on QA (findings.md); scoped to TEAM-AUTO-* cases.
+  const teamsListPath = '/aware/manage/teams';
+  const teamsRoute = /^\/aware\/manage\/teams(?:\/|$)/;
+  const openTeamsNav = {
+    visibleOnly: true,
+    targets: [
+      { selector: '[data-testid="sidebar-item-link-_aware_manage_teams"]', within: awarePath, outside: teamsRoute },
+      { selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: teamsRoute },
+      expandRail(teamsRoute)
+    ]
+  };
+  const teamsControl = (selector, extra = {}) => ({
+    path: teamsListPath,
+    visibleOnly: true,
+    targets: [{ selector, ...extra }]
+  });
+  const teamsColumnMenu = teamsControl('[data-testid="menu-columns-open-button"]');
+  const teamsCreateButton = teamsControl('[data-testid="manage-teams-list-toolbar-add-team-button"]');
+  const teamsFilterButton = teamsControl('[data-testid="main-layout-filter-button"]');
+  const teamsLastPage = teamsControl('[data-testid="paginator-last"]');
+  const teamsPageSize = teamsControl('[data-testid="paginator-page-size-trigger"]');
+  const teamGridSteps = new Map([
+    ['Navigate to Spaces > Team Plural.', openTeamsNav],
+    ['Open Team Plural.', openTeamsNav],
+    ['Open the column menu.', teamsColumnMenu],
+    ['Open Show/Hide Columns.', teamsColumnMenu],
+    ['Click the Show/Hide Columns button.', teamsColumnMenu],
+    ['Open the New Team Singular dialog.', teamsCreateButton],
+    ['Click Create and wait for the New Team Singular dialog.', teamsCreateButton],
+    ['Click the Create button and wait for the New Team Singular dialog.', teamsCreateButton],
+    ['Click Cancel and wait for the dialog to close.', teamsControl('[data-testid="teams-create-team-back-navigate-button"]')],
+    ['Open Filter.', teamsFilterButton],
+    ['Reopen Filter.', teamsFilterButton],
+    ['Close the panel.', teamsFilterButton],
+    ['From no-results state, click Clear or Clear All.', teamsControl('[data-testid="manage-teams-list-no-results-clear-filters-button"]')],
+    ['Open Quick Actions.', teamsControl('[data-testid="manage-teams-list-row-actions-button"]', { firstVisible: true })],
+    ['Open the menu.', teamsControl('[data-testid="main-layout-quick-actions-button"]')],
+    ['Navigate to next page.', teamsControl('[data-testid="paginator-next"]')],
+    ['Navigate to last page.', teamsLastPage],
+    ['Navigate to the last page.', teamsLastPage],
+    ['Open Items per page.', teamsPageSize],
+    ['Open items-per-page.', teamsPageSize]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -540,6 +584,8 @@
     if (alsetStep) return alsetStep;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
+    const teamGridStep = item?.id?.startsWith('TEAM-AUTO-') && teamGridSteps.get(instruction);
+    if (teamGridStep) return teamGridStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
     const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') && exportProjectDataSteps.get(instruction);
