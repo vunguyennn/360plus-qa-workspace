@@ -570,6 +570,40 @@
     ['Open Role in a workspace with a custom role.', teamDeepRoles],
     ['Open Role in a workspace with custom roles.', teamDeepRoles]
   ]);
+  // Team Details pass 3: single controls observed in findings.md, route scoped, no record ids. Checked after teamDeepSteps.
+  const teamPass3Control = (area, selector, extra = {}) => ({
+    path: '/aware/teams/team/:id/' + area, visibleOnly: true, targets: [{ selector, ...extra }]
+  });
+  const teamPass3Dialog = (selector, extra = {}) => ({
+    visibleOnly: true, targets: [{ selector, within: /^\/aware\/teams\/team\/\d+\/devices\/?$/, ...extra }]
+  });
+  const teamPass3Card = label => teamPass3Control('devices', 'div[data-testid="aware-device-list-quick-filter-card"]',
+    { name: new RegExp('^\\d[\\d,]*\\s+' + label + '$', 'i') });
+  const teamPass3Steps = new Map([
+    ...['Click the plus button.', 'Click the blue plus button.'].map(text => [text,
+      teamPass3Control('devices', 'button[data-testid="aware-device-list-create-device-menu-button"]')]),
+    ['Click Filter.', teamPass3Control('devices', 'button[data-testid="aware-device-list-filter-toggle-button"]')],
+    ...[['Click All Devices.', 'All Devices'], ['Click Cameras.', 'Cameras'], ['Click Smartphones.', 'Smartphones'],
+      ['Click Smartwatches.', 'Smartwatches'], ['Click Trackers.', 'Trackers']].map(([text, label]) => [text, teamPass3Card(label)]),
+    ['Open Reports.', teamPass3Control('devices', '[data-testid="aware-device-list-reports-menu-menu-button"]')],
+    ...['Select Move Device.', 'Open Move Device.'].map(text => [text,
+      teamPass3Control('devices', '[data-testid="aware-device-list-move-device-or-map-button"]')]),
+    ...['History', 'Stops', 'Events', 'Alerts', 'Logs', 'Location Based Services', 'Live Links'].map(label => ['Select ' + label + '.',
+      teamPass3Control('devices', '[data-testid="aware-device-list-open-device-report-in-new-tab-button"]',
+        { name: new RegExp('(?:^|\\s)' + label + '$', 'i') })]),
+    ['Open the Frequency dropdown.', teamPass3Dialog('mat-select[data-testid="manage-dialogs-forward-device-frequency-select"]')],
+    ['Open the Format dropdown.', teamPass3Dialog('mat-select[data-testid="manage-dialogs-forward-device-format-select"]')],
+    ['Open the Device Forward Template dropdown.', teamPass3Dialog('mat-select[data-testid="manage-dialogs-forward-device-mat-select"]')],
+    ...[1, 2, 3, 4, 5].flatMap(n => ['Click the Forward ' + n + ' tab.', 'Open Forward ' + n + '.'].map(text => [text,
+      teamPass3Dialog('mat-dialog-container [role="tab"]', { exactName: 'Forward ' + n })])),
+    ...['Remote Server', 'Web Service', 'XML', 'JSON', 'CSV', 'Cursor on Target TAK', 'Every Fix', '10 Seconds', '30 Seconds',
+      '1 Minute', '5 Minutes', '10 Minutes', '30 Minutes', '1 Hour', '8 Hours', '1 Day', '1 Week'].map(label => ['Select ' + label + '.',
+      teamPass3Dialog('mat-option', { exactName: label })]),
+    ['Click New Project.', teamPass3Control('projects', 'button[data-testid="project-list-toolbar-create-project-button"]')],
+    ['Click Add User.', teamPass3Control('security', 'button[data-testid="teams-team-detail-security-on-add-user-button"]')],
+    ...['Click Spaces in the breadcrumb.', 'Click the configured plural breadcrumb segment.'].map(text => [text, { visibleOnly: true,
+      targets: [{ selector: 'a[data-testid="breadcrumbs-link-/aware/manage/teams"]', within: /^\/aware\/teams\/team\/\d+(?:\/|$)/ }] }])
+  ]);
   const teamWatchAppName = teamPass2Control('devices', 'mat-dialog-container mat-select[formcontrolname="phoneAppInvite"]');
 
   // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
@@ -1183,6 +1217,8 @@
     if (teamPass2Step && !(instruction === 'Select Innova PR500/510.' && index !== 5)) return teamPass2Step;
     const teamDeepStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDeepSteps.get(instruction);
     if (teamDeepStep) return teamDeepStep;
+    const teamPass3Step = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamPass3Steps.get(instruction);
+    if (teamPass3Step) return teamPass3Step;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
     const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
