@@ -272,6 +272,25 @@
     }]
   ]);
 
+  // Workspace Settings workbook controls observed in findings.md.
+  const workspaceControl = (path, id) => ({ path, visibleOnly: true, targets: [{ selector: `[data-testid="${id}"]` }] });
+  const workspaceNav = (id, destination) => ({ visibleOnly: true, targets: [{
+    selector: `[data-testid="${id}"]`, within: awarePath, outside: destination
+  }] });
+  const workspaceSettingsSteps = new Map([
+    ['Open Settings > General', workspaceNav('sidebar-item-link-_aware_workspace-settings_general', /^\/aware\/workspace-settings\/general\/?$/)],
+    ['Open Date Format', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-date-format-select')],
+    ['Open Report Subscriptions start time', workspaceControl('/aware/reports-and-analytics/report-subscriptions', 'report-subscription-start-time-select')],
+    ['Open Settings > Security Policies > Security Roles', workspaceControl('/aware/workspace-settings/security-policies', 'workspace-settings-security-policies-security-roles-link')],
+    ['Open Settings > Access Control', workspaceControl('/aware/workspace-settings/security-policies', 'workspace-settings-security-policies-access-control-link')],
+    ['Open Settings > Data Retention > Files', workspaceControl('/aware/workspace-settings/security-policies', 'workspace-settings-security-policies-data-retention-link')],
+    ['Open History report', workspaceNav('sidebar-item-link-_aware_reports-and-analytics_history-in-report', /^\/aware\/reports-and-analytics\/history-in-report\/?$/)],
+    ['Open Settings > 3rd Party Integrations', workspaceNav('sidebar-item-link-_aware_workspace-settings_3rd-party-integrations', /^\/aware\/workspace-settings\/3rd-party-integrations\/?$/)],
+    ['Open Settings > Templates', workspaceNav('sidebar-item-link-_aware_workspace-settings_templates', /^\/aware\/workspace-settings\/templates(?:\/|$)/)],
+    ['Open Device Forwards tab', workspaceControl('/aware/workspace-settings/templates', 'workspace-settings-templates-device-forward-link')],
+    ['Open Home Screen', workspaceControl('/aware/workspace-settings/templates', 'workspace-settings-templates-home-screen-link')]
+  ]);
+
   // Sites Grid targets probed on QA (sites_findings.md).
   const sitesListPath = '/aware/manage/sites';
   const sitesRoute = /^\/aware\/manage\/sites(?:\/|$)/;
@@ -422,6 +441,8 @@
       const [path, kind, value] = shared;
       return configuredStep({ instruction, path, target: { kind, value } });
     }
+    const workspaceStep = item?.id?.startsWith('WORKSPACE-SETTINGS-AUTO-') && workspaceSettingsSteps.get(instruction);
+    if (workspaceStep) return workspaceStep;
     const navStep = navSteps.get(instruction);
     if (navStep) return navStep;
     const subsiteGridStep = item?.id?.startsWith('SUBSITE-AUTO-') && subsiteGridSteps.get(instruction);
