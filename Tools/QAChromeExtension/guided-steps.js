@@ -445,6 +445,17 @@
     ['Open items-per-page.', sitesControl('[data-testid="paginator-page-size-trigger"]')],
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
+  // Pass 2c Sites Grid hints (route-scoped, SITE-AUTO- only; selectors from the offline DOM probe, no record ids).
+  const sitesPass2cSteps = new Map([
+    ['Click the Create button.', sitesControl('[data-testid="site-list-button-add-site-mini"]')],
+    ['Click Filter.', sitesFilterButton],
+    ['Click the Home breadcrumb link.', sitesControl('[data-testid="breadcrumbs-home-link"]')],
+    ['Click the header select-all checkbox.', sitesControl('[data-testid="site-list-checkbox-select-all"]')],
+    ['Click Cancel.', { path: sitesListPath, visibleOnly: true, targets: [
+      { selector: '[data-testid="create-site-button-cancel"]' },
+      { selector: '[data-testid="menu-columns-cancel-button"]' }
+    ] }]
+  ]);
 
   const kmlNetworkLinksSteps = new Map([
     ['Click 1 filter applied to collapse Filters; click it again.', { path: '/aware/manage/kml-network-links', visibleOnly: true, targets: [{ selector: 'button[data-testid="main-layout-filter-button"]' }] }],
@@ -1229,6 +1240,8 @@
     if (teamGridStep) return teamGridStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
+    const sitesPass2cStep = item?.id?.startsWith('SITE-AUTO-') && sitesPass2cSteps.get(instruction);
+    if (sitesPass2cStep) return sitesPass2cStep;
     const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') &&
       (instruction !== 'Open Device Filters' || item.id === 'EXPORT-PROJECT-DATA-AUTO-015') && exportProjectDataSteps.get(instruction);
     if (exportProjectDataStep) return exportProjectDataStep;
