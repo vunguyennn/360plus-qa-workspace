@@ -800,6 +800,21 @@
     }]
   ]);
 
+  // Broadcast Events R5.0 workbook (TC-BROADCAST-EVENTS-NNN, a different gate from the older BROADCAST-EVENTS-AUTO-).
+  // Only steps PROBED in findings.md with one unambiguous control. Row-specific, date-range, activity, wizard-step,
+  // typing, save/send and judging steps stay without a hint.
+  const broadcastEventsR50Steps = new Map([
+    ['Click "Alert Center" in the application navigation.', btplSteps.get('Click "Alert Center" in the application navigation.')],
+    ['Open Alert Center > Broadcast Events', auditBroadcastSteps.get('Open Alert Center > Broadcast Events')],
+    ['Click New Broadcast Event (+)', broadcastControl('[data-testid="broadcast-list-new-button"]')],
+    ['Open New Broadcast Event', broadcastControl('[data-testid="broadcast-list-new-button"]')],
+    ['Open Filter', broadcastControl('[data-testid="alerts-center-toolbar-filter-button"]')],
+    ...['Open Broadcast Template', 'Open the template selection'].map(text => [text,
+      broadcastControl('[data-testid="settings-broadcast-event-dialog-details-broadcast-template-select"]')]),
+    ...['Open History', 'Open the History'].map(text => [text,
+      broadcastControl('[data-testid="broadcast-events-row-view-history-button"]')])
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -996,6 +1011,8 @@
     if (auditLogsViewPageStep) return auditLogsViewPageStep;
     const btplStep = item?.id?.startsWith('TC-BTPL-') && btplSteps.get(instruction);
     if (btplStep) return btplStep;
+    const broadcastEventsR50Step = item?.id?.startsWith('TC-BROADCAST-EVENTS-') && broadcastEventsR50Steps.get(instruction);
+    if (broadcastEventsR50Step) return broadcastEventsR50Step;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
