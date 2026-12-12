@@ -1261,6 +1261,13 @@
     ['Click the date/time value inside To*', ['/aware/playback-mode', 'input[aria-label="To"]']]
   ]);
 
+  const siteDetailsPass3Steps = new Map([
+    ['Open New Camera.', { path: '/aware/sites/site/:id/devices', visibleOnly: true, targets: [{ selector: '[data-testid="aware-device-list-on-add-device-button"]', exactName: 'Camera' }] }],
+    ['Open Marker Icon.', { path: '/aware/sites/site/:id/devices', visibleOnly: true, targets: [{ selector: '[data-testid="marker-picker-select"]' }] }],
+    ['Open Role.', { path: '/aware/sites/site/:id/ad_groups', visibleOnly: true, targets: [{ selector: '[data-testid="assigned-user-role-select"]' }] }],
+    ['Open Filters.', { path: '/aware/sites/site/:id/devices', visibleOnly: true, targets: [{ selector: '[data-testid="aware-device-list-filter-toggle-button"]' }] }]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
@@ -1362,6 +1369,10 @@
     if (teamPass3Step) return teamPass3Step;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
+    const siteDetailsPass3Step = item?.id?.startsWith('SITE-DETAILS-AUTO-') &&
+      !(item.id === 'SITE-DETAILS-AUTO-085' && instruction === 'Open New Camera.') &&
+      !(item.id === 'SITE-DETAILS-AUTO-545' && instruction === 'Open Role.') && siteDetailsPass3Steps.get(instruction);
+    if (siteDetailsPass3Step) return siteDetailsPass3Step;
     const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
     if (subsiteDetailsStep) return subsiteDetailsStep;
     const subsiteDetailsPass3Step = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsPass3Steps.get(instruction);
