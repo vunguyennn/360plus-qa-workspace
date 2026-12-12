@@ -846,6 +846,16 @@
     ['All Files', projectWorkbookControl('targets', '[role="tab"]', { exactName: 'All Files' })]
   ]);
 
+  // Projects pass 2c: project sidebar links probed in findings.md (Warrants, Targets); arrow only inside a project, hidden on the destination route.
+  const projectPass2cNav = area => ({ visibleOnly: true, targets: [{
+    selector: `a[data-testid^="sidebar-item-link-_aware_projects_project_"][data-testid$="_${area}"]`,
+    within: project17240, outside: new RegExp(`^/aware/projects/project/\\d+/${area}/?$`)
+  }] });
+  const projectsPass2cSteps = new Map([
+    ['Open Spaces > Projects > AI_QA_TEST project > Warrants', projectPass2cNav('warrants')],
+    ['Open Spaces > Projects > AI_QA_TEST project > Targets', projectPass2cNav('targets')]
+  ]);
+
   // Subsite grid targets observed in findings.md; scoped to this workbook.
   const subsiteGridControl = selector => ({ path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector }] });
   const subsiteGridNavigation = { visibleOnly: true, targets: [{
@@ -1276,6 +1286,8 @@
     if (broadcastSettingsStep) return broadcastSettingsStep;
     const projectWorkbookStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectWorkbookSteps.get(instruction);
     if (projectWorkbookStep) return projectWorkbookStep;
+    const projectsPass2cStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectsPass2cSteps.get(instruction);
+    if (projectsPass2cStep) return projectsPass2cStep;
     const interactiveDashboardStep = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardSteps.get(instruction);
     if (interactiveDashboardStep) return interactiveDashboardStep;
     const interactiveDashboardWorkbookStep = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardWorkbookSteps.get(instruction);

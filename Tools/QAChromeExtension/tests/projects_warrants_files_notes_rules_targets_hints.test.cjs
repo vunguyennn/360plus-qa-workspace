@@ -64,9 +64,7 @@ test('probed navigation links hide when absent or already at destination', () =>
 
 test('unreachable, project-specific, trigger and manual steps stay without new hints', () => {
   for (const text of [
-    'Open Spaces > Projects > AI_QA_TEST project > Warrants',
     'Open Spaces > Projects > AI_QA_TEST project > Files',
-    'Open Spaces > Projects > AI_QA_TEST project > Targets',
     'New POI proximity rule', 'Open Proximity Radius', 'Open Replicate Rule',
     'More menu or toolbar > Tags', 'Add from Collects', 'Upload New Collect',
     'New File Template', 'Preview', 'Save', 'Set End date in the past',
