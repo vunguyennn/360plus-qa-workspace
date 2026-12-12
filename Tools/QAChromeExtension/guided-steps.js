@@ -582,6 +582,28 @@
     }]
   ]);
 
+  // Audit Logs & Broadcast Events navigation controls observed in findings.md.
+  const recordManagementPath = /^\/aware\/reports-and-analytics\/record-management\/?$/;
+  const broadcastEventsListPath = /^\/aware\/alerts-center\/broadcast-events\/list\/?$/;
+  const auditBroadcastSteps = new Map([
+    ['Open Reports > Audit Logs > Record Management', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="sidebar-item-link-_aware_reports-and-analytics_record-management"]', within: awarePath, outside: recordManagementPath },
+        { selector: 'div[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath, outside: recordManagementPath },
+        expandRail(recordManagementPath)
+      ]
+    }],
+    ['Open Alert Center > Broadcast Events', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="sidebar-item-link-_aware_alerts-center_broadcast-events_list"]', within: awarePath, outside: broadcastEventsListPath },
+        { selector: 'div[data-testid="sidebar-item-dropdown-alertCenter"]', within: awarePath, outside: broadcastEventsListPath },
+        expandRail(broadcastEventsListPath)
+      ]
+    }]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -703,6 +725,8 @@
     if (interactiveDashboardStep) return interactiveDashboardStep;
     const mapAnnotatePenStep = item?.id?.startsWith('PEN-ANNOTATE-AUTO-') && mapAnnotatePenSteps.get(instruction);
     if (mapAnnotatePenStep) return mapAnnotatePenStep;
+    const auditBroadcastStep = item?.id?.startsWith('AUDIT-BROADCAST-AUTO-') && auditBroadcastSteps.get(instruction);
+    if (auditBroadcastStep) return auditBroadcastStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
