@@ -1216,6 +1216,13 @@
       'OpenStreetMap Light Gray', 'OpenStreetMap Standard'].map(name => [`Select ${name}`, mainMapBasemapOption(name)])
   ]);
 
+  const manageDevicesPass3Steps = new Map([
+    ['Open device Config', { path: '/aware/devices/device/:id/overview', visibleOnly: true,
+      targets: [{ selector: 'a[data-testid="device-overview-tab-link"]', exactName: 'Config' }] }],
+    ['Open the device > Overview', { path: '/aware/manage/devices', visibleOnly: true,
+      targets: [{ selector: '[data-testid="aware-device-list-cell-device-name"]', firstVisible: true }] }]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
@@ -1273,6 +1280,8 @@
       if (step && instruction === step.text) return step;
       return;
     }
+    const manageDevicesPass3Step = item?.id?.startsWith('MANAGE-DEVICES-AUTO-') && manageDevicesPass3Steps.get(instruction);
+    if (manageDevicesPass3Step) return manageDevicesPass3Step;
     const shared = item?.id?.startsWith('MANAGE-DEVICES-AUTO-') && sharedDeviceSteps.get(instruction);
     if (shared) {
       const [path, kind, value] = shared;
