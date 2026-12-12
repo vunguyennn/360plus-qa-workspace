@@ -33,3 +33,6 @@ New tests `catalog_index.test.cjs` assert current behaviour for valid/invalid en
 3. Decide on the Codex review defects (1–3 first), live-check after the next reload, commit.
 4. Remaining groups: Subsite/SRA/RF entry, Activity/Overview/Home/Insights (021–024), Alert Details (022–023). Keep Save, triggering, assign, send, C2 manual.
 5. Update `QA_RUNNER_SHARED_RULES_2026-12-12.md` tables with each verified target; commit + push each group separately and stage only its files.
+
+## Update 16:00 ICT — master plan created
+Scope widened to ALL workbooks. Start the next chat with: "đọc QA_RUNNER_MASTER_PLAN.md và qa_runner_queue.json rồi làm tiếp". HEAD includes `fbf8faa`, `1e30e28`, catalog-index-error commit, `0ea5ccc`. Helper round 4 (Codex Manage Devices probe at `F:\Claude_codex_work\devprobe`, agy Alert Center mapping at `F:\Claude_agy_work\alertmap`) may still be running or finished: read their `report.md`/`findings.md`, review before merging. Helper Chrome windows (ports 9231/9232) may be open.
