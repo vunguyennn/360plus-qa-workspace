@@ -1408,6 +1408,15 @@
     const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') &&
       (instruction !== 'Open New Broadcast Event' || item.id === 'BROADCAST-EVENTS-AUTO-006') && broadcastSteps.get(instruction);
     if (broadcastStep) return broadcastStep;
+    // Pass 4: list-row actions only when a single row control is present.
+    if (['BROADCAST-EVENTS-AUTO-046', 'BROADCAST-EVENTS-AUTO-512', 'BROADCAST-EVENTS-AUTO-513', 'BROADCAST-EVENTS-AUTO-514'].includes(item?.id) && instruction === 'Open Quick Actions') return {
+      path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true,
+      targets: [{ selector: '[data-testid="broadcast-events-row-actions-button"]', requireUnique: true }]
+    };
+    if (item?.id === 'BROADCAST-EVENTS-AUTO-319' && instruction === 'Open More Actions') return {
+      path: '/aware/alerts-center/broadcast-events/:id/history', visibleOnly: true,
+      targets: [{ selector: 'button[aria-label="More Actions"]', requireUnique: true }]
+    };
     const broadcastPass3Step = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastPass3Steps.get(instruction);
     if (broadcastPass3Step) return broadcastPass3Step;
     const broadcastSettingsStep = item?.id?.startsWith('BROADCAST-SETTINGS-AUTO-') &&
