@@ -546,6 +546,7 @@
     ['Open Scope in constrained Project/Subsite.', dashboardControl('button[data-testid="scope-selector-trigger-button"]')]
   ]);
 
+  // Pass 4: Open Projects follows selection of the Projects tab; its target is state-dependent and stays manual.
   // Team Details controls observed in findings.md.
   const teamDetailsSteps = new Map([
     ['Navigate to Spaces from the main menu.', { visibleOnly: true, targets: [{
