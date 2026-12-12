@@ -369,6 +369,25 @@
 
   // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
   const siteDetailsSteps = new Map([
+    ['Navigate to Spaces from the main menu.', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_manage_sites"]', within: awarePath, outside: sitesRoute
+    }] }],
+    ...[['Open the Devices tab.', 'devices'], ['Navigate to the Devices tab.', 'devices'], ['Open Subsites.', 'subsites']].map(([text, route]) => [text, {
+      path: '/aware/sites/site/:id/overview', visibleOnly: true,
+      targets: [{ selector: '[data-testid^="site-detail-link-tab-/aware/sites/site/"][data-testid$="/' + route + '"]' }]
+    }]),
+    ...[['Select Camera.', 'Camera'], ['Select Smartphone.', 'Smartphone'], ['Select Smartwatch.', 'Smartwatch'], ['Select Tracker.', 'Tracker / LBS']].map(([text, name]) => [text, {
+      path: '/aware/sites/site/:id/devices', visibleOnly: true,
+      targets: [{ selector: '[data-testid="aware-device-list-on-add-device-button"]', exactName: name }]
+    }]),
+    ...[['Select Less Than.', 'Less than...'], ['Select More Than.', 'More than...'], ['Select Active.', 'Active'], ['Select Inactive.', 'Inactive'], ['Select Archived.', 'Archived'], ['Select Deleted.', 'Deleted'], ['Select Forwarded.', 'Forwarded'], ['Select Shared.', 'Shared']].map(([text, name]) => [text, {
+      path: '/aware/sites/site/:id/devices', visibleOnly: true,
+      targets: [{ selector: '[role="option"]', exactName: name }]
+    }]),
+    ['Open Tracker Models.', { path: '/aware/sites/site/:id/devices', visibleOnly: true,
+      targets: [{ selector: '[data-testid="custom-select-input-trigger"]' }] }],
+    ['Open Reports.', { path: '/aware/sites/site/:id/devices', visibleOnly: true,
+      targets: [{ selector: '[data-testid="aware-device-list-reports-menu-menu-button"]' }] }],
     ...[['Devices', 'devices'], ['Subsites', 'subsites'], ['AD Groups', 'ad_groups'], ['Members', 'security']].map(([label, route]) => [
       'Select the ' + label + ' tab.', {
         path: '/aware/sites/site/:id/overview', visibleOnly: true,
