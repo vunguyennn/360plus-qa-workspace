@@ -291,6 +291,21 @@
     ['Open Home Screen', workspaceControl('/aware/workspace-settings/templates', 'workspace-settings-templates-home-screen-link')]
   ]);
 
+  // Encryption Key workbook controls observed in findings.md.
+  const encryptionKeySteps = new Map([
+    ['Click "Settings" in the application navigation.', workspaceNav('sidebar-item-dropdown-_aware_workspace-settings')],
+    ['Click "General" in the Settings menu.', workspaceNav('sidebar-item-link-_aware_workspace-settings_general', /^\/aware\/workspace-settings\/general\/?$/)],
+    ['Click the "Encryption Key" panel header ("Manage encryption key for Device Forward") to expand it.', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-encryption-key-panel')],
+    ['Click the "Encryption Key" panel header.', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-encryption-key-panel')],
+    ['Click the "Media Player" panel header.', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-media-player-panel')],
+    ['Click "Customize" in the Settings menu.', workspaceNav('sidebar-item-link-_aware_workspace-settings_customize', /^\/aware\/workspace-settings\/customize\/?$/)],
+    ['Click "Templates" in the Settings menu.', workspaceNav('sidebar-item-link-_aware_workspace-settings_templates', /^\/aware\/workspace-settings\/templates\/?$/)],
+    ['Click "Device Forward" ("Manage templates for device forward").', workspaceControl('/aware/workspace-settings/templates', 'workspace-settings-templates-device-forward-link')],
+    ['Click the "+" (New Device Forward Template) button.', { path: '/aware/workspace-settings/templates/device-forwarding', visibleOnly: true, targets: [{ selector: 'button[aria-label="New Config Template"]' }] }],
+    ['Click "Manage" in the application navigation.', workspaceNav('sidebar-item-dropdown-manage')],
+    ['Click "Cancel" in the template dialog.', workspaceControl('/aware/workspace-settings/templates/device-forwarding', 'workspace-settings-device-forwarding-dialog-details-cancel-button')]
+  ]);
+
   // Alerts Settings workbook: selectors observed in findings.md.
   const alsetNav = (selector, outside) => ({ visibleOnly: true, targets: [{ selector, within: awarePath, ...(outside ? { outside } : {}) }] });
   const alsetPanel = selector => ({ path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector }] });
@@ -742,6 +757,8 @@
       const [path, kind, value] = shared;
       return configuredStep({ instruction, path, target: { kind, value } });
     }
+    const encryptionKeyStep = item?.id?.startsWith('TC-ENCKEY-') && encryptionKeySteps.get(instruction);
+    if (encryptionKeyStep) return encryptionKeyStep;
     const workspaceStep = item?.id?.startsWith('WORKSPACE-SETTINGS-AUTO-') && workspaceSettingsSteps.get(instruction);
     if (workspaceStep) return workspaceStep;
     const navStep = navSteps.get(instruction);
