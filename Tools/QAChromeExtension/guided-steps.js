@@ -650,7 +650,25 @@
   const broadcastSteps = new Map([
     ['Click New Broadcast Event (+)', broadcastControl('[data-testid="broadcast-list-new-button"]')],
     ['Open Filter', broadcastControl('[data-testid="alerts-center-toolbar-filter-button"]')],
-    ['Open the Activity panel using the bell', broadcastControl('[data-testid="primary-toolbar-activity-button"]')]
+    ['Open the Activity panel using the bell', broadcastControl('[data-testid="primary-toolbar-activity-button"]')],
+    ['Open Alert Center', {
+      visibleOnly: true,
+      targets: [
+        { selector: '[data-testid="sidebar-item-dropdown-alertCenter"]', within: awarePath, outside: alertCenterPath },
+        expandRail(alertCenterPath)
+      ]
+    }],
+    ['Open New Broadcast Event', broadcastControl('[data-testid="broadcast-list-new-button"]')],
+    ['Open Broadcast Template', broadcastControl('[data-testid="settings-broadcast-event-dialog-details-broadcast-template-select"]')],
+    ['Open the template selection', broadcastControl('[data-testid="settings-broadcast-event-dialog-details-broadcast-template-select"]')],
+    ['Open the History', broadcastControl('[data-testid="broadcast-events-row-view-history-button"]')],
+    ['Open Show/Hide Columns', {
+      visibleOnly: true,
+      targets: [{
+        selector: '[data-testid="menu-columns-open-button"]',
+        within: /^\/aware\/alerts-center\/broadcast-events\/(?:list|\d+\/(?:list|history))\/?$/
+      }]
+    }]
   ]);
 
   // Broadcast Settings controls measured in findings.md.
@@ -1119,7 +1137,8 @@
     const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') &&
       (instruction !== 'Open Device Filters' || item.id === 'EXPORT-PROJECT-DATA-AUTO-015') && exportProjectDataSteps.get(instruction);
     if (exportProjectDataStep) return exportProjectDataStep;
-    const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastSteps.get(instruction);
+    const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') &&
+      (instruction !== 'Open New Broadcast Event' || item.id === 'BROADCAST-EVENTS-AUTO-006') && broadcastSteps.get(instruction);
     if (broadcastStep) return broadcastStep;
     const broadcastSettingsStep = item?.id?.startsWith('BROADCAST-SETTINGS-AUTO-') &&
       !(item.id === 'BROADCAST-SETTINGS-AUTO-172' && instruction === 'Open Filter') && broadcastSettingsSteps.get(instruction);
