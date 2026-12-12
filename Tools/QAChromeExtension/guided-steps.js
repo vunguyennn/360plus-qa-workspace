@@ -757,6 +757,15 @@
       targets: [{ selector: 'button[data-testid="ad-groups-subsite-button-onadduser-2"]' }] }]
   ]);
 
+  // Additional single controls observed on the Subsite Devices route.
+  const subsiteDetailsP2Steps = new Map([
+    ['Open the New Device menu.', '[data-testid="aware-device-list-create-device-menu-button"]'],
+    ['Open the Marker Color dropdown.', '[data-testid="kmi-color-picker-select"]'],
+    ['Open the Marker Icon dropdown.', '[data-testid="marker-picker-select"]']
+  ].map(([text, selector]) => [text, {
+    path: '/aware/subsites/subsite/:id/devices', visibleOnly: true, targets: [{ selector }]
+  }]));
+
   // Export Project Data row action observed on the Projects list in findings.md.
   const exportProjectDataSteps = new Map([
     ['Open Projects list > row Quick Actions', {
@@ -1385,6 +1394,8 @@
     if (subsiteDetailsStep) return subsiteDetailsStep;
     const subsiteDetailsPass3Step = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsPass3Steps.get(instruction);
     if (subsiteDetailsPass3Step) return subsiteDetailsPass3Step;
+    const subsiteDetailsP2Step = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsP2Steps.get(instruction);
+    if (subsiteDetailsP2Step) return subsiteDetailsP2Step;
     const teamGridStep = item?.id?.startsWith('TEAM-AUTO-') && teamGridSteps.get(instruction);
     if (teamGridStep) return teamGridStep;
     const sitesStep = sitesSteps.get(instruction);
