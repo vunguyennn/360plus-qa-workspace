@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T23:30",
+  "updated": "2026-12-12T23:45",
   "build": "5.1.0.1294",
   "legend": "phase: P0 inventory, P1 probe, P2 hints+tests, P3 verify+ship, P4 checkpoint, done, queued. owner: claude|codex|agy|null",
   "workbooks": [
@@ -165,11 +165,11 @@
     "STOP after round 7 (Vu will log in other Codex accounts, 3-4 parallel agents): see MASTER_PLAN section Multi-Codex mode"
   ],
   "inflight": [
-    "a1 broadcast-events-auto-pass3",
-    "a2 shell-help-misc-pass3",
-    "a3 push-to-talk-zello-pass2",
-    "a4 operational-log-pass3",
-    "a5 map-cesium-bookmarks-pass2"
+    "a1 broadcast-events-r50-pass3r",
+    "a2 archive-device-log-pass3",
+    "a3 manage-devices-pass3",
+    "a4 anzctc-icon-set-pass3b",
+    "a5 broadcast-templates-r50-pass3b"
   ],
   "merged_recent": [
     "Broadcast Events R5.0 (2f752e6)",
@@ -187,5 +187,5 @@
   ],
   "codex_status": "refilled 2026-12-12; 5 agents a1..a5 (ports 9231,9233,9234,9235,9236); agy out of usage (resets ~09:00 next day); Claude subagents stopped from next session per Vu",
   "catalog_workbooks": 36,
-  "coverage": "12588/57461 steps hinted (21.9%), 25347 candidates (heuristic), 32114 manual; 36 workbooks; tests 219/219"
+  "coverage": "12595/57461 steps hinted (21.9%); tests 232/232; checkpoint J"
 }
