@@ -1144,6 +1144,27 @@
     ['Click Account Avatar icon at far top-right of Primary Toolbar.', homeDeepControl('[data-testid="toolbar-avatar-button"]')]
   ]);
 
+  // Main Map pass 3: single toolbar/zoom/basemap controls PROBED in findings.md. Route scoped to /aware/map,
+  // consulted after the existing Main Map map (existing hints win); selectors are copied from the probe.
+  const mainMapPass3Control = selector => ({ path: '/aware/map', visibleOnly: true, targets: [{ selector, requireUnique: true }] });
+  const mainMapBasemapOption = name => mainMapPass3Control(`mat-option[data-testid="map-toolbar-layers-map-source-option-${name}"]`);
+  const mainMapPass3Steps = new Map([
+    ['Open Chat From Map', mainMapPass3Control('div[data-testid="map-leaflet-chat-from-map-button"]')],
+    ['Open Annotate', mainMapPass3Control('a[title="Annotate"].leaflet-custom-control')],
+    ['Open Import KML Data', mainMapPass3Control('a.kmlupload-btn[title="Import KML"]')],
+    ['Open Playback from the map toolbar', mainMapPass3Control('a[data-testid="map-leaflet-playback-mode-button"]')],
+    ['Select Create Polygon Geofence', mainMapPass3Control('a[data-testid="map-draw-leaflet-draw-polygon-button"]')],
+    ['Select Create Rectangular Geofence', mainMapPass3Control('a[data-testid="map-draw-leaflet-draw-rectangle-button"]')],
+    ['Select Create Circular Geofence', mainMapPass3Control('a[data-testid="map-draw-leaflet-draw-circle-button"]')],
+    ['Select Create Point of Interest', mainMapPass3Control('a[data-testid="map-draw-leaflet-draw-marker-button"]')],
+    ['Select Zoom In', mainMapPass3Control('button[data-testid="map-zoom-in-button"]')],
+    ['Select Zoom Out', mainMapPass3Control('button[data-testid="map-zoom-out-button"]')],
+    ['Select User Location', mainMapPass3Control('button[data-testid="map-user-location-button"]')],
+    ...['Esri Dark Gray', 'Esri Light Gray', 'Esri Navigation', 'Esri Navigation Night', 'Esri Satellite', 'Esri Satellite Hybrid',
+      'Esri Streets', 'Google Roadmap', 'Google Satellite Hybrid', 'Google Terrain', 'OpenStreetMap Dark Gray',
+      'OpenStreetMap Light Gray', 'OpenStreetMap Standard'].map(name => [`Select ${name}`, mainMapBasemapOption(name)])
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
@@ -1163,6 +1184,8 @@
     if (allDashboardStep) return allDashboardStep;
     const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
     if (mainMapStep) return mainMapStep;
+    const mainMapPass3Step = item?.id?.startsWith('TC-MAP-') && mainMapPass3Steps.get(instruction);
+    if (mainMapPass3Step) return mainMapPass3Step;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
     if (homePageStep) return homePageStep;
     const homePageDeepStep = item?.id?.startsWith('TC-HP-') && homePageDeepSteps.get(instruction);
