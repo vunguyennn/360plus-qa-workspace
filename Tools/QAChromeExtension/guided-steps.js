@@ -497,6 +497,10 @@
     ['Select Layout > Interactive Dashboard.', { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: 'button', exactName: 'Interactive Dashboard' }] }],
     ['Select Default in View.', { path: '/aware/dashboards/dashboard/:id/interactive-dashboard', visibleOnly: true, targets: [{ selector: '[data-testid^="interactive-dashboard-saved-view-option-"]', exactName: 'Default' }] }]
   ]);
+  // Deep pass (P2): list summary cards (4 share one test id; the card name picks one) and the Dashboards breadcrumb, selectors from findings.md.
+  const dashboardSummaryCard = label => ({ path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: '[data-testid="shared-ts-widget-table-toggle-quick-filter-status-action"]', name: new RegExp('^\\s*' + label + '\\b', 'i') }] });
+  for (const label of ['All', 'Personal', 'Global']) interactiveDashboardWorkbookSteps.set('Click the ' + label + ' summary card.', dashboardSummaryCard(label));
+  interactiveDashboardWorkbookSteps.set('Click Dashboards in breadcrumb.', { visibleOnly: true, targets: [{ selector: 'a[data-testid="breadcrumbs-link-/aware/dashboards-list"]', within: /^\/aware\/(?:projects\/project\/\d+\/)?dashboards\/dashboard\/\d+\/[a-z-]+\/?$/, outside: /^\/aware\/dashboards-list\/?$/ }] });
 
   // Team Details controls observed in findings.md.
   const teamDetailsSteps = new Map([
