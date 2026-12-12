@@ -346,6 +346,28 @@
     }] }]
   ]);
 
+  // Projects workbook: controls recorded in findings.md on a sample project (generic over project ids).
+  const project17240 = /^\/aware\/projects\/project\/\d+(?:\/|$)/;
+  const projectNav17240 = (selector, destination) => ({ visibleOnly: true, targets: [{
+    selector, within: project17240, outside: new RegExp(`^/aware/projects/project/\\d+/${destination}/?$`)
+  }] });
+  const projectWorkbookControl = (area, selector, extra = {}) => ({
+    path: `/aware/projects/project/:id/${area}`, visibleOnly: true, targets: [{ selector, ...extra }]
+  });
+  const projectWorkbookSteps = new Map([
+    ['Open Project Overview', projectNav17240('[data-testid^="sidebar-item-link-_aware_projects_project_"][data-testid$="_dashboard"]', 'dashboard')],
+    ['Open Reports > Audit Logs > Record Management', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_record-management"]', within: awarePath, outside: /^\/aware\/reports-and-analytics\/record-management\/?$/ }] }],
+    ['New Warrant', projectWorkbookControl('warrants', 'button[data-testid="warrant-toolbar-new-button"]')],
+    ['Open New Warrant', projectWorkbookControl('warrants', 'button[data-testid="warrant-toolbar-new-button"]')],
+    ['Open column selector', projectWorkbookControl('warrants', 'button[data-testid="menu-columns-open-button"]')],
+    ['Click Create from Template (left of Upload file)', projectWorkbookControl('files', 'button[data-testid="project-detail-file-button-create-from-template"]')],
+    ['Open quick actions', projectWorkbookControl('files', 'button[data-testid="project-detail-file-button-open-actions"]', { firstVisible: true })],
+    ['New Target', projectWorkbookControl('targets', 'button[data-testid="projects-target-create-target-new-button"]')],
+    ['Vehicle tab', projectWorkbookControl('targets', '[role="tab"]', { exactName: 'Vehicle' })],
+    ['Supporting tab', projectWorkbookControl('targets', '[role="tab"]', { exactName: 'Supporting' })],
+    ['All Files', projectWorkbookControl('targets', '[role="tab"]', { exactName: 'All Files' })]
+  ]);
+
   // Subsite grid targets observed in findings.md; scoped to this workbook.
   const subsiteGridControl = selector => ({ path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector }] });
   const subsiteGridNavigation = { visibleOnly: true, targets: [{
@@ -468,6 +490,8 @@
     if (subsiteGridStep) return subsiteGridStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
+    const projectWorkbookStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectWorkbookSteps.get(instruction);
+    if (projectWorkbookStep) return projectWorkbookStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
