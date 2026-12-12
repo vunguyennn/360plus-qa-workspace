@@ -791,6 +791,15 @@
     }]
   ]);
 
+  // Broadcast Events pass 3 (BROADCAST-EVENTS-AUTO- only): single controls observed in findings.md, route scoped, no record ids.
+  // Checked after broadcastSteps, so existing hints never change.
+  const broadcastPass3Steps = new Map([
+    ['Open Activity', broadcastControl('[data-testid="primary-toolbar-activity-button"]')],
+    ['Click Next to Recipients', broadcastControl('[data-testid="settings-broadcast-event-dialog-details-next-button"]')],
+    ['Open the last page', { path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true,
+      targets: [{ selector: 'button[aria-label="Last page"]', requireUnique: true }] }]
+  ]);
+
   // Broadcast Settings controls measured in findings.md.
   const broadcastSettingsControl = (selector, extra = {}) => ({
     path: '/aware/workspace-settings/templates/broadcasts', visibleOnly: true,
@@ -1304,6 +1313,8 @@
     const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') &&
       (instruction !== 'Open New Broadcast Event' || item.id === 'BROADCAST-EVENTS-AUTO-006') && broadcastSteps.get(instruction);
     if (broadcastStep) return broadcastStep;
+    const broadcastPass3Step = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastPass3Steps.get(instruction);
+    if (broadcastPass3Step) return broadcastPass3Step;
     const broadcastSettingsStep = item?.id?.startsWith('BROADCAST-SETTINGS-AUTO-') &&
       !(item.id === 'BROADCAST-SETTINGS-AUTO-172' && instruction === 'Open Filter') && broadcastSettingsSteps.get(instruction);
     if (broadcastSettingsStep) return broadcastSettingsStep;
