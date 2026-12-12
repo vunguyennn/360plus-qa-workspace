@@ -227,6 +227,8 @@
   let guidanceEnabled = true;
   let ruleDialog;
   let guidePopover = null;
+  let cameraAdvance;
+  let manualStepRun;
   let guideFrame;
   let guideScrollContext;
   let scrolledTargets = new WeakSet();
@@ -357,7 +359,21 @@
     toggle.textContent = t(guidanceEnabled ? 'Hide click guidance' : 'Show click guidance');
     const status = find('[data-guide-status]');
     const active = guidanceEnabled && Boolean(step);
-    const target = active && guidedSteps.resolve(document, step, ruleDialog, location.pathname, innerWidth, innerHeight);
+    const flow = guidanceEnabled && item && manualStepRun !== `${run.id}:${item.id}` &&
+      guidedSteps.cameraProgress(document, item, run.step, location.pathname, innerWidth, innerHeight);
+    if (flow?.advance && !cameraAdvance) {
+      const activeRunId = run.id;
+      cameraAdvance = send('step', { from: run.step }).catch(error => {
+        if (run?.id === activeRunId && current()?.id === item.id) {
+          manualStepRun = `${activeRunId}:${item.id}`;
+          errorMessage(error);
+        }
+      }).finally(() => {
+        cameraAdvance = undefined;
+        scheduleGuide();
+      });
+    }
+    const target = flow?.target ?? (active && guidedSteps.resolve(document, step, ruleDialog, location.pathname, innerWidth, innerHeight));
     const scrollContext = `${run?.id}:${item?.id}:${run?.step}:${location.pathname}`;
     if (guideScrollContext !== scrollContext) {
       guideScrollContext = scrollContext;
@@ -603,6 +619,9 @@
     for (const element of root.querySelectorAll('[aria-invalid]')) element.removeAttribute('aria-invalid');
   }
   async function step(back) {
+    if (cameraAdvance) await cameraAdvance;
+    if (!current()) return;
+    if (back) manualStepRun = `${run.id}:${current().id}`;
     try {
       await flushDraft();
       await send('step', { from: run.step, back });
@@ -895,7 +914,7 @@
   observer.observe(document.documentElement, { childList: true, characterData: true, subtree: true, attributes: true,
     attributeFilter: ['aria-selected', 'aria-expanded', 'aria-hidden', 'aria-disabled', 'disabled', 'hidden'] });
   function scheduleGuide() {
-    if (guideFrame || !guidanceEnabled || !guidedSteps.forStep(current(), run?.step)) return;
+    if (guideFrame || !guidanceEnabled || !current()) return;
     guideFrame = requestAnimationFrame(() => {
       guideFrame = undefined;
       if (host.style.display !== 'none') updateGuide();

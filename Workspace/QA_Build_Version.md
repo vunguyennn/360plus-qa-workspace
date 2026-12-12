@@ -178,3 +178,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-12 | QA Runner catalog pilot | QA Avatar > About: 5.1.0.1294 | Manage > Devices
 
 - 2026-12-12 13:31 ICT | QA Runner Manage Devices Guided Steps rollout | QA Avatar > About: 5.1.0.1294 | Manage > Devices
+
+- 2026-12-12 14:43 ICT | QA Runner Camera arrow + case 035 progression check | QA Avatar > About: 5.1.0.1294 | Manage > Devices

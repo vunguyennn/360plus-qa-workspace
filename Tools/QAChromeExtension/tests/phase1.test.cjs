@@ -119,6 +119,43 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   assert.equal(resolve(doc, step, null, path, 500, 500)?.scrollTo, offscreen);
 });
 
+test('case 035 resolves New Device, Camera and Stream Source Type without workbook mappings', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('guided-steps.js'), context);
+  const { cameraProgress, forStep, resolve } = context.qaRunnerGuidedSteps;
+  const path = '/aware/manage/devices';
+  const item = { id: 'MANAGE-DEVICES-AUTO-035', steps: ['Sign in as Workspace Admin Test', 'Open Manage > Devices',
+    'Click New Device > Camera', 'Choose RTMP Stream'] };
+  const control = (innerText, left) => ({
+    innerText, getAttribute: () => null, closest: () => null, matches: () => false,
+    querySelector: () => null, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left, top: 70, right: left + 30, bottom: 100 }),
+    contains(hit) { return hit === this; }
+  });
+  const button = control('New Device', 10);
+  const menu = control('Camera', 60);
+  const field = control('Stream Source Type', 100);
+  const dialog = { querySelector: () => ({ textContent: 'New Camera' }), querySelectorAll: () => [field] };
+  let visible = button;
+  const doc = {
+    querySelectorAll(selector) {
+      if (selector.startsWith('mat-mdc-dialog-container')) return visible === field ? [dialog] : [];
+      if (selector === '[role="menuitem"]') return visible === menu ? [menu] : [];
+      return [visible];
+    },
+    elementFromPoint: () => visible
+  };
+  assert.equal(forStep(item, 1).path, '/aware/home');
+  assert.equal(cameraProgress(doc, item, 0, path, 500, 500).advance, true);
+  assert.equal(cameraProgress(doc, item, 2, path, 500, 500).target.left, 10);
+  visible = menu;
+  assert.equal(cameraProgress(doc, item, 2, path, 500, 500).target.left, 60);
+  visible = field;
+  assert.equal(cameraProgress(doc, item, 2, path, 500, 500).advance, true);
+  assert.equal(resolve(doc, forStep(item, 3), null, path, 500, 500).left, 100);
+  assert.equal(cameraProgress(doc, item, 3, path, 500, 500), undefined);
+});
+
 test('click guidance enters the top layer for a popover target and leaves on hiding', () => {
   const applicationPopover = {};
   let surface = applicationPopover;

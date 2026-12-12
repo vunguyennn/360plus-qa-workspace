@@ -58,6 +58,19 @@
   const isPilot = id => id === case001 || id === case002 || id === case003;
   const cleanPath = path => path.replace(/\/+$/, '') || '/';
 
+  const devicesPath = '/aware/manage/devices';
+  const deviceOverview = '/aware/devices/device/:id/overview';
+  const sharedDeviceSteps = new Map([
+    ['Open Manage > Devices', ['/aware/home', 'testId', 'sidebar-item-dropdown-manage']],
+    ['Open the Config tab', [deviceOverview, 'controlLabel', 'Config']],
+    ['Open the Command tab', [deviceOverview, 'controlLabel', 'Command']],
+    ['Click New Device > Camera', [devicesPath, 'buttonLabel', 'New Device']],
+    ['Choose RTMP Stream', [devicesPath, 'controlLabel', 'Stream Source Type']],
+    ['Fill Serial Number', [devicesPath, 'controlLabel', 'Serial Number']],
+    ['Click Display Attributes (tune icon)', [deviceOverview, 'testId', 'device-overview-map-display-attributes-btn']],
+    ['Open Map', [devicesPath, 'testId', 'sidebar-item-link-_aware_map']]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -138,6 +151,11 @@
       if (item.id === case002 && index === 4) step = inspectTemplates;
       if (step && instruction === step.text) return step;
       return;
+    }
+    const shared = item?.id?.startsWith('MANAGE-DEVICES-AUTO-') && sharedDeviceSteps.get(instruction);
+    if (shared) {
+      const [path, kind, value] = shared;
+      return configuredStep({ instruction, path, target: { kind, value } });
     }
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
@@ -222,5 +240,20 @@
     }
   }
 
-  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve, readConfig, matchEntries };
+  function cameraProgress(doc, item, index, pathname, width, height) {
+    if (item?.id !== 'MANAGE-DEVICES-AUTO-035' || index > 2 || cleanPath(pathname) !== devicesPath ||
+        normalize(item.steps[0]) !== 'Sign in as Workspace Admin Test' || normalize(item.steps[1]) !== 'Open Manage > Devices' ||
+        normalize(item.steps[2]) !== 'Click New Device > Camera' || normalize(item.steps[3]) !== 'Choose RTMP Stream') return;
+    const dialog = [...doc.querySelectorAll(dialogContainers)].find(node =>
+      normalize(node.querySelector('h1, h2, [role="heading"]')?.textContent) === 'New Camera');
+    const field = forStep(item, 3);
+    if (dialog && resolve(doc, { ...field, targets: field.targets.map(target => ({ ...target, dialog: true })) },
+      dialog, pathname, width, height)) return { advance: true };
+    const menu = { path: devicesPath, visibleOnly: true, targets: [{ selector: '[role="menuitem"]', exactName: 'Camera' }] };
+    const target = resolve(doc, menu, null, pathname, width, height) ??
+      resolve(doc, forStep(item, 2), null, pathname, width, height);
+    if (target) return { advance: index < 2, target };
+  }
+
+  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve, readConfig, matchEntries, cameraProgress };
 })();
