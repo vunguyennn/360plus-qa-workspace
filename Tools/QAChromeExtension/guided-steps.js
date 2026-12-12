@@ -1057,6 +1057,18 @@
       broadcastControl('[data-testid="broadcast-events-row-view-history-button"]')])
   ]);
 
+  // Additional single-control steps verified in the R5.0 probe.
+  const broadcastEventsR50Pass3rSteps = new Map([
+    ...['Click Next to open Review', 'Next to Review', 'Click "Next" to open "Review".', 'Click "Next" to reach "Review".']
+      .map(text => [text, broadcastControl('[data-testid="settings-broadcast-event-dialog-recipients-next-button"]')]),
+    ...['Click "Next" to open "Recipients".', 'Click "Next" to reach "Recipients".', 'Click Next to Recipients']
+      .map(text => [text, broadcastControl('[data-testid="settings-broadcast-event-dialog-details-next-button"]')]),
+    ...['Select the "All" range.', 'Select "All" range.'].map(text => [text, broadcastControl('button[aria-label="All"]')]),
+    ['Select Week', broadcastControl('button[aria-label="Week"]')],
+    ['Open More Actions', broadcastControl('button[aria-label="More Actions"]')],
+    ['Open the More menu at the top right', broadcastControl('button[aria-label="More Actions"]')]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -1338,6 +1350,8 @@
     if (btplStep) return btplStep;
     const broadcastEventsR50Step = item?.id?.startsWith('TC-BROADCAST-EVENTS-') && broadcastEventsR50Steps.get(instruction);
     if (broadcastEventsR50Step) return broadcastEventsR50Step;
+    const broadcastEventsR50Pass3rStep = item?.id?.startsWith('TC-BROADCAST-EVENTS-') && broadcastEventsR50Pass3rSteps.get(instruction);
+    if (broadcastEventsR50Pass3rStep) return broadcastEventsR50Pass3rStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }

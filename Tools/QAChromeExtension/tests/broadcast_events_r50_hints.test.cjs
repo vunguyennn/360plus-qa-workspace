@@ -113,13 +113,11 @@ test('Broadcast Events R5.0 manual, row-specific, typing, save and send steps st
     'Open Date Range',
     'Open the Activity panel using the bell',
     'Open Review',
-    'Click Next to open Review',
     'Click Next until Recipients is displayed',
     'Click Respond to Broadcast (opens a new tab)',
     'Open the email',
     'Fill Details: Title AI_QA_TEST_BE_<run ID>, Subtitle and Message',
     'Set Category Test / Drill',
-    'Select the "All" range.',
     'Go to page 2'
   ];
   for (const text of manual) {
