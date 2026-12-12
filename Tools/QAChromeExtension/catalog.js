@@ -1,7 +1,14 @@
 (() => {
-  const workbookId = 'manage-devices';
-  const workbook = 'Manage_Devices_Automation_Test_Cases.xlsx';
-  const path = '/aware/manage/devices';
+  // Workbooks come from catalog/index.json, so adding one needs no code change.
+  const cleanPath = value => value.replace(/\/+$/, '') || '/';
+  const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function pathPattern(pattern) {
+    const wildcard = pattern.endsWith('/*');
+    const base = cleanPath(wildcard ? pattern.slice(0, -2) : pattern);
+    const source = base.split('/').map(part => part === ':id' ? '\\d+' : escape(part)).join('/');
+    return new RegExp(`^${source}${wildcard ? '(?:/.*)?' : ''}$`);
+  }
+  const matches = (entry, pathname) => entry.paths.some(pattern => pathPattern(pattern).test(cleanPath(pathname)));
 
   async function request(type, fields = {}) {
     const response = await chrome.runtime.sendMessage({ type, ...fields });
@@ -10,7 +17,7 @@
     return response.value;
   }
 
-  async function loadCases() {
+  async function loadCases(workbookId) {
     const [{ readWorkbook }, bytes] = await Promise.all([
       import(chrome.runtime.getURL('workbook.mjs')),
       request('load-catalog-workbook', { workbookId })
@@ -42,10 +49,12 @@
       <details>
         <summary data-i18n="Available workbooks"></summary>
         <section aria-label="QA Runner">
-          <strong>Manage Devices</strong>
+          <strong data-title></strong>
+          <label for="qa-catalog-workbook" data-workbook-label data-i18n="Workbook" hidden></label>
+          <select id="qa-catalog-workbook" data-workbook hidden></select>
           <p><button type="button" data-resume hidden></button></p>
           <label for="qa-catalog-case" data-i18n="Test case"></label>
-          <select id="qa-catalog-case" disabled></select>
+          <select id="qa-catalog-case" data-case disabled></select>
           <button type="button" data-start disabled></button>
           <output data-mapping></output>
           <output data-status role="status"></output>
@@ -53,31 +62,70 @@
       </details>`;
     const get = selector => root.querySelector(selector);
     const details = get('details');
-    const select = get('select');
+    const title = get('[data-title]');
+    const workbookSelect = get('[data-workbook]');
+    const workbookLabel = get('[data-workbook-label]');
+    const select = get('[data-case]');
     const start = get('[data-start]');
     const resume = get('[data-resume]');
     const feedback = get('[data-status]');
     const mapping = get('[data-mapping]');
+    const cases = new Map();
     let run;
-    let cases;
+    let entries;
+    let entry;
     let saved;
     let busy = false;
+    let suppressedNow = false;
+
+    function available() {
+      return (entries ?? []).filter(item => matches(item, location.pathname));
+    }
+
+    function choose(id) {
+      const shown = available();
+      const next = shown.find(item => item.id === id) ?? shown[0];
+      if (next === entry) return false;
+      entry = next;
+      return true;
+    }
+
+    function fillCases() {
+      const list = entry && cases.get(entry.id);
+      const placeholder = new Option(t('Choose a case'), '', true, true);
+      placeholder.disabled = true;
+      select.replaceChildren(placeholder, ...(list ?? []).map(item => new Option(`${item.id} · ${item.title}`, item.id)));
+    }
 
     function render(nextRun, suppressed) {
       run = nextRun;
-      const hide = location.pathname.replace(/\/$/, '') !== path || suppressed;
+      suppressedNow = suppressed;
+      const shown = available();
+      if (!shown.includes(entry)) choose(workbookSelect.value);
+      const hide = !entry || suppressed;
       if (host.hidden !== hide) host.hidden = hide;
+      if (hide) return;
       host.lang = language();
       globalThis.qaRunnerI18n.translateMarkup(root, language());
+      if (title.textContent !== entry.title) title.textContent = entry.title;
+      const several = shown.length > 1;
+      workbookSelect.hidden = workbookLabel.hidden = !several;
+      const optionIds = [...workbookSelect.options].map(option => option.value).join('|');
+      if (optionIds !== shown.map(item => item.id).join('|')) {
+        workbookSelect.replaceChildren(...shown.map(item => new Option(item.title, item.id)));
+      }
+      if (workbookSelect.value !== entry.id) workbookSelect.value = entry.id;
+      workbookSelect.disabled = busy;
       const active = run?.cases[run.index];
       const startLabel = active ? t('Pause current & start') : t('Start case');
       if (start.textContent !== startLabel) start.textContent = startLabel;
       start.disabled = busy || !select.value;
-      select.disabled = busy || !cases?.length;
-      resume.hidden = !saved || saved.id === run?.id;
+      select.disabled = busy || !cases.get(entry.id)?.length;
+      const own = saved?.workbook === entry.file ? saved : undefined;
+      resume.hidden = !own || own.id === run?.id;
       resume.disabled = busy;
-      if (!resume.hidden) resume.textContent = t(active ? 'Pause current & resume {id}' : 'Resume {id}', { id: saved.activeCaseId });
-      const target = run?.workbook === workbook && active?.guidance?.[run.step]?.target?.value;
+      if (!resume.hidden) resume.textContent = t(active ? 'Pause current & resume {id}' : 'Resume {id}', { id: own.activeCaseId });
+      const target = run?.workbook === entry.file && active?.guidance?.[run.step]?.target?.value;
       const mappingLabel = target ? t('Saved Guided Step: {target}', { target }) : '';
       if (mapping.textContent !== mappingLabel) mapping.textContent = mappingLabel;
     }
@@ -86,44 +134,48 @@
       if (busy) return;
       busy = true;
       feedback.textContent = '';
-      render(run, host.hidden);
+      render(run, suppressedNow);
       try { await action(); }
       catch (error) { feedback.textContent = globalThis.qaRunnerI18n.errorText(language(), error.message); }
-      finally { busy = false; render(run, host.hidden); }
+      finally { busy = false; render(run, suppressedNow); }
     }
 
-    async function loadHistory() {
+    async function loadSelected() {
       const previous = await request('get-previous-runs');
-      saved = previous.find(item => item.workbook === workbook && item.activeCaseId);
+      saved = previous.find(item => item.workbook === entry.file && item.activeCaseId);
+      if (!cases.has(entry.id)) cases.set(entry.id, await loadCases(entry.id));
+      fillCases();
     }
 
     details.addEventListener('toggle', () => {
-      if (!details.open) return;
-      perform(async () => {
-        await loadHistory();
-        if (cases) return;
-        cases = await loadCases();
-        const placeholder = new Option(t('Choose a case'), '', true, true);
-        placeholder.disabled = true;
-        select.replaceChildren(placeholder, ...cases.map(item => new Option(`${item.id} · ${item.title}`, item.id)));
-      });
+      if (details.open && entry) perform(loadSelected);
     });
-    select.addEventListener('change', () => render(run, host.hidden));
+    workbookSelect.addEventListener('change', () => {
+      if (!choose(workbookSelect.value)) return;
+      fillCases();
+      if (details.open) perform(loadSelected);
+      else render(run, suppressedNow);
+    });
+    select.addEventListener('change', () => render(run, suppressedNow));
 
     async function switchRun(type, fields) {
       await send(type, { expectedRunId: run?.id ?? null, pause: Boolean(run?.cases[run.index]), ...fields });
       details.open = false;
     }
     start.addEventListener('click', () => {
-      const item = cases?.find(entry => entry.id === select.value);
-      if (item) perform(() => switchRun('start', { workbook, cases: [item] }));
+      const item = cases.get(entry?.id)?.find(candidate => candidate.id === select.value);
+      if (item) perform(() => switchRun('start', { workbook: entry.file, cases: [item] }));
     });
     resume.addEventListener('click', () => {
       if (saved) perform(() => switchRun('resume-run', { id: saved.id }));
     });
     document.documentElement.append(host);
+    request('get-catalog').then(list => {
+      entries = list;
+      render(run, suppressedNow);
+    }).catch(() => {});
     return { render };
   }
 
-  globalThis.qaRunnerCatalog = { create };
+  globalThis.qaRunnerCatalog = { create, pathPattern };
 })();

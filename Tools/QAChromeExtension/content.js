@@ -416,7 +416,10 @@
     catalog?.render(run, nativeSearch || Boolean(capture || annotation) || inFullscreen());
     const show = hasRunnerContext() && !nativeSearch && !capture && !annotation && !inFullscreen();
     if (!show) { hideRunner(); return; }
-    ruleDialog = guidedSteps.isPilot(current()?.id) ? guidedSteps.dialogSurface(document) : undefined;
+    const item = current();
+    const step = guidedSteps.forStep(item, run?.step);
+    ruleDialog = guidedSteps.isPilot(item?.id) || step?.targets.some(target => target.dialog)
+      ? guidedSteps.dialogSurface(document) : undefined;
     frame.classList.toggle('in-rule-dialog', Boolean(ruleDialog));
     find('[data-result]').hidden = Boolean(ruleDialog);
     find('[data-search]').hidden = Boolean(ruleDialog);

@@ -167,13 +167,155 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 
 - 2026-12-02: QA shared About 5.0.0.1250, Device Settings continuation.
 
+- 2026-12-02: QA shared About 5.0.0.1250, Move blank Fixed Asset ID and archive probe.
+
+- 2026-12-02 QA shared: About 5.0.0.1250, Naming Fixed Asset ID Move A/B.
+
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Archived Device Log / Fixed Asset ID probe).
+
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Archived blank ID and Device Log setting probe).
+
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Device Log A/B completion and fixture cleanup).
+
+- 2026-12-02: 5.0.0.1250 (Avatar > About; archived blank Fixed Asset ID with Require Off).
+- 2026-12-02: QA shared About 5.0.0.1250 (Spaces Devices action reconnaissance and fixture preparation).
+
+
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Subsite Tracker Move dialog observation).
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Subsite bulk Move dialog probe).
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Spaces creation wizard probes).
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Spaces creation and edit entry routes).
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Require Off Spaces route probes, Require restored On).
+- 2026-12-02: 5.0.0.1250 (Avatar > About; read-only Naming Convention and ADO comments).
+- 2026-12-02: 5.0.0.1250 (Avatar > About; Move name with destination Target None; Naming Convention restored).
+
+- 2026-12-02: 5.0.0.1250 — About, Devices Round 31 clarification session.
+- 2026-12-02: 5.0.0.1250 — Avatar > About, read-only iPhone Merge data readiness observation.
+- 2026-12-02: 5.0.0.1250 — Avatar > About, Dashboard Device Tracker Move dialog read-only probe.
+- 2026-12-02: 5.0.0.1250 — Avatar > About, Dashboard Device Tracker Move switch Off probe.
+- 2026-12-02: 5.0.0.1250 — Avatar > About, partial Map device route probe (Chrome control interrupted).
+
+- 2026-12-02: 5.0.0.1250 — Settings > Devices Map/Dashboard probe (Avatar > About).
+- 2026-12-02: 5.0.0.1250 — Avatar > About, Recipient Lists read-only probe (search "%", Created filter).
+- 2026-12-02: 5.0.0.1250 — Vu CP00 approved Move and restoration (Avatar > About).
+- 2026-12-02: 5.0.0.1250 — authorized Map iPhone Move and restoration (Avatar > About).
+- 2026-12-02: 5.0.0.1250 — Camera, Smartwatch, Tracker Map Move probe (Avatar > About).
+`n- 2026-12-02: QA About version 5.0.0.1250 (Map device move continuation).
+- 2026-12-02: 5.0.0.1250 — Avatar > About, Recipient Lists delete-in-use Template/Draft re-check before filing (QA URL, account Vu Nguyen Testing User 23).
+
+- 2026-12-02: QA About version 5.0.0.1250 (Camera Map window move).
+
+- 2026-12-02: QA About version 5.0.0.1250 (Map Move Off dialog probe).
+
+- 2026-12-02: QA About version 5.0.0.1250 (Map archive Move On/Off).
+
+- 2026-12-02: 5.0.0.1250 (Codex, Avatar > About, QA URL; six map entry-point reconnaissance).
+
+- 2026-12-02: 5.0.0.1250 (Codex, Avatar > About, QA URL; four map route probes).
+
+- 2026-12-02: 5.0.0.1250 (Avatar > About; DEVSET Camera route probe).
+
+- 2026-12-02: 5.0.0.1250 (Avatar > About; DEVSET map entry navigation P-R53).
+
+- 2026-12-03: 5.0.0.1250 (Codex, Avatar > About; Round 48 read-only Devices entry reconnaissance).
+
+- 2026-12-03: 5.0.0.1250 (Codex, Avatar > About; Round 48 Need Verification run).
+
+- 2026-12-03: 5.0.0.1250 (Avatar > About; DEVSET R49 continuation).
+
+- 2026-12-03: 5.0.0.1250 (About; DEVSET continuation).
+
+- 2026-12-03: 5.0.0.1250 (Avatar > About, DEVSET continuation 3).
+
+- 2026-12-03: QA 5.0.0.1250 (Avatar > About; Naming Convention probe).
+
+- 2026-12-03 ICT: vublankv40 5.0.0.1250 (Avatar > About; Naming Convention Smartphone probe).
+
+- 2026-12-03 ICT: QA 5.0.0.1250 (Avatar > About; resumed Naming Convention Smartphone probe).
+
+- 2026-12-03 ICT: QA 5.0.0.1250 (Avatar > About; Naming Convention Smartwatch probe).
+- 2026-12-03: 5.0.0.1250 — QA, Avatar > About; Naming Convention Q36–Q38 probe.
+
+- 2026-12-03 18:37 ICT | 5.0.0.1250 | Naming Convention probe preparation | qaweb360plus
+
+- 2026-12-03 18:46 ICT | 5.0.0.1250 | Naming Convention continuation | qaweb360plus
+
+- 2026-12-03 18:51 ICT | 5.0.0.1250 | Naming Convention Map entry probes | qaweb360plus
+
+- 2026-12-03 19:01 ICT | 5.0.0.1250 | Naming Convention Archive representative probe | qaweb360plus
+
+- 2026-12-03 19:15 ICT | 5.0.0.1250 | Naming Convention continuation, Avatar > About | qaweb360plus
+
+- 2026-12-03 19:17 ICT | 5.0.0.1250 | Naming Convention Round 13 probe | qaweb360plus
+
+- 2026-12-03 19:33 ICT: 5.0.0.1250, Avatar > About, Naming Convention Smartwatch probe.
+
+- 2026-12-03 19:41 ICT: 5.0.0.1250, Avatar > About, NAMCONV R16.
+
+- 2026-12-03 19:55 ICT: QA Avatar > About 5.0.0.1250 (NAMCONV P-NAM17).
+
+- 2026-12-03 20:22 ICT | 5.0.0.1250 | Naming Convention continuation | qaweb360plus
+
+- 2026-12-03 20:28 ICT | 5.0.0.1250 | NAMCONV representative probe | qaweb360plus
+
+- 2026-12-03 20:36 ICT | 5.0.0.1250 | NAMCONV missing Serial probe | qaweb360plus
+
+- 2026-12-03 | 5.0.0.1250 | NAMCONV cleanup and Tracker fixture feasibility | qaweb360plus
+
+- 2026-12-04: QA web 360plus About version 5.0.0.1250; task 164181.
+
+- 2026-12-04 ICT | 5.0.0.1250 | Naming Convention plan probe; About in QA.
+
+- 2026-12-04 ICT | 5.0.0.1250 | Naming plan continuation; About in QA.
+
+- 2026-12-04 ICT | 5.0.0.1250 | Naming Geofence Unique Off continuation; About in QA.
+
+- 2026-12-04 ICT | 5.0.0.1250 | Naming Geofence Edit probe continuation; About in QA.
+- 2026-12-04 ICT, Naming continuation P-NAM-20261204-09: Avatar > About showed 5.0.0.1250.
+- 2026-12-04 ICT | 5.0.0.1250 | Naming Convention continuation; Avatar > About in QA.
+- 2026-12-04 ICT | 5.0.0.1250 | Naming Convention continuation; Avatar > About in QA.
+- 2026-12-04 ICT | 5.0.0.1250 | Naming continuation; Avatar > About in QA.
+- 2026-12-04 ICT | 5.0.0.1250 | Naming right-click Geofence probe; Avatar > About in QA.
+
+- 2026-12-04 ICT | 5.0.0.1251 | Bug 164192 focused retest; Avatar > About in QA.
+
+- 2026-12-05 ICT | 5.0.0.1251 | Naming Convention continuation; Avatar > About in QA.
+- 2026-12-05 ICT | 5.0.0.1251 | Naming Convention continuation P-NAM-20261205-14; Avatar > About in QA.
+
+- 2026-12-05: Naming Convention intake, QA Avatar > About: 5.0.0.1251; account ntranhoang.vu@gmail.com. Read-only; no probe executed.
+
+- 2026-12-05: Naming Convention continuation, QA Avatar > About 5.0.0.1251. Intake and fixture check only.
+
 - 2026-12-05 21:56 ICT | QA About 5.0.0.1251 | NAMCONV continuation; pre-probe check
 
 - 2026-12-05 22:18 ICT | QA About 5.0.0.1251 | NAMCONV Dashboard entry read-only probe
 
+- 2026-12-05 22:27 ICT | QA About 5.0.0.1251 | NAMCONV continuation and destination preview.
+- 2026-12-05 23:17 ICT | vublankv41 About 5.0.0.1251 | NAMCONV default-state reread.
+- 2026-12-05 23:16 ICT | QA About 5.0.0.1251 | NAMCONV continuation before v41 reread.
+- 2026-12-05 23:31 ICT | QA About 5.0.0.1251 | NAMCONV approved Dashboard Move pre-check; no Move saved.
+- 2026-12-06 21:51 ICT | QA About 5.0.0.1251 | NAMCONV continuation; no Move attempted.
+- 2026-12-07 09:40 ICT | QA About 5.0.0.1251 | NAMCONV continuation; no Move attempted.
+- 2026-12-07 10:23 ICT | QA About 5.0.0.1251 | NAMCONV continuation; no Move attempted.
+- 2026-12-08 13:40 | NAMCONV probes (Claude in Chrome) | QA URL https://qaweb360plus.360awareqa.com/ | Avatar > About: 5.0.0.1251 | account shown: Vu Nguyen Testing User 23
+
+- 2026-12-08 | NAMCONV P05 | QA Avatar > About 5.0.0.1251 | Vu Nguyen Testing' User 23
+
+- 2026-12-08 | NAMCONV P05 continuation | QA About 5.0.0.1251 | Vu Nguyen Testing' User 23
+
+- 2026-12-09 | Broadcast IO regression | https://qaplus.360aware.io/ | Avatar > About: 5.0.0.1251 | 00 Vu #1 Testing User
+
+- 2026-12-09 | Broadcast IO continuation | qaplus.360aware.io | About 5.0.0.1251 | 00 Vu #1 Testing User
+
+- 2026-12-09 | Broadcast IO History controlled retest | qaplus.360aware.io | About 5.0.0.1251 | 00 Vu #1 Testing User
+
+- 2026-12-10 | QA Chrome extension MVP baseline | https://qaweb360plus.360awareqa.com/ | Avatar > About: 5.1.0.1282 | Camera RTMP overview
+
 - 2026-12-10 | Guided Steps MVP pilot smoke | QA Avatar > About: 5.1.0.1282 | Rules > New Rule and capture
 
 - 2026-12-10 | Guided Steps 0.4.15 case 002 smoke | QA Avatar > About: 5.1.0.1282 | Project search, Rules and Note Templates
+
+- 2026-12-11 | QA Runner Devices pilot | QA Avatar > About: 5.1.0.1284 | Manage > Devices
 
 - 2026-12-12 | QA Runner catalog pilot | QA Avatar > About: 5.1.0.1294 | Manage > Devices
 

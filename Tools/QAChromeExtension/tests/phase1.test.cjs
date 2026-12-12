@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
@@ -20,6 +20,13 @@ test('guided steps require the pilot case and exact instruction at its workbook 
   const templateCheck = { id: 'RULES-NOTE-SUBMITTED-AUTO-002', steps: steps.slice(0, 5) };
   assert.deepEqual(templateCheck.steps.map((_, index) => Boolean(forStep(templateCheck, index))), [false, true, true, true, true]);
   assert.equal(forStep(templateCheck, 4).targets.at(-1).name.test('Select Note Templates'), true);
+  const nonPilot = { id: 'RULES-NOTE-SUBMITTED-AUTO-004', steps: [
+    'Enter Rule Name AI_QA_TEST_NS_<run ID>', 'Select the Note Submitted trigger', 'Open Note Templates again', 'Save'
+  ] };
+  assert.equal(forStep(nonPilot, 0).targets[0].dialog, true);
+  assert.equal(forStep(nonPilot, 1).targets[0].name.test('Note Submitted NEW'), true);
+  assert.equal(forStep(nonPilot, 2).targets[0].name.test('Note Templates'), true);
+  assert.equal(forStep(nonPilot, 3), undefined);
 });
 
 test('ordinary workbooks guide a single click and preserve manual execution for ambiguous instructions or controls', () => {
@@ -93,7 +100,7 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   const context = vm.createContext({});
   vm.runInContext(source('guided-steps.js'), context);
   const { forStep, resolve } = context.qaRunnerGuidedSteps;
-  const step = forStep({ id: 'RULES-NOTE-SUBMITTED-AUTO-001', steps: ['', '', 'Click New Rule'] }, 2);
+  const step = forStep({ id: 'RULES-NOTE-SUBMITTED-AUTO-004', steps: ['Click New Rule'] }, 0);
   const bounds = { left: 20, top: 20, right: 90, bottom: 40 };
   const button = () => ({
     innerText: 'New Rule', getAttribute: () => null, closest: () => null, matches: () => false,
@@ -109,6 +116,7 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   const path = '/aware/projects/project/123/rules';
   assert.equal(resolve(doc, step, null, path, 500, 500)?.top, 20);
   assert.equal(resolve(doc, step, null, '/aware/manage/projects', 500, 500), undefined);
+  assert.equal(resolve(doc, step, null, '/aware/projects/project/123/dashboard', 500, 500), undefined);
   covered = true;
   assert.equal(resolve(doc, step, null, path, 500, 500), undefined);
   covered = false;
@@ -117,6 +125,60 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   const offscreen = { ...button(), getBoundingClientRect: () => ({ ...bounds, top: 520, bottom: 540 }) };
   matches = [offscreen];
   assert.equal(resolve(doc, step, null, path, 500, 500)?.scrollTo, offscreen);
+});
+
+test('shared Rules steps reach the icon-only New Rule, Alert Center and Notes targets observed on QA', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('guided-steps.js'), context);
+  const { forStep, resolve } = context.qaRunnerGuidedSteps;
+  const control = (testId, text = '', aria = null) => ({
+    innerText: text, getAttribute: name => name === 'data-testid' ? testId : name === 'aria-label' ? aria : null,
+    closest: () => null, matches: () => false, querySelector: () => null, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left: 10, top: 10, right: 50, bottom: 40 }), contains(hit) { return hit === this; }
+  });
+  const page = nodes => ({
+    querySelectorAll: selector => nodes.filter(node => selector.split(',').some(part => {
+      const id = part.match(/data-testid(\^|\$)?="([^"]+)"/);
+      if (!id) return /button|input/.test(part) && !node.getAttribute('data-testid');
+      const value = node.getAttribute('data-testid') ?? '';
+      return id[1] === '^' ? value.startsWith(id[2]) : id[1] === '$' ? value.endsWith(id[2]) : value === id[2];
+    })),
+    elementFromPoint() { return nodes[0]; }, getElementById: () => null
+  });
+  const step = (id, text) => forStep({ id, steps: [text] }, 0);
+  const at = (text, nodes, path) => resolve(page(nodes), step('RULES-NOTE-SUBMITTED-AUTO-012', text), null, path, 500, 500);
+
+  const icon = control('projects-rules-add-rule-to-project-button');
+  assert.equal(at('Click New Rule', [icon], '/aware/projects/project/16681/rules')?.left, 10);
+  assert.equal(at('Click New Rule', [icon], '/aware/projects/project/16681/notes'), undefined);
+
+  const entry = control('main-sidebar-item-alertCenter', 'Alert Center');
+  const either = 'Open Alert Center > Info Alerts (or Action Alerts for an action rule)';
+  assert.equal(at(either, [entry], '/aware/home')?.left, 10);
+  assert.equal(at(either, [entry], '/aware/alerts-center/action-alerts'), undefined);
+  const info = control('sidebar-item-link-_aware_alerts-center_info-alerts', 'Info Alerts');
+  assert.equal(at('Open Alert Center > Info Alerts', [info], '/aware/alerts-center/action-alerts')?.left, 10);
+  assert.equal(at('Open Alert Center > Info Alerts', [info], '/aware/alerts-center/info-alerts'), undefined);
+
+  const search = { ...control(''), getAttribute: name => name === 'placeholder' ? 'Search by device, rule name, rule title, trigger, or trigger condition' : null };
+  const searchPage = { querySelectorAll: selector => selector.startsWith('input[placeholder^="Search by device, rule name"]') ? [search] : [],
+    elementFromPoint: () => search, getElementById: () => null };
+  const searchStep = step('RULES-NOTE-SUBMITTED-AUTO-014', 'Search the rule name');
+  assert.equal(resolve(searchPage, searchStep, null, '/aware/alerts-center/info-alerts', 500, 500)?.left, 10);
+  assert.equal(resolve(searchPage, searchStep, null, '/aware/alerts-center/broadcast-events/list', 500, 500), undefined);
+
+  const card = text => control('shared-ts-widget-table-toggle-quick-filter-status-action', text);
+  const cards = [card('8 All'), card('0 Note Submitted'), card('0 SOS')];
+  const cardPage = { querySelectorAll: () => cards, elementFromPoint: () => cards[1], getElementById: () => null };
+  const header = step('RULES-NOTE-SUBMITTED-AUTO-019', 'Click the Note Submitted header filter');
+  assert.equal(resolve(cardPage, header, null, '/aware/alerts-center/info-alerts', 500, 500)?.left, 10);
+  assert.equal(resolve(cardPage, header, null, '/aware/alerts-center/action-alerts', 500, 500), undefined);
+
+  const add = control('project-detail-note-button-add', '', 'New Note');
+  assert.equal(at('Click New Note > Standard', [add], '/aware/projects/project/16681/notes')?.left, 10);
+  assert.equal(step('RULES-NOTE-SUBMITTED-AUTO-006', 'Next to Alert').targets[0].tab, 'Trigger');
+  assert.equal(step('RULES-NOTE-SUBMITTED-AUTO-031', 'Open Rules').targets.length, 1);
+  assert.equal(step('RULES-NOTE-SUBMITTED-AUTO-009', 'Open Spaces > Subsites > [Subsite] > Rules > New Rule'), undefined);
 });
 
 test('case 035 resolves New Device, Camera and Stream Source Type without workbook mappings', () => {
@@ -204,6 +266,22 @@ test('click guidance enters the top layer for a popover target and leaves on hid
   assert.equal(calls.length, 4);
 });
 
+test('catalog paths scope each packaged workbook to its pages and the Rules workbook matches its source', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('catalog.js'), context);
+  const { pathPattern } = context.qaRunnerCatalog;
+  const { workbooks } = JSON.parse(source('catalog/index.json'));
+  const pages = path => workbooks.filter(item => item.paths.some(pattern => pathPattern(pattern).test(path))).map(item => item.id);
+  assert.deepEqual(pages('/aware/manage/devices'), ['manage-devices']);
+  assert.deepEqual(pages('/aware/projects/project/123/rules'), ['rules-note-submitted']);
+  assert.deepEqual(pages('/aware/projects/project/123'), ['rules-note-submitted']);
+  assert.deepEqual(pages('/aware/projects/project/abc/rules'), []);
+  assert.deepEqual(pages('/aware/manage/devicesx'), []);
+  const packaged = readFileSync(join(__dirname, '..', 'catalog', 'Rules_Note_Submitted_Automation_Test_Cases.xlsx'));
+  const original = readFileSync(join(__dirname, '..', '..', '..', 'Test Cases', 'Rules_Note_Submitted_Automation_Test_Cases.xlsx'));
+  assert.ok(packaged.equals(original), 'packaged Rules workbook must match Test Cases');
+});
+
 const environment = { environment: 'QA', build: '5.0.0.1200' };
 
 function worker(storage = {}, fetchWorkbook) {
@@ -259,8 +337,10 @@ function worker(storage = {}, fetchWorkbook) {
 test('catalog returns only the packaged workbook and retains the selected step mapping in a new browser session', async () => {
   const workbook = 'Manage_Devices_Automation_Test_Cases.xlsx';
   const bytes = readFileSync(join(__dirname, '..', 'catalog', workbook));
+  const index = readFileSync(join(__dirname, '..', 'catalog', 'index.json'));
   let loads = 0;
   const first = worker({}, async url => {
+    if (url === 'chrome-extension://runner/catalog/index.json') return new Response(index);
     loads++;
     assert.equal(url, `chrome-extension://runner/catalog/${workbook}`);
     return new Response(bytes);
@@ -269,6 +349,9 @@ test('catalog returns only the packaged workbook and retains the selected step m
   const loaded = await first.request('load-catalog-workbook', { workbookId: 'manage-devices' });
   assert.deepEqual(Buffer.from(loaded.value), bytes);
   assert.equal(loads, 1);
+  const { value: listed } = await first.request('get-catalog');
+  assert.deepEqual(listed.map(item => item.id), ['manage-devices', 'rules-note-submitted']);
+  for (const item of listed) assert.ok(existsSync(join(__dirname, '..', 'catalog', item.file)), item.file);
 
   const { steps: [mapping] } = JSON.parse(source('examples/manage-devices-pilot.json'));
   const item = { id: mapping.caseId, title: 'Manage Devices pilot',
@@ -651,6 +734,8 @@ test('the popup combines priority and text filters without losing selected cases
   assert.equal(get('cases').children.length, 5);
   assert.match(get('guidance-status').textContent, /Guided Steps sheet · 1 guidance step/);
   assert.equal(get('guidance-coverage').textContent, '1 of 1 workbook steps have click guidance');
+  assert.equal(get('guidance-coverage').hidden, false);
+  assert.equal(get('cases').children[2].children[1].children[2].textContent, 'Guided Steps: 1');
   const guidanceFile = get('guidance-file');
   guidanceFile.files = [{ name: 'guidance.json', size: 240, text: async () => JSON.stringify({ version: 1, steps: [
     { caseId: 'QA-003', step: 1, instruction: 'Save template', path: '/aware/manage/rules', target: { kind: 'buttonLabel', value: 'Save' } },

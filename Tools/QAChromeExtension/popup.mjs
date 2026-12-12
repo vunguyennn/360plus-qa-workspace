@@ -79,6 +79,15 @@ function showSelection() {
       metadata.append(priority);
     }
     content.append(title, metadata);
+    const configured = caseWithGuidance(item);
+    const guided = (item.steps ?? []).flatMap((_, index) =>
+      globalThis.qaRunnerGuidedSteps.forStep(configured, index) ? [index + 1] : []);
+    if (guided.length) {
+      const preview = document.createElement('small');
+      preview.className = 'muted';
+      preview.textContent = `${t('Guided Steps')}: ${guided.join(', ')}`;
+      content.append(preview);
+    }
     label.title = `${item.sheet} · ${t('Row {row}', { row: item.row })}`;
     label.append(check, content);
     return label;
@@ -124,6 +133,7 @@ function showGuidance() {
   get('clear-guidance').hidden = !guidance;
   get('clear-guidance').disabled = loading || switching;
   const issues = get('guidance-issues');
+  get('guidance-coverage').hidden = !guidanceCoverage;
   get('guidance-coverage').textContent = guidanceCoverage
     ? t('{guided} of {total} workbook steps have click guidance', guidanceCoverage) : '';
   const sources = [workbookGuidance, guidance].filter(Boolean);
@@ -478,7 +488,7 @@ get('choose-guidance').addEventListener('click', () => get('guidance-file').clic
 get('clear-guidance').addEventListener('click', () => {
   guidance = undefined;
   countGuidance();
-  showGuidance();
+  showSelection();
   get('choose-guidance').focus();
 });
 get('guidance-file').addEventListener('change', async event => {
@@ -496,7 +506,7 @@ get('guidance-file').addEventListener('change', async event => {
   finally {
     get('guidance-file').value = '';
     loading = false;
-    updateStart();
+    showSelection();
   }
 });
 get('start').addEventListener('click', () => changeRun('start', {

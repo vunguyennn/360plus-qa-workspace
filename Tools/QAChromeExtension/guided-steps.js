@@ -16,18 +16,24 @@
   const noteTemplates = { selector: 'mat-select, [role="combobox"]', name: /^(?:Select )?Note Templates$/i, dialog: true, collapsed: true };
   const wizardNext = { selector: buttons, name: /^Next$/i, tab: 'Details', dialog: true };
 
+  const rulesNavigation = {
+    targets: [
+      { selector: '[data-testid^="sidebar-item-link-"][data-testid$="_rules"]', name: /^Rules$/i, project: true },
+      { selector: '[data-testid="project-list-name-cell"]', name: /^AI_QA_TEST(?:_|$)/i, projectList: true, requireUnique: true },
+      { selector: 'input[data-testid="project-list-search-input"]', projectList: true },
+      { selector: 'mat-sidenav [data-testid="sidebar-item-link-_aware_manage_projects"]', outsideProject: true },
+      { selector: '[data-testid="sidebar-item-dropdown-manage"]', outsideProject: true }
+    ]
+  };
+  const ruleSteps = new Map([
+    [navigation, rulesNavigation],
+    ['Click New Rule', {
+      path: '/aware/projects/project/:id/rules',
+      // Observed 2026-12-12 (build 5.1.0.1294): an icon button with only a tooltip, so the label alone never matches.
+      targets: [{ selector: buttons, exactName: 'New Rule' }, { selector: '[data-testid="projects-rules-add-rule-to-project-button"]' }]
+    }]
+  ]);
   const steps = {
-    1: {
-      text: navigation,
-      targets: [
-        { selector: '[data-testid^="sidebar-item-link-"][data-testid$="_rules"]', name: /^Rules$/i, project: true },
-        { selector: '[data-testid="project-list-name-cell"]', name: /^AI_QA_TEST(?:_|$)/i, projectList: true, requireUnique: true },
-        { selector: 'input[data-testid="project-list-search-input"]', projectList: true },
-        { selector: 'mat-sidenav [data-testid="sidebar-item-link-_aware_manage_projects"]', outsideProject: true },
-        { selector: '[data-testid="sidebar-item-dropdown-manage"]', outsideProject: true }
-      ]
-    },
-    2: { text: 'Click New Rule', targets: [{ selector: buttons, name: /^New Rule$/i, project: true }] },
     3: { text: 'Enter Rule Name AI_QA_TEST_NS_<run ID>', targets: [nameField] },
     4: {
       text: 'Select the Note Submitted trigger',
@@ -51,13 +57,53 @@
     targets: [wizardNext, { ...nameField, empty: true, tab: 'Details' }]
   };
   const inspectTemplates = { ...steps[4], targets: [...steps[4].targets, { ...noteTemplates, tab: 'Trigger' }] };
+  for (const step of [steps[3], steps[4], steps[5], readTriggers]) {
+    ruleSteps.set(step.text, step);
+  }
+  ruleSteps.set('Open Note Templates again', { targets: [noteTemplates] });
+  ruleSteps.set('Inspect Note Submitted', { allowNoTarget: true, targets: [noteSubmitted] });
+  ruleSteps.set('Open the Rules list', { targets: [rulesNavigation.targets[0]] });
+  ruleSteps.set('Open Rules', { targets: [rulesNavigation.targets[0]] });
+  ruleSteps.set('Next to Alert', { targets: [{ ...wizardNext, tab: 'Trigger' }] });
+
+  // Alert Center and Project Notes targets observed on QA build 5.1.0.1294, 2026-12-12.
+  const alertCenterPath = /^\/aware\/alerts-center(?:\/|$)/;
+  const alertLists = /^\/aware\/alerts-center\/(?:info|action)-alerts$/;
+  const alertCenterEntry = { selector: '[data-testid="main-sidebar-item-alertCenter"]', outside: alertCenterPath };
+  const alertLink = kind => ({
+    selector: `[data-testid="sidebar-item-link-_aware_alerts-center_${kind}-alerts"]`,
+    outside: new RegExp(`^/aware/alerts-center/${kind}-alerts$`)
+  });
+  ruleSteps.set('Open Alert Center > Info Alerts (or Action Alerts for an action rule)', { targets: [alertCenterEntry] });
+  ruleSteps.set('Open Alert Center > Info Alerts', { targets: [alertLink('info'), alertCenterEntry] });
+  ruleSteps.set('Open Action Alerts', { targets: [alertLink('action'), alertCenterEntry] });
+  ruleSteps.set('Search the rule name', {
+    targets: [{ selector: 'input[placeholder^="Search by device, rule name"]', within: alertLists }]
+  });
+  ruleSteps.set('Click the Note Submitted header filter', { targets: [{
+    selector: '[data-testid="shared-ts-widget-table-toggle-quick-filter-status-action"]', name: /^\d+ Note Submitted$/i,
+    within: /^\/aware\/alerts-center\/info-alerts$/
+  }] });
+  ruleSteps.set('Open the Alerts filter panel', {
+    targets: [{ selector: '[data-testid="alerts-center-toolbar-filter-button"]', within: alertLists }]
+  });
+  ruleSteps.set('Open Spaces > Projects > AI_QA_TEST project > Notes', { targets: [
+    { selector: '[data-testid^="sidebar-item-link-"][data-testid$="_notes"]', name: /^Notes$/i, project: true },
+    ...rulesNavigation.targets.slice(1)
+  ] });
+  ruleSteps.set('Click New Note > Standard', {
+    path: '/aware/projects/project/:id/notes',
+    targets: [
+      { selector: '[role="menuitem"][data-testid="project-detail-note-button-add-standard"]' },
+      { selector: '[data-testid="project-detail-note-button-add"]' }
+    ]
+  });
 
   const normalize = value => value?.replace(/\s+/g, ' ').trim();
   const projectPath = /^\/aware\/projects\/project\/\d+(?:\/|$)/;
   const projectListPath = /^\/aware\/manage\/projects\/?$/;
   const isPilot = id => id === case001 || id === case002 || id === case003;
   const cleanPath = path => path.replace(/\/+$/, '') || '/';
-
   const devicesPath = '/aware/manage/devices';
   const deviceOverview = '/aware/devices/device/:id/overview';
   const sharedDeviceSteps = new Map([
@@ -143,12 +189,14 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    if (item?.id === case002 && index === 4 && instruction === inspectTemplates.text) return inspectTemplates;
+    const ruleStep = ruleSteps.get(instruction);
+    if (ruleStep) return ruleStep;
     if (item?.id === devicesCase && index === 2 && instruction === devicesStep.instruction) return configuredStep(devicesStep);
     if (isPilot(item?.id)) {
       if ((item.id === case001 && index > 3) || (item.id === case002 && index > 4)) return;
       let step = steps[index];
       if (item.id === case001 && index === 3) step = readTriggers;
-      if (item.id === case002 && index === 4) step = inspectTemplates;
       if (step && instruction === step.text) return step;
       return;
     }
@@ -219,6 +267,8 @@
       if (target.project && (!projectPath.test(pathname) || dialog)) continue;
       if (target.projectList && (!projectListPath.test(pathname) || dialog)) continue;
       if (target.outsideProject && (projectPath.test(pathname) || projectListPath.test(pathname) || dialog)) continue;
+      if (target.within && !target.within.test(cleanPath(pathname))) continue;
+      if (target.outside && target.outside.test(cleanPath(pathname))) continue;
       const scope = target.dialog ? dialog : doc;
       if (!scope) continue;
       if (target.tab) {

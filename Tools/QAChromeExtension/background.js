@@ -224,11 +224,25 @@ async function handleReport(message) {
   return reportData(run);
 }
 
+// Read on every request so a workbook added to catalog/index.json needs no extension reload.
+async function catalogIndex() {
+  const response = await fetch(chrome.runtime.getURL('catalog/index.json'));
+  if (!response.ok) throw new Error('The catalog workbook could not be loaded.');
+  const { workbooks } = await response.json();
+  return (Array.isArray(workbooks) ? workbooks : []).filter(item =>
+    /^[a-z0-9-]+$/.test(item?.id) && typeof item.title === 'string' &&
+    /^[\w.-]+\.xlsx$/.test(item.file) && Array.isArray(item.paths) &&
+    item.paths.every(path => typeof path === 'string' && path.startsWith('/aware')))
+    .map(({ id, title, file, paths }) => ({ id, title, file, paths }));
+}
+
 async function handle(message, sender) {
   const tab = qaTab(sender.tab ?? await chrome.tabs.get(message.tabId));
+  if (message.type === 'get-catalog') return catalogIndex();
   if (message.type === 'load-catalog-workbook') {
-    if (message.workbookId !== 'manage-devices') throw new Error('Unknown catalog workbook.');
-    const response = await fetch(chrome.runtime.getURL('catalog/Manage_Devices_Automation_Test_Cases.xlsx'));
+    const entry = (await catalogIndex()).find(item => item.id === message.workbookId);
+    if (!entry) throw new Error('Unknown catalog workbook.');
+    const response = await fetch(chrome.runtime.getURL(`catalog/${entry.file}`));
     if (!response.ok) throw new Error('The catalog workbook could not be loaded.');
     return Array.from(new Uint8Array(await response.arrayBuffer()));
   }
@@ -365,7 +379,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     exclusive(() => handleReport(message)).then(value => respond({ value }), error => respond({ error: error.message }));
     return true;
   }
-  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run', 'load-catalog-workbook'].includes(message?.type)) return false;
+  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run', 'get-catalog', 'load-catalog-workbook'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });

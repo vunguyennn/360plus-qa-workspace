@@ -3,6 +3,9 @@
   const vi = {
     'Available workbooks': 'Workbook có sẵn',
     'Test case': 'Ca kiểm thử',
+    'Workbook': 'Workbook',
+    'Pause current & start': 'Tạm dừng phiên hiện tại và chạy',
+    'Guided Steps': 'Hướng dẫn từng bước',
     'Choose a case': 'Chọn ca',
     'Start case': 'Chạy ca',
     'Resume {id}': 'Tiếp tục {id}',

@@ -1,0 +1,16 @@
+{
+  "workbooks": [
+    {
+      "id": "manage-devices",
+      "title": "Manage Devices",
+      "file": "Manage_Devices_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/manage/devices"]
+    },
+    {
+      "id": "rules-note-submitted",
+      "title": "Rules Note Submitted",
+      "file": "Rules_Note_Submitted_Automation_Test_Cases.xlsx",
+      "paths": ["/aware/home", "/aware/manage/projects", "/aware/projects/project/:id/*"]
+    }
+  ]
+}
