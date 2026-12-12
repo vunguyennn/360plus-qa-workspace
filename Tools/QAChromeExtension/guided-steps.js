@@ -686,6 +686,21 @@
     }]
   ]);
 
+  // Audit Logs View Page navigation controls observed in findings.md.
+  const allEventsPath = /^\/aware\/reports-and-analytics\/all-events\/?$/;
+  const openAllEventsNav = {
+    visibleOnly: true,
+    targets: [
+      { selector: 'a[data-testid="sidebar-item-link-_aware_reports-and-analytics_all-events"]', within: awarePath, outside: allEventsPath },
+      { selector: 'div[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath, outside: allEventsPath },
+      expandRail(allEventsPath)
+    ]
+  };
+  const auditLogsViewPageSteps = new Map([
+    ['Open Reports > Audit Logs > All Events', openAllEventsNav],
+    ['Open All Events', openAllEventsNav]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -837,6 +852,8 @@
     if (mapAnnotatePenStep) return mapAnnotatePenStep;
     const auditBroadcastStep = item?.id?.startsWith('AUDIT-BROADCAST-AUTO-') && auditBroadcastSteps.get(instruction);
     if (auditBroadcastStep) return auditBroadcastStep;
+    const auditLogsViewPageStep = item?.id?.startsWith('AUDIT-VIEW-PAGE-AUTO-') && auditLogsViewPageSteps.get(instruction);
+    if (auditLogsViewPageStep) return auditLogsViewPageStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
