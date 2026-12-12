@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T16:25+07:00",
+  "updated": "2026-12-12T18:20+07:00",
   "build": "5.1.0.1294",
   "legend": "phase: P0 inventory, P1 probe, P2 hints+tests, P3 verify+ship, P4 checkpoint, done, queued. owner: claude|codex|agy|null",
   "workbooks": [
@@ -163,5 +163,27 @@
     "two workbooks need conversion before Runner use",
     "Open More needs a small-window run (resize is not allowed to helpers)",
     "STOP after round 7 (Vu will log in other Codex accounts, 3-4 parallel agents): see MASTER_PLAN section Multi-Codex mode"
+  ],
+  "inflight": [
+    {
+      "agent": "a1",
+      "id": "team-details-pass2-P2"
+    },
+    {
+      "agent": "a2",
+      "id": "main-map-pass2-P2"
+    },
+    {
+      "agent": "a3",
+      "id": "push-to-talk-zello-P1"
+    },
+    {
+      "agent": "a4",
+      "id": "workspace-settings-pass2-P2"
+    }
+  ],
+  "merged_recent": [
+    "Broadcast Events R5.0 (2f752e6)",
+    "Subsite Details pass 2 (6a493b3)"
   ]
 }
