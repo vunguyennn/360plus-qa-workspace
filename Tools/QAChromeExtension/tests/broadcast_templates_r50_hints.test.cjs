@@ -105,8 +105,6 @@ test('The two hints are gated on the TC-BTPL- id prefix', () => {
 test('Steps that were not probed or are manual stay without a hint in TC-BTPL-', () => {
   const { forStep } = loadGuidedSteps();
   const manual = [
-    'Click "Workspace Settings" in the application navigation.',
-    'Click "Next" on "Details".',
     'Select "Operational" from "Category".',
     'Select "Questionnaire" from "Response Mode".',
     'Open "Quick Actions" for "AI_QA_TEST_TPL_20261112_CopySource".',
@@ -115,7 +113,6 @@ test('Steps that were not probed or are manual stay without a hint in TC-BTPL-',
     'Click the "Name" header once',
     'Select "qa_broadcast_template.pdf" from the file picker.',
     'Select "2026-11-10" in "Start date".',
-    'Click "Back" on "Review".'
   ];
   for (const text of manual) {
     assert.equal(forStep({ id: 'TC-BTPL-001', steps: [text] }, 0), undefined, text);

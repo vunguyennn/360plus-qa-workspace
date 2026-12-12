@@ -1043,6 +1043,29 @@
     }]
   ]);
 
+  // R5.0 pass 3b: controls verified in the offline probe, scoped to their source routes.
+  const btplWizard = selector => ({ visibleOnly: true, targets: [{ selector,
+    within: /^\/aware\/(?:workspace-settings\/templates\/broadcasts|alerts-center\/broadcast-events\/list)\/?$/ }] });
+  const btplTemplate = selector => ({ path: '/aware/workspace-settings/templates/broadcasts', visibleOnly: true, targets: [{ selector }] });
+  const btplEvent = selector => ({ path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true, targets: [{ selector }] });
+  const btplPass3bSteps = new Map([
+    ['Click "Workspace Settings" in the application navigation.', btplEvent('[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]')],
+    ...['Click "Next" on the "Info" step.', 'Click "Next" on "Info".'].map(text => [text, btplTemplate('[data-testid="settings-broadcast-event-dialog-next-button"]')]),
+    ...['Click "Next" on "Details".', 'Click "Next" on the "Details" step.'].map(text => [text, btplWizard('[data-testid="settings-broadcast-event-dialog-details-next-button"]')]),
+    ...['Click "Next" on "Recipients".', 'Click "Next" on the "Recipients" step.'].map(text => [text, btplWizard('[data-testid="settings-broadcast-event-dialog-recipients-next-button"]')]),
+    ['Click "Back" on "Details".', btplTemplate('[data-testid="settings-broadcast-event-dialog-details-back-button"]')],
+    ...['Click "Back" on "Review".', 'Click "Back" to return to "Recipients".'].map(text => [text, btplWizard('[data-testid="settings-broadcast-event-dialog-review-back-button"]')]),
+    ['Open the token-insert control for "Title".', btplWizard('[data-testid="settings-broadcast-event-dialog-details-title-token-button"]')],
+    ['Open the token-insert control for "Subtitle".', btplWizard('[data-testid="settings-broadcast-event-dialog-details-subtitle-token-button"]')],
+    ['Open the token-insert control for "Message".', btplWizard('[data-testid="settings-broadcast-event-dialog-details-message-token-button"]')],
+    ['Open "Category".', btplWizard('[data-testid="settings-broadcast-event-dialog-details-category-select"]')],
+    ['Open "Priority".', btplWizard('[data-testid="settings-broadcast-event-dialog-details-priority-select"]')],
+    ['Open "Response Mode".', btplWizard('[data-testid="settings-broadcast-event-dialog-details-response-mode-select"]')],
+    ['Open "Recipient List".', btplWizard('[data-testid="settings-broadcast-event-template-recipients-search-input"]')],
+    ...['Open "Broadcast Template".', 'Open the "Broadcast Template" dropdown between "Recipients" and "Title".', 'Open the "Broadcast Template" selector.', 'Open "Broadcast Template" again.'].map(text => [text, btplEvent('[data-testid="settings-broadcast-event-dialog-details-broadcast-template-select"]')]),
+    ['Click the "Start date" field', btplTemplate('[data-testid="date-filter-range-start-input"]')]
+  ]);
+
   // Broadcast Events R5.0 workbook (TC-BROADCAST-EVENTS-NNN, a different gate from the older BROADCAST-EVENTS-AUTO-).
   // Only steps PROBED in findings.md with one unambiguous control. Row-specific, date-range, activity, wizard-step,
   // typing, save/send and judging steps stay without a hint.
@@ -1358,6 +1381,8 @@
     if (auditLogsViewPageStep) return auditLogsViewPageStep;
     const btplStep = item?.id?.startsWith('TC-BTPL-') && btplSteps.get(instruction);
     if (btplStep) return btplStep;
+    const btplPass3bStep = item?.id?.startsWith('TC-BTPL-') && btplPass3bSteps.get(instruction);
+    if (btplPass3bStep) return btplPass3bStep;
     const broadcastEventsR50Step = item?.id?.startsWith('TC-BROADCAST-EVENTS-') && broadcastEventsR50Steps.get(instruction);
     if (broadcastEventsR50Step) return broadcastEventsR50Step;
     const broadcastEventsR50Pass3rStep = item?.id?.startsWith('TC-BROADCAST-EVENTS-') && broadcastEventsR50Pass3rSteps.get(instruction);
