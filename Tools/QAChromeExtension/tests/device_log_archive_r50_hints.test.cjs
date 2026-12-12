@@ -30,5 +30,5 @@ test('probed controls resolve when present in scope', () => {
  }
 });
 test('unreachable, compound and manual steps remain without hints', () => {
- for (const text of ['Click the device "Vu CP02 S25" in the Devices list.', 'Click the row action button (more_vert) on the first row.', 'Click "Settings" in the application navigation.', 'Click "Reports" in the application navigation, then click "Logs".', 'Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.', 'Tick the checkbox of the first row.', 'Hover over the checkbox of the first row.']) assert.equal(forStep({id:'TC-DLA-001', steps:[text]},0), undefined, text);
+ for (const text of ['Click the row action button (more_vert) on the first row.', 'Click "Settings" in the application navigation.', 'Click "Reports" in the application navigation, then click "Logs".', 'Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.', 'Tick the checkbox of the first row.', 'Hover over the checkbox of the first row.']) assert.equal(forStep({id:'TC-DLA-001', steps:[text]},0), undefined, text);
 });

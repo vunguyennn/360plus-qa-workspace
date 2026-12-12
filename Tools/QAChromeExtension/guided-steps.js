@@ -375,6 +375,10 @@
   // Device Log Archive R5.0 controls observed in findings.md.
   const dlaLogControl = (selector, extra = {}) => ({ path: '/aware/devices/device/:id/log', visibleOnly: true, targets: [{ selector, ...extra }] });
   const deviceLogArchiveR50Steps = new Map([
+    ...['Click the device "Vu CP02 S25" in the Devices list.', 'Click the device "Vu CP02 S25".'].map(text => [text, {
+      path: '/aware/manage/devices', visibleOnly: true,
+      targets: [{ selector: '[data-testid="aware-device-list-cell-device-name"]', exactName: 'Vu CP02 S25', requireUnique: true }]
+    }]),
     ['Click "Manage" in the application navigation.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath }] }],
     ['Click "Reports" in the application navigation.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath }] }],
     ...['Click the filter button above the grid ("1 filter applied" or "Filter") to open the Filters panel.', 'Click the filter button to open the Filters panel.'].map(text => [text, dlaLogControl('button', { exactName: '1 filter applied' })]),
