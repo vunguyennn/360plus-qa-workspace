@@ -304,6 +304,16 @@
     ['Click the "Date & Time" expansion panel.', alsetPanel('mat-expansion-panel[data-testid="workspace-settings-general-date-time-panel"]')]
   ]);
 
+  // Operational Log controls probed on the project Notes route.
+  const operationalLogControl = selector => ({
+    path: '/aware/projects/project/:id/notes', visibleOnly: true, targets: [{ selector }]
+  });
+  const operationalLogSteps = new Map([
+    ['Open New Note', operationalLogControl('button[data-testid="project-detail-note-button-add"]')],
+    ['Open Show/Hide Columns', operationalLogControl('button[data-testid="menu-columns-open-button"]')],
+    ['Open the Log tab', operationalLogControl('[data-testid="project-operational-log-log-tab"]')]
+  ]);
+
   // Sites Grid targets probed on QA (sites_findings.md).
   const sitesListPath = '/aware/manage/sites';
   const sitesRoute = /^\/aware\/manage\/sites(?:\/|$)/;
@@ -390,6 +400,27 @@
     ['Click New Broadcast Event (+)', broadcastControl('[data-testid="broadcast-list-new-button"]')],
     ['Open Filter', broadcastControl('[data-testid="alerts-center-toolbar-filter-button"]')],
     ['Open the Activity panel using the bell', broadcastControl('[data-testid="primary-toolbar-activity-button"]')]
+  ]);
+
+  // Broadcast Settings controls measured in findings.md.
+  const broadcastSettingsControl = (selector, extra = {}) => ({
+    path: '/aware/workspace-settings/templates/broadcasts', visibleOnly: true,
+    targets: [{ selector, ...extra }]
+  });
+  const broadcastSettingsSteps = new Map([
+    ['Open Settings', { path: '/aware/workspace-settings/security-policies', visibleOnly: true,
+      targets: [{ selector: 'div[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]' }] }],
+    ['Open Alert Center', { path: '/aware/alerts-center/action-alerts', visibleOnly: true,
+      targets: [{ selector: 'div[data-testid="sidebar-item-dropdown-alertCenter"]' }] }],
+    ['Click New Broadcast Template (+)', broadcastSettingsControl('button[data-testid="broadcast-list-new-button"]')],
+    ['Open New Broadcast Template', broadcastSettingsControl('button[data-testid="broadcast-list-new-button"]')],
+    ['Open Filter', broadcastSettingsControl('button[data-testid="main-layout-filter-button"]')],
+    ['Open Show/Hide Columns', broadcastSettingsControl('button[data-testid="menu-columns-open-button"]')],
+    ['Click the row (not the checkbox)', broadcastSettingsControl('tr[data-testid="broadcast-list-row"]', { firstVisible: true })],
+    ['Open the row Quick Actions menu', broadcastSettingsControl('button[data-testid="broadcast-list-quick-actions-button"]', { firstVisible: true })],
+    ['Open the row Quick Actions', broadcastSettingsControl('button[data-testid="broadcast-list-quick-actions-button"]', { firstVisible: true })],
+    ['Click New Broadcast Event (+)', { path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true,
+      targets: [{ selector: 'button[data-testid="broadcast-list-new-button"]' }] }]
   ]);
 
   // Reports & Analytics controls observed in findings.md.
@@ -571,6 +602,8 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const operationalLogStep = item?.id?.startsWith('OPERATIONAL-LOG-AUTO-') && operationalLogSteps.get(instruction);
+    if (operationalLogStep) return operationalLogStep;
     if (item?.id === case002 && index === 4 && instruction === inspectTemplates.text) return inspectTemplates;
     const ruleStep = ruleSteps.get(instruction);
     if (ruleStep) return ruleStep;
@@ -607,6 +640,9 @@
     if (exportProjectDataStep) return exportProjectDataStep;
     const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastSteps.get(instruction);
     if (broadcastStep) return broadcastStep;
+    const broadcastSettingsStep = item?.id?.startsWith('BROADCAST-SETTINGS-AUTO-') &&
+      !(item.id === 'BROADCAST-SETTINGS-AUTO-172' && instruction === 'Open Filter') && broadcastSettingsSteps.get(instruction);
+    if (broadcastSettingsStep) return broadcastSettingsStep;
     const projectWorkbookStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectWorkbookSteps.get(instruction);
     if (projectWorkbookStep) return projectWorkbookStep;
     const interactiveDashboardStep = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardSteps.get(instruction);
