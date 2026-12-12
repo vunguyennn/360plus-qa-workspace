@@ -610,6 +610,10 @@
     ['Open Projects list > row Quick Actions', {
       path: '/aware/manage/projects', visibleOnly: true,
       targets: [{ selector: 'button[data-testid="project-list-row-actions-button"]', firstVisible: true }]
+    }],
+    ['Open Device Filters', {
+      path: '/aware/manage/projects', visibleOnly: true,
+      targets: [{ selector: '[data-testid="project-export-data-device-filter-mode-select"]' }]
     }]
   ]);
 
@@ -1034,7 +1038,8 @@
     if (teamGridStep) return teamGridStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
-    const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') && exportProjectDataSteps.get(instruction);
+    const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') &&
+      (instruction !== 'Open Device Filters' || item.id === 'EXPORT-PROJECT-DATA-AUTO-015') && exportProjectDataSteps.get(instruction);
     if (exportProjectDataStep) return exportProjectDataStep;
     const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastSteps.get(instruction);
     if (broadcastStep) return broadcastStep;
