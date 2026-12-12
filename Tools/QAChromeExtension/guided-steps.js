@@ -361,6 +361,17 @@
     ['Open Chat', { path: '/aware/manage/projects', visibleOnly: true,
       targets: [{ selector: '[data-testid="primary-toolbar-chat-button"]' }] }]
   ]);
+  // Main Map workbook controls verified in the offline DOM probe.
+  const mainMapNavigation = { visibleOnly: true, targets: [{
+    selector: '[data-testid="sidebar-item-link-_aware_map"]', within: awarePath, outside: mapPath
+  }] };
+  const mainMapSteps = new Map([
+    ['Open Main Map', mainMapNavigation],
+    ['Open Main Map.', mainMapNavigation],
+    ['Open Main Map from workspace navigation', mainMapNavigation],
+    ['Open List View', { path: '/aware/map', visibleOnly: true, targets: [{ selector: '[data-testid="map-list-view-toggle-button"]' }] }],
+    ['Select Layers', { path: '/aware/map', visibleOnly: true, targets: [{ selector: '[data-testid="map-toolbar-layers-button"]' }] }]
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -795,6 +806,8 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
+    if (mainMapStep) return mainMapStep;
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
     if (mediaStep) return mediaStep;
     const pushToTalkStep = item?.id?.startsWith('PTT-AUTO-') && pushToTalkSteps.get(instruction);
