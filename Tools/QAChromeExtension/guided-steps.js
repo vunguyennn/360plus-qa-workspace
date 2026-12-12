@@ -352,6 +352,12 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  const portalGlobalSettingsSteps = new Map([
+    ['Open the workspace Map', { visibleOnly: true, targets: [{
+      selector: 'a[data-testid="sidebar-item-link-_aware_map"]', within: awarePath, outside: mapPath
+    }] }]
+  ]);
+
   // Interactive Dashboards controls observed in findings.md.
   const interactiveDashboardRoute = /^\/aware\/(?:projects\/project\/\d+\/)?dashboards\/dashboard\/\d+\/interactive-dashboard\/?$/;
   const dashboardControl = selector => ({ visibleOnly: true, targets: [{ selector, within: interactiveDashboardRoute }] });
@@ -621,6 +627,8 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const portalGlobalSettingsStep = item?.id?.startsWith('PORTAL-AUTO-') && portalGlobalSettingsSteps.get(instruction);
+    if (portalGlobalSettingsStep) return portalGlobalSettingsStep;
     const operationalLogStep = item?.id?.startsWith('OPERATIONAL-LOG-AUTO-') && operationalLogSteps.get(instruction);
     if (operationalLogStep) return operationalLogStep;
     if (item?.id === case002 && index === 4 && instruction === inspectTemplates.text) return inspectTemplates;
