@@ -384,6 +384,16 @@
     ['Click the "Outgoing" chip in the Direction group.', dlaLogControl('button[role="option"]', { exactName: 'Outgoing' })],
     ...['Click the "Items per page" selector.', 'Click the "Items per page" selector again.'].map(text => [text, dlaLogControl('mat-select')])
   ]);
+  const recipientListPath = '/aware/workspace-settings/customize-recipient-lists';
+  const recipientListControl = selector => ({ path: recipientListPath, visibleOnly: true, targets: [{ selector }] });
+  const recipientListSteps = new Map([
+    ['Click "Settings" in the application navigation.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]', within: awarePath }] }],
+    ['Click the "Recipient Lists" card.', { path: '/aware/workspace-settings/customize', visibleOnly: true, targets: [{ selector: '[data-testid="workspace-settings-customize-customize-recipient-lists-link"]' }] }],
+    ['Click the "Items per page" selector at the bottom of the grid.', recipientListControl('mat-paginator mat-select')],
+    ['Click "+" (New Recipient List) at the top right of the list.', recipientListControl('[data-testid="recipient-list-new-button"]')],
+    ['Click the "Description" field.', recipientListControl('[data-testid="workspace-settings-export-templates-dialog-description-textarea"]')]
+  ]);
+
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -850,6 +860,8 @@
     if (kmlStep) return kmlStep;
     const deviceLogArchiveR50Step = item?.id?.startsWith('TC-DLA-') && deviceLogArchiveR50Steps.get(instruction);
     if (deviceLogArchiveR50Step) return deviceLogArchiveR50Step;
+    const recipientListStep = item?.id?.startsWith('TC-RECIP-') && recipientListSteps.get(instruction);
+    if (recipientListStep) return recipientListStep;
     const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
     if (mainMapStep) return mainMapStep;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
