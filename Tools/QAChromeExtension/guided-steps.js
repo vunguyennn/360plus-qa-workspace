@@ -487,6 +487,19 @@
     ['Open device quick actions', { path: '/aware/dashboards/dashboard/:id/split-view', visibleOnly: true, targets: [{ selector: '[data-testid="map-devices-device-actions-menu-button"]' }] }]
   ]);
 
+  // Shell / Help / Search / Dashboards pass 3: Manage menu links and Users row quick actions probed in findings.md.
+  const shellPass3ManageNav = (linkTestId, route) => ({ visibleOnly: true, targets: [
+    { selector: `[data-testid="${linkTestId}"]`, within: awarePath, outside: route },
+    { selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: route }
+  ] });
+  const shellPass3Steps = new Map([
+    ['Open Manage > Users', shellPass3ManageNav('sidebar-item-link-_aware_manage_users', /^\/aware\/manage\/users\/?$/)],
+    ['Open Manage > Map Elements', shellPass3ManageNav('sidebar-item-link-_aware_manage_map-elements', /^\/aware\/manage\/map-elements\/?$/)]
+  ]);
+  const shellPass3UsersQuickActions = { path: '/aware/manage/users', visibleOnly: true, targets: [
+    { selector: '[data-testid="manage-user-list-actions-menu-menu-button"]', firstVisible: true }
+  ] };
+
   // Archive Device Log controls observed in findings.md.
   const archiveDeviceLogSteps = new Map([
     ['Open Filter', { path: '/aware/devices/device/:id/log', visibleOnly: true, targets: [{ selector: 'button', exactName: '1 filter applied' }] }],
@@ -1215,6 +1228,9 @@
     if (pushToTalkStep) return pushToTalkStep;
     const shellStep = item?.id?.startsWith('SHELL-UI-AUTO-') && shellSteps.get(instruction);
     if (shellStep) return shellStep;
+    const shellPass3Step = item?.id?.startsWith('SHELL-UI-AUTO-') && (shellPass3Steps.get(instruction) ??
+      (item.id === 'SHELL-UI-AUTO-028' && instruction === 'Open quick actions' ? shellPass3UsersQuickActions : undefined));
+    if (shellPass3Step) return shellPass3Step;
     const routeEnhancementsStep = item?.id?.startsWith('ROUTE-ENH-AUTO-') && routeEnhancementsSteps.get(instruction);
     if (routeEnhancementsStep) return routeEnhancementsStep;
     const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
