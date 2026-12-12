@@ -484,6 +484,11 @@
     ['Open Dashboards list', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }],
     ['Open Dashboards', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
   ]);
+  // R5.0 workbook (TC-INTERACTIVE-DASHBOARD-NNN) step wording: same probed controls as above, instruction text ends with a period.
+  const interactiveDashboardWorkbookSteps = new Map([
+    ['Click New Dashboard (+).', interactiveDashboardSteps.get('Click New Dashboard (+)')],
+    ['Open Scope.', interactiveDashboardSteps.get('Open Scope')]
+  ]);
 
   // Team Details controls observed in findings.md.
   const teamDetailsSteps = new Map([
@@ -949,6 +954,8 @@
     if (projectWorkbookStep) return projectWorkbookStep;
     const interactiveDashboardStep = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardSteps.get(instruction);
     if (interactiveDashboardStep) return interactiveDashboardStep;
+    const interactiveDashboardWorkbookStep = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardWorkbookSteps.get(instruction);
+    if (interactiveDashboardWorkbookStep) return interactiveDashboardWorkbookStep;
     const mapAnnotatePenStep = item?.id?.startsWith('PEN-ANNOTATE-AUTO-') && mapAnnotatePenSteps.get(instruction);
     if (mapAnnotatePenStep) return mapAnnotatePenStep;
     const auditBroadcastStep = item?.id?.startsWith('AUDIT-BROADCAST-AUTO-') && auditBroadcastSteps.get(instruction);
