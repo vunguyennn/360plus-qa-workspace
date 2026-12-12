@@ -394,6 +394,20 @@
     ['Click the "Description" field.', recipientListControl('[data-testid="workspace-settings-export-templates-dialog-description-textarea"]')]
   ]);
 
+  // All Dashboard workbook controls observed in the offline DOM probe.
+  const allDashboardInteractive = selector => ({ path: '/aware/dashboards/dashboard/:id/interactive-dashboard', visibleOnly: true, targets: [{ selector }] });
+  const allDashboardNavigation = { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: awarePath, outside: /^\/aware\/dashboards-list\/?$/ }] };
+  const allDashboardSteps = new Map([
+    ['Click "Dashboards" in the application navigation.', allDashboardNavigation],
+    ['Click "Dashboards" in the main navigation.', allDashboardNavigation],
+    ['Open "Scope".', allDashboardInteractive('button[data-testid="scope-selector-trigger-button"]')],
+    ['Click "Scope" in the dashboard title area.', allDashboardInteractive('button[data-testid="scope-selector-trigger-button"]')],
+    ['Open "View".', allDashboardInteractive('button[data-testid="interactive-dashboard-saved-view-trigger-button"]')],
+    ['Open "Time".', allDashboardInteractive('button[data-testid="time-context-filter-trigger-button"]')],
+    ...['Full Screen Map', 'Split Screen Map', 'Custom Grid'].map(name => [`Click "${name}" in Layout.`, { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: `//button[normalize-space()="${name}"]` }] }]),
+    ['Click "Layers" on the map.', { path: '/aware/dashboards/dashboard/:id/split-view', visibleOnly: true, targets: [{ selector: 'button[data-testid="map-toolbar-layers-button"]' }] }],
+    ['Click the "Dashboards" breadcrumb.', { visibleOnly: true, targets: [{ selector: 'a[data-testid="breadcrumbs-link-/aware/dashboards-list"]', within: /^\/aware\/dashboards\/dashboard\/\d+\/split-view\/?$/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -862,6 +876,8 @@
     if (deviceLogArchiveR50Step) return deviceLogArchiveR50Step;
     const recipientListStep = item?.id?.startsWith('TC-RECIP-') && recipientListSteps.get(instruction);
     if (recipientListStep) return recipientListStep;
+    const allDashboardStep = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardSteps.get(instruction);
+    if (allDashboardStep) return allDashboardStep;
     const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
     if (mainMapStep) return mainMapStep;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
@@ -1010,7 +1026,10 @@
         const activeTab = normalize(selected?.querySelector('.mat-step-label')?.textContent ?? selected?.textContent);
         if (typeof target.tab === 'string' ? activeTab !== target.tab : !target.tab.test(activeTab ?? '')) continue;
       }
-      const matches = [...scope.querySelectorAll(target.selector)].filter(node =>
+      const nodes = target.selector.startsWith('//')
+        ? (() => { const result = doc.evaluate(target.selector, scope, null, 7, null); return Array.from({ length: result.snapshotLength }, (_, index) => result.snapshotItem(index)); })()
+        : [...scope.querySelectorAll(target.selector)];
+      const matches = nodes.filter(node =>
         (!target.collapsed || node.getAttribute('aria-expanded') !== 'true') &&
         (!target.unchecked || (node.getAttribute('aria-checked') !== 'true' && !node.querySelector('input[type="radio"]:checked'))) &&
         (!target.empty || !node.value?.trim()) &&
