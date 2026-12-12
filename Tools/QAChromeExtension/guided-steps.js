@@ -372,6 +372,18 @@
     ['Open List View', { path: '/aware/map', visibleOnly: true, targets: [{ selector: '[data-testid="map-list-view-toggle-button"]' }] }],
     ['Select Layers', { path: '/aware/map', visibleOnly: true, targets: [{ selector: '[data-testid="map-toolbar-layers-button"]' }] }]
   ]);
+  // Device Log Archive R5.0 controls observed in findings.md.
+  const dlaLogControl = (selector, extra = {}) => ({ path: '/aware/devices/device/:id/log', visibleOnly: true, targets: [{ selector, ...extra }] });
+  const deviceLogArchiveR50Steps = new Map([
+    ['Click "Manage" in the application navigation.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath }] }],
+    ['Click "Reports" in the application navigation.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath }] }],
+    ...['Click the filter button above the grid ("1 filter applied" or "Filter") to open the Filters panel.', 'Click the filter button to open the Filters panel.'].map(text => [text, dlaLogControl('button', { exactName: '1 filter applied' })]),
+    ['Click the "Archived" chip in the Status group.', dlaLogControl('[data-testid="device-logs-status-chip-archived"]')],
+    ['Click the "Active" chip in the Status group.', dlaLogControl('[data-testid="device-logs-status-chip-active"]')],
+    ['Click the "Incoming" chip in the Direction group.', dlaLogControl('button[role="option"]', { exactName: 'Incoming' })],
+    ['Click the "Outgoing" chip in the Direction group.', dlaLogControl('button[role="option"]', { exactName: 'Outgoing' })],
+    ...['Click the "Items per page" selector.', 'Click the "Items per page" selector again.'].map(text => [text, dlaLogControl('mat-select')])
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -836,6 +848,8 @@
     if (configured && instruction === normalize(entry.instruction)) return configured;
     const kmlStep = item?.id?.startsWith('TC-KML-') && kmlNetworkLinksSteps.get(instruction);
     if (kmlStep) return kmlStep;
+    const deviceLogArchiveR50Step = item?.id?.startsWith('TC-DLA-') && deviceLogArchiveR50Steps.get(instruction);
+    if (deviceLogArchiveR50Step) return deviceLogArchiveR50Step;
     const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
     if (mainMapStep) return mainMapStep;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
