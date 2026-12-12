@@ -783,6 +783,23 @@
     ['Open All Events', openAllEventsNav]
   ]);
 
+  // Broadcast Templates R5.0 workbook (TC-BTPL-): only the two sidebar steps probed in findings.md.
+  // Other template list/detail steps were not reachable in the probe and stay without a hint.
+  const btplSteps = new Map([
+    ['Click "Alert Center" in the application navigation.', {
+      visibleOnly: true,
+      targets: [{ selector: '[data-testid="sidebar-item-dropdown-alertCenter"]', within: awarePath }]
+    }],
+    ['Click "Broadcast Events" in the application navigation.', {
+      visibleOnly: true,
+      targets: [
+        { selector: '[data-testid="sidebar-item-link-_aware_alerts-center_broadcast-events_list"]', within: awarePath, outside: broadcastEventsListPath },
+        { selector: '[data-testid="sidebar-item-dropdown-alertCenter"]', within: awarePath, outside: broadcastEventsListPath },
+        expandRail(broadcastEventsListPath)
+      ]
+    }]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -962,6 +979,8 @@
     if (auditBroadcastStep) return auditBroadcastStep;
     const auditLogsViewPageStep = item?.id?.startsWith('AUDIT-VIEW-PAGE-AUTO-') && auditLogsViewPageSteps.get(instruction);
     if (auditLogsViewPageStep) return auditLogsViewPageStep;
+    const btplStep = item?.id?.startsWith('TC-BTPL-') && btplSteps.get(instruction);
+    if (btplStep) return btplStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
