@@ -403,6 +403,28 @@
     ['Open Dashboards', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
   ]);
 
+  // Team Details controls observed in findings.md.
+  const teamDetailsSteps = new Map([
+    ['Navigate to Spaces from the main menu.', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_manage_teams"]', within: awarePath,
+      outside: /^\/aware\/manage\/teams\/?$/
+    }] }],
+    ...[['Select the Devices tab.', 'Devices'], ['Open the Devices tab.', 'Devices'],
+      ['Navigate to the Devices tab.', 'Devices'], ['Select the Projects tab.', 'Project Plural Singu'],
+      ['Select the AD Groups tab.', 'AD Groups'], ['Select the Members tab.', 'Members Plural']].map(([text, name]) => [text, {
+        path: '/aware/teams/team/:id/overview', visibleOnly: true,
+        targets: [{ selector: '[data-testid="teams-team-detail-tab-link"]', exactName: name }]
+      }]),
+    ...[['Select Camera.', 'Camera'], ['Open New Camera.', 'Camera'], ['Select Smartphone.', 'Smartphone'],
+      ['Select Smartwatch.', 'Smartwatch'], ['Select Tracker.', 'Tracker / LBS'],
+      ['Open Smartphone from the creation menu.', 'Smartphone'], ['Open New Smartphone.', 'Smartphone'],
+      ['Open Smartwatch from the creation menu.', 'Smartwatch'], ['Open New Smartwatch.', 'Smartwatch'],
+      ['Open Tracker from the creation menu.', 'Tracker / LBS'], ['Open New Tracker.', 'Tracker / LBS']].map(([text, name]) => [text, {
+        path: '/aware/teams/team/:id/devices', visibleOnly: true,
+        targets: [{ selector: '[data-testid="aware-device-list-on-add-device-button"]', exactName: name }]
+      }])
+  ]);
+
   // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
   const siteDetailsSteps = new Map([
     ['Navigate to Spaces from the main menu.', { visibleOnly: true, targets: [{
@@ -769,6 +791,8 @@
     if (subsiteGridStep) return subsiteGridStep;
     const alsetStep = item?.id?.startsWith('TC-ALSET-') && alsetSteps.get(instruction);
     if (alsetStep) return alsetStep;
+    const teamDetailsStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDetailsSteps.get(instruction);
+    if (teamDetailsStep) return teamDetailsStep;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
     const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
