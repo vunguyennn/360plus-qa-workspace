@@ -638,6 +638,53 @@
     ])
   ]);
 
+  // Subsite Details third pass: Map Elements, AD Groups and Subsites list controls observed in findings.md.
+  // Checked after subsiteDetailsSteps, so existing hints never change. No record ids: :id paths and \d+ routes only.
+  const subsiteListPath = /^\/aware\/manage\/subsites\/?$/;
+  const subsiteMapElementsPath = /^\/aware\/subsites\/subsite\/\d+\/map-elements\/?$/;
+  const subsiteMapOrAdGroupsPath = /^\/aware\/subsites\/subsite\/\d+\/(?:map-elements|ad_groups)\/?$/;
+  const subsiteMapControl = (selector, fallback) => ({
+    path: '/aware/subsites/subsite/:id/map-elements', visibleOnly: true,
+    targets: [{ selector }, ...(fallback ? [{ selector: fallback }] : [])]
+  });
+  const subsiteNewMapElementButton = 'button[data-testid="manage-map-element-list-create-map-element-menu-button"]';
+  const subsiteImportExportButton = 'button[data-testid="manage-map-element-list-menu-import-export-menu-button"]';
+  const subsiteChooserControl = selector => ({ visibleOnly: true, targets: [{ selector, within: subsiteMapOrAdGroupsPath }] });
+  const subsiteTabFromOverview = (name, route) => ({ visibleOnly: true, targets: [{
+    selector: '[data-testid="subsite-detail-link-tab-link"]', exactName: name,
+    within: /^\/aware\/subsites\/subsite\/\d+\/overview\/?$/,
+    outside: new RegExp('^/aware/subsites/subsite/\\d+/' + route + '/?$')
+  }] });
+  const subsiteDetailsPass3Steps = new Map([
+    ['Open Spaces from the primary navigation.', { visibleOnly: true, targets: [
+      { selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: subsiteListPath },
+      expandRail(subsiteListPath)
+    ] }],
+    ['Open Subsites.', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_manage_subsites"]', within: awarePath, outside: subsiteListPath
+    }] }],
+    ['Navigate to Subsite Test > Map Elements.', subsiteTabFromOverview('Map Elements', 'map-elements')],
+    ['Navigate to Subsite Test > AD Groups.', subsiteTabFromOverview('AD Groups', 'ad_groups')],
+    ['Open New Map Element.', subsiteMapControl(subsiteNewMapElementButton)],
+    ['Open New Map Element > Geofence.', subsiteMapControl('[data-testid="manage-map-element-list-create-geofence-button"]', subsiteNewMapElementButton)],
+    ['Open New Map Element > Point of Interest.', subsiteMapControl('[data-testid="manage-map-element-list-create-pointof-interest-button"]', subsiteNewMapElementButton)],
+    ['Open New Map Element > Route.', subsiteMapControl('[data-testid="manage-map-element-list-create-route-button"]', subsiteNewMapElementButton)],
+    ['Open New Map Element > Overlay.', subsiteMapControl('[data-testid="manage-map-element-list-create-overlay-button"]', subsiteNewMapElementButton)],
+    ['Open Import KML.', subsiteMapControl('[data-testid="manage-map-element-list-import-kml-map-elements-button"]', subsiteImportExportButton)],
+    ...['Open Filters.', 'Open the Filter panel.'].map(text => [text,
+      subsiteMapControl('button[data-testid="manage-map-element-list-filter-toggle-button"]')]),
+    ...['Open the column chooser.', 'Open the column chooser again.', 'Reopen the chooser.'].map(text => [text,
+      subsiteChooserControl('button[data-testid="menu-columns-open-button"]')]),
+    ['Select Select All.', subsiteChooserControl('[data-testid="menu-columns-select-all-checkbox"]')],
+    ['Select Map Element Name.', { path: '/aware/subsites/subsite/:id/map-elements', visibleOnly: true,
+      targets: [{ selector: '[data-testid="menu-columns-column-checkbox-areaName"]' }] }],
+    ['Select Tags.', { path: '/aware/subsites/subsite/:id/map-elements', visibleOnly: true,
+      targets: [{ selector: '[data-testid="menu-columns-column-checkbox-tags"]' }] }],
+    ['Select the header checkbox.', subsiteMapControl('th mat-checkbox')],
+    ['Click the plus or Add AD Group button.', { path: '/aware/subsites/subsite/:id/ad_groups', visibleOnly: true,
+      targets: [{ selector: 'button[data-testid="ad-groups-subsite-button-onadduser-2"]' }] }]
+  ]);
+
   // Export Project Data row action observed on the Projects list in findings.md.
   const exportProjectDataSteps = new Map([
     ['Open Projects list > row Quick Actions', {
@@ -1140,6 +1187,8 @@
     if (siteDetailsStep) return siteDetailsStep;
     const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
     if (subsiteDetailsStep) return subsiteDetailsStep;
+    const subsiteDetailsPass3Step = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsPass3Steps.get(instruction);
+    if (subsiteDetailsPass3Step) return subsiteDetailsPass3Step;
     const teamGridStep = item?.id?.startsWith('TEAM-AUTO-') && teamGridSteps.get(instruction);
     if (teamGridStep) return teamGridStep;
     const sitesStep = sitesSteps.get(instruction);
