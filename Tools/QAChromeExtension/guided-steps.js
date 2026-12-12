@@ -614,6 +614,14 @@
     }]
   ]);
 
+  // Route Enhancements navigation target observed in findings.md.
+  const routeEnhancementsSteps = new Map([
+    ['Open Manage > Map Elements', {
+      visibleOnly: true,
+      targets: [{ selector: '[data-testid="sidebar-item-link-_aware_manage_map-elements"]', within: awarePath, outside: mapElementsPath }]
+    }]
+  ]);
+
   // Audit Logs & Broadcast Events navigation controls observed in findings.md.
   const recordManagementPath = /^\/aware\/reports-and-analytics\/record-management\/?$/;
   const broadcastEventsListPath = /^\/aware\/alerts-center\/broadcast-events\/list\/?$/;
@@ -708,6 +716,8 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const routeEnhancementsStep = item?.id?.startsWith('ROUTE-ENH-AUTO-') && routeEnhancementsSteps.get(instruction);
+    if (routeEnhancementsStep) return routeEnhancementsStep;
     const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
     if (mapCesiumBookmarksStep) return mapCesiumBookmarksStep;
     const archiveDeviceLogStep = item?.id?.startsWith('ARCHIVE-DEVICE-LOG-AUTO-') && archiveDeviceLogSteps.get(instruction);
