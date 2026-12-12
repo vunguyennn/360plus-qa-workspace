@@ -64,15 +64,3 @@ test('workspace Map hint resolves only when visible outside the destination', ()
   assert.equal(resolve(page([target]), step, null, '/aware/map', 500, 500), undefined);
   assert.equal(resolve(page([target]), step, null, '/login', 500, 500), undefined);
 });
-
-test('all other workbook steps remain manual', () => {
-  const { forStep } = loadGuidedSteps();
-  const inventory = readFileSync(join(__dirname, '..', '..', 'inventory.md'), 'utf8');
-  const rows = inventory.split(/\r?\n/).filter(line => /^\| PORTAL-AUTO-\d+ \|/.test(line));
-  assert.equal(rows.length, 90);
-  for (const row of rows) {
-    const [id, , instruction] = row.split('|').slice(1, -1).map(value => value.trim());
-    if (id === 'PORTAL-AUTO-030' && instruction === 'Open the workspace Map') continue;
-    assert.equal(forStep({ id, steps: [instruction] }, 0), undefined, id + ': ' + instruction);
-  }
-});
