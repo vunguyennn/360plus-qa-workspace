@@ -493,7 +493,9 @@
   // R5.0 workbook (TC-INTERACTIVE-DASHBOARD-NNN) step wording: same probed controls as above, instruction text ends with a period.
   const interactiveDashboardWorkbookSteps = new Map([
     ['Click New Dashboard (+).', interactiveDashboardSteps.get('Click New Dashboard (+)')],
-    ['Open Scope.', interactiveDashboardSteps.get('Open Scope')]
+    ['Open Scope.', interactiveDashboardSteps.get('Open Scope')],
+    ['Select Layout > Interactive Dashboard.', { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: 'button', exactName: 'Interactive Dashboard' }] }],
+    ['Select Default in View.', { path: '/aware/dashboards/dashboard/:id/interactive-dashboard', visibleOnly: true, targets: [{ selector: '[data-testid^="interactive-dashboard-saved-view-option-"]', exactName: 'Default' }] }]
   ]);
 
   // Team Details controls observed in findings.md.
