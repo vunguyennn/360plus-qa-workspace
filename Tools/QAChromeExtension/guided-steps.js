@@ -329,6 +329,23 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // Reports & Analytics controls observed in findings.md.
+  const reportsAnalyticsSteps = new Map([
+    ['Open Reports & Analytics', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath
+    }] }],
+    ['Open Chat', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_chat-report"]',
+      within: awarePath, outside: /^\/aware\/reports-and-analytics\/chat-report(?:\/|$)/
+    }] }],
+    ['Open Collects Split View', { path: '/aware/collects', visibleOnly: true, targets: [{
+      selector: 'button[aria-label="Split"]'
+    }] }],
+    ['Open filters', { path: '/aware/reports-and-analytics/history-in-report', visibleOnly: true, targets: [{
+      selector: '[data-testid="reports-and-analytics-filter-toggle-button"]'
+    }] }]
+  ]);
+
   // Subsite grid targets observed in findings.md; scoped to this workbook.
   const subsiteGridControl = selector => ({ path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector }] });
   const subsiteGridNavigation = { visibleOnly: true, targets: [{
@@ -445,6 +462,8 @@
     if (workspaceStep) return workspaceStep;
     const navStep = navSteps.get(instruction);
     if (navStep) return navStep;
+    const reportsAnalyticsStep = item?.id?.startsWith('REPORTS-ANALYTICS-AUTO-') && reportsAnalyticsSteps.get(instruction);
+    if (reportsAnalyticsStep) return reportsAnalyticsStep;
     const subsiteGridStep = item?.id?.startsWith('SUBSITE-AUTO-') && subsiteGridSteps.get(instruction);
     if (subsiteGridStep) return subsiteGridStep;
     const sitesStep = sitesSteps.get(instruction);
