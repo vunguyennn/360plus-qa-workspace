@@ -69,7 +69,10 @@
   // Alert Center and Project Notes targets observed on QA build 5.1.0.1294, 2026-12-12.
   const alertCenterPath = /^\/aware\/alerts-center(?:\/|$)/;
   const alertLists = /^\/aware\/alerts-center\/(?:info|action)-alerts$/;
-  const alertCenterEntry = { selector: '[data-testid="main-sidebar-item-alertCenter"]', outside: alertCenterPath };
+  const alertCenterEntry = {
+    selector: '[data-testid="sidebar-item-dropdown-alertCenter"], [data-testid="main-sidebar-item-alertCenter"]',
+    outside: alertCenterPath
+  };
   const alertLink = kind => ({
     selector: `[data-testid="sidebar-item-link-_aware_alerts-center_${kind}-alerts"]`,
     outside: new RegExp(`^/aware/alerts-center/${kind}-alerts$`)
@@ -96,6 +99,21 @@
     targets: [
       { selector: '[role="menuitem"][data-testid="project-detail-note-button-add-standard"]' },
       { selector: '[data-testid="project-detail-note-button-add"]' }
+    ]
+  });
+
+  // Subsite Rules targets observed on QA build 5.1.0.1294, 2026-12-12.
+  // Insights widget (project Overview) is not mapped: the probed Insights & KPIs page is a different surface.
+  const subsitePath = /^\/aware\/subsites\/subsite\/\d+(?:\/|$)/;
+  const subsiteRulesPath = /^\/aware\/subsites\/subsite\/\d+\/rules$/;
+  const subsiteArea = /^\/aware\/(?:manage\/subsites(?:\/|$)|subsites\/subsite\/\d+(?:\/|$))/;
+  ruleSteps.set('Open Spaces > Subsites > [Subsite] > Rules > New Rule', {
+    targets: [
+      { selector: 'button[data-testid="subsite-rules-button-addrulestosubsite"]', within: subsiteRulesPath },
+      { selector: 'button[data-testid="no-data-action-button"]', name: /^New Rule$/i, within: subsiteRulesPath },
+      { selector: 'a[data-testid="subsite-detail-link-tab-link"]', name: /^Rules$/i, within: subsitePath, outside: subsiteRulesPath },
+      { selector: '[data-testid="sidebar-item-link-_aware_manage_subsites"]', outside: subsiteArea },
+      { selector: '[data-testid="sidebar-item-dropdown-manage"]', outside: subsiteArea }
     ]
   });
 

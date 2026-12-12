@@ -178,7 +178,7 @@ test('shared Rules steps reach the icon-only New Rule, Alert Center and Notes ta
   assert.equal(at('Click New Note > Standard', [add], '/aware/projects/project/16681/notes')?.left, 10);
   assert.equal(step('RULES-NOTE-SUBMITTED-AUTO-006', 'Next to Alert').targets[0].tab, 'Trigger');
   assert.equal(step('RULES-NOTE-SUBMITTED-AUTO-031', 'Open Rules').targets.length, 1);
-  assert.equal(step('RULES-NOTE-SUBMITTED-AUTO-009', 'Open Spaces > Subsites > [Subsite] > Rules > New Rule'), undefined);
+  assert.ok(step('RULES-NOTE-SUBMITTED-AUTO-009', 'Open Spaces > Subsites > [Subsite] > Rules > New Rule'));
 });
 
 test('case 035 resolves New Device, Camera and Stream Source Type without workbook mappings', () => {
