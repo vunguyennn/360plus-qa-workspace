@@ -137,6 +137,141 @@
     ['Open Map', [devicesPath, 'testId', 'sidebar-item-link-_aware_map']]
   ]);
 
+  // Improved Navigation targets probed on QA (nav_findings.md).
+  const awarePath = /^\/aware(?:\/|$)/;
+  const mapPath = /^\/aware\/map(?:\/|$)/;
+  const manageDevicesPath = /^\/aware\/manage\/devices(?:\/|$)/;
+  const reportsPath = /^\/aware\/reports-and-analytics(?:\/|$)/;
+  const reportsHistoryPath = /^\/aware\/reports-and-analytics\/history-in-report(?:\/|$)/;
+  const projectDevicesPath = /^\/aware\/projects\/project\/\d+\/devices(?:\/|$)/;
+  const settingsPath = /^\/aware\/workspace-settings(?:\/|$)/;
+  const settingsTemplatesRoute = /^\/aware\/workspace-settings\/templates(?:\/|$)/;
+  const settingsCustomizeRoute = /^\/aware\/workspace-settings\/customize$/;
+  const settingsCustomizeOrDocs = /^\/aware\/workspace-settings\/customize(?:-documents)?(?:\/|$)/;
+  const railToggle = 'button[data-testid="primary-toolbar-toggle-compact-sidebar-button"]';
+  const railExpand = { selector: railToggle, name: /^Expand$/i, within: awarePath };
+  const railCollapse = { selector: railToggle, name: /^Collapse$/i, within: awarePath };
+  const expandRail = (outside, within = awarePath) => outside ? { ...railExpand, within, outside } : { ...railExpand, within };
+  const openManageRail = {
+    visibleOnly: true,
+    targets: [
+      { selector: 'div[data-testid="sidebar-item-dropdown-manage"]', within: awarePath },
+      expandRail()
+    ]
+  };
+  const openAlertCenterRail = {
+    visibleOnly: true,
+    targets: [
+      { selector: 'div[data-testid="sidebar-item-dropdown-alertCenter"]', within: awarePath, outside: alertCenterPath },
+      expandRail(alertCenterPath)
+    ]
+  };
+  const navSteps = new Map([
+    ['Collapse the rail', { visibleOnly: true, targets: [railCollapse] }],
+    ['Expand again', { visibleOnly: true, targets: [railExpand] }],
+    ['Open the rail control', { visibleOnly: true, targets: [railExpand] }],
+    ['Open Manage', openManageRail],
+    ['Open a submenu', openManageRail],
+    ['Open Alert Center for the first time', openAlertCenterRail],
+    ['Return to Alert Center', openAlertCenterRail],
+    ['Go to Map', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="sidebar-item-link-_aware_map"]', within: awarePath, outside: mapPath },
+        expandRail(mapPath)
+      ]
+    }],
+    ['Open Manage > Devices', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="sidebar-item-link-_aware_manage_devices"]', within: awarePath, outside: manageDevicesPath },
+        { selector: 'div[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: manageDevicesPath },
+        expandRail(manageDevicesPath)
+      ]
+    }],
+    ['Open Reports on a large screen', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'div[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath, outside: reportsPath },
+        expandRail(reportsPath)
+      ]
+    }],
+    ['Open Reports > History with the submenu open', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="sidebar-item-link-_aware_reports-and-analytics_history-in-report"]', within: awarePath, outside: reportsHistoryPath },
+        { selector: 'div[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath, outside: reportsHistoryPath },
+        expandRail(reportsHistoryPath)
+      ]
+    }],
+    ['Open Manage > Spaces > Projects', {
+      visibleOnly: true,
+      targets: [
+        { selector: '[data-testid="main-layout-secondary-sidenav"] a[data-testid="sidebar-item-link-_aware_manage_projects"]', within: awarePath, outside: projectListPath },
+        { selector: 'div[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: projectListPath },
+        expandRail(projectListPath)
+      ]
+    }],
+    ['Select Devices', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid^="sidebar-item-link-_aware_projects_project_"][data-testid$="_devices"]', within: projectPath, outside: projectDevicesPath }
+      ]
+    }],
+    ['Select Devices again', {
+      path: '/aware/projects/project/:id/devices',
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid^="sidebar-item-link-_aware_projects_project_"][data-testid$="_devices"]' }
+      ]
+    }],
+    ['Open General > Date and Time', {
+      path: '/aware/workspace-settings/general',
+      visibleOnly: true,
+      targets: [
+        { selector: 'mat-expansion-panel[data-testid="workspace-settings-general-date-time-panel"]' }
+      ]
+    }],
+    ['Open Security Policies > Security Roles', {
+      path: '/aware/workspace-settings/security-policies',
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="workspace-settings-security-policies-security-roles-link"]' }
+      ]
+    }],
+    ['Open Security Policies > Access Control', {
+      path: '/aware/workspace-settings/security-policies',
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="workspace-settings-security-policies-access-control-link"]' }
+      ]
+    }],
+    ['Open Templates', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="sidebar-item-link-_aware_workspace-settings_templates"]', within: settingsPath, outside: settingsTemplatesRoute },
+        { selector: 'div[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]', within: settingsPath, outside: settingsTemplatesRoute },
+        expandRail(settingsTemplatesRoute, settingsPath)
+      ]
+    }],
+    ['Select Device Configs', {
+      path: '/aware/workspace-settings/templates',
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="workspace-settings-templates-device-configs-link"]' }
+      ]
+    }],
+    ['Open Documents', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid="workspace-settings-customize-documents-link"]', within: settingsCustomizeRoute },
+        { selector: 'a[data-testid="sidebar-item-link-_aware_workspace-settings_customize"]', within: settingsPath, outside: settingsCustomizeOrDocs },
+        { selector: 'div[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]', within: settingsPath, outside: settingsCustomizeOrDocs },
+        expandRail(settingsCustomizeOrDocs, settingsPath)
+      ]
+    }]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -225,6 +360,8 @@
       const [path, kind, value] = shared;
       return configuredStep({ instruction, path, target: { kind, value } });
     }
+    const navStep = navSteps.get(instruction);
+    if (navStep) return navStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
