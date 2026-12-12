@@ -291,6 +291,19 @@
     ['Open Home Screen', workspaceControl('/aware/workspace-settings/templates', 'workspace-settings-templates-home-screen-link')]
   ]);
 
+  // Alerts Settings workbook: selectors observed in findings.md.
+  const alsetNav = (selector, outside) => ({ visibleOnly: true, targets: [{ selector, within: awarePath, ...(outside ? { outside } : {}) }] });
+  const alsetPanel = selector => ({ path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector }] });
+  const alsetSteps = new Map([
+    ['Click "Settings" in the application navigation.', alsetNav('div[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]')],
+    ['Click "Alert Center" in the application navigation.', alsetNav('div[data-testid="sidebar-item-dropdown-alertCenter"]')],
+    ['Click "Home" in the application navigation.', alsetNav('a[data-testid="sidebar-item-link-_aware_home"]', /^\/aware\/home\/?$/)],
+    ['Click the "Alerts" expansion panel.', alsetPanel('mat-expansion-panel[data-testid="workspace-settings-general-alerts-panel"]')],
+    ['Open the "Alerts" panel.', alsetPanel('mat-expansion-panel[data-testid="workspace-settings-general-alerts-panel"]')],
+    ['Open the "Alerts" panel again.', alsetPanel('mat-expansion-panel[data-testid="workspace-settings-general-alerts-panel"]')],
+    ['Click the "Date & Time" expansion panel.', alsetPanel('mat-expansion-panel[data-testid="workspace-settings-general-date-time-panel"]')]
+  ]);
+
   // Sites Grid targets probed on QA (sites_findings.md).
   const sitesListPath = '/aware/manage/sites';
   const sitesRoute = /^\/aware\/manage\/sites(?:\/|$)/;
@@ -327,6 +340,14 @@
     ['Navigate to last page.', sitesLastPage],
     ['Open items-per-page.', sitesControl('[data-testid="paginator-page-size-trigger"]')],
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
+  ]);
+
+  // Export Project Data row action observed on the Projects list in findings.md.
+  const exportProjectDataSteps = new Map([
+    ['Open Projects list > row Quick Actions', {
+      path: '/aware/manage/projects', visibleOnly: true,
+      targets: [{ selector: 'button[data-testid="project-list-row-actions-button"]', firstVisible: true }]
+    }]
   ]);
 
   // Broadcast Events controls observed on the list route in findings.md.
@@ -499,8 +520,12 @@
     if (reportsAnalyticsStep) return reportsAnalyticsStep;
     const subsiteGridStep = item?.id?.startsWith('SUBSITE-AUTO-') && subsiteGridSteps.get(instruction);
     if (subsiteGridStep) return subsiteGridStep;
+    const alsetStep = item?.id?.startsWith('TC-ALSET-') && alsetSteps.get(instruction);
+    if (alsetStep) return alsetStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
+    const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') && exportProjectDataSteps.get(instruction);
+    if (exportProjectDataStep) return exportProjectDataStep;
     const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastSteps.get(instruction);
     if (broadcastStep) return broadcastStep;
     const projectWorkbookStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectWorkbookSteps.get(instruction);
