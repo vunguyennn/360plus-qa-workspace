@@ -887,11 +887,26 @@
     }])
   ]);
 
+  // Controls observed for the ANZCTC icon set workbook.
+  const anzctcIconSteps = new Map([
+    ['Open Annotations', { visibleOnly: true, targets: [{
+      selector: 'a[title="Annotate"]', within: /^\/aware\/(?:map|projects\/project\/\d+\/controller)\/?$/
+    }] }],
+    ['Open New Stamp', { path: '/aware/projects/project/:id/controller', visibleOnly: true, targets: [{
+      selector: '.ctrl-panel-tools-item:has(mat-icon[data-mat-icon-name="ic_approval"])'
+    }] }],
+    ['Open the map on web', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_map"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/map\/?$/
+    }] }]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const anzctcIconStep = item?.id?.startsWith('ANZCTC-ICONS-AUTO-') && anzctcIconSteps.get(instruction);
+    if (anzctcIconStep) return anzctcIconStep;
     const kmlStep = item?.id?.startsWith('TC-KML-') && kmlNetworkLinksSteps.get(instruction);
     if (kmlStep) return kmlStep;
     const deviceLogArchiveR50Step = item?.id?.startsWith('TC-DLA-') && deviceLogArchiveR50Steps.get(instruction);
