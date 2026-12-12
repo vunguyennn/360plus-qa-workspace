@@ -30,3 +30,5 @@ Target next runs: Broadcast send+respond+verify in under 12 calls using `scripts
 | 2026-11-30 | ADO Bug 164112: comment with build 1240 result (comment 12856704) | qa-azure-bug-filing | build 1240 | 0 | Move dialog on Camera 23152 cancelled (nothing saved); accidental re-download of an old Project zip from the Activity panel deleted from Downloads | Client-side duplicate-name check no longer reproduces on 1240 (out-of-list Emitter name rejected with "The Device Name is already in use."); server-side Save not retested; State New unchanged; 2 annotated images verified (HTTP 200, rendered) |
 
 - 2026-12-10 | Note Submitted extension verification | QA 5.1.0.1282 | 001 and 003 functional observations match on the direct UI. Extension run blocked at the toolbar popup, overlay Ctrl+K pending, RTMP fullscreen blocked with no stream. Report: Reports/Note_Submitted_Extension_Run_20261210.
+
+- 2026-12-12 | QA Runner catalog pilot case 006 | QA 5.1.0.1294 | 2/2 pilot checks PASS. Reports/QA_Runner_Catalog_Pilot_20261212.md

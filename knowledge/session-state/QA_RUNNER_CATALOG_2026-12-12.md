@@ -1,9 +1,12 @@
 # Checkpoint — QA Runner workbook catalog — 2026-12-12 ICT
 
-Status: implementation complete; live Chrome acceptance blocked.
+Status: DONE — live Chrome pilot passed the two requested checks.
 
-- QA target: https://qaweb360plus.360awareqa.com/aware/manage/devices. Verify the current build in Avatar > About before the next live run. The earlier manual-file pilot used build 5.1.0.1294 and saw the New Device arrow before restart. That result does not verify the new catalog.
+- QA target: https://qaweb360plus.360awareqa.com/aware/manage/devices. Live pilot build was `5.1.0.1294` from Avatar > About. The earlier manual-file pilot is separate.
 - Implementation: Manage > Devices now has an in-page Available workbooks panel. The extension loads its packaged copy of the Manage Devices workbook, matches its Guided Steps sheet, starts a single selected case or resumes the latest saved run for that workbook using the existing run store, and shows the explicit saved mapping for the current step.
 - Local verification: 21/21 Node regression checks passed, including a new test of packaged workbook retrieval and saved mapping across a simulated browser session reset. The packaged workbook matched the source hash and its Guided Steps sheet had exactly one case-006 step-3 row targeting the New Device button on the Devices path.
-- Live verification: BLOCKED for both new catalog execution and full Chrome restart. The connected Chrome-only tool could see the local signed-in Devices tab, but policy blocked the internal Extensions page required to reload the unpacked extension with its changed manifest. Windows control and manual file selection were excluded by the request. No QA records or verdicts were written.
-- Next action: once the updated unpacked extension has been reloaded through a supported channel, refresh the Devices tab and open **Available workbooks → Manage Devices**. Start only `MANAGE-DEVICES-AUTO-006`, advance to step 3, and verify the arrow at New Device. After a full Chrome restart, reopen the same catalog and resume that run, then verify step 3, the arrow, and **Saved Guided Step: New Device**. No workbook upload is needed.
+- Live verification: the user authorized Windows control for only the extension reload and full Chrome restart. All catalog and case actions used the Chrome tab connection. A new run started from Available workbooks without a file picker. At step 3/3, the visible guide highlighted the accessible **New Device** button.
+- After full restart: Chrome restored the signed-in Devices tab. **Resume MANAGE-DEVICES-AUTO-006** reopened the latest catalog run, and the panel displayed **Saved Guided Step: New Device**. This label reads the mapping of the active step in the saved case. The Chrome window restored at a narrower width and the Runner strip was not visible, so the visual arrow was verified before restart only.
+- Data and result: no product records or workbook verdict changed. The catalog pilot remains active with no verdict at step 3.
+- Report: `Reports/QA_Runner_Catalog_Pilot_20261212.md`.
+- Next action: use this pilot as the live baseline for another workbook catalog entry if requested.
