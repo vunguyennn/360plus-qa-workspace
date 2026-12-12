@@ -14,6 +14,35 @@ Status: implementation and offline checks complete for the shared Project Rules 
 - Blocked: Rules workbook import and the per-case preview need the toolbar popup (file picker), which Claude in Chrome cannot open. Next: Vu imports `Test Cases/Rules_Note_Submitted_Automation_Test_Cases.xlsx` in the popup, reads the "Guided Steps: n, m" line under 004, starts 004; then Claude checks New Rule, Rule Name, Note Submitted and Note Templates arrows on the Project Rules page, Cancel, and commits the Rules + preview group.
 - Not started: remaining targets (Alert/Action/Advanced/Ignore Duplicates, Subsite/SRA/RF, Project Notes, Alert Center, filters, Alert Details). Codex/agy were not used: rules `codex-helpers`/`agy-helpers` forbid giving them Chrome, git, or test-case content.
 
+## Continuation 15:05 ICT — catalog, helper lane, probe of remaining targets
+
+- Catalog (uncommitted, local 25/25): `catalog/index.json` lists Manage Devices (`/aware/manage/devices`) and Rules Note Submitted (`/aware/home`, `/aware/manage/projects`, `/aware/projects/project/:id/*`); the Rules xlsx is copied byte-identical from `Test Cases`. Background reads index.json on each request, so later workbooks need no reload. Manifest 0.6.7. NOT live: the loaded extension is still the old catalog (no `data-workbook` in its shadow root at 15:04) — Vu must press Reload once in chrome://extensions (Claude in Chrome cannot open chrome:// pages).
+- Helpers: rules `codex-helpers`/`agy-helpers` gained a Chrome lane (commit `c1a4a4c`). Codex chrome mode smoke: no ADO tools, browser tool `mcp__cua_repl`; the real probe run reported "browser access host unavailable" (exec mode cannot reach the Codex app browser host) and did nothing. Claude did the probe. agy (hydrogen) extracted the workbook: 33 cases (001–033; 031–033 on the Permissions sheet), 100 steps; old Runner hints 34.
+- Live probe (build 5.1.0.1294, project `00 Vu Project 06/25/2024` id 16681 — no AI_QA_TEST project exists in the Subsites Plural scope; nothing saved):
+  - Project Rules: New Rule is an icon-only button `projects-rules-add-rule-to-project-button` (no aria-label/title; tooltip only) → the shared `exactName: 'New Rule'` hint could never match. Fallback by test id added (affects 001–007 s3, 030 s4).
+  - New Rule wizard: stepper tabs Details / Trigger / Alert / Recipients (no Action or Advanced tab). Name `create-new-rule-input-name`; Next disabled until Name is filled. Trigger tab: "+ Action" `create-new-rule-button-add-action-2`, "Advanced (optional)" expand `create-new-rule-button-advanced-expand`, Ignore Duplicates `mat-select[data-testid="create-new-rule-select-ignoreduplicates"]` (default Never). Alert tab needs device/condition selections first (Next stays disabled). Note Submitted radio was disabled in this project (it already has an active "Note Submitted" rule). Wizard cancelled; temp name AI_QA_TEST_NS_PROBE not saved.
+  - Alert Center: main sidebar `main-sidebar-item-alertCenter`; links `sidebar-item-link-_aware_alerts-center_info-alerts` / `_action-alerts`; search input placeholder "Search by device, rule name, rule title, trigger, or trigger condition" (no test id) on both lists; Filter `alerts-center-toolbar-filter-button`; header cards share `shared-ts-widget-table-toggle-quick-filter-status-action` (Info: "0 Note Submitted"; Action: status cards). Info columns include Rule Title and Rule Subtitle.
+  - Project Notes: New Note `project-detail-note-button-add` (aria-label New Note) → menu items `project-detail-note-button-add-standard` / `-operational-log`. Menu closed with Esc, no note created.
+  - Direct deep links into project or action-alerts routes rendered a blank page twice; navigating through the sidebar worked. Restored: project list search cleared (10 rows), no dialogs open.
+- Guidance added (uncommitted, local 25/25): New Rule icon fallback; Next to Alert (Trigger tab Next); Open Rules; Alert Center entry / Info / Action links; Search the rule name; Note Submitted header card; Alerts filter panel; Notes navigation; New Note > Standard. Per-target `within`/`outside` path regex. Workbook hints now 57 of 100 steps.
+
+| Step text | Cases/steps with a Runner hint now |
+|---|---|
+| Open Spaces > Projects > AI_QA_TEST project > Rules | 001–007 s2, 030 s3 |
+| Click New Rule | 001–007 s3, 030 s4 |
+| Enter Rule Name / Select the Note Submitted trigger | 002–004, 006–007 s4 / s5 |
+| Read the Trigger Type options; Select both templates; Save; Open Note Templates again; Inspect Note Submitted | 001 s4; 003 s6; 003 s7; 004 s7; 005 s4 |
+| Next to Alert | 006 s6 |
+| Open the Rules list; Open Rules | 008 s1; 031 s2 |
+| Notes navigation; New Note > Standard | 012–013 s1; 012–013 s2 |
+| Alert Center entry (Info or Action) | 012–013 s4, 014–017 s2, 018 s1 |
+| Search the rule name | 012–013 s5, 014–017 s3, 018 s2 |
+| Info Alerts; Note Submitted header card; Alerts filter panel; Action Alerts | 019 s1; 019 s2; 020 s1; 032 s2 |
+| Click Open 360 Plus (generic text match only) | 027 s3 |
+
+- Manual (43 steps, 28 texts): sign-in/role, fixture or template creation, 007 s6 "Go through the steps", 009–011 Subsite/SRA/RF entry (not probed: needs those workspaces), note typing/Save, triggering, Activity/Overview/Home/Insights checks 021–024, assign/task/forward/email/C2 025–029, alert-details selection 022–023, 033 Activity item.
+- Next: Vu reloads the extension once → Claude opens Workbook có sẵn on Manage > Projects, picks Rules Note Submitted, starts 004 (and 012/019) and checks each arrow live; then commit groups: (1) import preview, (2) catalog + Rules workbook, (3) shared Rules + Alert Center/Notes guidance. A project whose Note Submitted trigger is enabled is needed for 004 s5–7 (none confirmed in this scope).
+
 ## Shared steps implemented
 
 | Workbook step | Cases and step numbers | Guided control |

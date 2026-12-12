@@ -12,6 +12,7 @@
 Pick agy or Codex by who has quota; both follow the same rule. Only one Codex run at a time.
 
 **Chrome lane (2026-12-12):** `codex-run.sh <slot> <workdir> <brief> <log> chrome` loads the user config with `mcp_servers.azure-devops.enabled=false` and `--ignore-rules`. Smoke check 2026-12-12 (luna): Azure DevOps tools absent; browser control via `mcp__cua_repl.js`. Brief header for this mode replaces "No browser" with the Chrome-lane limits of rule `codex-helpers` (QA URL only, read/open/Cancel, no writes, no sign-in, own tab closed at the end). One browser driver at a time.
+**Observed 2026-12-12 (terra, chrome mode):** the run reported "browser access host unavailable" and could not open a tab; `codex exec` does not reach the Codex desktop app's browser host. Until that is solved, do Chrome work in Claude and keep Codex offline; do not retry the Chrome run in a loop.
 
 ## How
 1. `F:\Claude_codex_work\<task>\`: copy only the needed inputs AND the tool scripts into it.
