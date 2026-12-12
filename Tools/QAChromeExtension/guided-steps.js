@@ -1013,6 +1013,19 @@
     }] }]
   ]);
 
+  // Home Page R5.0 deep pass: further single controls observed in findings.md (route scoped, no record ids).
+  const homeDeepControl = (selector, extra) => ({ path: '/aware/home', visibleOnly: true, targets: [{ selector, requireUnique: true, ...(extra || {}) }] });
+  const homePageDeepSteps = new Map([
+    ['Click "New Features Video" button.', homeDeepControl('button', { exactName: 'New Features Video' })],
+    ['Click "User Manual" button.', homeDeepControl('button', { exactName: 'User Manual' })],
+    ['Click "Release Notes" button.', homeDeepControl('button', { exactName: 'Release Notes' })],
+    ['Click "New Chat" button.', homeDeepControl('button[aria-label="New Chat"]')],
+    ['Click "New Device" button.', homeDeepControl('button[aria-label="New Device"]')],
+    ['Click Activity Bell icon in top-right Primary Toolbar.', homeDeepControl('[data-testid="primary-toolbar-activity-button"]')],
+    ['Click Chat icon in top-right Primary Toolbar.', homeDeepControl('[data-testid="primary-toolbar-chat-button"]')],
+    ['Click Account Avatar icon at far top-right of Primary Toolbar.', homeDeepControl('[data-testid="toolbar-avatar-button"]')]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
@@ -1034,6 +1047,8 @@
     if (mainMapStep) return mainMapStep;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
     if (homePageStep) return homePageStep;
+    const homePageDeepStep = item?.id?.startsWith('TC-HP-') && homePageDeepSteps.get(instruction);
+    if (homePageDeepStep) return homePageDeepStep;
     const userDetailStep = item?.id?.startsWith('TC-UD-') && userDetailSteps.get(instruction);
     if (userDetailStep) return userDetailStep;
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
