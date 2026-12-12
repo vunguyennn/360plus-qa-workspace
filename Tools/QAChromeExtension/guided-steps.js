@@ -770,13 +770,10 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
-<<<<<<< F:/Claude_codex_work/_merge/cur.js
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
     if (mediaStep) return mediaStep;
-=======
     const pushToTalkStep = item?.id?.startsWith('PTT-AUTO-') && pushToTalkSteps.get(instruction);
     if (pushToTalkStep) return pushToTalkStep;
->>>>>>> F:/Claude_codex_work/a4/push-to-talk-P2/ext/guided-steps.js
     const routeEnhancementsStep = item?.id?.startsWith('ROUTE-ENH-AUTO-') && routeEnhancementsSteps.get(instruction);
     if (routeEnhancementsStep) return routeEnhancementsStep;
     const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
