@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T19:30+07:00",
+  "updated": "2026-12-12T23:30",
   "build": "5.1.0.1294",
   "legend": "phase: P0 inventory, P1 probe, P2 hints+tests, P3 verify+ship, P4 checkpoint, done, queued. owner: claude|codex|agy|null",
   "workbooks": [
@@ -165,15 +165,27 @@
     "STOP after round 7 (Vu will log in other Codex accounts, 3-4 parallel agents): see MASTER_PLAN section Multi-Codex mode"
   ],
   "inflight": [
-    {
-      "agent": "agy1",
-      "id": "sites-grid-pass2-agy2-P1"
-    }
+    "a1 broadcast-events-auto-pass3",
+    "a2 shell-help-misc-pass3",
+    "a3 push-to-talk-zello-pass2",
+    "a4 operational-log-pass3",
+    "a5 map-cesium-bookmarks-pass2"
   ],
   "merged_recent": [
     "Broadcast Events R5.0 (2f752e6)",
-    "Subsite Details pass 2 (6a493b3)"
+    "Subsite Details pass 2 (6a493b3)",
+    "af58f7c sites-grid 2c",
+    "e6ae897 audit-logs-view pass3 pin",
+    "b5aacf7 main-map pass3 (24 texts)",
+    "71b261a kml pin",
+    "a0748da projects 2c",
+    "a7d0d5e dla-r50 pin",
+    "39a27f5 reports-analytics pin",
+    "0554c1d interactive-dashboards r50 pass3",
+    "7cf4cf8 export-project pin",
+    "d5477b0 home-page pin"
   ],
-  "codex_status": "out of credits 2026-12-12 18:55; relaunch audit-logs-view-page-pass3 (a1) and sites-grid-pass2b (a3)",
-  "catalog_workbooks": 36
+  "codex_status": "refilled 2026-12-12; 5 agents a1..a5 (ports 9231,9233,9234,9235,9236); agy out of usage (resets ~09:00 next day); Claude subagents stopped from next session per Vu",
+  "catalog_workbooks": 36,
+  "coverage": "12588/57461 steps hinted (21.9%), 25347 candidates (heuristic), 32114 manual; 36 workbooks; tests 219/219"
 }
