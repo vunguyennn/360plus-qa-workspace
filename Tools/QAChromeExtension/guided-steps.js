@@ -512,6 +512,33 @@
       }])
   ]);
 
+  // Second-pass Team Details observations, restricted to their observed routes.
+  const teamPass2Control = (area, selector) => ({
+    path: '/aware/teams/team/:id/' + area, visibleOnly: true, targets: [{ selector }]
+  });
+  const teamPass2Steps = new Map([
+    ...[
+      ['Select Less Than.', 'controls-last-reported-less-than-action'],
+      ['Select More Than.', 'controls-last-reported-more-than-action'],
+      ['Select Active.', 'controls-advanced-filter-active-action'],
+      ['Select Inactive.', 'controls-advanced-filter-inactive-action'],
+      ['Select Archived.', 'controls-advanced-filter-archived-action'],
+      ['Select Deleted.', 'controls-advanced-filter-deleted-action'],
+      ['Select Forwarded.', 'controls-shared-and-forwarded-filter-forwarded-action'],
+      ['Select Shared.', 'controls-shared-and-forwarded-filter-shared-action'],
+      ['Open Tracker Models.', 'custom-select-input-trigger'],
+      ['Open Marker Icon.', 'marker-picker-select'],
+      ['Open Model.', 'kmi-multi-select-text-input']
+    ].map(([text, id]) => [text, teamPass2Control('devices', '[data-testid="' + id + '"]')]),
+    ['Select Innova PR500/510.', teamPass2Control('devices', '[data-testid="kmi-multi-select-autocomplete-option"][val="Innova PR500/510"]')],
+    ['Open New Project.', teamPass2Control('projects', '[data-testid="project-list-toolbar-create-project-button"]')],
+    ['Open Role.', { visibleOnly: true, targets: [{ selector: '[data-testid="assigned-user-role-select"]',
+      within: /^\/aware\/teams\/team\/\d+\/(?:ad_groups|security)\/?$/ }] }],
+    ['Open autocomplete.', teamPass2Control('security', '[data-testid="controls-user-picker-add-user-input"]')],
+    ['Open Show/Hide Columns.', teamPass2Control('security', '[data-testid="menu-columns-open-button"]')]
+  ]);
+  const teamWatchAppName = teamPass2Control('devices', 'mat-dialog-container mat-select[formcontrolname="phoneAppInvite"]');
+
   // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
   const siteDetailsSteps = new Map([
     ['Navigate to Spaces from the main menu.', { visibleOnly: true, targets: [{
@@ -996,6 +1023,9 @@
     if (alsetStep) return alsetStep;
     const teamDetailsStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDetailsSteps.get(instruction);
     if (teamDetailsStep) return teamDetailsStep;
+    if (item?.id === 'TEAM-DETAILS-AUTO-176' && instruction === 'Open App Name.') return teamWatchAppName;
+    const teamPass2Step = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamPass2Steps.get(instruction);
+    if (teamPass2Step && !(instruction === 'Select Innova PR500/510.' && index !== 5)) return teamPass2Step;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
     const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
