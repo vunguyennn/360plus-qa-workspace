@@ -103,3 +103,72 @@ test('valid entries expose only catalog keys and can be loaded', async () => {
   assert.deepEqual(plain((await w.request('get-catalog')).value), [valid]);
   assert.deepEqual(plain((await w.request('load-catalog-workbook', { workbookId: valid.id })).value), [1, 2, 3]);
 });
+
+test('catalog keeps the first valid entry for a duplicate ID', async () => {
+  const duplicate = { ...valid, title: 'Second', file: 'second.xlsx' };
+  const { value } = await setup([{ ...valid, file: 'bad' }, valid, duplicate]).request('get-catalog');
+  assert.deepEqual(plain(value), [valid]);
+});
+
+test('catalog accepts only the aware path segment', async () => {
+  const root = { ...valid, paths: ['/aware'] };
+  const { value } = await setup([root, { ...valid, id: 'bad', paths: ['/aware-other'] }]).request('get-catalog');
+  assert.deepEqual(plain(value), [root]);
+});
+
+function catalogUi(load, previous = async () => []) {
+  const entries = [valid, { id: 'second', title: 'Second', file: 'second.xlsx', paths: ['/aware/second'] }];
+  const nodes = {};
+  class Node {
+    constructor() { this.style = {}; this.hidden = false; this.value = ''; this.options = []; this.listeners = {}; this.textContent = ''; }
+    addEventListener(name, fn) { this.listeners[name] = fn; }
+    replaceChildren(...children) { this.options = children; this.value = children.find(child => child.selected)?.value ?? children[0]?.value ?? ''; }
+    attachShadow() { return { querySelector: selector => nodes[selector] ??= new Node() }; }
+    fire(name) { this.listeners[name]?.(); }
+  }
+  class Option { constructor(text, value, defaultSelected, selected) { this.text = text; this.value = value; this.selected = selected; } }
+  const location = { pathname: '/aware/home' };
+  const sent = [];
+  const context = { document: { createElement: () => new Node(), documentElement: { append() {} } }, Option, location,
+    chrome: { runtime: { sendMessage: async ({ type }) => ({ value: type === 'get-catalog' ? entries : await previous() }) } },
+    qaRunnerI18n: { translateMarkup() {}, errorText: (_, message) => message }, testLoad: load };
+  context.globalThis = context;
+  const code = source('catalog.js').replace(/  async function loadCases\(workbookId\) \{[\s\S]*?\n  \}\n\n  function create/, '  async function loadCases(workbookId) { return testLoad(workbookId); }\n\n  function create');
+  vm.runInNewContext(code, context);
+  const ui = context.qaRunnerCatalog.create({ translate: text => text, language: () => 'en', send: async (...args) => sent.push(args) });
+  return { ui, nodes, location, sent };
+}
+const tick = () => new Promise(resolve => setImmediate(resolve));
+const item = id => ({ id, title: id });
+
+test('navigation refreshes an open catalog and cannot start a stale case', async () => {
+  const ui = catalogUi(async id => [item(id)]);
+  await tick();
+  ui.nodes.details.open = true;
+  ui.nodes.details.fire('toggle');
+  await tick();
+  ui.nodes['[data-case]'].value = 'valid-1';
+  ui.location.pathname = '/aware/second';
+  ui.ui.render(undefined, false);
+  assert.equal(ui.nodes['[data-case]'].value, '');
+  ui.nodes['[data-start]'].fire('click');
+  assert.equal(ui.sent.length, 0);
+  await tick();
+  assert.equal(ui.nodes['[data-case]'].options[1].value, 'second');
+});
+
+test('navigation during an async load drops the old result and loads the new entry', async () => {
+  let release;
+  const oldLoad = new Promise(resolve => { release = resolve; });
+  const ui = catalogUi(id => id === 'valid-1' ? oldLoad : Promise.resolve([item(id)]));
+  await tick();
+  ui.nodes.details.open = true;
+  ui.nodes.details.fire('toggle');
+  await tick();
+  ui.location.pathname = '/aware/second';
+  ui.ui.render(undefined, false);
+  release([item('valid-1')]);
+  await tick();
+  assert.equal(ui.nodes['[data-case]'].options[1].value, 'second');
+  assert.equal(ui.nodes['[data-status]'].textContent, '');
+});

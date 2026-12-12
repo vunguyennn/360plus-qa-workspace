@@ -77,6 +77,7 @@
     let saved;
     let busy = false;
     let suppressedNow = false;
+    let pendingLoad = false;
 
     function available() {
       return (entries ?? []).filter(item => matches(item, location.pathname));
@@ -101,7 +102,10 @@
       run = nextRun;
       suppressedNow = suppressed;
       const shown = available();
-      if (!shown.includes(entry)) choose(workbookSelect.value);
+      if (!shown.includes(entry) && choose(workbookSelect.value)) {
+        fillCases();
+        pendingLoad = Boolean(details.open && entry);
+      }
       const hide = !entry || suppressed;
       if (host.hidden !== hide) host.hidden = hide;
       if (hide) return;
@@ -128,6 +132,10 @@
       const target = run?.workbook === entry.file && active?.guidance?.[run.step]?.target?.value;
       const mappingLabel = target ? t('Saved Guided Step: {target}', { target }) : '';
       if (mapping.textContent !== mappingLabel) mapping.textContent = mappingLabel;
+      if (pendingLoad && !busy) {
+        pendingLoad = false;
+        perform(loadSelected);
+      }
     }
 
     async function perform(action) {
@@ -141,9 +149,17 @@
     }
 
     async function loadSelected() {
+      const selected = entry;
+      if (!selected) return;
       const previous = await request('get-previous-runs');
-      saved = previous.find(item => item.workbook === entry.file && item.activeCaseId);
-      if (!cases.has(entry.id)) cases.set(entry.id, await loadCases(entry.id));
+      if (entry !== selected) return;
+      const selectedSaved = previous.find(item => item.workbook === selected.file && item.activeCaseId);
+      if (!cases.has(selected.id)) {
+        const loaded = await loadCases(selected.id);
+        if (entry !== selected) return;
+        cases.set(selected.id, loaded);
+      }
+      saved = selectedSaved;
       fillCases();
     }
 
@@ -153,7 +169,7 @@
     workbookSelect.addEventListener('change', () => {
       if (!choose(workbookSelect.value)) return;
       fillCases();
-      if (details.open) perform(loadSelected);
+      if (details.open) { pendingLoad = true; render(run, suppressedNow); }
       else render(run, suppressedNow);
     });
     select.addEventListener('change', () => render(run, suppressedNow));
