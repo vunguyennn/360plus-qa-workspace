@@ -13,6 +13,14 @@ See [the next release backlog](REQUIREMENTS.md) for the workflow review, propose
 6. **Evidence**, **Saved runs in this Chrome profile**, and **Registered shortcuts** are available below the main action. To check Camera RTMP fullscreen separately, use **Ctrl+Shift+7** in a QA tab with no active run. Open **Evidence → Standalone capture** in the popup and review the image and reported fullscreen state.
 7. Choose **English** or **Tiếng Việt** in the popup header. The choice stays in this Chrome profile and applies to the popup, execution strip, and result shelf. Workbook content, typed observations and exported status codes retain their original values. Chrome controls the language of its own extension settings and file picker.
 
+### Available workbooks
+
+On **Manage → Devices**, open **Available workbooks** at the lower left. Choose a case from the bundled Manage Devices workbook and select **Start case**. If another run is active, **Pause current & start** saves its draft first. The catalog reads the packaged file locally and uses the same Guided Steps worksheet as the Excel import.
+
+After restarting Chrome, reopen **Manage → Devices → Available workbooks** and select **Resume** next to the stored case ID. For the Manage Devices pilot, step 3 of `MANAGE-DEVICES-AUTO-006` shows an arrow at **New Device**. Reopen the catalog and look for **Saved Guided Step: New Device** to confirm the stored run contains the mapping. The built-in pilot can also show the arrow, so the arrow alone cannot establish mapping persistence.
+
+When updating the source workbook, copy `Test Cases/Manage_Devices_Automation_Test_Cases.xlsx` to `catalog/Manage_Devices_Automation_Test_Cases.xlsx` and reload the unpacked extension. Existing runs retain their original workbook snapshot.
+
 ### Guided Steps pilot
 
 Cases `RULES-NOTE-SUBMITTED-AUTO-001` through `RULES-NOTE-SUBMITTED-AUTO-003` show a click arrow and outline when the current action has a unique, reachable control. Follow the arrow to find your QA project and open **Rules** and **New Rule**. If multiple QA projects match, narrow the search or choose your intended project yourself. In the wizard, perform the application action yourself and use the Runner's **Next**. For case 001, enter a temporary QA rule name in **Details**, then click the wizard's **Next** to read the trigger options. For case 002, the arrow moves to **Note Templates** after you select **Note Submitted**. Cancel the wizard after either check. For case 003, choose your two intended templates and reopen the rule manually. The Save step points to **Save but Don't Activate** when that option is available.

@@ -1,6 +1,16 @@
 (() => {
   const languageKey = 'runner-language';
   const vi = {
+    'Available workbooks': 'Workbook có sẵn',
+    'Test case': 'Ca kiểm thử',
+    'Choose a case': 'Chọn ca',
+    'Start case': 'Chạy ca',
+    'Resume {id}': 'Tiếp tục {id}',
+    'Pause current & resume {id}': 'Tạm dừng phiên hiện tại và tiếp tục {id}',
+    'Saved Guided Step: {target}': 'Guided Step đã lưu: {target}',
+    'The catalog workbook could not be loaded.': 'Không tải được workbook có sẵn.',
+    'No cases found in the catalog workbook.': 'Không tìm thấy ca kiểm thử trong workbook có sẵn.',
+    'The catalog workbook contains invalid Guided Steps.': 'Workbook có sẵn chứa Guided Steps không hợp lệ.',
     'Hide click guidance': 'Tắt hướng dẫn vị trí click',
     'Show click guidance': 'Bật hướng dẫn vị trí click',
     'Guided Steps configuration': 'Cấu hình Guided Steps',

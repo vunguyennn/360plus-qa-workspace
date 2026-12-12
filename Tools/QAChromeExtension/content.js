@@ -2,6 +2,7 @@
   const { languageKey, normalizeLanguage, translate, translateMarkup, errorText } = globalThis.qaRunnerI18n;
   const guidedSteps = globalThis.qaRunnerGuidedSteps;
   let language = 'en';
+  let catalog;
   const t = (message, fields) => translate(language, message, fields);
   const host = document.createElement('div');
   host.style.cssText = 'all:initial;display:none;flex:none;pointer-events:none';
@@ -381,6 +382,7 @@
     guideHost.style.display = 'block';
   }
   function layout() {
+    catalog?.render(run, nativeSearch || Boolean(capture || annotation) || inFullscreen());
     const show = hasRunnerContext() && !nativeSearch && !capture && !annotation && !inFullscreen();
     if (!show) { hideRunner(); return; }
     ruleDialog = guidedSteps.isPilot(current()?.id) ? guidedSteps.dialogSurface(document) : undefined;
@@ -920,6 +922,9 @@
     applyLanguage(changes[languageKey].newValue);
   });
   applyLanguage(language);
+  catalog = globalThis.qaRunnerCatalog.create({ translate: t, send, language: () => language });
+  window.navigation?.addEventListener('currententrychange', layout);
+  layout();
   chrome.storage.local.get(languageKey).then(preference => {
     if (!preferenceChanged) applyLanguage(preference[languageKey]);
   }).catch(() => {});

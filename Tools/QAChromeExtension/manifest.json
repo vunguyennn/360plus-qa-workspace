@@ -14,7 +14,8 @@
     "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
   },
   "background": { "service_worker": "background.js", "type": "module" },
-  "content_scripts": [{ "matches": ["https://qaweb360plus.360awareqa.com/*"], "js": ["i18n.js", "guided-steps.js", "annotation.js", "content.js"] }],
+  "content_scripts": [{ "matches": ["https://qaweb360plus.360awareqa.com/*"], "js": ["i18n.js", "guided-steps.js", "annotation.js", "catalog.js", "content.js"] }],
+  "web_accessible_resources": [{ "resources": ["workbook.mjs"], "matches": ["https://qaweb360plus.360awareqa.com/*"] }],
   "commands": {
     "capture-evidence": { "description": "__MSG_captureEvidence__", "suggested_key": { "default": "Ctrl+Shift+7" } },
     "draft-pass": { "description": "__MSG_draftPass__", "suggested_key": { "default": "Ctrl+Shift+8" } },

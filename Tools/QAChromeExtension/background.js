@@ -226,6 +226,12 @@ async function handleReport(message) {
 
 async function handle(message, sender) {
   const tab = qaTab(sender.tab ?? await chrome.tabs.get(message.tabId));
+  if (message.type === 'load-catalog-workbook') {
+    if (message.workbookId !== 'manage-devices') throw new Error('Unknown catalog workbook.');
+    const response = await fetch(chrome.runtime.getURL('catalog/Manage_Devices_Automation_Test_Cases.xlsx'));
+    if (!response.ok) throw new Error('The catalog workbook could not be loaded.');
+    return Array.from(new Uint8Array(await response.arrayBuffer()));
+  }
   const switching = message.type === 'start' || message.type === 'resume-run';
   let sourceTab;
   if (switching) {
@@ -359,7 +365,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     exclusive(() => handleReport(message)).then(value => respond({ value }), error => respond({ error: error.message }));
     return true;
   }
-  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run'].includes(message?.type)) return false;
+  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run', 'load-catalog-workbook'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });

@@ -1,0 +1,9 @@
+# Checkpoint — QA Runner workbook catalog — 2026-12-12 ICT
+
+Status: implementation complete; live Chrome acceptance blocked.
+
+- QA target: https://qaweb360plus.360awareqa.com/aware/manage/devices. Verify the current build in Avatar > About before the next live run. The earlier manual-file pilot used build 5.1.0.1294 and saw the New Device arrow before restart. That result does not verify the new catalog.
+- Implementation: Manage > Devices now has an in-page Available workbooks panel. The extension loads its packaged copy of the Manage Devices workbook, matches its Guided Steps sheet, starts a single selected case or resumes the latest saved run for that workbook using the existing run store, and shows the explicit saved mapping for the current step.
+- Local verification: 21/21 Node regression checks passed, including a new test of packaged workbook retrieval and saved mapping across a simulated browser session reset. The packaged workbook matched the source hash and its Guided Steps sheet had exactly one case-006 step-3 row targeting the New Device button on the Devices path.
+- Live verification: BLOCKED for both new catalog execution and full Chrome restart. The connected Chrome-only tool could see the local signed-in Devices tab, but policy blocked the internal Extensions page required to reload the unpacked extension with its changed manifest. Windows control and manual file selection were excluded by the request. No QA records or verdicts were written.
+- Next action: once the updated unpacked extension has been reloaded through a supported channel, refresh the Devices tab and open **Available workbooks → Manage Devices**. Start only `MANAGE-DEVICES-AUTO-006`, advance to step 3, and verify the arrow at New Device. After a full Chrome restart, reopen the same catalog and resume that run, then verify step 3, the arrow, and **Saved Guided Step: New Device**. No workbook upload is needed.

@@ -121,7 +121,7 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
 
 const environment = { environment: 'QA', build: '5.0.0.1200' };
 
-function worker(storage = {}) {
+function worker(storage = {}, fetchWorkbook) {
   const listeners = {};
   const session = {};
   const notifications = [];
@@ -130,7 +130,8 @@ function worker(storage = {}) {
   const tab = { id: 4, windowId: 1, url: 'https://qaweb360plus.360awareqa.com/aware/rules?token=example' };
   const capture = { active: tab, failure: '', blocked: false, moved: false, restore: false, flushError: '' };
   const chrome = {
-    runtime: { id: 'runner', onMessage: { addListener: callback => { listeners.request = callback; } } },
+    runtime: { id: 'runner', getURL: path => `chrome-extension://runner/${path}`,
+      onMessage: { addListener: callback => { listeners.request = callback; } } },
     commands: { onCommand: { addListener: callback => { listeners.command = callback; } } },
     storage: {
       session: { get: async key => ({ [key]: structuredClone(session[key]) }), set: async values => Object.assign(session, structuredClone(values)) },
@@ -164,11 +165,42 @@ function worker(storage = {}) {
     },
     action: { setBadgeBackgroundColor: async () => {}, setBadgeText: async ({ text }) => listeners.badge?.(text) }
   };
-  vm.runInNewContext(source('background.js'), { chrome, URL, crypto });
+  vm.runInNewContext(source('background.js'), { chrome, URL, crypto, fetch: fetchWorkbook });
   const request = (type, fields = {}) => new Promise(resolve => listeners.request({ type, tabId: tab.id, ...(type === 'save' ? environment : {}), ...fields }, { id: 'runner' }, resolve));
   const shortcut = command => new Promise(resolve => { listeners.badge = resolve; listeners.command(command, tab); });
   return { request, shortcut, storage, notifications, capture, captureMessages, image };
 }
+
+test('catalog returns only the packaged workbook and retains the selected step mapping in a new browser session', async () => {
+  const workbook = 'Manage_Devices_Automation_Test_Cases.xlsx';
+  const bytes = readFileSync(join(__dirname, '..', 'catalog', workbook));
+  let loads = 0;
+  const first = worker({}, async url => {
+    loads++;
+    assert.equal(url, `chrome-extension://runner/catalog/${workbook}`);
+    return new Response(bytes);
+  });
+  assert.match((await first.request('load-catalog-workbook', { workbookId: '../other' })).error, /Unknown/);
+  const loaded = await first.request('load-catalog-workbook', { workbookId: 'manage-devices' });
+  assert.deepEqual(Buffer.from(loaded.value), bytes);
+  assert.equal(loads, 1);
+
+  const { steps: [mapping] } = JSON.parse(source('examples/manage-devices-pilot.json'));
+  const item = { id: mapping.caseId, title: 'Manage Devices pilot',
+    steps: ['Sign in as Workspace Admin Test', 'Open Manage > Devices', mapping.instruction],
+    guidance: { 2: { instruction: mapping.instruction, path: mapping.path, target: mapping.target } } };
+  const { value: run } = await first.request('start', { workbook, cases: [item] });
+  for (const from of [0, 1]) await first.request('step', { runId: run.id, caseId: item.id, from });
+
+  const restarted = worker(first.storage);
+  const { value: [saved] } = await restarted.request('get-previous-runs');
+  assert.equal(saved.id, run.id);
+  assert.equal(saved.activeCaseId, item.id);
+  const { value: resumed } = await restarted.request('resume-run', { id: saved.id, expectedRunId: null });
+  assert.equal(resumed.step, 2);
+  assert.deepEqual(resumed.cases[0].guidance[2], item.guidance[2]);
+  assert.equal(resumed.results.length, 0);
+});
 
 async function start(request) {
   const { value } = await request('start', { workbook: 'fixture.xlsx', cases: [
