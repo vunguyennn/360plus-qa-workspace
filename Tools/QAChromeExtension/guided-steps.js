@@ -390,6 +390,19 @@
     ['Click the "Outgoing" chip in the Direction group.', dlaLogControl('button[role="option"]', { exactName: 'Outgoing' })],
     ...['Click the "Items per page" selector.', 'Click the "Items per page" selector again.'].map(text => [text, dlaLogControl('mat-select')])
   ]);
+  // Device Log Archive R5.0 deep pass: further controls observed in findings.md (single control, route scoped).
+  const dlaDeepNav = (selector, outside) => ({ visibleOnly: true, targets: [{ selector, within: awarePath, outside }] });
+  const dlaDeepSteps = new Map([
+    ['Click "Devices".', dlaDeepNav('[data-testid="sidebar-item-link-_aware_manage_devices"]', /^\/aware\/manage\/devices\/?$/)],
+    ['Click "Record Management".', dlaDeepNav('a[data-testid="sidebar-item-link-_aware_reports-and-analytics_record-management"]', /^\/aware\/reports-and-analytics\/record-management\/?$/)],
+    ['Click the "Log" tab.', { path: '/aware/devices/device/:id/overview', visibleOnly: true, targets: [{ selector: 'a[data-testid="device-overview-tab-link"]', exactName: 'Log' }] }],
+    ['Click the filter button.', dlaLogControl('button', { exactName: '1 filter applied' })],
+    ...['Click the calendar icon of the Date Range field.', 'Click the Date Range calendar icon.'].map(text => [text, dlaLogControl('button[aria-label="Open calendar"]')]),
+    ...['Click the first-page button.'].map(text => [text, dlaLogControl('[data-testid="paginator-first"]')]),
+    ...['Click the previous-page button of the paginator.', 'Click the previous-page button.'].map(text => [text, dlaLogControl('[data-testid="paginator-prev"]')]),
+    ['Click the next-page button of the paginator.', dlaLogControl('[data-testid="paginator-next"]')],
+    ...['Click the last-page button of the paginator.', 'Click the last-page button.'].map(text => [text, dlaLogControl('[data-testid="paginator-last"]')])
+  ]);
   const recipientListPath = '/aware/workspace-settings/customize-recipient-lists';
   const recipientListControl = selector => ({ path: recipientListPath, visibleOnly: true, targets: [{ selector }] });
   const recipientListSteps = new Map([
@@ -1011,6 +1024,8 @@
     if (kmlStep) return kmlStep;
     const deviceLogArchiveR50Step = item?.id?.startsWith('TC-DLA-') && deviceLogArchiveR50Steps.get(instruction);
     if (deviceLogArchiveR50Step) return deviceLogArchiveR50Step;
+    const deviceLogArchiveDeepStep = item?.id?.startsWith('TC-DLA-') && dlaDeepSteps.get(instruction);
+    if (deviceLogArchiveDeepStep) return deviceLogArchiveDeepStep;
     const recipientListStep = item?.id?.startsWith('TC-RECIP-') && recipientListSteps.get(instruction);
     if (recipientListStep) return recipientListStep;
     const allDashboardStep = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardSteps.get(instruction);
