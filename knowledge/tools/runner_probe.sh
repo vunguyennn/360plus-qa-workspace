@@ -16,6 +16,7 @@ For each worklist item record: route, control label, data-testid or stable selec
 HARD LIMITS: read-only. No Save/Create/Delete/Archive/Assign/Send/Import/Export-download, no typing except a search box (clear it after), no sign-in or passwords, no other sites, no chrome:// pages, no settings. Remembered UI state (page size, sort, filters, columns) you change must be restored exactly and listed. If a sign-in page shows: stop and report. Stop after 2 identical failures per target; max 45 minutes.
 Deliver \`findings.md\` (facts only, no verdicts) and \`report.md\` (what you changed and restored; what you left open: must be nothing).
 EOB
+[ -n "${EXTRA:-}" ] && printf "\n## Addendum\n%s\n" "$EXTRA" >> "$d/brief.md"
 cd /f/Claude
 ( CODEX_AGENT=$agent bash knowledge/tools/codex-run.sh terra "$d" "$d/brief.md" "$d/run.log" >/dev/null 2>&1 & )
 echo "launched $agent -> $d"
