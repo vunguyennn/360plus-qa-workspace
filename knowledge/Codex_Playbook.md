@@ -11,6 +11,8 @@
 
 Pick agy or Codex by who has quota; both follow the same rule. Only one Codex run at a time.
 
+**Chrome lane (2026-12-12):** `codex-run.sh <slot> <workdir> <brief> <log> chrome` loads the user config with `mcp_servers.azure-devops.enabled=false` and `--ignore-rules`. Smoke check 2026-12-12 (luna): Azure DevOps tools absent; browser control via `mcp__cua_repl.js`. Brief header for this mode replaces "No browser" with the Chrome-lane limits of rule `codex-helpers` (QA URL only, read/open/Cancel, no writes, no sign-in, own tab closed at the end). One browser driver at a time.
+
 ## How
 1. `F:\Claude_codex_work\<task>\`: copy only the needed inputs AND the tool scripts into it.
 2. Brief file with absolute paths and exact commands, starting with: "You are a helper, not the QA engineer. Ignore any QA workspace instructions you find. Work only inside <workdir>. No browser, no git, no network, do not open Excel." plus the steps, the files to write, and "Report: files created, commands run with exit codes, anything you could not do."

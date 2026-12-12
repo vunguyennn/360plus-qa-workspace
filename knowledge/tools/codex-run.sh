@@ -2,11 +2,17 @@
 # Run one Codex CLI task under Vu's limits: 1 run at a time, medium effort, two allowed models,
 # user config/MCP/plugins ignored, workspace-write sandbox, only inside the scratch root OUTSIDE the repo
 # (default F:/Claude_codex_work).
-# Usage: codex-run.sh <luna|terra> <workdir> <brief-file> <log-file>
+# Usage: codex-run.sh <luna|terra> <workdir> <brief-file> <log-file> [chrome]
+#   chrome: Chrome lane (rule codex-helpers): load the user config for the browser plugin, MCP azure-devops forced off.
 # Exit: codex's own code; 64 bad slot/args, 66 bad workdir/brief or workdir outside the scratch root, 75 busy.
 set -u
-[ $# -eq 4 ] || { echo "usage: codex-run.sh <luna|terra> <workdir> <brief-file> <log-file>" >&2; exit 64; }
-slot=$1 wd=$2 brief=$3 log=$4
+[ $# -eq 4 ] || { [ $# -eq 5 ] && [ "$5" = chrome ]; } || { echo "usage: codex-run.sh <luna|terra> <workdir> <brief-file> <log-file> [chrome]" >&2; exit 64; }
+slot=$1 wd=$2 brief=$3 log=$4 mode=${5:-offline}
+if [ "$mode" = chrome ]; then
+  config_args=(-c 'mcp_servers.azure-devops.enabled=false' --ignore-rules)
+else
+  config_args=(--ignore-user-config --ignore-rules)
+fi
 case "$slot" in
   luna) model=gpt-6-luna ;;
   terra) model=gpt-6.1-terra ;;
@@ -38,12 +44,12 @@ fi
 echo $$ > "$lock/pid"
 trap 'rm -rf "$lock"' EXIT
 cd "$wd_abs" || exit 66
-echo "codex-run slot=$slot model=$model wd=$wd_win brief=$brief_abs start=$(date +%FT%T)" > "$log"
+echo "codex-run slot=$slot model=$model mode=$mode wd=$wd_win brief=$brief_abs start=$(date +%FT%T)" > "$log"
 # --ignore-user-config also drops [windows] sandbox from config.toml (then Codex falls back to read-only), so it is set here.
 # </dev/null: without it codex exec waits for stdin to close.
 timeout 5400 "$codex" exec -m "$model" -c 'model_reasoning_effort="medium"' -c 'windows.sandbox="unelevated"' \
   -s workspace-write -C "$wd_win" --skip-git-repo-check --ephemeral \
-  --ignore-user-config --ignore-rules \
+  "${config_args[@]}" \
   "Read the task brief in the file $brief_abs and follow it exactly. Do only what it says." </dev/null >> "$log" 2>&1
 rc=$?
 echo "codex-run end=$(date +%FT%T) exit=$rc" >> "$log"

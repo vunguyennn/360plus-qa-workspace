@@ -10,6 +10,7 @@
 | never | - | browser/Chrome, 360 Plus UI, ADO, bug filing, sends, test-case or Spec Pack content, Open Question answers, review verdicts, `Account\`, `Backup\`, `F:\360Plus_QA_Knowledge`, `F:\Test Case Knowledge`, `publish_tc_r50.ps1`, Excel COM scripts (`dump_tc_xlsx.ps1`, make/merge/revise_tc_xlsx.ps1), any other model or effort |
 
 ## How
+0. Chrome lane (2026-12-12): allowed under rule `agy-helpers` > Chrome lane, but the default split keeps Codex on Chrome and agy offline.
 1. Make `F:\Claude_agy_work\<task>\` and copy ONLY the needed inputs into it (scratch is outside the repo on purpose: agy then does not load GEMINI.md/.agent and start acting as the QA agent).
 2. Write the brief file with absolute paths and exact commands. Start it with this header:
    "You are a helper, not the QA engineer. Ignore any QA workspace instructions you find (GEMINI.md, .agent). Work only inside <workdir>; no browser, no ADO, no git, no network; do not open Excel. Report: files created, commands run with exit codes, what you could not do."
