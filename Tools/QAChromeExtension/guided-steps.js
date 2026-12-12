@@ -310,6 +310,30 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // Subsite grid targets observed in findings.md; scoped to this workbook.
+  const subsiteGridControl = selector => ({ path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector }] });
+  const subsiteGridNavigation = { visibleOnly: true, targets: [{
+    selector: '[data-testid="sidebar-item-link-_aware_manage_subsites"]',
+    within: awarePath, outside: /^\/aware\/manage\/subsites\/?$/
+  }, { selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: /^\/aware\/manage\/subsites\/?$/ }] };
+  const subsiteGridSteps = new Map([
+    ['Navigate to Spaces > Subsites.', subsiteGridNavigation],
+    ['Return to Spaces > Subsites.', subsiteGridNavigation],
+    ['Return to the Subsite grid.', subsiteGridNavigation],
+    ['Click Show/Hide Columns.', subsiteGridControl('[data-testid="menu-columns-open-button"]')],
+    ['Open Show/Hide Columns.', subsiteGridControl('[data-testid="menu-columns-open-button"]')],
+    ['Open the menu.', subsiteGridControl('[data-testid="main-layout-quick-actions-button"]')],
+    ['Open the New Subsite dialog.', subsiteGridControl('[data-testid="subsite-list-button-new-subsite"]')],
+    ['Open Quick Actions.', { path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector: '[data-testid="subsite-list-button-quick-actions"]', firstVisible: true }] }],
+    ['Open Filter.', subsiteGridControl('[data-testid="main-layout-filter-button"]')],
+    ['Reopen the panel.', subsiteGridControl('[data-testid="main-layout-filter-button"]')],
+    ['Close the panel.', subsiteGridControl('[data-testid="main-layout-filter-button"]')],
+    ['Open the Site dropdown.', subsiteGridControl('[data-testid="create-subsite-select-siteid"]')],
+    ['Open Items per page.', subsiteGridControl('[data-testid="paginator-page-size-trigger"]')],
+    ['Navigate to first page.', subsiteGridControl('[data-testid="paginator-first"]')],
+    ['Navigate to last page.', subsiteGridControl('[data-testid="paginator-last"]')]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -400,6 +424,8 @@
     }
     const navStep = navSteps.get(instruction);
     if (navStep) return navStep;
+    const subsiteGridStep = item?.id?.startsWith('SUBSITE-AUTO-') && subsiteGridSteps.get(instruction);
+    if (subsiteGridStep) return subsiteGridStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
     const label = inferredTarget(instruction);
