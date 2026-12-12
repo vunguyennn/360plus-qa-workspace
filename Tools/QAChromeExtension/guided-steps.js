@@ -356,6 +356,11 @@
       selector: 'button[aria-label="Playback Settings"]'
     }] }]
   ]);
+  // Push-to-Talk workbook: Chat control observed on the Projects list.
+  const pushToTalkSteps = new Map([
+    ['Open Chat', { path: '/aware/manage/projects', visibleOnly: true,
+      targets: [{ selector: '[data-testid="primary-toolbar-chat-button"]' }] }]
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -765,8 +770,13 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+<<<<<<< F:/Claude_codex_work/_merge/cur.js
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
     if (mediaStep) return mediaStep;
+=======
+    const pushToTalkStep = item?.id?.startsWith('PTT-AUTO-') && pushToTalkSteps.get(instruction);
+    if (pushToTalkStep) return pushToTalkStep;
+>>>>>>> F:/Claude_codex_work/a4/push-to-talk-P2/ext/guided-steps.js
     const routeEnhancementsStep = item?.id?.startsWith('ROUTE-ENH-AUTO-') && routeEnhancementsSteps.get(instruction);
     if (routeEnhancementsStep) return routeEnhancementsStep;
     const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
