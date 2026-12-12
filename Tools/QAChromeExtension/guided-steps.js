@@ -391,6 +391,21 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // User detail controls measured in findings.md.
+  const userDetailRoute = /^\/aware\/users\/user\/\d+\/(?:overview|preferences|security)\/?$/;
+  const userDetailControl = (path, selector, extra = {}) => ({ path, visibleOnly: true, targets: [{ selector, ...extra }] });
+  const userDetailSteps = new Map([
+    ['Navigate to Manage > Users.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_manage_users"]', within: awarePath, outside: /^\/aware\/manage\/users\/?$/ }] }],
+    ['Click "Profile" in Account dropdown.', { visibleOnly: true, targets: [{ selector: '[data-testid="toolbar-account-menu-profile-button"]', within: awarePath, outside: /^\/aware\/users\/user\/\d+\/overview\/?$/ }] }],
+    ['Click "Preferences" in Account dropdown.', { visibleOnly: true, targets: [{ selector: '[data-testid="toolbar-account-menu-preferences-button"]', within: awarePath, outside: /^\/aware\/users\/user\/\d+\/preferences\/?$/ }] }],
+    ...['Click "Users" in breadcrumb.', 'Click "Users" in Breadcrumb.'].map(text => [text, { visibleOnly: true, targets: [{ selector: '[data-testid="breadcrumbs-link-/aware/manage/users"]', exactName: 'Users', within: userDetailRoute }] }]),
+    ['Click top-right vertical ellipsis ("...").', { visibleOnly: true, targets: [{ selector: '[data-testid="main-layout-quick-actions-button"]', within: userDetailRoute }] }],
+    ['Click "Close" button in Update Avatar modal.', userDetailControl('/aware/users/user/:id/overview', '[data-testid="controls-update-avatar-close-dialog-button"]')],
+    ...['Expand Preferences > Appearance.', 'Collapse "Appearance" accordion.'].map(text => [text, userDetailControl('/aware/users/user/:id/preferences', '[data-testid="user-detail-preferences-appearance-panel"] > mat-expansion-panel-header')]),
+    ...['Click top-right "+" button (or center "+ Add Role(s) to User").', 'Open "Add Role(s) to User" modal.', 'Re-open "Add Role(s) to User" modal.'].map(text => [text, userDetailControl('/aware/users/user/:id/security', '[data-testid="user-detail-security-add-role-button"]')]),
+    ['Open Show/Hide Columns menu (grid column icon).', userDetailControl('/aware/users/user/:id/security', '[data-testid="menu-columns-open-button"]')],
+    ['Click Icon column header (between Checkbox and first data column).', userDetailControl('/aware/users/user/:id/security', 'table[data-testid="user-detail-security-table"] th:nth-child(2)')]
+  ]);
   // Shell / Help / Search / Dashboards controls observed in findings.md.
   const shellSteps = new Map([
     ['Open Home', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_home"]', within: awarePath, outside: /^\/aware\/home\/?$/ }] }],
@@ -818,6 +833,8 @@
     if (mainMapStep) return mainMapStep;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
     if (homePageStep) return homePageStep;
+    const userDetailStep = item?.id?.startsWith('TC-UD-') && userDetailSteps.get(instruction);
+    if (userDetailStep) return userDetailStep;
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
     if (mediaStep) return mediaStep;
     const pushToTalkStep = item?.id?.startsWith('PTT-AUTO-') && pushToTalkSteps.get(instruction);
