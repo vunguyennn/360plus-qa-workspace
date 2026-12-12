@@ -51,3 +51,12 @@ Every step has either a verified hint (live-checked arrow) or a MANUAL reason; c
 2. `git log -5`, run the suite (`cd Tools/QAChromeExtension && node --test --test-isolation=none --test-timeout=15000 tests/*.test.cjs`).
 3. Check helper Chromes: `node knowledge/tools/cdp.mjs 9231 tabs` (and 9232). If dead, relaunch with the flags in `QA_RUNNER_HANDOFF_2026-12-12.md` section "Helper Chrome" and ask Vu to sign in (never type passwords).
 4. Take the first queue entry whose phase is not `done`; continue at the phase named there. Scratch dirs of unfinished rounds are listed in the queue (`scratch`), not deleted until merged.
+
+## Multi-Codex mode (3-4 Codex accounts in parallel; Vu 2026-12-12)
+Needed before it runs (Claude does these when Vu confirms the accounts are logged in):
+1. `codex-run.sh` currently allows ONE Codex run per machine (lock `~/.codex-locks/codex.lock`) and rule `codex-helpers` says 1 run. Change to N slots: lock `codex-<slot>.lock` per `CODEX_HOME`/account, new slot names `a1..a4`, and update rule `codex-helpers` (max N Codex, effort medium, models luna/terra only). Each account uses its own `CODEX_HOME`; never read or copy `auth.json`.
+2. One browser lane per agent: port 9231 (a1, existing profile), 9233 (a2), 9234 (a3), 9235 (a4); profile `F:\Claude_codex_work\chrome_profile_<slot>`; Vu signs in to QA once per window. Launch flags: see queue `helper_chrome`. A helper never touches another port.
+3. Ownership by workbook: the queue `owner` field names the slot; one workbook per agent; scratch `F:\Claude_codex_work\<slot>\<workbook-id>-<phase>`. Claude assigns the next unowned workbook from `queued_in_order` and the `P1` entries.
+4. Suggested first assignment: a1 Subsite_Grid P1, a2 Team_Grid P1, a3 Projects_Warrants_Files_Notes_Rules_Targets P1, a4 Site_Details P1 (reuse Sites_Grid findings: the grid workbooks share the same controls, so each agent should first diff against `F:\Claude_codex_work\sites-probe\findings.md` and probe only what differs). agy stays on P0/P2 offline drafting for finished probes.
+5. Claude is the only merger of `guided-steps.js`, the catalog and the queue; helpers deliver `findings.md` / `mapping.md` / edited copies. Merge one workbook at a time, full suite must pass, commit per workbook.
+6. Shared QA data: all agents are read-only, so they do not collide; any remembered UI state (page size, sort, filters, columns) a helper changes must be restored and reported. If the QA account shows a conflict (session kicked out), stop and report.

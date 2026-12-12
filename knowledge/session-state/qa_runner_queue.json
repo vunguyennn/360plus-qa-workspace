@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T16:15+07:00",
+  "updated": "2026-12-12T16:25+07:00",
   "build": "5.1.0.1294",
   "legend": "phase: P0 inventory, P1 probe, P2 hints+tests, P3 verify+ship, P4 checkpoint, done, queued. owner: claude|codex|agy|null",
   "workbooks": [
@@ -30,10 +30,10 @@
     {
       "id": "improved-navigation",
       "file": "Improved_Navigation_Automation_Test_Cases.xlsx",
-      "phase": "P2",
-      "owner": "agy",
+      "phase": "P3",
+      "owner": "claude",
       "scratch": "F:\\Claude_agy_work\\inv1 (inventory) + F:\\Claude_agy_work\\nav-probe (findings)",
-      "note": "P0 done 45 cases/140 steps/12 hints/34 candidates(25 distinct). P1 done by agy (collapse toggle primary-toolbar-toggle-compact-sidebar-button, sidebar-item-dropdown-* items, submenu close button); Open More NOT REACHABLE (needs small window). Next: P2 hints + tests, then P3 live."
+      "note": "P2 merged (commit nav hints, suite 49/49, selectors checked against nav_findings). Needs: add to catalog/index.json (path /aware/*), Vu reload, live-check arrows incl. collapsed-rail flow. Open More NOT REACHABLE. Scratch F:\\Claude_agy_work\\nav-hints"
     },
     {
       "id": "projects-warrants-files-notes-rules-targets",
@@ -46,10 +46,10 @@
     {
       "id": "sites-grid",
       "file": "Sites_Grid_Automation_Test_Cases.xlsx",
-      "phase": "P1",
-      "owner": "null",
-      "scratch": "F:\\Claude_agy_work\\inv1",
-      "note": "P0 done 202 cases/1315 steps/100 hints/299 candidates(33 distinct)"
+      "phase": "P2",
+      "owner": null,
+      "scratch": "F:\\Claude_codex_work\\sites-probe (findings.md) + F:\\Claude_agy_work\\inv1",
+      "note": "P1 done by Codex: 28 PROBED / 6 NOT REACHABLE (checked select-all state, Spaces breadcrumb shows Manage; Show/Hide Columns menu contents not observed). Route /aware/manage/sites. Next P2: hints+tests from findings.md"
     },
     {
       "id": "subsite-grid",
@@ -161,6 +161,7 @@
     "P1 probes for the Grid/Details/Projects workbooks from inventories (agy: inv1; Codex: inv2)",
     "P2 hints for Improved Navigation",
     "two workbooks need conversion before Runner use",
-    "Open More needs a small-window run (resize is not allowed to helpers)"
+    "Open More needs a small-window run (resize is not allowed to helpers)",
+    "STOP after round 7 (Vu will log in other Codex accounts, 3-4 parallel agents): see MASTER_PLAN section Multi-Codex mode"
   ]
 }
