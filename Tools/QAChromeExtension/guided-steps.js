@@ -333,6 +333,14 @@
   const sitesFilterButton = sitesControl('[data-testid="main-layout-filter-button"]');
   const sitesNextPage = sitesControl('[data-testid="paginator-next"]');
   const sitesLastPage = sitesControl('[data-testid="paginator-last"]');
+  const mapCesiumBookmarksSteps = new Map([
+    ['Open Map', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_map"]', within: awarePath, outside: mapPath
+    }] }],
+    ['Open settings', { path: '/aware/playback-mode', visibleOnly: true, targets: [{
+      selector: 'button[aria-label="Playback Settings"]'
+    }] }]
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -676,6 +684,8 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
+    if (mapCesiumBookmarksStep) return mapCesiumBookmarksStep;
     const portalGlobalSettingsStep = item?.id?.startsWith('PORTAL-AUTO-') && portalGlobalSettingsSteps.get(instruction);
     if (portalGlobalSettingsStep) return portalGlobalSettingsStep;
     const operationalLogStep = item?.id?.startsWith('OPERATIONAL-LOG-AUTO-') && operationalLogSteps.get(instruction);
