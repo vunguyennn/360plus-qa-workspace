@@ -403,6 +403,12 @@
     ['Click the next-page button of the paginator.', dlaLogControl('[data-testid="paginator-next"]')],
     ...['Click the last-page button of the paginator.', 'Click the last-page button.'].map(text => [text, dlaLogControl('[data-testid="paginator-last"]')])
   ]);
+  // Device Log Archive pass 3: probed filter controls.
+  const dlaPass3Steps = new Map([
+    ...['Click "Clear" in the Status group of the Filters panel.', 'Click "Clear" in the Status group.']
+      .map(text => [text, dlaLogControl('[data-testid="device-logs-status-clear-button"]')]),
+    ['Click "Clear All" in the Filters panel.', dlaLogControl('[data-testid="controls-device-logs-clear-filter-table-button"]')]
+  ]);
   const recipientListPath = '/aware/workspace-settings/customize-recipient-lists';
   const recipientListControl = selector => ({ path: recipientListPath, visibleOnly: true, targets: [{ selector }] });
   const recipientListSteps = new Map([
@@ -1281,6 +1287,8 @@
     if (deviceLogArchiveR50Step) return deviceLogArchiveR50Step;
     const deviceLogArchiveDeepStep = item?.id?.startsWith('TC-DLA-') && dlaDeepSteps.get(instruction);
     if (deviceLogArchiveDeepStep) return deviceLogArchiveDeepStep;
+    const deviceLogArchivePass3Step = item?.id?.startsWith('TC-DLA-') && dlaPass3Steps.get(instruction);
+    if (deviceLogArchivePass3Step) return deviceLogArchivePass3Step;
     const recipientListStep = item?.id?.startsWith('TC-RECIP-') && recipientListSteps.get(instruction);
     if (recipientListStep) return recipientListStep;
     const allDashboardStep = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardSteps.get(instruction);

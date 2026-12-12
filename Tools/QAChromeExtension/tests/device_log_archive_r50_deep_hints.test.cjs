@@ -87,7 +87,6 @@ test('manual, compound, unreachable and judging steps keep no hint of their own'
     'Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.',
     'Select 2026/11/16 as both start and end date.',
     'Click the Export icon, then click "Excel".',
-    'Click "Clear" in the Status group.',
     'Type "boot" into "Search".',
     'Tick the checkbox of the first row.',
     'Hover over the checkbox of the first row.',
