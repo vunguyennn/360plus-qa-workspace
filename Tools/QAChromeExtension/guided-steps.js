@@ -526,6 +526,13 @@
   for (const label of ['All', 'Personal', 'Global']) interactiveDashboardWorkbookSteps.set('Click the ' + label + ' summary card.', dashboardSummaryCard(label));
   interactiveDashboardWorkbookSteps.set('Click Dashboards in breadcrumb.', { visibleOnly: true, targets: [{ selector: 'a[data-testid="breadcrumbs-link-/aware/dashboards-list"]', within: /^\/aware\/(?:projects\/project\/\d+\/)?dashboards\/dashboard\/\d+\/[a-z-]+\/?$/, outside: /^\/aware\/dashboards-list\/?$/ }] });
 
+  // Pass 3: single controls probed in findings.md (sidebar Dashboards link, New Dashboard step 1 Next, Scope trigger); separate map, existing hints untouched.
+  const interactiveDashboardPass3Steps = new Map([
+    ['Open main list.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }],
+    ['Click Next to open Layout.', { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: '[data-testid="create-dashboard-step1-next-button"]' }] }],
+    ['Open Scope in constrained Project/Subsite.', dashboardControl('button[data-testid="scope-selector-trigger-button"]')]
+  ]);
+
   // Team Details controls observed in findings.md.
   const teamDetailsSteps = new Map([
     ['Navigate to Spaces from the main menu.', { visibleOnly: true, targets: [{
@@ -1292,6 +1299,8 @@
     if (interactiveDashboardStep) return interactiveDashboardStep;
     const interactiveDashboardWorkbookStep = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardWorkbookSteps.get(instruction);
     if (interactiveDashboardWorkbookStep) return interactiveDashboardWorkbookStep;
+    const interactiveDashboardPass3Step = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardPass3Steps.get(instruction);
+    if (interactiveDashboardPass3Step) return interactiveDashboardPass3Step;
     const mapAnnotatePenStep = item?.id?.startsWith('PEN-ANNOTATE-AUTO-') && mapAnnotatePenSteps.get(instruction);
     if (mapAnnotatePenStep) return mapAnnotatePenStep;
     const auditBroadcastStep = item?.id?.startsWith('AUDIT-BROADCAST-AUTO-') && auditBroadcastSteps.get(instruction);

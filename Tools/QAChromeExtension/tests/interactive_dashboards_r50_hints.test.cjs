@@ -33,9 +33,9 @@ test('workbook-worded single controls resolve only on their source routes', () =
 test('other case ids, compound, hover, typing, save and judging steps stay without a hint', () => {
   assert.equal(forStep({ id: 'SOMETHING-ELSE-1', steps: ['Open Scope.'] }, 0), undefined);
   for (const text of ['Open Scope; expand the path containing Inactive A and Active B.', 'Open Locations and select 3.', 'Open Time > Custom.',
-    'Click Scope, expand the permitted Team/Project path, check the fixture devices in Test Data, and click Apply.', 'Click Next to open Layout.',
+    'Click Scope, expand the permitted Team/Project path, check the fixture devices in Test Data, and click Apply.',
     'Open the dashboard Edit action and locate the Widgets sidebar and canvas.', 'Click Save and record the dashboard ID/name.',
-    'Enter a unique name AI_QA_TEST_Dashboard_<case ID> and the fixture description in Details.', 'Open main list.', 'Compare each value with Test Data.']) {
+    'Enter a unique name AI_QA_TEST_Dashboard_<case ID> and the fixture description in Details.', 'Compare each value with Test Data.']) {
     assert.equal(forStep({ id, steps: [text] }, 0), undefined, text);
   }
 });
