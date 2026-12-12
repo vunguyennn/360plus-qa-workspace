@@ -638,6 +638,21 @@
     targets: [{ selector, ...extra }]
   });
   const broadcastSettingsSteps = new Map([
+    ['Open New Broadcast Event', broadcastControl('[data-testid="broadcast-list-new-button"]')],
+    ['Open Alert Center > Broadcast Events', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_alerts-center_broadcast-events_list"]', within: awarePath,
+      outside: /^\/aware\/alerts-center\/broadcast-events\/list\/?$/
+    }] }],
+    ...['Open the Broadcast Template dropdown', 'Open the Broadcast Template field'].map(text => [text,
+      broadcastControl('[data-testid="settings-broadcast-event-dialog-details-broadcast-template-select"]')]),
+    ['Select No Template Selected', { path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true,
+      targets: [{ selector: '[role="option"]', exactName: 'No Template Selected' }] }],
+    ['Open Reports > Audit Logs > Record Management', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_record-management"]', within: awarePath,
+      outside: /^\/aware\/reports-and-analytics\/record-management\/?$/
+    }] }],
+    ['Open Entity Types', { path: '/aware/reports-and-analytics/record-management', visibleOnly: true,
+      targets: [{ selector: '[data-testid="controls-entity-types-filter-selection-select"]' }] }],
     ['Open Settings', { path: '/aware/workspace-settings/security-policies', visibleOnly: true,
       targets: [{ selector: 'div[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]' }] }],
     ['Open Alert Center', { path: '/aware/alerts-center/action-alerts', visibleOnly: true,
