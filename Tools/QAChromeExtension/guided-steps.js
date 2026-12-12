@@ -748,11 +748,25 @@
     return { guidance, issues: issues.sort((a, b) => a.row - b.row) };
   }
 
+  // Media Player workbook: single controls observed in the DOM probe.
+  const mediaNav = (selector, outside) => ({ visibleOnly: true, targets: [{ selector, within: awarePath, ...(outside ? { outside } : {}) }] });
+  const mediaSteps = new Map([
+    ...['Click "Settings" in the application navigation.', 'Click "Settings" in the application navigation (if shown).'].map(text => [text, mediaNav('[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]')]),
+    ...['Click "General" in the Settings menu.', 'Click "General" in the Settings menu (if shown).'].map(text => [text, mediaNav('[data-testid="sidebar-item-link-_aware_workspace-settings_general"]', /^\/aware\/workspace-settings\/general\/?$/)]),
+    ['Click the "Naming Convention" panel header.', { path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector: '[data-testid="workspace-settings-general-naming-convention-panel"] mat-expansion-panel-header' }] }],
+    ['Click "Customize" in the Settings menu.', mediaNav('[data-testid="sidebar-item-link-_aware_workspace-settings_customize"]', /^\/aware\/workspace-settings\/customize\/?$/)],
+    ['Click "Reports" in the application navigation.', mediaNav('[data-testid="sidebar-item-dropdown-reportsAnalytics"]')],
+    ['Click "Record Management" under "Audit Logs".', mediaNav('[data-testid="sidebar-item-link-_aware_reports-and-analytics_record-management"]', /^\/aware\/reports-and-analytics\/record-management\/?$/)],
+    ['Click the "Previous 30 Days" date chip.', { path: '/aware/reports-and-analytics/record-management', visibleOnly: true, targets: [{ selector: '[data-testid="controls-collect-date-range-previous30-days-action"]' }] }]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
+    if (mediaStep) return mediaStep;
     const routeEnhancementsStep = item?.id?.startsWith('ROUTE-ENH-AUTO-') && routeEnhancementsSteps.get(instruction);
     if (routeEnhancementsStep) return routeEnhancementsStep;
     const mapCesiumBookmarksStep = item?.id?.startsWith('MAP-AUTO-') && mapCesiumBookmarksSteps.get(instruction);
