@@ -17,3 +17,7 @@ Broadcast_Events_Automation (done earlier), Workspace Settings_* dup workbooks (
 
 ## Residue
 Probes only left View Page audit lines and closed tabs; Recipient Lists and Route probes: see earlier checkpoints. Nothing else changed in the app.
+
+## UPDATE after commit 1b5c553 (tests 137/137) — handoff point
+Merged since the list above: ANZCTC Icon Set (3 hints, 438 occurrences).
+In flight now: a1 `a1\team-details-pass2-P1` (then P2); a2 `a2\main-map-pass2-P1` (then P2, inv `F:\Claude_agy_work\inv3-P0\inventory_Main_Map_Test_Cases_V3_5.md`); a3 `a3\subsite-details-pass2-P2` (merge; BASE_COMMIT in dir, inv2 inventory); a4 `a4\workspace-settings-pass2-P1` (then P2, inv `a2\settings-P0\inventory_Workspace_Settings_Automation_Test_Cases.md`). Claude Sonnet subagent `F:\Claude_claude_work\broadcast-events-r50-P2` (offline P2; the old chat that spawned it will be gone, so read its report.md there when done, then merge with runner_merge.sh, review the diff, copy its tests/broadcast_events_r50_hints.test.cjs). Idle: agy.
