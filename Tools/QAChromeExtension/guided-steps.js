@@ -342,6 +342,22 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
+  const siteDetailsSteps = new Map([
+    ...[['Devices', 'devices'], ['Subsites', 'subsites'], ['AD Groups', 'ad_groups'], ['Members', 'security']].map(([label, route]) => [
+      'Select the ' + label + ' tab.', {
+        path: '/aware/sites/site/:id/overview', visibleOnly: true,
+        targets: [{ selector: '[data-testid^="site-detail-link-tab-/aware/sites/site/"][data-testid$="/' + route + '"]' }]
+      }
+    ]),
+    ['Open Show/Hide Columns.', { visibleOnly: true, targets: [{
+      selector: '[data-testid="menu-columns-open-button"]',
+      within: /^\/aware\/sites\/site\/\d+\/(?:devices|subsites|ad_groups|security)$/
+    }] }],
+    ['Open New Subsite.', { path: '/aware/sites/site/:id/subsites', visibleOnly: true,
+      targets: [{ selector: '[data-testid="subsite-list-button-new-subsite"]' }] }]
+  ]);
+
   // Export Project Data row action observed on the Projects list in findings.md.
   const exportProjectDataSteps = new Map([
     ['Open Projects list > row Quick Actions', {
@@ -522,6 +538,8 @@
     if (subsiteGridStep) return subsiteGridStep;
     const alsetStep = item?.id?.startsWith('TC-ALSET-') && alsetSteps.get(instruction);
     if (alsetStep) return alsetStep;
+    const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
+    if (siteDetailsStep) return siteDetailsStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
     const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') && exportProjectDataSteps.get(instruction);
