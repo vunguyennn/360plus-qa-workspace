@@ -272,6 +272,44 @@
     }]
   ]);
 
+  // Sites Grid targets probed on QA (sites_findings.md).
+  const sitesListPath = '/aware/manage/sites';
+  const sitesRoute = /^\/aware\/manage\/sites(?:\/|$)/;
+  const openSitesNav = {
+    visibleOnly: true,
+    targets: [
+      { selector: '[data-testid="sidebar-item-link-_aware_manage_sites"]', within: awarePath, outside: sitesRoute },
+      { selector: '[data-testid="sidebar-item-dropdown-manage"]', within: awarePath, outside: sitesRoute }
+    ]
+  };
+  const sitesControl = (selector, extra = {}) => ({
+    path: sitesListPath,
+    visibleOnly: true,
+    targets: [{ selector, ...extra }]
+  });
+  const sitesColumnMenu = sitesControl('[data-testid="menu-columns-open-button"]');
+  const sitesFilterButton = sitesControl('[data-testid="main-layout-filter-button"]');
+  const sitesNextPage = sitesControl('[data-testid="paginator-next"]');
+  const sitesLastPage = sitesControl('[data-testid="paginator-last"]');
+  const sitesSteps = new Map([
+    ['Navigate to Spaces > Sites.', openSitesNav],
+    ['Open Sites.', openSitesNav],
+    ['Open the column menu.', sitesColumnMenu],
+    ['Click the Show/Hide Columns button.', sitesColumnMenu],
+    ['Open the menu.', sitesControl('[data-testid="main-layout-quick-actions-button"]')],
+    ['Open Filter.', sitesFilterButton],
+    ['Reopen Filter.', sitesFilterButton],
+    ['Close the panel.', sitesFilterButton],
+    ['Open Quick Actions.', sitesControl('[data-testid="site-list-button-open-actions"]', { firstVisible: true })],
+    ['From no-results state, click Clear or Clear All.', sitesControl('[data-testid="site-list-button-clear-filters-empty-state"]')],
+    ['Navigate to page 2.', sitesNextPage],
+    ['Navigate to next page.', sitesNextPage],
+    ['Navigate to the next page.', sitesNextPage],
+    ['Navigate to last page.', sitesLastPage],
+    ['Open items-per-page.', sitesControl('[data-testid="paginator-page-size-trigger"]')],
+    ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
+  ]);
+
   function inferredTarget(instruction) {
     const action = normalize(instruction)?.match(/^(?:click(?: on)?|tap(?: on)?|bấm|nhấn)\s+(?:the\s+)?(.+?)\s*[.!]?$/iu);
     if (!action) return;
@@ -362,6 +400,8 @@
     }
     const navStep = navSteps.get(instruction);
     if (navStep) return navStep;
+    const sitesStep = sitesSteps.get(instruction);
+    if (sitesStep) return sitesStep;
     const label = inferredTarget(instruction);
     if (label) return { visibleOnly: true, targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
   }
@@ -443,7 +483,7 @@
       if (target.requireUnique && matches.length !== 1) continue;
       const locations = matches.map(node => targetPosition(doc, node, width, height))
         .filter(location => location && (!step.visibleOnly || !location.scrollTo));
-      if (locations.length) return locations.length === 1 ? locations[0] : undefined;
+      if (locations.length) return locations.length === 1 || target.firstVisible ? locations[0] : undefined;
     }
   }
 
