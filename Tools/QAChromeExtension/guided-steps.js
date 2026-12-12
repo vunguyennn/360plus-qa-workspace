@@ -1247,6 +1247,20 @@
       targets: [{ selector: '[data-testid="aware-device-list-cell-device-name"]', firstVisible: true }] }]
   ]);
 
+  // Main Map pass 4: controls observed in the offline probe.
+  const mainMapPass4Steps = new Map([
+    ['Collapse Control Panel', ['/aware/map', '[data-testid="map-toolbar-close-control-panel-button"]']],
+    ['Collapse List View', ['/aware/map', '[data-testid="map-list-view-btn-close"]']],
+    ['Expand Bookmarks', ['/aware/map', '[data-testid="map-bookmark-panel-toggle-button"]']],
+    ['Open the Bookmarks list', ['/aware/map', '[data-testid="map-bookmark-panel-toggle-button"]']],
+    ['Open Bookmarks', ['/aware/map', '[data-testid="map-bookmark-panel-toggle-button"]']],
+    ['Open View Options', ['/aware/map', '[data-testid="map-list-view-btn-view-options"]']],
+    ['Open Playback Settings', ['/aware/playback-mode', 'button[aria-label="Playback Settings"]']],
+    ['Open scrubber timeframe selector', ['/aware/playback-mode', 'button[aria-label="Select Timeframe"]']],
+    ['Click the date/time value inside From*', ['/aware/playback-mode', 'input[aria-label="From"]']],
+    ['Click the date/time value inside To*', ['/aware/playback-mode', 'input[aria-label="To"]']]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
@@ -1266,6 +1280,12 @@
     if (allDashboardStep) return allDashboardStep;
     const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
     if (mainMapStep) return mainMapStep;
+    const mainMapPass4Entry = item?.id?.startsWith('TC-MAP-') &&
+      (instruction !== 'Expand Bookmarks' || ['TC-MAP-599', 'TC-MAP-600', 'TC-MAP-601', 'TC-MAP-602', 'TC-MAP-603'].includes(item.id)) && mainMapPass4Steps.get(instruction);
+    if (mainMapPass4Entry) return { path: mainMapPass4Entry[0], visibleOnly: true, targets: [{ selector: mainMapPass4Entry[1] }] };
+    if (item?.id === 'TC-MAP-937' && instruction === 'Open Playback') return {
+      path: '/aware/map', visibleOnly: true, targets: [{ selector: '[data-testid="map-leaflet-playback-mode-button"]' }]
+    };
     const mainMapPass3Step = item?.id?.startsWith('TC-MAP-') && mainMapPass3Steps.get(instruction);
     if (mainMapPass3Step) return mainMapPass3Step;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
