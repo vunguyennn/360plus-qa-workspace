@@ -391,6 +391,11 @@
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
 
+  const kmlNetworkLinksSteps = new Map([
+    ['Click 1 filter applied to collapse Filters; click it again.', { path: '/aware/manage/kml-network-links', visibleOnly: true, targets: [{ selector: 'button[data-testid="main-layout-filter-button"]' }] }],
+    ['Click the eye in Password twice.', { path: '/aware/manage/kml-network-links', visibleOnly: true, targets: [{ selector: '[data-testid="manage-dialogs-kml-network-link-info-password-input"] + mat-icon' }] }]
+  ]);
+
   // User detail controls measured in findings.md.
   const userDetailRoute = /^\/aware\/users\/user\/\d+\/(?:overview|preferences|security)\/?$/;
   const userDetailControl = (path, selector, extra = {}) => ({ path, visibleOnly: true, targets: [{ selector, ...extra }] });
@@ -829,6 +834,8 @@
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const kmlStep = item?.id?.startsWith('TC-KML-') && kmlNetworkLinksSteps.get(instruction);
+    if (kmlStep) return kmlStep;
     const mainMapStep = item?.id?.startsWith('TC-MAP-') && mainMapSteps.get(instruction);
     if (mainMapStep) return mainMapStep;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
