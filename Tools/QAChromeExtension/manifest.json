@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "360 Plus QA Runner",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "minimum_chrome_version": "122",
   "default_locale": "en",
   "description": "__MSG_extensionDescription__",

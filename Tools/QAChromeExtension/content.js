@@ -226,6 +226,7 @@
   let annotation;
   let guidanceEnabled = true;
   let ruleDialog;
+  let guidePopover = null;
   let guideFrame;
   let guideScrollContext;
   let scrolledTargets = new WeakSet();
@@ -331,7 +332,20 @@
     frame.classList.toggle('floating', !docked);
     return docked ? toolbar : null;
   }
+  function setGuidePopover(popover) {
+    if (guidePopover === popover) return;
+    if (guidePopover) guideHost.hidePopover();
+    guidePopover = popover;
+    if (popover) {
+      // Native popovers paint above document stacking contexts, regardless of z-index.
+      guideHost.setAttribute('popover', 'manual');
+      guideHost.showPopover();
+    } else {
+      guideHost.removeAttribute('popover');
+    }
+  }
   function hideGuide() {
+    setGuidePopover(null);
     if (!guideHost.hidden) guideHost.hidden = true;
     guideHost.style.display = 'none';
   }
@@ -380,6 +394,7 @@
     }
     if (guideHost.hidden) guideHost.hidden = false;
     guideHost.style.display = 'block';
+    setGuidePopover(target.popover);
   }
   function layout() {
     catalog?.render(run, nativeSearch || Boolean(capture || annotation) || inFullscreen());
@@ -889,6 +904,9 @@
   document.addEventListener('scroll', scheduleGuide, { capture: true, passive: true });
   document.addEventListener('transitionend', scheduleGuide);
   document.addEventListener('animationend', scheduleGuide);
+  document.addEventListener('toggle', event => {
+    if (event.target !== guideHost) scheduleGuide();
+  }, true);
   document.addEventListener('change', scheduleGuide);
   document.addEventListener('input', scheduleGuide);
   window.addEventListener('resize', layout);

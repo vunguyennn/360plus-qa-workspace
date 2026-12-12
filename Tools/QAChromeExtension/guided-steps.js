@@ -186,7 +186,7 @@
     if (right <= left || bottom <= top) return { scrollTo: node };
     const hit = doc.elementFromPoint((left + right) / 2, (top + bottom) / 2);
     if (!node.contains(hit)) return;
-    return { left, top, right, bottom };
+    return { left, top, right, bottom, popover: node.closest(':popover-open') };
   }
 
   function resolve(doc, step, dialog, pathname, width, height) {

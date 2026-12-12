@@ -119,6 +119,54 @@ test('guided resolver rejects blocked, disabled, duplicated and out-of-scope cli
   assert.equal(resolve(doc, step, null, path, 500, 500)?.scrollTo, offscreen);
 });
 
+test('click guidance enters the top layer for a popover target and leaves on hiding', () => {
+  const applicationPopover = {};
+  let surface = applicationPopover;
+  const field = {
+    innerText: '', getAttribute: name => name === 'aria-label' ? 'Stream Source Type' : null,
+    closest: selector => selector === ':popover-open' ? surface : null,
+    matches: () => false, querySelector: () => null, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left: 40, top: 80, right: 240, bottom: 104 }),
+    contains: element => element === field
+  };
+  const calls = [];
+  const guideHost = {
+    hidden: false, style: { display: 'block' },
+    setAttribute: (...args) => calls.push(['set', ...args]),
+    showPopover: () => calls.push(['show']),
+    hidePopover: () => calls.push(['hide']),
+    removeAttribute: name => calls.push(['remove', name])
+  };
+  const context = vm.createContext({ guideHost, guidePopover: null });
+  vm.runInContext(source('guided-steps.js'), context);
+  const { forStep, resolve } = context.qaRunnerGuidedSteps;
+  const path = '/aware/manage/devices';
+  const instruction = 'Choose RTMP Stream';
+  const step = forStep({
+    id: 'MANAGE-DEVICES-AUTO-035', steps: [instruction],
+    guidance: { 0: { path, instruction, target: { kind: 'controlLabel', value: 'Stream Source Type' } } }
+  }, 0);
+  const doc = { querySelectorAll: () => [field], elementFromPoint: () => field };
+  const content = source('content.js');
+  const { setGuidePopover, hideGuide } = vm.runInContext(
+    `${content.slice(content.indexOf('  function setGuidePopover('), content.indexOf('  function updateGuide('))}\n({ setGuidePopover, hideGuide })`,
+    context
+  );
+
+  setGuidePopover(resolve(doc, step, null, path, 500, 500).popover);
+  setGuidePopover(resolve(doc, step, null, path, 500, 500).popover);
+  assert.deepEqual(calls, [['set', 'popover', 'manual'], ['show']]);
+
+  hideGuide();
+  assert.deepEqual(calls.slice(2), [['hide'], ['remove', 'popover']]);
+  assert.equal(guideHost.hidden, true);
+  assert.equal(guideHost.style.display, 'none');
+
+  surface = null;
+  setGuidePopover(resolve(doc, step, null, path, 500, 500).popover);
+  assert.equal(calls.length, 4);
+});
+
 const environment = { environment: 'QA', build: '5.0.0.1200' };
 
 function worker(storage = {}, fetchWorkbook) {
