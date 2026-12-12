@@ -1,0 +1,7 @@
+# QA Runner checkpoint K (2026-12-13 ~00:20, commit after Broadcast Events pass 4; extension tests 251/251)
+Supersedes J. Rules in D unchanged (Codex only, no Claude subagents, Claude merges via runner_merge.sh; agy out until ~09:00 12-13).
+STATE: Codex "workspace out of credits" (a1 alerts-settings-pass3-P1, a3 team-grid-pass3-P1, a4 subsite-grid-pass3-P1, a5 route-enhancements-pass3-P1; a2 broadcast-events-r50-pass4-P1 not checked). STOP. Wait for Vu to say credits refilled, then relaunch with new id suffix (e.g. pass3r).
+Merged this session: Broadcast Events R5.0 pass3r, Manage Devices pass3, Team Details pass4, Broadcast Templates R5.0 pass3b, Main Map pass4, Site Details pass3 (conflict with Main Map block resolved, kept both), DLA R5.0 pass3, Subsite Details pass3b, Broadcast Events pass4.
+Pending P1 to relaunch: alerts-settings-pass3 (a1), team-grid-pass3 (a3), subsite-grid-pass3 (a4), route-enhancements-pass3 (a5); a2 broadcast-events-r50-pass4-P1 result to check (findings.md in its dir) then P2 if >=5 PROBED.
+Lessons: runner_merge exit/CONFLICTS must be checked BEFORE cp (cp of conflicted file broke every test once). Helpers may overwrite existing test files: copy helper tests only as new files (keep repo version). Old pin tests need the newly hinted step removed from their manual list. Chrome ports die often; relaunch with user-data-dir F:\Claude_codex_work\chrome_profile[_a2.._a5]; sign-in persisted.
+Vu todo: reload unpacked extension, check catalog + arrows on real Chrome.
