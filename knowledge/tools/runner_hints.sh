@@ -7,7 +7,7 @@ d=/f/Claude_codex_work/$agent/$id-P2
 mkdir -p "$d/ext" "$d/Test Cases"
 cp -r /f/Claude/Tools/QAChromeExtension/* "$d/ext/"
 cp "/f/Claude/Test Cases/$wb" "$d/Test Cases/"; cp "/f/Claude/Test Cases/Rules_Note_Submitted_Automation_Test_Cases.xlsx" "$d/Test Cases/"
-cp "$inv" "$d/inventory.md"; cp "$fin" "$d/findings.md"
+cp "$inv" "$d/inventory.md"; cp "$fin" "$d/findings.md"; git -C /f/Claude rev-parse HEAD > "$d/BASE_COMMIT"
 cat > "$d/brief.md" <<EOB
 # Brief — P2 hints + tests for workbook $id (Codex agent $agent; offline copy, no browser, no git)
 Inputs: \`findings.md\` (DOM probe facts, selectors verified by a helper), \`inventory.md\` (case/step list, has-hint flags, GUIDE-CANDIDATE worklist), \`ext/\` (QA Runner extension copy: study \`ext/guided-steps.js\` and the tests \`ext/tests/nav_hints.test.cjs\`, \`sites_hints.test.cjs\`), \`Test Cases/$wb\`. Use Node (C:\\Program Files\\nodejs\\node.exe), not Python.
