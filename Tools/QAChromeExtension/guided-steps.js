@@ -79,7 +79,9 @@
   });
   ruleSteps.set('Open Alert Center > Info Alerts (or Action Alerts for an action rule)', { targets: [alertCenterEntry] });
   ruleSteps.set('Open Alert Center > Info Alerts', { targets: [alertLink('info'), alertCenterEntry] });
+  ruleSteps.set('Open Alert Center > Action Alerts', { targets: [alertLink('action'), alertCenterEntry] });
   ruleSteps.set('Open Action Alerts', { targets: [alertLink('action'), alertCenterEntry] });
+  ruleSteps.set('New Rule', ruleSteps.get('Click New Rule'));
   ruleSteps.set('Search the rule name', {
     targets: [{ selector: 'input[placeholder^="Search by device, rule name"]', within: alertLists }]
   });
