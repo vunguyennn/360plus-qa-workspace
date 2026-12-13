@@ -1335,6 +1335,9 @@
     if (homePageStep) return homePageStep;
     const homePageDeepStep = item?.id?.startsWith('TC-HP-') && homePageDeepSteps.get(instruction);
     if (homePageDeepStep) return homePageDeepStep;
+    if (item?.id === 'TC-UD-086' && instruction === 'Navigate to Manage > Live Links.') return {
+      visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_manage_live-links"]', within: awarePath, outside: /^\/aware\/manage\/live-links\/?$/ }]
+    };
     const userDetailStep = item?.id?.startsWith('TC-UD-') && userDetailSteps.get(instruction);
     if (userDetailStep) return userDetailStep;
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
