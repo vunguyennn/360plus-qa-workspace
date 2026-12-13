@@ -1449,6 +1449,10 @@
     if (projectWorkbookStep) return projectWorkbookStep;
     const projectsPass2cStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectsPass2cSteps.get(instruction);
     if (projectsPass2cStep) return projectsPass2cStep;
+    if (item?.id === 'INTERACTIVE-DASHBOARDS-AUTO-097' && instruction === 'Open a Saved View') return {
+      path: '/aware/projects/project/:id/dashboards/dashboard/:id/interactive-dashboard', visibleOnly: true,
+      targets: [{ selector: '[data-testid^="interactive-dashboard-saved-view-option-"]', exactName: 'Default' }]
+    };
     const interactiveDashboardStep = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardSteps.get(instruction);
     if (interactiveDashboardStep) return interactiveDashboardStep;
     const interactiveDashboardWorkbookStep = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardWorkbookSteps.get(instruction);
