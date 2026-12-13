@@ -451,6 +451,9 @@
     ['Click "Layers" on the map.', { path: '/aware/dashboards/dashboard/:id/split-view', visibleOnly: true, targets: [{ selector: 'button[data-testid="map-toolbar-layers-button"]' }] }],
     ['Click the "Dashboards" breadcrumb.', { visibleOnly: true, targets: [{ selector: 'a[data-testid="breadcrumbs-link-/aware/dashboards-list"]', within: /^\/aware\/dashboards\/dashboard\/\d+\/split-view\/?$/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
   ]);
+  const allDashboardPass1Steps = new Map([
+    ['Open the column chooser.', { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: '[data-testid="menu-columns-open-button"]' }] }]
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -1428,6 +1431,8 @@
     if (subsiteDetailsP2Step) return subsiteDetailsP2Step;
     const teamGridStep = item?.id?.startsWith('TEAM-AUTO-') && teamGridSteps.get(instruction);
     if (teamGridStep) return teamGridStep;
+    const allDashboardPass1Step = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardPass1Steps.get(instruction);
+    if (allDashboardPass1Step) return allDashboardPass1Step;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
     const sitesPass2cStep = item?.id?.startsWith('SITE-AUTO-') && sitesPass2cSteps.get(instruction);
