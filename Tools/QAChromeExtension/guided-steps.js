@@ -472,6 +472,10 @@
     ['Open items-per-page.', sitesControl('[data-testid="paginator-page-size-trigger"]')],
     ['Return to page 1.', sitesControl('[data-testid="paginator-first"]')]
   ]);
+  // Pass 3 Sites Grid: a generic row menu, using the first visible row.
+  const sitesGridPass3Steps = new Map([
+    ['Open a row menu.', sitesControl('[data-testid="site-list-button-open-actions"]', { firstVisible: true })]
+  ]);
   // Pass 2c Sites Grid hints (route-scoped, SITE-AUTO- only; selectors from the offline DOM probe, no record ids).
   const sitesPass2cSteps = new Map([
     ['Click the Create button.', sitesControl('[data-testid="site-list-button-add-site-mini"]')],
@@ -1437,6 +1441,8 @@
     if (sitesStep) return sitesStep;
     const sitesPass2cStep = item?.id?.startsWith('SITE-AUTO-') && sitesPass2cSteps.get(instruction);
     if (sitesPass2cStep) return sitesPass2cStep;
+    const sitesGridPass3Step = item?.id?.startsWith('SITE-AUTO-') && sitesGridPass3Steps.get(instruction);
+    if (sitesGridPass3Step) return sitesGridPass3Step;
     const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') &&
       (instruction !== 'Open Device Filters' || item.id === 'EXPORT-PROJECT-DATA-AUTO-015') && exportProjectDataSteps.get(instruction);
     if (exportProjectDataStep) return exportProjectDataStep;
