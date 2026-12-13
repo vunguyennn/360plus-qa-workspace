@@ -142,10 +142,6 @@ test('other workbook steps remain manual', () => {
     "Sign in as Workspace Admin Test"
   ],
   [
-    "WORKSPACE-SETTINGS-AUTO-001",
-    "Expand Date & Time"
-  ],
-  [
     "WORKSPACE-SETTINGS-AUTO-002",
     "Sign in as Workspace Admin Test"
   ],
@@ -212,10 +208,6 @@ test('other workbook steps remain manual', () => {
   [
     "WORKSPACE-SETTINGS-AUTO-010",
     "Trigger a rule to the approved email"
-  ],
-  [
-    "WORKSPACE-SETTINGS-AUTO-011",
-    "Open Account > Preferences > Date & Time"
   ],
   [
     "WORKSPACE-SETTINGS-AUTO-011",
@@ -348,10 +340,6 @@ test('other workbook steps remain manual', () => {
   [
     "WORKSPACE-SETTINGS-AUTO-021",
     "Sign in as the test user"
-  ],
-  [
-    "WORKSPACE-SETTINGS-AUTO-023",
-    "Open Access Control > Customize Bookmarks"
   ],
   [
     "WORKSPACE-SETTINGS-AUTO-023",

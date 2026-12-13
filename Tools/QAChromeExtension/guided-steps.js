@@ -278,6 +278,9 @@
     selector: `[data-testid="${id}"]`, within: awarePath, outside: destination
   }] });
   const workspaceSettingsSteps = new Map([
+    ['Expand Date & Time', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-date-time-panel')],
+    ['Open Access Control > Customize Bookmarks', workspaceControl('/aware/workspace-settings/project-management', 'workspace-settings-project-management-bookmarks-panel')],
+    ['Open Account > Preferences > Date & Time', workspaceControl('/aware/users/user/:id/preferences', 'user-detail-preferences-date-time-panel')],
     ['Open Settings > General', workspaceNav('sidebar-item-link-_aware_workspace-settings_general', /^\/aware\/workspace-settings\/general\/?$/)],
     ['Open Date Format', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-date-format-select')],
     ['Open Report Subscriptions start time', workspaceControl('/aware/reports-and-analytics/report-subscriptions', 'report-subscription-start-time-select')],
