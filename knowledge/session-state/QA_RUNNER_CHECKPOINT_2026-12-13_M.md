@@ -23,3 +23,6 @@ Inventories for the new workbooks: /f/Claude_codex_work/_inv/inventory_*.md (cop
 - Before `runner_wait.sh mark`, process finished logs; several P2 results were found only by manual scan.
 - Opening many tabs in a Chrome retry loop leaves dozens of tabs: use one `cdp.mjs new` then poll tabs only.
 - Vu: when chat gets long/auto-compacts, stop and give a handoff prompt (memory handoff-on-long-chat).
+
+## Addendum (2026-12-13 ~22:05, Vu: "agy làm xong rồi ghi checkpoint và đưa handoff")
+agy hydrogen reports-analytics-agy-pass4-P1 ended exit=3 after ~85 min (tool task hit 1198 s, no findings.md/report.md written; left 2 QA tabs open on port 9232, closed by Claude). Result: NOTHING usable, redo later (agy is slow on big Reports pages; prefer Codex or sonnet slot). No agent is running now (Codex out of credits since 21:53; agy done). Last commit before this addendum: ead6d4d; extension tests 291/291.
