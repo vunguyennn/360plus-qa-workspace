@@ -916,6 +916,7 @@
     ['Open the menu.', subsiteGridControl('[data-testid="main-layout-quick-actions-button"]')],
     ['Open the New Subsite dialog.', subsiteGridControl('[data-testid="subsite-list-button-new-subsite"]')],
     ['Open Quick Actions.', { path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector: '[data-testid="subsite-list-button-quick-actions"]', firstVisible: true }] }],
+    ['Open Quick Actions on a row.', { path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector: '[data-testid="subsite-list-button-quick-actions"]', firstVisible: true }] }],
     ['Open Filter.', subsiteGridControl('[data-testid="main-layout-filter-button"]')],
     ['Reopen the panel.', subsiteGridControl('[data-testid="main-layout-filter-button"]')],
     ['Close the panel.', subsiteGridControl('[data-testid="main-layout-filter-button"]')],
