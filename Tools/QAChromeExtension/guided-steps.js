@@ -336,6 +336,15 @@
     ['Open the "Filters" panel.', { path: '/aware/alerts-center/action-alerts', visibleOnly: true, targets: [{ selector: '[data-testid="alerts-center-toolbar-filter-button"]' }] }]
   ]);
 
+  const alsetPass1Steps = new Map([
+    ['Click "Customize" in Settings navigation.', alsetNav('[data-testid="sidebar-item-link-_aware_workspace-settings_customize"]', /^\/aware\/workspace-settings\/customize\/?$/)],
+    ['Click "General" in Settings navigation.', alsetNav('[data-testid="sidebar-item-link-_aware_workspace-settings_general"]', /^\/aware\/workspace-settings\/general\/?$/)],
+    ...['Unassigned', 'Assigned', 'All Statuses'].map(label => [`Click the "${label}" card.`, {
+      path: '/aware/alerts-center/action-alerts', visibleOnly: true,
+      targets: [{ selector: '[data-testid="shared-ts-widget-table-toggle-quick-filter-status-action"]', name: new RegExp('^\\s*' + label + '\\b', 'i'), requireUnique: true }]
+    }])
+  ]);
+
   // Operational Log controls probed on the project Notes route.
   const operationalLogControl = selector => ({
     path: '/aware/projects/project/:id/notes', visibleOnly: true, targets: [{ selector }]
@@ -1412,6 +1421,8 @@
     if (alsetStep) return alsetStep;
     const alsetPass3sStep = item?.id?.startsWith('TC-ALSET-') && alsetPass3sSteps.get(instruction);
     if (alsetPass3sStep) return alsetPass3sStep;
+    const alsetPass1Step = (item?.id === 'TC-ALSET-025' || item?.id === 'TC-ALSET-082') && alsetPass1Steps.get(instruction);
+    if (alsetPass1Step) return alsetPass1Step;
     const teamDetailsStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDetailsSteps.get(instruction);
     if (teamDetailsStep) return teamDetailsStep;
     if (item?.id === 'TEAM-DETAILS-AUTO-176' && instruction === 'Open App Name.') return teamWatchAppName;
