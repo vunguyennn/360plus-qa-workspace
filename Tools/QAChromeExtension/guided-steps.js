@@ -1066,6 +1066,8 @@
     }]
   ]);
 
+  // R5.0 pass 4r: the probed event template selector is already covered below.
+  // The event wizard Cancel probe was on Details; the remaining workbook step is on Questionnaire.
   // R5.0 pass 3b: controls verified in the offline probe, scoped to their source routes.
   const btplWizard = selector => ({ visibleOnly: true, targets: [{ selector,
     within: /^\/aware\/(?:workspace-settings\/templates\/broadcasts|alerts-center\/broadcast-events\/list)\/?$/ }] });
