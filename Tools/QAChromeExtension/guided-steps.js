@@ -306,6 +306,13 @@
     ['Click "Cancel" in the template dialog.', workspaceControl('/aware/workspace-settings/templates/device-forwarding', 'workspace-settings-device-forwarding-dialog-details-cancel-button')]
   ]);
 
+  // Additional Encryption Key workbook navigation observed in findings.md.
+  const encryptionKeyPass3Steps = new Map([
+    ['Click "Reports" in the application navigation.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-dropdown-reportsAnalytics"]', within: awarePath }] }],
+    ['Click "Record Management" under "Audit Logs".', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_record-management"]', within: awarePath, outside: /^\/aware\/reports-and-analytics\/record-management\/?$/ }] }],
+    ['Click "Device Forward" in the Reports & Analytics menu.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_device-forwards"]', within: awarePath, outside: /^\/aware\/reports-and-analytics\/device-forwards\/?$/ }] }]
+  ]);
+
   // Alerts Settings workbook: selectors observed in findings.md.
   const alsetNav = (selector, outside) => ({ visibleOnly: true, targets: [{ selector, within: awarePath, ...(outside ? { outside } : {}) }] });
   const alsetPanel = selector => ({ path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector }] });
@@ -955,6 +962,8 @@
   const teamsLastPage = teamsControl('[data-testid="paginator-last"]');
   const teamsPageSize = teamsControl('[data-testid="paginator-page-size-trigger"]');
   const teamGridSteps = new Map([
+    ['Open Quick Actions for row 1.', teamsControl('[data-testid="manage-teams-list-row-actions-button"]', { rowIndex: 0 })],
+    ['Open Quick Actions for row 2.', teamsControl('[data-testid="manage-teams-list-row-actions-button"]', { rowIndex: 1 })],
     ['Navigate to Spaces > Team Plural.', openTeamsNav],
     ['Open Team Plural.', openTeamsNav],
     ['Open the column menu.', teamsColumnMenu],
@@ -1367,6 +1376,8 @@
     }
     const encryptionKeyStep = item?.id?.startsWith('TC-ENCKEY-') && encryptionKeySteps.get(instruction);
     if (encryptionKeyStep) return encryptionKeyStep;
+    const encryptionKeyPass3Step = item?.id?.startsWith('TC-ENCKEY-') && encryptionKeyPass3Steps.get(instruction);
+    if (encryptionKeyPass3Step) return encryptionKeyPass3Step;
     const workspaceStep = item?.id?.startsWith('WORKSPACE-SETTINGS-AUTO-') && workspaceSettingsSteps.get(instruction);
     if (workspaceStep) return workspaceStep;
     const navStep = navSteps.get(instruction);
@@ -1540,6 +1551,11 @@
         (!target.exactName || names(doc, node).some(name => target.ignoreCase
           ? name.toLowerCase() === target.exactName.toLowerCase() : name === target.exactName)));
       if (target.requireUnique && matches.length !== 1) continue;
+      if (target.rowIndex !== undefined) {
+        const location = matches[target.rowIndex] && targetPosition(doc, matches[target.rowIndex], width, height);
+        if (location && (!step.visibleOnly || !location.scrollTo)) return location;
+        continue;
+      }
       const locations = matches.map(node => targetPosition(doc, node, width, height))
         .filter(location => location && (!step.visibleOnly || !location.scrollTo));
       if (locations.length) return locations.length === 1 || target.firstVisible ? locations[0] : undefined;
