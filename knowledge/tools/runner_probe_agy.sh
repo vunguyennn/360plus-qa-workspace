@@ -18,5 +18,5 @@ Deliver \`findings.md\` (facts only, no verdicts) and \`report.md\` (what you ch
 EOB
 [ -n "${EXTRA:-}" ] && printf "\n## Addendum\n%s\n" "$EXTRA" >> "$d/brief.md"
 cd /f/Claude
-( bash knowledge/tools/agy-run.sh hydrogen "$d" "$d/brief.md" "$d/run.log" >/dev/null 2>&1 & )
+( bash knowledge/tools/agy-run.sh ${AGY_SLOT:-hydrogen} "$d" "$d/brief.md" "$d/run.log" >/dev/null 2>&1 & )
 echo "launched $agent -> $d"

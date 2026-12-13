@@ -9,7 +9,8 @@ slot=$1 wd=$2 brief=$3 log=$4
 case "$slot" in
   neon) model=gemini-4-neon-medium ;;
   hydrogen) model=gemini-4-hydrogen-medium ;;
-  *) echo "slot must be neon or hydrogen (no other model is allowed)" >&2; exit 64 ;;
+  sonnet) model=claude-sonnet-5-5-medium ;;  # Vu 2026-12-13: explicit one-off allowance for one Claude Sonnet 5.5 (medium) agy run
+  *) echo "slot must be neon, hydrogen or sonnet (no other model is allowed)" >&2; exit 64 ;;
 esac
 [ -d "$wd" ] || { echo "no workdir: $wd" >&2; exit 66; }
 [ -f "$brief" ] || { echo "no brief file: $brief" >&2; exit 66; }
