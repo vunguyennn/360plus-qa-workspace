@@ -319,6 +319,13 @@
     ['Click the "Date & Time" expansion panel.', alsetPanel('mat-expansion-panel[data-testid="workspace-settings-general-date-time-panel"]')]
   ]);
 
+  const alsetPass3sSteps = new Map([
+    ['Click "Dashboards" in the application navigation.', alsetNav('[data-testid="sidebar-item-link-_aware_dashboards-list"]', /^\/aware\/dashboards-list\/?$/)],
+    ['Click "Reports" in the application navigation.', alsetNav('[data-testid="sidebar-item-dropdown-reportsAnalytics"]')],
+    ['Click the Projects item of the left navigation (labelled "Project Plural..." on the QA workspace).', alsetNav('[data-testid="sidebar-item-dropdown-_aware_manage_projects"]')],
+    ['Open the "Filters" panel.', { path: '/aware/alerts-center/action-alerts', visibleOnly: true, targets: [{ selector: '[data-testid="alerts-center-toolbar-filter-button"]' }] }]
+  ]);
+
   // Operational Log controls probed on the project Notes route.
   const operationalLogControl = selector => ({
     path: '/aware/projects/project/:id/notes', visibleOnly: true, targets: [{ selector }]
@@ -1376,6 +1383,8 @@
     if (subsiteGridStep) return subsiteGridStep;
     const alsetStep = item?.id?.startsWith('TC-ALSET-') && alsetSteps.get(instruction);
     if (alsetStep) return alsetStep;
+    const alsetPass3sStep = item?.id?.startsWith('TC-ALSET-') && alsetPass3sSteps.get(instruction);
+    if (alsetPass3sStep) return alsetPass3sStep;
     const teamDetailsStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDetailsSteps.get(instruction);
     if (teamDetailsStep) return teamDetailsStep;
     if (item?.id === 'TEAM-DETAILS-AUTO-176' && instruction === 'Open App Name.') return teamWatchAppName;
