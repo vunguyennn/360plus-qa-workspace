@@ -429,6 +429,7 @@
   const recipientListPath = '/aware/workspace-settings/customize-recipient-lists';
   const recipientListControl = selector => ({ path: recipientListPath, visibleOnly: true, targets: [{ selector }] });
   const recipientListSteps = new Map([
+    ['Click the "Show/Hide Columns" button at the right end of the grid header.', recipientListControl('[data-testid="menu-columns-open-button"]')],
     ['Click "Settings" in the application navigation.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]', within: awarePath }] }],
     ['Click the "Recipient Lists" card.', { path: '/aware/workspace-settings/customize', visibleOnly: true, targets: [{ selector: '[data-testid="workspace-settings-customize-customize-recipient-lists-link"]' }] }],
     ['Click the "Items per page" selector at the bottom of the grid.', recipientListControl('mat-paginator mat-select')],
