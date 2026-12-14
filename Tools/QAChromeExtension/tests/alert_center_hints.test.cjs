@@ -102,7 +102,6 @@ test('Alert Center unprobed, compound, auth, trigger, typing, and save steps rem
     ['ALERT-CENTER-AUTO-014', 'Open Settings > Security Roles > Devices > Custom > Fields'],
     ['ALERT-CENTER-AUTO-015', 'Edit Person Details'],
     ['ALERT-CENTER-AUTO-015', 'Open the device popup on Map'],
-    ['ALERT-CENTER-AUTO-016', 'Open Settings > General > Alerts'],
     ['ALERT-CENTER-AUTO-018', 'Enter comment'],
     ['ALERT-CENTER-AUTO-018', 'Then Resolve'],
     ['ALERT-CENTER-AUTO-019', 'Open Security Roles > project role > Action Alert'],
@@ -110,7 +109,6 @@ test('Alert Center unprobed, compound, auth, trigger, typing, and save steps rem
     ['ALERT-CENTER-AUTO-019', 'Sign in as that user'],
     ['ALERT-CENTER-AUTO-020', 'Open Home Recent Alerts, Smart Search, Project Action Alerts, Project Overview widget'],
     ['ALERT-CENTER-AUTO-021', 'Repeat in Info Alerts and Project alerts'],
-    ['ALERT-CENTER-AUTO-023', 'Open column selection'],
     ['ALERT-CENTER-AUTO-024', 'Show the new columns'],
     ['ALERT-CENTER-AUTO-025', 'Trigger hardware boundary alerts'],
     ['ALERT-CENTER-AUTO-026', 'Select two devices then a rule'],
@@ -119,7 +117,6 @@ test('Alert Center unprobed, compound, auth, trigger, typing, and save steps rem
     ['ALERT-CENTER-AUTO-028', 'Click Export (before More Actions)'],
     ['ALERT-CENTER-AUTO-028', 'Choose CSV, then Excel'],
     ['ALERT-CENTER-AUTO-028', 'Repeat in Info Alerts'],
-    ['ALERT-CENTER-AUTO-029', 'Open Reports > Audit Logs > All Events'],
     ['ALERT-CENTER-AUTO-030', 'Sign in'],
     ['ALERT-CENTER-AUTO-030', 'Open alert lists in Alert Center and Project']
   ];

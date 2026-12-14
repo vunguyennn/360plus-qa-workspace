@@ -316,6 +316,13 @@
     ['Click "Device Forward" in the Reports & Analytics menu.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_device-forwards"]', within: awarePath, outside: /^\/aware\/reports-and-analytics\/device-forwards\/?$/ }] }]
   ]);
 
+  // Alert Center workbook pass 2: single probed controls from findings.md.
+  const alertCenterPass2Steps = new Map([
+    ['Open Settings > General > Alerts', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-alerts-panel')],
+    ['Open column selection', workspaceControl('/aware/alerts-center/action-alerts', 'menu-columns-open-button')],
+    ['Open Reports > Audit Logs > All Events', workspaceNav('sidebar-item-link-_aware_reports-and-analytics_all-events', /^\/aware\/reports-and-analytics\/all-events\/?$/)]
+  ]);
+
   // Alerts Settings workbook: selectors observed in findings.md.
   const alsetNav = (selector, outside) => ({ visibleOnly: true, targets: [{ selector, within: awarePath, ...(outside ? { outside } : {}) }] });
   const alsetPanel = selector => ({ path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector }] });
@@ -1399,6 +1406,8 @@
     }
     const encryptionKeyStep = item?.id?.startsWith('TC-ENCKEY-') && encryptionKeySteps.get(instruction);
     if (encryptionKeyStep) return encryptionKeyStep;
+    const alertCenterPass2Step = item?.id?.startsWith('ALERT-CENTER-AUTO-') && alertCenterPass2Steps.get(instruction);
+    if (alertCenterPass2Step) return alertCenterPass2Step;
     const encryptionKeyPass3Step = item?.id?.startsWith('TC-ENCKEY-') && encryptionKeyPass3Steps.get(instruction);
     if (encryptionKeyPass3Step) return encryptionKeyPass3Step;
     const workspaceStep = item?.id?.startsWith('WORKSPACE-SETTINGS-AUTO-') && workspaceSettingsSteps.get(instruction);

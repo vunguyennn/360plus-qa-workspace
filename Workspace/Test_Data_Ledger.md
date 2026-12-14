@@ -428,3 +428,4 @@ Build 5.0.0.1250. Move setting temporarily saved On to Off and restored On; afte
 - Reports Analytics probe (a1): History view switched to Split/Map and Collects to Split, both restored (List, Grid; aria-checked verified).
 - Audit Logs View Page retry probe: Entity Types option briefly set to Broadcast Event Response, restored to All and re-read.
 - Other probes only added View Page audit lines and closed tabs.
+- 2026-12-14 Encryption Key P1 probe (Sonnet helper, port 9233, QA URL): Settings > Templates > Device Forward list now has an explicit "Created: descending" sort (row order unchanged; remembered across reload, no way found back to no-sort). RESIDUE, UI state only. Search, filter, panels and dialogs restored; nothing saved; no key value read or stored (2 screenshots with key content deleted).
