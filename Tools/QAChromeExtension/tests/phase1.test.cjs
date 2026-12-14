@@ -1298,34 +1298,63 @@ test('continuing from the popup dismisses Smart Search and restores the current 
   assert.deepEqual(focused, ['result', 'next']);
 });
 
-test('the result shelf stays four pixels below the strip outside a clipping toolbar', () => {
+test('the result shelf moves into the workspace layout and keeps a docked strip on narrow pages', () => {
   const content = source('content.js');
-  const start = content.indexOf('  function layout()');
+  const start = content.indexOf('  function workspaceSlot(');
   const end = content.indexOf('  function hideRunner()', start);
   let mounts = 0;
   let finished = false;
-  const toolbar = { style: { overflow: 'hidden' }, bottom: 66 };
-  const root = { append(element) { mounts++; element.parentElement = root; } };
-  const host = { parentElement: toolbar, style: {} };
-  const properties = new Map();
-  const frame = { style: { setProperty: (key, value) => properties.set(key, parseFloat(value)) }, classList: { toggle() {} } };
-  const anchor = { getBoundingClientRect: () => ({ top: 8, left: 290, width: 500, height: 44 }) };
+  let workspacePosition = 'relative';
+  const body = {};
+  const shell = { parentElement: body, clientWidth: 1440 };
+  const root = { append(element) {
+    element.parentElement = root;
+    element.nextElementSibling = null;
+    toolbar.nextElementSibling = workspace;
+  } };
+  const host = { parentElement: root, style: {} };
+  const workspace = { parentElement: shell, matches: selector => selector === 'mat-sidenav-container', before(element) {
+    mounts++;
+    element.parentElement = shell;
+    element.nextElementSibling = workspace;
+    toolbar.nextElementSibling = element;
+  } };
+  const toolbar = { parentElement: shell, nextElementSibling: workspace };
+  const classes = new Map();
+  const frame = { style: { setProperty() {} }, classList: { toggle: (key, value) => classes.set(key, value) } };
+  const rect = { top: 8, left: 290, width: 500, height: 44 };
+  const anchor = { closest: () => toolbar, getBoundingClientRect: () => rect };
+  const form = { hidden: false };
   const layout = vm.runInNewContext(`${content.slice(start, end)}\nlayout`, {
     run: {}, catalog: null, nativeSearch: false, capture: null, annotation: null, ruleDialog: undefined,
     inFullscreen: () => false, hasRunnerContext: () => true, current: () => undefined,
-    guidedSteps: { isPilot: () => false, forStep: () => undefined }, frame, host,
-    find: () => ({}), searchAnchor: () => anchor, innerWidth: 1440, document: { documentElement: root },
+    guidedSteps: { isPilot: () => false, forStep: () => undefined }, frame, form, host,
+    t: label => label, getComputedStyle: node => node === workspace ? { position: workspacePosition } : { display: 'flex', flexDirection: 'column' },
+    find: () => ({}), searchAnchor: () => anchor, innerWidth: 1440, document: { documentElement: root, body },
     completed: () => finished, stripBounds: () => ({ left: 180, width: 900 }), updateGuide() {}
   });
   for (const complete of [false, true]) {
     finished = complete;
     layout();
-    const top = properties.get('--strip-top');
-    const height = properties.get('--strip-height');
-    assert.equal(properties.get('--panel-top'), top + height + 4);
-    assert.equal(properties.get('--strip-center'), properties.get('--strip-left') + properties.get('--strip-width') / 2);
-    assert.equal(host.parentElement, root);
+    assert.equal(host.parentElement, shell);
+    assert.equal(host.nextElementSibling, workspace);
+    assert.equal(classes.get('docked'), true);
   }
   assert.equal(mounts, 1);
-  assert.match(content, /\.panel\s*\{[^}]*position:fixed[^}]*top:var\(--panel-top\)/);
+  form.hidden = true;
+  layout();
+  assert.equal(host.parentElement, root);
+  assert.equal(classes.get('docked'), false);
+  rect.width = 150;
+  shell.clientWidth = 375;
+  layout();
+  assert.equal(host.parentElement, shell);
+  assert.equal(classes.get('docked'), true);
+  assert.equal(classes.get('compact'), true);
+  workspacePosition = 'fixed';
+  rect.width = 500;
+  form.hidden = false;
+  layout();
+  assert.equal(host.parentElement, root);
+  assert.equal(classes.get('docked'), false);
 });

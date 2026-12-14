@@ -121,7 +121,7 @@ Case rows in workbook order
 [Evidence and draft feedback]         [Capture evidence ▾] [Save and advance]
 ~~~
 
-- The strip uses the 360 Plus header space. The Result panel opens as an overlay directly below the strip and can be collapsed independently to access the page underneath.
+- With results open, the strip and Result panel occupy their own row before the 360 Plus workspace. The workspace moves down, and the navigation remains available above the strip. The result form switches from two columns to one at narrow panel widths. When collapsed, the strip returns to the header if the header has room.
 - Case identity and step position remain visible while working. NOT TESTED requires a reason. The environment section expands to expose missing or invalid inputs. Draft and evidence feedback use dedicated status text.
 - **⋯** provides native Smart Search, click guidance controls when applicable, and early finish during an active run. Guidance combines an outline and an arrow. **Capture evidence ▾** exposes annotation, while the main button takes a clean screenshot. The editor offers oval, rectangle, arrow and text with color, line width, undo and redo.
 

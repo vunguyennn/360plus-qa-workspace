@@ -5,7 +5,7 @@
   let catalog;
   const t = (message, fields) => translate(language, message, fields);
   const host = document.createElement('div');
-  host.style.cssText = 'all:initial;display:none;flex:none;pointer-events:none';
+  host.style.cssText = 'all:initial;display:none;flex:none;min-width:0;pointer-events:none';
   const root = host.attachShadow({ mode: 'open' });
   const styles = document.createElement('style');
   styles.textContent = `
@@ -23,8 +23,11 @@
     }
     * { box-sizing:border-box; } [hidden] { display:none !important; }
     .strip { position:fixed; z-index:900; top:var(--strip-top); left:var(--strip-left); width:var(--strip-width); height:var(--strip-height); display:flex; align-items:center; gap:10px; padding:2px 7px; border:1px solid var(--line); border-radius:8px; background:linear-gradient(135deg,var(--soft),var(--ice)); pointer-events:auto; }
+    .docked { display:grid; gap:4px; width:min(100%,1140px); margin-inline:auto; padding:4px clamp(6px,2vw,12px); }
+    .docked .strip { position:relative; z-index:1; inset:auto; width:100%; height:auto; min-height:58px; }
+    .docked.completed .strip { min-height:36px; }
     .in-rule-dialog .strip { position:relative; inset:auto; width:auto; min-height:54px; height:auto; margin:8px 8px 0; }
-    .in-rule-dialog .panel { display:none; }
+    .qa-root:not(.docked) .panel, .in-rule-dialog .panel { display:none; }
     .identity { display:grid; flex:none; padding-inline-end:9px; border-inline-end:1px solid var(--line); line-height:1.2; }
     .step-copy { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; column-gap:6px; flex:1; min-width:0; line-height:1.2; }
     .counter { color:var(--muted); font-size:11px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -84,16 +87,14 @@
     }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .panel {
-      --panel-width:min(calc(100vw - 24px),1140px);
-      --panel-height:65dvh;
-      position:fixed; z-index:899; top:var(--panel-top);
-      left:clamp(calc(12px + var(--panel-width) / 2),var(--strip-center),calc(100vw - 12px - var(--panel-width) / 2));
-      transform:translateX(-50%); width:var(--panel-width); max-height:min(var(--panel-height),calc(100dvh - var(--panel-top) - 12px));
-      margin:0; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); pointer-events:auto;
+      container-type:inline-size; min-width:0; width:100%; max-height:52dvh;
+      margin:0; overflow:auto; padding:12px clamp(8px,2vw,14px); border:1px solid var(--line);
+      border-radius:10px; background:var(--paper); pointer-events:auto;
     }
     .panel h2,.panel h3,.panel p { margin:0; } .panel h2 { font-size:15px; } .panel h3 { color:var(--accent);font-size:14px; }
     .panel-heading,.actions,.choices,.foot { display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px; }
     .panel-heading { justify-content:space-between; margin-bottom:10px; }
+    .panel-heading > div { min-width:0; overflow-wrap:anywhere; }
     .work { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start; }
     .instruction,.entry,.expected { display:grid;gap:7px;min-width:0; }
     .result-context summary { display:list-item;width:100%;min-height:28px;padding:4px 0;color:var(--accent);font-size:13px;font-weight:600;list-style-position:inside;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
@@ -120,7 +121,7 @@
     .qa-root.completed :is(.identity,.work,.foot,[data-back],[data-next],[data-step-count],[data-panel-case]), .qa-root:not(.completed) [data-completion] { display:none; }
     .completed .bar-step { grid-column:1 / -1; font-size:17px; line-height:18px; }
     .completed .bar-title { grid-column:1 / -1; font-size:13px; line-height:14px; }
-    .completed .panel { --panel-width:min(calc(100vw - 24px),680px); --panel-height:45dvh; }
+    .completed .panel { max-height:45dvh; }
     .completed .panel h2 { font-size:17px; }
     .completed [data-result] { font-size:13px; }
     .qa-root:not(.completed) [data-early-results] { display:none; }
@@ -140,8 +141,11 @@
     .qa-root.compact .strip-actions { gap:3px; }
     .compact [data-next] .finish-label { display:none; }
     .qa-root:not(.compact) .finish-icon { display:none; }
-    @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} }
-    @media (max-width:420px) { .result-context-fields {grid-template-columns:minmax(0,1fr)} }
+    @container (max-width:680px) { .work { grid-template-columns:minmax(0,1fr); } }
+    @container (max-width:390px) {
+      .result-context-fields { grid-template-columns:minmax(0,1fr); }
+      .foot > .actions { width:100%; justify-content:flex-end; }
+    }
   `;
   root.append(styles);
   const frame = document.createElement('div');
@@ -456,6 +460,18 @@
     guideHost.style.display = 'block';
     setGuidePopover(target.popover);
   }
+  function workspaceSlot(anchor) {
+    const toolbar = anchor?.closest('ts-primary-toolbar') ?? document.querySelector('ts-primary-toolbar');
+    for (let branch = toolbar; branch && branch !== document.body; branch = branch.parentElement) {
+      const next = branch.nextElementSibling === host ? host.nextElementSibling : branch.nextElementSibling;
+      if (!next?.matches('mat-sidenav-container')) continue;
+      const { position } = getComputedStyle(next);
+      if (position === 'absolute' || position === 'fixed') continue;
+      const parent = getComputedStyle(branch.parentElement);
+      if ((parent.display === 'flex' && parent.flexDirection === 'column') || parent.display === 'block') return next;
+    }
+    return null;
+  }
   function layout() {
     catalog?.render(run, nativeSearch || Boolean(capture || annotation) || inFullscreen());
     const show = hasRunnerContext() && !nativeSearch && !capture && !annotation && !inFullscreen();
@@ -465,9 +481,11 @@
     ruleDialog = guidedSteps.isPilot(item?.id) || step?.targets.some(target => target.dialog)
       ? guidedSteps.dialogSurface(document) : undefined;
     frame.classList.toggle('in-rule-dialog', Boolean(ruleDialog));
-    find('[data-result]').hidden = Boolean(ruleDialog);
+    const resultButton = find('[data-result]');
+    resultButton.hidden = Boolean(ruleDialog);
     find('[data-search]').hidden = Boolean(ruleDialog);
     if (ruleDialog) {
+      frame.classList.remove('docked');
       if (host.parentElement !== ruleDialog) ruleDialog.prepend(host);
       frame.classList.toggle('compact', ruleDialog.clientWidth < 580);
       host.style.display = 'block';
@@ -476,11 +494,20 @@
     }
     const anchor = searchAnchor();
     const rect = anchor?.getBoundingClientRect();
-    if (!rect || rect.height < 18 || rect.height > 75 || rect.width < 250 || rect.width > innerWidth * .9 || rect.top < 0 || rect.top > 100) {
-      hideRunner();
+    const available = rect && rect.height >= 18 && rect.height <= 75 && rect.width >= 250 &&
+      rect.width <= innerWidth * .9 && rect.top >= 0 && rect.top <= 100 ? stripBounds(anchor, rect) : null;
+    const workspace = workspaceSlot(anchor);
+    resultButton.disabled = !workspace;
+    resultButton.title = workspace ? '' : t('Result panel is unavailable on this page.');
+    const docked = Boolean(workspace && (!form.hidden || !available));
+    frame.classList.toggle('docked', docked);
+    if (docked) {
+      if (host.nextElementSibling !== workspace) workspace.before(host);
+      frame.classList.toggle('compact', workspace.parentElement.clientWidth < 445);
+      host.style.display = 'block';
+      updateGuide();
       return;
     }
-    const available = stripBounds(anchor, rect);
     if (!available) { hideRunner(); return; }
     const finished = completed();
     const width = Math.min(available.width, Math.max(rect.width, finished ? 530 : 760));
@@ -490,11 +517,9 @@
     const height = Math.max(rect.height, finished ? 36 : 58);
     const top = Math.max(0, rect.top + (rect.height - height) / 2);
     frame.style.setProperty('--strip-left', `${left}px`);
-    frame.style.setProperty('--strip-center', `${left + width / 2}px`);
     frame.style.setProperty('--strip-top', `${top}px`);
     frame.style.setProperty('--strip-width', `${width}px`);
     frame.style.setProperty('--strip-height', `${height}px`);
-    frame.style.setProperty('--panel-top', `${top + height + 4}px`);
     frame.classList.toggle('compact', width < 445);
     host.style.display = 'block';
     updateGuide();
