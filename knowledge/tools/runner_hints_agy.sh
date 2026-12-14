@@ -15,5 +15,5 @@ Task: for each GUIDE-CANDIDATE step text without a hint whose target is PROBED i
 Deliver \`mapping.md\` (case, step, text, selector or MANUAL/NOT REACHABLE + reason, counts), edited \`ext/guided-steps.js\`, the new test, \`report.md\` with honest test output. Edit nothing else.
 EOB
 cd /f/Claude
-( bash knowledge/tools/agy-run.sh neon "$d" "$d/brief.md" "$d/run.log" >/dev/null 2>&1 & )
+( bash knowledge/tools/agy-run.sh ${AGY_SLOT:-neon} "$d" "$d/brief.md" "$d/run.log" >/dev/null 2>&1 & )
 echo "launched $agent -> $d"
