@@ -43,7 +43,7 @@
     .strip-menu { position:absolute; inset-block-start:calc(100% + 4px); inset-inline-end:0; display:grid; min-width:144px; padding:4px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 4px 14px light-dark(#13383f22,#0007); }
     .strip-menu button { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:start; }
     .finish-dialog { width:min(440px,calc(100% - 28px)); max-height:calc(100dvh - 28px); overflow:auto; padding:16px;
-      background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:10px; font:14px/1.4 system-ui,sans-serif; }
+      background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:10px; font:14px/1.4 system-ui,sans-serif; pointer-events:auto; }
     .finish-dialog::backdrop { background:light-dark(#13383f59,#0009); }
     .finish-dialog h2 { margin:0 0 8px; font-size:17px; }
     .finish-dialog p { margin:8px 0; }
