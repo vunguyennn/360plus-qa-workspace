@@ -71,9 +71,6 @@ test('probed existing Media navigation hints resolve only with their target in s
 test('unreachable controls, workspace URLs and manual actions have no new hint', () => {
   const { forStep } = loadGuidedSteps();
   for (const text of [
-    'Click the "Media Player" panel header.',
-    'Click the "Media Player" panel header again.',
-    'Click the "Media Player" panel header (if shown).',
     'Click the "Ultra Low Latency" switch once.',
     'Click the "Ultra Low Latency" switch again.',
     'Click the "Ultra Low Latency" switch so it shows On.',

@@ -1342,6 +1342,15 @@
     ['Click the "Previous 30 Days" date chip.', { path: '/aware/reports-and-analytics/record-management', visibleOnly: true, targets: [{ selector: '[data-testid="controls-collect-date-range-previous30-days-action"]' }] }]
   ]);
 
+  // Media Player pass 4 (full screen 1536x730): the panel header is one control on the General page.
+  const mediaPass4FsHeader = { path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector: '[data-testid="workspace-settings-general-media-player-panel"] mat-expansion-panel-header' }] };
+  const mediaPass4FsSteps = new Map([
+    'Click the "Media Player" panel header ("Optimize streaming during live sessions") to expand it.',
+    'Click the "Media Player" panel header.',
+    'Click the "Media Player" panel header again.',
+    'Click the "Media Player" panel header (if shown).'
+  ].map(text => [text, mediaPass4FsHeader]));
+
   const homePageSteps = new Map([
     ...[
       ['Click "[Project Plural]" tab (e.g., "Project Plural...") in Left Navigation Rail.', 'sidebar-item-link-_aware_manage_projects'],
@@ -1485,6 +1494,8 @@
     if (userDetailStep) return userDetailStep;
     const mediaStep = item?.id?.startsWith('TC-MEDIA-') && mediaSteps.get(instruction);
     if (mediaStep) return mediaStep;
+    const mediaPass4FsStep = item?.id?.startsWith('TC-MEDIA-') && mediaPass4FsSteps.get(instruction);
+    if (mediaPass4FsStep) return mediaPass4FsStep;
     const pushToTalkStep = item?.id?.startsWith('PTT-AUTO-') && pushToTalkSteps.get(instruction);
     if (pushToTalkStep) return pushToTalkStep;
     const shellStep = item?.id?.startsWith('SHELL-UI-AUTO-') && shellSteps.get(instruction);
