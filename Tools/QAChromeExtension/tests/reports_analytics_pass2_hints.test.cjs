@@ -27,7 +27,7 @@ test('History view controls resolve only on the History route when present', () 
 });
 test('unreachable, compound, state-dependent and manual instructions have no new hints', () => {
   for (const [id, text] of [
-    ['007', 'Open Settings > Security Roles > Chat Report'], ['014', 'Open Reports & Analytics > History'],
+    ['007', 'Open Settings > Security Roles > Chat Report'],
     ['017', 'Go to next page'], ['018', 'Open each report in Reports & Analytics and in Project reports'],
     ['019', 'Open Split View or Map'], ['030', 'Open Playback'], ['036', 'Open the same pages'],
     ['029', 'Type minute values'], ['032', 'Uncheck and check Breadcrumbs']

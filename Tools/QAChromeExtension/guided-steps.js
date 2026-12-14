@@ -340,6 +340,14 @@
     ['Click "Device Forward" in the Reports & Analytics menu.', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_device-forwards"]', within: awarePath, outside: /^\/aware\/reports-and-analytics\/device-forwards\/?$/ }] }]
   ]);
 
+  // Reports & Analytics workbook pass 5 (probed at 1536x728): single sidebar link from findings.md.
+  const reportsAnalyticsPass5Steps = new Map([
+    ['Open Reports & Analytics > History', { visibleOnly: true, targets: [{
+      selector: '[data-testid="sidebar-item-link-_aware_reports-and-analytics_history-in-report"]',
+      within: awarePath, outside: /^\/aware\/reports-and-analytics\/history-in-report\/?$/
+    }] }]
+  ]);
+
   // Alert Center workbook pass 2: single probed controls from findings.md.
   const alertCenterPass2Steps = new Map([
     ['Open Settings > General > Alerts', workspaceControl('/aware/workspace-settings/general', 'workspace-settings-general-alerts-panel')],
@@ -1440,6 +1448,8 @@
     if (navStep) return navStep;
     const navPass2Step = item?.id?.startsWith('IMPROVED-NAV-AUTO-') && navPass2Steps.get(instruction);
     if (navPass2Step) return navPass2Step;
+    const reportsAnalyticsPass5Step = item?.id?.startsWith('REPORTS-ANALYTICS-AUTO-') && reportsAnalyticsPass5Steps.get(instruction);
+    if (reportsAnalyticsPass5Step) return reportsAnalyticsPass5Step;
     const reportsAnalyticsStep = item?.id?.startsWith('REPORTS-ANALYTICS-AUTO-') && reportsAnalyticsSteps.get(instruction);
     if (reportsAnalyticsStep) return reportsAnalyticsStep;
     if (['REPORTS-ANALYTICS-AUTO-014', 'REPORTS-ANALYTICS-AUTO-015'].includes(item?.id) && instruction === 'Open the Split View tab') {

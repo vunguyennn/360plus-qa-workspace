@@ -30,7 +30,7 @@ test('observed reports controls resolve only in their route scopes', () => {
 });
 test('unreachable, compound, state dependent and manual steps remain manual', () => {
   for (const text of [
-    'Open Settings > Security Roles > Chat Report', 'Open Reports & Analytics > History',
+    'Open Settings > Security Roles > Chat Report',
     'Go to next page', 'Open each report in Reports & Analytics and in Project reports',
     'Open Split View or Map', 'Open the Split View tab', 'Open History map', 'Open Playback',
     'Open Spaces > Projects > AI_QA_TEST project > Reports > History', 'Open the same pages',

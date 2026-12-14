@@ -34,7 +34,6 @@ test('pass 3: compound, unreachable, state-dependent and manual steps have no hi
     ['007', 'Open Settings > Security Roles > Chat Report'],
     ['009', 'Open Spaces > Projects > AI_QA_TEST project > Reports'],
     ['013', 'Open Settings > Security Roles > Report - Device Forwards'],
-    ['014', 'Open Reports & Analytics > History'], ['015', 'Open Reports & Analytics > History'],
     ['017', 'Go to next page'], ['018', 'Open each report in Reports & Analytics and in Project reports'],
     ['019', 'Open Split View or Map'],
     ['030', 'Open Spaces > Projects > AI_QA_TEST project > Reports > History'], ['030', 'Open Playback'],
