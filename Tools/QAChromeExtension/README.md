@@ -2,7 +2,7 @@
 
 Chrome Manifest V3 MVP for `https://qaweb360plus.360awareqa.com/`.
 
-See [the next release backlog](REQUIREMENTS.md) for the workflow review, proposed requirements and acceptance criteria.
+See the [product baseline](PRODUCT_BASELINE.md) for current business rules, requirements and UI/UX. See [the next release backlog](REQUIREMENTS.md) for proposed requirements and acceptance criteria.
 
 1. In the Chrome profile used for QA, open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select this folder. Reload the existing 360 Plus QA tab.
 2. Open **360 Plus QA Runner** from the Chrome toolbar. **Import workbook** opens the file picker directly. After import, select cases and start the run on the 360 Plus QA tab. The queue uses workbook order. **Workbook library** reopens imported workbooks and their saved runs without prompting for the Excel file again. **Delete workbook** removes its local workbook copy and saved runs, including drafts and evidence. The original Excel file stays on disk. Runs saved before the library was introduced recover the case snapshots they contained.
