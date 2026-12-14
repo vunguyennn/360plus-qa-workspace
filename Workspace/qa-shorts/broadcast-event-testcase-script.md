@@ -200,106 +200,78 @@ Vậy nếu ngay từ đầu, yêu cầu chỉ ghi tên một nút mà chưa nó
 
 # Phần 2 — Xây dựng test case Broadcast Event với AI
 
-## Mở đầu — QA bắt đầu từ đâu?
+## Mở đầu — QA đưa Spec Pack đã chốt vào ChatGPT
 
 **Lời dẫn**
 
-Vẫn ở Broadcast Event, QA mở Project trong ChatGPT. Project có quy chuẩn viết test case của team, Spec Pack và workbook đang dùng.
+Ở phần một, Codex đã có workbook để chạy test. Giờ mình quay lại lúc QA chuẩn bị workbook đó.
 
 *[Nghỉ 1 giây]*
 
-QA có hai việc cần bổ sung vào workbook. Một việc liên quan đến bản sao của event. Việc còn lại nằm ngay trên form tạo event, ở mục chọn kênh gửi.
+Khi yêu cầu và thiết kế đã chốt, QA mở Project trong ChatGPT. Project này đã được cài sẵn quy tắc viết test case và mẫu workbook theo quy chuẩn của team.
 
-*Hình ảnh và nhịp dựng. Mở một workbook và hiện hai dòng cần bổ sung, “Make a Copy” và “Delivery channels”. Sau một nhịp, mở dòng Make a Copy. Giữ cùng workbook xuyên suốt phần 2.*
+*[Nghỉ 1 giây]*
 
-## Ví dụ 1 — Bấm Make a Copy thì bản sao được tạo lúc nào?
+QA đính kèm toàn bộ Spec Pack của chức năng cần kiểm tra. Trong đó có requirement, business logic và bản thiết kế Figma đã duyệt. Ví dụ lần này là Broadcast Event.
+
+*[Nghỉ 1 giây]*
+
+Sau đó, QA chỉ cần nhập một câu. “Viết test case cho Broadcast Event.”
+
+*Hình ảnh và nhịp dựng. Hiện Project có sẵn quy tắc viết test case. Cho thấy QA đính kèm Spec Pack, rồi lần lượt làm nổi bật Requirement, Business Logic và Design. Giữ prompt trên màn hình 2 giây trước khi bấm gửi.*
+
+## AI viết workbook trước
 
 **Lời dẫn**
 
-Task ghi một dòng: “Copy a Broadcast”. Trên danh sách, bạn mở Quick Actions của event “Diễn tập ca sáng” rồi bấm Make a Copy.
+AI đọc Spec Pack và dùng quy tắc trong Project để viết bộ test case. Mỗi dòng trong workbook có mã case, dữ liệu, các bước, kết quả mong đợi và nguồn của kỳ vọng.
 
 *[Nghỉ 1 giây]*
 
-Form chỉnh sửa mở ra. Theo bạn, bản Draft đã được tạo ngay lúc bấm? Hay phải đến khi bấm Save as Draft thì bản sao mới xuất hiện?
+Khi viết xong, AI trả workbook cho QA. Nếu có điểm cần xác nhận, câu hỏi sẽ đi kèm workbook ở bước này.
 
-*[Nghỉ 1 giây]*
+*Hình ảnh và nhịp dựng. Từ tin nhắn của QA, chuyển sang phản hồi có file Excel. Mở workbook và phóng lần lượt vào Steps, Expected Result và nguồn. Giữ hình thêm 2 giây để người xem đọc một dòng.*
 
-AI xem case cũ và thấy case đó dừng ở bước kiểm tra form mở. QA hỏi BA thêm một điểm cụ thể. “Trước khi bấm Save as Draft, danh sách đã có bản sao với ID riêng chưa?”
-
-*[Nghỉ 1 giây]*
-
-Trong ví dụ này, BA xác nhận bản sao được tạo ngay. Bản mới có ID riêng, ở trạng thái Draft và mở ở bước Details. Event gốc giữ nguyên. QA lưu câu trả lời làm căn cứ cho test case. Những câu hỏi về các trường được sao chép có thể được ghi riêng.
-
-*Hình ảnh và nhịp dựng. Hiện form vừa mở và hai khả năng. Giữ câu hỏi 2 giây trước khi hiện case cũ. Khi đến lời BA, hiện lần lượt “Draft mới”, “ID riêng” và “Details”. Gắn nhãn “Xác nhận minh họa”.*
-
-## Ví dụ 1 — Đưa câu trả lời vào workbook
+## Trường hợp 1 — Tài liệu rõ, QA nhận workbook để dùng
 
 **Lời dẫn**
 
-Ở case kiểm tra bản sao, QA ghi ID của event gốc rồi bấm Make a Copy một lần. Dừng trước Save as Draft. Mở danh sách ở tab khác và kiểm tra có đúng một Draft mới với ID riêng.
+Ví dụ, Spec Pack ghi rõ điều gì xảy ra khi tắt hết các kênh gửi của Broadcast Event. Form phải hiện cảnh báo “Enable at least one delivery channel.”, khóa nút Next và giữ người dùng ở bước Details, kể cả khi họ bấm vào tab của bước sau.
 
 *[Nghỉ 1 giây]*
 
-Hai event có thể trùng tiêu đề, nên QA dùng ID để phân biệt. Có thể tải lại danh sách ở tab kiểm tra để xác nhận bản Draft đã được lưu. Ảnh bằng chứng cần cho thấy bản sao đã có trước bước Save as Draft.
+AI đưa cả ba điểm vào workbook. Case có thêm bước bật lại một kênh, chẳng hạn Email. Khi các trường bắt buộc đã hợp lệ, cảnh báo biến mất và Next hoạt động trở lại.
 
 *[Nghỉ 1 giây]*
 
-QA viết một case riêng để mở lại bản gốc và đối chiếu tiêu đề, trạng thái với dữ liệu ban đầu. Mỗi case dùng một event mẫu riêng.
+Trong lượt này, mọi logic trong Spec Pack đều đủ rõ. AI trả file Excel, không đặt thêm câu hỏi. QA có thể mở workbook và dùng bộ case cho chức năng vừa yêu cầu.
 
-*[Nghỉ 1 giây]*
+*Hình ảnh và nhịp dựng. Đặt đoạn Spec Pack cạnh dòng test case tương ứng. Tô sáng lần lượt cảnh báo, Next và tab của bước sau. Sau đó hiện thao tác bật lại Email, rồi chuyển sang màn hình QA mở workbook.*
 
-Nếu bản sao chỉ xuất hiện sau khi bấm Save as Draft, QA ghi Fail ở bước kiểm tra trước khi lưu. Ảnh chụp ở cả hai mốc giúp người review thấy chính xác bản sao xuất hiện lúc nào.
-
-*[Nghỉ 1 giây]*
-
-QA vừa đưa một yêu cầu thành bước có thể kiểm tra trên màn hình. Trong cùng workbook còn dòng kênh gửi. Lần này, hãy nhìn vào form và để ý xem sau một thao tác, người dùng còn đi tiếp được không.
-
-*Hình ảnh và nhịp dựng. Giữ form Details và danh sách cạnh nhau để người xem so hai ID. Trong cảnh Fail minh họa, hiện Expected trước, nghỉ 1 giây rồi hiện Actual. Sau đó trở lại đúng workbook, chọn dòng Delivery channels và mở form ở bước Details.*
-
-## Ví dụ 2 — Tắt hết kênh gửi thì có đi tiếp được không?
+## Trường hợp 2 — AI trả workbook rồi hỏi về logic cần xác nhận
 
 **Lời dẫn**
 
-Bạn đang tạo Broadcast Event và đã điền đủ thông tin bắt buộc. Trong mục Send alerts via, bạn tắt hết các kênh gửi.
+Giờ lấy một ví dụ khác. Hai tài liệu trong Spec Pack đều đã chốt, nhưng mô tả khác nhau về Make a Copy. Giả sử requirement nói bản Draft được tạo ngay khi bấm Make a Copy. Luồng thiết kế lại ghi bản Draft chỉ được tạo sau khi bấm Save as Draft.
 
 *[Nghỉ 1 giây]*
 
-Lúc này, form chỉ cần hiện cảnh báo, hay còn phải chặn không cho sang bước tiếp theo?
+AI vẫn tạo workbook trước. Những bước đã rõ được viết đầy đủ. Riêng dòng kiểm tra thời điểm tạo bản sao, AI đánh dấu “Cần xác nhận” ở cột Expected Result.
 
 *[Nghỉ 1 giây]*
 
-AI tìm thấy quy tắc trong Spec Pack. Form phải hiện dòng “Enable at least one delivery channel.” ngay dưới nhóm kênh gửi. Nút Next phải bị vô hiệu hóa. Nếu bấm thẳng vào tab của bước sau, form vẫn phải ở Details.
+Sau khi gửi workbook, AI chỉ ra hai đoạn đang mâu thuẫn và hỏi: “Ngay sau khi bấm Make a Copy, trước khi bấm Save as Draft, bản sao đã có ID riêng trong danh sách chưa?”
 
 *[Nghỉ 1 giây]*
 
-QA ghi ba điểm đó vào case. Rồi bật lại một kênh, chẳng hạn Email. Khi các trường bắt buộc đều hợp lệ, cảnh báo phải biến mất và nút Next phải dùng được trở lại.
+Trong ví dụ này, QA xác nhận với BA rằng bản Draft được tạo ngay và có ID riêng. QA đưa câu trả lời vào Project. AI cập nhật đúng dòng test case đó, kèm nguồn xác nhận. QA có thể mở tab danh sách trước khi bấm lưu để kiểm tra bản sao.
 
-*[Nghỉ 1 giây]*
+*Hình ảnh và nhịp dựng. Hiện file Excel trong phản hồi trước. Giữ 1 giây rồi mới hiện câu hỏi và hai đoạn tài liệu được trích. Tô sáng ô Expected Result đang chờ xác nhận. Sau câu trả lời của QA, cập nhật ô đó và làm nổi bật ID gốc cùng ID bản sao trong cảnh minh họa.*
 
-Nếu cảnh báo hiện đúng mà bấm tab vẫn sang được bước tiếp theo, QA ghi Fail ngay ở bước kiểm tra tab. Báo cáo sẽ cho thấy người dùng đã đi tiếp bằng cách nào.
-
-*Hình ảnh và nhịp dựng. Tắt các kênh, dừng 2 giây ở câu hỏi rồi mới hiện cảnh báo. Phóng lần lượt vào cảnh báo, nút Next và tab bước sau. Bật lại Email và giữ hình khi nút Next hoạt động trở lại. Hiện tình huống bấm tab đi tiếp trong khung riêng có nhãn “Fail minh họa”, rồi quay về dòng case trong workbook.*
-
-## Bàn giao bộ case cho team automation
+## Lời kết — Từ Spec Pack đến workbook
 
 **Lời dẫn**
 
-Giờ QA xem lại cả hai nhóm case trong cùng workbook. Với Make a Copy, người chạy cần kiểm tra đúng ID và đúng thời điểm. Với kênh gửi, người chạy cần kiểm tra cả nút Next lẫn tab của bước sau.
+QA bắt đầu bằng Spec Pack đã chốt và một prompt ngắn trong Project. AI trả workbook trước. Nếu tài liệu đã đủ rõ, QA dùng workbook ngay. Nếu còn điểm mâu thuẫn hoặc cần làm rõ, QA nhận đúng câu hỏi để hoàn thiện các case liên quan.
 
-*[Nghỉ 1 giây]*
-
-Trước khi bàn giao, QA rà dữ liệu, các bước, kết quả mong đợi, bằng chứng cần giữ và nguồn của từng kỳ vọng. Case sao chép dẫn tới xác nhận của BA. Case kênh gửi dẫn tới quy tắc trong Spec Pack.
-
-*Hình ảnh và nhịp dựng. Hiện hai nhóm case cạnh nhau. Tô sáng Steps, Expected Result và nguồn của từng nhóm. Giữ workbook 2 giây trước khi chuyển sang lời kết.*
-
-## Lời kết — Từ yêu cầu đến bằng chứng
-
-**Lời dẫn**
-
-Ở phần hai, QA và AI đã biến yêu cầu thành những bước có thể kiểm tra. Khi chạy các bước đó trên trình duyệt như ở phần một, report cho QA biết chính xác kết quả lệch ở đâu.
-
-*[Nghỉ 1 giây]*
-
-Khi có thay đổi ở release sau, team có thể mở lại cùng workbook, xem nguồn của kỳ vọng và chọn case cần chạy lại.
-
-*Hình ảnh và nhịp dựng. Đặt workbook của phần hai cạnh report của phần một. Giữ hình 2 giây ở dòng được nối từ bước kiểm tra đến kết quả thực tế.*
+*Hình ảnh và nhịp dựng. Hiện Spec Pack, prompt và workbook theo thứ tự. Từ workbook, lần lượt minh họa hai kết quả, “QA dùng workbook” và “QA trả lời câu hỏi → AI cập nhật case”. Giữ màn hình cuối 2 giây.*
