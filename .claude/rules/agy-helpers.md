@@ -10,6 +10,7 @@
 
 ## Chrome lane (Vu 2026-12-12)
 - agy may use Chrome under the same Chrome-lane limits as rule `codex-helpers` (each helper only its own dedicated Chrome window and debug port, agy = 9232 via `knowledge/tools/cdp.mjs`, never the user's main Chrome or another helper's port; QA URL or blank workspace only; read, open, Cancel; Runner arrow checks without verdicts; no writes, sends, sign-in, ADO, chrome:// pages or settings). Default split: Codex holds Chrome, agy works offline on copies; swap only when Codex is out of quota.
+- One tab per Chrome profile (rule `one-tab-per-profile`).
 - agy may read COPIES of test-case workbooks and source files to draft step-to-target mapping tables and proposed code/tests; Claude decides, integrates, commits and pushes. Helper browser findings are OBSERVED-BY-HELPER until Claude re-checks them.
 
 Related: [[token-optimization]], [[test-data-safety]], [[browser-execution]], [[codex-helpers]]. Origin: Vu 2026-12-04; Chrome lane 2026-12-12.

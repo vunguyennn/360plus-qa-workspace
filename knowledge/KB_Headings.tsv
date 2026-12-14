@@ -1645,6 +1645,16 @@ knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-13_M.md	8	Relaunch list (no
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-13_M.md	16	agy changes (Vu 2026-12-13)
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-13_M.md	21	Lessons
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-13_M.md	27	Addendum (2026-12-13 ~22:05, Vu: "agy làm xong rồi ghi checkpoint và đưa handoff")
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_N.md	1	QA Runner checkpoint N (2026-12-14 ~11:40; last commit f8b0a37; extension tests 304/304)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_N.md	5	Merged and pushed this session
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_N.md	9	Running at checkpoint time (results land in these dirs)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_N.md	18	How to process a result (worked this session)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_N.md	24	Ideas not yet done
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	1	QA Runner checkpoint O (2026-12-14 ~12:00; last hint commit 0a4c719; extension tests 314/314)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	5	Merged and pushed this chat
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	9	Results waiting to be processed (read findings.md / report.md; >=5 PROBED without hint -> P2)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	18	Lessons this chat
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	26	Ideas not yet done
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	1	Handoff — QA Runner Guided Steps (Rules + Manage Devices) — 2026-12-12 15:20 ICT
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	5	State
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	10	Verified live (Chrome, build 5.1.0.1294)
@@ -10994,6 +11004,8 @@ Workspace/thu_voice_local/onnxruntime/Privacy.md	38	Disabling Telemetry
 .claude/rules/kb-cheap-lookup.md	1	Rule — Cheap knowledge lookup (always on)
 .claude/rules/manual-knowledge-folder.md	1	Rule — Manual knowledge folder `F:\Test Case Knowledge` (always on)
 .claude/rules/new-chat-reminder.md	1	Rule — New-chat reminder (always on)
+.claude/rules/new-chat-reminder.md	23	QA Runner coordination: after the new-chat suggestion, the session ENDS (Vu 2026-12-14)
+.claude/rules/one-tab-per-profile.md	1	Rule — One tab per helper Chrome profile (always on; Vu 2026-12-14)
 .claude/rules/probe-fullscreen.md	1	Rule — Probe at full screen (always on; Vu 2026-12-14)
 .claude/rules/qa-core.md	1	Rule — QA Core (always on)
 .claude/rules/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)

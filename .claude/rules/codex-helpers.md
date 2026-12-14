@@ -11,6 +11,7 @@
 
 ## Chrome lane (Vu 2026-12-12: "chỉnh lại quy tắc codex và agy cho giao chrome")
 - Codex may drive the user's local Chrome only through `codex-run.sh <slot> <workdir> <brief> <log> chrome`. That mode loads the user config for the browser plugin but forces MCP `azure-devops` off (`mcp_servers.azure-devops.enabled=false`); never run Chrome mode with ADO enabled.
+- ONE TAB per profile (rule `one-tab-per-profile`, `chrome_one_tab.mjs`).
 - Browser drivers: each helper drives ONLY its own dedicated Chrome window (own profile, own debug port via `knowledge/tools/cdp.mjs`: a1 9231, agy 9232, a2 9233, a3 9234, a4 9235, a5 9236; Vu signs in to each window once). Parallel helpers are allowed because the windows are separate; nobody touches another port or the user's main Chrome (that one stays Claude's). The helper opens its own tab and closes it at the end. The Runner extension does not load in those windows (DOM probes only).
 - Allowed: https://qaweb360plus.360awareqa.com/ and the blank workspace only; navigate, read DOM/labels/data-testid/routes, open menus, tabs and dialogs, then Cancel/Esc; run the QA Runner (catalog start, Next/Back, arrow checks) without saving a verdict. Report findings to a file in the scratch workdir (route, control, selector, unique/visible/enabled, screenshot path).
 - Never in Chrome: Save/Create/Delete/Archive/Assign/Send/C2 or any write; sign-in, passwords, `Account\`; ADO, Outlook, RingCentral; chrome:// pages; settings changes. A stuck page or sign-in screen = stop and report.
