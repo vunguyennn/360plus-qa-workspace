@@ -869,13 +869,48 @@ test('an existing early-ended run reopens at case 3 of 94 without replacing save
   assert.match((await restarted('export-report', { runId })).error, /Complete the run/);
 
   await restarted('save', { ...active, status: 'PASS', actual: 'Completed after resume' });
-  assert.equal((await finish(restarted)).value.endedEarly.saved, 3);
+  const next = { runId, caseId: cases[3].id };
+  await restarted('capture', next);
+  await restarted('save', { ...next, status: 'FAIL', actual: 'Failure after resume' });
+  const { value: endedAgain } = await finish(restarted);
+  assert.equal(endedAgain.endedEarly.saved, 4);
+
+  const content = source('content.js');
+  function createElement() {
+    return {
+      children: [], lastElementChild: {}, append(...children) { this.children.push(...children); },
+      replaceChildren(...children) { this.children = children; }
+    };
+  }
+  const elements = new Map();
+  const find = selector => {
+    if (!elements.has(selector)) elements.set(selector, createElement());
+    return elements.get(selector);
+  };
+  const context = { run: ended, find, language: 'en', t: text => text,
+    DocumentFragment: createElement, document: { createElement } };
+  const renderEarlyResults = vm.runInNewContext('let earlyResultsKey;\n' +
+    content.slice(content.indexOf('  function renderEarlyResults('), content.indexOf('  function render()')) +
+    '\nrenderEarlyResults', context);
+  const rows = () => find('[data-early-rows]').children[0].children;
+  renderEarlyResults();
+  assert.equal(rows()[2].children[1].textContent, 'NOT TESTED');
+  assert.equal(rows()[3].children[1].textContent, 'NOT TESTED');
+  context.run = endedAgain;
+  renderEarlyResults();
+  assert.equal(rows()[2].children[1].textContent, 'PASS');
+  assert.equal(rows()[2].children[2].children[0].textContent, 'Completed after resume');
+  assert.equal(rows()[3].children[1].textContent, 'FAIL');
+  assert.equal(rows()[3].children[2].children[0].textContent, 'Failure after resume');
+  assert.equal(rows()[4].children[1].textContent, 'NOT TESTED');
+  assert.equal(find('[data-early-untested]').lastElementChild.textContent, 90);
+
   delete storage[key].step;
-  delete storage[key].results[3].stoppedAtStep;
+  delete storage[key].results[4].stoppedAtStep;
   const { value: again } = await restarted('resume-run', { id: runId, expectedRunId: runId });
-  assert.equal(again.index, 3);
+  assert.equal(again.index, 4);
   assert.equal(again.step, 0);
-  assert.equal(again.results.length, 3);
+  assert.equal(again.results.length, 4);
 });
 
 test('valid environment and build edits become profile defaults before a result is saved', async () => {
@@ -1137,7 +1172,7 @@ test('the result shelf opens on entry and completion while respecting an explici
   const elements = new Map();
   const form = { hidden: true };
   const context = {
-    form, caseId: undefined, runId: undefined, draftTimer: undefined, draftFields: {},
+    form, caseId: undefined, runId: undefined, draftTimer: undefined, draftFields: {}, earlyResultsKey: undefined,
     finishAction: {}, finishDialog: { open: false }, renderEarlyResults() {},
     dirty: {}, sending: {}, saveState: '', supportedPrimary: ['PASS', 'FAIL', 'NOT TESTED'], lastError: '',
     frame: { classList: { toggle() {} } },

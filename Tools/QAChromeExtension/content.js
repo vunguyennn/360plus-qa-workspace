@@ -547,7 +547,7 @@
     if (!endedEarly) return;
     total.lastElementChild.textContent = cases.length;
     untested.lastElementChild.textContent = cases.length - endedEarly.saved;
-    const key = run.id + ':' + language;
+    const key = [run.id, endedEarly.at, endedEarly.saved, language].join(':');
     if (earlyResultsKey === key) return;
     earlyResultsKey = key;
     const rows = new DocumentFragment();
@@ -584,6 +584,7 @@
   function render() {
     const item = current();
     const finished = completed();
+    if (!finished) earlyResultsKey = undefined;
     const progress = find('[data-run-progress]');
     progress.hidden = !item;
     if (item) {
