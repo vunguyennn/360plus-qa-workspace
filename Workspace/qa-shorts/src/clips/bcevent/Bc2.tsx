@@ -4,8 +4,8 @@ import { HP, Au, Chip, chipW, Win, winW, winH, Note, Chain, Badge2, Call, lerp }
 import { GptApp } from '../smartphone/web';
 import { BcLap, BcWin, BcApp, BcProps, Who2, Codex, ClockFace, Stat, Role } from './Bc';
 
-type Tone = 'ok' | 'warn' | 'bad' | 'hook' | 'info' | 'solid';
-const TONE: Record<Tone, [string, string]> = {
+export type Tone = 'ok' | 'warn' | 'bad' | 'hook' | 'info' | 'solid';
+export const TONE: Record<Tone, [string, string]> = {
   ok: [C.okBg, C.ok], warn: [C.warnBg, C.warn], bad: [C.coralBg, C.coral], hook: [C.hookKey, C.ink], info: [C.soft, C.primary], solid: [C.primary, '#fff'],
 };
 
@@ -24,7 +24,7 @@ export const Chips: React.FC<{ u: number; items: [string, string, Tone?][]; y: n
     </g>
   );
 };
-const Top: React.FC<{ u: number; text: string; icon?: string; tone?: Tone; y?: number; size?: number; at?: number }> = ({ u, text, icon, tone = 'solid', y = 20, size = 30, at = 0.02 }) => (
+export const Top: React.FC<{ u: number; text: string; icon?: string; tone?: Tone; y?: number; size?: number; at?: number }> = ({ u, text, icon, tone = 'solid', y = 20, size = 30, at = 0.02 }) => (
   <Au u={u} at={at} dy={-14}><Chip x={400} y={y} mid text={text} icon={icon} size={size} fill={TONE[tone][0]} color={TONE[tone][1]} /></Au>
 );
 

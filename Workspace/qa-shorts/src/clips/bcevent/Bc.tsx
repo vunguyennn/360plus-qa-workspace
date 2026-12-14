@@ -5,7 +5,7 @@ import { HP, Au, Chip, Laptop, Win, APP_W, APP_H, lerp } from '../smartphone/web
 export type { HP };
 
 /* ───────── the 360 Plus "Broadcast Events" web screens (drawn, 600 x 360) ───────── */
-export type BcRow = { t: string; s: 'Draft' | 'Sent' | 'Scheduled'; id: string; hl?: boolean };
+export type BcRow = { t: string; s: 'Draft' | 'Sent' | 'Scheduled' | 'Active' | 'Completed' | 'Canceled'; id: string; hl?: boolean };
 export const ROWS: BcRow[] = [
   { t: 'Diễn tập ca sáng', s: 'Sent', id: '1042' },
   { t: 'Kiểm tra hệ thống', s: 'Scheduled', id: '1038' },
@@ -25,6 +25,9 @@ const ST = {
   Draft: { bg: C.warnBg, fg: C.warn },
   Sent: { bg: C.okBg, fg: C.ok },
   Scheduled: { bg: C.soft, fg: C.primary },
+  Active: { bg: C.okBg, fg: C.ok },
+  Completed: { bg: '#E4E9F6', fg: '#2F3F73' },
+  Canceled: { bg: C.coralBg, fg: C.coral },
 };
 const NAV = ['layers', 'bell', 'laptop', 'list', 'shield'];
 export const BcApp: React.FC<BcProps> = ({
@@ -190,8 +193,8 @@ export const ClockFace: React.FC<{ x: number; y: number; r?: number; h: number; 
 };
 
 /* ───────── status chips ───────── */
-export const Stat: React.FC<{ x: number; y: number; k: 'Fail' | 'Pass' | 'Blocked' | 'Chờ BA'; size?: number }> = ({ x, y, k, size = 24 }) => {
-  const m = { Fail: [C.coralBg, C.coral, 'x'], Pass: [C.okBg, C.ok, 'check'], Blocked: [C.warnBg, C.warn, 'stop'], 'Chờ BA': [C.soft, C.primary, 'clock'] }[k];
+export const Stat: React.FC<{ x: number; y: number; k: 'Fail' | 'Pass' | 'Blocked' | 'Chờ BA' | 'Not Tested'; size?: number }> = ({ x, y, k, size = 24 }) => {
+  const m = { Fail: [C.coralBg, C.coral, 'x'], Pass: [C.okBg, C.ok, 'check'], Blocked: [C.warnBg, C.warn, 'stop'], 'Chờ BA': [C.soft, C.primary, 'clock'], 'Not Tested': [C.soft, C.sub, 'question'] }[k];
   return <Chip x={x} y={y} text={k} icon={m[2]} size={size} fill={m[0]} color={m[1]} />;
 };
 

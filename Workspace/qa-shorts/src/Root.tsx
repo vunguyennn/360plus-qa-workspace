@@ -4,6 +4,7 @@ import { W, H, FPS } from './theme';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
 import { TrainingClip, TRAINING_FRAMES, TRAINING_SHEET } from './clips/training';
 import { BcEventClip, BCEVENT_FRAMES, BCEVENT_SHEET, BCEVENT_BEATS } from './clips/bcevent';
+import { BcFlowClip, BCFLOW_FRAMES, BCFLOW_SHEET, BCFLOW_BEATS } from './clips/bcflow';
 import { SmartphoneClip, SMARTPHONE_FRAMES, SMARTPHONE_SHEET, SMARTPHONE_ALL, SMARTPHONE_BEATS } from './clips/smartphone';
 
 const SCALE = 0.3;
@@ -46,6 +47,7 @@ const HeroSheet: React.FC<{ frames: number[]; Clip?: React.FC<{ silent?: boolean
 const HS_N = 18;
 const HS_COUNT = Math.ceil(SMARTPHONE_BEATS.length / HS_N);
 const BC_COUNT = Math.ceil(BCEVENT_BEATS.length / HS_N);
+const BF_COUNT = Math.ceil(BCFLOW_BEATS.length / HS_N);
 
 export const Root: React.FC = () => (
   <>
@@ -85,6 +87,12 @@ export const Root: React.FC = () => (
       fps={FPS}
       durationInFrames={1}
     />
+    <Composition id="bcflow" component={BcFlowClip} width={W} height={H} fps={FPS} durationInFrames={BCFLOW_FRAMES} />
+    <Composition id="bcflow-sheet" component={() => <Sheet Clip={BcFlowClip} frames={BCFLOW_SHEET} />} width={sheetW} height={sheetH(BCFLOW_SHEET.length)} fps={FPS} durationInFrames={1} />
+    {Array.from({ length: BF_COUNT }, (_, i) => {
+      const fr = BCFLOW_BEATS.slice(i * HS_N, (i + 1) * HS_N).map((b) => b.frame);
+      return <Composition key={i} id={`bcflow-hero-${i}`} component={() => <HeroSheet frames={fr} Clip={BcFlowClip} />} width={1360} height={Math.ceil(fr.length / 3) * 430 + 10} fps={FPS} durationInFrames={1} />;
+    })}
     {Array.from({ length: BC_COUNT }, (_, i) => {
       const fr = BCEVENT_BEATS.slice(i * HS_N, (i + 1) * HS_N).map((b) => b.frame);
       return (

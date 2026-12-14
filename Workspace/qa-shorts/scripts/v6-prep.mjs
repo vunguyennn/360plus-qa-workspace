@@ -17,7 +17,7 @@ const CAPTION_MAX = 92;
 
 // Sentences end with . ! ? (a closing quote stays with its sentence).
 const sentences = (text) =>
-  (text.match(/[^.!?]+(?:[.!?]+[”’]?|$)/g) ?? []).map((s) => s.trim()).filter(Boolean);
+  (text.match(/[^.!?]+(?:[.!?]+[”’]?|$)/g) ?? []).map((s) => s.trim()).filter(Boolean).reduce((a, s) => { if (s.startsWith(',') && a.length) a[a.length - 1] += s; else a.push(s); return a; }, []);
 
 // Break a long sentence into caption chunks near the middle (prefer after , : ;).
 const chunk = (s) => {
@@ -65,7 +65,7 @@ for (let part of md.split(/\n\s*\n/)) {
 }
 if (i !== story.length) throw new Error(`storyboard has ${story.length} scenes, script gave ${i}`);
 
-const out = { voice: 'vi-VN-HoaiMyNeural', rate: '+10%', voiceStart: 56, scenes };
+const out = { voice: 'vi-VN-HoaiMyNeural', rate: '+10%', voiceStart: 56, ...(sb.gapSentence ? { gapSentence: sb.gapSentence } : {}), scenes };
 writeFileSync(resolve(dir, 'script.json'), JSON.stringify(out, null, 1));
 const total = scenes.reduce((a, s) => a + s.sentences.length, 0);
 const chars = scenes.reduce((a, s) => a + s.sentences.reduce((b, x) => b + x.say.length, 0), 0);

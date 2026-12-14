@@ -171,3 +171,10 @@ Quy trình chuẩn cho video mới / sửa video (clip dựng theo cùng khuôn 
 - Hình: `Bc.tsx` (màn Broadcast Events vẽ tay), `Bc2.tsx` (các vignette), `Beats.tsx` (51 cảnh). Xem `bcevent-hero-0..8` trước khi render.
 - Kết quả: 200 câu, 17:01, 1080x1920 30fps, −18.9 dB, lệch âm 43 ms cố định. Phát âm lexicon (Codex, Broadcast Event, Schedule for Later, Make a Copy, ADO...) CHƯA nghe thử.
 - Nhớ: sau khi sửa script/TTS, xóa `out/bcevent/audio.aac`, `picture.mp4` và file cuối trước khi render.
+
+## bcflow — Broadcast Event: QA + Codex verify, then AI test-case (Edge TTS)
+- Script: `broadcast-event-testcase-script.md` (copy in `src/clips/bcflow/source.md`); 54 scenes, 130 sentences, 11:04, 1080x1920 30 fps. Voice `vi-VN-HoaiMyNeural` +10%.
+- Pipeline: `node scripts/v6-prep.mjs --clip bcflow` → `node scripts/v6-tts.mjs --clip bcflow --workers 3` (Edge rate-limits; retry resumes) → `npx remotion still src/index.ts bcflow-hero-N out/x.png` for contact sheets → `node scripts/v6-render.mjs --clip bcflow` (resumable chunks).
+- New drawing kit: `src/clips/bcflow/Flow.tsx`; beats: `Beats.tsx`; pauses/holds: `storyboard.json`.
+- NOT verified: voice and lexicon pronunciation not listened to; animation not watched end to end; hero-4/5 sheets not re-rendered after the last layout fixes. Numbers 120/114/6, IDs 1058.. are the script's illustrative data; screens are drawn mockups labelled "Minh họa", not real 360 Plus.
+- Output copied to `Reports/360Plus_QA_BroadcastEvent_Codex_TestCase_EdgeTTS.mp4` (not committed).

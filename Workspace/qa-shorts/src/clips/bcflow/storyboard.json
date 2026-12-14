@@ -1,0 +1,412 @@
+{
+ "pauses": {
+  "0": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3,
+  "5": 1.2,
+  "6": 1.3,
+  "8": 0.3,
+  "9": 0.3,
+  "11": 0.3,
+  "12": 1.5,
+  "14": 0.3,
+  "16": 0.3,
+  "17": 0.3,
+  "18": 0.3,
+  "19": 0.3,
+  "20": 0.3,
+  "21": 0.3,
+  "22": 1.3,
+  "24": 1.5,
+  "26": 0.3,
+  "27": 0.3,
+  "29": 0.3,
+  "30": 0.3,
+  "31": 1.3,
+  "32": 0.3,
+  "34": 0.3,
+  "36": 0.3,
+  "37": 1.5,
+  "38": 0.3,
+  "39": 0.3,
+  "40": 0.3,
+  "41": 1.5,
+  "42": 0.3,
+  "43": 1.3,
+  "44": 0.3,
+  "45": 0.3,
+  "47": 0.3,
+  "48": 0.3,
+  "49": 0.3,
+  "51": 0.3
+ },
+ "scenes": [
+  [
+   "Tin nhắn lúc 14 giờ",
+   "msg",
+   "Build mới lên",
+   "Phần lên lịch thay đổi",
+   "Phản hồi trước 15:30"
+  ],
+  [
+   "Giao task cho Codex",
+   "flow",
+   "Đọc yêu cầu",
+   "Tạo test case",
+   "Chạy trên trình duyệt",
+   "Mở báo cáo"
+  ],
+  [
+   "Gửi tài liệu cho Codex",
+   "docs",
+   "Task · tiêu chí chấp nhận",
+   "Figma · quy tắc nghiệp vụ",
+   "Spec Pack và case cũ"
+  ],
+  [
+   "Draft rồi Scheduled",
+   "flow",
+   "Save as Draft",
+   "Lịch hợp lệ",
+   "Scheduled"
+  ],
+  [
+   "Active rồi Completed",
+   "flow",
+   "Gửi thành công",
+   "Active",
+   "Complete"
+  ],
+  [
+   "Hủy trước giờ gửi",
+   "flow",
+   "Hủy Scheduled",
+   "Hủy Active",
+   "Giữ Canceled"
+  ],
+  [
+   "Chờ BA: 14:00:20",
+   "clock",
+   "Đồng hồ 14:00:20",
+   "Form chỉ hiện đến phút"
+  ],
+  [
+   "Câu hỏi cho BA",
+   "ask",
+   "Ghi câu hỏi cho BA",
+   "120 case kỳ vọng rõ"
+  ],
+  [
+   "Đối chiếu bộ case cũ",
+   "cases",
+   "Draft: lưu và mở lại",
+   "Scheduled: trước và sau giờ gửi",
+   "Active: Complete và Cancel",
+   "Completed: History"
+  ],
+  [
+   "Bước còn thiếu",
+   "sheet",
+   "Case cũ dừng ở Canceled",
+   "Thêm bước sau giờ gửi",
+   "Có Event Sent không?"
+  ],
+  [
+   "Ngày giờ và múi giờ",
+   "clock",
+   "Giữ case múi giờ",
+   "So với giờ nào?"
+  ],
+  [
+   "Viết case theo template",
+   "sheet",
+   "Mã case · ưu tiên",
+   "Điều kiện · dữ liệu",
+   "Bước · kỳ vọng · nguồn"
+  ],
+  [
+   "120 case, bốn nhóm",
+   "chart",
+   "20 Critical",
+   "30 High",
+   "30 Medium",
+   "40 Low"
+  ],
+  [
+   "Hai case tiêu biểu",
+   "cases",
+   "Hủy rồi không gửi",
+   "Cùng ID đến Completed"
+  ],
+  [
+   "QA xem lại",
+   "list",
+   "Phạm vi · dữ liệu",
+   "Ưu tiên · kỳ vọng",
+   "Môi trường · múi giờ"
+  ],
+  [
+   "Thứ tự chạy",
+   "flow",
+   "Critical",
+   "High",
+   "Medium",
+   "Low"
+  ],
+  [
+   "Codex mở 360 Plus",
+   "form",
+   "Ghi nhận build",
+   "Múi giờ",
+   "Hai event · 14:30"
+  ],
+  [
+   "Event 1: Save as Draft",
+   "form",
+   "Save as Draft",
+   "Mở lại đúng ID",
+   "Nhãn Draft"
+  ],
+  [
+   "Đặt lịch 14:30",
+   "form",
+   "Review",
+   "Scheduled",
+   "Sau giờ gửi: Active"
+  ],
+  [
+   "Complete Broadcast",
+   "form",
+   "No Follow-up",
+   "Completed",
+   "Event Completed"
+  ],
+  [
+   "Event 2: hủy trước 14:30",
+   "list",
+   "Quick Actions",
+   "Cancel Event",
+   "Canceled"
+  ],
+  [
+   "Qua giờ gửi cũ",
+   "clock",
+   "Mở lại cùng ID",
+   "Phải còn Canceled",
+   "Không gửi mới"
+  ],
+  [
+   "Kết quả minh họa",
+   "compare",
+   "Danh sách: Active",
+   "History: Event Sent"
+  ],
+  [
+   "Fail và bằng chứng",
+   "report",
+   "Đánh dấu Fail",
+   "Ảnh hai mốc",
+   "Chạy tiếp High · Medium · Low"
+  ],
+  [
+   "Report 120 case",
+   "report",
+   "114 Pass",
+   "6 Fail",
+   "Test Execution Report"
+  ],
+  [
+   "Mở từng dòng",
+   "report",
+   "Expected · Actual",
+   "Build · bằng chứng",
+   "Lý do Blocked"
+  ],
+  [
+   "QA xem case Critical",
+   "report",
+   "ID · build · múi giờ",
+   "Giờ gửi cũ",
+   "Hai dòng History"
+  ],
+  [
+   "QA chạy lại",
+   "compare",
+   "Dữ liệu mẫu",
+   "Event vẫn bị gửi"
+  ],
+  [
+   "Nháp bug",
+   "bug",
+   "Bước tái hiện",
+   "Expected · Actual",
+   "Ảnh",
+   "Kiểm tra trùng"
+  ],
+  [
+   "Retest build đã sửa",
+   "compare",
+   "Hủy Scheduled",
+   "Qua giờ cũ",
+   "Vẫn Canceled"
+  ],
+  [
+   "Regression: lịch hợp lệ",
+   "flow",
+   "Event được gửi",
+   "Active",
+   "Completed"
+  ],
+  [
+   "So hai build",
+   "compare",
+   "Build trước",
+   "Build sau",
+   "Kết quả retest"
+  ],
+  [
+   "Kiểm tra nhanh bằng Codex",
+   "form",
+   "Điều khiển trình duyệt",
+   "Luồng ưu tiên",
+   "UI và UX"
+  ],
+  [
+   "140 case sang Playwright",
+   "chain",
+   "140 case do AI soạn",
+   "QA review",
+   "Playwright",
+   "Chạy lại trên build mới"
+  ],
+  [
+   "Gửi cho dev",
+   "msg",
+   "Kết quả đã xác minh",
+   "Ảnh đúng bước"
+  ],
+  [
+   "Lưu vào knowledge",
+   "sheet",
+   "Workbook · report",
+   "Xác nhận",
+   "Nguồn từng kỳ vọng"
+  ],
+  [
+   "Vì sao Codex chạy được?",
+   "flow",
+   "Biết cần kiểm tra gì",
+   "Biết kết quả đúng"
+  ],
+  [
+   "Nếu chỉ ghi tên nút?",
+   "ask",
+   "Yêu cầu chỉ nêu tên nút",
+   "Bấm xong thì sao?"
+  ],
+  [
+   "Quay lại bước viết case",
+   "flow",
+   "Workbook ở phần một",
+   "Từ lúc QA chuẩn bị"
+  ],
+  [
+   "Project trong ChatGPT",
+   "gpt",
+   "Quy tắc viết test case",
+   "Mẫu workbook của team"
+  ],
+  [
+   "Đính kèm Spec Pack",
+   "docs",
+   "Requirement",
+   "Business logic",
+   "Figma đã duyệt"
+  ],
+  [
+   "Một câu lệnh",
+   "gpt",
+   "Viết test case cho Broadcast Event"
+  ],
+  [
+   "AI viết workbook",
+   "sheet",
+   "Mã case · dữ liệu",
+   "Bước · kỳ vọng",
+   "Nguồn"
+  ],
+  [
+   "Trả workbook cho QA",
+   "sheet",
+   "Workbook",
+   "Câu hỏi đi kèm nếu cần"
+  ],
+  [
+   "Trường hợp 1: tài liệu rõ",
+   "doc",
+   "Tắt hết kênh gửi",
+   "Cảnh báo hiện ra",
+   "Next bị khóa"
+  ],
+  [
+   "Bật lại một kênh",
+   "form",
+   "Bật lại Email",
+   "Cảnh báo biến mất",
+   "Next hoạt động"
+  ],
+  [
+   "QA dùng workbook",
+   "check",
+   "Mọi logic đủ rõ",
+   "Không có câu hỏi"
+  ],
+  [
+   "Trường hợp 2: hai tài liệu lệch",
+   "compare",
+   "Requirement: Draft ngay",
+   "Thiết kế: sau Save as Draft"
+  ],
+  [
+   "Đánh dấu Cần xác nhận",
+   "sheet",
+   "Bước rõ viết đầy đủ",
+   "Expected: Cần xác nhận"
+  ],
+  [
+   "AI hỏi lại",
+   "ask",
+   "Hai đoạn mâu thuẫn",
+   "Đã có ID riêng chưa?"
+  ],
+  [
+   "BA xác nhận",
+   "flow",
+   "Draft có ngay",
+   "Cập nhật đúng dòng",
+   "Kèm nguồn xác nhận"
+  ],
+  [
+   "QA review lần cuối",
+   "sheet",
+   "Đối chiếu Spec Pack",
+   "Dữ liệu · bước · kỳ vọng"
+  ],
+  [
+   "Bàn giao cho Automation",
+   "handover",
+   "Workbook và Spec Pack",
+   "Test Playwright"
+  ],
+  [
+   "Từ Spec Pack đến workbook",
+   "flow",
+   "Spec Pack",
+   "Prompt",
+   "Workbook",
+   "QA dùng hoặc trả lời"
+  ]
+ ],
+ "gapSentence": 0.5
+}

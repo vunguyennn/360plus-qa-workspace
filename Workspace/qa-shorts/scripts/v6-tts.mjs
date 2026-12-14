@@ -25,11 +25,12 @@ const buildOnly = process.argv.includes('--build');
 const FPS = 30;
 const SR = 24000; // Edge TTS mp3 is 24 kHz mono
 const END = 100;
-const GAP_SENTENCE = 0.4;
+let GAP_SENTENCE = 0.4;
 const GAP_SCENE = 0.7;
 const GAP_CHAPTER = 1.3;
 
 const script = JSON.parse(readFileSync(resolve(clipDir, 'script.json'), 'utf8'));
+if (script.gapSentence) GAP_SENTENCE = script.gapSentence;
 const lex = [
   ...JSON.parse(readFileSync(resolve(root, 'src/lexicon.json'), 'utf8')).entries,
   ...JSON.parse(readFileSync(resolve(clipDir, 'lexicon-extra.json'), 'utf8')).entries,
@@ -66,7 +67,8 @@ const todo = [];
 flat.forEach((s, n) => {
   const text = spoken(s.say);
   const file = resolve(pub, name(n));
-  const ok = existsSync(file) && statSync(file).size > 1024 && manifest[n] === hashOf(text);
+  const ok = existsSync(file) && statSync(file).size > 1024 && (manifest[n] === hashOf(text) || (process.argv.includes('--trust-existing') && manifest[n] === undefined));
+  if (ok && manifest[n] === undefined) manifest[n] = hashOf(text);
   if (!ok) todo.push({ n, text, file });
 });
 if (buildOnly && todo.length) throw new Error(`${todo.length} sentences are missing; run without --build`);
@@ -81,10 +83,12 @@ const worker = async () => {
     }
     if (lastErr) throw new Error(`sentence ${job.n + 1}: ${lastErr.message}`);
     manifest[job.n] = hashOf(job.text);
+    writeFileSync(manifestPath, JSON.stringify(manifest));
     if (++done % 10 === 0) console.log(`synthesized ${done}`);
   }
 };
-await Promise.all([worker(), worker()]);
+const WORKERS = +argv('--workers', 2);
+await Promise.all(Array.from({ length: WORKERS }, () => worker()));
 writeFileSync(manifestPath, JSON.stringify(manifest));
 
 // Decode every sentence to PCM and lay it out on the timeline.
