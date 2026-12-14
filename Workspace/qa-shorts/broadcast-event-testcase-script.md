@@ -174,6 +174,14 @@ QA đối chiếu bằng chứng của hai build và xem kết quả retest tron
 
 *Hình ảnh và nhịp dựng. Đặt hai ảnh History cạnh nhau và hiện rõ build. Giữ hình khoảng 2 giây trước khi mở các dòng retest và regression.*
 
+Khi cần phản hồi nhanh về một build mới, QA có thể dùng Codex điều khiển trình duyệt trên máy để đi qua các luồng ưu tiên, kiểm tra giao diện và trải nghiệm người dùng, rồi ghi lại bằng chứng ở những bước cần xem kỹ.
+
+*[Nghỉ 1 giây]*
+
+Với regression, QA rà soát bộ 140 test case do AI soạn và dùng bộ case đã duyệt để xây dựng các bài test tự động bằng Playwright. Khi có build mới, team có thể chạy lại bộ test tự động để kiểm tra những chức năng đã hoạt động ổn định có bị ảnh hưởng bởi thay đổi mới hay không.
+
+*Hình ảnh và nhịp dựng. Chuyển từ cảnh Codex kiểm tra flow trên trình duyệt sang workbook “140 test cases”. Sau bước QA review, hiện các bài test Playwright được chạy lại trên build mới.*
+
 ## 10. Test Summary & Knowledge Update
 
 **Lời dẫn**
