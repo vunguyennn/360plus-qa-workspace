@@ -12,6 +12,7 @@
   <nav aria-label="QA Runner">
     <button id="show-home" type="button" aria-pressed="true" data-i18n="Overview"></button>
     <button id="show-library" type="button" aria-pressed="false" data-i18n="Workbook library"></button>
+    <button id="show-results" type="button" aria-pressed="false" data-i18n="Results tab" disabled></button>
   </nav>
   <p id="message" role="status"></p>
   <input id="workbook" type="file" accept=".xlsx" hidden>
@@ -27,6 +28,15 @@
     <button class="primary" id="continue" type="button" data-i18n="Continue current case" hidden></button>
     <button id="open-report" type="button" data-i18n="View report" hidden></button>
     <button id="open-import" type="button"></button>
+  </section>
+  <section id="run-results" aria-labelledby="run-results-title" hidden>
+    <div class="results-hero">
+      <h2 id="run-results-title" tabindex="-1"></h2>
+      <p id="run-results-workbook" class="muted"></p>
+      <button id="inline-download" class="primary" type="button" data-i18n="Download HTML report"></button>
+      <p id="inline-download-note" class="muted" data-i18n="Complete the run before downloading its report." hidden></p>
+    </div>
+    <div id="run-results-body"></div>
   </section>
   <section id="library" aria-labelledby="library-title" hidden>
     <div class="import-heading">

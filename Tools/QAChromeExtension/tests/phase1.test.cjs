@@ -744,7 +744,6 @@ test('the popup combines priority and text filters without losing selected cases
   let resumed;
   let continued;
   let reportRequest;
-  let failReport = false;
   let closed = false;
   const preferences = {};
   const active = { id: 'old', workbook: 'old.xlsx', index: 0, cases: [fixture[0]], evidence: [], results: [] };
@@ -761,7 +760,7 @@ test('the popup combines priority and text filters without losing selected cases
       if (message.type === 'get-run') return { value: currentRun };
       if (message.type === 'open-report') {
         reportRequest = message;
-        return failReport ? { error: 'Complete the run before opening its report.' } : { value: true };
+        return { value: true };
       }
       if (message.type === 'get-previous-runs') return { value: history };
       if (message.type === 'get-library') return { value: [] };
@@ -777,11 +776,14 @@ test('the popup combines priority and text filters without losing selected cases
       return { value: null };
     } }
   };
-  const code = source('popup.mjs').replace(/^import .*\n/, '');
+  const code = source('popup.mjs').replace(/^import .*\n/gm, '');
+  const format = await import('../report-format.mjs');
   const openPopup = () => vm.runInNewContext(`${source('i18n.js')}\n${source('guided-steps.js')}\n(async () => {${code}\n})()`, {
     chrome,
     document: { getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {}, documentElement: {} },
     window: { close() { closed = true; } },
+    ...format,
+    wireFilters: () => () => {},
     crypto,
     readWorkbook: async () => ({ cases: fixture, malformed: [], guidanceRows: [
       { row: 2, entry: { caseId: 'qa-003', step: 1, instruction: 'Save template', path: '/aware/projects/project/:id/rules',
@@ -879,20 +881,26 @@ test('the popup combines priority and text filters without losing selected cases
   currentRun = { ...active, id: 'completed-on-this-tab', index: 1, workbook: 'Finished.xlsx',
     results: [{ caseId: fixture[0].id, status: 'PASS' }] };
   await openPopup();
-  assert.deepEqual({ ...reportRequest }, { type: 'open-report', tabId: 3, runId: 'completed-on-this-tab', partial: false });
-  assert.equal(closed, true);
-
-  elements.clear();
-  closed = false;
-  failReport = true;
-  preferences['runner-language'] = 'en';
-  await openPopup();
+  assert.equal(reportRequest, undefined);
   assert.equal(closed, false);
-  assert.equal(get('home-title').textContent, 'Run complete');
-  assert.equal(get('home-detail').textContent, 'Finished.xlsx');
+  assert.equal(get('run-results').hidden, false);
+  assert.equal(get('home').hidden, true);
   assert.equal(get('continue').hidden, true);
-  assert.equal(get('open-report').hidden, false);
-  assert.notEqual(get('message').textContent, '');
+  assert.equal(get('inline-download').disabled, false);
+  assert.equal(get('run-results-workbook').textContent, 'Finished.xlsx');
+  assert.match(get('run-results-body').innerHTML, /QA-001/);
+
+  await get('show-library').events.click();
+  assert.equal(get('run-results').hidden, true);
+  assert.equal(get('library').hidden, false);
+  get('library-import').events.click();
+  assert.equal(get('workbook').clicks, 1);
+  get('show-home').events.click();
+  assert.equal(get('home').hidden, false);
+  get('show-results').events.click();
+  assert.equal(get('run-results').hidden, false);
+  assert.equal(reportRequest, undefined);
+
 });
 
 test('header bounds use the observed clock position and fall back safely', () => {

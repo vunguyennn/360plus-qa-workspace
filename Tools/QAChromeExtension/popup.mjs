@@ -1,3 +1,4 @@
+import { exportHtml, filtersFor, resultsMarkup, summaryMarkup, wireFilters } from './report-format.mjs';
 import { readWorkbook } from './workbook.mjs';
 
 const get = id => document.getElementById(id);
@@ -14,7 +15,7 @@ let cases = [];
 let workbook = '';
 let workbookId;
 let library = [];
-let libraryOpen = false;
+let page = 'home';
 let deleteTarget;
 const onQaSite = !tab?.url || tab.url.startsWith('https://qaweb360plus.360awareqa.com/');
 let run;
@@ -189,12 +190,15 @@ function showHome() {
   const active = activeCase();
   const complete = completedRun();
   const restore = !active && recoverable();
-  get('home').hidden = !runLoaded || importing || libraryOpen;
-  get('library').hidden = !runLoaded || !libraryOpen;
-  get('show-home').setAttribute('aria-pressed', String(!libraryOpen && !importing));
-  get('show-library').setAttribute('aria-pressed', String(libraryOpen));
+  if (!run && page === 'results') page = 'home';
+  for (const [tab, panel] of [['home', 'home'], ['library', 'library'], ['results', 'run-results']]) {
+    const shown = runLoaded && !importing && page === tab;
+    get(panel).hidden = !shown;
+    get('show-' + tab).setAttribute('aria-pressed', String(shown));
+  }
+  get('show-results').disabled = !run;
   get('import').hidden = !runLoaded || !importing;
-  get('runner-footer').hidden = importing || libraryOpen;
+  get('runner-footer').hidden = importing || page === 'library';
   get('active-label').hidden = !active && !restore;
   get('active-label').textContent = t(active ? 'Active run' : 'Saved run');
   get('home-title').textContent = complete ? t('Run complete') : active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
@@ -335,15 +339,39 @@ function showRun() {
   if (run && !evidence.length) get('evidence-items').textContent = t('No screenshots captured.');
   showHome();
   showResults();
+  renderRunResults();
   updateExport();
   updateStart();
 }
 
-function choosePage(page) {
-  libraryOpen = page === 'library';
-  if (page !== 'setup') importing = false;
+function renderRunResults() {
+  if (!run || page !== 'results') return;
+  const complete = completedRun();
+  const report = { ...run, completedAt: complete ? run.results.at(-1)?.at : undefined };
+  get('run-results-title').textContent = t(complete ? 'Test Results' : 'Results in progress');
+  get('run-results-workbook').textContent = run.workbook;
+  get('inline-download').disabled = !complete;
+  get('inline-download-note').hidden = complete;
+  const body = get('run-results-body');
+  body.innerHTML = summaryMarkup(report, true, t) + filtersFor(t) + resultsMarkup(report, t);
+  const update = wireFilters(body);
+  body.onclick = event => {
+    const metric = event.target.closest('[data-filter-status]');
+    if (!metric) return;
+    const select = body.querySelector('[data-status-filter]');
+    select.value = select.value === metric.dataset.filterStatus ? '' : metric.dataset.filterStatus;
+    update();
+  };
+}
+
+function choosePage(next) {
+  if (next === 'results' && !run) return;
+  page = next;
+  importing = false;
   showHome();
-  if (libraryOpen) {
+  renderRunResults();
+  if (page === 'results') get('run-results-title').focus();
+  if (page === 'library') {
     showLibrary();
     get('library-title').focus();
     refreshLibrary().catch(showError);
@@ -413,7 +441,7 @@ async function refreshLibrary() {
 
 function loadSelection(book) {
   importing = true;
-  libraryOpen = false;
+  page = 'home';
   selected.clear();
   cases = book.cases;
   workbook = book.name;
@@ -557,7 +585,18 @@ async function openReport(runId, partial = false) {
   }
 }
 
-get('open-report').addEventListener('click', () => openReport(run?.id, Boolean(activeCase())));
+get('open-report').addEventListener('click', () => choosePage('results'));
+get('show-results').addEventListener('click', () => choosePage('results'));
+get('inline-download').addEventListener('click', async () => {
+  if (!completedRun()) return;
+  try {
+    const snapshot = await request('export-report', { runId: run.id });
+    const css = await fetch(chrome.runtime.getURL('report.css'));
+    if (!css.ok) throw new Error('Could not prepare the report. Try again.');
+    download(new Blob([exportHtml(snapshot, await css.text())], { type: 'text/html;charset=utf-8' }),
+      `360-plus-qa-${snapshot.id.replace(/[^a-z0-9-]/gi, '')}.html`);
+  } catch (error) { showError(error); }
+});
 get('continue').addEventListener('click', async () => {
   if (switching || (!activeCase() && !recoverable())) return;
   switching = true;
@@ -695,6 +734,7 @@ function applyLanguage(value) {
   showHome();
   showSelection();
   showResults();
+  renderRunResults();
   showLibrary();
   showShortcuts();
   updateExport();
@@ -728,26 +768,22 @@ commands = await chrome.commands.getAll().catch(() => []);
 showShortcuts();
 try {
   run = onQaSite ? await request('get-run') : null;
-  const openCompletedReport = completedRun();
-  if (openCompletedReport && await openReport(run.id)) {
-    window.close();
-  } else {
-    const [check, history, books] = await Promise.all([
-      onQaSite ? request('get-capture-check') : null,
-      onQaSite ? request('get-previous-runs') : [],
-      request('get-library')
-    ]);
-    library = books ?? [];
-    previous = history;
-    runLoaded = true;
-    if (check) {
-      const details = get('capture-check');
-      details.hidden = false;
-      evidenceReview(check, details, true);
-    }
-    showRun();
-    showLibrary();
-    if (!openCompletedReport) showStatus('');
+  page = completedRun() ? 'results' : 'home';
+  const [check, history, books] = await Promise.all([
+    onQaSite ? request('get-capture-check') : null,
+    onQaSite ? request('get-previous-runs') : [],
+    request('get-library')
+  ]);
+  library = books ?? [];
+  previous = history;
+  runLoaded = true;
+  if (check) {
+    const details = get('capture-check');
+    details.hidden = false;
+    evidenceReview(check, details, true);
   }
+  showRun();
+  showLibrary();
+  showStatus('');
 }
 catch (error) { showError(error); }
