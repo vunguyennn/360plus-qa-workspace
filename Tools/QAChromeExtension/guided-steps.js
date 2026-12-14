@@ -536,6 +536,12 @@
   const sitesGridPass3Steps = new Map([
     ['Open a row menu.', sitesControl('[data-testid="site-list-button-open-actions"]', { firstVisible: true })]
   ]);
+  // Pass 3 full-screen Sites Grid: row 1 menu (first visible row) and two Show/Hide Columns checkboxes (probed at 1536x730).
+  const sitesGridPass3FsSteps = new Map([
+    ['Open Quick Actions for row 1.', sitesControl('[data-testid="site-list-button-open-actions"]', { firstVisible: true })],
+    ['Select Photo.', sitesControl('[data-testid="menu-columns-column-checkbox-photo"]')],
+    ['Select Select All.', sitesControl('[data-testid="menu-columns-select-all-checkbox"]')]
+  ]);
   // Pass 2c Sites Grid hints (route-scoped, SITE-AUTO- only; selectors from the offline DOM probe, no record ids).
   const sitesPass2cSteps = new Map([
     ['Click the Create button.', sitesControl('[data-testid="site-list-button-add-site-mini"]')],
@@ -1618,6 +1624,8 @@
     if (sitesPass2cStep) return sitesPass2cStep;
     const sitesGridPass3Step = item?.id?.startsWith('SITE-AUTO-') && sitesGridPass3Steps.get(instruction);
     if (sitesGridPass3Step) return sitesGridPass3Step;
+    const sitesGridPass3FsStep = item?.id?.startsWith('SITE-AUTO-') && sitesGridPass3FsSteps.get(instruction);
+    if (sitesGridPass3FsStep) return sitesGridPass3FsStep;
     const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') &&
       (instruction !== 'Open Device Filters' || item.id === 'EXPORT-PROJECT-DATA-AUTO-015') && exportProjectDataSteps.get(instruction);
     if (exportProjectDataStep) return exportProjectDataStep;
