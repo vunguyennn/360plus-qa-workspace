@@ -1361,11 +1361,18 @@
     ['Open Filters.', { path: '/aware/sites/site/:id/devices', visibleOnly: true, targets: [{ selector: '[data-testid="aware-device-list-filter-toggle-button"]' }] }]
   ]);
 
+  const wsGeneralDevicesPass2Steps = new Map([
+    ['Click "Devices" to expand the panel.', { path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector: '[data-testid="workspace-settings-general-devices-panel"] mat-expansion-panel-header' }] }],
+    ['Open the "New Device" menu.', { visibleOnly: true, targets: [{ selector: '[data-testid="aware-device-list-create-device-menu-button"]', within: /^\/aware\/(?:manage\/devices|(?:sites\/site|teams\/team|subsites\/subsite|projects\/project)\/\d+\/devices)\/?$/ }] }]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const wsGeneralDevicesPass2Step = item?.id?.startsWith('TC-DEVSET-') && wsGeneralDevicesPass2Steps.get(instruction);
+    if (wsGeneralDevicesPass2Step) return wsGeneralDevicesPass2Step;
     const anzctcIconStep = item?.id?.startsWith('ANZCTC-ICONS-AUTO-') && anzctcIconSteps.get(instruction);
     if (anzctcIconStep) return anzctcIconStep;
     const kmlStep = item?.id?.startsWith('TC-KML-') && kmlNetworkLinksSteps.get(instruction);
