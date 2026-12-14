@@ -974,6 +974,22 @@
       targets: [{ selector: 'button[data-testid="broadcast-list-new-button"]' }] }]
   ]);
 
+  // Additional single controls measured for the Broadcast Settings workbook.
+  const broadcastSettingsPass2Steps = new Map([
+    ['Open Settings > Templates > Broadcasts and wait for the grid to load', {
+      path: '/aware/workspace-settings/templates', visibleOnly: true,
+      targets: [{ selector: '[data-testid="workspace-settings-templates-broadcasts-link"]' }]
+    }],
+    ['Open Settings > Customize > Recipient Lists and wait for the grid to load', {
+      path: '/aware/workspace-settings/customize', visibleOnly: true,
+      targets: [{ selector: '[data-testid="workspace-settings-customize-customize-recipient-lists-link"]' }]
+    }],
+    ['Open Response Mode', broadcastSettingsControl('[data-testid="settings-broadcast-event-dialog-details-response-mode-select"]')],
+    ['Open Recipient List', broadcastSettingsControl('[data-testid="settings-broadcast-event-template-recipients-search-input"]')],
+    ['Open New', { path: '/aware/workspace-settings/customize-recipient-lists', visibleOnly: true,
+      targets: [{ selector: '[data-testid="recipient-list-new-button"]' }] }]
+  ]);
+
   // Reports & Analytics controls observed in findings.md.
   const reportsAnalyticsSteps = new Map([
     ['Open Reports & Analytics', { visibleOnly: true, targets: [{
@@ -1646,6 +1662,8 @@
     const broadcastSettingsStep = item?.id?.startsWith('BROADCAST-SETTINGS-AUTO-') &&
       !(item.id === 'BROADCAST-SETTINGS-AUTO-172' && instruction === 'Open Filter') && broadcastSettingsSteps.get(instruction);
     if (broadcastSettingsStep) return broadcastSettingsStep;
+    const broadcastSettingsPass2Step = item?.id?.startsWith('BROADCAST-SETTINGS-AUTO-') && broadcastSettingsPass2Steps.get(instruction);
+    if (broadcastSettingsPass2Step) return broadcastSettingsPass2Step;
     const projectWorkbookStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectWorkbookSteps.get(instruction);
     if (projectWorkbookStep) return projectWorkbookStep;
     const projectsPass2cStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectsPass2cSteps.get(instruction);
