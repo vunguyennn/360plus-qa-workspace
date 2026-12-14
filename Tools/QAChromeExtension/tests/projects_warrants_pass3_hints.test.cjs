@@ -83,36 +83,8 @@ test('unreachable candidates and manual actions remain without hints', () => {
   const { forStep } = loadGuidedSteps();
   const cases = [
   [
-    "PROJECTS-TABS-AUTO-009",
-    "Open Workspace Settings > General"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-010",
-    "Open Settings > General > Date & Time"
-  ],
-  [
     "PROJECTS-TABS-AUTO-019",
     "Open Manage > Devices > DEV_2 > Device Details"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-023",
-    "Open Workspace Settings > Templates > File Templates"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-024",
-    "Open Workspace Settings > Templates > File Templates"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-025",
-    "Open Workspace Settings > Templates > File Templates"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-026",
-    "Open Workspace Settings > Templates > File Templates"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-027",
-    "Open Settings > Templates"
   ],
   [
     "PROJECTS-TABS-AUTO-028",
@@ -143,10 +115,6 @@ test('unreachable candidates and manual actions remain without hints', () => {
     "Open an instance"
   ],
   [
-    "PROJECTS-TABS-AUTO-040",
-    "Open Workspace Settings > Tags > File Tags"
-  ],
-  [
     "PROJECTS-TABS-AUTO-041",
     "Open Spaces > Projects > AI_QA_TEST project > Files"
   ],
@@ -173,14 +141,6 @@ test('unreachable candidates and manual actions remain without hints', () => {
   [
     "PROJECTS-TABS-AUTO-057",
     "Open the new rule"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-060",
-    "Open Settings > Access Control > Customize Targets"
-  ],
-  [
-    "PROJECTS-TABS-AUTO-061",
-    "Open Settings > Forms > Target Details"
   ],
   [
     "PROJECTS-TABS-AUTO-063",

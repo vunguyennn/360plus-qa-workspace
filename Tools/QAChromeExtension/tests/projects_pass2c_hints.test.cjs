@@ -41,11 +41,9 @@ test('project Warrants and Targets sidebar links resolve inside any project and 
 test('Files navigation, Settings steps and unprobed controls stay manual', () => {
   const manual = [
     'Open Spaces > Projects > AI_QA_TEST project > Files',
-    'Open Workspace Settings > General', 'Open Settings > General > Date & Time', 'Open Settings > Templates',
-    'Open Workspace Settings > Templates > File Templates', 'New File Template', 'Preview',
-    'Open Workspace Settings > Tags > File Tags', 'More menu or toolbar > Tags', 'Add from Collects',
-    'Upload New Collect', 'New POI proximity rule', 'Open Proximity Radius', 'Open Replicate Rule',
-    'Open Settings > Access Control > Customize Targets', 'Open Settings > Forms > Target Details'
+    'New File Template', 'Preview',
+    'More menu or toolbar > Tags', 'Add from Collects',
+    'Upload New Collect', 'New POI proximity rule', 'Open Proximity Radius', 'Open Replicate Rule'
   ];
   for (const text of manual) {
     assert.equal(forStep({ id: 'PROJECTS-TABS-AUTO-001', steps: [text] }, 0), undefined, text);

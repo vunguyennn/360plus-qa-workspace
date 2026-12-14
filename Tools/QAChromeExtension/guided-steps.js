@@ -1001,6 +1001,50 @@
     ['Open Spaces > Projects > AI_QA_TEST project > Targets', projectPass2cNav('targets')]
   ]);
 
+  // Projects pass 4 fs: Workspace Settings navigation and panel hints from findings.md (1536x730).
+  const settingsDropdown = 'div[data-testid="sidebar-item-dropdown-_aware_workspace-settings"]';
+  const projectsPass4FsNav = (linkId, destination) => ({ visibleOnly: true, targets: [
+    { selector: `a[data-testid="${linkId}"]`, within: awarePath, outside: destination },
+    { selector: settingsDropdown, within: awarePath, outside: destination }
+  ] });
+  const projectsPass4FsSteps = new Map([
+    ['Open Workspace Settings > General', projectsPass4FsNav(
+      'sidebar-item-link-_aware_workspace-settings_general',
+      /^\/aware\/workspace-settings\/general\/?$/
+    )],
+    ['Open Settings > General > Date & Time', { visibleOnly: true, targets: [
+      { selector: 'mat-expansion-panel[data-testid="workspace-settings-general-date-time-panel"] mat-expansion-panel-header', within: /^\/aware\/workspace-settings\/general\/?$/ },
+      { selector: 'a[data-testid="sidebar-item-link-_aware_workspace-settings_general"]', within: awarePath, outside: /^\/aware\/workspace-settings\/general\/?$/ },
+      { selector: settingsDropdown, within: awarePath, outside: /^\/aware\/workspace-settings\/general\/?$/ }
+    ] }],
+    ['Open Workspace Settings > Templates > File Templates', { visibleOnly: true, targets: [
+      { selector: 'a[data-testid="workspace-settings-templates-file-templates-link"]', within: /^\/aware\/workspace-settings\/templates\/?$/ },
+      { selector: 'a[data-testid="sidebar-item-link-_aware_workspace-settings_templates"]', within: awarePath, outside: /^\/aware\/workspace-settings\/templates(?:\/|$)/ },
+      { selector: settingsDropdown, within: awarePath, outside: /^\/aware\/workspace-settings\/templates\/file-templates\/?$/ }
+    ] }],
+    ['Open Settings > Templates', projectsPass4FsNav(
+      'sidebar-item-link-_aware_workspace-settings_templates',
+      /^\/aware\/workspace-settings\/templates(?:\/|$)/
+    )],
+    ['Open Workspace Settings > Tags > File Tags', { visibleOnly: true, targets: [
+      { selector: 'a[data-testid="workspace-settings-tags-file-tags-link"]', within: /^\/aware\/workspace-settings\/tags\/?$/ },
+      { selector: 'a[data-testid="sidebar-item-link-_aware_workspace-settings_tags"]', within: awarePath, outside: /^\/aware\/workspace-settings\/(?:tags|file-tags)(?:\/|$)/ },
+      { selector: settingsDropdown, within: awarePath, outside: /^\/aware\/workspace-settings\/file-tags\/?$/ }
+    ] }],
+    ['Open Settings > Access Control > Customize Targets', { visibleOnly: true, targets: [
+      { selector: 'mat-expansion-panel[data-testid="workspace-settings-project-management-targets-panel"]', within: /^\/aware\/workspace-settings\/project-management\/?$/ },
+      { selector: 'a[data-testid="workspace-settings-security-policies-access-control-link"]', within: /^\/aware\/workspace-settings\/security-policies\/?$/ },
+      { selector: 'a[data-testid="sidebar-item-link-_aware_workspace-settings_security-policies"]', within: awarePath, outside: /^\/aware\/workspace-settings\/(?:security-policies|project-management)(?:\/|$)/ },
+      { selector: settingsDropdown, within: awarePath, outside: /^\/aware\/workspace-settings\/project-management\/?$/ }
+    ] }],
+    ['Open Settings > Forms > Target Details', { visibleOnly: true, targets: [
+      { selector: 'mat-expansion-panel[data-testid="workspace-settings-customize-forms-target-panel"]', within: /^\/aware\/workspace-settings\/customize-forms\/?$/ },
+      { selector: 'a[data-testid="workspace-settings-customize-forms-link"]', within: /^\/aware\/workspace-settings\/customize\/?$/ },
+      { selector: 'a[data-testid="sidebar-item-link-_aware_workspace-settings_customize"]', within: awarePath, outside: /^\/aware\/workspace-settings\/(?:customize|customize-forms)(?:\/|$)/ },
+      { selector: settingsDropdown, within: awarePath, outside: /^\/aware\/workspace-settings\/customize-forms\/?$/ }
+    ] }]
+  ]);
+
   // Subsite grid targets observed in findings.md; scoped to this workbook.
   const subsiteGridControl = selector => ({ path: '/aware/manage/subsites', visibleOnly: true, targets: [{ selector }] });
   const subsiteGridNavigation = { visibleOnly: true, targets: [{
@@ -1564,6 +1608,8 @@
     if (projectWorkbookStep) return projectWorkbookStep;
     const projectsPass2cStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectsPass2cSteps.get(instruction);
     if (projectsPass2cStep) return projectsPass2cStep;
+    const projectsPass4FsStep = item?.id?.startsWith('PROJECTS-TABS-AUTO-') && projectsPass4FsSteps.get(instruction);
+    if (projectsPass4FsStep) return projectsPass4FsStep;
     if (item?.id === 'INTERACTIVE-DASHBOARDS-AUTO-097' && instruction === 'Open a Saved View') return {
       path: '/aware/projects/project/:id/dashboards/dashboard/:id/interactive-dashboard', visibleOnly: true,
       targets: [{ selector: '[data-testid^="interactive-dashboard-saved-view-option-"]', exactName: 'Default' }]
