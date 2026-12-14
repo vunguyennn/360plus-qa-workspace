@@ -743,6 +743,8 @@ test('the popup combines priority and text filters without losing selected cases
   let started;
   let resumed;
   let continued;
+  let reportRequest;
+  let failReport = false;
   let closed = false;
   const preferences = {};
   const active = { id: 'old', workbook: 'old.xlsx', index: 0, cases: [fixture[0]], evidence: [], results: [] };
@@ -757,6 +759,10 @@ test('the popup combines priority and text filters without losing selected cases
     },
     runtime: { sendMessage: async message => {
       if (message.type === 'get-run') return { value: currentRun };
+      if (message.type === 'open-report') {
+        reportRequest = message;
+        return failReport ? { error: 'Complete the run before opening its report.' } : { value: true };
+      }
       if (message.type === 'get-previous-runs') return { value: history };
       if (message.type === 'get-library') return { value: [] };
       if (message.type === 'save-workbook') return { value: message.book };
@@ -785,6 +791,7 @@ test('the popup combines priority and text filters without losing selected cases
   await openPopup();
   assert.equal(get('start').disabled, true);
   assert.equal(get('home-detail').textContent, 'QA-001');
+  assert.equal(reportRequest, undefined);
   assert.equal(get('continue').hidden, false);
   assert.equal(get('import').hidden, true);
   await get('continue').events.click();
@@ -865,6 +872,27 @@ test('the popup combines priority and text filters without losing selected cases
   assert.equal(resumed.expectedRunId, null);
   assert.equal(continued.runId, active.id);
   assert.equal(closed, true);
+  assert.equal(reportRequest, undefined);
+
+  elements.clear();
+  closed = false;
+  currentRun = { ...active, id: 'completed-on-this-tab', index: 1, workbook: 'Finished.xlsx',
+    results: [{ caseId: fixture[0].id, status: 'PASS' }] };
+  await openPopup();
+  assert.deepEqual({ ...reportRequest }, { type: 'open-report', tabId: 3, runId: 'completed-on-this-tab', partial: false });
+  assert.equal(closed, true);
+
+  elements.clear();
+  closed = false;
+  failReport = true;
+  preferences['runner-language'] = 'en';
+  await openPopup();
+  assert.equal(closed, false);
+  assert.equal(get('home-title').textContent, 'Run complete');
+  assert.equal(get('home-detail').textContent, 'Finished.xlsx');
+  assert.equal(get('continue').hidden, true);
+  assert.equal(get('open-report').hidden, false);
+  assert.notEqual(get('message').textContent, '');
 });
 
 test('header bounds use the observed clock position and fall back safely', () => {

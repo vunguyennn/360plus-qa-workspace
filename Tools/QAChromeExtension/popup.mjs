@@ -29,7 +29,8 @@ let guidance;
 let workbookGuidance;
 let guidanceCoverage;
 const activeCase = () => run?.cases[run.index];
-const recoverable = () => previous.find(item => item.activeCaseId);
+const completedRun = () => Boolean(run?.cases.length && run.index === run.cases.length && run.results.length === run.cases.length);
+const recoverable = () => completedRun() ? undefined : previous.find(item => item.activeCaseId);
 
 function showStatus(message, fields) {
   statusText = () => message ? t(message, fields) : '';
@@ -186,6 +187,7 @@ function savedCount(saved, total) {
 
 function showHome() {
   const active = activeCase();
+  const complete = completedRun();
   const restore = !active && recoverable();
   get('home').hidden = !runLoaded || importing || libraryOpen;
   get('library').hidden = !runLoaded || !libraryOpen;
@@ -195,12 +197,12 @@ function showHome() {
   get('runner-footer').hidden = importing || libraryOpen;
   get('active-label').hidden = !active && !restore;
   get('active-label').textContent = t(active ? 'Active run' : 'Saved run');
-  get('home-title').textContent = active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
-  get('home-detail').textContent = active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook or choose a saved one. Select your test cases, then run them on the 360 Plus site.');
-  get('home-progress').hidden = !active && !restore;
-  if (active || restore) {
-    const total = active ? run.cases.length : restore.total;
-    const saved = active ? run.results.length : restore.saved;
+  get('home-title').textContent = complete ? t('Run complete') : active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
+  get('home-detail').textContent = complete ? run.workbook : active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook or choose a saved one. Select your test cases, then run them on the 360 Plus site.');
+  get('home-progress').hidden = !active && !restore && !complete;
+  if (active || restore || complete) {
+    const total = active || complete ? run.cases.length : restore.total;
+    const saved = active || complete ? run.results.length : restore.saved;
     get('run-progress').max = total;
     get('run-progress').value = saved;
     get('saved-count').textContent = savedCount(saved, total);
@@ -546,8 +548,13 @@ async function changeRun(type, fields) {
 }
 
 async function openReport(runId, partial = false) {
-  try { await request('open-report', { runId, partial }); }
-  catch (error) { showError(error); }
+  try {
+    if (await request('open-report', { runId, partial }) !== true) throw new Error('The report is unavailable. Try opening it again.');
+    return true;
+  } catch (error) {
+    showError(error);
+    return false;
+  }
 }
 
 get('open-report').addEventListener('click', () => openReport(run?.id, Boolean(activeCase())));
@@ -720,20 +727,27 @@ languageSelect.disabled = false;
 commands = await chrome.commands.getAll().catch(() => []);
 showShortcuts();
 try {
-  const [[currentRun, check, history], books] = await Promise.all([onQaSite ?
-    Promise.all([request('get-run'), request('get-capture-check'), request('get-previous-runs')]) : Promise.resolve([null, null, []]),
-    request('get-library')]);
-  library = books ?? [];
-  run = currentRun;
-  previous = history;
-  runLoaded = true;
-  if (check) {
-    const details = get('capture-check');
-    details.hidden = false;
-    evidenceReview(check, details, true);
+  run = onQaSite ? await request('get-run') : null;
+  const openCompletedReport = completedRun();
+  if (openCompletedReport && await openReport(run.id)) {
+    window.close();
+  } else {
+    const [check, history, books] = await Promise.all([
+      onQaSite ? request('get-capture-check') : null,
+      onQaSite ? request('get-previous-runs') : [],
+      request('get-library')
+    ]);
+    library = books ?? [];
+    previous = history;
+    runLoaded = true;
+    if (check) {
+      const details = get('capture-check');
+      details.hidden = false;
+      evidenceReview(check, details, true);
+    }
+    showRun();
+    showLibrary();
+    if (!openCompletedReport) showStatus('');
   }
-  showRun();
-  showLibrary();
-  showStatus('');
 }
 catch (error) { showError(error); }
