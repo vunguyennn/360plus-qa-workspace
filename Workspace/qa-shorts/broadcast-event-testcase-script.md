@@ -200,118 +200,106 @@ Vậy nếu ngay từ đầu, yêu cầu chỉ ghi tên một nút mà chưa nó
 
 # Phần 2 — Xây dựng test case Broadcast Event với AI
 
-## Mở đầu — Bấm Make a Copy thì chuyện gì xảy ra?
+## Mở đầu — QA bắt đầu từ đâu?
 
 **Lời dẫn**
 
-Vẫn là Broadcast Event. Task mới ghi một dòng: “Copy a Broadcast”. Trong Quick Actions, nút đó có tên Make a Copy.
+Vẫn ở Broadcast Event, QA mở Project trong ChatGPT. Project có quy chuẩn viết test case của team, Spec Pack và workbook đang dùng.
 
 *[Nghỉ 1 giây]*
 
-Giả sử bạn mở event “Diễn tập ca sáng” và bấm nút này.
+QA có hai việc cần bổ sung vào workbook. Một việc liên quan đến bản sao của event. Việc còn lại nằm ngay trên form tạo event, ở mục chọn kênh gửi.
 
-*[Nghỉ 1 giây]*
+*Hình ảnh và nhịp dựng. Mở một workbook và hiện hai dòng cần bổ sung, “Make a Copy” và “Delivery channels”. Sau một nhịp, mở dòng Make a Copy. Giữ cùng workbook xuyên suốt phần 2.*
 
-Bản Draft mới đã được tạo ngay lúc bấm? Hay hệ thống mới mở form, rồi chờ bạn bấm Save as Draft?
-
-*Hình ảnh và nhịp dựng. Hiện cú bấm Make a Copy và giữ nguyên khung form. Đặt hai khả năng cạnh nhau. Dừng 2 giây sau câu hỏi và chuyển sang workbook khi chưa hiện câu trả lời.*
-
-## Đối chiếu Spec Pack với bộ case hiện có
+## Ví dụ 1 — Bấm Make a Copy thì bản sao được tạo lúc nào?
 
 **Lời dẫn**
 
-QA mở Project trong ChatGPT. Trong đó có quy chuẩn viết test case của team, Spec Pack của Broadcast Event và các case cũ.
+Task ghi một dòng: “Copy a Broadcast”. Trên danh sách, bạn mở Quick Actions của event “Diễn tập ca sáng” rồi bấm Make a Copy.
 
 *[Nghỉ 1 giây]*
 
-Case cũ kiểm tra một việc: bấm Make a Copy thì form chỉnh sửa mở ra.
+Form chỉnh sửa mở ra. Theo bạn, bản Draft đã được tạo ngay lúc bấm? Hay phải đến khi bấm Save as Draft thì bản sao mới xuất hiện?
 
 *[Nghỉ 1 giây]*
 
-Nhìn thấy form rồi. Bây giờ cần kiểm tra thêm một việc: trước khi bấm Save as Draft, danh sách đã có một bản Draft mới với ID riêng chưa? AI giữ bước kiểm tra form và ghi câu hỏi còn thiếu để QA làm rõ.
+AI xem case cũ và thấy case đó dừng ở bước kiểm tra form mở. QA hỏi BA thêm một điểm cụ thể. “Trước khi bấm Save as Draft, danh sách đã có bản sao với ID riêng chưa?”
 
-*Hình ảnh và nhịp dựng. Hiện dòng case cũ. Tô sáng “Form chỉnh sửa mở”, rồi chuyển xuống ô Expected Result của bước kiểm tra bản ghi mới. Dừng 1 giây ở ô đang chờ xác nhận.*
+*[Nghỉ 1 giây]*
 
-## Làm rõ kỳ vọng với BA
+Trong ví dụ này, BA xác nhận bản sao được tạo ngay. Bản mới có ID riêng, ở trạng thái Draft và mở ở bước Details. Event gốc giữ nguyên. QA lưu câu trả lời làm căn cứ cho test case. Những câu hỏi về các trường được sao chép có thể được ghi riêng.
+
+*Hình ảnh và nhịp dựng. Hiện form vừa mở và hai khả năng. Giữ câu hỏi 2 giây trước khi hiện case cũ. Khi đến lời BA, hiện lần lượt “Draft mới”, “ID riêng” và “Details”. Gắn nhãn “Xác nhận minh họa”.*
+
+## Ví dụ 1 — Đưa câu trả lời vào workbook
 
 **Lời dẫn**
 
-AI soạn trước các bước. Ghi ID và trạng thái của event gốc. Bấm Make a Copy một lần. Dừng trước Save as Draft.
+Ở case kiểm tra bản sao, QA ghi ID của event gốc rồi bấm Make a Copy một lần. Dừng trước Save as Draft. Mở danh sách ở tab khác và kiểm tra có đúng một Draft mới với ID riêng.
 
 *[Nghỉ 1 giây]*
 
-QA hỏi BA: “Ngay lúc đó, bản sao đã có ID riêng chưa? Nếu có, nó ở trạng thái nào và form nào sẽ mở?”
+Hai event có thể trùng tiêu đề, nên QA dùng ID để phân biệt. Có thể tải lại danh sách ở tab kiểm tra để xác nhận bản Draft đã được lưu. Ảnh bằng chứng cần cho thấy bản sao đã có trước bước Save as Draft.
 
 *[Nghỉ 1 giây]*
 
-Trong tình huống minh họa này, BA xác nhận: bản Draft mới được tạo ngay, có ID riêng và mở ở bước Details. Event gốc giữ nguyên.
+QA viết một case riêng để mở lại bản gốc và đối chiếu tiêu đề, trạng thái với dữ liệu ban đầu. Mỗi case dùng một event mẫu riêng.
 
 *[Nghỉ 1 giây]*
 
-QA lưu câu trả lời làm căn cứ cho test case. Nếu còn câu hỏi về những trường nào được sao chép, QA ghi riêng để xác nhận sau.
-
-*Hình ảnh và nhịp dựng. Hiện câu hỏi, dừng 2 giây rồi mới hiện câu trả lời với nhãn “Xác nhận minh họa”. Lần lượt hiện “Draft mới”, “ID riêng” và “Details”.*
-
-## Hoàn thiện test case và bàn giao
-
-**Lời dẫn**
-
-QA viết hai case riêng. Case đầu kiểm tra bản sao. Sau một lần bấm Make a Copy, form Details mở ra. Trước khi bấm Save as Draft, mở danh sách ở tab khác và kiểm tra có đúng một Draft mới với ID riêng.
+Nếu bản sao chỉ xuất hiện sau khi bấm Save as Draft, QA ghi Fail ở bước kiểm tra trước khi lưu. Ảnh chụp ở cả hai mốc giúp người review thấy chính xác bản sao xuất hiện lúc nào.
 
 *[Nghỉ 1 giây]*
 
-Nếu hai event trùng tiêu đề, dùng ID để phân biệt. Có thể tải lại danh sách ở tab kiểm tra để xác nhận bản Draft đã được lưu. Ảnh bằng chứng cần thể hiện ID mới và mốc trước bước Save as Draft.
+QA vừa đưa một yêu cầu thành bước có thể kiểm tra trên màn hình. Trong cùng workbook còn dòng kênh gửi. Lần này, hãy nhìn vào form và để ý xem sau một thao tác, người dùng còn đi tiếp được không.
 
-*[Nghỉ 1 giây]*
-
-Case thứ hai kiểm tra bản gốc. Mở lại bằng ID ban đầu, rồi so tiêu đề và trạng thái với dữ liệu đã ghi trước khi sao chép. Mỗi case dùng một event mẫu riêng.
-
-*[Nghỉ 1 giây]*
-
-Giả sử QA chỉ tìm thấy bản Draft sau khi bấm Save as Draft. Kết quả mong đợi là bản sao đã tồn tại ngay sau Make a Copy. Kết quả thực tế là nó chỉ xuất hiện sau bước lưu. QA lưu ảnh ở cả hai mốc để người review đối chiếu.
-
-*[Nghỉ 1 giây]*
-
-Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu, điểm dừng của từng bước, kết quả mong đợi và nguồn xác nhận của BA.
-
-*Hình ảnh và nhịp dựng. Chia đôi trình duyệt. Một bên giữ form Details trước bước lưu, bên kia mở danh sách và làm nổi bật hai ID. Giữ hình 2 giây trước khi hiện hai dòng test case. Trong cảnh Fail minh họa, hiện Expected trước, nghỉ 1 giây rồi mới hiện Actual.*
+*Hình ảnh và nhịp dựng. Giữ form Details và danh sách cạnh nhau để người xem so hai ID. Trong cảnh Fail minh họa, hiện Expected trước, nghỉ 1 giây rồi hiện Actual. Sau đó trở lại đúng workbook, chọn dòng Delivery channels và mở form ở bước Details.*
 
 ## Ví dụ 2 — Tắt hết kênh gửi thì có đi tiếp được không?
 
 **Lời dẫn**
 
-Giờ thử một tình huống khác. Bạn đang tạo Broadcast Event và đã điền đủ thông tin bắt buộc. Trong mục Send alerts via, bạn tắt hết các kênh gửi.
+Bạn đang tạo Broadcast Event và đã điền đủ thông tin bắt buộc. Trong mục Send alerts via, bạn tắt hết các kênh gửi.
 
 *[Nghỉ 1 giây]*
 
-Theo bạn, lúc này form chỉ cần hiện cảnh báo, hay còn phải chặn không cho sang bước tiếp theo?
+Lúc này, form chỉ cần hiện cảnh báo, hay còn phải chặn không cho sang bước tiếp theo?
 
 *[Nghỉ 1 giây]*
 
-AI tra Spec Pack. Quy tắc yêu cầu hiện dòng “Enable at least one delivery channel.” ngay dưới nhóm kênh gửi. Nút Next phải bị vô hiệu hóa. Nếu người dùng bấm thẳng vào tab của bước sau, form vẫn phải ở Details.
+AI tìm thấy quy tắc trong Spec Pack. Form phải hiện dòng “Enable at least one delivery channel.” ngay dưới nhóm kênh gửi. Nút Next phải bị vô hiệu hóa. Nếu bấm thẳng vào tab của bước sau, form vẫn phải ở Details.
 
 *[Nghỉ 1 giây]*
 
-AI viết case để kiểm tra lần lượt ba điểm đó. Sau đó, bật lại một kênh, chẳng hạn Email. Khi các trường bắt buộc đều hợp lệ, cảnh báo phải biến mất và nút Next phải dùng được trở lại.
+QA ghi ba điểm đó vào case. Rồi bật lại một kênh, chẳng hạn Email. Khi các trường bắt buộc đều hợp lệ, cảnh báo phải biến mất và nút Next phải dùng được trở lại.
 
 *[Nghỉ 1 giây]*
 
-Ví dụ, nếu cảnh báo hiện đúng mà bấm tab vẫn sang được bước tiếp theo, QA ghi Fail ở bước kiểm tra tab. Báo cáo sẽ cho thấy chính xác người dùng đã đi tiếp bằng cách nào.
+Nếu cảnh báo hiện đúng mà bấm tab vẫn sang được bước tiếp theo, QA ghi Fail ngay ở bước kiểm tra tab. Báo cáo sẽ cho thấy người dùng đã đi tiếp bằng cách nào.
 
-*Hình ảnh và nhịp dựng. Cho thấy các kênh lần lượt tắt, rồi dừng 2 giây ở câu hỏi trước khi hiện cảnh báo. Trong cảnh kết quả mong đợi, phóng vào cảnh báo, nút Next và tab bước sau theo từng nhịp. Sau đó bật lại Email và giữ hình để người xem thấy nút Next hoạt động trở lại. Chiếu tình huống bấm tab vượt qua ở một khung riêng có nhãn “Fail minh họa”.*
+*Hình ảnh và nhịp dựng. Tắt các kênh, dừng 2 giây ở câu hỏi rồi mới hiện cảnh báo. Phóng lần lượt vào cảnh báo, nút Next và tab bước sau. Bật lại Email và giữ hình khi nút Next hoạt động trở lại. Hiện tình huống bấm tab đi tiếp trong khung riêng có nhãn “Fail minh họa”, rồi quay về dòng case trong workbook.*
+
+## Bàn giao bộ case cho team automation
+
+**Lời dẫn**
+
+Giờ QA xem lại cả hai nhóm case trong cùng workbook. Với Make a Copy, người chạy cần kiểm tra đúng ID và đúng thời điểm. Với kênh gửi, người chạy cần kiểm tra cả nút Next lẫn tab của bước sau.
+
+*[Nghỉ 1 giây]*
+
+Trước khi bàn giao, QA rà dữ liệu, các bước, kết quả mong đợi, bằng chứng cần giữ và nguồn của từng kỳ vọng. Case sao chép dẫn tới xác nhận của BA. Case kênh gửi dẫn tới quy tắc trong Spec Pack.
+
+*Hình ảnh và nhịp dựng. Hiện hai nhóm case cạnh nhau. Tô sáng Steps, Expected Result và nguồn của từng nhóm. Giữ workbook 2 giây trước khi chuyển sang lời kết.*
 
 ## Lời kết — Từ yêu cầu đến bằng chứng
 
 **Lời dẫn**
 
-Phần một cho thấy Codex chạy test trên trình duyệt và đưa kết quả về cho QA kiểm tra.
+Ở phần hai, QA và AI đã biến yêu cầu thành những bước có thể kiểm tra. Khi chạy các bước đó trên trình duyệt như ở phần một, report cho QA biết chính xác kết quả lệch ở đâu.
 
 *[Nghỉ 1 giây]*
 
-Ở phần hai, case Make a Copy kiểm tra thời điểm tạo bản sao. Case kênh gửi kiểm tra form báo lỗi và chặn đi tiếp thế nào. Cả hai đều ghi rõ phải quan sát gì, ở bước nào và dùng bằng chứng nào để kết luận.
+Khi có thay đổi ở release sau, team có thể mở lại cùng workbook, xem nguồn của kỳ vọng và chọn case cần chạy lại.
 
-*[Nghỉ 1 giây]*
-
-Khi yêu cầu thay đổi ở release sau, team có thể mở lại workbook, xem nguồn của kỳ vọng và chọn case cần chạy lại.
-
-*Hình ảnh và nhịp dựng. Hiện cạnh nhau report của phần một và workbook có hai ví dụ Make a Copy và kênh gửi. Giữ dòng “Yêu cầu → Expected Result → Actual Result → Kết luận QA” trong 2 giây sau câu cuối.*
+*Hình ảnh và nhịp dựng. Đặt workbook của phần hai cạnh report của phần một. Giữ hình 2 giây ở dòng được nối từ bước kiểm tra đến kết quả thực tế.*
