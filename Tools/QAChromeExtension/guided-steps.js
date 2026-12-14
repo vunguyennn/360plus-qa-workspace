@@ -734,6 +734,17 @@
   ]);
   const teamWatchAppName = teamPass2Control('devices', 'mat-dialog-container mat-select[formcontrolname="phoneAppInvite"]');
 
+  // Populated Team Details: controls observed on the Devices route.
+  const teamPopulatedSteps = new Map([
+    ...[
+      ['Open the Unshare dialog.', 'aware-device-list-un-share-device-or-map-button'],
+      ['Open Unshare.', 'aware-device-list-un-share-device-or-map-button'],
+      ['Open the Delivery Method dropdown.', 'delivery-method-select'],
+      ['Open Maintain Connection.', 'forward-maintain-connection-select'],
+      ['Open Encryption.', 'forward-encryption-select']
+    ].map(([text, id]) => [text, teamPass2Control('devices', '[data-testid="' + id + '"]')])
+  ]);
+
   // Team Details pass 4 (probed at 1536x728, team 00sv): the Overview tab link; its test id differs per tab (Devices and Projects use their own list ids).
   const teamPass4Steps = new Map([
     ['Select the Overview tab.', { visibleOnly: true, targets: ['teams-team-detail-tab-link', 'aware-device-list-tab-link', 'project-list-tab'].map(id => ({
@@ -1572,6 +1583,13 @@
     if (teamDeepStep) return teamDeepStep;
     const teamPass3Step = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamPass3Steps.get(instruction);
     if (teamPass3Step) return teamPass3Step;
+    const teamPopulatedCases = {
+      'Open the Unshare dialog.': ['583', '584', '585'], 'Open Unshare.': ['586', '587'],
+      'Open the Delivery Method dropdown.': ['601'], 'Open Maintain Connection.': ['634', '635'],
+      'Open Encryption.': ['636', '637', '638']
+    };
+    const teamPopulatedStep = teamPopulatedCases[instruction]?.some(id => item?.id === 'TEAM-DETAILS-AUTO-' + id) && teamPopulatedSteps.get(instruction);
+    if (teamPopulatedStep) return teamPopulatedStep;
     const teamPass4Step = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamPass4Steps.get(instruction);
     if (teamPass4Step) return teamPass4Step;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
