@@ -158,6 +158,7 @@ Test case                  Status           Actual result or reason
 | RUN-REQ-09 · Configurable Guided Steps | The current workbook and JSON mapping paths cover the configurable guidance portion. Use the backlog for the remaining rollout and acceptance scope. |
 | RUN-REQ-10 · Azure DevOps repro draft | FAIL can be recorded and exported. A dedicated editable repro-draft action remains proposed. |
 | RUN-REQ-11 and RUN-REQ-12 | Both have implemented paths in the pinned source. Use their backlog acceptance criteria for execution verification. |
+| [RUN-REQ-13](REQUIREMENTS.md#run-req-13--resume-a-qa-runner-run-that-ended-early) | Proposed resume flow for early-ended runs. The pinned baseline ends those runs with report access only. |
 
 | Topic | Repository sources |
 | --- | --- |

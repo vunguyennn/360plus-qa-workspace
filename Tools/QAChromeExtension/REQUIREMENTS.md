@@ -91,6 +91,26 @@ This review used the extension source and existing test coverage. The workflow h
 7. **Handle retries and concurrent updates.** While finishing, prevent repeated submissions. If the run changed after the dialog opened, refresh the counts and ask the tester to confirm again. If saving fails, keep the run active with its existing results, draft, and evidence, show an error, and allow a retry. Retrying cannot duplicate case results. The **Ended early** state appears only after a successful save.
 8. **Keep regular completion available.** When the final selected case already has a saved result, the **Finish early** menu item is unavailable and the run uses its normal completion state.
 
+### RUN-REQ-13 · Resume a QA Runner run that ended early
+
+**Requirement**
+
+As a tester who ended a run early because time was limited, I want to resume that same run when I have more time so I can finish the remaining cases using the results and progress already recorded.
+
+**Scope**
+
+This proposal changes the resume restriction in RUN-REQ-12 criterion 6. Early finish still produces an **Ended early** report for review and export until the tester explicitly resumes the run. Resume applies to eligible runs that were already ended early before this feature was introduced.
+
+**Acceptance criteria**
+
+1. **Find the resume action.** For an **Ended early** run with cases automatically marked **Not tested** by early finish, show **Resume run** in the popup **Overview** for the displayed run and beside that run in **Workbook library → Run history**. Keep **View report** available while it is ended early. A normally completed run offers report access. Localize the new action for English and Vietnamese.
+2. **Resume the selected run.** On an eligible 360 Plus QA tab, **Resume run** reopens the same run and selected case queue. If a different run is active on that tab, use the existing pause confirmation and save its draft before switching. Cancelling the switch preserves both runs. Outside an eligible QA tab, guide the tester to open one.
+3. **Restore the stopping point.** Reopen the first case without a user-saved result at its saved step or result-entry position. Restore its draft status, observation, reason, linked bug ID where applicable, environment, build, guided steps, and evidence with its review state. If a saved stop position is unavailable but the first unfinished case can be identified, open it at step 1 and preserve all available draft data.
+4. **Reopen the remaining cases.** Clear only the outcomes automatically assigned by early finish. Preserve user-saved results and their metadata and evidence, including any manually saved `NOT TESTED` and its original reason. At **Case 3/94** with two saved results, resume at Case 003 and show **94 total · 2 saved · 92 remaining**, including the current case. Cases 004–094 stay in their original order after Case 003.
+5. **Update results and reporting.** After resume succeeds, display the run as **In progress** in the Runner, popup and history. When the tester opens or refreshes the report, show the remaining cases as pending and apply the existing in-progress report rules. Previously downloaded reports remain point-in-time snapshots.
+6. **Persist and protect the resume.** A refresh or Chrome restart after a successful resume restores the active run through the existing resume flow. Repeated requests must preserve saved results and create no duplicate run or case result. If resume fails or the stored early-finish outcomes cannot be safely distinguished from saved results, keep the run **Ended early**, preserve its data, and show an explanation.
+7. **Complete or finish early again.** After resuming, **Save and advance** records each newly completed case in the same run. Saving the last case produces the normal **Completed** state. If the tester ends the run early again, assign the early-finish disposition only to the cases still without a saved result. These cases remain eligible for another resume.
+
 ## Delivery order
 
 1. Start with RUN-REQ-06 and RUN-REQ-07 in separate increments. Pilot on one structured case with several expected checks and one unstructured case. Verify save, resume, review and offline export on a signed-in QA tab before release.
