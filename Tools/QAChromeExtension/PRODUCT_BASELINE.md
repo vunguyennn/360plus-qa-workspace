@@ -49,11 +49,10 @@ Every manually saved result requires a supported environment and a nonblank buil
 | PASS | Actual Result. Selecting PASS can copy Expected Result into an empty Actual Result and shows where it came from. The tester can edit it. |
 | FAIL | Actual Result and at least one attached screenshot that has not been excluded. Approval is checked separately for HTML export. |
 | NOT TESTED | Reason. |
-| BLOCKED | Reason. |
-| SKIPPED_ACTIVE_BUG | Reason and the numeric ID of the active Azure DevOps bug. |
-| NEEDS CLARIFICATION | Reason. |
 
-Draft status, observation, reason, bug ID, environment and build are saved during editing. **Draft saved** confirms persistence. **Save and advance** validates and saves once for the active case, then opens the next case or the completion summary. Only PASS and FAIL are executed verdicts.
+Historical dispositions appear as **NOT TESTED** in the Runner and reports. The recorded disposition, reason, and linked bug ID are still stored with the original result and available in the JSON export.
+
+Draft status, observation, reason, environment and build are saved during editing. **Draft saved** confirms persistence. **Save and advance** validates and saves once for the active case, then opens the next case or the completion summary. Only PASS and FAIL are executed verdicts.
 
 A screenshot records its case and step, capture time and fullscreen state. The capture flow temporarily hides Runner controls and guidance. Known credential screens block capture. The tester reviews screenshots for legibility and sensitive content. Screenshots start **Needs review**, then can be **Approved** or **Excluded**. The popup can save an approved image. Standalone capture is available through the shortcut when there is no active case.
 
@@ -78,7 +77,7 @@ The IDs in this table are baseline references. Existing backlog IDs are linked w
 | QA-RUN-B05 | Preserve run position, draft and evidence across pause, tab transfer and restart. | Pause with an unsaved observation, resume in another eligible tab, and verify the persisted state is restored. | Popup, Runner strip |
 | QA-RUN-B06 | Support manual step navigation and synchronize uniquely recognized app clicks. | Compare a recognized current click, a unique later click and an ambiguous click. Verify no verdict is saved by step movement. [RUN-REQ-11](REQUIREMENTS.md#run-req-11--synchronize-the-active-runner-step-with-clicks-on-the-qa-site) | Runner strip, guidance |
 | QA-RUN-B07 | Apply guidance precedence and preserve matched guidance in the run. | Give one step a worksheet and a JSON mapping. Confirm the JSON choice is used before and after resume. | Popup configuration, step guidance |
-| QA-RUN-B08 | Capture a draft and save a result only after verdict-specific and environment validation. | Save PASS with an observation, attempt FAIL without evidence, and try a skipped case with a missing bug ID. | Result panel |
+| QA-RUN-B08 | Capture a draft and save a result only after verdict-specific and environment validation. | Save PASS with an observation, attempt FAIL without evidence, and attempt NOT TESTED without a reason. | Result panel |
 | QA-RUN-B09 | Record clean and annotated evidence, tie it to the correct step and support review. | Capture at a known step, approve one image, exclude another, and inspect the case and step associations. | Result panel, annotation editor, evidence views |
 | QA-RUN-B10 | Complete the run normally after saving its final case. | Save the final selected case and reopen the completion summary from the Runner. | Runner results, report |
 | QA-RUN-B11 | End a run early after explicit confirmation and retain valid results and unfinished-case context. | At Case 3/94 with two saved results, cancel once, reopen and confirm. Check 94 rows, 2 saved, 92 marked Not tested, draft attribution and no resume action. [RUN-REQ-12](REQUIREMENTS.md#run-req-12--finish-a-qa-runner-run-early) | More QA actions, confirmation, results, library |
@@ -116,14 +115,14 @@ Case rows in workbook order
              Case title
 
 [Case ID and case title]                                      [Close]
-[Current step and instruction]           [Status choices / More statuses]
-[Expected Result]                         [Actual Result / reason / Bug ID]
+[Current step and instruction]           [PASS / FAIL / NOT TESTED]
+[Expected Result]                         [Actual Result / reason]
                                           [Environment and build]
 [Evidence and draft feedback]         [Capture evidence ▾] [Save and advance]
 ~~~
 
-- The strip uses the 360 Plus header space and preserves access to surrounding controls. The Result panel can dock beneath the header or use a centered floating layout. It opens with the active case and can be collapsed independently.
-- Case identity and step position remain visible while working. Status choices separate primary outcomes from other dispositions. Reason and bug ID fields appear when relevant. The environment section expands to expose missing or invalid inputs. Draft and evidence feedback use dedicated status text.
+- The strip uses the 360 Plus header space. The Result panel opens as an overlay directly below the strip and can be collapsed independently to access the page underneath.
+- Case identity and step position remain visible while working. NOT TESTED requires a reason. The environment section expands to expose missing or invalid inputs. Draft and evidence feedback use dedicated status text.
 - **⋯** provides native Smart Search, click guidance controls when applicable, and early finish during an active run. Guidance combines an outline and an arrow. **Capture evidence ▾** exposes annotation, while the main button takes a clean screenshot. The editor offers oval, rectangle, arrow and text with color, line width, undo and redo.
 
 ### Confirmation and final results

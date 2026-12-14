@@ -1,4 +1,4 @@
-import { exportHtml, filtersFor, resultsMarkup, summaryMarkup, wireFilters } from './report-format.mjs';
+import { displayStatus, exportHtml, filtersFor, resultsMarkup, summaryMarkup, wireFilters } from './report-format.mjs';
 import { readWorkbook } from './workbook.mjs';
 
 const get = id => document.getElementById(id);
@@ -332,7 +332,7 @@ function showResults() {
     const line = document.createElement('p');
     line.className = 'result';
     const context = result.environment ? t('Environment: {environment}', { environment: result.environment }) : result.project && t('Project: {project}', { project: result.project });
-    line.textContent = [result.caseId, t(result.status), context,
+    line.textContent = [result.caseId, t(displayStatus(result.status)), context,
       result.build && t('Build: {build}', { build: result.build }), result.actual, result.endedEarly ? t('Run ended early') : result.reason,
       result.bugId && t('Bug {id}', { id: result.bugId })].filter(Boolean).join(' · ');
     return line;

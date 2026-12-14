@@ -1,4 +1,5 @@
-export const statuses = ['PASS', 'FAIL', 'NOT TESTED', 'BLOCKED', 'SKIPPED_ACTIVE_BUG', 'NEEDS CLARIFICATION'];
+export const statuses = ['PASS', 'FAIL', 'NOT TESTED'];
+export const displayStatus = status => status && (statuses.includes(status) ? status : 'NOT TESTED');
 
 const identity = (label, fields = {}) => label.replace(/\{(\w+)\}/g, (match, key) => fields[key] ?? match);
 
@@ -26,7 +27,7 @@ export function reportStatus(report) {
   }
   const missing = [];
   for (const result of report.results) {
-    counts[result.status]++;
+    counts[displayStatus(result.status)]++;
     if (result.status === 'FAIL' && !approvedIds.has(result.caseId)) missing.push(result.caseId);
   }
   return { counts, pending, pendingIds: [...pendingIds], missing };
@@ -57,7 +58,8 @@ export function resultsMarkup(report, t = identity) {
       ['Expected Result', item.expected]];
     const details = fields.filter(([, value]) => value !== undefined && value !== null && value !== '');
     const name = '<strong>' + escape(item.id) + '</strong><br>' + escape(item.title);
-    const label = item.status ? '<span class="badge" data-status="' + escape(item.status) + '">' + escape(t(item.status)) + '</span>'
+    const status = displayStatus(item.status);
+    const label = status ? '<span class="badge" data-status="' + escape(status) + '">' + escape(t(status)) + '</span>'
       : report.partial ? escape(t('Pending')) : '—';
     const contents = details.length ? '<details><summary>' + name + '</summary><dl>' +
       details.map(([key, value]) => '<dt>' + escape(t(key)) + '</dt><dd>' + escape(value) + '</dd>').join('') + '</dl></details>' : name;
@@ -69,7 +71,7 @@ export function resultsMarkup(report, t = identity) {
     const stopped = stop ? '<div class="observation muted">' + escape(stop) + '</div>' : '';
     const draftNotes = notes?.length ? '<div class="observation muted">' + escape(t('Draft') + ' · ' + notes.join('\n')) + '</div>' : '';
     const bug = item.bugId ? '<small>' + escape(t('Bug {id}', { id: item.bugId })) + '</small>' : '';
-    return '<tr data-result-status="' + escape(item.status) + '" data-result-search="' +
+    return '<tr data-result-status="' + escape(status) + '" data-result-search="' +
       escape([item.id, item.title, item.actual, reason, item.bugId].filter(Boolean).join(' ').toLowerCase()) +
       '"><td>' + contents + '</td><td>' + label + '</td><td><div class="observation">' + escape(observation) + '</div>' + stopped + draftNotes + bug + '</td></tr>';
   });

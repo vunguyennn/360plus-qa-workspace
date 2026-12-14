@@ -1,7 +1,6 @@
 const qaOrigin = 'https://qaweb360plus.360awareqa.com';
 const executed = ['PASS', 'FAIL'];
-const dispositions = ['NOT TESTED', 'BLOCKED', 'SKIPPED_ACTIVE_BUG', 'NEEDS CLARIFICATION'];
-const verdicts = [...executed, ...dispositions];
+const verdicts = [...executed, 'NOT TESTED'];
 let pending = Promise.resolve();
 const bindingsKey = 'qa-run-bindings';
 const profileRunsKey = 'qa-profile-runs';
@@ -159,7 +158,11 @@ async function rememberedContext() {
 }
 
 function publicRun(run) {
-  return run && { ...run, evidence: run.evidence.map(({ image, url, ...metadata }) => metadata) };
+  if (!run) return run;
+  const { draft } = run;
+  return { ...run,
+    ...(current(run) && draft?.status && !verdicts.includes(draft.status) && { draft: { ...draft, status: 'NOT TESTED' } }),
+    evidence: run.evidence.map(({ image, url, ...metadata }) => metadata) };
 }
 
 function exportRun(run) {
@@ -490,12 +493,12 @@ async function handle(message, sender) {
       if (run.step !== message.from) throw new Error('The current step changed.');
       run.step = Math.min(activeCase.steps.length, Math.max(0, run.step + (message.back ? -1 : 1)));
     } else if (message.type === 'draft') {
+      if (message.status !== undefined && message.status !== '' && !verdicts.includes(message.status)) throw new Error('Choose a status.');
       if (typeof message.actual === 'string' && (message.status === undefined || message.actual !== (run.draft.actual ?? ''))) {
         run.draft.actual = message.actual.slice(0, 4000);
         delete run.draft.actualFromExpected;
       }
       if (typeof message.reason === 'string') run.draft.reason = message.reason.slice(0, 1000);
-      if (typeof message.bugId === 'string') run.draft.bugId = message.bugId.slice(0, 30);
       if (message.environment !== undefined) {
         if (!environments.has(message.environment)) throw new Error('Choose an environment.');
         run.draft.environment = message.environment;
@@ -512,20 +515,18 @@ async function handle(message, sender) {
       let actual = typeof message.actual === 'string' ? message.actual.trim().slice(0, 4000) : '';
       if (copied) actual = run.draft.actual;
       const reason = typeof message.reason === 'string' ? message.reason.trim().slice(0, 1000) : '';
-      const bugId = typeof message.bugId === 'string' ? message.bugId.trim().slice(0, 30) : '';
       const evidence = run.evidence.filter(item => item.caseId === activeCase.id && item.review?.status !== 'excluded').map(item => item.id);
       if (!verdicts.includes(message.status)) throw new Error('Choose a status.');
       if (executed.includes(message.status) && !actual) throw new Error('Enter Actual Result.');
       if (message.status === 'FAIL' && !evidence.length) throw new Error('Capture evidence before saving FAIL.');
-      if (dispositions.includes(message.status) && !reason) throw new Error('Enter a reason for this status.');
-      if (message.status === 'SKIPPED_ACTIVE_BUG' && !/^[1-9]\d*$/.test(bugId)) throw new Error('Enter the linked active Azure DevOps bug ID.');
+      if (message.status === 'NOT TESTED' && !reason) throw new Error('Enter a reason for this status.');
       const environment = message.environment;
       const build = typeof message.build === 'string' ? message.build.trim().slice(0, 80) : '';
       if (!environments.has(environment)) throw new Error('Choose an environment.');
       if (!build) throw new Error('Enter the build shown in About.');
       const { origin, pathname } = new URL(tab.url);
       run.results.push({ caseId: activeCase.id, status: message.status, actual, evidence, environment, build, url: origin + pathname,
-        ...(dispositions.includes(message.status) ? { reason } : {}), ...(message.status === 'SKIPPED_ACTIVE_BUG' ? { bugId } : {}),
+        ...(message.status === 'NOT TESTED' ? { reason } : {}),
         ...(copied ? { actualSource: 'Expected Result' } : {}), at: new Date().toISOString() });
       run.index++;
       run.step = 0;

@@ -74,9 +74,6 @@
     [data-verdict="PASS"] { --button-fill:light-dark(#dcf4e5,#244b39); --button-ink:light-dark(#126133,#a5eec1); }
     [data-verdict="FAIL"] { --button-fill:light-dark(#fbe2e4,#592d37); --button-ink:light-dark(#92262d,#ffc5ca); }
     [data-verdict="NOT TESTED"] { --button-fill:light-dark(#e6edf3,#344652); --button-ink:light-dark(#3e5467,#d1e2f1); }
-    [data-verdict="BLOCKED"] { --button-fill:light-dark(#fbe9bd,#5d4426); --button-ink:light-dark(#744a00,#ffe2a1); }
-    [data-verdict="SKIPPED_ACTIVE_BUG"] { --button-fill:light-dark(#def0f9,#2a4b64); --button-ink:light-dark(#155674,#bceafa); }
-    [data-verdict="NEEDS CLARIFICATION"] { --button-fill:light-dark(#eee4fa,#493762); --button-ink:light-dark(#61388a,#e2c9ff); }
     [data-verdict] { min-inline-size:90px; max-inline-size:100%; }
     button:is([aria-pressed=true],[aria-expanded=true]) { border-color:currentColor; box-shadow:0 0 0 1px var(--button-ink,var(--accent)); }
     .strip-overflow button { background:transparent; color:var(--ink); font-weight:600; }
@@ -86,9 +83,14 @@
       button:is([aria-pressed=true],[aria-expanded=true]) { border-color:Highlight; }
     }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    .panel { width:min(calc(100% - 24px),1140px); max-height:45vh; margin:6px auto; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); pointer-events:auto; }
-    .qa-root:not(.completed) .panel { max-height:min(65dvh,calc(100dvh - var(--panel-top,0px) - 12px)); }
-    .floating .panel { position:fixed; z-index:899; top:var(--panel-top); left:50%; transform:translateX(-50%); width:min(calc(100vw - 24px),840px); margin:0; }
+    .panel {
+      --panel-width:min(calc(100vw - 24px),1140px);
+      --panel-height:65dvh;
+      position:fixed; z-index:899; top:var(--panel-top);
+      left:clamp(calc(12px + var(--panel-width) / 2),var(--strip-center),calc(100vw - 12px - var(--panel-width) / 2));
+      transform:translateX(-50%); width:var(--panel-width); max-height:min(var(--panel-height),calc(100dvh - var(--panel-top) - 12px));
+      margin:0; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); pointer-events:auto;
+    }
     .panel h2,.panel h3,.panel p { margin:0; } .panel h2 { font-size:15px; } .panel h3 { color:var(--accent);font-size:14px; }
     .panel-heading,.actions,.choices,.foot { display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px; }
     .panel-heading { justify-content:space-between; margin-bottom:10px; }
@@ -118,7 +120,7 @@
     .qa-root.completed :is(.identity,.work,.foot,[data-back],[data-next],[data-step-count],[data-panel-case]), .qa-root:not(.completed) [data-completion] { display:none; }
     .completed .bar-step { grid-column:1 / -1; font-size:17px; line-height:18px; }
     .completed .bar-title { grid-column:1 / -1; font-size:13px; line-height:14px; }
-    .completed .panel { width:min(calc(100% - 24px),680px); }
+    .completed .panel { --panel-width:min(calc(100vw - 24px),680px); --panel-height:45dvh; }
     .completed .panel h2 { font-size:17px; }
     .completed [data-result] { font-size:13px; }
     .qa-root:not(.completed) [data-early-results] { display:none; }
@@ -138,7 +140,7 @@
     .qa-root.compact .strip-actions { gap:3px; }
     .compact [data-next] .finish-label { display:none; }
     .qa-root:not(.compact) .finish-icon { display:none; }
-    @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} .panel {max-height:55vh} }
+    @media (max-width:720px) { .work {grid-template-columns:minmax(0,1fr)} }
     @media (max-width:420px) { .result-context-fields {grid-template-columns:minmax(0,1fr)} }
   `;
   root.append(styles);
@@ -173,12 +175,10 @@
         <section class="expected" data-i18n-aria-label="Expected Result"><h3 data-i18n="Expected Result"></h3><ol class="checks" data-expected></ol></section>
       </section><div class="entry"><fieldset><legend data-i18n="Status"></legend>
         <div class="choices"><button type="button" data-verdict="PASS" aria-pressed="false"></button><button type="button" data-verdict="FAIL" aria-pressed="false"></button><button type="button" data-verdict="NOT TESTED" aria-pressed="false"></button></div>
-        <details data-more><summary data-i18n="More statuses"></summary><div class="choices"><button type="button" data-verdict="BLOCKED" aria-pressed="false"></button><button type="button" data-verdict="SKIPPED_ACTIVE_BUG" aria-pressed="false"></button><button type="button" data-verdict="NEEDS CLARIFICATION" aria-pressed="false"></button></div></details>
       </fieldset>
       <label><span data-i18n="Actual Result"></span><textarea data-field="actual" rows="3" maxlength="4000"></textarea></label>
       <p class="hint" data-copied data-i18n="Copied from Expected Result. You can edit it." hidden></p>
       <label data-reason hidden><span data-i18n="Reason (required)"></span><textarea data-field="reason" rows="2" maxlength="1000"></textarea></label>
-      <label data-bug hidden><span data-i18n="Active Azure DevOps bug ID (required)"></span><input data-field="bugId" inputmode="numeric" maxlength="30"></label>
       <details class="result-context" data-context>
         <summary data-context-summary></summary>
         <div class="result-context-fields">
@@ -258,12 +258,10 @@
   const finishFeedback = find('[data-finish-feedback]');
   const actual = find('[data-field="actual"]');
   const reason = find('[data-field="reason"]');
-  const bugId = find('[data-field="bugId"]');
   const environment = find('[data-field="environment"]');
   const build = find('[data-field="build"]');
-  const draftFields = { actual, reason, bugId, environment, build };
+  const draftFields = { actual, reason, environment, build };
   const verdictButtons = [...root.querySelectorAll('[data-verdict]')];
-  const supportedPrimary = ['PASS', 'FAIL', 'NOT TESTED'];
   const executed = ['PASS', 'FAIL'];
   let run;
   let caseId;
@@ -379,29 +377,6 @@
     if (left > search.left || right < search.right) return search;
     return { left, width: right - left };
   }
-  function mountShelf(anchor) {
-    const toolbar = anchor.closest('ts-primary-toolbar');
-    if (toolbar) {
-      for (let row = anchor; row !== toolbar; row = row.parentElement) {
-        const mounted = row.nextElementSibling === host;
-        const navigation = mounted ? host.nextElementSibling : row.nextElementSibling;
-        if (!navigation?.querySelector('a, button, [role="button"], [role="tab"]')) continue;
-        const headerBounds = row.getBoundingClientRect();
-        const navBounds = navigation.getBoundingClientRect();
-        const width = toolbar.clientWidth * .6;
-        // Once docked, measure the start of the inserted slot rather than the displaced navigation.
-        const slotTop = mounted ? host.getBoundingClientRect().top || headerBounds.bottom : navBounds.top;
-        if (!navBounds.height || headerBounds.width < width || navBounds.width < width ||
-            slotTop < headerBounds.bottom - 1 || slotTop > headerBounds.bottom + 24) continue;
-        if (!mounted) row.after(host);
-        frame.classList.toggle('floating', false);
-        return headerBounds.bottom;
-      }
-    }
-    if (host.parentElement !== document.documentElement) document.documentElement.append(host);
-    frame.classList.toggle('floating', true);
-    return null;
-  }
   function setGuidePopover(popover) {
     if (guidePopover === popover) return;
     if (guidePopover) guideHost.hidePopover();
@@ -494,7 +469,6 @@
     find('[data-search]').hidden = Boolean(ruleDialog);
     if (ruleDialog) {
       if (host.parentElement !== ruleDialog) ruleDialog.prepend(host);
-      frame.style.paddingTop = '0';
       frame.classList.toggle('compact', ruleDialog.clientWidth < 580);
       host.style.display = 'block';
       updateGuide();
@@ -512,12 +486,11 @@
     const width = Math.min(available.width, Math.max(rect.width, finished ? 530 : 760));
     const center = rect.left + rect.width / 2;
     const left = Math.max(available.left, Math.min(center - width / 2, available.left + available.width - width));
-    const headerBottom = mountShelf(anchor);
+    if (host.parentElement !== document.documentElement) document.documentElement.append(host);
     const height = Math.max(rect.height, finished ? 36 : 58);
     const top = Math.max(0, rect.top + (rect.height - height) / 2);
-    const overhang = headerBottom === null ? 0 : Math.max(0, top + height - headerBottom);
-    frame.style.paddingTop = `${overhang}px`;
     frame.style.setProperty('--strip-left', `${left}px`);
+    frame.style.setProperty('--strip-center', `${left + width / 2}px`);
     frame.style.setProperty('--strip-top', `${top}px`);
     frame.style.setProperty('--strip-width', `${width}px`);
     frame.style.setProperty('--strip-height', `${height}px`);
@@ -544,7 +517,6 @@
     if (summary.textContent !== context) summary.textContent = summary.title = context;
     for (const button of verdictButtons) button.setAttribute('aria-pressed', String(button.dataset.verdict === draft.status));
     find('[data-reason]').hidden = !draft.status || executed.includes(draft.status);
-    find('[data-bug]').hidden = draft.status !== 'SKIPPED_ACTIVE_BUG';
     find('[data-copied]').hidden = !draft.actualFromExpected || 'actual' in dirty || 'actual' in sending;
     const message = t(saveState || (run.draft.updatedAt ? 'Draft saved' : ''));
     const feedback = find('[data-draft]');
@@ -570,7 +542,7 @@
       caseCell.textContent = item.id;
       caseCell.append(document.createElement('br'), item.title);
       const statusCell = document.createElement('td');
-      statusCell.textContent = t(result.status);
+      statusCell.textContent = t(executed.includes(result.status) ? result.status : 'NOT TESTED');
       const details = document.createElement('td');
       const addLine = (text, hint = false) => {
         if (!text) return;
@@ -647,7 +619,6 @@
       saveState = '';
       for (const [key, input] of Object.entries(draftFields)) input.value = run.draft[key] ?? '';
       find('[data-context]').open = false;
-      find('[data-more]').open = Boolean(run.draft.status && !supportedPrimary.includes(run.draft.status));
       setOverflowOpen(false);
       renderExpected(item.expected ?? '');
       form.scrollTop = 0;
@@ -1054,7 +1025,6 @@
       if (!verdict) return rejectResult('Choose a status.', verdictButtons[0]);
       if (executed.includes(status) && !actual.value.trim()) return rejectResult('Enter Actual Result.', actual);
       if (!executed.includes(status) && !reason.value.trim()) return rejectResult('Enter a reason for this status.', reason);
-      if (status === 'SKIPPED_ACTIVE_BUG' && !/^[1-9]\d*$/.test(bugId.value.trim())) return rejectResult('Enter the linked active Azure DevOps bug ID.', bugId);
       if (status === 'FAIL' && !run.evidence.some(entry => entry.caseId === caseId && entry.review?.status !== 'excluded')) {
         return rejectResult('Capture evidence before saving FAIL.', find('[data-capture]'));
       }
@@ -1066,7 +1036,7 @@
           !window.confirm(t('Confirm the environment and build before saving.\nPrevious: {oldEnvironment} · {oldBuild}\nCurrent: {environment} · {build}', {
             oldEnvironment: previous.environment, oldBuild: previous.build, environment: environment.value, build: selectedBuild
           }))) return;
-      await send('save', { status, actual: actual.value, reason: reason.value, bugId: bugId.value, environment: environment.value, build: selectedBuild });
+      await send('save', { status, actual: actual.value, reason: reason.value, environment: environment.value, build: selectedBuild });
       if (!form.hidden && host.style.display !== 'none') find('[data-title]').focus({ preventScroll: true });
     } catch (error) { errorMessage(error); }
     finally { submit.disabled = false; }

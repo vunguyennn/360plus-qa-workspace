@@ -511,11 +511,13 @@ test('final step does not assign PASS; acknowledged status, reasons and drafts s
   let { value: run } = await request('draft', { ...meta, status: 'PASS' });
   assert.equal(run.draft.actual, 'Expected only after explicit PASS');
   assert.ok(run.draft.updatedAt);
-  run = (await request('draft', { ...meta, status: 'BLOCKED' })).value;
+  run = (await request('draft', { ...meta, status: 'NOT TESTED' })).value;
   assert.equal(run.draft.actual, '');
   assert.match((await request('save', { ...meta, status: 'NOT TESTED' })).error, /reason/);
-  assert.match((await request('save', { ...meta, status: 'NEEDS CLARIFICATION' })).error, /reason/);
-  assert.match((await request('save', { ...meta, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: 'invalid' })).error, /bug ID/);
+  for (const status of ['BLOCKED', 'SKIPPED_ACTIVE_BUG', 'NEEDS CLARIFICATION']) {
+    assert.match((await request('draft', { ...meta, status })).error, /Choose a status/);
+    assert.match((await request('save', { ...meta, status, reason: 'Known issue' })).error, /Choose a status/);
+  }
   capture.failure = 'storage';
   const published = notifications.length;
   assert.match((await request('draft', { ...meta, actual: 'Unsaved edit' })).error, /quota/);
@@ -525,11 +527,15 @@ test('final step does not assign PASS; acknowledged status, reasons and drafts s
   capture.switched = true;
   assert.match((await request('capture', meta)).error, /tab changed/);
   capture.switched = false;
-  run = (await request('draft', { ...meta, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '162237' })).value;
+  const storedDraft = storage['run:' + meta.runId].draft;
+  Object.assign(storedDraft, { status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '162237' });
+  run = (await request('get-run')).value;
+  assert.equal(run.draft.status, 'NOT TESTED');
   assert.equal(run.draft.reason, 'Known issue');
-  assert.equal((await request('get-run')).value.draft.bugId, '162237');
-  run = (await request('save', { ...meta, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '162237' })).value;
-  assert.equal(run.results[0].bugId, '162237');
+  assert.equal(storedDraft.status, 'SKIPPED_ACTIVE_BUG');
+  assert.equal(storedDraft.bugId, '162237');
+  run = (await request('save', { ...meta, status: 'NOT TESTED', reason: run.draft.reason })).value;
+  assert.equal(run.results[0].status, 'NOT TESTED');
   assert.equal(run.cases[run.index].id, 'QA-003');
 });
 
@@ -632,7 +638,8 @@ test('completed reports reopen by run ID and only export reviewed evidence, with
   assert.match((await request('get-report', meta)).error, /Complete the run/);
   await request('capture', meta);
   await request('save', { ...meta, status: 'FAIL', actual: '<script>alert(1)</script>' });
-  await request('save', { ...meta, caseId: 'QA-003', status: 'BLOCKED', reason: 'Fixture unavailable' });
+  await request('save', { ...meta, caseId: 'QA-003', status: 'NOT TESTED', reason: 'Fixture unavailable' });
+  storage['run:' + meta.runId].results[1].status = 'BLOCKED';
   const reopened = worker(storage).request;
   assert.equal((await reopened('get-run')).value, null);
   const { value: report } = await reopened('get-report', meta);
@@ -654,7 +661,8 @@ test('completed reports reopen by run ID and only export reviewed evidence, with
   assert.equal(exported.evidence[0].step, 1);
   const { exportHtml, reportStatus } = await import('../report-format.mjs');
   assert.equal(reportStatus(exported).counts.FAIL, 1);
-  assert.equal(reportStatus(exported).counts.BLOCKED, 1);
+  assert.equal(exported.results[1].status, 'BLOCKED');
+  assert.equal(reportStatus(exported).counts['NOT TESTED'], 1);
   const html = exportHtml(exported, '');
   assert.match(html, /Summary.*Test Results.*Evidence/);
   assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
@@ -708,18 +716,23 @@ test('legacy workbook snapshots recover selected cases and partial report data i
   assert.match((await request('export-report', { ...meta, partial: true })).error, /Complete the run/);
 });
 
-test('results table translates exactly the six stored status codes without changing filter values', async () => {
-  const { statuses, filtersFor, resultsMarkup } = await import('../report-format.mjs');
+test('report cards, table and filters use three statuses and retain old result details', async () => {
+  const { statuses, filtersFor, resultsMarkup, summaryMarkup } = await import('../report-format.mjs');
   const context = vm.createContext({});
   vm.runInContext(source('i18n.js'), context);
   const t = (label, fields) => context.qaRunnerI18n.translate('vi', label, fields);
   const filters = filtersFor(t);
-  const expected = ['Đạt', 'Không đạt', 'Chưa kiểm thử', 'Bị chặn', 'Bỏ qua do lỗi đang mở', 'Cần làm rõ'];
+  const expected = ['Đạt', 'Không đạt', 'Chưa kiểm thử'];
+  assert.equal(statuses.length, expected.length);
   assert.deepEqual(Array.from(filters.matchAll(/<option value="([^"]+)">([^<]+)/g), match => [match[1], match[2]]),
     statuses.map((status, index) => [status, expected[index]]));
-  const table = resultsMarkup({ cases: [{ id: 'TC-001', title: 'Output <script>' }],
-    results: [{ caseId: 'TC-001', status: 'FAIL', actual: '<script>' }] }, t);
+  const report = { cases: [{ id: 'TC-001', title: 'Output <script>' }, { id: 'TC-002', title: 'Legacy result' }], evidence: [],
+    results: [{ caseId: 'TC-001', status: 'FAIL', actual: '<script>' },
+      { caseId: 'TC-002', status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '1234' }] };
+  const table = resultsMarkup(report, t);
+  assert.equal((summaryMarkup(report, true, t).match(/data-filter-status=/g) ?? []).length, 3);
   assert.match(table, /data-result-status="FAIL"/);
+  assert.match(table, /data-result-status="NOT TESTED".*Known issue.*1234/);
   assert.match(table, /Không đạt/);
   assert.doesNotMatch(table, /<script>/);
 });
@@ -828,7 +841,7 @@ test('an existing early-ended run reopens at case 3 of 94 without replacing save
   const active = { runId, caseId: cases[2].id };
   await request('step', { ...active, from: 0 });
   await request('step', { ...active, from: 1 });
-  await request('draft', { ...active, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '1234', actual: 'Draft', ...environment });
+  await request('draft', { ...active, status: 'NOT TESTED', reason: 'Known issue', actual: 'Draft', ...environment });
   const { value: captured } = await request('capture', active);
   const { id, captureId } = captured.evidence[0];
   const { value: review } = await request('review-evidence', { id, captureKey: captureId, review: 'approved' });
@@ -887,7 +900,7 @@ test('an existing early-ended run reopens at case 3 of 94 without replacing save
     if (!elements.has(selector)) elements.set(selector, createElement());
     return elements.get(selector);
   };
-  const context = { run: ended, find, language: 'en', t: text => text,
+  const context = { run: ended, find, language: 'en', t: text => text, executed: ['PASS', 'FAIL'],
     DocumentFragment: createElement, document: { createElement } };
   const renderEarlyResults = vm.runInNewContext('let earlyResultsKey;\n' +
     content.slice(content.indexOf('  function renderEarlyResults('), content.indexOf('  function render()')) +
@@ -1174,7 +1187,7 @@ test('the result shelf opens on entry and completion while respecting an explici
   const context = {
     form, caseId: undefined, runId: undefined, draftTimer: undefined, draftFields: {}, earlyResultsKey: undefined,
     finishAction: {}, finishDialog: { open: false }, renderEarlyResults() {},
-    dirty: {}, sending: {}, saveState: '', supportedPrimary: ['PASS', 'FAIL', 'NOT TESTED'], lastError: '',
+    dirty: {}, sending: {}, saveState: '', lastError: '',
     frame: { classList: { toggle() {} } },
     find(selector) {
       if (!elements.has(selector)) elements.set(selector, {
@@ -1285,44 +1298,34 @@ test('continuing from the popup dismisses Smart Search and restores the current 
   assert.deepEqual(focused, ['result', 'next']);
 });
 
-test('the result shelf docks between the Runner header and the navigation buttons', () => {
+test('the result shelf stays four pixels below the strip outside a clipping toolbar', () => {
   const content = source('content.js');
-  const start = content.indexOf('  function mountShelf(');
-  const end = content.indexOf('  function layout()', start);
-  const classes = {};
-  const root = { append(element) { element.parentElement = root; } };
-  const host = { parentElement: root, getBoundingClientRect: () => ({ top: 64 }) };
-  const frame = { classList: { toggle: (name, value) => { classes[name] = value; } } };
-  const toolbar = { clientWidth: 1440 };
-  const parent = { parentElement: toolbar };
-  let navigationTop = 64;
-  const navigation = {
-    querySelector: () => ({}),
-    getBoundingClientRect: () => ({ top: navigationTop, width: 1440, height: 44 })
-  };
+  const start = content.indexOf('  function layout()');
+  const end = content.indexOf('  function hideRunner()', start);
   let mounts = 0;
-  const header = {
-    parentElement: parent, nextElementSibling: navigation,
-    getBoundingClientRect: () => ({ bottom: 64, width: 1440 }),
-    after(element) {
-      mounts++;
-      element.parentElement = parent;
-      element.nextElementSibling = navigation;
-      this.nextElementSibling = element;
-      navigationTop += 300;
-    }
-  };
-  let matched = toolbar;
-  const anchor = { parentElement: header, closest: () => matched };
-  const mountShelf = vm.runInNewContext(`${content.slice(start, end)}\nmountShelf`, { host, frame, document: { documentElement: root } });
-  assert.equal(mountShelf(anchor), 64);
-  assert.equal(mountShelf(anchor), 64);
+  let finished = false;
+  const toolbar = { style: { overflow: 'hidden' }, bottom: 66 };
+  const root = { append(element) { mounts++; element.parentElement = root; } };
+  const host = { parentElement: toolbar, style: {} };
+  const properties = new Map();
+  const frame = { style: { setProperty: (key, value) => properties.set(key, parseFloat(value)) }, classList: { toggle() {} } };
+  const anchor = { getBoundingClientRect: () => ({ top: 8, left: 290, width: 500, height: 44 }) };
+  const layout = vm.runInNewContext(`${content.slice(start, end)}\nlayout`, {
+    run: {}, catalog: null, nativeSearch: false, capture: null, annotation: null, ruleDialog: undefined,
+    inFullscreen: () => false, hasRunnerContext: () => true, current: () => undefined,
+    guidedSteps: { isPilot: () => false, forStep: () => undefined }, frame, host,
+    find: () => ({}), searchAnchor: () => anchor, innerWidth: 1440, document: { documentElement: root },
+    completed: () => finished, stripBounds: () => ({ left: 180, width: 900 }), updateGuide() {}
+  });
+  for (const complete of [false, true]) {
+    finished = complete;
+    layout();
+    const top = properties.get('--strip-top');
+    const height = properties.get('--strip-height');
+    assert.equal(properties.get('--panel-top'), top + height + 4);
+    assert.equal(properties.get('--strip-center'), properties.get('--strip-left') + properties.get('--strip-width') / 2);
+    assert.equal(host.parentElement, root);
+  }
   assert.equal(mounts, 1);
-  assert.equal(header.nextElementSibling, host);
-  assert.equal(host.nextElementSibling, navigation);
-  assert.equal(classes.floating, false);
-  matched = null;
-  assert.equal(mountShelf(anchor), null);
-  assert.equal(host.parentElement, root);
-  assert.equal(classes.floating, true);
+  assert.match(content, /\.panel\s*\{[^}]*position:fixed[^}]*top:var\(--panel-top\)/);
 });
