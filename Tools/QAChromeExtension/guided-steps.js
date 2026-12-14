@@ -514,6 +514,13 @@
     ['Open "Reports".', allDashboardNiPass2Control('button[data-testid="map-devices-reports-menu-button"]')],
     ['Open the tracker C2 action menu.', allDashboardNiPass2Control('button[data-testid="project-detail-se-c2-control-button-openquickactions"]')]
   ]);
+  // Full-screen probe (all-dashboard-fs P2): single, state-independent controls probed in findings.md.
+  const allDashboardFsSteps = new Map([
+    ['Open "Items per page".', { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: '[data-testid="paginator-page-size-trigger"]' }] }],
+    ['Open "New Row Layout" in the dashboard layout controls.', allDashboardInteractive('[data-testid="new-row-layout-select"]')],
+    ['Open "Customize Toolbar".', allDashboardInteractive('[data-testid$="-customize-toolbar-button"]')],
+    ['Open the authoring three-dot menu on "Collects".', allDashboardInteractive('[data-testid="interactive-dashboard-latestCollects-more-actions-button"]')]
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -1685,6 +1692,8 @@
     if (allDashboardPass1Step) return allDashboardPass1Step;
     const allDashboardNiPass2Step = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardNiPass2Steps.get(instruction);
     if (allDashboardNiPass2Step) return allDashboardNiPass2Step;
+    const allDashboardFsStep = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardFsSteps.get(instruction);
+    if (allDashboardFsStep) return allDashboardFsStep;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
     const sitesPass2cStep = item?.id?.startsWith('SITE-AUTO-') && sitesPass2cSteps.get(instruction);
