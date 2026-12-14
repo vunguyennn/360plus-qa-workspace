@@ -84,3 +84,36 @@ details details { padding-inline-start: 9px; }
 img { display: block; max-width: 100%; border-radius: 6px; }
 #export-note { margin-bottom: 6px; }
 [hidden] { display: none !important; }
+
+:root {
+  --surface: light-dark(#fff, #142c34);
+  --soft: light-dark(#edf9fa, #1c3942);
+  --ink: light-dark(#153840, #e9fbfc);
+  --muted: light-dark(#48646b, #b2d0d6);
+  --line: light-dark(#c8e5e8, #355761);
+  --action: light-dark(#086671, #a2e7eb);
+  --paper: light-dark(#f3fbfc, #132830);
+  background: var(--paper);
+}
+header { border: 0; padding-bottom: 2px; }
+.brand { display: flex; gap: 9px; align-items: center; }
+.brand-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 11px; color: white; background: #086671; font-size: 19px; }
+nav { display: flex; flex-wrap: wrap; gap: 5px; }
+nav button { border: 0; background: transparent; color: var(--muted); }
+nav button[aria-pressed=true] { color: var(--action); background: var(--soft); }
+button:not(.primary):not(.danger):not(.quiet-button):not(nav button) { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+button.primary { --button-fill: #086671; }
+#home { padding: 16px; background: linear-gradient(125deg, var(--soft), light-dark(#daeffb,#203848)); border: 1px solid var(--line); }
+#home-title { font-size: 23px; }
+#home .muted { font-size: 13px; }
+#library { background: var(--surface); border: 1px solid var(--line); }
+#library-books { display: grid; gap: 8px; }
+.book { display: grid; gap: 4px; border: 1px solid var(--line); padding: 10px; border-radius: 10px; }
+.book h3 { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.book details { margin-top: 6px; border-top: 1px solid var(--line); }
+button.danger { background: light-dark(#fff0f3,#40262d); color: light-dark(#872841,#ffbecd); border-color: light-dark(#efd0d8,#70414f); }
+dialog { max-width: calc(100% - 28px); padding: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+dialog::backdrop { background: #132830aa; }
+dialog p { margin-top: 8px; }
+#delete-error:empty { display: none; }
+#delete-error { color: light-dark(#872841,#ffbecd); }

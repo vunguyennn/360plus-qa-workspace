@@ -6,17 +6,17 @@
 <link rel="stylesheet" href="report.css">
 <main>
   <header>
-    <h1>QA Runner Report</h1>
+    <h1 id="report-title" data-i18n="QA Runner Report">QA Runner Report</h1>
     <p id="workbook" class="muted"></p>
     <nav aria-label="Report sections" hidden>
-      <button type="button" data-view="summary" aria-pressed="true">Summary</button>
-      <button type="button" data-view="results" aria-pressed="false">Test Results</button>
+      <button type="button" data-view="summary" aria-pressed="true" data-i18n="Summary">Summary</button>
+      <button type="button" data-view="results" aria-pressed="false" data-i18n="Test Results">Test Results</button>
       <button type="button" data-view="evidence" aria-pressed="false">Evidence<span id="pending"></span></button>
     </nav>
   </header>
   <p id="message" role="status">Loading report…</p>
   <section id="summary" hidden></section>
-  <section id="results" hidden><h2>Test Results</h2></section>
+  <section id="results" hidden></section>
   <section id="evidence" hidden><h2>Evidence</h2><div id="evidence-list" class="evidence-grid"></div><div id="missing"></div></section>
   <footer hidden>
     <div><strong id="gate" aria-live="polite"></strong><p class="muted">Summary · Test Results · Evidence</p></div>
@@ -26,5 +26,6 @@
     </div>
   </footer>
 </main>
+<script src="i18n.js"></script>
 <script type="module" src="report.mjs"></script>
 </html>

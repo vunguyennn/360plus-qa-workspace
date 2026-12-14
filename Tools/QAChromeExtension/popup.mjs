@@ -12,6 +12,11 @@ const evidenceLabels = new WeakMap();
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 let cases = [];
 let workbook = '';
+let workbookId;
+let library = [];
+let libraryOpen = false;
+let deleteTarget;
+const onQaSite = !tab?.url || tab.url.startsWith('https://qaweb360plus.360awareqa.com/');
 let run;
 let previous = [];
 let commands = [];
@@ -101,13 +106,15 @@ function updateStart() {
   const button = get('start');
   const count = selected.size;
   const active = activeCase();
-  button.disabled = !count || !runLoaded || loading || switching;
+  button.disabled = !count || !runLoaded || !onQaSite || loading || switching;
   get('selection-footer').hidden = !cases.length;
   const action = active ? 'Pause current & start' : 'Start';
   button.textContent = count ? t(`${action} {count} ${count === 1 ? 'case' : 'cases'}`, { count }) : t('Start selected cases');
   get('active-notice').hidden = !active;
   get('choose').disabled = loading || switching;
-  get('choose').textContent = t(cases.length ? 'Change workbook' : 'Choose workbook');
+  get('choose').textContent = t('Change workbook');
+  get('library-import').disabled = loading || switching;
+  get('site-required').hidden = onQaSite;
   get('import-title').textContent = t(cases.length ? 'Choose test cases' : 'Import workbook');
   get('filter-row').hidden = !cases.length;
   get('workbook-detail').hidden = !cases.length;
@@ -158,7 +165,7 @@ function showGuidance() {
 function caseWithGuidance(item) {
   const embedded = workbookGuidance?.guidance.get(item.id);
   const overrides = guidance?.guidance.get(item.id);
-  return embedded || overrides ? { ...item, guidance: { ...embedded, ...overrides } } : item;
+  return embedded || overrides ? { ...item, guidance: { ...item.guidance, ...embedded, ...overrides } } : item;
 }
 
 function countGuidance() {
@@ -180,13 +187,16 @@ function savedCount(saved, total) {
 function showHome() {
   const active = activeCase();
   const restore = !active && recoverable();
-  get('home').hidden = !runLoaded || importing;
+  get('home').hidden = !runLoaded || importing || libraryOpen;
+  get('library').hidden = !runLoaded || !libraryOpen;
+  get('show-home').setAttribute('aria-pressed', String(!libraryOpen && !importing));
+  get('show-library').setAttribute('aria-pressed', String(libraryOpen));
   get('import').hidden = !runLoaded || !importing;
-  get('runner-footer').hidden = importing;
+  get('runner-footer').hidden = importing || libraryOpen;
   get('active-label').hidden = !active && !restore;
   get('active-label').textContent = t(active ? 'Active run' : 'Saved run');
-  get('home-title').textContent = active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t(run ? 'Start a run' : 'Start your first run');
-  get('home-detail').textContent = active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook and choose which test cases to run.');
+  get('home-title').textContent = active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
+  get('home-detail').textContent = active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook or choose a saved one. Select your test cases, then run them on the 360 Plus site.');
   get('home-progress').hidden = !active && !restore;
   if (active || restore) {
     const total = active ? run.cases.length : restore.total;
@@ -196,14 +206,17 @@ function showHome() {
     get('saved-count').textContent = savedCount(saved, total);
   }
   const continueButton = get('continue');
-  get('open-report').hidden = !run || Boolean(active);
+  get('open-report').hidden = !run || !run.results.length;
   continueButton.hidden = !active && !restore;
-  continueButton.disabled = switching;
+  continueButton.disabled = switching || !onQaSite;
+  continueButton.textContent = t('Open on 360 Plus');
   const open = get('open-import');
-  open.textContent = t(active || restore ? 'Start a new run' : 'Import workbook');
+  open.textContent = t('Import workbook');
   open.classList.toggle('primary', !active && !restore);
   open.classList.toggle('text-button', Boolean(active || restore));
   open.disabled = loading || switching;
+  get('home-site').hidden = !active && !restore;
+  get('home-site').textContent = t('Run steps and save results on the 360 Plus site.');
 }
 
 function download(blob, name) {
@@ -324,29 +337,176 @@ function showRun() {
   updateStart();
 }
 
-function showPreviousRuns() {
-  const rows = previous.map(item => {
-    const row = document.createElement('div');
-    row.className = 'result history-run';
-    const description = document.createElement('span');
-    description.textContent = `${item.workbook || t('Workbook')} · ${savedCount(item.saved, item.total)} · ${item.activeCaseId ? t('Paused at {id}', { id: item.activeCaseId }) : t('Completed')}`;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.disabled = switching;
-    button.textContent = activeCase() ? t(item.activeCaseId ? 'Pause current & resume' : 'Pause current & open results') : t(item.activeCaseId ? 'Resume' : 'Open results');
-    button.addEventListener('click', () => changeRun('resume-run', { id: item.id }));
-    row.append(description, button);
-    if (!item.activeCaseId) {
-      const report = document.createElement('button');
-      report.type = 'button';
-      report.textContent = t('View report');
-      report.addEventListener('click', () => openReport(item.id));
-      row.append(report);
+function choosePage(page) {
+  libraryOpen = page === 'library';
+  if (page !== 'setup') importing = false;
+  showHome();
+  if (libraryOpen) {
+    showLibrary();
+    get('library-title').focus();
+    refreshLibrary().catch(showError);
+  }
+}
+
+function actionButton(label, action, className = '') {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.textContent = t(label);
+  button.disabled = switching || loading;
+  button.addEventListener('click', action);
+  return button;
+}
+
+function showLibrary() {
+  const query = get('library-search').value.trim().toLocaleLowerCase();
+  const books = library.filter(book => (book.name ?? '').toLocaleLowerCase().includes(query));
+  get('library-empty').hidden = Boolean(books.length);
+  get('library-empty').textContent = t(library.length ? 'No workbooks match this search.' : 'No workbooks yet. Import an Excel workbook to get started.');
+  get('library-books').replaceChildren(...books.map(book => {
+    const card = document.createElement('article');
+    card.className = 'book';
+    const title = document.createElement('h3');
+    title.textContent = book.name || t('Workbook');
+    const details = document.createElement('p');
+    details.className = 'muted';
+    details.textContent = book.importedAt ? t('{count} cases', { count: book.count }) : t('Recovered from saved runs');
+    const actions = document.createElement('div');
+    actions.className = 'review-actions';
+    actions.append(actionButton('Choose test cases', () => selectWorkbook(book.id), 'primary'),
+      actionButton('Delete workbook', () => confirmDeletion(book), 'danger'));
+    card.append(title, details, actions);
+    if (book.runs.length) {
+      const history = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = t('Run history ({count})', { count: book.runs.length });
+      history.append(summary);
+      for (const item of book.runs) {
+        const row = document.createElement('div');
+        row.className = 'history-run result';
+        const description = document.createElement('p');
+        description.textContent = [savedCount(item.saved, item.total), item.activeCaseId ?? t('Completed')].join(' · ');
+        const runActions = document.createElement('div');
+        runActions.className = 'review-actions';
+        if (item.activeCaseId && onQaSite) {
+          runActions.append(actionButton('Open on 360 Plus', () => item.id === run?.id
+            ? get('continue').click() : changeRun('resume-run', { id: item.id })));
+        }
+        if (item.saved || !item.activeCaseId) {
+          runActions.append(actionButton('View report', () => openReport(item.id, Boolean(item.activeCaseId)), 'quiet-button'));
+        }
+        row.append(description, runActions);
+        history.append(row);
+      }
+      card.append(history);
     }
-    return row;
+    return card;
+  }));
+}
+
+async function refreshLibrary() {
+  library = await request('get-library') ?? [];
+  showLibrary();
+}
+
+function loadSelection(book) {
+  importing = true;
+  libraryOpen = false;
+  selected.clear();
+  cases = book.cases;
+  workbook = book.name;
+  workbookId = book.id;
+  guidance = undefined;
+  workbookGuidance = undefined;
+  get('filter').value = '';
+  resetPriorityFilters();
+  if (book.guidanceRows?.length) {
+    const parsed = globalThis.qaRunnerGuidedSteps.matchEntries(book.guidanceRows, cases);
+    workbookGuidance = { ...parsed, name: t('Guided Steps sheet') };
+  }
+  countGuidance();
+  showHome();
+  showSelection();
+  if (book.malformed?.length) showStatus('Incomplete rows skipped: {ids}', { ids: book.malformed.join(', ') });
+  else showStatus(book.recovered ? 'Only cases previously saved for this workbook could be recovered.' : '');
+  get('filter').focus();
+}
+
+async function selectWorkbook(id) {
+  if (loading || switching) return;
+  loading = true;
+  showLibrary();
+  try { loadSelection(await request('get-workbook', { id })); }
+  catch (error) { showError(error); }
+  finally { loading = false; updateStart(); showLibrary(); }
+}
+
+function confirmDeletion(book) {
+  deleteTarget = book;
+  const active = book.runs.some(item => item.activeCaseId);
+  get('delete-detail').textContent = t('Remove {name} and its {count} saved run(s) from Runner. The original Excel file stays on your computer.', {
+    name: book.name || t('Workbook'), count: book.runs.length
   });
-  get('history-runs').replaceChildren(...rows);
-  get('history').hidden = !rows.length;
+  get('delete-active').hidden = !active;
+  get('delete-dialog').showModal();
+  get('cancel-delete').focus();
+}
+
+get('confirm-delete').addEventListener('click', async () => {
+  if (!deleteTarget || switching || loading) return;
+  const book = deleteTarget;
+  get('delete-error').textContent = '';
+  switching = true;
+  get('confirm-delete').disabled = true;
+  get('cancel-delete').disabled = true;
+  try {
+    const result = await request('delete-workbook', { id: book.id, runIds: book.runs.map(item => item.id) });
+    const deleted = new Set(result.runIds);
+    library = result.library;
+    if (deleted.has(run?.id)) run = null;
+    previous = previous.filter(item => !deleted.has(item.id));
+    if (workbookId === book.id) {
+      workbookId = undefined;
+      workbook = '';
+      cases = [];
+      selected.clear();
+      guidance = workbookGuidance = guidanceCoverage = undefined;
+      importing = false;
+      showSelection();
+    }
+    get('delete-dialog').close();
+    showStatus('Workbook removed from Runner.');
+    showRun();
+    get('library-title').focus();
+  } catch (error) {
+    get('delete-error').textContent = errorText(language, error.message);
+    await refreshLibrary().catch(() => {});
+  } finally {
+    switching = false;
+    get('confirm-delete').disabled = false;
+    get('cancel-delete').disabled = false;
+    showLibrary();
+    showHome();
+  }
+});
+get('delete-dialog').addEventListener('cancel', event => {
+  if (switching) event.preventDefault();
+});
+get('delete-dialog').addEventListener('close', () => {
+  deleteTarget = undefined;
+  get('delete-error').textContent = '';
+});
+get('show-home').addEventListener('click', () => choosePage('home'));
+get('show-library').addEventListener('click', () => choosePage('library'));
+get('library-search').addEventListener('input', showLibrary);
+get('library-import').addEventListener('click', () => get('workbook').click());
+
+async function revealCurrentCase() {
+  const response = await chrome.tabs.sendMessage(tab.id, {
+    type: 'continue-current-case', runId: run.id, caseId: activeCase().id
+  }, { frameId: 0 }).catch(() => { throw new Error('Reload the QA tab and try again.'); });
+  if (!response?.ok) throw new Error(response?.error || 'Reload the QA tab and try again.');
+  window.close();
 }
 
 async function changeRun(type, fields) {
@@ -354,13 +514,14 @@ async function changeRun(type, fields) {
   switching = true;
   updateStart();
   showHome();
-  showPreviousRuns();
+  showLibrary();
   try {
     run = await request(type, { expectedRunId: run?.id ?? null, pause: Boolean(activeCase()), ...fields });
     importing = false;
     if (type === 'start') {
       cases = [];
       workbook = '';
+      workbookId = undefined;
       guidance = undefined;
       workbookGuidance = undefined;
       guidanceCoverage = undefined;
@@ -373,21 +534,23 @@ async function changeRun(type, fields) {
     else showStatus('Opened saved results for {workbook}.', { workbook: run.workbook });
     showRun();
     previous = await request('get-previous-runs');
+    await refreshLibrary();
+    if (activeCase()) await revealCurrentCase();
   } catch (error) { showError(error); }
   finally {
     switching = false;
     updateStart();
     showHome();
-    showPreviousRuns();
+    showLibrary();
   }
 }
 
-async function openReport(runId) {
-  try { await request('open-report', { runId }); }
+async function openReport(runId, partial = false) {
+  try { await request('open-report', { runId, partial }); }
   catch (error) { showError(error); }
 }
 
-get('open-report').addEventListener('click', () => openReport(run?.id));
+get('open-report').addEventListener('click', () => openReport(run?.id, Boolean(activeCase())));
 get('continue').addEventListener('click', async () => {
   if (switching || (!activeCase() && !recoverable())) return;
   switching = true;
@@ -398,13 +561,9 @@ get('continue').addEventListener('click', async () => {
       run = await request('resume-run', { id: recoverable().id, expectedRunId: run?.id ?? null });
       previous = previous.filter(item => item.id !== run.id);
       showRun();
-      showPreviousRuns();
+      showLibrary();
     }
-    const response = await chrome.tabs.sendMessage(tab.id, {
-      type: 'continue-current-case', runId: run.id, caseId: activeCase().id
-    }, { frameId: 0 }).catch(() => { throw new Error('Reload the QA tab and try again.'); });
-    if (!response?.ok) throw new Error(response?.error || 'Reload the QA tab and try again.');
-    window.close();
+    await revealCurrentCase();
   } catch (error) { showError(error); }
   finally { switching = false; showHome(); }
 });
@@ -412,33 +571,21 @@ get('open-import').addEventListener('click', () => get('workbook').click());
 get('choose').addEventListener('click', () => get('workbook').click());
 get('workbook').addEventListener('change', async event => {
   const file = event.target.files[0];
-  if (!file) return;
-  importing = true;
-  selected.clear();
-  cases = [];
-  workbook = '';
-  guidance = undefined;
-  workbookGuidance = undefined;
-  guidanceCoverage = undefined;
-  get('filter').value = '';
-  resetPriorityFilters();
+  if (!file || loading || switching) return;
   loading = true;
   get('workbook').disabled = true;
   showHome();
-  showSelection();
+  updateStart();
   showStatus('Reading workbook…');
   try {
-    const imported = await readWorkbook(await file.arrayBuffer());
-    cases = imported.cases;
-    workbook = file.name;
-    if (imported.guidanceRows?.length) {
-      const parsed = globalThis.qaRunnerGuidedSteps.matchEntries(imported.guidanceRows, cases);
-      workbookGuidance = { ...parsed, name: t('Guided Steps sheet') };
-    }
-    countGuidance();
-    showStatus(imported.malformed.length ? 'Incomplete rows skipped: {ids}' : '', { ids: imported.malformed.join(', ') });
-    showSelection();
-    if (importing) get('filter').focus();
+    if (!/\.xlsx$/i.test(file.name)) throw new Error('Choose a valid Excel workbook.');
+    const buffer = await file.arrayBuffer();
+    const imported = await readWorkbook(buffer);
+    const digest = await crypto.subtle.digest('SHA-256', buffer);
+    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    const book = await request('save-workbook', { book: { ...imported, id: 'import:' + hash, name: file.name } });
+    loadSelection(book);
+    await refreshLibrary();
   } catch (error) { showError(error); }
   finally {
     loading = false;
@@ -446,6 +593,7 @@ get('workbook').addEventListener('change', async event => {
     get('workbook').value = '';
     showHome();
     updateStart();
+    showLibrary();
   }
 });
 get('filter').addEventListener('input', showSelection);
@@ -511,6 +659,7 @@ get('guidance-file').addEventListener('change', async event => {
 });
 get('start').addEventListener('click', () => changeRun('start', {
   workbook,
+  workbookId,
   cases: cases.filter(item => selected.has(item.id)).map(caseWithGuidance)
 }));
 get('export').addEventListener('click', async () => {
@@ -539,7 +688,7 @@ function applyLanguage(value) {
   showHome();
   showSelection();
   showResults();
-  showPreviousRuns();
+  showLibrary();
   showShortcuts();
   updateExport();
   if (run && !run.evidence.length) get('evidence-items').textContent = t('No screenshots captured.');
@@ -571,7 +720,10 @@ languageSelect.disabled = false;
 commands = await chrome.commands.getAll().catch(() => []);
 showShortcuts();
 try {
-  const [currentRun, check, history] = await Promise.all([request('get-run'), request('get-capture-check'), request('get-previous-runs')]);
+  const [[currentRun, check, history], books] = await Promise.all([onQaSite ?
+    Promise.all([request('get-run'), request('get-capture-check'), request('get-previous-runs')]) : Promise.resolve([null, null, []]),
+    request('get-library')]);
+  library = books ?? [];
   run = currentRun;
   previous = history;
   runLoaded = true;
@@ -581,7 +733,7 @@ try {
     evidenceReview(check, details, true);
   }
   showRun();
-  showPreviousRuns();
+  showLibrary();
   showStatus('');
 }
 catch (error) { showError(error); }

@@ -1,15 +1,34 @@
-import { escape, evidenceImage, exportHtml, filtersMarkup, reportStatus, resultsMarkup, summaryMarkup, wireFilters } from './report-format.mjs';
+import { escape, evidenceImage, exportHtml, filtersFor, reportStatus, resultsMarkup, summaryMarkup, wireFilters } from './report-format.mjs';
 
 const get = id => document.getElementById(id);
-const runId = new URLSearchParams(location.search).get('run');
+const params = new URLSearchParams(location.search);
+const runId = params.get('run');
+const partial = params.get('partial') === '1';
+const { languageKey, normalizeLanguage, translate, translateMarkup } = globalThis.qaRunnerI18n;
+const prefs = await chrome.storage.local.get(languageKey).catch(() => ({}));
+const language = normalizeLanguage(prefs[languageKey]);
+const t = (label, fields) => translate(language, label, fields);
+document.documentElement.lang = language;
+translateMarkup(document, language);
 const tabs = [...document.querySelectorAll('[data-view]')];
 const message = get('message');
 let report;
 let busy = false;
 let blocked = true;
+let deleted = false;
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes['run:' + runId]?.oldValue || changes['run:' + runId].newValue) return;
+  deleted = true;
+  report = undefined;
+  message.textContent = t('That saved run is no longer available.');
+  for (const view of ['summary', 'results', 'evidence']) get(view).replaceChildren();
+  document.querySelector('nav').hidden = document.querySelector('footer').hidden = true;
+  get('workbook').textContent = '';
+});
 
 async function request(type, fields = {}) {
-  const response = await chrome.runtime.sendMessage({ type, runId, ...fields });
+  const response = await chrome.runtime.sendMessage({ type, runId, partial, ...fields });
   if (!response?.value) throw new Error(response?.error || 'The report is unavailable. Try opening it again.');
   return response.value;
 }
@@ -24,9 +43,10 @@ function chooseView(id, focus = false) {
 }
 
 function renderEvidence() {
+  if (deleted) return;
   const labels = { pending: 'Needs review', approved: 'Approved', excluded: 'Excluded' };
   const { pending, pendingIds, missing } = reportStatus(report);
-  blocked = Boolean(pending || missing.length);
+  blocked = report.partial || Boolean(pending || missing.length);
   get('pending').textContent = pending ? ` (${pending})` : '';
   get('gate').classList.toggle('warning', blocked);
   get('gate').textContent = [pending && `${pending} screenshot(s) to review`, missing.length && `${missing.length} FAIL case(s) need approved evidence`].filter(Boolean).join(' · ') || 'Ready to export';
@@ -35,12 +55,12 @@ function renderEvidence() {
   get('evidence-list').innerHTML = report.evidence.map((entry, index) => {
     const state = entry.review?.status ?? 'pending';
     return `<figure><figcaption><strong>${escape(entry.caseId)}</strong> · Step ${escape(entry.step)}<br><span class="muted">${labels[state] || labels.pending}</span></figcaption>
-      ${evidenceImage(entry)}<div class="actions">
+      ${evidenceImage(entry)}${report.partial ? '' : `<div class="actions">
       <button type="button" data-image="${index}" data-decision="approved"${state === 'approved' ? ' disabled' : ''}>Approve</button>
-      <button type="button" data-image="${index}" data-decision="excluded"${state === 'excluded' ? ' disabled' : ''}>Exclude</button></div></figure>`;
+      <button type="button" data-image="${index}" data-decision="excluded"${state === 'excluded' ? ' disabled' : ''}>Exclude</button></div>`}</figure>`;
   }).join('') || '<p>No evidence captured.</p>';
   const needsImage = missing.filter(id => !pendingIds.includes(id));
-  get('missing').innerHTML = [pendingIds.length ? `<p class="warning">Review screenshots for ${pendingIds.map(escape).join(', ')}.</p>` : '',
+  get('missing').innerHTML = report.partial ? '' : [pendingIds.length ? `<p class="warning">Review screenshots for ${pendingIds.map(escape).join(', ')}.</p>` : '',
     needsImage.length ? `<form class="attachment"><h3>Add evidence for a FAIL case</h3>
       <label>Case<select name="caseId">${needsImage.map(id => `<option>${escape(id)}</option>`).join('')}</select></label>
       <label>Step<input type="number" name="step" min="1" required></label>
@@ -55,7 +75,7 @@ function renderEvidence() {
 }
 
 async function perform(action) {
-  if (busy) return;
+  if (busy || deleted) return;
   busy = true;
   message.textContent = '';
   get('export').disabled = true;
@@ -107,6 +127,7 @@ get('export').addEventListener('click', () => perform(async () => {
     throw error;
   }
   const html = exportHtml(snapshot, await css.text());
+  if (deleted) return;
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
@@ -119,21 +140,25 @@ get('export').addEventListener('click', () => perform(async () => {
 
 try {
   report = await request('get-report');
+  if (deleted) throw new Error(t('That saved run is no longer available.'));
   get('workbook').textContent = report.workbook;
-  get('summary').innerHTML = summaryMarkup(report, true);
+  get('summary').innerHTML = summaryMarkup(report, true, t);
+  get('report-title').textContent = t(report.partial ? 'Results in progress' : 'Test Results');
   const results = get('results');
-  results.insertAdjacentHTML('beforeend', filtersMarkup + resultsMarkup(report));
+  results.insertAdjacentHTML('beforeend', summaryMarkup(report, true, t) + filtersFor(t) + resultsMarkup(report, t));
   const filter = wireFilters(results);
-  get('summary').addEventListener('click', event => {
+  document.querySelector('main').addEventListener('click', event => {
     const button = event.target.closest('[data-filter-status]');
     if (!button) return;
     results.querySelector('[data-query]').value = '';
-    results.querySelector('[data-status-filter]').value = button.dataset.filterStatus;
+    const select = results.querySelector('[data-status-filter]');
+    select.value = button.closest('#results') && select.value === button.dataset.filterStatus ? '' : button.dataset.filterStatus;
     filter();
-    chooseView('results', true);
+    if (!button.closest('#results')) chooseView('results', true);
   });
   renderEvidence();
-  document.querySelector('nav').hidden = document.querySelector('footer').hidden = false;
+  document.querySelector('nav').hidden = false;
+  document.querySelector('footer').hidden = report.partial;
   message.textContent = '';
-  chooseView('summary');
+  chooseView('results');
 } catch (error) { message.textContent = error.message; }

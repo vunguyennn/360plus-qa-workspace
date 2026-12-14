@@ -300,6 +300,10 @@ function worker(storage = {}, fetchWorkbook) {
       session: { get: async key => ({ [key]: structuredClone(session[key]) }), set: async values => Object.assign(session, structuredClone(values)) },
       local: {
       get: async keys => keys === null ? structuredClone(storage) : Object.fromEntries((Array.isArray(keys) ? keys : [keys]).map(key => [key, structuredClone(storage[key])])),
+      remove: async keys => {
+        if (capture.failRemoval) { capture.failRemoval = false; throw new Error('Removal interrupted'); }
+        for (const key of Array.isArray(keys) ? keys : [keys]) delete storage[key];
+      },
       set: async values => {
         if (capture.failure === 'storage') throw new Error('Storage quota');
         Object.assign(storage, structuredClone(values));
@@ -540,6 +544,67 @@ test('completed reports reopen by run ID and only export reviewed evidence, with
   assert.equal(exportHtml((await reopened('export-report', meta)).value, ''), html);
 });
 
+test('workbook library reopens imports, keeps same-name versions separate, and deletes only the selected workbook and its runs', async () => {
+  const { request, storage, notifications, capture } = worker();
+  const cases = [{ id: 'QA-LIB-001', title: 'Review workbook', steps: ['Review settings'], expected: 'Settings are visible' }];
+  const first = { id: 'import:' + 'a'.repeat(64), name: 'Library.xlsx', cases };
+  const second = { ...first, id: 'import:' + 'b'.repeat(64) };
+  await request('save-workbook', { book: first });
+  await request('save-workbook', { book: second });
+  const reimported = await request('save-workbook', { book: { ...first, name: 'Renamed.xlsx' } });
+  assert.equal(reimported.value.name, first.name);
+  const reopened = worker(storage);
+  assert.equal((await reopened.request('get-workbook', { id: first.id })).value.cases[0].id, cases[0].id);
+  const next = await request('start', { workbookId: first.id, workbook: first.name, cases });
+  const runId = next.value.id;
+  await request('draft', { runId, caseId: cases[0].id, actual: 'QA Runner draft' });
+  await request('capture', { runId, caseId: cases[0].id });
+  assert.equal(storage['run:' + runId].evidence.length, 1);
+  assert.match((await request('delete-workbook', { id: first.id, runIds: [] })).error, /changed/);
+  assert.equal((await request('get-run')).value.id, runId);
+  capture.failRemoval = true;
+  assert.match((await request('delete-workbook', { id: first.id, runIds: [runId] })).error, /Removal interrupted/);
+  assert.ok(storage['qa-workbook-deletion']);
+  const listed = await request('get-library');
+  assert.deepEqual(Array.from(listed.value, book => book.id), [second.id]);
+  assert.equal((await request('get-run')).value, null);
+  assert.equal(notifications.at(-1).run, null);
+  assert.equal(storage['run:' + runId], undefined);
+  assert.equal(storage['workbook:' + first.id], undefined);
+  assert.equal(storage['qa-workbook-deletion'], undefined);
+  assert.match((await request('start', { workbookId: first.id, workbook: first.name, cases })).error, /no longer available/);
+});
+
+test('legacy workbook snapshots recover selected cases and partial report data is read-only', async () => {
+  const { request } = worker();
+  const meta = await start(request);
+  const books = (await request('get-library')).value;
+  assert.match(books[0].id, /^legacy:/);
+  const snapshot = (await request('get-workbook', { id: books[0].id })).value;
+  assert.equal(snapshot.recovered, true);
+  assert.equal(snapshot.cases.length, 2);
+  const preview = (await request('get-report', { ...meta, partial: true })).value;
+  assert.equal(preview.partial, true);
+  assert.equal(preview.results.length, 0);
+  assert.match((await request('export-report', { ...meta, partial: true })).error, /Complete the run/);
+});
+
+test('results table translates exactly the six stored status codes without changing filter values', async () => {
+  const { statuses, filtersFor, resultsMarkup } = await import('../report-format.mjs');
+  const context = vm.createContext({});
+  vm.runInContext(source('i18n.js'), context);
+  const t = (label, fields) => context.qaRunnerI18n.translate('vi', label, fields);
+  const filters = filtersFor(t);
+  const expected = ['Đạt', 'Không đạt', 'Chưa kiểm thử', 'Bị chặn', 'Bỏ qua do lỗi đang mở', 'Cần làm rõ'];
+  assert.deepEqual(Array.from(filters.matchAll(/<option value="([^"]+)">([^<]+)/g), match => [match[1], match[2]]),
+    statuses.map((status, index) => [status, expected[index]]));
+  const table = resultsMarkup({ cases: [{ id: 'TC-001', title: 'Output <script>' }],
+    results: [{ caseId: 'TC-001', status: 'FAIL', actual: '<script>' }] }, t);
+  assert.match(table, /data-result-status="FAIL"/);
+  assert.match(table, /Không đạt/);
+  assert.doesNotMatch(table, /<script>/);
+});
+
 test('standalone shortcut capture requires its own review and cannot inherit prior approval', async () => {
   const { request, shortcut, image } = worker();
   assert.equal(await shortcut('capture-evidence'), 'EV');
@@ -660,6 +725,7 @@ test('the popup combines priority and text filters without losing selected cases
       append(...children) { this.children.push(...children); },
       replaceChildren(...children) { this.children = children; },
       click() { this.clicks = (this.clicks ?? 0) + 1; },
+      setAttribute() {},
       focus() {}
     };
   }
@@ -692,6 +758,8 @@ test('the popup combines priority and text filters without losing selected cases
     runtime: { sendMessage: async message => {
       if (message.type === 'get-run') return { value: currentRun };
       if (message.type === 'get-previous-runs') return { value: history };
+      if (message.type === 'get-library') return { value: [] };
+      if (message.type === 'save-workbook') return { value: message.book };
       if (message.type === 'resume-run') {
         resumed = message;
         return { value: active };
@@ -708,6 +776,7 @@ test('the popup combines priority and text filters without losing selected cases
     chrome,
     document: { getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {}, documentElement: {} },
     window: { close() { closed = true; } },
+    crypto,
     readWorkbook: async () => ({ cases: fixture, malformed: [], guidanceRows: [
       { row: 2, entry: { caseId: 'qa-003', step: 1, instruction: 'Save template', path: '/aware/projects/project/:id/rules',
         target: { kind: 'testId', value: 'embedded-save' } } }

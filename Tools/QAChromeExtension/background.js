@@ -5,9 +5,13 @@ const verdicts = [...executed, ...dispositions];
 let pending = Promise.resolve();
 const bindingsKey = 'qa-run-bindings';
 const profileRunsKey = 'qa-profile-runs';
+const workbookIndexKey = 'qa-workbook-index';
+const workbookDeletionKey = 'qa-workbook-deletion';
 const contextKey = 'qa-result-context';
 const environments = new Set(['QA', 'QA2', 'DEV', 'DEMO', 'IO']);
 const runKey = runId => `run:${runId}`;
+const workbookKey = id => `workbook:${id}`;
+const workbookGroup = run => run.workbookId ?? `legacy:${run.workbook ?? ''}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
 const reportImage = /^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/;
@@ -30,7 +34,11 @@ function qaTab(tab) {
 }
 
 function exclusive(task) {
-  const next = pending.then(task);
+  const next = pending.then(async () => {
+    const deletion = (await chrome.storage.local.get(workbookDeletionKey))[workbookDeletionKey];
+    if (deletion) await finishWorkbookDeletion(deletion);
+    return task();
+  });
   pending = next.catch(() => {});
   return next;
 }
@@ -48,6 +56,7 @@ async function load(id) {
 function summarize(run) {
   const item = current(run);
   return { id: run.id, workbook: run.workbook, saved: run.results.length, total: run.cases.length,
+    ...(run.workbookId && { workbookId: run.workbookId }),
     activeCaseId: item?.id, activeCaseTitle: item?.title, updatedAt: run.updatedAt ?? run.startedAt };
 }
 
@@ -61,6 +70,79 @@ async function profileRuns() {
     .sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''));
   await chrome.storage.local.set({ [profileRunsKey]: migrated });
   return migrated;
+}
+
+async function workbookIndex() {
+  return (await chrome.storage.local.get(workbookIndexKey))[workbookIndexKey] ?? [];
+}
+
+async function library() {
+  const books = new Map((await workbookIndex()).map(book => [book.id, { ...book, runs: [] }]));
+  for (const item of await profileRuns()) {
+    const id = workbookGroup(item);
+    if (!books.has(id)) books.set(id, { id, name: item.workbook, count: item.total, runs: [] });
+    const book = books.get(id);
+    if (!book.importedAt) book.count = Math.max(book.count, item.total);
+    book.runs.push(item);
+  }
+  return [...books.values()];
+}
+
+async function finishWorkbookDeletion({ id, runIds }) {
+  const removed = new Set(runIds);
+  const attached = await bindings();
+  const tabs = Object.keys(attached).filter(tabId => removed.has(attached[tabId]));
+  await chrome.storage.local.remove([workbookKey(id), ...runIds.map(runKey)]);
+  await chrome.storage.local.set({
+    [workbookIndexKey]: (await workbookIndex()).filter(book => book.id !== id),
+    [profileRunsKey]: (await profileRuns()).filter(run => !removed.has(run.id))
+  });
+  for (const tabId of tabs) delete attached[tabId];
+  if (tabs.length) {
+    await chrome.storage.session.set({ [bindingsKey]: attached });
+    await Promise.all(tabs.map(tabId => notify(tabId, null)));
+  }
+  await chrome.storage.local.remove(workbookDeletionKey);
+}
+
+async function handleLibrary(message) {
+  if (message.type === 'get-library') return library();
+  if (message.type === 'save-workbook') {
+    const { id, name, cases, guidanceRows, malformed } = message.book ?? {};
+    if (typeof id !== 'string' || !/^import:[a-f0-9]{64}$/.test(id) || typeof name !== 'string' ||
+        !/\.xlsx$/i.test(name) || !Array.isArray(cases) || !cases.length ||
+        cases.some(item => !item?.id || !Array.isArray(item.steps) || !item.steps.length)) {
+      throw new Error('Choose a valid Excel workbook.');
+    }
+    const saved = (await chrome.storage.local.get(workbookKey(id)))[workbookKey(id)];
+    if (saved) return saved;
+    const book = { id, name, cases, guidanceRows, malformed };
+    const index = await workbookIndex();
+    await chrome.storage.local.set({ [workbookKey(id)]: book,
+      [workbookIndexKey]: [{ id, name, count: cases.length, importedAt: new Date().toISOString() }, ...index] });
+    return book;
+  }
+  const book = (await library()).find(item => item.id === message.id);
+  if (!book) throw new Error('That workbook is no longer available.');
+  if (message.type === 'delete-workbook') {
+    const runIds = book.runs.map(run => run.id);
+    const expected = new Set(message.runIds);
+    if (expected.size !== runIds.length || runIds.some(id => !expected.has(id))) throw new Error('The workbook changed. Review it before deleting.');
+    const deletion = { id: book.id, runIds };
+    await chrome.storage.local.set({ [workbookDeletionKey]: deletion });
+    await finishWorkbookDeletion(deletion);
+    return { library: await library(), runIds };
+  }
+  const saved = (await chrome.storage.local.get(workbookKey(book.id)))[workbookKey(book.id)];
+  if (saved) return saved;
+  // Older runs only contain the cases selected when the runs started.
+  const cases = new Map();
+  for (const summary of book.runs) {
+    const run = await load(summary.id);
+    for (const item of run?.cases ?? []) if (!cases.has(item.id)) cases.set(item.id, item);
+  }
+  if (!cases.size) throw new Error('That workbook is no longer available.');
+  return { id: book.id, name: book.name, cases: [...cases.values()], recovered: true };
 }
 
 async function rememberedContext() {
@@ -176,7 +258,8 @@ function reportData(run, exporting = false) {
     .map(({ id, caseId, step, at, image, review, captureId }) => ({ id, caseId, step, at, image, review, captureKey: captureId ?? at }));
   return {
     id: run.id, workbook: run.workbook, startedAt: run.startedAt,
-    completedAt: run.results.at(-1)?.at,
+    completedAt: run.index === run.cases.length ? run.results.at(-1)?.at : undefined,
+    partial: run.index !== run.cases.length,
     cases: run.cases.map(({ id, title, priority, sheet, row, expected, steps }) => ({ id, title, priority, sheet, row, expected, stepCount: steps.length })),
     results: run.results.map(({ caseId, status, actual, reason, bugId, environment, project, build, at }) =>
       ({ caseId, status, actual, reason, bugId, environment, project, build, at })),
@@ -185,9 +268,11 @@ function reportData(run, exporting = false) {
 }
 
 async function handleReport(message) {
-  const run = await completedRun(message.runId);
+  const partial = message.partial === true && ['get-report', 'open-report'].includes(message.type);
+  const run = partial ? await load(message.runId) : await completedRun(message.runId);
+  if (!run?.cases.length) throw new Error('That saved run is no longer available.');
   if (message.type === 'open-report') {
-    await chrome.tabs.create({ url: chrome.runtime.getURL(`report.html?run=${encodeURIComponent(run.id)}`) });
+    await chrome.tabs.create({ url: chrome.runtime.getURL(`report.html?run=${encodeURIComponent(run.id)}${partial ? '&partial=1' : ''}`) });
     return true;
   }
   if (message.type === 'export-report') {
@@ -312,7 +397,11 @@ async function handle(message, sender) {
         if (sourceTab) delete attached[sourceTab];
       } else {
         if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
-        next = { id: crypto.randomUUID(), workbook: message.workbook, cases: message.cases, index: 0, step: 0, results: [], evidence: [],
+        if (message.workbookId && !(await library()).some(book => book.id === message.workbookId)) {
+          throw new Error('That workbook is no longer available.');
+        }
+        next = { id: crypto.randomUUID(), workbook: message.workbook,
+          ...(message.workbookId && { workbookId: message.workbookId }), cases: message.cases, index: 0, step: 0, results: [], evidence: [],
           draft: await rememberedContext(), startedAt: new Date().toISOString() };
         await persist(next);
       }
@@ -382,6 +471,11 @@ async function handle(message, sender) {
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (sender.id !== chrome.runtime.id) return false;
+  if (['get-library', 'get-workbook', 'save-workbook', 'delete-workbook'].includes(message?.type)) {
+    if (sender.tab && !sender.url?.startsWith(chrome.runtime.getURL('popup.html'))) return false;
+    exclusive(() => handleLibrary(message)).then(value => respond({ value }), error => respond({ error: error.message }));
+    return true;
+  }
   if (['open-report', 'get-report', 'export-report', 'report-review', 'report-attach'].includes(message?.type)) {
     exclusive(() => handleReport(message)).then(value => respond({ value }), error => respond({ error: error.message }));
     return true;

@@ -6,10 +6,15 @@
 <link rel="stylesheet" href="popup.css">
 <main>
   <header>
-    <h1>360 Plus QA Runner</h1>
+    <div class="brand"><span aria-hidden="true" class="brand-mark">✓</span><h1>360 Plus QA Runner</h1></div>
     <select id="language" data-i18n-aria-label="Language" disabled><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select>
   </header>
+  <nav aria-label="QA Runner">
+    <button id="show-home" type="button" aria-pressed="true" data-i18n="Overview"></button>
+    <button id="show-library" type="button" aria-pressed="false" data-i18n="Workbook library"></button>
+  </nav>
   <p id="message" role="status"></p>
+  <input id="workbook" type="file" accept=".xlsx" hidden>
   <section id="home" aria-labelledby="home-title" hidden>
     <p id="active-label" class="eyebrow" data-i18n="Active run" hidden></p>
     <h2 id="home-title"></h2>
@@ -18,9 +23,19 @@
       <progress id="run-progress" data-i18n-aria-label="Run progress"></progress>
       <p id="saved-count" class="muted"></p>
     </div>
+    <p id="home-site" class="muted" hidden></p>
     <button class="primary" id="continue" type="button" data-i18n="Continue current case" hidden></button>
     <button id="open-report" type="button" data-i18n="View report" hidden></button>
     <button id="open-import" type="button"></button>
+  </section>
+  <section id="library" aria-labelledby="library-title" hidden>
+    <div class="import-heading">
+      <h2 id="library-title" tabindex="-1" data-i18n="Workbook library"></h2>
+      <button id="library-import" class="primary" type="button" data-i18n="Import workbook"></button>
+    </div>
+    <label><span data-i18n="Find workbook"></span><input id="library-search" type="search" data-i18n-placeholder="Workbook filename"></label>
+    <p id="library-empty" class="muted"></p>
+    <div id="library-books"></div>
   </section>
   <section id="import" aria-labelledby="import-title" hidden>
     <div class="import-heading">
@@ -29,7 +44,7 @@
     </div>
     <div id="workbook-detail" class="muted" hidden><span id="workbook-name"></span><span id="workbook-count"></span></div>
     <p id="active-notice" class="muted" data-i18n="Starting a new run pauses the current run and keeps its progress." hidden></p>
-    <input id="workbook" type="file" accept=".xlsx" hidden>
+    <p id="site-required" class="muted" data-i18n="Open the signed-in 360 Plus QA tab first." hidden></p>
     <div id="filter-row" hidden>
       <label><span data-i18n="Find cases"></span><input id="filter" type="search" data-i18n-placeholder="Case ID, sheet or title"></label>
       <details id="priority-menu">
@@ -79,9 +94,19 @@
         <button id="export" type="button" data-i18n="Export run JSON"></button>
       </details>
     </details>
-    <details id="history" hidden><summary data-i18n="Saved runs in this Chrome profile"></summary><div id="history-runs"></div></details>
+
     <details><summary data-i18n="Registered shortcuts"></summary><ul id="shortcuts"></ul></details>
   </footer>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title" data-i18n="Remove workbook from Runner?"></h2>
+    <p id="delete-detail"></p>
+    <p id="delete-active" class="muted" data-i18n="This also ends any active runs for this workbook." hidden></p>
+    <p id="delete-error" role="status"></p>
+    <form method="dialog" class="review-actions">
+      <button id="cancel-delete" type="submit" data-i18n="Cancel" autofocus></button>
+      <button id="confirm-delete" class="danger" type="button" data-i18n="Delete workbook"></button>
+    </form>
+  </dialog>
 </main>
 <script src="i18n.js"></script>
 <script src="guided-steps.js"></script>

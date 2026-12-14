@@ -1,5 +1,7 @@
 export const statuses = ['PASS', 'FAIL', 'NOT TESTED', 'BLOCKED', 'SKIPPED_ACTIVE_BUG', 'NEEDS CLARIFICATION'];
 
+const identity = (label, fields = {}) => label.replace(/\{(\w+)\}/g, (match, key) => fields[key] ?? match);
+
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, character => escapes[character]);
 export const imageSource = value => /^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(value ?? '') ? value : '';
@@ -30,28 +32,49 @@ export function reportStatus(report) {
   return { counts, pending, pendingIds: [...pendingIds], missing };
 }
 
-export function summaryMarkup(report, action = false) {
+export function summaryMarkup(report, action = false, t = identity) {
   const { counts } = reportStatus(report);
   const contexts = [...new Set(report.results.map(result => [result.environment, result.build && `Build ${result.build}`].filter(Boolean).join(' · ')).filter(Boolean))];
-  return `<div class="section-heading"><h2>Summary</h2><strong>${report.results.length}/${report.cases.length} cases saved</strong></div>
+  return `<div class="section-heading"><h2>${escape(t('Summary'))}</h2><strong>${escape(t('{saved} of {total} cases saved', { saved: report.results.length, total: report.cases.length }))}</strong></div>
     <p class="muted">${escape(date(report.startedAt))} → ${escape(date(report.completedAt))}</p>
     <div class="metrics">${statuses.map(status => {
-      const content = `<b>${counts[status]}</b><span class="badge" data-status="${status}">${status}</span>`;
-      return action ? `<button type="button" data-filter-status="${status}">${content}</button>` : `<div>${content}</div>`;
+      const content = `<b>${counts[status]}</b><span class="badge" data-status="${status}">${escape(t(status))}</span>`;
+      return action ? `<button type="button" data-filter-status="${status}" aria-pressed="false">${content}</button>` : `<div>${content}</div>`;
     }).join('')}</div>
-    <h3>Environment and build</h3><p>${contexts.length ? contexts.map(escape).join(' / ') : '—'}</p>`;
+    <h3>${escape(t('Environment and build'))}</h3><p>${contexts.length ? contexts.map(escape).join(' / ') : '—'}</p>`;
 }
 
-export function resultsMarkup(report) {
-  return rowsFor(report).map(item => {
-    const fields = [['Case ID', item.id], ['Priority', item.priority], ['Source sheet', item.sheet], ['Source row', item.row],
+export function resultsMarkup(report, t = identity) {
+  const rows = rowsFor(report).map(item => {
+    const fields = [['Priority', item.priority], ['Source sheet', item.sheet], ['Source row', item.row],
       ['Environment', item.environment], ['Project (legacy)', item.project], ['Build', item.build],
-      ['Expected Result', item.expected], ['Actual Result', item.actual], ['Reason', item.reason], ['Active Bug ID', item.bugId]];
-    return `<details class="result" data-result-status="${escape(item.status)}" data-result-search="${escape(`${item.id} ${item.title ?? ''}`.toLowerCase())}">
-      <summary><span class="badge" data-status="${escape(item.status)}">${escape(item.status)}</span> <strong>${escape(item.id)}</strong> ${escape(item.title)}</summary>
-      <dl>${fields.filter(([, value]) => value !== undefined && value !== null && value !== '').map(([label, value]) => `<dt>${label}</dt><dd>${escape(value)}</dd>`).join('')}</dl></details>`;
-  }).join('');
+      ['Expected Result', item.expected]];
+    const details = fields.filter(([, value]) => value !== undefined && value !== null && value !== '');
+    const name = '<strong>' + escape(item.id) + '</strong><br>' + escape(item.title);
+    const label = item.status ? '<span class="badge" data-status="' + escape(item.status) + '">' + escape(t(item.status)) + '</span>' : '—';
+    const contents = details.length ? '<details><summary>' + name + '</summary><dl>' +
+      details.map(([key, value]) => '<dt>' + escape(t(key)) + '</dt><dd>' + escape(value) + '</dd>').join('') + '</dl></details>' : name;
+    const observation = item.actual || item.reason || '—';
+    const bug = item.bugId ? '<small>' + escape(t('Bug {id}', { id: item.bugId })) + '</small>' : '';
+    return '<tr data-result-status="' + escape(item.status) + '" data-result-search="' +
+      escape([item.id, item.title, item.actual, item.reason, item.bugId].filter(Boolean).join(' ').toLowerCase()) +
+      '"><td>' + contents + '</td><td>' + label + '</td><td><div class="observation">' + escape(observation) + '</div>' + bug + '</td></tr>';
+  });
+  return '<div class="table-wrap" tabindex="0" role="region" aria-label="' + escape(t('Test Results')) +
+    '"><table><thead><tr><th scope="col">' + escape(t('Test case')) + '</th><th scope="col">' + escape(t('Status')) +
+    '</th><th scope="col">' + escape(t('Actual result or reason')) + '</th></tr></thead><tbody>' + rows.join('') +
+    '<tr data-empty hidden><td colspan="3">' + escape(t('No cases match this filter.')) + '</td></tr></tbody></table></div>';
 }
+
+export function filtersFor(t = identity) {
+  return '<div class="filters"><label>' + escape(t('Find a case')) + '<input type="search" data-query placeholder="' +
+    escape(t('Case ID, title or observation')) + '"></label><label>' + escape(t('Status')) + '<select data-status-filter>' +
+    '<option value="">' + escape(t('All statuses')) + '</option>' +
+    statuses.map(status => '<option value="' + status + '">' + escape(t(status)) + '</option>').join('') +
+    '</select></label><p class="muted" data-count data-template="' + escape(t('{shown}/{total} cases shown')) + '" aria-live="polite"></p></div>';
+}
+export const filtersMarkup = filtersFor();
+
 
 export function evidenceImage(entry) {
   const image = imageSource(entry.image);
@@ -65,7 +88,14 @@ export function wireFilters(container) {
   const update = () => {
     const text = query.value.trim().toLowerCase();
     for (const row of rows) row.hidden = Boolean((filter.value && row.dataset.resultStatus !== filter.value) || !row.dataset.resultSearch.includes(text));
-    container.querySelector('[data-count]').textContent = `${rows.filter(row => !row.hidden).length}/${rows.length} cases`;
+    const shown = rows.filter(row => !row.hidden).length;
+    const count = container.querySelector('[data-count]');
+    count.textContent = count.dataset.template.replace('{shown}', shown).replace('{total}', rows.length);
+    const empty = container.querySelector('[data-empty]');
+    if (empty) empty.hidden = Boolean(shown);
+    for (const button of container.querySelectorAll('[data-filter-status]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.filterStatus === filter.value));
+    }
   };
   query.addEventListener('input', update);
   filter.addEventListener('change', update);
@@ -73,8 +103,6 @@ export function wireFilters(container) {
   return update;
 }
 
-export const filtersMarkup = `<div class="filters"><label>Find a case<input type="search" data-query placeholder="Case ID or title"></label>
-  <label>Status<select data-status-filter><option value="">All statuses</option>${statuses.map(status => `<option>${status}</option>`).join('')}</select></label></div><p class="muted" data-count aria-live="polite"></p>`;
 
 export function exportHtml(report, css) {
   const evidence = report.evidence.filter(entry => entry.review?.status === 'approved' && imageSource(entry.image));

@@ -62,3 +62,40 @@ footer { background: var(--soft); border-radius: 0 0 16px 16px; overflow-wrap: a
 #message { padding: 8px clamp(12px, 3vw, 24px); }
 #message:empty, [hidden] { display: none !important; }
 @media (max-width: 520px) { .filters, .result dl { grid-template-columns: minmax(0,1fr); } }
+
+:root {
+  --paper: light-dark(#fff,#162e36);
+  --background: light-dark(#eef9fa,#12252d);
+  --ink: light-dark(#13383f,#e6f7fa);
+  --line: light-dark(#c5e5e7,#35606a);
+  --soft: light-dark(#e8f8f8,#21414a);
+  --muted: light-dark(#47646b,#b1d1d7);
+  --accent: light-dark(#086671,#a6e8e9);
+  --on-accent: light-dark(#fff,#11383d);
+}
+main { max-width: 1180px; overflow: clip; }
+header { background: linear-gradient(135deg, var(--soft), light-dark(#d4eefb,#233f54)); }
+h1 { font-size: clamp(25px, 4vw, 39px); letter-spacing: -.035em; }
+.metrics { grid-template-columns: repeat(auto-fit, minmax(min(142px,100%), 1fr)); }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 999px; }
+.badge[data-status=PASS] { color: light-dark(#126133,#a5eec1); background: light-dark(#dcf4e5,#244b39); }
+.badge[data-status=FAIL] { color: light-dark(#92262d,#ffc5ca); background: light-dark(#fbe2e4,#592d37); }
+.badge[data-status="NOT TESTED"] { color: light-dark(#3e5467,#d1e2f1); background: light-dark(#e6edf3,#344652); }
+.badge[data-status=BLOCKED] { color: light-dark(#744a00,#ffe2a1); background: light-dark(#fbe9bd,#5d4426); }
+.badge[data-status=SKIPPED_ACTIVE_BUG] { color: light-dark(#155674,#bceafa); background: light-dark(#def0f9,#2a4b64); }
+.badge[data-status="NEEDS CLARIFICATION"] { color: light-dark(#61388a,#e2c9ff); background: light-dark(#eee4fa,#493762); }
+.filters { grid-template-columns: minmax(0, 1.3fr) minmax(0,1fr) auto; align-items: end; }
+[data-count] { padding-bottom: 7px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; min-width: 510px; border-collapse: collapse; }
+th, td { padding: 11px 13px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+th { background: var(--soft); font-size: 13px; }
+th:first-child { width: 36%; }
+th:nth-child(2) { width: 20%; min-width: 145px; }
+tbody tr:last-child td { border-bottom: 0; }
+td summary { cursor: pointer; }
+td summary strong { font: 600 12px ui-monospace, monospace; color: var(--accent); }
+td dl { margin-top: 7px; }
+td .observation { white-space: pre-wrap; }
+td small { color: var(--muted); }
+@media (max-width: 560px) { .filters { grid-template-columns: minmax(0,1fr); } }
