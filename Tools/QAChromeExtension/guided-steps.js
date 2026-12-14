@@ -717,6 +717,13 @@
   ]);
   const teamWatchAppName = teamPass2Control('devices', 'mat-dialog-container mat-select[formcontrolname="phoneAppInvite"]');
 
+  // Team Details pass 4 (probed at 1536x728, team 00sv): the Overview tab link; its test id differs per tab (Devices and Projects use their own list ids).
+  const teamPass4Steps = new Map([
+    ['Select the Overview tab.', { visibleOnly: true, targets: ['teams-team-detail-tab-link', 'aware-device-list-tab-link', 'project-list-tab'].map(id => ({
+      selector: 'a[data-testid="' + id + '"]', exactName: 'Overview',
+      within: /^\/aware\/teams\/team\/\d+(?:\/|$)/, outside: /^\/aware\/teams\/team\/\d+\/overview\/?$/
+    })) }]
+  ]);
   // Site Details controls observed in findings.md. Tab test IDs embed the site id: matched by prefix and suffix so any site works.
   const siteDetailsSteps = new Map([
     ['Navigate to Spaces from the main menu.', { visibleOnly: true, targets: [{
@@ -1484,6 +1491,8 @@
     if (teamDeepStep) return teamDeepStep;
     const teamPass3Step = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamPass3Steps.get(instruction);
     if (teamPass3Step) return teamPass3Step;
+    const teamPass4Step = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamPass4Steps.get(instruction);
+    if (teamPass4Step) return teamPass4Step;
     const siteDetailsStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsSteps.get(instruction);
     if (siteDetailsStep) return siteDetailsStep;
     const siteDetailsPass3Step = item?.id?.startsWith('SITE-DETAILS-AUTO-') &&

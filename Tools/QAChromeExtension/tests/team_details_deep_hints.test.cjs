@@ -37,7 +37,7 @@ test('deep hints stay inside the Team Details workbook', () => {
   for (const [text] of cases) assert.equal(forStep({ id: 'SITE-XX-001', steps: [text] }, 0), undefined, text);
 });
 test('manual and unprobed Team Details steps stay without a hint', () => {
-  for (const text of ['Open Device Template.', 'Open row Quick Actions.', 'Open Projects.', 'Select the Overview tab.',
+  for (const text of ['Open Device Template.', 'Open row Quick Actions.', 'Open Projects.',
     'Select Latitude/Longitude.', 'Select Address.', 'Select a Last Reported chip.', 'Select Active and Inactive.',
     'Select one row checkbox.', 'Open Credentials.', 'Open the Delivery Method dropdown.', 'Select one user.',
     'Open Quick Actions for the data-driven device.', 'Open the Team named Team Test.', 'Select Email delivery.']) {
