@@ -932,6 +932,13 @@
       targets: [{ selector: '[data-testid="project-export-data-device-filter-mode-select"]' }]
     }]
   ]);
+  // Export Project Data full-screen probe: Formats Next button opens Preview on any project dashboard.
+  const exportProjectDataFsSteps = new Map([
+    ['Open Preview', {
+      path: '/aware/projects/project/:id/dashboard', visibleOnly: true,
+      targets: [{ selector: '[data-testid="project-export-data-formats-next-button"]' }]
+    }]
+  ]);
 
   // Broadcast Events controls observed on the list route in findings.md.
   const broadcastControl = selector => ({
@@ -1742,6 +1749,9 @@
     const exportProjectDataStep = item?.id?.startsWith('EXPORT-PROJECT-DATA-AUTO-') &&
       (instruction !== 'Open Device Filters' || item.id === 'EXPORT-PROJECT-DATA-AUTO-015') && exportProjectDataSteps.get(instruction);
     if (exportProjectDataStep) return exportProjectDataStep;
+    const exportProjectDataFsStep = item?.id === 'EXPORT-PROJECT-DATA-AUTO-020' && index === 4 &&
+      exportProjectDataFsSteps.get(instruction);
+    if (exportProjectDataFsStep) return exportProjectDataFsStep;
     const broadcastStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') &&
       (instruction !== 'Open New Broadcast Event' || item.id === 'BROADCAST-EVENTS-AUTO-006') && broadcastSteps.get(instruction);
     if (broadcastStep) return broadcastStep;
