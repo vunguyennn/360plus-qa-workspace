@@ -8,7 +8,7 @@ Một clip gồm hai phần theo thứ tự trình chiếu. Hội thoại, dữ 
 
 **Lời dẫn**
 
-Đúng 14 giờ, QA nhận được tin nhắn từ dev. “Build mới lên QA rồi. Phần Schedule for Later của Broadcast Event thay đổi. Trước 15 giờ 30, cho mình biết chỗ nào cần sửa tiếp nhé.”
+Đúng 14 giờ, QA nhận được tin nhắn từ dev. “Build mới lên QA rồi. Luồng lên lịch và chuyển trạng thái của Broadcast Event vừa thay đổi. Trước 15 giờ 30, cho mình biết chỗ nào cần sửa tiếp nhé.”
 
 QA mở task và giao cho Codex bộ tài liệu dùng cho lần kiểm tra này. Trong video, mình sẽ theo dõi cùng một task từ lúc QA gửi requirement và Figma, đến lúc Codex dùng knowledge của 360 Plus để tạo bộ test case, điều khiển trình duyệt chạy từng case và trả file report cho QA review.
 
@@ -18,11 +18,11 @@ QA mở task và giao cho Codex bộ tài liệu dùng cho lần kiểm tra này
 
 **Lời dẫn**
 
-QA đưa cho Codex task requirement, acceptance criteria, Figma design, business rules, thông tin build cần kiểm tra và các tài liệu liên quan đến task. Trong ví dụ này, requirement nói thời điểm lên lịch phải nằm trong tương lai. Figma cho thấy trường ngày giờ và vị trí hiển thị thông báo xác thực.
+QA đưa cho Codex task requirement, acceptance criteria, Figma design, business rules, thông tin build cần kiểm tra và các tài liệu liên quan đến task. Trong ví dụ này, task yêu cầu kiểm tra vòng đời của Broadcast Event, từ lúc lưu bản nháp đến lúc hoàn tất hoặc hủy. Figma cho thấy cột Status trên danh sách, màn hình Details và các nút trong Quick Actions.
 
-Codex dùng bộ tài liệu đó cùng knowledge 360 Plus đã có, gồm luồng Broadcast Event, quy tắc múi giờ trong User Profile, hành vi của Save as Draft và thư viện test case. Nhờ vậy, khi đọc một thay đổi ở Schedule for Later, Codex biết cần xem cả bước nhập ngày giờ, bước Review và luồng lưu nháp sử dụng cùng form.
+Codex đối chiếu task với Spec Pack, business rules và thư viện test case của 360 Plus. Bấm Save as Draft thì event ở trạng thái Draft. Khi xác nhận Schedule for Later với giờ hợp lệ, event chuyển sang Scheduled và chờ gửi. Sau khi được gửi, event chuyển sang Active. Luồng Send Now cũng đi đến Active sau khi gửi. Khi người dùng xác nhận Complete trên một event Active, event chuyển sang Completed. Có thể Cancel event đang Scheduled hoặc Active. Event đã chuyển sang Canceled trước giờ gửi phải giữ nguyên trạng thái khi đến giờ cũ.
 
-*Hình ảnh — Đặt task và Figma ở bên trái, knowledge 360 Plus ở bên phải. Tô sáng cùng một trường trên requirement, frame Figma và ghi chú về múi giờ.*
+*Hình ảnh — Đặt task, Figma và Spec Pack cạnh nhau. Hiện sơ đồ Draft → Scheduled → Active → Completed, thêm đường Send Now đến Active và hai nhánh Cancel từ Scheduled hoặc Active đến Canceled. Chỉ ra cột Status và Quick Actions trên Figma.*
 
 ## 02. Requirement Clarification
 
@@ -30,19 +30,19 @@ Codex dùng bộ tài liệu đó cùng knowledge 360 Plus đã có, gồm luồ
 
 Codex đánh dấu những điểm tài liệu chưa nói rõ để QA gửi BA xác nhận. Ví dụ, nếu đồng hồ đang là 14 giờ 00 phút 20 giây và form chỉ hiển thị đến phút, việc chọn đúng 14 giờ phải được xử lý theo phút hiển thị hay theo thời điểm thực?
 
-Trong lượt chạy minh họa, QA để tình huống này ở mục chờ BA. Hai giá trị 13 giờ 30 và 14 giờ 30 vẫn dùng được để kiểm tra hai phía của mốc 14 giờ, theo múi giờ của tài khoản. Bộ 120 case trong lượt chạy gồm các case đã có kỳ vọng đủ rõ.
+Trong lượt chạy minh họa, QA để tình huống này ở mục chờ BA. Codex tiếp tục với các kỳ vọng đã rõ: bản nháp vẫn là Draft khi mở lại, event lên lịch thành công vẫn là Scheduled trước giờ gửi, event đã gửi chuyển sang Active và event đã hủy giữ trạng thái Canceled. Bộ 120 case minh họa gồm các case đã có căn cứ để kết luận.
 
-*Hình ảnh — Ghim câu hỏi về đúng phút hiện tại ở mục “Chờ BA”. Trên form minh họa, đặt 13:30 và 14:30 cạnh mốc 14:00.*
+*Hình ảnh — Ghim câu hỏi về đúng phút hiện tại ở mục “Chờ BA”, rồi chuyển sang các quy tắc chuyển trạng thái đã có căn cứ trong Spec Pack.*
 
 ## 03. Test Coverage Analysis
 
 **Lời dẫn**
 
-Codex đối chiếu requirement với bộ case hiện có. Ngoài tình huống chặn giờ đã qua, Codex kiểm tra coverage cho giờ hợp lệ trong tương lai, múi giờ, hành vi lưu và mở lại bản nháp, cùng các điểm liên quan trong luồng Review của Broadcast Event.
+Codex đối chiếu requirement với bộ case hiện có theo từng trạng thái. Với Draft, kiểm tra lưu và mở lại. Với Scheduled, kiểm tra trạng thái trước giờ gửi và sau khi gửi thành công. Với Active, kiểm tra Complete và Cancel. Với Completed, đối chiếu trạng thái trên danh sách và mục Event Completed trong History. Với Canceled, kiểm tra History và theo dõi event qua giờ gửi cũ nếu nó đã bị hủy lúc Scheduled.
 
-Có những case cũ chỉ kiểm kết quả ở cuối luồng. Với task này, QA cần nhìn thấy thông báo xuất hiện ngay tại trường ngày giờ. Codex bổ sung điểm kiểm tra đó và ưu tiên các case theo mức ảnh hưởng của lỗi đối với người dùng.
+Có những case cũ dừng ngay khi thấy Canceled xuất hiện. Codex bổ sung một điểm kiểm tra sau giờ gửi cũ, dùng đúng ID để xem event còn ở Canceled và History có phát sinh Event Sent hay không. Kiểm tra ngày giờ và múi giờ vẫn nằm trong bộ case, cùng với kiểm tra trạng thái và các thao tác tương ứng.
 
-*Hình ảnh — Hiện workbook với các nhóm coverage. Phóng vào dòng “Hiển thị lỗi ngay tại trường ngày giờ” và nguồn requirement tương ứng.*
+*Hình ảnh — Hiện workbook nhóm theo trạng thái. Tô sáng case “Cancel scheduled event” với hai điểm kiểm tra, ngay sau khi hủy và sau giờ gửi cũ.*
 
 ## 04. Test Case Generation
 
@@ -50,7 +50,7 @@ Có những case cũ chỉ kiểm kết quả ở cuối luồng. Với task nà
 
 Dựa trên requirement của task và knowledge 360 Plus, Codex tạo bộ test case theo template của QA Team. Mỗi dòng có mã case, độ ưu tiên, điều kiện chạy, dữ liệu, các bước, Expected Result và nguồn của kỳ vọng.
 
-Trong ví dụ này, Codex tạo 120 case, gồm 20 Critical, 30 High, 30 Medium và 40 Low. Một case Critical kiểm tra thông báo khi nhập giờ đã qua. Các nhóm còn lại đi qua những tình huống có mức ảnh hưởng thấp dần trong phạm vi task. Cột Priority sẽ quyết định thứ tự Codex đưa từng case vào hàng đợi chạy.
+Trong ví dụ này, Codex tạo 120 case, gồm 20 Critical, 30 High, 30 Medium và 40 Low. Một case Critical kiểm tra event đã hủy trước giờ gửi không phát sinh Event Sent. Một case khác đi từ Draft đến Scheduled, Active rồi Completed và đối chiếu cùng ID qua từng bước. Các nhóm còn lại đi qua những tình huống có mức ảnh hưởng thấp dần trong phạm vi task. Cột Priority sẽ quyết định thứ tự Codex đưa từng case vào hàng đợi chạy.
 
 *Hình ảnh — Mở workbook test case. Lần lượt hiện “Critical 20”, “High 30”, “Medium 30”, “Low 40”, rồi hiện tổng “120 test cases”. Phóng vào một dòng có đủ Steps và Expected Result.*
 
@@ -58,7 +58,7 @@ Trong ví dụ này, Codex tạo 120 case, gồm 20 Critical, 30 High, 30 Medium
 
 **Lời dẫn**
 
-Trước khi chạy, QA xem lại phạm vi, mức ưu tiên, dữ liệu và kết quả mong đợi. QA xác nhận môi trường, tài khoản test và múi giờ tham chiếu. QA chốt điểm dừng cho case kiểm tra giờ trên form và duyệt thứ tự chạy từ Critical, rồi đến High, Medium và Low.
+Trước khi chạy, QA xem lại phạm vi, mức ưu tiên, dữ liệu và kết quả mong đợi. QA xác nhận môi trường, tài khoản test và múi giờ tham chiếu. QA chốt dữ liệu mẫu cho từng trạng thái, phạm vi thông báo được phép trên môi trường demo và thứ tự chạy từ Critical, rồi đến High, Medium và Low.
 
 Codex dùng chính bộ case vừa được duyệt để bắt đầu. Khi QA xem report sau đó, mỗi mã case sẽ dẫn về đúng dòng trong workbook này.
 
@@ -68,15 +68,15 @@ Codex dùng chính bộ case vừa được duyệt để bắt đầu. Khi QA x
 
 **Lời dẫn**
 
-Codex chọn case Critical đầu tiên trong hàng đợi, mở 360 Plus trên trình duyệt và ghi nhận build cùng múi giờ của tài khoản. Bây giờ nhìn sang cửa sổ trình duyệt. Codex mở Broadcast Events, vào event mẫu và chọn Schedule for Later.
+Codex chọn case Critical đầu tiên trong hàng đợi, mở 360 Plus trên trình duyệt và ghi nhận build cùng múi giờ của tài khoản. Bây giờ nhìn sang cửa sổ trình duyệt. Codex mở Broadcast Events. Trong cảnh này, Codex kiểm tra hai event mẫu cùng dùng mốc gửi 14 giờ 30.
 
-Đồng hồ của tài khoản đang là 14 giờ. Theo case, Codex nhập 13 giờ 30, rồi nhìn ngay bên dưới trường giờ gửi. Expected Result là thông báo “Scheduled date and time must be in the future”. Trong cảnh minh họa, trường vẫn giữ 13 giờ 30 và vùng báo lỗi trống. Codex ghi Actual Result, đánh dấu Fail và chụp ảnh ở đúng bước nhập.
+Với event đầu tiên, Codex bấm Save as Draft, tìm lại đúng ID và kiểm tra nhãn Draft. Codex mở lại event, đặt lịch 14 giờ 30, xác nhận trên Review rồi kiểm tra nhãn Scheduled. Cảnh dựng tua đến sau giờ gửi. Khi event đã gửi thành công, Codex thấy Active. Codex mở Details, chọn Complete Broadcast với No Follow-up, rồi kiểm tra nhãn Completed và dòng Event Completed trong History.
 
-Codex làm tiếp các case Critical, rồi lần lượt chuyển qua High, Medium và Low. Với case giờ tương lai, Codex nhập 14 giờ 30 và quan sát kết quả xác thực trên form. Với case lưu nháp, Codex để trống ngày giờ, bấm Save as Draft rồi tìm và mở lại đúng event để kiểm tra trạng thái Draft.
+Với event thứ hai, Codex dùng Quick Actions để hủy lịch trước 14 giờ 30 và xác nhận nhãn Canceled. Sau giờ gửi cũ, Codex mở lại cùng ID. Expected là event vẫn Canceled và History không có Event Sent sau lần hủy. Trong cảnh minh họa, danh sách lại hiện Active và History có Event Sent sau Event Canceled. Codex đánh dấu Fail và ghi bằng chứng cho cả hai mốc. Sau nhóm Critical, Codex tiếp tục với High, Medium rồi Low.
 
-*Hình ảnh — Quay hoặc dựng màn hình chia đôi. Bên trái là Codex với mã case, mức Critical và bước đang chạy. Bên phải là cửa sổ trình duyệt 360 Plus. Cho thấy con trỏ mở Broadcast Events, bấm Schedule for Later, nhập 13:30 và dừng ở vùng báo lỗi. Giữ trên màn hình cả trường ngày giờ lẫn kết quả Codex ghi nhận. Nếu dùng giao diện dựng lại, hiện nhãn “Minh họa”.*
+*Hình ảnh — Chia đôi màn hình. Bên trái là Codex với mã case, mức ưu tiên và bước đang chạy. Bên phải là trình duyệt 360 Plus. Cho thấy Codex bấm Save as Draft, mở lại event để lên lịch, rồi mở Details để Complete Broadcast. Ở case thứ hai, cho thấy thao tác Cancel, nhãn Canceled trước 14:30 và History của đúng event sau 14:30. Nếu dùng giao diện dựng lại, hiện nhãn “Minh họa”.*
 
-*Nhịp dựng — Dành khoảng hai giây cho vùng báo lỗi trước khi hiện Fail. Chiếu nhanh thao tác mở lại Draft và thanh tiến độ lần lượt qua các mốc 20/120, 50/120, 80/120 và 120/120. Mỗi mốc đi cùng tên nhóm vừa chạy xong.*
+*Nhịp dựng — Dùng đồng hồ trên màn hình để báo đoạn tua qua giờ gửi. Giữ cùng ID khi chuyển từ ảnh Canceled sang dòng Event Sent, rồi mới hiện Fail. Sau đó chiếu các mốc 20/120, 50/120, 80/120 và 120/120, mỗi mốc đi cùng tên nhóm vừa chạy xong.*
 
 ## 07. Test Results & Evidence
 
@@ -86,27 +86,27 @@ Khi hết hàng đợi, Codex xuất file Excel Test Execution Report và gửi 
 
 Trong trang chi tiết, mỗi dòng có mã case, Priority, Expected Result, Actual Result, Status, build và bằng chứng nếu có. Khi một case bị chặn hoặc chưa chạy, report hiển thị trạng thái và lý do ở dòng tương ứng. Ở lần chạy minh họa này, cả 120 case đều có kết quả Pass hoặc Fail.
 
-*Hình ảnh — Hiện file Excel Codex trả về. Mở trang tổng hợp, chuyển sang trang chi tiết rồi lọc Status = Fail. Bấm vào dòng Critical về giờ đã qua để mở ảnh bằng chứng. Gắn nhãn “Dữ liệu minh họa” cạnh số liệu.*
+*Hình ảnh — Hiện file Excel Codex trả về. Mở trang tổng hợp, chuyển sang trang chi tiết rồi lọc Status = Fail. Bấm vào dòng Critical về event đã hủy để mở hai ảnh bằng chứng trước và sau giờ gửi cũ. Gắn nhãn “Dữ liệu minh họa” cạnh số liệu.*
 
 ## 08. Bug Reporting & QA Verification
 
 **Lời dẫn**
 
-QA lọc sáu dòng Fail và xem các case Critical trước. Với case giờ đã qua, QA mở ảnh, đối chiếu Expected và Actual với requirement, kiểm tra build, giờ tham chiếu và múi giờ, rồi chạy lại đúng bước nhập. Trong ví dụ, QA xác nhận vùng báo lỗi vẫn trống.
+QA lọc sáu dòng Fail và xem các case Critical trước. Với case event đã hủy, QA đối chiếu ID, build, giờ gửi cũ và múi giờ. QA mở History để kiểm tra Event Canceled có trước Event Sent trên cùng event hay không, rồi xác minh lại trên dữ liệu mẫu. Trong ví dụ, QA xác nhận event đã hủy vẫn bị gửi khi đến giờ cũ.
 
 Từ dòng report đó, Codex có thể chuẩn bị bản nháp bug với bước tái hiện, kết quả mong đợi, kết quả thực tế và ảnh. QA kiểm tra bug trùng và quyết định cách xử lý sau khi xác minh.
 
-*Hình ảnh — Từ dòng Fail trong file Excel, mở ảnh bằng chứng cạnh requirement. Hiện thao tác QA review dòng báo cáo trước khi chuyển sang bản nháp bug.*
+*Hình ảnh — Từ dòng Fail trong Excel, mở History cạnh requirement. Tô sáng ID, giờ hủy và dòng Event Sent phát sinh sau đó trước khi chuyển sang bản nháp bug.*
 
 ## 09. Retest & Regression
 
 **Lời dẫn**
 
-Khi dev đưa build sửa, QA chọn case đã Fail và các case liên quan để chạy lại. Codex mở build mới, dùng một giờ đã qua so với thời điểm retest và kiểm tra thông báo tại đúng vị trí. Sau đó, Codex xác minh thêm giờ hợp lệ trong tương lai và khả năng mở lại bản nháp chưa có giờ gửi.
+Khi dev đưa build sửa, QA chọn case đã Fail và các case liên quan để chạy lại. Trên build mới, Codex hủy một event mẫu đang Scheduled rồi kiểm tra lại sau giờ gửi cũ. Event phải giữ trạng thái Canceled và History không có Event Sent sau khi hủy. Codex chạy thêm luồng đối chứng: event còn lịch hợp lệ được gửi và chuyển sang Active, sau đó chuyển sang Completed khi Codex xác nhận Complete Broadcast.
 
 QA đối chiếu bằng chứng của hai build và xem kết quả retest ngay trên report. Mỗi dòng ghi rõ build đã chạy để QA biết kết quả đến từ lần nào.
 
-*Hình ảnh — Đặt vùng báo lỗi trên Build A và Build B cạnh nhau. Mở các dòng retest và regression trong report.*
+*Hình ảnh — Đặt History trước và sau bản sửa cạnh nhau. Chỉ vào dòng Event Sent trên build lỗi và nhãn Canceled sau giờ gửi cũ trên build đã sửa. Mở các dòng retest và regression trong report.*
 
 ## 10. Test Summary & Knowledge Update
 
@@ -114,7 +114,7 @@ QA đối chiếu bằng chứng của hai build và xem kết quả retest ngay
 
 QA dùng file report để phản hồi dev. Từ trang tổng hợp, QA thấy bộ 120 case đã chạy qua cả bốn mức ưu tiên. Từ trang chi tiết, QA biết case nào Pass, case nào Fail, dòng nào đã được xác minh và bằng chứng nằm ở đâu.
 
-Sau lượt kiểm tra, QA lưu workbook, report và các xác nhận có liên quan vào knowledge 360 Plus. Lần sau thay đổi Schedule for Later, team có thể lấy lại các case, truy về nguồn kỳ vọng và chạy đúng nhóm cần xác minh.
+Sau lượt kiểm tra, QA lưu workbook, report và các xác nhận có liên quan vào knowledge 360 Plus. Lần sau thay đổi luồng lên lịch, gửi, hoàn tất hoặc hủy Broadcast Event, team có thể lấy lại các case, truy về nguồn kỳ vọng và chạy đúng nhóm cần xác minh.
 
 *Hình ảnh — Hiện đường đi từ task và Figma đến workbook 120 case, cửa sổ trình duyệt và file Excel QA review. Dừng ở một mã case xuất hiện xuyên suốt các màn hình.*
 
