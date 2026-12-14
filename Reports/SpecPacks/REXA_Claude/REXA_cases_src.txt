@@ -1,0 +1,2242 @@
+# PLUS-6529 / 164266. Build with knowledge/tools/build_tc_xlsx.ps1.
+PREFIX: TC-REXA-
+SPEC: REXA_Open_Questions.md
+MACRO: @history = Click "Reports" in the application navigation. || Open "History".
+MACRO: @excel = Click "Export". || Select "Excel".
+MACRO: @project = Click "Projects" in the application navigation. || Open "AI_QA_TEST_REXA_PROJECT_A". || Click "Reports" in the Project.
+
+@@ History - Large Excel and Activity retrieval: the rows below contain the Large Excel and Activity retrieval test cases
+
+## Critical | Export | Verify large History Excel finishes after the previous timeout window
+R: Tracker 04; use the owner-approved QA baseline that reproduced the timeout (917,268 expected records if it is still available). Record exact device, date range, count, build and timestamps before submission. If baseline is unavailable, use an approved isolated high-volume fixture and record its exact count.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Keep the workspace open and continue using another screen.
+S: Record elapsed time when the History export appears as completed in Activity.
+E: The History Excel job completes at the reproduced volume without a browser session timeout aborting the export. Record elapsed time and Activity evidence; five minutes is the historical failure observation, not an SLA.
+Src: 164266 §2; 164108 QA reproduction | Source index
+AE: 1=164266 §2; 164108 QA reproduction
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## Critical | Functional | Verify the completed large History Excel is retrievable from Activity
+R: Tracker 04; owner-approved high-volume History range; Excel. Record the submit time for correlation.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Click the header Activity bell after the job completes.
+S: Open the matching completed History export entry.
+S: Open the downloaded Excel file.
+E: The matching Activity entry delivers a readable Excel file for the submitted History export.
+Src: 164266 §§2–3; 164108 | Source index
+AE: 1=164266 §§2–3; 164108
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## Critical | Data | Verify large History Excel contains the complete source record set
+R: Tracker 04; Excel; same approved high-volume range and independent row-level baseline. Capture stable row keys or a normalized composite key with occurrence counts. Use 917,268 only if the original baseline is reproduced.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Click the header Activity bell after the job completes.
+S: Download the matching History export.
+S: Compare all data sheets, including the first and last rows, with the independent baseline. Exclude headers and metadata rows from the count.
+E: The exported data-row multiset equals the approved baseline. There are no missing, extra or duplicated occurrences relative to the source.
+Src: 164266 §§2–3; 164108 | Source index
+AE: 1=164266 §§2–3; 164108
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## High | Export | Verify a full-year History Excel request completes at an approved volume
+R: Device; AI_QA_TEST_REXA_HISTORY_YEAR (to be prepared). Approved independent baseline for 2025-01-01 to 2025-12-31; record volume and workspace time zone before submission.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Wait for the matching completed export in Activity.
+S: Record elapsed time for the full-year range.
+E: The full-year request completes for the approved fixture. Compare the elapsed time and volume with the queue trace if available; no completion SLA is stated.
+Src: 164266 §2; 164108 customer scenario | Source index
+AE: 1=164266 §2; 164108 customer scenario
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## High | Functional | Verify a large History Excel remains retrievable after closing the report tab
+R: Tracker 04 or approved equivalent; Excel with a validated high-volume range. Confirm the request was accepted before closing the tab.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Close the tab while the accepted export is still processing.
+S: Open the 360 Plus workspace again with the submitting account.
+S: Click the Activity bell.
+S: Download the completed History Excel.
+E: The submitted export completes and is retrievable from Activity after the report tab is closed.
+Src: 164266 §§1–3; 164279 | Source index
+AE: 1=164266 §§1–3; 164279
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## High | Functional | Verify History Excel is retrievable after session expiry and sign-in
+R: Tracker 04 or approved equivalent; Excel; use a controlled QA session timeout and record submit and expiry time. Owner operates the sign-in flow.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Allow the browser session to expire while the accepted job is still processing.
+S: Sign back in as the same user in the same workspace.
+S: Open Activity and download the completed History Excel.
+E: The job is not aborted by the expired browser session and the submitting user can retrieve the matching completed export after signing in again.
+Src: 164266 §§1–3; 164108 | Source index
+AE: 1=164266 §§1–3; 164108
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## High | Functional | Verify a submitted History Excel survives a page refresh
+R: Device; AI_QA_TEST_REXA_HISTORY_A. Excel; range 2026-11-02 through 2026-11-08; controlled job finishes after refresh.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Refresh the Reports page after the request is accepted.
+S: Open Activity after completion.
+S: Download the History Excel for the original request.
+E: The pre-refresh accepted History export is retrievable from Activity.
+Src: 164266 §§1,3; 164279 | Source index
+AE: 1=164266 §§1,3; 164279
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## High | Data | Verify History Excel keeps the original device and custom range after criteria change
+R: Devices; AI_QA_TEST_REXA_HISTORY_A and AI_QA_TEST_REXA_HISTORY_B. Excel. A has an approved baseline for 2026-11-02 through 2026-11-08; B has a disjoint baseline for 2026-11-09 through 2026-11-15.
+S: @history
+S: Set the stated device and reference date range.
+S: @excel
+S: Change the device to AI_QA_TEST_REXA_HISTORY_B before the first job completes.
+S: Change the range to 2026-11-09 through 2026-11-15.
+S: Download the first History job from Activity.
+S: Compare rows with the device A baseline captured at submission.
+E: The first export matches the original device A and date range. Later criteria changes do not alter that export.
+Src: 164266 §§1,3; 12-area scope #4 | Source index
+AE: 1=164266 §§1,3; 12-area scope #4
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## High | Data | Verify Project History Excel excludes another project's rows
+R: Projects; AI_QA_TEST_REXA_PROJECT_A and AI_QA_TEST_REXA_PROJECT_B. Excel; same range 2026-11-02 through 2026-11-08 with disjoint baseline rows.
+S: @project
+S: Open "History".
+S: Select the Project A device and stated date range.
+S: @excel
+S: Download the completed Project A History Excel from Activity.
+S: Compare all exported row keys with the approved Project A baseline.
+E: The file contains the matching Project A records and no Project B records.
+Src: 164266 §3; 12-area scope #2 | Source index
+AE: 1=164266 §3; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects the large History Excel and Activity retrieval acceptance path.
+
+## Medium | Validation | Verify an oversized History Excel follows the approved output size policy
+R: Isolated QA fixtures below, at and above the approved Excel export limit; record exact counts once specified.
+S: @history
+S: Open each approved date range in turn.
+S: Request Excel once per range.
+S: Record Activity, final file structure, number of exported rows and any limit response.
+E: NEEDS CLARIFICATION: Q-010. What approved target volume, test window and Excel sheet/file split policy should QA use?
+Src: 164266 §2; 164108 | Source index
+AE: 1=164266 §2; 164108; Q-010
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-010
+
+## Medium | Validation | Verify reversed History dates follow the approved validation contract
+R: AI_QA_TEST_REXA_HISTORY_A; Start 2026-11-08, End 2026-11-02.
+S: @history
+S: Set the Start and End dates if permitted.
+S: Open Export if available.
+S: Record feedback and whether a job can be submitted.
+E: NEEDS CLARIFICATION: Q-002. What submission acknowledgement and validation indicators are required?
+Src: 12-area scope #4 | Source index
+AE: 1=12-area scope #4; Q-002
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-002
+
+@@ History - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify History submits every supported workspace format as a background job
+R: History; AI_QA_TEST_REXA_HISTORY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: Excel.
+S: Click "Reports".
+S: Open "History".
+S: Apply selected device and custom date range supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001; 164108 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 164108
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify History delivers every supported workspace format through Activity
+R: History; AI_QA_TEST_REXA_HISTORY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: Excel.
+S: Click "Reports".
+S: Open "History".
+S: Apply selected device and custom date range supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001; 164108 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 164108
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify History retains report-specific records and schema in the delivered file
+R: History; AI_QA_TEST_REXA_HISTORY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: Excel. Independent baseline includes device history rows keyed by device, timestamp and stable event identity.
+S: Click "Reports".
+S: Open "History".
+S: Apply selected device and custom date range supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 164108; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 164108; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify History can be retrieved through Activity from its Project entry where exposed
+R: History; AI_QA_TEST_REXA_HISTORY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: Excel. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "History" from Project Reports.
+S: Apply selected device and custom date range supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 164108; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 164108; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify History exposes the approved entry points and format set
+R: History; AI_QA_TEST_REXA_HISTORY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: Excel.
+S: Click "Reports".
+S: Open "History".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 164108; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 164108; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Stops - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Stops submits every supported workspace format as a background job
+R: Stops; AI_QA_TEST_REXA_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Stops".
+S: Apply selected devices, date range and duration/speed criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Stops delivers every supported workspace format through Activity
+R: Stops; AI_QA_TEST_REXA_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Stops".
+S: Apply selected devices, date range and duration/speed criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Stops retains report-specific records and schema in the delivered file
+R: Stops; AI_QA_TEST_REXA_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes arrival, departure, duration and distinct stop locations.
+S: Click "Reports".
+S: Open "Stops".
+S: Apply selected devices, date range and duration/speed criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Stops can be retrieved through Activity from its Project entry where exposed
+R: Stops; AI_QA_TEST_REXA_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Stops" from Project Reports.
+S: Apply selected devices, date range and duration/speed criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Stops exposes the approved entry points and format set
+R: Stops; AI_QA_TEST_REXA_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Stops".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Common Stops - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Common Stops submits every supported workspace format as a background job
+R: Common Stops; AI_QA_TEST_REXA_COMMON_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Common Stops".
+S: Apply device pair, date range and proximity criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Common Stops delivers every supported workspace format through Activity
+R: Common Stops; AI_QA_TEST_REXA_COMMON_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Common Stops".
+S: Apply device pair, date range and proximity criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Common Stops retains report-specific records and schema in the delivered file
+R: Common Stops; AI_QA_TEST_REXA_COMMON_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes both devices, overlapping stop location and proximity timestamps.
+S: Click "Reports".
+S: Open "Common Stops".
+S: Apply device pair, date range and proximity criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Common Stops can be retrieved through Activity from its Project entry where exposed
+R: Common Stops; AI_QA_TEST_REXA_COMMON_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Common Stops" from Project Reports.
+S: Apply device pair, date range and proximity criteria supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Common Stops exposes the approved entry points and format set
+R: Common Stops; AI_QA_TEST_REXA_COMMON_STOPS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Common Stops".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Alerts - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Alerts submits every supported workspace format as a background job
+R: Alerts; AI_QA_TEST_REXA_ALERTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Alerts".
+S: Apply device, time range and alert type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Alerts delivers every supported workspace format through Activity
+R: Alerts; AI_QA_TEST_REXA_ALERTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Alerts".
+S: Apply device, time range and alert type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Alerts retains report-specific records and schema in the delivered file
+R: Alerts; AI_QA_TEST_REXA_ALERTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes device, alert type, event timestamp and address.
+S: Click "Reports".
+S: Open "Alerts".
+S: Apply device, time range and alert type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Alerts can be retrieved through Activity from its Project entry where exposed
+R: Alerts; AI_QA_TEST_REXA_ALERTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Alerts" from Project Reports.
+S: Apply device, time range and alert type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Alerts exposes the approved entry points and format set
+R: Alerts; AI_QA_TEST_REXA_ALERTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Alerts".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Events - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Events submits every supported workspace format as a background job
+R: Events; AI_QA_TEST_REXA_EVENTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Events".
+S: Apply device, date range and event type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Events delivers every supported workspace format through Activity
+R: Events; AI_QA_TEST_REXA_EVENTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Events".
+S: Apply device, date range and event type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Events retains report-specific records and schema in the delivered file
+R: Events; AI_QA_TEST_REXA_EVENTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes device, event type, event timestamp and event details.
+S: Click "Reports".
+S: Open "Events".
+S: Apply device, date range and event type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Events can be retrieved through Activity from its Project entry where exposed
+R: Events; AI_QA_TEST_REXA_EVENTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Events" from Project Reports.
+S: Apply device, date range and event type supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Events exposes the approved entry points and format set
+R: Events; AI_QA_TEST_REXA_EVENTS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Events".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Logs - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Logs submits every supported workspace format as a background job
+R: Logs; AI_QA_TEST_REXA_LOGS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Logs".
+S: Apply device, date range and log type where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Logs delivers every supported workspace format through Activity
+R: Logs; AI_QA_TEST_REXA_LOGS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Logs".
+S: Apply device, date range and log type where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Logs retains report-specific records and schema in the delivered file
+R: Logs; AI_QA_TEST_REXA_LOGS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes device, log timestamp, type and message.
+S: Click "Reports".
+S: Open "Logs".
+S: Apply device, date range and log type where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Logs can be retrieved through Activity from its Project entry where exposed
+R: Logs; AI_QA_TEST_REXA_LOGS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Logs" from Project Reports.
+S: Apply device, date range and log type where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Logs exposes the approved entry points and format set
+R: Logs; AI_QA_TEST_REXA_LOGS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Logs".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Chat - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Chat submits every supported workspace format as a background job
+R: Chat; AI_QA_TEST_REXA_CHAT_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Chat".
+S: Apply chat scope, date range and search where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Chat delivers every supported workspace format through Activity
+R: Chat; AI_QA_TEST_REXA_CHAT_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Chat".
+S: Apply chat scope, date range and search where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Chat retains report-specific records and schema in the delivered file
+R: Chat; AI_QA_TEST_REXA_CHAT_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes chat message text, participants and timestamps; approved synthetic messages only.
+S: Click "Reports".
+S: Open "Chat".
+S: Apply chat scope, date range and search where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Chat can be retrieved through Activity from its Project entry where exposed
+R: Chat; AI_QA_TEST_REXA_CHAT_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Chat" from Project Reports.
+S: Apply chat scope, date range and search where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Chat exposes the approved entry points and format set
+R: Chat; AI_QA_TEST_REXA_CHAT_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Chat".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Device Forward - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Device Forward submits every supported workspace format as a background job
+R: Device Forward; AI_QA_TEST_REXA_DEVICE_FORWARD_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel/JSON/XML.
+S: Click "Reports".
+S: Open "Device Forward".
+S: Apply device-name search and delivery method supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001; 157778 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 157778
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Device Forward delivers every supported workspace format through Activity
+R: Device Forward; AI_QA_TEST_REXA_DEVICE_FORWARD_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel/JSON/XML.
+S: Click "Reports".
+S: Open "Device Forward".
+S: Apply device-name search and delivery method supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001; 157778 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 157778
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Device Forward retains report-specific records and schema in the delivered file
+R: Device Forward; AI_QA_TEST_REXA_DEVICE_FORWARD_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel/JSON/XML. Independent baseline includes device, delivery method and one row per configured forward.
+S: Click "Reports".
+S: Open "Device Forward".
+S: Apply device-name search and delivery method supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 157778; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 157778; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Device Forward can be retrieved through Activity from its Project entry where exposed
+R: Device Forward; AI_QA_TEST_REXA_DEVICE_FORWARD_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel/JSON/XML. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Device Forward" from Project Reports.
+S: Apply device-name search and delivery method supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 157778; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 157778; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Device Forward exposes the approved entry points and format set
+R: Device Forward; AI_QA_TEST_REXA_DEVICE_FORWARD_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel/JSON/XML.
+S: Click "Reports".
+S: Open "Device Forward".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 157778; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 157778; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Collects Detail - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Collects Detail submits every supported workspace format as a background job
+R: Collects Detail; AI_QA_TEST_REXA_COLLECTS_DETAIL_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Collects Detail".
+S: Apply collect type, date range and selected device where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Collects Detail delivers every supported workspace format through Activity
+R: Collects Detail; AI_QA_TEST_REXA_COLLECTS_DETAIL_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Collects Detail".
+S: Apply collect type, date range and selected device where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Collects Detail retains report-specific records and schema in the delivered file
+R: Collects Detail; AI_QA_TEST_REXA_COLLECTS_DETAIL_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes collect identity, type, created date and other documented detail fields.
+S: Click "Reports".
+S: Open "Collects Detail".
+S: Apply collect type, date range and selected device where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Collects Detail can be retrieved through Activity from its Project entry where exposed
+R: Collects Detail; AI_QA_TEST_REXA_COLLECTS_DETAIL_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Collects Detail" from Project Reports.
+S: Apply collect type, date range and selected device where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Collects Detail exposes the approved entry points and format set
+R: Collects Detail; AI_QA_TEST_REXA_COLLECTS_DETAIL_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Collects Detail".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Collects Summary - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Collects Summary submits every supported workspace format as a background job
+R: Collects Summary; AI_QA_TEST_REXA_COLLECTS_SUMMARY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Collects Summary".
+S: Apply date range and collect grouping where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Collects Summary delivers every supported workspace format through Activity
+R: Collects Summary; AI_QA_TEST_REXA_COLLECTS_SUMMARY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Collects Summary".
+S: Apply date range and collect grouping where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Collects Summary retains report-specific records and schema in the delivered file
+R: Collects Summary; AI_QA_TEST_REXA_COLLECTS_SUMMARY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes the independently prepared collect counts per visible grouping and their totals.
+S: Click "Reports".
+S: Open "Collects Summary".
+S: Apply date range and collect grouping where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Collects Summary can be retrieved through Activity from its Project entry where exposed
+R: Collects Summary; AI_QA_TEST_REXA_COLLECTS_SUMMARY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Collects Summary" from Project Reports.
+S: Apply date range and collect grouping where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Collects Summary exposes the approved entry points and format set
+R: Collects Summary; AI_QA_TEST_REXA_COLLECTS_SUMMARY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Collects Summary".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Live Links - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify Live Links submits every supported workspace format as a background job
+R: Live Links; AI_QA_TEST_REXA_LIVE_LINKS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Live Links".
+S: Apply date range and device/type selection where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001; 162144 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162144
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify Live Links delivers every supported workspace format through Activity
+R: Live Links; AI_QA_TEST_REXA_LIVE_LINKS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Live Links".
+S: Apply date range and device/type selection where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001; 162144 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162144
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify Live Links retains report-specific records and schema in the delivered file
+R: Live Links; AI_QA_TEST_REXA_LIVE_LINKS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Independent baseline includes authorized links, device, created date and documented metadata; use synthetic links.
+S: Click "Reports".
+S: Open "Live Links".
+S: Apply date range and device/type selection where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 162144; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162144; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify Live Links can be retrieved through Activity from its Project entry where exposed
+R: Live Links; AI_QA_TEST_REXA_LIVE_LINKS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "Live Links" from Project Reports.
+S: Apply date range and device/type selection where available supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 162144; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162144; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify Live Links exposes the approved entry points and format set
+R: Live Links; AI_QA_TEST_REXA_LIVE_LINKS_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone.
+S: Click "Reports".
+S: Open "Live Links".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 162144; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162144; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ RF Survey - Report export and data: the rows below contain the Report export and data test cases
+
+## High | Export | Verify RF Survey submits every supported workspace format as a background job
+R: RF Survey; AI_QA_TEST_REXA_RF_SURVEY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel.
+S: Click "Reports".
+S: Open "RF Survey".
+S: Apply device, time range, radio technology and supported ranges supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Continue using Reports before the file is ready.
+S: Repeat the procedure independently for every enabled format.
+E: The selected format starts background processing and leaves Reports available without waiting for a direct download. Record the outcome for each enabled format.
+Src: 164266 §§1,3; CLAR-REXA-001; 162116, 162144 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162116, 162144
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Export | Verify RF Survey delivers every supported workspace format through Activity
+R: RF Survey; AI_QA_TEST_REXA_RF_SURVEY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel.
+S: Click "Reports".
+S: Open "RF Survey".
+S: Apply device, time range, radio technology and supported ranges supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Repeat the procedure independently for every enabled format.
+E: The Activity entry retrieves the matching completed file for each supported format. Record filename, format and submit time separately for each attempt.
+Src: 164266 §§1,3; CLAR-REXA-001; 162116, 162144 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162116, 162144
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify RF Survey retains report-specific records and schema in the delivered file
+R: RF Survey; AI_QA_TEST_REXA_RF_SURVEY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel. Independent baseline includes device, radio technology, timestamp and cell identity.
+S: Click "Reports".
+S: Open "RF Survey".
+S: Apply device, time range, radio technology and supported ranges supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Open the file with its native reader and compare normalized contents with the baseline.
+S: Repeat the procedure independently for every enabled format.
+E: The extracted rows or aggregates match the approved baseline and preserve the output schema of the selected format.
+Src: 164266 §§1,3; CLAR-REXA-001; 162116, 162144; 12-area scope #4/#5 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162116, 162144; 12-area scope #4/#5
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## High | Export | Verify RF Survey can be retrieved through Activity from its Project entry where exposed
+R: RF Survey; AI_QA_TEST_REXA_RF_SURVEY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel. Project AI_QA_TEST_REXA_PROJECT_A, with a disjoint Project B control. This case applies only if the approved matrix exposes the Project entry.
+S: @project
+S: Open "RF Survey" from Project Reports.
+S: Apply device, time range, radio technology and supported ranges supported by the approved report setup.
+S: Open "Export" and record the enabled format menu.
+S: Select one enabled format and record the submit time.
+S: Click the Activity bell after completion.
+S: Download the entry corresponding to the submitted request.
+S: Compare the output with the Project A reference.
+S: Repeat the procedure independently for every enabled format.
+E: The corresponding Activity export is retrievable in each format offered from the Project entry and reflects its submitted Project scope.
+Src: 164266 §§1,3; CLAR-REXA-001; 162116, 162144; 12-area scope #2 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162116, 162144; 12-area scope #2
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify RF Survey exposes the approved entry points and format set
+R: RF Survey; AI_QA_TEST_REXA_RF_SURVEY_A (owner-prepared fixture). Include matching records and a disjoint control. Use 2026-11-02 through 2026-11-08 for time-scoped reports in the recorded workspace timezone. Documented format examples or candidates: CSV/Excel.
+S: Click "Reports".
+S: Open "RF Survey".
+S: Record the workspace Export menu and applicable view modes.
+S: Open Projects and check this report under Project Reports if present.
+S: Record all format and entry-point results against the approved matrix.
+E: NEEDS CLARIFICATION: Q-001. What are the approved report-by-entry-point, view and format sets on the target build?
+Src: 164266 §§1,3; CLAR-REXA-001; 162116, 162144; 12-area scope #1–3 | Source index
+AE: 1=164266 §§1,3; CLAR-REXA-001; 162116, 162144; 12-area scope #1–3; Q-001
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-001
+
+@@ Reports - Toolbar and entry points: the rows below contain the Toolbar and entry points test cases
+
+## High | Functional | Verify the Reports page stays usable while an export runs
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel; controlled delayed job.
+S: @history
+S: @excel
+S: Open another report from the Reports navigation while the job is queued or running.
+E: A report can be opened and used before the Excel file is generated; the browser does not wait for an immediate file response.
+Src: 164266 §1 | Source index
+AE: 1=164266 §1
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify the background-export submission feedback follows the approved UI contract
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel.
+S: @history
+S: @excel
+S: Observe the submission feedback before opening Activity.
+E: NEEDS CLARIFICATION: Q-002. What submission acknowledgement and validation indicators are required?
+Src: 12-area scope #3; Project export reference P12 | Source index
+AE: 1=12-area scope #3; Project export reference P12; Q-002
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-002
+
+## Medium | Functional | Verify a report opened from Favorites submits an export
+R: A saved Device Forward favorite for AI_QA_TEST_REXA_FORWARD_A; CSV. Prepare the favorite without modifying another user's preferences.
+S: Click "Favorites".
+S: Open the saved Device Forward report.
+S: Click "Export".
+S: Select "CSV".
+S: Download the completed file from Activity.
+E: The CSV requested from the saved Device Forward report is available in Activity.
+Src: 164266 §§1,3; 157778; 12-area scope #3 | Source index
+AE: 1=164266 §§1,3; 157778; 12-area scope #3
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## Medium | Functional | Verify a report view with Export uses the background workflow
+R: History; AI_QA_TEST_REXA_HISTORY_A. Record List, Map and Split View availability on the build; use Excel in each view that exposes it.
+S: @history
+S: Open each documented view exposing Export in turn.
+S: Click "Export" in the view.
+S: Select "Excel".
+S: Open Activity after the export completes.
+E: For each available view and supported Excel action, Activity exposes its completed export. Record independently for each view.
+Src: 164266 §§1,3; 12-area scope #3 | Source index
+AE: 1=164266 §§1,3; 12-area scope #3
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+@@ Reports - Query parameters and file fidelity: the rows below contain the Query parameters and file fidelity test cases
+
+## High | Data | Verify exported rows follow the submitted search and filter combination
+R: Device Forward; AI_QA_TEST_REXA_FORWARD_A and AI_QA_TEST_REXA_FORWARD_B with distinct forwards; search AI_QA_TEST_REXA_FORWARD_A; Delivery Method Email; CSV; fixture includes an excluded WebService forward and matching peer.
+S: Click "Reports".
+S: Open "Device Forward".
+S: Search for AI_QA_TEST_REXA_FORWARD_A.
+S: Apply the "Email" Delivery Method filter.
+S: Click "Export".
+S: Select "CSV".
+S: Download the completed CSV from Activity and compare with the independent baseline.
+E: The CSV matches the intersection of the selected device-name search and Email delivery method.
+Src: 164266 §3; 157778; 12-area scope #4 | Source index
+AE: 1=164266 §3; 157778; 12-area scope #4
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Data | Verify date presets and an equivalent custom range return the same export records
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel. Pick the documented Previous 7 Days preset if exposed. Record its effective dates immediately and use those same dates in Custom; stable, non-mutating fixture.
+S: @history
+S: Select the available seven-day preset and record the effective range.
+S: @excel
+S: Select Custom and enter the exact same dates and timezone.
+S: @excel
+S: Download both completed exports from Activity and compare the row multisets.
+E: The equivalent effective ranges with identical scope return equivalent data-row multisets.
+Src: 164266 §3; 162855; 12-area scope #4 | Source index
+AE: 1=164266 §3; 162855; 12-area scope #4
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## Medium | Data | Verify export uses the documented sort, columns and page scope
+R: Stops; AI_QA_TEST_REXA_STOPS_A; compare with approved direct-export baseline. Range 2026-11-02 through 2026-11-08; at least two pages; sort Arrival descending, page 2, hide Address if available.
+S: Click "Reports".
+S: Open "Stops".
+S: Set the documented date and device filters.
+S: Apply the specified column, sort and paging values.
+S: Click "Export".
+S: Select an available format and record it.
+S: Download from Activity and compare with the approved export contract.
+E: NEEDS CLARIFICATION: Q-003. What is the approved contract for visible/hidden columns, sorting, paging and zero rows?
+Src: 12-area scope #4; 163560 | Source index
+AE: 1=12-area scope #4; 163560; Q-003
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-003
+
+## Medium | Functional | Verify a valid report request with zero matching rows follows the approved export rule
+R: Alerts; AI_QA_TEST_REXA_ALERTS_A; 2026-11-30 only; independent baseline has zero matching rows; select an available format.
+S: Click "Reports".
+S: Open "Alerts".
+S: Apply the selected device and empty date range.
+S: Click "Export" if available.
+S: Record the response and any matching Activity item.
+E: NEEDS CLARIFICATION: Q-003. What is the approved contract for visible/hidden columns, sorting, paging and zero rows?
+Src: 12-area scope #4; Project Data empty-result rule 162157 is contextual | Source index
+AE: 1=12-area scope #4; Project Data empty-result rule 162157 is contextual; Q-003
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-003
+
+## Medium | Data | Verify exported timestamps preserve the approved workspace time format and user timezone
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel; UTC source timestamps 2026-11-01 08:30:00Z and 09:30:00Z; user America/Los_Angeles and workspace 24-hour format in controlled fixture.
+S: @history
+S: @excel
+S: Download the matching History Excel from Activity.
+S: Compare the timestamp cells with the reference conversion and workspace time format.
+E: Exported timestamps preserve the source instants and show the applicable DST offsets and workspace time format, including seconds where specified.
+Src: 162855; 163697; 164266 §3 | Source index
+AE: 1=162855; 163697; 164266 §3
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## Medium | Data | Verify Include Header On is reflected in the Activity-delivered output
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel; isolated workspace; Include Header = On, where the pre-existing report export contract applies.
+S: @history
+S: @excel
+S: Download the Excel file from Activity.
+S: Compare the metadata header with the approved Include Header On baseline.
+E: The Activity-delivered output follows the existing Include Header On contract for that report and format.
+Src: 12-area scope #5; Excel_Export_Header.md, existing setting | Source index
+AE: 1=12-area scope #5; Excel_Export_Header.md, existing setting
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## Medium | Data | Verify Include Header Off is reflected in the Activity-delivered output
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel; isolated workspace; Include Header = Off, where the pre-existing report export contract applies.
+S: @history
+S: @excel
+S: Download the Excel file from Activity.
+S: Compare the metadata header with the approved Include Header Off baseline.
+E: The Activity-delivered output follows the existing Include Header Off contract for that report and format.
+Src: 12-area scope #5; Excel_Export_Header.md, existing setting | Source index
+AE: 1=12-area scope #5; Excel_Export_Header.md, existing setting
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: The output parser can compare fixture records after the Activity download.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+@@ Service - Job outcomes and concurrency: the rows below contain the Job outcomes and concurrency test cases
+
+## High | Functional | Verify out-of-order completions keep each report tied to its own file
+R: One user; a slow History Excel for AI_QA_TEST_REXA_HISTORY_A and a short Device Forward CSV for AI_QA_TEST_REXA_FORWARD_A; record submit times.
+S: @history
+S: @excel
+S: Open Device Forward from Reports.
+S: Click "Export".
+S: Select "CSV".
+S: Open Activity after both jobs complete.
+S: Download the two entries and identify the source and format of each file.
+E: Each completed Activity entry retrieves the file for its own report and format even when completion order differs from submission order.
+Src: 164266 §§1–3; 164279 | Source index
+AE: 1=164266 §§1–3; 164279
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Functional | Verify simultaneous exports from different users remain independently retrievable
+R: Two owner-approved test accounts, A and B. A exports History Excel for AI_QA_TEST_REXA_HISTORY_A; B exports Device Forward CSV for AI_QA_TEST_REXA_FORWARD_B.
+S: Submit the History Excel from Reports under account A.
+S: Submit the Device Forward CSV from Reports under account B before the first job completes.
+S: Open Activity under each submitting account.
+S: Download its completed job.
+E: Each submitting account can retrieve its own completed file without cross-association.
+Src: 164266 §§1,3; 164279; 12-area scope #6 | Source index
+AE: 1=164266 §§1,3; 164279; 12-area scope #6
+Ph: 6
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Functional | Verify repeated Export actions follow the defined duplicate-request policy
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel; isolated QA queue; repeated submission at the same criteria.
+S: @history
+S: @excel
+S: Repeat the same Export action once while the first request is pending.
+S: Inspect the resulting Activity entries and job references.
+E: NEEDS CLARIFICATION: Q-004. What duplicate request, job failure and retry rules apply?
+Src: 12-area scope #6 | Source index
+AE: 1=12-area scope #6; Q-004
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-004
+
+## High | Validation | Verify a background generation failure does not offer an incomplete file as a completed export
+R: History; Excel; owner-controlled failure before the artifact is complete. No failure injection on the shared service.
+S: @history
+S: @excel
+S: Open Activity after the controlled job fails.
+S: Inspect the entry associated with the failed request.
+E: The failed job does not expose an incomplete artifact as a successful completed export.
+Src: 164266 §§2–3; 164279 | Source index
+AE: 1=164266 §§2–3; 164279
+Ph: 6
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Validation | Verify a failed export reports status and recovery according to the approved job contract
+R: History; Excel; owner-controlled generator failure on an isolated QA environment.
+S: @history
+S: @excel
+S: Open Activity after the controlled failure.
+S: Record the visible status and recovery actions.
+S: Use a retry action only if the approved workflow defines one.
+E: NEEDS CLARIFICATION: Q-004. What duplicate request, job failure and retry rules apply?
+Src: 12-area scope #6; 164279 | Source index
+AE: 1=12-area scope #6; 164279; Q-004
+Ph: 6
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-004
+
+@@ Activity - Feed and retrieval: the rows below contain the Feed and retrieval test cases
+
+## Critical | Functional | Verify Activity publishes a completed report export
+R: History; AI_QA_TEST_REXA_HISTORY_A; Excel; record the submission timestamp.
+S: @history
+S: @excel
+S: Click the header Activity bell after completion.
+S: Locate the entry for the submitted export.
+E: A completed report export is discoverable in the Activity feed for the submitting user.
+Src: 164266 §3 | Source index
+AE: 1=164266 §3
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Functional | Verify Activity identifies the report when several files are ready
+R: Two completed requests from the same user: History Excel and Device Forward CSV. Distinct timestamps and baseline datasets.
+S: Click the header Activity bell.
+S: Locate both completed export entries.
+S: Compare their displayed names with the reports submitted.
+E: Each entry identifies its corresponding report per the established Activity naming rule.
+Src: 133251; 164266 §3 | Source index
+AE: 1=133251; 164266 §3
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | UI | Verify the export item follows the Activity timestamp, read state and ordering contract
+R: Two completed exports, one unread existing Activity event, and a report name long enough to exceed the item width.
+S: Click the Activity bell.
+S: Record the item timestamps, display order, labels and unread badge.
+S: Open the matching export item.
+S: Refresh and reopen Activity.
+E: NEEDS CLARIFICATION: Q-005. What Activity item ordering, time, read state and long-name rules apply?
+Src: 133202; 133250; 12-area scope #8 | Source index
+AE: 1=133202; 133250; 12-area scope #8; Q-005
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-005
+
+## Medium | Functional | Verify an existing non-export Activity entry remains usable beside an export
+R: One existing approved non-export Activity item identifiable by its title; one completed History Excel for AI_QA_TEST_REXA_HISTORY_A. No send required.
+S: Click the Activity bell.
+S: Open the existing non-export entry.
+S: Compare its navigation outcome with the approved baseline.
+E: The existing Activity entry opens its documented destination with the new report export item present.
+Src: 12-area scope #8; Activity map | Source index
+AE: 1=12-area scope #8; Activity map
+Ph: 2
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+
+## Medium | Functional | Verify a second download follows the approved Activity file access policy
+R: History; one completed Excel entry for AI_QA_TEST_REXA_HISTORY_A; owner account.
+S: Click the Activity bell.
+S: Download the matching completed export.
+S: Open the same Activity entry again.
+S: Attempt the available download action a second time and record the result.
+E: NEEDS CLARIFICATION: Q-006. What retention and recovery rules apply to repeated, unavailable or interrupted downloads?
+Src: 12-area scope #9 | Source index
+AE: 1=12-area scope #9; Q-006
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-006
+
+## Medium | Validation | Verify Activity handles an unavailable or expired export file
+R: Two owner-controlled test artifacts: one expired, one missing. Existing Activity items remain for both. Arrange through isolated QA setup.
+S: Click the Activity bell.
+S: Open each affected Activity item independently.
+S: Attempt its documented retrieval action.
+S: Record response and recovery options for each condition.
+E: NEEDS CLARIFICATION: Q-006. What retention and recovery rules apply to repeated, unavailable or interrupted downloads?
+Src: 12-area scope #9 | Source index
+AE: 1=12-area scope #9; Q-006
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-006
+
+## Medium | Validation | Verify an interrupted Activity download follows the supported recovery flow
+R: Completed large History Excel; isolated browser network interruption during the transfer; no change to the shared QA service.
+S: Click the Activity bell.
+S: Start the matching large Excel download.
+S: Interrupt the test browser network during transfer.
+S: Restore connectivity and record the available recovery action.
+E: NEEDS CLARIFICATION: Q-006. What retention and recovery rules apply to repeated, unavailable or interrupted downloads?
+Src: 12-area scope #9 | Source index
+AE: 1=12-area scope #9; Q-006
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-006
+
+@@ Security Roles - Report and file access: the rows below contain the Report and file access test cases
+
+## High | Permission | Verify a role with Report Toolbar Export disabled cannot submit from the report toolbar
+R: Owner-prepared custom role AI_QA_TEST_REXA_EXPORT_OFF; Reports access allowed, Report Toolbar > Export = No; History with data.
+S: Click "Reports".
+S: Open "History".
+S: Inspect the report toolbar for the Export action.
+E: The Export action is hidden under the documented Report Toolbar Export setting.
+Src: 158048; 158049; 163803; 12-area scope #10 | Source index
+AE: 1=158048; 158049; 163803; 12-area scope #10
+Ph: 5
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Separate test identities and role setup are required before observing results.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects access to report data.
+
+## High | Permission | Verify a permitted custom role retrieves its own report export
+R: Owner-prepared custom role AI_QA_TEST_REXA_EXPORT_ON; eligible History access and Export enabled; authorized AI_QA_TEST_REXA_HISTORY_A.
+S: @history
+S: @excel
+S: Click the Activity bell after completion.
+S: Download the matching History file.
+E: The permitted submitting user can retrieve the completed export through Activity.
+Src: 164266 §3; 158048; 158049 | Source index
+AE: 1=164266 §3; 158048; 158049
+Ph: 5
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Separate test identities and role setup are required before observing results.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects access to report data.
+
+## High | Permission | Verify report access denied also prevents report export from the normal entry point
+R: Owner-prepared custom role AI_QA_TEST_REXA_REPORT_OFF with History disabled; known visible History report under an authorized comparison role.
+S: Click "Reports" using the restricted account.
+S: Look for the "History" report in the Reports navigation.
+E: The restricted user cannot reach the History export action through the Reports navigation.
+Src: 12-area scope #10; Role_Action_Matrix.md | Source index
+AE: 1=12-area scope #10; Role_Action_Matrix.md
+Ph: 5
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Separate test identities and role setup are required before observing results.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects access to report data.
+
+## High | Permission | Verify another user cannot retrieve the submitter's protected export through Activity
+R: Account A owns a completed History Excel for AI_QA_TEST_REXA_HISTORY_A. Account B has independent Reports access and no authorized entitlement to A's dataset. Use separate browser sessions.
+S: Click the Activity bell in account B's session.
+S: Look for the unique completed request submitted by account A.
+E: Account B cannot obtain account A's report data through Activity without entitlement.
+Src: 12-area scope #10; 164266 §3 | Source index
+AE: 1=12-area scope #10; 164266 §3
+Ph: 5
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Separate test identities and role setup are required before observing results.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects access to report data.
+
+## High | Permission | Verify switching workspaces does not expose a protected report export
+R: A report export is completed in isolated workspace A. Use an approved test user with access to a separate Plus workspace B but no access to the export's project within B.
+S: Switch to workspace B.
+S: Click the Activity bell in workspace B.
+S: Look for the completed export from workspace A.
+S: Use the visible action only if Activity exposes such an entry.
+E: The workspace context does not grant unauthorized access to the export data.
+Src: 12-area scope #10 | Source index
+AE: 1=12-area scope #10
+Ph: 5
+B: DQ
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Separate test identities and role setup are required before observing results.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects access to report data.
+
+## High | Permission | Verify permission changes before retrieval follow the approved access policy
+R: Approved isolated custom role and separate admin session; completed History Excel for AI_QA_TEST_REXA_HISTORY_A. Capture initial permission settings and restore them after the test.
+S: Open the custom Security Role in the administrator session.
+S: Remove the export or report entitlement in separate runs.
+S: Open Activity in the affected user's session.
+S: Attempt retrieval only through the visible Activity entry and record the result.
+E: NEEDS CLARIFICATION: Q-007. What access policy applies when permissions change before retrieval?
+Src: 12-area scope #10 | Source index
+AE: 1=12-area scope #10; Q-007
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Separate test identities and role setup are required before observing results.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects access to report data.
+Q: Q-007
+
+@@ Settings and adjacent flows - Regression: the rows below contain the Regression test cases
+
+## High | Functional | Verify report exports are still delivered through Activity with protection Off
+R: Isolated 360 Plus workspace, owner-approved settings; Hash & Password Protect files on export and download = Off. History; AI_QA_TEST_REXA_HISTORY_A; Excel.
+S: @history
+S: @excel
+S: Click the Activity bell after completion.
+S: Download the matching report export.
+E: The completed report export is delivered through Activity with the setting Off.
+Src: 164266 §§1,3; reference P12–P14 | Source index
+AE: 1=164266 §§1,3; reference P12–P14
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Functional | Verify report exports are still delivered through Activity with protection On
+R: Isolated 360 Plus workspace, owner-approved settings; Hash & Password Protect files on export and download = On. History; AI_QA_TEST_REXA_HISTORY_A; Excel.
+S: @history
+S: @excel
+S: Click the Activity bell after completion.
+S: Download the matching report export.
+E: The completed report export is delivered through Activity with the setting On.
+Src: 164266 §§1,3; reference R19 | Source index
+AE: 1=164266 §§1,3; reference R19
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## High | Permission | Verify the Activity-delivered protected report follows the packaging contract
+R: Isolated QA workspace with export protection On; History Excel baseline. Use owner-managed password handling; never record the password in evidence.
+S: @history
+S: @excel
+S: Download the completed export from Activity.
+S: Inspect packaging, hash metadata and authorized opening behavior in the approved verification environment.
+E: NEEDS CLARIFICATION: Q-008. What hash, password and packaging policy applies to protected report exports?
+Src: 12-area scope #11; Project export reference R19 | Source index
+AE: 1=12-area scope #11; Project export reference R19; Q-008
+Ph: 5
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Separate test identities and role setup are required before observing results.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Protects access to report data.
+Q: Q-008
+
+## High | Functional | Verify Export Project Data still delivers the project package through Activity under its approved baseline
+R: Project; AI_QA_TEST_REXA_PROJECT_A; Export Project Data; Project Details only; CSV; isolated Hash Off environment. Use the existing approved Project Data baseline.
+S: Open AI_QA_TEST_REXA_PROJECT_A from Projects.
+S: Click "Export Project Data".
+S: Select Project Details and CSV.
+S: Review the preview and submit the export.
+S: Download the matching project package through Activity.
+E: The existing project export is retrievable through Activity according to the established reference workflow; the download contains the expected Project Details payload and manifest.
+Src: 164108 comment; 160238; Project Data P12–P14 | Source index
+AE: 1=164108 comment; 160238; Project Data P12–P14
+Ph: 2
+B: D
+DS: Defined
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Correlate the Activity entry, submitted criteria and file using observable timestamps.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+SR: Checks service delivery or retrieval acceptance.
+
+## Medium | Regression | Verify Audit Logs uses its approved delivery workflow after the report export change
+R: Audit Logs; owner-approved baseline and a synthetic data source. Exercise on Plus only if the UI and shared dependency are available; subscription checks use an existing safe fixture and no new delivery.
+S: Open the Audit Logs surface from its documented menu.
+S: Locate the baseline export or retrieval operation.
+S: Exercise only its approved workflow and record where the result is delivered.
+E: NEEDS CLARIFICATION: Q-009. Which adjacent export flows share this implementation and what delivery baseline applies?
+Src: 12-area scope #12 | Source index
+AE: 1=12-area scope #12; Q-009
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-009
+
+## Medium | Regression | Verify Portal Reports uses its approved delivery workflow after the report export change
+R: Portal Reports; owner-approved baseline and a synthetic data source. Exercise on Plus only if the UI and shared dependency are available; subscription checks use an existing safe fixture and no new delivery.
+S: Open the Portal Reports surface from its documented menu.
+S: Locate the baseline export or retrieval operation.
+S: Exercise only its approved workflow and record where the result is delivered.
+E: NEEDS CLARIFICATION: Q-009. Which adjacent export flows share this implementation and what delivery baseline applies?
+Src: 12-area scope #12 | Source index
+AE: 1=12-area scope #12; Q-009
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-009
+
+## Medium | Regression | Verify Report Subscriptions uses its approved delivery workflow after the report export change
+R: Report Subscriptions; owner-approved baseline and a synthetic data source. Exercise on Plus only if the UI and shared dependency are available; subscription checks use an existing safe fixture and no new delivery.
+S: Open the Report Subscriptions surface from its documented menu.
+S: Locate the baseline export or retrieval operation.
+S: Exercise only its approved workflow and record where the result is delivered.
+E: NEEDS CLARIFICATION: Q-009. Which adjacent export flows share this implementation and what delivery baseline applies?
+Src: 12-area scope #12 | Source index
+AE: 1=12-area scope #12; Q-009
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-009
+
+## Medium | Regression | Verify Alert Center Insights & KPIs uses its approved delivery workflow after the report export change
+R: Alert Center Insights & KPIs; owner-approved baseline and a synthetic data source. Exercise on Plus only if the UI and shared dependency are available; subscription checks use an existing safe fixture and no new delivery.
+S: Open the Alert Center Insights & KPIs surface from its documented menu.
+S: Locate the baseline export or retrieval operation.
+S: Exercise only its approved workflow and record where the result is delivered.
+E: NEEDS CLARIFICATION: Q-009. Which adjacent export flows share this implementation and what delivery baseline applies?
+Src: 12-area scope #12 | Source index
+AE: 1=12-area scope #12; Q-009
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-009
+
+## Medium | Regression | Verify Device Log uses its approved delivery workflow after the report export change
+R: Device Log; owner-approved baseline and a synthetic data source. Exercise on Plus only if the UI and shared dependency are available; subscription checks use an existing safe fixture and no new delivery.
+S: Open the Device Log surface from its documented menu.
+S: Locate the baseline export or retrieval operation.
+S: Exercise only its approved workflow and record where the result is delivered.
+E: NEEDS CLARIFICATION: Q-009. Which adjacent export flows share this implementation and what delivery baseline applies?
+Src: 12-area scope #12 | Source index
+AE: 1=12-area scope #12; Q-009
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-009
+
+## Medium | Regression | Verify Users uses its approved delivery workflow after the report export change
+R: Users; owner-approved baseline and a synthetic data source. Exercise on Plus only if the UI and shared dependency are available; subscription checks use an existing safe fixture and no new delivery.
+S: Open the Users surface from its documented menu.
+S: Locate the baseline export or retrieval operation.
+S: Exercise only its approved workflow and record where the result is delivered.
+E: NEEDS CLARIFICATION: Q-009. Which adjacent export flows share this implementation and what delivery baseline applies?
+Src: 12-area scope #12 | Source index
+AE: 1=12-area scope #12; Q-009
+Ph: 2
+B: NV
+DS: Needs clarification
+Rd: Setup pending (confirm fixture and target build)
+AS: Partial
+AR: Automation depends on the explicit outcome in the linked contract.
+CL: Remove downloaded QA files after evidence capture. Have the owner restore any changed settings or role values and clean up synthetic records.
+Q: Q-009
