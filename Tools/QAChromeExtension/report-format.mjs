@@ -57,7 +57,8 @@ export function resultsMarkup(report, t = identity) {
       ['Expected Result', item.expected]];
     const details = fields.filter(([, value]) => value !== undefined && value !== null && value !== '');
     const name = '<strong>' + escape(item.id) + '</strong><br>' + escape(item.title);
-    const label = item.status ? '<span class="badge" data-status="' + escape(item.status) + '">' + escape(t(item.status)) + '</span>' : '—';
+    const label = item.status ? '<span class="badge" data-status="' + escape(item.status) + '">' + escape(t(item.status)) + '</span>'
+      : report.partial ? escape(t('Pending')) : '—';
     const contents = details.length ? '<details><summary>' + name + '</summary><dl>' +
       details.map(([key, value]) => '<dt>' + escape(t(key)) + '</dt><dd>' + escape(value) + '</dd>').join('') + '</dl></details>' : name;
     const reason = item.endedEarly ? t('Run ended early') : item.reason;

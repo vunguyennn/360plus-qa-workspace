@@ -32,6 +32,11 @@ let guidanceCoverage;
 const activeCase = () => run?.cases[run.index];
 const completedRun = () => Boolean(run?.cases.length && run.index === run.cases.length && run.results.length === run.cases.length);
 const recoverable = () => completedRun() ? undefined : previous.find(item => item.activeCaseId);
+const canResumeEarly = item => item?.endedEarly && item.saved < item.total;
+const earlyRun = () => {
+  if (run?.endedEarly) return { id: run.id, workbook: run.workbook, total: run.cases.length, saved: run.endedEarly.saved, endedEarly: true };
+  if (!run && !recoverable()) return previous.find(canResumeEarly);
+};
 
 function showStatus(message, fields) {
   statusText = () => message ? t(message, fields) : '';
@@ -190,6 +195,7 @@ function showHome() {
   const active = activeCase();
   const complete = completedRun();
   const restore = !active && recoverable();
+  const early = earlyRun();
   if (!run && page === 'results') page = 'home';
   for (const [tab, panel] of [['home', 'home'], ['library', 'library'], ['results', 'run-results']]) {
     const shown = runLoaded && !importing && page === tab;
@@ -200,28 +206,30 @@ function showHome() {
   get('import').hidden = !runLoaded || !importing;
   get('runner-footer').hidden = importing || page === 'library';
   get('active-label').hidden = !active && !restore;
-  get('active-label').textContent = t(active ? 'Active run' : 'Saved run');
-  get('home-title').textContent = complete ? t(run.endedEarly ? 'Ended early' : 'Run complete') : active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
-  get('home-detail').textContent = complete ? run.workbook : active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook or choose a saved one. Select your test cases, then run them on the 360 Plus site.');
-  get('home-progress').hidden = !active && !restore && !complete;
-  if (active || restore || complete) {
-    const total = active || complete ? run.cases.length : restore.total;
-    const saved = active || complete ? (run.endedEarly?.saved ?? run.results.length) : restore.saved;
+  get('active-label').textContent = t(active ? 'In progress' : 'Saved run');
+  get('home-title').textContent = early ? t('Ended early') : complete ? t('Run complete') : active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
+  get('home-detail').textContent = early ? early.workbook : complete ? run.workbook : active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook or choose a saved one. Select your test cases, then run them on the 360 Plus site.');
+  get('home-progress').hidden = !active && !restore && !complete && !early;
+  if (active || restore || complete || early) {
+    const total = early?.total ?? (active || complete ? run.cases.length : restore.total);
+    const saved = early?.saved ?? (active || complete ? run.results.length : restore.saved);
     get('run-progress').max = total;
     get('run-progress').value = saved;
-    get('saved-count').textContent = run?.endedEarly
+    get('saved-count').textContent = early
       ? t('{total} total · {saved} saved · {untested} marked Not tested', { total, saved, untested: total - saved })
-      : savedCount(saved, total);
+      : active || restore ? t('{total} total · {saved} saved · {remaining} remaining', { total, saved, remaining: total - saved }) : savedCount(saved, total);
   }
   const continueButton = get('continue');
-  get('open-report').hidden = !run || !run.results.length;
+  get('open-report').hidden = !early && !run?.results.length;
   continueButton.hidden = !active && !restore;
   continueButton.disabled = switching || !onQaSite;
   continueButton.textContent = t('Open on 360 Plus');
+  get('resume-early').hidden = !canResumeEarly(early);
+  get('resume-early').disabled = switching || loading;
   const open = get('open-import');
   open.textContent = t('Import workbook');
-  open.classList.toggle('primary', !active && !restore);
-  open.classList.toggle('text-button', Boolean(active || restore));
+  open.classList.toggle('primary', !active && !restore && !early);
+  open.classList.toggle('text-button', Boolean(active || restore || early));
   open.disabled = loading || switching;
   get('home-site').hidden = !active && !restore;
   get('home-site').textContent = t('Run steps and save results on the 360 Plus site.');
@@ -349,7 +357,7 @@ function showRun() {
 function renderRunResults() {
   if (!run || page !== 'results') return;
   const complete = completedRun();
-  const report = { ...run, completedAt: run.endedEarly?.at ?? (complete ? run.results.at(-1)?.at : undefined) };
+  const report = { ...run, partial: !complete, completedAt: run.endedEarly?.at ?? (complete ? run.results.at(-1)?.at : undefined) };
   get('run-results-title').textContent = t(complete ? 'Test Results' : 'Results in progress');
   get('run-results-workbook').textContent = run.workbook;
   get('inline-download').disabled = !complete;
@@ -417,10 +425,13 @@ function showLibrary() {
         const row = document.createElement('div');
         row.className = 'history-run result';
         const description = document.createElement('p');
-        description.textContent = [savedCount(item.saved, item.total), item.activeCaseId ?? t(item.endedEarly ? 'Ended early' : 'Completed')].join(' · ');
+        const state = item.activeCaseId ? 'In progress' : item.endedEarly ? 'Ended early' : 'Completed';
+        description.textContent = [savedCount(item.saved, item.total), t(state), item.activeCaseId].filter(Boolean).join(' · ');
         const runActions = document.createElement('div');
         runActions.className = 'review-actions';
-        if (item.activeCaseId && onQaSite) {
+        if (canResumeEarly(item)) {
+          runActions.append(actionButton('Resume run', () => resumeEarly(item.id)));
+        } else if (item.activeCaseId && onQaSite) {
           runActions.append(actionButton('Open on 360 Plus', () => item.id === run?.id
             ? get('continue').click() : changeRun('resume-run', { id: item.id })));
         }
@@ -577,6 +588,16 @@ async function changeRun(type, fields) {
   }
 }
 
+function resumeEarly(id) {
+  if (!onQaSite) {
+    showStatus('Open the signed-in 360 Plus QA tab first.');
+    return;
+  }
+  if (switching || loading || !runLoaded) return;
+  if (activeCase() && run.id !== id && !window.confirm(t('Pause the current run and resume this run? Your current draft will be saved.'))) return;
+  return changeRun('resume-run', { id });
+}
+
 async function openReport(runId, partial = false) {
   try {
     if (await request('open-report', { runId, partial }) !== true) throw new Error('The report is unavailable. Try opening it again.');
@@ -587,7 +608,11 @@ async function openReport(runId, partial = false) {
   }
 }
 
-get('open-report').addEventListener('click', () => choosePage('results'));
+get('resume-early').addEventListener('click', () => {
+  const early = earlyRun();
+  if (canResumeEarly(early)) return resumeEarly(early.id);
+});
+get('open-report').addEventListener('click', () => run ? choosePage('results') : openReport(earlyRun()?.id));
 get('show-results').addEventListener('click', () => choosePage('results'));
 get('inline-download').addEventListener('click', async () => {
   if (!completedRun()) return;

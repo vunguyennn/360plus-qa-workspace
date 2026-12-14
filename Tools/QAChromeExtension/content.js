@@ -167,7 +167,7 @@
       </div>
     </div>
     <form class="panel" id="qa-horizontal-result" hidden data-i18n-aria-label="QA result">
-      <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title tabindex="-1"></h2></div><button type="button" data-close data-i18n="Close"></button></div>
+      <div class="panel-heading"><div><small class="case-ref" data-panel-case></small><h2 data-title tabindex="-1"></h2><small data-run-progress hidden></small></div><button type="button" data-close data-i18n="Close"></button></div>
       <div class="work"><section class="instruction" data-i18n-aria-label="Current step and expected result">
         <div class="step-card"><small class="hint" data-step-label></small><p data-step></p><p class="hint" data-guide-status role="status" hidden></p></div>
         <section class="expected" data-i18n-aria-label="Expected Result"><h3 data-i18n="Expected Result"></h3><ol class="checks" data-expected></ol></section>
@@ -584,6 +584,13 @@
   function render() {
     const item = current();
     const finished = completed();
+    const progress = find('[data-run-progress]');
+    progress.hidden = !item;
+    if (item) {
+      const total = run.cases.length;
+      const saved = run.results.length;
+      progress.textContent = t('In progress') + ' · ' + t('{total} total · {saved} saved · {remaining} remaining', { total, saved, remaining: total - saved });
+    }
     finishAction.hidden = !item;
     if (finishDialog.open && (!item || run.id !== finishSnapshot?.runId)) finishDialog.close();
     frame.classList.toggle('completed', finished);

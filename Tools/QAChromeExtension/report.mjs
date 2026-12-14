@@ -28,7 +28,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 async function request(type, fields = {}) {
-  const response = await chrome.runtime.sendMessage({ type, runId, partial, ...fields });
+  const response = await chrome.runtime.sendMessage({ type, runId, partial: type === 'get-report' || partial, ...fields });
   if (!response?.value) throw new Error(response?.error || 'The report is unavailable. Try opening it again.');
   return response.value;
 }

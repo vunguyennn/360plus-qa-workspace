@@ -816,6 +816,68 @@ test('legacy results keep their project while new results snapshot environment a
   assert.equal(exported.results[2].url, 'https://qaweb360plus.360awareqa.com/aware/rules');
 });
 
+test('an existing early-ended run reopens at case 3 of 94 without replacing saved results', async () => {
+  const { request, storage, capture } = worker();
+  const cases = Array.from({ length: 94 }, (_, index) => ({
+    id: 'QA-' + String(index + 1).padStart(3, '0'), steps: ['First', 'Second'], expected: 'Observed'
+  }));
+  const { value: started } = await request('start', { workbook: 'resume.xlsx', cases });
+  const runId = started.id;
+  await request('save', { runId, caseId: cases[0].id, status: 'PASS', actual: 'Observed' });
+  const { value: saved } = await request('save', { runId, caseId: cases[1].id, status: 'NOT TESTED', reason: 'Run ended early' });
+  const active = { runId, caseId: cases[2].id };
+  await request('step', { ...active, from: 0 });
+  await request('step', { ...active, from: 1 });
+  await request('draft', { ...active, status: 'SKIPPED_ACTIVE_BUG', reason: 'Known issue', bugId: '1234', actual: 'Draft', ...environment });
+  const { value: captured } = await request('capture', active);
+  const { id, captureId } = captured.evidence[0];
+  const { value: review } = await request('review-evidence', { id, captureKey: captureId, review: 'approved' });
+  const finish = async client => {
+    const { value: run } = await client('get-run');
+    return client('finish-early', { runId, index: run.index, step: run.step, saved: run.results.length, updatedAt: run.updatedAt });
+  };
+  assert.equal((await finish(request)).value.endedEarly.saved, 2);
+  const key = 'run:' + runId;
+  const ended = structuredClone(storage[key]);
+  assert.equal(ended.results.filter(result => result.endedEarly).length, 92);
+  capture.failure = 'storage';
+  assert.match((await request('resume-run', { id: runId, expectedRunId: runId })).error, /Storage quota/);
+  assert.deepEqual(storage[key], ended);
+  capture.failure = '';
+
+  const restarted = worker(storage).request;
+  delete storage[key].results[3].endedEarly;
+  assert.match((await restarted('resume-run', { id: runId })).error, /could not be verified/);
+  assert.equal((await restarted('get-run')).value, null);
+  storage[key] = ended;
+  const resumes = await Promise.all([restarted('resume-run', { id: runId }), restarted('resume-run', { id: runId })]);
+  for (const { value: resumed } of resumes) {
+    assert.equal(resumed.id, runId);
+    assert.equal(resumed.index, 2);
+    assert.equal(resumed.step, 2);
+    assert.deepEqual(resumed.cases, ended.cases);
+    assert.deepEqual(resumed.results, structuredClone(saved.results));
+    assert.deepEqual(resumed.draft, ended.draft);
+    assert.deepEqual(resumed.evidence[0].review, structuredClone(review));
+    assert.equal(resumed.endedEarly, undefined);
+  }
+  const { value: partial } = await restarted('get-report', { runId, partial: true });
+  assert.equal(partial.partial, true);
+  assert.equal(partial.results.length, 2);
+  const { resultsMarkup } = await import('../report-format.mjs');
+  assert.equal((resultsMarkup(partial).match(/>Pending</g) ?? []).length, 92);
+  assert.match((await restarted('export-report', { runId })).error, /Complete the run/);
+
+  await restarted('save', { ...active, status: 'PASS', actual: 'Completed after resume' });
+  assert.equal((await finish(restarted)).value.endedEarly.saved, 3);
+  delete storage[key].step;
+  delete storage[key].results[3].stoppedAtStep;
+  const { value: again } = await restarted('resume-run', { id: runId, expectedRunId: runId });
+  assert.equal(again.index, 3);
+  assert.equal(again.step, 0);
+  assert.equal(again.results.length, 3);
+});
+
 test('valid environment and build edits become profile defaults before a result is saved', async () => {
   const first = worker();
   const meta = await start(first.request);
@@ -1076,6 +1138,7 @@ test('the result shelf opens on entry and completion while respecting an explici
   const form = { hidden: true };
   const context = {
     form, caseId: undefined, runId: undefined, draftTimer: undefined, draftFields: {},
+    finishAction: {}, finishDialog: { open: false }, renderEarlyResults() {},
     dirty: {}, sending: {}, saveState: '', supportedPrimary: ['PASS', 'FAIL', 'NOT TESTED'], lastError: '',
     frame: { classList: { toggle() {} } },
     find(selector) {

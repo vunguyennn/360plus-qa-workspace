@@ -14,6 +14,7 @@ const workbookKey = id => `workbook:${id}`;
 const workbookGroup = run => run.workbookId ?? `legacy:${run.workbook ?? ''}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
 const current = run => run?.cases[run.index];
+const earlyFinishReason = 'Run ended early';
 const reportImage = /^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/;
 
 function setDraftVerdict(run, status) {
@@ -192,6 +193,30 @@ async function publish(tabId, run, context) {
 
 const ownerOf = (attached, id) => Object.keys(attached).find(tabId => attached[tabId] === id);
 
+function reopenEarlyRun(run) {
+  const { saved, at } = run.endedEarly;
+  const { cases, results } = run;
+  // Finish early appends a tagged result for every case after the saved prefix.
+  if (!Number.isInteger(saved) || saved < 0 || saved >= cases.length || !at ||
+      run.index !== cases.length || results.length !== cases.length ||
+      new Set(cases.map(item => item.id)).size !== cases.length ||
+      !results.every((result, index) => result?.caseId === cases[index].id &&
+        (index < saved ? !result.endedEarly : result.endedEarly === true &&
+          result.status === 'NOT TESTED' && result.reason === earlyFinishReason && result.at === at))) {
+    throw new Error('This run cannot be resumed because its early-finish outcomes could not be verified.');
+  }
+  const totalSteps = cases[saved].steps.length;
+  const stoppedAt = results[saved].stoppedAtStep;
+  const savedStep = run.step;
+  const validStep = Number.isInteger(savedStep) && savedStep >= 0 && savedStep <= totalSteps &&
+    (stoppedAt === undefined || Math.min(savedStep + 1, totalSteps) === stoppedAt);
+  const step = validStep ? savedStep :
+    Number.isInteger(stoppedAt) && stoppedAt >= 1 && stoppedAt <= totalSteps ? stoppedAt - 1 : 0;
+  const reopened = { ...run, index: saved, step, draft: run.draft ?? {}, results: results.slice(0, saved) };
+  delete reopened.endedEarly;
+  return reopened;
+}
+
 async function flushTab(tabId, runId, allowMissing) {
   let reply;
   try { reply = await chrome.tabs.sendMessage(Number(tabId), { type: 'flush-run-draft', runId }, { frameId: 0 }); }
@@ -346,7 +371,8 @@ async function handle(message, sender) {
     const attached = await bindings();
     if (message.type === 'resume-run') sourceTab = ownerOf(attached, message.id);
     // Drafts use the same worker queue, so flush them before acquiring the lock.
-    if (message.pause === true && attached[tab.id] === message.expectedRunId) {
+    if (message.pause === true && attached[tab.id] === message.expectedRunId &&
+        (message.type === 'start' || attached[tab.id] !== message.id)) {
       await flushTab(tab.id, message.expectedRunId, true);
     }
     if (sourceTab && Number(sourceTab) !== tab.id && current(await load(message.id))) {
@@ -385,18 +411,21 @@ async function handle(message, sender) {
     }
     if (message.type === 'export-run') return exportRun(run);
     if (switching) {
+      if (message.type === 'resume-run' && run?.id === message.id && current(run)) return publicRun(run);
       if ((message.expectedRunId ?? null) !== (run?.id ?? null)) throw new Error('The current run changed. Reopen the QA Runner popup.');
       if (current(run) && message.pause !== true) throw new Error('Pause the active run before switching to another.');
       let next;
+      let reopening = false;
       if (message.type === 'resume-run') {
         if (ownerOf(attached, message.id) !== sourceTab) throw new Error('The current run changed. Reopen the QA Runner popup.');
         next = await load(message.id);
         if (!next) throw new Error('That saved run is no longer available.');
-        if (current(next) && (next.draft.environment === undefined || next.draft.build === undefined)) {
+        reopening = Boolean(next.endedEarly);
+        if (reopening) next = reopenEarlyRun(next);
+        else if (current(next) && (next.draft.environment === undefined || next.draft.build === undefined)) {
           next.draft = { ...await rememberedContext(), ...next.draft };
           await persist(next);
         }
-        if (sourceTab) delete attached[sourceTab];
       } else {
         if (!message.cases?.length || message.cases.some(item => !item.id || !item.steps?.length)) throw new Error('Select at least one complete case.');
         if (message.workbookId && !(await library()).some(book => book.id === message.workbookId)) {
@@ -407,8 +436,16 @@ async function handle(message, sender) {
           draft: await rememberedContext(), startedAt: new Date().toISOString() };
         await persist(next);
       }
-      attached[tab.id] = next.id;
-      await chrome.storage.session.set({ [bindingsKey]: attached });
+      const updated = { ...attached, [tab.id]: next.id };
+      if (sourceTab && Number(sourceTab) !== tab.id) delete updated[sourceTab];
+      await chrome.storage.session.set({ [bindingsKey]: updated });
+      if (reopening) {
+        try { await persist(next); }
+        catch (error) {
+          await chrome.storage.session.set({ [bindingsKey]: attached });
+          throw error;
+        }
+      }
       if (sourceTab && Number(sourceTab) !== tab.id) await notify(sourceTab, null);
       await notify(tab.id, next);
       return publicRun(next);
@@ -427,7 +464,7 @@ async function handle(message, sender) {
       for (const item of run.cases.slice(run.index)) {
         const stopped = item === activeCase;
         run.results.push({
-          caseId: item.id, status: 'NOT TESTED', reason: 'Run ended early', endedEarly: true, at,
+          caseId: item.id, status: 'NOT TESTED', reason: earlyFinishReason, endedEarly: true, at,
           evidence: stopped ? evidence : [], ...(stopped && { stoppedAtStep })
         });
       }
