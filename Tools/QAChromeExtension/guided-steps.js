@@ -485,6 +485,15 @@
     ['Click the "Description" field.', recipientListControl('[data-testid="workspace-settings-export-templates-dialog-description-textarea"]')]
   ]);
 
+  // Full-screen recipient list probe: identify the requested Name cell by its visible text.
+  const recipientListFsSteps = new Map([
+    ['Click the Name cell of the row "Vu List".', { path: recipientListPath, visibleOnly: true, targets: [{ selector: '[data-testid="recipient-list-dynamic-column-cell"]', exactName: 'Vu List' }] }],
+    ['Click the Name cell of "AI_QA_TEST_RL_EDT-001".', { path: recipientListPath, visibleOnly: true, targets: [{ selector: '[data-testid="recipient-list-dynamic-column-cell"]', exactName: 'AI_QA_TEST_RL_EDT-001' }] }],
+    ['Click the Name cell of "AI_QA_TEST_RL_EDT-001b".', { path: recipientListPath, visibleOnly: true, targets: [{ selector: '[data-testid="recipient-list-dynamic-column-cell"]', exactName: 'AI_QA_TEST_RL_EDT-001b' }] }],
+    ['Click the Name cell of "AI_QA_TEST_RL_EDT-002".', { path: recipientListPath, visibleOnly: true, targets: [{ selector: '[data-testid="recipient-list-dynamic-column-cell"]', exactName: 'AI_QA_TEST_RL_EDT-002' }] }],
+    ['Click the Name cell of "AI_QA_TEST_RL_EDT-003".', { path: recipientListPath, visibleOnly: true, targets: [{ selector: '[data-testid="recipient-list-dynamic-column-cell"]', exactName: 'AI_QA_TEST_RL_EDT-003' }] }]
+  ]);
+
   // All Dashboard workbook controls observed in the offline DOM probe.
   const allDashboardInteractive = selector => ({ path: '/aware/dashboards/dashboard/:id/interactive-dashboard', visibleOnly: true, targets: [{ selector }] });
   const allDashboardNavigation = { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: awarePath, outside: /^\/aware\/dashboards-list\/?$/ }] };
@@ -1566,6 +1575,8 @@
     if (deviceLogArchiveDeepStep) return deviceLogArchiveDeepStep;
     const deviceLogArchivePass3Step = item?.id?.startsWith('TC-DLA-') && dlaPass3Steps.get(instruction);
     if (deviceLogArchivePass3Step) return deviceLogArchivePass3Step;
+    const recipientListFsStep = ['TC-RECIP-027', 'TC-RECIP-066', 'TC-RECIP-067', 'TC-RECIP-068'].includes(item?.id) && recipientListFsSteps.get(instruction);
+    if (recipientListFsStep) return recipientListFsStep;
     const recipientListStep = item?.id?.startsWith('TC-RECIP-') && recipientListSteps.get(instruction);
     if (recipientListStep) return recipientListStep;
     const allDashboardStep = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardSteps.get(instruction);
