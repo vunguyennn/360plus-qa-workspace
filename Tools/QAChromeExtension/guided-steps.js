@@ -1457,6 +1457,13 @@
       'OpenStreetMap Light Gray', 'OpenStreetMap Standard'].map(name => [`Select ${name}`, mainMapBasemapOption(name)])
   ]);
 
+  // Main Map P2: single controls observed on the map.
+  const mainMapFs2Steps = new Map([
+    ['Open the map Control Panel', mainMapPass3Control('[data-testid="map-control-panel-toggle-button"]')],
+    ['Reopen List View', mainMapPass3Control('[data-testid="map-list-view-toggle-button"]')],
+    ['Open the map', { visibleOnly: true, targets: [{ selector: '[data-testid="sidebar-item-link-_aware_map"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/map\/?$/ }] }]
+  ]);
+
   const manageDevicesPass3Steps = new Map([
     ['Open device Config', { path: '/aware/devices/device/:id/overview', visibleOnly: true,
       targets: [{ selector: 'a[data-testid="device-overview-tab-link"]', exactName: 'Config' }] }],
@@ -1529,6 +1536,8 @@
     };
     const mainMapPass3Step = item?.id?.startsWith('TC-MAP-') && mainMapPass3Steps.get(instruction);
     if (mainMapPass3Step) return mainMapPass3Step;
+    const mainMapFs2Step = ['TC-MAP-298', 'TC-MAP-530', 'TC-MAP-531', 'TC-MAP-532', 'TC-MAP-533', 'TC-MAP-534', 'TC-MAP-535', 'TC-MAP-536', 'TC-MAP-537', 'TC-MAP-599', 'TC-MAP-600', 'TC-MAP-601', 'TC-MAP-602', 'TC-MAP-603'].includes(item?.id) && mainMapFs2Steps.get(instruction);
+    if (mainMapFs2Step) return mainMapFs2Step;
     const homePageStep = item?.id?.startsWith('TC-HP-') && homePageSteps.get(instruction);
     if (homePageStep) return homePageStep;
     const homePageDeepStep = item?.id?.startsWith('TC-HP-') && homePageDeepSteps.get(instruction);
