@@ -637,6 +637,11 @@
     ['Open Scope in constrained Project/Subsite.', dashboardControl('button[data-testid="scope-selector-trigger-button"]')]
   ]);
 
+  // Pass 5 (interactive-dashboards-pass5-fs, full screen 1536x730): the sidebar Dashboards link, probed in findings.md section 1; same selector and route gating as 'Open Dashboards'. Separate map, existing hints untouched.
+  const interactiveDashboardPass5Steps = new Map([
+    ['Open Dashboards from the main menu and wait for the list to load', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
+  ]);
+
   // Pass 4: Open Projects follows selection of the Projects tab; its target is state-dependent and stays manual.
   // Team Details controls observed in findings.md.
   const teamDetailsSteps = new Map([
@@ -1616,6 +1621,8 @@
     };
     const interactiveDashboardStep = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardSteps.get(instruction);
     if (interactiveDashboardStep) return interactiveDashboardStep;
+    const interactiveDashboardPass5Step = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardPass5Steps.get(instruction);
+    if (interactiveDashboardPass5Step) return interactiveDashboardPass5Step;
     const interactiveDashboardWorkbookStep = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardWorkbookSteps.get(instruction);
     if (interactiveDashboardWorkbookStep) return interactiveDashboardWorkbookStep;
     const interactiveDashboardPass3Step = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardPass3Steps.get(instruction);
