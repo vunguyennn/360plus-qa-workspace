@@ -4,7 +4,7 @@
 | --- | --- |
 | Product | 360 Plus QA Runner Chrome extension |
 | Source revision | `4e4a24c` on `main` |
-| Manifest version | `0.7.7`, Manifest V3, Chrome 122 or later |
+| Manifest version | `0.7.8`, Manifest V3, Chrome 122 or later |
 | Review date | 2026-12-14 |
 | Evidence | Repository source and existing product documentation. Browser behavior, visual measurements, and release acceptance were not verified in this review. |
 | Related documents | [User guide](README.md) and [requirement backlog](REQUIREMENTS.md) |
@@ -121,7 +121,7 @@ Case rows in workbook order
 [Evidence and draft feedback]         [Capture evidence ▾] [Save and advance]
 ~~~
 
-- The strip stays in the 360 Plus header. The Result panel occupies an in-flow row above the navigation when that slot can expand, with a workspace-level row as a fallback. The form switches to one column at narrow widths. Drag the bottom grip or use the arrow keys while the grip is focused to resize the panel.
+- The strip stays in the 360 Plus header. The Result panel occupies an in-flow row above the navigation when that slot can expand, with a workspace-level row as a fallback. Its default height is capped at the smaller of 14 rem and 28% of the viewport. The form scrolls internally and switches to one column at narrow widths. Drag the bottom-right corner grip or use the arrow keys while the grip is focused to resize the panel.
 - Case identity and step position remain visible while working. NOT TESTED requires a reason. The environment section expands to expose missing or invalid inputs. Draft and evidence feedback use dedicated status text.
 - **⋯** provides native Smart Search, click guidance controls when applicable, and early finish during an active run. Guidance combines an outline and an arrow. **Capture evidence ▾** exposes annotation, while the main button takes a clean screenshot. The editor offers oval, rectangle, arrow and text with color, line width, undo and redo.
 
