@@ -178,3 +178,10 @@ Quy trình chuẩn cho video mới / sửa video (clip dựng theo cùng khuôn 
 - New drawing kit: `src/clips/bcflow/Flow.tsx`; beats: `Beats.tsx`; pauses/holds: `storyboard.json`.
 - NOT verified: voice and lexicon pronunciation not listened to; animation not watched end to end; hero-4/5 sheets not re-rendered after the last layout fixes. Numbers 120/114/6, IDs 1058.. are the script's illustrative data; screens are drawn mockups labelled "Minh họa", not real 360 Plus.
 - Output copied to `Reports/360Plus_QA_BroadcastEvent_Codex_TestCase_EdgeTTS.mp4` (not committed).
+
+### bcflow update 2026-12-14: layout fixes + giọng Tram ElevenLabs
+- Giọng: ElevenLabs Tram, 130 câu (`public/bcflow-tram/s001..s130.mp3`, lời giữ nguyên chữ gốc). Tạo qua tab Chrome + `scripts/tram-recv.mjs` (receiver cục bộ); 83 câu đầu rồi hết credit, 47 câu cuối (s084+) tạo sau khi nạp (giao diện đổi, Similarity đặt lại 50%): CHƯA nghe xem hai đoạn cùng giọng, nghe chỗ nối s083/s084.
+- Build: `node scripts/v6-tram-build.mjs --clip bcflow` (đọc public/bcflow-tram, gapSentence 0.5, pause/hold storyboard). Kiểm sync: `node scripts/bcflow-sync-verify.mjs` (a-d đạt: 0 lệch cue, 20/20 có tiếng, 53/53 gap im, wav = timing.total, 130/130 caption khớp).
+- Tổng 11:27 (20.618 frame). Bản Edge giữ ở `public/bcflow-edge/`, `src/clips/bcflow/timing.edge.json`, `out/bcflow-edge.srt`, `out/bcflow-edge-render/`.
+- Layout: sửa ô status hiện từng bước, sơ đồ trạng thái, thẻ Playwright, tiêu đề chương (ChapterBar tự co chữ, "Phần x · y/z" nằm dưới thanh), nhấp nháy thẻ. Script xem khung: `scripts/bcflow-frames-b.mjs` / `-c.mjs`.
+- Output: `Reports/360Plus_QA_BroadcastEvent_Codex_TestCase_Tram.mp4/.srt/.png` (không commit).

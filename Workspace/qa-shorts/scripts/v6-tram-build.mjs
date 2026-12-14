@@ -1,71 +1,41 @@
-// Edge TTS narration for the V6 Smartphone clip: one mp3 per sentence (cached), one narration.wav
-// with every sentence at its exact position, timing.json, subtitles and chapter metadata.
-// Usage: node scripts/v6-tts.mjs [--clip smartphone|bcevent]  (synthesize missing sentences, then build)
-//        node scripts/v6-tts.mjs --build     (rebuild timing/wav from cached mp3 only)
-import { spawn, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+// Build narration.wav, timing.json, SRT and chapters from cached ElevenLabs Tram mp3 (one file per sentence).
+// Usage: node scripts/v6-tram-build.mjs --clip bcflow [--mp3-dir public/bcflow-tram]
+//   Reads sNNN.mp3 from --mp3-dir (default public/<clip>-tram); fails if any sentence is missing.
+//   --dry writes all outputs to out/<clip>-dry/ (test run). Live mode writes public/<clip>/narration.wav, src/clips/<clip>/timing.json, out/<clip>.srt, out/<clip>.chapters.txt.
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const deps = resolve(root, '../thu_video_deps');
-// edge-tts.exe is a launcher for a Python that moved; run the module with the bundled interpreter instead.
-const PY = ['F:/AI-Workspace/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'].find((p) => existsSync(p));
-if (!PY) throw new Error('No Python interpreter found for edge_tts');
 const ffmpeg = resolve(deps, 'imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe');
 const argv = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const CLIP = argv('--clip', 'smartphone');
 const clipDir = resolve(root, `src/clips/${CLIP}`);
-const pub = resolve(root, `public/${CLIP}`);
-const outDir = resolve(root, 'out');
+const DRY = process.argv.includes('--dry'); // --dry writes everything to out/<clip>-dry/ instead of the live files
+const dryDir = resolve(root, `out/${CLIP}-dry`);
+const pub = DRY ? dryDir : resolve(root, `public/${CLIP}`);
+const outDir = DRY ? dryDir : resolve(root, 'out');
 mkdirSync(pub, { recursive: true });
 mkdirSync(outDir, { recursive: true });
-const buildOnly = process.argv.includes('--build');
+const mp3Dir = resolve(root, argv('--mp3-dir', `public/${CLIP}-tram`));
 
 const FPS = 30;
 const SR = 44100; // ElevenLabs Tram mp3 is 44.1 kHz mono
 const END = 100;
-const GAP_SENTENCE = 0.4;
+let GAP_SENTENCE = 0.4;
 const GAP_SCENE = 0.7;
 const GAP_CHAPTER = 1.3;
 
 const script = JSON.parse(readFileSync(resolve(clipDir, 'script.json'), 'utf8'));
-const lex = [
-  ...JSON.parse(readFileSync(resolve(root, 'src/lexicon.json'), 'utf8')).entries,
-  ...JSON.parse(readFileSync(resolve(clipDir, 'lexicon-extra.json'), 'utf8')).entries,
-];
-const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const alt = [...lex].sort((a, b) => b.k.length - a.k.length).map((e) => esc(e.k)).join('|');
-const re = new RegExp(`(?<![\\p{L}\\d])(${alt})(?![\\p{L}\\d])`, 'giu');
-const spoken = (text) =>
-  text
-    .replace(/\s>\s/g, ', ')
-    .replace(re, (m) => {
-      const e = lex.find((x) => (x.cs ? x.k === m : x.k.toLowerCase() === m.toLowerCase()));
-      return e ? e.v : m;
-    });
-
+if (script.gapSentence) GAP_SENTENCE = script.gapSentence;
 const flat = script.scenes.flatMap((sc, si) => sc.sentences.map((s, k) => ({ si, k, say: s.say })));
 const name = (n) => `s${String(n + 1).padStart(3, '0')}.mp3`;
-const manifestPath = resolve(pub, 'manifest.json');
-const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
-const hashOf = (t) => createHash('sha256').update(`${script.voice}|${script.rate}|${t}`).digest('hex').slice(0, 12);
-
-const synthOne = (text, file) =>
-  new Promise((ok, fail) => {
-    const p = spawn(PY, ['-m', 'edge_tts', '--voice', script.voice, `--rate=${script.rate}`, '--text', text, '--write-media', file], {
-      env: { ...process.env, PYTHONPATH: deps },
-    });
-    let err = '';
-    p.stderr.on('data', (d) => (err += d));
-    const t = setTimeout(() => { p.kill(); fail(new Error('timeout')); }, 60000);
-    p.on('close', (c) => { clearTimeout(t); c === 0 ? ok() : fail(new Error(err.split('\n').filter(Boolean).pop() || `exit ${c}`)); });
-  });
-
-
 // Decode every sentence to PCM and lay it out on the timeline.
+const missing = flat.map((_, n) => n).filter((n) => !existsSync(resolve(mp3Dir, name(n))));
+if (missing.length) throw new Error(`${missing.length} sentence mp3 missing in ${mp3Dir}, first: ${name(missing[0])}`);
 const pcm = flat.map((_, n) => {
-  const r = spawnSync(ffmpeg, ['-v', 'error', '-i', resolve(root, 'out/tram-v6/mp3', name(n)), '-ac', '1', '-ar', String(SR), '-f', 's16le', '-'], {
+  const r = spawnSync(ffmpeg, ['-v', 'error', '-i', resolve(mp3Dir, name(n)), '-ac', '1', '-ar', String(SR), '-f', 's16le', '-'], {
     maxBuffer: 256 * 1024 * 1024,
   });
   if (r.status !== 0) throw new Error(`decode failed for sentence ${n + 1}`);
@@ -124,7 +94,7 @@ scenes.forEach((s, i) => {
   else last.end = s.end;
 });
 chapters[0].start = 0;
-writeFileSync(resolve(clipDir, 'timing.json'), JSON.stringify({ fps: FPS, endStart, total, scenes, chapters }));
+writeFileSync(resolve(DRY ? dryDir : clipDir, 'timing.json'), JSON.stringify({ fps: FPS, endStart, total, scenes, chapters }));
 
 // SRT + chapters
 const ts = (f) => {
