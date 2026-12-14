@@ -276,6 +276,30 @@ Trước khi bàn giao cho team automation, QA kiểm tra lại dữ liệu, đi
 
 *Hình ảnh và nhịp dựng. Chia đôi trình duyệt. Một bên giữ form Details trước bước lưu, bên kia mở danh sách và làm nổi bật hai ID. Giữ hình 2 giây trước khi hiện hai dòng test case. Trong cảnh Fail minh họa, hiện Expected trước, nghỉ 1 giây rồi mới hiện Actual.*
 
+## Ví dụ 2 — Tắt hết kênh gửi thì có đi tiếp được không?
+
+**Lời dẫn**
+
+Giờ thử một tình huống khác. Bạn đang tạo Broadcast Event và đã điền đủ thông tin bắt buộc. Trong mục Send alerts via, bạn tắt hết các kênh gửi.
+
+*[Nghỉ 1 giây]*
+
+Theo bạn, lúc này form chỉ cần hiện cảnh báo, hay còn phải chặn không cho sang bước tiếp theo?
+
+*[Nghỉ 1 giây]*
+
+AI tra Spec Pack. Quy tắc yêu cầu hiện dòng “Enable at least one delivery channel.” ngay dưới nhóm kênh gửi. Nút Next phải bị vô hiệu hóa. Nếu người dùng bấm thẳng vào tab của bước sau, form vẫn phải ở Details.
+
+*[Nghỉ 1 giây]*
+
+AI viết case để kiểm tra lần lượt ba điểm đó. Sau đó, bật lại một kênh, chẳng hạn Email. Khi các trường bắt buộc đều hợp lệ, cảnh báo phải biến mất và nút Next phải dùng được trở lại.
+
+*[Nghỉ 1 giây]*
+
+Ví dụ, nếu cảnh báo hiện đúng mà bấm tab vẫn sang được bước tiếp theo, QA ghi Fail ở bước kiểm tra tab. Báo cáo sẽ cho thấy chính xác người dùng đã đi tiếp bằng cách nào.
+
+*Hình ảnh và nhịp dựng. Cho thấy các kênh lần lượt tắt, rồi dừng 2 giây ở câu hỏi trước khi hiện cảnh báo. Trong cảnh kết quả mong đợi, phóng vào cảnh báo, nút Next và tab bước sau theo từng nhịp. Sau đó bật lại Email và giữ hình để người xem thấy nút Next hoạt động trở lại. Chiếu tình huống bấm tab vượt qua ở một khung riêng có nhãn “Fail minh họa”.*
+
 ## Lời kết — Từ yêu cầu đến bằng chứng
 
 **Lời dẫn**
@@ -284,10 +308,10 @@ Phần một cho thấy Codex chạy test trên trình duyệt và đưa kết q
 
 *[Nghỉ 1 giây]*
 
-Phần hai bắt đầu từ một câu hỏi về Make a Copy. Sau khi BA làm rõ, QA có một test case ghi được chính xác phải quan sát gì, ở bước nào, và dùng bằng chứng nào để kết luận.
+Ở phần hai, case Make a Copy kiểm tra thời điểm tạo bản sao. Case kênh gửi kiểm tra form báo lỗi và chặn đi tiếp thế nào. Cả hai đều ghi rõ phải quan sát gì, ở bước nào và dùng bằng chứng nào để kết luận.
 
 *[Nghỉ 1 giây]*
 
 Khi yêu cầu thay đổi ở release sau, team có thể mở lại workbook, xem nguồn của kỳ vọng và chọn case cần chạy lại.
 
-*Hình ảnh và nhịp dựng. Hiện cạnh nhau report của phần một và workbook Make a Copy. Giữ dòng “Yêu cầu → Expected Result → Actual Result → Kết luận QA” trong 2 giây sau câu cuối.*
+*Hình ảnh và nhịp dựng. Hiện cạnh nhau report của phần một và workbook có hai ví dụ Make a Copy và kênh gửi. Giữ dòng “Yêu cầu → Expected Result → Actual Result → Kết luận QA” trong 2 giây sau câu cuối.*
