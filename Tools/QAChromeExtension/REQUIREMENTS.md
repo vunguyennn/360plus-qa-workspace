@@ -74,6 +74,23 @@ This review used the extension source and existing test coverage. The workflow h
 
 **Initial estimate.** Allow 1–2 working days for development and QA on uniquely mapped current-step clicks. Allow 3–5 working days total for the proposed scope, including unique later-step matching, navigation and resume, and regression checks across imported workbooks with and without guidance. The estimate assumes reuse of Guided Steps target resolution and the existing step update flow. If additional workbook steps need mappings, authoring effort depends on their number and complexity.
 
+### RUN-REQ-12 · Finish a QA Runner run early
+
+**Requirement.** As a tester who cannot execute every selected case within the available time, I want to finish the active run from the Runner's **More actions (⋯)** menu so I can review and share the results recorded so far.
+
+**Scope.** The same flow applies to new and resumed workbook runs. It covers the Runner menu, confirmation dialog, results summary and table, reopening saved results, and the existing report exports.
+
+**Acceptance criteria**
+
+1. **Open the confirmation.** While a run has at least one selected case without a saved result, **More actions (⋯) → Finish early** opens a confirmation dialog on the current run. The dialog title is **Finish this run early?** It shows the current case position, total selected cases, saved results, and cases that will be marked **Not tested**. The current case is included when it has no saved result. The dialog offers **Continue running** and **Confirm finish**. English and Vietnamese labels follow the Runner language setting.
+2. **Continue the run.** Selecting **Continue running** or pressing **Esc** closes the dialog and returns focus to **More actions**. The active case, step, draft, evidence, and saved results are preserved. The case remains available for normal execution and saving.
+3. **Confirm the finish.** Selecting **Confirm finish** persists the run as **Ended early**. Every selected case without a saved result receives **Not tested** (`NOT TESTED`) with the reason **Run ended early**. Saved verdicts, observations, metadata, and evidence references are preserved. Confirmation can succeed with zero saved results and requires no per-case entry.
+4. **Preserve the in-progress case.** Keep its last step and any draft notes with that case. The results table identifies the step at which the tester stopped and labels any existing notes **Draft**. The draft verdict and notes never become a saved verdict or Actual Result through early finish. Existing screenshots keep their case and step attribution and evidence review status.
+5. **Show the final results.** After the finish is saved, open the Runner results panel and display **Ended early**, the total selected cases, the number of saved results, and the number marked **Not tested** by early finish. The results table includes every selected case in its original order, with its case ID, title, outcome, and reason when applicable. A previously saved `NOT TESTED` result retains its original reason and contributes to the saved-result count. At **Case 3 of 94** with two saved results, the summary shows **94 total, 2 saved, 92 marked Not tested**. Case 003 shows where testing stopped, and cases 004–094 show **Run ended early**.
+6. **Reopen and export the result.** After a reload or browser restart, the saved run opens its final results with the same state, counts, verdicts, and reasons. The run is closed to further execution and is unavailable through **Continue current case**. Existing HTML and JSON exports include the early-finish state and case dispositions, and existing evidence review rules still apply.
+7. **Handle retries and concurrent updates.** While finishing, prevent repeated submissions. If the run changed after the dialog opened, refresh the counts and ask the tester to confirm again. If saving fails, keep the run active with its existing results, draft, and evidence, show an error, and allow a retry. Retrying cannot duplicate case results. The **Ended early** state appears only after a successful save.
+8. **Keep regular completion available.** When the final selected case already has a saved result, the **Finish early** menu item is unavailable and the run uses its normal completion state.
+
 ## Delivery order
 
 1. Start with RUN-REQ-06 and RUN-REQ-07 in separate increments. Pilot on one structured case with several expected checks and one unstructured case. Verify save, resume, review and offline export on a signed-in QA tab before release.
