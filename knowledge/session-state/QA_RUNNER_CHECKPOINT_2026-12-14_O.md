@@ -8,7 +8,7 @@ No merge (0 qualifying hints): site-details pass6 P2 (Codex a1), operational-log
 
 ## Results waiting to be processed (read findings.md / report.md; >=5 PROBED without hint -> P2)
 - Codex a1 P1 home-pass2-fs DONE: /f/Claude_codex_work/a1/home-pass2-fs-P1 (viewport 1536x730) -> needs P2 (workbook Home_Page R5.0: check `ls "Test Cases"`; inventory /f/Claude_codex_work/_inv/inventory_Home_Page_Test_Cases_R5_0.md).
-- Sonnet P2 sites-grid-pass3-fs-S2 RUNNING/maybe done: /f/Claude_agy_work/sites-grid-pass3-fs-S2-P2 (look for report.md, mapping.md; merge with runner_merge.sh if hints added).
+- Sonnet P2 sites-grid-pass3-fs-S2 DONE, NOT MERGED YET: /f/Claude_agy_work/sites-grid-pass3-fs-S2-P2 (3 new hints: Open Quick Actions for row 1., Select Photo., Select Select All.; gated SITE-AUTO- on /aware/manage/sites; new test sites_grid_pass3_fs_hints.test.cjs, no old test edited). Merge first: runner_merge.sh must print clean, cp merged.js, copy the new test, full suite, commit+push.
 - Sonnet P1 broadcast-settings-pass2-fs-S1 (port 9233): /f/Claude_codex_work/a2/broadcast-settings-pass2-fs-S1-P1
 - Sonnet P1 ws-general-alerts-pass2-fs-S3 (port 9236): /f/Claude_codex_work/a5/ws-general-alerts-pass2-fs-S3-P1
 - agy neon P1 user-detail-pass2-fs-agyN (port 9235): /f/Claude_agy_work/user-detail-pass2-fs-agyN-P1 (still running at checkpoint time)
