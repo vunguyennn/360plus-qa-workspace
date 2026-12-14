@@ -48,7 +48,6 @@ test('unobserved, compound, checked-state and context-dependent steps stay manua
     ['TEAM-DETAILS-AUTO-154', 'Open App Name.', 0],
     ['TEAM-DETAILS-AUTO-158', 'Open Device Template.', 0],
     ['TEAM-DETAILS-AUTO-206', 'Select Innova PR500/510.', 6],
-    ['TEAM-DETAILS-AUTO-001', 'Open the Team named Team Test.', 0],
     ['TEAM-DETAILS-AUTO-001', 'Click Cameras and then Trackers.', 0],
     ['TEAM-DETAILS-AUTO-001', 'Select one row checkbox.', 0],
     ['TEAM-DETAILS-AUTO-001', 'Open the menu and press Escape.', 0]

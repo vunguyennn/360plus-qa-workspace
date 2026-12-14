@@ -75,7 +75,7 @@ test('populated team controls resolve only on the Devices route when present', (
 
 test('ambiguous, unprobed, compound and manual steps remain manual', () => {
   const { forStep } = loadGuidedSteps();
-  for (const text of ['Open the Team named Team Test.', 'Open row Quick Actions.', 'Navigate to Spaces and open Team Test.', 'Click Cameras and then Trackers.', 'Open the dialog.', 'Open Quick Actions for the relevant device.', 'Observe the Delivery Method field.']) {
+  for (const text of ['Open row Quick Actions.', 'Navigate to Spaces and open Team Test.', 'Click Cameras and then Trackers.', 'Open the dialog.', 'Open Quick Actions for the relevant device.', 'Observe the Delivery Method field.']) {
     assert.equal(forStep({ id: 'TEAM-DETAILS-AUTO-601', steps: [text] }, 0), undefined, text);
   }
 });

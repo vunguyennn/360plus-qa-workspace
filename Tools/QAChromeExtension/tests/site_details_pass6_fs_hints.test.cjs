@@ -21,7 +21,6 @@ test('existing tab hint resolves on its source route only', () => {
 
 test('unhinted probed candidates remain manual where source or row is ambiguous', () => {
   for (const [id, text] of [
-    ['001', 'Select the Overview tab.'],
     ['531', 'Open row Quick Actions.'],
     ['349', 'Open Camera Quick Actions.'],
     ['302', 'Open Move Device.'],

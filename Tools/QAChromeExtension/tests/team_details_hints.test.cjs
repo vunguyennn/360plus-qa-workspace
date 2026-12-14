@@ -80,7 +80,7 @@ test('Team Details probed controls resolve only in their route scopes', () => {
 
 test('unreachable and compound Team Details steps remain manual', () => {
   const { forStep } = loadGuidedSteps();
-  for (const text of ['Open the Team named Team Test.', 'Open the direct URL for Team Test.',
+  for (const text of ['Open the direct URL for Team Test.',
     'Navigate to Spaces and open Team Test.', 'Click Cameras and then Trackers.',
     'Open the menu and press Escape.', 'Click the plus button twice quickly.',
     'Open New Camera and complete valid Details and Credentials.', 'Open Devices for Automation Empty Team.']) {

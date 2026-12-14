@@ -31,7 +31,7 @@ test('pass 4 fs: Select the Overview tab resolves on every other team tab and hi
 
 test('pass 4 fs: empty-state, data-driven, record-specific and compound steps stay manual', () => {
   for (const [id, text] of [
-    ['001', 'Open the Team named Team Test.'], ['025', 'Click the Team Singular Details panel header twice.'],
+    ['025', 'Click the Team Singular Details panel header twice.'],
     ['001', 'Open the avatar dialog and click Close.'], ['001', 'Open Quick Actions for the data-driven device.'],
     ['001', 'Open row Quick Actions.'], ['001', 'Open the Unshare dialog.'], ['001', 'Open Credentials.'],
     ['001', 'Open the Delivery Method dropdown.'], ['001', 'Open the inline role dropdown.'],

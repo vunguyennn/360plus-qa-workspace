@@ -85,7 +85,7 @@ test('report button and card names are matched exactly, not by prefix of other i
 });
 
 test('manual, mutating and previously pinned Team Details steps stay without a specific pass 3 hint', () => {
-  for (const text of ['Open the Team named Team Test.', 'Navigate to Spaces and open Team Test.', 'Open Quick Actions and select Device Forward.',
+  for (const text of ['Navigate to Spaces and open Team Test.', 'Open Quick Actions and select Device Forward.',
     'Open Quick Actions for the data-driven device.', 'Open row Quick Actions.', 'Select Archive.', 'Select Delete Metadata.',
     'Select Merge when supported.', 'Click Activate Forward 1.', 'Click Deactivate.', 'Click Delete.', 'Select the row checkbox.',
     'Click the plus button twice quickly.', 'Click Cameras and then Trackers.', 'Open the Delivery Method dropdown.',

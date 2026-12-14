@@ -40,7 +40,7 @@ test('manual and unprobed Team Details steps stay without a hint', () => {
   for (const text of ['Open Device Template.', 'Open row Quick Actions.', 'Open Projects.',
     'Select Latitude/Longitude.', 'Select Address.', 'Select a Last Reported chip.', 'Select Active and Inactive.',
     'Select one row checkbox.', 'Open Credentials.', 'Open the Delivery Method dropdown.', 'Select one user.',
-    'Open Quick Actions for the data-driven device.', 'Open the Team named Team Test.', 'Select Email delivery.']) {
+    'Open Quick Actions for the data-driven device.', 'Select Email delivery.']) {
     assert.equal(forStep({ id: 'TEAM-DETAILS-AUTO-300', steps: [text] }, 0), undefined, text);
   }
 });

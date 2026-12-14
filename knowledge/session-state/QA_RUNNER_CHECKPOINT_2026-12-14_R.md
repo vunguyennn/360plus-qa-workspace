@@ -12,3 +12,9 @@ Chrome 9231-9234 up (one tab each); 9235, 9236 DOWN (relaunch recipe in P). agy 
 
 ## Next action (Vu to decide)
 Stop the hint loop, or create a team literally named "Team Test" (name must carry "Vu" if it is to be deleted later, so it cannot match the workbook text: not recommended) / review the pin tests that hold steps manual on purpose.
+
+## Addendum: pin review (Vu: "Rà test ghim")
+Lifted 8 pins that had fresh full-screen probe evidence and merged the two P2 hints (extension tests 332/332, was 325):
+- Team Details "Open the Team named Team Test." (exactName + requireUnique on teams-list-name-cell, route /aware/manage/teams; resolves nothing when the team is absent; precedent: exactName+requireUnique at guided-steps.js "Vu CP02 S25"). Pins removed in 6 files (deep, base, pass2, pass3, pass4_fs, pass5_populated). Step appears in 578 Team Details occurrences.
+- Site Details "Select the Overview tab." (devices route via aware-device-list-tab-link exactName Overview; ad_groups/security routes via site-detail-link-tab .../overview; probed on site 16709). Pins removed in site_details_hints and site_details_pass6_fs_hints.
+- Other manual pins (117 test files) not reviewed: the other categories (compound, state-dependent, typing, mutating, judging, unreachable) are manual by design; revisit only with new probe evidence.

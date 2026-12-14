@@ -88,7 +88,7 @@ test('unverified, compound, checked-state and state-dependent steps remain manua
   const {forStep} = loadGuidedSteps();
   for (const text of ['Open the Site named Site Test.', 'Navigate to Spaces and open Site Test.',
     'Select one row checkbox.', 'Open row Quick Actions for the Camera and record options.',
-    'Select the Overview tab.', 'Open the direct URL for Site Test.']) {
+    'Open the direct URL for Site Test.']) {
     assert.equal(forStep({id: 'SITE-DETAILS-AUTO-001', steps: [text]}, 0), undefined, text);
   }
 });

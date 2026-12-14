@@ -648,6 +648,11 @@
     ['Open Dashboards from the main menu and wait for the list to load', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
   ]);
 
+  // Team list name cell observed in the probe; only the requested team is eligible.
+  const teamDetailsBiFsSteps = new Map([
+    ['Open the Team named Team Test.', { path: '/aware/manage/teams', visibleOnly: true,
+      targets: [{ selector: '[data-testid="teams-list-name-cell"]', exactName: 'Team Test', requireUnique: true }] }]
+  ]);
   // Pass 4: Open Projects follows selection of the Projects tab; its target is state-dependent and stays manual.
   // Team Details controls observed in findings.md.
   const teamDetailsSteps = new Map([
@@ -1480,6 +1485,14 @@
     ['Open Filters.', { path: '/aware/sites/site/:id/devices', visibleOnly: true, targets: [{ selector: '[data-testid="aware-device-list-filter-toggle-button"]' }] }]
   ]);
 
+  // Populated Site Details: Overview tab as observed on the device and site-detail pages.
+  const siteDetailsPopulatedSteps = new Map([
+    ['Select the Overview tab.', { visibleOnly: true, targets: [
+      { selector: '[data-testid="aware-device-list-tab-link"]', exactName: 'Overview', within: /^\/aware\/sites\/site\/\d+\/devices\/?$/ },
+      { selector: '[data-testid^="site-detail-link-tab-/aware/sites/site/"][data-testid$="/overview"]', within: /^\/aware\/sites\/site\/\d+\/(?:ad_groups|security)\/?$/ }
+    ] }]
+  ]);
+
   const wsGeneralDevicesPass2Steps = new Map([
     ['Click "Devices" to expand the panel.', { path: '/aware/workspace-settings/general', visibleOnly: true, targets: [{ selector: '[data-testid="workspace-settings-general-devices-panel"] mat-expansion-panel-header' }] }],
     ['Open the "New Device" menu.', { visibleOnly: true, targets: [{ selector: '[data-testid="aware-device-list-create-device-menu-button"]', within: /^\/aware\/(?:manage\/devices|(?:sites\/site|teams\/team|subsites\/subsite|projects\/project)\/\d+\/devices)\/?$/ }] }]
@@ -1596,6 +1609,8 @@
     if (alsetPass3sStep) return alsetPass3sStep;
     const alsetPass1Step = (item?.id === 'TC-ALSET-025' || item?.id === 'TC-ALSET-082') && alsetPass1Steps.get(instruction);
     if (alsetPass1Step) return alsetPass1Step;
+    const teamDetailsBiFsStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDetailsBiFsSteps.get(instruction);
+    if (teamDetailsBiFsStep) return teamDetailsBiFsStep;
     const teamDetailsStep = item?.id?.startsWith('TEAM-DETAILS-AUTO-') && teamDetailsSteps.get(instruction);
     if (teamDetailsStep) return teamDetailsStep;
     if (item?.id === 'TEAM-DETAILS-AUTO-176' && instruction === 'Open App Name.') return teamWatchAppName;
@@ -1620,6 +1635,8 @@
       !(item.id === 'SITE-DETAILS-AUTO-085' && instruction === 'Open New Camera.') &&
       !(item.id === 'SITE-DETAILS-AUTO-545' && instruction === 'Open Role.') && siteDetailsPass3Steps.get(instruction);
     if (siteDetailsPass3Step) return siteDetailsPass3Step;
+    const siteDetailsPopulatedStep = item?.id?.startsWith('SITE-DETAILS-AUTO-') && siteDetailsPopulatedSteps.get(instruction);
+    if (siteDetailsPopulatedStep) return siteDetailsPopulatedStep;
     const subsiteDetailsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsSteps.get(instruction);
     if (subsiteDetailsStep) return subsiteDetailsStep;
     const subsiteDetailsPass3Step = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsPass3Steps.get(instruction);
