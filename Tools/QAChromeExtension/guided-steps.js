@@ -502,6 +502,18 @@
   const allDashboardPass1Steps = new Map([
     ['Open the column chooser.', { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: '[data-testid="menu-columns-open-button"]' }] }]
   ]);
+  // Pass 2 (all-dashboard-ni-pass2-fs): single, state-independent widget menu controls probed in findings.md.
+  const allDashboardNiPass2Route = /^\/aware\/(?:projects\/project\/\d+\/)?dashboards\/dashboard\/\d+\/[a-z-]+\/?$/;
+  const allDashboardNiPass2Control = selector => ({ visibleOnly: true, targets: [{ selector, within: allDashboardNiPass2Route }] });
+  const allDashboardNiPass2TrackerMenu = allDashboardNiPass2Control('button[data-testid="map-devices-device-actions-menu-button"]');
+  const allDashboardNiPass2Steps = new Map([
+    ['Click the three-dot menu in the "Device Tracker" widget header in View Mode.', allDashboardNiPass2TrackerMenu],
+    ['Open the Device Tracker three-dot menu.', allDashboardNiPass2TrackerMenu],
+    ['Open the Device Tracker action menu.', allDashboardNiPass2TrackerMenu],
+    ['Open "More Options".', allDashboardNiPass2Control('button[data-testid="map-devices-more-options-menu-button"]')],
+    ['Open "Reports".', allDashboardNiPass2Control('button[data-testid="map-devices-reports-menu-button"]')],
+    ['Open the tracker C2 action menu.', allDashboardNiPass2Control('button[data-testid="project-detail-se-c2-control-button-openquickactions"]')]
+  ]);
   const sitesSteps = new Map([
     ['Navigate to Spaces > Sites.', openSitesNav],
     ['Open Sites.', openSitesNav],
@@ -1509,6 +1521,8 @@
     if (teamGridStep) return teamGridStep;
     const allDashboardPass1Step = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardPass1Steps.get(instruction);
     if (allDashboardPass1Step) return allDashboardPass1Step;
+    const allDashboardNiPass2Step = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardNiPass2Steps.get(instruction);
+    if (allDashboardNiPass2Step) return allDashboardNiPass2Step;
     const sitesStep = sitesSteps.get(instruction);
     if (sitesStep) return sitesStep;
     const sitesPass2cStep = item?.id?.startsWith('SITE-AUTO-') && sitesPass2cSteps.get(instruction);
