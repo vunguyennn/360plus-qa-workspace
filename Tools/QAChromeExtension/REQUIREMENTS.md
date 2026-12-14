@@ -58,6 +58,22 @@ This review used the extension source and existing test coverage. The workflow h
 - Let the tester review and copy the draft. Include only approved evidence references and label step numbers. The draft does not claim that an image was uploaded to Azure DevOps.
 - Copying changes neither the local verdict nor Azure DevOps. Verify a draft with one approved image and one excluded image, then confirm the copied text includes only the approved reference and the saved build.
 
+### RUN-REQ-11 · Synchronize the active Runner step with clicks on the QA site
+
+**User story.** As a tester executing an imported workbook, I want the Runner to follow the actions I perform on the QA site so I can continue testing without pressing **Next** after each recognized click.
+
+**Scope.** Apply this behavior to every test case in every supported workbook, including workbooks already in the library and runs that resume. Match clicks within the active case on the QA tab attached to the run. The existing workbook format is sufficient for clicks the Runner can identify from step text or existing guidance. Optional **Guided Steps** mappings can identify other supported controls.
+
+**Acceptance criteria**
+
+1. When the tester clicks the unique, enabled control for the current step on the QA site, the Runner shows the next numbered step and persists that position. The header, Result panel, and visible click guidance agree on the active step. For example, clicking **Settings** while the Runner shows step 1, “Click Settings in the application navigation”, moves the Runner to step 2.
+2. If the click matches only one later step in the active case, the Runner moves to that step and shows its instruction. Earlier steps retain their existing execution state. A click matching both the current step and a later step follows criterion 1. If several later steps match, the position stays at the current step.
+3. Unrelated clicks, clicks in Runner controls or other tabs, synthetic clicks, and unresolved targets leave the step position in place. Steps that require typing, verification, several actions, or confirmation of an outcome use manual navigation unless an explicit mapping identifies the click that completes the step. **Previous** and **Next** remain available.
+4. Each recognized click causes at most one transition. The position survives navigation in the attached tab and is restored when the run resumes. Rapid or repeated clicks and manual navigation during an automatic transition must avoid extra transitions, stale step errors, and updates to another case or run.
+5. The final step keeps its number visible and the case remains open for a manual verdict and save. Automatic step changes preserve the draft, verification states, and existing evidence references. A new capture uses the step displayed when capture begins.
+
+**Initial estimate.** Allow 1–2 working days for development and QA on uniquely mapped current-step clicks. Allow 3–5 working days total for the proposed scope, including unique later-step matching, navigation and resume, and regression checks across imported workbooks with and without guidance. The estimate assumes reuse of Guided Steps target resolution and the existing step update flow. If additional workbook steps need mappings, authoring effort depends on their number and complexity.
+
 ## Delivery order
 
 1. Start with RUN-REQ-06 and RUN-REQ-07 in separate increments. Pilot on one structured case with several expected checks and one unstructured case. Verify save, resume, review and offline export on a signed-in QA tab before release.
