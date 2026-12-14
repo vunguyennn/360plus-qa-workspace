@@ -28,8 +28,8 @@ const lap = (props: BcProps, chip?: { text: string; icon?: string; y?: number; f
     {chip && <Au u={p.u} at={chip.at ?? 0.35} dy={14}><Chip x={400} y={chip.y ?? 28} mid text={chip.text} icon={chip.icon} size={28} fill={chip.fill ?? C.hookKey} color={chip.color ?? C.ink} /></Au>}
   </g>
 );
-const note = (title: string, rows: [string, string, string?][], ok?: boolean) => (p: HP) => <g><Note u={p.u} title={title} rows={rows} ok={ok} /></g>;
-const chain = (items: [string, string][]) => (p: HP) => <Chain u={p.u} t={p.t} items={items} />;
+const note = (title: string, rows: [string, string, string?][], ok?: boolean, wide?: boolean) => (p: HP) => <g><Note u={p.u} title={title} rows={rows} ok={ok} {...(wide ? { x: 80, w: 640 } : {})} /></g>;
+const chain = (items: [string, string][], size?: number) => (p: HP) => <Chain u={p.u} t={p.t} items={items} size={size} />;
 const say = (w: 'qa' | 'dev' | 'ba' | 'codex' | 'ai', l: 'qa' | 'dev' | 'ba' | 'codex' | 'ai' | undefined, lines: string[], icon?: string) => (p: HP) => <Say {...p} w={w} l={l} lines={lines} icon={icon} />;
 const flow = (stage: number, lit: StName | null, extra?: (p: HP) => React.ReactNode) => (p: HP) => <StatusFlow {...p} stage={stage} lit={lit}>{extra?.(p)}</StatusFlow>;
 const chat = (from: 'dev' | 'qa', lines: string[], chip?: [string, string, string?], photo?: boolean) => (p: HP) => <Chat {...p} from={from} lines={lines} chip={chip} photo={photo} />;
@@ -50,7 +50,7 @@ export const BEATS: BeatDef[][] = [
   ],
   /* 1 Giao task cho Codex */ [
     [0, say('qa', 'codex', ['Gửi task và tài liệu', 'cho Codex'], 'doc')],
-    [1, chain([['doc', 'Đọc yêu cầu'], ['list', 'Tạo test case'], ['laptop', 'Chạy trình duyệt'], ['chart', 'Mở báo cáo']])],
+    [1, chain([['doc', 'Đọc yêu cầu'], ['list', 'Tạo test case'], ['laptop', 'Chạy trình duyệt'], ['chart', 'Mở báo cáo']], 21)],
   ],
   /* 2 Gửi tài liệu cho Codex */ [
     [0, (p) => <DocRow {...p} items={[['doc', 'Task'], ['check', 'Tiêu chí'], ['layers', 'Figma'], ['shield', 'Quy tắc'], ['laptop', 'Build']]} />],
@@ -70,8 +70,8 @@ export const BEATS: BeatDef[][] = [
     [0, flow(5, 'Canceled')],
     [1, flow(5, 'Canceled', (p) => (
       <g>
-        <Au u={p.u} at={0.2} dy={14}><Chip x={150} y={452} mid text="Qua giờ gửi cũ" icon="clock" size={22} fill={C.warnBg} color={C.warn} /></Au>
-        <Au u={p.u} at={0.5} dy={14}><Chip x={150} y={510} mid text="Vẫn Canceled" icon="check" size={22} fill={C.okBg} color={C.ok} /></Au>
+        <Au u={p.u} at={0.2} dy={14}><Chip x={140} y={452} mid text="Qua giờ gửi cũ" icon="clock" size={20} fill={C.warnBg} color={C.warn} /></Au>
+        <Au u={p.u} at={0.5} dy={14}><Chip x={140} y={510} mid text="Vẫn Canceled" icon="check" size={20} fill={C.okBg} color={C.ok} /></Au>
       </g>
     ))],
   ],
@@ -130,9 +130,9 @@ export const BEATS: BeatDef[][] = [
   ],
   /* 16 Codex mở 360 Plus */ [
     [0, split([['now', 'Mở 360 Plus'], ['todo', 'Ghi build · múi giờ'], ['todo', 'Mở Broadcast Events'], ['todo', 'Hai event mẫu']], { view: 'list' })],
-    [1, split([['done', 'Mở 360 Plus'], ['now', 'Ghi build · múi giờ'], ['now', 'Mở Broadcast Events'], ['todo', 'Hai event mẫu']], { view: 'list' }, { build: 'Build + múi giờ đã ghi' })],
+    [1, split([['done', 'Mở 360 Plus'], ['now', 'Ghi build · múi giờ'], ['now', 'Mở Broadcast Events'], ['todo', 'Hai event mẫu']], { view: 'list' }, { build: 'Build · múi giờ' })],
     [2, split([['done', 'Mở 360 Plus'], ['done', 'Ghi build · múi giờ'], ['done', 'Mở Broadcast Events'], ['now', 'Hai event · 14:30']], null, {
-      build: 'Build + múi giờ đã ghi',
+      build: 'Build · múi giờ',
       right: (p) => (
         <g>
           <Br t={p.t} app={{ view: 'list', rows: TWO, hi: -1 }} />
@@ -152,7 +152,7 @@ export const BEATS: BeatDef[][] = [
   ],
   /* 19 Complete Broadcast */ [
     [0, split([['done', 'Mở Details'], ['now', 'Complete Broadcast'], ['now', 'No Follow-up'], ['todo', 'Kiểm tra hai chỗ']], null, { right: (p) => <CompleteDlg {...p} /> })],
-    [1, split([['done', 'Complete Broadcast'], ['done', 'No Follow-up'], ['now', 'Danh sách: Completed'], ['now', 'History: Event Completed']], null, {
+    [1, split([['done', 'Complete Broadcast'], ['done', 'No Follow-up'], ['now', 'Danh sách: Completed'], ['now', 'Dòng Event Completed']], null, {
       badge: ['Completed', 'Completed'],
       right: (p) => <HistoryPanel {...p} x={344} w={452} y={60} compact rows={[{ label: 'Event Sent', time: '14:30', tone: 'info' }, { label: 'Event Completed', time: '14:42', tone: 'ok', hl: true }]} />,
     })],
@@ -266,7 +266,7 @@ export const BEATS: BeatDef[][] = [
   ],
   /* 39 Project trong ChatGPT */ [
     [0, (p) => <GptRule {...p} />],
-    [1, note('Project cài sẵn', [['book', 'Quy tắc viết test case'], ['list', 'Mẫu workbook của team']], true)],
+    [1, note('Project cài sẵn', [['book', 'Quy tắc viết test case'], ['list', 'Mẫu workbook của team']], true, true)],
   ],
   /* 40 Đính kèm Spec Pack */ [
     [0, (p) => (
@@ -289,18 +289,18 @@ export const BEATS: BeatDef[][] = [
   ],
   /* 43 Trả workbook cho QA */ [
     [0, (p) => <FileHand {...p} />],
-    [1, (p) => <FileHand {...p} question />],
+    [1, (p) => <FileHand {...p} question still />],
   ],
   /* 44 Trường hợp 1: tài liệu rõ */ [
     [0, (p) => <ChannelForm {...p} on={[false, false, false, false]} />],
-    [1, (p) => <ChannelForm {...p} on={[false, false, false, false]} warn />],
-    [1, (p) => <ChannelForm {...p} on={[false, false, false, false]} warn nextLocked />, 80],
-    [1, (p) => <ChannelForm {...p} on={[false, false, false, false]} warn nextLocked blocked />, 160],
+    [1, (p) => <ChannelForm {...p} on={[false, false, false, false]} warn still />],
+    [1, (p) => <ChannelForm {...p} on={[false, false, false, false]} warn nextLocked still warnStill />, 80],
+    [1, (p) => <ChannelForm {...p} on={[false, false, false, false]} warn nextLocked blocked still warnStill />, 160],
   ],
   /* 45 Bật lại một kênh */ [
     [0, (p) => <Wb {...p} head={['Điểm kiểm tra', 'Kỳ vọng']} rows={[['Cảnh báo', 'Hiện cảnh báo kênh', 'ok'], ['Nút Next', 'Bị khóa', 'ok'], ['Bước hiện tại', 'Giữ ở Details', 'ok']]} />],
     [1, (p) => <ChannelForm {...p} on={[true, false, false, false]} warn nextLocked fresh={0} />],
-    [2, (p) => <ChannelForm {...p} on={[true, false, false, false]} />],
+    [2, (p) => <ChannelForm {...p} on={[true, false, false, false]} still />],
   ],
   /* 46 QA dùng workbook */ [
     [0, (p) => <Alert {...p} icon="check" tone="ok" lines={['Mọi logic trong', 'Spec Pack đều đủ rõ']} />],
@@ -316,8 +316,8 @@ export const BEATS: BeatDef[][] = [
   /* 47 Trường hợp 2: hai tài liệu lệch */ [
     [0, lap({ view: 'list', rows: rowsWith('Sent' as BcRow['s'], '1042', 'Diễn tập ca sáng'), hi: 0, menu: true, menuHi: 1 }, { text: 'Một ví dụ khác · Make a Copy', icon: 'list', y: 24 }, 1, 96)],
     [1, (p) => <Clash {...p} />],
-    [2, (p) => <Clash {...p} hi={0} />],
-    [3, (p) => <Clash {...p} hi={1} />],
+    [2, (p) => <Clash {...p} hi={0} still />],
+    [3, (p) => <Clash {...p} hi={1} still />],
   ],
   /* 48 Đánh dấu Cần xác nhận */ [
     [0, (p) => <FileHand {...p} />],
@@ -336,7 +336,7 @@ export const BEATS: BeatDef[][] = [
   ],
   /* 51 QA review lần cuối */ [
     [0, (p) => <Wb {...p} head={['Case', 'Review']} rows={[['TC-BE-001', 'Đã duyệt', 'ok'], ['TC-BE-002', 'Đã duyệt', 'ok'], ['TC-BE-003', 'Đã duyệt', 'ok']]} still />],
-    [1, note('Đối chiếu từng case', [['doc', 'Phạm vi'], ['db', 'Dữ liệu'], ['list', 'Các bước'], ['eye', 'Kết quả mong đợi']], true)],
+    [1, note('Đối chiếu từng case', [['doc', 'Phạm vi'], ['db', 'Dữ liệu'], ['list', 'Các bước'], ['eye', 'Kết quả mong đợi']], true, true)],
   ],
   /* 52 Bàn giao cho Automation */ [
     [0, (p) => <Handover {...p} />],

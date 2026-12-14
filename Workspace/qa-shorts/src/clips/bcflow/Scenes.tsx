@@ -17,9 +17,21 @@ const Tags: React.FC<{ s: Sc }> = ({ s }) => {
   const f = useCurrentFrame();
   const n = s.points.length;
   const chars = s.points.reduce((a, p) => a + p.length, 0);
-  const fs = chars > 80 ? 28 : chars > 55 ? 31 : 33;
+  let fs = chars > 80 ? 28 : chars > 55 ? 31 : 33;
+  // Estimated wrapped row count: three rows would run into the caption box, so tighten the pills.
+  const rowsOf = (size: number) => {
+    let rows = 1;
+    let used = 0;
+    for (const p of s.points) {
+      const w = 48 + 26 + p.length * size * 0.55;
+      if (used > 0 && used + 14 + w > CW) { rows++; used = w; } else used += (used > 0 ? 14 : 0) + w;
+    }
+    return rows;
+  };
+  const tight = rowsOf(fs) >= 3;
+  if (tight) fs = Math.min(fs, 28);
   return (
-    <div style={{ position: 'absolute', left: X0, top: 1270, width: CW, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 14 }}>
+    <div style={{ position: 'absolute', left: X0, top: 1270, width: CW, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: tight ? 10 : 14 }}>
       {s.points.map((p, k) => {
         const from = appear(s, k, n);
         const q = snap(f - from, 12);
@@ -29,7 +41,7 @@ const Tags: React.FC<{ s: Sc }> = ({ s }) => {
             key={k}
             style={{
               opacity: q, transform: `translateY(${(1 - q) * 18}px) scale(${0.92 + 0.08 * q})`,
-              display: 'flex', alignItems: 'center', gap: 12, padding: '12px 24px', borderRadius: 40,
+              display: 'flex', alignItems: 'center', gap: 12, padding: tight ? '8px 22px' : '12px 24px', borderRadius: 40,
               background: last ? grad : theme.card, color: last ? '#fff' : theme.ink,
               border: `2px solid ${last ? 'transparent' : theme.line}`, boxShadow: `0 8px 22px ${theme.shadow}`,
               fontSize: fs, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.15, maxWidth: CW, boxSizing: 'border-box',
@@ -95,6 +107,26 @@ export const Scenes: React.FC = () => {
   );
 };
 
+// One-line text that shrinks to fit the full width (max 36px, min 22px, then ellipsis).
+const FitLine: React.FC<{ text: string }> = ({ text }) => {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [fs, setFs] = React.useState(Math.min(36, Math.max(22, Math.floor(CW / (text.length * 0.56)))));
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.fontSize = '36px';
+    const w = el.offsetWidth;
+    setFs(Math.max(22, Math.min(36, Math.floor((36 * (CW - 4)) / Math.max(1, w)))));
+  }, [text]);
+  return (
+    <div style={{ width: CW, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+      <span ref={ref} style={{ display: 'inline-block', fontSize: fs, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.25, color: theme.primary }}>
+        {text}
+      </span>
+    </div>
+  );
+};
+
 /* ───────── chapter bar: label, one segment per chapter of the current part ───────── */
 export const ChapterBar: React.FC = () => {
   const f = useCurrentFrame();
@@ -110,9 +142,11 @@ export const ChapterBar: React.FC = () => {
   const label = (s.step ? s.step + ' · ' : '') + s.section;
   return (
     <>
-      <div style={{ position: 'absolute', left: X0, top: 440, width: CW, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', transform: `scale(${1 + (s.first ? 0.04 * (1 - pop) : 0)})`, transformOrigin: 'left center' }}>
-        <Txt size={label.length > 30 ? 30 : 36} weight={800} color={theme.primary}>{label}</Txt>
-        <Txt size={28} weight={700} color={theme.sub}>Phần {s.part} · {pos + 1}/{n}</Txt>
+      <div style={{ position: 'absolute', left: X0, top: 440, width: CW, transform: `scale(${1 + (s.first ? 0.04 * (1 - pop) : 0)})`, transformOrigin: 'left center' }}>
+        <FitLine text={label} />
+      </div>
+      <div style={{ position: 'absolute', left: X0, top: 516, width: CW, textAlign: 'right' }}>
+        <Txt size={26} weight={700} color={theme.sub}>Phần {s.part} · {pos + 1}/{n}</Txt>
       </div>
       <div style={{ position: 'absolute', left: X0, top: 496, width: CW, display: 'flex', gap }}>
         {inPart.map((c, k) => {

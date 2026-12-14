@@ -13,9 +13,9 @@ export const ST_C: Record<StName, [string, string, string]> = {
   Completed: ['#E4E9F6', '#2F3F73', 'check'],
   Canceled: [C.coralBg, C.coral, 'x'],
 };
-const NW = 164;
+const NW = 180;
 const NH = 84;
-const POS: Record<StName, [number, number]> = { Draft: [92, 200], Scheduled: [400, 200], Active: [708, 200], Completed: [708, 400], Canceled: [400, 530] };
+const POS: Record<StName, [number, number]> = { Draft: [120, 200], Scheduled: [380, 200], Active: [640, 200], Completed: [640, 400], Canceled: [380, 530] };
 const NSTAGE: Record<StName, number> = { Draft: 0, Scheduled: 1, Active: 2, Completed: 4, Canceled: 5 };
 
 const StNode: React.FC<{ id: StName; u: number; t: number; stage: number; lit?: StName | null }> = ({ id, u, t, stage, lit }) => {
@@ -28,8 +28,8 @@ const StNode: React.FC<{ id: StName; u: number; t: number; stage: number; lit?: 
     <g transform={`translate(${x} ${y}) scale(${k})`}>
       <rect x={-NW / 2} y={-NH / 2 + 7} width={NW} height={NH} rx={26} fill="rgba(31,36,41,0.12)" />
       <rect x={-NW / 2} y={-NH / 2} width={NW} height={NH} rx={26} fill={bg} stroke={on ? C.warn : fg} strokeWidth={on ? 7 : 4} />
-      <Ic n={ic} x={-NW / 2 + 12} y={-15} size={30} color={fg} sw={3} />
-      <text x={-NW / 2 + 50} y={2} dominantBaseline="central" fontSize={id === 'Scheduled' || id === 'Completed' ? 21 : 26} fontWeight={800} fill={C.ink} letterSpacing="-0.03em">{id}</text>
+      <Ic n={ic} x={-NW / 2 + 14} y={-14} size={28} color={fg} sw={3} />
+      <text x={-NW / 2 + 50} y={2} dominantBaseline="central" fontSize={id === 'Scheduled' || id === 'Completed' ? 21 : 24} fontWeight={800} fill={C.ink} letterSpacing="-0.03em">{id}</text>
     </g>
   );
   return NSTAGE[id] === stage ? <Au u={u} at={0.04} sc={0.6}>{body}</Au> : body;
@@ -49,17 +49,17 @@ export const StatusFlow: React.FC<HP & { stage: number; lit?: StName | null; chi
   const s = stage;
   return (
     <g>
-      <Arrow d="M180 200 H312" head="M298 188 L312 200 L298 212" show={s >= 1} fresh={s === 1} u={u} />
-      <Arrow d="M488 200 H620" head="M606 188 L620 200 L606 212" show={s >= 2} fresh={s === 2} u={u} />
-      <Arrow d="M120 156 C170 46 640 46 690 156" head="M676 142 L690 156 L704 144" show={s >= 3} fresh={s === 3} u={u} color={C.ok} />
-      <Arrow d="M708 246 V352" head="M696 338 L708 352 L720 338" show={s >= 4} fresh={s === 4} u={u} />
-      <Arrow d="M400 246 V478" head="M388 464 L400 478 L412 464" show={s >= 5} fresh={s === 5} u={u} color={C.coral} dash />
-      <Arrow d="M670 246 C620 340 520 440 490 500" head="M492 482 L488 502 L508 496" show={s >= 5} fresh={s === 5} u={u} color={C.coral} dash />
-      {s >= 1 && <Au u={u} at={s === 1 ? 0.3 : 0}><Chip x={250} y={142} mid text="Lên lịch" size={18} fill="#fff" color={C.sub} stroke={C.line} /></Au>}
-      {s >= 2 && <Au u={u} at={s === 2 ? 0.3 : 0}><Chip x={550} y={142} mid text="Đã gửi" size={18} fill="#fff" color={C.sub} stroke={C.line} /></Au>}
-      {s >= 3 && <Au u={u} at={s === 3 ? 0.3 : 0}><Chip x={400} y={96} mid text="Send Now" icon="play" size={24} fill={C.okBg} color={C.ok} /></Au>}
-      {s >= 4 && <Au u={u} at={s === 4 ? 0.3 : 0}><Chip x={630} y={296} mid text="Complete" size={20} fill="#fff" color={C.sub} stroke={C.line} /></Au>}
-      {s >= 5 && <Au u={u} at={s === 5 ? 0.3 : 0}><Chip x={420} y={372} text="Cancel" size={20} fill="#fff" color={C.coral} stroke={C.coralBg} /></Au>}
+      <Arrow d="M216 200 H284" head="M270 188 L284 200 L270 212" show={s >= 1} fresh={s === 1} u={u} />
+      <Arrow d="M476 200 H544" head="M530 188 L544 200 L530 212" show={s >= 2} fresh={s === 2} u={u} />
+      <Arrow d="M120 156 C170 46 590 46 640 156" head="M626 142 L640 156 L654 144" show={s >= 3} fresh={s === 3} u={u} color={C.ok} />
+      <Arrow d="M640 246 V352" head="M628 338 L640 352 L652 338" show={s >= 4} fresh={s === 4} u={u} />
+      <Arrow d="M380 246 V478" head="M368 464 L380 478 L392 464" show={s >= 5} fresh={s === 5} u={u} color={C.coral} dash />
+      <Arrow d="M570 244 C540 330 500 400 448 486" head="M465 475 L448 486 L450 466" show={s >= 5} fresh={s === 5} u={u} color={C.coral} dash />
+      {s >= 1 && <Au u={u} at={s === 1 ? 0.3 : 0}><Chip x={250} y={126} mid text="Lên lịch" size={18} fill="#fff" color={C.sub} stroke={C.line} /></Au>}
+      {s >= 2 && <Au u={u} at={s === 2 ? 0.3 : 0}><Chip x={510} y={126} mid text="Đã gửi" size={18} fill="#fff" color={C.sub} stroke={C.line} /></Au>}
+      {s >= 3 && <Au u={u} at={s === 3 ? 0.3 : 0}><Chip x={380} y={88} mid text="Send Now" icon="play" size={24} fill={C.okBg} color={C.ok} /></Au>}
+      {s >= 4 && <Au u={u} at={s === 4 ? 0.3 : 0}><Chip x={656} y={296} text="Complete" size={18} fill="#fff" color={C.sub} stroke={C.line} /></Au>}
+      {s >= 5 && <Au u={u} at={s === 5 ? 0.3 : 0}><Chip x={398} y={372} text="Cancel" size={19} fill="#fff" color={C.coral} stroke={C.coralBg} /></Au>}
       {(['Draft', 'Scheduled', 'Active', 'Completed', 'Canceled'] as StName[]).map((id) => <StNode key={id} id={id} u={u} t={t} stage={s} lit={lit} />)}
       {children}
     </g>
@@ -79,16 +79,16 @@ export const StatusChain: React.FC<HP & { upTo: number; id?: string; checks?: bo
         const fresh = i === upTo;
         const g = (
           <g transform={`translate(${xs[i]} 290)`}>
-            <circle r={62} cy={6} fill="rgba(31,36,41,0.10)" />
-            <circle r={62} fill={bg} stroke={fg} strokeWidth={5} />
+            <circle r={66} cy={6} fill="rgba(31,36,41,0.10)" />
+            <circle r={66} fill={bg} stroke={fg} strokeWidth={5} />
             <Ic n={ic} x={-24} y={-40} size={48} color={fg} sw={3} />
-            <text y={30} textAnchor="middle" dominantBaseline="central" fontSize={n === 'Completed' || n === 'Scheduled' ? 16 : 22} fontWeight={800} fill={C.ink}>{n}</text>
+            <text y={30} textAnchor="middle" dominantBaseline="central" fontSize={n === 'Completed' || n === 'Scheduled' ? 18 : 23} fontWeight={800} fill={C.ink}>{n}</text>
             {checks && !fresh && <Badge x={46} y={-46} n="check" r={20} />}
           </g>
         );
         return (
           <g key={n}>
-            {i > 0 && (fresh ? <Au u={u} at={0.05}><path d={`M${xs[i - 1] + 70} 290 H${xs[i] - 70}`} stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" strokeDasharray="2 12" /></Au> : <path d={`M${xs[i - 1] + 70} 290 H${xs[i] - 70}`} stroke={C.ok} strokeWidth={6} strokeLinecap="round" />)}
+            {i > 0 && (fresh ? <Au u={u} at={0.05}><path d={`M${xs[i - 1] + 72} 290 H${xs[i] - 72}`} stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" strokeDasharray="2 12" /></Au> : <path d={`M${xs[i - 1] + 72} 290 H${xs[i] - 72}`} stroke={C.ok} strokeWidth={6} strokeLinecap="round" />)}
             {fresh ? <Au u={u} at={0.1} sc={0.5}>{g}</Au> : g}
           </g>
         );
@@ -118,7 +118,7 @@ export const Chat: React.FC<HP & { from: 'dev' | 'qa'; lines: string[]; chip?: [
         </Fl>
       </Au>
       {photo && <Au u={u} at={0.6} dx={30}><BcWin t={t} x={330} y={h + 14} s={0.34} view="list" rows={[{ t: 'Diễn tập ca sáng', s: 'Active', id: '1058', hl: true }]} label="" /><Badge x={330 + winW(0.34) - 4} y={h + 20} n="camera" r={24} fill={C.primary} /></Au>}
-      {chip && <Au u={u} at={0.7} dy={14}><Chip x={270} y={h + (photo ? 190 : 26)} mid text={chip[0]} icon={chip[1]} size={28} fill={chip[2] === 'ok' ? C.okBg : C.hookKey} color={chip[2] === 'ok' ? C.ok : C.ink} /></Au>}
+      {chip && <Au u={u} at={0.7} dy={14}><Chip x={photo ? 150 : 270} y={h + (photo ? 70 : 26)} mid text={chip[0]} icon={chip[1]} size={28} fill={chip[2] === 'ok' ? C.okBg : C.hookKey} color={chip[2] === 'ok' ? C.ok : C.ink} /></Au>}
     </g>
   );
 };
@@ -153,8 +153,10 @@ export const StatusCards: React.FC<HP & { hi?: number }> = ({ t, u, hi = -1 }) =
         const [bg, fg, ic] = ST_C[n];
         const x = 20 + (i % 2) * 390;
         const y = 50 + Math.floor(i / 2) * 230;
+        if (hi >= 0 && i > hi) return null;
+        const Wrap: React.FC<{ children?: React.ReactNode }> = ({ children }) => (i < hi ? <g>{children}</g> : <Au u={u} at={0.02} dy={24}>{children}</Au>);
         return (
-          <Au key={n} u={u} at={i <= hi ? 0.02 : 0.9} dy={24}>
+          <Wrap key={n}>
             <g opacity={hi >= 0 && hi !== i ? 0.45 : 1} transform={`translate(${x} ${y})`}>
               <Fl t={t} amp={3} ph={i}>
                 <Card x={0} y={0} w={370} h={200} r={28} stroke={hi === i ? C.warn : C.line}>
@@ -166,7 +168,7 @@ export const StatusCards: React.FC<HP & { hi?: number }> = ({ t, u, hi = -1 }) =
                 </Card>
               </Fl>
             </g>
-          </Au>
+          </Wrap>
         );
       })}
     </g>
@@ -290,7 +292,7 @@ export const CaseLink: React.FC<HP> = ({ t, u }) => (
     <Au u={u} at={0.2} dx={30}>
       <Card x={430} y={90} w={350} h={250} r={26}>
         <Chip x={20} y={18} text="Report" icon="doc" size={24} fill={C.okBg} color={C.ok} />
-        <g transform="translate(20 96)"><rect width={310} height={64} rx={14} fill="#fff" stroke={C.warn} strokeWidth={4} /><text x={18} y={32} dominantBaseline="central" fontSize={26} fontWeight={800} fill={C.ink}>TC-BE-017</text><Stat x={200} y={14} k="Fail" size={22} /></g>
+        <g transform="translate(20 96)"><rect width={310} height={64} rx={14} fill="#fff" stroke={C.warn} strokeWidth={4} /><text x={18} y={32} dominantBaseline="central" fontSize={26} fontWeight={800} fill={C.ink}>TC-BE-017</text><Stat x={176} y={14} k="Fail" size={22} /></g>
         <Bars x={30} y={190} w={280} n={2} gap={20} h={9} />
       </Card>
     </Au>
@@ -306,9 +308,9 @@ export const Queue: React.FC<HP> = ({ t, u }) => {
   return (
     <g>
       <Au u={u} at={0.02} dy={-14}><Chip x={400} y={40} mid text="QA duyệt · Codex chạy theo thứ tự" icon="check" size={26} fill={C.okBg} color={C.ok} /></Au>
-      {items.map(([lb, n, col], i) => (
-        <Au key={lb} u={u} at={0.08 + i * 0.16} dy={24}>
-          <g transform={`translate(${24 + i * 192} 150)`} opacity={i <= cur ? 1 : 0.6}>
+      {items.map(([lb, n, col], i) => i > cur ? null : (
+        <Au key={lb} u={u} at={Math.max(0.05, i / 4.4)} dy={24}>
+          <g transform={`translate(${24 + i * 192} 150)`}>
             <Fl t={t} amp={3} ph={i}>
               <Card x={0} y={0} w={176} h={230} r={26} stroke={i === cur ? C.warn : C.line}>
                 <circle cx={88} cy={78} r={46} fill={col} opacity={0.15} />
@@ -317,7 +319,7 @@ export const Queue: React.FC<HP> = ({ t, u }) => {
                 {i < cur && <Badge x={150} y={20} n="check" r={20} />}
               </Card>
             </Fl>
-            {i < 3 && <path d={`M182 115 h20`} stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" />}
+            {i < cur && <path d={`M182 115 h20`} stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" />}
           </g>
         </Au>
       ))}
@@ -336,11 +338,11 @@ export const Split: React.FC<HP & { code: string; steps: [StepState, string][]; 
           <Codex x={70} y={64} s={0.5} t={t} u={1} at={0} />
           <Chip x={128} y={34} text={code} size={19} fill={C.soft} color={C.primary} />
           {build && <Chip x={20} y={168} text={build} icon="layers" size={19} fill={C.hookKey} color={C.ink} />}
-          {steps.map(([st, tx], i) => (
-            <g key={tx} transform={`translate(18 ${(build ? 228 : 184) + i * 64})`} opacity={st === 'todo' ? 0.45 : 1}>
+          {steps.map(([st, tx], i) => st === 'todo' ? null : (
+            <g key={tx} transform={`translate(18 ${(build ? 228 : 184) + i * 64})`}>
               <rect width={282} height={54} rx={14} fill={st === 'now' ? C.soft : '#fff'} stroke={st === 'now' ? C.gradTo : C.line} strokeWidth={st === 'now' ? 3.5 : 2} />
               {st === 'done' ? <Ic n="check" x={12} y={13} size={28} color={C.ok} sw={3.4} /> : st === 'now' ? <Ic n="play" x={12} y={13} size={28} color={C.primary} sw={3} /> : <circle cx={26} cy={27} r={9} fill={C.line} />}
-              <text x={52} y={28} dominantBaseline="central" fontSize={20} fontWeight={800} fill={C.ink} letterSpacing="-0.02em">{tx}</text>
+              <text x={52} y={28} dominantBaseline="central" fontSize={tx.length <= 17 ? 20 : tx.length <= 20 ? 18 : 16.5} fontWeight={800} fill={C.ink} letterSpacing="-0.02em">{tx}</text>
             </g>
           ))}
         </Card>
@@ -373,7 +375,7 @@ export const ClockRun: React.FC<HP & { from: number; to: number; mark?: number; 
         <g transform={`translate(400 230) rotate(${ang})`}><circle cy={-112} r={13} fill={C.warn} /><path d="M0 -150 v-22" stroke={C.warn} strokeWidth={5} strokeLinecap="round" /></g>
       </Au>
       <Au u={u} at={0.1} dy={14}><Chip x={400} y={420} mid text={`${hh}:${String(Math.floor(mm)).padStart(2, '0')}`} icon="clock" size={36} fill={past ? C.coralBg : C.soft} color={past ? C.coral : C.primary} /></Au>
-      <Au u={u} at={0.1} dy={14}><Chip x={400 + 160} y={116} mid text={`${text} 14:${mark}`} size={22} fill={C.warnBg} color={C.warn} /></Au>
+      <Au u={u} at={0.1} dy={14}><Chip x={400 + 215} y={96} mid text={`${text} 14:${mark}`} size={22} fill={C.warnBg} color={C.warn} /></Au>
       {chip && <Au u={u} at={0.7} dy={14}><Chip x={400} y={500} mid text={chip[0]} icon={chip[1]} size={27} fill={TONE[chip[2] ?? 'info'][0]} color={TONE[chip[2] ?? 'info'][1]} /></Au>}
     </g>
   );
@@ -551,7 +553,7 @@ export const FailRow: React.FC<HP & { hiField?: number[] }> = ({ t, u, hiField =
       <Au u={u} at={0.02} dy={24}>
         <Card x={30} y={30} w={740} h={470} r={28}>
           <Chip x={24} y={20} text="Hủy lịch cũ" icon="clock" size={28} fill={C.soft} color={C.primary} />
-          <Stat x={290} y={20} k="Fail" size={28} />
+          <Stat x={318} y={20} k="Fail" size={28} />
         </Card>
       </Au>
       {cells.map(([lb, v, col], i) => (
@@ -571,7 +573,7 @@ export const FailMark: React.FC<HP> = ({ t, u }) => (
     <Au u={u} at={0.03} dy={24}>
       <Card x={60} y={60} w={680} h={110} r={26}>
         <text x={28} y={56} dominantBaseline="central" fontSize={30} fontWeight={800} fill={C.ink}>Hủy lịch cũ · giờ gửi 14:30</text>
-        <Au u={u} at={0.3} sc={0.4}><Stat x={500} y={30} k="Fail" size={34} /></Au>
+        <Au u={u} at={0.3} sc={0.4}><Stat x={456} y={32} k="Fail" size={30} /></Au>
       </Card>
     </Au>
     {[['Ngay sau khi hủy', 'Canceled'], ['Sau giờ gửi cũ', 'Active']].map(([cap, st], i) => (
@@ -614,8 +616,8 @@ export const TestRun: React.FC<HP & { title?: string; build?: string; lines?: st
     <Au u={u} at={0.02} dy={24}>
       <Fl t={t} amp={2}>
         <g transform="translate(60 40)">
-          <rect y={8} width={680} height={400} rx={26} fill="rgba(31,36,41,0.14)" />
-          <rect width={680} height={400} rx={26} fill={C.navy2} />
+          <rect y={8} width={680} height={96 + lines.length * 62 + 52} rx={26} fill="rgba(31,36,41,0.14)" />
+          <rect width={680} height={96 + lines.length * 62 + 52} rx={26} fill={C.navy2} />
           <circle cx={30} cy={28} r={7} fill="#FF7B72" /><circle cx={52} cy={28} r={7} fill="#F2C94C" /><circle cx={74} cy={28} r={7} fill="#5ED08B" />
           <text x={110} y={30} dominantBaseline="central" fontSize={22} fontWeight={800} fill="#B9C3E6">{title} · {build}</text>
           {lines.map((l, i) => {
@@ -630,7 +632,7 @@ export const TestRun: React.FC<HP & { title?: string; build?: string; lines?: st
               </Au>
             );
           })}
-          <Au u={u} at={0.88} sc={0.5}><Chip x={34} y={352} text="Chạy lại khi có build mới" icon="loop" size={22} fill="#5ED08B" color={C.navy2} /></Au>
+          <Au u={u} at={0.88} sc={0.5}><Chip x={34} y={96 + lines.length * 62 + 4} text="Chạy lại khi có build mới" icon="loop" size={22} fill="#5ED08B" color={C.navy2} /></Au>
         </g>
       </Fl>
     </Au>
@@ -665,8 +667,9 @@ export const PwFlow: React.FC<HP & { stage: number }> = ({ t, u, stage }) => {
 };
 
 /* ───────── Part 2 ───────── */
-export const ChannelForm: React.FC<HP & { on: boolean[]; warn?: boolean; nextLocked?: boolean; blocked?: boolean; fresh?: number }> = ({ t, u, on, warn, nextLocked, blocked, fresh = -1 }) => {
+export const ChannelForm: React.FC<HP & { on: boolean[]; warn?: boolean; nextLocked?: boolean; blocked?: boolean; fresh?: number; still?: boolean; warnStill?: boolean }> = ({ t, u: u0, on, warn, nextLocked, blocked, fresh = -1, still, warnStill }) => {
   const ch: [string, string][] = [['mail', 'Email'], ['phone', 'SMS'], ['bell', 'Push'], ['chat', 'Voice']];
+  const u = still ? 1 : u0; // card already on screen from the previous beat: no pop-in again
   return (
     <g>
       <Au u={u} at={0.02} dy={20}>
@@ -696,7 +699,7 @@ export const ChannelForm: React.FC<HP & { on: boolean[]; warn?: boolean; nextLoc
             );
           })}
           {warn && (
-            <Au u={u} at={0.1} dy={10}>
+            <Au u={warnStill ? 1 : u0} at={0.1} dy={10}>
               <g transform="translate(28 440)">
                 <Ic n="x" x={0} y={-2} size={28} color={C.coral} sw={3.6} />
                 <text x={38} y={12} dominantBaseline="central" fontSize={23} fontWeight={800} fill={C.coral}>Enable at least one delivery channel.</text>
@@ -710,34 +713,37 @@ export const ChannelForm: React.FC<HP & { on: boolean[]; warn?: boolean; nextLoc
           </g>
         </Card>
       </Au>
-      {blocked && <Au u={u} at={0.1} sc={0.5}><g transform="translate(520 56)"><circle r={34} fill={C.coral} /><Ic n="stop" x={-20} y={-20} size={40} color="#fff" sw={3} /></g></Au>}
+      {blocked && <Au u={u0} at={0.1} sc={0.5}><g transform="translate(724 22)"><circle r={34} fill={C.coral} /><Ic n="stop" x={-20} y={-20} size={40} color="#fff" sw={3} /></g></Au>}
     </g>
   );
 };
-export const Clash: React.FC<HP & { hi?: 0 | 1 | null; small?: boolean }> = ({ t, u, hi = null, small }) => (
+export const Clash: React.FC<HP & { hi?: 0 | 1 | null; small?: boolean; still?: boolean }> = ({ t, u: u0, hi = null, small, still }) => {
+  const u = still ? 1 : u0; // both documents are already on screen from the previous beat
+  return (
   <g transform={small ? 'translate(0 -30) scale(1)' : undefined}>
     <Au u={u} at={0.02} dx={-30}>
       <g opacity={hi === 1 ? 0.4 : 1}>
         <Fl t={t} amp={3}><Doc x={40} y={60} w={290} h={330} lines={8} hi={[3, 4]} title="Requirement" /></Fl>
-        <Chip x={185} y={420} mid text="Draft tạo ngay khi bấm" icon="list" size={22} fill={hi === 0 ? C.hookKey : C.soft} color={hi === 0 ? C.ink : C.primary} />
+        <Chip x={185} y={420} mid text="Draft tạo ngay khi bấm" icon="list" size={22} fill={hi === 0 ? C.hookKey : '#fff'} color={hi === 0 ? C.ink : C.primary} stroke={C.line} />
       </g>
     </Au>
     <Au u={u} at={0.2} dx={30}>
       <g opacity={hi === 0 ? 0.4 : 1}>
         <Fl t={t} amp={3} ph={2}><Doc x={470} y={60} w={290} h={330} lines={8} hi={[5, 6]} title="Luồng thiết kế" accent={C.coral} /></Fl>
-        <Chip x={615} y={420} mid text="Chỉ sau Save as Draft" icon="save" size={22} fill={hi === 1 ? C.hookKey : C.soft} color={hi === 1 ? C.ink : C.primary} />
+        <Chip x={615} y={420} mid text="Chỉ sau Save as Draft" icon="save" size={22} fill={hi === 1 ? C.hookKey : '#fff'} color={hi === 1 ? C.ink : C.primary} stroke={C.line} />
       </g>
     </Au>
     <Au u={u} at={0.45} sc={0.4}><g transform="translate(400 225)"><circle r={44} fill={C.hookKey} /><text textAnchor="middle" dominantBaseline="central" y={2} fontSize={52} fontWeight={800} fill={C.ink}>≠</text></g></Au>
   </g>
-);
+  );
+};
 export const PromptBox: React.FC<HP & { text: string; sent?: boolean }> = ({ t, u, text, sent }) => {
-  const n = Math.round(text.length * prog(u, 0.12, 0.8));
+  const n = Math.round(text.length * prog(u, 0.04, 0.45));
   return (
     <g>
       <Au u={u} at={0.02} dy={20}>
         <Card x={50} y={150} w={700} h={170} r={34}>
-          <text x={34} y={62} dominantBaseline="central" fontSize={34} fontWeight={800} fill={C.ink} letterSpacing="-0.02em">{text.slice(0, n)}<tspan fill={C.primary}>{Math.floor(t / 12) % 2 && !sent ? '|' : ''}</tspan></text>
+          <text x={34} y={62} dominantBaseline="central" fontSize={text.length > 28 ? 29 : 34} fontWeight={800} fill={C.ink} letterSpacing="-0.02em">{text.slice(0, n)}<tspan fill={C.primary}>{Math.floor(t / 12) % 2 && !sent ? '|' : ''}</tspan></text>
           <Chip x={34} y={106} text="Project · Quy tắc test case" icon="book" size={19} fill={C.soft} color={C.primary} />
           <g transform="translate(610 92)"><circle r={32} cx={30} cy={30} fill={n >= text.length ? C.primary : C.line} /><Ic n="arrowdown" x={14} y={14} size={32} color="#fff" sw={3.4} /></g>
         </Card>
@@ -746,7 +752,9 @@ export const PromptBox: React.FC<HP & { text: string; sent?: boolean }> = ({ t, 
     </g>
   );
 };
-export const FileHand: React.FC<HP & { question?: boolean }> = ({ t, u, question }) => (
+export const FileHand: React.FC<HP & { question?: boolean; still?: boolean }> = ({ t, u: u0, question, still }) => {
+  const u = still ? 1 : u0;
+  return (
   <g>
     <Au u={u} at={0.03} dx={-30}><Codex x={130} y={230} s={1.0} t={t} u={u} at={0.03} name="AI" /></Au>
     <Au u={u} at={0.2} dy={26}>
@@ -757,7 +765,7 @@ export const FileHand: React.FC<HP & { question?: boolean }> = ({ t, u, question
     </Au>
     <Au u={u} at={0.4} dx={30}><Who2 k="qa" x={650} y={250} s={1.1} flip t={t} u={u} at={0.4} /></Au>
     {question && (
-      <Au u={u} at={0.55} dy={20}>
+      <Au u={u0} at={0.55} dy={20}>
         <Card x={250} y={400} w={300} h={90} r={24} fill={C.warnBg} stroke={C.warn}>
           <Ic n="question" x={18} y={22} size={46} color={C.warn} sw={3} />
           <text x={78} y={45} dominantBaseline="central" fontSize={25} fontWeight={800} fill={C.ink}>Câu hỏi đi kèm</text>
@@ -765,28 +773,33 @@ export const FileHand: React.FC<HP & { question?: boolean }> = ({ t, u, question
       </Au>
     )}
   </g>
-);
+  );
+};
 export const KnowFolder: React.FC<HP> = ({ t, u }) => (
   <g>
     <Au u={u} at={0.02} dy={26}><Fl t={t} amp={3}><Folder x={240} y={160} w={320} h={220} label="knowledge" /></Fl></Au>
-    {([['list', 'Workbook', 120, 80], ['doc', 'Report', 620, 80], ['check', 'Xác nhận', 120, 460], ['link', 'Nguồn kỳ vọng', 640, 460]] as [string, string, number, number][]).map(([ic, tx, x, y], i) => (
+    {([['list', 'Workbook', 120, 80], ['doc', 'Report', 620, 80], ['check', 'Xác nhận', 120, 460], ['link', 'Nguồn kỳ vọng', 590, 460]] as [string, string, number, number][]).map(([ic, tx, x, y], i) => (
       <Au key={tx} u={u} at={0.15 + i * 0.18} dy={14}><Chip x={x} y={y} mid text={tx} icon={ic} size={28} fill="#fff" color={C.primary} stroke={C.line} /></Au>
     ))}
   </g>
 );
-export const Branch: React.FC<HP & { stage: number }> = ({ t, u, stage }) => (
-  <g>
-    {stage >= 0 && <Au u={u} at={0.02} sc={0.6}><g transform="translate(110 150)"><circle r={64} fill="#fff" stroke={C.gradTo} strokeWidth={5} /><Ic n="doc" x={-22} y={-50} size={44} /><text y={22} textAnchor="middle" dominantBaseline="central" fontSize={19} fontWeight={800} fill={C.ink}>Spec Pack</text></g></Au>}
-    {stage >= 0 && <Au u={u} at={0.1}><path d="M180 150 H260" stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" /></Au>}
-    {stage >= 0 && <Au u={u} at={0.15} sc={0.6}><g transform="translate(330 150)"><circle r={64} fill="#fff" stroke={C.gradTo} strokeWidth={5} /><Ic n="chat" x={-22} y={-50} size={44} /><text y={22} textAnchor="middle" dominantBaseline="central" fontSize={19} fontWeight={800} fill={C.ink}>Prompt</text></g></Au>}
-    {stage >= 1 && <Au u={u} at={0.1}><path d="M400 150 H470" stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" /></Au>}
-    {stage >= 1 && <Au u={u} at={0.15} sc={0.6}><g transform="translate(560 150)"><circle r={78} fill={C.okBg} stroke={C.ok} strokeWidth={5} /><Ic n="list" x={-22} y={-56} size={44} color={C.ok} /><text y={24} textAnchor="middle" dominantBaseline="central" fontSize={21} fontWeight={800} fill={C.ink}>Workbook</text></g></Au>}
-    {stage >= 2 && <Au u={u} at={0.1}><path d="M560 240 V300 H270 V330" fill="none" stroke={C.ok} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /></Au>}
-    {stage >= 2 && <Au u={u} at={0.2} dy={20}><Card x={90} y={330} w={360} h={150} r={26} fill={C.okBg} stroke={C.ok}><Ic n="check" x={24} y={38} size={52} color={C.ok} sw={3.4} /><text x={90} y={60} dominantBaseline="central" fontSize={29} fontWeight={800} fill={C.ink}>Đủ rõ</text><text x={90} y={102} dominantBaseline="central" fontSize={25} fontWeight={800} fill={C.ok}>QA dùng ngay</text></Card></Au>}
-    {stage >= 3 && <Au u={u} at={0.1}><path d="M640 240 V300 H620 V330" fill="none" stroke={C.warn} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 12" /></Au>}
-    {stage >= 3 && <Au u={u} at={0.2} dy={20}><Card x={480} y={330} w={300} h={190} r={26} fill={C.warnBg} stroke={C.warn}><Ic n="question" x={22} y={30} size={50} color={C.warn} sw={3.2} /><text x={84} y={54} dominantBaseline="central" fontSize={27} fontWeight={800} fill={C.ink}>Câu hỏi</text><text x={26} y={106} dominantBaseline="central" fontSize={23} fontWeight={800} fill={C.warn}>QA trả lời →</text><text x={26} y={146} dominantBaseline="central" fontSize={23} fontWeight={800} fill={C.ok}>AI cập nhật case</text></Card></Au>}
-  </g>
-);
+export const Branch: React.FC<HP & { stage: number }> = ({ t, u, stage }) => {
+  // Items of earlier stages are already on screen: only the current stage animates in.
+  const A: React.FC<{ k: number; at: number; dy?: number; sc?: number; children?: React.ReactNode }> = ({ k, at, dy, sc, children }) => (k < stage ? <g>{children}</g> : <Au u={u} at={at} dy={dy} sc={sc}>{children}</Au>);
+  return (
+    <g>
+      {stage >= 0 && <A k={0} at={0.02} sc={0.6}><g transform="translate(110 150)"><circle r={64} fill="#fff" stroke={C.gradTo} strokeWidth={5} /><Ic n="doc" x={-22} y={-50} size={44} /><text y={22} textAnchor="middle" dominantBaseline="central" fontSize={19} fontWeight={800} fill={C.ink}>Spec Pack</text></g></A>}
+      {stage >= 0 && <A k={0} at={0.1}><path d="M180 150 H260" stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" /></A>}
+      {stage >= 0 && <A k={0} at={0.15} sc={0.6}><g transform="translate(330 150)"><circle r={64} fill="#fff" stroke={C.gradTo} strokeWidth={5} /><Ic n="chat" x={-22} y={-50} size={44} /><text y={22} textAnchor="middle" dominantBaseline="central" fontSize={19} fontWeight={800} fill={C.ink}>Prompt</text></g></A>}
+      {stage >= 1 && <A k={1} at={0.1}><path d="M400 150 H470" stroke={C.gradTo} strokeWidth={6} strokeLinecap="round" /></A>}
+      {stage >= 1 && <A k={1} at={0.15} sc={0.6}><g transform="translate(560 150)"><circle r={78} fill={C.okBg} stroke={C.ok} strokeWidth={5} /><Ic n="list" x={-22} y={-56} size={44} color={C.ok} /><text y={24} textAnchor="middle" dominantBaseline="central" fontSize={21} fontWeight={800} fill={C.ink}>Workbook</text></g></A>}
+      {stage >= 2 && <A k={2} at={0.1}><path d="M530 224 V285 H255 V330" fill="none" stroke={C.ok} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /></A>}
+      {stage >= 2 && <A k={2} at={0.2} dy={20}><Card x={90} y={330} w={330} h={150} r={26} fill={C.okBg} stroke={C.ok}><Ic n="check" x={24} y={38} size={52} color={C.ok} sw={3.4} /><text x={90} y={60} dominantBaseline="central" fontSize={29} fontWeight={800} fill={C.ink}>Đủ rõ</text><text x={90} y={102} dominantBaseline="central" fontSize={25} fontWeight={800} fill={C.ok}>QA dùng ngay</text></Card></A>}
+      {stage >= 3 && <A k={3} at={0.1}><path d="M595 224 V330" fill="none" stroke={C.warn} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 12" /></A>}
+      {stage >= 3 && <A k={3} at={0.2} dy={20}><Card x={445} y={330} w={300} h={190} r={26} fill={C.warnBg} stroke={C.warn}><Ic n="question" x={22} y={30} size={50} color={C.warn} sw={3.2} /><text x={84} y={54} dominantBaseline="central" fontSize={27} fontWeight={800} fill={C.ink}>Câu hỏi</text><text x={26} y={106} dominantBaseline="central" fontSize={23} fontWeight={800} fill={C.warn}>QA trả lời →</text><text x={26} y={146} dominantBaseline="central" fontSize={23} fontWeight={800} fill={C.ok}>AI cập nhật case</text></Card></A>}
+    </g>
+  );
+};
 export { Cursor, Role };
 
 export const CompleteDlg: React.FC<HP> = ({ t, u }) => (
