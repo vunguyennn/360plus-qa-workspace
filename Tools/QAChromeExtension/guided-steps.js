@@ -858,6 +858,14 @@
     path: '/aware/subsites/subsite/:id/devices', visibleOnly: true, targets: [{ selector }]
   }]));
 
+  // Subsite Details pass 4 (probed at 1536x728, findings.md): tab links of the subsite detail page, same control and
+  // scoping as subsiteTabFromOverview (testid subsite-detail-link-tab-link + exact tab name, from Overview only; no record ids).
+  const subsiteDetailsPass4FsSteps = new Map([
+    ['Navigate to Subsite Test > Devices.', subsiteTabFromOverview('Devices', 'devices')],
+    ['Navigate to Subsite Test > Dashboards.', subsiteTabFromOverview('Dashboards', 'dashboards')],
+    ['Navigate to Subsite Test > Members.', subsiteTabFromOverview('Members Plural', 'security')]
+  ]);
+
   // Export Project Data row action observed on the Projects list in findings.md.
   const exportProjectDataSteps = new Map([
     ['Open Projects list > row Quick Actions', {
@@ -1518,6 +1526,8 @@
     if (subsiteDetailsPass3Step) return subsiteDetailsPass3Step;
     const subsiteDetailsP2Step = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsP2Steps.get(instruction);
     if (subsiteDetailsP2Step) return subsiteDetailsP2Step;
+    const subsiteDetailsPass4FsStep = item?.id?.startsWith('SUBSITE-DETAILS-AUTO-') && subsiteDetailsPass4FsSteps.get(instruction);
+    if (subsiteDetailsPass4FsStep) return subsiteDetailsPass4FsStep;
     const teamGridStep = item?.id?.startsWith('TEAM-AUTO-') && teamGridSteps.get(instruction);
     if (teamGridStep) return teamGridStep;
     const allDashboardPass1Step = item?.id?.startsWith('TC-ALL-DASHBOARD-') && allDashboardPass1Steps.get(instruction);
