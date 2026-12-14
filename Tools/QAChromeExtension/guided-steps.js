@@ -272,6 +272,30 @@
     }]
   ]);
 
+  // Improved Navigation pass 2: single probed desktop-rail controls from findings.md.
+  const navPass2Steps = new Map([
+    ['Click Manage again twice', {
+      path: '/aware/manage/devices',
+      visibleOnly: true,
+      targets: [
+        { selector: 'div[data-testid="sidebar-item-dropdown-manage"]' }
+      ]
+    }],
+    ['Open a project > Devices', {
+      visibleOnly: true,
+      targets: [
+        { selector: 'a[data-testid^="sidebar-item-link-_aware_projects_project_"][data-testid$="_devices"]', within: projectPath, outside: projectDevicesPath }
+      ]
+    }],
+    ['Click the active Projects rail item twice', {
+      path: '/aware/projects/project/:id/devices',
+      visibleOnly: true,
+      targets: [
+        { selector: 'div[data-testid="sidebar-item-dropdown-_aware_manage_projects"]' }
+      ]
+    }]
+  ]);
+
   // Workspace Settings workbook controls observed in findings.md.
   const workspaceControl = (path, id) => ({ path, visibleOnly: true, targets: [{ selector: `[data-testid="${id}"]` }] });
   const workspaceNav = (id, destination) => ({ visibleOnly: true, targets: [{
@@ -1414,6 +1438,8 @@
     if (workspaceStep) return workspaceStep;
     const navStep = navSteps.get(instruction);
     if (navStep) return navStep;
+    const navPass2Step = item?.id?.startsWith('IMPROVED-NAV-AUTO-') && navPass2Steps.get(instruction);
+    if (navPass2Step) return navPass2Step;
     const reportsAnalyticsStep = item?.id?.startsWith('REPORTS-ANALYTICS-AUTO-') && reportsAnalyticsSteps.get(instruction);
     if (reportsAnalyticsStep) return reportsAnalyticsStep;
     if (['REPORTS-ANALYTICS-AUTO-014', 'REPORTS-ANALYTICS-AUTO-015'].includes(item?.id) && instruction === 'Open the Split View tab') {
