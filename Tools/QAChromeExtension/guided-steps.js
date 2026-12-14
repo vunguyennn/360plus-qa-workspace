@@ -943,6 +943,14 @@
       targets: [{ selector: 'button[aria-label="Last page"]', requireUnique: true }] }]
   ]);
 
+  // Broadcast Events P2: require a single matching row so a named event is not guessed.
+  const broadcastFsSteps = new Map([
+    ['Click the row to open Broadcast Event Details', { path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true, targets: [{ selector: '[data-testid="broadcast-event-title-cell"]', requireUnique: true }] }],
+    ['Open a row Details', { path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true, targets: [{ selector: '[data-testid="broadcast-event-title-cell"]', requireUnique: true }] }],
+    ['Open its Quick Actions', { path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true, targets: [{ selector: '[data-testid="broadcast-events-row-actions-button"]', requireUnique: true }] }],
+    ['Open Quick Actions', { path: '/aware/alerts-center/broadcast-events/list', visibleOnly: true, targets: [{ selector: '[data-testid="broadcast-events-row-actions-button"]', requireUnique: true }] }]
+  ]);
+
   // Broadcast Settings controls measured in findings.md.
   const broadcastSettingsControl = (selector, extra = {}) => ({
     path: '/aware/workspace-settings/templates/broadcasts', visibleOnly: true,
@@ -1685,6 +1693,9 @@
     };
     const broadcastPass3Step = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') && broadcastPass3Steps.get(instruction);
     if (broadcastPass3Step) return broadcastPass3Step;
+    const broadcastFsStep = item?.id?.startsWith('BROADCAST-EVENTS-AUTO-') &&
+      !['BROADCAST-EVENTS-AUTO-005', 'BROADCAST-EVENTS-AUTO-041', 'BROADCAST-EVENTS-AUTO-113'].includes(item.id) && broadcastFsSteps.get(instruction);
+    if (broadcastFsStep) return broadcastFsStep;
     const broadcastSettingsStep = item?.id?.startsWith('BROADCAST-SETTINGS-AUTO-') &&
       !(item.id === 'BROADCAST-SETTINGS-AUTO-172' && instruction === 'Open Filter') && broadcastSettingsSteps.get(instruction);
     if (broadcastSettingsStep) return broadcastSettingsStep;
