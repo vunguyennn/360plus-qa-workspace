@@ -237,7 +237,7 @@
   let guidanceEnabled = true;
   let ruleDialog;
   let guidePopover = null;
-  let cameraAdvance;
+  let stepTransition;
   let manualStepRun;
   let guideFrame;
   let guideScrollContext;
@@ -371,15 +371,15 @@
     const active = guidanceEnabled && Boolean(step);
     const flow = guidanceEnabled && item && manualStepRun !== `${run.id}:${item.id}` &&
       guidedSteps.cameraProgress(document, item, run.step, location.pathname, innerWidth, innerHeight);
-    if (flow?.advance && !cameraAdvance) {
+    if (flow?.advance && !stepTransition && !capture && !annotation) {
       const activeRunId = run.id;
-      cameraAdvance = send('step', { from: run.step }).catch(error => {
+      stepTransition = send('step', { from: run.step }).catch(error => {
         if (run?.id === activeRunId && current()?.id === item.id) {
           manualStepRun = `${activeRunId}:${item.id}`;
           errorMessage(error);
         }
       }).finally(() => {
-        cameraAdvance = undefined;
+        stepTransition = undefined;
         scheduleGuide();
       });
     }
@@ -589,7 +589,10 @@
     const response = await chrome.runtime.sendMessage({ type, runId: requestedRunId, caseId: current()?.id, ...fields });
     if (run?.id !== requestedRunId) return;
     if (response?.error) throw new Error(response.error);
-    if (response && 'value' in response) { run = response.value; render(); }
+    if (response && 'value' in response && !(type === 'sync-step' && response.value === null)) {
+      run = response.value;
+      render();
+    }
   }
   function invoke(type, fields) { return send(type, fields).catch(errorMessage); }
   async function flushDraft() {
@@ -632,14 +635,44 @@
     for (const element of root.querySelectorAll('[aria-invalid]')) element.removeAttribute('aria-invalid');
   }
   async function step(back) {
-    if (cameraAdvance) await cameraAdvance;
-    if (!current()) return;
-    if (back) manualStepRun = `${run.id}:${current().id}`;
-    try {
+    if (stepTransition || !current() || capture || annotation) return;
+    const context = { runId: run.id, caseId: current().id, from: run.step };
+    if (back) manualStepRun = `${context.runId}:${context.caseId}`;
+    stepTransition = (async () => {
       await flushDraft();
-      await send('step', { from: run.step, back });
-      if (current() && run.step === current().steps.length) { setResultOpen(true); render(); focusResult(); }
-    } catch (error) { errorMessage(error); }
+      if (run?.id !== context.runId || current()?.id !== context.caseId || run.step !== context.from) return;
+      await send('step', { ...context, back });
+      if (run?.id === context.runId && current()?.id === context.caseId && run.step === current().steps.length) {
+        setResultOpen(true);
+        render();
+        focusResult();
+      }
+    })().catch(errorMessage).finally(() => {
+      stepTransition = undefined;
+      scheduleGuide();
+    });
+    await stepTransition;
+  }
+
+  function syncClickedStep(event) {
+    if (!event.isTrusted || event.button !== 0 || event.detail > 1 || !current() ||
+        stepTransition || capture || annotation || nativeSearch) return;
+    const path = event.composedPath();
+    if (path.includes(host) || path.includes(guideHost)) return;
+    const from = run.step;
+    const to = guidedSteps.stepAfterClick(document, current(), from, path,
+      guidedSteps.dialogSurface(document), location.pathname, innerWidth, innerHeight);
+    if (to === undefined || to === from) return;
+
+    // Start the worker write before the site click can navigate away.
+    const activeRunId = run.id;
+    const activeCaseIndex = run.index;
+    stepTransition = send('sync-step', { from, to, index: activeCaseIndex }).catch(error => {
+      if (run?.id === activeRunId && run.index === activeCaseIndex) errorMessage(error);
+    }).finally(() => {
+      stepTransition = undefined;
+      scheduleGuide();
+    });
   }
   function setSearch(open) {
     nativeSearch = open;
@@ -803,7 +836,11 @@
     button.disabled = true;
     button.textContent = t('Capturing…');
     clearError();
-    try { await flushDraft(); await send('capture'); } catch (error) { errorMessage(error); }
+    const context = { runId: run?.id, caseId: current()?.id, from: run?.step };
+    try {
+      await flushDraft();
+      if (run?.id === context.runId && current()?.id === context.caseId) await send('capture', context);
+    } catch (error) { errorMessage(error); }
     finally { button.disabled = false; button.textContent = t('Capture evidence'); }
   });
   find('[data-capture-menu]').addEventListener('click', () => {
@@ -890,6 +927,7 @@
   document.addEventListener('pointerdown', event => {
     if (!find('#qa-capture-options').hidden && !event.composedPath().includes(find('.capture-actions'))) setCaptureMenu(false);
   }, true);
+  window.addEventListener('click', syncClickedStep, true);
   document.addEventListener('click', event => {
     // Ignore the synthetic click from the Runner that opens Smart Search.
     if (nativeSearch && event.isTrusted && nativeButton()?.contains(event.target)) {

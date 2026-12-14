@@ -1846,8 +1846,9 @@
     return { left, top, right, bottom, popover: node.closest(':popover-open') };
   }
 
-  function resolve(doc, step, dialog, pathname, width, height) {
+  function resolve(doc, step, dialog, pathname, width, height, forClick = false) {
     if (!step) return;
+    const candidates = forClick ? new Set() : null;
     if (step.path) {
       const pattern = step.path.split('/');
       const actual = cleanPath(pathname).split('/');
@@ -1878,6 +1879,16 @@
         (!target.exactName || names(doc, node).some(name => target.ignoreCase
           ? name.toLowerCase() === target.exactName.toLowerCase() : name === target.exactName)));
       if (target.requireUnique && matches.length !== 1) continue;
+      if (candidates) {
+        const selected = target.rowIndex === undefined ? matches : [matches[target.rowIndex]].filter(Boolean);
+        for (const match of selected) {
+          const node = match.matches('mat-expansion-panel') ? match.querySelector('mat-expansion-panel-header') : match;
+          if (!node || node.matches('textarea, [contenteditable], input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"])')) continue;
+          const position = targetPosition(doc, node, width, height);
+          if (position && !position.scrollTo) candidates.add(node);
+        }
+        continue;
+      }
       if (target.rowIndex !== undefined) {
         const location = matches[target.rowIndex] && targetPosition(doc, matches[target.rowIndex], width, height);
         if (location && (!step.visibleOnly || !location.scrollTo)) return location;
@@ -1887,6 +1898,37 @@
         .filter(location => location && (!step.visibleOnly || !location.scrollTo));
       if (locations.length) return locations.length === 1 || target.firstVisible ? locations[0] : undefined;
     }
+    if (candidates?.size === 1) return candidates.values().next().value;
+  }
+
+  function stepAfterClick(doc, item, index, clickPath, dialog, pathname, width, height) {
+    const matchesClick = stepIndex => {
+      const instruction = normalize(item.steps[stepIndex]);
+      const entry = item.guidance?.[stepIndex];
+      const configured = entry && instruction === normalize(entry.instruction) && configuredStep(entry);
+      // An explicit mapping can identify the click that completes a bundled step.
+      const action = instruction?.replace(/"[^"]+"|“[^”]+”|\x60[^\x60]+\x60/g, 'label');
+      if (!configured && (!/^(?:click|tap|open|expand|collapse|select|choose|bấm|nhấn|mở|chọn)\s/i.test(action ?? '') ||
+          /[>;]|[.!?]\s|\b(?:and|then|or|twice|after|before|until|if|verify|confirm|ensure|type|enter|once|check)\b|(?:^|\s)(?:và|rồi|hoặc)(?:\s|$)/i.test(action))) return false;
+
+      let step = configured || forStep(item, stepIndex);
+      if (!step && /^(?:click|tap|bấm|nhấn)\s/i.test(action ?? '')) {
+        const label = inferredTarget(instruction.replace(/\s+in (?:the )?(?:application |left |main )?navigation(?=[.!]?$)/i, ''));
+        if (label) step = { targets: [{ selector: controls, exactName: label, ignoreCase: true }] };
+      }
+      const target = resolve(doc, step, dialog, pathname, width, height, true);
+      return Boolean(target && clickPath.includes(target));
+    };
+
+    if (index >= item.steps.length) return;
+    if (matchesClick(index)) return Math.min(index + 1, item.steps.length - 1);
+    let match;
+    for (let later = index + 1; later < item.steps.length; later++) {
+      if (!matchesClick(later)) continue;
+      if (match !== undefined) return;
+      match = later;
+    }
+    return match;
   }
 
   function cameraProgress(doc, item, index, pathname, width, height) {
@@ -1904,5 +1946,5 @@
     if (target) return { advance: index < 2, target };
   }
 
-  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve, readConfig, matchEntries, cameraProgress };
+  globalThis.qaRunnerGuidedSteps = { isPilot, forStep, dialogSurface, resolve, readConfig, matchEntries, cameraProgress, stepAfterClick };
 })();

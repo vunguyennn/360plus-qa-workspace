@@ -29,6 +29,87 @@ test('guided steps require the pilot case and exact instruction at its workbook 
   assert.equal(forStep(nonPilot, 3), undefined);
 });
 
+test('site click handler ignores Runner controls, synthetic clicks, and clicks during a step transition', async () => {
+  const host = {};
+  const site = {};
+  const item = { id: 'IMPORTED-101' };
+  const requests = [];
+  let finish;
+  const context = {
+    host, guideHost: {}, document: {}, innerWidth: 100, innerHeight: 100, location: { pathname: '/aware/home' },
+    current: () => item, run: { id: 'run-1', index: 0, step: 0 },
+    guidedSteps: { dialogSurface: () => null, stepAfterClick: () => 1 },
+    capture: undefined, annotation: undefined, nativeSearch: false, stepTransition: undefined,
+    send: (type, fields) => {
+      requests.push({ type, ...fields });
+      return new Promise(resolve => { finish = resolve; });
+    },
+    scheduleGuide: () => {}, errorMessage: error => { throw error; }
+  };
+  const code = source('content.js').split('  function syncClickedStep(event) {')[1].split('  function setSearch')[0];
+  vm.runInNewContext('function syncClickedStep(event) {' + code, context);
+  const click = (overrides = {}) => context.syncClickedStep({
+    isTrusted: true, button: 0, detail: 1, composedPath: () => [site], ...overrides
+  });
+  click({ composedPath: () => [host] });
+  click({ isTrusted: false });
+  click({ button: 1 });
+  click({ detail: 2 });
+  assert.equal(requests.length, 0);
+  click();
+  click();
+  assert.deepEqual(requests.map(({ type, from, to, index }) => [type, from, to, index]), [['sync-step', 0, 1, 0]]);
+  const pending = context.stepTransition;
+  finish();
+  await pending;
+  assert.equal(context.stepTransition, undefined);
+});
+
+test('click synchronization uses the shared resolver for imported cases and skips only to a unique later step', () => {
+  const context = vm.createContext({});
+  vm.runInContext(source('guided-steps.js'), context);
+  const { stepAfterClick } = context.qaRunnerGuidedSteps;
+  const button = (innerText, left) => ({
+    innerText, getAttribute: () => null, closest: () => null, matches: () => false, querySelector: () => null,
+    checkVisibility: () => true, getBoundingClientRect: () => ({ left, top: 10, right: left + 20, bottom: 40 }),
+    contains(hit) { return hit === this; }
+  });
+  const settings = button('Settings', 10);
+  const save = button('Save', 40);
+  const icon = {};
+  const duplicate = button('Save', 70);
+  let controls = [settings, save];
+  const doc = {
+    querySelectorAll: selector => selector.startsWith('[data-testid=') ? [] : controls,
+    elementFromPoint: x => x < 35 ? settings : x < 65 ? save : duplicate
+  };
+  const click = (item, step, path, pathname = '/aware/home') =>
+    stepAfterClick(doc, item, step, path, null, pathname, 100, 100);
+  const item = { id: 'IMPORTED-001', steps: [
+    'Click "Settings" in the application navigation.', 'Verify the panel', 'Bấm "Save".'
+  ] };
+  assert.equal(click(item, 0, [icon, settings]), 1);
+  assert.equal(click(item, 0, [save]), 2);
+  assert.equal(click(item, 2, [save]), 2);
+  assert.equal(click(item, 3, [save]), undefined);
+  assert.equal(click(item, 0, [icon]), undefined);
+  assert.equal(click({ ...item, steps: [...item.steps, 'Click Save'] }, 0, [save]), undefined);
+  assert.equal(click({ ...item, steps: ['Click Save', ...item.steps] }, 0, [save]), 1);
+  controls.push(duplicate);
+  assert.equal(click(item, 0, [save]), undefined);
+  controls.pop();
+  save.closest = () => save;
+  assert.equal(click(item, 0, [save]), undefined);
+  save.closest = () => null;
+
+  const bundled = { id: 'IMPORTED-002', steps: ['Edit the details and click Save', 'Verify the result'] };
+  assert.equal(click(bundled, 0, [save]), undefined);
+  bundled.guidance = { 0: { instruction: bundled.steps[0], path: '/aware/home',
+    target: { kind: 'buttonLabel', value: 'Save' } } };
+  assert.equal(click(bundled, 0, [save]), 1);
+  assert.equal(click(bundled, 0, [save], '/aware/rules'), undefined);
+});
+
 test('ordinary workbooks guide a single click and preserve manual execution for ambiguous instructions or controls', () => {
   const context = vm.createContext({});
   vm.runInContext(source('guided-steps.js'), context);
@@ -382,6 +463,44 @@ async function start(request) {
   ] });
   return { runId: value.id, caseId: 'QA-001' };
 }
+
+test('click step transitions persist, preserve evidence and drafts, and ignore obsolete or duplicate requests', async () => {
+  const first = worker();
+  const cases = [
+    { id: 'IMPORTED-001', steps: ['Click Settings', 'Verify General', 'Click Save', 'Verify result'] },
+    { id: 'IMPORTED-002', steps: ['Click Close', 'Verify result'] }
+  ];
+  const { value: started } = await first.request('start', { workbook: 'Imported QA', cases });
+  const meta = { runId: started.id, caseId: cases[0].id, index: 0 };
+  await first.request('draft', { ...meta, actual: 'Draft observation' });
+  await first.request('capture', { ...meta, from: 0 });
+
+  const click = { ...meta, from: 0, to: 2 };
+  const [updated, duplicate] = await Promise.all([
+    first.request('sync-step', click), first.request('sync-step', click)
+  ]);
+  assert.equal(updated.value.step, 2);
+  assert.equal(duplicate.value, null);
+  assert.equal(updated.value.draft.actual, 'Draft observation');
+  assert.equal(updated.value.draft.status, undefined);
+  assert.equal(updated.value.evidence[0].step, 1);
+  assert.equal((await first.request('capture', { ...meta, from: 0 })).value.evidence[1].step, 1);
+  assert.equal((await first.request('capture', { ...meta, from: 2 })).value.evidence[2].step, 3);
+  assert.equal((await first.request('sync-step', { ...meta, from: 2, to: 3, tabId: 9 })).value, null);
+  assert.equal((await first.request('sync-step', { ...meta, from: 2, to: 4 })).value, null);
+  assert.equal((await first.request('sync-step', { ...meta, from: 2, to: 3, index: 1 })).value, null);
+
+  const reopened = worker(first.storage);
+  assert.equal((await reopened.request('resume-run', { id: started.id })).value.step, 2);
+  assert.equal((await reopened.request('get-run')).value.step, 2);
+  assert.equal((await reopened.request('sync-step', { ...meta, from: 2, to: 3 })).value.step, 3);
+  assert.equal((await reopened.request('sync-step', { ...meta, from: 3, to: 3 })).value, null);
+  assert.equal((await reopened.request('get-run')).value.results.length, 0);
+  assert.equal((await reopened.request('step', { ...meta, from: 3, back: true })).value.step, 2);
+  assert.equal((await reopened.request('save', { ...meta, status: 'PASS', actual: 'Observed' })).value.index, 1);
+  assert.equal((await reopened.request('sync-step', { ...meta, from: 0, to: 1 })).value, null);
+  assert.equal((await reopened.request('get-run')).value.step, 0);
+});
 
 test('final step does not assign PASS; acknowledged status, reasons and drafts survive reread', async () => {
   const { request, capture, notifications, storage } = worker();

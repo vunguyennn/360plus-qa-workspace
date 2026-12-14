@@ -235,12 +235,12 @@ async function takeScreenshot(tab, annotated = false) {
   }
 }
 
-async function capture(tab, run, annotated = false) {
+async function capture(tab, run, annotated = false, step = run.step) {
   const activeCase = current(run);
   if (!activeCase) throw new Error('Select an active case before capturing evidence.');
   const screenshot = await takeScreenshot(tab, annotated);
   const id = `${activeCase.id}-EV-${run.evidence.length + 1}`;
-  run.evidence.push({ id, caseId: activeCase.id, step: Math.min(run.step + 1, activeCase.steps.length), ...screenshot,
+  run.evidence.push({ id, caseId: activeCase.id, step: Math.min(step + 1, activeCase.steps.length), ...screenshot,
     ...(annotated ? { annotated: true } : {}) });
   return publish(tab.id, run);
 }
@@ -413,10 +413,19 @@ async function handle(message, sender) {
     }
     if (message.type === 'get-evidence') return run?.evidence.find(item => item.id === message.id) ?? null;
     const activeCase = current(run);
+    if (message.type === 'sync-step') {
+      if (!activeCase || run.id !== message.runId || activeCase.id !== message.caseId ||
+          run.index !== message.index || run.step !== message.from ||
+          !Number.isInteger(message.to) || message.to <= run.step || message.to >= activeCase.steps.length) return null;
+      run.step = message.to;
+      return publish(tab.id, run);
+    }
     if (!activeCase || run.id !== message.runId || activeCase.id !== message.caseId) throw new Error('This case is no longer active.');
     if (message.type === 'capture') {
       if (message.annotated && message.from !== run.step) throw new Error('The current step changed.');
-      return capture(tab, run, message.annotated === true);
+      const from = Number.isInteger(message.from) && message.from >= 0 && message.from <= activeCase.steps.length
+        ? message.from : run.step;
+      return capture(tab, run, message.annotated === true, from);
     }
     let context;
     if (message.type === 'step') {
@@ -480,7 +489,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     exclusive(() => handleReport(message)).then(value => respond({ value }), error => respond({ error: error.message }));
     return true;
   }
-  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run', 'get-catalog', 'load-catalog-workbook'].includes(message?.type)) return false;
+  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'sync-step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run', 'get-catalog', 'load-catalog-workbook'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });
