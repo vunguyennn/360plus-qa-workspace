@@ -268,6 +268,18 @@ Trong ví dụ này, QA xác nhận với BA rằng bản Draft được tạo n
 
 *Hình ảnh và nhịp dựng. Hiện file Excel trong phản hồi trước. Giữ 1 giây rồi mới hiện câu hỏi và hai đoạn tài liệu được trích. Tô sáng ô Expected Result đang chờ xác nhận. Sau câu trả lời của QA, cập nhật ô đó và làm nổi bật ID gốc cùng ID bản sao trong cảnh minh họa.*
 
+## Team QA review lần cuối và bàn giao cho team Automation
+
+**Lời dẫn**
+
+Khi bộ test case đã hoàn chỉnh, team QA review lại workbook một lần nữa. Team đối chiếu phạm vi với Spec Pack, rồi kiểm tra dữ liệu, các bước và kết quả mong đợi của từng case.
+
+*[Nghỉ 1 giây]*
+
+Sau khi duyệt, team QA bàn giao workbook cùng Spec Pack cho team Automation. Team Automation dựa vào các bước và kết quả mong đợi trong workbook để viết test tự động bằng Playwright.
+
+*Hình ảnh và nhịp dựng. Mở lại workbook hoàn chỉnh. Tô sáng lần lượt mã case, Steps và Expected Result khi QA review. Dừng 1 giây ở workbook đã duyệt, rồi chuyển sang cảnh team Automation mở cùng mã case cạnh file test Playwright.*
+
 ## Lời kết — Từ Spec Pack đến workbook
 
 **Lời dẫn**
