@@ -381,15 +381,26 @@
   }
   function mountShelf(anchor) {
     const toolbar = anchor.closest('ts-primary-toolbar');
-    const next = toolbar?.nextElementSibling;
-    const workspace = next === host ? host.nextElementSibling : next;
-    const parent = toolbar?.parentElement && getComputedStyle(toolbar.parentElement);
-    const docked = workspace?.matches('mat-sidenav-container') && parent?.display === 'flex' && parent.flexDirection === 'column';
-    if (docked) {
-      if (next !== host) toolbar.after(host);
-    } else if (host.parentElement !== document.documentElement) document.documentElement.append(host);
-    frame.classList.toggle('floating', !docked);
-    return docked ? toolbar : null;
+    if (toolbar) {
+      for (let row = anchor; row !== toolbar; row = row.parentElement) {
+        const mounted = row.nextElementSibling === host;
+        const navigation = mounted ? host.nextElementSibling : row.nextElementSibling;
+        if (!navigation?.querySelector('a, button, [role="button"], [role="tab"]')) continue;
+        const headerBounds = row.getBoundingClientRect();
+        const navBounds = navigation.getBoundingClientRect();
+        const width = toolbar.clientWidth * .6;
+        // Once docked, measure the start of the inserted slot rather than the displaced navigation.
+        const slotTop = mounted ? host.getBoundingClientRect().top || headerBounds.bottom : navBounds.top;
+        if (!navBounds.height || headerBounds.width < width || navBounds.width < width ||
+            slotTop < headerBounds.bottom - 1 || slotTop > headerBounds.bottom + 24) continue;
+        if (!mounted) row.after(host);
+        frame.classList.toggle('floating', false);
+        return headerBounds.bottom;
+      }
+    }
+    if (host.parentElement !== document.documentElement) document.documentElement.append(host);
+    frame.classList.toggle('floating', true);
+    return null;
   }
   function setGuidePopover(popover) {
     if (guidePopover === popover) return;
@@ -501,10 +512,10 @@
     const width = Math.min(available.width, Math.max(rect.width, finished ? 530 : 760));
     const center = rect.left + rect.width / 2;
     const left = Math.max(available.left, Math.min(center - width / 2, available.left + available.width - width));
-    const toolbar = mountShelf(anchor);
+    const headerBottom = mountShelf(anchor);
     const height = Math.max(rect.height, finished ? 36 : 58);
     const top = Math.max(0, rect.top + (rect.height - height) / 2);
-    const overhang = toolbar && !finished ? Math.max(0, top + height - toolbar.getBoundingClientRect().bottom) : 0;
+    const overhang = headerBottom === null ? 0 : Math.max(0, top + height - headerBottom);
     frame.style.paddingTop = `${overhang}px`;
     frame.style.setProperty('--strip-left', `${left}px`);
     frame.style.setProperty('--strip-top', `${top}px`);

@@ -1285,33 +1285,44 @@ test('continuing from the popup dismisses Smart Search and restores the current 
   assert.deepEqual(focused, ['result', 'next']);
 });
 
-test('the horizontal result shelf mounts above the QA workspace and falls back without moving host controls', () => {
+test('the result shelf docks between the Runner header and the navigation buttons', () => {
   const content = source('content.js');
   const start = content.indexOf('  function mountShelf(');
   const end = content.indexOf('  function layout()', start);
   const classes = {};
   const root = { append(element) { element.parentElement = root; } };
-  const host = { parentElement: root };
+  const host = { parentElement: root, getBoundingClientRect: () => ({ top: 64 }) };
   const frame = { classList: { toggle: (name, value) => { classes[name] = value; } } };
-  const workspace = { matches: selector => selector === 'mat-sidenav-container' };
-  const parent = {};
+  const toolbar = { clientWidth: 1440 };
+  const parent = { parentElement: toolbar };
+  let navigationTop = 64;
+  const navigation = {
+    querySelector: () => ({}),
+    getBoundingClientRect: () => ({ top: navigationTop, width: 1440, height: 44 })
+  };
   let mounts = 0;
-  const toolbar = { parentElement: parent, nextElementSibling: workspace, after(element) {
-    mounts++;
-    element.parentElement = parent;
-    element.nextElementSibling = workspace;
-    this.nextElementSibling = element;
-  } };
+  const header = {
+    parentElement: parent, nextElementSibling: navigation,
+    getBoundingClientRect: () => ({ bottom: 64, width: 1440 }),
+    after(element) {
+      mounts++;
+      element.parentElement = parent;
+      element.nextElementSibling = navigation;
+      this.nextElementSibling = element;
+      navigationTop += 300;
+    }
+  };
   let matched = toolbar;
-  const anchor = { closest: () => matched };
-  const mountShelf = vm.runInNewContext(`${content.slice(start, end)}\nmountShelf`, { host, frame, document: { documentElement: root }, getComputedStyle: () => ({ display: 'flex', flexDirection: 'column' }) });
-  mountShelf(anchor);
-  mountShelf(anchor);
+  const anchor = { parentElement: header, closest: () => matched };
+  const mountShelf = vm.runInNewContext(`${content.slice(start, end)}\nmountShelf`, { host, frame, document: { documentElement: root } });
+  assert.equal(mountShelf(anchor), 64);
+  assert.equal(mountShelf(anchor), 64);
   assert.equal(mounts, 1);
-  assert.equal(host.nextElementSibling, workspace);
+  assert.equal(header.nextElementSibling, host);
+  assert.equal(host.nextElementSibling, navigation);
   assert.equal(classes.floating, false);
   matched = null;
-  mountShelf(anchor);
+  assert.equal(mountShelf(anchor), null);
   assert.equal(host.parentElement, root);
   assert.equal(classes.floating, true);
 });
