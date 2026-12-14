@@ -1431,6 +1431,19 @@
     }] }]
   ]);
 
+  // ANZCTC icon set P2 (full-screen probe): additional single controls from findings.md.
+  const anzctcAnnotationRoute = /^\/aware\/(?:map|projects\/project\/\d+\/controller)\/?$/;
+  const anzctcMarkerIconSelect = { visibleOnly: true, targets: [{
+    selector: 'mat-select[data-testid="sticky-note-marker-icon-select"]', within: anzctcAnnotationRoute
+  }] };
+  const anzctcIconFsSteps = new Map([
+    ['Open Main Menu > Map and wait for the map to load', { visibleOnly: true, targets: [{
+      selector: 'a[data-testid="sidebar-item-link-_aware_map"]', within: awarePath, outside: /^\/aware\/map\/?$/
+    }] }],
+    ['Open the Marker Icon field', anzctcMarkerIconSelect],
+    ['Open Marker Icon', anzctcMarkerIconSelect]
+  ]);
+
   // Home Page R5.0 deep pass: further single controls observed in findings.md (route scoped, no record ids).
   const homeDeepControl = (selector, extra) => ({ path: '/aware/home', visibleOnly: true, targets: [{ selector, requireUnique: true, ...(extra || {}) }] });
   const homePageDeepSteps = new Map([
@@ -1522,6 +1535,10 @@
     if (wsGeneralDevicesPass2Step) return wsGeneralDevicesPass2Step;
     const anzctcIconStep = item?.id?.startsWith('ANZCTC-ICONS-AUTO-') && anzctcIconSteps.get(instruction);
     if (anzctcIconStep) return anzctcIconStep;
+    const anzctcIconFsStep = item?.id?.startsWith('ANZCTC-ICONS-AUTO-') &&
+      !(item.id === 'ANZCTC-ICONS-AUTO-017' && instruction === 'Open the Marker Icon field') &&
+      anzctcIconFsSteps.get(instruction);
+    if (anzctcIconFsStep) return anzctcIconFsStep;
     const kmlStep = item?.id?.startsWith('TC-KML-') && kmlNetworkLinksSteps.get(instruction);
     if (kmlStep) return kmlStep;
     const deviceLogArchiveR50Step = item?.id?.startsWith('TC-DLA-') && deviceLogArchiveR50Steps.get(instruction);
