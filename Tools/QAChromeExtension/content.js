@@ -42,6 +42,21 @@
     .strip-overflow { position:relative; }
     .strip-menu { position:absolute; inset-block-start:calc(100% + 4px); inset-inline-end:0; display:grid; min-width:144px; padding:4px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 4px 14px light-dark(#13383f22,#0007); }
     .strip-menu button { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:start; }
+    .finish-dialog { width:min(440px,calc(100% - 28px)); max-height:calc(100dvh - 28px); overflow:auto; padding:16px;
+      background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:10px; font:14px/1.4 system-ui,sans-serif; }
+    .finish-dialog::backdrop { background:light-dark(#13383f59,#0009); }
+    .finish-dialog h2 { margin:0 0 8px; font-size:17px; }
+    .finish-dialog p { margin:8px 0; }
+    .finish-dialog .actions { justify-content:flex-end; }
+    .finish-dialog button { min-height:36px; }
+    .early-results { display:grid; gap:8px; }
+    .early-results table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:13px; }
+    .early-results :is(td,th) { padding:6px; border-bottom:1px solid var(--line); text-align:start; vertical-align:top; overflow-wrap:anywhere; }
+    .early-results thead th { background:var(--soft); }
+    .early-results th:first-child { width:38%; }
+    .early-results th:nth-child(2) { width:23%; }
+    .early-results td p { margin:0; white-space:pre-wrap; }
+    .early-results td p + p { margin-top:4px; }
     .strip-menu kbd { color:var(--muted); font:inherit; font-size:11px; padding:1px 4px; border:1px solid var(--line); border-radius:4px; white-space:nowrap; }
     .case-ref { color:var(--accent); font-size:12px; white-space:nowrap; } small { font-size:12px; }
     textarea, input, select { color:inherit; font:inherit; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
@@ -106,7 +121,8 @@
     .completed .panel { width:min(calc(100% - 24px),680px); }
     .completed .panel h2 { font-size:17px; }
     .completed [data-result] { font-size:13px; }
-    [data-completion] { display:grid; gap:8px; }
+    .qa-root:not(.completed) [data-early-results] { display:none; }
+    [data-completion] { display:grid; gap:8px; margin-bottom:8px; }
     .completion-details { display:flex; flex-wrap:wrap; gap:8px 24px; margin:0; }
     .completion-details > div { min-width:0; }
     .completion-details dt { font-size:13px; color:var(--muted); }
@@ -145,6 +161,7 @@
           <div class="strip-menu" id="qa-strip-actions" role="group" data-i18n-aria-label="More QA actions" hidden>
             <button type="button" data-search><span data-i18n="Search"></span><kbd aria-hidden="true">Ctrl+K</kbd></button>
             <button type="button" data-guidance hidden></button>
+            <button type="button" data-finish-early data-i18n="Finish early" hidden></button>
           </div>
         </div>
       </div>
@@ -181,10 +198,32 @@
         <dl class="completion-details">
           <div><dt data-i18n="Cases saved"></dt><dd data-completion-count></dd></div>
           <div><dt>Workbook</dt><dd data-completion-workbook></dd></div>
+          <div data-early-total hidden><dt data-i18n="Total cases"></dt><dd></dd></div>
+          <div data-early-untested hidden><dt data-i18n="Marked Not tested"></dt><dd></dd></div>
         </dl>
         <div class="actions"><button type="button" class="primary" data-open-report data-i18n="View report"></button><span class="hint" data-report-error role="status"></span></div>
       </div>
-    </form>`;
+      <section class="early-results" data-early-results data-i18n-aria-label="Test Results" hidden>
+        <table>
+          <thead><tr><th scope="col" data-i18n="Test case"></th><th scope="col" data-i18n="Status"></th><th scope="col" data-i18n="Actual result or reason"></th></tr></thead>
+          <tbody data-early-rows></tbody>
+        </table>
+      </section>
+    </form>
+    <dialog class="finish-dialog" aria-labelledby="qa-finish-title" aria-describedby="qa-finish-description">
+      <h2 id="qa-finish-title" data-i18n="Finish this run early?"></h2>
+      <p data-finish-position></p>
+      <dl class="completion-details">
+        <div><dt data-i18n="Total cases"></dt><dd data-finish-total></dd></div>
+        <div><dt data-i18n="Cases saved"></dt><dd data-finish-saved></dd></div>
+      </dl>
+      <p id="qa-finish-description"></p>
+      <p data-finish-feedback role="status" hidden></p>
+      <div class="actions">
+        <button type="button" data-finish-cancel data-i18n="Continue running" autofocus></button>
+        <button type="button" class="primary" data-finish-confirm data-i18n="Confirm finish"></button>
+      </div>
+    </dialog>`;
   root.append(frame);
   document.documentElement.append(host);
   const find = selector => root.querySelector(selector);
@@ -212,6 +251,11 @@
   const overflow = find('.strip-overflow');
   const overflowToggle = find('[data-overflow-toggle]');
   const overflowActions = find('#qa-strip-actions');
+  const finishAction = find('[data-finish-early]');
+  const finishDialog = find('.finish-dialog');
+  const finishCancel = find('[data-finish-cancel]');
+  const finishConfirm = find('[data-finish-confirm]');
+  const finishFeedback = find('[data-finish-feedback]');
   const actual = find('[data-field="actual"]');
   const reason = find('[data-field="reason"]');
   const bugId = find('[data-field="bugId"]');
@@ -238,6 +282,9 @@
   let ruleDialog;
   let guidePopover = null;
   let stepTransition;
+  let finishSnapshot;
+  let finishMessage = '';
+  let earlyResultsKey;
   let manualStepRun;
   let guideFrame;
   let guideScrollContext;
@@ -362,6 +409,7 @@
     guideHost.style.display = 'none';
   }
   function updateGuide() {
+    if (finishDialog.open) { hideGuide(); return; }
     const item = current();
     const step = guidedSteps.forStep(item, run?.step);
     const toggle = find('[data-guidance]');
@@ -468,6 +516,7 @@
     updateGuide();
   }
   function hideRunner() {
+    finishDialog.close();
     setOverflowOpen(false);
     host.style.display = 'none';
     hideGuide();
@@ -490,9 +539,53 @@
     const feedback = find('[data-draft]');
     if (feedback.textContent !== message) feedback.textContent = message;
   }
+  function renderEarlyResults() {
+    const { endedEarly, cases, results, draft } = run;
+    const total = find('[data-early-total]');
+    const untested = find('[data-early-untested]');
+    total.hidden = untested.hidden = find('[data-early-results]').hidden = !endedEarly;
+    if (!endedEarly) return;
+    total.lastElementChild.textContent = cases.length;
+    untested.lastElementChild.textContent = cases.length - endedEarly.saved;
+    const key = run.id + ':' + language;
+    if (earlyResultsKey === key) return;
+    earlyResultsKey = key;
+    const rows = new DocumentFragment();
+    cases.forEach((item, index) => {
+      const result = results[index];
+      const row = document.createElement('tr');
+      const caseCell = document.createElement('th');
+      caseCell.scope = 'row';
+      caseCell.textContent = item.id;
+      caseCell.append(document.createElement('br'), item.title);
+      const statusCell = document.createElement('td');
+      statusCell.textContent = t(result.status);
+      const details = document.createElement('td');
+      const addLine = (text, hint = false) => {
+        if (!text) return;
+        const line = document.createElement('p');
+        if (hint) line.className = 'hint';
+        line.textContent = text;
+        details.append(line);
+      };
+      addLine(result.actual);
+      addLine(result.endedEarly ? t('Run ended early') : result.reason);
+      if (result.stoppedAtStep) {
+        addLine(t('Stopped at step {step}/{total}', { step: result.stoppedAtStep, total: item.steps.length }), true);
+        const notes = [!draft.actualFromExpected && draft.actual?.trim(), draft.reason?.trim()].filter(Boolean);
+        if (notes.length) addLine(t('Draft') + ' · ' + notes.join('\n'), true);
+      }
+      row.append(caseCell, statusCell, details);
+      rows.append(row);
+    });
+    find('[data-early-rows]').replaceChildren(rows);
+  }
+
   function render() {
     const item = current();
     const finished = completed();
+    finishAction.hidden = !item;
+    if (finishDialog.open && (!item || run.id !== finishSnapshot?.runId)) finishDialog.close();
     frame.classList.toggle('completed', finished);
     if (!item) {
       if (finished) {
@@ -503,15 +596,17 @@
         }
         caseId = undefined;
         runId = run.id;
-        const title = t('Run complete');
+        const title = t(run.endedEarly ? 'Ended early' : 'Run complete');
         const barStep = find('[data-bar-step]');
         if (barStep.textContent !== title) barStep.textContent = title;
         barStep.title = title;
         find('[data-bar-title]').textContent = run.workbook ?? '';
         find('[data-bar-title]').title = run.workbook ?? '';
         find('[data-title]').textContent = t('Run results');
-        find('[data-completion-count]').textContent = `${run.results.length}/${run.cases.length}`;
+        const saved = run.endedEarly?.saved ?? run.results.length;
+        find('[data-completion-count]').textContent = `${saved}/${run.cases.length}`;
         find('[data-completion-workbook]').textContent = run.workbook ?? '';
+        renderEarlyResults();
         layout();
       } else {
         setResultOpen(false);
@@ -714,6 +809,68 @@
     overflowActions.hidden = !open;
     overflowToggle.setAttribute('aria-expanded', String(open));
   }
+  function renderFinishDialog() {
+    const { index, total, saved } = finishSnapshot;
+    find('[data-finish-position]').textContent = t('Case {current}/{total}', { current: index + 1, total });
+    find('[data-finish-total]').textContent = total;
+    find('[data-finish-saved]').textContent = saved;
+    find('#qa-finish-description').textContent = t('{count} cases without a saved result will be marked Not tested.', { count: total - saved });
+    finishFeedback.textContent = finishMessage && t(finishMessage);
+    finishFeedback.hidden = !finishMessage;
+  }
+  function captureFinishSnapshot() {
+    finishSnapshot = { runId: run.id, index: run.index, step: run.step,
+      saved: run.results.length, total: run.cases.length, updatedAt: run.updatedAt };
+    renderFinishDialog();
+  }
+  function cancelFinish() {
+    if (finishConfirm.disabled) return;
+    finishDialog.close();
+    overflowToggle.focus({ preventScroll: true });
+    scheduleGuide();
+  }
+  async function openFinish() {
+    if (!current() || capture || annotation || finishAction.disabled) return;
+    const id = run.id;
+    finishAction.disabled = true;
+    try {
+      await flushDraft();
+      if (!current() || run.id !== id || !overflowToggle.isConnected || host.style.display === 'none') return;
+      setOverflowOpen(false);
+      finishMessage = '';
+      captureFinishSnapshot();
+      hideGuide();
+      finishDialog.showModal();
+    } catch (error) { errorMessage(error); }
+    finally { finishAction.disabled = false; }
+  }
+  async function confirmFinish() {
+    if (finishConfirm.disabled || !finishDialog.open) return;
+    finishConfirm.disabled = finishCancel.disabled = true;
+    finishDialog.setAttribute('aria-busy', 'true');
+    const snapshot = finishSnapshot;
+    finishMessage = '';
+    renderFinishDialog();
+    try {
+      await send('finish-early', snapshot);
+      if (run?.id !== snapshot.runId) return;
+      if (completed()) {
+        if (!form.hidden && host.style.display !== 'none') focusResult();
+      } else if (finishDialog.open) {
+        finishMessage = 'The run changed. Review the updated counts and confirm again.';
+        captureFinishSnapshot();
+      }
+    } catch {
+      if (finishDialog.open) {
+        finishMessage = 'Could not finish the run. Try again.';
+        renderFinishDialog();
+      }
+    } finally {
+      finishConfirm.disabled = finishCancel.disabled = false;
+      finishDialog.removeAttribute('aria-busy');
+      if (finishDialog.open) finishConfirm.focus();
+    }
+  }
   function closeResult() {
     setResultOpen(false);
     render();
@@ -823,6 +980,10 @@
     finally { button.disabled = false; }
   });
   overflowToggle.addEventListener('click', () => setOverflowOpen(overflowActions.hidden));
+  finishAction.addEventListener('click', openFinish);
+  finishCancel.addEventListener('click', cancelFinish);
+  finishConfirm.addEventListener('click', confirmFinish);
+  finishDialog.addEventListener('cancel', event => { event.preventDefault(); cancelFinish(); });
   find('[data-search]').addEventListener('click', () => {
     const button = nativeButton();
     if (!button) return;
@@ -892,6 +1053,14 @@
     finally { submit.disabled = false; }
   });
   window.addEventListener('keydown', event => {
+    if (finishDialog.open) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        cancelFinish();
+      }
+      return;
+    }
     if (annotation) {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -997,6 +1166,7 @@
     language = normalizeLanguage(value);
     host.lang = language;
     translateMarkup(root, language);
+    if (finishDialog.open) renderFinishDialog();
     setResultOpen(!form.hidden);
     for (const button of verdictButtons) button.textContent = t(button.dataset.verdict);
     const button = find('[data-capture]');

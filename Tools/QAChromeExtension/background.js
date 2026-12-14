@@ -55,7 +55,8 @@ async function load(id) {
 
 function summarize(run) {
   const item = current(run);
-  return { id: run.id, workbook: run.workbook, saved: run.results.length, total: run.cases.length,
+  return { id: run.id, workbook: run.workbook, saved: run.endedEarly?.saved ?? run.results.length, total: run.cases.length,
+    ...(run.endedEarly && { endedEarly: true }),
     ...(run.workbookId && { workbookId: run.workbookId }),
     activeCaseId: item?.id, activeCaseTitle: item?.title, updatedAt: run.updatedAt ?? run.startedAt };
 }
@@ -258,11 +259,12 @@ function reportData(run, exporting = false) {
     .map(({ id, caseId, step, at, image, review, captureId }) => ({ id, caseId, step, at, image, review, captureKey: captureId ?? at }));
   return {
     id: run.id, workbook: run.workbook, startedAt: run.startedAt,
-    completedAt: run.index === run.cases.length ? run.results.at(-1)?.at : undefined,
+    completedAt: run.endedEarly?.at ?? (run.index === run.cases.length ? run.results.at(-1)?.at : undefined),
+    ...(run.endedEarly && { endedEarly: run.endedEarly, ...(!exporting && { draft: run.draft }) }),
     partial: run.index !== run.cases.length,
     cases: run.cases.map(({ id, title, priority, sheet, row, expected, steps }) => ({ id, title, priority, sheet, row, expected, stepCount: steps.length })),
-    results: run.results.map(({ caseId, status, actual, reason, bugId, environment, project, build, at }) =>
-      ({ caseId, status, actual, reason, bugId, environment, project, build, at })),
+    results: run.results.map(({ caseId, status, actual, reason, bugId, environment, project, build, at, stoppedAtStep, endedEarly }) =>
+      ({ caseId, status, actual, reason, bugId, environment, project, build, at, stoppedAtStep, endedEarly })),
     evidence
   };
 }
@@ -413,6 +415,25 @@ async function handle(message, sender) {
     }
     if (message.type === 'get-evidence') return run?.evidence.find(item => item.id === message.id) ?? null;
     const activeCase = current(run);
+    if (message.type === 'finish-early') {
+      if (!run || run.id !== message.runId) throw new Error('The current run changed. Reopen the QA Runner popup.');
+      // Confirm against the saved snapshot, including updates queued by another Runner surface.
+      if (!activeCase || run.index !== message.index || run.step !== message.step ||
+          run.results.length !== message.saved || run.updatedAt !== message.updatedAt) return publicRun(run);
+      const at = new Date().toISOString();
+      const stoppedAtStep = Math.min(run.step + 1, activeCase.steps.length);
+      const evidence = run.evidence.filter(entry => entry.caseId === activeCase.id && entry.review?.status !== 'excluded').map(entry => entry.id);
+      run.endedEarly = { at, saved: run.results.length };
+      for (const item of run.cases.slice(run.index)) {
+        const stopped = item === activeCase;
+        run.results.push({
+          caseId: item.id, status: 'NOT TESTED', reason: 'Run ended early', endedEarly: true, at,
+          evidence: stopped ? evidence : [], ...(stopped && { stoppedAtStep })
+        });
+      }
+      run.index = run.cases.length;
+      return publish(tab.id, run);
+    }
     if (message.type === 'sync-step') {
       if (!activeCase || run.id !== message.runId || activeCase.id !== message.caseId ||
           run.index !== message.index || run.step !== message.from ||
@@ -489,7 +510,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     exclusive(() => handleReport(message)).then(value => respond({ value }), error => respond({ error: error.message }));
     return true;
   }
-  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'sync-step', 'draft', 'save', 'review-evidence', 'export-evidence', 'export-run', 'get-catalog', 'load-catalog-workbook'].includes(message?.type)) return false;
+  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'sync-step', 'draft', 'save', 'finish-early', 'review-evidence', 'export-evidence', 'export-run', 'get-catalog', 'load-catalog-workbook'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });

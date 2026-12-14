@@ -35,7 +35,13 @@ export function reportStatus(report) {
 export function summaryMarkup(report, action = false, t = identity) {
   const { counts } = reportStatus(report);
   const contexts = [...new Set(report.results.map(result => [result.environment, result.build && `Build ${result.build}`].filter(Boolean).join(' · ')).filter(Boolean))];
-  return `<div class="section-heading"><h2>${escape(t('Summary'))}</h2><strong>${escape(t('{saved} of {total} cases saved', { saved: report.results.length, total: report.cases.length }))}</strong></div>
+  const total = report.cases.length;
+  const saved = report.endedEarly?.saved ?? report.results.length;
+  const summary = report.endedEarly
+    ? t('{total} total · {saved} saved · {untested} marked Not tested', { total, saved, untested: total - saved })
+    : t('{saved} of {total} cases saved', { saved, total });
+  return `<div class="section-heading"><h2>${escape(t('Summary'))}</h2><strong>${escape(summary)}</strong></div>
+    ${report.endedEarly ? '<p><strong>' + escape(t('Ended early')) + '</strong></p>' : ''}
     <p class="muted">${escape(date(report.startedAt))} → ${escape(date(report.completedAt))}</p>
     <div class="metrics">${statuses.map(status => {
       const content = `<b>${counts[status]}</b><span class="badge" data-status="${status}">${escape(t(status))}</span>`;
@@ -54,11 +60,17 @@ export function resultsMarkup(report, t = identity) {
     const label = item.status ? '<span class="badge" data-status="' + escape(item.status) + '">' + escape(t(item.status)) + '</span>' : '—';
     const contents = details.length ? '<details><summary>' + name + '</summary><dl>' +
       details.map(([key, value]) => '<dt>' + escape(t(key)) + '</dt><dd>' + escape(value) + '</dd>').join('') + '</dl></details>' : name;
-    const observation = item.actual || item.reason || '—';
+    const reason = item.endedEarly ? t('Run ended early') : item.reason;
+    const observation = item.actual || reason || '—';
+    const stop = item.stoppedAtStep && t('Stopped at step {step}/{total}', { step: item.stoppedAtStep, total: item.stepCount ?? item.steps?.length });
+    const draft = report.draft;
+    const notes = stop && draft && [!draft.actualFromExpected && draft.actual?.trim(), draft.reason?.trim()].filter(Boolean);
+    const stopped = stop ? '<div class="observation muted">' + escape(stop) + '</div>' : '';
+    const draftNotes = notes?.length ? '<div class="observation muted">' + escape(t('Draft') + ' · ' + notes.join('\n')) + '</div>' : '';
     const bug = item.bugId ? '<small>' + escape(t('Bug {id}', { id: item.bugId })) + '</small>' : '';
     return '<tr data-result-status="' + escape(item.status) + '" data-result-search="' +
-      escape([item.id, item.title, item.actual, item.reason, item.bugId].filter(Boolean).join(' ').toLowerCase()) +
-      '"><td>' + contents + '</td><td>' + label + '</td><td><div class="observation">' + escape(observation) + '</div>' + bug + '</td></tr>';
+      escape([item.id, item.title, item.actual, reason, item.bugId].filter(Boolean).join(' ').toLowerCase()) +
+      '"><td>' + contents + '</td><td>' + label + '</td><td><div class="observation">' + escape(observation) + '</div>' + stopped + draftNotes + bug + '</td></tr>';
   });
   return '<div class="table-wrap" tabindex="0" role="region" aria-label="' + escape(t('Test Results')) +
     '"><table><thead><tr><th scope="col">' + escape(t('Test case')) + '</th><th scope="col">' + escape(t('Status')) +

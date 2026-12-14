@@ -201,15 +201,17 @@ function showHome() {
   get('runner-footer').hidden = importing || page === 'library';
   get('active-label').hidden = !active && !restore;
   get('active-label').textContent = t(active ? 'Active run' : 'Saved run');
-  get('home-title').textContent = complete ? t('Run complete') : active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
+  get('home-title').textContent = complete ? t(run.endedEarly ? 'Ended early' : 'Run complete') : active ? active.title || active.id : restore ? restore.activeCaseTitle || restore.activeCaseId : t('From workbook to test run');
   get('home-detail').textContent = complete ? run.workbook : active ? active.id : restore ? [restore.activeCaseId, restore.workbook].filter(Boolean).join(' · ') : t('Import an Excel workbook or choose a saved one. Select your test cases, then run them on the 360 Plus site.');
   get('home-progress').hidden = !active && !restore && !complete;
   if (active || restore || complete) {
     const total = active || complete ? run.cases.length : restore.total;
-    const saved = active || complete ? run.results.length : restore.saved;
+    const saved = active || complete ? (run.endedEarly?.saved ?? run.results.length) : restore.saved;
     get('run-progress').max = total;
     get('run-progress').value = saved;
-    get('saved-count').textContent = savedCount(saved, total);
+    get('saved-count').textContent = run?.endedEarly
+      ? t('{total} total · {saved} saved · {untested} marked Not tested', { total, saved, untested: total - saved })
+      : savedCount(saved, total);
   }
   const continueButton = get('continue');
   get('open-report').hidden = !run || !run.results.length;
@@ -323,7 +325,7 @@ function showResults() {
     line.className = 'result';
     const context = result.environment ? t('Environment: {environment}', { environment: result.environment }) : result.project && t('Project: {project}', { project: result.project });
     line.textContent = [result.caseId, t(result.status), context,
-      result.build && t('Build: {build}', { build: result.build }), result.actual, result.reason,
+      result.build && t('Build: {build}', { build: result.build }), result.actual, result.endedEarly ? t('Run ended early') : result.reason,
       result.bugId && t('Bug {id}', { id: result.bugId })].filter(Boolean).join(' · ');
     return line;
   });
@@ -347,7 +349,7 @@ function showRun() {
 function renderRunResults() {
   if (!run || page !== 'results') return;
   const complete = completedRun();
-  const report = { ...run, completedAt: complete ? run.results.at(-1)?.at : undefined };
+  const report = { ...run, completedAt: run.endedEarly?.at ?? (complete ? run.results.at(-1)?.at : undefined) };
   get('run-results-title').textContent = t(complete ? 'Test Results' : 'Results in progress');
   get('run-results-workbook').textContent = run.workbook;
   get('inline-download').disabled = !complete;
@@ -415,7 +417,7 @@ function showLibrary() {
         const row = document.createElement('div');
         row.className = 'history-run result';
         const description = document.createElement('p');
-        description.textContent = [savedCount(item.saved, item.total), item.activeCaseId ?? t('Completed')].join(' · ');
+        description.textContent = [savedCount(item.saved, item.total), item.activeCaseId ?? t(item.endedEarly ? 'Ended early' : 'Completed')].join(' · ');
         const runActions = document.createElement('div');
         runActions.className = 'review-actions';
         if (item.activeCaseId && onQaSite) {
