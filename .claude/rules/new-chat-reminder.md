@@ -19,3 +19,11 @@
 - Suggest a new chat for a small follow-up question on the same topic (reload cost is not worth it).
 
 Related: [[token-optimization]], [[settings-probe-restore]]. Origin: user request 2026-12-02.
+
+## QA Runner coordination: after the new-chat suggestion, the session ENDS (Vu 2026-12-14)
+**Trigger:** the QA Runner coordinator chat (Codex a1..a5 / agy / Sonnet helper runs) has written the line `Gợi ý: nên mở chat mới (...)`.
+- That chat does not continue the work and does not hand it to a nested chat (no `start_session`, no `hand_off_to_session`, no linked/forked session, no loop or scheduled wake-up). Vu opens the new chat himself.
+- Steps in that chat, then stop: (1) let the runs that are already going finish (wait with the background `runner_wait` or a `run.log` end check, no new launches); (2) process the finished results (merge, full test suite, commit + push); (3) write the checkpoint in `knowledge/session-state/` (state, the finished-run dirs still unmerged, the failed ports, next actions), commit + push; (4) final answer = result, what was merged, and the one line: `Chat mới nói: "đọc checkpoint mới nhất rồi làm tiếp điều phối QA Runner".` Then end the turn; no further tool calls, no new runs.
+- Say "checkpoint: chưa" in the suggestion only while runs are still going; the checkpoint is written when they finish, and that is the last action of the chat.
+- The new chat reads the latest `QA_RUNNER_CHECKPOINT_*` and resumes; it also checks `list_sessions` first so two coordinators never run at once.
+Related: [[handoff-on-long-chat]].
