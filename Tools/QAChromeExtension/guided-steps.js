@@ -1015,7 +1015,8 @@
     ['Open the Site dropdown.', subsiteGridControl('[data-testid="create-subsite-select-siteid"]')],
     ['Open Items per page.', subsiteGridControl('[data-testid="paginator-page-size-trigger"]')],
     ['Navigate to first page.', subsiteGridControl('[data-testid="paginator-first"]')],
-    ['Navigate to last page.', subsiteGridControl('[data-testid="paginator-last"]')]
+    ['Navigate to last page.', subsiteGridControl('[data-testid="paginator-last"]')],
+    ['Navigate beyond page 1.', subsiteGridControl('button[data-testid="paginator-next"]')]
   ]);
 
   // Team Grid targets probed on QA (findings.md); scoped to TEAM-AUTO-* cases.
