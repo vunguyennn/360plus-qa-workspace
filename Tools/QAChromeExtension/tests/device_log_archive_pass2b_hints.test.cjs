@@ -72,7 +72,6 @@ test('unreachable and compound device steps stay manual', () => {
   const { forStep } = loadGuidedSteps();
   for (const text of [
     'Click the device "Vu CP00 iPhone 16 Pro".',
-    'Click the row action button (more_vert) on the first row.',
     'Click the filter button, then click the "Archived" chip in the Status group.',
     'Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.',
     'Open both files and find the first data row.'

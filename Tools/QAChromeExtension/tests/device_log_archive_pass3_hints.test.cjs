@@ -37,7 +37,6 @@ test('probed filter controls resolve only on a device log route when visible', (
 });
 test('unreachable and manual actions remain without a hint', () => {
   for (const instruction of [
-    'Click the row action button (more_vert) on the first row.',
     'Click "Clear" in the Date Range group.', 'Click "Restore" in the dialog.',
     'Hover over the header checkbox of the grid.',
     'Click the row action button (more_vert) on the first row, then click "Archive".',

@@ -455,6 +455,18 @@
     ['Click the "Outgoing" chip in the Direction group.', dlaLogControl('button[role="option"]', { exactName: 'Outgoing' })],
     ...['Click the "Items per page" selector.', 'Click the "Items per page" selector again.'].map(text => [text, dlaLogControl('mat-select')])
   ]);
+  // Device Log Archive full-screen probe: single controls only.
+  const dlaFsSteps = new Map([
+    ...['Click the device "00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset" in the Devices list.', 'Click the device "00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset".'].map(text => [text, {
+      path: '/aware/manage/devices', visibleOnly: true, targets: [{ selector: 'tbody tr', name: /00 Vu Web Plus Project 02\/03\/23 &_Vu Target 2_Vu Fixed Asset(?! - (?:Archived|Deleted))/, requireUnique: true }]
+    }]),
+    ...['Click the row action button (more_vert, "Device logs action menu") on the first row.', 'Click the row action button (more_vert) on the first row.'].map(text => [text,
+      dlaLogControl('button[data-testid="controls-device-logs-open-menu-button"]', { rowIndex: 0 })]),
+    ['Click the "+" (Add) button.', { path: '/aware/workspace-settings/security-roles', visibleOnly: true,
+      targets: [{ selector: 'button[data-testid="permission-roles-security-roles-btn-add-trigger"]' }] }],
+    ['Click the team "New SVTeam".', { path: '/aware/manage/teams', visibleOnly: true,
+      targets: [{ selector: 'tr[data-testid="manage-teams-list-row"]', name: /\bNew SVTeam\b/, requireUnique: true }] }]
+  ]);
   // Device Log Archive R5.0 deep pass: further controls observed in findings.md (single control, route scoped).
   const dlaDeepNav = (selector, outside) => ({ visibleOnly: true, targets: [{ selector, within: awarePath, outside }] });
   const dlaDeepSteps = new Map([
@@ -1569,6 +1581,8 @@
     if (anzctcIconFsStep) return anzctcIconFsStep;
     const kmlStep = item?.id?.startsWith('TC-KML-') && kmlNetworkLinksSteps.get(instruction);
     if (kmlStep) return kmlStep;
+    const dlaFsStep = item?.id?.startsWith('TC-DLA-') && dlaFsSteps.get(instruction);
+    if (dlaFsStep) return dlaFsStep;
     const deviceLogArchiveR50Step = item?.id?.startsWith('TC-DLA-') && deviceLogArchiveR50Steps.get(instruction);
     if (deviceLogArchiveR50Step) return deviceLogArchiveR50Step;
     const deviceLogArchiveDeepStep = item?.id?.startsWith('TC-DLA-') && dlaDeepSteps.get(instruction);

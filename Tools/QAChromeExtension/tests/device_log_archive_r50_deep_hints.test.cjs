@@ -75,13 +75,10 @@ test('manual, compound, unreachable and judging steps keep no hint of their own'
   const targetOf = text => forStep({ id: 'TC-DLA-001', steps: [text] }, 0)?.targets?.[0]?.selector;
   const specific = /data-testid|aria-label|device-logs|mat-select/;
   for (const text of [
-    'Click the row action button (more_vert) on the first row.',
     'Click the Undo control on the toast before it closes.',
     'Click "Settings" in the application navigation.',
-    'Click the "+" (Add) button.',
     'Click the header "Created".',
     'Click the header "Description".',
-    'Click the device "00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset" in the Devices list.',
     'Click the device "Vu CP00 iPhone 16 Pro".',
     'Click "Reports" in the application navigation, then click "Logs".',
     'Click the calendar icon of the Date Range field, then click the day 2026/11/04 as start date and click it again as end date.',

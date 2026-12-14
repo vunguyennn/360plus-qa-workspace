@@ -11,12 +11,9 @@ const hint = text => forStep({ id: 'TC-DLA-001', steps: [text] }, 0);
 
 // Steps analysed in the pass 3 deep review: compound, record-specific, NOT REACHABLE or settings steps must stay manual.
 const manual = [
-  'Click the device "00 Vu Web Plus Project 02/03/23 &_Vu Target 2_Vu Fixed Asset" in the Devices list.',
   'Click the device "Vu CP00 iPhone 16 Pro".',
   'Click "Settings" in the application navigation.',
-  'Click the "+" (Add) button.',
   'Click the Undo control on the toast before it closes.',
-  'Click the row action button (more_vert) on the first row.',
   'Click the header "Created".',
   'Click the header "Description".',
   'Click the filter button, then click the "Archived" chip in the Status group.',
