@@ -1533,11 +1533,23 @@
     ['Open the "New Device" menu.', { visibleOnly: true, targets: [{ selector: '[data-testid="aware-device-list-create-device-menu-button"]', within: /^\/aware\/(?:manage\/devices|(?:sites\/site|teams\/team|subsites\/subsite|projects\/project)\/\d+\/devices)\/?$/ }] }]
   ]);
 
+  const broadcastTemplatesFsControl = (path, selector, extra = {}) => ({
+    path, visibleOnly: true, targets: [{ selector, ...extra }]
+  });
+  const broadcastTemplatesFsSteps = new Map([
+    ['Open "Show/Hide Columns".', broadcastTemplatesFsControl('/aware/workspace-settings/templates/broadcasts', '[data-testid="menu-columns-open-button"]')],
+    ['Click the Show/Hide Columns icon', broadcastTemplatesFsControl('/aware/workspace-settings/templates/broadcasts', '[data-testid="menu-columns-open-button"]')],
+    ['Click the "Broadcasts" tab again.', broadcastTemplatesFsControl('/aware/workspace-settings/templates', '[data-testid="workspace-settings-templates-broadcasts-link"]')],
+    ['Click "Quick Actions" on the first row', broadcastTemplatesFsControl('/aware/workspace-settings/templates/broadcasts', '[data-testid="broadcast-list-quick-actions-button"]', { rowIndex: 0 })]
+  ]);
+
   function forStep(item, index) {
     const instruction = normalize(item?.steps?.[index]);
     const entry = item?.guidance?.[index];
     const configured = entry && configuredStep(entry);
     if (configured && instruction === normalize(entry.instruction)) return configured;
+    const broadcastTemplatesFsStep = item?.id?.startsWith('TC-BTPL-') && broadcastTemplatesFsSteps.get(instruction);
+    if (broadcastTemplatesFsStep) return broadcastTemplatesFsStep;
     const wsGeneralDevicesPass2Step = item?.id?.startsWith('TC-DEVSET-') && wsGeneralDevicesPass2Steps.get(instruction);
     if (wsGeneralDevicesPass2Step) return wsGeneralDevicesPass2Step;
     const anzctcIconStep = item?.id?.startsWith('ANZCTC-ICONS-AUTO-') && anzctcIconSteps.get(instruction);

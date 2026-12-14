@@ -68,8 +68,6 @@ test('probed event template selector resolves only on the event list when presen
 test('unprobed template-list and questionnaire controls remain manual', () => {
   const { forStep } = loadGuidedSteps();
   for (const [id, text] of [
-    ['TC-BTPL-216', 'Open "Show/Hide Columns".'],
-    ['TC-BTPL-373', 'Click the Show/Hide Columns icon'],
     ['TC-BTPL-189', 'Click "Cancel" to leave the Event wizard.'],
     ['TC-BTPL-027', 'Click "Cancel" in the confirmation dialog.'],
     ['TC-BTPL-006', 'Click the selection checkbox for "AI_QA_TEST_TPL_20261112_Selected".']
