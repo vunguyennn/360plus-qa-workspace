@@ -14,7 +14,7 @@ Supersedes S for state. Batch: 3 Codex + 2 Sonnet P1 full-screen probes, agy P2 
 - A stray row-menu click on a4 opened Manage User in a second tab (closed, no edit).
 
 ## Environment
-Chrome 9231, 9233-9236 up, one tab each (9233 on the identity consent page, needs Vu). 9232 not used. Residue: none new (Scope device ticked but never applied; list search cleared; Grid/List restored).
+ALL STOPPED at Vu request (22:40): helper Chrome 9231, 9233-9236 closed (9232 never used), no codex/agy/Sonnet runs active. Relaunch: chrome.exe --remote-debugging-port=<p> --remote-allow-origins=* --user-data-dir=F:\Claude_codex_work\chrome_profile[_a2|_a3|_a4|_a5] (9231=chrome_profile, 9233=a2, 9234=a3, 9235=a4, 9236=a5) with start URL https://qaweb360plus.360awareqa.com/aware/workspace-settings, wait ~35 s, then chrome_one_tab.mjs <port>; 9233 needs Vu to sign in/consent first. Residue: none new (Scope device ticked but never applied; list search cleared; Grid/List restored).
 
 ## Next (if Vu wants)
 Manage Devices rerun after sign-in at 9233; ENCKEY rerun with addendum; Encryption Key (second workbook: Workspace_Settings_General_Encryption_Key_Test_Cases, inventory in _inv) not probed; real-page check of Team Test and Overview hints.
