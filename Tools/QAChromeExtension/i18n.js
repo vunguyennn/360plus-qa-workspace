@@ -238,6 +238,7 @@
     'Open the signed-in 360 Plus QA tab first.': 'Hãy mở tab 360 Plus QA đã đăng nhập trước.',
     'Reload the QA tab and try again.': 'Tải lại tab QA rồi thử lại.',
     'Result panel is unavailable on this page.': 'Bảng kết quả không khả dụng trên trang này.',
+    'Result panel height': 'Chiều cao bảng kết quả',
     'Exit fullscreen, then try again.': 'Thoát toàn màn hình, rồi thử lại.',
     'The QA Runner controls are unavailable on this page.': 'Trang này không hiển thị được các nút của QA Runner.',
     'Could not save the language preference. Try again.': 'Không lưu được ngôn ngữ đã chọn. Hãy thử lại.',

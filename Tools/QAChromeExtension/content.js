@@ -5,7 +5,7 @@
   let catalog;
   const t = (message, fields) => translate(language, message, fields);
   const host = document.createElement('div');
-  host.style.cssText = 'all:initial;display:none;flex:none;min-width:0;pointer-events:none';
+  host.style.cssText = 'all:initial;display:none;flex:none;min-width:0;width:100%;pointer-events:none';
   const root = host.attachShadow({ mode: 'open' });
   const styles = document.createElement('style');
   styles.textContent = `
@@ -23,11 +23,9 @@
     }
     * { box-sizing:border-box; } [hidden] { display:none !important; }
     .strip { position:fixed; z-index:900; top:var(--strip-top); left:var(--strip-left); width:var(--strip-width); height:var(--strip-height); display:flex; align-items:center; gap:10px; padding:2px 7px; border:1px solid var(--line); border-radius:8px; background:linear-gradient(135deg,var(--soft),var(--ice)); pointer-events:auto; }
-    .docked { display:grid; gap:4px; width:min(100%,1140px); margin-inline:auto; padding:4px clamp(6px,2vw,12px); }
-    .docked .strip { position:relative; z-index:1; inset:auto; width:100%; height:auto; min-height:58px; }
-    .docked.completed .strip { min-height:36px; }
+    .docked { display:grid; width:min(100%,1140px); margin-inline:auto; padding:var(--panel-offset,4px) clamp(6px,2vw,12px) 4px; }
     .in-rule-dialog .strip { position:relative; inset:auto; width:auto; min-height:54px; height:auto; margin:8px 8px 0; }
-    .qa-root:not(.docked) .panel, .in-rule-dialog .panel { display:none; }
+    .qa-root:not(.docked) :is(.panel,.result-resize), .in-rule-dialog :is(.panel,.result-resize), .panel[hidden] + .result-resize { display:none; }
     .identity { display:grid; flex:none; padding-inline-end:9px; border-inline-end:1px solid var(--line); line-height:1.2; }
     .step-copy { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; column-gap:6px; flex:1; min-width:0; line-height:1.2; }
     .counter { color:var(--muted); font-size:11px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -87,7 +85,8 @@
     }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .panel {
-      container-type:inline-size; min-width:0; width:100%; max-height:52dvh;
+      container-type:inline-size; min-width:0; width:100%; height:var(--result-height,auto);
+      max-height:var(--result-height,52dvh);
       margin:0; overflow:auto; padding:12px clamp(8px,2vw,14px); border:1px solid var(--line);
       border-radius:10px; background:var(--paper); pointer-events:auto;
     }
@@ -121,7 +120,9 @@
     .qa-root.completed :is(.identity,.work,.foot,[data-back],[data-next],[data-step-count],[data-panel-case]), .qa-root:not(.completed) [data-completion] { display:none; }
     .completed .bar-step { grid-column:1 / -1; font-size:17px; line-height:18px; }
     .completed .bar-title { grid-column:1 / -1; font-size:13px; line-height:14px; }
-    .completed .panel { max-height:45dvh; }
+    .completed .panel { max-height:var(--result-height,45dvh); }
+    .result-resize { display:grid; place-items:center; min-height:16px; color:var(--accent); cursor:ns-resize; touch-action:none; pointer-events:auto; }
+    .result-resize::after { content:""; width:36px; height:4px; border-radius:4px; background:currentColor; }
     .completed .panel h2 { font-size:17px; }
     .completed [data-result] { font-size:13px; }
     .qa-root:not(.completed) [data-early-results] { display:none; }
@@ -214,6 +215,7 @@
         </table>
       </section>
     </form>
+    <div class="result-resize" role="slider" tabindex="0" aria-orientation="vertical" aria-controls="qa-horizontal-result" data-i18n-aria-label="Result panel height"></div>
     <dialog class="finish-dialog" aria-labelledby="qa-finish-title" aria-describedby="qa-finish-description">
       <h2 id="qa-finish-title" data-i18n="Finish this run early?"></h2>
       <p data-finish-position></p>
@@ -252,6 +254,7 @@
   const guideRing = guideRoot.querySelector('.ring');
   const guideArrow = guideRoot.querySelector('.arrow');
   const form = find('form');
+  const resultResize = find('.result-resize');
   const overflow = find('.strip-overflow');
   const overflowToggle = find('[data-overflow-toggle]');
   const overflowActions = find('#qa-strip-actions');
@@ -472,6 +475,72 @@
     }
     return null;
   }
+  let headerDock;
+  let rejectedHeader;
+  function releaseHeaderDock() {
+    if (!headerDock) return;
+    for (const { element, minHeight, priority, expanded } of headerDock.ancestors) {
+      if (!expanded) continue;
+      if (minHeight) element.style.setProperty('min-height', minHeight, priority);
+      else element.style.removeProperty('min-height');
+    }
+    headerDock = undefined;
+    if (host.parentElement !== document.documentElement) document.documentElement.append(host);
+  }
+  function headerSlot(anchor, workspace, available) {
+    const toolbar = anchor.closest('ts-primary-toolbar');
+    const fullWidth = toolbar?.clientWidth * .6;
+    for (let row = anchor; toolbar && row !== toolbar; row = row.parentElement) {
+      const navigation = row.nextElementSibling;
+      if (!navigation?.querySelector('a, button, [role="button"], [role="tab"]')) continue;
+      const before = row.getBoundingClientRect();
+      const after = navigation.getBoundingClientRect();
+      if (!after.height || Math.min(before.width, after.width) < fullWidth ||
+          after.top < before.bottom - 1 || after.top > before.bottom + 24) continue;
+      const ancestors = [];
+      for (let element = row.parentElement; ; element = element.parentElement) {
+        const bounds = element.getBoundingClientRect();
+        ancestors.push({
+          element, height: bounds.height, cssHeight: parseFloat(getComputedStyle(element).height),
+          minHeight: element.style.getPropertyValue('min-height'), priority: element.style.getPropertyPriority('min-height')
+        });
+        if (element === toolbar) break;
+      }
+      return { anchor, row, navigation, workspace, ancestors, available };
+    }
+    return null;
+  }
+  function placeResults(anchor, workspace, available, stripBottom) {
+    if (rejectedHeader !== anchor) {
+      if (!headerDock) {
+        headerDock = headerSlot(anchor, workspace, available);
+        if (headerDock) headerDock.navigation.before(host);
+      }
+      if (headerDock) {
+        const { row, navigation, ancestors } = headerDock;
+        const rowBottom = row.getBoundingClientRect().bottom;
+        frame.style.setProperty('--panel-offset', `${Math.max(4, stripBottom + 4 - rowBottom)}px`);
+        const slotHeight = host.getBoundingClientRect().height;
+        for (const ancestor of ancestors) {
+          const { element, height, cssHeight } = ancestor;
+          // An explicitly sized Angular toolbar may need room for its new in-flow child.
+          if (Number.isFinite(cssHeight) && (ancestor.expanded || element.getBoundingClientRect().height < height + slotHeight - 1)) {
+            element.style.setProperty('min-height', `${cssHeight + slotHeight}px`, 'important');
+            ancestor.expanded = true;
+          }
+        }
+        const region = host.getBoundingClientRect();
+        const ribbon = navigation.getBoundingClientRect();
+        if (region.top >= rowBottom - 1 && Math.abs(find('.strip').getBoundingClientRect().bottom - stripBottom) <= 1 &&
+            form.getBoundingClientRect().top >= stripBottom + 3 &&
+            ribbon.top >= region.bottom - 1 && workspace.getBoundingClientRect().top >= ribbon.bottom - 1) return;
+        releaseHeaderDock();
+      }
+      rejectedHeader = anchor;
+    }
+    frame.style.removeProperty('--panel-offset');
+    if (host.nextElementSibling !== workspace) workspace.before(host);
+  }
   function layout() {
     catalog?.render(run, nativeSearch || Boolean(capture || annotation) || inFullscreen());
     const show = hasRunnerContext() && !nativeSearch && !capture && !annotation && !inFullscreen();
@@ -485,6 +554,7 @@
     resultButton.hidden = Boolean(ruleDialog);
     find('[data-search]').hidden = Boolean(ruleDialog);
     if (ruleDialog) {
+      releaseHeaderDock();
       frame.classList.remove('docked');
       if (host.parentElement !== ruleDialog) ruleDialog.prepend(host);
       frame.classList.toggle('compact', ruleDialog.clientWidth < 580);
@@ -493,27 +563,20 @@
       return;
     }
     const anchor = searchAnchor();
-    const rect = anchor?.getBoundingClientRect();
-    const available = rect && rect.height >= 18 && rect.height <= 75 && rect.width >= 250 &&
-      rect.width <= innerWidth * .9 && rect.top >= 0 && rect.top <= 100 ? stripBounds(anchor, rect) : null;
     const workspace = workspaceSlot(anchor);
+    const docked = Boolean(anchor && workspace && !form.hidden);
+    if (!docked || (headerDock && (headerDock.anchor !== anchor || headerDock.workspace !== workspace))) releaseHeaderDock();
+    if (!docked) rejectedHeader = undefined;
+    const rect = anchor?.getBoundingClientRect();
+    const available = headerDock?.available ?? (rect && rect.height >= 18 && rect.height <= 75 && rect.width >= 160 &&
+      rect.width <= innerWidth * .9 && rect.top >= 0 && rect.top <= 100 ? stripBounds(anchor, rect) : null);
     resultButton.disabled = !workspace;
     resultButton.title = workspace ? '' : t('Result panel is unavailable on this page.');
-    const docked = Boolean(workspace && (!form.hidden || !available));
-    frame.classList.toggle('docked', docked);
-    if (docked) {
-      if (host.nextElementSibling !== workspace) workspace.before(host);
-      frame.classList.toggle('compact', workspace.parentElement.clientWidth < 445);
-      host.style.display = 'block';
-      updateGuide();
-      return;
-    }
-    if (!available) { hideRunner(); return; }
+    if (!available || available.width < 180) { hideRunner(); return; }
     const finished = completed();
     const width = Math.min(available.width, Math.max(rect.width, finished ? 530 : 760));
     const center = rect.left + rect.width / 2;
     const left = Math.max(available.left, Math.min(center - width / 2, available.left + available.width - width));
-    if (host.parentElement !== document.documentElement) document.documentElement.append(host);
     const height = Math.max(rect.height, finished ? 36 : 58);
     const top = Math.max(0, rect.top + (rect.height - height) / 2);
     frame.style.setProperty('--strip-left', `${left}px`);
@@ -521,10 +584,17 @@
     frame.style.setProperty('--strip-width', `${width}px`);
     frame.style.setProperty('--strip-height', `${height}px`);
     frame.classList.toggle('compact', width < 445);
+    frame.classList.toggle('docked', docked);
     host.style.display = 'block';
+    if (docked) {
+      applyResultHeight();
+      placeResults(anchor, workspace, available, top + height);
+      updateResizeValue();
+    } else if (host.parentElement !== document.documentElement) document.documentElement.append(host);
     updateGuide();
   }
   function hideRunner() {
+    releaseHeaderDock();
     finishDialog.close();
     setOverflowOpen(false);
     host.style.display = 'none';
@@ -819,6 +889,29 @@
     button.setAttribute('aria-expanded', String(open));
     button.textContent = t(completed() ? (open ? 'Hide results' : 'View results') : 'Result');
   }
+  let resultHeight;
+  let resultDrag;
+  function resultHeightLimits() {
+    const max = Math.max(48, Math.floor(innerHeight * .56));
+    return { min: Math.min(80, max), max };
+  }
+  function applyResultHeight() {
+    if (resultHeight === undefined) return;
+    const { min, max } = resultHeightLimits();
+    form.style.setProperty('--result-height', `${Math.max(min, Math.min(max, resultHeight))}px`);
+  }
+  function updateResizeValue() {
+    const { min, max } = resultHeightLimits();
+    const height = Math.round(form.getBoundingClientRect().height);
+    resultResize.setAttribute('aria-valuemin', Math.min(min, height));
+    resultResize.setAttribute('aria-valuemax', max);
+    resultResize.setAttribute('aria-valuenow', height);
+  }
+  function resizeResult(height) {
+    const { min, max } = resultHeightLimits();
+    resultHeight = Math.round(Math.max(min, Math.min(max, height)));
+    layout();
+  }
   function setOverflowOpen(open) {
     if (overflowActions.hidden === !open) return;
     overflowActions.hidden = !open;
@@ -983,6 +1076,25 @@
   });
   find('[data-result]').addEventListener('click', () => { if (form.hidden) { setResultOpen(true); render(); focusResult(); } else closeResult(); });
   find('[data-close]').addEventListener('click', closeResult);
+  resultResize.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    resultDrag = { pointer: event.pointerId, y: event.clientY, height: form.getBoundingClientRect().height };
+    resultResize.setPointerCapture(event.pointerId);
+    resultResize.focus({ preventScroll: true });
+  });
+  resultResize.addEventListener('pointermove', event => {
+    if (event.pointerId === resultDrag?.pointer) resizeResult(resultDrag.height + event.clientY - resultDrag.y);
+  });
+  resultResize.addEventListener('lostpointercapture', () => { resultDrag = undefined; });
+  resultResize.addEventListener('keydown', event => {
+    const height = form.getBoundingClientRect().height;
+    const { min, max } = resultHeightLimits();
+    const sizes = { ArrowUp: height + 24, ArrowDown: height - 24, Home: min, End: max };
+    if (!Object.hasOwn(sizes, event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    resizeResult(sizes[event.key]);
+  });
   find('[data-open-report]').addEventListener('click', async event => {
     const button = event.currentTarget;
     const feedback = find('[data-report-error]');
@@ -1147,6 +1259,9 @@
   });
   observer.observe(document.documentElement, { childList: true, characterData: true, subtree: true, attributes: true,
     attributeFilter: ['aria-selected', 'aria-expanded', 'aria-hidden', 'aria-disabled', 'disabled', 'hidden'] });
+  new ResizeObserver(() => {
+    if (headerDock && !form.hidden) layout();
+  }).observe(form);
   function scheduleGuide() {
     if (guideFrame || !guidanceEnabled || !current()) return;
     guideFrame = requestAnimationFrame(() => {
@@ -1162,7 +1277,11 @@
   }, true);
   document.addEventListener('change', scheduleGuide);
   document.addEventListener('input', scheduleGuide);
-  window.addEventListener('resize', layout);
+  window.addEventListener('resize', () => {
+    releaseHeaderDock();
+    rejectedHeader = undefined;
+    layout();
+  });
   function cancelAnnotationOnViewChange() {
     if (!annotation) return;
     closeAnnotation();

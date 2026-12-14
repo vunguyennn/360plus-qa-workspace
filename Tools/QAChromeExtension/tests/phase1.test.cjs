@@ -1298,7 +1298,7 @@ test('continuing from the popup dismisses Smart Search and restores the current 
   assert.deepEqual(focused, ['result', 'next']);
 });
 
-test('the result shelf moves into the workspace layout and keeps a docked strip on narrow pages', () => {
+test('the result shelf falls back to an in-flow workspace slot while the strip keeps its header coordinates', () => {
   const content = source('content.js');
   const start = content.indexOf('  function workspaceSlot(');
   const end = content.indexOf('  function hideRunner()', start);
@@ -1321,9 +1321,11 @@ test('the result shelf moves into the workspace layout and keeps a docked strip 
   } };
   const toolbar = { parentElement: shell, nextElementSibling: workspace };
   const classes = new Map();
-  const frame = { style: { setProperty() {} }, classList: { toggle: (key, value) => classes.set(key, value) } };
+  const properties = new Map();
+  const frame = { style: { setProperty: (key, value) => properties.set(key, value), removeProperty: key => properties.delete(key) },
+    classList: { toggle: (key, value) => classes.set(key, value) } };
   const rect = { top: 8, left: 290, width: 500, height: 44 };
-  const anchor = { closest: () => toolbar, getBoundingClientRect: () => rect };
+  const anchor = { parentElement: toolbar, closest: () => toolbar, getBoundingClientRect: () => rect };
   const form = { hidden: false };
   const layout = vm.runInNewContext(`${content.slice(start, end)}\nlayout`, {
     run: {}, catalog: null, nativeSearch: false, capture: null, annotation: null, ruleDialog: undefined,
@@ -1331,7 +1333,8 @@ test('the result shelf moves into the workspace layout and keeps a docked strip 
     guidedSteps: { isPilot: () => false, forStep: () => undefined }, frame, form, host,
     t: label => label, getComputedStyle: node => node === workspace ? { position: workspacePosition } : { display: 'flex', flexDirection: 'column' },
     find: () => ({}), searchAnchor: () => anchor, innerWidth: 1440, document: { documentElement: root, body },
-    completed: () => finished, stripBounds: () => ({ left: 180, width: 900 }), updateGuide() {}
+    completed: () => finished, stripBounds: () => ({ left: 180, width: 900 }), updateGuide() {},
+    applyResultHeight() {}, updateResizeValue() {}
   });
   for (const complete of [false, true]) {
     finished = complete;
@@ -1339,22 +1342,54 @@ test('the result shelf moves into the workspace layout and keeps a docked strip 
     assert.equal(host.parentElement, shell);
     assert.equal(host.nextElementSibling, workspace);
     assert.equal(classes.get('docked'), true);
+    assert.equal(properties.get('--strip-top'), complete ? '8px' : '1px');
   }
   assert.equal(mounts, 1);
   form.hidden = true;
   layout();
   assert.equal(host.parentElement, root);
   assert.equal(classes.get('docked'), false);
-  rect.width = 150;
-  shell.clientWidth = 375;
-  layout();
-  assert.equal(host.parentElement, shell);
-  assert.equal(classes.get('docked'), true);
-  assert.equal(classes.get('compact'), true);
   workspacePosition = 'fixed';
   rect.width = 500;
   form.hidden = false;
   layout();
   assert.equal(host.parentElement, root);
   assert.equal(classes.get('docked'), false);
+});
+
+test('result height follows the drag handle and stays within viewport limits', () => {
+  const content = source('content.js');
+  const start = content.indexOf('  let resultHeight;');
+  const end = content.indexOf('  function setOverflowOpen(', start);
+  const properties = new Map();
+  const attributes = new Map();
+  const events = new Map();
+  const form = { style: { setProperty: (key, value) => properties.set(key, value) },
+    getBoundingClientRect: () => ({ height: parseFloat(properties.get('--result-height')) }) };
+  const context = { innerHeight: 800, form, resultResize: {
+    setAttribute: (key, value) => attributes.set(key, value),
+    addEventListener: (type, action) => events.set(type, action),
+    setPointerCapture: pointerId => assert.equal(pointerId, 1), focus() {}
+  } };
+  const eventsStart = content.indexOf("  resultResize.addEventListener('pointerdown'");
+  const eventsEnd = content.indexOf("  find('[data-open-report]')", eventsStart);
+  const resize = vm.runInNewContext(`${content.slice(start, end)}\n${content.slice(eventsStart, eventsEnd)}
+    function layout() { applyResultHeight(); updateResizeValue(); }\n({ resizeResult, layout })`, context);
+  resize.resizeResult(360);
+  assert.equal(properties.get('--result-height'), '360px');
+  assert.equal(attributes.get('aria-valuenow'), 360);
+  context.innerHeight = 500;
+  resize.layout();
+  assert.equal(properties.get('--result-height'), '280px');
+  context.innerHeight = 800;
+  resize.layout();
+  assert.equal(properties.get('--result-height'), '360px');
+  resize.resizeResult(0);
+  assert.equal(properties.get('--result-height'), '80px');
+  events.get('pointerdown')({ button: 0, pointerId: 1, clientY: 160 });
+  events.get('pointermove')({ pointerId: 1, clientY: 260 });
+  assert.equal(properties.get('--result-height'), '180px');
+  events.get('lostpointercapture')();
+  events.get('pointermove')({ pointerId: 1, clientY: 310 });
+  assert.equal(properties.get('--result-height'), '180px');
 });
