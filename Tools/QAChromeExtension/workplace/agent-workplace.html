@@ -21,9 +21,17 @@ header strong { color: #f0f4fd }
 .desk { position: absolute; z-index: 2; left: var(--x); top: calc(var(--y) - 10%); transform: translate(-50%, -110%); border: 1px solid #87bd68; background: #15231b; color: #ceffab; padding: 2px 5px; white-space: nowrap; font: 700 clamp(9px, 1.1vw, 13px)/1.3 Consolas, monospace; cursor: pointer }
 .desk:hover, .desk[aria-pressed=true] { background: #ccf39e; color: #14201a }
 .desk:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
-.worker { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 5%; height: 9%; transform: translate(-50%, -50%); pointer-events: none }
-.worker img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; animation: typing .62s steps(2, end) infinite; transform-origin: center bottom; filter: hue-rotate(var(--hue)) drop-shadow(2px 3px 0 #151b2699) }
-@keyframes typing { 50% { transform: translate(2%, -5%) rotate(-2deg) } }
+.worker { position: absolute; z-index: 1; width: clamp(24px, 4.1%, 66px); aspect-ratio: 24 / 28; transform: translate(-50%, -61%); pointer-events: none }
+.worker canvas, #characters canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated }
+.entrance { position: absolute; top: 34%; left: 81%; transform: translate(-50%, -50%); padding: 1px 5px; background: #283646; color: #eff8ff; border: 1px solid #a4bfd5; font-size: clamp(8px, 1vw, 12px); pointer-events: none }
+.roster { margin-top: 12px; padding: 9px 12px; border: 1px solid #455069; background: #151d2a }
+.roster summary { cursor: pointer; color: #cce4fb }
+.roster label { display: block; margin: 8px 0 }
+.roster select { margin-left: 6px; font: inherit }
+#characters { display: grid; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 6px }
+#characters button { padding: 5px 2px; color: #dce6f3; background: #222d3d; border: 1px solid #455069; cursor: pointer; font: inherit }
+#characters button[aria-pressed=true] { border-color: #b4e58b; color: #ceffab }
+#characters canvas { width: 48px; height: 56px; margin: auto }
 article { padding: 8px 12px 10px; border-top: 2px solid #455069; background: #151d2a }
 article h1 { display: inline; font-size: 1rem; margin: 0 8px 0 0 }
 article p { margin: 3px 0 0; color: #b9c8db }
@@ -32,7 +40,6 @@ footer { display: flex; align-items: center; gap: 8px; margin: 8px 1px 0; color:
 #connection::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: #d6b870 }
 #connection[data-online=true]::before { background: #a5de77 }
 @media (max-width: 620px) { header { gap: 4px 10px } header div:first-child { flex-basis: 100% } header div + div { padding-left: 0; border-left: 0 } }
-@media (prefers-reduced-motion: reduce) { .worker img { animation: none } }
 [hidden] { display: none !important }
 </style>
 </head>
@@ -45,19 +52,21 @@ footer { display: flex; align-items: center; gap: 8px; margin: 8px 1px 0; color:
 </header>
 <div class="office" id="office">
 <img src="runner-office-empty.png" alt="Văn phòng pixel-art nhìn từ trên xuống với sáu bàn làm việc và cửa kính nhìn ra thành phố" width="1672" height="941">
+<span class="entrance" aria-hidden="true">CỬA</span>
 </div>
 <article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
 </section>
+<details class="roster"><summary>12 nhân vật</summary><label>Chọn agent <select id="seat-choice"></select></label><div id="characters"></div></details>
 <footer><span id="connection">Đang kết nối…</span> · <a id="checkpoint" style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
 </main>
 <script>
 const desks = [
   ['Codex 1', 'Codex 1', 37.6, 51.8, 0],
-  ['Codex 2', 'Codex 2', 54, 51.8, 65],
-  ['Codex 3', 'Codex 3', 70.6, 51.8, 130],
-  ['Antigravity Neon', 'Agy · Neon', 37.6, 76.7, 205],
-  ['Antigravity Hydrogen', 'Agy · Hydrogen', 54, 76.7, 270]
-].map(([slot, name, x, y, hue]) => ({ slot, name, x, y, hue }));
+  ['Codex 2', 'Codex 2', 54, 51.8, 2],
+  ['Codex 3', 'Codex 3', 70.6, 51.8, 3],
+  ['Antigravity Neon', 'Agy · Neon', 37.6, 76.7, 5],
+  ['Antigravity Hydrogen', 'Agy · Hydrogen', 54, 76.7, 7]
+].map(([slot, name, x, y, character]) => ({ slot, name, x, y, character, running: false }));
 const office = document.querySelector('#office');
 const batchLabel = document.querySelector('#batch');
 const connection = document.querySelector('#connection');
@@ -65,6 +74,164 @@ const checkpointLink = document.querySelector('#checkpoint');
 const fields = Object.fromEntries(['agent', 'task', 'state', 'detail'].map(id => [id, document.getElementById(id)]));
 let selected = null;
 let lastSnapshot = '';
+const characters = [
+  ['Tóc nâu', '#69412c', '#efb58b', '#607c9b', 'sweep'],
+  ['Tóc búi', '#82562e', '#f5c79a', '#c77e55', 'bun'],
+  ['Tóc xoăn', '#392923', '#c7865e', '#6a8155', 'curl'],
+  ['Mái đen', '#282739', '#e4a87e', '#596396', 'fringe'],
+  ['Tóc bạc', '#d0d8de', '#d9a481', '#6597b5', 'sweep'],
+  ['Tai nghe vàng', '#624126', '#efbb91', '#846851', 'phones'],
+  ['Mũ len', '#93644c', '#d89877', '#8a6388', 'cap'],
+  ['Tóc trắng', '#e5e6e1', '#edb18b', '#b37870', 'curl'],
+  ['Tóc đỏ', '#a14b35', '#efc19f', '#427c72', 'bun'],
+  ['Kính vuông', '#494155', '#b87e60', '#7b7550', 'glasses'],
+  ['Mũ xanh', '#3a5d7f', '#efbc9a', '#56735f', 'cap'],
+  ['Tai nghe tím', '#504040', '#d49b76', '#75528d', 'phones']
+];
+
+function drawCharacter(canvas, index, direction = 'down', phase = 0, seated = false) {
+  const [name, hair, skin, shirt, style] = characters[index];
+  const ctx = canvas.getContext('2d');
+  const dark = '#242130';
+  const back = direction === 'up';
+  const side = direction === 'left' || direction === 'right';
+  const fill = (color, x, y, w, h) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  };
+  ctx.clearRect(0, 0, 24, 28);
+  ctx.save();
+  if (direction === 'left') {
+    ctx.translate(24, 0);
+    ctx.scale(-1, 1);
+  }
+  const bob = phase % 2 && !seated ? 1 : 0;
+  const step = phase === 1 ? 2 : phase === 3 ? -2 : 0;
+  const foot = 24;
+  fill('#27202d55', 4, 25, 16, 2);
+  fill(dark, 7, foot + step, 4, 2);
+  fill(dark, 13, foot - step, 4, 2);
+  fill(dark, 6, 17 + bob, 12, 8);
+  fill(shirt, 7, 17 + bob, 10, 6);
+  fill('#252a3b', 8, 23, 8, 2);
+  fill(skin, 5, 20 + (seated ? phase % 2 : -step), 3, 3);
+  fill(skin, 16, 20 + (seated ? (phase + 1) % 2 : step), 3, 3);
+  fill(dark, 6, 4 + bob, 12, 13);
+  fill(dark, 4, 7 + bob, 16, 7);
+  fill(hair, 6, 6 + bob, 12, 9);
+  fill(hair, 8, 4 + bob, 8, 3);
+  if (style === 'bun') fill(hair, 10, 1 + bob, 6, 5);
+  if (style === 'curl') {
+    fill(hair, 5, 5 + bob, 4, 3);
+    fill(hair, 15, 5 + bob, 4, 3);
+  }
+  if (!back) {
+    const face = side ? 10 : 7;
+    fill(skin, face, 9 + bob, side ? 9 : 10, 6);
+    fill(skin, face + 1, 15 + bob, 8, 2);
+    fill(hair, 7, 7 + bob, style === 'fringe' ? 10 : 8, 3);
+    fill(dark, side ? 16 : 9, 11 + bob, 1, 2);
+    if (!side) fill(dark, 14, 11 + bob, 1, 2);
+    if (style === 'glasses') {
+      fill('#3c3451', 8, 10 + bob, 8, 1);
+      fill('#3c3451', 8, 13 + bob, 8, 1);
+    }
+  }
+  if (style === 'cap') {
+    fill(shirt, 7, 3 + bob, 10, 4);
+    fill(dark, 6, 7 + bob, 14, 2);
+  }
+  if (style === 'phones') {
+    const accent = index === 5 ? '#eac360' : '#b887ea';
+    fill(accent, 6, 4 + bob, 12, 1);
+    fill(accent, 4, 8 + bob, 3, 5);
+    fill(accent, 17, 8 + bob, 3, 5);
+  }
+  ctx.restore();
+  canvas.setAttribute('aria-label', name);
+}
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const entrance = { x: 81, y: 37 };
+function moveDesk(desk, running) {
+  if (running === desk.running) return;
+  desk.running = running;
+  desk.button.hidden = !running;
+  cancelAnimationFrame(desk.frame);
+  desk.worker.hidden = false;
+  const seat = { x: desk.x, y: desk.y };
+  const aisle = { x: entrance.x, y: seat.y + 5 };
+  const turn = { x: seat.x, y: aisle.y };
+  // When a state change interrupts a walk, reverse along the current aisle.
+  const current = desk.position;
+  const atEntranceLane = current.x === entrance.x;
+  const atSeatLane = current.x === seat.x;
+  const route = [current];
+  if (running) {
+    if (atEntranceLane) route.push(aisle);
+    if (!atSeatLane) route.push(turn);
+    route.push(seat);
+  } else {
+    if (atSeatLane) route.push(turn);
+    if (!atEntranceLane) route.push(aisle);
+    route.push(entrance);
+  }
+  const points = route.filter((point, i) => !i || point.x !== route[i - 1].x || point.y !== route[i - 1].y);
+  let segment = 0;
+  let start;
+
+  function render(point, direction, phase, seated = false) {
+    desk.position = point;
+    desk.worker.style.left = point.x + '%';
+    desk.worker.style.top = point.y + '%';
+    drawCharacter(desk.sprite, desk.character, direction, phase, seated);
+  }
+
+  function finish() {
+    if (!running) {
+      desk.worker.hidden = true;
+      desk.position = entrance;
+      return;
+    }
+    render(seat, 'up', 0, true);
+    if (!motion.matches) {
+      let last = -1;
+      const type = time => {
+        const phase = Math.floor(time / 260) % 2;
+        if (phase !== last) {
+          drawCharacter(desk.sprite, desk.character, 'up', phase, true);
+          last = phase;
+        }
+        desk.frame = requestAnimationFrame(type);
+      };
+      desk.frame = requestAnimationFrame(type);
+    }
+  }
+
+  function walk(time) {
+    if (segment >= points.length - 1 || motion.matches) return finish();
+    start ??= time;
+    const from = points[segment];
+    const to = points[segment + 1];
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const duration = Math.hypot(dx, dy * .56) * 35;
+    const progress = Math.min(1, (time - start) / duration);
+    const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    render({ x: from.x + dx * progress, y: from.y + dy * progress }, direction, Math.floor(time / 105) % 4);
+    if (progress === 1) {
+      segment += 1;
+      start = undefined;
+    }
+    desk.frame = requestAnimationFrame(walk);
+  }
+
+  if (motion.matches) finish();
+  else {
+    render(desk.position, 'down', 0);
+    desk.frame = requestAnimationFrame(walk);
+  }
+}
 function showDesk(desk) {
   selected = desk || null;
   for (const item of desks) item.button.setAttribute('aria-pressed', String(item === selected));
@@ -78,9 +245,9 @@ for (const desk of desks) {
   const worker = document.createElement('span');
   worker.className = 'worker';
   worker.setAttribute('aria-hidden', 'true');
-  const sprite = document.createElement('img');
-  sprite.src = 'runner-worker.png';
-  sprite.alt = '';
+  const sprite = document.createElement('canvas');
+  sprite.width = 24;
+  sprite.height = 28;
   worker.append(sprite);
   const button = document.createElement('button');
   button.type = 'button';
@@ -90,13 +257,59 @@ for (const desk of desks) {
   for (const element of [worker, button]) {
     element.style.setProperty('--x', desk.x + '%');
     element.style.setProperty('--y', desk.y + '%');
-    element.style.setProperty('--hue', desk.hue + 'deg');
     element.hidden = true;
     office.append(element);
   }
   desk.worker = worker;
+  desk.sprite = sprite;
+  desk.position = entrance;
   desk.button = button;
 }
+const seatChoice = document.querySelector('#seat-choice');
+const gallery = document.querySelector('#characters');
+for (const [index, desk] of desks.entries()) {
+  const option = new Option(desk.name, String(index));
+  seatChoice.add(option);
+  try {
+    const saved = localStorage.getItem('workplace-character:' + desk.slot);
+    if (saved !== null && Number.isInteger(Number(saved)) && characters[Number(saved)]) {
+      desk.character = Number(saved);
+    }
+  } catch {
+    // The office still works when storage is unavailable.
+  }
+}
+const cards = characters.map(([name], index) => {
+  const card = document.createElement('button');
+  const sprite = document.createElement('canvas');
+  sprite.width = 24;
+  sprite.height = 28;
+  sprite.setAttribute('aria-hidden', 'true');
+  drawCharacter(sprite, index);
+  const caption = document.createElement('span');
+  caption.textContent = name;
+  card.type = 'button';
+  card.append(sprite, caption);
+  card.addEventListener('click', () => {
+    const desk = desks[Number(seatChoice.value)];
+    desk.character = index;
+    if (desk.running) drawCharacter(desk.sprite, index, 'up', 0, true);
+    try {
+      localStorage.setItem('workplace-character:' + desk.slot, String(index));
+    } catch {
+      // The chosen character remains active for this page.
+    }
+    updateGallery();
+  });
+  gallery.append(card);
+  return card;
+});
+function updateGallery() {
+  const current = desks[Number(seatChoice.value)].character;
+  cards.forEach((card, index) => card.setAttribute('aria-pressed', String(index === current)));
+}
+seatChoice.addEventListener('change', updateGallery);
+updateGallery();
 showDesk(null);
 
 async function updateWorkplace() {
@@ -111,7 +324,7 @@ async function updateWorkplace() {
       for (const desk of desks) {
         const update = data.agents[desk.slot];
         const running = update.status === 'running';
-        desk.worker.hidden = desk.button.hidden = !running;
+        moveDesk(desk, running);
         desk.task = running ? update.detail.split(':', 1)[0] : '';
         desk.detail = running ? update.detail : '';
       }
