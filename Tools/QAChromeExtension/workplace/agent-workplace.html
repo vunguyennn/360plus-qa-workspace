@@ -8,7 +8,7 @@
 :root { color-scheme: dark; font: 13px/1.55 Consolas, "Courier New", monospace; background: #10141d; color: #dce6f3 }
 * { box-sizing: border-box }
 body { margin: 0 }
-main { max-width: 1640px; margin: auto; padding: clamp(8px, 1.6vw, 22px) }
+main { width: 100%; max-width: none; padding: clamp(3px, .5vw, 8px) }
 .stage { border: 2px solid #455069; box-shadow: 0 0 0 2px #080b12; background: #181f2c }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 8px 12px; background: #101622; border-bottom: 2px solid #455069 }
 header div:first-child { margin-right: auto }
@@ -23,7 +23,9 @@ header strong { color: #f0f4fd }
 .desk:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
 .worker { position: absolute; z-index: 1; width: clamp(24px, 4.1%, 66px); aspect-ratio: 24 / 28; transform: translate(-50%, -61%); pointer-events: none }
 .worker canvas, #characters canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated }
-.entrance { position: absolute; top: 34%; left: 81%; transform: translate(-50%, -50%); padding: 1px 5px; background: #283646; color: #eff8ff; border: 1px solid #a4bfd5; font-size: clamp(8px, 1vw, 12px); pointer-events: none }
+.entrance { position: absolute; top: 26.8%; right: 0; width: 4.6%; height: 12%; z-index: 3; border: max(2px, .23vw) solid #263244; border-right: 0; background: #171e2a; box-shadow: inset 0 0 0 2px #9caabb, -2px 2px #2226; pointer-events: none }
+.entrance::before { content: ''; position: absolute; inset: 9% 6% 12% 18%; background: linear-gradient(#56778f 0 8%, #334b64 8% 68%, #263649 68%); border: 2px solid #1b2636; transform-origin: right center; transform: skewY(-9deg); box-shadow: inset 2px 0 #a2bac7 }
+.entrance::after { content: ''; position: absolute; top: 51%; left: 25%; width: 13%; height: 6%; background: #eac477; box-shadow: 1px 1px #4e412a }
 .roster { margin-top: 12px; padding: 9px 12px; border: 1px solid #455069; background: #151d2a }
 .roster summary { cursor: pointer; color: #cce4fb }
 .roster label { display: block; margin: 8px 0 }
@@ -52,7 +54,7 @@ footer { display: flex; align-items: center; gap: 8px; margin: 8px 1px 0; color:
 </header>
 <div class="office" id="office">
 <img src="runner-office-empty.png" alt="Văn phòng pixel-art nhìn từ trên xuống với sáu bàn làm việc và cửa kính nhìn ra thành phố" width="1672" height="941">
-<span class="entrance" aria-hidden="true">CỬA</span>
+<span class="entrance" aria-hidden="true"></span>
 </div>
 <article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
 </section>
@@ -152,7 +154,8 @@ function drawCharacter(canvas, index, direction = 'down', phase = 0, seated = fa
 }
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const entrance = { x: 81, y: 37 };
+const entrance = { x: 98.4, y: 35.7 };
+const entranceLane = { x: 80.5, y: 35.7 };
 function moveDesk(desk, running) {
   if (running === desk.running) return;
   desk.running = running;
@@ -160,20 +163,23 @@ function moveDesk(desk, running) {
   cancelAnimationFrame(desk.frame);
   desk.worker.hidden = false;
   const seat = { x: desk.x, y: desk.y };
-  const aisle = { x: entrance.x, y: seat.y + 5 };
+  const aisle = { x: entranceLane.x, y: seat.y + 5 };
   const turn = { x: seat.x, y: aisle.y };
   // When a state change interrupts a walk, reverse along the current aisle.
   const current = desk.position;
-  const atEntranceLane = current.x === entrance.x;
+  const atDoor = current.y === entrance.y;
+  const atEntranceLane = current.x === entranceLane.x;
   const atSeatLane = current.x === seat.x;
   const route = [current];
   if (running) {
-    if (atEntranceLane) route.push(aisle);
+    if (atDoor) route.push(entranceLane);
+    if (atDoor || atEntranceLane) route.push(aisle);
     if (!atSeatLane) route.push(turn);
     route.push(seat);
   } else {
     if (atSeatLane) route.push(turn);
-    if (!atEntranceLane) route.push(aisle);
+    if (!atDoor && !atEntranceLane) route.push(aisle);
+    if (!atDoor) route.push(entranceLane);
     route.push(entrance);
   }
   const points = route.filter((point, i) => !i || point.x !== route[i - 1].x || point.y !== route[i - 1].y);
@@ -235,6 +241,13 @@ function moveDesk(desk, running) {
 function showDesk(desk) {
   selected = desk || null;
   for (const item of desks) item.button.setAttribute('aria-pressed', String(item === selected));
+  if (connection.dataset.online === 'false') {
+    fields.agent.textContent = 'Chưa rõ';
+    fields.task.textContent = 'Chưa cập nhật được trạng thái agent';
+    fields.state.textContent = '';
+    fields.detail.textContent = '';
+    return;
+  }
   const count = desks.filter(item => !item.button.hidden).length;
   fields.agent.textContent = desk?.name || (count + ' đang làm');
   fields.task.textContent = desk?.task || (count ? 'Chọn một agent đang làm' : 'Hiện không có agent đang làm');
@@ -328,14 +341,22 @@ async function updateWorkplace() {
         desk.task = running ? update.detail.split(':', 1)[0] : '';
         desk.detail = running ? update.detail : '';
       }
+      connection.dataset.online = 'true';
       showDesk(selected && !selected.button.hidden ? selected : null);
       lastSnapshot = snapshot;
     }
-    connection.dataset.online = 'true';
     connection.textContent = 'Đang kết nối · cập nhật mỗi 2 giây';
   } catch {
     connection.dataset.online = 'false';
     connection.textContent = 'Mất kết nối · đang thử lại';
+    for (const desk of desks) {
+      cancelAnimationFrame(desk.frame);
+      desk.worker.hidden = desk.button.hidden = true;
+      desk.position = entrance;
+      desk.running = false;
+    }
+    lastSnapshot = '';
+    showDesk(null);
   } finally {
     setTimeout(updateWorkplace, 2000);
   }
