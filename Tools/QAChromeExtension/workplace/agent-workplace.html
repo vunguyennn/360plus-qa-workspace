@@ -1,14 +1,85 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>360 Plus Runner · Agent Workplace</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Workplace · 360 Plus Runner</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101827;color:#edf4ff;font:16px/1.55 "Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:clamp(22px,6vw,76px)}h1{margin:2px 0;font-size:clamp(32px,6vw,55px);letter-spacing:-.045em}h2{margin:0;font-size:19px}p{margin:6px 0;color:#b6c7dc}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px}details{background:#19263a;border:1px solid #364963;border-radius:13px;padding:16px;min-height:120px}summary{cursor:pointer;outline-offset:4px}strong{display:block}span{color:#a0e8d7;font-size:13px}footer{margin-top:24px;color:#b6c7dc}
-</style></head><body><main><header><p>CHECKPOINT T · 15/12/2026</p><h1>360 Plus Runner</h1><p>Agent Workplace · QA build 5.1.0.1312</p></header>
-<section aria-label="Công việc của agent">
-<details><summary><strong>Codex 1</strong>Encryption Key · ENCKEY<br><span>Đã chuẩn bị P1</span></summary><p>14 hướng dẫn chưa có hint. Khoanh vùng panel và control có thể kiểm tra chỉ đọc.</p></details>
-<details><summary><strong>Codex 2</strong>Encryption Key · General<br><span>Đã chuẩn bị P1</span></summary><p>Đã rà inventory 48 case, 469 bước; xác định control có thể probe mà không đọc giá trị khóa.</p></details>
-<details><summary><strong>Codex 3</strong>Team Test và Overview<br><span>Đã chuẩn bị P1</span></summary><p>Đã xác định TEAM-DETAILS-AUTO-001 bước 3 và SITE-DETAILS-AUTO-001 bước 4.</p></details>
-<details><summary><strong>Antigravity · Neon</strong>Team Test<br><span>Đã rà offline</span></summary><p>Đã trả 3 nhóm kiểm tra: một match, không có match, nhiều match.</p></details>
-<details><summary><strong>Antigravity · Hydrogen</strong>Overview<br><span>Đã rà offline</span></summary><p>Đã trả ma trận ba tab nguồn, trang đích và mục tiêu thiếu hoặc trùng.</p></details>
-<details><summary><strong>Điều phối</strong>Manage Devices<br><span>Đã xác minh build</span></summary><p>Chrome QA đã mở được Manage Devices. Viewport 1707 × 748. Profile helper 9233 chưa được xác minh lại.</p></details>
-</section><footer>Ảnh chụp trạng thái của batch. Mở từng thẻ để xem nhiệm vụ và kết quả hiện có.</footer></main></body></html>
+:root { color-scheme: dark; font: 16px/1.45 ui-monospace, Consolas, monospace; background: #121620; color: #ffe8ba }
+* { box-sizing: border-box }
+body { margin: 0 }
+main { max-width: 1150px; margin: auto; padding: clamp(8px, 2vw, 26px) }
+.stage { overflow: hidden; border: 3px solid #edba75; box-shadow: 0 0 0 2px #573d32, 0 10px 45px #0008; border-radius: 9px; background: #22283c }
+header { display: grid; grid-template-columns: 1fr 1.5fr 1fr; background: #252c45; border-bottom: 3px solid #edba75 }
+header div { padding: clamp(8px, 2vw, 21px); min-width: 0 }
+header div + div { border-left: 2px solid #b49262 }
+header span { display: block; color: #e5bf81; text-transform: uppercase; font-size: clamp(.56rem, 1.4vw, .75rem); letter-spacing: .09em }
+header strong { font-size: clamp(.72rem, 2vw, 1.18rem); overflow-wrap: anywhere }
+.office { position: relative; background: #5d3d29 }
+.office img { width: 100%; height: auto; display: block }
+.desk { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); border: 2px solid #563c26; border-radius: 3px; box-shadow: 0 2px #563c26; background: #f0cf8a; color: #31241b; min-height: 30px; padding: 3px 9px; white-space: nowrap; line-height: 1.2; font-family: inherit; font-size: clamp(.62rem, 1.7vw, .93rem); font-weight: 750; cursor: pointer }
+.desk[aria-pressed=true] { background: #fff0bd; border-color: #27344f; box-shadow: 0 0 0 2px #fff0bd, 0 3px #27344f }
+.desk:hover { background: #fff0bd }
+.desk:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+.dot { display: inline-block; width: .57em; height: .57em; margin-right: .35em; background: #426c54; border-radius: 2px; vertical-align: .08em }
+.desk:first-of-type .dot { background: #98642b }
+article { padding: 14px clamp(12px, 2vw, 23px) 18px; border-top: 3px solid #edba75; background: #252c45 }
+article h1 { font-size: 1.1rem; margin: 0 0 5px }
+article p { margin: 5px 0 0; color: #f3dfb7; font-family: "Segoe UI", sans-serif }
+#state { color: #a8e2c4; font-size: .82rem }
+footer { margin: 12px 0 0; color: #cfbd9f; font-size: .78rem }
+</style>
+</head>
+<body><main>
+<section class="stage" aria-label="Văn phòng 360 Plus Runner">
+<header>
+<div><span>Dự án</span><strong>360 Plus Runner</strong></div>
+<div><span>Batch</span><strong>Checkpoint T · QA 5.1.0.1312</strong></div>
+<div><span>Agent</span><strong id="agent"></strong></div>
+</header>
+<div class="office" id="office">
+<img src="runner-office.png" alt="Văn phòng pixel-art với sáu bàn làm việc" width="1448" height="1086">
+</div>
+<article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
+</section>
+<footer>Chọn một bàn để xem nhiệm vụ và kết quả đã ghi nhận của agent.</footer>
+</main>
+<script>
+const desks = [
+  { name: 'Điều phối', x: 49.6, y: 37.2, task: 'Manage Devices', state: 'Đã xác minh build', detail: 'Chrome QA đã mở được Manage Devices. Viewport 1707 × 748. Profile helper 9233 chưa được xác minh lại.' },
+  { name: 'Codex 1', x: 24, y: 61.9, task: 'Encryption Key · ENCKEY', state: 'Đã chuẩn bị P1', detail: 'Đã rà 14 hướng dẫn chưa có hint và khoanh vùng panel có thể kiểm tra chỉ đọc.' },
+  { name: 'Codex 2', x: 50, y: 61.9, task: 'Encryption Key · General', state: 'Đã chuẩn bị P1', detail: 'Đã rà inventory 48 case và 469 bước, xác định control có thể probe mà không đọc giá trị khóa.' },
+  { name: 'Codex 3', x: 76, y: 61.9, task: 'Team Test và Overview', state: 'Đã chuẩn bị P1', detail: 'Đã xác định TEAM-DETAILS-AUTO-001 bước 3 và SITE-DETAILS-AUTO-001 bước 4 để kiểm tra trên trang thật.' },
+  { name: 'Agy · Neon', x: 35, y: 89.3, task: 'Team Test', state: 'Đã rà offline', detail: 'Đã trả ba nhóm kiểm tra: một dòng đúng, không có dòng đúng, và nhiều dòng cùng tên.' },
+  { name: 'Agy · Hydrogen', x: 64, y: 89.3, task: 'Overview', state: 'Đã rà offline', detail: 'Đã trả ma trận cho ba tab nguồn, trang đích và mục tiêu thiếu hoặc trùng.' }
+];
+const office = document.querySelector('#office');
+const fields = {
+  name: document.querySelector('#agent'),
+  task: document.querySelector('#task'),
+  state: document.querySelector('#state'),
+  detail: document.querySelector('#detail')
+};
+function select(desk, active) {
+  for (const button of office.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === active));
+  }
+  for (const key of Object.keys(fields)) fields[key].textContent = desk[key];
+}
+for (const desk of desks) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'desk';
+  button.style.setProperty('--x', desk.x + '%');
+  button.style.setProperty('--y', desk.y + '%');
+  const dot = document.createElement('span');
+  dot.className = 'dot';
+  dot.setAttribute('aria-hidden', 'true');
+  button.append(dot, desk.name);
+  button.addEventListener('click', () => select(desk, button));
+  office.append(button);
+}
+select(desks[0], office.querySelector('button'));
+</script>
+</body>
+</html>
