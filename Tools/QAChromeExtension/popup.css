@@ -98,6 +98,8 @@ img { display: block; max-width: 100%; border-radius: 6px; }
 header { border: 0; padding-bottom: 2px; }
 .brand { display: flex; gap: 9px; align-items: center; }
 .brand-mark { flex: none; border-radius: 0; }
+.header-actions { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+#toggle-runner { min-width: 56px; }
 nav { display: flex; flex-wrap: wrap; gap: 5px; }
 nav button { border: 0; background: transparent; color: var(--muted); }
 nav button[aria-pressed=true] { color: var(--action); background: var(--soft); }

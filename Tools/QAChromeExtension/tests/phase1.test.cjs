@@ -974,6 +974,7 @@ test('the popup combines priority and text filters without losing selected cases
   let started;
   let resumed;
   let continued;
+  let pageRunnerHidden = false;
   let reportRequest;
   let closed = false;
   const preferences = {};
@@ -981,7 +982,19 @@ test('the popup combines priority and text filters without losing selected cases
   let currentRun = active;
   let history = [];
   const chrome = {
-    tabs: { query: async () => [{ id: 3 }], sendMessage: async (_, message) => { continued = message; return { ok: true }; } },
+    tabs: {
+      query: async () => [{ id: 3 }],
+      sendMessage: async (tabId, message, options) => {
+        assert.equal(tabId, 3);
+        assert.equal(options.frameId, 0);
+        if (message.type === 'runner-visibility') {
+          pageRunnerHidden = message.hidden ?? pageRunnerHidden;
+          return { hidden: pageRunnerHidden };
+        }
+        continued = message;
+        return { ok: true };
+      }
+    },
     commands: { getAll: async () => [] },
     storage: {
       onChanged: { addListener() {} },
@@ -1022,6 +1035,18 @@ test('the popup combines priority and text filters without losing selected cases
     ] })
   });
   await openPopup();
+  const toggle = get('toggle-runner');
+  assert.equal(toggle.hidden, false);
+  assert.equal(toggle.disabled, false);
+  assert.equal(toggle.textContent, 'Hide');
+  await toggle.events.click();
+  assert.equal(pageRunnerHidden, true);
+  assert.equal(toggle.textContent, 'Show');
+  await openPopup();
+  assert.equal(toggle.textContent, 'Show');
+  await toggle.events.click();
+  assert.equal(pageRunnerHidden, false);
+  assert.equal(toggle.textContent, 'Hide');
   assert.equal(get('start').disabled, true);
   assert.equal(get('home-detail').textContent, 'QA-001');
   assert.equal(reportRequest, undefined);
@@ -1267,6 +1292,7 @@ test('continuing from the popup dismisses Smart Search and restores the current 
     requestAnimationFrame: callback => queueMicrotask(callback),
     layout() { host.style.display = searchVisible || context.nativeSearch || context.runnerHidden ? 'none' : 'block'; },
     render() { context.layout(); },
+    setCaptureMenu(open) { assert.equal(open, false); },
     focusResult() { focused.push('result'); },
     find: () => ({ focus() { focused.push('next'); } })
   };
@@ -1298,6 +1324,15 @@ test('continuing from the popup dismisses Smart Search and restores the current 
   assert.equal(dismissals, 1);
   assert.equal(form.hidden, true);
   assert.deepEqual(focused, ['result', 'next']);
+
+  const setVisibility = hidden => new Promise(resolve => {
+    listener({ type: 'runner-visibility', hidden }, { id: 'runner' }, resolve);
+  });
+  assert.equal((await setVisibility(true)).hidden, true);
+  assert.equal(host.style.display, 'none');
+  assert.equal((await setVisibility()).hidden, true);
+  assert.equal((await setVisibility(false)).hidden, false);
+  assert.equal(host.style.display, 'block');
 });
 
 test('the result shelf falls back to an in-flow workspace slot while the strip keeps its header coordinates', () => {

@@ -552,7 +552,7 @@
   }
   function layout() {
     const suppressed = nativeSearch || Boolean(capture || annotation) || inFullscreen();
-    catalog?.render(run, suppressed);
+    catalog?.render(run, runnerHidden || suppressed);
     const show = hasRunnerContext() && !runnerHidden && !suppressed;
     if (!show) { hideRunner(); return; }
     const item = current();
@@ -1248,6 +1248,14 @@
       else render();
     }
     if (message.type === 'qa-error') errorMessage(message.error);
+    if (message.type === 'runner-visibility') {
+      if (typeof message.hidden === 'boolean' && message.hidden !== runnerHidden) {
+        runnerHidden = message.hidden;
+        if (runnerHidden) setCaptureMenu(false);
+        layout();
+      }
+      respond({ hidden: runnerHidden });
+    }
     if (message.type === 'continue-current-case') {
       continueCurrentCase(message).then(respond, error => respond({ error: error.message }));
       return true;
@@ -1324,16 +1332,7 @@
     applyLanguage(changes[languageKey].newValue);
   });
   applyLanguage(language);
-  catalog = globalThis.qaRunnerCatalog.create({
-    translate: t, send, language: () => language,
-    runnerHidden: () => runnerHidden,
-    hasRunnerContext,
-    toggleRunner() {
-      runnerHidden = !runnerHidden;
-      if (runnerHidden) setCaptureMenu(false);
-      layout();
-    }
-  });
+  catalog = globalThis.qaRunnerCatalog.create({ translate: t, send, language: () => language });
   window.navigation?.addEventListener('currententrychange', layout);
   layout();
   chrome.storage.local.get(languageKey).then(preference => {

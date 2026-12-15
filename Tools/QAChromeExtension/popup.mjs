@@ -18,6 +18,8 @@ let library = [];
 let page = 'home';
 let deleteTarget;
 const onQaSite = !tab?.url || tab.url.startsWith('https://qaweb360plus.360awareqa.com/');
+let runnerHidden;
+const runnerToggle = get('toggle-runner');
 let run;
 let previous = [];
 let commands = [];
@@ -544,6 +546,30 @@ get('show-library').addEventListener('click', () => choosePage('library'));
 get('library-search').addEventListener('input', showLibrary);
 get('library-import').addEventListener('click', () => get('workbook').click());
 
+function renderRunnerToggle() {
+  const action = t(runnerHidden ? 'Show QA Runner' : 'Hide QA Runner');
+  runnerToggle.textContent = t(runnerHidden ? 'Show' : 'Hide');
+  runnerToggle.title = action;
+  runnerToggle.setAttribute('aria-label', action);
+}
+
+async function runnerVisibility(hidden) {
+  const response = await chrome.tabs.sendMessage(tab.id, {
+    type: 'runner-visibility', ...(hidden === undefined ? {} : { hidden })
+  }, { frameId: 0 }).catch(() => null);
+  if (typeof response?.hidden !== 'boolean') throw new Error('Reload the QA tab and try again.');
+  runnerHidden = response.hidden;
+  renderRunnerToggle();
+}
+
+runnerToggle.addEventListener('click', async () => {
+  if (runnerToggle.disabled) return;
+  runnerToggle.disabled = true;
+  try { await runnerVisibility(!runnerHidden); }
+  catch (error) { showError(error); }
+  finally { runnerToggle.disabled = false; }
+});
+
 async function revealCurrentCase() {
   const response = await chrome.tabs.sendMessage(tab.id, {
     type: 'continue-current-case', runId: run.id, caseId: activeCase().id
@@ -758,6 +784,7 @@ function applyLanguage(value) {
   document.documentElement.lang = language;
   get('language').value = language;
   translateMarkup(document, language);
+  renderRunnerToggle();
   showHome();
   showSelection();
   showResults();
@@ -814,3 +841,10 @@ try {
   showStatus('');
 }
 catch (error) { showError(error); }
+if (onQaSite && tab?.id !== undefined) {
+  runnerToggle.hidden = false;
+  try {
+    await runnerVisibility();
+    runnerToggle.disabled = false;
+  } catch (error) { showError(error); }
+}
