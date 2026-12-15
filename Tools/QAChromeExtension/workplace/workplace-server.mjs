@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 
 const directory = new URL('./', import.meta.url);
 const checkpoints = new URL('../../../knowledge/session-state/', directory);
@@ -33,6 +33,18 @@ async function readStatus() {
     const [, status, slot, detail] = event;
     if (status || section === 'Agent completions') agents[slot] = { status: status || 'done', detail };
   }
+  const markers = ['codex-a1', 'codex-a2', 'codex-a3', 'agy-neon', 'agy-hydrogen'];
+  await Promise.all(markers.map(async (marker, index) => {
+    const activity = new URL('.activity/' + marker + '.active', directory);
+    try {
+      const { mtimeMs } = await stat(activity);
+      if (Date.now() - mtimeMs > 20_000) return;
+      const task = (await readFile(activity, 'utf8')).trim();
+      if (task) agents[slots[index]] = { status: 'running', detail: task };
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }));
   return { file, agents };
 }
 

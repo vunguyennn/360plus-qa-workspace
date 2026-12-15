@@ -35,9 +35,11 @@ if ! mkdir "$lock" 2>/dev/null; then
   rm -rf "$lock" && mkdir "$lock" || { echo "slot $slot busy" >&2; exit 75; }
 fi
 echo $$ > "$lock/pid"
-trap 'rm -rf "$lock"' EXIT
+source "$here/runner_workplace.sh"
+trap 'runner_workplace_stop; rm -rf "$lock"' EXIT
 cd "$wd_abs" || exit 66
 echo "agy-run slot=$slot model=$model wd=$wd_abs brief=$brief_abs start=$(date +%FT%T)" > "$log"
+case "$slot" in neon|hydrogen) runner_workplace_start "agy-$slot" "${wd_abs##*/}" ;; esac
 "$agy" -p "Read the task brief in the file $brief_abs and follow it exactly. Do only what it says." \
   --model "$model" --effort medium --print-timeout 5400s >> "$log" 2>&1
 rc=$?

@@ -45,9 +45,11 @@ if ! mkdir "$lock" 2>/dev/null; then
   rm -rf "$lock" && mkdir "$lock" || { echo "codex busy" >&2; exit 75; }
 fi
 echo $$ > "$lock/pid"
-trap 'rm -rf "$lock"' EXIT
+source "$here/runner_workplace.sh"
+trap 'runner_workplace_stop; rm -rf "$lock"' EXIT
 cd "$wd_abs" || exit 66
 echo "codex-run agent=$agent slot=$slot model=$model mode=$mode wd=$wd_win brief=$brief_abs start=$(date +%FT%T)" > "$log"
+case "$agent" in a1|a2|a3) runner_workplace_start "codex-$agent" "${wd_abs##*/}" ;; esac
 # --ignore-user-config also drops [windows] sandbox from config.toml (then Codex falls back to read-only), so it is set here.
 # </dev/null: without it codex exec waits for stdin to close.
 timeout 5400 "$codex" exec -m "$model" -c 'model_reasoning_effort="medium"' -c 'windows.sandbox="unelevated"' \
