@@ -1,4 +1,4 @@
-﻿# Session Checkpoints (long QA tasks)
+# Session Checkpoints (long QA tasks)
 
 Purpose: survive context compaction / restarts without repeating work. File per task: `session-state\<TASK>_<yyyy-mm-dd>.md` (copy `_template.md`).
 
@@ -10,6 +10,7 @@ Story/Task, QA URL, build, requirement sources reviewed, bug IDs + state + time 
 
 ## Resume procedure
 1. Read the newest checkpoint for the task.
-2. Re-verify only volatile items: Chrome connectivity (tabs_context), bug states if older than ~1 day or before filing, build (Avatar > About), that synthetic records still exist.
+2. Re-verify only volatile items: Chrome connectivity (tabs_context), bug states for formal tests/retests if older than ~1 day, and before filing, build (Avatar > About), that synthetic records still exist.
+   UI probes (including Runner P1) resume directly in QA without an ADO preflight, even if a historical checkpoint lists ADO as a blocker.
 3. If something differs, update the checkpoint and adjust; then continue at "Next action". Do not re-run completed TCs.
 4. When the task ends, mark the checkpoint DONE (keep as history; do not bulk-read old checkpoints).

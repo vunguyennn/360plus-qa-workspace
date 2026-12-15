@@ -19,7 +19,7 @@ This workspace was run by Claude Code first. Work exactly the way it did: same r
 - Folders: `Requirements`, `Guides`, `Figma`, `Reports`, `knowledge`, `Test Cases`, `Workspace`, `agents` (rules).
 
 ## Workflow
-1 Understand the request (do only what was asked: reviewing bugs ≠ testing, test cases ≠ filing bugs, testing ≠ closing tasks) → 2 read relevant requirements once → 3 use the matching skill → 4 check existing bugs BEFORE testing → 5 execute → 6 record results as you go → 7 search duplicates → 8 create requested artifacts → 9 verify files/tickets exist and are correct.
+1 Understand the request (do only what was asked: reviewing bugs ≠ testing, test cases ≠ filing bugs, testing ≠ closing tasks) → 2 read relevant requirements once → 3 use the matching skill → 4 go directly to QA for UI probes without ADO preflight, or check existing bugs before formal tests and retests → 5 execute → 6 record results as you go → 7 search duplicates before bug filing → 8 create requested artifacts → 9 verify files/tickets exist and are correct.
 
 ## Critical rules (full text in `agents\rules\`, all mandatory)
 - Never fabricate results or mark BLOCKED/SKIPPED/NOT TESTED as PASS. Statuses: PASS, FAIL, BLOCKED, NOT TESTED, SKIPPED_ACTIVE_BUG, NEEDS CLARIFICATION.
