@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA acceptance · Task 164002 · PLUS-6407</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color:#192d37; background:#eef4f5; }
+  body { margin:0; } main { margin:auto; max-width:70rem; padding:2.5rem 1.25rem 4rem; }
+  header { border-bottom: 4px solid #167e79; padding-bottom:1rem; }
+  h1 { font-size:clamp(1.7rem,4vw,2.5rem); margin:.35rem 0; line-height:1.15; }
+  h2 { margin:2rem 0 .6rem; } a { color:#005a65; }
+  .verdict { background:#fff4d7; border-left:4px solid #ad720a; padding:.8rem 1rem; margin:1.3rem 0; }
+  .table-wrap { overflow-x:auto; } table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { padding:.58rem .65rem; border-bottom:1px solid #d7e3e7; text-align:left; vertical-align:top; }
+  thead { background:#173640; color:#fff; } tbody th { white-space:nowrap; }
+  .pass { color:#16613d; font-weight:700; } .pending { color:#754a02; font-weight:700; }
+  li { margin:.35rem 0; } code { overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p>360 Plus Web QA · 15 December 2026 (ICT)</p>
+  <h1>Collects label change from Notes to Remarks</h1>
+  <p><a href="https://appvity.visualstudio.com/360%20Aware%20Web%20Project/_workitems/edit/164002">Task 164002 · PLUS-6407</a> · <a href="https://appvity.visualstudio.com/360%20Aware%20Web%20Project/_workitems/edit/164000">Parent story 164000 · PLUS-6405</a></p>
+  <p><a href="https://qaweb360plus.360awareqa.com/">360 Plus QA</a> · Chrome · English UI · build <strong>5.1.0.1307</strong>, verified in Avatar → About</p>
+</header>
+<p class="verdict"><strong>INCONCLUSIVE for closure.</strong> 10 cases planned. 8 executed and passed, 0 failed, 1 not tested, 1 skipped for an active bug. Adding and re-opening a saved remark from Collect View remains unverified.</p>
+
+<h2>Documented acceptance criteria</h2>
+<ol>
+<li>Collect View displays <strong>Remarks</strong> for the Collect-specific add-note action. Verified from the main rail, Project Collects and Device Collects.</li>
+<li>The general Notes feature keeps its <strong>Notes</strong> label. Verified in Project → Evidence → Notes.</li>
+<li>Collect-specific notes can still be viewed and added. Viewing a saved note and opening the editor were verified. Submission via Add and subsequent persistence remain unverified.</li>
+</ol>
+
+<h2>Execution results</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col">Steps and expected result</th><th scope="col">Observed result and evidence</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">QA-01</th><td>Open Collects from the main rail, select Video 59155, then open Info. Expect Remarks in the Collect-specific action.</td><td>Info displayed a visible <strong>Remarks</strong> button. The old Add Note button label was absent in Info.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-02</th><td>Open 00 Vu Project Test File Preview → Evidence → Collects → the existing photo → Info. Expect the same label.</td><td>The Project photo showed a <strong>Remarks</strong> button in Info.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-03</th><td>Open Device Detail 23161 → Collects → Video → Info. Expect the same label.</td><td>The device entry point opened Collect View and Info displayed <strong>Remarks</strong>.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-04</th><td>Open the Project Evidence → Notes feature. Expect its menu label to remain Notes.</td><td>The active Project menu item read <strong>Notes</strong> and the Notes view exposed <strong>New Note</strong>.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-05</th><td>Create a synthetic Collect via Project Upload with a note already populated. Open its Collect View → Info. Expect the stored note to be readable.</td><td>Collect <code>307203</code> displayed <code>AI_QA_TEST_164002 seed from Collect upload</code>. The note existed before Info was opened. This fixture covers reading saved content on the current build.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-06</th><td>On a Collect with no displayed note, click Remarks, then Cancel. Expect the editor and its Add and Cancel controls to open, and Remarks to return after Cancel.</td><td>The editor displayed both controls. Cancel returned Info to the <strong>Remarks</strong> button. No data was saved.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-07</th><td>Measure the rendered Remarks button in Info on the main Collect route. Expect its content to fit horizontally at the current desktop viewport.</td><td>Button bounds measured <strong>70.875 × 36 CSS px</strong>. Its client width and scroll width were both <strong>71 CSS px</strong>. The parent width was <strong>334.222 CSS px</strong>. This check covers horizontal overflow at the measured viewport.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-08</th><td>Retest bug 164317 from Project → Targets → Tárget 1 → All Files → personal image → Info. Expect Remarks.</td><td>Image Detail Info displayed <strong>Remarks</strong> on the QA build.</td><td class="pass">PASS</td></tr>
+<tr><th scope="row">QA-09</th><td>On a new Collect with no existing note, enter a synthetic remark, click Add, reload and reopen Info. Expect the same text.</td><td>The approved upload was used to verify reading a saved note. Its populated Info offered no Add control. The user chose to export the current results without creating a second fixture. Add submission, reload persistence and Add validation were not exercised.</td><td class="pending">NOT TESTED</td></tr>
+<tr><th scope="row">QA-10</th><td>Verify that the editor placeholder reflects Remarks.</td><td>Exact placeholder assertion excluded under active bug 164330. Independent opening and Cancel behavior was covered by QA-06.</td><td class="pending">SKIPPED_ACTIVE_BUG</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Impacted areas and coverage limits</h2>
+<ul>
+<li>Verified entry points include Collects main rail, Project Collects, Device Collects, Project Notes and Project Targets Image Detail. The task description names the Collect View Info action separately from general Notes.</li>
+<li>Map pin and thumbnail, Dashboard Collects widget and Project Files were listed in the Collects impact map. Their routes to media or Collect details were <strong>NOT TESTED</strong> in this run.</li>
+<li>Device destination, Automatic Collects, Data Retention, Exports &amp; Downloads and Operational Log are map dependencies for Collects. These were <strong>NOT TESTED</strong>. This task provides no label-change expectation specific to those functions.</li>
+<li>French and Arabic UI, iOS and Android were <strong>NOT TESTED</strong>. The task is the Web implementation. The parent story links mobile story 164001.</li>
+</ul>
+
+<h2>Known bugs and test data</h2>
+<ul>
+<li><a href="https://appvity.visualstudio.com/360%20Aware%20Web%20Project/_workitems/edit/164330">164330 · Active</a> — Collect View Info editor placeholder. Known open item. The linked bug record was checked before the application tests.</li>
+<li><a href="https://appvity.visualstudio.com/360%20Aware%20Web%20Project/_workitems/edit/164317">164317 · Resolved</a> — Projects Targets Image Detail label. Retest passed on QA build 5.1.0.1307.</li>
+<li>ADO search for Collects AND Remarks with the Bug filter returned 0 results. The linked work items above supplied the verified known issues. No new defects were filed.</li>
+<li>One synthetic QA Collect remains in project 16166. The PNG fixture was uploaded as <code>AI_QA_TEST_164002</code>, Collect ID <code>307203</code>. Existing QA records were inspected without saving changes.</li>
+</ul>
+</main>
+</body>
+</html>
