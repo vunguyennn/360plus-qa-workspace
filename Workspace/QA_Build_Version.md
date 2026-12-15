@@ -326,3 +326,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-15 | Task 164002 PLUS-6407 | QA Avatar > About: 5.1.0.1307 | Collects, Project Notes and Target Image Detail
 
 - 2026-12-15 | Runner checkpoint T continuation | QA Avatar > About: 5.1.0.1312 | Manage > Devices; viewport 1707 x 748
+
+- 2026-12-15 | Runner checkpoint W | QA Avatar > About: 5.1.0.1312 | Manage > Devices; local Chrome

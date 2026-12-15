@@ -67,6 +67,31 @@ test('team name hint resolves only the requested visible team on the list route'
   assert.equal(forStep({ id: 'OTHER-001', steps: ['Open the Team named Team Test.'] }, 0), undefined);
 });
 
+test('an exact Team Test duplicate suppresses the arrow and click advancement even when hidden', () => {
+  const { forStep, resolve, stepAfterClick } = loadGuidedSteps();
+  const item = { id: 'TEAM-DETAILS-AUTO-001', steps: ['Open the Team named Team Test.', 'Verify the Overview.'] };
+  const step = forStep(item, 0);
+  const target = control('teams-list-name-cell', 'Team Test', 120);
+  const nodes = [target, control('teams-list-name-cell', 'Team Test 2', 60)];
+  const doc = page(nodes);
+  const viewport = [null, '/aware/manage/teams', 500, 500];
+
+  assert.equal(resolve(doc, step, ...viewport)?.left, 120);
+  assert.equal(stepAfterClick(doc, item, 0, [target], ...viewport), 1);
+
+  for (const [label, visible] of [['visible duplicate', true], ['hidden duplicate', false]]) {
+    const duplicate = control('teams-list-name-cell', 'Team Test', 180, { visible });
+    nodes.push(duplicate);
+    assert.equal(resolve(doc, step, ...viewport), undefined, label);
+    assert.equal(stepAfterClick(doc, item, 0, [target], ...viewport), undefined, label);
+    if (visible) assert.equal(stepAfterClick(doc, item, 0, [duplicate], ...viewport), undefined, label);
+    nodes.pop();
+  }
+
+  assert.equal(resolve(doc, step, ...viewport)?.left, 120);
+  assert.equal(stepAfterClick(doc, item, 0, [target], ...viewport), 1);
+});
+
 test('compound, ambiguous, unreachable and judging steps remain manual', () => {
   const { forStep } = loadGuidedSteps();
   for (const text of ['Navigate to Spaces and open Team Test.', 'Open row Quick Actions.',
