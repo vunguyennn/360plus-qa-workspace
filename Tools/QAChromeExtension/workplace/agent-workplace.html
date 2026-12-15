@@ -34,7 +34,7 @@ footer { margin: 12px 0 0; color: #cfbd9f; font-size: .78rem }
 <section class="stage" aria-label="Văn phòng 360 Plus Runner">
 <header>
 <div><span>Dự án</span><strong>360 Plus Runner</strong></div>
-<div><span>Batch</span><strong>Checkpoint T · QA 5.1.0.1312</strong></div>
+<div><span>Batch</span><strong>Checkpoint U · QA 5.1.0.1312</strong></div>
 <div><span>Agent</span><strong id="agent"></strong></div>
 </header>
 <div class="office" id="office">
@@ -42,16 +42,16 @@ footer { margin: 12px 0 0; color: #cfbd9f; font-size: .78rem }
 </div>
 <article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
 </section>
-<footer>Chọn một bàn để xem nhiệm vụ và kết quả đã ghi nhận của agent.</footer>
+<footer>Chọn một bàn để xem nhiệm vụ và kết quả. <a style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
 </main>
 <script>
 const desks = [
   { name: 'Điều phối', x: 49.6, y: 37.2, task: 'Manage Devices', state: 'Đã xác minh build', detail: 'Chrome QA đã mở được Manage Devices. Viewport 1707 × 748. Profile helper 9233 chưa được xác minh lại.' },
-  { name: 'Codex 1', x: 24, y: 61.9, task: 'Encryption Key · ENCKEY', state: 'Đã chuẩn bị P1', detail: 'Đã rà 14 hướng dẫn chưa có hint và khoanh vùng panel có thể kiểm tra chỉ đọc.' },
-  { name: 'Codex 2', x: 50, y: 61.9, task: 'Encryption Key · General', state: 'Đã chuẩn bị P1', detail: 'Đã rà inventory 48 case và 469 bước, xác định control có thể probe mà không đọc giá trị khóa.' },
-  { name: 'Codex 3', x: 76, y: 61.9, task: 'Team Test và Overview', state: 'Đã chuẩn bị P1', detail: 'Đã xác định TEAM-DETAILS-AUTO-001 bước 3 và SITE-DETAILS-AUTO-001 bước 4 để kiểm tra trên trang thật.' },
-  { name: 'Agy · Neon', x: 35, y: 89.3, task: 'Team Test', state: 'Đã rà offline', detail: 'Đã trả ba nhóm kiểm tra: một dòng đúng, không có dòng đúng, và nhiều dòng cùng tên.' },
-  { name: 'Agy · Hydrogen', x: 64, y: 89.3, task: 'Overview', state: 'Đã rà offline', detail: 'Đã trả ma trận cho ba tab nguồn, trang đích và mục tiêu thiếu hoặc trùng.' }
+  { name: 'Codex 1', x: 24, y: 61.9, task: 'Encryption Key · ENCKEY', state: 'Đã rà offline', detail: '4/4 test ENCKEY đạt. Site Custom Admin là ứng viên hint mới, chờ xác nhận selector trên QA.' },
+  { name: 'Codex 2', x: 50, y: 61.9, task: 'Encryption Key · General', state: 'Đã rà offline', detail: 'Hai workbook trùng 469 bước, có 9 câu lệnh chưa có hint dùng chung. Đã tìm thấy findings full-screen cũ của workbook General.' },
+  { name: 'Codex 3', x: 76, y: 61.9, task: 'Team Test và Overview', state: 'Đã rà offline', detail: '4/4 test hồi quy đạt. Còn chờ kiểm tra mũi tên Team Test và Overview trên QA.' },
+  { name: 'Agy · Neon', x: 35, y: 89.3, task: 'Điều kiện dùng lại selector', state: 'Đã rà offline', detail: 'Chỉ dùng lại khi bước, route, độ hiển thị, trạng thái và ý nghĩa của control khớp.' },
+  { name: 'Agy · Hydrogen', x: 64, y: 89.3, task: 'Phạm vi profile QA', state: 'Đã rà offline', detail: 'Đã rà các điều kiện đối chiếu môi trường, workspace và quyền trước khi dùng một profile QA khác.' }
 ];
 const office = document.querySelector('#office');
 const fields = {
