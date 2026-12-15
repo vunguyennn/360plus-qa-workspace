@@ -328,3 +328,5 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-15 | Runner checkpoint T continuation | QA Avatar > About: 5.1.0.1312 | Manage > Devices; viewport 1707 x 748
 
 - 2026-12-15 | Runner checkpoint W | QA Avatar > About: 5.1.0.1312 | Manage > Devices; local Chrome
+
+- 2026-12-15 | Runner checkpoint Y | QA Avatar > About: 5.1.0.1312 | Security Roles and General; viewport 1707 x 748
