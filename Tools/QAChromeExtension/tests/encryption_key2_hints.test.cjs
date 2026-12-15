@@ -131,3 +131,60 @@ test('unreachable and manual Encryption Key actions stay without hints', () => {
   for (const text of ['Open the keyless test workspace in the browser.', 'Select all text in "AES256 Encryption Key *" and delete it.', 'Select "Remote Server" in "Delivery Method".', 'Click the "+" (New Device) button and click "Tracker / LBS".', 'Click the "Encryption" column header three times, looking at the list after each click.', 'Select "AES256 Custom" and look at the fields.'])
     assert.equal(forStep({ id: 'TC-ENCKEY-001', steps: [text] }, 0), undefined, text);
 });
+
+
+test('Encryption Key header geometry remains distinct from the expanded panel wrapper', () => {
+  const { resolve, stepAfterClick } = loadGuidedSteps();
+  const path = '/aware/workspace-settings/general';
+  const panelId = 'workspace-settings-general-encryption-key-panel';
+  const wrapperSelector = `[data-testid="${panelId}"]`;
+  const headerSelector = wrapperSelector + ' > mat-expansion-panel-header';
+  const headerBounds = { left: 344, top: 414, right: 1674, bottom: 483 };
+  const expandedBounds = { ...headerBounds, bottom: 607 };
+  const expandInstruction = 'Click the "Encryption Key" panel header ("Manage encryption key for Device Forward") to expand it.';
+  const clickInstruction = 'Click the "Encryption Key" panel header.';
+  const item = { id: 'TC-ENCKEY-045', steps: [clickInstruction, 'Verify the panel.'] };
+  const expandItem = { ...item, steps: [expandInstruction, 'Verify the panel.'] };
+  let expanded = false;
+
+  const header = {
+    ...control(null),
+    getAttribute: name => name === 'aria-expanded' ? String(expanded) : null,
+    getBoundingClientRect: () => headerBounds
+  };
+  const panelBody = {};
+  const panel = {
+    ...control(panelId),
+    matches: selector => selector === 'mat-expansion-panel',
+    querySelector: selector => selector === 'mat-expansion-panel-header' ? header : null,
+    getBoundingClientRect: () => expanded ? expandedBounds : headerBounds,
+    contains: hit => hit === header || hit === panelBody
+  };
+  const doc = {
+    querySelectorAll(selector) {
+      if (selector === wrapperSelector) return [panel];
+      if (selector === headerSelector) return [header];
+      if (selector === headerSelector + '[aria-expanded="false"]' && !expanded) return [header];
+      return [];
+    },
+    elementFromPoint: (_x, y) => y < headerBounds.bottom ? header : panelBody
+  };
+  const viewport = [null, path, 1707, 748];
+  const directHeader = { path, visibleOnly: true, targets: [{ selector: headerSelector }] };
+  const collapsedHeader = {
+    ...directHeader, targets: [{ selector: headerSelector + '[aria-expanded="false"]' }]
+  };
+
+  for (const isExpanded of [false, true]) {
+    expanded = isExpanded;
+    assert.deepEqual({ ...resolve(doc, directHeader, ...viewport) }, { ...headerBounds, popover: null });
+    assert.equal(resolve(doc, directHeader, ...viewport, true), header);
+    assert.equal(stepAfterClick(doc, item, 0, [header, panel], ...viewport), 1);
+    assert.equal(stepAfterClick(doc, item, 0, [panelBody, panel], ...viewport), undefined);
+    assert.equal(Boolean(resolve(doc, collapsedHeader, ...viewport)), !expanded);
+  }
+
+  expanded = false;
+  assert.equal(stepAfterClick(doc, expandItem, 0, [header, panel], ...viewport), 1);
+  assert.equal(resolve(doc, directHeader, null, '/aware/manage/devices', 1707, 748), undefined);
+});
