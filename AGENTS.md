@@ -9,6 +9,12 @@ This workspace was run by Claude Code first. Work exactly the way it did: same r
 3. Look knowledge up cheaply (see Knowledge). Never bulk-read notes, Reports, the ADO store or test-case xlsx files.
 4. Before acting, say in 3 short lines which rules and skill you loaded and your first step.
 
+## 360 QA Runner dispatch
+
+When Vu asks to assign work for the 360 QA Runner or continue Runner Guided Steps, read `knowledge/session-state/QA_RUNNER_RESUME.md` before dispatch. Resume the latest checkpoint and reconcile launcher logs. Follow Claude's original external launchers and briefs. Use two Codex slots (a1, a2) and two AGY slots (Neon, Hydrogen) unless Vu gives a different count. Process completed artifacts and reassign eligible work within the authorized batch.
+
+This dispatch workflow uses the Runner handoff and launcher briefs. Load a skill only for a specific task that requires it. Start P1 directly in QA with the local inventory, without workbook import or ADO preflight. A plan or preview request calls for proposed assignments only.
+
 ## Defaults
 - QA URL https://qaweb360plus.360awareqa.com/ · account ntranhoang.vu@gmail.com (verify task-specific needs) · synthetic prefix `AI_QA_TEST_`.
 - Blank workspace (empty states, factory defaults, first-use flows): https://vublankv40.360awareqa.com/ (rule blank-workspace). A different environment: switch only for the task that needs it and say so.
