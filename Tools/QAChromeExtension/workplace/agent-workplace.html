@@ -5,32 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Workplace · 360 Plus Runner</title>
 <style>
-:root { color-scheme: dark; font: 16px/1.45 ui-monospace, Consolas, monospace; background: #121620; color: #ffe8ba }
+:root { color-scheme: dark; font: 13px/1.55 Consolas, "Courier New", monospace; background: #10141d; color: #dce6f3 }
 * { box-sizing: border-box }
 body { margin: 0 }
-main { max-width: 1150px; margin: auto; padding: clamp(8px, 2vw, 26px) }
-.stage { overflow: hidden; border: 3px solid #edba75; box-shadow: 0 0 0 2px #573d32, 0 10px 45px #0008; border-radius: 9px; background: #22283c }
-header { display: grid; grid-template-columns: 1fr 1.5fr 1fr; background: #252c45; border-bottom: 3px solid #edba75 }
-header div { padding: clamp(8px, 2vw, 21px); min-width: 0 }
-header div + div { border-left: 2px solid #b49262 }
-header span { display: block; color: #e5bf81; text-transform: uppercase; font-size: clamp(.56rem, 1.4vw, .75rem); letter-spacing: .09em }
-header strong { font-size: clamp(.72rem, 2vw, 1.18rem); overflow-wrap: anywhere }
-.office { position: relative; background: #5d3d29 }
-.office > img { width: 100%; height: auto; display: block }
-.desk { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); border: 2px solid #563c26; border-radius: 3px; box-shadow: 0 2px #563c26; background: #f0cf8a; color: #31241b; min-height: 30px; padding: 3px 9px; white-space: nowrap; line-height: 1.2; font-family: inherit; font-size: clamp(.62rem, 1.7vw, .93rem); font-weight: 750; cursor: pointer }
-.desk[aria-pressed=true] { background: #fff0bd; border-color: #27344f; box-shadow: 0 0 0 2px #fff0bd, 0 3px #27344f }
-.desk:hover { background: #fff0bd }
-.desk:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
-.dot { display: inline-block; width: .57em; height: .57em; margin-right: .35em; background: #426c54; border-radius: 2px; vertical-align: .08em }
-.desk:first-of-type .dot { background: #98642b }
-article { padding: 14px clamp(12px, 2vw, 23px) 18px; border-top: 3px solid #edba75; background: #252c45 }
-article h1 { font-size: 1.1rem; margin: 0 0 5px }
-article p { margin: 5px 0 0; color: #f3dfb7; font-family: "Segoe UI", sans-serif }
-#state { color: #a8e2c4; font-size: .82rem }
-footer { margin: 12px 0 0; color: #cfbd9f; font-size: .78rem }
-.worker { position: absolute; left: var(--x); top: var(--y); width: 14%; height: 17%; transform: translate(-78%, -128%); pointer-events: none }
-.worker img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; animation: typing .65s steps(2, end) infinite; transform-origin: center bottom; filter: hue-rotate(var(--hue)) }
-@keyframes typing { 50% { transform: translateY(-5%) rotate(-2deg) } }
+main { max-width: 1640px; margin: auto; padding: clamp(8px, 1.6vw, 22px) }
+.stage { border: 2px solid #455069; box-shadow: 0 0 0 2px #080b12; background: #181f2c }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 8px 12px; background: #101622; border-bottom: 2px solid #455069 }
+header div:first-child { margin-right: auto }
+header div + div { border-left: 1px solid #455069; padding-left: 12px }
+header span { color: #a9bad0; margin-right: 6px; font-size: .85rem }
+header strong { color: #f0f4fd }
+#agent { color: #b4e58b }
+.office { position: relative; background: #3f4655; isolation: isolate }
+.office > img { width: 100%; height: auto; display: block; image-rendering: pixelated }
+.desk { position: absolute; z-index: 2; left: var(--x); top: calc(var(--y) - 10%); transform: translate(-50%, -110%); border: 1px solid #87bd68; background: #15231b; color: #ceffab; padding: 2px 5px; white-space: nowrap; font: 700 clamp(9px, 1.1vw, 13px)/1.3 Consolas, monospace; cursor: pointer }
+.desk:hover, .desk[aria-pressed=true] { background: #ccf39e; color: #14201a }
+.desk:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+.worker { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 5%; height: 9%; transform: translate(-50%, -50%); pointer-events: none }
+.worker img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; animation: typing .62s steps(2, end) infinite; transform-origin: center bottom; filter: hue-rotate(var(--hue)) drop-shadow(2px 3px 0 #151b2699) }
+@keyframes typing { 50% { transform: translate(2%, -5%) rotate(-2deg) } }
+article { padding: 8px 12px 10px; border-top: 2px solid #455069; background: #151d2a }
+article h1 { display: inline; font-size: 1rem; margin: 0 8px 0 0 }
+article p { margin: 3px 0 0; color: #b9c8db }
+#state { display: inline; color: #b4e58b; font-size: .84rem }
+footer { display: flex; align-items: center; gap: 8px; margin: 8px 1px 0; color: #b3c3d9; font-size: .82rem }
+#connection::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: #d6b870 }
+#connection[data-online=true]::before { background: #a5de77 }
+@media (max-width: 620px) { header { gap: 4px 10px } header div:first-child { flex-basis: 100% } header div + div { padding-left: 0; border-left: 0 } }
 @media (prefers-reduced-motion: reduce) { .worker img { animation: none } }
 [hidden] { display: none !important }
 </style>
@@ -43,7 +44,7 @@ footer { margin: 12px 0 0; color: #cfbd9f; font-size: .78rem }
 <div><span>Agent</span><strong id="agent"></strong></div>
 </header>
 <div class="office" id="office">
-<img src="runner-office-empty.png" alt="Văn phòng pixel-art với sáu bàn làm việc" width="1448" height="1086">
+<img src="runner-office-empty.png" alt="Văn phòng pixel-art nhìn từ trên xuống với sáu bàn làm việc và cửa kính nhìn ra thành phố" width="1672" height="941">
 </div>
 <article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
 </section>
@@ -51,11 +52,11 @@ footer { margin: 12px 0 0; color: #cfbd9f; font-size: .78rem }
 </main>
 <script>
 const desks = [
-  ['Codex 1', 'Codex 1', 24, 61.9, 0],
-  ['Codex 2', 'Codex 2', 50, 61.9, 65],
-  ['Codex 3', 'Codex 3', 76, 61.9, 130],
-  ['Antigravity Neon', 'Agy · Neon', 35, 89.3, 205],
-  ['Antigravity Hydrogen', 'Agy · Hydrogen', 64, 89.3, 270]
+  ['Codex 1', 'Codex 1', 37.6, 51.8, 0],
+  ['Codex 2', 'Codex 2', 54, 51.8, 65],
+  ['Codex 3', 'Codex 3', 70.6, 51.8, 130],
+  ['Antigravity Neon', 'Agy · Neon', 37.6, 76.7, 205],
+  ['Antigravity Hydrogen', 'Agy · Hydrogen', 54, 76.7, 270]
 ].map(([slot, name, x, y, hue]) => ({ slot, name, x, y, hue }));
 const office = document.querySelector('#office');
 const batchLabel = document.querySelector('#batch');
@@ -117,8 +118,10 @@ async function updateWorkplace() {
       showDesk(selected && !selected.button.hidden ? selected : null);
       lastSnapshot = snapshot;
     }
+    connection.dataset.online = 'true';
     connection.textContent = 'Đang kết nối · cập nhật mỗi 2 giây';
   } catch {
+    connection.dataset.online = 'false';
     connection.textContent = 'Mất kết nối · đang thử lại';
   } finally {
     setTimeout(updateWorkplace, 2000);
