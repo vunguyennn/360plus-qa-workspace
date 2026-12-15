@@ -16,7 +16,7 @@ header div + div { border-left: 2px solid #b49262 }
 header span { display: block; color: #e5bf81; text-transform: uppercase; font-size: clamp(.56rem, 1.4vw, .75rem); letter-spacing: .09em }
 header strong { font-size: clamp(.72rem, 2vw, 1.18rem); overflow-wrap: anywhere }
 .office { position: relative; background: #5d3d29 }
-.office img { width: 100%; height: auto; display: block }
+.office > img { width: 100%; height: auto; display: block }
 .desk { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); border: 2px solid #563c26; border-radius: 3px; box-shadow: 0 2px #563c26; background: #f0cf8a; color: #31241b; min-height: 30px; padding: 3px 9px; white-space: nowrap; line-height: 1.2; font-family: inherit; font-size: clamp(.62rem, 1.7vw, .93rem); font-weight: 750; cursor: pointer }
 .desk[aria-pressed=true] { background: #fff0bd; border-color: #27344f; box-shadow: 0 0 0 2px #fff0bd, 0 3px #27344f }
 .desk:hover { background: #fff0bd }
@@ -28,58 +28,111 @@ article h1 { font-size: 1.1rem; margin: 0 0 5px }
 article p { margin: 5px 0 0; color: #f3dfb7; font-family: "Segoe UI", sans-serif }
 #state { color: #a8e2c4; font-size: .82rem }
 footer { margin: 12px 0 0; color: #cfbd9f; font-size: .78rem }
+.worker { position: absolute; left: var(--x); top: var(--y); width: 14%; height: 17%; transform: translate(-78%, -128%); pointer-events: none }
+.worker img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; animation: typing .65s steps(2, end) infinite; transform-origin: center bottom; filter: hue-rotate(var(--hue)) }
+@keyframes typing { 50% { transform: translateY(-5%) rotate(-2deg) } }
+@media (prefers-reduced-motion: reduce) { .worker img { animation: none } }
+[hidden] { display: none !important }
 </style>
 </head>
 <body><main>
 <section class="stage" aria-label="Văn phòng 360 Plus Runner">
 <header>
 <div><span>Dự án</span><strong>360 Plus Runner</strong></div>
-<div><span>Batch</span><strong>Checkpoint U · QA 5.1.0.1312</strong></div>
+<div><span>Batch</span><strong id="batch">Checkpoint U</strong></div>
 <div><span>Agent</span><strong id="agent"></strong></div>
 </header>
 <div class="office" id="office">
-<img src="runner-office.png" alt="Văn phòng pixel-art với sáu bàn làm việc" width="1448" height="1086">
+<img src="runner-office-empty.png" alt="Văn phòng pixel-art với sáu bàn làm việc" width="1448" height="1086">
 </div>
 <article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
 </section>
-<footer>Chọn một bàn để xem nhiệm vụ và kết quả. <a style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
+<footer><span id="connection">Đang kết nối…</span> · <a id="checkpoint" style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
 </main>
 <script>
 const desks = [
-  { name: 'Điều phối', x: 49.6, y: 37.2, task: 'Manage Devices', state: 'Đã xác minh build', detail: 'Chrome QA đã mở được Manage Devices. Viewport 1707 × 748. Profile helper 9233 chưa được xác minh lại.' },
-  { name: 'Codex 1', x: 24, y: 61.9, task: 'Encryption Key · ENCKEY', state: 'Đã rà offline', detail: '4/4 test ENCKEY đạt. Site Custom Admin là ứng viên hint mới, chờ xác nhận selector trên QA.' },
-  { name: 'Codex 2', x: 50, y: 61.9, task: 'Encryption Key · General', state: 'Đã rà offline', detail: 'Hai workbook trùng 469 bước, có 9 câu lệnh chưa có hint dùng chung. Đã tìm thấy findings full-screen cũ của workbook General.' },
-  { name: 'Codex 3', x: 76, y: 61.9, task: 'Team Test và Overview', state: 'Đã rà offline', detail: '4/4 test hồi quy đạt. Còn chờ kiểm tra mũi tên Team Test và Overview trên QA.' },
-  { name: 'Agy · Neon', x: 35, y: 89.3, task: 'Điều kiện dùng lại selector', state: 'Đã rà offline', detail: 'Chỉ dùng lại khi bước, route, độ hiển thị, trạng thái và ý nghĩa của control khớp.' },
-  { name: 'Agy · Hydrogen', x: 64, y: 89.3, task: 'Phạm vi profile QA', state: 'Đã rà offline', detail: 'Đã rà các điều kiện đối chiếu môi trường, workspace và quyền trước khi dùng một profile QA khác.' }
-];
+  ['Codex 1', 'Codex 1', 24, 61.9, 0],
+  ['Codex 2', 'Codex 2', 50, 61.9, 65],
+  ['Codex 3', 'Codex 3', 76, 61.9, 130],
+  ['Antigravity Neon', 'Agy · Neon', 35, 89.3, 205],
+  ['Antigravity Hydrogen', 'Agy · Hydrogen', 64, 89.3, 270]
+].map(([slot, name, x, y, hue]) => ({ slot, name, x, y, hue }));
 const office = document.querySelector('#office');
-const fields = {
-  name: document.querySelector('#agent'),
-  task: document.querySelector('#task'),
-  state: document.querySelector('#state'),
-  detail: document.querySelector('#detail')
-};
-function select(desk, active) {
-  for (const button of office.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button === active));
-  }
-  for (const key of Object.keys(fields)) fields[key].textContent = desk[key];
+const batchLabel = document.querySelector('#batch');
+const connection = document.querySelector('#connection');
+const checkpointLink = document.querySelector('#checkpoint');
+const fields = Object.fromEntries(['agent', 'task', 'state', 'detail'].map(id => [id, document.getElementById(id)]));
+let selected = null;
+let lastSnapshot = '';
+function showDesk(desk) {
+  selected = desk || null;
+  for (const item of desks) item.button.setAttribute('aria-pressed', String(item === selected));
+  const count = desks.filter(item => !item.button.hidden).length;
+  fields.agent.textContent = desk?.name || (count + ' đang làm');
+  fields.task.textContent = desk?.task || (count ? 'Chọn một agent đang làm' : 'Hiện không có agent đang làm');
+  fields.state.textContent = desk ? 'Đang làm' : '';
+  fields.detail.textContent = desk?.detail || 'Tiến độ và kết quả đã ghi nhận có trong checkpoint.';
 }
 for (const desk of desks) {
+  const worker = document.createElement('span');
+  worker.className = 'worker';
+  worker.setAttribute('aria-hidden', 'true');
+  const sprite = document.createElement('img');
+  sprite.src = 'runner-worker.png';
+  sprite.alt = '';
+  worker.append(sprite);
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'desk';
-  button.style.setProperty('--x', desk.x + '%');
-  button.style.setProperty('--y', desk.y + '%');
-  const dot = document.createElement('span');
-  dot.className = 'dot';
-  dot.setAttribute('aria-hidden', 'true');
-  button.append(dot, desk.name);
-  button.addEventListener('click', () => select(desk, button));
-  office.append(button);
+  button.textContent = desk.name;
+  button.addEventListener('click', () => showDesk(desk));
+  for (const element of [worker, button]) {
+    element.style.setProperty('--x', desk.x + '%');
+    element.style.setProperty('--y', desk.y + '%');
+    element.style.setProperty('--hue', desk.hue + 'deg');
+    element.hidden = true;
+    office.append(element);
+  }
+  desk.worker = worker;
+  desk.button = button;
 }
-select(desks[0], office.querySelector('button'));
+showDesk(null);
+
+async function updateWorkplace() {
+  try {
+    const response = await fetch('/status.json', { cache: 'no-store', signal: AbortSignal.timeout(1800) });
+    if (!response.ok) throw new Error('Status unavailable');
+    const data = await response.json();
+    const snapshot = JSON.stringify(data);
+    if (snapshot !== lastSnapshot) {
+      const label = 'Checkpoint ' + data.file.match(/_([A-Z]+)\.md$/)[1];
+      batchLabel.textContent = checkpointLink.textContent = label;
+      for (const desk of desks) {
+        const update = data.agents[desk.slot];
+        const running = update.status === 'running';
+        desk.worker.hidden = desk.button.hidden = !running;
+        desk.task = running ? update.detail.split(':', 1)[0] : '';
+        desk.detail = running ? update.detail : '';
+      }
+      showDesk(selected && !selected.button.hidden ? selected : null);
+      lastSnapshot = snapshot;
+    }
+    connection.textContent = 'Đang kết nối · cập nhật mỗi 2 giây';
+  } catch {
+    connection.textContent = 'Mất kết nối · đang thử lại';
+  } finally {
+    setTimeout(updateWorkplace, 2000);
+  }
+}
+if (location.protocol === 'file:') {
+  const link = document.createElement('a');
+  link.href = 'http://127.0.0.1:4761/';
+  link.textContent = 'Mở Workplace cập nhật trực tiếp';
+  connection.replaceChildren(link);
+} else {
+  checkpointLink.href = '/checkpoint';
+  updateWorkplace();
+}
 </script>
 </body>
 </html>
