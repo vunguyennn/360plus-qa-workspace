@@ -9,6 +9,8 @@ requirements read · bug review/exclusion matrix done · each test group done ·
 Story/Task, QA URL, build, requirement sources reviewed, bug IDs + state + time read, completed TC IDs with status, remaining TC IDs, blockers, synthetic data IDs, report/evidence paths, next action, tab roles (not tab IDs — they expire).
 
 ## Resume procedure
+
+For 360 Plus Runner, apply the [standing handoff](QA_RUNNER_RESUME.md) before resuming the latest Runner checkpoint.
 1. Read the newest checkpoint for the task.
 2. Re-verify only volatile items: Chrome connectivity (tabs_context), bug states for formal tests/retests if older than ~1 day, and before filing, build (Avatar > About), that synthetic records still exist.
    UI probes (including Runner P1) resume directly in QA without an ADO preflight, even if a historical checkpoint lists ADO as a blocker.
