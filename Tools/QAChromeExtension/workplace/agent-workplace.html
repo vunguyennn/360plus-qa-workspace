@@ -80,7 +80,7 @@ footer { display: flex; align-items: center; gap: 8px; margin: 8px 1px 0; color:
 <article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
 </section>
 <details class="roster"><summary>12 nhân vật</summary><label>Chọn agent <select id="seat-choice"></select></label><div id="characters"></div></details>
-<footer><span id="outdoor" title="Thời tiết mô phỏng · giờ Việt Nam"></span> · <span id="connection">Đang kết nối…</span> · <a id="checkpoint" style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
+<footer><span id="outdoor" title="Cảnh mô phỏng đổi mỗi 2 phút 30 giây"></span> · <span id="connection">Đang kết nối…</span> · <a id="checkpoint" style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
 </main>
 <script>
 const desks = [
@@ -101,40 +101,35 @@ for (const [left, right] of [[2,8],[8.7,14],[16.2,21.7],[22.4,28.2],[30.3,36.4],
   windowScene.append(pane);
 }
 
-const officeClock = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: 'numeric', day: 'numeric',
-  hour: 'numeric', hourCycle: 'h23'
-});
+const sceneDurationMs = 150_000;
+const lights = ['dawn', 'day', 'evening', 'night'];
+const seasons = ['spring', 'summer', 'autumn', 'winter'];
+const seasonalWeather = {
+  spring: ['fog', 'clear', 'rain', 'cloud'],
+  summer: ['clear', 'rain', 'clear', 'rain'],
+  autumn: ['fog', 'clear', 'cloud', 'rain'],
+  winter: ['snow', 'clear', 'snow', 'cloud']
+};
 
-function outdoorConditions(date) {
-  const parts = Object.fromEntries(officeClock.formatToParts(date).map(({ type, value }) => [type, Number(value)]));
-  const { year, month, day, hour } = parts;
-  const season = month >= 3 && month <= 5 ? 'spring'
-    : month >= 6 && month <= 8 ? 'summer'
-    : month >= 9 && month <= 11 ? 'autumn' : 'winter';
-  const light = hour < 5 || hour >= 19 ? 'night'
-    : hour < 8 ? 'dawn' : hour < 17 ? 'day' : 'evening';
-  const patterns = {
-    spring: ['clear', 'cloud', 'clear', 'rain', 'fog', 'clear'],
-    summer: ['clear', 'rain', 'cloud', 'clear', 'rain', 'clear'],
-    autumn: ['clear', 'cloud', 'fog', 'clear', 'rain', 'cloud'],
-    winter: ['cloud', 'snow', 'clear', 'fog', 'cloud', 'clear']
-  };
-  const dateSeed = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
-  const weather = patterns[season][(dateSeed * 5 + Math.floor(hour / 2)) % patterns[season].length];
-  return { season, light, weather };
+function outdoorConditions(timeMs) {
+  const scene = Math.floor(timeMs / sceneDurationMs);
+  const phase = scene % lights.length;
+  const season = seasons[Math.floor(scene / lights.length) % seasons.length];
+  return { season, light: lights[phase], weather: seasonalWeather[season][phase] };
 }
 
 function updateOutdoors() {
-  const { season, light, weather } = outdoorConditions(new Date());
+  const now = Date.now();
+  const { season, light, weather } = outdoorConditions(now);
   Object.assign(windowScene.dataset, { season, light, weather });
   const seasonNames = { spring: 'Xuân', summer: 'Hè', autumn: 'Thu', winter: 'Đông' };
   const lightNames = { dawn: 'Sáng sớm', day: 'Ban ngày', evening: 'Chiều tối', night: 'Ban đêm' };
   const weatherNames = { clear: 'Trời quang', cloud: 'Nhiều mây', fog: 'Sương mù', rain: 'Mưa', snow: 'Tuyết' };
   sceneLabel.textContent = [seasonNames[season], lightNames[light], weatherNames[weather]].join(' · ');
+  setTimeout(updateOutdoors, sceneDurationMs - now % sceneDurationMs);
 }
 updateOutdoors();
-setInterval(updateOutdoors, 15000);
+
 const batchLabel = document.querySelector('#batch');
 const connection = document.querySelector('#connection');
 const checkpointLink = document.querySelector('#checkpoint');
