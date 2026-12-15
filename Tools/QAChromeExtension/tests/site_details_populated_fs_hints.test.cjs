@@ -87,3 +87,26 @@ test('unreachable and record-dependent candidate steps stay manual', () => {
     ['SITE-DETAILS-AUTO-001', 'Open the avatar dialog and click Close.']
   ]) assert.equal(forStep({ id, steps: [text] }, 0), undefined, text);
 });
+
+test('clicking Site Overview advances once from each source tab', () => {
+  const { stepAfterClick } = loadGuidedSteps();
+  const item = {
+    id: 'SITE-DETAILS-AUTO-001',
+    steps: ['Select the Overview tab.', 'Verify the Overview.', 'Record the result.']
+  };
+  const recordPath = '/aware/sites/site/99881';
+  for (const [source, testId] of [
+    ['devices', 'aware-device-list-tab-link'],
+    ['ad_groups', 'site-detail-link-tab-/aware/sites/site/99881/overview'],
+    ['security', 'site-detail-link-tab-/aware/sites/site/99881/overview']
+  ]) {
+    const overview = control(testId, 'Overview', 120);
+    const otherTab = control('aware-device-list-tab-link', 'Devices', 220);
+    const doc = page([overview, otherTab]);
+    const route = recordPath + '/' + source;
+    assert.equal(stepAfterClick(doc, item, 0, [overview], null, route, 500, 500), 1, source);
+    assert.equal(stepAfterClick(doc, item, 0, [otherTab], null, route, 500, 500), undefined, source);
+    assert.equal(stepAfterClick(doc, item, 0, [overview], null, recordPath + '/overview', 500, 500),
+      undefined, source);
+  }
+});

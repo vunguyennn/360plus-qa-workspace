@@ -53,19 +53,26 @@ function page(nodes) {
   };
 }
 
-test('Manage Devices probed targets resolve only on their source route', () => {
+test('Manage Devices Config resolves only on Device Overview', () => {
   const { forStep, resolve } = loadGuidedSteps();
-  for (const [id, text, testId, label, sourceRoute, destination] of [
-    ['MANAGE-DEVICES-AUTO-016', 'Open device Config', 'device-overview-tab-link', 'Config', '/aware/devices/device/781/overview', '/aware/devices/device/781/config'],
-    ['MANAGE-DEVICES-AUTO-019', 'Open the device > Overview', 'aware-device-list-cell-device-name', 'Device', '/aware/manage/devices', '/aware/devices/device/781/overview']
+  const step = forStep({ id: 'MANAGE-DEVICES-AUTO-016', steps: ['Open device Config'] }, 0);
+  assert.ok(step);
+  const target = control('device-overview-tab-link', 'Config', 120);
+  const overview = '/aware/devices/device/781/overview';
+  assert.equal(resolve(page([target]), step, null, overview, 500, 500)?.left, 120);
+  assert.equal(resolve(page([]), step, null, overview, 500, 500), undefined);
+  assert.equal(resolve(page([target]), step, null, '/aware/devices/device/781/config', 500, 500), undefined);
+  assert.equal(resolve(page([target]), step, null, '/aware/home', 500, 500), undefined);
+});
+
+test('Manage Devices leaves selection manual for cases that require an eligible device', () => {
+  const { forStep } = loadGuidedSteps();
+  for (const [id, instruction] of [
+    ['MANAGE-DEVICES-AUTO-019', 'Open the device > Overview'],
+    ['MANAGE-DEVICES-AUTO-029', 'Open the tracker']
   ]) {
-    const step = forStep({ id, steps: [text] }, 0);
-    assert.ok(step, text);
-    const target = control(testId, label, 120);
-    assert.equal(resolve(page([target]), step, null, sourceRoute, 500, 500)?.left, 120, text);
-    assert.equal(resolve(page([]), step, null, sourceRoute, 500, 500), undefined, text);
-    assert.equal(resolve(page([target]), step, null, destination, 500, 500), undefined, text);
-    assert.equal(resolve(page([target]), step, null, '/aware/home', 500, 500), undefined, text);
+    const steps = ['Sign in as Workspace Admin Test', 'Open Manage > Devices', instruction];
+    assert.equal(forStep({ id, steps }, 2), undefined, id);
   }
 });
 

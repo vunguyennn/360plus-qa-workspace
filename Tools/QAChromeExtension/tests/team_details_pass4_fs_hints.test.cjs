@@ -21,6 +21,7 @@ test('pass 4 fs: Select the Overview tab resolves on every other team tab and hi
   const hint = forStep({ id: 'TEAM-DETAILS-AUTO-001', steps: ['Select the Overview tab.'] }, 0);
   assert.ok(hint);
   for (const [testId, route] of [['teams-team-detail-tab-link', '/aware/teams/team/4321/ad_groups'],
+    ['teams-team-detail-tab-link', '/aware/teams/team/4321/security'],
     ['aware-device-list-tab-link', '/aware/teams/team/4321/devices'], ['project-list-tab', '/aware/teams/team/4321/projects']]) {
     assert.equal(resolve(page([tab(testId, 'Overview'), tab(testId, 'Devices')]), hint, null, route, 500, 500)?.left, 20, route);
     assert.equal(resolve(page([tab(testId, 'Devices')]), hint, null, route, 500, 500), undefined, route + ' absent');
@@ -40,5 +41,27 @@ test('pass 4 fs: empty-state, data-driven, record-specific and compound steps st
     const step = forStep({ id: 'TEAM-DETAILS-AUTO-' + id, steps: [text] }, 0);
     if (text === 'Click New Device in the empty state.') continue; // already hinted before this pass; unchanged
     assert.equal(step, undefined, text);
+  }
+});
+
+test('clicking Team Overview advances once from each source tab', () => {
+  const { stepAfterClick } = context.qaRunnerGuidedSteps;
+  const item = {
+    id: 'TEAM-DETAILS-AUTO-001',
+    steps: ['Select the Overview tab.', 'Verify the Overview.', 'Record the result.']
+  };
+  const recordPath = '/aware/teams/team/4321';
+  for (const [source, testId] of [
+    ['devices', 'aware-device-list-tab-link'], ['projects', 'project-list-tab'],
+    ['ad_groups', 'teams-team-detail-tab-link'], ['security', 'teams-team-detail-tab-link']
+  ]) {
+    const overview = tab(testId, 'Overview');
+    const otherTab = tab(testId, 'Devices');
+    const doc = page([overview, otherTab]);
+    const route = recordPath + '/' + source;
+    assert.equal(stepAfterClick(doc, item, 0, [overview], null, route, 500, 500), 1, source);
+    assert.equal(stepAfterClick(doc, item, 0, [otherTab], null, route, 500, 500), undefined, source);
+    assert.equal(stepAfterClick(doc, item, 0, [overview], null, recordPath + '/overview', 500, 500),
+      undefined, source);
   }
 });
