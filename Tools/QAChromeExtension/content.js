@@ -282,6 +282,7 @@
   let caseId;
   let runId;
   let nativeSearch = false;
+  let runnerHidden = false;
   let mayRender = false;
   let lastError = '';
   let draftTimer;
@@ -550,8 +551,9 @@
     if (host.nextElementSibling !== workspace) workspace.before(host);
   }
   function layout() {
-    catalog?.render(run, nativeSearch || Boolean(capture || annotation) || inFullscreen());
-    const show = hasRunnerContext() && !nativeSearch && !capture && !annotation && !inFullscreen();
+    const suppressed = nativeSearch || Boolean(capture || annotation) || inFullscreen();
+    catalog?.render(run, suppressed);
+    const show = hasRunnerContext() && !runnerHidden && !suppressed;
     if (!show) { hideRunner(); return; }
     const item = current();
     const step = guidedSteps.forStep(item, run?.step);
@@ -704,7 +706,7 @@
         layout();
       } else {
         setResultOpen(false);
-        hideRunner();
+        layout();
         caseId = undefined;
         runId = undefined;
       }
@@ -846,7 +848,7 @@
     if (!event.isTrusted || event.button !== 0 || event.detail > 1 || !current() ||
         stepTransition || capture || annotation || nativeSearch) return;
     const path = event.composedPath();
-    if (path.includes(host) || path.includes(guideHost)) return;
+    if (path.includes(host) || path.includes(guideHost) || catalog?.owns(path)) return;
     const from = run.step;
     const to = guidedSteps.stepAfterClick(document, current(), from, path,
       guidedSteps.dialogSurface(document), location.pathname, innerWidth, innerHeight);
@@ -880,6 +882,7 @@
         return { error: 'The current run changed. Reopen the QA Runner popup.' };
       }
     }
+    runnerHidden = false;
     render();
     if (host.style.display === 'none') return { error: 'The QA Runner controls are unavailable on this page.' };
     if (form.hidden) find('[data-next]:not([hidden]), [data-result]').focus();
@@ -1321,7 +1324,16 @@
     applyLanguage(changes[languageKey].newValue);
   });
   applyLanguage(language);
-  catalog = globalThis.qaRunnerCatalog.create({ translate: t, send, language: () => language });
+  catalog = globalThis.qaRunnerCatalog.create({
+    translate: t, send, language: () => language,
+    runnerHidden: () => runnerHidden,
+    hasRunnerContext,
+    toggleRunner() {
+      runnerHidden = !runnerHidden;
+      if (runnerHidden) setCaptureMenu(false);
+      layout();
+    }
+  });
   window.navigation?.addEventListener('currententrychange', layout);
   layout();
   chrome.storage.local.get(languageKey).then(preference => {

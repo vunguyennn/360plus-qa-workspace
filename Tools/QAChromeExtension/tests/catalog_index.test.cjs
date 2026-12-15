@@ -137,14 +137,20 @@ function catalogUi(load, previous = async () => [], catalogError) {
   class Option { constructor(text, value, defaultSelected, selected) { this.text = text; this.value = value; this.selected = selected; } }
   const location = { pathname: '/aware/home' };
   const sent = [];
-  const context = { document: { createElement: () => new Node(), documentElement: { append() {} } }, Option, location,
+  const host = new Node();
+  const state = { hidden: false, hasRunnerContext: false };
+  const context = { document: { createElement: () => host, documentElement: { append() {} } }, Option, location,
     chrome: { runtime: { sendMessage: async ({ type }) => type === 'get-catalog' && catalogError ? { error: catalogError } : ({ value: type === 'get-catalog' ? entries : await previous() }) } },
     qaRunnerI18n: { translateMarkup() {}, errorText: (_, message) => message }, testLoad: load };
   context.globalThis = context;
   const code = source('catalog.js').replace(/  async function loadCases\(workbookId\) \{[\s\S]*?\n  \}\n\n  function create/, '  async function loadCases(workbookId) { return testLoad(workbookId); }\n\n  function create');
   vm.runInNewContext(code, context);
-  const ui = context.qaRunnerCatalog.create({ translate: text => text, language: () => 'en', send: async (...args) => sent.push(args) });
-  return { ui, nodes, location, sent };
+  const ui = context.qaRunnerCatalog.create({
+    translate: text => text, language: () => 'en', send: async (...args) => sent.push(args),
+    runnerHidden: () => state.hidden, hasRunnerContext: () => state.hasRunnerContext,
+    toggleRunner() { state.hidden = !state.hidden; ui.render(undefined, false); }
+  });
+  return { ui, nodes, location, sent, host, state };
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const item = id => ({ id, title: id });
@@ -154,6 +160,33 @@ test('catalog index errors appear in the visible status', async () => {
   await tick();
   assert.equal(ui.nodes.details.open, true);
   assert.equal(ui.nodes['[data-status]'].textContent, 'The catalog index is invalid.');
+});
+
+test('the Runner launcher can hide and restore the catalog and stays out of clean captures', async () => {
+  const { ui, nodes, host, location, state } = catalogUi(async () => []);
+  await tick();
+  const toggle = nodes['[data-toggle-runner]'];
+  assert.equal(toggle.textContent, 'Hide QA Runner');
+  assert.equal(nodes.details.hidden, false);
+
+  toggle.fire('click');
+  assert.equal(host.hidden, false);
+  assert.equal(nodes.details.hidden, true);
+  assert.equal(toggle.textContent, 'Show QA Runner');
+  ui.render(undefined, true);
+  assert.equal(host.hidden, true);
+
+  location.pathname = '/aware/no-catalog';
+  ui.render(undefined, false);
+  assert.equal(host.hidden, false);
+  toggle.fire('click');
+  assert.equal(host.hidden, true);
+
+  state.hasRunnerContext = true;
+  ui.render(undefined, false);
+  assert.equal(host.hidden, false);
+  assert.equal(nodes.details.hidden, true);
+  assert.equal(toggle.textContent, 'Hide QA Runner');
 });
 
 test('navigation refreshes an open catalog and cannot start a stale case', async () => {

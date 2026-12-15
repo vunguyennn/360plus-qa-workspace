@@ -31,12 +31,13 @@ test('guided steps require the pilot case and exact instruction at its workbook 
 
 test('site click handler ignores Runner controls, synthetic clicks, and clicks during a step transition', async () => {
   const host = {};
+  const launcher = {};
   const site = {};
   const item = { id: 'IMPORTED-101' };
   const requests = [];
   let finish;
   const context = {
-    host, guideHost: {}, document: {}, innerWidth: 100, innerHeight: 100, location: { pathname: '/aware/home' },
+    host, guideHost: {}, catalog: { owns: path => path.includes(launcher) }, document: {}, innerWidth: 100, innerHeight: 100, location: { pathname: '/aware/home' },
     current: () => item, run: { id: 'run-1', index: 0, step: 0 },
     guidedSteps: { dialogSurface: () => null, stepAfterClick: () => 1 },
     capture: undefined, annotation: undefined, nativeSearch: false, stepTransition: undefined,
@@ -52,6 +53,7 @@ test('site click handler ignores Runner controls, synthetic clicks, and clicks d
     isTrusted: true, button: 0, detail: 1, composedPath: () => [site], ...overrides
   });
   click({ composedPath: () => [host] });
+  click({ composedPath: () => [launcher] });
   click({ isTrusted: false });
   click({ button: 1 });
   click({ detail: 2 });
@@ -1256,14 +1258,14 @@ test('continuing from the popup dismisses Smart Search and restores the current 
   let fullscreen = false;
   const context = {
     chrome: { runtime: { id: 'runner', onMessage: { addListener: handler => { listener = handler; } } } },
-    run: { id: 'run-1' }, current: () => ({ id: 'QA-001' }), nativeSearch: true, host, form,
+    run: { id: 'run-1' }, current: () => ({ id: 'QA-001' }), nativeSearch: true, runnerHidden: true, host, form,
     inFullscreen: () => fullscreen,
     nativeButton: () => ({ click() {
       dismissals++;
       queueMicrotask(() => { searchVisible = false; });
     } }),
     requestAnimationFrame: callback => queueMicrotask(callback),
-    layout() { host.style.display = searchVisible || context.nativeSearch ? 'none' : 'block'; },
+    layout() { host.style.display = searchVisible || context.nativeSearch || context.runnerHidden ? 'none' : 'block'; },
     render() { context.layout(); },
     focusResult() { focused.push('result'); },
     find: () => ({ focus() { focused.push('next'); } })
@@ -1328,7 +1330,7 @@ test('the result shelf falls back to an in-flow workspace slot while the strip k
   const anchor = { parentElement: toolbar, closest: () => toolbar, getBoundingClientRect: () => rect };
   const form = { hidden: false };
   const layout = vm.runInNewContext(`${content.slice(start, end)}\nlayout`, {
-    run: {}, catalog: null, nativeSearch: false, capture: null, annotation: null, ruleDialog: undefined,
+    run: {}, catalog: null, nativeSearch: false, runnerHidden: false, capture: null, annotation: null, ruleDialog: undefined,
     inFullscreen: () => false, hasRunnerContext: () => true, current: () => undefined,
     guidedSteps: { isPilot: () => false, forStep: () => undefined }, frame, form, host,
     t: label => label, getComputedStyle: node => node === workspace ? { position: workspacePosition } : { display: 'flex', flexDirection: 'column' },

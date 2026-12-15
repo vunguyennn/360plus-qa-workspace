@@ -29,7 +29,7 @@
     return cases.map(item => guidance.has(item.id) ? { ...item, guidance: guidance.get(item.id) } : item);
   }
 
-  function create({ translate: t, send, language }) {
+  function create({ translate: t, send, language, runnerHidden, hasRunnerContext, toggleRunner }) {
     const host = document.createElement('div');
     host.style.cssText = 'all:initial;position:fixed;bottom:12px;left:80px;z-index:899';
     host.hidden = true;
@@ -37,16 +37,19 @@
     root.innerHTML = `
       <style>
         :host([hidden]), [hidden] { display:none !important; }
-        details { color:#172a25; font:14px/1.4 system-ui,sans-serif; }
+        .launcher { display:flex; align-items:flex-end; gap:6px; max-width:calc(100vw - 92px); font:14px/1.4 system-ui,sans-serif; }
+        details { min-width:0; color:#172a25; }
         summary, button { background:#07594c; color:white; cursor:pointer; border:0; border-radius:7px; padding:6px 10px; font:inherit; }
-        summary { width:max-content; border:1px solid #a9c8bb; }
-        section { width:min(360px, calc(100vw - 100px)); max-height:50vh; overflow:auto; box-sizing:border-box; padding:12px; background:#f0f7f4; border:1px solid #a9c8bb; border-radius:8px; box-shadow:0 4px 14px #14282022; }
+        summary, [data-toggle-runner] { border:1px solid #a9c8bb; }
+        summary { width:max-content; max-width:100%; box-sizing:border-box; }
+        [data-toggle-runner] { flex-shrink:0; }
+        section { width:min(360px, calc(100vw - 100px)); max-width:100%; max-height:50vh; overflow:auto; box-sizing:border-box; padding:12px; background:#f0f7f4; border:1px solid #a9c8bb; border-radius:8px; box-shadow:0 4px 14px #14282022; }
         label, select { display:block; margin:6px 0; }
         select { width:100%; box-sizing:border-box; font:inherit; }
         button:disabled { cursor:default; opacity:.6; }
         output { display:block; margin:6px 0; }
       </style>
-      <details>
+      <div class="launcher"><details>
         <summary data-i18n="Available workbooks"></summary>
         <section aria-label="QA Runner">
           <strong data-title></strong>
@@ -59,9 +62,11 @@
           <output data-mapping></output>
           <output data-status role="status"></output>
         </section>
-      </details>`;
+      </details><button type="button" data-toggle-runner></button></div>`;
     const get = selector => root.querySelector(selector);
     const details = get('details');
+    const toggle = get('[data-toggle-runner]');
+    toggle.addEventListener('click', toggleRunner);
     const title = get('[data-title]');
     const workbookSelect = get('[data-workbook]');
     const workbookLabel = get('[data-workbook-label]');
@@ -107,10 +112,16 @@
         fillCases();
         pendingLoad = Boolean(details.open && entry);
       }
-      const hide = (!entry && !catalogError) || suppressed;
+      const hasCatalog = Boolean(entry || catalogError);
+      const hiddenByUser = runnerHidden();
+      const hide = suppressed || (!hasCatalog && !hiddenByUser && !hasRunnerContext());
       if (host.hidden !== hide) host.hidden = hide;
       if (hide) return;
       host.lang = language();
+      const toggleLabel = t(hiddenByUser ? 'Show QA Runner' : 'Hide QA Runner');
+      if (toggle.textContent !== toggleLabel) toggle.textContent = toggleLabel;
+      details.hidden = hiddenByUser || !hasCatalog;
+      if (details.hidden) return;
       globalThis.qaRunnerI18n.translateMarkup(root, language());
       if (catalogError) {
         feedback.textContent = globalThis.qaRunnerI18n.errorText(language(), catalogError);
@@ -199,7 +210,7 @@
       details.open = true;
       render(run, suppressedNow);
     });
-    return { render };
+    return { render, owns: path => path.includes(host) };
   }
 
   globalThis.qaRunnerCatalog = { create, pathPattern };

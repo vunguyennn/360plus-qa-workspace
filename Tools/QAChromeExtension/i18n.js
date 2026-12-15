@@ -2,6 +2,8 @@
   const languageKey = 'runner-language';
   const vi = {
     'Available workbooks': 'Workbook có sẵn',
+    'Hide QA Runner': 'Ẩn QA Runner',
+    'Show QA Runner': 'Hiện QA Runner',
     'Test case': 'Ca kiểm thử',
     'Workbook': 'Workbook',
     'Pause current & start': 'Tạm dừng phiên hiện tại và chạy',
