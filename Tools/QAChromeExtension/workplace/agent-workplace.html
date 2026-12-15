@@ -23,7 +23,7 @@ header strong { color: #f0f4fd }
 .desk:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
 .worker { position: absolute; z-index: 1; width: clamp(24px, 4.1%, 66px); aspect-ratio: 24 / 28; transform: translate(-50%, -61%); pointer-events: none }
 .worker canvas, #characters canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated }
-.entrance { position: absolute; top: 26.8%; right: 0; width: 4.6%; height: 12%; z-index: 3; border: max(2px, .23vw) solid #263244; border-right: 0; background: #171e2a; box-shadow: inset 0 0 0 2px #9caabb, -2px 2px #2226; pointer-events: none }
+.entrance { position: absolute; top: 86.4%; left: 80.1%; width: 4.1%; height: 10.2%; z-index: 3; border: max(2px, .23vw) solid #263244; background: #171e2a; box-shadow: inset 0 0 0 2px #9caabb, -2px 2px #2226; pointer-events: none }
 .entrance::before { content: ''; position: absolute; inset: 9% 6% 12% 18%; background: linear-gradient(#56778f 0 8%, #334b64 8% 68%, #263649 68%); border: 2px solid #1b2636; transform-origin: right center; transform: skewY(-9deg); box-shadow: inset 2px 0 #a2bac7 }
 .entrance::after { content: ''; position: absolute; top: 51%; left: 25%; width: 13%; height: 6%; background: #eac477; box-shadow: 1px 1px #4e412a }
 .roster { margin-top: 12px; padding: 9px 12px; border: 1px solid #455069; background: #151d2a }
@@ -43,6 +43,26 @@ footer { display: flex; align-items: center; gap: 8px; margin: 8px 1px 0; color:
 #connection[data-online=true]::before { background: #a5de77 }
 @media (max-width: 620px) { header { gap: 4px 10px } header div:first-child { flex-basis: 100% } header div + div { padding-left: 0; border-left: 0 } }
 [hidden] { display: none !important }
+.windows { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.pane { position: absolute; left: var(--left); width: var(--width); top: 1.2%; height: 23.1%; overflow: hidden; mask-image: linear-gradient(#000 0 46%, transparent 46% 49%, #000 49% 100%); background: var(--sky, transparent); transition: background-color 5s }
+.windows[data-light=dawn] { --sky: #ff9a494d }
+.windows[data-light=day] { --sky: #fff3ae1f }
+.windows[data-light=evening] { --sky: #df663969 }
+.windows[data-light=night] { --sky: #080e3cc9 }
+.windows[data-season=spring] { --tint: #c7f29e26 }
+.windows[data-season=summer] { --tint: #ffd37031 }
+.windows[data-season=autumn] { --tint: #ed81452b }
+.windows[data-season=winter] { --tint: #91b9ea42 }
+.pane::before, .pane::after { content: ''; position: absolute; inset: 0; pointer-events: none }
+.pane::before { background: linear-gradient(180deg, transparent 22%, var(--tint) 88%) }
+.windows[data-weather=cloud] .pane::after { background: linear-gradient(#acbbd19e, #9baac91a 74%) }
+.windows[data-weather=fog] .pane::after { background: linear-gradient(0deg, #dbe9e3ac, #9aadc61f 92%) }
+.windows[data-weather=rain] .pane::after { background: repeating-linear-gradient(107deg, transparent 0 10px, #a9d8f47a 11px, transparent 12px 21px); background-size: 44px 35px; animation: rain .45s linear infinite }
+.windows[data-weather=snow] .pane::after { background: radial-gradient(circle at 21% 19%, #ffffffd9 0 1px, transparent 2px), radial-gradient(circle at 70% 63%, #e5f4ffbb 0 1px, transparent 2px); background-size: 19px 25px, 26px 35px; animation: snow 5s linear infinite }
+.windows[data-light=night][data-weather=clear] .pane::after { background: radial-gradient(circle at 30% 24%, #f9f4d9c9 0 1px, transparent 2px); background-size: 31px 32px }
+@keyframes rain { to { background-position: -5px 35px } }
+@keyframes snow { to { background-position: 19px 25px, -26px 35px } }
+@media (prefers-reduced-motion: reduce) { .pane::after { animation: none !important } }
 </style>
 </head>
 <body><main>
@@ -54,12 +74,13 @@ footer { display: flex; align-items: center; gap: 8px; margin: 8px 1px 0; color:
 </header>
 <div class="office" id="office">
 <img src="runner-office-empty.png" alt="Văn phòng pixel-art nhìn từ trên xuống với sáu bàn làm việc và cửa kính nhìn ra thành phố" width="1672" height="941">
+<div class="windows" id="windows" aria-hidden="true"></div>
 <span class="entrance" aria-hidden="true"></span>
 </div>
 <article aria-live="polite"><h1 id="task"></h1><div id="state"></div><p id="detail"></p></article>
 </section>
 <details class="roster"><summary>12 nhân vật</summary><label>Chọn agent <select id="seat-choice"></select></label><div id="characters"></div></details>
-<footer><span id="connection">Đang kết nối…</span> · <a id="checkpoint" style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
+<footer><span id="outdoor" title="Thời tiết mô phỏng · giờ Việt Nam"></span> · <span id="connection">Đang kết nối…</span> · <a id="checkpoint" style="color:inherit" href="../../../knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md">Checkpoint U</a></footer>
 </main>
 <script>
 const desks = [
@@ -70,6 +91,50 @@ const desks = [
   ['Antigravity Hydrogen', 'Agy · Hydrogen', 54, 76.7, 7]
 ].map(([slot, name, x, y, character]) => ({ slot, name, x, y, character, running: false }));
 const office = document.querySelector('#office');
+const windowScene = document.querySelector('#windows');
+const sceneLabel = document.querySelector('#outdoor');
+for (const [left, right] of [[2,8],[8.7,14],[16.2,21.7],[22.4,28.2],[30.3,36.4],[37,43],[44.4,50.2],[51,57.4],[59,64.6],[65.3,71.7],[73.4,79.1],[79.8,85.3],[87.2,92.6],[93.3,98]]) {
+  const pane = document.createElement('span');
+  pane.className = 'pane';
+  pane.style.setProperty('--left', left + '%');
+  pane.style.setProperty('--width', (right - left) + '%');
+  windowScene.append(pane);
+}
+
+const officeClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: 'numeric', day: 'numeric',
+  hour: 'numeric', hourCycle: 'h23'
+});
+
+function outdoorConditions(date) {
+  const parts = Object.fromEntries(officeClock.formatToParts(date).map(({ type, value }) => [type, Number(value)]));
+  const { year, month, day, hour } = parts;
+  const season = month >= 3 && month <= 5 ? 'spring'
+    : month >= 6 && month <= 8 ? 'summer'
+    : month >= 9 && month <= 11 ? 'autumn' : 'winter';
+  const light = hour < 5 || hour >= 19 ? 'night'
+    : hour < 8 ? 'dawn' : hour < 17 ? 'day' : 'evening';
+  const patterns = {
+    spring: ['clear', 'cloud', 'clear', 'rain', 'fog', 'clear'],
+    summer: ['clear', 'rain', 'cloud', 'clear', 'rain', 'clear'],
+    autumn: ['clear', 'cloud', 'fog', 'clear', 'rain', 'cloud'],
+    winter: ['cloud', 'snow', 'clear', 'fog', 'cloud', 'clear']
+  };
+  const dateSeed = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  const weather = patterns[season][(dateSeed * 5 + Math.floor(hour / 2)) % patterns[season].length];
+  return { season, light, weather };
+}
+
+function updateOutdoors() {
+  const { season, light, weather } = outdoorConditions(new Date());
+  Object.assign(windowScene.dataset, { season, light, weather });
+  const seasonNames = { spring: 'Xuân', summer: 'Hè', autumn: 'Thu', winter: 'Đông' };
+  const lightNames = { dawn: 'Sáng sớm', day: 'Ban ngày', evening: 'Chiều tối', night: 'Ban đêm' };
+  const weatherNames = { clear: 'Trời quang', cloud: 'Nhiều mây', fog: 'Sương mù', rain: 'Mưa', snow: 'Tuyết' };
+  sceneLabel.textContent = [seasonNames[season], lightNames[light], weatherNames[weather]].join(' · ');
+}
+updateOutdoors();
+setInterval(updateOutdoors, 15000);
 const batchLabel = document.querySelector('#batch');
 const connection = document.querySelector('#connection');
 const checkpointLink = document.querySelector('#checkpoint');
@@ -154,8 +219,8 @@ function drawCharacter(canvas, index, direction = 'down', phase = 0, seated = fa
 }
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const entrance = { x: 98.4, y: 35.7 };
-const entranceLane = { x: 80.5, y: 35.7 };
+const entrance = { x: 82.1, y: 94 };
+const entranceLane = { x: 79.2, y: 94 };
 function moveDesk(desk, running) {
   if (running === desk.running) return;
   desk.running = running;
