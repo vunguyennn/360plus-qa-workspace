@@ -282,7 +282,8 @@
   let caseId;
   let runId;
   let nativeSearch = false;
-  let runnerHidden = false;
+  let runnerHidden;
+  let visibilityReady;
   let mayRender = false;
   let lastError = '';
   let draftTimer;
@@ -551,9 +552,9 @@
     if (host.nextElementSibling !== workspace) workspace.before(host);
   }
   function layout() {
-    const suppressed = nativeSearch || Boolean(capture || annotation) || inFullscreen();
-    catalog?.render(run, runnerHidden || suppressed);
-    const show = hasRunnerContext() && !runnerHidden && !suppressed;
+    const suppressed = runnerHidden !== false || nativeSearch || Boolean(capture || annotation) || inFullscreen();
+    catalog?.render(run, suppressed);
+    const show = hasRunnerContext() && !suppressed;
     if (!show) { hideRunner(); return; }
     const item = current();
     const step = guidedSteps.forStep(item, run?.step);
@@ -869,6 +870,24 @@
     layout();
   }
 
+  async function requestRunnerVisibility(hidden) {
+    const response = await chrome.runtime.sendMessage({ type: 'runner-visibility-preference', hidden });
+    if (typeof response?.value !== 'boolean') throw new Error(response?.error || 'Reload the QA tab and try again.');
+    return response.value;
+  }
+
+  function runnerVisibility(hidden) {
+    if (typeof hidden !== 'boolean') return visibilityReady.then(() => ({ hidden: runnerHidden }));
+    const update = visibilityReady.then(async () => {
+      if (hidden === runnerHidden) return;
+      runnerHidden = await requestRunnerVisibility(hidden);
+      if (runnerHidden) setCaptureMenu(false);
+      layout();
+    });
+    visibilityReady = update.catch(() => {});
+    return update.then(() => ({ hidden: runnerHidden }));
+  }
+
   async function continueCurrentCase(message) {
     if (run?.id !== message.runId || current()?.id !== message.caseId) {
       return { error: 'The current run changed. Reopen the QA Runner popup.' };
@@ -882,7 +901,10 @@
         return { error: 'The current run changed. Reopen the QA Runner popup.' };
       }
     }
-    runnerHidden = false;
+    await runnerVisibility(false);
+    if (run?.id !== message.runId || current()?.id !== message.caseId) {
+      return { error: 'The current run changed. Reopen the QA Runner popup.' };
+    }
     render();
     if (host.style.display === 'none') return { error: 'The QA Runner controls are unavailable on this page.' };
     if (form.hidden) find('[data-next]:not([hidden]), [data-result]').focus();
@@ -1249,12 +1271,8 @@
     }
     if (message.type === 'qa-error') errorMessage(message.error);
     if (message.type === 'runner-visibility') {
-      if (typeof message.hidden === 'boolean' && message.hidden !== runnerHidden) {
-        runnerHidden = message.hidden;
-        if (runnerHidden) setCaptureMenu(false);
-        layout();
-      }
-      respond({ hidden: runnerHidden });
+      runnerVisibility(message.hidden).then(respond, error => respond({ error: error.message }));
+      return true;
     }
     if (message.type === 'continue-current-case') {
       continueCurrentCase(message).then(respond, error => respond({ error: error.message }));
@@ -1338,5 +1356,9 @@
   chrome.storage.local.get(languageKey).then(preference => {
     if (!preferenceChanged) applyLanguage(preference[languageKey]);
   }).catch(() => {});
+  visibilityReady = requestRunnerVisibility().catch(() => false).then(hidden => {
+    runnerHidden = hidden;
+    layout();
+  });
   invoke('get-run');
 })();

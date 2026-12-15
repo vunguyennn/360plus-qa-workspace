@@ -12,6 +12,7 @@ const runKey = runId => `run:${runId}`;
 const workbookKey = id => `workbook:${id}`;
 const workbookGroup = run => run.workbookId ?? `legacy:${run.workbook ?? ''}`;
 const diagnosticKey = tabId => `capture-check:${tabId}`;
+const visibilityKey = tabId => `runner-hidden:${tabId}`;
 const current = run => run?.cases[run.index];
 const earlyFinishReason = 'Run ended early';
 const reportImage = /^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/;
@@ -360,6 +361,13 @@ async function catalogIndex() {
 
 async function handle(message, sender) {
   const tab = qaTab(sender.tab ?? await chrome.tabs.get(message.tabId));
+  if (message.type === 'runner-visibility-preference') {
+    const key = visibilityKey(tab.id);
+    if (typeof message.hidden !== 'boolean') return (await chrome.storage.session.get(key))[key] === true;
+    if (message.hidden) await chrome.storage.session.set({ [key]: true });
+    else await chrome.storage.session.remove(key);
+    return message.hidden;
+  }
   if (message.type === 'get-catalog') return catalogIndex();
   if (message.type === 'load-catalog-workbook') {
     const entry = (await catalogIndex()).find(item => item.id === message.workbookId);
@@ -548,7 +556,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     exclusive(() => handleReport(message)).then(value => respond({ value }), error => respond({ error: error.message }));
     return true;
   }
-  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'sync-step', 'draft', 'save', 'finish-early', 'review-evidence', 'export-evidence', 'export-run', 'get-catalog', 'load-catalog-workbook'].includes(message?.type)) return false;
+  if (!['get-run', 'start', 'resume-run', 'get-previous-runs', 'get-evidence', 'get-capture-check', 'capture', 'step', 'sync-step', 'draft', 'save', 'finish-early', 'review-evidence', 'export-evidence', 'export-run', 'get-catalog', 'load-catalog-workbook', 'runner-visibility-preference'].includes(message?.type)) return false;
   handle(message, sender).then(value => respond({ value }), error => respond({ error: error.message }));
   return true;
 });

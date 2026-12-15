@@ -557,7 +557,7 @@ async function runnerVisibility(hidden) {
   const response = await chrome.tabs.sendMessage(tab.id, {
     type: 'runner-visibility', ...(hidden === undefined ? {} : { hidden })
   }, { frameId: 0 }).catch(() => null);
-  if (typeof response?.hidden !== 'boolean') throw new Error('Reload the QA tab and try again.');
+  if (typeof response?.hidden !== 'boolean') throw new Error(response?.error || 'Reload the QA tab and try again.');
   runnerHidden = response.hidden;
   renderRunnerToggle();
 }

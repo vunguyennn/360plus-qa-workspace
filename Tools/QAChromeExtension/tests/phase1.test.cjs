@@ -367,9 +367,8 @@ test('catalog paths scope each packaged workbook to its pages and the Rules work
 
 const environment = { environment: 'QA', build: '5.0.0.1200' };
 
-function worker(storage = {}, fetchWorkbook) {
+function worker(storage = {}, fetchWorkbook, session = {}) {
   const listeners = {};
-  const session = {};
   const notifications = [];
   const captureMessages = [];
   const image = 'data:image/jpeg;base64,AAAA';
@@ -380,7 +379,11 @@ function worker(storage = {}, fetchWorkbook) {
       onMessage: { addListener: callback => { listeners.request = callback; } } },
     commands: { onCommand: { addListener: callback => { listeners.command = callback; } } },
     storage: {
-      session: { get: async key => ({ [key]: structuredClone(session[key]) }), set: async values => Object.assign(session, structuredClone(values)) },
+      session: {
+        get: async key => ({ [key]: structuredClone(session[key]) }),
+        set: async values => Object.assign(session, structuredClone(values)),
+        remove: async key => { delete session[key]; }
+      },
       local: {
       get: async keys => keys === null ? structuredClone(storage) : Object.fromEntries((Array.isArray(keys) ? keys : [keys]).map(key => [key, structuredClone(storage[key])])),
       remove: async keys => {
@@ -420,6 +423,19 @@ function worker(storage = {}, fetchWorkbook) {
   const shortcut = command => new Promise(resolve => { listeners.badge = resolve; listeners.command(command, tab); });
   return { request, shortcut, storage, notifications, capture, captureMessages, image };
 }
+
+test('Runner visibility survives a worker restart and stays scoped to the tab', async () => {
+  const session = {};
+  const first = worker({}, undefined, session).request;
+  assert.equal((await first('runner-visibility-preference')).value, false);
+  assert.equal((await first('runner-visibility-preference', { hidden: true })).value, true);
+
+  const reopened = worker({}, undefined, session).request;
+  assert.equal((await reopened('runner-visibility-preference')).value, true);
+  assert.equal((await reopened('runner-visibility-preference', { tabId: 5 })).value, false);
+  assert.equal((await reopened('runner-visibility-preference', { hidden: false })).value, false);
+  assert.equal((await first('runner-visibility-preference')).value, false);
+});
 
 test('catalog returns only the packaged workbook and retains the selected step mapping in a new browser session', async () => {
   const workbook = 'Manage_Devices_Automation_Test_Cases.xlsx';
@@ -1281,9 +1297,19 @@ test('continuing from the popup dismisses Smart Search and restores the current 
   let searchVisible = true;
   let dismissals = 0;
   let fullscreen = false;
+  let savedHidden = true;
   const context = {
-    chrome: { runtime: { id: 'runner', onMessage: { addListener: handler => { listener = handler; } } } },
-    run: { id: 'run-1' }, current: () => ({ id: 'QA-001' }), nativeSearch: true, runnerHidden: true, host, form,
+    chrome: { runtime: {
+      id: 'runner',
+      onMessage: { addListener: handler => { listener = handler; } },
+      async sendMessage(message) {
+        assert.equal(message.type, 'runner-visibility-preference');
+        if (typeof message.hidden === 'boolean') savedHidden = message.hidden;
+        return { value: savedHidden };
+      }
+    } },
+    run: { id: 'run-1' }, current: () => ({ id: 'QA-001' }), nativeSearch: true, runnerHidden: true,
+    visibilityReady: Promise.resolve(), host, form,
     inFullscreen: () => fullscreen,
     nativeButton: () => ({ click() {
       dismissals++;
@@ -1329,9 +1355,11 @@ test('continuing from the popup dismisses Smart Search and restores the current 
     listener({ type: 'runner-visibility', hidden }, { id: 'runner' }, resolve);
   });
   assert.equal((await setVisibility(true)).hidden, true);
+  assert.equal(savedHidden, true);
   assert.equal(host.style.display, 'none');
   assert.equal((await setVisibility()).hidden, true);
   assert.equal((await setVisibility(false)).hidden, false);
+  assert.equal(savedHidden, false);
   assert.equal(host.style.display, 'block');
 });
 
