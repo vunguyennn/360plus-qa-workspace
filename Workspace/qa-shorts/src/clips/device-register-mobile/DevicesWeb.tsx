@@ -121,13 +121,14 @@ function TypeMenu({ local }: { local: number }) {
   </div>;
 }
 
-export function DevicesWeb({ local, mode, width = fullWidth }: {
-  local: number; mode: 'navigate' | 'pick' | 'new' | 'code' | 'report'; width?: number;
+export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName }: {
+  local: number; mode: 'navigate' | 'pick' | 'new' | 'code' | 'report'; width?: number; fieldPhoneName?: string;
 }) {
   const scale = width / fullWidth;
   const lookup = mode !== 'navigate' && mode !== 'pick';
   const selected = mode !== 'navigate' || local >= 94;
-  const shownRows = lookup ? [{ name: 'Kelly’s Smartphone', icon: 'phone' as const, color: '#087df3', active: true }, ...rows.slice(0,5)] : rows;
+  const shownRows = lookup ? [{ name: 'Kelly’s Smartphone', icon: 'phone' as const, color: '#087df3', active: true }, ...rows.slice(0,5)] : rows.map((row) =>
+    row.name === 'Field Smartphone' && fieldPhoneName ? {...row, name: fieldPhoneName} : row);
   const grid = lookup ? '29px 2fr .78fr .52fr 1fr 1fr 25px' : '29px 2fr .8fr 1.05fr 1.25fr 25px';
   const headers = lookup ? ['Device Name','Status','Battery','Invite Code','Last Report'] : ['Device Name','Status','Fixed Asset ID','Target'];
   return <div style={{ width, height: fullHeight * scale, position: 'relative' }}>

@@ -185,3 +185,9 @@ Quy trình chuẩn cho video mới / sửa video (clip dựng theo cùng khuôn 
 - Tổng 11:27 (20.618 frame). Bản Edge giữ ở `public/bcflow-edge/`, `src/clips/bcflow/timing.edge.json`, `out/bcflow-edge.srt`, `out/bcflow-edge-render/`.
 - Layout: sửa ô status hiện từng bước, sơ đồ trạng thái, thẻ Playwright, tiêu đề chương (ChapterBar tự co chữ, "Phần x · y/z" nằm dưới thanh), nhấp nháy thẻ. Script xem khung: `scripts/bcflow-frames-b.mjs` / `-c.mjs`.
 - Output: `Reports/360Plus_QA_BroadcastEvent_Codex_TestCase_Tram.mp4/.srt/.png` (không commit).
+
+## Device Move — hướng dẫn ngang tiếng Anh, giọng Ava
+
+- Script và storyboard: `flows/device-move.en.json`, `flows/device-move-project-subsite.md`. Lời đọc 10 cue và timing của bản đầu được dùng lại.
+- Bản v3 áp dụng mẫu Smartphone Registration v8: mở đầu với laptop, khung cận wizard, trỏ và vòng nhấn, phụ đề hiện theo từng từ, thanh tiến độ, recap có đường nối và EndCard. `VoiceTrack` dùng `public/music.mp3` và các âm hiệu `click`, `swipe`, `chime`, `ding`.
+- Composition `device-move-wide` trong `src/device-move-wide.tsx`. Dùng `scripts/device-move-narration.py` để tạo lại cue và SRT. Render H.264 CRF 18, 1920×1080, 30 fps; FFmpeg thêm chương và tạo thumbnail từ MP4. Xem [checkpoint](/F:/Claude/knowledge/session-state/QA_REMOTION_VIDEO_FLOW_DEVICE_MOVE_2026-12-16.md) để lấy lệnh và kết quả kiểm.
