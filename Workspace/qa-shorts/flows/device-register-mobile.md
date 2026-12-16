@@ -3,7 +3,7 @@
 ID: device-register-mobile | Format: 16:9, 1920×1080 | Language: en-US | Voice: Ava (Edge TTS)
 Audience goal: Create a smartphone device on the web, find its Invite Code, and register the phone in the mobile app.
 Sources: Vu’s flow steps and the supplied Devices, New Smartphone, and mobile registration references. The references show the web setup and mobile registration controls used in the guide.
-Status: Storyboard approved and full render requested. Runtime: 65 seconds. The final narration and cue times are in full.en.json.
+Status: Vu approved v8 as the final delivery and the style reference for later flow guides. Runtime: 65 seconds. Scene and narration source are in full.en.json, with measured cues in full-timing.json. [Approved MP4](../../../Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v8.mp4) · [English subtitles](../../../Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v8.srt)
 
 ## Figma storyboard
 

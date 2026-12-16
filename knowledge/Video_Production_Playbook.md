@@ -250,14 +250,16 @@ Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920
 - Khi gửi vòng duyệt tiếp theo: xuất phiên bản mới, giải mã MP4, đếm khung hình, kiểm audio, đối chiếu phụ đề với timing và xem khung trích từ MP4. Bản hiện tại đã kiểm 6 khung hình và so sóng âm tại 5 mốc. Phát âm và nhạc nền còn chờ nghe.
 - Vu chưa duyệt bản `wide-mock.mp4` riêng của `testcase` và chưa quyết cách dựng ngang cho clip đó. `broadcast-verification` dùng root riêng `src/broadcast-video.tsx` và chưa có bản wide.
 
-## 18. Hình ảnh sản phẩm 360 Plus trong video: giữ style tạo hình của testcase/training (Vu 2026-12-16)
+## 18. Hình ảnh sản phẩm 360 Plus trong video
 
-**Quyết định của Vu:** thử "giao diện 360 Plus dựng lại theo ảnh chụp" (kit `p360`, màn Devices/Device Detail, font Roboto, pill xanh/đỏ...) bị đánh giá xấu và đã **loại bỏ**. Vu thích cách Claude tự dựng hình trong clip `testcase` và `training`. **Khi video có hình ảnh/nhân vật/màn hình của sản phẩm, KHÔNG dựng giao diện giả theo ảnh chụp; dùng đúng style tạo hình của hai clip đó.**
+**Video flow guide:** Vu chốt Smartphone Registration v8 làm mẫu mặc định. Dùng [phong cách v8, quy tắc bám prototype và checklist](Video_Flow_Guide_Playbook.md#5-phong-cách-mặc-định-đã-duyệt--smartphone-registration-v8). Với flow guide, ưu tiên bố cục thật đã xác nhận trong prototype, bao gồm rail, sidebar, lưới và trạng thái sau thao tác. Dựng lại với dữ liệu demo và màu nhấn theo cảnh để đọc tốt trên video.
 
-### 18.1 Style tạo hình bắt buộc (tham chiếu: `src/clips/testcase/Scenes.tsx`, `src/clips/training/Scenes.tsx`, `src/clips/smartphone/web.tsx`)
+**Clip testcase/training:** Tiếp tục dùng cách minh họa của hai clip này theo mục 18.1.
+
+### 18.1 Style testcase/training và kỹ thuật dựng chung (tham chiếu: `src/clips/testcase/Scenes.tsx`, `src/clips/training/Scenes.tsx`, `src/clips/smartphone/web.tsx`)
 - Dùng kit video: `Card` (thẻ trắng bo 28, viền `#E6E0D6`, bóng nhẹ), `Chip`, `IconBox` + icon `IcList/IcDoc/IcCheck/IcSpark/IcQuestion/IcPerson`, `Txt`, `Bar`; bộ vẽ `web.tsx` (`Laptop`, `Win`, `Chain`, `Note`, `Ring`) khi cần cửa sổ/web/laptop minh họa; màu chỉ từ `theme.ts`; chữ Be Vietnam Pro; chuyển động `snap`/`pop` (mục 6.1).
-- Sản phẩm 360 Plus xuất hiện dưới dạng **hình minh họa cách điệu**: thẻ tên chức năng + chip nhãn + icon (VD thẻ "Test case 360 Plus", chip "Đã có / Cần sửa / Còn thiếu"), cửa sổ laptop đơn giản với vài thanh/khối, chuỗi bước, thẻ nổi. Không sao chép bố cục thật (rail/menu/bảng nhiều cột), không dùng màu/phông riêng của sản phẩm.
-- Giữ nguyên mockup bố cục ngang `src/WideMock.tsx` (mục 17.3) làm mẫu cảnh ngang; hook, phụ đề, nền, giọng không đổi.
+- Với clip testcase/training, sản phẩm 360 Plus xuất hiện dưới dạng **hình minh họa cách điệu**: thẻ tên chức năng + chip nhãn + icon (VD thẻ "Test case 360 Plus", chip "Đã có / Cần sửa / Còn thiếu"), cửa sổ laptop đơn giản với vài thanh/khối, chuỗi bước, thẻ nổi. Không sao chép bố cục thật (rail/menu/bảng nhiều cột), không dùng màu/phông riêng của sản phẩm.
+- Với mẫu ngang testcase/training, dùng mockup `src/WideMock.tsx` (mục 17.3) làm mẫu cảnh ngang; hook, phụ đề, nền, giọng không đổi.
 - Clip phải **sinh động**: mỗi cảnh ngoài hình chính còn ≥3 thứ chuyển động (chuỗi node nối bằng đường chấm vẽ dần, thẻ nổi nghiêng nhẹ, bong bóng kết quả, huy hiệu, con trỏ `kit/Pointer` bay đến và bấm có sóng, `Sparkles`, icon minh họa); có thứ mới vào hoặc đổi sau mỗi ~10–20 khung; không để khung nào chỉ có một hình đứng yên; hình chính không chiếm cả khung (khung ngang: thẻ/mẫu rộng ≈ 600–1000 px, có bóng và nhún nhẹ `Math.sin(f/14)*7`).
 - Video flow guide dùng khung laptop cho web và khung điện thoại dọc cho app. Khi hai bên cùng xuất hiện, đặt laptop bên trái và điện thoại bên phải. Dùng tỷ lệ màn hình laptop 16:10 và điện thoại 9:19.5. Khi cùng xuất hiện ở cùng tỷ lệ, điện thoại rộng khoảng 1/4 màn hình laptop. Phóng to ô thao tác bằng một khung riêng nối với vùng tương ứng. Bỏ nhãn “Illustration” và “Minh họa” trên video flow guide. Xem quy tắc khung thiết bị trong [playbook video flow guide](Video_Flow_Guide_Playbook.md).
 
@@ -282,5 +284,8 @@ Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920
 9. **`v6-render.mjs` không dùng được với id `*-wide`** (mục 17.2): render tay từng đoạn rồi ghép audio của bản short.
 10. **Wrapper (cấp A) bị Vu coi là chưa đạt** ("nội dung quá nhỏ ở giữa"): với clip giao thật dùng bố cục ngang thật (cấp B) + giao diện sản phẩm dạng mẫu nhỏ nổi (mục 18.5), không đưa wrapper làm bản giao chính.
 11. **Cảnh chỉ có một màn hình đứng yên** bị Vu chê (cần sinh động): mục 18.1.
-12. **Style giao diện 360 Plus dựng theo ảnh chụp (kit p360) bị Vu loại là xấu**: dùng style tạo hình testcase/training (mục 18.1), đừng dựng lại giao diện thật.
+12. **Kit p360 bị loại khỏi mẫu clip:** với testcase/training, dùng mục 18.1. Với flow guide, dùng mẫu v8 theo prototype và dữ liệu demo.
+13. **Remotion báo `spawn EPERM` hoặc browser timeout:** với máy dựng v8, dùng Chrome đã cài qua `--browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe" --chrome-mode=chrome-for-testing --timeout=90000` trong quyền được cấp cho render. Render đoạn ngắn trước để kiểm. Bản 65 giây dùng concurrency 4 và thư mục public riêng chứa đúng ảnh, giọng, nhạc và SFX cần thiết.
+14. **Cập nhật voice mà bản render vẫn dùng câu cũ:** khi dùng thư mục public riêng, cập nhật MP3 đã đổi và asset mới trước khi render. Đối chiếu source JSON, thời lượng MP3 đã giải mã, timing JSON và SRT UTF-8. Kiểm lại các cue trên MP4 cuối.
+15. **Kiểm phụ đề trượt do dùng offset/encoding sai:** kiểm trên frame thực của composition ở 30 fps, neo cue theo audio đã đo. Đọc tệp UTF-8. Khi dùng bản render vá một đoạn ngắn, đếm lại toàn bộ frame và kiểm phần nối, audio và chapter sau khi ghép.
 

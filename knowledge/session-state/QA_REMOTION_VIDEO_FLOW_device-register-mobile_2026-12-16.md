@@ -64,3 +64,9 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 - Regenerated Ava cues 1 and 2 for both platforms. The installation scene names Google Play for Android and the App Store for iPhone. The supplied App Store image is cropped to the store listing and rendered inside the phone frame.
 - The blank Details field shows only “Fixed Asset ID”. The script omits filling that field.
 - Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v8.mp4 and matching .srt and .jpg. Verified full decode, four chapters, 65 seconds, 1,950 frames at 1080p/30 fps, 16 sampled frames, full-size install and Details views, and alignment of all 12 cues.
+
+## Final acceptance
+
+- Vu approved v8 as final and selected it as the default style for later flow guides.
+- Updated the flow spec to mark final acceptance. The two playbooks capture the visual standard, prototype mapping, limits on reference data, rendering issues and verification checklist.
+- The accepted MP4, SRT and thumbnail remain under the Full_v8 filenames. No render was requested for this documentation update.
