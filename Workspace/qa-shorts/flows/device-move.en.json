@@ -1,0 +1,12 @@
+[
+  {"start":0,"title":"Move a device","text":"Move a device to another project or subsite in the same workspace. You can move the existing record or keep an archived record at the source."},
+  {"start":9,"title":"Open Move Device","text":"Go to Manage, then Devices. Find the active smartphone, open the three-dot menu at the end of its row, and choose Move Device."},
+  {"start":18,"title":"Move without archiving","text":"Choose Move the device without archiving, then select Next."},
+  {"start":24,"title":"Choose the destination project","text":"In Access, keep the same workspace. Choose Demo Project B under Subsite and Project, check the device name, and select Save."},
+  {"start":33,"title":"Verify the device in the new project","text":"Open the destination project. The same device record is now there and remains active."},
+  {"start":40,"title":"Move and archive","text":"For the second device, choose Archive the device as part of the move process. Check the archive name and make sure all records have been uploaded."},
+  {"start":50,"title":"Confirm archiving","text":"Type Archive with a capital A, then select Next."},
+  {"start":56,"title":"Choose the destination subsite","text":"In Access, choose Demo Subsite B. Check the name for the new device record, then select Save."},
+  {"start":64,"title":"Check the source and destination","text":"Once archiving finishes, check both locations. The source keeps the archived record, and the destination has a new active record."},
+  {"start":72,"title":"Choose the right move option","text":"Choose the first option to move the same record. Choose the second option to keep an archived record at the source."}
+]
