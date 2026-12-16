@@ -282,3 +282,9 @@ Vu đưa 7 ảnh chụp workspace thật (cửa sổ desktop ≈1913×900). Ản
 ### 18.4 Việc còn mở
 - Màn Home, Action Alerts, Map, History chưa dựng; icon là nét đơn giản ước lượng; màu/cỡ ước lượng từ ảnh, chưa đo pixel.
 - Bản mẫu Broadcast Event dùng kit cho khung Alert Center và minh họa Schedule for Later trong khung ngang 20 giây, với script tiếng Anh và Edge TTS Ava Multilingual (Mỹ). Mở [checkpoint Broadcast Event](session-state/QA_REMOTION_VIDEO_BCEVENT_2026-12-16.md) để tiếp tục từ bản dựng này.
+
+### 18.5 Cập nhật 2026-12-16 (Vu): giao diện sản phẩm chỉ là MẪU NHỎ, clip phải sinh động
+- **Không bao giờ** để màn 360 Plus chiếm cả khung hình hay là thứ duy nhất trên clip. Dùng nó như một **mẫu nhỏ nổi** (cửa sổ cắt một vùng, rộng ≈ 600–720 px trên khung ngang 1920, hoặc ≈ 500–620 px trên khung dọc 1080), nghiêng nhẹ (−2°), nhún lên xuống (`Math.sin(f/14)*7`), vào bằng `snap` + trượt/phóng nhẹ. Bằng `ProductCrop` (kit/p360.tsx): `<ProductCrop region={{x,y,w,h}} width={...}><DevicesScreen .../></ProductCrop>`; `region` theo khổ gốc 1913×900, chọn đúng vùng đang nói (thẻ thống kê, vài hàng bảng, một công tắc).
+- **Mỗi cảnh phải có thêm ít nhất 3 thứ chuyển động khác** ngoài mẫu giao diện: chuỗi bước/node có icon nối bằng đường chấm vẽ dần (node bật sáng lần lượt, `pop`), thẻ nổi tách khỏi mẫu (VD `StatCard` to, nghiêng −3°), bong bóng kết quả (`Pill` + tên), huy hiệu đỏ đếm thông báo, con trỏ (`kit/Pointer`) bay đến và bấm có sóng, lấp lánh (`Sparkles`) lúc có kết quả, hình nhân vật/icon minh họa. Hook trên đỉnh + phụ đề dưới đáy như mọi clip.
+- Tiền lệ chạy được: `src/ProductMock.tsx` (composition `product-mock`, 5 s, 1920×1080, `out/product-mock.mp4`). Xem lại khi dựng cảnh có giao diện.
+- Nhịp: có thứ gì đó mới vào hoặc đổi sau mỗi ~10–20 khung; không để khung nào chỉ có một màn hình đứng yên.

@@ -275,3 +275,13 @@ export const DeviceDetailScreen: React.FC<{ frame: number }> = ({ frame }) => {
     </ProductWindow>
   );
 };
+
+// Mẫu nhỏ: chỉ cắt MỘT VÙNG của màn sản phẩm (x,y,w,h theo khổ gốc P_W x P_H) thành cửa sổ nổi nhỏ, KHÔNG chiếm cả khung hình.
+export const ProductCrop: React.FC<{ region: { x: number; y: number; w: number; h: number }; width: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ region, width, children, style }) => {
+  const s = width / region.w;
+  return (
+    <div style={{ width, height: region.h * s, overflow: 'hidden', borderRadius: 16, background: P.page, border: '1px solid #D5DAE3', boxShadow: '0 22px 50px rgba(22,38,63,.30)', position: 'relative', ...style }}>
+      <div style={{ position: 'absolute', left: -region.x * s, top: -region.y * s, width: P_W, height: P_H, transform: `scale(${s})`, transformOrigin: '0 0' }}>{children}</div>
+    </div>
+  );
+};
