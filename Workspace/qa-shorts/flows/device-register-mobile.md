@@ -1,9 +1,9 @@
 # Flow: Register a smartphone with 360 Plus
 
-ID: device-register-mobile | Format: 16:9, 1920×1080 | Language: en-US | Proposed voice: Ava (Edge TTS)
+ID: device-register-mobile | Format: 16:9, 1920×1080 | Language: en-US | Voice: Ava (Edge TTS)
 Audience goal: Create a smartphone device on the web, find its Invite Code, and register the phone in the mobile app.
 Source: Vu’s flow steps, 2026-12-16. UI labels supplied in the brief have yet to be verified on the live UI.
-Status: Storyboard and English narration ready for review. Target runtime: 65 seconds.
+Status: Storyboard approved by Vu on 2026-12-16. Full guide runtime: 65 seconds. Unconfirmed UI labels may appear in the illustrations.
 
 ## Storyboard and English narration
 
@@ -22,6 +22,6 @@ Status: Storyboard and English narration ready for review. Target runtime: 65 se
 
 Use the testcase/training illustration style with a native wide layout. Label the dramatized screens “Illustration.” Use the sample device name “Kelly’s Smartphone” and the sample code `A1B2-C3D4`. Time the final cuts to the English voice track after storyboard approval.
 
-## For storyboard review
+## Illustration notes
 
-Confirm the target runtime and the labels marked `?`, especially the create and save controls, the mobile code-entry field, and the visible sync confirmation on web and mobile. Treat the checkmarks as illustration until those indicators are confirmed.
+Labels marked `?` are unverified. Present the create and save controls, mobile code-entry field, and sync indicators as illustrative elements.

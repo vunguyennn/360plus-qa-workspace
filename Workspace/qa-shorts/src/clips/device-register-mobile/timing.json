@@ -1,0 +1,15 @@
+{
+  "total": 360,
+  "items": [
+    {
+      "start": 24,
+      "dur": 137,
+      "file": "s01.mp3"
+    },
+    {
+      "start": 191,
+      "dur": 57,
+      "file": "s02.mp3"
+    }
+  ]
+}
