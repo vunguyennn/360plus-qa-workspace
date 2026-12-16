@@ -34,3 +34,10 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 - Updated both playbooks with device proportions and guidance on using a linked close-up.
 - Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v3.mp4 and matching .srt and .jpg.
 - Verified full decode, four chapters, 65.00 seconds, 1,950 frames at 1920×1080/30 fps. Inspected 15 frame samples and the full-size code-entry view, and verified subtitle alignment with all 12 narration cues.
+
+## Figma storyboard v4 delivered
+
+- Read the 10 scenes and motion cues from the supplied Figma storyboard. The flow spec links to the storyboard frame.
+- Matched the navy split title, pale blue body, three device setup cards, and four recap cards. Used drawn product UI with sample data. Preserved approved device proportions, zoomed controls, Ava narration, and timing.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v4.mp4 and matching .srt and .jpg. Verified full decode, 4 chapters, 1,950 frames at 1920×1080/30 fps, 15 visually inspected frames, and alignment with all 12 narration cues.
+- Remotion rendered using the installed Chrome executable with chrome-for-testing mode after the bundled headless browser timed out on the short sample. Use the full composition above with that browser configuration if needed.

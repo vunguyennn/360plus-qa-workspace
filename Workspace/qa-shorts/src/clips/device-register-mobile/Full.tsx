@@ -2,11 +2,10 @@ import React from 'react';
 import { AbsoluteFill, Composition, interpolate, useCurrentFrame } from 'remotion';
 import { snap } from '../../anim';
 import { fontFamily } from '../../font';
-import { Backdrop } from '../../kit/Fx';
 import { Card, Chip, Txt } from '../../kit/ui';
 import { VoiceTrack } from '../../kit/VoiceTrack';
 import { LH, LW } from '../../Landscape';
-import { FPS, hookGrad, theme } from '../../theme';
+import { FPS, theme } from '../../theme';
 import script from './full.en.json';
 import timing from './full-timing.json';
 
@@ -14,6 +13,8 @@ const id = 'flow-device-register-mobile';
 const device = 'Kelly’s Smartphone';
 const code = 'DEMO123';
 const project = 'Demo Project A';
+const storyboard = { navy: '#0e1b38', blue: '#193366', pale: '#eff4fc', accent: '#a9c2ff' };
+const setupSteps = ['Choose Smartphone', 'Fill in Details', 'Set Access and save'];
 const laptopScreenAspect = 16 / 10;
 const phoneScreenAspect = 9 / 19.5;
 const phoneDesignWidth = 392;
@@ -35,11 +36,11 @@ const stages = [
   'Web', 'Web → phone', 'Phone', 'Web + phone', '360 Plus',
 ];
 
-function Enter({ frame, delay = 0, children }: {
-  frame: number; delay?: number; children: React.ReactNode;
+function Enter({ frame, delay = 0, slideX = 0, children }: {
+  frame: number; delay?: number; slideX?: number; children: React.ReactNode;
 }) {
   const p = snap(frame - delay, 16);
-  return <div style={{ opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>{children}</div>;
+  return <div style={{ opacity: p, transform: `translate(${(1 - p) * slideX}px, ${(1 - p) * 24}px)` }}>{children}</div>;
 }
 
 function Panel({ title, children, width, phone = false }: {
@@ -184,41 +185,41 @@ function Phone({ local, mode, width }: {
 }
 
 function Create({ current }: { current: number }) {
-  const accessAt = Math.round(script.scenes[3].cues[2].at * FPS);
-  const detailsAt = Math.round(script.scenes[3].cues[1].at * FPS);
-  if (current >= accessAt) {
-    const local = current - accessAt;
-    return <Enter frame={local}>
-      <Panel title="New Smartphone">
-        <Chip text="Access" size={29} style={{ justifySelf: 'start' }} />
-        <Enter frame={local} delay={22}>
-          <Field label="Project or subsite" value={local >= 59 ? '●  ' + project : '○  ' + project} active={local >= 59} />
-        </Enter>
-        <Action label="Save" at={115} local={local} />
-      </Panel>
-    </Enter>;
-  }
-  if (current >= detailsAt) {
-    const local = current - detailsAt;
-    return <Enter frame={local}>
-      <Panel title="New Smartphone">
-        <Chip text="Details" size={29} style={{ justifySelf: 'start' }} />
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 15 }}>
-          <Enter frame={local} delay={9}><Field label="Device Name" value={device} /></Enter>
-          <Enter frame={local} delay={28}><Field label="Fixed Asset ID" value="DEMO-1001" /></Enter>
-        </div>
-        <Enter frame={local} delay={62}><Field label="App Name" value="360° Plus Mobile" active /></Enter>
-        <Action label="Next" at={165} local={local} />
-      </Panel>
-    </Enter>;
-  }
-  const local = current - Math.round(script.scenes[3].start * FPS);
-  return <Enter frame={local}>
-    <Panel title="Devices">
-      <Action label="+" at={26} local={local} />
-      <Enter frame={local} delay={37}><Chip text="Smartphone" tone="grad" size={33} /></Enter>
-    </Panel>
-  </Enter>;
+  const [pickAt, detailsAt, accessAt] = script.scenes[3].cues.map((cue) => Math.round(cue.at * FPS));
+  const phase = current >= accessAt ? 2 : current >= detailsAt ? 1 : 0;
+  const local = current - [pickAt, detailsAt, accessAt][phase];
+  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 490px)', gap: 27 }}>
+    {setupSteps.map((title, index) => (
+      <Enter key={title} frame={current - pickAt + 17} delay={index * 9}>
+        <Card style={{
+          padding: 25, minHeight: 515, display: 'grid', alignContent: 'start', gap: 20,
+          borderColor: index === phase ? theme.primary : theme.line,
+          opacity: index === phase ? 1 : 0.76,
+        }}>
+          <Chip text={String(index + 1)} size={26} tone={index === phase ? 'grad' : 'soft'} style={{ justifySelf: 'start' }} />
+          <Txt size={33} weight={800}>{title}</Txt>
+          {index === 0 && <>
+            <Enter frame={phase ? 100 : local} delay={9}><Action label="+" at={18} local={phase ? 100 : local} /></Enter>
+            <Enter frame={phase ? 100 : local} delay={31}><Chip text="Smartphone" size={29} /></Enter>
+          </>}
+          {index === 1 && <>
+            <Enter frame={phase === 1 ? local : phase > 1 ? 200 : 0} delay={10}>
+              <Field label="Device Name" value={device} />
+              <Field label="Fixed Asset ID" value="ASSET-001" />
+            </Enter>
+            <Enter frame={phase === 1 ? local : phase > 1 ? 200 : 0} delay={54}>
+              <Field label="App Name" value="360° Plus Mobile" active />
+              <Action label="Next" at={151} local={phase === 1 ? local : 200} size={28} />
+            </Enter>
+          </>}
+          {index === 2 && <Enter frame={phase === 2 ? local : 0} delay={18}>
+            <Field label="Access" value={local >= 54 ? '●  ' + project : '○  ' + project} active={local >= 54} />
+            <Action label="Save" at={113} local={local} size={30} />
+          </Enter>}
+        </Card>
+      </Enter>
+    ))}
+  </div>;
 }
 
 function Closeup({ local, register = false }: { local: number; register?: boolean }) {
@@ -240,7 +241,7 @@ function Closeup({ local, register = false }: { local: number; register?: boolea
   </Card>;
 }
 
-function Bridge({ local, mode }: { local: number; mode: 'open' | 'entry' | 'welcome' }) {
+function Bridge({ local, mode }: { local: number; mode: 'entry' | 'welcome' }) {
   const entry = mode === 'entry';
   const move = snap(local - 49, 37);
   const bridgeOpacity = snap(local - 17, 20);
@@ -260,9 +261,7 @@ function Bridge({ local, mode }: { local: number; mode: 'open' | 'entry' | 'welc
     </svg>
     <div style={{ display: 'flex', alignItems: 'center', gap: deviceGap }}>
       <Enter frame={local}>
-        {mode === 'open'
-          ? <Panel title="360 Plus Web" width={sharedLaptopWidth}><Chip text="Create a smartphone" size={32} /></Panel>
-          : entry
+        {entry
             ? <Panel title="Invite Code" width={sharedLaptopWidth}>
               <Txt size={34}>{device}</Txt>
               <Chip text={code} tone="grad" size={38} style={{ justifySelf: 'start' }} />
@@ -270,9 +269,7 @@ function Bridge({ local, mode }: { local: number; mode: 'open' | 'entry' | 'welc
             : <DeviceRow local={local} reported width={sharedLaptopWidth} />}
       </Enter>
       <Enter frame={local} delay={12}>
-        {mode === 'open'
-          ? <Panel title="360 Plus" phone width={sharedPhoneWidth}><Chip text="Register" size={34} /></Panel>
-          : <Phone local={local} mode={mode} width={sharedPhoneWidth} />}
+        <Phone local={local} mode={mode} width={sharedPhoneWidth} />
       </Enter>
       {entry && <Enter frame={local} delay={23}><Closeup local={local} /></Enter>}
     </div>
@@ -287,12 +284,17 @@ function Bridge({ local, mode }: { local: number; mode: 'open' | 'entry' | 'welc
 }
 
 function Recap({ local }: { local: number }) {
-  return <div style={{ position: 'relative', display: 'flex', gap: 28 }}>
-    {['Install', 'Create', 'Find the code', 'Register'].map((label, index) => (
+  const steps = [
+    ['Install', 'Play Store'], ['Create', 'New Smartphone'],
+    ['Find the code', 'Devices grid'], ['Register', '360 Plus app'],
+  ];
+  return <div style={{ position: 'relative', display: 'flex', gap: 32 }}>
+    {steps.map(([label, hint], index) => (
       <Enter key={label} frame={local} delay={index * 13}>
-        <Card style={{ padding: 29, width: 290 }}>
-          <Chip text={String(index + 1)} size={34} tone="grad" />
-          <div style={{ marginTop: 20 }}><Txt size={36}>{label}</Txt></div>
+        <Card style={{ padding: 32, width: 350, minHeight: 230, background: storyboard.blue, borderColor: '#315087' }}>
+          <Chip text={String(index + 1).padStart(2, '0')} size={31} tone="grad" />
+          <div style={{ marginTop: 22 }}><Txt size={40} color="#fff">{label}</Txt></div>
+          <div style={{ marginTop: 12 }}><Txt size={27} color={storyboard.accent}>{hint}</Txt></div>
         </Card>
       </Enter>
     ))}
@@ -301,8 +303,25 @@ function Recap({ local }: { local: number }) {
 
 function Visual({ index, local, frame }: { index: number; local: number; frame: number }) {
   switch (index) {
-    case 0: return <Bridge local={local} mode="open" />;
-    case 1: return <Enter frame={local}><Phone local={local} mode="store" /></Enter>;
+    case 0: return <div style={{ position: 'absolute', left: 782, top: 144, display: 'flex', alignItems: 'center', gap: 43 }}>
+      <Enter frame={local} slideX={-85}>
+        <Panel title="Devices" width={590}><Chip text="360 Plus Web" size={31} /></Panel>
+      </Enter>
+      <svg width={43} height={20} style={{ position: 'absolute', left: 590 }}>
+        <path d="M 1 10 H 42" stroke={storyboard.accent} strokeWidth={3} strokeDasharray="4 6"
+          opacity={snap(local - 20, 18)} />
+      </svg>
+      <Enter frame={local} delay={12} slideX={85}><Panel title="360 Plus" phone width={150}>
+        <Chip text="Register" size={34} />
+      </Panel></Enter>
+    </div>;
+    case 1: return <div style={{ width: 1510, display: 'grid', gridTemplateColumns: '1fr 430px', alignItems: 'center' }}>
+      <Enter frame={local}>
+        <Txt size={80} weight={800}>Install 360 Plus</Txt>
+        <div style={{ marginTop: 22 }}><Txt size={43} color={theme.sub}>Open the Play Store on your Android phone.</Txt></div>
+      </Enter>
+      <Enter frame={local} delay={10}><Phone local={local} mode="store" /></Enter>
+    </div>;
     case 2: return <Enter frame={local}>
       <Panel title="360 Plus Web">
         <Enter frame={local} delay={13}><Chip text="Manage" size={36} /></Enter>
@@ -334,17 +353,22 @@ function FullGuide() {
   const scene = script.scenes[index];
   const local = frame - Math.round(scene.start * FPS);
   const cue = timing.items.find((item) => frame >= item.start && frame < item.start + item.dur);
-  return <AbsoluteFill style={{ background: theme.bg, fontFamily }}>
-    <Backdrop width={LW} height={LH} />
-    <div style={{ position: 'absolute', top: 78, left: 160, right: 160, textAlign: 'center' }}>
-      <div style={{
-        display: 'inline-block', background: hookGrad, color: 'white', fontSize: 64,
-        fontWeight: 800, padding: '17px 39px', lineHeight: 1.12, borderRadius: 28,
-      }}>{scene.title}</div>
+  const intro = index === 0;
+  const recap = index === 9;
+  const dark = intro || recap;
+  return <AbsoluteFill style={{ background: dark ? storyboard.navy : storyboard.pale, fontFamily }}>
+    {intro && <div style={{ position: 'absolute', inset: '0 0 0 57%', background: storyboard.blue }} />}
+    <div style={{
+      position: 'absolute', top: intro ? 179 : recap ? 131 : 74, left: 160,
+      right: intro ? 1020 : 160, textAlign: dark ? 'left' : 'center',
+    }}>
+      {dark && <Txt size={27} color={storyboard.accent}>{intro ? '360 PLUS' : '360 PLUS  /  QUICK RECAP'}</Txt>}
+      {index !== 1 && <div style={{ marginTop: dark ? 26 : 0 }}>
+        <Enter frame={local} slideX={intro ? -50 : 0}><Txt size={intro ? 104 : recap ? 82 : 61} weight={800} color={dark ? '#fff' : theme.ink}>{scene.title}</Txt></Enter>
+      </div>}
+      {intro && <div style={{ marginTop: 33 }}><Txt size={39} color={storyboard.accent}>Android registration guide</Txt></div>}
     </div>
-    <div style={{ position: 'absolute', top: 202, left: 160, right: 160, display: 'flex', alignItems: 'center' }}>
-      <Chip text={stages[index]} size={26} />
-    </div>
+    {!dark && <div style={{ position: 'absolute', top: 173, left: 160 }}><Chip text={stages[index]} size={26} /></div>}
     <div style={{
       position: 'absolute', top: 245, bottom: 240, left: 160, right: 160,
       display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 42,

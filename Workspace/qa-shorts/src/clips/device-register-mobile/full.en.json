@@ -4,7 +4,7 @@
   "duration": 65,
   "scenes": [
     {
-      "title": "Register your Android phone",
+      "title": "Register a Smartphone",
       "start": 0,
       "cues": [
         {
@@ -14,7 +14,7 @@
       ]
     },
     {
-      "title": "Install the app",
+      "title": "Install 360 Plus",
       "start": 6,
       "cues": [
         {
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "title": "Open Devices on the web",
+      "title": "Open Manage → Devices",
       "start": 12,
       "cues": [
         {
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "title": "Create a smartphone",
+      "title": "Create a smartphone device",
       "start": 17,
       "cues": [
         {
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "title": "Find your device",
+      "title": "Find the new device",
       "start": 32,
       "cues": [
         {
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "title": "Find the Invite Code",
+      "title": "Locate the Invite Code",
       "start": 36.5,
       "cues": [
         {
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "title": "Enter the code in the app",
+      "title": "Enter the Invite Code",
       "start": 42,
       "cues": [
         {
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "title": "Register your phone",
+      "title": "Register the phone",
       "start": 48,
       "cues": [
         {
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "title": "Check the connection",
+      "title": "Confirm registration",
       "start": 52,
       "cues": [
         {
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "title": "From setup to registration",
+      "title": "From install to registered",
       "start": 58,
       "cues": [
         {
