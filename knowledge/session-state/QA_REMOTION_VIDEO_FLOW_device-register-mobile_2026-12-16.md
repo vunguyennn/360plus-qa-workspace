@@ -47,3 +47,9 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 - New Smartphone Details shows the eight fields in reference order, including the country-code control within Device Mobile Number. Fixed Asset ID stays empty and is marked optional. Regenerated only the Ava line for that scene and updated its subtitle.
 - The Android install shot uses an App Store-style product layout with Play Store and Install wording. Mobile screens follow the supplied recording for Invite Code, Domain Name, REGISTER, Registering Device, and Welcome. Values are generic.
 - Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v5.mp4 and matching .srt and .jpg. Verified full decode, four chapters, 65 seconds, 1,950 frames at 1920×1080/30 fps, 15 sample frames, full-size Details, and alignment at all 12 narration cues.
+
+## Prototype navigation and motion guide v6 delivered
+
+- Used Figma scenes 2:372 and 2:546 to redraw the command bar, left Manage rail, Devices selection, device grid, add button, and opening device-type menu with generic data.
+- Added movement in the light multicolor background, color-coded title and subtitle accents, and click cues. The light final sequence shows four connected icons.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v6.mp4 and matching .srt and .jpg. Verified after the pointer correction using full decode, four chapters, 65 seconds, 1,950 frames at 1080p/30 fps, 16 sampled frames, a full-size device-picker check and all 12 narration cues.
