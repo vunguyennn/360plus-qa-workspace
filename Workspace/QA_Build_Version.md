@@ -340,3 +340,4 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-16 | QA Runner a2 Shell Help Search sequential probe | QA Avatar > About: 5.1.0.1322, recorded by helper | viewport 1536 x 730
 - 2026-12-16 | QA Runner a1 All Dashboard sequential probe | QA Avatar > About: 5.1.0.1322, recorded by helper | viewport 1536 x 730
 - 2026-12-16 | QA Runner a3 Interactive Dashboards sequential probe | QA Avatar > About: 5.1.0.1322, recorded by helper | viewport 1536 x 730
+- 2026-12-16 | QA Runner a1 and a3 dashboard fixture probes | QA Avatar > About: 5.1.0.1322, recorded by helpers | viewport 1536 x 730

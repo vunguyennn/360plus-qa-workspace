@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16T22:40:49",
+  "updated": "2026-12-16T22:51:13",
   "build": "5.1.0.1322",
-  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_9233.md",
+  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_DASHBOARD_FIXTURES.md",
   "workbooks": [
     {
       "slot": "a1",
@@ -157,6 +157,31 @@
       "scratch": "F:/Claude_codex_work/a3/recheck-interactive-dashboard-20261216-222110-serial-P1",
       "build": "5.1.0.1322",
       "recentHistory": "Opened dashboard appeared first on Home; baseline not captured and restoration not verified."
+    },
+    {
+      "slot": "a1",
+      "workbook": "All Dashboard",
+      "phase": "P1",
+      "status": "OBSERVED_BY_HELPER",
+      "port": 9231,
+      "scratch": "F:/Claude_codex_work/a1/all-dashboard-row-menu-20261216-224708-P1",
+      "build": "5.1.0.1322",
+      "targetOutcome": "NOT_REACHABLE",
+      "blocker": "Existing saved search returned zero rows; preserved",
+      "candidateSteps": 0
+    },
+    {
+      "slot": "a3",
+      "workbook": "Interactive Dashboards",
+      "phase": "P1",
+      "status": "OBSERVED_BY_HELPER",
+      "port": 9234,
+      "scratch": "F:/Claude_codex_work/a3/interactive-dashboard-fixture-20261216-224722-P1",
+      "build": "5.1.0.1322",
+      "targetOutcome": "NOT_REACHABLE",
+      "blocker": "Scope, Time and Collects Type absent on inspected fixture; screenshot command timed out",
+      "recentHistory": "Opened dashboard moved from fourth to first; residue remains",
+      "candidateSteps": 0
     }
   ]
 }
