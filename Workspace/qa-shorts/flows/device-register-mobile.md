@@ -2,8 +2,8 @@
 
 ID: device-register-mobile | Format: 16:9, 1920×1080 | Language: en-US | Voice: Ava (Edge TTS)
 Audience goal: Create a smartphone device on the web, find its Invite Code, and register the phone in the mobile app.
-Source: Vu’s flow steps, 2026-12-16. UI labels supplied in the brief have yet to be verified on the live UI.
-Status: Storyboard approved by Vu on 2026-12-16. Full guide runtime: 65 seconds. Unconfirmed UI labels may appear in the illustrations.
+Sources: Vu’s flow steps and the supplied Devices, New Smartphone, and mobile registration references. The references show the web setup and mobile registration controls used in the guide.
+Status: Storyboard approved and full render requested. Runtime: 65 seconds. The final narration and cue times are in full.en.json.
 
 ## Storyboard and English narration
 
@@ -12,16 +12,16 @@ Status: Storyboard approved by Vu on 2026-12-16. Full guide runtime: 65 seconds.
 | 0 | 0:00–0:06 | goal | — | Register a Smartphone | Title slides in, laptop and phone enter from opposite sides, dotted line draws between them. | Here’s how to register your Android phone with 360 Plus. |
 | 1 | 0:06–0:12 | step | Mobile | Play Store, 360 Plus | Phone slides in, app tile rises into view, tap ripple marks the install action. | On your phone, open the Play Store and install the 360 Plus app. |
 | 2 | 0:12–0:17 | step | Web | Manage, Devices | Laptop card slides in, pointer moves from Manage to Devices, ring highlights Devices. | In 360 Plus on the web, open Manage, then select Devices. |
-| 3 | 0:17–0:26 | step | Web | Smartphone, App Name, 360 Plus, ? (create button, device-type field, save button) | Form card rises, Smartphone and 360 Plus chips appear in sequence, pointer confirms the save action. | Create a device and choose Smartphone as the device type. Set App Name to 360 Plus, then save the device. |
-| 4 | 0:26–0:31 | step | Web | ? (grid header) | Grid lines draw in, a sample row slides into place, highlight sweeps across it. | Find the device you just created in the Devices grid. |
-| 5 | 0:31–0:39 | locate | Web | Invite Code | View zooms into the column, arrow draws to the cell, sample code chip lifts out and holds. | On that device’s row, look for the Invite Code column. You’ll use this code on your phone. |
-| 6 | 0:39–0:47 | handoff | Web → Mobile | ? (mobile screen and field labels) | Phone slides beside the web card, dotted path draws, sample code crosses into the app field. | Open the 360 Plus app on your phone and enter the Invite Code from the web. |
-| 7 | 0:47–0:51 | step | Mobile | Register | Register button comes into focus, pointer lands, tap ripple expands. | Tap Register. |
-| 8 | 0:51–0:58 | result | Web + Mobile | ? (success indicators on web and mobile) | Web and phone cards come together, sync arrows animate, checkmarks appear as illustration symbols. | Check the app and the device on the web to confirm they’ve synced. |
-| 9 | 0:58–1:05 | recap | — | Install · Create · Find the code · Register | Four nodes appear in order, a line connects them, then the end card fades in. | Install the app, create the device on the web, find its Invite Code, and register on your phone. |
+| 3 | 0:17–0:32 | step | Web | +, Smartphone, Details, Device Name, Fixed Asset ID, App Name, 360° Plus Mobile, Next, Access, Save | Pointer opens the device type choice, fields appear in sequence, and a sample project is selected before Save. | Click the plus button and choose Smartphone. Enter Device Name and Fixed Asset ID. Set App Name to 360 Plus Mobile. Click Next. On Access, choose a project or subsite, then click Save. |
+| 4 | 0:32–0:36.5 | step | Web | Devices | The sample device row slides into the grid. | Find the device you just created in the Devices grid. |
+| 5 | 0:36.5–0:42 | locate | Web | Invite Code | The row is highlighted and the sample code appears in a callout. | On that device’s row, look for the Invite Code column. |
+| 6 | 0:42–0:48 | handoff | Web → Phone | Invite Code, Domain Name | The sample code crosses from the web card to the phone and types into the field. | Open the 360 Plus app and enter the Invite Code from the web. |
+| 7 | 0:48–0:52 | step | Phone | Register, Registering Device | Pointer taps Register and a loading indicator appears. | Tap Register. |
+| 8 | 0:52–0:58 | result | Web + phone | Welcome, Last Report | The Welcome view appears next to the sample device’s Last Report field. | When Welcome appears, check Last Report for the device on the web. |
+| 9 | 0:58–1:05 | recap | — | Install · Create · Find the code · Register | Four recap cards appear one by one. | Install the app, create the device, find its Invite Code, and register on your phone. |
 
-Use the testcase/training illustration style with a native wide layout. Label the dramatized screens “Illustration.” Use the sample device name “Kelly’s Smartphone” and the sample code `A1B2-C3D4`. Time the final cuts to the English voice track after storyboard approval.
+Use the testcase/training illustration style with a native wide layout. Label the dramatized screens “Illustration.” Use the sample device name “Kelly’s Smartphone” and the sample code `DEMO123`. Time the final cuts to the English voice track after storyboard approval.
 
 ## Illustration notes
 
-Labels marked `?` are unverified. Present the create and save controls, mobile code-entry field, and sync indicators as illustrative elements.
+Use illustrated controls and sample data throughout. The mobile reference shows Invite Code, Domain Name, Register, Registering Device, and Welcome. The web reference shows Last Report as a grid column. The guide illustrates checking that column with a generic report value.

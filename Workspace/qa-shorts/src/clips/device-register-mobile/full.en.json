@@ -1,0 +1,115 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "duration": 65,
+  "scenes": [
+    {
+      "title": "Register your Android phone",
+      "start": 0,
+      "cues": [
+        {
+          "at": 1,
+          "text": "Here’s how to register your Android phone with 360 Plus."
+        }
+      ]
+    },
+    {
+      "title": "Install the app",
+      "start": 6,
+      "cues": [
+        {
+          "at": 6.4,
+          "text": "On your phone, open the Play Store and install the 360 Plus app."
+        }
+      ]
+    },
+    {
+      "title": "Open Devices on the web",
+      "start": 12,
+      "cues": [
+        {
+          "at": 12.15,
+          "text": "In 360 Plus on the web, open Manage, then select Devices."
+        }
+      ]
+    },
+    {
+      "title": "Create a smartphone",
+      "start": 17,
+      "cues": [
+        {
+          "at": 17.25,
+          "text": "Click the plus button and choose Smartphone."
+        },
+        {
+          "at": 20.5,
+          "text": "Enter Device Name and Fixed Asset ID. Set App Name to 360 Plus Mobile."
+        },
+        {
+          "at": 26.65,
+          "text": "Click Next. On Access, choose a project or subsite, then click Save."
+        }
+      ]
+    },
+    {
+      "title": "Find your device",
+      "start": 32,
+      "cues": [
+        {
+          "at": 32.2,
+          "text": "Find the device you just created in the Devices grid."
+        }
+      ]
+    },
+    {
+      "title": "Find the Invite Code",
+      "start": 36.5,
+      "cues": [
+        {
+          "at": 36.6,
+          "text": "On that device’s row, look for the Invite Code column."
+        }
+      ]
+    },
+    {
+      "title": "Enter the code in the app",
+      "start": 42,
+      "cues": [
+        {
+          "at": 42.1,
+          "text": "Open the 360 Plus app and enter the Invite Code from the web."
+        }
+      ]
+    },
+    {
+      "title": "Register your phone",
+      "start": 48,
+      "cues": [
+        {
+          "at": 48.65,
+          "text": "Tap Register."
+        }
+      ]
+    },
+    {
+      "title": "Check the connection",
+      "start": 52,
+      "cues": [
+        {
+          "at": 52.2,
+          "text": "When Welcome appears, check Last Report for the device on the web."
+        }
+      ]
+    },
+    {
+      "title": "From setup to registration",
+      "start": 58,
+      "cues": [
+        {
+          "at": 58.65,
+          "text": "Install the app, create the device, find its Invite Code, and register on your phone."
+        }
+      ]
+    }
+  ]
+}

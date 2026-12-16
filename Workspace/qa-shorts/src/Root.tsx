@@ -3,6 +3,7 @@ import { Composition, Sequence, AbsoluteFill } from 'remotion';
 import { W, H, FPS } from './theme';
 import { Landscape, LW, LH } from './Landscape';
 import { WideMockComp } from './WideMock';
+import { DeviceRegisterMobileFullComp } from './clips/device-register-mobile/Full';
 import { DeviceRegisterMobilePreviewComp } from './clips/device-register-mobile';
 import { TrainingWidePreviewComp } from './clips/training/wide';
 import { BroadcastWidePreviewComp } from './clips/bcevent/wide';
@@ -59,6 +60,7 @@ export const Root: React.FC = () => (
     <WideMockComp />
     <TrainingWidePreviewComp />
     <DeviceRegisterMobilePreviewComp />
+    <DeviceRegisterMobileFullComp />
     <BroadcastWidePreviewComp />
     {([
       ['testcase', TestcaseClip, TESTCASE_FRAMES],

@@ -1,0 +1,77 @@
+{
+  "total": 1950,
+  "items": [
+    {
+      "start": 30,
+      "dur": 110,
+      "file": "s01.mp3",
+      "text": "Here\u2019s how to register your Android phone with 360 Plus."
+    },
+    {
+      "start": 192,
+      "dur": 151,
+      "file": "s02.mp3",
+      "text": "On your phone, open the Play Store and install the 360 Plus app."
+    },
+    {
+      "start": 364,
+      "dur": 139,
+      "file": "s03.mp3",
+      "text": "In 360 Plus on the web, open Manage, then select Devices."
+    },
+    {
+      "start": 518,
+      "dur": 73,
+      "file": "s04.mp3",
+      "text": "Click the plus button and choose Smartphone."
+    },
+    {
+      "start": 615,
+      "dur": 173,
+      "file": "s05.mp3",
+      "text": "Enter Device Name and Fixed Asset ID. Set App Name to 360 Plus Mobile."
+    },
+    {
+      "start": 800,
+      "dur": 150,
+      "file": "s06.mp3",
+      "text": "Click Next. On Access, choose a project or subsite, then click Save."
+    },
+    {
+      "start": 966,
+      "dur": 90,
+      "file": "s07.mp3",
+      "text": "Find the device you just created in the Devices grid."
+    },
+    {
+      "start": 1098,
+      "dur": 100,
+      "file": "s08.mp3",
+      "text": "On that device\u2019s row, look for the Invite Code column."
+    },
+    {
+      "start": 1263,
+      "dur": 111,
+      "file": "s09.mp3",
+      "text": "Open the 360 Plus app and enter the Invite Code from the web."
+    },
+    {
+      "start": 1460,
+      "dur": 57,
+      "file": "s10.mp3",
+      "text": "Tap Register."
+    },
+    {
+      "start": 1566,
+      "dur": 108,
+      "file": "s11.mp3",
+      "text": "When Welcome appears, check Last Report for the device on the web."
+    },
+    {
+      "start": 1760,
+      "dur": 142,
+      "file": "s12.mp3",
+      "text": "Install the app, create the device, find its Invite Code, and register on your phone."
+    }
+  ]
+}

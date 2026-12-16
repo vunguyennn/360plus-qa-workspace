@@ -9,3 +9,15 @@
 ```powershell
 npx remotion render src/index.ts device-register-mobile-preview out/device-register-mobile-preview.mp4 --codec=h264 --crf=18 --concurrency=2
 ```
+
+## Full guide delivered
+
+- Vu authorized the full render using the three web screenshots and the mobile registration recording. The guide uses only drawn illustrations, sample data, and the visible control labels.
+- Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v1.mp4 plus matching .srt and .jpg. English Ava, 10 scenes, 12 narration cues, four chapter markers.
+- Full decode passed. Verified 65.00 seconds, H.264 and AAC, 1920×1080, 30 fps, 1,950 frames, 14 sampled frames plus a full-scale Details check. Observed no offset at 12 measured narration points. Mean −20.9 dBFS, peak −2.0 dBFS. Human listening and continuous playback review are pending.
+- Regenerate the voice and SRT with the Codex runtime Python and scripts/device-register-mobile-full.py from Workspace/qa-shorts. With the existing music and SFX, run the command below.
+- TypeScript still reports the two existing TS2783 errors in bcevent/Beats.tsx.
+
+```powershell
+npx remotion render src/index.ts flow-device-register-mobile out/flow-device-register-mobile.mp4 --codec=h264 --crf=18 --concurrency=4
+```
