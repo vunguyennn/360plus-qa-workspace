@@ -3,15 +3,15 @@
   "items": [
     {
       "start": 30,
-      "dur": 110,
+      "dur": 106,
       "file": "s01.mp3",
-      "text": "Here\u2019s how to register your Android phone with 360 Plus."
+      "text": "Here\u2019s how to register your smartphone with 360 Plus."
     },
     {
       "start": 192,
-      "dur": 151,
+      "dur": 143,
       "file": "s02.mp3",
-      "text": "On your phone, open the Play Store and install the 360 Plus app."
+      "text": "Install 360 Plus from Google Play on Android, or the App Store on iPhone."
     },
     {
       "start": 364,

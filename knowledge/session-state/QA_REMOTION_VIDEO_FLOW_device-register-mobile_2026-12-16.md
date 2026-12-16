@@ -58,3 +58,9 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 
 - Updated both left menus, device-type picker and grid from the Figma storyboard. Reused the same web layout for the new device row, Invite Code, and Last Report. Updated the New Smartphone Access tab with example project/subsite choices and the prototype controls.
 - Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v7.mp4 and matching .srt and .jpg. Verified full decode, four chapters, 65 seconds, 1,950 frames at 1080p/30 fps, 16 sampled frames, two full-size navigation/picker frames, and all 12 narration cues.
+
+## Android and iPhone installation v8 delivered
+
+- Regenerated Ava cues 1 and 2 for both platforms. The installation scene names Google Play for Android and the App Store for iPhone. The supplied App Store image is cropped to the store listing and rendered inside the phone frame.
+- The blank Details field shows only “Fixed Asset ID”. The script omits filling that field.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v8.mp4 and matching .srt and .jpg. Verified full decode, four chapters, 65 seconds, 1,950 frames at 1080p/30 fps, 16 sampled frames, full-size install and Details views, and alignment of all 12 cues.

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Composition, interpolate, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Composition, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { snap } from '../../anim';
 import { fontFamily } from '../../font';
 import { Card, Chip, IcArrowDown, IcCheck, IcDoc, IcList, Txt } from '../../kit/ui';
@@ -34,7 +34,7 @@ function enteredCode(local: number) {
   return code.slice(0, length);
 }
 const stages = [
-  'Android + web', 'Android', 'Web', 'Web', 'Web',
+  'Smartphone + web', 'Android + iOS', 'Web', 'Web', 'Web',
   'Web', 'Web → phone', 'Phone', 'Web + phone', '360 Plus',
 ];
 
@@ -141,29 +141,28 @@ function AppField({ label, value, active = false }: { label: string; value: stri
   </div>;
 }
 
+function StoreListing({ local }: { local: number }) {
+  const focus = snap(local - 35, 14);
+  return <Panel title="App Store" phone width={253}>
+    <div style={{ position: 'relative', height: 559, overflow: 'hidden', borderRadius: 16, background: '#fff' }}>
+      <Img src={staticFile(`${id}/app-store-listing.jpg`)} style={{ width: '100%', display: 'block' }} />
+      <div style={{
+        position: 'absolute', top: 69, left: 110, width: 47, height: 40,
+        border: '3px solid #367cf1', borderRadius: 12,
+        boxShadow: '0 0 0 5px #3984fa26', opacity: focus,
+        transform: `scale(${1 + Math.sin(local / 12) * 0.07})`,
+      }} />
+    </div>
+  </Panel>;
+}
+
 function Phone({ local, mode, width }: {
-  local: number; mode: 'store' | 'entry' | 'register' | 'welcome'; width?: number;
+  local: number; mode: 'entry' | 'register' | 'welcome'; width?: number;
 }) {
   const value = mode === 'entry' ? enteredCode(local) : code;
   const registering = mode === 'register' && local >= registeringAt;
-  return <Panel title={mode === 'store' ? 'Play Store' : '360 Plus'} phone width={width}>
-    {mode === 'store' ? <>
-      <Enter frame={local} delay={13}>
-        <Txt size={23} color={uiBlue}>‹ Search</Txt>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 15, margin: '24px 0 15px' }}>
-          <Chip text="360+" tone="grad" size={30} style={{ borderRadius: 14, background: uiBlue }} />
-          <Txt size={35} weight={800}>360 Plus</Txt>
-        </div>
-      </Enter>
-      <Enter frame={local} delay={27}><Action label="Install" local={local} at={97} size={27} /></Enter>
-      <div style={{ height: 2, background: uiLine, margin: '12px 0' }} />
-      <Txt size={29} weight={800}>Preview</Txt>
-      <div style={{ display: 'flex', gap: 10 }}>
-        {[0, 1].map((i) => <div key={i} style={{
-          width: 126, height: 172, borderRadius: 13, padding: 12, background: i ? '#eef2ff' : '#e2eaff',
-        }}><Txt size={21} color={uiBlue}>360 Plus</Txt></div>)}
-      </div>
-    </> : mode === 'welcome' ? <>
+  return <Panel title="360 Plus" phone width={width}>
+    {mode === 'welcome' ? <>
       <Enter frame={local} delay={14}>
         <div style={{
           height: 470, borderRadius: 17, background: '#7283e9', display: 'grid',
@@ -233,7 +232,7 @@ function SmartphoneDetails({ local }: { local: number }) {
         <DetailField label="Device Template" value="System Template" select />
         <DetailField label="Device Mobile Number" value="+1" select />
         <DetailField label="Email" />
-        <DetailField label="Fixed Asset ID (optional)" wide />
+        <DetailField label="Fixed Asset ID" wide />
         <DetailField label="Marker Color*" value="Blue" marker=" " select />
         <DetailField label="Marker Icon*" value="Smartphone" marker="▯" select />
       </div>
@@ -345,7 +344,7 @@ function Bridge({ local, mode }: { local: number; mode: 'entry' | 'welcome' }) {
 }
 
 const recapSteps = [
-  { label: 'Install', hint: 'Play Store', color: '#176dbe', fill: '#dcefff', icon: 'download' },
+  { label: 'Install', hint: 'Google Play / App Store', color: '#176dbe', fill: '#dcefff', icon: 'download' },
   { label: 'Create', hint: 'New Smartphone', color: '#6a40c5', fill: '#eee3ff', icon: 'create' },
   { label: 'Find the code', hint: 'Devices grid', color: '#08796a', fill: '#d8f5ec', icon: 'search' },
   { label: 'Register', hint: '360 Plus app', color: '#b04b53', fill: '#ffe8e3', icon: 'check' },
@@ -401,9 +400,12 @@ function Visual({ index, local, frame }: { index: number; local: number; frame: 
     case 1: return <div style={{ width: 1510, display: 'grid', gridTemplateColumns: '1fr 430px', alignItems: 'center' }}>
       <Enter frame={local}>
         <Txt size={80} color={sceneColors[1]} weight={800}>Install 360 Plus</Txt>
-        <div style={{ marginTop: 22 }}><Txt size={43} color={theme.sub}>Open the Play Store on your Android phone.</Txt></div>
+        <div style={{ marginTop: 22 }}><div style={{ display: 'grid', gap: 15, justifyItems: 'start' }}>
+          <Chip text="Android · Google Play" tone="grad" size={34} style={{ background: '#087a73' }} />
+          <Chip text="iPhone · App Store" tone="grad" size={34} style={{ background: '#244be8' }} />
+        </div></div>
       </Enter>
-      <Enter frame={local} delay={10}><Phone local={local} mode="store" /></Enter>
+      <Enter frame={local} delay={10}><StoreListing local={local} /></Enter>
     </div>;
     case 2: return <Enter frame={local} slideX={-62}><DevicesWeb local={local} mode="navigate" /></Enter>;
     case 3: return <Create current={frame} />;
@@ -469,7 +471,7 @@ function FullGuide() {
       {index !== 1 && <div style={{ marginTop: intro || recap ? 26 : 0 }}>
         <Enter frame={local} slideX={intro ? -50 : 0}><Txt size={intro ? 104 : recap ? 82 : 61} weight={800} color={dark ? '#fff' : accent}>{scene.title}</Txt></Enter>
       </div>}
-      {intro && <div style={{ marginTop: 33 }}><Txt size={39} color={storyboard.accent}>Android registration guide</Txt></div>}
+      {intro && <div style={{ marginTop: 33 }}><Txt size={39} color={storyboard.accent}>Android and iPhone registration guide</Txt></div>}
     </div>
     {!intro && !recap && <div style={{
       position: 'absolute', top: 169, left: 160, display: 'flex', alignItems: 'center', gap: 9,
