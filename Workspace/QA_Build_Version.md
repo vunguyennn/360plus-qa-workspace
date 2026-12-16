@@ -337,3 +337,6 @@ The QA build updates frequently: re-read it on the day of testing and right befo
 - 2026-12-15 | Runner checkpoint AD, Encryption Key and Site Custom Admin | QA Avatar > About: 5.1.0.1312 | General and Security Roles; viewport 1536 x 730, DPR 1.25
 - 2026-12-16 | QA Runner identity recovery probes (a1, a2, a3) | QA Avatar > About: 5.1.0.1312, recorded by helpers | Dashboard list, Alert Center New Rule and Interactive Dashboards; viewport 1536 x 730
 - 2026-12-16 | QA Runner a1 Dashboard list follow-up | QA Avatar > About: 5.1.0.1322, recorded by helper | viewport 1536 x 730
+- 2026-12-16 | QA Runner a2 Shell Help Search sequential probe | QA Avatar > About: 5.1.0.1322, recorded by helper | viewport 1536 x 730
+- 2026-12-16 | QA Runner a1 All Dashboard sequential probe | QA Avatar > About: 5.1.0.1322, recorded by helper | viewport 1536 x 730
+- 2026-12-16 | QA Runner a3 Interactive Dashboards sequential probe | QA Avatar > About: 5.1.0.1322, recorded by helper | viewport 1536 x 730

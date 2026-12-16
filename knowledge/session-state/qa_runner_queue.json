@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16T22:17:25",
+  "updated": "2026-12-16T22:40:49",
   "build": "5.1.0.1322",
-  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_RESUME.md",
+  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_9233.md",
   "workbooks": [
     {
       "slot": "a1",
@@ -82,6 +82,81 @@
       "port": 9231,
       "scratch": "F:/Claude_codex_work/a1/resume-dashboard-restore-20261216-221110-P1",
       "build": "5.1.0.1322"
+    },
+    {
+      "slot": "a1",
+      "workbook": "All Dashboard",
+      "phase": "P1",
+      "status": "BLOCKED",
+      "port": 9231,
+      "scratch": "F:/Claude_codex_work/a1/recheck-all-dashboard-20261216-222110-P1",
+      "blocker": "PreToolUse stalled during initial scratch read; exact helper stopped before browser probe; no findings or report."
+    },
+    {
+      "slot": "a2",
+      "workbook": "Shell Help Search Dashboards Misc",
+      "phase": "P1",
+      "status": "BLOCKED",
+      "port": 9233,
+      "scratch": "F:/Claude_codex_work/a2/recheck-shell-help-search-20261216-222110-P1",
+      "blocker": "PreToolUse stalled during initial scratch read; exact helper stopped before browser probe; no findings or report."
+    },
+    {
+      "slot": "a3",
+      "workbook": "Interactive Dashboards",
+      "phase": "Offline audit",
+      "status": "VERIFIED",
+      "port": 9234,
+      "liveBlocker": "Chrome is on /initial-landing",
+      "scratch": "F:/Claude_codex_work/a3/recheck-interactive-dashboard-20261216-222110-offline",
+      "qualifyingHintSteps": 0,
+      "observedBuild": "5.1.0.1312"
+    },
+    {
+      "slot": "neon",
+      "workbook": "All Dashboard",
+      "phase": "Offline audit",
+      "status": "VERIFIED",
+      "scratch": "F:/Claude_agy_work/recheck-neon-20261216-222110",
+      "adjacentPairs": 162,
+      "groupsWithPairs": 154
+    },
+    {
+      "slot": "hydrogen",
+      "workbook": "Shell Help Search Dashboards Misc",
+      "phase": "Offline audit",
+      "status": "VERIFIED",
+      "scratch": "F:/Claude_agy_work/recheck-hydrogen-20261216-222110",
+      "guideStepsWithoutHints": 17,
+      "precededByHint": 0
+    },
+    {
+      "slot": "a2",
+      "workbook": "Shell Help Search Dashboards Misc",
+      "phase": "P1",
+      "status": "OBSERVED_BY_HELPER",
+      "port": 9233,
+      "scratch": "F:/Claude_codex_work/a2/recheck-shell-help-search-20261216-222110-serial-P1",
+      "build": "5.1.0.1322"
+    },
+    {
+      "slot": "a1",
+      "workbook": "All Dashboard",
+      "phase": "P1",
+      "status": "OBSERVED_BY_HELPER",
+      "port": 9231,
+      "scratch": "F:/Claude_codex_work/a1/recheck-all-dashboard-20261216-222110-serial-P1",
+      "build": "5.1.0.1322"
+    },
+    {
+      "slot": "a3",
+      "workbook": "Interactive Dashboards",
+      "phase": "P1",
+      "status": "OBSERVED_BY_HELPER",
+      "port": 9234,
+      "scratch": "F:/Claude_codex_work/a3/recheck-interactive-dashboard-20261216-222110-serial-P1",
+      "build": "5.1.0.1322",
+      "recentHistory": "Opened dashboard appeared first on Home; baseline not captured and restoration not verified."
     }
   ]
 }
