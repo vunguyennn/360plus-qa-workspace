@@ -198,3 +198,51 @@ Bạn làm việc trong F:\Claude\Workspace\qa-shorts. Đọc F:\Claude\knowledg
 ```
 
 Liên quan: `Workspace\qa-shorts\HANDOFF.md`, `STYLE_PROMPT.md`, `CODEX_PROMPT.md`, skill `qa-remotion-video`, rule `codex-helpers`, `agy-helpers`, `one-tab-per-profile` (khi dùng Chrome helper).
+
+## 17. Format ngang 16:9 "wide" (web/YouTube) — Vu 2026-12-16, lead yêu cầu
+
+Yêu cầu của lead: thêm một format video ngang (1920×1080, kiểu YouTube), **style và cách dựng y chang short** (hook, phụ đề từng chữ nảy, thẻ trắng, `snap`/`pop`, nền kem, giọng, nhạc, SFX, EndCard); chỉ khác kích thước khung. Không đổi lời, không đổi giọng, không đổi `timing.json`: một kịch bản, hai khung hình.
+
+### 17.1 Hai cấp độ (làm theo thứ tự, báo Vu đang ở cấp nào)
+| Cấp | Là gì | Trạng thái 2026-12-16 |
+|---|---|---|
+| **A. Wrapper** (`src/Landscape.tsx`) | Bản dọc 1080×1920 thu vừa chiều cao (scale 0.5625, rộng ~607 px) đặt giữa khung 1920×1080; hai bên là chính cảnh đó phóng to, làm mờ (`blur(36px) brightness(.62)`), bản câm (`<Clip silent />`) để giọng/nhạc không phát hai lần. | XONG, commit `830d2de`. Composition `testcase-wide`, `training-wide`, `smartphone-wide`, `bcevent-wide`, `bcflow-wide` (đăng ký trong `src/Root.tsx`, độ dài = bản short). Mới kiểm 1 khung `testcase-wide`, chưa render đủ MP4. Nhược: nội dung nhỏ, hai bên chỉ là nền mờ; Vu nhận xét đây chưa phải "dạng web" thật. |
+| **B. Bố cục ngang thật** | Vẽ lại từng cảnh cho khung 1920×1080 (nội dung trải ngang), dùng đúng kit/theme/anim. | MOCKUP 5 giây xong (`src/WideMock.tsx`, composition `wide-mock`, commit `a569dad`, MP4 `out/wide-mock.mp4`); Vu chưa duyệt. CHƯA dựng clip thật. Chỉ làm khi Vu nói "ok dựng thật" và nói rõ clip nào. |
+
+### 17.2 Cách Claude dựng (cấp A), làm lại y hệt
+1. `src/Landscape.tsx` export `LW=1920`, `LH=1080` và `Landscape: React.FC<{Clip}>` với `Clip: React.FC<{silent?: boolean}>`. Lớp nền: `<AbsoluteFill style={{filter:'blur(36px) brightness(0.62) saturate(1.1)', transform:'scale(1.06)'}}>` chứa khối 1080×1920 scale `LW/W` (=1.778) căn giữa, bên trong `<Clip silent />`. Lớp chính: khối 1080×1920 `transform: scale(LH/H)` (=0.5625), `left=(LW-W*s)/2`, `top=0`, bóng `0 0 120px rgba(0,0,0,.45)`, bên trong `<Clip />` (có tiếng).
+2. `src/Root.tsx`: import `{Landscape, LW, LH}` rồi đăng ký vòng lặp: với mỗi `[id, Clip, frames]` thuộc `testcase, training, smartphone, bcevent, bcflow`: `<Composition id={`${id}-wide`} component={() => <Landscape Clip={Clip} />} width={LW} height={LH} fps={FPS} durationInFrames={frames} />`. Clip mới (V6) phải nhận prop `silent` và bỏ `<Voice/>` khi `silent`, y như `BcFlowClip`; không có `silent` thì bản wide sẽ phát tiếng hai lần.
+3. Kiểm: `npx tsc --noEmit` (2 lỗi cũ `bcevent/Beats.tsx(283,322) TS2783 'view'` có từ trước, không do wide; còn lại phải sạch) → `npx remotion still src/index.ts <clip>-wide out/<clip>-wide.png --frame=N` rồi xem ảnh.
+4. Render bản wide, **dùng lại audio của bản short** (cùng timing nên audio y hệt):
+   - Clip ngắn (testcase/training): `npx remotion render src/index.ts <clip>-wide out/<clip>-wide.mp4 --codec=h264 --crf=18` (có tiếng sẵn qua `Clip`).
+   - Clip dài V6 (smartphone/bcevent/bcflow): `scripts/v6-render.mjs` KHÔNG dùng được trực tiếp với `--clip <clip>-wide` (nó lấy `--clip` làm id composition, tên thư mục `out/<clip>` và file `out/<clip>.chapters.txt`). Làm tay theo từng đoạn: `npx remotion render src/index.ts <clip>-wide out/<clip>-wide/part-NN.mp4 --codec=h264 --crf=18 --muted --frames=a-b --concurrency=6` (chunk 2400 khung, y cách script), nối bằng ffmpeg concat thành `picture.mp4`, rồi ghép với `out/<clip>/audio.aac` (đã có từ bản short; muốn dựng lại thì `node scripts/v6-render.mjs --clip <clip> --audio-only`) và `out/<clip>.chapters.txt`: `ffmpeg -i picture.mp4 -i audio.aac -i chapters.txt -map 0:v -map 1:a -map_metadata 2 -c:v copy -c:a aac out/<clip>-wide-final.mp4`. Mỗi cảnh vẽ hai lần (nền mờ + khung chính) nên chậm hơn bản short (chưa đo); chạy nền.
+5. Kiểm đúng mục 10 nhưng độ phân giải **1920×1080**, 30 fps. Thumbnail 1920×1080 từ chính MP4.
+6. Giao: hậu tố `_Wide` (VD `360Plus_QA_<ChủĐề>_<Giọng>_Wide.mp4`), không ghi đè bản short.
+
+### 17.3 Cách Claude dựng mockup cấp B (`src/WideMock.tsx`), mẫu để làm clip thật
+Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920×1080 qua `<WideMockComp />` trong `Root.tsx`. Cảnh lấy từ clip `testcase` ("Test case 360 Plus": 3 thẻ Đã có / Cần sửa / Còn thiếu). Cách làm:
+- **Hook** trên đỉnh: thanh `hookGrad`, chữ 72 px/800, `letterSpacing -0.04em`, từ nhấn `theme.hookKey`, bo 30 px, `top: 70`, canh giữa trên toàn chiều ngang 1920 (không dùng `safe`/`Hook` của kit vì chúng khoá theo 1080). Vào bằng `snap(f,10)` + trượt từ −16 px.
+- **Thẻ nội dung**: `Card` kit, `left 160, top 290, width 1600, height 400`, tiêu đề `IconBox 72` + `Txt 52`; bên trong **lưới 3 cột** (`gridTemplateColumns:'1fr 1fr 1fr'`, gap 28) thay cho 3 thẻ xếp dọc của bản short. Mỗi ô vào lần lượt ở khung 40/62/84 bằng `snap(f - at, 12)`: `opacity`, `translateY((1-p)*28)`, `scale(.94→1)`. Chip + `Txt 40`.
+- **Phụ đề** dưới đáy: viên trắng `bottom: 80`, chữ 58 px/800, từng chữ nảy (`snap(f-102-i*2, 9)`, trễ 2 khung/chữ, trượt 16 px), từ cuối tô `theme.primary`.
+- Nền: `<Backdrop />` của kit.
+
+### 17.4 Luật bố cục ngang (cấp B) — thay cho vùng an toàn dọc
+- Khung 1920×1080. **Vùng an toàn: x 160…1760, y 90…990, tâm ngang 960** (đối xứng quanh 960, không ghi cứng). Tâm dọc 540.
+- Hook: top ≈70, chữ 64–76 px, ≤7 từ, một hàng ngang (rộng tối đa 1600). Phụ đề: đáy `bottom ≈ 80`, chữ 56–60 px, tối đa 2 dòng, ≈45–50 ký tự/dòng. Vùng nội dung giữa y ≈ 290…880.
+- Chữ nội dung tối thiểu 30 px ở 1080p (24 px của bản dọc nhìn nhỏ trên màn ngang). Nội dung trải ngang: lưới 2–4 cột, sơ đồ trái→phải thay cho xếp dọc, cửa sổ laptop/web rộng hơn (≈ 1000–1200 px).
+- Giữ nguyên: `theme.ts` (màu), `anim.ts` (`snap`, `pop` chỉ logo/nút), phong cách thẻ/chip/viên, `Lift` ≤ 1–3 lần/clip, EndCard (cần bản ngang: dựng lại bằng cùng chữ/logo xoay/viên/nút CTA, bố cục ngang).
+- **Backdrop**: `src/kit/Fx.tsx` `Backdrop` hiện vẽ theo `W×H` của `theme.ts` (1080×1920) → trên khung ngang vệt màu dừng đột ngột ở x=1080 (lỗi đã thấy trên `wide-mock`). Sửa trước khi dựng clip thật: cho `Backdrop` nhận `width`/`height` (mặc định `W`,`H` để các clip dọc không đổi) và rải các `blobs` theo tỉ lệ khung ngang. KHÔNG đổi `W`,`H` trong `theme.ts` (mọi clip dọc dùng chúng).
+- Component dùng `safe`/`W`/`H` cứng (Hook, Sub, EndCard, Lift, Pointer) không dùng được trong cảnh ngang: tạo bản ngang trong `src/kit/wide/` (VD `HookWide`, `SubWide`, `EndCardWide`) giữ nguyên logic chuyển động, chỉ đổi toạ độ/kích thước; đừng sửa bản dọc.
+
+### 17.5 Quy trình dựng clip ngang thật (khi Vu duyệt mockup)
+1. Chốt với Vu: clip nào, dùng lại lời/timing của clip nào (khuyến nghị: dùng đúng `script.json`/`timing.json` và audio của bản short, chỉ vẽ lại hình, nên không tốn credit giọng).
+2. Sửa `Backdrop` (17.4), tạo `src/kit/wide/*`.
+3. Tạo `src/clips/<clip>/wide/` (VD `Scenes.wide.tsx`, `Beats.wide.tsx`) đọc cùng `data.ts`/`timing.json`; mỗi cảnh/beat của bản dọc có một bản ngang, cùng mốc khung. Không sửa file dọc.
+4. Đăng ký `<clip>-wide-real` (1920×1080, độ dài = bản short) và `<clip>-wide-real-sheet` trong `Root.tsx` (kích thước ô sheet tính theo 1920×1080).
+5. Xem tờ khung/hero (mục 7) trước, rồi render + kiểm (17.2 mục 4–5).
+6. Giao + commit + HANDOFF (mục 11–12). Ghi trong báo cáo: phần nào là wrapper (cấp A), phần nào bố cục thật (cấp B), phần chưa kiểm.
+
+### 17.6 Việc đang mở (2026-12-16)
+- Vu chưa duyệt `wide-mock.mp4` (bố cục ngang thật) và chưa quyết giữ wrapper hay dựng lại ngang cho `testcase`.
+- Chưa render MP4 đủ cho bất kỳ `*-wide` nào; `broadcast-verification` (root riêng ở `src/broadcast-video.tsx`, có thay đổi chưa commit của người khác) chưa có bản wide.
+- Chưa nghe được âm thanh: mọi nhận xét về giọng/nhạc thuộc Vu.
