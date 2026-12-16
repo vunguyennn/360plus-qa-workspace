@@ -11,7 +11,7 @@ This workspace was run by Claude Code first. Work exactly the way it did: same r
 
 ## 360 QA Runner dispatch
 
-When Vu asks to assign work for the 360 QA Runner or continue Runner Guided Steps, read `knowledge/session-state/QA_RUNNER_RESUME.md` before dispatch. Start fresh when the current queue is empty. Otherwise resume work listed in the queue and reconcile its launcher logs. Follow Claude's original external launchers and briefs. Use three Codex slots (a1, a2, a3) and two AGY slots (Neon, Hydrogen) unless Vu gives a different count. Process completed artifacts and reassign eligible work within the authorized batch.
+When Vu asks to assign QA Runner work or continue Runner Guided Steps, start by reading `F:\Claude\knowledge\QA_Runner_Dispatch_Bridge.md`. Do this in both new and ongoing chats, even when Vu does not repeat the path. Then read `knowledge/session-state/QA_RUNNER_RESUME.md` and the current queue. Start fresh when the queue is empty. Otherwise resume work listed in the queue and reconcile its launcher logs. Follow the bridge's launchers and briefs. Use three Codex slots (a1, a2, a3) and two AGY slots (Neon, Hydrogen) unless Vu gives a different count. Process completed artifacts and reassign eligible work within the authorized batch.
 
 This dispatch workflow uses the Runner handoff and launcher briefs. Load a skill only for a specific task that requires it. Start P1 directly in QA with the local inventory, without workbook import or ADO preflight. A plan or preview request calls for proposed assignments only.
 
