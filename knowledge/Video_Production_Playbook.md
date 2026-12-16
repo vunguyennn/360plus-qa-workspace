@@ -6,7 +6,9 @@ Viết 2026-12-16 theo đúng cách Claude đã dựng các clip `smartphone`, `
 
 ---
 
-## 0. Bản đồ nhanh
+> Video guide cho từng component/flow (Vu đưa bullet): xem thêm `knowledge\Video_Flow_Guide_Playbook.md`.
+
+
 
 | Thứ | Đường dẫn |
 |---|---|

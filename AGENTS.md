@@ -84,3 +84,4 @@ qa-story-regression · qa-resolved-bug-retest · qa-task-acceptance · qa-broadc
 - Sending: one send to the single approved recipient per authorized retest; templates can add recipients - remove them and re-read Review first.
 - Commit and push after each finished batch (stage only that batch's files; never force-push; never commit credentials).
 - Video (Remotion, 360 Plus QA clips): full end-to-end procedure in `knowledge\Video_Production_Playbook.md`; project `Workspace\qa-shorts`. Read it once before any video task.
+- Video flow guide ("làm video flow guide" + bullets from Vu): procedure in `knowledge\Video_Flow_Guide_Playbook.md` (spec in `Workspace\qa-shorts\flows\`, stop for storyboard approval, render only on "ok render"). Rule `.claude\rules\video-flow-guide.md`.
