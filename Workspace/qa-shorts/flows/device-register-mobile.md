@@ -9,7 +9,7 @@ Status: Storyboard approved and full render requested. Runtime: 65 seconds. The 
 
 [360 Plus · Smartphone registration flow](https://www.figma.com/design/untXC3f3vDuq33BRiCfYhc/360-Plus-Flow?node-id=2-318)
 
-The Figma version keeps the 10 scenes, their boundaries, and the Ava narration. It uses a split navy opening, a pale blue body, three sequential create-device cards, and a navy four-card recap. The web shots are redrawn with sample data. The code entry and Register controls stay synchronized with the phone close-up.
+The video keeps the 10 scene boundaries and Ava voice. The Details narration reflects the optional Fixed Asset ID field. It uses a split navy opening, a pale blue body, three sequential create-device cards, and a navy four-card recap. The web shots and mobile states follow the supplied product references, with sample device, project, invite code, and domain values. The installation scene uses an App Store-style product page with Play Store and Install labels to match the Android instructions. The code entry and Register controls stay synchronized with the phone close-up.
 
 ## Storyboard and English narration
 
@@ -18,7 +18,7 @@ The Figma version keeps the 10 scenes, their boundaries, and the Ava narration. 
 | 0 | 0:00–0:06 | goal | — | Register a Smartphone | Title slides in, laptop and phone enter from opposite sides, dotted line draws between them. | Here’s how to register your Android phone with 360 Plus. |
 | 1 | 0:06–0:12 | step | Mobile | Play Store, 360 Plus | Phone slides in, app tile rises into view, tap ripple marks the install action. | On your phone, open the Play Store and install the 360 Plus app. |
 | 2 | 0:12–0:17 | step | Web | Manage, Devices | Laptop card slides in, pointer moves from Manage to Devices, ring highlights Devices. | In 360 Plus on the web, open Manage, then select Devices. |
-| 3 | 0:17–0:32 | step | Web | +, Smartphone, Details, Device Name, Fixed Asset ID, App Name, 360° Plus Mobile, Next, Access, Save | Three cards show the Smartphone choice, Details fields, and Access selection. The active card follows the voice as the user proceeds to Save. | Click the plus button and choose Smartphone. Enter Device Name and Fixed Asset ID. Set App Name to 360 Plus Mobile. Click Next. On Access, choose a project or subsite, then click Save. |
+| 3 | 0:17–0:32 | step | Web | +, Smartphone, Details, Device Name, Fixed Asset ID, App Name, 360° Plus Mobile, Next, Access, Save | Show the Smartphone choice, expand to the full Details form, then show Access and Save. Display all Details fields and leave Fixed Asset ID empty as an optional field. | Click the plus button and choose Smartphone. Enter a Device Name, set App Name to 360 Plus Mobile, and review the other fields. Click Next. On Access, choose a project or subsite, then click Save. |
 | 4 | 0:32–0:36.5 | step | Web | Devices | The sample device row slides into the grid. | Find the device you just created in the Devices grid. |
 | 5 | 0:36.5–0:42 | locate | Web | Invite Code | The row is highlighted and the sample code appears in a callout. | On that device’s row, look for the Invite Code column. |
 | 6 | 0:42–0:48 | handoff | Web → Phone | Invite Code, Domain Name | The sample code travels from the laptop to the phone. The phone and a separate close-up show the code being entered together. | Open the 360 Plus app and enter the Invite Code from the web. |

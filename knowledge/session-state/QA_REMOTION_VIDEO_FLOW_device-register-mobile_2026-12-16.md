@@ -41,3 +41,9 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 - Matched the navy split title, pale blue body, three device setup cards, and four recap cards. Used drawn product UI with sample data. Preserved approved device proportions, zoomed controls, Ava narration, and timing.
 - Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v4.mp4 and matching .srt and .jpg. Verified full decode, 4 chapters, 1,950 frames at 1920×1080/30 fps, 15 visually inspected frames, and alignment with all 12 narration cues.
 - Remotion rendered using the installed Chrome executable with chrome-for-testing mode after the bundled headless browser timed out on the short sample. Use the full composition above with that browser configuration if needed.
+
+## Product-reference guide v5 delivered
+
+- New Smartphone Details shows the eight fields in reference order, including the country-code control within Device Mobile Number. Fixed Asset ID stays empty and is marked optional. Regenerated only the Ava line for that scene and updated its subtitle.
+- The Android install shot uses an App Store-style product layout with Play Store and Install wording. Mobile screens follow the supplied recording for Invite Code, Domain Name, REGISTER, Registering Device, and Welcome. Values are generic.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v5.mp4 and matching .srt and .jpg. Verified full decode, four chapters, 65 seconds, 1,950 frames at 1920×1080/30 fps, 15 sample frames, full-size Details, and alignment at all 12 narration cues.

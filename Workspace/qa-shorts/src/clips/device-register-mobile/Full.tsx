@@ -13,6 +13,8 @@ const id = 'flow-device-register-mobile';
 const device = 'Kelly’s Smartphone';
 const code = 'DEMO123';
 const project = 'Demo Project A';
+const uiBlue = '#244be8';
+const uiLine = '#d4d9e3';
 const storyboard = { navy: '#0e1b38', blue: '#193366', pale: '#eff4fc', accent: '#a9c2ff' };
 const setupSteps = ['Choose Smartphone', 'Fill in Details', 'Set Access and save'];
 const laptopScreenAspect = 16 / 10;
@@ -113,7 +115,7 @@ function Action({ label, local, at, size = 34 }: { label: string; local: number;
   });
   return (
     <div style={{ position: 'relative', justifySelf: 'start', lineHeight: 0, marginTop: 5 }}>
-      <Chip text={label} tone="grad" size={size} />
+      <Chip text={label} tone="grad" size={size} style={{ borderRadius: 8, background: uiBlue }} />
       {cursor > 0 && local < at + 26 && (
         <div style={{
           position: 'absolute', top: '55%', left: '61%', width: 29, height: 36,
@@ -135,7 +137,18 @@ function Action({ label, local, at, size = 34 }: { label: string; local: number;
 function DeviceRow({ local, reveal, reported = false, width }: {
   local: number; reveal?: boolean; reported?: boolean; width?: number;
 }) {
-  return <Panel title="Devices" width={width}>
+  return <Panel title="Manage › Devices" width={width}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+      {['All Devices', 'Cameras', 'Smartphones', 'Smartwatches'].map((label) => (
+        <div key={label} style={{
+          border: `1px solid ${uiLine}`, borderRadius: 9, padding: '12px 8px',
+          background: label === 'Smartphones' ? '#eef2ff' : '#f9fafc',
+        }}><Txt size={18} color={uiBlue}>{label}</Txt></div>
+      ))}
+    </div>
+    <div style={{ padding: '9px 12px', border: `1px solid ${uiLine}`, borderRadius: 8 }}>
+      <Txt size={20} color={theme.sub}>Search by device name or invite code</Txt>
+    </div>
     <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', columnGap: 20 }}>
       <Txt size={27} color={theme.sub}>Device</Txt>
       <Txt size={27} color={theme.sub}>{reported ? 'Last Report' : 'Invite Code'}</Txt>
@@ -155,39 +168,122 @@ function DeviceRow({ local, reveal, reported = false, width }: {
   </Panel>;
 }
 
+function AppField({ label, value, active = false }: { label: string; value: string; active?: boolean }) {
+  return <div style={{ borderBottom: `2px solid ${active ? uiBlue : uiLine}`, paddingBottom: 7 }}>
+    <Txt size={19} color={active ? uiBlue : theme.sub}>{label}</Txt>
+    <Txt size={25}>{value || ' '}</Txt>
+  </div>;
+}
+
 function Phone({ local, mode, width }: {
   local: number; mode: 'store' | 'entry' | 'register' | 'welcome'; width?: number;
 }) {
   const value = mode === 'entry' ? enteredCode(local) : code;
   const registering = mode === 'register' && local >= registeringAt;
-  const title = mode === 'store' ? 'Play Store' : '360 Plus';
-  return <Panel title={title} phone width={width}>
+  return <Panel title={mode === 'store' ? 'Play Store' : '360 Plus'} phone width={width}>
     {mode === 'store' ? <>
-      <Enter frame={local} delay={13}><Field label="Search" value="360 Plus" /></Enter>
-      <Enter frame={local} delay={27}><Txt size={37}>360 Plus</Txt></Enter>
-      <Action label="Install" local={local} at={97} />
+      <Enter frame={local} delay={13}>
+        <Txt size={23} color={uiBlue}>‹ Search</Txt>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 15, margin: '24px 0 15px' }}>
+          <Chip text="360+" tone="grad" size={30} style={{ borderRadius: 14, background: uiBlue }} />
+          <Txt size={35} weight={800}>360 Plus</Txt>
+        </div>
+      </Enter>
+      <Enter frame={local} delay={27}><Action label="Install" local={local} at={97} size={27} /></Enter>
+      <div style={{ height: 2, background: uiLine, margin: '12px 0' }} />
+      <Txt size={29} weight={800}>Preview</Txt>
+      <div style={{ display: 'flex', gap: 10 }}>
+        {[0, 1].map((i) => <div key={i} style={{
+          width: 126, height: 172, borderRadius: 13, padding: 12, background: i ? '#eef2ff' : '#e2eaff',
+        }}><Txt size={21} color={uiBlue}>360 Plus</Txt></div>)}
+      </div>
     </> : mode === 'welcome' ? <>
-      <Enter frame={local} delay={14}><Txt size={46} color={theme.primary}>Welcome</Txt></Enter>
-      <Enter frame={local} delay={27}><Chip text="Get Started" size={31} tone="grad" /></Enter>
-    </> : registering ? <>
-      <Enter frame={local - registeringAt}><Txt size={33}>Registering Device</Txt></Enter>
-      <div style={{
-        border: `5px solid ${theme.line}`, borderTopColor: theme.primary,
-        width: 48, height: 48, borderRadius: '50%', marginTop: 12,
-        transform: `rotate(${local * 12}deg)`,
-      }} />
-    </> : <>
-      <Field label="Invite Code" value={value} active />
-      <Field label="Domain Name" value="Your workspace domain" />
-      <Action label="Register" local={local} at={999} />
-    </>}
+      <Enter frame={local} delay={14}>
+        <div style={{
+          height: 470, borderRadius: 17, background: '#7283e9', display: 'grid',
+          justifyItems: 'center', alignContent: 'center', gap: 24, textAlign: 'center',
+        }}>
+          <div style={{ width: 83, height: 83, display: 'grid', placeItems: 'center', borderRadius: '50%', background: '#91a0ef' }}>
+            <Txt size={33} color="#fff">✓</Txt>
+          </div>
+          <Txt size={47} color="#fff" weight={800}>Welcome</Txt>
+        </div>
+      </Enter>
+      <Enter frame={local} delay={29}><Action label="Get Started" local={local} at={999} size={23} /></Enter>
+    </> : <div style={{ height: 570, position: 'relative', background: '#f4f5fa', padding: 12, boxSizing: 'border-box' }}>
+      <div style={{ display: 'grid', gap: 22, paddingTop: 122 }}>
+        <AppField label="Invite Code" value={value} active />
+        <AppField label="Domain Name" value="Your workspace domain" />
+      </div>
+      <div style={{ position: 'absolute', bottom: 27, left: 12, right: 12 }}>
+        <div style={{ background: uiBlue, borderRadius: 7, padding: '14px 0', textAlign: 'center' }}>
+          <Txt size={23} color="#fff" weight={800}>REGISTER</Txt>
+        </div>
+      </div>
+      {registering && <div style={{
+        position: 'absolute', inset: 0, background: '#191d29dd', color: '#fff',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 42, gap: 17,
+      }}>
+        <Txt size={27} color="#fff">Registering Device</Txt>
+        <div style={{
+          border: '4px solid #ffffff60', borderTopColor: '#fff', width: 32, height: 32,
+          borderRadius: '50%', transform: `rotate(${local * 12}deg)`,
+        }} />
+      </div>}
+    </div>}
   </Panel>;
+}
+
+function DetailField({ label, value, wide, select, marker }: {
+  label: string; value?: string; wide?: boolean; select?: boolean; marker?: string;
+}) {
+  return <div style={{
+    position: 'relative', gridColumn: wide ? 'span 2' : undefined,
+    border: `1.5px solid ${uiLine}`, borderRadius: 8, height: 59,
+    padding: '14px 14px 5px', boxSizing: 'border-box',
+  }}>
+    <div style={{ position: 'absolute', top: -12, left: 11, background: '#fff', padding: '0 5px' }}>
+      <Txt size={19} color={theme.sub}>{label}</Txt>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      {marker && <div style={{ width: 22, height: 22, borderRadius: 11, background: uiBlue, color: '#fff', fontSize: 16, textAlign: 'center' }}>{marker}</div>}
+      <Txt size={23} weight={600}>{value || ' '}</Txt>
+      {select && <span style={{ marginLeft: 'auto', color: theme.sub, fontSize: 22 }}>▾</span>}
+    </div>
+  </div>;
+}
+
+function SmartphoneDetails({ local }: { local: number }) {
+  return <Enter frame={local}>
+    <Card style={{ width: 1090, padding: '24px 33px 17px', boxShadow: '0 12px 37px #1d305532' }}>
+      <Txt size={37} weight={800}>New Smartphone</Txt>
+      <div style={{ display: 'flex', gap: 37, marginTop: 10, borderBottom: `1px solid ${uiLine}` }}>
+        <div style={{ borderBottom: `4px solid ${uiBlue}`, padding: '0 9px 5px' }}><Txt size={24} color={uiBlue}>Details</Txt></div>
+        <Txt size={24} color={theme.sub}>Access</Txt>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px 18px', marginTop: 20 }}>
+        <DetailField label="Device Name*" value={local >= 12 ? device : ''} wide />
+        <DetailField label="App Name*" value={local >= 38 ? '360° Plus Mobile' : ''} select />
+        <DetailField label="Device Template" value="System Template" select />
+        <DetailField label="Device Mobile Number" value="+1" select />
+        <DetailField label="Email" />
+        <DetailField label="Fixed Asset ID (optional)" wide />
+        <DetailField label="Marker Color*" value="Blue" marker=" " select />
+        <DetailField label="Marker Icon*" value="Smartphone" marker="▯" select />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'end', gap: 21, marginTop: 9 }}>
+        <Txt size={22} color={theme.sub}>Cancel</Txt>
+        <Action label="Next" at={151} local={local} size={26} />
+      </div>
+    </Card>
+  </Enter>;
 }
 
 function Create({ current }: { current: number }) {
   const [pickAt, detailsAt, accessAt] = script.scenes[3].cues.map((cue) => Math.round(cue.at * FPS));
   const phase = current >= accessAt ? 2 : current >= detailsAt ? 1 : 0;
   const local = current - [pickAt, detailsAt, accessAt][phase];
+  if (phase === 1) return <SmartphoneDetails local={local} />;
   return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 490px)', gap: 27 }}>
     {setupSteps.map((title, index) => (
       <Enter key={title} frame={current - pickAt + 17} delay={index * 9}>
@@ -202,16 +298,7 @@ function Create({ current }: { current: number }) {
             <Enter frame={phase ? 100 : local} delay={9}><Action label="+" at={18} local={phase ? 100 : local} /></Enter>
             <Enter frame={phase ? 100 : local} delay={31}><Chip text="Smartphone" size={29} /></Enter>
           </>}
-          {index === 1 && <>
-            <Enter frame={phase === 1 ? local : phase > 1 ? 200 : 0} delay={10}>
-              <Field label="Device Name" value={device} />
-              <Field label="Fixed Asset ID" value="ASSET-001" />
-            </Enter>
-            <Enter frame={phase === 1 ? local : phase > 1 ? 200 : 0} delay={54}>
-              <Field label="App Name" value="360° Plus Mobile" active />
-              <Action label="Next" at={151} local={phase === 1 ? local : 200} size={28} />
-            </Enter>
-          </>}
+          {index === 1 && phase === 2 && <Field label="Details" value="Device name and app selected" />}
           {index === 2 && <Enter frame={phase === 2 ? local : 0} delay={18}>
             <Field label="Access" value={local >= 54 ? '●  ' + project : '○  ' + project} active={local >= 54} />
             <Action label="Save" at={113} local={local} size={30} />
@@ -236,7 +323,7 @@ function Closeup({ local, register = false }: { local: number; register?: boolea
         }}>
           <Txt size={42} weight={800}>{value || (Math.floor(local / 12) % 2 === 0 ? '│' : ' ')}</Txt>
         </div>
-        <Action label="Register" local={local} at={register ? registerTap : 999} size={39} />
+        <Action label="REGISTER" local={local} at={register ? registerTap : 999} size={39} />
       </>}
   </Card>;
 }
@@ -248,7 +335,7 @@ function Bridge({ local, mode }: { local: number; mode: 'entry' | 'welcome' }) {
   const zoomOpacity = snap(local - 23, 18);
   const rowWidth = sharedLaptopWidth + sharedPhoneWidth + deviceGap + (entry ? closeupWidth + deviceGap : 0);
   const rowLeft = (LW - 320 - rowWidth) / 2;
-  const sourceX = rowLeft + 48;
+  const sourceX = rowLeft + 430;
   const phoneX = rowLeft + sharedLaptopWidth + deviceGap;
   const targetX = phoneX + 25;
   return <>
@@ -262,10 +349,7 @@ function Bridge({ local, mode }: { local: number; mode: 'entry' | 'welcome' }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: deviceGap }}>
       <Enter frame={local}>
         {entry
-            ? <Panel title="Invite Code" width={sharedLaptopWidth}>
-              <Txt size={34}>{device}</Txt>
-              <Chip text={code} tone="grad" size={38} style={{ justifySelf: 'start' }} />
-            </Panel>
+            ? <DeviceRow local={local} reveal width={sharedLaptopWidth} />
             : <DeviceRow local={local} reported width={sharedLaptopWidth} />}
       </Enter>
       <Enter frame={local} delay={12}>
@@ -276,7 +360,7 @@ function Bridge({ local, mode }: { local: number; mode: 'entry' | 'welcome' }) {
     {entry && local >= 49 && local < 86 && (
       <div style={{
         position: 'absolute', left: sourceX + (targetX - sourceX) * move,
-        top: 246 - 71 * move - 125 * Math.sin(Math.PI * move),
+        top: 233 - 32 * move - 125 * Math.sin(Math.PI * move),
         opacity: 1 - snap(local - 77, 9),
       }}><Chip text={code} size={29} tone="grad" /></div>
     )}
