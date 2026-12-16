@@ -1875,14 +1875,11 @@ knowledge/Video_Production_Playbook.md	222	17.3 Cách Claude dựng mockup cấp
 knowledge/Video_Production_Playbook.md	229	17.4 Luật bố cục ngang (cấp B) — thay cho vùng an toàn dọc
 knowledge/Video_Production_Playbook.md	237	17.5 Quy trình dựng clip ngang thật (khi Vu duyệt mockup)
 knowledge/Video_Production_Playbook.md	245	17.6 Việc đang mở (2026-12-16)
-knowledge/Video_Production_Playbook.md	251	18. Giao diện sản phẩm 360 Plus trong video (Vu 2026-12-16)
-knowledge/Video_Production_Playbook.md	255	18.1 Ảnh tham chiếu (xem bằng công cụ xem ảnh trước khi vẽ màn mới)
-knowledge/Video_Production_Playbook.md	267	18.2 Quy tắc style sản phẩm (rút từ ảnh; sửa trong `P` của `p360.tsx`, không ghi cứng trong cảnh)
-knowledge/Video_Production_Playbook.md	274	18.3 Kit có sẵn (`src/kit/p360.tsx`) và cách dùng
-knowledge/Video_Production_Playbook.md	282	18.4 Việc còn mở
-knowledge/Video_Production_Playbook.md	286	18.5 Cập nhật 2026-12-16 (Vu): giao diện sản phẩm chỉ là MẪU NHỎ, clip phải sinh động
-knowledge/Video_Production_Playbook.md	292	19. Lỗi đã gặp khi dựng wide + giao diện sản phẩm (2026-12-16) — đừng lặp lại
-knowledge/Video_Production_Playbook.md	306	18.6 Dữ liệu trong màn 360 Plus: theo kịch bản hoặc tên generic (Vu 2026-12-16)
+knowledge/Video_Production_Playbook.md	251	18. Hình ảnh sản phẩm 360 Plus trong video: giữ style tạo hình của testcase/training (Vu 2026-12-16)
+knowledge/Video_Production_Playbook.md	255	18.1 Style tạo hình bắt buộc (tham chiếu: `src/clips/testcase/Scenes.tsx`, `src/clips/training/Scenes.tsx`, `src/clips/smartphone/web.tsx`)
+knowledge/Video_Production_Playbook.md	262	18.2 Dữ liệu trong hình: theo kịch bản hoặc tên generic
+knowledge/Video_Production_Playbook.md	268	18.3 Di sản
+knowledge/Video_Production_Playbook.md	272	19. Lỗi đã gặp khi dựng wide (2026-12-16) — đừng lặp lại
 knowledge/Visual_Design_Policy.md	1	Visual comparison policy (Figma vs UI)
 knowledge/Visual_Design_Policy.md	5	Verdicts
 knowledge/Visual_Design_Policy.md	11	How to report

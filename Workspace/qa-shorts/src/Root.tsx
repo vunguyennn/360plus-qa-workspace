@@ -3,7 +3,6 @@ import { Composition, Sequence, AbsoluteFill } from 'remotion';
 import { W, H, FPS } from './theme';
 import { Landscape, LW, LH } from './Landscape';
 import { WideMockComp } from './WideMock';
-import { ProductMockComp } from './ProductMock';
 import { TrainingWidePreviewComp } from './clips/training/wide';
 import { BroadcastWidePreviewComp } from './clips/bcevent/wide';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
@@ -57,7 +56,6 @@ const BF_COUNT = Math.ceil(BCFLOW_BEATS.length / HS_N);
 export const Root: React.FC = () => (
   <>
     <WideMockComp />
-    <ProductMockComp />
     <TrainingWidePreviewComp />
     <BroadcastWidePreviewComp />
     {([

@@ -2,7 +2,7 @@ import React from 'react';
 import { loadFont } from '@remotion/google-fonts/Roboto';
 import { snap } from '../anim';
 
-// 360 Plus WEB product UI, dựng bằng code theo ảnh chụp workspace thật (Devices, Home, Action Alerts, Map, History, Sign in).
+// LEGACY (Vu 2026-12-16: style này bị loại, KHÔNG dùng cho clip mới). Chỉ còn vì src/clips/bcevent/wide import. 360 Plus WEB product UI, dựng bằng code theo ảnh chụp workspace thật (Devices, Home, Action Alerts, Map, History, Sign in).
 // Thiết kế ở khổ gốc P_W x P_H (1913x900 = cửa sổ trình duyệt desktop). Cảnh video đặt nó vào bằng <ProductScale>.
 // Màu/cỡ chữ là ước lượng từ ảnh: sửa ở P (một chỗ), đừng ghi cứng trong cảnh.
 
@@ -149,52 +149,6 @@ export const ProductWindow: React.FC<{
   );
 };
 
-// ---------------- Thành phần dữ liệu ----------------
-export const StatCard: React.FC<{ value: string | number; label: string; icon?: IconName; selected?: boolean; iconColor?: string; iconBg?: string; w?: number; numColor?: string; h?: number }> = ({ value, label, icon = 'list', selected, iconColor = P.blue, iconBg = P.blueSoft, w = 200, numColor = P.blue, h = 128 }) => (
-  <div style={{ width: w, height: h, boxSizing: 'border-box', background: selected ? '#EEF4FF' : '#fff', border: `1.5px solid ${selected ? P.blueBorder : 'transparent'}`, borderRadius: 12, boxShadow: '0 1px 4px rgba(31,41,55,.08)', padding: '16px 22px', position: 'relative' }}>
-    <div style={{ fontSize: 54, fontWeight: 700, color: numColor, letterSpacing: '-0.02em', lineHeight: 1.05 }}>{value}</div>
-    <div style={{ fontSize: 23, fontWeight: 700, color: selected ? P.blue : P.ink, marginTop: 2 }}>{label}</div>
-    <div style={{ position: 'absolute', right: 20, top: 22, width: 46, height: 46, borderRadius: 23, background: iconBg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><PIcon name={icon} size={24} color={iconColor} /></div>
-  </div>
-);
-
-export const Pill: React.FC<{ text: string; tone?: 'active' | 'archived' | 'unassigned' | 'assigned' | 'review' | 'resolved' }> = ({ text, tone = 'active' }) => {
-  const bg = { active: P.green, archived: P.archivedBlue, unassigned: P.red, assigned: P.amber, review: P.amber, resolved: P.green }[tone];
-  return <div style={{ display: 'inline-block', minWidth: 116, textAlign: 'center', background: bg, color: '#fff', fontSize: 17, fontWeight: 700, padding: '6px 14px', borderRadius: 7, boxSizing: 'border-box' }}>{text}</div>;
-};
-
-export const Fab: React.FC = () => <div style={{ width: 46, height: 46, borderRadius: 23, background: P.blue, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(31,111,235,.4)' }}><PIcon name="plus" size={26} color="#fff" sw={2.4} /></div>;
-
-export type Col = { key: string; title: string; w: number };
-export const DataTable: React.FC<{ cols: Col[]; rows: Record<string, React.ReactNode>[]; rowH?: number; from?: number; frame?: number; highlight?: number; footer?: string; style?: React.CSSProperties }> = ({ cols, rows, rowH = 54, from = 0, frame = 999, highlight, footer, style }) => (
-  <div style={{ background: '#fff', borderRadius: 12, boxShadow: '0 1px 4px rgba(31,41,55,.08)', overflow: 'hidden', ...style }}>
-    <div style={{ height: 62, display: 'flex', alignItems: 'center', padding: '0 30px', borderBottom: `1px solid ${P.line}`, fontSize: 18, color: P.sub, gap: 16 }}>
-      <PIcon name="search" size={24} color="#374151" /> Search…
-    </div>
-    <div style={{ display: 'flex', height: 62, alignItems: 'center', padding: '0 30px', fontSize: 17, color: P.sub, fontWeight: 500 }}>
-      <div style={{ width: 22, height: 22, border: '2px solid #6B7280', borderRadius: 3, marginRight: 48 }} />
-      {cols.map((c) => <div key={c.key} style={{ width: c.w }}>{c.title}</div>)}
-    </div>
-    {rows.map((r, i) => {
-      const p = snap(frame - from - i * 3, 12);
-      return (
-        <div key={i} style={{ height: rowH, display: 'flex', alignItems: 'center', padding: '0 30px', borderTop: `1px solid ${P.line}`, fontSize: 18, fontWeight: i === highlight ? 500 : 400, background: i === highlight ? '#EEF4FF' : 'transparent', opacity: p, transform: `translateY(${(1 - p) * 14}px)`, boxSizing: 'border-box' }}>
-          <div style={{ width: 22, height: 22, border: '2px solid #6B7280', borderRadius: 3, marginRight: 48, flexShrink: 0 }} />
-          {cols.map((c) => <div key={c.key} style={{ width: c.w, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{r[c.key]}</div>)}
-        </div>
-      );
-    })}
-    {footer && <div style={{ height: 56, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '0 40px', fontSize: 16, color: P.ink, borderTop: `1px solid ${P.line}` }}>{footer}</div>}
-  </div>
-);
-
-export const Banner: React.FC<{ title: string; lines: string[]; w?: number; h?: number }> = ({ title, lines, w = 880, h = 350 }) => (
-  <div style={{ width: w, height: h, borderRadius: 14, background: 'linear-gradient(180deg,#2457E6,#1B3FBF)', color: '#fff', padding: '26px 28px', boxSizing: 'border-box' }}>
-    <div style={{ fontSize: 42, fontWeight: 700 }}>{title}</div>
-    {lines.map((l) => <div key={l} style={{ fontSize: 19, marginTop: 14, display: 'flex', gap: 12, alignItems: 'center' }}><PIcon name="check" size={20} color="#fff" />{l}</div>)}
-  </div>
-);
-
 // Đặt ProductWindow vào cảnh: scale theo bề rộng đích, canh giữa tại (cx, top).
 export const ProductScale: React.FC<{ width: number; x: number; y: number; children: React.ReactNode; radius?: number }> = ({ width, x, y, children, radius = 14 }) => {
   const s = width / P_W;
@@ -202,77 +156,6 @@ export const ProductScale: React.FC<{ width: number; x: number; y: number; child
     <div style={{ position: 'absolute', left: x, top: y, width, height: P_H * s, borderRadius: radius, overflow: 'hidden', boxShadow: '0 24px 60px rgba(22,38,63,.28)', border: '1px solid #D5DAE3' }}>
       <div style={{ width: P_W, height: P_H, transform: `scale(${s})`, transformOrigin: '0 0' }}>{children}</div>
     </div>
-  );
-};
-
-// ---------------- Màn mẫu: Manage > Devices ----------------
-export const DEVICES_PANEL = {
-  title: 'Manage',
-  groups: [
-    { heading: 'DEVICES & RESOURCES', items: [{ label: 'Devices', icon: 'device' as IconName, active: true }] },
-    { heading: 'MAP & SHARING', items: [{ label: 'KML Network Links' }, { label: 'Live Links' }, { label: 'Map Elements', icon: 'map' as IconName }] },
-    { heading: 'INTEGRATIONS', items: [{ label: 'FEMA IPAWS' }] },
-    { heading: 'USERS & ACCESS', items: [{ label: 'Users', icon: 'user' as IconName }] },
-  ],
-};
-
-export const DevicesScreen: React.FC<{ frame: number; highlight?: number }> = ({ frame, highlight }) => {
-  const stats: [string, string, IconName][] = [['1943', 'All Devices', 'list'], ['78', 'Cameras', 'camera'], ['70', 'Emitters', 'wave'], ['26', 'Receivers', 'target'], ['1274', 'Smartphones', 'device'], ['141', 'Smartwatches', 'watch'], ['354', 'Trackers', 'target']];
-  const rows = [
-    { name: <b style={{ fontWeight: 500 }}>Kelly's Lobby Camera</b>, type: 'Cameras', st: <Pill text="Active" />, id: '' },
-    { name: <b style={{ fontWeight: 500 }}>Kelly's Smartphone</b>, type: 'Smartphones', st: <Pill text="Active" />, id: '1' },
-    { name: <b style={{ fontWeight: 500 }}>Bob's Old Smartphone</b>, type: 'Smartphones', st: <Pill text="Archived" tone="archived" />, id: '1' },
-    { name: <b style={{ fontWeight: 500 }}>Bob's Smartwatch</b>, type: 'Smartwatches', st: <Pill text="Active" />, id: '123' },
-  ];
-  return (
-    <ProductWindow rail="Manage" panel={DEVICES_PANEL} crumbs={['Manage', 'Devices']}>
-      <div style={{ position: 'absolute', left: 18, top: 18, right: 14, display: 'flex', gap: 17 }}>
-        {stats.map(([v, l, ic], i) => {
-          const p = snap(frame - i * 3, 12);
-          return <div key={l} style={{ opacity: p, transform: `translateY(${(1 - p) * 16}px)` }}><StatCard value={v} label={l} icon={ic} selected={i === 0} w={i === 0 ? 203 : 201} /></div>;
-        })}
-      </div>
-      <div style={{ position: 'absolute', left: 18, right: 14, top: 160 }}>
-        <DataTable cols={[{ key: 'name', title: 'Device Name', w: 610 }, { key: 'type', title: 'Device Type', w: 141 }, { key: 'st', title: 'Status', w: 153 }, { key: 'id', title: 'Fixed Asset ID', w: 200 }]} rows={rows} from={20} frame={frame} highlight={highlight} footer="Items per page: 25     1 - 25 of 1943" />
-      </div>
-      <div style={{ position: 'absolute', right: 36, top: 175 }}><Fab /></div>
-    </ProductWindow>
-  );
-};
-
-// ---------------- Màn mẫu: Manage > Devices > <thiết bị> (Overview), ảnh 7-device-detail.png ----------------
-const Toggle: React.FC<{ on: boolean }> = ({ on }) => <div style={{ background: '#E5E7EB', borderRadius: 14, padding: '3px 14px', fontSize: 17, fontWeight: 700 }}>{on ? 'On' : 'Off'}</div>;
-export const DeviceDetailScreen: React.FC<{ frame: number }> = ({ frame }) => {
-  const card = (i: number): React.CSSProperties => { const p = snap(frame - i * 4, 12); return { background: '#fff', borderRadius: 12, boxShadow: '0 1px 4px rgba(31,41,55,.08)', opacity: p, transform: `translateY(${(1 - p) * 16}px)`, position: 'absolute', top: 76, height: 262, boxSizing: 'border-box', padding: 18 }; };
-  const toggles: [string, boolean][] = [['Activity', true], ['Camera', true], ['Location', true], ['Mic', true], ['Notifications', true], ['Photo Library', false]];
-  return (
-    <ProductWindow rail="Manage">
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 60, display: 'flex', alignItems: 'center', gap: 12, padding: '0 24px', fontSize: 17, color: P.sub }}>
-        <PIcon name="home" size={22} fill color="#4B5563" /><PIcon name="chev" size={16} color="#9AA3B2" />Manage<PIcon name="chev" size={16} color="#9AA3B2" />Devices<PIcon name="chev" size={16} color="#9AA3B2" />Kelly's Smartphone
-      </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 60, height: 56, display: 'flex', gap: 54, padding: '0 46px', alignItems: 'center', fontSize: 18, fontWeight: 500, borderBottom: `1px solid ${P.line}` }}>
-        {['Overview', 'Command', 'Config', 'Log', 'Collects', 'Files'].map((t, i) => <span key={t} style={{ color: i === 0 ? P.blue : P.ink, borderBottom: i === 0 ? `3px solid ${P.blue}` : 'none', padding: '14px 0' }}>{t}</span>)}
-      </div>
-      <div style={{ position: 'absolute', inset: '60px 0 0 0' }}>
-        <div style={{ ...card(0), left: 18, width: 430 }}>
-          <div style={{ display: 'flex', gap: 14 }}>{[['0 mph', 'speed'], ['180° S', 'nav'], ['29 ft', 'alt'], ['66 ft', 'alt2']].map(([v]) => <div key={v} style={{ width: 84, height: 62, background: P.blueSoft, borderRadius: 8, color: P.blue, fontWeight: 700, fontSize: 16, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 }}>{v}</div>)}</div>
-          <div style={{ fontSize: 18, fontWeight: 500, marginTop: 18 }}>123 Main Street, Springfield</div>
-          <div style={{ marginTop: 14 }}><span style={{ background: '#E5E7EB', color: '#9CA3AF', padding: '6px 16px', borderRadius: 16, fontSize: 17 }}>7d 20h</span> <span style={{ background: '#6B7280', color: '#fff', padding: '6px 16px', borderRadius: 16, fontSize: 17, fontWeight: 700, marginLeft: 8 }}>Unresponsive</span></div>
-        </div>
-        <div style={{ ...card(1), left: 468, width: 430 }}>
-          <div style={{ display: 'flex', gap: 30, alignItems: 'center' }}><div style={{ fontSize: 28, fontWeight: 700, color: P.blue }}>40%<div style={{ fontSize: 18, fontWeight: 500 }}>Battery</div></div><div style={{ fontSize: 28, fontWeight: 700, color: P.blue }}>68%<div style={{ fontSize: 15, fontWeight: 400, color: P.ink }}>37 GB of 115.8 GB Used</div></div></div>
-          <div style={{ marginTop: 18, fontSize: 17 }}><span style={{ color: P.blue }}>Device Model</span> iPhone 16 &nbsp;<span style={{ color: P.blue }}>OS Version</span> 26.5</div>
-          <div style={{ marginTop: 12, fontSize: 17 }}><span style={{ color: P.blue }}>Manufacturer</span> Apple</div>
-          <div style={{ marginTop: 12 }}><span style={{ background: '#6B7280', color: '#fff', padding: '5px 16px', borderRadius: 16, fontSize: 16, fontWeight: 700 }}>Wi-Fi</span> <span style={{ background: '#6B7280', color: '#fff', padding: '5px 16px', borderRadius: 16, fontSize: 16, fontWeight: 700 }}>Static</span></div>
-        </div>
-        <div style={{ ...card(2), left: 918, width: 430 }}>
-          {toggles.map(([l, on]) => <div key={l} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 37, fontSize: 18 }}>{l}<Toggle on={on} /></div>)}
-        </div>
-        <div style={{ ...card(3), left: 1368, width: 430, fontSize: 18 }}>
-          <div style={{ height: 54 }}>Demo Project A</div><div>Demo Project B</div>
-        </div>
-      </div>
-    </ProductWindow>
   );
 };
 

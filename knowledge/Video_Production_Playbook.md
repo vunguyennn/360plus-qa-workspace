@@ -248,64 +248,37 @@ Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920
 - Khi gửi vòng duyệt tiếp theo: xuất phiên bản mới, giải mã MP4, đếm khung hình, kiểm audio, đối chiếu phụ đề với timing và xem khung trích từ MP4. Bản hiện tại đã kiểm 6 khung hình và so sóng âm tại 5 mốc. Phát âm và nhạc nền còn chờ nghe.
 - Vu chưa duyệt bản `wide-mock.mp4` riêng của `testcase` và chưa quyết cách dựng ngang cho clip đó. `broadcast-verification` dùng root riêng `src/broadcast-video.tsx` và chưa có bản wide.
 
-## 18. Giao diện sản phẩm 360 Plus trong video (Vu 2026-12-16)
+## 18. Hình ảnh sản phẩm 360 Plus trong video: giữ style tạo hình của testcase/training (Vu 2026-12-16)
 
-**Luật:** khi video có hình ảnh/nhân vật/màn hình của sản phẩm 360 Plus (Devices, Home, Alert Center, Map, Reports, chi tiết thiết bị...), KHÔNG vẽ giao diện tự chế (thẻ chữ chung, laptop hộp xám) mà dựng lại đúng **style workspace 360 Plus WEB** bằng kit `Workspace\qa-shorts\src\kit\p360.tsx`. Mọi thứ khác (hook, phụ đề, nền, chuyển động, giọng) giữ y style video. Giao diện vẫn là **minh họa dựng bằng code**: gắn chip "Minh họa" hoặc nói rõ; không bịa số/tên thiết bị/ID ngoài kịch bản (số như 1943, 78 trong kit là từ ảnh mẫu: thay bằng số của kịch bản).
+**Quyết định của Vu:** thử "giao diện 360 Plus dựng lại theo ảnh chụp" (kit `p360`, màn Devices/Device Detail, font Roboto, pill xanh/đỏ...) bị đánh giá xấu và đã **loại bỏ**. Vu thích cách Claude tự dựng hình trong clip `testcase` và `training`. **Khi video có hình ảnh/nhân vật/màn hình của sản phẩm, KHÔNG dựng giao diện giả theo ảnh chụp; dùng đúng style tạo hình của hai clip đó.**
 
-### 18.1 Ảnh tham chiếu (xem bằng công cụ xem ảnh trước khi vẽ màn mới)
-Vu đưa 7 ảnh chụp workspace thật (cửa sổ desktop ≈1913×900). Ảnh có tên tài khoản/dữ liệu thật nên **không đưa vào git**: bản sao chỉ nằm cục bộ ở `Workspace\qa-shorts\reference\p360\` (đã gitignore) trên máy của Vu; thiếu thì xin Vu gửi lại.
-| File | Màn |
-|---|---|
-| `1-devices-list.png` | Manage > Devices: 7 thẻ thống kê, ô tìm kiếm, nút + xanh, bảng thiết bị (Active/Archived) |
-| (sign-in, không lưu) | Sign in: ô Username/Password, nút Sign In xanh, "Forgot Password?"; không bao giờ nhập tài khoản/mật khẩu trong video hay code, vẽ form giả (chấm đen) |
-| `3-home.png` | Home: banner xanh "What's New", Snapshot, Recently Visited, Recent Project Plural |
-| `4-action-alerts.png` | Alert Center > Action Alerts: thẻ trạng thái (Unassigned đỏ, Assigned cam, Reviews vàng, Resolved xanh), bảng |
-| `5-map.webp` | Map: bản đồ, thanh công cụ vẽ bên trái, Control Panel + Filter bên phải |
-| `6-reports-history.png` | Reports & Analytics > History: List/Map/Split, bộ lọc bên phải, bản đồ nhiệt + bảng |
-| `7-device-detail.png` | Manage > Devices > thiết bị (Overview): tab, thẻ tốc độ/pin/quyền (On/Off), Device Map, Latest Collects |
+### 18.1 Style tạo hình bắt buộc (tham chiếu: `src/clips/testcase/Scenes.tsx`, `src/clips/training/Scenes.tsx`, `src/clips/smartphone/web.tsx`)
+- Dùng kit video: `Card` (thẻ trắng bo 28, viền `#E6E0D6`, bóng nhẹ), `Chip`, `IconBox` + icon `IcList/IcDoc/IcCheck/IcSpark/IcQuestion/IcPerson`, `Txt`, `Bar`; bộ vẽ `web.tsx` (`Laptop`, `Win`, `Chain`, `Note`, `Ring`) khi cần cửa sổ/web/laptop minh họa; màu chỉ từ `theme.ts`; chữ Be Vietnam Pro; chuyển động `snap`/`pop` (mục 6.1).
+- Sản phẩm 360 Plus xuất hiện dưới dạng **hình minh họa cách điệu**: thẻ tên chức năng + chip nhãn + icon (VD thẻ "Test case 360 Plus", chip "Đã có / Cần sửa / Còn thiếu"), cửa sổ laptop đơn giản với vài thanh/khối, chuỗi bước, thẻ nổi. Không sao chép bố cục thật (rail/menu/bảng nhiều cột), không dùng màu/phông riêng của sản phẩm.
+- Giữ nguyên mockup bố cục ngang `src/WideMock.tsx` (mục 17.3) làm mẫu cảnh ngang; hook, phụ đề, nền, giọng không đổi.
+- Clip phải **sinh động**: mỗi cảnh ngoài hình chính còn ≥3 thứ chuyển động (chuỗi node nối bằng đường chấm vẽ dần, thẻ nổi nghiêng nhẹ, bong bóng kết quả, huy hiệu, con trỏ `kit/Pointer` bay đến và bấm có sóng, `Sparkles`, icon minh họa); có thứ mới vào hoặc đổi sau mỗi ~10–20 khung; không để khung nào chỉ có một hình đứng yên; hình chính không chiếm cả khung (khung ngang: thẻ/mẫu rộng ≈ 600–1000 px, có bóng và nhún nhẹ `Math.sin(f/14)*7`).
+- Cảnh có hình sản phẩm vẫn gắn "Minh họa" khi cần; không bịa tính năng/số ngoài kịch bản.
 
-### 18.2 Quy tắc style sản phẩm (rút từ ảnh; sửa trong `P` của `p360.tsx`, không ghi cứng trong cảnh)
-- **Font Roboto** (khác font video Be Vietnam Pro): chỉ BÊN TRONG màn sản phẩm (`productFont`); hook/phụ đề/thẻ video vẫn Be Vietnam Pro.
-- **Bố cục chuẩn:** thanh trên trắng (logo "360° Plus", ô "Search or run a command…" có phím Ctrl K, đồng hồ UTC-5 EST, chuông/tin nhắn có huy hiệu đỏ, avatar) + hàng shortcut (chữ 17 px, mục đang mở màu xanh) → **rail trái 86 px** (icon + nhãn 14 px: Home, Project Plural, Alert Center, Collects, Dashboards, Map, Reports, Manage; Settings dưới đáy; mục chọn nền xanh nhạt `#E4ECFB`, chữ/icon xanh, vạch xanh bên phải) → **menu cấp 2 281 px** nền `#F0F3FA` (tiêu đề 24 px, nhóm IN HOA xám 14 px bold, mục 17 px, mục chọn nền xanh nhạt) → vùng nội dung nền `#F4F6FB` với hàng breadcrumb + nút Filter bên phải.
-- **Thẻ:** nền trắng, bo 12, bóng rất nhẹ, không viền (thẻ đang chọn: viền xanh nhạt `#9DBCF2`, nền `#EEF4FF`, nhãn xanh). **Thẻ thống kê:** số lớn 54 px bold xanh `#1F6FEB`, nhãn 23 px bold đen, ô icon tròn xanh nhạt góc phải. **Banner:** gradient xanh đậm `#2457E6→#1B3FBF`, chữ trắng.
-- **Pill trạng thái:** chữ trắng bold, bo 7: Active/Resolved xanh lá `#1FB155`, Archived xanh dương `#1E6FF2`, Unassigned đỏ `#E5453A`, Assigned/Reviews cam `#F5A524`; chip xám đậm cho Unresponsive/Wi-Fi/Static; công tắc On/Off dạng viên xám.
-- **Bảng:** hàng 54 px, đường kẻ `#E3E7EF`, tiêu đề cột xám 17 px, checkbox vuông 22 px, ba chấm cuối hàng. **FAB** tròn xanh dấu + cạnh ô tìm kiếm. Chữ xanh `#1F6FEB` = số, link, mục chọn; chữ đen `#1F2937`; phụ `#6B7280`.
+### 18.2 Dữ liệu trong hình: theo kịch bản hoặc tên generic
+- Không đưa dữ liệu thật từ ảnh chụp Vu gửi (tên thiết bị/project/team/user thật, địa chỉ, email, ID, số lượng thật) vào code, video hay playbook.
+- Thứ tự: (1) lấy theo kịch bản; (2) nếu không có, dùng tên generic kiểu tên người + loại thiết bị ("Kelly's Smartphone", "Bob's Smartwatch", "Kelly's Lobby Camera", "Demo Project A/B", "123 Main Street, Springfield", ID `1001`), số tròn dễ đọc hoặc đúng số kịch bản.
+- Giữ tên nhãn giao diện chung (Devices, Alert Center, Active, Archived...) vì đó là tên chức năng, không phải dữ liệu.
+- Ảnh chụp workspace Vu đưa có dữ liệu/tài khoản thật: không commit/push (auto-mode chặn), không ghi email/mật khẩu ở bất kỳ đâu.
 
-### 18.3 Kit có sẵn (`src/kit/p360.tsx`) và cách dùng
-- `ProductWindow` (khung đầy đủ), `StatCard`, `Pill`, `Fab`, `DataTable` (hàng vào lần lượt bằng `snap`, có `highlight`), `Banner`, `PIcon`, hằng `P` (màu), `P_W`×`P_H` = 1913×900.
-- Màn dựng sẵn: `DevicesScreen` (ảnh 1), `DeviceDetailScreen` (ảnh 7). Màn còn lại (Home, Action Alerts, Map, History) CHƯA dựng: thêm vào cùng file hoặc `src/kit/p360-screens.tsx`, đối chiếu ảnh, dùng lại các thành phần trên.
-- Đặt vào cảnh bằng `<ProductScale width={W} x y>`. **Cảnh ngang 1920×1080**: rộng ≈1500–1600 px. **Cảnh dọc 1080×1920**: cửa sổ chỉ rộng 800 → chữ quá nhỏ; phóng bằng `Lift`/zoom vào vùng đang nói (thẻ thống kê, một hàng bảng) hoặc cắt khung bằng `overflow:hidden` + `translate`; không để cả cửa sổ nhỏ xíu.
-- Ví dụ chạy được: `src/ProductMock.tsx`, composition `product-mock` (5 s, 1920×1080); xem ảnh: `npx remotion still src/index.ts product-mock out/pm.png --frame=120`.
-- Chỉ nêu tính năng/nhãn có trong ảnh mẫu hoặc kịch bản; màn mới ngoài ảnh: xin Vu ảnh chụp, không đoán.
-- Chuyển động trong màn sản phẩm: `snap` (thẻ trượt lên 16 px), hàng bảng lần lượt (trễ 3 khung/hàng), hàng đang nói `highlight`; con trỏ (`kit/Pointer`) khi mô tả thao tác bấm, tọa độ tính theo vị trí `ProductScale`.
+### 18.3 Di sản
+- Kit `src/kit/p360.tsx` (LEGACY, đã cắt còn khung `ProductWindow`/`ProductCrop`/`ProductScale`/`PIcon`/`P`) CHỈ còn vì `src/clips/bcevent/wide/` (mockup tiếng Anh ngang của phiên khác) import. Không dùng cho clip mới. Khi Vu duyệt dựng lại `bcevent/wide` theo style mục 18.1 thì xóa file này.
+- Composition `product-mock` và `src/ProductMock.tsx` đã xóa.
 
-### 18.4 Việc còn mở
-- Màn Home, Action Alerts, Map, History chưa dựng; icon là nét đơn giản ước lượng; màu/cỡ ước lượng từ ảnh, chưa đo pixel.
-- Bản mẫu Broadcast Event dùng kit cho khung Alert Center và minh họa Schedule for Later trong khung ngang 20 giây, với script tiếng Anh và Edge TTS Ava Multilingual (Mỹ). Mở [checkpoint Broadcast Event](session-state/QA_REMOTION_VIDEO_BCEVENT_2026-12-16.md) để tiếp tục từ bản dựng này.
-
-### 18.5 Cập nhật 2026-12-16 (Vu): giao diện sản phẩm chỉ là MẪU NHỎ, clip phải sinh động
-- **Không bao giờ** để màn 360 Plus chiếm cả khung hình hay là thứ duy nhất trên clip. Dùng nó như một **mẫu nhỏ nổi** (cửa sổ cắt một vùng, rộng ≈ 600–720 px trên khung ngang 1920, hoặc ≈ 500–620 px trên khung dọc 1080), nghiêng nhẹ (−2°), nhún lên xuống (`Math.sin(f/14)*7`), vào bằng `snap` + trượt/phóng nhẹ. Bằng `ProductCrop` (kit/p360.tsx): `<ProductCrop region={{x,y,w,h}} width={...}><DevicesScreen .../></ProductCrop>`; `region` theo khổ gốc 1913×900, chọn đúng vùng đang nói (thẻ thống kê, vài hàng bảng, một công tắc).
-- **Mỗi cảnh phải có thêm ít nhất 3 thứ chuyển động khác** ngoài mẫu giao diện: chuỗi bước/node có icon nối bằng đường chấm vẽ dần (node bật sáng lần lượt, `pop`), thẻ nổi tách khỏi mẫu (VD `StatCard` to, nghiêng −3°), bong bóng kết quả (`Pill` + tên), huy hiệu đỏ đếm thông báo, con trỏ (`kit/Pointer`) bay đến và bấm có sóng, lấp lánh (`Sparkles`) lúc có kết quả, hình nhân vật/icon minh họa. Hook trên đỉnh + phụ đề dưới đáy như mọi clip.
-- Tiền lệ chạy được: `src/ProductMock.tsx` (composition `product-mock`, 5 s, 1920×1080, `out/product-mock.mp4`). Xem lại khi dựng cảnh có giao diện.
-- Nhịp: có thứ gì đó mới vào hoặc đổi sau mỗi ~10–20 khung; không để khung nào chỉ có một màn hình đứng yên.
-
-## 19. Lỗi đã gặp khi dựng wide + giao diện sản phẩm (2026-12-16) — đừng lặp lại
+## 19. Lỗi đã gặp khi dựng wide (2026-12-16) — đừng lặp lại
 1. **Render lỗi `seek-to-frame` (không có thông báo rõ)** khi `npx remotion render ... wide-mock` mặc định: chạy lại với `--concurrency=2` thì xong (150 khung). Cảnh nặng (blur, nhiều SVG) thì hạ concurrency, đừng thử lại y nguyên.
 2. **Máy không có `python`** (alias Microsoft Store): sửa file bằng công cụ Edit/Write hoặc `sed -i`, không dùng `python -` trong lệnh. (Python của Codex runtime chỉ dành cho edge_tts, mục 0.)
 3. **`tsc` luôn báo 2 lỗi cũ** `bcevent/Beats.tsx(283,322) TS2783 'view'`: không do mình; lọc bằng `| grep -v bcevent/Beats`, mọi lỗi khác phải sạch.
-4. **`Backdrop` vẽ theo 1080×1920** → khung ngang bị cắt nền ở x=1080 (thấy ở `wide-mock`, `product-mock`). Chưa sửa; cách sửa ở mục 17.4 (nhận `width/height`, mặc định `W/H`).
-5. **Số chồng icon** ở `StatCard` khi số 4 chữ số (1943, 1274) vì thẻ hẹp: giống ảnh gốc nhưng nhìn sát; dùng `w ≥ 215` hoặc chữ số 48 px khi số dài.
+4. **`Backdrop` vẽ theo 1080×1920** → khung ngang bị cắt nền ở x=1080 (thấy ở `wide-mock`). Chưa sửa; cách sửa ở mục 17.4 (nhận `width/height`, mặc định `W/H`).
 6. **Phụ đề/nhãn node xuống dòng** (VD "Cảnh báo" bị rớt dòng khi `width: 160`): đặt `whiteSpace: 'nowrap'` và để khung đủ rộng; luôn xem ảnh khung giữa cảnh.
 7. **Chặn commit ảnh có dữ liệu thật:** ảnh chụp workspace chứa email tài khoản, tên project/thiết bị thật → auto-mode chặn `git add` (Sensitive Information Leakage). Ảnh tham chiếu giữ cục bộ trong `reference/p360/` (đã gitignore); ảnh đăng nhập xóa hẳn; không commit/push ảnh chụp trừ khi Vu cho phép rõ; không ghi email/mật khẩu vào code hay playbook.
 8. **Hook của môi trường đổi lệnh Bash** (`rtk ...`) làm classifier không duyệt được lần đầu: chạy lại đúng lệnh đã bị hook sửa (một lần), đừng đổi cách làm.
 9. **`v6-render.mjs` không dùng được với id `*-wide`** (mục 17.2): render tay từng đoạn rồi ghép audio của bản short.
 10. **Wrapper (cấp A) bị Vu coi là chưa đạt** ("nội dung quá nhỏ ở giữa"): với clip giao thật dùng bố cục ngang thật (cấp B) + giao diện sản phẩm dạng mẫu nhỏ nổi (mục 18.5), không đưa wrapper làm bản giao chính.
-11. **Cảnh chỉ có một màn hình đứng yên** bị Vu chê (cần sinh động): mục 18.5 (≥3 thứ chuyển động ngoài mẫu).
-12. **Bộ icon sản phẩm là ước lượng** (`PIcon` nét đơn giản), màu/cỡ chưa đo pixel: khi Vu đưa ảnh màn mới hoặc nhận xét sai khác, sửa trong `P`/`PATHS` ở một chỗ.
+11. **Cảnh chỉ có một màn hình đứng yên** bị Vu chê (cần sinh động): mục 18.1.
+12. **Style giao diện 360 Plus dựng theo ảnh chụp (kit p360) bị Vu loại là xấu**: dùng style tạo hình testcase/training (mục 18.1), đừng dựng lại giao diện thật.
 
-### 18.6 Dữ liệu trong màn 360 Plus: theo kịch bản hoặc tên generic (Vu 2026-12-16)
-- **Không bưng nguyên dữ liệu thật** từ ảnh chụp Vu đưa (tên thiết bị như "Tim's Kansas Cam via Genetec", "Na New smp1", "SV Annotation Plus", tên project/team/user thật, địa chỉ thật, email, tọa độ, ID tài sản, số lượng thật như 1943/78/1274, tên người) vào code, video hay playbook.
-- Thứ tự chọn nội dung màn sản phẩm: (1) **lấy theo kịch bản** của clip (tên, số, trạng thái kịch bản nhắc); (2) nếu kịch bản không có, dùng **tên generic kiểu tên người + loại thiết bị**: "Kelly's Smartphone", "Bob's Smartwatch", "Kelly's Lobby Camera", "Alex's Tracker", "Demo Project A/B", "Demo Team", "123 Main Street, Springfield", ID `1001`, `1002`; số lượng tròn, dễ đọc (VD 120, 78, 26) hoặc đúng số trong kịch bản.
-- Giữ nguyên **cấu trúc và nhãn giao diện** (tên menu, tiêu đề cột, tên trạng thái Active/Archived/Unassigned, nhãn Device Name, Fixed Asset ID...) vì đó là giao diện sản phẩm, không phải dữ liệu.
-- Kit `p360.tsx` và `ProductMock.tsx` đã thay dữ liệu thật bằng tên generic (Kelly's/Bob's…); số thẻ thống kê trong `DevicesScreen` còn là số từ ảnh mẫu (1943, 78, 70, 26, 1274, 141, 354): khi dựng clip thật PHẢI đổi sang số của kịch bản hoặc số tròn generic (truyền qua props, không ghi cứng trong cảnh).
-- Vẫn gắn chip "Minh họa" ở cảnh có màn sản phẩm; mọi số chỉ là minh họa trừ khi kịch bản ghi rõ.
