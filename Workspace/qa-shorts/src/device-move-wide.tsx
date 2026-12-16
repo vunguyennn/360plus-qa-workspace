@@ -10,6 +10,12 @@ const script = timing.scenes;
 
 const blue = '#2452d7';
 const purple = '#693ab4';
+const sceneSteps = [
+  'Device Management', 'Select a device', 'Compare both options', 'Without archiving',
+  'Without archiving', 'Verify assignment', 'Verify destination', 'With archiving',
+  'With archiving', 'With archiving', 'Verify assignment', 'Verify destination',
+  'Verify source archive', 'Post-move checklist',
+];
 const recap = [
   {label: 'Manage → Devices', detail: 'Check Subsite/Project', Icon: IcList, color: blue},
   {label: 'Destination → Devices', detail: 'Confirm the Active record', Icon: IcCheck, color: '#008274'},
@@ -71,13 +77,22 @@ function DeviceMoveWide() {
   const intro = scene === 0;
   const end = scene === 13;
   const check = checks[scene];
+  const action = actions.find((entry) => entry.scene === scene && Math.abs(local - entry.at) < 23);
+  const spotlight = action ? Math.max(0, 1 - Math.abs(local - action.at) / 23) : 0;
+  const flowProgress = frame / (timing.total - 1);
 
   return (
     <AbsoluteFill style={{fontFamily: 'Segoe UI, sans-serif', color: intro ? '#fff' : '#172746', background: intro ? 'linear-gradient(125deg,#142446,#25418a 63%,#673ab0)' : 'linear-gradient(125deg,#edfaff,#f4eeff 65%,#fff3e5)'}}>
       <AbsoluteFill style={{background: `radial-gradient(ellipse at ${80 + Math.sin(frame / 115) * 8}% 16%, #b29aff40, transparent 47%), radial-gradient(ellipse at ${15 + Math.cos(frame / 140) * 6}% 92%, #56d1d040, transparent 41%)`}} />
+      <div style={{position: 'absolute', width: 430, height: 430, right: -155, top: 65, opacity: intro ? 0.27 : 0.16, borderRadius: '50%', border: `2px solid ${intro ? '#cbd5ff' : accent}`, boxShadow: `0 0 0 30px ${intro ? '#cbd5ff30' : accent + '18'},0 0 0 61px ${intro ? '#cbd5ff18' : accent + '0c'}`, transform: `translateY(${22 * Math.sin(frame / 95)}px)`}} />
+      <div style={{position: 'absolute', width: 280, height: 150, bottom: 110, left: -65, opacity: intro ? 0.26 : 0.16, backgroundImage: `radial-gradient(${intro ? '#b5d0ff' : accent} 1.7px, transparent 1.9px)`, backgroundSize: '18px 18px', transform: `translateY(${13 * Math.sin(frame / 85)}px) rotate(-14deg)`}} />
       <div style={{position: 'absolute', top: 71, left: 145, right: 145, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
         <strong style={{fontSize: 57, opacity: reveal, transform: `translateY(${-16 * (1 - reveal)}px)`}}>{title}</strong>
         <span style={{fontSize: 30, color: intro ? '#b7d5ff' : accent, fontWeight: 700}}>360° Plus · Move Device</span>
+      </div>
+      <div style={{position: 'absolute', top: 150, left: 145, display: 'flex', gap: 10, alignItems: 'center', opacity: snap(local - 3), transform: `translateX(${-18 * (1 - reveal)}px)`}}>
+        <span style={{display: 'inline-grid', placeItems: 'center', minWidth: 32, height: 32, borderRadius: 16, padding: '0 4px', background: intro ? '#a8c5ff' : accent, color: intro ? '#172746' : '#fff', fontSize: 18, fontWeight: 800}}>{scene + 1}</span>
+        <span style={{borderRadius: 20, background: intro ? '#ffffff24' : '#fff', color: intro ? '#fff' : accent, fontSize: 22, fontWeight: 750, padding: '5px 15px'}}>{sceneSteps[scene]}</span>
       </div>
       {intro && <>
         <div style={{position: 'absolute', top: 330, left: 145, width: 640, opacity: reveal}}>
@@ -99,16 +114,25 @@ function DeviceMoveWide() {
         {options.map((label, index) => <div key={label} style={{flex: 1, minHeight: 240, color: '#172746', background: '#fff', padding: 38, borderRadius: 24, borderTop: `7px solid ${index === 0 ? blue : purple}`, boxShadow: '0 12px 30px #1727461a', opacity: snap(local - index * 220, 18), transform: `translateY(${24 * (1 - snap(local - index * 220, 18))}px)`}}>
           <div style={{fontSize: 32, fontWeight: 750}}>{label}</div>
           <div style={{fontSize: 27, marginTop: 25, lineHeight: 1.3}}>{index === 0 ? 'Same Active record → Destination' : 'Archived record at source → New Active record at destination'}</div>
+          <div style={{display: 'flex', gap: 16, alignItems: 'center', marginTop: 28, opacity: snap(local - index * 220 - 35, 16)}}>
+            <span style={{padding: '8px 13px', background: '#eef1ff', color: index ? purple : blue, borderRadius: 15, fontSize: 23, fontWeight: 750}}>{index ? 'Archived · Source' : 'Active · Source'}</span>
+            <span style={{fontSize: 30, transform: `translateX(${7 * Math.sin(local / 13)}px)`}}>→</span>
+            <span style={{padding: '8px 13px', background: '#e6f8ed', color: '#156341', borderRadius: 15, fontSize: 23, fontWeight: 750}}>{index ? 'New Active record' : 'Same Active record'}</span>
+          </div>
         </div>)}
       </div>}
       {check && <div style={{position: 'absolute', top: 204, left: 145, opacity: reveal}}>
         <DevicesWeb local={local} mode="navigate" width={1030} fieldPhoneName={check.phone} verification={check} />
-        <div style={{position: 'absolute', top: 133, left: 1045, width: 495, padding: 26, background: '#fff', borderRadius: 22, boxShadow: '0 12px 35px #17274630', opacity: snap(local - 24, 14)}}>
+        <div style={{position: 'absolute', width: 120 * snap(local - 20, 26), left: 935, top: 321, borderTop: `3px dashed ${accent}`}} />
+        <div style={{position: 'absolute', top: 133, left: 1045, width: 495, padding: 26, background: '#fff', borderRadius: 22, boxShadow: '0 12px 35px #17274630', opacity: snap(local - 24, 14), transform: `translateX(${20 * (1 - snap(local - 24, 14))}px)`}}>
           <div style={{fontSize: 25, color: '#52607a'}}>{check.scope === 'Manage' ? 'Manage → Devices' : `${check.destination} → Devices`}</div>
           <div style={{fontSize: 28, fontWeight: 750, margin: '16px 0'}}>{check.phone}</div>
           <div style={{background: '#eef2ff', borderLeft: `5px solid ${accent}`, padding: '13px 17px', borderRadius: 8}}>
             <div style={{fontSize: 23, color: '#52607a'}}>{check.scope === 'Manage' ? 'Subsite/Project' : 'Status'}</div>
             <div style={{fontSize: 30, color: accent, fontWeight: 750}}>{check.scope === 'Manage' ? check.destination : check.archived ? 'Archived' : 'Active'}</div>
+          </div>
+          <div style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 20, color: '#008274', fontWeight: 750, fontSize: 22, opacity: snap(local - (actions.find((entry) => entry.scene === scene)?.at ?? 150) - 8, 13)}}>
+            <IcCheck size={29} color="#008274" />{check.scope === 'Manage' ? 'Destination matches' : check.archived ? 'Archive found at source' : 'Active record found'}
           </div>
         </div>
       </div>}
@@ -178,6 +202,7 @@ function DeviceMoveWide() {
           <div style={{width: 30, height: 36, background: '#172746', clipPath: 'polygon(0 0, 0 89%, 27% 65%, 45% 100%, 61% 92%, 46% 60%, 87% 60%)'}} />
         </div>;
       })}
+      {action && spotlight > 0 && <div style={{position: 'absolute', left: action.x - 37, top: action.y - 37, width: 74, height: 74, border: `2px solid ${accent}`, borderRadius: '50%', opacity: spotlight * 0.56, boxShadow: `0 0 22px ${accent}55`, pointerEvents: 'none'}} />}
       {cue && <div style={{position: 'absolute', bottom: 68, left: 195, right: 195, textAlign: 'center', color: '#172746', fontSize: 33, lineHeight: 1.16, fontWeight: 750, padding: '14px 24px', background: '#ffffffed', borderRadius: 22}}>
         {words.map((word, index) => {
           const entrance = snap(frame - cue.start - index * 2, 9);
@@ -186,6 +211,9 @@ function DeviceMoveWide() {
       </div>}
       <div style={{position: 'absolute', left: 145, right: 145, bottom: 36, display: 'flex', gap: 9}}>
         {script.map((entry, index) => <div key={entry.start} style={{height: 5, borderRadius: 5, flex: 1, background: index <= scene ? (scene === 0 || scene === 9 ? '#a4c8ff' : accent) : '#95a5c355'}} />)}
+      </div>
+      <div style={{position: 'absolute', bottom: 25, left: 145, width: 1630, height: 2, opacity: 0.65, background: '#95a5c330'}}>
+        <div style={{width: `${flowProgress * 100}%`, height: '100%', background: intro ? '#a4c8ff' : accent}} />
       </div>
       <VoiceTrack clip="flow-device-move-v4" items={timing.cues} total={timing.total} musicBase={0.7} sfx={sfx} />
     </AbsoluteFill>
