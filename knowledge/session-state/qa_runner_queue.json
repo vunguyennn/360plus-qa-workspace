@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-16T09:41:16",
-  "build": null,
-  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_IDENTITY_FIX.md",
+  "updated": "2026-12-16T22:17:25",
+  "build": "5.1.0.1322",
+  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_RESUME.md",
   "workbooks": [
     {
       "slot": "a1",
       "workbook": "All Dashboard Non-Interactive",
       "phase": "P1",
-      "status": "RUNNING",
+      "status": "OBSERVED_BY_HELPER",
       "port": 9231,
       "scratch": "F:/Claude_codex_work/a1/identity-fix-dashboard-non-interactive-20261216-094011-P1"
     },
@@ -15,7 +15,7 @@
       "slot": "a2",
       "workbook": "Alert Center",
       "phase": "P1",
-      "status": "RUNNING",
+      "status": "OBSERVED_BY_HELPER",
       "port": 9233,
       "scratch": "F:/Claude_codex_work/a2/identity-fix-alert-center-20261216-094011-P1"
     },
@@ -23,7 +23,7 @@
       "slot": "a3",
       "workbook": "Interactive Dashboards",
       "phase": "P1",
-      "status": "RUNNING",
+      "status": "OBSERVED_BY_HELPER",
       "port": 9234,
       "scratch": "F:/Claude_codex_work/a3/identity-fix-interactive-dashboards-20261216-094011-P1"
     },
@@ -42,6 +42,46 @@
       "status": "VERIFIED",
       "scratch": "F:/Claude_agy_work/fresh-hydrogen-20261216-093521",
       "guideStepsWithoutHints": 17
+    }
+  ],
+  "continuation": [
+    {
+      "slot": "a1",
+      "phase": "Offline audit",
+      "status": "VERIFIED",
+      "scratch": "F:/Claude_codex_work/a1/resume-a1-20261216-221110",
+      "qualifyingHintSteps": 0
+    },
+    {
+      "slot": "a2",
+      "phase": "Offline audit",
+      "status": "VERIFIED",
+      "scratch": "F:/Claude_codex_work/a2/resume-a2-20261216-221110",
+      "qualifyingHintSteps": 0
+    },
+    {
+      "slot": "neon",
+      "phase": "Offline audit",
+      "status": "VERIFIED",
+      "scratch": "F:/Claude_agy_work/resume-neon-20261216-221110",
+      "guideStepsWithoutHints": 716,
+      "groups": 456
+    },
+    {
+      "slot": "hydrogen",
+      "phase": "Offline audit",
+      "status": "VERIFIED",
+      "scratch": "F:/Claude_agy_work/resume-hydrogen-20261216-221110",
+      "guideStepsWithoutHints": 17,
+      "groups": 17
+    },
+    {
+      "slot": "a1",
+      "phase": "P1",
+      "status": "OBSERVED_BY_HELPER",
+      "port": 9231,
+      "scratch": "F:/Claude_codex_work/a1/resume-dashboard-restore-20261216-221110-P1",
+      "build": "5.1.0.1322"
     }
   ]
 }
