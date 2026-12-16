@@ -1,34 +1,31 @@
 {
-  "updated": "2026-12-16T09:37:12",
+  "updated": "2026-12-16T09:41:16",
   "build": null,
-  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_FRESH.md",
+  "checkpoint": "QA_RUNNER_CHECKPOINT_2026-12-16_IDENTITY_FIX.md",
   "workbooks": [
     {
       "slot": "a1",
       "workbook": "All Dashboard Non-Interactive",
       "phase": "P1",
-      "status": "BLOCKED",
+      "status": "RUNNING",
       "port": 9231,
-      "scratch": "F:/Claude_codex_work/a1/fresh-dashboard-non-interactive-20261216-093530-P1",
-      "blocker": "Codex CLI could not start its shell: registered Core process has no package identity. No findings or report."
+      "scratch": "F:/Claude_codex_work/a1/identity-fix-dashboard-non-interactive-20261216-094011-P1"
     },
     {
       "slot": "a2",
       "workbook": "Alert Center",
-      "phase": "P0 audit",
-      "status": "BLOCKED",
+      "phase": "P1",
+      "status": "RUNNING",
       "port": 9233,
-      "scratch": "F:/Claude_codex_work/a2/fresh-offline-20261216-093601",
-      "blocker": "Same Codex CLI error; no out.md. P1 also awaits a signed-in Chrome route."
+      "scratch": "F:/Claude_codex_work/a2/identity-fix-alert-center-20261216-094011-P1"
     },
     {
       "slot": "a3",
       "workbook": "Interactive Dashboards",
-      "phase": "P0 audit",
-      "status": "BLOCKED",
+      "phase": "P1",
+      "status": "RUNNING",
       "port": 9234,
-      "scratch": "F:/Claude_codex_work/a3/fresh-offline-20261216-093601",
-      "blocker": "Same Codex CLI error; no out.md. P1 also awaits a signed-in Chrome route."
+      "scratch": "F:/Claude_codex_work/a3/identity-fix-interactive-dashboards-20261216-094011-P1"
     },
     {
       "slot": "neon",
