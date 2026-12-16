@@ -288,3 +288,17 @@ Vu đưa 7 ảnh chụp workspace thật (cửa sổ desktop ≈1913×900). Ản
 - **Mỗi cảnh phải có thêm ít nhất 3 thứ chuyển động khác** ngoài mẫu giao diện: chuỗi bước/node có icon nối bằng đường chấm vẽ dần (node bật sáng lần lượt, `pop`), thẻ nổi tách khỏi mẫu (VD `StatCard` to, nghiêng −3°), bong bóng kết quả (`Pill` + tên), huy hiệu đỏ đếm thông báo, con trỏ (`kit/Pointer`) bay đến và bấm có sóng, lấp lánh (`Sparkles`) lúc có kết quả, hình nhân vật/icon minh họa. Hook trên đỉnh + phụ đề dưới đáy như mọi clip.
 - Tiền lệ chạy được: `src/ProductMock.tsx` (composition `product-mock`, 5 s, 1920×1080, `out/product-mock.mp4`). Xem lại khi dựng cảnh có giao diện.
 - Nhịp: có thứ gì đó mới vào hoặc đổi sau mỗi ~10–20 khung; không để khung nào chỉ có một màn hình đứng yên.
+
+## 19. Lỗi đã gặp khi dựng wide + giao diện sản phẩm (2026-12-16) — đừng lặp lại
+1. **Render lỗi `seek-to-frame` (không có thông báo rõ)** khi `npx remotion render ... wide-mock` mặc định: chạy lại với `--concurrency=2` thì xong (150 khung). Cảnh nặng (blur, nhiều SVG) thì hạ concurrency, đừng thử lại y nguyên.
+2. **Máy không có `python`** (alias Microsoft Store): sửa file bằng công cụ Edit/Write hoặc `sed -i`, không dùng `python -` trong lệnh. (Python của Codex runtime chỉ dành cho edge_tts, mục 0.)
+3. **`tsc` luôn báo 2 lỗi cũ** `bcevent/Beats.tsx(283,322) TS2783 'view'`: không do mình; lọc bằng `| grep -v bcevent/Beats`, mọi lỗi khác phải sạch.
+4. **`Backdrop` vẽ theo 1080×1920** → khung ngang bị cắt nền ở x=1080 (thấy ở `wide-mock`, `product-mock`). Chưa sửa; cách sửa ở mục 17.4 (nhận `width/height`, mặc định `W/H`).
+5. **Số chồng icon** ở `StatCard` khi số 4 chữ số (1943, 1274) vì thẻ hẹp: giống ảnh gốc nhưng nhìn sát; dùng `w ≥ 215` hoặc chữ số 48 px khi số dài.
+6. **Phụ đề/nhãn node xuống dòng** (VD "Cảnh báo" bị rớt dòng khi `width: 160`): đặt `whiteSpace: 'nowrap'` và để khung đủ rộng; luôn xem ảnh khung giữa cảnh.
+7. **Chặn commit ảnh có dữ liệu thật:** ảnh chụp workspace chứa email tài khoản, tên project/thiết bị thật → auto-mode chặn `git add` (Sensitive Information Leakage). Ảnh tham chiếu giữ cục bộ trong `reference/p360/` (đã gitignore); ảnh đăng nhập xóa hẳn; không commit/push ảnh chụp trừ khi Vu cho phép rõ; không ghi email/mật khẩu vào code hay playbook.
+8. **Hook của môi trường đổi lệnh Bash** (`rtk ...`) làm classifier không duyệt được lần đầu: chạy lại đúng lệnh đã bị hook sửa (một lần), đừng đổi cách làm.
+9. **`v6-render.mjs` không dùng được với id `*-wide`** (mục 17.2): render tay từng đoạn rồi ghép audio của bản short.
+10. **Wrapper (cấp A) bị Vu coi là chưa đạt** ("nội dung quá nhỏ ở giữa"): với clip giao thật dùng bố cục ngang thật (cấp B) + giao diện sản phẩm dạng mẫu nhỏ nổi (mục 18.5), không đưa wrapper làm bản giao chính.
+11. **Cảnh chỉ có một màn hình đứng yên** bị Vu chê (cần sinh động): mục 18.5 (≥3 thứ chuyển động ngoài mẫu).
+12. **Bộ icon sản phẩm là ước lượng** (`PIcon` nét đơn giản), màu/cỡ chưa đo pixel: khi Vu đưa ảnh màn mới hoặc nhận xét sai khác, sửa trong `P`/`PATHS` ở một chỗ.
