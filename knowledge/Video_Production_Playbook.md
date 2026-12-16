@@ -243,6 +243,7 @@ Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920
 6. Giao + commit + HANDOFF (mục 11–12). Ghi trong báo cáo: phần nào là wrapper (cấp A), phần nào bố cục thật (cấp B), phần chưa kiểm.
 
 ### 17.6 Việc đang mở (2026-12-16)
-- Vu chưa duyệt `wide-mock.mp4` (bố cục ngang thật) và chưa quyết giữ wrapper hay dựng lại ngang cho `testcase`.
-- Chưa render MP4 đủ cho bất kỳ `*-wide` nào; `broadcast-verification` (root riêng ở `src/broadcast-video.tsx`, có thay đổi chưa commit của người khác) chưa có bản wide.
-- Chưa nghe được âm thanh: mọi nhận xét về giọng/nhạc thuộc Vu.
+- **Training ngang tiếng Anh:** bản mẫu 10 giây `training-wide-preview` đã giao, chờ Vu duyệt bố cục và giọng trước khi dựng cả clip. Bản giao là `Reports/360Plus_QA_Training_Ava_Wide_Preview_v1.mp4`. Mở [checkpoint Training](session-state/QA_REMOTION_VIDEO_2026-12-16.md) để xem lệnh dựng, kết quả kiểm và các file đi kèm.
+- **Tiếp tục Training từ chat mới hoặc chat cũ:** dùng bản chuyển ngữ 24 mục `Workspace/qa-shorts/src/clips/training/wide/script.en.json`. Bản mẫu lấy hai mục đầu, dùng Edge TTS tiếng Anh Mỹ `en-US-AvaMultilingualNeural` ở +10%, không áp lexicon tiếng Việt. Script `scripts/training-wide-preview.py` tạo giọng, đo audio để sinh timing theo khung và xuất SRT. Bố cục 1920×1080 gồm thẻ người học và panel minh họa trình duyệt trải ngang, giữ nền, màu, chuyển động và nhạc theo kit Remotion.
+- Khi gửi vòng duyệt tiếp theo: xuất phiên bản mới, giải mã MP4, đếm khung hình, kiểm audio, đối chiếu phụ đề với timing và xem khung trích từ MP4. Bản hiện tại đã kiểm 6 khung hình và so sóng âm tại 5 mốc. Phát âm và nhạc nền còn chờ nghe.
+- Vu chưa duyệt bản `wide-mock.mp4` riêng của `testcase` và chưa quyết cách dựng ngang cho clip đó. `broadcast-verification` dùng root riêng `src/broadcast-video.tsx` và chưa có bản wide.

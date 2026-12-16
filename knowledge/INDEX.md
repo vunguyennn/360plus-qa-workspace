@@ -27,6 +27,7 @@
 | New build / smoke test | skill qa-build-smoke | qa-core (Build drift) | CS-012 |
 | User says "chay preflight" (start of a QA session) | run knowledge\tools\preflight.ps1; UNREVIEWED -> skill qa-kb-review; then build check in browser; "preflight_brief" = one line only. No scheduler/hook by choice (Codex runs at irregular times) | qa-core | CS-016 |
 | Long task / resume after compaction | - (session-state\README.md) | token-optimization | CS-009 |
+| Dựng hoặc tiếp tục video Training / Remotion / format ngang | [Video Production Playbook](Video_Production_Playbook.md), §17 for landscape and Training preview | qa-remotion-video | [Training checkpoint](session-state/QA_REMOTION_VIDEO_2026-12-16.md) |
 | Run the workspace from Antigravity / refresh its mirror | knowledge\antigravity\START_PROMPT.md (paste prompt, setup), `knowledge\tools\sync_antigravity.ps1` (.claude -> .agent + FULL_PROMPT_BUNDLE.md); entry file GEMINI.md | rule 00-03 in .agent\rules | - |
 | Hand mechanical work to the agy CLI (neon/hydrogen, 2 slots, medium only, scratch copies only) | knowledge\Agy_Playbook.md; `bash knowledge/tools/agy-run.sh <neon\|hydrogen> <workdir> <brief> <log>` | agy-helpers | - |
 | Hand mechanical work to the Codex CLI (luna/terra, 1 run at a time, medium only, scratch copies only, user MCP ignored) | knowledge\Codex_Playbook.md; `bash knowledge/tools/codex-run.sh <luna\|terra> <workdir> <brief> <log>` | codex-helpers | - |
