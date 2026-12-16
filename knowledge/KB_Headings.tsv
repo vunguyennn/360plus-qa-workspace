@@ -985,14 +985,14 @@ knowledge/Improved_Navigation_UI_Notes.md	15	Bug state, VERIFIED-ADO 2026-11-13
 knowledge/Improved_Navigation_UI_Notes.md	19	Pitfalls
 knowledge/Improved_Navigation_UI_Notes.md	23	Design reference (Figma exports, saved 2026-11-13)
 knowledge/INDEX.md	1	Knowledge Index (load only what the task needs)
-knowledge/INDEX.md	35	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
-knowledge/INDEX.md	68	Reference, lookup tools and maintenance
-knowledge/INDEX.md	98	Locations
-knowledge/INDEX.md	102	GPT_Work references (shared, read-only for Claude Code)
-knowledge/INDEX.md	105	Always re-verify (never trust stored copies)
-knowledge/INDEX.md	108	Source labels used in this knowledge base
-knowledge/INDEX.md	111	Shared feature knowledge snapshots 2026 10 23
-knowledge/INDEX.md	122	360 Plus User Guide shared knowledge 2026 10 23
+knowledge/INDEX.md	36	Module notes (open the note first, then ONE case: `knowledge\tools\tc_lookup.ps1 <PREFIX>-AUTO-NNN`; or `kb_find.sh <kw>`)
+knowledge/INDEX.md	69	Reference, lookup tools and maintenance
+knowledge/INDEX.md	99	Locations
+knowledge/INDEX.md	103	GPT_Work references (shared, read-only for Claude Code)
+knowledge/INDEX.md	106	Always re-verify (never trust stored copies)
+knowledge/INDEX.md	109	Source labels used in this knowledge base
+knowledge/INDEX.md	112	Shared feature knowledge snapshots 2026 10 23
+knowledge/INDEX.md	123	360 Plus User Guide shared knowledge 2026 10 23
 knowledge/Interactive_Dashboards_UI_Notes.md	1	Interactive Dashboards — QA notes (story 160260 / PLUS-4884, R5.0)
 knowledge/Interactive_Dashboards_UI_Notes.md	5	Scope (current V5.0 — SOURCE)
 knowledge/Interactive_Dashboards_UI_Notes.md	11	Control rules (SOURCE)
@@ -1618,6 +1618,7 @@ knowledge/session-state/PROMPT_Codex_2026-11-23.md	1	Prompt to paste into Codex 
 knowledge/session-state/QA_REMOTION_VIDEO_2026-12-08.md	1	360 Plus QA · bản thử React + Remotion
 knowledge/session-state/QA_REMOTION_VIDEO_2026-12-08.md	28	2026-12-08 · Chỉnh flow Project ChatGPT (đang thực hiện)
 knowledge/session-state/QA_REMOTION_VIDEO_2026-12-08.md	36	2026-12-09 · Shorts dọc theo style prompt (clip 1 test case xong bản nháp, clip 2 training làm sau)
+knowledge/session-state/QA_REMOTION_VIDEO_2026-12-16.md	1	Training wide preview — 2026-12-16
 knowledge/session-state/QA_RUNNER_CATALOG_2026-12-12.md	1	Checkpoint — QA Runner workbook catalog — 2026-12-12 ICT
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-12_B.md	1	QA Runner checkpoint B (2026-12-12, after commit "Archive Device Log hints"; extension tests 95/95)
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-12_B.md	4	Loop (per finished run)
@@ -1873,6 +1874,11 @@ knowledge/Video_Production_Playbook.md	222	17.3 Cách Claude dựng mockup cấp
 knowledge/Video_Production_Playbook.md	229	17.4 Luật bố cục ngang (cấp B) — thay cho vùng an toàn dọc
 knowledge/Video_Production_Playbook.md	237	17.5 Quy trình dựng clip ngang thật (khi Vu duyệt mockup)
 knowledge/Video_Production_Playbook.md	245	17.6 Việc đang mở (2026-12-16)
+knowledge/Video_Production_Playbook.md	251	18. Giao diện sản phẩm 360 Plus trong video (Vu 2026-12-16)
+knowledge/Video_Production_Playbook.md	255	18.1 Ảnh tham chiếu (xem bằng công cụ xem ảnh trước khi vẽ màn mới)
+knowledge/Video_Production_Playbook.md	267	18.2 Quy tắc style sản phẩm (rút từ ảnh; sửa trong `P` của `p360.tsx`, không ghi cứng trong cảnh)
+knowledge/Video_Production_Playbook.md	274	18.3 Kit có sẵn (`src/kit/p360.tsx`) và cách dùng
+knowledge/Video_Production_Playbook.md	282	18.4 Việc còn mở
 knowledge/Visual_Design_Policy.md	1	Visual comparison policy (Figma vs UI)
 knowledge/Visual_Design_Policy.md	5	Verdicts
 knowledge/Visual_Design_Policy.md	11	How to report

@@ -247,3 +247,37 @@ Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920
 - **Tiếp tục Training từ chat mới hoặc chat cũ:** dùng bản chuyển ngữ 24 mục `Workspace/qa-shorts/src/clips/training/wide/script.en.json`. Bản mẫu lấy hai mục đầu, dùng Edge TTS tiếng Anh Mỹ `en-US-AvaMultilingualNeural` ở +10%, không áp lexicon tiếng Việt. Script `scripts/training-wide-preview.py` tạo giọng, đo audio để sinh timing theo khung và xuất SRT. Bố cục 1920×1080 gồm thẻ người học và panel minh họa trình duyệt trải ngang, giữ nền, màu, chuyển động và nhạc theo kit Remotion.
 - Khi gửi vòng duyệt tiếp theo: xuất phiên bản mới, giải mã MP4, đếm khung hình, kiểm audio, đối chiếu phụ đề với timing và xem khung trích từ MP4. Bản hiện tại đã kiểm 6 khung hình và so sóng âm tại 5 mốc. Phát âm và nhạc nền còn chờ nghe.
 - Vu chưa duyệt bản `wide-mock.mp4` riêng của `testcase` và chưa quyết cách dựng ngang cho clip đó. `broadcast-verification` dùng root riêng `src/broadcast-video.tsx` và chưa có bản wide.
+
+## 18. Giao diện sản phẩm 360 Plus trong video (Vu 2026-12-16)
+
+**Luật:** khi video có hình ảnh/nhân vật/màn hình của sản phẩm 360 Plus (Devices, Home, Alert Center, Map, Reports, chi tiết thiết bị...), KHÔNG vẽ giao diện tự chế (thẻ chữ chung, laptop hộp xám) mà dựng lại đúng **style workspace 360 Plus WEB** bằng kit `Workspace\qa-shorts\src\kit\p360.tsx`. Mọi thứ khác (hook, phụ đề, nền, chuyển động, giọng) giữ y style video. Giao diện vẫn là **minh họa dựng bằng code**: gắn chip "Minh họa" hoặc nói rõ; không bịa số/tên thiết bị/ID ngoài kịch bản (số như 1943, 78 trong kit là từ ảnh mẫu: thay bằng số của kịch bản).
+
+### 18.1 Ảnh tham chiếu (xem bằng công cụ xem ảnh trước khi vẽ màn mới)
+Vu đưa 7 ảnh chụp workspace thật (cửa sổ desktop ≈1913×900). Ảnh có tên tài khoản/dữ liệu thật nên **không đưa vào git**: bản sao chỉ nằm cục bộ ở `Workspace\qa-shorts\reference\p360\` (đã gitignore) trên máy của Vu; thiếu thì xin Vu gửi lại.
+| File | Màn |
+|---|---|
+| `1-devices-list.png` | Manage > Devices: 7 thẻ thống kê, ô tìm kiếm, nút + xanh, bảng thiết bị (Active/Archived) |
+| (sign-in, không lưu) | Sign in: ô Username/Password, nút Sign In xanh, "Forgot Password?"; không bao giờ nhập tài khoản/mật khẩu trong video hay code, vẽ form giả (chấm đen) |
+| `3-home.png` | Home: banner xanh "What's New", Snapshot, Recently Visited, Recent Project Plural |
+| `4-action-alerts.png` | Alert Center > Action Alerts: thẻ trạng thái (Unassigned đỏ, Assigned cam, Reviews vàng, Resolved xanh), bảng |
+| `5-map.webp` | Map: bản đồ, thanh công cụ vẽ bên trái, Control Panel + Filter bên phải |
+| `6-reports-history.png` | Reports & Analytics > History: List/Map/Split, bộ lọc bên phải, bản đồ nhiệt + bảng |
+| `7-device-detail.png` | Manage > Devices > thiết bị (Overview): tab, thẻ tốc độ/pin/quyền (On/Off), Device Map, Latest Collects |
+
+### 18.2 Quy tắc style sản phẩm (rút từ ảnh; sửa trong `P` của `p360.tsx`, không ghi cứng trong cảnh)
+- **Font Roboto** (khác font video Be Vietnam Pro): chỉ BÊN TRONG màn sản phẩm (`productFont`); hook/phụ đề/thẻ video vẫn Be Vietnam Pro.
+- **Bố cục chuẩn:** thanh trên trắng (logo "360° Plus", ô "Search or run a command…" có phím Ctrl K, đồng hồ UTC-5 EST, chuông/tin nhắn có huy hiệu đỏ, avatar) + hàng shortcut (chữ 17 px, mục đang mở màu xanh) → **rail trái 86 px** (icon + nhãn 14 px: Home, Project Plural, Alert Center, Collects, Dashboards, Map, Reports, Manage; Settings dưới đáy; mục chọn nền xanh nhạt `#E4ECFB`, chữ/icon xanh, vạch xanh bên phải) → **menu cấp 2 281 px** nền `#F0F3FA` (tiêu đề 24 px, nhóm IN HOA xám 14 px bold, mục 17 px, mục chọn nền xanh nhạt) → vùng nội dung nền `#F4F6FB` với hàng breadcrumb + nút Filter bên phải.
+- **Thẻ:** nền trắng, bo 12, bóng rất nhẹ, không viền (thẻ đang chọn: viền xanh nhạt `#9DBCF2`, nền `#EEF4FF`, nhãn xanh). **Thẻ thống kê:** số lớn 54 px bold xanh `#1F6FEB`, nhãn 23 px bold đen, ô icon tròn xanh nhạt góc phải. **Banner:** gradient xanh đậm `#2457E6→#1B3FBF`, chữ trắng.
+- **Pill trạng thái:** chữ trắng bold, bo 7: Active/Resolved xanh lá `#1FB155`, Archived xanh dương `#1E6FF2`, Unassigned đỏ `#E5453A`, Assigned/Reviews cam `#F5A524`; chip xám đậm cho Unresponsive/Wi-Fi/Static; công tắc On/Off dạng viên xám.
+- **Bảng:** hàng 54 px, đường kẻ `#E3E7EF`, tiêu đề cột xám 17 px, checkbox vuông 22 px, ba chấm cuối hàng. **FAB** tròn xanh dấu + cạnh ô tìm kiếm. Chữ xanh `#1F6FEB` = số, link, mục chọn; chữ đen `#1F2937`; phụ `#6B7280`.
+
+### 18.3 Kit có sẵn (`src/kit/p360.tsx`) và cách dùng
+- `ProductWindow` (khung đầy đủ), `StatCard`, `Pill`, `Fab`, `DataTable` (hàng vào lần lượt bằng `snap`, có `highlight`), `Banner`, `PIcon`, hằng `P` (màu), `P_W`×`P_H` = 1913×900.
+- Màn dựng sẵn: `DevicesScreen` (ảnh 1), `DeviceDetailScreen` (ảnh 7). Màn còn lại (Home, Action Alerts, Map, History) CHƯA dựng: thêm vào cùng file hoặc `src/kit/p360-screens.tsx`, đối chiếu ảnh, dùng lại các thành phần trên.
+- Đặt vào cảnh bằng `<ProductScale width={W} x y>`. **Cảnh ngang 1920×1080**: rộng ≈1500–1600 px. **Cảnh dọc 1080×1920**: cửa sổ chỉ rộng 800 → chữ quá nhỏ; phóng bằng `Lift`/zoom vào vùng đang nói (thẻ thống kê, một hàng bảng) hoặc cắt khung bằng `overflow:hidden` + `translate`; không để cả cửa sổ nhỏ xíu.
+- Ví dụ chạy được: `src/ProductMock.tsx`, composition `product-mock` (5 s, 1920×1080); xem ảnh: `npx remotion still src/index.ts product-mock out/pm.png --frame=120`.
+- Chỉ nêu tính năng/nhãn có trong ảnh mẫu hoặc kịch bản; màn mới ngoài ảnh: xin Vu ảnh chụp, không đoán.
+- Chuyển động trong màn sản phẩm: `snap` (thẻ trượt lên 16 px), hàng bảng lần lượt (trễ 3 khung/hàng), hàng đang nói `highlight`; con trỏ (`kit/Pointer`) khi mô tả thao tác bấm, tọa độ tính theo vị trí `ProductScale`.
+
+### 18.4 Việc còn mở
+- Màn Home, Action Alerts, Map, History chưa dựng; icon là nét đơn giản ước lượng; màu/cỡ ước lượng từ ảnh, chưa đo pixel. Chưa đưa kit vào clip thật nào (chỉ `product-mock`); Vu duyệt mockup trước.
