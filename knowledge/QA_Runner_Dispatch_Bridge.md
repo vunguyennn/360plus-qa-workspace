@@ -1,6 +1,6 @@
 # QA Runner dispatch bridge (Claude / Codex / agy share this file)
 
-Purpose: whichever agent is the coordinator (Claude, or Codex / agy when Claude's usage runs out) dispatches QA Runner work the same way. Written 2026-12-16 from the live session. Rule sources: `.claude/rules/codex-helpers.md`, `agy-helpers.md`, `one-tab-per-profile.md`, `probe-fullscreen.md`, `test-data-safety.md`; standing handoff `knowledge/session-state/QA_RUNNER_RESUME.md`; latest `knowledge/session-state/QA_RUNNER_CHECKPOINT_*` (newest letter wins).
+Purpose: whichever agent is the coordinator (Claude, or Codex / agy when Claude's usage runs out) dispatches QA Runner work the same way. Written 2026-12-16 from the live session. Rule sources: `.claude/rules/codex-helpers.md`, `agy-helpers.md`, `one-tab-per-profile.md`, `probe-fullscreen.md`, `test-data-safety.md`; standing handoff `knowledge/session-state/QA_RUNNER_RESUME.md`; current `knowledge/session-state/qa_runner_queue.json`.
 
 Reply to Vu in Vietnamese, short, result first, counts and paths. Never print or write credentials; never type passwords (Vu signs in).
 
@@ -10,7 +10,7 @@ Reply to Vu in Vietnamese, short, result first, counts and paths. Never print or
 - A helper never pushes, runs git, posts, touches ADO, sends, or edits the repo. Only the coordinator copies results back.
 
 ## 1. Start of a session (do in order)
-1. `ls -t F:/Claude/knowledge/session-state | head`; read the newest `QA_RUNNER_CHECKPOINT_*.md` and `QA_RUNNER_RESUME.md` (this file is the how-to; those are the state).
+1. Read `QA_RUNNER_RESUME.md` and `qa_runner_queue.json`. An empty queue starts a fresh dispatch from local inventories. Use checkpoints for current queue entries only and preserve older checkpoints as historical records.
 2. `list_sessions` (Claude only) so two coordinators never run at once. Others: check `ls /f/Claude_codex_work/*/*/run.log /f/Claude_agy_work/*/run.log` for runs without a `run end` line.
 3. Check which helper Chrome windows are up: ports 9231 a1, 9232 agy, 9233 a2, 9234 a3, 9235 a4, 9236 a5.
    `curl -s -m 2 http://127.0.0.1:<port>/json | grep -o '"url": "[^"]*"'`
@@ -19,7 +19,7 @@ Reply to Vu in Vietnamese, short, result first, counts and paths. Never print or
      - `Start-Process "C:\Program Files\Google\Chrome\Application\chrome.exe" -ArgumentList "--remote-debugging-port=<p>","--remote-allow-origins=*","--user-data-dir=<profile>","--no-first-run","https://qaweb360plus.360awareqa.com/"`; wait about 35-60 s.
    - URL `/initial-landing` or `/oauth` after 60 s = not signed in: ask Vu to sign in that port, wait for him. A page on `/aware/...` = signed in. Never sign in yourself.
    - The launcher scripts also run `chrome_one_tab.mjs` (one tab) and the maximize script. Never close the last tab (Chrome quits).
-4. Codex CLI health (cheap, only if the last checkpoint says it was blocked): write a brief "Write hello.txt containing ok" in `F:/Claude_codex_work/a3/smoke-<n>/`, run `CODEX_AGENT=a3 bash knowledge/tools/codex-run.sh luna <dir> <dir>/brief.md <dir>/run.log`. It worked on 2026-12-16 (it failed on 2026-12-15 with a package-identity error). Do not retry a failed launch unless a condition changed; use a new run suffix.
+4. Codex CLI health (cheap, only if the current queue says it was blocked): write a brief "Write hello.txt containing ok" in `F:/Claude_codex_work/a3/smoke-<n>/`, run `CODEX_AGENT=a3 bash knowledge/tools/codex-run.sh luna <dir> <dir>/brief.md <dir>/run.log`. It worked on 2026-12-16 (it failed on 2026-12-15 with a package-identity error). Do not retry a failed launch unless a condition changed; use a new run suffix.
 
 ## 2. Job types
 - P0 inventory (offline): `bash knowledge/tools/runner_inventory.sh <a1..a5> <label> <Workbook.xlsx>...` builds an inventory of a workbook in `F:/Claude_codex_work/<agent>/<label>-P0`. Existing inventories: `F:/Claude_codex_work/_inv/inventory_<Workbook>.md` (reuse them; section 4 is the deduplicated GUIDE-CANDIDATE worklist).
@@ -49,8 +49,8 @@ EOB
 Workdir must be under `F:/Claude_agy_work` or `F:/Claude_codex_work` (else exit 66). Exit 75 = slot busy. Never put secrets, `Account\`, `Backup\`, `F:\360Plus_QA_Knowledge`, `F:\Test Case Knowledge`, ADO content or test-case wording in a brief. A launcher that the managed approval review blocks (sharing internal QA material with an external model) = record it as a blocker and do the work yourself; do not retry.
 
 ## 4. Choosing what to assign (default order)
-1. Unhandled finished outputs and pending P2 from the checkpoint.
-2. The next P1 workbook in the checkpoint "Resume" section (as of AH: Dashboard Non-Interactive steps 041-045 fixture/sort prerequisites, Alert Center New Rule > Alert wizard, Interactive Dashboards controls, All Dashboard fixtures). Most other workbooks already have several P1 passes: `ls -d /f/Claude_codex_work/*/*-P1 /f/Claude_agy_work/*-P1`.
+1. Unhandled finished outputs and pending P2 from the current queue.
+2. Choose distinct P1 workbooks from local inventories for an empty queue. Otherwise use the next eligible workbooks in the current queue.
 3. One workbook per helper, one distinct scratch directory per run, one Chrome port per helper.
 4. Codex a1..a5 take Chrome P1 on their own port (a1 9231, a2 9233, a3 9234, a4 9235, a5 9236); agy takes Chrome only on 9232 (one agy Chrome lane). The second agy slot works offline. Default split: Codex holds Chrome, agy offline; swap only if Codex is out of quota.
 
@@ -74,7 +74,7 @@ Workdir must be under `F:/Claude_agy_work` or `F:/Claude_codex_work` (else exit 
 
 ## 8. If Claude is out of usage: how Codex or agy take over as coordinator
 - Vu starts the Codex or agy chat and says: `Đọc F:\Claude\knowledge\QA_Runner_Dispatch_Bridge.md rồi làm tiếp điều phối QA Runner, giao việc cho 3 Codex và 2 agy.` (adjust counts).
-- The coordinator reads: this file, `QA_RUNNER_RESUME.md`, the newest `QA_RUNNER_CHECKPOINT_*`. Then sections 1, 4, 3/2, 5.
+- The coordinator reads: this file, `QA_RUNNER_RESUME.md`, and `qa_runner_queue.json`. Then sections 1, 4, 3/2, 5.
 - A Codex/agy coordinator cannot start itself as a helper through the same slot lock: if it is Codex a-N, use the other agent ids for helpers; if it is agy, use the other agy slot plus Codex. Helpers still obey the limits above (medium only, scratch folders, no git for helpers). The coordinator itself may run git for the merge/commit/push step since it is the session Vu authorized.
 - Where a rule says "Claude re-checks", the coordinator does that re-check.
 

@@ -10,7 +10,7 @@ Story/Task, QA URL, build, requirement sources reviewed, bug IDs + state + time 
 
 ## Resume procedure
 
-For 360 Plus Runner, apply the [standing handoff](QA_RUNNER_RESUME.md) before resuming the latest Runner checkpoint.
+For 360 Plus Runner, apply the [standing handoff](QA_RUNNER_RESUME.md) and use the current Runner queue to determine whether to start fresh or resume.
 1. Read the newest checkpoint for the task.
 2. Re-verify only volatile items: Chrome connectivity (tabs_context), bug states for formal tests/retests if older than ~1 day, and before filing, build (Avatar > About), that synthetic records still exist.
    UI probes (including Runner P1) resume directly in QA without an ADO preflight, even if a historical checkpoint lists ADO as a blocker.
