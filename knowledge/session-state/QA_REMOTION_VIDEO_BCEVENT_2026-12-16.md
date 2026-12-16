@@ -1,6 +1,6 @@
 # Broadcast Event wide mockup — 2026-12-16
 
-The 15-second variant uses composition `bcevent-wide-preview-15s-en` and `script.15s.en.json`. It retains the US English Ava voice and uses a smaller floating form crop next to the animated QA checklist. Run `scripts/bcevent-wide-preview.py --15s` from the project with the Codex runtime Python. Delivery files use the stem `Reports/360Plus_QA_BroadcastEvent_Ava_Wide_15s_Preview_v1`.
+The 15-second variant uses composition `bcevent-wide-preview-15s-en` and `script.15s.en.json`. Version 2 follows playbook §18.1 with an animated QA checklist, floating illustration card, and result badges in the Testcase/Training style. It retains the four US English Ava voice clips and their subtitle timing. Run `scripts/bcevent-wide-preview.py --15s` from the project with the Codex runtime Python. Version 2 delivery files use the stem `Reports/360Plus_QA_BroadcastEvent_Ava_Wide_15s_Preview_v2`.
 
 - Composition `bcevent-wide-preview-en` in `Workspace/qa-shorts/src/clips/bcevent/wide` covers Schedule for Later, the 14:30 and 13:30 examples against 14:00, the past-time validation message, and Save as Draft with an empty schedule. The Alert Center shell uses the product kit. The form and QA notes are drawn illustrations.
 - The four-line English script is `script.en.json` in the composition folder. From `Workspace/qa-shorts`, run `scripts/bcevent-wide-preview.py` with the Codex runtime Python to create Edge TTS audio (`en-US-AvaMultilingualNeural`, +10%), frame timings and the SRT.

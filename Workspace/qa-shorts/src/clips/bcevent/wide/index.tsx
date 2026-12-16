@@ -3,8 +3,9 @@ import { AbsoluteFill, Composition, useCurrentFrame } from 'remotion';
 import { snap } from '../../../anim';
 import { fontFamily } from '../../../font';
 import { LH, LW } from '../../../Landscape';
-import { Backdrop } from '../../../kit/Fx';
-import { P, PIcon, ProductCrop, ProductScale, ProductWindow } from '../../../kit/p360';
+import { Backdrop, Sparkles } from '../../../kit/Fx';
+import { Card, Chip, IcCheck, IcDoc, IcList, IcQuestion, IconBox, Txt } from '../../../kit/ui';
+import { P, PIcon, ProductScale, ProductWindow } from '../../../kit/p360';
 import { VoiceTrack } from '../../../kit/VoiceTrack';
 import { FPS, hookGrad, theme } from '../../../theme';
 import script from './script.en.json';
@@ -146,28 +147,41 @@ const BroadcastWidePreview: React.FC<{ short?: boolean }> = ({ short }) => {
               return <div key={check.title} style={{
                 display: 'flex', alignItems: 'center', gap: 20, marginBottom: 14, opacity: reveal,
                 transform: `translateX(${(1 - reveal) * -28}px)`,
-                color: active ? P.blueDeep : P.ink, fontWeight: 800, fontSize: 42,
+                color: active ? theme.primary : theme.ink, fontWeight: 800, fontSize: 42,
               }}>
-                <div style={{ padding: 16, display: 'flex', borderRadius: 18, background: active ? P.blueSoft : P.card }}>
-                  <PIcon name={check.icon} size={34} color={active ? P.blueDeep : P.sub} />
-                </div>{check.title}
+                <IconBox size={63} tone={active ? 'grad' : 'soft'}>
+                  <IcList size={32} color={active ? '#fff' : theme.primary} />
+                </IconBox>{check.title}
               </div>;
             })}
             <div style={{ width: 600, height: 8, borderRadius: 9, background: theme.line, marginTop: 25 }}>
-              <div style={{ width: `${frame / (copy.durationInFrames - 1) * 100}%`, height: 8, borderRadius: 9, background: P.blue }} />
+              <div style={{ width: `${frame / (copy.durationInFrames - 1) * 100}%`, height: 8, borderRadius: 9, background: theme.primary }} />
             </div>
           </div>
-          <div style={{ position: 'absolute', top: 292, left: 1000, opacity: enter,
+          <div style={{ position: 'absolute', top: 285, left: 915, width: 810, opacity: enter,
             transform: `translateY(${Math.sin(frame / 14) * 7 + (1 - enter) * 30}px) rotate(-2deg)` }}>
-            <ProductCrop region={{ x: 390, y: 169, w: 1120, h: 655 }} width={720}>
-              <BroadcastEventWindow phase={phase} progress={progress} />
-            </ProductCrop>
+            <Card style={{ padding: 42, minHeight: 412 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+                <IconBox size={84}><IcDoc size={46} /></IconBox>
+                <Txt size={52} weight={800}>Broadcast Event</Txt>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 26, marginTop: 48,
+                opacity: progress, transform: `translateY(${(1 - progress) * 22}px) scale(${0.94 + 0.06 * progress})` }}>
+                <IconBox size={88} tone={phase === 2 ? 'warn' : phase === 1 ? 'ok' : 'soft'}>
+                  {phase === 2 ? <IcQuestion color={theme.warn} size={46} /> : phase === 1
+                    ? <IcCheck color={theme.ok} size={46} /> : <IcList color={theme.primary} size={46} />}
+                </IconBox>
+                <Txt size={phase === 1 || phase === 2 ? 93 : 56} weight={800}>{checks[phase].title}</Txt>
+              </div>
+              {(phase === 1 || phase === 2) && <Txt size={30} color={theme.sub} style={{ marginTop: 18 }}>Reference time · 14:00</Txt>}
+              <Chip text="Illustration" size={23} style={{ position: 'absolute', bottom: 28, right: 36 }} />
+            </Card>
           </div>
           <div style={{
-            position: 'absolute', top: 746, left: 1000, padding: '14px 25px', borderRadius: 16,
-            background: P.card, color: phase === 2 ? P.red : P.blueDeep, fontSize: 30, fontWeight: 800,
-            opacity: progress, transform: `translateY(${(1 - progress) * 15}px)`,
-          }}>{checks[phase].detail} · Illustration</div>
+            position: 'absolute', top: 738, left: 958,
+            opacity: progress, transform: `translateY(${(1 - progress) * 24}px) rotate(2deg)`,
+          }}><Chip text={checks[phase].detail} size={37} tone={phase === 2 ? 'warn' : phase === 1 ? 'ok' : 'soft'} /></div>
+          {phase === 1 && <Sparkles x={1650} y={612} from={cue.start + 10} />}
         </>
       ) : <AbsoluteFill style={{ opacity: enter, transform: `translateY(${(1 - enter) * 18}px)` }}>
         <ProductScale width={productWidth} x={(LW - productWidth) / 2} y={154}>
