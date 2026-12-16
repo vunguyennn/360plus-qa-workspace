@@ -1,0 +1,200 @@
+# Video Production Playbook — dựng video 360 Plus QA bằng Remotion (cầu nối Claude · Codex · agy)
+
+Viết 2026-12-16 theo đúng cách Claude đã dựng các clip `smartphone`, `bcevent`, `bcflow`, `testcase`, `training`. Cả 3 agent đọc file này rồi làm theo từng bước; không cần hỏi lại Claude. Đọc kèm (chỉ khi cần chi tiết): `Workspace\qa-shorts\HANDOFF.md` (nhật ký + sai sót từng clip), `Workspace\qa-shorts\STYLE_PROMPT.md` (luật thiết kế).
+
+> Vu (chủ) chỉ định: khi hết usage Claude, Vu mở Codex hoặc agy làm **agent chính** cho việc video và giao làm 100% như Claude. Khi đó họ làm thẳng trong `F:\Claude\Workspace\qa-shorts` (không phải scratch của chế độ helper). Giới hạn của chế độ "helper do Claude giao" (rule `codex-helpers`, `agy-helpers`) giữ nguyên; ngoại lệ này chỉ áp cho việc dựng video trong thư mục này. Quy tắc commit: xem mục 12.
+
+---
+
+## 0. Bản đồ nhanh
+
+| Thứ | Đường dẫn |
+|---|---|
+| Project Remotion | `F:\Claude\Workspace\qa-shorts` (mọi lệnh `node`/`npx` chạy từ đây) |
+| ffmpeg | `F:\Claude\Workspace\thu_video_deps\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe` |
+| Python (cho edge_tts) | `F:\AI-Workspace\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`, `PYTHONPATH=F:\Claude\Workspace\thu_video_deps` (script tự đặt) |
+| Node | v24 (đã có), `node_modules` đã cài; lỗi thiếu thì `npm install` |
+| Mỗi clip | `src/clips/<clip>/` (nguồn) + `public/<clip>/` (audio) + `out/` (render, gitignored) |
+| Bản giao | `F:\Claude\Reports\` (MP4 không commit) |
+| Checkpoint | `F:\Claude\knowledge\session-state\QA_REMOTION_VIDEO_*.md` |
+
+Thông số cố định: 1080×1920, 30 fps, H.264 `--crf=18`, nền sáng, giọng Việt, phụ đề ngắn trên đầu.
+
+Hai khuôn dựng:
+- **Khuôn dài V6** (smartphone/bcevent/bcflow, 10–17 phút, nhiều cảnh, mỗi cảnh chia "beat" theo câu): dùng cho mọi video mới từ 12/11. **Mặc định dùng khuôn này.**
+- **Khuôn ngắn** (testcase/training, 1–3 phút, tờ kịch bản `script.json` phẳng): xem mục 14.
+
+## 1. Sáu bước tổng thể (vòng đời một video)
+
+1. **Hỏi/chốt đầu vào** (mục 2) → 2. **Viết kịch bản `source.md` + `storyboard.json`** (mục 3) → 3. **Tách cảnh `v6-prep`** → 4. **Giọng đọc** (mục 5) → 5. **Vẽ hình theo beat + đăng ký composition** (mục 6) → 6. **Xem tờ khung, sửa** (mục 7) → 7. **Nhạc/âm hiệu** (mục 8) → 8. **Render** (mục 9) → 9. **Kiểm trước khi giao** (mục 10) → 10. **Giao + commit + checkpoint** (mục 11–12).
+
+Quy tắc xuyên suốt: không bịa số/kết quả/tên tính năng (mọi giao diện là minh họa dựng bằng code, nói rõ là minh họa); không nghe được âm thanh thì nói thẳng "chưa nghe" (agent chỉ kiểm bằng số đo và ảnh); không giao file chưa kiểm đồng bộ.
+
+## 2. Đầu vào phải chốt trước khi dựng
+- **Người xem và nền tảng.** QA mới chỉ test **WEB** (laptop/trình duyệt), không phải điện thoại. Mọi màn hình vẽ là cửa sổ laptop/web (sai lầm đã gặp: bản đầu vẽ điện thoại).
+- **Nguồn kịch bản**: file Markdown do Vu đưa (VD `broadcast-event-testcase-script.md`). Giữ nguyên chữ lời dẫn đã duyệt; chỉ sửa khi Vu bảo hoặc khi sai thuật ngữ (mục 3 quy tắc gọi tên).
+- **Giọng**: Edge `vi-VN-HoaiMyNeural` +10% (miễn phí, mặc định) hoặc ElevenLabs "Tram" (Vu đã chọn cho bản giao mới nhất; tốn credit 1/ký tự; cần Vu đăng nhập, không bao giờ nhập mật khẩu hộ).
+- **Tên clip**: chữ thường không dấu (VD `bcflow`). Sao chép khuôn từ clip gần nhất (`src/clips/bcflow`), đổi tên.
+- Hook (chữ ≤ 7 từ, hiện 60 khung đầu, không đọc) và màu: bộ mặc định `theme.ts`, không tự đặt màu mới.
+
+## 3. Viết kịch bản: `source.md` + `storyboard.json`
+
+### 3.1 `src/clips/<clip>/source.md` — parser (`scripts/v6-prep.mjs`) đọc thế này
+Tách file theo **dòng trống**. Mỗi đoạn (paragraph):
+- `# Phần N — Tên` → đặt số phần (part). Không sinh cảnh.
+- `## 03. Tên chương` hoặc `## Tên chương` → bắt đầu chương mới (`step` = `03`, `section` = tên). Không sinh cảnh.
+- `### Tuần N — …` → đặt tuần (dùng cho clip lộ trình). Không sinh cảnh.
+- Đoạn bắt đầu bằng `#`, `*` (ghi chú dựng hình `*Hình ảnh và nhịp dựng...*`, `*[Nghỉ 1 giây]*`) hoặc `**Lời dẫn**` → **bỏ qua**, không đọc.
+- Mọi đoạn còn lại = **một cảnh** (lời đọc). Tiền tố `> ` bị bỏ. Chỉ phần này được thu âm.
+- Câu tách theo `. ! ?` (dấu nháy đóng đi kèm câu). Câu dài hơn 92 ký tự được chia thành các cụm phụ đề (~84 ký tự, ưu tiên cắt sau `, : ;`).
+- Đoạn mở bằng `AI hỏi:` tự có nghỉ 3 giây (cảnh đọc prompt).
+- Số viết bằng chữ như cách đọc; viết thuật ngữ đúng chữ gốc (phiên âm xử lý ở lexicon, mục 4).
+
+**Quy tắc gọi tên (học từ sai sót, 2026-12-11):** lần nhắc đầu phải nói rõ nơi chứa: "project trong ChatGPT", "trang 360 Plus", "Azure DevOps", "Codex, công cụ AI trợ lý của team". Không dùng từ chung ("Project", "Dự án") một mình.
+
+### 3.2 `src/clips/<clip>/storyboard.json`
+```json
+{ "gapSentence": 0.5,
+  "pauses": { "5": 1.2, "12": 1.5 },
+  "scenes": [ ["Tiêu đề cảnh", "kind", "Tag 1", "Tag 2", "Tag 3"], ... ] }
+```
+- `scenes[i]` ứng với cảnh thứ i (theo thứ tự đoạn lời trong `source.md`); **số hàng phải bằng số cảnh**, lệch thì prep báo lỗi.
+- Phần tử: `[headline, kind, ...points]`. `headline` = chữ trong viên tròn phụ đề trên đỉnh (từ cuối được tô màu nhấn). `kind` = nhãn nội bộ (msg, flow, docs…). `points` = các thẻ chữ ngắn dưới hình, hiện lần lượt theo câu (ngắn hơn lời, giữ ý chính).
+- `pauses["i"]` = giây nghỉ thêm SAU cảnh i (0.3 mặc định cho cảnh đọc nhanh; 1.2–1.5 khi hình cần thời gian đọc). `gapSentence` = nghỉ giữa câu (0.4 mặc định; bản Tram dùng 0.5).
+
+### 3.3 Chạy tách cảnh
+```powershell
+cd F:\Claude\Workspace\qa-shorts
+node scripts/v6-prep.mjs --clip <clip>
+```
+Ghi `src/clips/<clip>/script.json` (voice, rate, voiceStart=56, scenes → sentences → caption chunks). In ra số cảnh/câu/ký tự. Mất số ký tự chính là chi phí credit ElevenLabs.
+
+## 4. Phiên âm (lexicon)
+- `src/lexicon.json` (dùng chung, đã chốt với Vu): test case→"tét cây", Spec Pack→"pếch pách", Project→"prồ chéch", Alert Center→"ờ lớt xen tờ", 360 Plus→"ba sáu mươi plớt", Automation→"âu tô mây sần", QA "kiu ây", BA "bi ây", AI "ây ai" (`cs: true` = phân biệt hoa/thường để "ba", "ai" tiếng Việt không bị đổi).
+- `src/clips/<clip>/lexicon-extra.json` riêng clip, dạng `{ "entries": [{ "k": "Codex", "v": "cô đếch", "cs": false }] }`. **File này PHẢI tồn tại** (v6-tts đọc không kiểm tra); không có phiên âm thì `{"entries":[]}`.
+- Phiên âm chỉ áp cho **Edge**. Giọng Tram dùng nguyên chữ gốc (không phiên âm).
+- Mọi phiên âm mới = CHƯA nghe kiểm; ghi vào báo cáo để Vu nghe. `scripts/pron-check.mjs` tạo `out/pronunciation-check.mp3` đọc từng thuật ngữ theo cách viết hiện tại (A) và cách viết khác (B) để Vu nghe chọn.
+
+## 5. Giọng đọc → `narration.wav` + `timing.json`
+
+Cả hai đường cho cùng kết quả: `public/<clip>/narration.wav` (mỗi câu đặt đúng vị trí), `src/clips/<clip>/timing.json` (`{fps, endStart, total, scenes[{start,speechEnd,end,sentences[{start,end,chunks}]}], chapters}`), `out/<clip>.srt`, `out/<clip>.chapters.txt`. Mọi hình bám `timing.json`, nên đổi giọng chỉ cần tạo lại timing, hình tự theo.
+
+Khoảng nghỉ cố định trong code: câu→câu `gapSentence`, cảnh→cảnh 0.7 s, chương→chương 1.3 s, + `pauses`. Giọng bắt đầu ở khung 56 (`voiceStart`); thẻ cuối 100 khung (`END`).
+
+### 5A. Edge TTS (nháp, miễn phí)
+```powershell
+node scripts/v6-tts.mjs --clip <clip> --workers 3
+```
+- Mỗi câu một mp3 `public/<clip>/s001.mp3…` (cache theo hash `voice|rate|text` trong `manifest.json`, câu đổi chữ mới tạo lại). Edge hay giới hạn tốc độ: tự thử lại 8 lần, `--workers` 2–3. Chạy lại là tiếp tục.
+- `--build`: dựng lại timing/wav từ mp3 đã có, không gọi mạng. `--trust-existing`: nhận mp3 cũ chưa có manifest.
+- Cần Python của Codex runtime (đường dẫn ở mục 0); không dùng `edge-tts.exe` (launcher hỏng).
+
+### 5B. ElevenLabs "Tram" (bản giao mới nhất)
+Tạo mp3 từng câu rồi dựng timeline:
+1. Vu đăng nhập ElevenLabs trong Chrome; đặt giọng Tram; **không** nhập mật khẩu hộ, không in key. Kiểm credit trước (khoảng 1 credit/ký tự, hết giữa chừng thì chờ Vu nạp). Cài đặt phải giống nhau cho mọi câu (giao diện từng đổi, Similarity bị đặt lại 50%: ghi lại giá trị).
+2. Bật receiver cục bộ: `node scripts/tram-recv.mjs public/<clip>-tram` (nghe `127.0.0.1:8765`, nhận `PUT /s001.mp3` lưu vào thư mục). Trang ElevenLabs tạo audio rồi trang gửi blob lên receiver (làm qua công cụ trình duyệt của agent; cách thao tác UI thay đổi theo bản giao diện, hãy xem lại màn hình).
+3. Đủ `s001..sNNN.mp3` (đúng số câu của script.json, thứ tự đúng) thì:
+```powershell
+node scripts/v6-tram-build.mjs --clip <clip>            # thêm --dry để thử, ghi vào out/<clip>-dry
+node scripts/bcflow-sync-verify.mjs --clip <clip>        # kiểm đồng bộ (a-d)
+```
+`v6-tram-build` báo thiếu file nào thì dừng. Sau khi nạp credit mà giọng đổi đặc tính giữa chừng: ghi "chưa nghe chỗ nối" (đã gặp ở s083/s084 của bcflow).
+
+### 5C. Đồng bộ phụ đề (bắt buộc)
+`bcflow-sync-verify.mjs` kiểm: (a) mọi cue SRT = khoảng câu tính độc lập từ độ dài mp3; (b) wav có năng lượng tiếng ở đầu ≥15 câu và im ở khoảng nghỉ cảnh; (c) độ dài wav = `timing.total/30` (±1 khung); (d) ghép các cụm phụ đề = chữ câu. Phải đạt cả bốn.
+
+## 6. Dựng hình (Remotion)
+
+### 6.1 Cấu trúc một clip V6 (copy từ `src/clips/bcflow`)
+```
+src/clips/<clip>/
+  source.md storyboard.json script.json timing.json lexicon-extra.json   (dữ liệu)
+  data.ts      đọc script+timing → SC[] (mỗi cảnh: start, t0, end, speechEnd, sentences, chunks, points), HOOK, HOOK_UNTIL, appear(), sceneAt()
+  Beats.tsx    BEATS[cảnh][beat] = [chỉ số câu bắt đầu beat, hàm vẽ ({t,u,pz}) => SVG, offset khung?]
+  Scenes.tsx   Hero (vẽ beat hiện tại), Tags (thẻ points dưới hình, top 1270, rộng 800), ChapterBar, Caption, Scenes
+  Flow.tsx / web.tsx ...  bộ vẽ SVG (laptop, cửa sổ web, chip, chain...) — dùng lại từ ../smartphone/web, ../bcevent/Bc, Bc2
+  index.tsx    composition: Backdrop + Scenes + Hook + Sub (viên phụ đề) + EndCard + Voice (âm thanh)
+```
+- Thêm clip mới vào `src/Root.tsx`: import `XxxClip, XXX_FRAMES, XXX_SHEET, XXX_BEATS`; thêm `<Composition id="<clip>" .../>`, `<clip>-sheet` và vòng `<clip>-hero-N` (mẫu: bcflow, cuối file). Id composition = tên clip.
+- Beat: cảnh có k câu thì chia thành các beat, mỗi beat đổi hình đúng lúc một câu bắt đầu (`BeatDef = [sentenceIdx, draw, frameOffset?]`; beat 0 luôn bắt đầu ở `t0`). Hàm vẽ nhận `t` (khung kể từ đầu beat), `u` (0→1 trong beat), `pz` (0→1 trong khoảng nghỉ cuối cảnh có pause). Mỗi **nhóm câu** cần một hình riêng (không để một hình cả cảnh).
+- Vùng an toàn x 140–940, y 170–1630, tâm 540; hình hero bắt đầu ở y≈630 (`Y0`), thẻ tag y 1270, phụ đề đỉnh top 190. Chữ tối thiểu ≈24 px.
+- Hook ở khung 0: `HOOK` trong `data.ts` (dạng `"dòng 1|dòng 2 có *từ nhấn*"`), `HOOK_UNTIL = 60`. Khung 0 không được trống; cảnh 0 có `t0 = 0`.
+- Dùng đúng `theme.ts`/`anim.ts`: `snap` cho gần như mọi thứ, `pop` chỉ logo và nút, `Lift` ≤ 1–3 lần/clip, thẻ cuối `EndCard`. Đừng truyền `transform` vào `In` (ghi đè hiệu ứng); đặt transform ở phần tử con. Không emoji (render ra ô trống).
+- Font Google qua `@remotion/google-fonts`: **cần mạng lúc render**; mất mạng làm hỏng một đoạn, chạy lại.
+- Ghi file có ký tự `\` hoặc regex bằng công cụ ghi file; tránh `node -e`/heredoc dài chứa `\`.
+
+### 6.2 Quy trình viết hình
+Với mỗi cảnh trong storyboard: (1) đọc câu lời, (2) chọn vật chính (cửa sổ web, chuỗi bước, chat, bảng test case, thẻ trạng thái…) từ bộ vẽ có sẵn hoặc viết thêm vào `Flow.tsx`, (3) khai beats, (4) `npx tsc --noEmit` sạch, (5) xem tờ hero (mục 7). Bảng dữ liệu/ID/số trong hình là minh họa của script (VD 120/114/6, ID 1058); không thêm số ngoài script.
+
+## 7. Xem tờ khung TRƯỚC khi render đầy đủ (render đầy đủ mất 30–40 phút)
+```powershell
+npx tsc --noEmit
+npx remotion still src/index.ts <clip>-hero-0 out/<clip>-hero-0.png     # 18 beat / tờ, N = 0..ceil(beats/18)-1
+npx remotion still src/index.ts <clip>-sheet out/<clip>-sheet.png         # ~16–20 khung tiêu biểu cả clip
+npx remotion still src/index.ts <clip> out/x.png --frame=N                # một khung cỡ thật 1080x1920
+```
+Mở từng ảnh bằng công cụ xem ảnh của agent và soát: chữ tràn/rớt dòng lẻ, thẻ đè nhau, phụ đề che nội dung, khối lệch tâm 540 quá 10 px, nội dung ngoài vùng an toàn, khung trống, số sai so với script. Với cảnh dày chữ chụp thêm full-scale (chọn khung giữa câu, không phải khung đang mờ chuyển cảnh). Sửa → chụp lại → mới đi tiếp. Hero chưa chụp lại sau lần sửa cuối thì ghi "chưa kiểm lại".
+
+## 8. Nhạc và âm hiệu
+- Nhạc tự tạo bằng code (không giấy phép): `node scripts/make-music.mjs` → `public/music.mp3` (118 bpm, C trưởng, 76 s, lặp bằng `loop`; video dài hơn thì tăng `SECONDS` trong script rồi chạy lại). `public/music.*` bị gitignore, tạo lại khi thiếu.
+- SFX: `node scripts/make-sfx.mjs` → `public/sfx/{pop,click,swipe,chime,ding}.mp3`. "swipe" thay tiếng "xẹt" cũ (Vu không thích tiếng xẹt).
+- Trộn trong `index.tsx` (`Voice`): nhạc `volume = 0.7 × (1 − 0.72 × talk) × fade` (hạ khi có lời, dốc 6 khung, tắt dần 24 khung cuối); narration.wav nguyên; SFX: chime ở cảnh đầu chương (0.4), swipe ở cảnh khác (0.28), pop mỗi thẻ tag hiện (0.2). Mục tiêu tổng ≈ −18.8 dB.
+
+## 9. Render (chạy nền, lâu)
+```powershell
+node scripts/v6-render.mjs --clip <clip>                 # chunk 2400 khung, --concurrency 6
+```
+- Render từng đoạn `out/<clip>/part-NN.mp4` (bỏ qua đoạn đã có → **chạy lại được sau lỗi**), render audio `audio.aac`, nối `picture.mp4`, ghép tiếng + chương → `out/<clip>-shorts.mp4` (riêng smartphone: `out/smartphone-v6-shorts.mp4`).
+- **Sau mọi lần sửa script/giọng/timing: XÓA** `out/<clip>/audio.aac`, `out/<clip>/picture.mp4`, các `out/<clip>/part-*.mp4` bị ảnh hưởng và file `*-shorts.mp4` cuối trước khi render. Script chỉ dựng audio khi `audio.aac` chưa có, nên để sót là video ghép tiếng CŨ (đã gây lệch ~10 s ở bản smartphone v2). Chỉ đổi tiếng mà hình không đổi: giữ `part-*.mp4`, xóa `audio.aac`, chạy `--audio-only` rồi chạy lại không cờ để ghép.
+- Chỉ đổi một đoạn hình: xóa part tương ứng (khung `a..b` = `i*2400 .. +2399`).
+- Lệnh dài >2 phút phải chạy nền; đừng chờ bằng sleep dài.
+
+## 10. Kiểm trước khi giao (bắt buộc, ghi kết quả thật)
+Đặt `FF` là đường dẫn ffmpeg (mục 0) và `V` là file MP4.
+1. Giải mã đủ: `& $FF -v error -xerror -i $V -f null -` (không in gì = đạt).
+2. Thời lượng, 1080×1920, 30 fps, có 1 luồng video + 1 luồng audio, có chương: `& $FF -hide_banner -i $V` (đọc Duration/Stream). Thời lượng ≈ `timing.total/30`.
+3. Âm lượng ≈ −18.8 dB: `& $FF -i $V -af volumedetect -vn -f null -`.
+4. Đồng bộ: chạy `bcflow-sync-verify.mjs` (đường Tram) hoặc so sóng âm MP4 với `public/<clip>/narration.wav` ở ≥5 mốc rải đều (kỳ vọng lệch cố định ~40 ms) và xem khung hình + phụ đề ở một mốc cuối video.
+5. Khung mẫu: trích 6–10 khung rải đều từ chính MP4 (`-ss <giây> -frames:v 1`) và xem (không chỉ xem tờ khung).
+6. Thumbnail từ chính MP4: `& $FF -ss 1.5 -i $V -frames:v 1 -q:v 2 thumb.jpg` (1080×1920, <2 MB, chữ hook đã đứng yên).
+7. Ghi rõ **chưa kiểm**: không nghe được âm thanh (cách đọc, nhạc, âm hiệu thuộc Vu), chưa xem video chạy liền từ đầu đến cuối, phiên âm mới chưa nghe, giọng đổi giữa chừng, hero chưa render lại.
+
+## 11. Giao file
+- Copy MP4 + `out/<clip>.srt` + thumbnail sang `F:\Claude\Reports\` với **hậu tố phiên bản mới** (`..._v3`, `..._v4`; tên cũ có thể đang mở trong trình phát → "Device or resource busy"). `ls` sau khi copy để chắc file có mặt và kích thước khớp; xóa bản lệch đã giao nhầm. Không ghi đè bản Vu đang xem.
+- Tên mẫu: `360Plus_QA_<ChủĐề>_<Giọng>.mp4` (Giọng: `Tram` | `EdgeTTS`).
+- Báo cáo cuối (tiếng Việt, ngắn, kết quả trước): đường dẫn MP4/SRT/thumbnail, thời lượng, số câu/cảnh, kết quả kiểm 1–6 (số thật), commit, danh sách **chưa kiểm** (mục 10.7).
+
+## 12. Commit, checkpoint, đẩy việc
+- Commit + push sau MỖI batch xong (quy tắc `COMMIT.md` toàn cục của Vu): chỉ `git add` file nguồn của batch (`src/clips/<clip>`, `public/<clip>*` nếu nhỏ và chưa ignore, `scripts/`, `src/Root.tsx`, `package.json`, `HANDOFF.md`, playbook). **Không** commit MP4, `out/`, `public/music.*`, node_modules, thông tin đăng nhập. Không `git add -A` (repo luôn có thay đổi khác của người khác). Không force-push/amend/bỏ hook. Push lỗi thì dừng và báo.
+- Nếu agent chạy ở chế độ helper do Claude giao thì KHÔNG chạy git (Claude commit); khi Vu mở agent làm chính thì agent commit theo trên.
+- Cuối mỗi batch lớn, cập nhật `HANDOFF.md` (mục clip: lệnh, kết quả, chưa kiểm) và ghi checkpoint `knowledge/session-state/QA_REMOTION_VIDEO_<ngày>.md` (trạng thái, file đã giao, việc kế tiếp). Chat dài thì gợi ý mở chat mới (rule `new-chat-reminder`).
+
+## 13. Sai sót đã gặp — đừng lặp lại
+1. Giọng lệch phụ đề do audio cũ còn cache (mục 9). Luôn xóa audio/picture/final rồi render; kiểm đồng bộ trước khi giao.
+2. Thuật ngữ gây hiểu nhầm ("Project 360 Plus QA Academy" thực ra là project trong ChatGPT). Gọi tên đủ nơi chứa ở lần đầu.
+3. Vẽ sai nền tảng (điện thoại thay vì web) và 1 hình/cảnh. Hỏi nền tảng; dùng beat.
+4. `cp` đè file đang mở. Dùng hậu tố phiên bản.
+5. Chữ lệch/chồng trong Chain, Stairs, Pair2, Road, bóng thoại hẹp; ô status, sơ đồ trạng thái, thẻ Playwright, tiêu đề chương, nhấp nháy thẻ (bcflow): luôn xem tờ hero sau khi sửa layout; chữ tối thiểu 24 px; tính chiều cao thẻ theo số dòng (chữ 40–46 px ≈ 26–30 ký tự/dòng trong thẻ rộng 800).
+6. Phụ đề: tối đa 2 dòng, ≈26 ký tự/dòng, không dấu phẩy ngay sau từ nhấn.
+7. Mất mạng khi render (font Google) → một đoạn hỏng: chạy lại lệnh render.
+8. Credit ElevenLabs hết giữa chừng; giao diện thay đổi sau nạp. Kiểm credit trước, ghi cài đặt, nghe chỗ nối.
+9. Không có `lexicon-extra.json` → `v6-tts` báo lỗi. Luôn tạo.
+10. Agent không nghe được audio: không được khẳng định "giọng/nhạc ổn".
+
+## 14. Khuôn ngắn (testcase / training, 1–3 phút)
+`src/clips/<clip>/script.json` phẳng: `{ "voice":"vi-VN-HoaiMyNeural","rate":"+10%","voiceStart":56,"hook":"dòng1|dòng *nhấn*","hookUntil":60,"sentences":[{"role":"dẫn","say":"…","sub":"dòng1|*từ nhấn* dòng2","gap":0.4}] }`.
+Lệnh: `node scripts/tts.mjs <clip>` (tạo `public/<clip>/s01.mp3…` + `timing.json`; phiên âm lấy từ `lexicon.json`), dựng `Scenes.tsx` theo `sc(n).start/end`, đăng ký `<clip>` + `<clip>-sheet` trong Root, `npx remotion still ... <clip>-sheet`, `npx remotion render src/index.ts <clip> out/<clip>.mp4 --codec=h264 --crf=18`. Chi tiết từng bước và luật bố cục: `Workspace\qa-shorts\CODEX_PROMPT.md` + `STYLE_PROMPT.md`. Hiện chưa có clip ngắn nào cần dựng mới; nếu Vu yêu cầu thì làm theo hai file này.
+
+## 15. Ghi chú riêng từng agent
+- **Cả ba**: đọc playbook này một lần, rồi `HANDOFF.md` mục clip gần nhất; không đọc lại toàn bộ repo. Đọc ảnh bằng công cụ xem ảnh; nếu agent không xem được ảnh thì ghi "chưa kiểm hình" thay vì đoán.
+- **Claude**: dùng skill `qa-remotion-video` (tóm tắt ngắn) + playbook này; xem ảnh bằng Read; Chrome qua Claude in Chrome cho ElevenLabs.
+- **Codex**: lệnh trên là PowerShell/Node chạy từ `F:\Claude\Workspace\qa-shorts`; render dài chạy nền; ghi file có `\` bằng công cụ ghi file. Ở chế độ helper, theo `knowledge\Codex_Playbook.md` (chỉ việc cơ học).
+- **agy**: như Codex; ở chế độ helper chỉ trên bản sao (rule `agy-helpers`). Không dùng Chrome của người khác; ElevenLabs (cần Vu đăng nhập) để Claude/Vu làm hoặc chuyển Edge.
+- Việc không cơ học (chọn concept hình, đổi lời, chọn phiên âm, quyết định giao) luôn hỏi Vu khi không chắc; việc rẻ thì chọn mặc định hợp lý và nói rõ giả định.
+
+## 16. Prompt mẫu giao cho Codex/agy (dán nguyên)
+```text
+Bạn làm việc trong F:\Claude\Workspace\qa-shorts. Đọc F:\Claude\knowledge\Video_Production_Playbook.md (một lần), rồi dựng video <clip> theo đúng playbook từ mục 3 đến 11, dùng khuôn V6 và giọng <Edge|Tram>. Nguồn kịch bản: <đường dẫn source.md>. Hook: "<...>". Giữ nguyên lời đã duyệt. Không bịa số, không tự đổi màu, không commit MP4/out. Chạy kiểm mục 10 bằng số thật; nói rõ phần chưa kiểm (không nghe được âm thanh, phiên âm mới). Commit + push chỉ file nguồn (mục 12). Báo cáo tiếng Việt, kết quả trước.
+```
+
+Liên quan: `Workspace\qa-shorts\HANDOFF.md`, `STYLE_PROMPT.md`, `CODEX_PROMPT.md`, skill `qa-remotion-video`, rule `codex-helpers`, `agy-helpers`, `one-tab-per-profile` (khi dùng Chrome helper).

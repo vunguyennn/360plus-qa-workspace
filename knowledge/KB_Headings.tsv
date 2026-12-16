@@ -199,110 +199,110 @@ knowledge/antigravity/FULL_PROMPT_BUNDLE.md	316	RULE FILE: new-chat-reminder.md
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	318	Rule — New-chat reminder (always on)
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	341	RULE FILE: qa-core.md
 knowledge/antigravity/FULL_PROMPT_BUNDLE.md	343	Rule — QA Core (always on)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	358	Verification gates (added 2026-10-29, CS-010, CS-012)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	364	RULE FILE: settings-probe-restore.md
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	366	Rule — Settings probe: record, Save, verify, restore, re-read (always on)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	381	RULE FILE: specpack-findings-vs-knowledge.md
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	383	Rule — Spec Pack findings vs knowledge (always on)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	399	RULE FILE: tc-option-combinations.md
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	401	Rule — Option-combination coverage when writing test cases (always on)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	417	RULE FILE: test-data-safety.md
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	419	Rule — Test Data Safety
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	424	Mandatory
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	431	Prohibited
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	436	Templates add recipients (added 2026-10-29, CS-011)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	441	RULE FILE: token-optimization.md
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	443	Rule — Token Optimization (always on)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	458	RULE FILE: ui-filter-chips.md
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	460	Rule — Filter chips (summary; always on)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	467	3. SKILLS (load the matching one before acting)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	470	SKILL: ado-sync  (.agent\skills\ado-sync\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	477	ADO sync without MCP (the browser tool (Antigravity browser, see rule 00-antigravity-tool-mapping), read-only REST)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	481	Preconditions (once per session)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	487	A. Normal batch (newest changed/new items)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	493	B. BACKFILL batch (only when the user asks)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	498	C. Knowledge (after a run of batches)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	504	D. Digest and review (F:\Claude)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	507	Pitfalls (seen 2026-11-10)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	518	SKILL: qa-ado-old-ticket-lookup  (.agent\skills\qa-ado-old-ticket-lookup\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	525	Old ADO ticket lookup (token-cheap)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	542	SKILL: qa-azure-bug-filing  (.agent\skills\qa-azure-bug-filing\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	549	QA Azure DevOps Bug Filing
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	553	Create
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	559	Evidence upload (verified technique)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	564	Annotate evidence (user rule 2026-11-20, before every upload)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	567	Verify (mandatory)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	572	Fast technique (2026-10-29)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	578	SKILL: qa-broadcast-e2e  (.agent\skills\qa-broadcast-e2e\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	585	QA Broadcast E2E
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	600	Additions (2026-10-29)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	610	SKILL: qa-bug-triage  (.agent\skills\qa-bug-triage\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	617	QA Bug Triage (read-only)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	623	Mode A - match failures/candidates to existing bugs
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	634	Mode B - review a story's / feature's bug list
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	640	Mode C - audit bugs we filed against the rules
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	644	Always
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	651	SKILL: qa-build-smoke  (.agent\skills\qa-build-smoke\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	658	QA Build Smoke
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	674	SKILL: qa-chrome-troubleshooting  (.agent\skills\qa-chrome-troubleshooting\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	681	QA Browser Troubleshooting (Antigravity)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	694	SKILL: qa-export-verify  (.agent\skills\qa-export-verify\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	701	QA Export Verify
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	718	SKILL: qa-kb-review  (.agent\skills\qa-kb-review\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	725	QA Knowledge Review (ADO digest refresh)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	743	SKILL: qa-report-generator  (.agent\skills\qa-report-generator\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	750	QA Report Generator
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	754	Steps
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	762	results.json schema
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	780	SKILL: qa-resolved-bug-retest  (.agent\skills\qa-resolved-bug-retest\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	787	QA Resolved Bug Retest
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	801	SKILL: qa-role-permission-probe  (.agent\skills\qa-role-permission-probe\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	808	QA Role / Permission Probe
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	825	SKILL: qa-specpack-author  (.agent\skills\qa-specpack-author\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	832	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	837	Non-negotiables
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	849	Steps
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	869	Pitfalls
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	882	SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	889	QA Story Regression
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	893	Procedure
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	909	SKILL: qa-task-acceptance  (.agent\skills\qa-task-acceptance\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	916	QA Task Acceptance
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	926	SKILL: qa-testcase-author  (.agent\skills\qa-testcase-author\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	933	QA Test-case Author (write -> question -> probe -> revise)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	941	Phase 0 - Intake (tokens: read once)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	946	Phase 1 - Author (new suite)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	955	Phase 2 - Open Questions
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	964	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	977	Phase 4 - Revise and re-validate
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	986	Phase 5 - Close
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	996	Reference runs
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1000	Option-combination matrix (added 2026-11-20, CS-019)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1007	SKILL: qa-testcase-review  (.agent\skills\qa-testcase-review\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1014	QA Test-case Review (coverage + real CRUD + clear Expected Results)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1019	Phase 0 - Intake (read once, cheap)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1028	Phase 1 - Impacted areas (every surface has cases)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1037	Phase 2 - CRUD is real (Save, not Cancel)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1056	Phase 3 - Expected Results are clear
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1065	Phase 4 - Other completeness checks
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1075	Phase 5 - Report
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1086	Reply (Vietnamese, result first)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1089	Pitfalls
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1097	SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1104	QA Test Case Run
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1120	SKILL: qa-ui-layout-probe  (.agent\skills\qa-ui-layout-probe\SKILL.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1127	QA UI Layout Probe
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1149	4. WORKFLOWS
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1152	WORKFLOW: /preflight
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1158	Workflow /preflight ("chạy preflight")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1168	WORKFLOW: /preflight-brief
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1174	Workflow /preflight-brief ("chạy preflight_brief")
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1179	WORKFLOW: /qa-testcase-writer
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1185	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1206	5. DECISIONS (knowledge\Decisions.md)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1208	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1238	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
-knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1240	Case Study Index
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	359	Verification gates (added 2026-10-29, CS-010, CS-012)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	365	RULE FILE: settings-probe-restore.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	367	Rule — Settings probe: record, Save, verify, restore, re-read (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	382	RULE FILE: specpack-findings-vs-knowledge.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	384	Rule — Spec Pack findings vs knowledge (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	400	RULE FILE: tc-option-combinations.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	402	Rule — Option-combination coverage when writing test cases (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	418	RULE FILE: test-data-safety.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	420	Rule — Test Data Safety
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	425	Mandatory
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	432	Prohibited
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	437	Templates add recipients (added 2026-10-29, CS-011)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	442	RULE FILE: token-optimization.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	444	Rule — Token Optimization (always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	459	RULE FILE: ui-filter-chips.md
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	461	Rule — Filter chips (summary; always on)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	468	3. SKILLS (load the matching one before acting)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	471	SKILL: ado-sync  (.agent\skills\ado-sync\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	478	ADO sync without MCP (the browser tool (Antigravity browser, see rule 00-antigravity-tool-mapping), read-only REST)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	482	Preconditions (once per session)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	488	A. Normal batch (newest changed/new items)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	494	B. BACKFILL batch (only when the user asks)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	499	C. Knowledge (after a run of batches)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	505	D. Digest and review (F:\Claude)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	508	Pitfalls (seen 2026-11-10)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	519	SKILL: qa-ado-old-ticket-lookup  (.agent\skills\qa-ado-old-ticket-lookup\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	526	Old ADO ticket lookup (token-cheap)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	543	SKILL: qa-azure-bug-filing  (.agent\skills\qa-azure-bug-filing\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	550	QA Azure DevOps Bug Filing
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	554	Create
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	560	Evidence upload (verified technique)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	565	Annotate evidence (user rule 2026-11-20, before every upload)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	568	Verify (mandatory)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	573	Fast technique (2026-10-29)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	579	SKILL: qa-broadcast-e2e  (.agent\skills\qa-broadcast-e2e\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	586	QA Broadcast E2E
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	601	Additions (2026-10-29)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	611	SKILL: qa-bug-triage  (.agent\skills\qa-bug-triage\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	618	QA Bug Triage (read-only)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	624	Mode A - match failures/candidates to existing bugs
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	635	Mode B - review a story's / feature's bug list
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	641	Mode C - audit bugs we filed against the rules
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	645	Always
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	652	SKILL: qa-build-smoke  (.agent\skills\qa-build-smoke\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	659	QA Build Smoke
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	675	SKILL: qa-chrome-troubleshooting  (.agent\skills\qa-chrome-troubleshooting\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	682	QA Browser Troubleshooting (Antigravity)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	695	SKILL: qa-export-verify  (.agent\skills\qa-export-verify\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	702	QA Export Verify
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	719	SKILL: qa-kb-review  (.agent\skills\qa-kb-review\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	726	QA Knowledge Review (ADO digest refresh)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	744	SKILL: qa-report-generator  (.agent\skills\qa-report-generator\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	751	QA Report Generator
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	755	Steps
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	763	results.json schema
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	781	SKILL: qa-resolved-bug-retest  (.agent\skills\qa-resolved-bug-retest\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	788	QA Resolved Bug Retest
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	802	SKILL: qa-role-permission-probe  (.agent\skills\qa-role-permission-probe\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	809	QA Role / Permission Probe
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	826	SKILL: qa-specpack-author  (.agent\skills\qa-specpack-author\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	833	QA Spec Pack Author (ADO + UI probe + CRUD + impacted areas)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	838	Non-negotiables
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	850	Steps
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	870	Pitfalls
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	883	SKILL: qa-story-regression  (.agent\skills\qa-story-regression\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	890	QA Story Regression
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	894	Procedure
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	910	SKILL: qa-task-acceptance  (.agent\skills\qa-task-acceptance\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	917	QA Task Acceptance
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	927	SKILL: qa-testcase-author  (.agent\skills\qa-testcase-author\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	934	QA Test-case Author (write -> question -> probe -> revise)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	942	Phase 0 - Intake (tokens: read once)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	947	Phase 1 - Author (new suite)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	956	Phase 2 - Open Questions
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	965	Phase 3 - Probe the UI for OPEN questions (only when the user asks to test or "lấy answer")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	978	Phase 4 - Revise and re-validate
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	987	Phase 5 - Close
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	997	Reference runs
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1001	Option-combination matrix (added 2026-11-20, CS-019)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1008	SKILL: qa-testcase-review  (.agent\skills\qa-testcase-review\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1015	QA Test-case Review (coverage + real CRUD + clear Expected Results)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1020	Phase 0 - Intake (read once, cheap)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1029	Phase 1 - Impacted areas (every surface has cases)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1038	Phase 2 - CRUD is real (Save, not Cancel)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1057	Phase 3 - Expected Results are clear
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1066	Phase 4 - Other completeness checks
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1076	Phase 5 - Report
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1087	Reply (Vietnamese, result first)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1090	Pitfalls
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1098	SKILL: qa-testcase-run  (.agent\skills\qa-testcase-run\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1105	QA Test Case Run
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1121	SKILL: qa-ui-layout-probe  (.agent\skills\qa-ui-layout-probe\SKILL.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1128	QA UI Layout Probe
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1150	4. WORKFLOWS
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1153	WORKFLOW: /preflight
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1159	Workflow /preflight ("chạy preflight")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1169	WORKFLOW: /preflight-brief
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1175	Workflow /preflight-brief ("chạy preflight_brief")
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1180	WORKFLOW: /qa-testcase-writer
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1186	Workflow /qa-testcase-writer (replaces the Claude Code subagent of the same name)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1207	5. DECISIONS (knowledge\Decisions.md)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1209	Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1239	6. CASE STUDY INDEX (knowledge\case-studies\INDEX.md; full files on demand)
+knowledge/antigravity/FULL_PROMPT_BUNDLE.md	1241	Case Study Index
 knowledge/antigravity/overrides/rules/agy-helpers.md	1	Rule — agy helper (Claude Code only)
 knowledge/antigravity/overrides/rules/browser-execution.md	1	Rule — Browser Execution
 knowledge/antigravity/overrides/rules/browser-execution.md	6	Mandatory
@@ -1167,6 +1167,19 @@ knowledge/Push_To_Talk_UI_Notes.md	12	Tester notes (unverified)
 knowledge/Push_To_Talk_UI_Notes.md	16	Bug state, VERIFIED-ADO 2026-11-13 (web only)
 knowledge/Push_To_Talk_UI_Notes.md	20	Pitfalls
 knowledge/Push_To_Talk_UI_Notes.md	24	Design reference (Figma exports, saved 2026-11-13)
+knowledge/QA_Runner_Dispatch_Bridge.md	1	QA Runner dispatch bridge (Claude / Codex / agy share this file)
+knowledge/QA_Runner_Dispatch_Bridge.md	7	0. Roles
+knowledge/QA_Runner_Dispatch_Bridge.md	12	1. Start of a session (do in order)
+knowledge/QA_Runner_Dispatch_Bridge.md	24	2. Job types
+knowledge/QA_Runner_Dispatch_Bridge.md	37	3. How to launch a custom offline helper job (exact pattern)
+knowledge/QA_Runner_Dispatch_Bridge.md	43	Brief (<helper>, offline, copies only)
+knowledge/QA_Runner_Dispatch_Bridge.md	47	Codex: ( CODEX_AGENT=<a1..a5> bash knowledge/tools/codex-run.sh <luna|terra> $d $d/brief.md $d/run.log >/dev/null 2>&1 & )
+knowledge/QA_Runner_Dispatch_Bridge.md	51	4. Choosing what to assign (default order)
+knowledge/QA_Runner_Dispatch_Bridge.md	57	5. Monitoring and reporting (Vietnamese, every delegated batch)
+knowledge/QA_Runner_Dispatch_Bridge.md	63	6. Merging a P2 result (coordinator only)
+knowledge/QA_Runner_Dispatch_Bridge.md	70	7. Checkpoint and commit
+knowledge/QA_Runner_Dispatch_Bridge.md	75	8. If Claude is out of usage: how Codex or agy take over as coordinator
+knowledge/QA_Runner_Dispatch_Bridge.md	81	9. Hard rules (copy of the safety limits)
 knowledge/Quality_Report.md	3	Created / verified
 knowledge/Quality_Report.md	8	Checks
 knowledge/Quality_Report.md	19	Limitations / source gaps
@@ -1655,6 +1668,76 @@ knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	5	Merged and pushed
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	9	Results waiting to be processed (read findings.md / report.md; >=5 PROBED without hint -> P2)
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	18	Lessons this chat
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_O.md	26	Ideas not yet done
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_P.md	1	QA Runner checkpoint P (2026-12-14 ~13:40; last commit 60fcc08; extension tests 325/325)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_P.md	4	Merged and pushed this chat
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_P.md	8	Result dirs (all processed)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_P.md	11	State of the environment
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_P.md	17	Lessons this chat
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_P.md	21	Ideas not yet done
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_Q.md	1	QA Runner checkpoint Q (2026-12-14 ~14:30; last commit before this file fb94c29; extension tests 325/325, unchanged)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_Q.md	4	This chat (no code merged)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_Q.md	10	Environment
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_Q.md	13	Lesson
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_Q.md	16	Next action (Vu to decide)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_R.md	1	QA Runner checkpoint R (2026-12-14 ~14:55; last code commit a36a772 + rule commit cbd6243; extension tests unchanged 325/325)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_R.md	4	This chat (no code merged)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_R.md	10	Environment
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_R.md	13	Next action (Vu to decide)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_R.md	16	Addendum: pin review (Vu: "Rà test ghim")
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_S.md	1	QA Runner checkpoint S (2026-12-14 ~16:20; last commit see git log; extension tests 350/350)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_S.md	4	Merged and pushed this chat (all full-screen probes, 6 agents: 2 Sonnet, 2 Codex, 2 agy)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_S.md	8	Lessons
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_S.md	14	Environment
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_S.md	17	Not done (next, if Vu wants)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_T.md	1	QA Runner checkpoint T (2026-12-14 ~22:35; extension tests 357/357)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_T.md	4	Results
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_T.md	11	Lessons
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_T.md	16	Environment
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-14_T.md	19	Next (if Vu wants)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AA.md	1	QA Runner checkpoint AA (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AA.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AA.md	13	Resume verification
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AB.md	1	QA Runner checkpoint AB (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AB.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AB.md	15	Resume verification
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AB.md	21	Claude Runner handoff
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AC.md	1	QA Runner checkpoint AC (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AC.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AC.md	15	Next
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AD.md	1	QA Runner checkpoint AD (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AD.md	5	Dispatch
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AE.md	1	QA Runner checkpoint AE (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AE.md	5	Results
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AE.md	13	Resume
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AF.md	1	QA Runner checkpoint AF (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AF.md	5	Agent results
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AF.md	11	Next
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AG.md	1	QA Runner checkpoint AG (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AG.md	5	Agent status
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AG.md	11	Improved Navigation live checks
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AG.md	25	All Dashboard Non-Interactive P1
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_AH.md	1	QA Runner checkpoint AH (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md	1	QA Runner checkpoint U (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md	5	Agent completions
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_U.md	14	Next
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_V.md	1	QA Runner checkpoint V (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_V.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_W.md	1	QA Runner checkpoint W (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_W.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_W.md	13	Batch results
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_W.md	20	Next
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_X.md	1	QA Runner checkpoint X (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_X.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_X.md	18	Next
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Y.md	1	QA Runner checkpoint Y (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Y.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Y.md	18	Live observations
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Y.md	25	Next
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Z.md	1	QA Runner checkpoint Z (2026-12-15)
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Z.md	5	Agent activity
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Z.md	15	Next actions
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_FRESH.md	1	QA Runner fresh dispatch, 2026-12-16
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_IDENTITY_FIX.md	1	QA Runner Codex CLI recovery, 2026-12-16
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	1	Handoff — QA Runner Guided Steps (Rules + Manage Devices) — 2026-12-12 15:20 ICT
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	5	State
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	10	Verified live (Chrome, build 5.1.0.1294)
@@ -1676,6 +1759,8 @@ knowledge/session-state/QA_RUNNER_MASTER_PLAN.md	38	Definition of done per workb
 knowledge/session-state/QA_RUNNER_MASTER_PLAN.md	41	Known issues and decisions already made
 knowledge/session-state/QA_RUNNER_MASTER_PLAN.md	49	How to resume (new chat)
 knowledge/session-state/QA_RUNNER_MASTER_PLAN.md	55	Multi-Codex mode (3-4 Codex accounts in parallel; Vu 2026-12-12)
+knowledge/session-state/QA_RUNNER_RESUME.md	1	360 Plus Runner standing handoff
+knowledge/session-state/QA_RUNNER_RUN_REQ_11_2026-12-14.md	1	QA Runner RUN-REQ-11 checkpoint (2026-12-14)
 knowledge/session-state/QA_RUNNER_SHARED_RULES_2026-12-12.md	1	Checkpoint — Shared Guided Steps for Rules Note Submitted — 2026-12-12 ICT
 knowledge/session-state/QA_RUNNER_SHARED_RULES_2026-12-12.md	9	Continuation 14:40 ICT — live check and split commits
 knowledge/session-state/QA_RUNNER_SHARED_RULES_2026-12-12.md	17	Continuation 15:05 ICT — catalog, helper lane, probe of remaining targets
@@ -1684,6 +1769,7 @@ knowledge/session-state/QA_RUNNER_SHARED_RULES_2026-12-12.md	60	Next coverage an
 knowledge/session-state/QA_RUNNER_SHARED_RULES_2026-12-12.md	77	Helper probe 2026-12-12 15:20-15:30 ICT (Codex port 9231, agy port 9232, dedicated Chrome profiles; OBSERVED-BY-HELPER, Claude re-check pending)
 knowledge/session-state/QA_RUNNER_SHARED_RULES_2026-12-12.md	78	Probe results 2026-12-12 (helper-observed, Claude re-check pending)
 knowledge/session-state/QA_RUNNER_SHARED_RULES_2026-12-12.md	129	Discrepancies with `shared_rules.md`
+knowledge/session-state/README.md	1	Session Checkpoints (long QA tasks)
 knowledge/session-state/README.md	5	When to write (milestones only)
 knowledge/session-state/README.md	8	What to store (no secrets, no screenshots, no credentials/tokens/response links)
 knowledge/session-state/README.md	11	Resume procedure
@@ -1754,6 +1840,32 @@ knowledge/UTC_Offset_Display_Locations.md	14	Places that show the offset + name 
 knowledge/UTC_Offset_Display_Locations.md	29	Seen without offset (plain date/time)
 knowledge/UTC_Offset_Display_Locations.md	32	Not determined (no data or not opened)
 knowledge/UTC_Offset_Display_Locations.md	35	Offset vs Chrome IANA data (candidate defect, not filed)
+knowledge/Video_Production_Playbook.md	1	Video Production Playbook — dựng video 360 Plus QA bằng Remotion (cầu nối Claude · Codex · agy)
+knowledge/Video_Production_Playbook.md	9	0. Bản đồ nhanh
+knowledge/Video_Production_Playbook.md	27	1. Sáu bước tổng thể (vòng đời một video)
+knowledge/Video_Production_Playbook.md	33	2. Đầu vào phải chốt trước khi dựng
+knowledge/Video_Production_Playbook.md	40	3. Viết kịch bản: `source.md` + `storyboard.json`
+knowledge/Video_Production_Playbook.md	42	3.1 `src/clips/<clip>/source.md` — parser (`scripts/v6-prep.mjs`) đọc thế này
+knowledge/Video_Production_Playbook.md	55	3.2 `src/clips/<clip>/storyboard.json`
+knowledge/Video_Production_Playbook.md	65	3.3 Chạy tách cảnh
+knowledge/Video_Production_Playbook.md	72	4. Phiên âm (lexicon)
+knowledge/Video_Production_Playbook.md	78	5. Giọng đọc → `narration.wav` + `timing.json`
+knowledge/Video_Production_Playbook.md	84	5A. Edge TTS (nháp, miễn phí)
+knowledge/Video_Production_Playbook.md	92	5B. ElevenLabs "Tram" (bản giao mới nhất)
+knowledge/Video_Production_Playbook.md	103	5C. Đồng bộ phụ đề (bắt buộc)
+knowledge/Video_Production_Playbook.md	106	6. Dựng hình (Remotion)
+knowledge/Video_Production_Playbook.md	108	6.1 Cấu trúc một clip V6 (copy từ `src/clips/bcflow`)
+knowledge/Video_Production_Playbook.md	126	6.2 Quy trình viết hình
+knowledge/Video_Production_Playbook.md	129	7. Xem tờ khung TRƯỚC khi render đầy đủ (render đầy đủ mất 30–40 phút)
+knowledge/Video_Production_Playbook.md	138	8. Nhạc và âm hiệu
+knowledge/Video_Production_Playbook.md	143	9. Render (chạy nền, lâu)
+knowledge/Video_Production_Playbook.md	152	10. Kiểm trước khi giao (bắt buộc, ghi kết quả thật)
+knowledge/Video_Production_Playbook.md	162	11. Giao file
+knowledge/Video_Production_Playbook.md	167	12. Commit, checkpoint, đẩy việc
+knowledge/Video_Production_Playbook.md	172	13. Sai sót đã gặp — đừng lặp lại
+knowledge/Video_Production_Playbook.md	184	14. Khuôn ngắn (testcase / training, 1–3 phút)
+knowledge/Video_Production_Playbook.md	188	15. Ghi chú riêng từng agent
+knowledge/Video_Production_Playbook.md	195	16. Prompt mẫu giao cho Codex/agy (dán nguyên)
 knowledge/Visual_Design_Policy.md	1	Visual comparison policy (Figma vs UI)
 knowledge/Visual_Design_Policy.md	5	Verdicts
 knowledge/Visual_Design_Policy.md	11	How to report
@@ -2673,6 +2785,12 @@ Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	85	6. Missing cases
 Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	101	7. Open questions created by the review (team, not BA)
 Reports/SpecPacks/GPT/V3.5/ALSET/ALSET_TC_Review_20261201.md	108	8. Applied in Rev3 (2026-12-01)
 Reports/SpecPacks/GPT/V3.5/BTPL/BTPL_Round7_Open_Questions.md	1	TC-BTPL Round 7 - Open Questions (2026-11-22)
+Reports/SpecPacks/GPT/V3.5/COLLECT-REMARKS/COLLECT-REMARKS_TC_Review_20261214.md	1	PLUS-6407 Collect Remarks test case review
+Reports/SpecPacks/GPT/V3.5/COLLECT-REMARKS/COLLECT-REMARKS_TC_Review_20261214.md	7	Impacted surfaces
+Reports/SpecPacks/GPT/V3.5/COLLECT-REMARKS/COLLECT-REMARKS_TC_Review_20261214.md	22	Collect note CRUD
+Reports/SpecPacks/GPT/V3.5/COLLECT-REMARKS/COLLECT-REMARKS_TC_Review_20261214.md	35	Findings
+Reports/SpecPacks/GPT/V3.5/COLLECT-REMARKS/COLLECT-REMARKS_TC_Review_20261214.md	49	Proposed coverage additions
+Reports/SpecPacks/GPT/V3.5/COLLECT-REMARKS/COLLECT-REMARKS_TC_Review_20261214.md	57	Open questions
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	1	Answers Round 3 — Open Questions Devices Settings (360 Plus only)
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	7	Tóm tắt
 Reports/SpecPacks/GPT/V3.5/DEVSET/Devices_Settings_Open_Questions_Answers_Round3_20261130.md	15	Bảng trả lời
@@ -3167,6 +3285,11 @@ Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	7	Bug 164176 (read li
 Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	20	Findings on the QA owner's edits
 Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	36	Open questions
 Reports/SpecPacks/RECIP_Claude/RECIP_TC_Review_20261203.md	40	Proposed next step
+Reports/SpecPacks/REXA_Claude/REXA_Open_Questions.md	1	Task 164266 / PLUS-6529 — Source index and open questions
+Reports/SpecPacks/REXA_Claude/REXA_Open_Questions.md	5	Source index
+Reports/SpecPacks/REXA_Claude/REXA_Open_Questions.md	18	Coverage groups
+Reports/SpecPacks/REXA_Claude/REXA_Open_Questions.md	42	Open questions for the execution baseline
+Reports/SpecPacks/REXA_Claude/REXA_Open_Questions.md	57	Execution preparation
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	1	Routes - defaults on a fresh project (probe 2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Defaults_Fresh_Project_Probe_2026-11-19.md	15	Review of all written suites for default values (2026-11-19, build 5.0.0.1183)
 Reports/SpecPacks/Routes_Open_Questions_Probe_2026-11-17.md	1	Routes open questions - UI probe 2026-11-17 (build 5.0.0.1152, QA, read/create only)
@@ -7189,15 +7312,15 @@ Workspace/qa-shorts/broadcast-event-testcase-script.md	97	06. AI Browser Control
 Workspace/qa-shorts/broadcast-event-testcase-script.md	133	07. Test Results & Evidence
 Workspace/qa-shorts/broadcast-event-testcase-script.md	145	08. Bug Reporting & QA Verification
 Workspace/qa-shorts/broadcast-event-testcase-script.md	161	09. Retest & Regression
-Workspace/qa-shorts/broadcast-event-testcase-script.md	177	10. Test Summary & Knowledge Update
-Workspace/qa-shorts/broadcast-event-testcase-script.md	189	Khép lại phần 1 — Chuyển sang cách viết test case
-Workspace/qa-shorts/broadcast-event-testcase-script.md	201	Phần 2 — Xây dựng test case Broadcast Event với AI
-Workspace/qa-shorts/broadcast-event-testcase-script.md	203	Mở đầu — QA đưa Spec Pack đã chốt vào ChatGPT
-Workspace/qa-shorts/broadcast-event-testcase-script.md	223	AI viết workbook trước
-Workspace/qa-shorts/broadcast-event-testcase-script.md	235	Trường hợp 1 — Tài liệu rõ, QA nhận workbook để dùng
-Workspace/qa-shorts/broadcast-event-testcase-script.md	251	Trường hợp 2 — AI trả workbook rồi hỏi về logic cần xác nhận
-Workspace/qa-shorts/broadcast-event-testcase-script.md	271	Team QA review lần cuối và bàn giao cho team Automation
-Workspace/qa-shorts/broadcast-event-testcase-script.md	283	Lời kết — Từ Spec Pack đến workbook
+Workspace/qa-shorts/broadcast-event-testcase-script.md	185	10. Test Summary & Knowledge Update
+Workspace/qa-shorts/broadcast-event-testcase-script.md	197	Khép lại phần 1 — Chuyển sang cách viết test case
+Workspace/qa-shorts/broadcast-event-testcase-script.md	209	Phần 2 — Xây dựng test case Broadcast Event với AI
+Workspace/qa-shorts/broadcast-event-testcase-script.md	211	Mở đầu — QA đưa Spec Pack đã chốt vào ChatGPT
+Workspace/qa-shorts/broadcast-event-testcase-script.md	231	AI viết workbook trước
+Workspace/qa-shorts/broadcast-event-testcase-script.md	243	Trường hợp 1 — Tài liệu rõ, QA nhận workbook để dùng
+Workspace/qa-shorts/broadcast-event-testcase-script.md	259	Trường hợp 2 — AI trả workbook rồi hỏi về logic cần xác nhận
+Workspace/qa-shorts/broadcast-event-testcase-script.md	279	Team QA review lần cuối và bàn giao cho team Automation
+Workspace/qa-shorts/broadcast-event-testcase-script.md	291	Lời kết — Từ Spec Pack đến workbook
 Workspace/qa-shorts/CODEX_PROMPT.md	1	Prompt cho Codex: dựng video ngắn 360 Plus bằng giọng Edge TTS
 Workspace/qa-shorts/CODEX_PROMPT.md	8	Yêu cầu của lần này
 Workspace/qa-shorts/CODEX_PROMPT.md	15	Đọc trước khi làm (mỗi file đọc một lần)
@@ -7223,6 +7346,8 @@ Workspace/qa-shorts/HANDOFF.md	138	Smartphone V6 · bản web/laptop, 155 hình 
 Workspace/qa-shorts/HANDOFF.md	145	Video Test Case và Broadcast Event liền mạch
 Workspace/qa-shorts/HANDOFF.md	152	Smartphone V6 · bản giao hiện tại và SAI SÓT CẦN TRÁNH (2026-12-11)
 Workspace/qa-shorts/HANDOFF.md	168	Clip `bcevent` — Xác minh build Broadcast Event + test case Make a Copy (2026-12-11)
+Workspace/qa-shorts/HANDOFF.md	175	bcflow — Broadcast Event: QA + Codex verify, then AI test-case (Edge TTS)
+Workspace/qa-shorts/HANDOFF.md	182	bcflow update 2026-12-14: layout fixes + giọng Tram ElevenLabs
 Workspace/qa-shorts/node_modules/@babel/code-frame/README.md	1	@babel/code-frame
 Workspace/qa-shorts/node_modules/@babel/code-frame/README.md	7	Install
 Workspace/qa-shorts/node_modules/@babel/compat-data/README.md	1	@babel/compat-data
@@ -10893,6 +11018,27 @@ Workspace/qa-shorts/src/clips/bcevent/source.md	163	Đối chiếu Spec Pack v�
 Workspace/qa-shorts/src/clips/bcevent/source.md	173	Làm rõ kỳ vọng với BA
 Workspace/qa-shorts/src/clips/bcevent/source.md	185	Hoàn thiện test case, bàn giao
 Workspace/qa-shorts/src/clips/bcevent/source.md	203	Từ yêu cầu đến bằng chứng
+Workspace/qa-shorts/src/clips/bcflow/source.md	1	Kịch bản video — Xác minh build Broadcast Event và xây dựng Test Case
+Workspace/qa-shorts/src/clips/bcflow/source.md	7	Phần 1 — QA xác minh build Broadcast Event với Codex
+Workspace/qa-shorts/src/clips/bcflow/source.md	9	Mở đầu — Từ task của dev đến báo cáo QA
+Workspace/qa-shorts/src/clips/bcflow/source.md	21	01. Requirement Analysis
+Workspace/qa-shorts/src/clips/bcflow/source.md	41	02. Requirement Clarification
+Workspace/qa-shorts/src/clips/bcflow/source.md	53	03. Test Coverage Analysis
+Workspace/qa-shorts/src/clips/bcflow/source.md	69	04. Test Case Generation
+Workspace/qa-shorts/src/clips/bcflow/source.md	85	05. QA Review & Approval
+Workspace/qa-shorts/src/clips/bcflow/source.md	97	06. AI Browser Control
+Workspace/qa-shorts/src/clips/bcflow/source.md	133	07. Test Results & Evidence
+Workspace/qa-shorts/src/clips/bcflow/source.md	145	08. Bug Reporting & QA Verification
+Workspace/qa-shorts/src/clips/bcflow/source.md	161	09. Retest & Regression
+Workspace/qa-shorts/src/clips/bcflow/source.md	185	10. Test Summary & Knowledge Update
+Workspace/qa-shorts/src/clips/bcflow/source.md	197	Khép lại phần 1 — Chuyển sang cách viết test case
+Workspace/qa-shorts/src/clips/bcflow/source.md	209	Phần 2 — Xây dựng test case Broadcast Event với AI
+Workspace/qa-shorts/src/clips/bcflow/source.md	211	Mở đầu — QA đưa Spec Pack đã chốt vào ChatGPT
+Workspace/qa-shorts/src/clips/bcflow/source.md	231	AI viết workbook trước
+Workspace/qa-shorts/src/clips/bcflow/source.md	243	Trường hợp 1 — Tài liệu rõ, QA nhận workbook để dùng
+Workspace/qa-shorts/src/clips/bcflow/source.md	259	Trường hợp 2 — AI trả workbook rồi hỏi về logic cần xác nhận
+Workspace/qa-shorts/src/clips/bcflow/source.md	279	Team QA review lần cuối và bàn giao cho team Automation
+Workspace/qa-shorts/src/clips/bcflow/source.md	291	Lời kết — Từ Spec Pack đến workbook
 Workspace/qa-shorts/src/clips/smartphone/source.md	1	360 Plus QA Academy — Kịch bản training V6
 Workspace/qa-shorts/src/clips/smartphone/source.md	5	01. Onboarding & Orientation
 Workspace/qa-shorts/src/clips/smartphone/source.md	15	02. 360 Plus QA Academy
@@ -11008,14 +11154,14 @@ Workspace/thu_voice_local/onnxruntime/Privacy.md	38	Disabling Telemetry
 .claude/rules/one-tab-per-profile.md	1	Rule — One tab per helper Chrome profile (always on; Vu 2026-12-14)
 .claude/rules/probe-fullscreen.md	1	Rule — Probe at full screen (always on; Vu 2026-12-14)
 .claude/rules/qa-core.md	1	Rule — QA Core (always on)
-.claude/rules/qa-core.md	16	Verification gates (added 2026-10-29, CS-010, CS-012)
+.claude/rules/qa-core.md	17	Verification gates (added 2026-10-29, CS-010, CS-012)
 .claude/rules/settings-probe-restore.md	1	Rule — Settings probe: record, Save, verify, restore, re-read (always on)
 .claude/rules/specpack-findings-vs-knowledge.md	1	Rule — Spec Pack findings vs knowledge (always on)
 .claude/rules/tc-option-combinations.md	1	Rule — Option-combination coverage when writing test cases (always on)
 .claude/rules/test-data-safety.md	1	Rule — Test Data Safety
 .claude/rules/test-data-safety.md	6	Mandatory
-.claude/rules/test-data-safety.md	13	Prohibited
-.claude/rules/test-data-safety.md	18	Templates add recipients (added 2026-10-29, CS-011)
+.claude/rules/test-data-safety.md	14	Prohibited
+.claude/rules/test-data-safety.md	19	Templates add recipients (added 2026-10-29, CS-011)
 .claude/rules/ui-filter-chips.md	1	Rule — Filter chips (summary; always on)
 .claude/skills/ado-sync/SKILL.md	6	ADO sync without MCP (Claude in Chrome, read-only REST)
 .claude/skills/ado-sync/SKILL.md	10	Preconditions (once per session)
@@ -11116,4 +11262,3 @@ Workspace/thu_voice_local/onnxruntime/Privacy.md	38	Disabling Telemetry
 .claude/skills/qa-testcase-review/SKILL.md	81	Pitfalls
 .claude/skills/qa-testcase-run/SKILL.md	6	QA Test Case Run
 .claude/skills/qa-ui-layout-probe/SKILL.md	6	QA UI Layout Probe
-knowledge/session-state/QA_RUNNER_RUN_REQ_11_2026-12-14.md	1	QA Runner RUN-REQ-11 checkpoint (2026-12-14)

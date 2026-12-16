@@ -47,3 +47,4 @@ Workflows (`/name`): qa-testcase-writer (agent equivalent) · preflight · prefl
 - "Viết/tạo test case" = write the workbook, not run the UI or create QA data, unless the user says run/probe.
 - Every Spec Pack and test suite covers Create/Read/Update/Delete with real Save cases, not Cancel-only.
 - Commit and push after each finished batch (stage only that batch's files; never force-push; never commit credentials).
+- Video (Remotion, 360 Plus QA clips): full end-to-end procedure in `knowledge\Video_Production_Playbook.md`; project `Workspace\qa-shorts`. Read it once before any video task.
