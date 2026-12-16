@@ -20,5 +20,5 @@ Deliver \`findings.md\` (facts only, no verdicts) and \`report.md\` (what you ch
 EOB
 [ -n "${EXTRA:-}" ] && printf "\n## Addendum\n%s\n" "$EXTRA" >> "$d/brief.md"
 cd /f/Claude
-( CODEX_AGENT=$agent bash knowledge/tools/codex-run.sh terra "$d" "$d/brief.md" "$d/run.log" >/dev/null 2>&1 & )
+( CODEX_AGENT=$agent bash knowledge/tools/codex-run.sh terra "$d" "$d/brief.md" "$d/run.log" chrome >/dev/null 2>&1 & )
 echo "launched $agent -> $d"

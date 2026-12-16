@@ -34,7 +34,13 @@ case "$wd_abs" in
 esac
 wd_win=$(cd "$wd" && pwd -W 2>/dev/null || pwd)
 brief_abs=$(cd "$(dirname "$brief")" && pwd -W 2>/dev/null || pwd)/$(basename "$brief")
-codex="${CODEX:-$APPDATA/npm/codex}"
+if [ -n "${CODEX:-}" ]; then
+  codex=("$CODEX")
+else
+  # The standalone npm CLI has no MSIX package identity. Keep the Desktop
+  # runtime selectors out of that child while retaining its workspace sandbox.
+  codex=(env -u CODEX_WINDOWS_REGISTERED_CORE -u CODEX_WINDOWS_SANDBOX_PACKAGE_FAMILY "$APPDATA/npm/codex")
+fi
 agent="${CODEX_AGENT:-a1}"
 case "$agent" in a1|a2|a3|a4|a5) ;; *) echo "CODEX_AGENT must be a1..a5" >&2; exit 64 ;; esac
 lock="${CODEX_LOCK_DIR:-$HOME/.codex-locks}/codex-$agent.lock"
@@ -52,7 +58,7 @@ echo "codex-run agent=$agent slot=$slot model=$model mode=$mode wd=$wd_win brief
 case "$agent" in a1|a2|a3) runner_workplace_start "codex-$agent" "${wd_abs##*/}" ;; esac
 # --ignore-user-config also drops [windows] sandbox from config.toml (then Codex falls back to read-only), so it is set here.
 # </dev/null: without it codex exec waits for stdin to close.
-timeout 5400 "$codex" exec -m "$model" -c 'model_reasoning_effort="medium"' -c 'windows.sandbox="unelevated"' \
+timeout 5400 "${codex[@]}" exec -m "$model" -c 'model_reasoning_effort="medium"' -c 'windows.sandbox="unelevated"' \
   -s workspace-write -C "$wd_win" --skip-git-repo-check --ephemeral \
   "${config_args[@]}" \
   "Read the task brief in the file $brief_abs and follow it exactly. Do only what it says." </dev/null >> "$log" 2>&1
