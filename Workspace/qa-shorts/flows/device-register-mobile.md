@@ -20,7 +20,7 @@ Status: Storyboard approved and full render requested. Runtime: 65 seconds. The 
 | 8 | 0:52–0:58 | result | Web + phone | Welcome, Last Report | The Welcome view appears next to the sample device’s Last Report field. | When Welcome appears, check Last Report for the device on the web. |
 | 9 | 0:58–1:05 | recap | — | Install · Create · Find the code · Register | Four recap cards appear one by one. | Install the app, create the device, find its Invite Code, and register on your phone. |
 
-Use the testcase/training illustration style with a native wide layout. Label the dramatized screens “Illustration.” Use the sample device name “Kelly’s Smartphone” and the sample code `DEMO123`. Time the final cuts to the English voice track after storyboard approval.
+Use the testcase/training illustration style with a native wide layout. Frame web screens in a laptop and app screens in a portrait phone. Place the laptop on the left and phone on the right when shown together. Omit illustration labels from the video. Use the sample device name “Kelly’s Smartphone” and the sample code `DEMO123`. Time the final cuts to the English voice track after storyboard approval.
 
 ## Illustration notes
 

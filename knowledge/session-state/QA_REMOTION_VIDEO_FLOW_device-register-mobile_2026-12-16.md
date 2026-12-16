@@ -21,3 +21,9 @@ npx remotion render src/index.ts device-register-mobile-preview out/device-regis
 ```powershell
 npx remotion render src/index.ts flow-device-register-mobile out/flow-device-register-mobile.mp4 --codec=h264 --crf=18 --concurrency=4
 ```
+
+## Full guide v2 delivered
+
+- Web appears inside a laptop and the app inside a portrait phone. In shared scenes the laptop is on the left and the phone is on the right. Removed the on-screen illustration label. Recorded the rule in both video playbooks.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v2.mp4 and matching .srt and .jpg.
+- Verified complete decode, four chapters, 65.00 seconds, 1,950 frames at 1920×1080/30 fps, 14 visually checked frames including all three shared scenes, and a full-scale Invite Code view. Checked subtitle alignment at all 12 narration cues.

@@ -19,11 +19,13 @@ Vu chỉ cần: tiêu đề flow + các bước bullet (nên kèm tên nút/fiel
 | `goal` | Mở đầu: video giúp làm gì | thẻ tiêu đề + icon + 1 câu |
 | `step` | Một hành động trên một màn hình (web HOẶC mobile) | cửa sổ laptop/khung điện thoại cách điệu (`web.tsx`), con trỏ `kit/Pointer` bay đến và bấm, ring highlight, chip nhãn bước "Step n" |
 | `locate` | Chỉ chỗ tìm một thông tin (VD cột Invite Code) | phóng to vùng, mũi tên, thẻ nổi hiện giá trị mẫu |
-| `handoff` | Dữ liệu đi từ web sang app (copy mã) | split web trái / điện thoại phải, chip giá trị bay qua đường chấm |
+| `handoff` | Dữ liệu đi từ web sang app (copy mã) | laptop hiển thị web bên trái, điện thoại hiển thị app bên phải, chip giá trị bay qua đường chấm |
 | `result` | Kết quả/đồng bộ thành công | hai bên cùng đổi trạng thái, mũi tên sync, dấu tick |
 | `recap` | Tóm tắt các bước + EndCard | chuỗi node nối nhau |
 
-Mỗi scene ≥3 thứ chuyển động (mục 18.1). Mọi dữ liệu là generic ("Kelly's Smartphone", mã mẫu `A1B2-C3D4`), không dữ liệu thật (mục 18.2). Không dựng giao diện giả theo ảnh chụp thật (mục 18.3): hình minh họa cách điệu, gắn nhãn "Minh họa/Illustration" khi cần.
+Mỗi scene ≥3 thứ chuyển động (mục 18.1). Mọi dữ liệu là generic ("Kelly's Smartphone", mã mẫu `A1B2-C3D4`), không dữ liệu thật (mục 18.2). Không dựng giao diện giả theo ảnh chụp thật (mục 18.3): dùng hình minh họa cách điệu.
+
+**Quy tắc khung thiết bị:** Khi video flow guide hiển thị web và app cùng lúc, đặt giao diện web trong khung laptop có viền màn hình và chân đế, đặt giao diện app trong khung điện thoại dọc. Với cảnh chuyển dữ liệu, đặt laptop bên trái và điện thoại bên phải, cho điểm nhấn chạy từ màn hình nguồn đến đúng ô trên màn hình đích. Dùng chính các khung thiết bị đó ở cảnh chỉ có web hoặc app. Bỏ nhãn “Illustration” và “Minh họa” trên toàn bộ video.
 
 ## 4. Mẫu flow spec (`flows\<flow-id>.md`)
 ```

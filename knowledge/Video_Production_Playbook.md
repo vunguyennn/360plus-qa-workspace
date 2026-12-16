@@ -30,10 +30,10 @@ Hai khuôn dựng:
 
 1. **Hỏi/chốt đầu vào** (mục 2) → 2. **Viết kịch bản `source.md` + `storyboard.json`** (mục 3) → 3. **Tách cảnh `v6-prep`** → 4. **Giọng đọc** (mục 5) → 5. **Vẽ hình theo beat + đăng ký composition** (mục 6) → 6. **Xem tờ khung, sửa** (mục 7) → 7. **Nhạc/âm hiệu** (mục 8) → 8. **Render** (mục 9) → 9. **Kiểm trước khi giao** (mục 10) → 10. **Giao + commit + checkpoint** (mục 11–12).
 
-Quy tắc xuyên suốt: không bịa số/kết quả/tên tính năng (mọi giao diện là minh họa dựng bằng code, nói rõ là minh họa); không nghe được âm thanh thì nói thẳng "chưa nghe" (agent chỉ kiểm bằng số đo và ảnh); không giao file chưa kiểm đồng bộ.
+Quy tắc xuyên suốt: không bịa số/kết quả/tên tính năng (mọi giao diện là minh họa dựng bằng code; với video flow guide, xem quy tắc khung thiết bị ở mục 18.1); không nghe được âm thanh thì nói thẳng "chưa nghe" (agent chỉ kiểm bằng số đo và ảnh); không giao file chưa kiểm đồng bộ.
 
 ## 2. Đầu vào phải chốt trước khi dựng
-- **Người xem và nền tảng.** QA mới chỉ test **WEB** (laptop/trình duyệt), không phải điện thoại. Mọi màn hình vẽ là cửa sổ laptop/web (sai lầm đã gặp: bản đầu vẽ điện thoại).
+- **Người xem và nền tảng.** Với clip hướng dẫn QA chỉ chạy trên web, vẽ cửa sổ laptop/web. Với video flow guide có thao tác trong app, dùng khung điện thoại cho app theo mục 18.1.
 - **Nguồn kịch bản**: file Markdown do Vu đưa (VD `broadcast-event-testcase-script.md`). Giữ nguyên chữ lời dẫn đã duyệt; chỉ sửa khi Vu bảo hoặc khi sai thuật ngữ (mục 3 quy tắc gọi tên).
 - **Giọng**: Edge `vi-VN-HoaiMyNeural` +10% (miễn phí, mặc định) hoặc ElevenLabs "Tram" (Vu đã chọn cho bản giao mới nhất; tốn credit 1/ký tự; cần Vu đăng nhập, không bao giờ nhập mật khẩu hộ).
 - **Tên clip**: chữ thường không dấu (VD `bcflow`). Sao chép khuôn từ clip gần nhất (`src/clips/bcflow`), đổi tên.
@@ -259,7 +259,7 @@ Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920
 - Sản phẩm 360 Plus xuất hiện dưới dạng **hình minh họa cách điệu**: thẻ tên chức năng + chip nhãn + icon (VD thẻ "Test case 360 Plus", chip "Đã có / Cần sửa / Còn thiếu"), cửa sổ laptop đơn giản với vài thanh/khối, chuỗi bước, thẻ nổi. Không sao chép bố cục thật (rail/menu/bảng nhiều cột), không dùng màu/phông riêng của sản phẩm.
 - Giữ nguyên mockup bố cục ngang `src/WideMock.tsx` (mục 17.3) làm mẫu cảnh ngang; hook, phụ đề, nền, giọng không đổi.
 - Clip phải **sinh động**: mỗi cảnh ngoài hình chính còn ≥3 thứ chuyển động (chuỗi node nối bằng đường chấm vẽ dần, thẻ nổi nghiêng nhẹ, bong bóng kết quả, huy hiệu, con trỏ `kit/Pointer` bay đến và bấm có sóng, `Sparkles`, icon minh họa); có thứ mới vào hoặc đổi sau mỗi ~10–20 khung; không để khung nào chỉ có một hình đứng yên; hình chính không chiếm cả khung (khung ngang: thẻ/mẫu rộng ≈ 600–1000 px, có bóng và nhún nhẹ `Math.sin(f/14)*7`).
-- Cảnh có hình sản phẩm vẫn gắn "Minh họa" khi cần; không bịa tính năng/số ngoài kịch bản.
+- Video flow guide dùng khung laptop cho web và khung điện thoại dọc cho app. Khi hai bên cùng xuất hiện, đặt laptop bên trái và điện thoại bên phải. Bỏ nhãn “Illustration” và “Minh họa” trên video flow guide. Xem quy tắc khung thiết bị trong [playbook video flow guide](Video_Flow_Guide_Playbook.md).
 
 ### 18.2 Dữ liệu trong hình: theo kịch bản hoặc tên generic
 - Không đưa dữ liệu thật từ ảnh chụp Vu gửi (tên thiết bị/project/team/user thật, địa chỉ, email, ID, số lượng thật) vào code, video hay playbook.

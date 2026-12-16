@@ -29,15 +29,43 @@ function Enter({ frame, delay = 0, children }: {
 function Panel({ title, children, width = 900, phone = false }: {
   title: string; children: React.ReactNode; width?: number; phone?: boolean;
 }) {
-  return (
-    <Card style={{
-      width, padding: phone ? '28px 34px 34px' : 42, borderRadius: phone ? 48 : 28,
-      border: phone ? `8px solid ${theme.ink}` : undefined,
-    }}>
-      {phone && <div style={{ width: 72, height: 7, borderRadius: 5, background: theme.line, margin: '0 auto 22px' }} />}
+  const content = (
+    <>
       <Txt size={phone ? 39 : 49} weight={800}>{title}</Txt>
-      <div style={{ marginTop: 22, display: 'grid', gap: 16 }}>{children}</div>
-    </Card>
+      <div style={{ marginTop: 19, display: 'grid', gap: 14 }}>{children}</div>
+    </>
+  );
+  if (phone) {
+    return (
+      <Card style={{
+        width, minHeight: 488, padding: '18px 29px 24px', borderRadius: 48,
+        border: `8px solid ${theme.ink}`, display: 'flex', flexDirection: 'column',
+      }}>
+        <div style={{ width: 72, height: 7, borderRadius: 5, background: theme.ink, margin: '0 auto 19px' }} />
+        {content}
+        <div style={{ height: 5, width: 105, margin: 'auto auto 0', borderRadius: 6, background: theme.line }} />
+      </Card>
+    );
+  }
+  return (
+    <div style={{ width, paddingBottom: 20, position: 'relative' }}>
+      <Card style={{
+        position: 'relative', border: `12px solid ${theme.ink}`, borderRadius: '28px 28px 12px 12px',
+        padding: '33px 35px 29px',
+      }}>
+        <div style={{
+          position: 'absolute', left: '50%', top: 8, width: 9, height: 9,
+          transform: 'translateX(-50%)', borderRadius: '50%', background: theme.line,
+        }} />
+        {content}
+      </Card>
+      <div style={{
+        position: 'absolute', bottom: 0, left: -23, right: -23, height: 23,
+        borderRadius: '4px 4px 32px 32px', background: theme.ink, boxShadow: `0 9px 18px ${theme.shadow}`,
+      }}>
+        <div style={{ width: '17%', height: 7, borderRadius: '0 0 8px 8px', margin: '0 auto', background: theme.line }} />
+      </div>
+    </div>
   );
 }
 
@@ -166,7 +194,7 @@ function Create({ current }: { current: number }) {
 }
 
 function LinkLine({ local }: { local: number }) {
-  return <svg width={330} height={110} style={{ position: 'absolute', left: '48%', top: '41%' }}>
+  return <svg width={330} height={110} style={{ position: 'absolute', left: '48%', top: '33%' }}>
     <path d="M 8 84 Q 154 4 320 70" fill="none" stroke={theme.primary} strokeWidth={5}
       strokeDasharray="6 14" strokeLinecap="round" strokeDashoffset={-local / 2} opacity={snap(local - 16, 22) * 0.6} />
   </svg>;
@@ -192,7 +220,7 @@ function Bridge({ local, mode }: { local: number; mode: 'open' | 'entry' | 'welc
     </div>
     {mode === 'entry' && local >= 58 && local < 97 && (
       <div style={{
-        position: 'absolute', left: 485 + 600 * move, top: 281 - 78 * Math.sin(Math.PI * move),
+        position: 'absolute', left: 281 + 731 * move, top: 358 - 138 * move - 128 * Math.sin(Math.PI * move),
       }}><Chip text={code} size={32} tone="grad" /></div>
     )}
   </>;
@@ -248,9 +276,8 @@ function FullGuide() {
         fontWeight: 800, padding: '17px 39px', lineHeight: 1.12, borderRadius: 28,
       }}>{scene.title}</div>
     </div>
-    <div style={{ position: 'absolute', top: 202, left: 160, right: 160, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <div style={{ position: 'absolute', top: 202, left: 160, right: 160, display: 'flex', alignItems: 'center' }}>
       <Chip text={stages[index]} size={26} />
-      {index < 9 && <Txt size={24} color={theme.sub}>Illustration</Txt>}
     </div>
     <div style={{
       position: 'absolute', top: 245, bottom: 240, left: 160, right: 160,
