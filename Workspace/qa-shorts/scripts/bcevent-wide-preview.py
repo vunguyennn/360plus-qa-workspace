@@ -9,7 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEPS = ROOT.parent / "thu_video_deps"
 SOURCE = ROOT / "src/clips/bcevent/wide"
-AUDIO = ROOT / "public/bcevent-wide-preview-en"
+SHORT = "--15s" in sys.argv
+CLIP = "bcevent-wide-preview-15s-en" if SHORT else "bcevent-wide-preview-en"
+AUDIO = ROOT / "public" / CLIP
 OUT = ROOT / "out"
 FPS = 30
 FFMPEG = DEPS / "imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
@@ -43,7 +45,8 @@ async def synthesize(index, text, script):
 
 
 async def main():
-    script = json.loads((SOURCE / "script.en.json").read_text(encoding="utf-8"))
+    script_file = "script.15s.en.json" if SHORT else "script.en.json"
+    script = json.loads((SOURCE / script_file).read_text(encoding="utf-8"))
     AUDIO.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(exist_ok=True)
     generated = await asyncio.gather(*[
@@ -59,11 +62,11 @@ async def main():
         start = end + 3
     print(items)
     if end > script["durationInFrames"]:
-        raise ValueError("Narration exceeds the 20-second preview")
-    (SOURCE / "timing.json").write_text(
+        raise ValueError("Narration exceeds the preview duration")
+    (SOURCE / ("timing.15s.json" if SHORT else "timing.json")).write_text(
         json.dumps({"items": items}, indent=2) + "\n", encoding="utf-8", newline="\n",
     )
-    (OUT / "bcevent-wide-preview-en.srt").write_text("\n".join(cues), encoding="utf-8")
+    (OUT / f"{CLIP}.srt").write_text("\n".join(cues), encoding="utf-8")
 
 
 if __name__ == "__main__":

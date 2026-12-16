@@ -4,14 +4,16 @@ import { snap } from '../../../anim';
 import { fontFamily } from '../../../font';
 import { LH, LW } from '../../../Landscape';
 import { Backdrop } from '../../../kit/Fx';
-import { P, PIcon, ProductScale, ProductWindow } from '../../../kit/p360';
+import { P, PIcon, ProductCrop, ProductScale, ProductWindow } from '../../../kit/p360';
 import { VoiceTrack } from '../../../kit/VoiceTrack';
 import { FPS, hookGrad, theme } from '../../../theme';
 import script from './script.en.json';
 import timing from './timing.json';
+import shortScript from './script.15s.en.json';
+import shortTiming from './timing.15s.json';
 
 const id = 'bcevent-wide-preview-en';
-const voice = timing.items;
+const shortId = 'bcevent-wide-preview-15s-en';
 const productWidth = 1580;
 const panel = {
   title: 'Alert Center',
@@ -114,11 +116,13 @@ const BroadcastEventWindow: React.FC<{ phase: number; progress: number }> = ({ p
   );
 };
 
-const BroadcastWidePreview: React.FC = () => {
+const BroadcastWidePreview: React.FC<{ short?: boolean }> = ({ short }) => {
+  const voice = short ? shortTiming.items : timing.items;
+  const copy = short ? shortScript : script;
   const frame = useCurrentFrame();
   const phase = Math.max(0, voice.filter(({ start }) => start <= frame).length - 1);
   const cue = voice[phase];
-  const caption = frame >= cue.start && frame < cue.start + cue.dur ? script.sentences[phase] : '';
+  const caption = frame >= cue.start && frame < cue.start + cue.dur ? copy.sentences[phase] : '';
   const enter = snap(frame + 8, 17);
   const progress = snap(frame - cue.start + 5, 14);
   const words = caption.split(' ');
@@ -133,11 +137,43 @@ const BroadcastWidePreview: React.FC = () => {
           boxShadow: '0 18px 48px rgba(22,38,63,.28)',
         }}>Schedule a <span style={{ color: theme.hookKey }}>Broadcast Event</span></div>
       </div>
-      <AbsoluteFill style={{ opacity: enter, transform: `translateY(${(1 - enter) * 18}px)` }}>
+      {short ? (
+        <>
+          <div style={{ position: 'absolute', top: 300, left: 174, width: 750 }}>
+            {checks.map((check, index) => {
+              const active = index === phase;
+              const reveal = snap(frame - 4 - index * 10, 13);
+              return <div key={check.title} style={{
+                display: 'flex', alignItems: 'center', gap: 20, marginBottom: 14, opacity: reveal,
+                transform: `translateX(${(1 - reveal) * -28}px)`,
+                color: active ? P.blueDeep : P.ink, fontWeight: 800, fontSize: 42,
+              }}>
+                <div style={{ padding: 16, display: 'flex', borderRadius: 18, background: active ? P.blueSoft : P.card }}>
+                  <PIcon name={check.icon} size={34} color={active ? P.blueDeep : P.sub} />
+                </div>{check.title}
+              </div>;
+            })}
+            <div style={{ width: 600, height: 8, borderRadius: 9, background: theme.line, marginTop: 25 }}>
+              <div style={{ width: `${frame / (copy.durationInFrames - 1) * 100}%`, height: 8, borderRadius: 9, background: P.blue }} />
+            </div>
+          </div>
+          <div style={{ position: 'absolute', top: 292, left: 1000, opacity: enter,
+            transform: `translateY(${Math.sin(frame / 14) * 7 + (1 - enter) * 30}px) rotate(-2deg)` }}>
+            <ProductCrop region={{ x: 390, y: 169, w: 1120, h: 655 }} width={720}>
+              <BroadcastEventWindow phase={phase} progress={progress} />
+            </ProductCrop>
+          </div>
+          <div style={{
+            position: 'absolute', top: 746, left: 1000, padding: '14px 25px', borderRadius: 16,
+            background: P.card, color: phase === 2 ? P.red : P.blueDeep, fontSize: 30, fontWeight: 800,
+            opacity: progress, transform: `translateY(${(1 - progress) * 15}px)`,
+          }}>{checks[phase].detail} · Illustration</div>
+        </>
+      ) : <AbsoluteFill style={{ opacity: enter, transform: `translateY(${(1 - enter) * 18}px)` }}>
         <ProductScale width={productWidth} x={(LW - productWidth) / 2} y={154}>
           <BroadcastEventWindow phase={phase} progress={progress} />
         </ProductScale>
-      </AbsoluteFill>
+      </AbsoluteFill>}
       {caption && (
         <div style={{
           position: 'absolute', top: 914, insetInline: 160, display: 'flex', justifyContent: 'center', alignItems: 'start',
@@ -159,7 +195,7 @@ const BroadcastWidePreview: React.FC = () => {
           </div>
         </div>
       )}
-      <VoiceTrack clip={id} items={voice} total={script.durationInFrames} musicBase={0.65} sfx={[
+      <VoiceTrack clip={short ? shortId : id} items={voice} total={copy.durationInFrames} musicBase={0.65} sfx={[
         { at: 4, name: 'chime', vol: 0.20 },
         ...voice.slice(1).map(({ start }) => ({ at: start, name: 'pop' as const, vol: 0.15 })),
       ]} />
@@ -168,5 +204,9 @@ const BroadcastWidePreview: React.FC = () => {
 };
 
 export const BroadcastWidePreviewComp = () => (
-  <Composition id={id} component={BroadcastWidePreview} width={LW} height={LH} fps={FPS} durationInFrames={script.durationInFrames} />
+  <>
+    <Composition id={id} component={BroadcastWidePreview} width={LW} height={LH} fps={FPS} durationInFrames={script.durationInFrames} />
+    <Composition id={shortId} component={() => <BroadcastWidePreview short />} width={LW} height={LH}
+      fps={FPS} durationInFrames={shortScript.durationInFrames} />
+  </>
 );

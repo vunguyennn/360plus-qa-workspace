@@ -1,0 +1,12 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "leadFrames": 16,
+  "durationInFrames": 450,
+  "sentences": [
+    "Choose Schedule for Later in Broadcast Events.",
+    "At two p.m., two thirty is a valid send time.",
+    "One thirty is in the past. The form shows an error.",
+    "Save as Draft still works without a send time."
+  ]
+}
