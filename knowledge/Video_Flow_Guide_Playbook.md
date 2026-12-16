@@ -27,6 +27,8 @@ Mỗi scene ≥3 thứ chuyển động (mục 18.1). Mọi dữ liệu là gene
 
 **Quy tắc khung thiết bị:** Khi video flow guide hiển thị web và app cùng lúc, đặt giao diện web trong khung laptop có viền màn hình và chân đế, đặt giao diện app trong khung điện thoại dọc. Với cảnh chuyển dữ liệu, đặt laptop bên trái và điện thoại bên phải, cho điểm nhấn chạy từ màn hình nguồn đến đúng ô trên màn hình đích. Dùng chính các khung thiết bị đó ở cảnh chỉ có web hoặc app. Bỏ nhãn “Illustration” và “Minh họa” trên toàn bộ video.
 
+**Tỷ lệ và phóng to thao tác:** Dùng tỷ lệ màn hình laptop **16:10** và điện thoại dọc **9:19.5** ở mọi cảnh. Khi hai thiết bị cùng xuất hiện ở cùng tỷ lệ, bề ngang điện thoại khoảng **1/4** bề ngang màn hình laptop. Khi cần đọc chữ hoặc thấy rõ thao tác trên điện thoại, đặt một ô cận cảnh riêng cạnh máy và nối ô cận cảnh với vùng tương ứng. Ở flow đăng ký, phóng to ô **Invite Code** và nút **Register** trong cảnh nhập mã, giữ trạng thái nhập mã đồng bộ giữa điện thoại và ô cận cảnh, rồi dùng ô cận cảnh để chỉ thao tác bấm Register.
+
 ## 4. Mẫu flow spec (`flows\<flow-id>.md`)
 ```
 # Flow: <tên>

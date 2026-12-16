@@ -14,6 +14,22 @@ const id = 'flow-device-register-mobile';
 const device = 'Kelly’s Smartphone';
 const code = 'DEMO123';
 const project = 'Demo Project A';
+const laptopScreenAspect = 16 / 10;
+const phoneScreenAspect = 9 / 19.5;
+const phoneDesignWidth = 392;
+const phoneSoloWidth = 248;
+const phoneToLaptopWidth = 0.247;
+const sharedLaptopWidth = 760;
+const sharedPhoneWidth = Math.round(sharedLaptopWidth * phoneToLaptopWidth);
+const closeupWidth = 410;
+const deviceGap = 58;
+const registerTap = 35;
+const registeringAt = 43;
+
+function enteredCode(local: number) {
+  const length = Math.max(0, Math.floor((local - 86) / 4));
+  return code.slice(0, length);
+}
 const stages = [
   'Android + web', 'Android', 'Web', 'Web', 'Web',
   'Web', 'Web → phone', 'Phone', 'Web + phone', '360 Plus',
@@ -26,7 +42,7 @@ function Enter({ frame, delay = 0, children }: {
   return <div style={{ opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>{children}</div>;
 }
 
-function Panel({ title, children, width = 900, phone = false }: {
+function Panel({ title, children, width, phone = false }: {
   title: string; children: React.ReactNode; width?: number; phone?: boolean;
 }) {
   const content = (
@@ -35,22 +51,30 @@ function Panel({ title, children, width = 900, phone = false }: {
       <div style={{ marginTop: 19, display: 'grid', gap: 14 }}>{children}</div>
     </>
   );
+  const deviceWidth = width ?? (phone ? phoneSoloWidth : 900);
   if (phone) {
+    const scale = deviceWidth / phoneDesignWidth;
+    const deviceHeight = deviceWidth / phoneScreenAspect;
     return (
-      <Card style={{
-        width, minHeight: 488, padding: '18px 29px 24px', borderRadius: 48,
-        border: `8px solid ${theme.ink}`, display: 'flex', flexDirection: 'column',
-      }}>
-        <div style={{ width: 72, height: 7, borderRadius: 5, background: theme.ink, margin: '0 auto 19px' }} />
-        {content}
-        <div style={{ height: 5, width: 105, margin: 'auto auto 0', borderRadius: 6, background: theme.line }} />
-      </Card>
+      <div style={{ width: deviceWidth, height: deviceHeight, position: 'relative' }}>
+        <Card style={{
+          width: phoneDesignWidth, height: phoneDesignWidth / phoneScreenAspect,
+          padding: '23px 31px 28px', borderRadius: 55, border: `10px solid ${theme.ink}`,
+          display: 'flex', flexDirection: 'column', position: 'absolute', inset: '0 auto auto 0',
+          transform: `scale(${scale})`, transformOrigin: 'top left',
+        }}>
+          <div style={{ width: 72, height: 12, borderRadius: 8, background: theme.ink, margin: '0 auto 43px' }} />
+          {content}
+          <div style={{ height: 6, width: 105, margin: 'auto auto 0', borderRadius: 6, background: theme.line }} />
+        </Card>
+      </div>
     );
   }
   return (
-    <div style={{ width, paddingBottom: 20, position: 'relative' }}>
+    <div style={{ width: deviceWidth, paddingBottom: 20, position: 'relative' }}>
       <Card style={{
-        position: 'relative', border: `12px solid ${theme.ink}`, borderRadius: '28px 28px 12px 12px',
+        position: 'relative', height: deviceWidth / laptopScreenAspect,
+        border: `12px solid ${theme.ink}`, borderRadius: '28px 28px 12px 12px',
         padding: '33px 35px 29px',
       }}>
         <div style={{
@@ -81,14 +105,14 @@ function Field({ label, value, active = false }: { label: string; value?: string
   );
 }
 
-function Action({ label, local, at }: { label: string; local: number; at: number }) {
+function Action({ label, local, at, size = 34 }: { label: string; local: number; at: number; size?: number }) {
   const cursor = snap(local - at + 16, 16);
   const ripple = interpolate(local, [at, at + 20], [0, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
   });
   return (
     <div style={{ position: 'relative', justifySelf: 'start', lineHeight: 0, marginTop: 5 }}>
-      <Chip text={label} tone="grad" size={34} />
+      <Chip text={label} tone="grad" size={size} />
       {cursor > 0 && local < at + 26 && (
         <div style={{
           position: 'absolute', top: '55%', left: '61%', width: 29, height: 36,
@@ -107,8 +131,10 @@ function Action({ label, local, at }: { label: string; local: number; at: number
   );
 }
 
-function DeviceRow({ local, reveal, reported = false }: { local: number; reveal?: boolean; reported?: boolean }) {
-  return <Panel title="Devices" width={reported ? 710 : 900}>
+function DeviceRow({ local, reveal, reported = false, width }: {
+  local: number; reveal?: boolean; reported?: boolean; width?: number;
+}) {
+  return <Panel title="Devices" width={width}>
     <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', columnGap: 20 }}>
       <Txt size={27} color={theme.sub}>Device</Txt>
       <Txt size={27} color={theme.sub}>{reported ? 'Last Report' : 'Invite Code'}</Txt>
@@ -128,11 +154,13 @@ function DeviceRow({ local, reveal, reported = false }: { local: number; reveal?
   </Panel>;
 }
 
-function Phone({ local, mode }: { local: number; mode: 'store' | 'entry' | 'register' | 'welcome' }) {
-  const typing = mode === 'entry' ? Math.max(0, Math.min(code.length, Math.floor((local - 69) / 4))) : code.length;
-  const registering = mode === 'register' && local >= 43;
+function Phone({ local, mode, width }: {
+  local: number; mode: 'store' | 'entry' | 'register' | 'welcome'; width?: number;
+}) {
+  const value = mode === 'entry' ? enteredCode(local) : code;
+  const registering = mode === 'register' && local >= registeringAt;
   const title = mode === 'store' ? 'Play Store' : '360 Plus';
-  return <Panel title={title} phone width={392}>
+  return <Panel title={title} phone width={width}>
     {mode === 'store' ? <>
       <Enter frame={local} delay={13}><Field label="Search" value="360 Plus" /></Enter>
       <Enter frame={local} delay={27}><Txt size={37}>360 Plus</Txt></Enter>
@@ -141,16 +169,16 @@ function Phone({ local, mode }: { local: number; mode: 'store' | 'entry' | 'regi
       <Enter frame={local} delay={14}><Txt size={46} color={theme.primary}>Welcome</Txt></Enter>
       <Enter frame={local} delay={27}><Chip text="Get Started" size={31} tone="grad" /></Enter>
     </> : registering ? <>
-      <Enter frame={local - 43}><Txt size={33}>Registering Device</Txt></Enter>
+      <Enter frame={local - registeringAt}><Txt size={33}>Registering Device</Txt></Enter>
       <div style={{
         border: `5px solid ${theme.line}`, borderTopColor: theme.primary,
         width: 48, height: 48, borderRadius: '50%', marginTop: 12,
         transform: `rotate(${local * 12}deg)`,
       }} />
     </> : <>
-      <Field label="Invite Code" value={code.slice(0, typing)} active />
+      <Field label="Invite Code" value={value} active />
       <Field label="Domain Name" value="Your workspace domain" />
-      <Action label="Register" local={local} at={mode === 'register' ? 35 : 999} />
+      <Action label="Register" local={local} at={999} />
     </>}
   </Panel>;
 }
@@ -193,35 +221,67 @@ function Create({ current }: { current: number }) {
   </Enter>;
 }
 
-function LinkLine({ local }: { local: number }) {
-  return <svg width={330} height={110} style={{ position: 'absolute', left: '48%', top: '33%' }}>
-    <path d="M 8 84 Q 154 4 320 70" fill="none" stroke={theme.primary} strokeWidth={5}
-      strokeDasharray="6 14" strokeLinecap="round" strokeDashoffset={-local / 2} opacity={snap(local - 16, 22) * 0.6} />
-  </svg>;
+function Closeup({ local, register = false }: { local: number; register?: boolean }) {
+  const value = register ? code : enteredCode(local);
+  return <Card style={{ width: closeupWidth, minHeight: 330, padding: 32, display: 'grid', alignContent: 'start', gap: 19 }}>
+    <Txt size={29} color={theme.sub}>360 Plus</Txt>
+    {register && local >= registeringAt
+      ? <Txt size={37} weight={800}>Registering Device</Txt>
+      : <>
+        <Txt size={41} weight={800}>Invite Code</Txt>
+        <div style={{
+          minHeight: 80, border: `3px solid ${theme.primary}`, borderRadius: 17,
+          background: theme.soft, padding: '12px 21px', boxSizing: 'border-box',
+        }}>
+          <Txt size={42} weight={800}>{value || (Math.floor(local / 12) % 2 === 0 ? '│' : ' ')}</Txt>
+        </div>
+        <Action label="Register" local={local} at={register ? registerTap : 999} size={39} />
+      </>}
+  </Card>;
 }
 
 function Bridge({ local, mode }: { local: number; mode: 'open' | 'entry' | 'welcome' }) {
-  const move = snap(local - 58, 39);
+  const entry = mode === 'entry';
+  const move = snap(local - 49, 37);
+  const bridgeOpacity = snap(local - 17, 20);
+  const zoomOpacity = snap(local - 23, 18);
+  const rowWidth = sharedLaptopWidth + sharedPhoneWidth + deviceGap + (entry ? closeupWidth + deviceGap : 0);
+  const rowLeft = (LW - 320 - rowWidth) / 2;
+  const sourceX = rowLeft + 48;
+  const phoneX = rowLeft + sharedLaptopWidth + deviceGap;
+  const targetX = phoneX + 25;
   return <>
-    <LinkLine local={local} />
-    <div style={{ display: 'flex', alignItems: 'center', gap: 120 }}>
+    <svg width={1600} height={595} style={{ position: 'absolute', inset: 0 }}>
+      <path d={`M ${phoneX - deviceGap - 3} 266 Q ${phoneX - 30} 214 ${phoneX + 17} 191`}
+        fill="none" stroke={theme.primary} strokeWidth={4} strokeDasharray="5 11"
+        strokeLinecap="round" strokeDashoffset={-local / 2} opacity={bridgeOpacity * 0.65} />
+      {entry && <path d={`M ${phoneX + sharedPhoneWidth - 5} 191 h 19 l 47 53`}
+        fill="none" stroke={theme.primary} strokeWidth={3} opacity={zoomOpacity * 0.7} />}
+    </svg>
+    <div style={{ display: 'flex', alignItems: 'center', gap: deviceGap }}>
       <Enter frame={local}>
         {mode === 'open'
-          ? <Panel title="360 Plus Web" width={660}><Chip text="Create a smartphone" size={32} /></Panel>
-          : mode === 'entry'
-            ? <Panel title="Invite Code" width={620}><Txt size={34}>{device}</Txt><Chip text={code} tone="grad" size={38} style={{ justifySelf: 'start' }} /></Panel>
-            : <DeviceRow local={local} reported />}
+          ? <Panel title="360 Plus Web" width={sharedLaptopWidth}><Chip text="Create a smartphone" size={32} /></Panel>
+          : entry
+            ? <Panel title="Invite Code" width={sharedLaptopWidth}>
+              <Txt size={34}>{device}</Txt>
+              <Chip text={code} tone="grad" size={38} style={{ justifySelf: 'start' }} />
+            </Panel>
+            : <DeviceRow local={local} reported width={sharedLaptopWidth} />}
       </Enter>
       <Enter frame={local} delay={12}>
         {mode === 'open'
-          ? <Panel title="360 Plus" phone width={350}><Chip text="Register" size={34} /></Panel>
-          : <Phone local={local} mode={mode} />}
+          ? <Panel title="360 Plus" phone width={sharedPhoneWidth}><Chip text="Register" size={34} /></Panel>
+          : <Phone local={local} mode={mode} width={sharedPhoneWidth} />}
       </Enter>
+      {entry && <Enter frame={local} delay={23}><Closeup local={local} /></Enter>}
     </div>
-    {mode === 'entry' && local >= 58 && local < 97 && (
+    {entry && local >= 49 && local < 86 && (
       <div style={{
-        position: 'absolute', left: 281 + 731 * move, top: 358 - 138 * move - 128 * Math.sin(Math.PI * move),
-      }}><Chip text={code} size={32} tone="grad" /></div>
+        position: 'absolute', left: sourceX + (targetX - sourceX) * move,
+        top: 246 - 71 * move - 125 * Math.sin(Math.PI * move),
+        opacity: 1 - snap(local - 77, 9),
+      }}><Chip text={code} size={29} tone="grad" /></div>
     )}
   </>;
 }
@@ -256,7 +316,13 @@ function Visual({ index, local, frame }: { index: number; local: number; frame: 
       <Enter frame={local} delay={34}><Chip text={code} size={42} tone="grad" /></Enter>
     </>;
     case 6: return <Bridge local={local} mode="entry" />;
-    case 7: return <Enter frame={local}><Phone local={local} mode="register" /></Enter>;
+    case 7: return <div style={{ display: 'flex', alignItems: 'center' }}>
+      <Enter frame={local}><Phone local={local} mode="register" /></Enter>
+      <svg width={deviceGap} height={90} style={{ opacity: snap(local - 6, 16) * 0.7 }}>
+        <path d={`M 0 60 h 17 L ${deviceGap} 26`} fill="none" stroke={theme.primary} strokeWidth={3} />
+      </svg>
+      <Enter frame={local} delay={6}><Closeup local={local} register /></Enter>
+    </div>;
     case 8: return <Bridge local={local} mode="welcome" />;
     default: return <Recap local={local} />;
   }

@@ -27,3 +27,10 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 - Web appears inside a laptop and the app inside a portrait phone. In shared scenes the laptop is on the left and the phone is on the right. Removed the on-screen illustration label. Recorded the rule in both video playbooks.
 - Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v2.mp4 and matching .srt and .jpg.
 - Verified complete decode, four chapters, 65.00 seconds, 1,950 frames at 1920×1080/30 fps, 14 visually checked frames including all three shared scenes, and a full-scale Invite Code view. Checked subtitle alignment at all 12 narration cues.
+
+## Full guide v3 delivered
+
+- Vu approved mockup 2. Applied 16:10 laptop and 9:19.5 phone frames throughout, with shared device widths of 760 px and 188 px. The phone and separate close-up show the same typed Invite Code. The close-up follows the Register tap into the registering state.
+- Updated both playbooks with device proportions and guidance on using a linked close-up.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v3.mp4 and matching .srt and .jpg.
+- Verified full decode, four chapters, 65.00 seconds, 1,950 frames at 1920×1080/30 fps. Inspected 15 frame samples and the full-size code-entry view, and verified subtitle alignment with all 12 narration cues.

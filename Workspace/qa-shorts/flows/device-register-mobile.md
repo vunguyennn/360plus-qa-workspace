@@ -15,12 +15,12 @@ Status: Storyboard approved and full render requested. Runtime: 65 seconds. The 
 | 3 | 0:17–0:32 | step | Web | +, Smartphone, Details, Device Name, Fixed Asset ID, App Name, 360° Plus Mobile, Next, Access, Save | Pointer opens the device type choice, fields appear in sequence, and a sample project is selected before Save. | Click the plus button and choose Smartphone. Enter Device Name and Fixed Asset ID. Set App Name to 360 Plus Mobile. Click Next. On Access, choose a project or subsite, then click Save. |
 | 4 | 0:32–0:36.5 | step | Web | Devices | The sample device row slides into the grid. | Find the device you just created in the Devices grid. |
 | 5 | 0:36.5–0:42 | locate | Web | Invite Code | The row is highlighted and the sample code appears in a callout. | On that device’s row, look for the Invite Code column. |
-| 6 | 0:42–0:48 | handoff | Web → Phone | Invite Code, Domain Name | The sample code crosses from the web card to the phone and types into the field. | Open the 360 Plus app and enter the Invite Code from the web. |
-| 7 | 0:48–0:52 | step | Phone | Register, Registering Device | Pointer taps Register and a loading indicator appears. | Tap Register. |
+| 6 | 0:42–0:48 | handoff | Web → Phone | Invite Code, Domain Name | The sample code travels from the laptop to the phone. The phone and a separate close-up show the code being entered together. | Open the 360 Plus app and enter the Invite Code from the web. |
+| 7 | 0:48–0:52 | step | Phone | Register, Registering Device | The pointer taps Register in the close-up and both views show the registration state. | Tap Register. |
 | 8 | 0:52–0:58 | result | Web + phone | Welcome, Last Report | The Welcome view appears next to the sample device’s Last Report field. | When Welcome appears, check Last Report for the device on the web. |
 | 9 | 0:58–1:05 | recap | — | Install · Create · Find the code · Register | Four recap cards appear one by one. | Install the app, create the device, find its Invite Code, and register on your phone. |
 
-Use the testcase/training illustration style with a native wide layout. Frame web screens in a laptop and app screens in a portrait phone. Place the laptop on the left and phone on the right when shown together. Omit illustration labels from the video. Use the sample device name “Kelly’s Smartphone” and the sample code `DEMO123`. Time the final cuts to the English voice track after storyboard approval.
+Use the testcase/training illustration style with a native wide layout. Frame web screens in a laptop and app screens in a portrait phone. Place the laptop on the left and phone on the right when shown together. Use a 16:10 laptop display and a 9:19.5 phone. At the same scale the phone is about one quarter of the laptop screen width. Magnify the Invite Code field and Register button in a separate panel. Omit illustration labels from the video. Use the sample device name “Kelly’s Smartphone” and the sample code `DEMO123`. Time the final cuts to the English voice track after storyboard approval.
 
 ## Illustration notes
 
