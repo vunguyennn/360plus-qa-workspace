@@ -6,6 +6,7 @@ import { Card, Chip, IcArrowDown, IcCheck, IcDoc, IcList, Txt } from '../../kit/
 import { VoiceTrack } from '../../kit/VoiceTrack';
 import { LH, LW } from '../../Landscape';
 import { FPS, theme } from '../../theme';
+import { DevicesWeb } from './DevicesWeb';
 import script from './full.en.json';
 import timing from './full-timing.json';
 
@@ -16,7 +17,6 @@ const project = 'Demo Project A';
 const uiBlue = '#244be8';
 const uiLine = '#d4d9e3';
 const storyboard = { navy: '#0e1b38', blue: '#193366', pale: '#eff4fc', accent: '#a9c2ff' };
-const setupSteps = ['Choose Smartphone', 'Fill in Details', 'Set Access and save'];
 const laptopScreenAspect = 16 / 10;
 const phoneScreenAspect = 9 / 19.5;
 const phoneDesignWidth = 392;
@@ -134,152 +134,6 @@ function Action({ label, local, at, size = 34 }: { label: string; local: number;
   );
 }
 
-const dashboardGroups = ['All Devices', 'Cameras', 'Smartphones', 'Smartwatches', 'Trackers'];
-const dashboardColors = ['#4069ee', '#008eae', '#6650d8', '#077a73', '#ae4b8a'];
-const deviceOptions = ['Camera', 'Smartphone', 'Smartwatch', 'Tracker / LBS'];
-
-function CueRing({ frame, at, left, top, hold = 36 }: { frame: number; at: number; left: number; top: number; hold?: number }) {
-  const travel = snap(frame - at + 18, 18);
-  const pulse = interpolate(frame, [at, at + 25], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  return <>
-    {travel > 0 && frame < at + hold && <div style={{
-      position: 'absolute', left, top, width: 26, height: 36,
-      transform: `translate(${(1 - travel) * 88}px, ${(1 - travel) * 46}px)`,
-      background: '#182b63', clipPath: 'polygon(0 0, 0 93%, 31% 72%, 51% 100%, 66% 90%, 49% 60%, 92% 56%)',
-    }} />}
-    {pulse > 0 && pulse < 1 && <div style={{
-      position: 'absolute', left, top, width: 22 + pulse * 95, height: 22 + pulse * 95,
-      transform: 'translate(-50%, -50%)', borderRadius: '50%',
-      border: `4px solid ${uiBlue}`, opacity: 1 - pulse,
-    }} />}
-  </>;
-}
-
-function DevicesPrototype({ local, picking }: { local: number; picking: boolean }) {
-  const menuOpen = picking && local >= 26;
-  const devicesSelected = picking || local >= 93;
-  const manageActive = !picking && local >= 26;
-  return <Enter frame={local} slideX={-62}>
-    <div style={{ width: 1010, position: 'relative', paddingBottom: 16 }}>
-      <div style={{
-        background: '#edf2f9', height: 565, border: '12px solid #142446', borderRadius: '25px 25px 10px 10px',
-        boxSizing: 'border-box', overflow: 'hidden', position: 'relative',
-      }}>
-        <div style={{ height: 51, background: '#fff', borderBottom: `1px solid ${uiLine}`, display: 'flex', alignItems: 'center', gap: 25, padding: '0 22px' }}>
-          <Txt size={23} color={uiBlue} weight={800}>360° Plus</Txt>
-          <div style={{ border: `1px solid ${uiLine}`, borderRadius: 5, padding: '5px 11px', width: 365 }}>
-            <Txt size={16} color={theme.sub}>Search or run a command…</Txt>
-          </div>
-        </div>
-        <div style={{ height: 33, display: 'flex', alignItems: 'center', gap: 23, background: '#fff', paddingLeft: 14 }}>
-          {['Action Alerts', 'Broadcast Events', 'Customize', 'Devices', 'Event History', 'Map'].map(label => <Txt key={label} size={14} color={label === 'Devices' ? uiBlue : theme.sub}>{label}</Txt>)}
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '66px 183px 1fr', height: 456 }}>
-          <div style={{ borderRight: `1px solid ${uiLine}`, background: '#f7f9fd', paddingTop: 13 }}>
-            {['Home', 'Reports', 'Manage', 'Settings'].map(label => <div key={label} style={{
-              padding: '13px 3px', textAlign: 'center', background: label === 'Manage' && (manageActive || picking) ? '#dee8ff' : undefined,
-            }}><Txt size={13} color={label === 'Manage' ? uiBlue : theme.sub}>{label}</Txt></div>)}
-          </div>
-          <div style={{ background: '#f5f7fc', padding: '15px 10px', borderRight: `1px solid ${uiLine}` }}>
-            <Txt size={25} weight={800}>Manage</Txt>
-            <div style={{ margin: '19px 0 8px' }}><Txt size={12} color={theme.sub}>DEVICES & RESOURCES</Txt></div>
-            <div style={{
-              borderLeft: `4px solid ${devicesSelected ? uiBlue : 'transparent'}`, background: devicesSelected ? '#dfe8ff' : '#f0f3f9',
-              padding: '11px 7px', borderRadius: 3,
-              boxShadow: manageActive && !devicesSelected ? '0 0 0 3px #8cabff' : undefined,
-            }}><Txt size={19} color={uiBlue}>Devices</Txt></div>
-            {['MAP & SHARING', 'Live Links', 'Map Elements', 'USERS & ACCESS', 'Users'].map((label,i) => <div key={label} style={{ marginTop: i === 0 || i === 3 ? 18 : 10 }}>
-              <Txt size={i === 0 || i === 3 ? 12 : 15} color={theme.sub}>{label}</Txt>
-            </div>)}
-          </div>
-          <div style={{ padding: '11px 13px', background: '#edf2f9', position: 'relative' }}>
-            <Txt size={16} color={uiBlue}>Manage › Devices</Txt>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 5, margin: '11px 0 8px' }}>
-              {dashboardGroups.map((label, i) => <div key={label} style={{ padding: '13px 5px', background: '#fff', borderRadius: 6, border: `1px solid ${uiLine}` }}>
-                <Txt size={14} color={dashboardColors[i]} weight={800}>{label}</Txt>
-              </div>)}
-            </div>
-            <div style={{ background: '#fff', borderRadius: 7, border: `1px solid ${uiLine}`, overflow: 'hidden' }}>
-              <div style={{ display: 'flex', padding: '8px 10px', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Txt size={16} color={theme.sub}>Search by device name or invite code</Txt>
-                <div style={{
-                  width: 34, height: 34, borderRadius: 17, background: uiBlue, display: 'grid', placeItems: 'center',
-                  boxShadow: picking ? '0 0 0 5px #d8e3ff' : undefined,
-                }}><Txt size={24} color="#fff">+</Txt></div>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1.7fr 0.8fr 1fr', padding: '9px 12px', borderTop: `1px solid ${uiLine}` }}>
-                {['Device Name', 'Status', 'Fixed Asset ID'].map(label => <Txt key={label} size={15} color={theme.sub}>{label}</Txt>)}
-              </div>
-              {['Demo Lobby Camera', 'Field Smartphone', 'Demo Safety Watch', 'Warehouse Tracker'].map((label,index) => <div key={label} style={{
-                display: 'grid', gridTemplateColumns: '1.7fr 0.8fr 1fr', alignItems: 'center',
-                padding: '9px 12px', borderTop: `1px solid ${uiLine}`,
-              }}>
-                <Txt size={16} color={dashboardColors[index]}>{label}</Txt>
-                <Txt size={14} color="#157347">Active</Txt>
-                <Txt size={14} color={theme.sub}>—</Txt>
-              </div>)}
-            </div>
-            {menuOpen && <div style={{
-              position: 'absolute', right: 20, top: 117, width: 205, background: '#fff',
-              border: '3px solid #76a0ff', borderRadius: 10, overflow: 'hidden', boxShadow: '0 8px 25px #29416155',
-              transformOrigin: 'top right', transform: `scale(${0.92 + snap(local - 26, 12) * 0.08})`,
-            }}>
-              {deviceOptions.map((label, i) => <div key={label} style={{
-                background: i === 1 && local >= 41 ? '#dfeaff' : '#fff', padding: '10px 12px', display: 'flex', gap: 9, alignItems: 'center',
-              }}>
-                <div style={{ width: 9, height: 9, borderRadius: 8, background: dashboardColors[i] }} />
-                <Txt size={18} color={i === 1 ? uiBlue : theme.ink} weight={i === 1 ? 800 : 600}>{label}</Txt>
-              </div>)}
-            </div>}
-          </div>
-        </div>
-        {picking ? <>
-          <CueRing frame={local} at={26} left={944} top={183} hold={19} />
-          <CueRing frame={local} at={65} left={894} top={260} />
-        </> : <>
-          <CueRing frame={local} at={32} left={39} top={191} />
-          <CueRing frame={local} at={96} left={147} top={174} />
-        </>}
-      </div>
-      <div style={{ position: 'absolute', bottom: 0, left: -23, right: -23, height: 20, background: '#607496', borderRadius: '4px 4px 24px 24px' }} />
-    </div>
-  </Enter>;
-}
-
-function DeviceRow({ local, reveal, reported = false, width }: {
-  local: number; reveal?: boolean; reported?: boolean; width?: number;
-}) {
-  return <Panel title="Manage › Devices" width={width}>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
-      {['All Devices', 'Cameras', 'Smartphones', 'Smartwatches'].map((label) => (
-        <div key={label} style={{
-          border: `1px solid ${uiLine}`, borderRadius: 9, padding: '12px 8px',
-          background: label === 'Smartphones' ? '#eef2ff' : '#f9fafc',
-        }}><Txt size={18} color={uiBlue}>{label}</Txt></div>
-      ))}
-    </div>
-    <div style={{ padding: '9px 12px', border: `1px solid ${uiLine}`, borderRadius: 8 }}>
-      <Txt size={20} color={theme.sub}>Search by device name or invite code</Txt>
-    </div>
-    <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', columnGap: 20 }}>
-      <Txt size={27} color={theme.sub}>Device</Txt>
-      <Txt size={27} color={theme.sub}>{reported ? 'Last Report' : 'Invite Code'}</Txt>
-    </div>
-    <Enter frame={local} delay={13}>
-      <div style={{
-        display: 'grid', gridTemplateColumns: '1.1fr 1fr', alignItems: 'center', columnGap: 20,
-        background: theme.soft, borderRadius: 18, padding: 20,
-        boxShadow: reveal ? `inset 0 0 0 2px ${theme.primary}` : undefined,
-      }}>
-        <Txt size={34}>{device}</Txt>
-        <Txt size={32} color={reveal ? theme.primary : theme.sub}>{reported ? 'Recent report' : code}</Txt>
-      </div>
-    </Enter>
-    <div style={{ height: 10, background: theme.line, width: '80%', borderRadius: 12 }} />
-    <div style={{ height: 10, background: theme.line, width: '58%', borderRadius: 12 }} />
-  </Panel>;
-}
-
 function AppField({ label, value, active = false }: { label: string; value: string; active?: boolean }) {
   return <div style={{ borderBottom: `2px solid ${active ? uiBlue : uiLine}`, paddingBottom: 7 }}>
     <Txt size={19} color={active ? uiBlue : theme.sub}>{label}</Txt>
@@ -391,32 +245,45 @@ function SmartphoneDetails({ local }: { local: number }) {
   </Enter>;
 }
 
+function SmartphoneAccess({ local }: { local: number }) {
+  const choices = ['Demo Project A', 'Demo Subsite B', 'Demo Project C'];
+  return <Enter frame={local}>
+    <Card style={{ width: 1090, padding: '25px 33px 21px', boxShadow: '0 12px 37px #1d305532' }}>
+      <Txt size={37} weight={800}>New Smartphone</Txt>
+      <div style={{ display: 'flex', gap: 37, marginTop: 10, borderBottom: `1px solid ${uiLine}` }}>
+        <Txt size={24} color={theme.sub}>Details</Txt>
+        <div style={{ borderBottom: `4px solid ${uiBlue}`, padding: '0 9px 5px' }}><Txt size={24} color={uiBlue}>Access</Txt></div>
+      </div>
+      <div style={{ background: '#e9edf3', padding: '12px 19px', marginTop: 21 }}><Txt size={24}>⌕　Search</Txt></div>
+      <div style={{ display: 'grid', gridTemplateColumns: '72px 1fr 240px', padding: '13px 10px', borderBottom: `1px solid ${uiLine}` }}>
+        <span /><Txt size={24} weight={800}>Subsite &amp; Project</Txt><Txt size={24} weight={800}>Type</Txt>
+      </div>
+      {choices.map((name, index) => {
+        const chosen = index === 0 && local >= 54;
+        return <div key={name} style={{
+          display: 'grid', gridTemplateColumns: '72px 1fr 240px', alignItems: 'center', padding: '14px 10px',
+          borderBottom: `1px solid ${uiLine}`, background: chosen ? '#f2f6ff' : '#fff',
+        }}>
+          <div style={{ width: 23, height: 23, marginLeft: 10, borderRadius: '50%', border: `2px solid ${chosen ? uiBlue : '#737f92'}`, display: 'grid', placeItems: 'center' }}>
+            {chosen && <div style={{ width: 12, height: 12, background: uiBlue, borderRadius: '50%' }} />}
+          </div>
+          <Txt size={25}>{name}</Txt><Txt size={23} color={theme.sub}>{index === 1 ? 'Subsite' : 'Project'}</Txt>
+        </div>;
+      })}
+      <div style={{ display: 'flex', justifyContent: 'end', alignItems: 'center', gap: 19, marginTop: 16 }}>
+        <Txt size={21} color={theme.sub}>Cancel</Txt><Txt size={21} color={theme.sub}>Back</Txt>
+        <div style={{ border: `1px solid ${uiLine}`, padding: '9px 12px', borderRadius: 7 }}><Txt size={20} color={uiBlue}>Save and Create Another</Txt></div>
+        <Action label="Save" at={113} local={local} size={26} />
+      </div>
+    </Card>
+  </Enter>;
+}
+
 function Create({ current }: { current: number }) {
   const [pickAt, detailsAt, accessAt] = script.scenes[3].cues.map((cue) => Math.round(cue.at * FPS));
-  const phase = current >= accessAt ? 2 : current >= detailsAt ? 1 : 0;
-  const local = current - [pickAt, detailsAt, accessAt][phase];
-  if (phase === 0) return <DevicesPrototype local={local} picking />;
-  if (phase === 1) return <SmartphoneDetails local={local} />;
-  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 490px)', gap: 27 }}>
-    {setupSteps.map((title, index) => (
-      <Enter key={title} frame={current - pickAt + 17} delay={index * 9}>
-        <Card style={{
-          padding: 25, minHeight: 515, display: 'grid', alignContent: 'start', gap: 20,
-          borderColor: index === phase ? theme.primary : theme.line,
-          opacity: index === phase ? 1 : 0.76,
-        }}>
-          <Chip text={String(index + 1)} size={26} tone={index === phase ? 'grad' : 'soft'} style={{ justifySelf: 'start' }} />
-          <Txt size={33} weight={800}>{title}</Txt>
-          {index === 0 && <Field label="Device type" value="Smartphone selected" />}
-          {index === 1 && <Field label="Details" value="Device name and app selected" />}
-          {index === 2 && <Enter frame={local} delay={18}>
-            <Field label="Access" value={local >= 54 ? '●  ' + project : '○  ' + project} active={local >= 54} />
-            <Action label="Save" at={113} local={local} size={30} />
-          </Enter>}
-        </Card>
-      </Enter>
-    ))}
-  </div>;
+  if (current < detailsAt) return <Enter frame={current-pickAt+8} slideX={-48}><DevicesWeb local={current-pickAt} mode="pick" /></Enter>;
+  if (current < accessAt) return <SmartphoneDetails local={current-detailsAt} />;
+  return <SmartphoneAccess local={current-accessAt} />;
 }
 
 function Closeup({ local, register = false }: { local: number; register?: boolean }) {
@@ -445,7 +312,7 @@ function Bridge({ local, mode }: { local: number; mode: 'entry' | 'welcome' }) {
   const zoomOpacity = snap(local - 23, 18);
   const rowWidth = sharedLaptopWidth + sharedPhoneWidth + deviceGap + (entry ? closeupWidth + deviceGap : 0);
   const rowLeft = (LW - 320 - rowWidth) / 2;
-  const sourceX = rowLeft + 430;
+  const sourceX = rowLeft + 550;
   const phoneX = rowLeft + sharedLaptopWidth + deviceGap;
   const targetX = phoneX + 25;
   return <>
@@ -459,8 +326,8 @@ function Bridge({ local, mode }: { local: number; mode: 'entry' | 'welcome' }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: deviceGap }}>
       <Enter frame={local}>
         {entry
-            ? <DeviceRow local={local} reveal width={sharedLaptopWidth} />
-            : <DeviceRow local={local} reported width={sharedLaptopWidth} />}
+            ? <DevicesWeb local={local} mode="code" width={sharedLaptopWidth} />
+            : <DevicesWeb local={local} mode="report" width={sharedLaptopWidth} />}
       </Enter>
       <Enter frame={local} delay={12}>
         <Phone local={local} mode={mode} width={sharedPhoneWidth} />
@@ -538,11 +405,11 @@ function Visual({ index, local, frame }: { index: number; local: number; frame: 
       </Enter>
       <Enter frame={local} delay={10}><Phone local={local} mode="store" /></Enter>
     </div>;
-    case 2: return <DevicesPrototype local={local} picking={false} />;
+    case 2: return <Enter frame={local} slideX={-62}><DevicesWeb local={local} mode="navigate" /></Enter>;
     case 3: return <Create current={frame} />;
-    case 4: return <Enter frame={local}><DeviceRow local={local} /></Enter>;
+    case 4: return <Enter frame={local}><DevicesWeb local={local} mode="new" /></Enter>;
     case 5: return <>
-      <Enter frame={local}><DeviceRow local={local} reveal /></Enter>
+      <Enter frame={local}><DevicesWeb local={local} mode="code" /></Enter>
       <Enter frame={local} delay={34}><Chip text={code} size={42} tone="grad" /></Enter>
     </>;
     case 6: return <Bridge local={local} mode="entry" />;

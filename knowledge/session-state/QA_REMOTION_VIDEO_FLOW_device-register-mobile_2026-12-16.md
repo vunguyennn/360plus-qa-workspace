@@ -53,3 +53,8 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 - Used Figma scenes 2:372 and 2:546 to redraw the command bar, left Manage rail, Devices selection, device grid, add button, and opening device-type menu with generic data.
 - Added movement in the light multicolor background, color-coded title and subtitle accents, and click cues. The light final sequence shows four connected icons.
 - Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v6.mp4 and matching .srt and .jpg. Verified after the pointer correction using full decode, four chapters, 65 seconds, 1,950 frames at 1080p/30 fps, 16 sampled frames, a full-size device-picker check and all 12 narration cues.
+
+## Devices grid and navigation v7 delivered
+
+- Updated both left menus, device-type picker and grid from the Figma storyboard. Reused the same web layout for the new device row, Invite Code, and Last Report. Updated the New Smartphone Access tab with example project/subsite choices and the prototype controls.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v7.mp4 and matching .srt and .jpg. Verified full decode, four chapters, 65 seconds, 1,950 frames at 1080p/30 fps, 16 sampled frames, two full-size navigation/picker frames, and all 12 narration cues.
