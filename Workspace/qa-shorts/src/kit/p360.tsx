@@ -222,7 +222,7 @@ export const DevicesScreen: React.FC<{ frame: number; highlight?: number }> = ({
     { name: <b style={{ fontWeight: 500 }}>Kelly's Lobby Camera</b>, type: 'Cameras', st: <Pill text="Active" />, id: '' },
     { name: <b style={{ fontWeight: 500 }}>Kelly's Smartphone</b>, type: 'Smartphones', st: <Pill text="Active" />, id: '1' },
     { name: <b style={{ fontWeight: 500 }}>Bob's Old Smartphone</b>, type: 'Smartphones', st: <Pill text="Archived" tone="archived" />, id: '1' },
-    { name: <b style={{ fontWeight: 500 }}>Bob's Smartwatch</b>, type: 'Smartphones', st: <Pill text="Active" />, id: '123' },
+    { name: <b style={{ fontWeight: 500 }}>Bob's Smartwatch</b>, type: 'Smartwatches', st: <Pill text="Active" />, id: '123' },
   ];
   return (
     <ProductWindow rail="Manage" panel={DEVICES_PANEL} crumbs={['Manage', 'Devices']}>
