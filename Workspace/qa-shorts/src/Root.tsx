@@ -1,6 +1,7 @@
 import React from 'react';
 import { Composition, Sequence, AbsoluteFill } from 'remotion';
 import { W, H, FPS } from './theme';
+import { Landscape, LW, LH } from './Landscape';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
 import { TrainingClip, TRAINING_FRAMES, TRAINING_SHEET } from './clips/training';
 import { BcEventClip, BCEVENT_FRAMES, BCEVENT_SHEET, BCEVENT_BEATS } from './clips/bcevent';
@@ -51,6 +52,15 @@ const BF_COUNT = Math.ceil(BCFLOW_BEATS.length / HS_N);
 
 export const Root: React.FC = () => (
   <>
+    {([
+      ['testcase', TestcaseClip, TESTCASE_FRAMES],
+      ['training', TrainingClip, TRAINING_FRAMES],
+      ['smartphone', SmartphoneClip, SMARTPHONE_FRAMES],
+      ['bcevent', BcEventClip, BCEVENT_FRAMES],
+      ['bcflow', BcFlowClip, BCFLOW_FRAMES],
+    ] as const).map(([id, Clip, frames]) => (
+      <Composition key={id} id={`${id}-wide`} component={() => <Landscape Clip={Clip} />} width={LW} height={LH} fps={FPS} durationInFrames={frames} />
+    ))}
     <Composition id="testcase" component={TestcaseClip} width={W} height={H} fps={FPS} durationInFrames={TESTCASE_FRAMES} />
     <Composition
       id="testcase-sheet"
