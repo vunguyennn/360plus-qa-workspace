@@ -219,10 +219,10 @@ export const DEVICES_PANEL = {
 export const DevicesScreen: React.FC<{ frame: number; highlight?: number }> = ({ frame, highlight }) => {
   const stats: [string, string, IconName][] = [['1943', 'All Devices', 'list'], ['78', 'Cameras', 'camera'], ['70', 'Emitters', 'wave'], ['26', 'Receivers', 'target'], ['1274', 'Smartphones', 'device'], ['141', 'Smartwatches', 'watch'], ['354', 'Trackers', 'target']];
   const rows = [
-    { name: <b style={{ fontWeight: 500 }}>Tim's Kansas Cam via Genetec</b>, type: 'Cameras', st: <Pill text="Active" />, id: '' },
-    { name: <b style={{ fontWeight: 500 }}>Na New smp1</b>, type: 'Smartphones', st: <Pill text="Active" />, id: '1' },
-    { name: <b style={{ fontWeight: 500 }}>Na Smp new - Archived</b>, type: 'Smartphones', st: <Pill text="Archived" tone="archived" />, id: '1' },
-    { name: <b style={{ fontWeight: 500 }}>SV Annotation Plus</b>, type: 'Smartphones', st: <Pill text="Active" />, id: '123' },
+    { name: <b style={{ fontWeight: 500 }}>Kelly's Lobby Camera</b>, type: 'Cameras', st: <Pill text="Active" />, id: '' },
+    { name: <b style={{ fontWeight: 500 }}>Kelly's Smartphone</b>, type: 'Smartphones', st: <Pill text="Active" />, id: '1' },
+    { name: <b style={{ fontWeight: 500 }}>Bob's Old Smartphone</b>, type: 'Smartphones', st: <Pill text="Archived" tone="archived" />, id: '1' },
+    { name: <b style={{ fontWeight: 500 }}>Bob's Smartwatch</b>, type: 'Smartphones', st: <Pill text="Active" />, id: '123' },
   ];
   return (
     <ProductWindow rail="Manage" panel={DEVICES_PANEL} crumbs={['Manage', 'Devices']}>
@@ -248,7 +248,7 @@ export const DeviceDetailScreen: React.FC<{ frame: number }> = ({ frame }) => {
   return (
     <ProductWindow rail="Manage">
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 60, display: 'flex', alignItems: 'center', gap: 12, padding: '0 24px', fontSize: 17, color: P.sub }}>
-        <PIcon name="home" size={22} fill color="#4B5563" /><PIcon name="chev" size={16} color="#9AA3B2" />Manage<PIcon name="chev" size={16} color="#9AA3B2" />Devices<PIcon name="chev" size={16} color="#9AA3B2" />SV IP16 CP00 5.0
+        <PIcon name="home" size={22} fill color="#4B5563" /><PIcon name="chev" size={16} color="#9AA3B2" />Manage<PIcon name="chev" size={16} color="#9AA3B2" />Devices<PIcon name="chev" size={16} color="#9AA3B2" />Kelly's Smartphone
       </div>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 60, height: 56, display: 'flex', gap: 54, padding: '0 46px', alignItems: 'center', fontSize: 18, fontWeight: 500, borderBottom: `1px solid ${P.line}` }}>
         {['Overview', 'Command', 'Config', 'Log', 'Collects', 'Files'].map((t, i) => <span key={t} style={{ color: i === 0 ? P.blue : P.ink, borderBottom: i === 0 ? `3px solid ${P.blue}` : 'none', padding: '14px 0' }}>{t}</span>)}
@@ -256,7 +256,7 @@ export const DeviceDetailScreen: React.FC<{ frame: number }> = ({ frame }) => {
       <div style={{ position: 'absolute', inset: '60px 0 0 0' }}>
         <div style={{ ...card(0), left: 18, width: 430 }}>
           <div style={{ display: 'flex', gap: 14 }}>{[['0 mph', 'speed'], ['180° S', 'nav'], ['29 ft', 'alt'], ['66 ft', 'alt2']].map(([v]) => <div key={v} style={{ width: 84, height: 62, background: P.blueSoft, borderRadius: 8, color: P.blue, fontWeight: 700, fontSize: 16, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 }}>{v}</div>)}</div>
-          <div style={{ fontSize: 18, fontWeight: 500, marginTop: 18 }}>44 Đường Bạch Đằng, Phường 2, Tân Sơn Hòa, Hồ Chí Minh</div>
+          <div style={{ fontSize: 18, fontWeight: 500, marginTop: 18 }}>123 Main Street, Springfield</div>
           <div style={{ marginTop: 14 }}><span style={{ background: '#E5E7EB', color: '#9CA3AF', padding: '6px 16px', borderRadius: 16, fontSize: 17 }}>7d 20h</span> <span style={{ background: '#6B7280', color: '#fff', padding: '6px 16px', borderRadius: 16, fontSize: 17, fontWeight: 700, marginLeft: 8 }}>Unresponsive</span></div>
         </div>
         <div style={{ ...card(1), left: 468, width: 430 }}>
@@ -269,7 +269,7 @@ export const DeviceDetailScreen: React.FC<{ frame: number }> = ({ frame }) => {
           {toggles.map(([l, on]) => <div key={l} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 37, fontSize: 18 }}>{l}<Toggle on={on} /></div>)}
         </div>
         <div style={{ ...card(3), left: 1368, width: 430, fontSize: 18 }}>
-          <div style={{ height: 54 }}>SV Project 5.0</div><div>Kieu Project 5.0 (QA Plus)</div>
+          <div style={{ height: 54 }}>Demo Project A</div><div>Demo Project B</div>
         </div>
       </div>
     </ProductWindow>

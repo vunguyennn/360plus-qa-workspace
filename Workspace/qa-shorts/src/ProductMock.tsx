@@ -69,7 +69,7 @@ export const ProductMock: React.FC = () => {
       {(() => { const p = pop(f - 90); return (
         <div style={{ position: 'absolute', left: winX + 470, top: winY - 30, transform: `scale(${p}) translateY(${bob * -0.5}px)`, fontFamily: productFont }}>
           <div style={{ background: '#fff', borderRadius: 18, padding: '14px 20px', boxShadow: `0 16px 36px ${theme.shadow}`, display: 'flex', alignItems: 'center', gap: 12, fontSize: 24, fontWeight: 700 }}>
-            <Pill text="Active" /> Na New smp1
+            <Pill text="Active" /> Kelly's Smartphone
           </div>
         </div>
       ); })()}

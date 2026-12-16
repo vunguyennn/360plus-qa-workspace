@@ -302,3 +302,10 @@ Vu đưa 7 ảnh chụp workspace thật (cửa sổ desktop ≈1913×900). Ản
 10. **Wrapper (cấp A) bị Vu coi là chưa đạt** ("nội dung quá nhỏ ở giữa"): với clip giao thật dùng bố cục ngang thật (cấp B) + giao diện sản phẩm dạng mẫu nhỏ nổi (mục 18.5), không đưa wrapper làm bản giao chính.
 11. **Cảnh chỉ có một màn hình đứng yên** bị Vu chê (cần sinh động): mục 18.5 (≥3 thứ chuyển động ngoài mẫu).
 12. **Bộ icon sản phẩm là ước lượng** (`PIcon` nét đơn giản), màu/cỡ chưa đo pixel: khi Vu đưa ảnh màn mới hoặc nhận xét sai khác, sửa trong `P`/`PATHS` ở một chỗ.
+
+### 18.6 Dữ liệu trong màn 360 Plus: theo kịch bản hoặc tên generic (Vu 2026-12-16)
+- **Không bưng nguyên dữ liệu thật** từ ảnh chụp Vu đưa (tên thiết bị như "Tim's Kansas Cam via Genetec", "Na New smp1", "SV Annotation Plus", tên project/team/user thật, địa chỉ thật, email, tọa độ, ID tài sản, số lượng thật như 1943/78/1274, tên người) vào code, video hay playbook.
+- Thứ tự chọn nội dung màn sản phẩm: (1) **lấy theo kịch bản** của clip (tên, số, trạng thái kịch bản nhắc); (2) nếu kịch bản không có, dùng **tên generic kiểu tên người + loại thiết bị**: "Kelly's Smartphone", "Bob's Smartwatch", "Kelly's Lobby Camera", "Alex's Tracker", "Demo Project A/B", "Demo Team", "123 Main Street, Springfield", ID `1001`, `1002`; số lượng tròn, dễ đọc (VD 120, 78, 26) hoặc đúng số trong kịch bản.
+- Giữ nguyên **cấu trúc và nhãn giao diện** (tên menu, tiêu đề cột, tên trạng thái Active/Archived/Unassigned, nhãn Device Name, Fixed Asset ID...) vì đó là giao diện sản phẩm, không phải dữ liệu.
+- Kit `p360.tsx` và `ProductMock.tsx` đã thay dữ liệu thật bằng tên generic (Kelly's/Bob's…); số thẻ thống kê trong `DevicesScreen` còn là số từ ảnh mẫu (1943, 78, 70, 26, 1274, 141, 354): khi dựng clip thật PHẢI đổi sang số của kịch bản hoặc số tròn generic (truyền qua props, không ghi cứng trong cảnh).
+- Vẫn gắn chip "Minh họa" ở cảnh có màn sản phẩm; mọi số chỉ là minh họa trừ khi kịch bản ghi rõ.
