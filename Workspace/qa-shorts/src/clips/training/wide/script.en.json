@@ -1,0 +1,30 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "sentences": [
+    "A new QA tester has lots of features and documents to learn.",
+    "The team puts its 360 Plus knowledge in a ChatGPT project.",
+    "The mentor sets goals for the first week and introduces QA Academy.",
+    "The new tester starts with Collects.",
+    "When they need help, they ask the AI. It answers using the knowledge in the ChatGPT project and points to the relevant documents.",
+    "Each day, they study one topic, practice it, and take a short quiz.",
+    "The AI gives them a quiz. They answer on their own before reading the feedback.",
+    "The AI identifies what to review and suggests the next lesson.",
+    "The ChatGPT project has an important rule. The AI must never update the knowledge base on its own based on what a trainee says.",
+    "For example, the new tester says that a Workspace Admin cannot see Settings.",
+    "The AI challenges the claim and checks it against the existing knowledge.",
+    "The knowledge base changes only after the team confirms the update.",
+    "Here is a quiz about Download. Two accounts open the same image.",
+    "Account A sees the Download button, while account B does not.",
+    "The tester suggests comparing the roles and the Download permission.",
+    "The AI adds that they should check the 360 Plus project and the context as well.",
+    "After the tester verifies the behavior and finishes the quiz, the AI reviews the results.",
+    "If they understand the topic, they move on. If they need more practice, they review it with a different example.",
+    "At the end of the week, the new tester walks through a workflow they practiced and sets goals for the following week with their mentor.",
+    "In week two, scenarios have more conditions. The tester studies, takes a quiz, and verifies the behavior in the training environment.",
+    "In week three, they take on a small assignment. They read the requirements, propose test cases, and try out one workflow.",
+    "They then present their work and evidence to their mentor for review.",
+    "The team evaluates how independently the new tester can practice, explain, and verify what they learned.",
+    "The team can pilot the training with one group of features and adjust it based on the results."
+  ]
+}

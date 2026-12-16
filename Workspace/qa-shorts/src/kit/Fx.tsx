@@ -4,7 +4,7 @@ import { snap } from '../anim';
 import { theme, W, H } from '../theme';
 
 // Slow drifting colour blobs + a faint dot grid: keeps the light background alive.
-export const Backdrop: React.FC = () => {
+export const Backdrop: React.FC<{ width?: number; height?: number }> = ({ width = W, height = H }) => {
   const f = useCurrentFrame();
   const blobs = [
     { x: 150, y: 420, r: 340, c: theme.gradTo, o: 0.17, sx: 0.012, sy: 0.009, ph: 0 },
@@ -13,7 +13,7 @@ export const Backdrop: React.FC = () => {
     { x: 860, y: 1700, r: 280, c: theme.gradTo, o: 0.14, sx: 0.013, sy: 0.008, ph: 1 },
   ];
   return (
-    <div style={{ position: 'absolute', inset: 0, width: W, height: H, overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', inset: 0, width, height, overflow: 'hidden' }}>
       <div
         style={{
           position: 'absolute',
@@ -28,9 +28,9 @@ export const Backdrop: React.FC = () => {
         // little outline shapes (ring / plus / square) rising slowly with a gentle sway and spin
         const speed = 0.5 + (i % 4) * 0.22;
         const size = 22 + (i % 3) * 14;
-        const x = 70 + ((i * 197) % 940) + Math.sin(f / 40 + i) * 18;
-        const y = H + 80 - ((f * speed + i * 330) % (H + 160));
-        const o = interpolate(y, [0, 200, H - 200, H], [0, 0.45, 0.45, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const x = (70 + ((i * 197) % 940)) * width / W + Math.sin(f / 40 + i) * 18;
+        const y = height + 80 - ((f * speed + i * 330) % (height + 160));
+        const o = interpolate(y, [0, 200, height - 200, height], [0, 0.45, 0.45, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
         const col = i % 2 ? theme.gradTo : theme.hookKey;
         return (
           <div key={`s${i}`} style={{ position: 'absolute', left: x, top: y, opacity: o, transform: `rotate(${f * (1 + (i % 3)) * 0.6 + i * 30}deg)` }}>
@@ -45,8 +45,8 @@ export const Backdrop: React.FC = () => {
         );
       })}
       {blobs.map((b, i) => {
-        const x = b.x + Math.sin(f * b.sx + b.ph) * 70;
-        const y = b.y + Math.cos(f * b.sy + b.ph) * 60;
+        const x = b.x * width / W + Math.sin(f * b.sx + b.ph) * 70;
+        const y = b.y * height / H + Math.cos(f * b.sy + b.ph) * 60;
         return (
           <div
             key={i}
