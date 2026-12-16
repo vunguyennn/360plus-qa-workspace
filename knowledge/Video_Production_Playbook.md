@@ -280,4 +280,5 @@ Vu đưa 7 ảnh chụp workspace thật (cửa sổ desktop ≈1913×900). Ản
 - Chuyển động trong màn sản phẩm: `snap` (thẻ trượt lên 16 px), hàng bảng lần lượt (trễ 3 khung/hàng), hàng đang nói `highlight`; con trỏ (`kit/Pointer`) khi mô tả thao tác bấm, tọa độ tính theo vị trí `ProductScale`.
 
 ### 18.4 Việc còn mở
-- Màn Home, Action Alerts, Map, History chưa dựng; icon là nét đơn giản ước lượng; màu/cỡ ước lượng từ ảnh, chưa đo pixel. Chưa đưa kit vào clip thật nào (chỉ `product-mock`); Vu duyệt mockup trước.
+- Màn Home, Action Alerts, Map, History chưa dựng; icon là nét đơn giản ước lượng; màu/cỡ ước lượng từ ảnh, chưa đo pixel.
+- Bản mẫu Broadcast Event dùng kit cho khung Alert Center và minh họa Schedule for Later trong khung ngang 20 giây, với script tiếng Anh và Edge TTS Ava Multilingual (Mỹ). Mở [checkpoint Broadcast Event](session-state/QA_REMOTION_VIDEO_BCEVENT_2026-12-16.md) để tiếp tục từ bản dựng này.

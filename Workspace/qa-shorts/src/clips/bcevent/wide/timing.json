@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "start": 18,
+      "dur": 124,
+      "file": "s01.mp3"
+    },
+    {
+      "start": 145,
+      "dur": 118,
+      "file": "s02.mp3"
+    },
+    {
+      "start": 266,
+      "dur": 121,
+      "file": "s03.mp3"
+    },
+    {
+      "start": 390,
+      "dur": 146,
+      "file": "s04.mp3"
+    }
+  ]
+}

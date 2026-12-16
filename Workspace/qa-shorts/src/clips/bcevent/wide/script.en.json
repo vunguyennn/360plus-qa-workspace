@@ -1,0 +1,12 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "leadFrames": 18,
+  "durationInFrames": 600,
+  "sentences": [
+    "In Broadcast Events, choose Schedule for Later to set a send time.",
+    "At two p.m., a send time of two thirty is valid.",
+    "One thirty is already past, so the form shows a validation error.",
+    "Check the time zone in User Profile. You can save a draft without a send time."
+  ]
+}
