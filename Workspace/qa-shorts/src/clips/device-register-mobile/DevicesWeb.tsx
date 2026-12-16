@@ -121,16 +121,17 @@ function TypeMenu({ local }: { local: number }) {
   </div>;
 }
 
-export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName }: {
+export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName, verification }: {
   local: number; mode: 'navigate' | 'pick' | 'new' | 'code' | 'report'; width?: number; fieldPhoneName?: string;
+  verification?: {scope: 'Manage' | 'Project' | 'Subsite'; destination: string; phone: string; archived?: boolean};
 }) {
   const scale = width / fullWidth;
   const lookup = mode !== 'navigate' && mode !== 'pick';
   const selected = mode !== 'navigate' || local >= 94;
   const shownRows = lookup ? [{ name: 'Kelly’s Smartphone', icon: 'phone' as const, color: '#087df3', active: true }, ...rows.slice(0,5)] : rows.map((row) =>
-    row.name === 'Field Smartphone' && fieldPhoneName ? {...row, name: fieldPhoneName} : row);
+    row.name === 'Field Smartphone' && fieldPhoneName ? {...row, name: fieldPhoneName, active: !verification?.archived} : row);
   const grid = lookup ? '29px 2fr .78fr .52fr 1fr 1fr 25px' : '29px 2fr .8fr 1.05fr 1.25fr 25px';
-  const headers = lookup ? ['Device Name','Status','Battery','Invite Code','Last Report'] : ['Device Name','Status','Fixed Asset ID','Target'];
+  const headers = lookup ? ['Device Name','Status','Battery','Invite Code','Last Report'] : ['Device Name','Status','Fixed Asset ID',verification ? 'Subsite/Project' : 'Target'];
   return <div style={{ width, height: fullHeight * scale, position: 'relative' }}>
     <div style={{
       width: fullWidth, height: fullHeight, position: 'absolute', top: 0, left: 0,
@@ -162,20 +163,23 @@ export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName }: {
           </div>
           <div style={{ background: '#f5f7fb', borderRight: `1px solid ${line}` }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px' }}>
-              <Txt size={19} weight={800}>Manage</Txt><Symbol name="chevron" size={13} />
+              <Txt size={19} weight={800}>{verification?.scope === 'Project' ? verification.destination : 'Manage'}</Txt><Symbol name="chevron" size={13} />
             </div>
             {sidebar.map(section => <div key={section.label} style={{ marginTop: 8 }}>
               <div style={{ margin: '0 0 3px 9px' }}><Txt size={9} color={gray} weight={800}>{section.label}</Txt></div>
-              {section.links.map(([label,name]) => <NavRow key={label} label={label} name={name} selected={label === 'Devices' && selected} />)}
+              {section.links.map(([label,name]) => <NavRow key={label} label={label} name={name} selected={verification?.scope === 'Subsite' ? label === 'Subsites' : label === 'Devices' && (selected || !!verification)} />)}
             </div>)}
           </div>
           <div style={{ position: 'relative', padding: '8px 11px', background: '#f1f4f9' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}><Symbol name="home" size={13} />
-                <Txt size={13} color={gray}>› Manage ›</Txt><Txt size={13} color={blue}>Devices</Txt>
+                <Txt size={13} color={gray}>{verification && verification.scope !== 'Manage' ? `› ${verification.scope}s › ${verification.destination} ›` : '› Manage ›'}</Txt><Txt size={13} color={blue}>Devices</Txt>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '3px 7px', border: `1px solid ${line}`, borderRadius: 5 }}><Symbol name="filter" size={13} /><Txt size={12}>Filter</Txt></div>
             </div>
+            {verification?.scope === 'Subsite' && <div style={{display: 'flex', gap: 22, padding: '8px 5px 0'}}>
+              <Txt size={12}>Overview</Txt><span style={{borderBottom: `2px solid ${blue}`}}><Txt size={12} color={blue}>Devices</Txt></span><Txt size={12}>Map Elements</Txt>
+            </div>}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 6, margin: '9px 0' }}>
               {categories.map(([label,name,count], i) => <div key={label} style={{
                 position: 'relative', background: '#fff', padding: '7px 6px', minHeight: 55,
@@ -190,7 +194,7 @@ export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName }: {
             </div>
             <div style={{ border: `1px solid ${line}`, borderRadius: 8, background: 'white', overflow: 'hidden' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '6px 9px' }}>
-                <Symbol name="search" size={17} /><Txt size={14} color={gray}>Search by device name or invite code</Txt>
+                <Symbol name="search" size={17} /><Txt size={14} color={gray}>{verification && local >= 32 ? verification.phone : 'Search by device name or invite code'}</Txt>
                 <div style={{ marginLeft: 'auto', display: 'flex', gap: 11, alignItems: 'center' }}>
                   <Symbol name="download" size={17} /><div style={{ background: blue, width: 30, height: 30, borderRadius: 16, display: 'grid', placeItems: 'center' }}><Symbol name="plus" size={21} color="white" /></div>
                 </div>
@@ -201,7 +205,8 @@ export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName }: {
                 <Symbol name="columns" size={14} />
               </div>
               {shownRows.map((row,i) => {
-                const highlight = lookup && i === 0;
+                const verifyRow = !!verification && row.name === verification.phone;
+                const highlight = (lookup && i === 0) || verifyRow;
                 return <div key={row.name} style={{
                   display: 'grid', gridTemplateColumns: grid, alignItems: 'center', padding: '4px 8px', height: 31,
                   boxSizing: 'border-box', borderTop: `1px solid ${line}`,
@@ -221,7 +226,7 @@ export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName }: {
                     <Symbol name="battery" size={13} color="#2d9b51" />
                     <Txt size={13} color={highlight ? blue : gray} weight={highlight ? 800 : 600}>{highlight ? 'DEMO123' : '—'}</Txt>
                     <Txt size={12} color={highlight && mode === 'report' ? '#176b38' : gray}>{highlight && mode === 'report' ? 'Recent report' : '—'}</Txt>
-                  </> : <><Txt size={12} color={gray}>—</Txt><Txt size={12} color={gray}>Demo Project A</Txt></>}
+                  </> : <><Txt size={12} color={gray}>—</Txt><Txt size={12} color={verifyRow ? blue : gray} weight={verifyRow ? 800 : 600}>{verifyRow ? verification?.destination : 'Demo Project A'}</Txt></>}
                   <Symbol name="more" size={15} color={ink} />
                 </div>;
               })}
@@ -232,7 +237,7 @@ export function DevicesWeb({ local, mode, width = fullWidth, fieldPhoneName }: {
             {mode === 'pick' && local >= 26 && <TypeMenu local={local} />}
           </div>
         </div>
-        {mode === 'navigate' && <>
+        {mode === 'navigate' && !verification && <>
           <ClickCue frame={local} at={32} x={31} y={342} />
           <ClickCue frame={local} at={96} x={129} y={143} />
         </>}

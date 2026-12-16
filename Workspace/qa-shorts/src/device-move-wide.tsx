@@ -4,15 +4,16 @@ import {DevicesWeb} from './clips/device-register-mobile/DevicesWeb';
 import {pop, snap} from './anim';
 import {VoiceTrack, type Sfx} from './kit/VoiceTrack';
 import {IcCheck, IcDoc, IcList} from './kit/ui';
-import script from '../flows/device-move.en.json';
-import timing from '../out/device-move-timing.json';
+import timing from '../out/device-move-v4-timing.json';
+
+const script = timing.scenes;
 
 const blue = '#2452d7';
 const purple = '#693ab4';
 const recap = [
-  {label: 'Open Move Device', detail: 'Manage → Devices', Icon: IcList, color: blue},
-  {label: 'Choose a move option', detail: 'Keep or archive the record', Icon: IcDoc, color: purple},
-  {label: 'Save and verify', detail: 'Check the destination', Icon: IcCheck, color: '#008274'},
+  {label: 'Manage → Devices', detail: 'Check Subsite/Project', Icon: IcList, color: blue},
+  {label: 'Destination → Devices', detail: 'Confirm the Active record', Icon: IcCheck, color: '#008274'},
+  {label: 'Original Project → Devices', detail: 'Confirm Archived, if selected', Icon: IcDoc, color: purple},
 ];
 const options = [
   'Move the device without archiving',
@@ -21,20 +22,32 @@ const options = [
 const actions = [
   {scene: 1, at: 90, x: 1145, y: 548},
   {scene: 1, at: 165, x: 1336, y: 550},
-  {scene: 2, at: 52, x: 1124, y: 418},
-  {scene: 2, at: 120, x: 1720, y: 558},
-  {scene: 3, at: 84, x: 1310, y: 530},
-  {scene: 3, at: 199, x: 1717, y: 805},
-  {scene: 5, at: 68, x: 1124, y: 485},
-  {scene: 6, at: 75, x: 1245, y: 685},
-  {scene: 6, at: 126, x: 1717, y: 760},
-  {scene: 7, at: 75, x: 1310, y: 530},
-  {scene: 7, at: 164, x: 1717, y: 805},
+  {scene: 3, at: 52, x: 1124, y: 418},
+  {scene: 3, at: 120, x: 1720, y: 558},
+  {scene: 4, at: 84, x: 1310, y: 530},
+  {scene: 4, at: 199, x: 1717, y: 805},
+  {scene: 7, at: 68, x: 1124, y: 485},
+  {scene: 8, at: 75, x: 1245, y: 685},
+  {scene: 8, at: 126, x: 1717, y: 760},
+  {scene: 9, at: 75, x: 1310, y: 530},
+  {scene: 9, at: 164, x: 1717, y: 805},
+  {scene: 5, at: 183, x: 1430, y: 526},
+  {scene: 6, at: 156, x: 1310, y: 523},
+  {scene: 10, at: 189, x: 1430, y: 526},
+  {scene: 11, at: 145, x: 1310, y: 523},
+  {scene: 12, at: 226, x: 1310, y: 523},
 ];
+const checks: Record<number, {scope: 'Manage' | 'Project' | 'Subsite'; destination: string; phone: string; archived?: boolean}> = {
+  5: {scope: 'Manage', destination: 'Demo Project B', phone: 'Kelly’s Smartphone'},
+  6: {scope: 'Project', destination: 'Demo Project B', phone: 'Kelly’s Smartphone'},
+  10: {scope: 'Manage', destination: 'Demo Subsite B', phone: 'Bob’s Smartphone'},
+  11: {scope: 'Subsite', destination: 'Demo Subsite B', phone: 'Bob’s Smartphone'},
+  12: {scope: 'Project', destination: 'Demo Project A', phone: 'Bob’s Smartphone - Archived', archived: true},
+};
 const sfx: Sfx[] = [
   ...script.map((entry, index): Sfx => ({
     at: entry.start * 30 + 1,
-    name: index === 0 || index === 9 ? 'chime' : index === 4 || index === 8 ? 'ding' : 'swipe',
+    name: index === 0 || index === 13 ? 'chime' : checks[index] ? 'ding' : 'swipe',
     vol: 0.19,
   })),
   ...actions.map((action): Sfx => ({at: script[action.scene].start * 30 + action.at, name: 'click', vol: 0.22})),
@@ -44,23 +57,20 @@ function DeviceMoveWide() {
   const frame = useCurrentFrame();
   const scene = script.reduce((current, item, index) => frame >= item.start * 30 ? index : current, 0);
   const local = frame - script[scene].start * 30;
-  const archive = scene === 5 || scene === 6;
-  const access = scene === 3 || scene === 7;
-  const warning = archive && scene === 6;
+  const archive = scene === 7 || scene === 8;
+  const access = scene === 4 || scene === 9;
+  const warning = scene === 8;
   const confirmed = warning && local >= 75;
-  const accent = scene < 5 ? blue : purple;
+  const accent = scene < 7 ? blue : purple;
   const reveal = snap(local, 14);
   const title = script[scene].title;
-  const cue = timing.cues.find((entry) => frame >= entry.start && frame < entry.start + entry.dur);
+  const cue = timing.captions.find((entry) => frame >= entry.start && frame < entry.start + entry.dur);
   const words = cue?.text.split(' ') ?? [];
-  const dialog = archive || access || scene === 2;
+  const dialog = archive || access || scene === 3;
   const laptop = dialog || scene === 1;
   const intro = scene === 0;
-  const end = scene === 9;
-  const summaries: Record<number, [string, string][]> = {
-    4: [['Demo Project A', 'Kelly’s Smartphone moved out'], ['Demo Project B', 'Kelly’s Smartphone · Active']],
-    8: [['Demo Project A', 'Bob’s Smartphone · Archived'], ['Demo Subsite B', 'Bob’s Smartphone · Active']],
-  };
+  const end = scene === 13;
+  const check = checks[scene];
 
   return (
     <AbsoluteFill style={{fontFamily: 'Segoe UI, sans-serif', color: intro ? '#fff' : '#172746', background: intro ? 'linear-gradient(125deg,#142446,#25418a 63%,#673ab0)' : 'linear-gradient(125deg,#edfaff,#f4eeff 65%,#fff3e5)'}}>
@@ -79,18 +89,28 @@ function DeviceMoveWide() {
         </div>
       </>}
       {laptop && <div style={{position: 'absolute', top: 218, left: 135, opacity: reveal, transform: `translateY(${18 * (1 - reveal)}px)`}}>
-        <DevicesWeb local={0} mode="navigate" width={1060} fieldPhoneName={scene < 5 ? 'Kelly’s Smartphone' : 'Bob’s Smartphone'} />
+        <DevicesWeb local={0} mode="navigate" width={1060} fieldPhoneName={scene < 7 ? 'Kelly’s Smartphone' : 'Bob’s Smartphone'} />
       </div>}
       {scene === 1 && <div style={{position: 'absolute', top: 435, right: 144, width: 560, padding: 36, borderRadius: 20, background: '#fff', boxShadow: '0 16px 55px #17274636', fontSize: 35, opacity: reveal}}>
         <div style={{fontSize: 27, color: '#52607a'}}>Kelly’s Smartphone · Row menu (…)</div>
         <div style={{color: blue, fontWeight: 700, marginTop: 16}}>Move Device</div>
       </div>}
-      {summaries[scene] && <div style={{position: 'absolute', left: 145, right: 145, top: 335, display: 'flex', alignItems: 'center', gap: 65, opacity: reveal}}>
-        {summaries[scene].map(([label, details], index) => <div key={label} style={{flex: 1, minHeight: 235, color: '#172746', background: '#fff', padding: 42, borderRadius: 24, borderTop: `7px solid ${index === 0 ? blue : purple}`, boxShadow: '0 12px 30px #1727461a', opacity: snap(local - index * 16, 14), transform: `translateY(${24 * (1 - snap(local - index * 16, 14))}px)`}}>
-          <div style={{fontSize: 39, fontWeight: 750}}>{label}</div>
-          <div style={{fontSize: 33, marginTop: 21, lineHeight: 1.3}}>{details}</div>
+      {scene === 2 && <div style={{position: 'absolute', left: 145, right: 145, top: 325, display: 'flex', alignItems: 'stretch', gap: 45}}>
+        {options.map((label, index) => <div key={label} style={{flex: 1, minHeight: 240, color: '#172746', background: '#fff', padding: 38, borderRadius: 24, borderTop: `7px solid ${index === 0 ? blue : purple}`, boxShadow: '0 12px 30px #1727461a', opacity: snap(local - index * 220, 18), transform: `translateY(${24 * (1 - snap(local - index * 220, 18))}px)`}}>
+          <div style={{fontSize: 32, fontWeight: 750}}>{label}</div>
+          <div style={{fontSize: 27, marginTop: 25, lineHeight: 1.3}}>{index === 0 ? 'Same Active record → Destination' : 'Archived record at source → New Active record at destination'}</div>
         </div>)}
-        <div style={{position: 'absolute', left: '50%', transform: 'translateX(-50%)', padding: '3px 12px', borderRadius: 20, background: '#eef0ff', color: accent, fontWeight: 800, fontSize: 32, opacity: snap(local - 23)}}>→</div>
+      </div>}
+      {check && <div style={{position: 'absolute', top: 204, left: 145, opacity: reveal}}>
+        <DevicesWeb local={local} mode="navigate" width={1030} fieldPhoneName={check.phone} verification={check} />
+        <div style={{position: 'absolute', top: 133, left: 1045, width: 495, padding: 26, background: '#fff', borderRadius: 22, boxShadow: '0 12px 35px #17274630', opacity: snap(local - 24, 14)}}>
+          <div style={{fontSize: 25, color: '#52607a'}}>{check.scope === 'Manage' ? 'Manage → Devices' : `${check.destination} → Devices`}</div>
+          <div style={{fontSize: 28, fontWeight: 750, margin: '16px 0'}}>{check.phone}</div>
+          <div style={{background: '#eef2ff', borderLeft: `5px solid ${accent}`, padding: '13px 17px', borderRadius: 8}}>
+            <div style={{fontSize: 23, color: '#52607a'}}>{check.scope === 'Manage' ? 'Subsite/Project' : 'Status'}</div>
+            <div style={{fontSize: 30, color: accent, fontWeight: 750}}>{check.scope === 'Manage' ? check.destination : check.archived ? 'Archived' : 'Active'}</div>
+          </div>
+        </div>
       </div>}
       {end && <>
         <div style={{position: 'absolute', top: 396, left: 410, right: 410, borderTop: '4px dashed #9aabd5'}} />
@@ -109,7 +129,7 @@ function DeviceMoveWide() {
         <div style={{position: 'absolute', top: 686, left: 760, right: 760, padding: '18px 24px', textAlign: 'center', background: '#172746', color: '#fff', borderRadius: 35, fontSize: 38, fontWeight: 790, opacity: snap(local - 90, 14), transform: `scale(${0.94 + 0.06 * pop(local - 90)} )`}}>360° Plus</div>
       </>}
       {dialog && <div style={{position: 'absolute', top: 232, right: 111, width: 748, padding: '31px 39px', background: '#fff', borderRadius: 25, boxShadow: '0 16px 55px #17274636', opacity: reveal}}>
-        <div style={{fontSize: 34, fontWeight: 750}}>Move {scene < 5 ? 'Kelly’s' : 'Bob’s'} Smartphone</div>
+        <div style={{fontSize: 34, fontWeight: 750}}>Move {scene < 7 ? 'Kelly’s' : 'Bob’s'} Smartphone</div>
         <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 25, margin: '21px 0 25px', fontWeight: 700}}>
           <span style={{color: access ? '#52607a' : accent}}>① Archive</span><span style={{color: access ? accent : '#52607a'}}>② Access</span>
         </div>
@@ -117,9 +137,9 @@ function DeviceMoveWide() {
           <>
             {[
               ['Workspace', 'Demo Workspace'],
-              ['Subsite & Project', scene === 3 ? 'Demo Project B' : 'Demo Subsite B'],
+              ['Subsite & Project', scene === 4 ? 'Demo Project B' : 'Demo Subsite B'],
               ['Target', 'None'],
-              ['Device Name', scene === 3 ? 'Kelly’s Smartphone' : 'Bob’s Smartphone'],
+              ['Device Name', scene === 4 ? 'Kelly’s Smartphone' : 'Bob’s Smartphone'],
             ].map(([label, value]) => (
               <div key={label} style={{border: `2px solid ${label === 'Subsite & Project' ? accent : '#e0e6ef'}`, padding: '8px 16px', marginBottom: 10, borderRadius: 9}}>
                 <div style={{fontSize: 20, color: '#52607a'}}>{label}</div>
@@ -130,7 +150,7 @@ function DeviceMoveWide() {
         ) : (
           <>
             {options.map((option, index) => {
-              const selected = index === (archive || (scene === 2 && local < 52) ? 1 : 0);
+              const selected = index === (archive || (scene === 3 && local < 52) ? 1 : 0);
               return (
                 <div key={option} style={{fontSize: 25, marginBottom: 12, borderRadius: 10, padding: '11px 13px', background: selected ? accent + '14' : '#f6f8fc'}}>
                   <span style={{color: accent, marginRight: 12}}>{selected ? '◉' : '○'}</span>{option}
@@ -167,7 +187,7 @@ function DeviceMoveWide() {
       <div style={{position: 'absolute', left: 145, right: 145, bottom: 36, display: 'flex', gap: 9}}>
         {script.map((entry, index) => <div key={entry.start} style={{height: 5, borderRadius: 5, flex: 1, background: index <= scene ? (scene === 0 || scene === 9 ? '#a4c8ff' : accent) : '#95a5c355'}} />)}
       </div>
-      <VoiceTrack clip="flow-device-move" items={timing.cues} total={timing.total} musicBase={0.7} sfx={sfx} />
+      <VoiceTrack clip="flow-device-move-v4" items={timing.cues} total={timing.total} musicBase={0.7} sfx={sfx} />
     </AbsoluteFill>
   );
 }
