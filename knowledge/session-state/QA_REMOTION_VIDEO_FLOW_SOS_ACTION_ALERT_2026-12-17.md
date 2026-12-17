@@ -26,3 +26,7 @@ Vu approved the English script and Ava voice and requested a 16:9 preview coveri
 - V10 keeps product masthead and avatar on grid views, removes the added masthead from wizard close-ups, anchors UI panels to a consistent top edge, spaces the title and captions, and breaks the opening and close into three timed UI states on the existing light background.
 
 - V11 uses the supplied prototype glyphs in both sidebars and the primary toolbar, changes the Outlook button to Open 360 Plus and revoices its cue, and restores the approved Move Device v5 33 px caption design with staggered word entrance. Grid screenshots are reconstructed with demo data. Wizard close-ups stay free of the product toolbar.
+
+## Final delivery
+
+- Vu approved preview V11 for final export. The final MP4, English SRT and thumbnail are in Reports under 360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Final. The MP4 was packaged with eight chapters anchored to the approved narration. Compressed video and audio SHA-256 stream hashes match the approved preview. The export retains all nine trigger beats, the Move Device caption treatment and 33 px type, and the approved motion.
