@@ -1,6 +1,6 @@
 # 360° Plus | From Project or Subsite to SOS Action Alert
 
-**Format** — 1920 × 1080, 30 fps, native widescreen. Use the Smartphone Registration v8 flow-guide style with a 16:10 laptop display, a 9:19.5 phone display, close-ups for dense controls, and outlined English captions at the bottom. Carry explanations through narration, on-screen controls, motion and unframed icons.
+**Format** — 1920 × 1080, 30 fps, native widescreen. Use the Smartphone Registration v8 flow-guide style with a 16:10 laptop display, a 9:19.5 phone display, close-ups for dense controls, and boxed English captions in the lower safe area. Carry explanations through narration, on-screen controls, motion and control close-ups.
 
 **Voice** — Ava, US English (`en-US-AvaMultilingualNeural`), +10%. Read 360° Plus as “three sixty plus,” POI and SOS letter by letter, and IPAWS as “eye-paws.” Cue windows are editorial estimates. Lock cuts and captions to the measured narration before rendering.
 

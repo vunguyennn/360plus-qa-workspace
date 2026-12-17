@@ -10,12 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview-v5"
+OUT = PROJECT / "out/sos-preview-v6"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
 ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v5.mp4"
+VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v6.mp4"
 END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
@@ -73,7 +73,7 @@ def control(draw, x, y, heading, value, active=False, width=425):
     label(draw, (x + 16, y + 37), value, 26, INK, True)
 
 
-def new_york_map(image, bounds):
+def new_york_map(image, bounds, zoom=1.45):
     """Manhattan schematic based on the NYC Planning base map."""
     x, y, w, h = bounds
     map_image = Image.new("RGB", (w, h), "#abd8ef")
@@ -101,10 +101,16 @@ def new_york_map(image, bounds):
     map_image.paste(streets,(0,0),mask)
     size=max(10,min(w//17,h//11,23))
     label(draw, point(.25,.58), "Hudson", size, "#385e79", True, "mm")
-    label(draw, point(.70,.57), "East River", size, "#385e79", True, "mm")
+    label(draw, point(.65,.57), "East River", size, "#385e79", True, "mm")
     label(draw, point(.49,.40), "Central Park", size, "#28563a", True, "mm")
-    label(draw, point(.83,.79), "Brooklyn", size, MUTED, True, "mm")
+    if zoom <= 1.15:
+        label(draw, point(.83,.79), "Brooklyn", size, MUTED, True, "mm")
     label(draw, point(.42,.69), "Midtown", size, INK, True, "mm")
+    if zoom > 1:
+        width, height = round(w/zoom), round(h/zoom)
+        left = max(0,min(w-width,round(w*.48-width/2)))
+        top = max(0,min(h-height,round(h*.60-height/2)))
+        map_image = map_image.crop((left,top,left+width,top+height)).resize((w,h),Image.Resampling.LANCZOS)
     image.paste(map_image,(x,y))
 
 
@@ -174,31 +180,6 @@ def icon(draw, name, x, y, size=64, color=BLUE):
             line((-10,yy),(24,yy))
 
 
-def open_visual(draw, index):
-    """Use an unframed visual cue beside the actual wizard or result screen."""
-    if 4 <= index <= 12:
-        symbol = {6:"note",7:"pin",8:"pin",9:"pin",10:"alert",12:"alert"}.get(index,"phone")
-        icon(draw,symbol,1510,480,137,RED if index==10 else BLUE)
-        if index in (7,8,9):
-            icon(draw,"phone",1510,645,72)
-        line = TRIGGER_DETAIL[index-4][0]
-        label(draw,(1510,744),line,25,MUTED,True,"mm")
-    elif index == 14:
-        icon(draw,"note",1390,477,88)
-        icon(draw,"alert",1645,477,91,RED)
-        label(draw,(1390,566),"Info Alert",27,INK,True,"mm")
-        label(draw,(1645,566),"Action Alert",27,INK,True,"mm")
-    elif index == 18:
-        for y,name,text in ((360,"list","Activity"),(525,"mail","Email"),(690,"text","SMS")):
-            icon(draw,name,1420,y,72)
-            label(draw,(1510,y),text,32,INK,True,"lm")
-    elif index in (19,20,21):
-        icon(draw,("list","mail","text")[index-19],1510,520,145)
-    elif index in (0,1,2,3,13,15,16):
-        name = {0:"phone",1:"list",2:"note",3:"pin",13:"phone",15:"mail",16:"check"}[index]
-        icon(draw,name,1510,510,126)
-
-
 TITLES = [
     "From Project to SOS Action Alert", "Open Project Rules", "Details",
     "Choose a Trigger", "Check-in", "Collect", "Note Submitted",
@@ -238,6 +219,161 @@ STAGE_WEIGHTS = {
 }
 
 
+def place_panel(image, panel):
+    """Place a prototype panel at a fixed width, preserving its aspect ratio."""
+    panel = panel.resize((1512, round(panel.height*1512/panel.width)), Image.Resampling.LANCZOS)
+    x, y = 204, 204 + max(0, (639-panel.height)//2)
+    draw = ImageDraw.Draw(image)
+    box(draw, (x-15,y-15,x+1527,y+panel.height+15), "#202c44", 22)
+    image.paste(panel,(x,y))
+
+
+def reference_panel(source, bounds):
+    return Image.open(REFS / f"Screenshot 2026-12-17 {source}.png").convert("RGB").crop(bounds)
+
+
+def web_shell(section, view):
+    """Preserve the two rails, search bar and breadcrumb using demo records."""
+    panel=Image.new("RGB",(1600,650),"#f4f6fa")
+    d=ImageDraw.Draw(panel)
+    d.rectangle((0,0,1600,70),fill="#f1f4f9")
+    label(d,(22,15),"360° Plus",30,INK,True)
+    box(d,(269,12,1041,54),"white",9,"#d6dfec")
+    label(d,(291,19),"Search or run a command…",21,MUTED)
+    label(d,(1230,20),"Activity     Help",20,INK)
+    d.rectangle((0,70,77,650),fill="#edf1f7")
+    d.rectangle((78,70,308,650),fill="#f8f9fc")
+    for n,(mark,text) in enumerate((("note","Home"),("list","Project"),("alert","Alerts"),("pin","Map"),("list","Manage"))):
+        y=112+n*103
+        icon(d,mark,38,y,25,BLUE if text in ("Project","Manage") else MUTED)
+        label(d,(39,y+31),text,12,INK,False,"mm")
+    label(d,(97,91),"Manage" if view=="manage" else "Demo Project A",23,INK,True)
+    for n,name in enumerate(("GENERAL","Overview","Controller","Devices","Map Elements","Alerts","EVIDENCE","Notes","SETTINGS","Details","Rules") if view!="manage" else ("DEVICES & RESOURCES","Devices","MAP & SHARING","Map Elements","INTEGRATIONS","FEMA IPAWS","USERS & ACCESS","Users","SPACES","Subsites","Projects")):
+        y=145+n*44
+        if name==section:
+            d.rectangle((78,y-7,308,y+30),fill="#e0e8ff")
+        label(d,(97,y),name,17 if name.isupper() else 20,BLUE if name==section else INK,name.isupper())
+    label(d,(331,96),"Manage  /  Demo Project A" + ("  /  Rules" if section=="Rules" else ""),20,MUTED)
+    d.rectangle((326,136,1574,638),fill="white")
+    return panel
+
+
+def prototype_frame(image,index,stage):
+    if index == 1 or index == 19 or (index==16 and stage=="active"):
+        view = stage if index==1 else "rules"
+        section = {"manage":"Projects","overview":"Overview","rules":"Rules"}[view]
+        panel=web_shell(section,view)
+        d=ImageDraw.Draw(panel)
+        if view=="overview":
+            for x,name in ((350,"Info Alerts"),(751,"Action Alerts"),(1150,"Files")):
+                label(d,(x,162),name,23,INK,True)
+                label(d,(x,231),"No items",18,MUTED)
+            label(d,(350,301),"Live Map",23,INK,True)
+            new_york_map(panel,(350,342,836,275))
+        else:
+            label(d,(375,153),"Search by project name" if view=="manage" else "Search by rule name",20,MUTED)
+            box(d,(1490,143,1542,195),BLUE,26)
+            label(d,(1516,166),"+",29,"white",True,"mm")
+            headers = ("Project Name","Start Date","Status","Team Name") if view=="manage" else ("Rule Name","Status","Alert Forward","Created","Trigger","Device Type")
+            xs=(372,739,981,1170) if view=="manage" else (372,592,805,1014,1197,1365)
+            for x,name in zip(xs,headers): label(d,(x,222),name,20,INK,True)
+            for n,name in enumerate(("Demo Project A","Demo Project B","Demo Project C") if view=="manage" else ("SOS","Check-in","Geofence","Route","Note Submitted")):
+                y=275+n*65
+                d.line((348,y-9,1539,y-9),fill="#e2e6ed",width=2)
+                label(d,(372,y+3),name,21,BLUE if n==0 else INK,n==0)
+                value="Active" if n==0 else "Inactive"
+                status_x=981 if view=="manage" else 592
+                box(d,(status_x,y,status_x+110,y+34),"#16934f" if n==0 else "#a96600",7)
+                label(d,(status_x+55,y+16),value,17,"white",True,"mm")
+                if view=="rules": label(d,(1197,y+4),name,18,MUTED)
+            if index==19:
+                d.rectangle((1160,72,1594,647),fill="white",outline="#dbe2ee",width=2)
+                label(d,(1190,97),"Activity",32,INK,True)
+                d.ellipse((1187,164,1247,224),fill=RED)
+                label(d,(1217,194),"SOS",18,"white",True,"mm")
+                label(d,(1261,169),"SOS Action Alert",24,INK,True)
+                label(d,(1261,208),"Kelly’s Smartphone",20,MUTED)
+        place_panel(image,panel)
+        return True
+    if index == 2:
+        panel=reference_panel("101526",(96,150,1824,751))
+        d=ImageDraw.Draw(panel)
+        d.rectangle((24,202,1707,295),fill="white")
+        box(d,(29,211,1700,273),"white",7,BLUE,2)
+        label(d,(46,221),"Name*",17,BLUE)
+        label(d,(46,242),"SOS",19,INK,True)
+        box(d,(1629,543,1701,583),BLUE,7)
+        label(d,(1665,563),"Next",17,"white",True,"mm")
+        place_panel(image,panel)
+        return True
+    if 3 <= index <= 12:
+        panel=reference_panel("101945",(94,259,1818,646))
+        panel2=Image.new("RGB",(panel.width,602),"white")
+        panel2.paste(panel,(0,0))
+        d=ImageDraw.Draw(panel2)
+        if index >= 4:
+            d.rectangle((26,306,1696,385),fill="white")
+            cx=[131,262,379,613,750,886,996,1094,1272][index-4]-94
+            d.ellipse((cx-10,241,cx+11,262),fill="white",outline=BLUE,width=2)
+            d.ellipse((cx-5,246,cx+6,257),fill=BLUE)
+            label(d,(42,345),TRIGGERS[index-4],40,INK,True)
+            label(d,(43,408),TRIGGER_DETAIL[index-4][0],27,MUTED)
+            label(d,(43,454),TRIGGER_DETAIL[index-4][1],27,BLUE,True)
+            if index in (7,8,9):
+                new_york_map(panel2,(920,313,740,243))
+                d=ImageDraw.Draw(panel2)
+                if index==7:
+                    boundary=[(1203,462),(1250,394),(1350,416),(1394,465),(1325,533),(1243,515),(1203,462)]
+                    d.line(boundary,fill=BLUE,width=5,joint="curve")
+                elif index==8:
+                    d.ellipse((1240,401,1370,531),outline=BLUE,width=4)
+                    d.line((1305,466,1412,449),fill=BLUE,width=3)
+                else:
+                    d.line(((1175,518),(1249,476),(1309,466),(1371,411),(1450,409)),fill=BLUE,width=7,joint="curve")
+                d.ellipse((1297,455,1322,480),fill=RED,outline="white",width=3)
+                label(d,(943,331),"New York City, NY",22,INK,True)
+        place_panel(image,panel2)
+        return True
+    if index==13:
+        panel=reference_panel("102007",(94,110,1823,791))
+        d=ImageDraw.Draw(panel)
+        d.rectangle((60,373,849,432),fill="white")
+        box(d,(60,373,849,432),"white",6,BLUE if stage=="devices" else "#d4ddea",2)
+        label(d,(76,378),"When These Devices*",16,MUTED)
+        label(d,(76,401),"Kelly’s Smartphone",21,INK,True)
+        if stage=="devices":
+            box(d,(52,437,845,603),"white",9,"#c9d4e7",2)
+            label(d,(78,455),"All devices in Demo Project A",23,MUTED)
+            label(d,(78,498),"Individual Devices",18,INK,True)
+            d.rectangle((60,531,834,590),fill="#e8eeff")
+            label(d,(80,545),"✓  Kelly’s Smartphone",23,BLUE,True)
+        else:
+            d.rectangle((886,385,1643,423),fill="white")
+            label(d,(905,391),"SOS",24,INK,True)
+        place_panel(image,panel)
+        return True
+    if index==14:
+        panel=reference_panel("102221",(95,127,1818,770))
+        if stage=="types":
+            d=ImageDraw.Draw(panel)
+            box(d,(23,289,569,422),"white",10,"#d4ddea",2)
+            label(d,(46,310),"Info Alert",24,INK)
+            d.rectangle((24,351,568,419),fill="#edf1ff")
+            label(d,(46,365),"Action Alert",24,BLUE,True)
+        place_panel(image,panel)
+        return True
+    if index in (15,16):
+        panel=reference_panel("102324",(95,149,1819,758))
+        d=ImageDraw.Draw(panel)
+        d.rectangle((32,314,799,376),fill="white")
+        for x,value in ((43,"Demo Operator"),(243,"demo@example.com"),(465,"Demo mobile")):
+            box(d,(x,326,x+184,359),"#e7edf8",16)
+            label(d,(x+92,342),value,18,INK,False,"mm")
+        place_panel(image,panel)
+        return True
+    return False
+
+
 def draw_frame(index, stage, path):
     image = Image.new("RGB", (W, H))
     draw = ImageDraw.Draw(image)
@@ -267,17 +403,27 @@ def draw_frame(index, stage, path):
     draw.line((158, 947, 1762, 947), fill="#cbd9ee", width=4)
     draw.line((158, 947, 158 + round(1604*(index+1)/len(TITLES)), 947), fill=BLUE, width=4)
 
+    if prototype_frame(image,index,stage):
+        image.save(path)
+        return
+
     if index == 17:
         phone(image, draw, stage)
         key = "countdown" if stage.startswith("countdown") else stage
-        name, mark = {
-            "map": ("New York City, NY","pin"),
-            "countdown": ("SOS countdown","alert"),
-            "checking": ("Checking SOS Status…","phone"),
-            "initiated": ("SOS initiated","check"),
+        name, region, y = {
+            "map": ("SOS control", (524,709,805,766), 521),
+            "countdown": ("SOS countdown", (559,419,771,625), 391),
+            "checking": ("Checking SOS Status…", (525,242,805,296), 521),
+            "initiated": ("SOS has been INITIATED", (525,242,805,296), 521),
         }[key]
-        icon(draw,mark,1275,470,168,RED if key=="countdown" else BLUE)
-        label(draw,(1275,649),name,47,INK,True,"mm")
+        inset = image.crop(region)
+        scale = 1.9 if key != "countdown" else 1.34
+        inset = inset.resize((round(inset.width*scale),round(inset.height*scale)),Image.Resampling.LANCZOS)
+        x = 1250-inset.width//2
+        draw.line(((823,(region[1]+region[3])//2),(x-34,y+inset.height//2)),fill="#a8b9d6",width=2)
+        box(draw,(x-12,y-12,x+inset.width+12,y+inset.height+12),"white",15,"#b9c9e1",2)
+        image.paste(inset,(x,y))
+        label(draw,(1250,y-43),name,28,INK,True,"mm")
         image.save(path)
         return
 
@@ -296,100 +442,6 @@ def draw_frame(index, stage, path):
             ("SOS Action Alert", "Notify configured recipients"),
         )):
             control(draw, 332, 315 + n*151, title, detail, n == 2, 813)
-    elif index == 1:
-        label(draw, (277, 253), {"manage":"Manage", "overview":"Overview", "rules":"Rules"}[stage], 36, INK, True)
-        for n, name in enumerate(("Overview", "Devices", "Map Elements", "Notes", "Settings", "Rules")):
-            label(draw, (282, 330+n*63), name, 22, BLUE if stage == "rules" and name == "Rules" else MUTED, name in ("Settings", "Rules"))
-        if stage == "rules":
-            crop(image, "101508", (387, 185, 1903, 258), (486, 320, 730, 65))
-            control(draw, 494, 407, "Rule Name", "SOS", width=665)
-        elif stage == "overview":
-            crop(image, "101444", (387, 183, 1383, 570), (490, 325, 707, 305))
-            label(draw, (501, 625), "Live Map • New York City", 23, INK, True)
-            new_york_map(image,(501,660,668,153))
-        else:
-            control(draw, 496, 320, "Spaces → Projects", "Demo Project A", True, 674)
-    elif index == 2:
-        wizard(draw, 0)
-        control(draw, 276, 406, "Name*", "SOS", True, 913)
-        control(draw, 276, 526, "Description", "Optional", width=913)
-    elif 3 <= index <= 12:
-        wizard(draw, 1)
-        label(draw, (277, 393), "Choose a trigger, then further define it with the options below.", 21, MUTED)
-        positions = (278, 365, 450, 588, 687, 788, 861, 922, 1060)
-        for n, name in enumerate(TRIGGERS):
-            x, y = positions[n], 473
-            on = index == n+4
-            draw.ellipse((x, y+4, x+15, y+19), outline=BLUE if on else MUTED, width=2)
-            if on:
-                draw.ellipse((x+4, y+8, x+11, y+15), fill=BLUE)
-            label(draw, (x+21, y), name, 15, BLUE if on else INK, on)
-        if index != 3:
-            _, detail = TRIGGER_DETAIL[index-4]
-            label(draw, (300, 574), TITLES[index], 43, BLUE, True)
-            label(draw, (300, 650), detail, 31, INK)
-            if index in (7,8,9):
-                new_york_map(image,(780,562,389,174))
-                label(draw, (315, 704), "New York City, NY", 23, MUTED, True)
-            if index == 7:
-                boundary = [(810,630),(879,582),(1010,591),(1101,648),(1042,720),(870,720),(810,630)]
-                draw.polygon(boundary, fill="#dceafb")
-                draw.line(boundary, fill=BLUE, width=5, joint="curve")
-                draw.ellipse((955, 650, 980, 675), fill=RED, outline="white", width=4)
-            elif index == 8:
-                draw.ellipse((873,580,1043,739), outline=BLUE, width=5)
-                draw.line((956,659,1087,631), fill=BLUE, width=4)
-                draw.ellipse((943,646,969,672), fill=BLUE, outline="white", width=4)
-                draw.ellipse((1075,619,1099,643), fill=RED, outline="white", width=4)
-            elif index == 9:
-                path_points = [(811,713),(880,666),(951,688),(1017,604),(1102,621)]
-                draw.line(path_points, fill=BLUE, width=9, joint="curve")
-                for x, y in (path_points[0], path_points[-1]):
-                    draw.ellipse((x-12,y-12,x+12,y+12), fill=BLUE, outline="white", width=4)
-                draw.ellipse((940,675,966,701), fill=RED, outline="white", width=4)
-    elif index in (13, 14, 15, 16):
-        wizard(draw, min(3,index-12))
-        if index == 13:
-            control(draw, 276, 414, "When These Devices*", "Kelly’s Smartphone", stage == "devices", 479)
-            control(draw, 775, 414, "Meet These Conditions", "SOS" if stage == "conditions" else "Choose conditions", stage == "conditions", 415)
-            if stage == "conditions":
-                crop(image, "102153", (970, 553, 1770, 869), (775, 500, 415, 245))
-            else:
-                box(draw, (276, 505, 755, 716), "white", 12, "#c7d4e7")
-                draw.rectangle((299,528,316,545), outline=MUTED, width=2)
-                label(draw, (329, 520), "All devices in Demo Project A", 23, MUTED)
-                label(draw, (297, 570), "Individual Devices", 25, INK, True)
-                box(draw, (284, 615, 747, 687), "#e9efff", 10)
-                box(draw, (298, 644, 318, 664), BLUE, 3)
-                draw.line(((302,654),(307,659),(315,649)), fill="white", width=2)
-                label(draw, (329, 635), "Kelly’s Smartphone", 27, BLUE, True)
-        elif index == 14:
-            if stage == "types":
-                control(draw, 276, 408, "Alert Type*", "Choose an alert type", True, 913)
-                label(draw,(308,530),"Info Alert",29,INK)
-                draw.line((300,579,1165,579),fill="#d2dcee",width=2)
-                label(draw,(308,601),"Action Alert",29,BLUE,True)
-            else:
-                crop(image, "102221", (117, 348, 1799, 678), (276, 392, 913, 302))
-        elif index == 15:
-            control(draw, 276, 410, "Mobile Number", "Demo mobile", width=275)
-            control(draw, 568, 410, "Email Address", "Demo email", width=275)
-            control(draw, 860, 410, "User or AD Group", "Demo Operator", stage == "search", 329)
-            control(draw, 276, 536, "Recipients by Security Role", "Choose a role", stage == "channels")
-            control(draw, 722, 536, "Security Roles Alerted by", "Email, SMS, Activity & Push", stage == "channels", 467)
-        elif stage == "save":
-            crop(image, "102324", (1245, 686, 1800, 746), (470, 630, 685, 83))
-        else:
-            label(draw, (277, 382), "Rules", 31, INK, True)
-            control(draw, 276, 451, "Rule Name", "SOS", width=450)
-            box(draw, (759, 463, 940, 520), "#d9f5e2", 23)
-            label(draw, (850, 491), "Active", 27, "#137448", True, "mm")
-    elif index == 19:
-        control(draw, 278, 322, "Rules", "SOS  •  Active", width=525)
-        box(draw, (832, 300, 1196, 766), "#f3f7fe", 21)
-        label(draw, (857, 333), "Activity", 35, INK, True)
-        label(draw, (857, 428), "SOS Action Alert", 28, RED, True)
-        label(draw, (857, 480), "Kelly’s Smartphone", 24, MUTED)
     elif index == 20:
         label(draw, (278, 262), "Outlook", 34, BLUE, True)
         label(draw, (730, 394), "SOS Action Alert", 49, INK, True, "mm")
@@ -403,7 +455,6 @@ def draw_frame(index, stage, path):
             box(draw, (296, 325+n*111, 1170, 403+n*111), "#ebf0f8", 19)
             label(draw, (330, 346+n*111), item, 28, BLUE if n in (1,3) else INK, True)
 
-    open_visual(draw,index)
     image.save(path)
 
 
@@ -501,11 +552,11 @@ def splice_narration(words):
 
 
 POINTER_TARGETS = {
-    (1, 0): (505, 366), (1, 1): (360, 344), (1, 2): (1157, 344), (2, 0): (444, 459),
-    (13, 0): (605, 653), (13, 1): (804, 578), (14, 0): (491, 426), (14, 1): (338, 419),
-    (15, 0): (1009, 469), (15, 1): (601, 588),
-    (16, 0): (1102, 660), (16, 1): (850, 490), (17, 0): (761, 737),
-    (19, 0): (917, 440), (20, 0): (740, 600), (21, 0): (402, 567),
+    (1, 0): (635, 488), (1, 1): (336, 765), (1, 2): (1637, 379), (2, 0): (404, 465),
+    (13, 0): (461, 722), (13, 1): (1064, 570), (14, 0): (321, 570), (14, 1): (415, 477),
+    (15, 0): (1288, 423), (15, 1): (556, 496),
+    (16, 0): (1597, 695), (16, 1): (812, 494), (17, 0): (761, 737),
+    (19, 0): (1435, 389), (20, 0): (740, 600), (21, 0): (402, 567),
 }
 
 
@@ -524,8 +575,13 @@ def write_pointer_track(events, motion):
     ]
     for frame, (x, y) in events:
         t = frame/FPS + .10
-        pointer = "{\\move(%d,%d,%d,%d,0,480)\\fad(60,220)}➤" % (x+115,y+85,x+16,y+12)
-        ring = "{\\pos(%d,%d)\\t(0,440,\\fscx188\\fscy188)\\fad(45,280)}◎" % (x,y)
+        pointer = ("{\\an7\\move(%d,%d,%d,%d,0,450)\\fad(90,200)"
+                   "\\1c&HFFFFFF&\\3c&H352318&\\bord1.6\\shad1\\p1}"
+                   "m 1 1 l 1 29 8 22 14 35 20 32 14 20 26 20{\\p0}") % (x+94,y+66,x,y)
+        ring = ("{\\an5\\pos(%d,%d)\\1a&HFF&\\3c&HDA5424&\\bord1.3"
+                "\\t(0,380,\\fscx165\\fscy165)\\fad(50,245)\\p1}"
+                "m 0 0 b 0 -8 7 -15 15 -15 b 23 -15 30 -8 30 0 b 30 8 23 15 15 15 "
+                "b 7 15 0 8 0 0{\\p0}") % (x,y)
         lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(t+.98)},Pointer,,0,0,0,,{pointer}")
         lines.append(f"Dialogue: 0,{ass_time(t+.47)},{ass_time(t+.94)},Pointer,,0,0,0,,{ring}")
     for start, end, source, target in motion:
@@ -593,8 +649,7 @@ def main():
                 pointer_events.append((marker, POINTER_TARGETS[index, step]))
                 interactions.append(marker + 17)
             if index in (7,8,9):
-                destinations = {7: ((816,650),(963,663)), 8: ((1087,631),(957,659)), 9: ((811,713),(1102,621))}
-                motion.append((marker,target,*destinations[index]))
+                motion.append((marker,target,(1245,666),(1352,679)))
             elif index == 17 and not stage.startswith("countdown"):
                 motion.append((marker,target,(649,574),(649,574)))
             elif index == 18:
@@ -602,11 +657,6 @@ def main():
                 if stage == "send":
                     for y in (360,525,690):
                         motion.append((marker,target,(1140,533),(1350,y)))
-            elif index == 14 and stage == "types":
-                motion.append((marker,target,(1170,450),(1340,478)))
-                motion.append((marker+23,target,(1170,450),(1600,478)))
-            elif 4 <= index <= 12:
-                motion.append((marker,target,(1215,478),(1440,478)))
             run("-loop", "1", "-framerate", FPS, "-i", still, "-frames:v", target-marker,
                 "-vf", "zoompan=z='1+0.011*min(on/14,1)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps=30",
                 "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", segment)
@@ -625,7 +675,7 @@ def main():
         for n, (start, end, caption) in enumerate(cues) if caption and end > start
     ), encoding="utf-8")
     write_pointer_track(pointer_events, motion)
-    subtitles = r"ass=pointer.ass,subtitles=preview.srt:force_style='FontName=Segoe UI,FontSize=17,Bold=-1,PrimaryColour=&H00FFFFFF,OutlineColour=&H004A2613,Outline=1.5,Shadow=0,BorderStyle=1,MarginV=24'"
+    subtitles = r"ass=pointer.ass,subtitles=preview.srt:force_style='FontName=Segoe UI,FontSize=16,Bold=-1,PrimaryColour=&H00FFFFFF,OutlineColour=&H241F1728,Outline=4,Shadow=0,BorderStyle=3,MarginV=11'"
     audio_mix = mix_audio(ends, interactions, audio)
     subprocess.run([str(FF), "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
                     "-i", "concat.txt", "-i", str(audio_mix), "-vf", subtitles, "-map", "0:v", "-map", "1:a",
