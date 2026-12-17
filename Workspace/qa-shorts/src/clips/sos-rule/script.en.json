@@ -1,69 +1,281 @@
 {
-  "voice": "en-US-AvaMultilingualNeural",
-  "rate": "+10%",
-  "scenes": [
-    { "id": "intro", "title": "Set Up a Rule, Receive an Alert", "pre": 0.5, "cues": [
-      { "text": "In 360° Plus, you can set up a rule to send an alert when an event matches." },
-      { "text": "We’ll configure a rule, then see how Kelly receives the alert.", "pre": 0.3 }
-    ], "post": 0.5 },
-    { "id": "open", "title": "Open Project Rules", "cues": [
-      { "text": "Open Manage and choose the project or subsite where the rule should run." },
-      { "text": "From Overview, scroll to Settings in the left sidebar and select Rules.", "pre": 0.45 },
-      { "text": "Click the plus button to open New Rule.", "pre": 0.4 }
-    ], "post": 1.1 },
-    { "id": "details", "title": "Name the Rule", "cues": [
-      { "text": "In Details, enter a name. We’ll call this rule SOS." },
-      { "text": "Description is optional. Click Next to choose the trigger.", "pre": 0.4 }
-    ], "post": 0.7 },
-    { "id": "trigger", "title": "Choose the Trigger", "cues": [
-      { "text": "The trigger tells the rule which event to watch for. Nine options are available." },
-      { "text": "For this walkthrough, select SOS.", "pre": 0.4 },
-      { "text": "Under When These Devices, choose the device you want this rule to apply to.", "pre": 0.45 },
-      { "text": "Choose All devices only if the rule should cover every device in the project or subsite.", "pre": 0.4 },
-      { "text": "Under Meet These Conditions, select SOS, then click Next.", "pre": 0.45 }
-    ], "post": 0.8 },
-    { "id": "alert", "title": "Choose the Alert Type", "cues": [
-      { "text": "When an event matches an active rule, the rule sends the alert you configure here." },
-      { "text": "In Step three, open Alert Type. Choose Info Alert to share information, or Action Alert when someone needs to follow up.", "pre": 0.4 },
-      { "text": "For this SOS example, select Action Alert.", "pre": 0.45 },
-      { "text": "Under Include Live Link, choose Collect and Map Live Link.", "pre": 0.45 },
-      { "text": "Review Live Link Viewing Permissions, then click Next.", "pre": 0.45 }
-    ], "post": 0.8 },
-    { "id": "recipients", "title": "Add Recipients", "cues": [
-      { "text": "In Recipients, search for Kelly and select the user." },
-      { "text": "Then add Kelly’s email address and mobile number.", "pre": 0.45 },
-      { "text": "Check that all three entries appear in Recipients.", "pre": 0.45 },
-      { "text": "Kelly can now receive the alert in Activity, by email, and by text.", "pre": 0.4 }
-    ], "post": 0.8 },
-    { "id": "activate", "title": "Save and Activate", "cues": [
-      { "text": "Review the recipient list. Choose Save and Activate, then confirm the rule is Active in the list." },
-      { "text": "Save but Don’t Activate stores the rule as Inactive until you turn it on.", "pre": 0.5 }
-    ], "post": 0.8 },
-    { "id": "phone", "title": "Send SOS on the Phone", "pre": 0.9, "cues": [
-      { "text": "Open the Map tab on your registered phone and tap SOS." },
-      { "text": "The app counts down, then checks the status.", "pre": 0.7 },
-      { "text": "Wait for the app to confirm that your SOS has been initiated.", "pre": 0.7 }
-    ], "post": 1.0 },
-    { "id": "match", "title": "The Rule Matches", "cues": [
-      { "text": "The active rule checks the device and the event." },
-      { "text": "This SOS matches, so 360° Plus creates the Action Alert selected in Step three.", "pre": 0.4 },
-      { "text": "Kelly receives the notification in Activity.", "pre": 0.4 }
-    ], "post": 0.8 },
-    { "id": "activity", "title": "Kelly’s Activity", "cues": [
-      { "text": "Open Kelly’s Activity and look for the new SOS Action Alert." },
-      { "text": "The notification names the device that triggered the rule.", "pre": 0.45 },
-      { "text": "Next, check the email and text sent to Kelly.", "pre": 0.4 }
-    ], "post": 0.7 },
-    { "id": "email", "title": "Kelly’s Email", "cues": [
-      { "text": "In Outlook, look for the same alert subject and device name." },
-      { "text": "The email includes an Open 360° Plus button.", "pre": 0.45 }
-    ], "post": 0.7 },
-    { "id": "sms", "title": "Kelly’s Text Message", "cues": [
-      { "text": "In the text messages, look for the alert, the Live Link, the reported location, and the Additional Info link." },
-      { "text": "You can now trace the SOS from the phone to Activity, email, and text.", "pre": 0.5 }
-    ], "post": 0.8 },
-    { "id": "end", "title": "Rule active. Alert received.", "pre": 0.4, "cues": [
-      { "text": "Rule active. Alert received." }
-    ], "post": 3.2 }
-  ]
+ "voice": "en-US-AvaMultilingualNeural",
+ "rate": "+10%",
+ "scenes": [
+  {
+   "id": "intro",
+   "title": "Set Up a Rule, Receive an Alert",
+   "pre": 0.5,
+   "cues": [
+    {
+     "text": "In 360° Plus, you can set up a rule to send an alert when an event matches."
+    },
+    {
+     "text": "We’ll configure a rule, then see how Kelly receives the alert.",
+     "pre": 0.3
+    }
+   ],
+   "post": 0.5
+  },
+  {
+   "id": "open",
+   "title": "Open Project Rules",
+   "cues": [
+    {
+     "text": "Open Manage and choose the project or subsite where the rule should run."
+    },
+    {
+     "text": "From Overview, scroll to Settings in the left sidebar and select Rules.",
+     "pre": 0.45
+    },
+    {
+     "text": "Click the plus button to open New Rule.",
+     "pre": 0.4
+    }
+   ],
+   "post": 1.1
+  },
+  {
+   "id": "details",
+   "title": "Name the Rule",
+   "cues": [
+    {
+     "text": "In Details, enter a name. We’ll call this rule SOS."
+    },
+    {
+     "text": "Description is optional. Click Next to choose the trigger.",
+     "pre": 0.4
+    }
+   ],
+   "post": 0.7
+  },
+  {
+   "id": "refs",
+   "title": "Trigger Reference",
+   "post": 0.6,
+   "cues": [
+    {
+     "text": "The trigger tells the rule which event to watch for. Here’s what to get ready for each option."
+    },
+    {
+     "text": "For Check-in, use a smartphone registered with the app to send a check-in that matches the rule.",
+     "pre": 0.35
+    },
+    {
+     "text": "For Collect, use a registered smartphone to submit a Collect that matches the selected conditions.",
+     "pre": 0.35
+    },
+    {
+     "text": "For Note Submitted, just create a new Note in the project. You can do that without a registered smartphone.",
+     "pre": 0.35
+    },
+    {
+     "text": "For Geofence, use a registered smartphone and create a geofence in Map Elements. The phone’s location has to meet the rule’s geofence condition.",
+     "pre": 0.35
+    },
+    {
+     "text": "For Proximity, use a registered smartphone and add a point of interest, or POI, in Map Elements. The rule checks the phone’s distance from that point.",
+     "pre": 0.35
+    },
+    {
+     "text": "For Route, use a registered smartphone and create a route in Map Elements. The trigger uses the phone’s location relative to that route.",
+     "pre": 0.35
+    },
+    {
+     "text": "For SOS, use a registered smartphone to send the SOS event.",
+     "pre": 0.35
+    },
+    {
+     "text": "For Device Specific, use a registered smartphone and select a device event that the phone can report.",
+     "pre": 0.35
+    },
+    {
+     "text": "For FEMA IPAWS, app registration is optional. The rule looks for an incoming IPAWS alert that meets its conditions.",
+     "pre": 0.35
+    }
+   ]
+  },
+  {
+   "id": "trigger",
+   "title": "Choose the Trigger",
+   "cues": [
+    {
+     "text": "Back in the wizard, the trigger row lists all nine options for this rule."
+    },
+    {
+     "text": "For this walkthrough, select SOS.",
+     "pre": 0.4
+    },
+    {
+     "text": "Under When These Devices, choose the device you want this rule to apply to.",
+     "pre": 0.45
+    },
+    {
+     "text": "Choose All devices only if the rule should cover every device in the project or subsite.",
+     "pre": 0.4
+    },
+    {
+     "text": "Under Meet These Conditions, select SOS, then click Next.",
+     "pre": 0.45
+    }
+   ],
+   "post": 0.8
+  },
+  {
+   "id": "alert",
+   "title": "Choose the Alert Type",
+   "cues": [
+    {
+     "text": "When an event matches an active rule, the rule sends the alert you configure here."
+    },
+    {
+     "text": "In Step three, open Alert Type. Choose Info Alert to share information, or Action Alert when someone needs to follow up.",
+     "pre": 0.4
+    },
+    {
+     "text": "For this SOS example, select Action Alert.",
+     "pre": 0.45
+    },
+    {
+     "text": "Under Include Live Link, choose Collect and Map Live Link.",
+     "pre": 0.45
+    },
+    {
+     "text": "Review Live Link Viewing Permissions, then click Next.",
+     "pre": 0.45
+    }
+   ],
+   "post": 0.8
+  },
+  {
+   "id": "recipients",
+   "title": "Add Recipients",
+   "cues": [
+    {
+     "text": "In Recipients, search for Kelly and select the user."
+    },
+    {
+     "text": "Then add Kelly’s email address and mobile number.",
+     "pre": 0.45
+    },
+    {
+     "text": "Check that all three entries appear in Recipients.",
+     "pre": 0.45
+    },
+    {
+     "text": "Kelly can now receive the alert in Activity, by email, and by text.",
+     "pre": 0.4
+    }
+   ],
+   "post": 0.8
+  },
+  {
+   "id": "activate",
+   "title": "Save and Activate",
+   "cues": [
+    {
+     "text": "Review the recipient list. Choose Save and Activate, then confirm the rule is Active in the list."
+    },
+    {
+     "text": "Save but Don’t Activate stores the rule as Inactive until you turn it on.",
+     "pre": 0.5
+    }
+   ],
+   "post": 0.8
+  },
+  {
+   "id": "phone",
+   "title": "Send SOS on the Phone",
+   "pre": 0.9,
+   "cues": [
+    {
+     "text": "Open the Map tab on your registered phone and tap SOS."
+    },
+    {
+     "text": "The app counts down, then checks the status.",
+     "pre": 0.7
+    },
+    {
+     "text": "Wait for the app to confirm that your SOS has been initiated.",
+     "pre": 0.7
+    }
+   ],
+   "post": 1
+  },
+  {
+   "id": "match",
+   "title": "The Rule Matches",
+   "cues": [
+    {
+     "text": "The active rule checks the device and the event."
+    },
+    {
+     "text": "This SOS matches, so 360° Plus creates the Action Alert selected in Step three.",
+     "pre": 0.4
+    },
+    {
+     "text": "Kelly receives the notification in Activity.",
+     "pre": 0.4
+    }
+   ],
+   "post": 0.8
+  },
+  {
+   "id": "activity",
+   "title": "Kelly’s Activity",
+   "cues": [
+    {
+     "text": "Open Kelly’s Activity and look for the new SOS Action Alert."
+    },
+    {
+     "text": "The notification names the device that triggered the rule.",
+     "pre": 0.45
+    },
+    {
+     "text": "Next, check the email and text sent to Kelly.",
+     "pre": 0.4
+    }
+   ],
+   "post": 0.7
+  },
+  {
+   "id": "email",
+   "title": "Kelly’s Email",
+   "cues": [
+    {
+     "text": "In Outlook, look for the same alert subject and device name."
+    },
+    {
+     "text": "The email includes an Open 360° Plus button.",
+     "pre": 0.45
+    }
+   ],
+   "post": 0.7
+  },
+  {
+   "id": "sms",
+   "title": "Kelly’s Text Message",
+   "cues": [
+    {
+     "text": "In the text messages, look for the alert, the Live Link, the reported location, and the Additional Info link."
+    },
+    {
+     "text": "You can now trace the SOS from the phone to Activity, email, and text.",
+     "pre": 0.5
+    }
+   ],
+   "post": 0.8
+  },
+  {
+   "id": "end",
+   "title": "Rule active. Alert received.",
+   "pre": 0.4,
+   "cues": [
+    {
+     "text": "Rule active. Alert received."
+    }
+   ],
+   "post": 3.2
+  }
+ ]
 }

@@ -8,6 +8,7 @@ import { Card, Chip, IconBox, Txt } from '../../kit/ui';
 import { VoiceTrack, type Sfx } from '../../kit/VoiceTrack';
 import { FPS, hookGrad, theme } from '../../theme';
 import timing from './timing.json';
+import { Refs } from './refs';
 import {
   ACT_ITEMS, ActivityDrawer, AppWindow, BASE_RULES, Btn, C, CONTENT, CityMap, Chipx, EmailCard, Field, Ico, Menu, OverviewTiles, PH, Phone, PhoneCountdown,
   PhoneMap, PhoneStatus, ProjectsList, RadioRow, RulesGrid, SmsThread, Toggle, WIN, WZ, Wizard, Avatar, Logo, railY, roboto, sideItemY, type IconName,
@@ -40,19 +41,20 @@ const Put: React.FC<{ p: { x: number; y: number; s: number }; f: number; at?: nu
 const Ptr: React.FC<{ wps: WP[] }> = ({ wps }) => <Pointer wps={wps.map((w) => ({ ...w, at: w.at + PRE }))} />;
 
 /* Right column explainer card */
-const Note: React.FC<{ f: number; at: number; icon: IconName; title: string; sub?: string; x?: number; y: number; w?: number; tone?: 'grad' | 'ok' | 'warn' | 'soft'; hot?: number; out?: number }> = ({
-  f, at, icon, title, sub, x = 1310, y, w = 520, tone = 'grad', hot = 0, out,
+const Note: React.FC<{ f: number; at: number; icon: IconName; title: string; sub?: string; x?: number; y: number; w?: number; tone?: 'grad' | 'ok' | 'warn' | 'soft'; hot?: number; out?: number; compact?: boolean; tsize?: number }> = ({
+  f, at, icon, title, sub, x = 1310, y, w = 520, tone = 'grad', hot = 0, out, compact = false, tsize,
 }) => {
   const e = snap(f - at, 14) * (out === undefined ? 1 : 1 - snap(f - out, 10));
   if (e <= 0.001) return null;
   const col = tone === 'ok' ? theme.ok : tone === 'warn' ? theme.warn : '#fff';
+  const ib = compact ? 58 : 72;
   return (
     <div style={{ position: 'absolute', left: x, top: y, width: w, opacity: e, transform: `translateX(${(1 - e) * 36}px) scale(${1 + 0.02 * hot})` }}>
-      <Card style={{ padding: '22px 26px', display: 'flex', alignItems: 'center', gap: 22, borderColor: hot ? theme.primary : theme.line, boxShadow: hot ? `0 12px 36px rgba(62,81,146,.32)` : undefined }}>
-        <IconBox size={72} tone={tone}><Ico n={icon} s={40} c={tone === 'grad' ? '#fff' : col} w={2.2} /></IconBox>
-        <div>
-          <Txt size={38} weight={800}>{title}</Txt>
-          {sub && <Txt size={27} weight={500} color={theme.sub} style={{ marginTop: 4 }}>{sub}</Txt>}
+      <Card style={{ padding: compact ? '0 22px' : '0 26px', height: compact ? 92 : 118, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: compact ? 18 : 22, overflow: 'hidden', borderColor: hot ? theme.primary : theme.line, boxShadow: hot ? `0 12px 36px rgba(62,81,146,.32)` : undefined }}>
+        <IconBox size={ib} tone={tone}><Ico n={icon} s={ib * 0.55} c={tone === 'grad' ? '#fff' : col} w={2.2} /></IconBox>
+        <div style={{ minWidth: 0 }}>
+          <Txt size={tsize ?? (compact ? 34 : 38)} weight={800} style={{ whiteSpace: 'nowrap' }}>{title}</Txt>
+          {sub && <Txt size={compact ? 24 : 27} weight={500} color={theme.sub} style={{ marginTop: 2, whiteSpace: 'nowrap' }}>{sub}</Txt>}
         </div>
       </Card>
     </div>
@@ -167,7 +169,7 @@ const Open: React.FC<{ f: number }> = ({ f }) => {
           <div style={{ width: 760, height: 280, borderRadius: 14, background: '#fff', boxShadow: '0 18px 60px rgba(20,30,60,.35)', padding: '26px 34px', fontFamily: roboto, fontSize: 28, fontWeight: 500 }}>New Rule<div style={{ marginTop: 26, height: 14, width: '70%', borderRadius: 7, background: C.line }} /><div style={{ marginTop: 18, height: 14, width: '45%', borderRadius: 7, background: C.line }} /></div>
         </div>
       )}
-      <Note f={f} at={tw(1, 0, 1)} icon="globe" title="Manage → Projects" sub="Choose the project or subsite" y={262} out={tw(1, 1, 0)} />
+      <Note f={f} at={tw(1, 0, 1)} icon="globe" title="Manage → Projects" sub="Pick project or subsite" y={262} out={tw(1, 1, 0)} />
       <Note f={f} at={tw(1, 1, 4)} icon="rules" title="Settings → Rules" sub="Scroll the left sidebar" y={262} />
       <Note f={f} at={tw(1, 2, 2)} icon="plus" title="New Rule" sub="Click the + button" y={414} />
       <Ptr wps={P1} />
@@ -219,27 +221,27 @@ const P3: WP[] = (() => {
   const sosChk = wzPt(34 + 560, 126 + 100 + 64 + 62 + 4 + 6 + 46 + 40 + 46 + 23);
   const next = wzPt(WZ.w - 30 - 40, WZ.h - 44);
   return [
-    { at: tw(3, 1, 0), x: 1000, y: 700 }, { at: tw(3, 1, 4) + 2, x: sos.x, y: sos.y, click: true },
-    { at: tw(3, 2, 1) + 6, x: dev.x, y: dev.y, click: true }, { at: tw(3, 2, 12) + 8, x: kelly.x, y: kelly.y, click: true },
-    { at: tw(3, 3, 1) + 4, x: all.x, y: all.y },
-    { at: tw(3, 4, 1) + 20, x: cond.x, y: cond.y, click: true }, { at: tw(3, 4, 4) + 14, x: sosChk.x, y: sosChk.y, click: true },
-    { at: tw(3, 4, 8) + 6, x: next.x, y: next.y, click: true },
+    { at: tw(4, 1, 0), x: 1000, y: 700 }, { at: tw(4, 1, 4) + 2, x: sos.x, y: sos.y, click: true },
+    { at: tw(4, 2, 1) + 6, x: dev.x, y: dev.y, click: true }, { at: tw(4, 2, 12) + 8, x: kelly.x, y: kelly.y, click: true },
+    { at: tw(4, 3, 1) + 4, x: all.x, y: all.y },
+    { at: tw(4, 4, 1) + 20, x: cond.x, y: cond.y, click: true }, { at: tw(4, 4, 4) + 14, x: sosChk.x, y: sosChk.y, click: true },
+    { at: tw(4, 4, 8) + 6, x: next.x, y: next.y, click: true },
   ];
 })();
 const Trigger: React.FC<{ f: number }> = ({ f }) => {
-  const picked = f >= tw(3, 1, 4) + 2;
-  const sweep = ramp(f, tw(3, 0, 10), tw(3, 0, 13) + 20) * 9;
+  const picked = f >= tw(4, 1, 4) + 2;
+  const sweep = ramp(f, tw(4, 0, 10), tw(4, 0, 13) + 20) * 9;
   const sel = picked ? 'SOS' : '';
-  const devOpen = f >= tw(3, 2, 1) + 6 && f < tw(3, 2, 12) + 14;
-  const allOpen = f >= tw(3, 3, 0) && f < tw(3, 3, 15) + 10;
-  const kellyChosen = f >= tw(3, 2, 12) + 8;
-  const condOpen = f >= tw(3, 4, 1) + 20 && f < tw(3, 4, 6) + 14;
-  const sosChecked = f >= tw(3, 4, 4) + 14;
-  const panel = snap(f - (tw(3, 1, 4) + 8), 14);
+  const devOpen = f >= tw(4, 2, 1) + 6 && f < tw(4, 2, 12) + 14;
+  const allOpen = f >= tw(4, 3, 0) && f < tw(4, 3, 15) + 10;
+  const kellyChosen = f >= tw(4, 2, 12) + 8;
+  const condOpen = f >= tw(4, 4, 1) + 20 && f < tw(4, 4, 6) + 14;
+  const sosChecked = f >= tw(4, 4, 4) + 14;
+  const panel = snap(f - (tw(4, 1, 4) + 8), 14);
   return (
     <>
       <Put p={WZ_P} f={f}>
-        <Wizard step={2} footer={<><Btn label="Cancel" /><Btn label="Back" /><Btn label="Next" kind={sosChecked ? 'primary' : 'disabled'} hot={dBtn(f, tw(3, 4, 8) + 6)} /></>}>
+        <Wizard step={2} footer={<><Btn label="Cancel" /><Btn label="Back" /><Btn label="Next" kind={sosChecked ? 'primary' : 'disabled'} hot={dBtn(f, tw(4, 4, 8) + 6)} /></>}>
           <div style={{ fontSize: 17, color: C.gray, marginTop: 4 }}>Choose a trigger, then further define it with the options below. <Ico n="help" s={18} c={C.gray} /></div>
           <div style={{ marginTop: 22, position: 'relative' }}>
             <RadioRow sel={sel} />
@@ -258,7 +260,7 @@ const Trigger: React.FC<{ f: number }> = ({ f }) => {
             <Menu w={500} style={{ left: 22, top: 126 + 100 + 64 + 62 - 112 + 6 }} items={[
               { t: 'All devices in Demo Project A', k: 'item', on: allOpen },
               { t: 'Individual Devices', k: 'head' },
-              { t: 'Kelly’s Smartphone', k: 'item', on: devOpen && f >= tw(3, 2, 11) },
+              { t: 'Kelly’s Smartphone', k: 'item', on: devOpen && f >= tw(4, 2, 11) },
             ]} />
           )}
           {condOpen && (
@@ -269,10 +271,10 @@ const Trigger: React.FC<{ f: number }> = ({ f }) => {
           )}
         </Wizard>
       </Put>
-      <Note f={f} at={tw(3, 0, 10)} icon="rules" title="Nine trigger options" sub="Check-in … FEMA IPAWS" y={262} out={tw(3, 1, 4)} />
-      <Note f={f} at={tw(3, 1, 4) + 4} icon="sos" title="Trigger: SOS" sub="Selected for this walkthrough" y={262} tone="warn" />
-      <Note f={f} at={tw(3, 2, 8)} icon="device" title="One device" sub="Individual Devices → Kelly’s Smartphone" y={414} hot={ramp(f, tw(3, 2, 12), tw(3, 2, 12) + 12)} />
-      <Note f={f} at={tw(3, 3, 8)} icon="project" title="All devices" sub="Every device in the project or subsite" y={566} tone="soft" hot={ramp(f, tw(3, 3, 8), tw(3, 3, 8) + 12)} />
+      <Note f={f} at={tw(4, 0, 10)} icon="rules" title="Nine trigger options" sub="Check-in … FEMA IPAWS" y={262} out={tw(4, 1, 4)} />
+      <Note f={f} at={tw(4, 1, 4) + 4} icon="sos" title="Trigger: SOS" sub="Selected for this example" y={262} tone="warn" />
+      <Note f={f} at={tw(4, 2, 8)} icon="device" title="One device" sub="Under Individual Devices" y={414} hot={ramp(f, tw(4, 2, 12), tw(4, 2, 12) + 12)} />
+      <Note f={f} at={tw(4, 3, 8)} icon="project" title="All devices" sub="Whole project or subsite" y={566} tone="soft" hot={ramp(f, tw(4, 3, 8), tw(4, 3, 8) + 12)} />
       <Ptr wps={P3} />
     </>
   );
@@ -286,22 +288,22 @@ const P4: WP[] = (() => {
   const live = wzPt(34 + 150, 126 + 128 + 31);
   const next = wzPt(WZ.w - 30 - 40, WZ.h - 44);
   return [
-    { at: tw(4, 1, 0), x: 1000, y: 720 }, { at: tw(4, 1, 3) + 4, x: at.x, y: at.y, click: true },
-    { at: tw(4, 2, 4) + 10, x: act.x, y: act.y, click: true },
-    { at: tw(4, 3, 4) + 4, x: live.x, y: live.y, click: true },
-    { at: tw(4, 4, 6) + 6, x: next.x, y: next.y, click: true },
+    { at: tw(5, 1, 0), x: 1000, y: 720 }, { at: tw(5, 1, 3) + 4, x: at.x, y: at.y, click: true },
+    { at: tw(5, 2, 4) + 10, x: act.x, y: act.y, click: true },
+    { at: tw(5, 3, 4) + 4, x: live.x, y: live.y, click: true },
+    { at: tw(5, 4, 6) + 6, x: next.x, y: next.y, click: true },
   ];
 })();
 const AlertStep: React.FC<{ f: number }> = ({ f }) => {
-  const menuOpen = f >= tw(4, 1, 3) + 6 && f < tw(4, 2, 4) + 16;
-  const picked = f >= tw(4, 2, 4) + 12;
-  const liveSet = f >= tw(4, 3, 4) + 10;
-  const sweepInfo = f >= tw(4, 1, 7) && f < tw(4, 1, 12);
-  const sweepAct = f >= tw(4, 1, 13) && f < tw(4, 2, 4) + 6;
+  const menuOpen = f >= tw(5, 1, 3) + 6 && f < tw(5, 2, 4) + 16;
+  const picked = f >= tw(5, 2, 4) + 12;
+  const liveSet = f >= tw(5, 3, 4) + 10;
+  const sweepInfo = f >= tw(5, 1, 7) && f < tw(5, 1, 12);
+  const sweepAct = f >= tw(5, 1, 13) && f < tw(5, 2, 4) + 6;
   return (
     <>
       <Put p={WZ_P} f={f}>
-        <Wizard step={3} footer={<><Btn label="Cancel" /><Btn label="Back" /><Btn label="Next" kind={liveSet ? 'primary' : 'disabled'} hot={dBtn(f, tw(4, 4, 6) + 6)} /></>}>
+        <Wizard step={3} footer={<><Btn label="Cancel" /><Btn label="Back" /><Btn label="Next" kind={liveSet ? 'primary' : 'disabled'} hot={dBtn(f, tw(5, 4, 6) + 6)} /></>}>
           <div style={{ fontSize: 17, color: C.gray, marginTop: 4 }}>Choose an alert type, then further define it with the options below. <Ico n="help" s={18} c={C.gray} /></div>
           <div style={{ display: 'flex', gap: 20, marginTop: 20, position: 'relative' }}>
             <Field label="Alert Type*" value={picked ? 'Action Alert' : ''} ph="Alert Type*" w={310} dd focus={menuOpen} />
@@ -309,7 +311,7 @@ const AlertStep: React.FC<{ f: number }> = ({ f }) => {
             <Field label="Task List" value="None" w={310} dd />
           </div>
           <div style={{ display: 'flex', gap: 20, marginTop: 22 }}>
-            <Field label="Include Live Link" value={liveSet ? 'Collect and Map Live Link' : ''} ph="Include Live Link" w={310} dd focus={f >= tw(4, 3, 4) + 4 && !liveSet} />
+            <Field label="Include Live Link" value={liveSet ? 'Collect and Map Live Link' : ''} ph="Include Live Link" w={310} dd focus={f >= tw(5, 3, 4) + 4 && !liveSet} />
             <Field label="Live Link Viewing Permissions*" value={liveSet ? 'Anyone' : ''} ph="Live Link Viewing Permissions*" w={310} dd />
             <Field label="Audio Notification" ph="Audio Notification" w={310} dd />
           </div>
@@ -319,16 +321,16 @@ const AlertStep: React.FC<{ f: number }> = ({ f }) => {
         </Wizard>
       </Put>
       {/* explainer: event → rule → alert chain, then Info/Action cards */}
-      {f < tw(4, 1, 0) + 40 && (
+      {f < tw(5, 1, 0) + 40 && (
         <>
-          <Note f={f} at={tw(4, 0, 3)} icon="sos" title="Event matches" sub="An SOS event arrives" y={262} out={tw(4, 1, 0) + 20} />
-          <Note f={f} at={tw(4, 0, 6)} icon="rules" title="Active rule" sub="The rule is switched on" y={414} out={tw(4, 1, 0) + 20} />
-          <Note f={f} at={tw(4, 0, 11)} icon="bell" title="Alert is sent" sub="The type you configure here" y={566} tone="warn" out={tw(4, 1, 0) + 20} />
+          <Note f={f} at={tw(5, 0, 3)} icon="sos" title="Event matches" sub="An SOS event arrives" y={262} out={tw(5, 1, 0) + 20} />
+          <Note f={f} at={tw(5, 0, 6)} icon="rules" title="Active rule" sub="The rule is switched on" y={414} out={tw(5, 1, 0) + 20} />
+          <Note f={f} at={tw(5, 0, 11)} icon="bell" title="Alert is sent" sub="Type set in this step" y={566} tone="warn" out={tw(5, 1, 0) + 20} />
         </>
       )}
-      <Note f={f} at={tw(4, 1, 7)} icon="help" title="Info Alert" sub="Share information" y={262} tone="soft" hot={sweepInfo ? 1 : 0} />
-      <Note f={f} at={tw(4, 1, 13)} icon="tri" title="Action Alert" sub="Someone needs to follow up" y={414} tone="warn" hot={sweepAct || picked ? 1 : 0} />
-      <Note f={f} at={tw(4, 3, 5)} icon="pin" title="Live Link" sub="Collect and Map Live Link" y={566} tone="ok" />
+      <Note f={f} at={tw(5, 1, 7)} icon="help" title="Info Alert" sub="Share information" y={262} tone="soft" hot={sweepInfo ? 1 : 0} />
+      <Note f={f} at={tw(5, 1, 13)} icon="tri" title="Action Alert" sub="Someone follows up" y={414} tone="warn" hot={sweepAct || picked ? 1 : 0} />
+      <Note f={f} at={tw(5, 3, 5)} icon="pin" title="Live Link" sub="Collect and Map Live Link" y={566} tone="ok" />
       <Ptr wps={P4} />
     </>
   );
@@ -339,29 +341,29 @@ const P5: WP[] = (() => {
   const user = wzPt(34 + 780, 126 + 31), item = wzPt(34 + 780, 126 + 31 + 62 + 40);
   const mail = wzPt(34 + 460, 126 + 31), mob = wzPt(34 + 150, 126 + 31);
   return [
-    { at: 6, x: 1000, y: 700 }, { at: tw(5, 0, 2) + 4, x: user.x, y: user.y, click: true }, { at: tw(5, 0, 7) + 6, x: item.x, y: item.y, click: true },
-    { at: tw(5, 1, 2) + 6, x: mail.x, y: mail.y, click: true }, { at: tw(5, 1, 6) - 2, x: mob.x, y: mob.y, click: true },
+    { at: 6, x: 1000, y: 700 }, { at: tw(6, 0, 2) + 4, x: user.x, y: user.y, click: true }, { at: tw(6, 0, 7) + 6, x: item.x, y: item.y, click: true },
+    { at: tw(6, 1, 2) + 6, x: mail.x, y: mail.y, click: true }, { at: tw(6, 1, 6) - 2, x: mob.x, y: mob.y, click: true },
   ];
 })();
 const Recipients: React.FC<{ f: number }> = ({ f }) => {
-  const q = typed('Kelly', f, tw(5, 0, 4) - 2, 5);
-  const userOn = f >= tw(5, 0, 7) + 6;
-  const email = typed('kelly@example.com', f, tw(5, 1, 3) + 2, 2);
-  const emailOn = f >= tw(5, 1, 5) - 8;
-  const mobT = typed('(212) 555-0142', f, tw(5, 1, 6) + 2, 3);
-  const mobOn = f >= tw(5, 1, 7) + 6;
-  const searchOpen = f >= tw(5, 0, 4) && !userOn;
+  const q = typed('Kelly', f, tw(6, 0, 4) - 2, 5);
+  const userOn = f >= tw(6, 0, 7) + 6;
+  const email = typed('kelly@example.com', f, tw(6, 1, 3) + 2, 2);
+  const emailOn = f >= tw(6, 1, 5) - 8;
+  const mobT = typed('(212) 555-0142', f, tw(6, 1, 6) + 2, 3);
+  const mobOn = f >= tw(6, 1, 7) + 6;
+  const searchOpen = f >= tw(6, 0, 4) && !userOn;
   const chips = [userOn && 'Kelly', emailOn && 'kelly@example.com', mobOn && '+1 (212) 555-0142'].filter(Boolean) as string[];
-  const all = snap(f - tw(5, 2, 4), 12);
+  const all = snap(f - tw(6, 2, 4), 12);
   return (
     <>
       <Put p={WZ_P} f={f}>
         <Wizard step={4} footer={<><Btn label="Cancel" /><Btn label="Back" /><Btn label="Save but Don’t Activate" kind="outline" /><Btn label="Save and Activate" kind="primary" /></>}>
           <div style={{ display: 'flex', gap: 20, marginTop: 6, position: 'relative' }}>
-            <Field label="Mobile Number" value={f >= tw(5, 1, 6) - 2 && !mobOn ? `+1  ${mobT}` : ''} ph="+1  ▾" w={310} focus={f >= tw(5, 1, 6) - 2 && !mobOn} />
-            <Field label="Email Address" value={email.length && !emailOn ? email : ''} ph="Email Address" w={310} focus={f >= tw(5, 1, 2) + 6 && !emailOn} />
-            <Field label="User or AD Group" value={q && !userOn ? q : ''} ph="User or AD Group" w={310} focus={f >= tw(5, 0, 2) + 4 && !userOn} />
-            {searchOpen && q.length >= 2 && <Menu w={310} style={{ left: 660, top: 68 }} items={[{ t: 'Kelly', k: 'user', on: f >= tw(5, 0, 7) }]} />}
+            <Field label="Mobile Number" value={f >= tw(6, 1, 6) - 2 && !mobOn ? `+1  ${mobT}` : ''} ph="+1  ▾" w={310} focus={f >= tw(6, 1, 6) - 2 && !mobOn} />
+            <Field label="Email Address" value={email.length && !emailOn ? email : ''} ph="Email Address" w={310} focus={f >= tw(6, 1, 2) + 6 && !emailOn} />
+            <Field label="User or AD Group" value={q && !userOn ? q : ''} ph="User or AD Group" w={310} focus={f >= tw(6, 0, 2) + 4 && !userOn} />
+            {searchOpen && q.length >= 2 && <Menu w={310} style={{ left: 660, top: 68 }} items={[{ t: 'Kelly', k: 'user', on: f >= tw(6, 0, 7) }]} />}
           </div>
           <div style={{ marginTop: 26, position: 'relative' }}>
             <div style={{ border: `1.5px solid ${all > 0 ? theme.gradTo : '#b6bdca'}`, borderRadius: 6, height: 98, padding: '28px 18px 0', display: 'flex', gap: 12, boxShadow: all > 0 ? '0 0 0 5px rgba(96,118,194,.25)' : 'none' }}>
@@ -376,12 +378,12 @@ const Recipients: React.FC<{ f: number }> = ({ f }) => {
           </div>
         </Wizard>
       </Put>
-      <Note f={f} at={tw(5, 0, 7) + 6} icon="user" title="Kelly" sub="Selected user" y={262} />
-      <Note f={f} at={tw(5, 1, 5) - 8} icon="mail" title="kelly@example.com" sub="Email address" y={414} tone="soft" />
-      <Note f={f} at={tw(5, 1, 7) + 6} icon="chat" title="+1 (212) 555-0142" sub="Mobile number" y={566} tone="soft" />
+      <Note f={f} at={tw(6, 0, 7) + 6} icon="user" title="Kelly" sub="Selected user" y={262} />
+      <Note f={f} at={tw(6, 1, 5) - 8} icon="mail" title="kelly@example.com" sub="Email address" y={414} tone="soft" />
+      <Note f={f} at={tw(6, 1, 7) + 6} icon="chat" title="+1 (212) 555-0142" sub="Mobile number" y={566} tone="soft" />
       {/* channels */}
       {[['Activity', 'bell', 7], ['Email', 'mail', 9], ['Text', 'chat', 12]].map(([t, ic, wi], i) => {
-        const e = snap(f - tw(5, 3, wi as number), 14);
+        const e = snap(f - tw(6, 3, wi as number), 14);
         return (
           <div key={t as string} style={{ position: 'absolute', left: 1290 + i * 190, top: 716, width: 170, opacity: e, transform: `translateY(${(1 - e) * 24}px)` }}>
             <Card style={{ padding: '16px 0', textAlign: 'center' }}><div style={{ display: 'flex', justifyContent: 'center' }}><IconBox size={60} tone="ok"><Ico n={ic as IconName} s={32} c={theme.ok} w={2.2} /></IconBox></div><Txt size={30} weight={800} style={{ marginTop: 8 }}>{t as string}</Txt></Card>
@@ -396,13 +398,13 @@ const Recipients: React.FC<{ f: number }> = ({ f }) => {
 /* S6 save + activate */
 const P6: WP[] = (() => {
   const act = wzPt(WZ.w - 30 - 95, WZ.h - 44), save = wzPt(WZ.w - 30 - 190 - 10 - 118, WZ.h - 44);
-  return [{ at: 6, x: 1000, y: 720 }, { at: tw(6, 0, 5) + 18, x: act.x, y: act.y, click: true }];
+  return [{ at: 6, x: 1000, y: 720 }, { at: tw(7, 0, 5) + 18, x: act.x, y: act.y, click: true }];
 })();
 const Activate: React.FC<{ f: number }> = ({ f }) => {
-  const clickAt = tw(6, 0, 5) + 18;
+  const clickAt = tw(7, 0, 5) + 18;
   const closed = f >= clickAt + 10;
   const rowIn = snap(f - (clickAt + 22), 18);
-  const hot = ramp(f, tw(6, 0, 13) - 8, tw(6, 0, 13) + 6);
+  const hot = ramp(f, tw(7, 0, 13) - 8, tw(7, 0, 13) + 6);
   const dlg = 1 - snap(f - clickAt - 6, 10);
   return (
     <>
@@ -433,8 +435,8 @@ const Activate: React.FC<{ f: number }> = ({ f }) => {
           </Put>
         </div>
       )}
-      <Note f={f} at={tw(6, 0, 5)} icon="check" title="Save and Activate" sub="The rule becomes Active" y={262} tone="ok" hot={ramp(f, tw(6, 0, 13), tw(6, 0, 13) + 10)} />
-      <Note f={f} at={tw(6, 1, 2)} icon="rules" title="Save but Don’t Activate" sub="Stored as Inactive until you turn it on" y={414} tone="warn" hot={ramp(f, tw(6, 1, 8), tw(6, 1, 8) + 10)} />
+      <Note f={f} at={tw(7, 0, 5)} icon="check" title="Save and Activate" sub="The rule becomes Active" y={262} tone="ok" hot={ramp(f, tw(7, 0, 13), tw(7, 0, 13) + 10)} />
+      <Note f={f} at={tw(7, 1, 2)} icon="rules" title="Save but Don’t Activate" tsize={31} sub="Inactive until turned on" y={414} tone="warn" hot={ramp(f, tw(7, 1, 8), tw(7, 1, 8) + 10)} />
       <Ptr wps={P6} />
     </>
   );
@@ -445,17 +447,17 @@ const PHONE_P = { x: 470, y: 218, s: 0.97 };
 const phPt = stageOf(PHONE_P.x, PHONE_P.y, PHONE_P.s);
 const P7: WP[] = (() => {
   const map = phPt(PH.w * 0.37, PH.h - 31), sos = phPt(PH.w - 52 - 11, PH.h - 62 - 28 - 11);
-  return [{ at: 10, x: 1000, y: 800 }, { at: tw(7, 0, 3) + 6, x: map.x, y: map.y, click: true }, { at: tw(7, 0, 9) + 8, x: sos.x, y: sos.y, click: true }];
+  return [{ at: 10, x: 1000, y: 800 }, { at: tw(8, 0, 3) + 6, x: map.x, y: map.y, click: true }, { at: tw(8, 0, 9) + 8, x: sos.x, y: sos.y, click: true }];
 })();
 const PhoneScene: React.FC<{ f: number }> = ({ f }) => {
-  const tapAt = tw(7, 0, 9) + 8;
-  const cdStart = tw(7, 1, 0) - 18;
-  const statusAt = tw(7, 1, 4) + 8;
-  const initAt = tw(7, 2, 8) + 10;
+  const tapAt = tw(8, 0, 9) + 8;
+  const cdStart = tw(8, 1, 0) - 18;
+  const statusAt = tw(8, 1, 4) + 8;
+  const initAt = tw(8, 2, 8) + 10;
   const stage = f < tapAt + 16 ? 'map' : f < statusAt ? 'count' : f < initAt ? 'check' : 'done';
   const num = f < cdStart + 34 ? 3 : f < cdStart + 62 ? 2 : 1;
   const e = snap(f, 16);
-  const steps = [['Open the Map tab', 'map', tw(7, 0, 3)], ['Tap SOS', 'sos', tapAt], ['Countdown', 'tri', cdStart], ['Checking SOS status', 'search', statusAt], ['SOS initiated', 'check', initAt]];
+  const steps = [['Open the Map tab', 'map', tw(8, 0, 3)], ['Tap SOS', 'sos', tapAt], ['Countdown', 'tri', cdStart], ['Checking SOS status', 'search', statusAt], ['SOS initiated', 'check', initAt]];
   const screen = (big: boolean) => (
     <>
       {stage === 'map' && <PhoneMap pulse={((f / 50) % 1)} sosHot={ramp(f, tapAt - 6, tapAt + 10)} />}
@@ -487,7 +489,7 @@ const PhoneScene: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 const Lens: React.FC<{ f: number; stage: string; num: number; tapAt: number; statusAt: number; initAt: number }> = ({ f, stage, num, tapAt, statusAt, initAt }) => {
-  const e = snap(f - tw(7, 0, 6), 16);
+  const e = snap(f - tw(8, 0, 6), 16);
   const L = { x: 930, y: 330, w: 800, h: 430 };
   const red = stage === 'count';
   return (
@@ -526,12 +528,12 @@ const Lens: React.FC<{ f: number; stage: string; num: number; tapAt: number; sta
 const Match: React.FC<{ f: number }> = ({ f }) => {
   const nodes = [
     { x: 190, t: 'Phone', sub: 'Kelly’s Smartphone', ic: 'device' as IconName, at: 8 },
-    { x: 590, t: 'Active rule', sub: 'SOS', ic: 'rules' as IconName, at: tw(8, 0, 1) },
-    { x: 990, t: 'Action Alert', sub: 'Chosen in Step three', ic: 'tri' as IconName, at: tw(8, 1, 7) },
-    { x: 1390, t: 'Kelly’s Activity', sub: 'New notification', ic: 'bell' as IconName, at: tw(8, 2, 0) },
+    { x: 590, t: 'Active rule', sub: 'SOS', ic: 'rules' as IconName, at: tw(9, 0, 1) },
+    { x: 990, t: 'Action Alert', sub: 'Chosen in Step three', ic: 'tri' as IconName, at: tw(9, 1, 7) },
+    { x: 1390, t: 'Kelly’s Activity', sub: 'New notification', ic: 'bell' as IconName, at: tw(9, 2, 0) },
   ];
-  const checks = [['Device', 'Kelly’s Smartphone', tw(8, 0, 5)], ['Event', 'SOS', tw(8, 0, 8)]];
-  const matched = snap(f - tw(8, 1, 1), 14);
+  const checks = [['Device', 'Kelly’s Smartphone', tw(9, 0, 5)], ['Event', 'SOS', tw(9, 0, 8)]];
+  const matched = snap(f - tw(9, 1, 1), 14);
   return (
     <>
       {nodes.slice(0, -1).map((n, i) => {
@@ -566,18 +568,18 @@ const Match: React.FC<{ f: number }> = ({ f }) => {
         return p > 0 && p < 1 ? <div key={i} style={{ position: 'absolute', left: nodes[i].x + 340 + p * 60 - 14, top: 548, width: 28, height: 28, borderRadius: 14, background: theme.hookKey, boxShadow: '0 0 0 8px rgba(255,216,77,.35)', zIndex: 3 }} /> : null;
       })}
       <div style={{ position: 'absolute', left: 590, top: 800, width: 340, display: 'flex', justifyContent: 'center', opacity: matched }}><Chip text="Match" tone="ok" size={34} /></div>
-      <Sparkles x={1560} y={450} from={tw(8, 2, 5)} />
+      <Sparkles x={1560} y={450} from={tw(9, 2, 5)} />
     </>
   );
 };
 
 /* S9 activity */
 const bell = winPt(WIN.w - 20 - 32 - 16, 28);
-const P9: WP[] = [{ at: 6, x: 1000, y: 800 }, { at: tw(9, 0, 2) + 10, x: winPt(WIN.w - 98, 28).x, y: winPt(WIN.w - 98, 28).y, click: true }];
+const P9: WP[] = [{ at: 6, x: 1000, y: 800 }, { at: tw(10, 0, 2) + 10, x: winPt(WIN.w - 98, 28).x, y: winPt(WIN.w - 98, 28).y, click: true }];
 const ActivityScene: React.FC<{ f: number }> = ({ f }) => {
-  const open = snap(f - (tw(9, 0, 2) + 14), 16);
-  const hot = ramp(f, tw(9, 0, 7), tw(9, 0, 7) + 10);
-  const dev = ramp(f, tw(9, 1, 3), tw(9, 1, 4) + 8);
+  const open = snap(f - (tw(10, 0, 2) + 14), 16);
+  const hot = ramp(f, tw(10, 0, 7), tw(10, 0, 7) + 10);
+  const dev = ramp(f, tw(10, 1, 3), tw(10, 1, 4) + 8);
   const p = { ...WIN_P, s: 0.98 };
   return (
     <>
@@ -589,7 +591,7 @@ const ActivityScene: React.FC<{ f: number }> = ({ f }) => {
       </Put>
       {/* enlarged notification */}
       {(() => {
-        const e = snap(f - tw(9, 0, 8), 16);
+        const e = snap(f - tw(10, 0, 8), 16);
         return (
           <div style={{ position: 'absolute', left: 1290, top: 262, width: 530, opacity: e, transform: `translateX(${(1 - e) * 40}px)` }}>
             <Card style={{ padding: 26, fontFamily: roboto }}>
@@ -604,8 +606,8 @@ const ActivityScene: React.FC<{ f: number }> = ({ f }) => {
           </div>
         );
       })()}
-      <Note f={f} at={tw(9, 2, 3)} icon="mail" title="Email" sub="Next: check the email" y={466} tone="soft" />
-      <Note f={f} at={tw(9, 2, 5)} icon="chat" title="Text" sub="Then the text message" y={618} tone="soft" />
+      <Note f={f} at={tw(10, 2, 3)} icon="mail" title="Email" sub="Next: check the email" y={466} tone="soft" />
+      <Note f={f} at={tw(10, 2, 5)} icon="chat" title="Text" sub="Then the text message" y={618} tone="soft" />
       <Ptr wps={P9} />
     </>
   );
@@ -613,43 +615,43 @@ const ActivityScene: React.FC<{ f: number }> = ({ f }) => {
 
 /* S10 email */
 const EmailScene: React.FC<{ f: number }> = ({ f }) => {
-  const hs = ramp(f, tw(10, 0, 5), tw(10, 0, 7)) * (1 - ramp(f, tw(10, 0, 8), tw(10, 0, 9)) * 0.0);
-  const hd = ramp(f, tw(10, 0, 9), tw(10, 0, 10));
-  const hb = ramp(f, tw(10, 1, 5), tw(10, 1, 6) + 8) * (0.6 + 0.4 * Math.abs(Math.sin(f / 10)));
+  const hs = ramp(f, tw(11, 0, 5), tw(11, 0, 7)) * (1 - ramp(f, tw(11, 0, 8), tw(11, 0, 9)) * 0.0);
+  const hd = ramp(f, tw(11, 0, 9), tw(11, 0, 10));
+  const hb = ramp(f, tw(11, 1, 5), tw(11, 1, 6) + 8) * (0.6 + 0.4 * Math.abs(Math.sin(f / 10)));
   return (
     <>
-      <Put p={{ x: 500, y: 236, s: 1.12 }} f={f}><EmailCard w={860} hotSubject={hs} hotDevice={hd} hotBtn={hb} /></Put>
-      <Note f={f} at={tw(10, 0, 6)} icon="mail" title="Same subject" sub="SOS Action Alert" x={70} y={300} w={400} />
-      <Note f={f} at={tw(10, 0, 9)} icon="device" title="Same device" sub="Kelly’s Smartphone" x={70} y={470} w={400} tone="soft" />
-      <Note f={f} at={tw(10, 1, 5)} icon="arrow" title="Open 360° Plus" sub="Button in the email" x={1480} y={700} w={380} tone="warn" />
+      <Put p={{ x: 530, y: 236, s: 1.08 }} f={f}><EmailCard w={860} hotSubject={hs} hotDevice={hd} hotBtn={hb} /></Put>
+      <Note f={f} at={tw(11, 0, 6)} icon="mail" title="Subject" sub="SOS Action Alert" x={64} y={300} w={400} compact />
+      <Note f={f} at={tw(11, 0, 9)} icon="device" title="Device name" sub="Kelly’s Smartphone" x={64} y={414} w={400} compact tone="soft" />
+      <Note f={f} at={tw(11, 1, 5)} icon="arrow" title="Open 360° Plus" sub="Button in the email" x={1500} y={700} w={380} compact tone="warn" />
     </>
   );
 };
 
 /* S11 text message */
 const SmsScene: React.FC<{ f: number }> = ({ f }) => {
-  const marks = [tw(11, 0, 7), tw(11, 0, 10), tw(11, 0, 13), tw(11, 0, 17)];
+  const marks = [tw(12, 0, 7), tw(12, 0, 10), tw(12, 0, 13), tw(12, 0, 17)];
   const shown = marks.filter((m) => f >= m - 10).length;
   const hot = marks.reduce((acc, m, i) => (f >= m - 6 && f < (marks[i + 1] ?? 9999) - 6 ? i : acc), -1);
-  const chain: [string, IconName, number][] = [['Phone', 'device', tw(11, 1, 8)], ['Activity', 'bell', tw(11, 1, 10)], ['Email', 'mail', tw(11, 1, 11)], ['Text', 'chat', tw(11, 1, 13)]];
+  const chain: [string, IconName, number][] = [['Phone', 'device', tw(12, 1, 8)], ['Activity', 'bell', tw(12, 1, 10)], ['Email', 'mail', tw(12, 1, 11)], ['Text', 'chat', tw(12, 1, 13)]];
   return (
     <>
-      <Put p={{ x: 140, y: 232, s: 1.1 }} f={f}><SmsThread w={600} shown={shown} hot={f < tw(11, 1, 0) ? hot : -1} /></Put>
+      <Put p={{ x: 140, y: 232, s: 1.1 }} f={f}><SmsThread w={600} shown={shown} hot={f < tw(12, 1, 0) ? hot : -1} /></Put>
       {[['Alert', 'bell', 0], ['Live Link', 'pin', 1], ['Location', 'map', 2], ['Additional Info', 'file', 3]].map(([t, ic, i]) => (
-        <Note key={t as string} f={f} at={marks[i as number] - 6} icon={ic as IconName} title={t as string} x={840} y={262 + (i as number) * 100} w={420} tone={hot === i ? 'grad' : 'soft'} hot={hot === i ? 1 : 0} />
+        <Note key={t as string} f={f} at={marks[i as number] - 6} icon={ic as IconName} title={t as string} x={840} y={262 + (i as number) * 112} w={440} compact tone={hot === i ? 'grad' : 'soft'} hot={hot === i ? 1 : 0} />
       ))}
       {chain.map(([t, ic, at], i) => {
         const e = snap(f - at, 14);
         return (
           <React.Fragment key={t}>
-            {i > 0 && <div style={{ position: 'absolute', left: 1310 + (i - 1) * 140 + 80, top: 650, width: 60 * e, borderTop: `5px dotted ${theme.gradTo}` }} />}
-            <div style={{ position: 'absolute', left: 1300 + i * 140, top: 600 + (1 - e) * 24, opacity: e, width: 110 }}>
-              <Card style={{ padding: '16px 0', textAlign: 'center' }}><div style={{ display: 'flex', justifyContent: 'center' }}><IconBox size={64} tone={i === 0 ? 'grad' : 'ok'}><Ico n={ic} s={34} c={i === 0 ? '#fff' : theme.ok} w={2.2} /></IconBox></div><Txt size={24} weight={800} style={{ marginTop: 6 }}>{t}</Txt></Card>
+            {i > 0 && <div style={{ position: 'absolute', left: 1346 + (i - 1) * 124 + 100, top: 650, width: 24 * e, borderTop: `5px dotted ${theme.gradTo}` }} />}
+            <div style={{ position: 'absolute', left: 1346 + i * 124, top: 600 + (1 - e) * 24, opacity: e, width: 100 }}>
+              <Card style={{ padding: '16px 0', textAlign: 'center' }}><div style={{ display: 'flex', justifyContent: 'center' }}><IconBox size={64} tone={i === 0 ? 'grad' : 'ok'}><Ico n={ic} s={34} c={i === 0 ? '#fff' : theme.ok} w={2.2} /></IconBox></div><Txt size={22} weight={800} style={{ marginTop: 6 }}>{t}</Txt></Card>
             </div>
           </React.Fragment>
         );
       })}
-      {f >= tw(11, 1, 5) && <div style={{ position: 'absolute', left: 1290, top: 520, width: 580, opacity: snap(f - tw(11, 1, 5), 14) }}><Txt size={38} weight={800} color={theme.primary}>Trace the SOS</Txt></div>}
+      {f >= tw(12, 1, 5) && <div style={{ position: 'absolute', left: 1346, top: 520, width: 520, opacity: snap(f - tw(12, 1, 5), 14) }}><Txt size={38} weight={800} color={theme.primary}>Trace the SOS</Txt></div>}
     </>
   );
 };
@@ -682,8 +684,8 @@ const EndScene: React.FC<{ f: number }> = ({ f }) => {
 
 /* ═══════════ chrome ═══════════ */
 const STEPS = ['Open Rules', 'Details', 'Trigger', 'Alert', 'Recipients', 'Activate', 'Send SOS', 'Match', 'Verify'];
-const STEP_OF = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, -1];
-const SCENES: { C: React.FC<{ f: number }> }[] = [Intro, Open, Details, Trigger, AlertStep, Recipients, Activate, PhoneScene, Match, ActivityScene, EmailScene, SmsScene, EndScene].map((c) => ({ C: c }));
+const STEP_OF = [-1, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 8, -1];
+const SCENES: { C: React.FC<{ f: number }> }[] = [Intro, Open, Details, Refs, Trigger, AlertStep, Recipients, Activate, PhoneScene, Match, ActivityScene, EmailScene, SmsScene, EndScene].map((c) => ({ C: c }));
 
 const Pill: React.FC<{ title: string; f: number }> = ({ title, f }) => {
   const words = title.split(' ');
@@ -743,9 +745,9 @@ const Captions: React.FC = () => {
 const sfx: Sfx[] = (() => {
   const out: Sfx[] = [{ at: 4, name: 'chime', vol: 0.2 }];
   SC.forEach((s, i) => { if (i > 0) out.push({ at: s.start + 2, name: 'swipe', vol: 0.14 }); });
-  const wps: [number, WP[]][] = [[1, P1], [2, P2], [3, P3], [4, P4], [5, P5], [6, P6], [7, P7], [9, P9]];
+  const wps: [number, WP[]][] = [[1, P1], [2, P2], [4, P3], [5, P4], [6, P5], [7, P6], [8, P7], [10, P9]];
   wps.forEach(([si, list]) => list.forEach((w) => { if (w.click) out.push({ at: SC[si].start + w.at + PRE, name: 'click', vol: 0.2 }); }));
-  out.push({ at: SC[7].start + tw(7, 2, 8) + 10, name: 'ding', vol: 0.2 }, { at: SC[8].start + tw(8, 1, 1), name: 'ding', vol: 0.18 }, { at: SC[12].start + 4, name: 'chime', vol: 0.24 });
+  out.push({ at: SC[8].start + tw(8, 2, 8) + 10, name: 'ding', vol: 0.2 }, { at: SC[9].start + tw(9, 1, 1), name: 'ding', vol: 0.18 }, { at: SC[SC.length - 1].start + 4, name: 'chime', vol: 0.24 });
   return out;
 })();
 
