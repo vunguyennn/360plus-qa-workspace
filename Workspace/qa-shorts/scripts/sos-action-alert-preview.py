@@ -10,12 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview-v4"
+OUT = PROJECT / "out/sos-preview-v5"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
 ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v4.mp4"
+VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v5.mp4"
 END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
@@ -134,6 +134,71 @@ def phone(image, draw, state):
     label(draw, (665, 791), "Map     Collects     Files     More", 15, INK, True, "mm")
 
 
+def icon(draw, name, x, y, size=64, color=BLUE):
+    """Open-line symbols for the device, event, and delivery channels."""
+    k = size / 64
+    def p(a,b):
+        return (round(x+a*k),round(y+b*k))
+    def line(*points):
+        draw.line([p(*point) for point in points],fill=color,width=max(3,round(4*k)),joint="curve")
+    def ellipse(a,b,c,d):
+        draw.ellipse((*p(a,b),*p(c,d)),outline=color,width=max(3,round(4*k)))
+    if name == "phone":
+        draw.rounded_rectangle((*p(-16,-28),*p(16,28)),radius=round(6*k),outline=color,width=max(3,round(4*k)))
+        line((-5,20),(5,20))
+    elif name == "mail":
+        line((-27,-18),(27,-18),(27,18),(-27,18),(-27,-18),(0,3),(27,-18))
+    elif name == "text":
+        line((-26,-18),(26,-18),(26,15),(-10,15),(-22,26),(-22,15),(-26,15),(-26,-18))
+        line((-15,-4),(14,-4))
+        line((-15,5),(8,5))
+    elif name == "pin":
+        ellipse(-13,-23,13,3)
+        line((-12,-2),(0,24),(12,-2))
+        ellipse(-4,-14,4,-6)
+    elif name == "alert":
+        line((-27,22),(0,-26),(27,22),(-27,22))
+        line((0,-9),(0,7))
+        ellipse(-1,14,1,16)
+    elif name == "note":
+        line((-19,-25),(13,-25),(21,-17),(21,25),(-19,25),(-19,-25))
+        line((-9,-9),(11,-9))
+        line((-9,2),(11,2))
+        line((-9,13),(6,13))
+    elif name == "check":
+        ellipse(-27,-27,27,27)
+        line((-14,1),(-4,12),(16,-12))
+    else:
+        for yy in (-16,0,16):
+            ellipse(-23,yy-2,-19,yy+2)
+            line((-10,yy),(24,yy))
+
+
+def open_visual(draw, index):
+    """Use an unframed visual cue beside the actual wizard or result screen."""
+    if 4 <= index <= 12:
+        symbol = {6:"note",7:"pin",8:"pin",9:"pin",10:"alert",12:"alert"}.get(index,"phone")
+        icon(draw,symbol,1510,480,137,RED if index==10 else BLUE)
+        if index in (7,8,9):
+            icon(draw,"phone",1510,645,72)
+        line = TRIGGER_DETAIL[index-4][0]
+        label(draw,(1510,744),line,25,MUTED,True,"mm")
+    elif index == 14:
+        icon(draw,"note",1390,477,88)
+        icon(draw,"alert",1645,477,91,RED)
+        label(draw,(1390,566),"Info Alert",27,INK,True,"mm")
+        label(draw,(1645,566),"Action Alert",27,INK,True,"mm")
+    elif index == 18:
+        for y,name,text in ((360,"list","Activity"),(525,"mail","Email"),(690,"text","SMS")):
+            icon(draw,name,1420,y,72)
+            label(draw,(1510,y),text,32,INK,True,"lm")
+    elif index in (19,20,21):
+        icon(draw,("list","mail","text")[index-19],1510,520,145)
+    elif index in (0,1,2,3,13,15,16):
+        name = {0:"phone",1:"list",2:"note",3:"pin",13:"phone",15:"mail",16:"check"}[index]
+        icon(draw,name,1510,510,126)
+
+
 TITLES = [
     "From Project to SOS Action Alert", "Open Project Rules", "Details",
     "Choose a Trigger", "Check-in", "Collect", "Note Submitted",
@@ -182,15 +247,19 @@ def draw_frame(index, stage, path):
     draw.ellipse((1510, -250, 2100, 340), fill="#dbe6ff")
     draw.ellipse((-200, 770, 345, 1320), fill="#dbf1ee")
     if stage in ("hook", "end"):
-        box(draw, (156, 172, 1764, 914), INK, 45)
-        label(draw, (960, 322), "360° PLUS", 36, "#a2c7ff", True, "mm")
-        label(draw, (960, 490), "SOS Action Alert", 104, "white", True, "mm")
+        label(draw, (960, 230), "360° PLUS", 36, BLUE, True, "mm")
+        label(draw, (960, 389), "SOS Action Alert", 115, INK, True, "mm")
         if stage == "end":
-            for x, name in ((480, "Activate Rule"), (960, "Send SOS"), (1440, "Confirm Alert")):
-                box(draw, (x-196, 620, x+196, 713), "#244574", 26)
-                label(draw, (x, 666), name, 33, "white", True, "mm")
+            draw.line((565,620,1355,620),fill="#8eb0ef",width=4)
+            for x, name, mark in ((480, "Activate Rule","check"), (960, "Send SOS","alert"), (1440, "Confirm Alert","mail")):
+                draw.ellipse((x-76,544,x+76,696),fill="#edf3fc")
+                icon(draw,mark,x,620,93,RED if mark=="alert" else BLUE)
+                label(draw, (x, 766), name, 34, INK, True, "mm")
         else:
-            label(draw, (960, 666), "Project or Subsite → SOS → Action Alert", 42, "white", False, "mm")
+            for x,mark in ((650,"phone"),(960,"alert"),(1270,"mail")):
+                icon(draw,mark,x,630,115,RED if mark=="alert" else BLUE)
+            draw.line((737,630,873,630),fill="#8eb0ef",width=4)
+            draw.line((1047,630,1183,630),fill="#8eb0ef",width=4)
         image.save(path)
         return
     label(draw, (158, 64), "360° PLUS", 25, BLUE, True)
@@ -200,27 +269,26 @@ def draw_frame(index, stage, path):
 
     if index == 17:
         phone(image, draw, stage)
-        box(draw, (934, 310, 1650, 695), "white", 30, "#d2dcee")
-        for n, (name, text) in enumerate(zip(("map", "countdown", "checking", "initiated"), (
-            "Tap SOS on the Map", "Countdown", "Checking SOS Status…", "SOS has been INITIATED",
-        ))):
-            y = 354 + n*78
-            selected = stage.startswith(name)
-            label(draw, (980, y), text, 34, RED if selected else MUTED, selected)
+        key = "countdown" if stage.startswith("countdown") else stage
+        name, mark = {
+            "map": ("New York City, NY","pin"),
+            "countdown": ("SOS countdown","alert"),
+            "checking": ("Checking SOS Status…","phone"),
+            "initiated": ("SOS initiated","check"),
+        }[key]
+        icon(draw,mark,1275,470,168,RED if key=="countdown" else BLUE)
+        label(draw,(1275,649),name,47,INK,True,"mm")
         image.save(path)
         return
 
     laptop(draw)
-    right = []
     if index == 18:
         if stage == "match":
             control(draw, 332, 336, "Incoming event", "SOS • Kelly’s Smartphone", True, 813)
             control(draw, 332, 519, "Active rule", "Device and condition match", True, 813)
-            right = ["The event matches the rule"]
         else:
             control(draw, 332, 336, "Alert Type selected in Step 3", "Action Alert", True, 813)
             control(draw, 332, 519, "Send alert", "Activity, email and SMS", True, 813)
-            right = ["The rule sends the selected alert type"]
     elif index == 0:
         for n, (title, detail) in enumerate((
             ("Registered smartphone", "SOS event"),
@@ -228,7 +296,6 @@ def draw_frame(index, stage, path):
             ("SOS Action Alert", "Notify configured recipients"),
         )):
             control(draw, 332, 315 + n*151, title, detail, n == 2, 813)
-        right = ["Project or Subsite", "SOS → Action Alert"]
     elif index == 1:
         label(draw, (277, 253), {"manage":"Manage", "overview":"Overview", "rules":"Rules"}[stage], 36, INK, True)
         for n, name in enumerate(("Overview", "Devices", "Map Elements", "Notes", "Settings", "Rules")):
@@ -242,12 +309,10 @@ def draw_frame(index, stage, path):
             new_york_map(image,(501,660,668,153))
         else:
             control(draw, 496, 320, "Spaces → Projects", "Demo Project A", True, 674)
-        right = ["Manage → Project or Subsite", "Settings → Rules → +"]
     elif index == 2:
         wizard(draw, 0)
         control(draw, 276, 406, "Name*", "SOS", True, 913)
         control(draw, 276, 526, "Description", "Optional", width=913)
-        right = ["Name is required", "Description is optional", "Next"]
     elif 3 <= index <= 12:
         wizard(draw, 1)
         label(draw, (277, 393), "Choose a trigger, then further define it with the options below.", 21, MUTED)
@@ -259,13 +324,10 @@ def draw_frame(index, stage, path):
             if on:
                 draw.ellipse((x+4, y+8, x+11, y+15), fill=BLUE)
             label(draw, (x+21, y), name, 15, BLUE if on else INK, on)
-        if index == 3:
-            right = ["Nine trigger options", "Choose what the rule watches"]
-        else:
-            right = list(TRIGGER_DETAIL[index-4])
-            box(draw, (278, 550, 1185, 751), "#eef4ff", 22, "#cedcf6")
-            label(draw, (314, 578), TITLES[index], 43, BLUE, True)
-            label(draw, (314, 650), right[1], 31, INK)
+        if index != 3:
+            _, detail = TRIGGER_DETAIL[index-4]
+            label(draw, (300, 574), TITLES[index], 43, BLUE, True)
+            label(draw, (300, 650), detail, 31, INK)
             if index in (7,8,9):
                 new_york_map(image,(780,562,389,174))
                 label(draw, (315, 704), "New York City, NY", 23, MUTED, True)
@@ -301,62 +363,47 @@ def draw_frame(index, stage, path):
                 box(draw, (298, 644, 318, 664), BLUE, 3)
                 draw.line(((302,654),(307,659),(315,649)), fill="white", width=2)
                 label(draw, (329, 635), "Kelly’s Smartphone", 27, BLUE, True)
-            right = ["Select the device for this rule", "All devices only for the entire project or subsite"] if stage == "devices" else ["Meet These Conditions", "Select SOS"]
         elif index == 14:
             if stage == "types":
                 control(draw, 276, 408, "Alert Type*", "Choose an alert type", True, 913)
-                control(draw, 291, 524, "Info Alert", "Share information", width=428)
-                control(draw, 737, 524, "Action Alert", "Follow-up required", True, 436)
-                right = ["The rule sends the alert type selected here", "SOS example → Action Alert"]
+                label(draw,(308,530),"Info Alert",29,INK)
+                draw.line((300,579,1165,579),fill="#d2dcee",width=2)
+                label(draw,(308,601),"Action Alert",29,BLUE,True)
             else:
                 crop(image, "102221", (117, 348, 1799, 678), (276, 392, 913, 302))
-                right = ["Action Alert selected", "Collect and Map Live Link", "Review viewing permissions"]
         elif index == 15:
             control(draw, 276, 410, "Mobile Number", "Demo mobile", width=275)
             control(draw, 568, 410, "Email Address", "Demo email", width=275)
             control(draw, 860, 410, "User or AD Group", "Demo Operator", stage == "search", 329)
             control(draw, 276, 536, "Recipients by Security Role", "Choose a role", stage == "channels")
             control(draw, 722, 536, "Security Roles Alerted by", "Email, SMS, Activity & Push", stage == "channels", 467)
-            right = ["User, email, or mobile", "Review roles and channels"]
         elif stage == "save":
             crop(image, "102324", (1245, 686, 1800, 746), (470, 630, 685, 83))
-            right = ["Save and Activate → Active", "Save but Don’t Activate → Inactive"]
         else:
             label(draw, (277, 382), "Rules", 31, INK, True)
             control(draw, 276, 451, "Rule Name", "SOS", width=450)
             box(draw, (759, 463, 940, 520), "#d9f5e2", 23)
             label(draw, (850, 491), "Active", 27, "#137448", True, "mm")
-            right = ["Confirm Active in the Rules list"]
     elif index == 19:
         control(draw, 278, 322, "Rules", "SOS  •  Active", width=525)
         box(draw, (832, 300, 1196, 766), "#f3f7fe", 21)
         label(draw, (857, 333), "Activity", 35, INK, True)
         label(draw, (857, 428), "SOS Action Alert", 28, RED, True)
         label(draw, (857, 480), "Kelly’s Smartphone", 24, MUTED)
-        right = ["Open the Activity drawer", "Find SOS Action Alert"]
     elif index == 20:
         label(draw, (278, 262), "Outlook", 34, BLUE, True)
         label(draw, (730, 394), "SOS Action Alert", 49, INK, True, "mm")
         label(draw, (730, 477), "Triggered from Kelly’s Smartphone", 29, MUTED, False, "mm")
         box(draw, (557, 561, 905, 627), RED, 14)
         label(draw, (731, 593), "Open 360° Plus 2", 29, "white", True, "mm")
-        right = ["Confirm the subject and device", "Open 360° Plus 2"]
     else:
         label(draw, (278, 253), "Text", 34, BLUE, True)
         for n, item in enumerate(("SOS Action Alert • Kelly’s Smartphone", "Live Link",
                                   "Location • New York City, NY", "Additional Info")):
             box(draw, (296, 325+n*111, 1170, 403+n*111), "#ebf0f8", 19)
             label(draw, (330, 346+n*111), item, 28, BLUE if n in (1,3) else INK, True)
-        right = ["Confirm alert, link and location", "Activity → Email → SMS"]
 
-    y = 300
-    for line in right:
-        lines = textwrap.wrap(line, width=23)
-        height = 65 + 40*len(lines)
-        box(draw, (1315, y, 1760, y+height), "white", 20, "#d2dcee")
-        for n, part in enumerate(lines):
-            label(draw, (1340, y+24+40*n), part, 31, INK, True)
-        y += height+19
+    open_visual(draw,index)
     image.save(path)
 
 
@@ -455,7 +502,7 @@ def splice_narration(words):
 
 POINTER_TARGETS = {
     (1, 0): (505, 366), (1, 1): (360, 344), (1, 2): (1157, 344), (2, 0): (444, 459),
-    (13, 0): (605, 653), (13, 1): (804, 578), (14, 0): (491, 426), (14, 1): (941, 563),
+    (13, 0): (605, 653), (13, 1): (804, 578), (14, 0): (491, 426), (14, 1): (338, 419),
     (15, 0): (1009, 469), (15, 1): (601, 588),
     (16, 0): (1102, 660), (16, 1): (850, 490), (17, 0): (761, 737),
     (19, 0): (917, 440), (20, 0): (740, 600), (21, 0): (402, 567),
@@ -552,6 +599,14 @@ def main():
                 motion.append((marker,target,(649,574),(649,574)))
             elif index == 18:
                 motion.append((marker,target,(744,430),(744,510)))
+                if stage == "send":
+                    for y in (360,525,690):
+                        motion.append((marker,target,(1140,533),(1350,y)))
+            elif index == 14 and stage == "types":
+                motion.append((marker,target,(1170,450),(1340,478)))
+                motion.append((marker+23,target,(1170,450),(1600,478)))
+            elif 4 <= index <= 12:
+                motion.append((marker,target,(1215,478),(1440,478)))
             run("-loop", "1", "-framerate", FPS, "-i", still, "-frames:v", target-marker,
                 "-vf", "zoompan=z='1+0.011*min(on/14,1)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps=30",
                 "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", segment)
@@ -570,7 +625,7 @@ def main():
         for n, (start, end, caption) in enumerate(cues) if caption and end > start
     ), encoding="utf-8")
     write_pointer_track(pointer_events, motion)
-    subtitles = r"ass=pointer.ass,subtitles=preview.srt:force_style='FontName=Segoe UI,FontSize=17,Bold=-1,PrimaryColour=&H004A2613,OutlineColour=&H00FFFFFF,Outline=5,Shadow=0,BorderStyle=3,MarginV=24'"
+    subtitles = r"ass=pointer.ass,subtitles=preview.srt:force_style='FontName=Segoe UI,FontSize=17,Bold=-1,PrimaryColour=&H00FFFFFF,OutlineColour=&H004A2613,Outline=1.5,Shadow=0,BorderStyle=1,MarginV=24'"
     audio_mix = mix_audio(ends, interactions, audio)
     subprocess.run([str(FF), "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
                     "-i", "concat.txt", "-i", str(audio_mix), "-vf", subtitles, "-map", "0:v", "-map", "1:a",
