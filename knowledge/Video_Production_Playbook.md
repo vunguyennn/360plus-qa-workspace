@@ -315,3 +315,14 @@ Vu chốt **preview v11** rồi duyệt bản final đóng gói từ chính hai 
 - So cùng một người nhận ở Recipients, Activity, email và SMS. Giữ Kelly cùng email và số điện thoại demo xuyên suốt. Kiểm nút **Open 360° Plus** trên hình, lời đọc và phụ đề.
 - Dùng [mã mẫu Move Device](../Workspace/qa-shorts/src/device-move-wide.tsx) để đối chiếu cỡ chữ, màu, nền, lề và nhịp phụ đề. Kiểm khung có phụ đề dài ở 1080p. Dùng nền đã chốt xuyên suốt, kể cả đầu và cuối. Tránh zoom lại ở mỗi cut hoặc làm rung khung UI. Đọc được thao tác trước khi chuyển cảnh.
 - Kiểm nhạc và âm hiệu ngay ở bản preview đầu. Khi Vu duyệt hình và tiếng, xuất final từ bản đã duyệt và đối chiếu hash hai luồng nếu chỉ đóng gói. Bản final này có tám chapter và 6.264 khung, với hash hình, tiếng và SRT khớp preview v11. Các mục cần nghe lại phải ghi rõ theo mục 10.
+
+## 21. Dựng lại bằng Remotion kit — Set Up a Rule, Receive an Alert v19 (2026-12-17)
+
+Vu chê v18 (Python/Pillow+ffmpeg): giọng đoạn điện thoại "loạn", bố cục nhàm, chưa cho người khác xem. v19 dựng lại hoàn toàn trong Remotion theo look testcase/training. Code: `Workspace/qa-shorts/src/clips/sos-rule/` (`ui.tsx` giao diện sản phẩm bằng vector + dữ liệu demo, `index.tsx` 13 cảnh, `script.en.json`, `timing.json`), giọng: `scripts/sos-rule-voice.py`, ảnh mẫu khung: `scripts/stills.mjs`.
+- **Giọng thu từng câu riêng (1 lần gọi Edge TTS mỗi cue), chuẩn hóa từng cue về cùng mức −20 dB (RMS đoạn có tiếng) rồi mới ghép.** Cách vá từng câu lên bản mix cũ (v15–v18) làm độ to/độ cao khác nhau giữa các câu. WordBoundary cho mốc từng chữ -> `timing.json` (khung) -> mọi beat hình neo theo `tw(scene, cue, từ)`.
+- **Nhạc nền một mức xuyên suốt qua `VoiceTrack`** (ducking cố định); v18 có đoạn nhạc nhỏ hơn 10–13 dB ở chương điện thoại.
+- **Không dùng ảnh Google Maps** (bản quyền): bản đồ tự vẽ SVG (`CityMap`).
+- **Cùng một sườn mọi cảnh:** pill tiêu đề + thanh 9 chip bước, UI trái (cửa sổ web 1180×640 hoặc hộp thoại 1040×620), thẻ giải thích phải, phụ đề 1 dòng 48 px từng chữ sáng. Dữ liệu in trong code là demo (Kelly, kelly@example.com, +1 (212) 555-0142, Demo Project A).
+- **Kỹ thuật kiểm khung:** `node scripts/stills.mjs <comp> <outDir> f1,f2,...` (1 bundle, nhiều still) rồi ghép lưới bằng ffmpeg `xstack` để xem 9 khung một lần.
+- **Lỗi đã gặp:** `interpolate` inputRange phải tăng chặt (cảnh 0 có `[0,0,...]`); chỉ số từ `tw()` vượt số từ của cue sẽ báo `Cannot read properties of undefined (reading 's')` — in danh sách từ bằng một dòng node trước khi gắn beat; `str.split()` tách "360° Plus" thành hai từ hiển thị -> dùng placeholder.
+- **Render:** `--concurrency=4 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709` ~ 9 phút cho 5.209 khung, file 56 MB, −17.7 LUFS, peak −2.6 dBFS, LRA 3.2 (v18: yuvj420p 221 kb/s).

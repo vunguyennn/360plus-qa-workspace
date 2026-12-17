@@ -6,6 +6,7 @@ import { WideMockComp } from './WideMock';
 import { DeviceRegisterMobileFullComp } from './clips/device-register-mobile/Full';
 import { DeviceRegisterMobilePreviewComp } from './clips/device-register-mobile';
 import { TrainingWidePreviewComp } from './clips/training/wide';
+import { SosRuleComp } from './clips/sos-rule';
 import { BroadcastWidePreviewComp } from './clips/bcevent/wide';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
 import { TrainingClip, TRAINING_FRAMES, TRAINING_SHEET } from './clips/training';
@@ -58,6 +59,7 @@ const BF_COUNT = Math.ceil(BCFLOW_BEATS.length / HS_N);
 export const Root: React.FC = () => (
   <>
     <WideMockComp />
+    <SosRuleComp />
     <TrainingWidePreviewComp />
     <DeviceRegisterMobilePreviewComp />
     <DeviceRegisterMobileFullComp />

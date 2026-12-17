@@ -1,0 +1,5609 @@
+{
+ "fps": 30,
+ "total": 5209,
+ "scenes": [
+  {
+   "id": "intro",
+   "title": "Set Up a Rule, Receive an Alert",
+   "start": 0,
+   "end": 292,
+   "cues": [
+    {
+     "start": 15,
+     "dur": 151,
+     "file": "c00-00.mp3",
+     "text": "In 360° Plus, you can set up a rule to send an alert when an event matches.",
+     "words": [
+      {
+       "w": "In",
+       "s": 17,
+       "e": 22,
+       "sent": 0
+      },
+      {
+       "w": "360° Plus,",
+       "s": 22,
+       "e": 52,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 62,
+       "e": 64,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 65,
+       "e": 69,
+       "sent": 0
+      },
+      {
+       "w": "set",
+       "s": 69,
+       "e": 74,
+       "sent": 0
+      },
+      {
+       "w": "up",
+       "s": 75,
+       "e": 77,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 77,
+       "e": 78,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 79,
+       "e": 89,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 90,
+       "e": 92,
+       "sent": 0
+      },
+      {
+       "w": "send",
+       "s": 92,
+       "e": 101,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 101,
+       "e": 102,
+       "sent": 0
+      },
+      {
+       "w": "alert",
+       "s": 103,
+       "e": 115,
+       "sent": 0
+      },
+      {
+       "w": "when",
+       "s": 118,
+       "e": 123,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 125,
+       "e": 127,
+       "sent": 0
+      },
+      {
+       "w": "event",
+       "s": 128,
+       "e": 135,
+       "sent": 0
+      },
+      {
+       "w": "matches.",
+       "s": 135,
+       "e": 155,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 174,
+     "dur": 104,
+     "file": "c00-01.mp3",
+     "text": "We’ll configure a rule, then see how Kelly receives the alert.",
+     "words": [
+      {
+       "w": "We’ll",
+       "s": 176,
+       "e": 180,
+       "sent": 0
+      },
+      {
+       "w": "configure",
+       "s": 180,
+       "e": 190,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 190,
+       "e": 192,
+       "sent": 0
+      },
+      {
+       "w": "rule,",
+       "s": 192,
+       "e": 204,
+       "sent": 0
+      },
+      {
+       "w": "then",
+       "s": 209,
+       "e": 215,
+       "sent": 0
+      },
+      {
+       "w": "see",
+       "s": 216,
+       "e": 224,
+       "sent": 0
+      },
+      {
+       "w": "how",
+       "s": 225,
+       "e": 229,
+       "sent": 0
+      },
+      {
+       "w": "Kelly",
+       "s": 230,
+       "e": 239,
+       "sent": 0
+      },
+      {
+       "w": "receives",
+       "s": 239,
+       "e": 252,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 252,
+       "e": 254,
+       "sent": 0
+      },
+      {
+       "w": "alert.",
+       "s": 254,
+       "e": 267,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "title": "Open Project Rules",
+   "start": 292,
+   "end": 674,
+   "cues": [
+    {
+     "start": 292,
+     "dur": 120,
+     "file": "c01-00.mp3",
+     "text": "Open Manage and choose the project or subsite where the rule should run.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 294,
+       "e": 302,
+       "sent": 0
+      },
+      {
+       "w": "Manage",
+       "s": 302,
+       "e": 314,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 319,
+       "e": 324,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 324,
+       "e": 333,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 333,
+       "e": 335,
+       "sent": 0
+      },
+      {
+       "w": "project",
+       "s": 336,
+       "e": 351,
+       "sent": 0
+      },
+      {
+       "w": "or",
+       "s": 352,
+       "e": 358,
+       "sent": 0
+      },
+      {
+       "w": "subsite",
+       "s": 359,
+       "e": 374,
+       "sent": 0
+      },
+      {
+       "w": "where",
+       "s": 374,
+       "e": 377,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 377,
+       "e": 379,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 380,
+       "e": 386,
+       "sent": 0
+      },
+      {
+       "w": "should",
+       "s": 386,
+       "e": 391,
+       "sent": 0
+      },
+      {
+       "w": "run.",
+       "s": 391,
+       "e": 400,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 424,
+     "dur": 133,
+     "file": "c01-01.mp3",
+     "text": "From Overview, scroll to Settings in the left sidebar and select Rules.",
+     "words": [
+      {
+       "w": "From",
+       "s": 428,
+       "e": 432,
+       "sent": 0
+      },
+      {
+       "w": "Overview,",
+       "s": 435,
+       "e": 447,
+       "sent": 0
+      },
+      {
+       "w": "scroll",
+       "s": 460,
+       "e": 469,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 470,
+       "e": 472,
+       "sent": 0
+      },
+      {
+       "w": "Settings",
+       "s": 472,
+       "e": 484,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 485,
+       "e": 488,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 488,
+       "e": 490,
+       "sent": 0
+      },
+      {
+       "w": "left",
+       "s": 491,
+       "e": 497,
+       "sent": 0
+      },
+      {
+       "w": "sidebar",
+       "s": 497,
+       "e": 514,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 515,
+       "e": 520,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 520,
+       "e": 531,
+       "sent": 0
+      },
+      {
+       "w": "Rules.",
+       "s": 531,
+       "e": 546,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 568,
+     "dur": 74,
+     "file": "c01-02.mp3",
+     "text": "Click the plus button to open New Rule.",
+     "words": [
+      {
+       "w": "Click",
+       "s": 570,
+       "e": 575,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 575,
+       "e": 578,
+       "sent": 0
+      },
+      {
+       "w": "plus",
+       "s": 578,
+       "e": 588,
+       "sent": 0
+      },
+      {
+       "w": "button",
+       "s": 588,
+       "e": 598,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 598,
+       "e": 604,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 604,
+       "e": 613,
+       "sent": 0
+      },
+      {
+       "w": "New",
+       "s": 613,
+       "e": 619,
+       "sent": 0
+      },
+      {
+       "w": "Rule.",
+       "s": 619,
+       "e": 632,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "details",
+   "title": "Name the Rule",
+   "start": 674,
+   "end": 944,
+   "cues": [
+    {
+     "start": 674,
+     "dur": 128,
+     "file": "c02-00.mp3",
+     "text": "In Details, enter a name. We’ll call this rule SOS.",
+     "words": [
+      {
+       "w": "In",
+       "s": 677,
+       "e": 681,
+       "sent": 0
+      },
+      {
+       "w": "Details,",
+       "s": 681,
+       "e": 701,
+       "sent": 0
+      },
+      {
+       "w": "enter",
+       "s": 701,
+       "e": 711,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 711,
+       "e": 711,
+       "sent": 0
+      },
+      {
+       "w": "name.",
+       "s": 712,
+       "e": 724,
+       "sent": 0
+      },
+      {
+       "w": "We’ll",
+       "s": 734,
+       "e": 738,
+       "sent": 1
+      },
+      {
+       "w": "call",
+       "s": 738,
+       "e": 745,
+       "sent": 1
+      },
+      {
+       "w": "this",
+       "s": 745,
+       "e": 752,
+       "sent": 1
+      },
+      {
+       "w": "rule",
+       "s": 752,
+       "e": 761,
+       "sent": 1
+      },
+      {
+       "w": "SOS.",
+       "s": 766,
+       "e": 791,
+       "sent": 1
+      }
+     ]
+    },
+    {
+     "start": 814,
+     "dur": 110,
+     "file": "c02-01.mp3",
+     "text": "Description is optional. Click Next to choose the trigger.",
+     "words": [
+      {
+       "w": "Description",
+       "s": 816,
+       "e": 834,
+       "sent": 0
+      },
+      {
+       "w": "is",
+       "s": 835,
+       "e": 840,
+       "sent": 0
+      },
+      {
+       "w": "optional.",
+       "s": 842,
+       "e": 858,
+       "sent": 0
+      },
+      {
+       "w": "Click",
+       "s": 869,
+       "e": 875,
+       "sent": 1
+      },
+      {
+       "w": "Next",
+       "s": 875,
+       "e": 885,
+       "sent": 1
+      },
+      {
+       "w": "to",
+       "s": 885,
+       "e": 888,
+       "sent": 1
+      },
+      {
+       "w": "choose",
+       "s": 888,
+       "e": 898,
+       "sent": 1
+      },
+      {
+       "w": "the",
+       "s": 898,
+       "e": 900,
+       "sent": 1
+      },
+      {
+       "w": "trigger.",
+       "s": 900,
+       "e": 913,
+       "sent": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trigger",
+   "title": "Choose the Trigger",
+   "start": 944,
+   "end": 1653,
+   "cues": [
+    {
+     "start": 944,
+     "dur": 140,
+     "file": "c03-00.mp3",
+     "text": "The trigger tells the rule which event to watch for. Nine options are available.",
+     "words": [
+      {
+       "w": "The",
+       "s": 946,
+       "e": 948,
+       "sent": 0
+      },
+      {
+       "w": "trigger",
+       "s": 948,
+       "e": 958,
+       "sent": 0
+      },
+      {
+       "w": "tells",
+       "s": 958,
+       "e": 966,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 966,
+       "e": 968,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 968,
+       "e": 980,
+       "sent": 0
+      },
+      {
+       "w": "which",
+       "s": 985,
+       "e": 990,
+       "sent": 0
+      },
+      {
+       "w": "event",
+       "s": 990,
+       "e": 998,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 998,
+       "e": 1000,
+       "sent": 0
+      },
+      {
+       "w": "watch",
+       "s": 1000,
+       "e": 1008,
+       "sent": 0
+      },
+      {
+       "w": "for.",
+       "s": 1008,
+       "e": 1018,
+       "sent": 0
+      },
+      {
+       "w": "Nine",
+       "s": 1029,
+       "e": 1039,
+       "sent": 1
+      },
+      {
+       "w": "options",
+       "s": 1040,
+       "e": 1054,
+       "sent": 1
+      },
+      {
+       "w": "are",
+       "s": 1054,
+       "e": 1057,
+       "sent": 1
+      },
+      {
+       "w": "available.",
+       "s": 1058,
+       "e": 1073,
+       "sent": 1
+      }
+     ]
+    },
+    {
+     "start": 1095,
+     "dur": 95,
+     "file": "c03-01.mp3",
+     "text": "For this walkthrough, select SOS.",
+     "words": [
+      {
+       "w": "For",
+       "s": 1099,
+       "e": 1101,
+       "sent": 0
+      },
+      {
+       "w": "this",
+       "s": 1102,
+       "e": 1107,
+       "sent": 0
+      },
+      {
+       "w": "walkthrough,",
+       "s": 1107,
+       "e": 1122,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 1133,
+       "e": 1146,
+       "sent": 0
+      },
+      {
+       "w": "SOS.",
+       "s": 1150,
+       "e": 1179,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1203,
+     "dur": 118,
+     "file": "c03-02.mp3",
+     "text": "Under When These Devices, choose the device you want this rule to apply to.",
+     "words": [
+      {
+       "w": "Under",
+       "s": 1205,
+       "e": 1213,
+       "sent": 0
+      },
+      {
+       "w": "When",
+       "s": 1213,
+       "e": 1217,
+       "sent": 0
+      },
+      {
+       "w": "These",
+       "s": 1217,
+       "e": 1222,
+       "sent": 0
+      },
+      {
+       "w": "Devices,",
+       "s": 1222,
+       "e": 1241,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 1248,
+       "e": 1258,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1258,
+       "e": 1260,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 1260,
+       "e": 1271,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 1272,
+       "e": 1274,
+       "sent": 0
+      },
+      {
+       "w": "want",
+       "s": 1274,
+       "e": 1279,
+       "sent": 0
+      },
+      {
+       "w": "this",
+       "s": 1279,
+       "e": 1283,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 1283,
+       "e": 1290,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 1290,
+       "e": 1293,
+       "sent": 0
+      },
+      {
+       "w": "apply",
+       "s": 1293,
+       "e": 1302,
+       "sent": 0
+      },
+      {
+       "w": "to.",
+       "s": 1302,
+       "e": 1311,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1332,
+     "dur": 157,
+     "file": "c03-03.mp3",
+     "text": "Choose All devices only if the rule should cover every device in the project or subsite.",
+     "words": [
+      {
+       "w": "Choose",
+       "s": 1335,
+       "e": 1343,
+       "sent": 0
+      },
+      {
+       "w": "All",
+       "s": 1344,
+       "e": 1348,
+       "sent": 0
+      },
+      {
+       "w": "devices",
+       "s": 1348,
+       "e": 1364,
+       "sent": 0
+      },
+      {
+       "w": "only",
+       "s": 1366,
+       "e": 1377,
+       "sent": 0
+      },
+      {
+       "w": "if",
+       "s": 1378,
+       "e": 1381,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1381,
+       "e": 1383,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 1383,
+       "e": 1396,
+       "sent": 0
+      },
+      {
+       "w": "should",
+       "s": 1397,
+       "e": 1403,
+       "sent": 0
+      },
+      {
+       "w": "cover",
+       "s": 1404,
+       "e": 1414,
+       "sent": 0
+      },
+      {
+       "w": "every",
+       "s": 1416,
+       "e": 1422,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 1423,
+       "e": 1432,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 1433,
+       "e": 1435,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1435,
+       "e": 1437,
+       "sent": 0
+      },
+      {
+       "w": "project",
+       "s": 1438,
+       "e": 1454,
+       "sent": 0
+      },
+      {
+       "w": "or",
+       "s": 1456,
+       "e": 1461,
+       "sent": 0
+      },
+      {
+       "w": "subsite.",
+       "s": 1461,
+       "e": 1478,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1501,
+     "dur": 128,
+     "file": "c03-04.mp3",
+     "text": "Under Meet These Conditions, select SOS, then click Next.",
+     "words": [
+      {
+       "w": "Under",
+       "s": 1504,
+       "e": 1510,
+       "sent": 0
+      },
+      {
+       "w": "Meet",
+       "s": 1510,
+       "e": 1516,
+       "sent": 0
+      },
+      {
+       "w": "These",
+       "s": 1516,
+       "e": 1521,
+       "sent": 0
+      },
+      {
+       "w": "Conditions,",
+       "s": 1521,
+       "e": 1536,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 1547,
+       "e": 1559,
+       "sent": 0
+      },
+      {
+       "w": "SOS,",
+       "s": 1561,
+       "e": 1585,
+       "sent": 0
+      },
+      {
+       "w": "then",
+       "s": 1591,
+       "e": 1597,
+       "sent": 0
+      },
+      {
+       "w": "click",
+       "s": 1597,
+       "e": 1604,
+       "sent": 0
+      },
+      {
+       "w": "Next.",
+       "s": 1604,
+       "e": 1619,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alert",
+   "title": "Choose the Alert Type",
+   "start": 1653,
+   "end": 2420,
+   "cues": [
+    {
+     "start": 1653,
+     "dur": 139,
+     "file": "c04-00.mp3",
+     "text": "When an event matches an active rule, the rule sends the alert you configure here.",
+     "words": [
+      {
+       "w": "When",
+       "s": 1655,
+       "e": 1660,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 1660,
+       "e": 1663,
+       "sent": 0
+      },
+      {
+       "w": "event",
+       "s": 1663,
+       "e": 1672,
+       "sent": 0
+      },
+      {
+       "w": "matches",
+       "s": 1673,
+       "e": 1686,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 1686,
+       "e": 1689,
+       "sent": 0
+      },
+      {
+       "w": "active",
+       "s": 1690,
+       "e": 1698,
+       "sent": 0
+      },
+      {
+       "w": "rule,",
+       "s": 1698,
+       "e": 1708,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1721,
+       "e": 1723,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 1724,
+       "e": 1732,
+       "sent": 0
+      },
+      {
+       "w": "sends",
+       "s": 1732,
+       "e": 1743,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1743,
+       "e": 1745,
+       "sent": 0
+      },
+      {
+       "w": "alert",
+       "s": 1745,
+       "e": 1754,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 1754,
+       "e": 1756,
+       "sent": 0
+      },
+      {
+       "w": "configure",
+       "s": 1756,
+       "e": 1769,
+       "sent": 0
+      },
+      {
+       "w": "here.",
+       "s": 1769,
+       "e": 1780,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1802,
+     "dur": 228,
+     "file": "c04-01.mp3",
+     "text": "In Step three, open Alert Type. Choose Info Alert to share information, or Action Alert when someone needs to follow up.",
+     "words": [
+      {
+       "w": "In",
+       "s": 1805,
+       "e": 1808,
+       "sent": 0
+      },
+      {
+       "w": "Step",
+       "s": 1809,
+       "e": 1818,
+       "sent": 0
+      },
+      {
+       "w": "three,",
+       "s": 1819,
+       "e": 1831,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 1845,
+       "e": 1853,
+       "sent": 0
+      },
+      {
+       "w": "Alert",
+       "s": 1853,
+       "e": 1861,
+       "sent": 0
+      },
+      {
+       "w": "Type.",
+       "s": 1861,
+       "e": 1871,
+       "sent": 0
+      },
+      {
+       "w": "Choose",
+       "s": 1882,
+       "e": 1890,
+       "sent": 1
+      },
+      {
+       "w": "Info",
+       "s": 1891,
+       "e": 1901,
+       "sent": 1
+      },
+      {
+       "w": "Alert",
+       "s": 1901,
+       "e": 1910,
+       "sent": 1
+      },
+      {
+       "w": "to",
+       "s": 1910,
+       "e": 1912,
+       "sent": 1
+      },
+      {
+       "w": "share",
+       "s": 1912,
+       "e": 1919,
+       "sent": 1
+      },
+      {
+       "w": "information,",
+       "s": 1919,
+       "e": 1937,
+       "sent": 1
+      },
+      {
+       "w": "or",
+       "s": 1950,
+       "e": 1956,
+       "sent": 1
+      },
+      {
+       "w": "Action",
+       "s": 1956,
+       "e": 1965,
+       "sent": 1
+      },
+      {
+       "w": "Alert",
+       "s": 1965,
+       "e": 1974,
+       "sent": 1
+      },
+      {
+       "w": "when",
+       "s": 1974,
+       "e": 1979,
+       "sent": 1
+      },
+      {
+       "w": "someone",
+       "s": 1979,
+       "e": 1990,
+       "sent": 1
+      },
+      {
+       "w": "needs",
+       "s": 1990,
+       "e": 1999,
+       "sent": 1
+      },
+      {
+       "w": "to",
+       "s": 1999,
+       "e": 2002,
+       "sent": 1
+      },
+      {
+       "w": "follow",
+       "s": 2002,
+       "e": 2012,
+       "sent": 1
+      },
+      {
+       "w": "up.",
+       "s": 2012,
+       "e": 2018,
+       "sent": 1
+      }
+     ]
+    },
+    {
+     "start": 2043,
+     "dur": 112,
+     "file": "c04-02.mp3",
+     "text": "For this SOS example, select Action Alert.",
+     "words": [
+      {
+       "w": "For",
+       "s": 2046,
+       "e": 2050,
+       "sent": 0
+      },
+      {
+       "w": "this",
+       "s": 2050,
+       "e": 2057,
+       "sent": 0
+      },
+      {
+       "w": "SOS",
+       "s": 2059,
+       "e": 2084,
+       "sent": 0
+      },
+      {
+       "w": "example,",
+       "s": 2084,
+       "e": 2099,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 2111,
+       "e": 2122,
+       "sent": 0
+      },
+      {
+       "w": "Action",
+       "s": 2122,
+       "e": 2131,
+       "sent": 0
+      },
+      {
+       "w": "Alert.",
+       "s": 2131,
+       "e": 2143,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2167,
+     "dur": 115,
+     "file": "c04-03.mp3",
+     "text": "Under Include Live Link, choose Collect and Map Live Link.",
+     "words": [
+      {
+       "w": "Under",
+       "s": 2169,
+       "e": 2175,
+       "sent": 0
+      },
+      {
+       "w": "Include",
+       "s": 2175,
+       "e": 2187,
+       "sent": 0
+      },
+      {
+       "w": "Live",
+       "s": 2187,
+       "e": 2196,
+       "sent": 0
+      },
+      {
+       "w": "Link,",
+       "s": 2197,
+       "e": 2204,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 2212,
+       "e": 2222,
+       "sent": 0
+      },
+      {
+       "w": "Collect",
+       "s": 2222,
+       "e": 2236,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2238,
+       "e": 2245,
+       "sent": 0
+      },
+      {
+       "w": "Map",
+       "s": 2245,
+       "e": 2253,
+       "sent": 0
+      },
+      {
+       "w": "Live",
+       "s": 2254,
+       "e": 2261,
+       "sent": 0
+      },
+      {
+       "w": "Link.",
+       "s": 2261,
+       "e": 2271,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2295,
+     "dur": 102,
+     "file": "c04-04.mp3",
+     "text": "Review Live Link Viewing Permissions, then click Next.",
+     "words": [
+      {
+       "w": "Review",
+       "s": 2297,
+       "e": 2307,
+       "sent": 0
+      },
+      {
+       "w": "Live",
+       "s": 2307,
+       "e": 2318,
+       "sent": 0
+      },
+      {
+       "w": "Link",
+       "s": 2318,
+       "e": 2326,
+       "sent": 0
+      },
+      {
+       "w": "Viewing",
+       "s": 2326,
+       "e": 2333,
+       "sent": 0
+      },
+      {
+       "w": "Permissions,",
+       "s": 2333,
+       "e": 2349,
+       "sent": 0
+      },
+      {
+       "w": "then",
+       "s": 2359,
+       "e": 2365,
+       "sent": 0
+      },
+      {
+       "w": "click",
+       "s": 2365,
+       "e": 2372,
+       "sent": 0
+      },
+      {
+       "w": "Next.",
+       "s": 2372,
+       "e": 2386,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recipients",
+   "title": "Add Recipients",
+   "start": 2420,
+   "end": 2907,
+   "cues": [
+    {
+     "start": 2420,
+     "dur": 106,
+     "file": "c05-00.mp3",
+     "text": "In Recipients, search for Kelly and select the user.",
+     "words": [
+      {
+       "w": "In",
+       "s": 2422,
+       "e": 2425,
+       "sent": 0
+      },
+      {
+       "w": "Recipients,",
+       "s": 2425,
+       "e": 2443,
+       "sent": 0
+      },
+      {
+       "w": "search",
+       "s": 2454,
+       "e": 2463,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 2463,
+       "e": 2466,
+       "sent": 0
+      },
+      {
+       "w": "Kelly",
+       "s": 2467,
+       "e": 2480,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2484,
+       "e": 2490,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 2490,
+       "e": 2500,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2500,
+       "e": 2501,
+       "sent": 0
+      },
+      {
+       "w": "user.",
+       "s": 2502,
+       "e": 2515,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2538,
+     "dur": 93,
+     "file": "c05-01.mp3",
+     "text": "Then add Kelly’s email address and mobile number.",
+     "words": [
+      {
+       "w": "Then",
+       "s": 2541,
+       "e": 2549,
+       "sent": 0
+      },
+      {
+       "w": "add",
+       "s": 2550,
+       "e": 2556,
+       "sent": 0
+      },
+      {
+       "w": "Kelly’s",
+       "s": 2556,
+       "e": 2567,
+       "sent": 0
+      },
+      {
+       "w": "email",
+       "s": 2568,
+       "e": 2578,
+       "sent": 0
+      },
+      {
+       "w": "address",
+       "s": 2578,
+       "e": 2590,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2598,
+       "e": 2603,
+       "sent": 0
+      },
+      {
+       "w": "mobile",
+       "s": 2604,
+       "e": 2611,
+       "sent": 0
+      },
+      {
+       "w": "number.",
+       "s": 2611,
+       "e": 2620,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2644,
+     "dur": 91,
+     "file": "c05-02.mp3",
+     "text": "Check that all three entries appear in Recipients.",
+     "words": [
+      {
+       "w": "Check",
+       "s": 2646,
+       "e": 2655,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 2655,
+       "e": 2661,
+       "sent": 0
+      },
+      {
+       "w": "all",
+       "s": 2663,
+       "e": 2670,
+       "sent": 0
+      },
+      {
+       "w": "three",
+       "s": 2670,
+       "e": 2679,
+       "sent": 0
+      },
+      {
+       "w": "entries",
+       "s": 2679,
+       "e": 2692,
+       "sent": 0
+      },
+      {
+       "w": "appear",
+       "s": 2692,
+       "e": 2703,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 2703,
+       "e": 2705,
+       "sent": 0
+      },
+      {
+       "w": "Recipients.",
+       "s": 2706,
+       "e": 2724,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2746,
+     "dur": 138,
+     "file": "c05-03.mp3",
+     "text": "Kelly can now receive the alert in Activity, by email, and by text.",
+     "words": [
+      {
+       "w": "Kelly",
+       "s": 2748,
+       "e": 2756,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 2757,
+       "e": 2762,
+       "sent": 0
+      },
+      {
+       "w": "now",
+       "s": 2762,
+       "e": 2768,
+       "sent": 0
+      },
+      {
+       "w": "receive",
+       "s": 2768,
+       "e": 2780,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2780,
+       "e": 2781,
+       "sent": 0
+      },
+      {
+       "w": "alert",
+       "s": 2782,
+       "e": 2791,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 2791,
+       "e": 2793,
+       "sent": 0
+      },
+      {
+       "w": "Activity,",
+       "s": 2793,
+       "e": 2809,
+       "sent": 0
+      },
+      {
+       "w": "by",
+       "s": 2820,
+       "e": 2823,
+       "sent": 0
+      },
+      {
+       "w": "email,",
+       "s": 2823,
+       "e": 2840,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2850,
+       "e": 2854,
+       "sent": 0
+      },
+      {
+       "w": "by",
+       "s": 2854,
+       "e": 2857,
+       "sent": 0
+      },
+      {
+       "w": "text.",
+       "s": 2858,
+       "e": 2873,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "activate",
+   "title": "Save and Activate",
+   "start": 2907,
+   "end": 3245,
+   "cues": [
+    {
+     "start": 2907,
+     "dur": 179,
+     "file": "c06-00.mp3",
+     "text": "Review the recipient list. Choose Save and Activate, then confirm the rule is Active in the list.",
+     "words": [
+      {
+       "w": "Review",
+       "s": 2909,
+       "e": 2919,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2920,
+       "e": 2922,
+       "sent": 0
+      },
+      {
+       "w": "recipient",
+       "s": 2922,
+       "e": 2937,
+       "sent": 0
+      },
+      {
+       "w": "list.",
+       "s": 2937,
+       "e": 2950,
+       "sent": 0
+      },
+      {
+       "w": "Choose",
+       "s": 2961,
+       "e": 2969,
+       "sent": 1
+      },
+      {
+       "w": "Save",
+       "s": 2969,
+       "e": 2981,
+       "sent": 1
+      },
+      {
+       "w": "and",
+       "s": 2983,
+       "e": 2990,
+       "sent": 1
+      },
+      {
+       "w": "Activate,",
+       "s": 2990,
+       "e": 3004,
+       "sent": 1
+      },
+      {
+       "w": "then",
+       "s": 3014,
+       "e": 3020,
+       "sent": 1
+      },
+      {
+       "w": "confirm",
+       "s": 3020,
+       "e": 3029,
+       "sent": 1
+      },
+      {
+       "w": "the",
+       "s": 3030,
+       "e": 3032,
+       "sent": 1
+      },
+      {
+       "w": "rule",
+       "s": 3032,
+       "e": 3042,
+       "sent": 1
+      },
+      {
+       "w": "is",
+       "s": 3044,
+       "e": 3048,
+       "sent": 1
+      },
+      {
+       "w": "Active",
+       "s": 3048,
+       "e": 3057,
+       "sent": 1
+      },
+      {
+       "w": "in",
+       "s": 3057,
+       "e": 3059,
+       "sent": 1
+      },
+      {
+       "w": "the",
+       "s": 3059,
+       "e": 3061,
+       "sent": 1
+      },
+      {
+       "w": "list.",
+       "s": 3062,
+       "e": 3074,
+       "sent": 1
+      }
+     ]
+    },
+    {
+     "start": 3100,
+     "dur": 123,
+     "file": "c06-01.mp3",
+     "text": "Save but Don’t Activate stores the rule as Inactive until you turn it on.",
+     "words": [
+      {
+       "w": "Save",
+       "s": 3102,
+       "e": 3114,
+       "sent": 0
+      },
+      {
+       "w": "but",
+       "s": 3114,
+       "e": 3120,
+       "sent": 0
+      },
+      {
+       "w": "Don’t",
+       "s": 3121,
+       "e": 3127,
+       "sent": 0
+      },
+      {
+       "w": "Activate",
+       "s": 3127,
+       "e": 3139,
+       "sent": 0
+      },
+      {
+       "w": "stores",
+       "s": 3139,
+       "e": 3149,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3149,
+       "e": 3151,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 3152,
+       "e": 3162,
+       "sent": 0
+      },
+      {
+       "w": "as",
+       "s": 3163,
+       "e": 3167,
+       "sent": 0
+      },
+      {
+       "w": "Inactive",
+       "s": 3169,
+       "e": 3185,
+       "sent": 0
+      },
+      {
+       "w": "until",
+       "s": 3185,
+       "e": 3191,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 3192,
+       "e": 3194,
+       "sent": 0
+      },
+      {
+       "w": "turn",
+       "s": 3194,
+       "e": 3199,
+       "sent": 0
+      },
+      {
+       "w": "it",
+       "s": 3199,
+       "e": 3202,
+       "sent": 0
+      },
+      {
+       "w": "on.",
+       "s": 3202,
+       "e": 3211,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "Send SOS on the Phone",
+   "start": 3245,
+   "end": 3663,
+   "cues": [
+    {
+     "start": 3272,
+     "dur": 115,
+     "file": "c07-00.mp3",
+     "text": "Open the Map tab on your registered phone and tap SOS.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 3275,
+       "e": 3281,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3281,
+       "e": 3284,
+       "sent": 0
+      },
+      {
+       "w": "Map",
+       "s": 3284,
+       "e": 3291,
+       "sent": 0
+      },
+      {
+       "w": "tab",
+       "s": 3291,
+       "e": 3301,
+       "sent": 0
+      },
+      {
+       "w": "on",
+       "s": 3301,
+       "e": 3303,
+       "sent": 0
+      },
+      {
+       "w": "your",
+       "s": 3304,
+       "e": 3307,
+       "sent": 0
+      },
+      {
+       "w": "registered",
+       "s": 3308,
+       "e": 3319,
+       "sent": 0
+      },
+      {
+       "w": "phone",
+       "s": 3319,
+       "e": 3330,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 3335,
+       "e": 3340,
+       "sent": 0
+      },
+      {
+       "w": "tap",
+       "s": 3340,
+       "e": 3349,
+       "sent": 0
+      },
+      {
+       "w": "SOS.",
+       "s": 3354,
+       "e": 3376,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3407,
+     "dur": 87,
+     "file": "c07-01.mp3",
+     "text": "The app counts down, then checks the status.",
+     "words": [
+      {
+       "w": "The",
+       "s": 3409,
+       "e": 3412,
+       "sent": 0
+      },
+      {
+       "w": "app",
+       "s": 3413,
+       "e": 3418,
+       "sent": 0
+      },
+      {
+       "w": "counts",
+       "s": 3419,
+       "e": 3427,
+       "sent": 0
+      },
+      {
+       "w": "down,",
+       "s": 3428,
+       "e": 3438,
+       "sent": 0
+      },
+      {
+       "w": "then",
+       "s": 3449,
+       "e": 3454,
+       "sent": 0
+      },
+      {
+       "w": "checks",
+       "s": 3455,
+       "e": 3463,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3463,
+       "e": 3465,
+       "sent": 0
+      },
+      {
+       "w": "status.",
+       "s": 3466,
+       "e": 3482,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3514,
+     "dur": 120,
+     "file": "c07-02.mp3",
+     "text": "Wait for the app to confirm that your SOS has been initiated.",
+     "words": [
+      {
+       "w": "Wait",
+       "s": 3516,
+       "e": 3523,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 3523,
+       "e": 3526,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3526,
+       "e": 3529,
+       "sent": 0
+      },
+      {
+       "w": "app",
+       "s": 3529,
+       "e": 3538,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 3542,
+       "e": 3545,
+       "sent": 0
+      },
+      {
+       "w": "confirm",
+       "s": 3545,
+       "e": 3559,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 3559,
+       "e": 3563,
+       "sent": 0
+      },
+      {
+       "w": "your",
+       "s": 3564,
+       "e": 3569,
+       "sent": 0
+      },
+      {
+       "w": "SOS",
+       "s": 3572,
+       "e": 3596,
+       "sent": 0
+      },
+      {
+       "w": "has",
+       "s": 3596,
+       "e": 3601,
+       "sent": 0
+      },
+      {
+       "w": "been",
+       "s": 3601,
+       "e": 3604,
+       "sent": 0
+      },
+      {
+       "w": "initiated.",
+       "s": 3604,
+       "e": 3623,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": "The Rule Matches",
+   "start": 3663,
+   "end": 4052,
+   "cues": [
+    {
+     "start": 3663,
+     "dur": 83,
+     "file": "c08-00.mp3",
+     "text": "The active rule checks the device and the event.",
+     "words": [
+      {
+       "w": "The",
+       "s": 3665,
+       "e": 3667,
+       "sent": 0
+      },
+      {
+       "w": "active",
+       "s": 3667,
+       "e": 3677,
+       "sent": 0
+      },
+      {
+       "w": "rule",
+       "s": 3677,
+       "e": 3686,
+       "sent": 0
+      },
+      {
+       "w": "checks",
+       "s": 3686,
+       "e": 3694,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3695,
+       "e": 3697,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 3697,
+       "e": 3712,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 3713,
+       "e": 3718,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3719,
+       "e": 3720,
+       "sent": 0
+      },
+      {
+       "w": "event.",
+       "s": 3720,
+       "e": 3734,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3757,
+     "dur": 182,
+     "file": "c08-01.mp3",
+     "text": "This SOS matches, so 360° Plus creates the Action Alert selected in Step three.",
+     "words": [
+      {
+       "w": "This",
+       "s": 3759,
+       "e": 3765,
+       "sent": 0
+      },
+      {
+       "w": "SOS",
+       "s": 3767,
+       "e": 3791,
+       "sent": 0
+      },
+      {
+       "w": "matches,",
+       "s": 3792,
+       "e": 3808,
+       "sent": 0
+      },
+      {
+       "w": "so",
+       "s": 3816,
+       "e": 3825,
+       "sent": 0
+      },
+      {
+       "w": "360° Plus",
+       "s": 3827,
+       "e": 3855,
+       "sent": 0
+      },
+      {
+       "w": "creates",
+       "s": 3859,
+       "e": 3870,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3870,
+       "e": 3872,
+       "sent": 0
+      },
+      {
+       "w": "Action",
+       "s": 3873,
+       "e": 3883,
+       "sent": 0
+      },
+      {
+       "w": "Alert",
+       "s": 3883,
+       "e": 3890,
+       "sent": 0
+      },
+      {
+       "w": "selected",
+       "s": 3891,
+       "e": 3904,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 3904,
+       "e": 3909,
+       "sent": 0
+      },
+      {
+       "w": "Step",
+       "s": 3909,
+       "e": 3918,
+       "sent": 0
+      },
+      {
+       "w": "three.",
+       "s": 3918,
+       "e": 3928,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3949,
+     "dur": 79,
+     "file": "c08-02.mp3",
+     "text": "Kelly receives the notification in Activity.",
+     "words": [
+      {
+       "w": "Kelly",
+       "s": 3952,
+       "e": 3960,
+       "sent": 0
+      },
+      {
+       "w": "receives",
+       "s": 3960,
+       "e": 3972,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3973,
+       "e": 3975,
+       "sent": 0
+      },
+      {
+       "w": "notification",
+       "s": 3975,
+       "e": 3997,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 3998,
+       "e": 4001,
+       "sent": 0
+      },
+      {
+       "w": "Activity.",
+       "s": 4001,
+       "e": 4018,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "title": "Kelly’s Activity",
+   "start": 4052,
+   "end": 4409,
+   "cues": [
+    {
+     "start": 4052,
+     "dur": 130,
+     "file": "c09-00.mp3",
+     "text": "Open Kelly’s Activity and look for the new SOS Action Alert.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 4054,
+       "e": 4062,
+       "sent": 0
+      },
+      {
+       "w": "Kelly’s",
+       "s": 4063,
+       "e": 4072,
+       "sent": 0
+      },
+      {
+       "w": "Activity",
+       "s": 4072,
+       "e": 4088,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4097,
+       "e": 4102,
+       "sent": 0
+      },
+      {
+       "w": "look",
+       "s": 4102,
+       "e": 4106,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 4106,
+       "e": 4109,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4110,
+       "e": 4112,
+       "sent": 0
+      },
+      {
+       "w": "new",
+       "s": 4112,
+       "e": 4121,
+       "sent": 0
+      },
+      {
+       "w": "SOS",
+       "s": 4121,
+       "e": 4148,
+       "sent": 0
+      },
+      {
+       "w": "Action",
+       "s": 4150,
+       "e": 4160,
+       "sent": 0
+      },
+      {
+       "w": "Alert.",
+       "s": 4160,
+       "e": 4171,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 4194,
+     "dur": 93,
+     "file": "c09-01.mp3",
+     "text": "The notification names the device that triggered the rule.",
+     "words": [
+      {
+       "w": "The",
+       "s": 4197,
+       "e": 4198,
+       "sent": 0
+      },
+      {
+       "w": "notification",
+       "s": 4198,
+       "e": 4221,
+       "sent": 0
+      },
+      {
+       "w": "names",
+       "s": 4222,
+       "e": 4230,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4230,
+       "e": 4232,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 4232,
+       "e": 4245,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 4246,
+       "e": 4251,
+       "sent": 0
+      },
+      {
+       "w": "triggered",
+       "s": 4251,
+       "e": 4262,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4262,
+       "e": 4264,
+       "sent": 0
+      },
+      {
+       "w": "rule.",
+       "s": 4264,
+       "e": 4277,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 4298,
+     "dur": 90,
+     "file": "c09-02.mp3",
+     "text": "Next, check the email and text sent to Kelly.",
+     "words": [
+      {
+       "w": "Next,",
+       "s": 4301,
+       "e": 4314,
+       "sent": 0
+      },
+      {
+       "w": "check",
+       "s": 4319,
+       "e": 4325,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4325,
+       "e": 4327,
+       "sent": 0
+      },
+      {
+       "w": "email",
+       "s": 4327,
+       "e": 4342,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4342,
+       "e": 4347,
+       "sent": 0
+      },
+      {
+       "w": "text",
+       "s": 4349,
+       "e": 4358,
+       "sent": 0
+      },
+      {
+       "w": "sent",
+       "s": 4358,
+       "e": 4362,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 4363,
+       "e": 4364,
+       "sent": 0
+      },
+      {
+       "w": "Kelly.",
+       "s": 4365,
+       "e": 4377,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "email",
+   "title": "Kelly’s Email",
+   "start": 4409,
+   "end": 4656,
+   "cues": [
+    {
+     "start": 4409,
+     "dur": 121,
+     "file": "c10-00.mp3",
+     "text": "In Outlook, look for the same alert subject and device name.",
+     "words": [
+      {
+       "w": "In",
+       "s": 4411,
+       "e": 4414,
+       "sent": 0
+      },
+      {
+       "w": "Outlook,",
+       "s": 4415,
+       "e": 4427,
+       "sent": 0
+      },
+      {
+       "w": "look",
+       "s": 4438,
+       "e": 4443,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 4443,
+       "e": 4446,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4446,
+       "e": 4449,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 4449,
+       "e": 4460,
+       "sent": 0
+      },
+      {
+       "w": "alert",
+       "s": 4462,
+       "e": 4470,
+       "sent": 0
+      },
+      {
+       "w": "subject",
+       "s": 4470,
+       "e": 4485,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4488,
+       "e": 4494,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 4495,
+       "e": 4506,
+       "sent": 0
+      },
+      {
+       "w": "name.",
+       "s": 4506,
+       "e": 4518,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 4542,
+     "dur": 94,
+     "file": "c10-01.mp3",
+     "text": "The email includes an Open 360° Plus button.",
+     "words": [
+      {
+       "w": "The",
+       "s": 4544,
+       "e": 4546,
+       "sent": 0
+      },
+      {
+       "w": "email",
+       "s": 4548,
+       "e": 4560,
+       "sent": 0
+      },
+      {
+       "w": "includes",
+       "s": 4560,
+       "e": 4572,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 4573,
+       "e": 4577,
+       "sent": 0
+      },
+      {
+       "w": "Open",
+       "s": 4579,
+       "e": 4588,
+       "sent": 0
+      },
+      {
+       "w": "360° Plus",
+       "s": 4588,
+       "e": 4613,
+       "sent": 0
+      },
+      {
+       "w": "button.",
+       "s": 4613,
+       "e": 4624,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sms",
+   "title": "Kelly’s Text Message",
+   "start": 4656,
+   "end": 5029,
+   "cues": [
+    {
+     "start": 4656,
+     "dur": 195,
+     "file": "c11-00.mp3",
+     "text": "In the text messages, look for the alert, the Live Link, the reported location, and the Additional Info link.",
+     "words": [
+      {
+       "w": "In",
+       "s": 4658,
+       "e": 4660,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4660,
+       "e": 4663,
+       "sent": 0
+      },
+      {
+       "w": "text",
+       "s": 4663,
+       "e": 4672,
+       "sent": 0
+      },
+      {
+       "w": "messages,",
+       "s": 4672,
+       "e": 4690,
+       "sent": 0
+      },
+      {
+       "w": "look",
+       "s": 4700,
+       "e": 4704,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 4704,
+       "e": 4707,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4708,
+       "e": 4709,
+       "sent": 0
+      },
+      {
+       "w": "alert,",
+       "s": 4709,
+       "e": 4722,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4730,
+       "e": 4733,
+       "sent": 0
+      },
+      {
+       "w": "Live",
+       "s": 4733,
+       "e": 4743,
+       "sent": 0
+      },
+      {
+       "w": "Link,",
+       "s": 4744,
+       "e": 4753,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4761,
+       "e": 4763,
+       "sent": 0
+      },
+      {
+       "w": "reported",
+       "s": 4764,
+       "e": 4775,
+       "sent": 0
+      },
+      {
+       "w": "location,",
+       "s": 4776,
+       "e": 4794,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4796,
+       "e": 4802,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4805,
+       "e": 4807,
+       "sent": 0
+      },
+      {
+       "w": "Additional",
+       "s": 4808,
+       "e": 4820,
+       "sent": 0
+      },
+      {
+       "w": "Info",
+       "s": 4820,
+       "e": 4828,
+       "sent": 0
+      },
+      {
+       "w": "link.",
+       "s": 4828,
+       "e": 4840,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 4865,
+     "dur": 141,
+     "file": "c11-01.mp3",
+     "text": "You can now trace the SOS from the phone to Activity, email, and text.",
+     "words": [
+      {
+       "w": "You",
+       "s": 4867,
+       "e": 4870,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 4870,
+       "e": 4874,
+       "sent": 0
+      },
+      {
+       "w": "now",
+       "s": 4874,
+       "e": 4879,
+       "sent": 0
+      },
+      {
+       "w": "trace",
+       "s": 4880,
+       "e": 4890,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4890,
+       "e": 4892,
+       "sent": 0
+      },
+      {
+       "w": "SOS",
+       "s": 4892,
+       "e": 4915,
+       "sent": 0
+      },
+      {
+       "w": "from",
+       "s": 4916,
+       "e": 4919,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4919,
+       "e": 4921,
+       "sent": 0
+      },
+      {
+       "w": "phone",
+       "s": 4921,
+       "e": 4930,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 4931,
+       "e": 4933,
+       "sent": 0
+      },
+      {
+       "w": "Activity,",
+       "s": 4933,
+       "e": 4949,
+       "sent": 0
+      },
+      {
+       "w": "email,",
+       "s": 4957,
+       "e": 4970,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4976,
+       "e": 4981,
+       "sent": 0
+      },
+      {
+       "w": "text.",
+       "s": 4981,
+       "e": 4995,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Rule active. Alert received.",
+   "start": 5029,
+   "end": 5209,
+   "cues": [
+    {
+     "start": 5041,
+     "dur": 73,
+     "file": "c12-00.mp3",
+     "text": "Rule active. Alert received.",
+     "words": [
+      {
+       "w": "Rule",
+       "s": 5042,
+       "e": 5051,
+       "sent": 0
+      },
+      {
+       "w": "active.",
+       "s": 5051,
+       "e": 5066,
+       "sent": 0
+      },
+      {
+       "w": "Alert",
+       "s": 5076,
+       "e": 5086,
+       "sent": 1
+      },
+      {
+       "w": "received.",
+       "s": 5086,
+       "e": 5102,
+       "sent": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "start": 15,
+   "dur": 151,
+   "file": "c00-00.mp3"
+  },
+  {
+   "start": 174,
+   "dur": 104,
+   "file": "c00-01.mp3"
+  },
+  {
+   "start": 292,
+   "dur": 120,
+   "file": "c01-00.mp3"
+  },
+  {
+   "start": 424,
+   "dur": 133,
+   "file": "c01-01.mp3"
+  },
+  {
+   "start": 568,
+   "dur": 74,
+   "file": "c01-02.mp3"
+  },
+  {
+   "start": 674,
+   "dur": 128,
+   "file": "c02-00.mp3"
+  },
+  {
+   "start": 814,
+   "dur": 110,
+   "file": "c02-01.mp3"
+  },
+  {
+   "start": 944,
+   "dur": 140,
+   "file": "c03-00.mp3"
+  },
+  {
+   "start": 1095,
+   "dur": 95,
+   "file": "c03-01.mp3"
+  },
+  {
+   "start": 1203,
+   "dur": 118,
+   "file": "c03-02.mp3"
+  },
+  {
+   "start": 1332,
+   "dur": 157,
+   "file": "c03-03.mp3"
+  },
+  {
+   "start": 1501,
+   "dur": 128,
+   "file": "c03-04.mp3"
+  },
+  {
+   "start": 1653,
+   "dur": 139,
+   "file": "c04-00.mp3"
+  },
+  {
+   "start": 1802,
+   "dur": 228,
+   "file": "c04-01.mp3"
+  },
+  {
+   "start": 2043,
+   "dur": 112,
+   "file": "c04-02.mp3"
+  },
+  {
+   "start": 2167,
+   "dur": 115,
+   "file": "c04-03.mp3"
+  },
+  {
+   "start": 2295,
+   "dur": 102,
+   "file": "c04-04.mp3"
+  },
+  {
+   "start": 2420,
+   "dur": 106,
+   "file": "c05-00.mp3"
+  },
+  {
+   "start": 2538,
+   "dur": 93,
+   "file": "c05-01.mp3"
+  },
+  {
+   "start": 2644,
+   "dur": 91,
+   "file": "c05-02.mp3"
+  },
+  {
+   "start": 2746,
+   "dur": 138,
+   "file": "c05-03.mp3"
+  },
+  {
+   "start": 2907,
+   "dur": 179,
+   "file": "c06-00.mp3"
+  },
+  {
+   "start": 3100,
+   "dur": 123,
+   "file": "c06-01.mp3"
+  },
+  {
+   "start": 3272,
+   "dur": 115,
+   "file": "c07-00.mp3"
+  },
+  {
+   "start": 3407,
+   "dur": 87,
+   "file": "c07-01.mp3"
+  },
+  {
+   "start": 3514,
+   "dur": 120,
+   "file": "c07-02.mp3"
+  },
+  {
+   "start": 3663,
+   "dur": 83,
+   "file": "c08-00.mp3"
+  },
+  {
+   "start": 3757,
+   "dur": 182,
+   "file": "c08-01.mp3"
+  },
+  {
+   "start": 3949,
+   "dur": 79,
+   "file": "c08-02.mp3"
+  },
+  {
+   "start": 4052,
+   "dur": 130,
+   "file": "c09-00.mp3"
+  },
+  {
+   "start": 4194,
+   "dur": 93,
+   "file": "c09-01.mp3"
+  },
+  {
+   "start": 4298,
+   "dur": 90,
+   "file": "c09-02.mp3"
+  },
+  {
+   "start": 4409,
+   "dur": 121,
+   "file": "c10-00.mp3"
+  },
+  {
+   "start": 4542,
+   "dur": 94,
+   "file": "c10-01.mp3"
+  },
+  {
+   "start": 4656,
+   "dur": 195,
+   "file": "c11-00.mp3"
+  },
+  {
+   "start": 4865,
+   "dur": 141,
+   "file": "c11-01.mp3"
+  },
+  {
+   "start": 5041,
+   "dur": 73,
+   "file": "c12-00.mp3"
+  }
+ ],
+ "captions": [
+  {
+   "s": 17,
+   "e": 92,
+   "words": [
+    {
+     "w": "In",
+     "s": 17,
+     "e": 22
+    },
+    {
+     "w": "360° Plus,",
+     "s": 22,
+     "e": 52
+    },
+    {
+     "w": "you",
+     "s": 62,
+     "e": 64
+    },
+    {
+     "w": "can",
+     "s": 65,
+     "e": 69
+    },
+    {
+     "w": "set",
+     "s": 69,
+     "e": 74
+    },
+    {
+     "w": "up",
+     "s": 75,
+     "e": 77
+    },
+    {
+     "w": "a",
+     "s": 77,
+     "e": 78
+    },
+    {
+     "w": "rule",
+     "s": 79,
+     "e": 89
+    },
+    {
+     "w": "to",
+     "s": 90,
+     "e": 92
+    }
+   ],
+   "from": 14,
+   "to": 91
+  },
+  {
+   "s": 92,
+   "e": 155,
+   "words": [
+    {
+     "w": "send",
+     "s": 92,
+     "e": 101
+    },
+    {
+     "w": "an",
+     "s": 101,
+     "e": 102
+    },
+    {
+     "w": "alert",
+     "s": 103,
+     "e": 115
+    },
+    {
+     "w": "when",
+     "s": 118,
+     "e": 123
+    },
+    {
+     "w": "an",
+     "s": 125,
+     "e": 127
+    },
+    {
+     "w": "event",
+     "s": 128,
+     "e": 135
+    },
+    {
+     "w": "matches.",
+     "s": 135,
+     "e": 155
+    }
+   ],
+   "from": 89,
+   "to": 163
+  },
+  {
+   "s": 176,
+   "e": 204,
+   "words": [
+    {
+     "w": "We’ll",
+     "s": 176,
+     "e": 180
+    },
+    {
+     "w": "configure",
+     "s": 180,
+     "e": 190
+    },
+    {
+     "w": "a",
+     "s": 190,
+     "e": 192
+    },
+    {
+     "w": "rule,",
+     "s": 192,
+     "e": 204
+    }
+   ],
+   "from": 173,
+   "to": 208
+  },
+  {
+   "s": 209,
+   "e": 267,
+   "words": [
+    {
+     "w": "then",
+     "s": 209,
+     "e": 215
+    },
+    {
+     "w": "see",
+     "s": 216,
+     "e": 224
+    },
+    {
+     "w": "how",
+     "s": 225,
+     "e": 229
+    },
+    {
+     "w": "Kelly",
+     "s": 230,
+     "e": 239
+    },
+    {
+     "w": "receives",
+     "s": 239,
+     "e": 252
+    },
+    {
+     "w": "the",
+     "s": 252,
+     "e": 254
+    },
+    {
+     "w": "alert.",
+     "s": 254,
+     "e": 267
+    }
+   ],
+   "from": 206,
+   "to": 275
+  },
+  {
+   "s": 294,
+   "e": 351,
+   "words": [
+    {
+     "w": "Open",
+     "s": 294,
+     "e": 302
+    },
+    {
+     "w": "Manage",
+     "s": 302,
+     "e": 314
+    },
+    {
+     "w": "and",
+     "s": 319,
+     "e": 324
+    },
+    {
+     "w": "choose",
+     "s": 324,
+     "e": 333
+    },
+    {
+     "w": "the",
+     "s": 333,
+     "e": 335
+    },
+    {
+     "w": "project",
+     "s": 336,
+     "e": 351
+    }
+   ],
+   "from": 291,
+   "to": 351
+  },
+  {
+   "s": 352,
+   "e": 400,
+   "words": [
+    {
+     "w": "or",
+     "s": 352,
+     "e": 358
+    },
+    {
+     "w": "subsite",
+     "s": 359,
+     "e": 374
+    },
+    {
+     "w": "where",
+     "s": 374,
+     "e": 377
+    },
+    {
+     "w": "the",
+     "s": 377,
+     "e": 379
+    },
+    {
+     "w": "rule",
+     "s": 380,
+     "e": 386
+    },
+    {
+     "w": "should",
+     "s": 386,
+     "e": 391
+    },
+    {
+     "w": "run.",
+     "s": 391,
+     "e": 400
+    }
+   ],
+   "from": 349,
+   "to": 408
+  },
+  {
+   "s": 428,
+   "e": 488,
+   "words": [
+    {
+     "w": "From",
+     "s": 428,
+     "e": 432
+    },
+    {
+     "w": "Overview,",
+     "s": 435,
+     "e": 447
+    },
+    {
+     "w": "scroll",
+     "s": 460,
+     "e": 469
+    },
+    {
+     "w": "to",
+     "s": 470,
+     "e": 472
+    },
+    {
+     "w": "Settings",
+     "s": 472,
+     "e": 484
+    },
+    {
+     "w": "in",
+     "s": 485,
+     "e": 488
+    }
+   ],
+   "from": 425,
+   "to": 487
+  },
+  {
+   "s": 488,
+   "e": 546,
+   "words": [
+    {
+     "w": "the",
+     "s": 488,
+     "e": 490
+    },
+    {
+     "w": "left",
+     "s": 491,
+     "e": 497
+    },
+    {
+     "w": "sidebar",
+     "s": 497,
+     "e": 514
+    },
+    {
+     "w": "and",
+     "s": 515,
+     "e": 520
+    },
+    {
+     "w": "select",
+     "s": 520,
+     "e": 531
+    },
+    {
+     "w": "Rules.",
+     "s": 531,
+     "e": 546
+    }
+   ],
+   "from": 485,
+   "to": 554
+  },
+  {
+   "s": 570,
+   "e": 632,
+   "words": [
+    {
+     "w": "Click",
+     "s": 570,
+     "e": 575
+    },
+    {
+     "w": "the",
+     "s": 575,
+     "e": 578
+    },
+    {
+     "w": "plus",
+     "s": 578,
+     "e": 588
+    },
+    {
+     "w": "button",
+     "s": 588,
+     "e": 598
+    },
+    {
+     "w": "to",
+     "s": 598,
+     "e": 604
+    },
+    {
+     "w": "open",
+     "s": 604,
+     "e": 613
+    },
+    {
+     "w": "New",
+     "s": 613,
+     "e": 619
+    },
+    {
+     "w": "Rule.",
+     "s": 619,
+     "e": 632
+    }
+   ],
+   "from": 567,
+   "to": 640
+  },
+  {
+   "s": 677,
+   "e": 724,
+   "words": [
+    {
+     "w": "In",
+     "s": 677,
+     "e": 681
+    },
+    {
+     "w": "Details,",
+     "s": 681,
+     "e": 701
+    },
+    {
+     "w": "enter",
+     "s": 701,
+     "e": 711
+    },
+    {
+     "w": "a",
+     "s": 711,
+     "e": 711
+    },
+    {
+     "w": "name.",
+     "s": 712,
+     "e": 724
+    }
+   ],
+   "from": 674,
+   "to": 733
+  },
+  {
+   "s": 734,
+   "e": 791,
+   "words": [
+    {
+     "w": "We’ll",
+     "s": 734,
+     "e": 738
+    },
+    {
+     "w": "call",
+     "s": 738,
+     "e": 745
+    },
+    {
+     "w": "this",
+     "s": 745,
+     "e": 752
+    },
+    {
+     "w": "rule",
+     "s": 752,
+     "e": 761
+    },
+    {
+     "w": "SOS.",
+     "s": 766,
+     "e": 791
+    }
+   ],
+   "from": 731,
+   "to": 799
+  },
+  {
+   "s": 816,
+   "e": 858,
+   "words": [
+    {
+     "w": "Description",
+     "s": 816,
+     "e": 834
+    },
+    {
+     "w": "is",
+     "s": 835,
+     "e": 840
+    },
+    {
+     "w": "optional.",
+     "s": 842,
+     "e": 858
+    }
+   ],
+   "from": 813,
+   "to": 868
+  },
+  {
+   "s": 869,
+   "e": 913,
+   "words": [
+    {
+     "w": "Click",
+     "s": 869,
+     "e": 875
+    },
+    {
+     "w": "Next",
+     "s": 875,
+     "e": 885
+    },
+    {
+     "w": "to",
+     "s": 885,
+     "e": 888
+    },
+    {
+     "w": "choose",
+     "s": 888,
+     "e": 898
+    },
+    {
+     "w": "the",
+     "s": 898,
+     "e": 900
+    },
+    {
+     "w": "trigger.",
+     "s": 900,
+     "e": 913
+    }
+   ],
+   "from": 866,
+   "to": 921
+  },
+  {
+   "s": 946,
+   "e": 1018,
+   "words": [
+    {
+     "w": "The",
+     "s": 946,
+     "e": 948
+    },
+    {
+     "w": "trigger",
+     "s": 948,
+     "e": 958
+    },
+    {
+     "w": "tells",
+     "s": 958,
+     "e": 966
+    },
+    {
+     "w": "the",
+     "s": 966,
+     "e": 968
+    },
+    {
+     "w": "rule",
+     "s": 968,
+     "e": 980
+    },
+    {
+     "w": "which",
+     "s": 985,
+     "e": 990
+    },
+    {
+     "w": "event",
+     "s": 990,
+     "e": 998
+    },
+    {
+     "w": "to",
+     "s": 998,
+     "e": 1000
+    },
+    {
+     "w": "watch",
+     "s": 1000,
+     "e": 1008
+    },
+    {
+     "w": "for.",
+     "s": 1008,
+     "e": 1018
+    }
+   ],
+   "from": 943,
+   "to": 1028
+  },
+  {
+   "s": 1029,
+   "e": 1073,
+   "words": [
+    {
+     "w": "Nine",
+     "s": 1029,
+     "e": 1039
+    },
+    {
+     "w": "options",
+     "s": 1040,
+     "e": 1054
+    },
+    {
+     "w": "are",
+     "s": 1054,
+     "e": 1057
+    },
+    {
+     "w": "available.",
+     "s": 1058,
+     "e": 1073
+    }
+   ],
+   "from": 1026,
+   "to": 1081
+  },
+  {
+   "s": 1099,
+   "e": 1179,
+   "words": [
+    {
+     "w": "For",
+     "s": 1099,
+     "e": 1101
+    },
+    {
+     "w": "this",
+     "s": 1102,
+     "e": 1107
+    },
+    {
+     "w": "walkthrough,",
+     "s": 1107,
+     "e": 1122
+    },
+    {
+     "w": "select",
+     "s": 1133,
+     "e": 1146
+    },
+    {
+     "w": "SOS.",
+     "s": 1150,
+     "e": 1179
+    }
+   ],
+   "from": 1096,
+   "to": 1187
+  },
+  {
+   "s": 1205,
+   "e": 1260,
+   "words": [
+    {
+     "w": "Under",
+     "s": 1205,
+     "e": 1213
+    },
+    {
+     "w": "When",
+     "s": 1213,
+     "e": 1217
+    },
+    {
+     "w": "These",
+     "s": 1217,
+     "e": 1222
+    },
+    {
+     "w": "Devices,",
+     "s": 1222,
+     "e": 1241
+    },
+    {
+     "w": "choose",
+     "s": 1248,
+     "e": 1258
+    },
+    {
+     "w": "the",
+     "s": 1258,
+     "e": 1260
+    }
+   ],
+   "from": 1202,
+   "to": 1259
+  },
+  {
+   "s": 1260,
+   "e": 1311,
+   "words": [
+    {
+     "w": "device",
+     "s": 1260,
+     "e": 1271
+    },
+    {
+     "w": "you",
+     "s": 1272,
+     "e": 1274
+    },
+    {
+     "w": "want",
+     "s": 1274,
+     "e": 1279
+    },
+    {
+     "w": "this",
+     "s": 1279,
+     "e": 1283
+    },
+    {
+     "w": "rule",
+     "s": 1283,
+     "e": 1290
+    },
+    {
+     "w": "to",
+     "s": 1290,
+     "e": 1293
+    },
+    {
+     "w": "apply",
+     "s": 1293,
+     "e": 1302
+    },
+    {
+     "w": "to.",
+     "s": 1302,
+     "e": 1311
+    }
+   ],
+   "from": 1257,
+   "to": 1319
+  },
+  {
+   "s": 1335,
+   "e": 1403,
+   "words": [
+    {
+     "w": "Choose",
+     "s": 1335,
+     "e": 1343
+    },
+    {
+     "w": "All",
+     "s": 1344,
+     "e": 1348
+    },
+    {
+     "w": "devices",
+     "s": 1348,
+     "e": 1364
+    },
+    {
+     "w": "only",
+     "s": 1366,
+     "e": 1377
+    },
+    {
+     "w": "if",
+     "s": 1378,
+     "e": 1381
+    },
+    {
+     "w": "the",
+     "s": 1381,
+     "e": 1383
+    },
+    {
+     "w": "rule",
+     "s": 1383,
+     "e": 1396
+    },
+    {
+     "w": "should",
+     "s": 1397,
+     "e": 1403
+    }
+   ],
+   "from": 1332,
+   "to": 1403
+  },
+  {
+   "s": 1404,
+   "e": 1478,
+   "words": [
+    {
+     "w": "cover",
+     "s": 1404,
+     "e": 1414
+    },
+    {
+     "w": "every",
+     "s": 1416,
+     "e": 1422
+    },
+    {
+     "w": "device",
+     "s": 1423,
+     "e": 1432
+    },
+    {
+     "w": "in",
+     "s": 1433,
+     "e": 1435
+    },
+    {
+     "w": "the",
+     "s": 1435,
+     "e": 1437
+    },
+    {
+     "w": "project",
+     "s": 1438,
+     "e": 1454
+    },
+    {
+     "w": "or",
+     "s": 1456,
+     "e": 1461
+    },
+    {
+     "w": "subsite.",
+     "s": 1461,
+     "e": 1478
+    }
+   ],
+   "from": 1401,
+   "to": 1486
+  },
+  {
+   "s": 1504,
+   "e": 1536,
+   "words": [
+    {
+     "w": "Under",
+     "s": 1504,
+     "e": 1510
+    },
+    {
+     "w": "Meet",
+     "s": 1510,
+     "e": 1516
+    },
+    {
+     "w": "These",
+     "s": 1516,
+     "e": 1521
+    },
+    {
+     "w": "Conditions,",
+     "s": 1521,
+     "e": 1536
+    }
+   ],
+   "from": 1501,
+   "to": 1546
+  },
+  {
+   "s": 1547,
+   "e": 1619,
+   "words": [
+    {
+     "w": "select",
+     "s": 1547,
+     "e": 1559
+    },
+    {
+     "w": "SOS,",
+     "s": 1561,
+     "e": 1585
+    },
+    {
+     "w": "then",
+     "s": 1591,
+     "e": 1597
+    },
+    {
+     "w": "click",
+     "s": 1597,
+     "e": 1604
+    },
+    {
+     "w": "Next.",
+     "s": 1604,
+     "e": 1619
+    }
+   ],
+   "from": 1544,
+   "to": 1627
+  },
+  {
+   "s": 1655,
+   "e": 1708,
+   "words": [
+    {
+     "w": "When",
+     "s": 1655,
+     "e": 1660
+    },
+    {
+     "w": "an",
+     "s": 1660,
+     "e": 1663
+    },
+    {
+     "w": "event",
+     "s": 1663,
+     "e": 1672
+    },
+    {
+     "w": "matches",
+     "s": 1673,
+     "e": 1686
+    },
+    {
+     "w": "an",
+     "s": 1686,
+     "e": 1689
+    },
+    {
+     "w": "active",
+     "s": 1690,
+     "e": 1698
+    },
+    {
+     "w": "rule,",
+     "s": 1698,
+     "e": 1708
+    }
+   ],
+   "from": 1652,
+   "to": 1720
+  },
+  {
+   "s": 1721,
+   "e": 1780,
+   "words": [
+    {
+     "w": "the",
+     "s": 1721,
+     "e": 1723
+    },
+    {
+     "w": "rule",
+     "s": 1724,
+     "e": 1732
+    },
+    {
+     "w": "sends",
+     "s": 1732,
+     "e": 1743
+    },
+    {
+     "w": "the",
+     "s": 1743,
+     "e": 1745
+    },
+    {
+     "w": "alert",
+     "s": 1745,
+     "e": 1754
+    },
+    {
+     "w": "you",
+     "s": 1754,
+     "e": 1756
+    },
+    {
+     "w": "configure",
+     "s": 1756,
+     "e": 1769
+    },
+    {
+     "w": "here.",
+     "s": 1769,
+     "e": 1780
+    }
+   ],
+   "from": 1718,
+   "to": 1788
+  },
+  {
+   "s": 1805,
+   "e": 1871,
+   "words": [
+    {
+     "w": "In",
+     "s": 1805,
+     "e": 1808
+    },
+    {
+     "w": "Step",
+     "s": 1809,
+     "e": 1818
+    },
+    {
+     "w": "three,",
+     "s": 1819,
+     "e": 1831
+    },
+    {
+     "w": "open",
+     "s": 1845,
+     "e": 1853
+    },
+    {
+     "w": "Alert",
+     "s": 1853,
+     "e": 1861
+    },
+    {
+     "w": "Type.",
+     "s": 1861,
+     "e": 1871
+    }
+   ],
+   "from": 1802,
+   "to": 1881
+  },
+  {
+   "s": 1882,
+   "e": 1937,
+   "words": [
+    {
+     "w": "Choose",
+     "s": 1882,
+     "e": 1890
+    },
+    {
+     "w": "Info",
+     "s": 1891,
+     "e": 1901
+    },
+    {
+     "w": "Alert",
+     "s": 1901,
+     "e": 1910
+    },
+    {
+     "w": "to",
+     "s": 1910,
+     "e": 1912
+    },
+    {
+     "w": "share",
+     "s": 1912,
+     "e": 1919
+    },
+    {
+     "w": "information,",
+     "s": 1919,
+     "e": 1937
+    }
+   ],
+   "from": 1879,
+   "to": 1949
+  },
+  {
+   "s": 1950,
+   "e": 2018,
+   "words": [
+    {
+     "w": "or",
+     "s": 1950,
+     "e": 1956
+    },
+    {
+     "w": "Action",
+     "s": 1956,
+     "e": 1965
+    },
+    {
+     "w": "Alert",
+     "s": 1965,
+     "e": 1974
+    },
+    {
+     "w": "when",
+     "s": 1974,
+     "e": 1979
+    },
+    {
+     "w": "someone",
+     "s": 1979,
+     "e": 1990
+    },
+    {
+     "w": "needs",
+     "s": 1990,
+     "e": 1999
+    },
+    {
+     "w": "to",
+     "s": 1999,
+     "e": 2002
+    },
+    {
+     "w": "follow",
+     "s": 2002,
+     "e": 2012
+    },
+    {
+     "w": "up.",
+     "s": 2012,
+     "e": 2018
+    }
+   ],
+   "from": 1947,
+   "to": 2026
+  },
+  {
+   "s": 2046,
+   "e": 2143,
+   "words": [
+    {
+     "w": "For",
+     "s": 2046,
+     "e": 2050
+    },
+    {
+     "w": "this",
+     "s": 2050,
+     "e": 2057
+    },
+    {
+     "w": "SOS",
+     "s": 2059,
+     "e": 2084
+    },
+    {
+     "w": "example,",
+     "s": 2084,
+     "e": 2099
+    },
+    {
+     "w": "select",
+     "s": 2111,
+     "e": 2122
+    },
+    {
+     "w": "Action",
+     "s": 2122,
+     "e": 2131
+    },
+    {
+     "w": "Alert.",
+     "s": 2131,
+     "e": 2143
+    }
+   ],
+   "from": 2043,
+   "to": 2151
+  },
+  {
+   "s": 2169,
+   "e": 2204,
+   "words": [
+    {
+     "w": "Under",
+     "s": 2169,
+     "e": 2175
+    },
+    {
+     "w": "Include",
+     "s": 2175,
+     "e": 2187
+    },
+    {
+     "w": "Live",
+     "s": 2187,
+     "e": 2196
+    },
+    {
+     "w": "Link,",
+     "s": 2197,
+     "e": 2204
+    }
+   ],
+   "from": 2166,
+   "to": 2211
+  },
+  {
+   "s": 2212,
+   "e": 2271,
+   "words": [
+    {
+     "w": "choose",
+     "s": 2212,
+     "e": 2222
+    },
+    {
+     "w": "Collect",
+     "s": 2222,
+     "e": 2236
+    },
+    {
+     "w": "and",
+     "s": 2238,
+     "e": 2245
+    },
+    {
+     "w": "Map",
+     "s": 2245,
+     "e": 2253
+    },
+    {
+     "w": "Live",
+     "s": 2254,
+     "e": 2261
+    },
+    {
+     "w": "Link.",
+     "s": 2261,
+     "e": 2271
+    }
+   ],
+   "from": 2209,
+   "to": 2279
+  },
+  {
+   "s": 2297,
+   "e": 2386,
+   "words": [
+    {
+     "w": "Review",
+     "s": 2297,
+     "e": 2307
+    },
+    {
+     "w": "Live",
+     "s": 2307,
+     "e": 2318
+    },
+    {
+     "w": "Link",
+     "s": 2318,
+     "e": 2326
+    },
+    {
+     "w": "Viewing",
+     "s": 2326,
+     "e": 2333
+    },
+    {
+     "w": "Permissions,",
+     "s": 2333,
+     "e": 2349
+    },
+    {
+     "w": "then",
+     "s": 2359,
+     "e": 2365
+    },
+    {
+     "w": "click",
+     "s": 2365,
+     "e": 2372
+    },
+    {
+     "w": "Next.",
+     "s": 2372,
+     "e": 2386
+    }
+   ],
+   "from": 2294,
+   "to": 2394
+  },
+  {
+   "s": 2422,
+   "e": 2515,
+   "words": [
+    {
+     "w": "In",
+     "s": 2422,
+     "e": 2425
+    },
+    {
+     "w": "Recipients,",
+     "s": 2425,
+     "e": 2443
+    },
+    {
+     "w": "search",
+     "s": 2454,
+     "e": 2463
+    },
+    {
+     "w": "for",
+     "s": 2463,
+     "e": 2466
+    },
+    {
+     "w": "Kelly",
+     "s": 2467,
+     "e": 2480
+    },
+    {
+     "w": "and",
+     "s": 2484,
+     "e": 2490
+    },
+    {
+     "w": "select",
+     "s": 2490,
+     "e": 2500
+    },
+    {
+     "w": "the",
+     "s": 2500,
+     "e": 2501
+    },
+    {
+     "w": "user.",
+     "s": 2502,
+     "e": 2515
+    }
+   ],
+   "from": 2419,
+   "to": 2523
+  },
+  {
+   "s": 2541,
+   "e": 2620,
+   "words": [
+    {
+     "w": "Then",
+     "s": 2541,
+     "e": 2549
+    },
+    {
+     "w": "add",
+     "s": 2550,
+     "e": 2556
+    },
+    {
+     "w": "Kelly’s",
+     "s": 2556,
+     "e": 2567
+    },
+    {
+     "w": "email",
+     "s": 2568,
+     "e": 2578
+    },
+    {
+     "w": "address",
+     "s": 2578,
+     "e": 2590
+    },
+    {
+     "w": "and",
+     "s": 2598,
+     "e": 2603
+    },
+    {
+     "w": "mobile",
+     "s": 2604,
+     "e": 2611
+    },
+    {
+     "w": "number.",
+     "s": 2611,
+     "e": 2620
+    }
+   ],
+   "from": 2538,
+   "to": 2628
+  },
+  {
+   "s": 2646,
+   "e": 2724,
+   "words": [
+    {
+     "w": "Check",
+     "s": 2646,
+     "e": 2655
+    },
+    {
+     "w": "that",
+     "s": 2655,
+     "e": 2661
+    },
+    {
+     "w": "all",
+     "s": 2663,
+     "e": 2670
+    },
+    {
+     "w": "three",
+     "s": 2670,
+     "e": 2679
+    },
+    {
+     "w": "entries",
+     "s": 2679,
+     "e": 2692
+    },
+    {
+     "w": "appear",
+     "s": 2692,
+     "e": 2703
+    },
+    {
+     "w": "in",
+     "s": 2703,
+     "e": 2705
+    },
+    {
+     "w": "Recipients.",
+     "s": 2706,
+     "e": 2724
+    }
+   ],
+   "from": 2643,
+   "to": 2732
+  },
+  {
+   "s": 2748,
+   "e": 2793,
+   "words": [
+    {
+     "w": "Kelly",
+     "s": 2748,
+     "e": 2756
+    },
+    {
+     "w": "can",
+     "s": 2757,
+     "e": 2762
+    },
+    {
+     "w": "now",
+     "s": 2762,
+     "e": 2768
+    },
+    {
+     "w": "receive",
+     "s": 2768,
+     "e": 2780
+    },
+    {
+     "w": "the",
+     "s": 2780,
+     "e": 2781
+    },
+    {
+     "w": "alert",
+     "s": 2782,
+     "e": 2791
+    },
+    {
+     "w": "in",
+     "s": 2791,
+     "e": 2793
+    }
+   ],
+   "from": 2745,
+   "to": 2792
+  },
+  {
+   "s": 2793,
+   "e": 2873,
+   "words": [
+    {
+     "w": "Activity,",
+     "s": 2793,
+     "e": 2809
+    },
+    {
+     "w": "by",
+     "s": 2820,
+     "e": 2823
+    },
+    {
+     "w": "email,",
+     "s": 2823,
+     "e": 2840
+    },
+    {
+     "w": "and",
+     "s": 2850,
+     "e": 2854
+    },
+    {
+     "w": "by",
+     "s": 2854,
+     "e": 2857
+    },
+    {
+     "w": "text.",
+     "s": 2858,
+     "e": 2873
+    }
+   ],
+   "from": 2790,
+   "to": 2881
+  },
+  {
+   "s": 2909,
+   "e": 2950,
+   "words": [
+    {
+     "w": "Review",
+     "s": 2909,
+     "e": 2919
+    },
+    {
+     "w": "the",
+     "s": 2920,
+     "e": 2922
+    },
+    {
+     "w": "recipient",
+     "s": 2922,
+     "e": 2937
+    },
+    {
+     "w": "list.",
+     "s": 2937,
+     "e": 2950
+    }
+   ],
+   "from": 2906,
+   "to": 2960
+  },
+  {
+   "s": 2961,
+   "e": 3004,
+   "words": [
+    {
+     "w": "Choose",
+     "s": 2961,
+     "e": 2969
+    },
+    {
+     "w": "Save",
+     "s": 2969,
+     "e": 2981
+    },
+    {
+     "w": "and",
+     "s": 2983,
+     "e": 2990
+    },
+    {
+     "w": "Activate,",
+     "s": 2990,
+     "e": 3004
+    }
+   ],
+   "from": 2958,
+   "to": 3013
+  },
+  {
+   "s": 3014,
+   "e": 3074,
+   "words": [
+    {
+     "w": "then",
+     "s": 3014,
+     "e": 3020
+    },
+    {
+     "w": "confirm",
+     "s": 3020,
+     "e": 3029
+    },
+    {
+     "w": "the",
+     "s": 3030,
+     "e": 3032
+    },
+    {
+     "w": "rule",
+     "s": 3032,
+     "e": 3042
+    },
+    {
+     "w": "is",
+     "s": 3044,
+     "e": 3048
+    },
+    {
+     "w": "Active",
+     "s": 3048,
+     "e": 3057
+    },
+    {
+     "w": "in",
+     "s": 3057,
+     "e": 3059
+    },
+    {
+     "w": "the",
+     "s": 3059,
+     "e": 3061
+    },
+    {
+     "w": "list.",
+     "s": 3062,
+     "e": 3074
+    }
+   ],
+   "from": 3011,
+   "to": 3082
+  },
+  {
+   "s": 3102,
+   "e": 3151,
+   "words": [
+    {
+     "w": "Save",
+     "s": 3102,
+     "e": 3114
+    },
+    {
+     "w": "but",
+     "s": 3114,
+     "e": 3120
+    },
+    {
+     "w": "Don’t",
+     "s": 3121,
+     "e": 3127
+    },
+    {
+     "w": "Activate",
+     "s": 3127,
+     "e": 3139
+    },
+    {
+     "w": "stores",
+     "s": 3139,
+     "e": 3149
+    },
+    {
+     "w": "the",
+     "s": 3149,
+     "e": 3151
+    }
+   ],
+   "from": 3099,
+   "to": 3151
+  },
+  {
+   "s": 3152,
+   "e": 3211,
+   "words": [
+    {
+     "w": "rule",
+     "s": 3152,
+     "e": 3162
+    },
+    {
+     "w": "as",
+     "s": 3163,
+     "e": 3167
+    },
+    {
+     "w": "Inactive",
+     "s": 3169,
+     "e": 3185
+    },
+    {
+     "w": "until",
+     "s": 3185,
+     "e": 3191
+    },
+    {
+     "w": "you",
+     "s": 3192,
+     "e": 3194
+    },
+    {
+     "w": "turn",
+     "s": 3194,
+     "e": 3199
+    },
+    {
+     "w": "it",
+     "s": 3199,
+     "e": 3202
+    },
+    {
+     "w": "on.",
+     "s": 3202,
+     "e": 3211
+    }
+   ],
+   "from": 3149,
+   "to": 3219
+  },
+  {
+   "s": 3275,
+   "e": 3376,
+   "words": [
+    {
+     "w": "Open",
+     "s": 3275,
+     "e": 3281
+    },
+    {
+     "w": "the",
+     "s": 3281,
+     "e": 3284
+    },
+    {
+     "w": "Map",
+     "s": 3284,
+     "e": 3291
+    },
+    {
+     "w": "tab",
+     "s": 3291,
+     "e": 3301
+    },
+    {
+     "w": "on",
+     "s": 3301,
+     "e": 3303
+    },
+    {
+     "w": "your",
+     "s": 3304,
+     "e": 3307
+    },
+    {
+     "w": "registered",
+     "s": 3308,
+     "e": 3319
+    },
+    {
+     "w": "phone",
+     "s": 3319,
+     "e": 3330
+    },
+    {
+     "w": "and",
+     "s": 3335,
+     "e": 3340
+    },
+    {
+     "w": "tap",
+     "s": 3340,
+     "e": 3349
+    },
+    {
+     "w": "SOS.",
+     "s": 3354,
+     "e": 3376
+    }
+   ],
+   "from": 3272,
+   "to": 3384
+  },
+  {
+   "s": 3409,
+   "e": 3482,
+   "words": [
+    {
+     "w": "The",
+     "s": 3409,
+     "e": 3412
+    },
+    {
+     "w": "app",
+     "s": 3413,
+     "e": 3418
+    },
+    {
+     "w": "counts",
+     "s": 3419,
+     "e": 3427
+    },
+    {
+     "w": "down,",
+     "s": 3428,
+     "e": 3438
+    },
+    {
+     "w": "then",
+     "s": 3449,
+     "e": 3454
+    },
+    {
+     "w": "checks",
+     "s": 3455,
+     "e": 3463
+    },
+    {
+     "w": "the",
+     "s": 3463,
+     "e": 3465
+    },
+    {
+     "w": "status.",
+     "s": 3466,
+     "e": 3482
+    }
+   ],
+   "from": 3406,
+   "to": 3490
+  },
+  {
+   "s": 3516,
+   "e": 3563,
+   "words": [
+    {
+     "w": "Wait",
+     "s": 3516,
+     "e": 3523
+    },
+    {
+     "w": "for",
+     "s": 3523,
+     "e": 3526
+    },
+    {
+     "w": "the",
+     "s": 3526,
+     "e": 3529
+    },
+    {
+     "w": "app",
+     "s": 3529,
+     "e": 3538
+    },
+    {
+     "w": "to",
+     "s": 3542,
+     "e": 3545
+    },
+    {
+     "w": "confirm",
+     "s": 3545,
+     "e": 3559
+    },
+    {
+     "w": "that",
+     "s": 3559,
+     "e": 3563
+    }
+   ],
+   "from": 3513,
+   "to": 3563
+  },
+  {
+   "s": 3564,
+   "e": 3623,
+   "words": [
+    {
+     "w": "your",
+     "s": 3564,
+     "e": 3569
+    },
+    {
+     "w": "SOS",
+     "s": 3572,
+     "e": 3596
+    },
+    {
+     "w": "has",
+     "s": 3596,
+     "e": 3601
+    },
+    {
+     "w": "been",
+     "s": 3601,
+     "e": 3604
+    },
+    {
+     "w": "initiated.",
+     "s": 3604,
+     "e": 3623
+    }
+   ],
+   "from": 3561,
+   "to": 3631
+  },
+  {
+   "s": 3665,
+   "e": 3734,
+   "words": [
+    {
+     "w": "The",
+     "s": 3665,
+     "e": 3667
+    },
+    {
+     "w": "active",
+     "s": 3667,
+     "e": 3677
+    },
+    {
+     "w": "rule",
+     "s": 3677,
+     "e": 3686
+    },
+    {
+     "w": "checks",
+     "s": 3686,
+     "e": 3694
+    },
+    {
+     "w": "the",
+     "s": 3695,
+     "e": 3697
+    },
+    {
+     "w": "device",
+     "s": 3697,
+     "e": 3712
+    },
+    {
+     "w": "and",
+     "s": 3713,
+     "e": 3718
+    },
+    {
+     "w": "the",
+     "s": 3719,
+     "e": 3720
+    },
+    {
+     "w": "event.",
+     "s": 3720,
+     "e": 3734
+    }
+   ],
+   "from": 3662,
+   "to": 3742
+  },
+  {
+   "s": 3759,
+   "e": 3870,
+   "words": [
+    {
+     "w": "This",
+     "s": 3759,
+     "e": 3765
+    },
+    {
+     "w": "SOS",
+     "s": 3767,
+     "e": 3791
+    },
+    {
+     "w": "matches,",
+     "s": 3792,
+     "e": 3808
+    },
+    {
+     "w": "so",
+     "s": 3816,
+     "e": 3825
+    },
+    {
+     "w": "360° Plus",
+     "s": 3827,
+     "e": 3855
+    },
+    {
+     "w": "creates",
+     "s": 3859,
+     "e": 3870
+    }
+   ],
+   "from": 3756,
+   "to": 3869
+  },
+  {
+   "s": 3870,
+   "e": 3928,
+   "words": [
+    {
+     "w": "the",
+     "s": 3870,
+     "e": 3872
+    },
+    {
+     "w": "Action",
+     "s": 3873,
+     "e": 3883
+    },
+    {
+     "w": "Alert",
+     "s": 3883,
+     "e": 3890
+    },
+    {
+     "w": "selected",
+     "s": 3891,
+     "e": 3904
+    },
+    {
+     "w": "in",
+     "s": 3904,
+     "e": 3909
+    },
+    {
+     "w": "Step",
+     "s": 3909,
+     "e": 3918
+    },
+    {
+     "w": "three.",
+     "s": 3918,
+     "e": 3928
+    }
+   ],
+   "from": 3867,
+   "to": 3936
+  },
+  {
+   "s": 3952,
+   "e": 4018,
+   "words": [
+    {
+     "w": "Kelly",
+     "s": 3952,
+     "e": 3960
+    },
+    {
+     "w": "receives",
+     "s": 3960,
+     "e": 3972
+    },
+    {
+     "w": "the",
+     "s": 3973,
+     "e": 3975
+    },
+    {
+     "w": "notification",
+     "s": 3975,
+     "e": 3997
+    },
+    {
+     "w": "in",
+     "s": 3998,
+     "e": 4001
+    },
+    {
+     "w": "Activity.",
+     "s": 4001,
+     "e": 4018
+    }
+   ],
+   "from": 3949,
+   "to": 4026
+  },
+  {
+   "s": 4054,
+   "e": 4106,
+   "words": [
+    {
+     "w": "Open",
+     "s": 4054,
+     "e": 4062
+    },
+    {
+     "w": "Kelly’s",
+     "s": 4063,
+     "e": 4072
+    },
+    {
+     "w": "Activity",
+     "s": 4072,
+     "e": 4088
+    },
+    {
+     "w": "and",
+     "s": 4097,
+     "e": 4102
+    },
+    {
+     "w": "look",
+     "s": 4102,
+     "e": 4106
+    }
+   ],
+   "from": 4051,
+   "to": 4105
+  },
+  {
+   "s": 4106,
+   "e": 4171,
+   "words": [
+    {
+     "w": "for",
+     "s": 4106,
+     "e": 4109
+    },
+    {
+     "w": "the",
+     "s": 4110,
+     "e": 4112
+    },
+    {
+     "w": "new",
+     "s": 4112,
+     "e": 4121
+    },
+    {
+     "w": "SOS",
+     "s": 4121,
+     "e": 4148
+    },
+    {
+     "w": "Action",
+     "s": 4150,
+     "e": 4160
+    },
+    {
+     "w": "Alert.",
+     "s": 4160,
+     "e": 4171
+    }
+   ],
+   "from": 4103,
+   "to": 4179
+  },
+  {
+   "s": 4197,
+   "e": 4232,
+   "words": [
+    {
+     "w": "The",
+     "s": 4197,
+     "e": 4198
+    },
+    {
+     "w": "notification",
+     "s": 4198,
+     "e": 4221
+    },
+    {
+     "w": "names",
+     "s": 4222,
+     "e": 4230
+    },
+    {
+     "w": "the",
+     "s": 4230,
+     "e": 4232
+    }
+   ],
+   "from": 4194,
+   "to": 4231
+  },
+  {
+   "s": 4232,
+   "e": 4277,
+   "words": [
+    {
+     "w": "device",
+     "s": 4232,
+     "e": 4245
+    },
+    {
+     "w": "that",
+     "s": 4246,
+     "e": 4251
+    },
+    {
+     "w": "triggered",
+     "s": 4251,
+     "e": 4262
+    },
+    {
+     "w": "the",
+     "s": 4262,
+     "e": 4264
+    },
+    {
+     "w": "rule.",
+     "s": 4264,
+     "e": 4277
+    }
+   ],
+   "from": 4229,
+   "to": 4285
+  },
+  {
+   "s": 4301,
+   "e": 4377,
+   "words": [
+    {
+     "w": "Next,",
+     "s": 4301,
+     "e": 4314
+    },
+    {
+     "w": "check",
+     "s": 4319,
+     "e": 4325
+    },
+    {
+     "w": "the",
+     "s": 4325,
+     "e": 4327
+    },
+    {
+     "w": "email",
+     "s": 4327,
+     "e": 4342
+    },
+    {
+     "w": "and",
+     "s": 4342,
+     "e": 4347
+    },
+    {
+     "w": "text",
+     "s": 4349,
+     "e": 4358
+    },
+    {
+     "w": "sent",
+     "s": 4358,
+     "e": 4362
+    },
+    {
+     "w": "to",
+     "s": 4363,
+     "e": 4364
+    },
+    {
+     "w": "Kelly.",
+     "s": 4365,
+     "e": 4377
+    }
+   ],
+   "from": 4298,
+   "to": 4385
+  },
+  {
+   "s": 4411,
+   "e": 4460,
+   "words": [
+    {
+     "w": "In",
+     "s": 4411,
+     "e": 4414
+    },
+    {
+     "w": "Outlook,",
+     "s": 4415,
+     "e": 4427
+    },
+    {
+     "w": "look",
+     "s": 4438,
+     "e": 4443
+    },
+    {
+     "w": "for",
+     "s": 4443,
+     "e": 4446
+    },
+    {
+     "w": "the",
+     "s": 4446,
+     "e": 4449
+    },
+    {
+     "w": "same",
+     "s": 4449,
+     "e": 4460
+    }
+   ],
+   "from": 4408,
+   "to": 4461
+  },
+  {
+   "s": 4462,
+   "e": 4518,
+   "words": [
+    {
+     "w": "alert",
+     "s": 4462,
+     "e": 4470
+    },
+    {
+     "w": "subject",
+     "s": 4470,
+     "e": 4485
+    },
+    {
+     "w": "and",
+     "s": 4488,
+     "e": 4494
+    },
+    {
+     "w": "device",
+     "s": 4495,
+     "e": 4506
+    },
+    {
+     "w": "name.",
+     "s": 4506,
+     "e": 4518
+    }
+   ],
+   "from": 4459,
+   "to": 4526
+  },
+  {
+   "s": 4544,
+   "e": 4624,
+   "words": [
+    {
+     "w": "The",
+     "s": 4544,
+     "e": 4546
+    },
+    {
+     "w": "email",
+     "s": 4548,
+     "e": 4560
+    },
+    {
+     "w": "includes",
+     "s": 4560,
+     "e": 4572
+    },
+    {
+     "w": "an",
+     "s": 4573,
+     "e": 4577
+    },
+    {
+     "w": "Open",
+     "s": 4579,
+     "e": 4588
+    },
+    {
+     "w": "360° Plus",
+     "s": 4588,
+     "e": 4613
+    },
+    {
+     "w": "button.",
+     "s": 4613,
+     "e": 4624
+    }
+   ],
+   "from": 4541,
+   "to": 4632
+  },
+  {
+   "s": 4658,
+   "e": 4753,
+   "words": [
+    {
+     "w": "In",
+     "s": 4658,
+     "e": 4660
+    },
+    {
+     "w": "the",
+     "s": 4660,
+     "e": 4663
+    },
+    {
+     "w": "text",
+     "s": 4663,
+     "e": 4672
+    },
+    {
+     "w": "messages,",
+     "s": 4672,
+     "e": 4690
+    },
+    {
+     "w": "look",
+     "s": 4700,
+     "e": 4704
+    },
+    {
+     "w": "for",
+     "s": 4704,
+     "e": 4707
+    },
+    {
+     "w": "the",
+     "s": 4708,
+     "e": 4709
+    },
+    {
+     "w": "alert,",
+     "s": 4709,
+     "e": 4722
+    },
+    {
+     "w": "the",
+     "s": 4730,
+     "e": 4733
+    },
+    {
+     "w": "Live",
+     "s": 4733,
+     "e": 4743
+    },
+    {
+     "w": "Link,",
+     "s": 4744,
+     "e": 4753
+    }
+   ],
+   "from": 4655,
+   "to": 4760
+  },
+  {
+   "s": 4761,
+   "e": 4840,
+   "words": [
+    {
+     "w": "the",
+     "s": 4761,
+     "e": 4763
+    },
+    {
+     "w": "reported",
+     "s": 4764,
+     "e": 4775
+    },
+    {
+     "w": "location,",
+     "s": 4776,
+     "e": 4794
+    },
+    {
+     "w": "and",
+     "s": 4796,
+     "e": 4802
+    },
+    {
+     "w": "the",
+     "s": 4805,
+     "e": 4807
+    },
+    {
+     "w": "Additional",
+     "s": 4808,
+     "e": 4820
+    },
+    {
+     "w": "Info",
+     "s": 4820,
+     "e": 4828
+    },
+    {
+     "w": "link.",
+     "s": 4828,
+     "e": 4840
+    }
+   ],
+   "from": 4758,
+   "to": 4848
+  },
+  {
+   "s": 4867,
+   "e": 4921,
+   "words": [
+    {
+     "w": "You",
+     "s": 4867,
+     "e": 4870
+    },
+    {
+     "w": "can",
+     "s": 4870,
+     "e": 4874
+    },
+    {
+     "w": "now",
+     "s": 4874,
+     "e": 4879
+    },
+    {
+     "w": "trace",
+     "s": 4880,
+     "e": 4890
+    },
+    {
+     "w": "the",
+     "s": 4890,
+     "e": 4892
+    },
+    {
+     "w": "SOS",
+     "s": 4892,
+     "e": 4915
+    },
+    {
+     "w": "from",
+     "s": 4916,
+     "e": 4919
+    },
+    {
+     "w": "the",
+     "s": 4919,
+     "e": 4921
+    }
+   ],
+   "from": 4864,
+   "to": 4920
+  },
+  {
+   "s": 4921,
+   "e": 4995,
+   "words": [
+    {
+     "w": "phone",
+     "s": 4921,
+     "e": 4930
+    },
+    {
+     "w": "to",
+     "s": 4931,
+     "e": 4933
+    },
+    {
+     "w": "Activity,",
+     "s": 4933,
+     "e": 4949
+    },
+    {
+     "w": "email,",
+     "s": 4957,
+     "e": 4970
+    },
+    {
+     "w": "and",
+     "s": 4976,
+     "e": 4981
+    },
+    {
+     "w": "text.",
+     "s": 4981,
+     "e": 4995
+    }
+   ],
+   "from": 4918,
+   "to": 5003
+  },
+  {
+   "s": 5042,
+   "e": 5066,
+   "words": [
+    {
+     "w": "Rule",
+     "s": 5042,
+     "e": 5051
+    },
+    {
+     "w": "active.",
+     "s": 5051,
+     "e": 5066
+    }
+   ],
+   "from": 5039,
+   "to": 5075
+  },
+  {
+   "s": 5076,
+   "e": 5102,
+   "words": [
+    {
+     "w": "Alert",
+     "s": 5076,
+     "e": 5086
+    },
+    {
+     "w": "received.",
+     "s": 5086,
+     "e": 5102
+    }
+   ],
+   "from": 5073,
+   "to": 5110
+  }
+ ]
+}
