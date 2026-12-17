@@ -6,3 +6,6 @@ Trạng thái: v20 (gộp Trigger Reference vào cùng video, sửa thẻ chồn
 - Đã kiểm: decode đầy đủ OK; ebur128 −17.7 LUFS, peak −2.6, LRA 3.2; 9 điểm đồng bộ giọng (năng lượng mở đầu cue cao gấp 2–4 lần trước cue); 9 khung lấy từ MP4 đã xem; ~30 khung still từng cảnh đã xem.
 - CHƯA kiểm: nghe âm thanh (không nghe được), xem liền mạch cả clip, độ mượt chuyển động con trỏ.
 - Việc tiếp: Vu phản hồi; nếu muốn, làm `sos-triggers` (9 trigger, bản đồ tự vẽ Geofence/Proximity/Route).
+
+**2026-12-17 · v21**. Replaced the hand-drawn 360 Plus logo in the web header, email and end card with the supplied PlusLogo. Adjusted the email padding for the asset. The v20 original remains intact. AAC stream and English SRT hashes match v20. Delivered Reports/360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Final_v21 with MP4, .en.srt and JPG.
+- 108 stills, 11 encoded samples, native-size checks of all three logo placements. 7,234 frames decoded without errors. 241.133 s, 1080p 30 fps H.264 TV BT.709, AAC 48 kHz. −17.5 LUFS, 3.2 LU LRA and peak −2.3 dBFS. 47/47 cues aligned and 90 caption chunks matched. No listening or continuous playback review.

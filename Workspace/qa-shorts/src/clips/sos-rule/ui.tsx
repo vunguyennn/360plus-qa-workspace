@@ -1,3 +1,4 @@
+import { PlusLogo as Logo } from '../../kit/PlusLogo';
 import React from 'react';
 import { loadFont } from '@remotion/google-fonts/Roboto';
 
@@ -84,14 +85,7 @@ export const sideItemY = (mode: 'project' | 'manage', name: string) => {
   return 0;
 };
 
-export const Logo: React.FC<{ s?: number }> = ({ s = 26 }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: roboto }}>
-    <div style={{ width: s * 1.3, height: s * 0.9, borderRadius: s, background: '#1f3fb8', position: 'relative' }}>
-      <div style={{ position: 'absolute', left: s * 0.28, top: s * 0.22, width: s * 0.74, height: s * 0.46, borderRadius: s, border: '3px solid #fff', borderRightColor: 'transparent' }} />
-    </div>
-    <div style={{ fontSize: s, color: C.ink, letterSpacing: '-0.02em' }}><b style={{ fontWeight: 500 }}>360°</b> Plus</div>
-  </div>
-);
+export { Logo };
 
 export const Avatar: React.FC<{ s?: number; letter?: string }> = ({ s = 34, letter = 'K' }) => (
   <div style={{ width: s, height: s, borderRadius: '50%', background: '#2452d7', color: '#fff', fontWeight: 500, fontSize: s * 0.5, display: 'grid', placeItems: 'center', flexShrink: 0 }}>{letter}</div>
@@ -459,8 +453,8 @@ export const EmailCard: React.FC<{ w?: number; hotSubject?: number; hotDevice?: 
       <div style={{ fontSize: 25, fontWeight: 500, padding: '2px 8px', borderRadius: 6, boxShadow: hotSubject ? `0 0 0 3px rgba(36,82,215,${hotSubject})` : 'none', background: hotSubject ? '#f1f6ff' : 'transparent' }}>SOS Action Alert</div>
     </div>
     <div style={{ padding: '10px 36px 0', display: 'flex', alignItems: 'center', gap: 12, fontSize: 15, color: C.gray }}><Avatar s={34} letter="3" />360° Aware<span style={{ marginLeft: 'auto' }}>To: Kelly</span></div>
-    <div style={{ textAlign: 'center', padding: '24px 0 36px' }}>
-      <Logo s={24} />
+    <div style={{ textAlign: 'center', padding: '14px 0 30px' }}>
+      <div style={{display:'flex',justifyContent:'center'}}><Logo s={24} /></div>
       <div style={{ margin: '26px auto 0', width: 88, height: 88, borderRadius: '50%', background: '#ee4b3f', color: '#fff', fontSize: 28, fontWeight: 700, display: 'grid', placeItems: 'center' }}>SOS</div>
       <div style={{ fontSize: 30, fontWeight: 700, marginTop: 18 }}>SOS Action Alert</div>
       <div style={{ fontSize: 20, marginTop: 16, display: 'inline-block', padding: '3px 10px', borderRadius: 6, background: hotDevice ? '#f1f6ff' : 'transparent', boxShadow: hotDevice ? `0 0 0 3px rgba(36,82,215,${hotDevice})` : 'none' }}>SOS action alert has been triggered from Kelly’s Smartphone.</div>
