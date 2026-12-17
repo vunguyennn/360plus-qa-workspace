@@ -17,11 +17,11 @@ module = importlib.util.spec_from_file_location("rules_preview", Path(__file__).
 base = importlib.util.module_from_spec(module)
 module.loader.exec_module(base)
 SOURCE = base.OUT
-OUT = base.PROJECT / "out/sos-refined-v13"
-MAP_REFERENCE = OUT / "prototype-live-map-2d.png"
+OUT = base.PROJECT / "out/sos-refined-v14"
+MAP_REFERENCE = OUT.parent / "sos-refined-v13/prototype-live-map-2d.png"
 MOBILE_REFERENCE = (Path.home()/"Downloads/360Plus_References/SOS Action Alert Prototype"
                     /"12 - 360 Plus Mobile SOS Screen Recording.mp4")
-NAME = "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Final_v13"
+NAME = "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Final_v14"
 VIDEO = base.REPORTS / (NAME + ".mp4")
 FPS = base.FPS
 FINAL_HOLD = 72
@@ -39,14 +39,15 @@ DETAILS = {
     "15-1": ((718, 388, 1202, 450), "Email Address"),
     "15-2": ((222, 388, 706, 450), "Mobile Number"),
     "15-3": ((231, 505, 812, 550), "Recipients"),
-    "16-1": ((540, 479, 871, 530), "Rule status"),
-    "19-1": ((1303, 370, 1696, 473), "SOS Action Alert"),
+    "16-1": ((567, 448, 951, 492), "Rule status"),
 }
 
 # Each emphasis is anchored in the original v11 plate, then projected through
 # the same crop and scale as the visible UI. Only controls being operated get a pointer.
 # Times follow spoken words, in seconds on the edited timeline.
 UI_BEATS = {
+    "00-1": ((2.68,4.41,(567,448,950,490),"look"),),
+    "00-2": ((5.32,7.70,(1413,357,1704,421),"look"),),
     "01-0": ((8.58,9.43,(211,703,269,760),"look"), (9.62,11.84,(651,485,819,522),"click")),
     "01-1": ((13.92,14.93,(280,766,367,790),"look"), (15.16,16.37,(283,814,369,839),"click")),
     "01-2": ((16.84,18.38,(1610,356,1665,417),"click"),),
@@ -66,10 +67,13 @@ UI_BEATS = {
     "15-3": ((75.06,77.52,(232,504,812,551),"look"),),
     "16-0": ((82.38,83.80,(232,504,812,551),"look"), (84.49,86.31,(1550,701,1698,743),"click"),
              (88.59,91.4,(1368,700,1541,746),"look")),
-    "16-1": ((86.61,88.22,(760,482,873,525),"look"),),
+    "16-1": ((86.61,88.22,(832,453,950,487),"look"),),
+    "18-0": ((105.57,107.25,(567,447,952,490),"look"),
+             (107.94,111.35,(1179,452,1422,486),"look")),
+    "18-1": ((114.03,116.18,(1413,357,1704,421),"look"),),
     "19-0": ((116.70,117.77,(1549,230,1587,266),"click"),),
-    "19-1": ((118.13,120.43,(1307,369,1696,473),"look"),
-             (120.88,123.4,(1380,425,1599,453),"look")),
+    "19-1": ((118.13,120.43,(1413,357,1704,421),"look"),
+             (120.88,123.4,(1454,389,1661,418),"look")),
     "20-0": ((127.03,130.41,(517,370,966,495),"look"),
              (130.91,133.53,(554,555,910,633),"look")),
     "21-0": ((134.13,135.71,(287,323,1179,405),"look"),
@@ -261,7 +265,7 @@ def mobile_plate(state):
         d.rounded_rectangle((9,65+rise,351,109+rise),radius=22,fill="white")
         d.ellipse((24,79+rise,34,89+rise),outline=base.INK,width=2)
         d.line((33,88+rise,39,94+rise),fill=base.INK,width=2)
-        base.label(d,(50,78+rise),"New York, NY",16,base.INK)
+        base.label(d,(50,78+rise),"Search by place or address",16,base.MUTED)
         for box in ((312,122+rise,353,164+rise),(312,167+rise,352,206+rise)):
             phone_cutout(phone_frame,source,box,20)
         d.rectangle((0,653,359,702),fill="#e9e6df")
@@ -287,23 +291,41 @@ def phone(image, state, x, y, width):
 
 
 def badge(image, symbol, x, y, size, palette, active=True):
-    """Draw a raised gradient face with a white glyph."""
-    light, dark = palette if active else ("#a1afc8","#697d9d")
-    shade=Image.new("RGBA",(size+34,size+38))
-    ImageDraw.Draw(shade).ellipse((14,17,size+20,size+25),fill=(*rgb(dark),83))
-    shade=shade.filter(ImageFilter.GaussianBlur(8))
-    image.paste(shade,(x-size//2-17,y-size//2-13),shade)
-    tile=Image.new("RGB",(size,size))
-    draw=ImageDraw.Draw(tile)
-    for row in range(size):
-        blend=row/(size-1)
-        draw.line((0,row,size,row),fill=tuple(round(a+(b-a)*blend) for a,b in zip(rgb(light),rgb(dark))))
-    draw.ellipse((1,1,size-2,size-2),outline=light,width=2)
-    draw.arc((6,5,size-7,size-8),208,316,fill="#ffffff",width=2)
-    base.icon(draw,symbol,size//2,size//2+1,round(size*.52),"white")
-    mask=Image.new("L",(size,size))
-    ImageDraw.Draw(mask).ellipse((0,0,size-1,size-1),fill=255)
-    image.paste(tile,(x-size//2,y-size//2),mask)
+    """Flat cartoon artwork with a consistent outline weight and simple color fills."""
+    color,ink=palette if active else ("#a2aec5","#5a6e8b")
+    tint=tuple(round(.19*c+.81*255) for c in rgb(color))
+    icon=Image.new("RGBA",(100,100))
+    d=ImageDraw.Draw(icon)
+    d.rounded_rectangle((3,3,96,96),radius=28,fill=tint,outline=ink,width=4)
+    if symbol=="alert":
+        d.polygon(((50,23),(77,70),(23,70)),fill=color,outline=ink,width=4)
+        d.rounded_rectangle((47,39,53,56),radius=3,fill=ink)
+        d.ellipse((47,60,53,66),fill=ink)
+    elif symbol in ("list","note"):
+        d.rounded_rectangle((29,22,71,77),radius=8,fill="white",outline=ink,width=4)
+        d.rounded_rectangle((40,18,60,29),radius=5,fill=color,outline=ink,width=3)
+        for yy in (41,52,63):
+            d.ellipse((36,yy-2,41,yy+3),fill=color,outline=ink,width=1)
+            d.line((46,yy,63,yy),fill=ink,width=3)
+    elif symbol=="check":
+        d.ellipse((24,24,76,76),fill=color,outline=ink,width=4)
+        d.line(((35,51),(45,62),(65,40)),fill=ink,width=6,joint="curve")
+    elif symbol=="phone":
+        d.rounded_rectangle((34,19,66,80),radius=7,fill=color,outline=ink,width=4)
+        d.rounded_rectangle((39,27,61,69),radius=2,fill="white")
+        d.ellipse((47,73,53,77),fill=ink)
+    elif symbol=="mail":
+        d.rounded_rectangle((22,30,78,70),radius=7,fill="white",outline=ink,width=4)
+        d.polygon(((25,34),(50,55),(75,34)),fill=color)
+        d.line(((25,34),(50,55),(75,34)),fill=ink,width=4,joint="curve")
+    else:
+        d.rounded_rectangle((22,27,78,65),radius=10,fill=color,outline=ink,width=4)
+        d.polygon(((34,63),(35,75),(48,65)),fill=color)
+        d.line(((33,64),(35,75),(49,65)),fill=ink,width=4,joint="curve")
+        for x0 in (39,50,61):
+            d.ellipse((x0-2,44,x0+2,48),fill=ink)
+    icon=icon.resize((size,size),Image.Resampling.LANCZOS)
+    image.paste(icon,(x-size//2,y-size//2),icon)
 
 
 def ribbon(image, labels, selected, y=800):
@@ -381,7 +403,7 @@ def demo_overview(original):
     base.box(d,(945,687,1266,722),"white",7)
     d.ellipse((957,697,966,706),outline=base.INK,width=2)
     d.line((965,705,970,710),fill=base.INK,width=2)
-    base.label(d,(980,694),"new york",16,base.INK)
+    base.label(d,(980,694),"Search by address or lat/lon",16,base.MUTED)
     d.line((1244,697,1254,707),fill=base.INK,width=2)
     d.line((1254,697,1244,707),fill=base.INK,width=2)
     base.box(d,(1234,747,1266,819),"white",7)
@@ -414,21 +436,122 @@ def demo_overview(original):
         base.label(d,(x+9,806),("Kelly’s Smartphone","Jordan’s Smartphone")[i],13,"white")
     return overview
 
-def populate_grid(original, index, stage):
-    """Complete the visible demo grid columns without changing the demonstrated Rule state."""
+def populate_projects(original):
     image=original.copy()
     d=ImageDraw.Draw(image)
-    if index==1 and stage==0:
-        for n,date in enumerate(("2027-06-30","2027-03-31","2027-01-31")):
-            base.label(d,(1383,495+n*62),date,15,base.MUTED)
-    else:
-        for n in range(5):
-            y=493+n*62
-            base.label(d,(948,y),"—",17,base.MUTED)
-            base.label(d,(1162,y),f"Dec {17-n}, 2026",16,base.MUTED)
-            if (index,stage)!=(19,1):
-                base.label(d,(1527,y),"Smartphone" if n<4 else "—",16,base.MUTED)
+    for n,date in enumerate(("2027-06-30","2027-03-31","2027-01-31")):
+        base.label(d,(1383,495+n*62),date,15,base.MUTED)
     return image
+
+
+@lru_cache(maxsize=None)
+def rules_plate(active, drawer=False, bell=False):
+    """Prototype Rules table and its Activity drawer, with fictional project records."""
+    image=read_plate("19-0-toolbar" if drawer or bell else "01-2-toolbar").copy()
+    d=ImageDraw.Draw(image)
+    d.rectangle((492,350,1713,841),fill="#f0f4f6")
+    base.box(d,(501,355,1706,834),"white",12,"#e3e9ef")
+    d.ellipse((522,384,536,398),outline="#46546a",width=2)
+    d.line((534,396,542,404),fill="#46546a",width=2)
+    base.label(d,(552,379),"Search by rule name",19,"#768393")
+    d.ellipse((1612,359,1663,414),fill="#2858db")
+    d.line((1626,386,1649,386),fill="white",width=2)
+    d.line((1637,375,1637,397),fill="white",width=2)
+
+    d.line((502,415,1704,415),fill="#e5eaf0")
+    for x,title in ((572,"Rule Name"),(839,"Status"),(971,"Alert Forward"),
+                    (1093,"Created"),(1188,"Trigger"),(1313,"Device Type"),(1512,"Device Model")):
+        base.label(d,(x,425),title,15,"#526176",True)
+    d.line(((1151,431),(1151,440),(1147,437),(1151,441),(1155,437)),fill="#41516b",width=2)
+    for x in (1674,1680,1686):
+        d.rectangle((x,426,x+3,438),fill="#334257")
+    d.rectangle((524,427,538,441),outline="#677687",width=1)
+
+    examples=(
+        ("Downtown intake note","2026-12-15","Note Submitted","","",False),
+        ("Vehicle tracker","2026-12-14","Device Specific","Tracker","Demo Tracker",False),
+        ("City Hall boundary","2026-12-12","Geofence","Smartphone, Tracker","Demo Phone",False),
+        ("Shift device events","2026-12-11","Device Specific","Smartphone","Demo Phone",False),
+        ("Site photo check","2026-12-10","Collect","Smartphone","Demo Phone",False),
+        ("Morning check-in","2026-12-09","Check-in","Smartphone, Smartwatch","Demo Watch",False),
+        ("Weather advisory","2026-12-08","FEMA IPAWS","","",False),
+        ("Station approach","2026-12-07","Proximity","Smartphone, Tracker","Demo Tracker",True),
+        ("Downtown route","2026-12-06","Route","Smartphone","Demo Phone",False),
+    )
+    rows=(("SOS","2026-12-17","SOS","Smartphone","Demo Phone",False),*examples[:8]) if active else examples
+    for i,(name,created,trigger,device,model,forward) in enumerate(rows):
+        y=448+i*38
+        d.line((503,y,1704,y),fill="#e6ebef")
+        d.rectangle((524,y+12,538,y+26),outline="#6e7b8b",width=1)
+        base.label(d,(572,y+10),name,16,base.INK,name=="SOS")
+        is_active=active and i==0
+        base.box(d,(835,y+7,947,y+31),"#188a4a" if is_active else "#ffc34a",8)
+        base.label(d,(891,y+19),"Active" if is_active else "Inactive",14,
+                   "white" if is_active else "#542d00",True,"mm")
+        if forward:
+            d.ellipse((978,y+11,995,y+28),fill="#7d8fa5")
+            d.line(((982,y+20),(985,y+23),(991,y+15)),fill="white",width=2)
+        base.label(d,(1093,y+11),created,14,base.INK)
+        base.label(d,(1188,y+10),trigger,15,base.INK)
+        base.label(d,(1313,y+11),device,14,base.INK)
+        base.label(d,(1512,y+11),model,14,base.INK)
+        for x in (1676,1681,1686):
+            d.ellipse((x,y+18,x+2,y+20),fill="#314157")
+    d.line((504,790,1704,790),fill="#e5eaf0")
+    base.label(d,(1322,805),"Items per page:",13,base.MUTED)
+    base.box(d,(1412,797,1469,824),"white",4,"#dbe2eb")
+    base.label(d,(1423,803),"25",14,base.INK)
+    d.line(((1450,809),(1454,813),(1458,809)),fill="#516077",width=2)
+    base.label(d,(1491,805),"1–10 of 10" if active else "1–9 of 9",13,base.MUTED)
+    if active:
+        base.box(d,(1705,449,1709,650),"#b6c0cb",2)
+    for x,direction in ((1590,-1),(1615,-1),(1660,1),(1684,1)):
+        d.line(((x-3*direction,805),(x+2*direction,811),(x-3*direction,817)),fill="#a1adbd",width=2)
+    if drawer:
+        activity_drawer(image)
+    return image
+
+
+def activity_drawer(image):
+    d=ImageDraw.Draw(image)
+    d.rectangle((1401,310,1406,839),fill="#e3e9ee")
+    base.box(d,(1407,310,1714,841),"white",9,"#e0e7ef")
+    base.label(d,(1420,320),"Activity",26,base.INK,True)
+    d.rectangle((1613,327,1627,338),outline="#465369",width=2)
+    d.line(((1613,327),(1620,333),(1627,327)),fill="#465369",width=2)
+    d.rectangle((1644,327,1655,338),fill="#465369")
+    d.line((1680,327,1692,339),fill="#465369",width=2)
+    d.line((1692,327,1680,339),fill="#465369",width=2)
+    rows=(
+        ("SOS Action Alert","SOS alert triggered from","Kelly’s Smartphone","10:24 AM","sos"),
+        ("Download available","Demo_Project_Export.zip","","9:40 AM","download"),
+        ("Canceled Broadcast","Downtown safety drill","","Yesterday","warning"),
+        ("Respond to Broadcast","City Hall status check","","Yesterday","warning"),
+        ("Respond to Broadcast","Field office roll call","","Monday","warning"),
+        ("Respond to Broadcast","Downtown readiness check","","Monday","warning"),
+        ("Updated Broadcast","Project weather advisory","","Monday","warning"),
+    )
+    for i,(title,line,detail,when,symbol) in enumerate(rows):
+        y=357+i*66
+        color={"sos":"#df443e","download":"#167adc","warning":"#e8a21c"}[symbol]
+        if symbol=="sos":
+            d.ellipse((1414,y+28,1420,y+34),fill="#2452d9")
+        d.ellipse((1426,y+14,1460,y+48),fill=color)
+        if symbol=="sos":
+            base.label(d,(1443,y+31),"SOS",12,"white",True,"mm")
+        elif symbol=="download":
+            d.line((1443,y+22,1443,y+36),fill="white",width=2)
+            d.line(((1438,y+32),(1443,y+37),(1448,y+32)),fill="white",width=2)
+        else:
+            d.polygon(((1443,y+20),(1453,y+39),(1433,y+39)),outline="white",width=2)
+            d.line((1443,y+26,1443,y+32),fill="white",width=2)
+            d.point((1443,y+35),fill="white")
+        base.label(d,(1470,y+7),title,16,base.INK,True)
+        base.label(d,(1699,y+9),when,11,base.MUTED,False,"ra")
+        base.label(d,(1470,y+27),line,13,base.MUTED)
+        if detail:
+            base.label(d,(1470,y+44),detail,13,base.MUTED)
+    base.box(d,(1706,361,1710,514),"#b8c2cd",2)
 
 
 def compose(stem, mode, time):
@@ -438,8 +561,12 @@ def compose(stem, mode, time):
     original = read_plate(stem)
     if (index,stage)==(1,1):
         original=demo_overview(original)
-    elif (index==1 and stage in (0,2)) or index==19 or (index,stage)==(16,1):
-        original=populate_grid(original,index,stage)
+    elif (index,stage)==(1,0):
+        original=populate_projects(original)
+    elif (index,stage)==(1,2):
+        original=rules_plate(False)
+    elif index==19 or (index,stage)==(16,1):
+        original=rules_plate(True,drawer=index==19 and stage==1,bell=index==19)
     section = "reference" if mode=="reference" else "event" if index==17 or (index==0 and stage==0) else "delivery" if index>=18 or index==-1 else "setup"
     image = background(section).copy()
     accent,tint,_ = COLORS[section]
@@ -448,19 +575,21 @@ def compose(stem, mode, time):
 
     if index == 0:
         header(image,"Set Up a Rule, Receive an Alert",section)
-        pane = read_plate("18-1-toolbar" if stage==2 else "18-0-toolbar").crop((885,350,1737,698))
-        card(image,pane,(172,289),1138)
+        rect=(205,229,1715,843)
+        pane=rules_plate(True,drawer=stage==2,bell=stage==2).crop(rect)
+        layout=(rect,card(image,pane,(147,217),1210))
         phone(image,0 if stage==0 else 5,1456,208,263)
         ribbon(image,("SOS sent","Active Rule matches","Kelly receives the alert"),stage,794)
     elif index == -1:
         channel=("Activity","Email","SMS").index({"end-activity":"Activity","end-email":"Email","end-sms":"SMS"}[name])
         header(image,"Rule active. Alert received.","delivery",2)
-        items=(("Activity","19-1-toolbar",(1301,313,1702,511)),
-               ("Email","20-0",(514,364,955,630)),("SMS","21-0",(288,316,1178,744)))
-        for i,(label,key,rect) in enumerate(items):
+        items=(("Activity",rules_plate(True,drawer=True),(1409,314,1713,484)),
+               ("Email",read_plate("20-0"),(514,364,955,630)),
+               ("SMS",read_plate("21-0"),(288,316,1178,744)))
+        for i,(label,plate,rect) in enumerate(items):
             x=150+i*550
             base.label(d,(x,270),label,34,accent if i<=channel else base.MUTED,True)
-            crop=read_plate(key).crop(rect)
+            crop=plate.crop(rect)
             crop.thumbnail((500,290),Image.Resampling.LANCZOS)
             card(image,crop,(x,338),crop.width,accent if i==channel else "#cddeea")
         ribbon(image,("Activity","Email","SMS"),channel,800)
@@ -499,8 +628,6 @@ def compose(stem, mode, time):
                     route=((1111,731),(1212,651),(1330,625),(1401,505),(1518,479))
                     d.line(route,fill="white",width=14,joint="curve")
                     d.line(route,fill=accent,width=8,joint="curve")
-                base.box(d,(783,378,1017,428),"white",14)
-                base.label(d,(797,393),"New York City, NY",24,base.INK,True)
             else:
                 label_map = {
                     4: ("Kelly’s Smartphone","Check-in sent","phone"),
@@ -537,7 +664,9 @@ def compose(stem, mode, time):
             layout=((507,206,823,841),(346,217,672,872))
     elif index == 18:
         header(image,"From SOS to Kelly’s Activity","delivery",2)
-        card(image,original.crop((885,350,1737,698)),(168,278),1175)
+        rect=(205,229,1715,843)
+        plate=rules_plate(True,drawer=stage==1,bell=stage==1)
+        layout=(rect,card(image,plate.crop(rect),(147,217),1210))
         phone(image,5,1454,214,260)
         ribbon(image,("SOS sent","Active Rule matches","Kelly receives the alert"),1+stage,795)
     elif index in (20,21):
@@ -780,10 +909,6 @@ def emphasis(events, times, focus, panel, mode, color):
         raise ValueError(f"Focus {focus} falls outside panel {panel} at {begin}")
     if end-begin < .4:
         raise ValueError(f"Focus hold too short at {begin}")
-    dim=rf"\1c&H26345D&\1a&HCB&\bord0\shad0\fad(170,170)"
-    for bounds in ((left,top,right,y1),(left,y2,right,bottom),(left,y1,x1,y2),(x2,y1,right,y2)):
-        if bounds[0]<bounds[2] and bounds[1]<bounds[3]:
-            events.append((0,begin,end,rectangle(bounds,dim)))
     outline=rf"\1a&HFF&\3c&H{color}&\bord2.6\shad0\fad(140,180)"
     events.append((1,begin,end,rectangle(focus,outline)))
     if mode not in ("click","tap"):
@@ -862,7 +987,8 @@ def render(sample):
     total=reference_end+FINAL_HOLD
     playlist.append(("end-sms-toolbar","closing",reference_end,total))
     if sample:
-        names={"00-0-toolbar","13-0","14-0","16-0","17-0","18-1-toolbar","19-1-toolbar","end-sms-toolbar","07-0"}
+        names={"00-0-toolbar","00-2-toolbar","01-2-toolbar","16-1-toolbar","17-0",
+               "18-1-toolbar","19-1-toolbar","end-sms-toolbar","07-0"}
         for stem,mode,start,_ in playlist:
             if stem in names:
                 frame,_=compose(stem,mode,start/total)
