@@ -1,3 +1,4 @@
+import { RegisterV9Comp } from './clips/register-v9';
 import React from 'react';
 import { Composition, Sequence, AbsoluteFill } from 'remotion';
 import { W, H, FPS } from './theme';
@@ -62,6 +63,7 @@ export const Root: React.FC = () => (
     <WideMockComp />
     <SosRuleComp />
     <DeviceMoveV6Comp />
+    <RegisterV9Comp />
     <TrainingWidePreviewComp />
     <DeviceRegisterMobilePreviewComp />
     <DeviceRegisterMobileFullComp />

@@ -1,0 +1,130 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "Register a Smartphone",
+      "pre": 0.5,
+      "cues": [
+        {
+          "text": "Here’s how to register your smartphone with 360° Plus."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "install",
+      "title": "Install 360° Plus",
+      "cues": [
+        {
+          "text": "Install 360° Plus from Google Play on Android, or the App Store on iPhone."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "manage",
+      "title": "Open Devices",
+      "cues": [
+        {
+          "text": "In 360° Plus on the web, open Manage, then select Devices."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "add",
+      "title": "Add a Smartphone",
+      "cues": [
+        {
+          "text": "Click the plus button and choose Smartphone."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "details",
+      "title": "Enter Device Details",
+      "cues": [
+        {
+          "text": "Enter a Device Name and set App Name to 360° Plus Mobile."
+        },
+        {
+          "text": "Review the other fields, then click Next."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "access",
+      "title": "Choose Access",
+      "cues": [
+        {
+          "text": "On Access, choose a project or subsite, then click Save."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "find",
+      "title": "Find the New Device",
+      "cues": [
+        {
+          "text": "Find the device you just created in the Devices grid."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "code",
+      "title": "Locate the Invite Code",
+      "cues": [
+        {
+          "text": "On that device’s row, look for the Invite Code column."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "enter",
+      "title": "Enter the Invite Code",
+      "cues": [
+        {
+          "text": "Open the 360° Plus app and enter the Invite Code from the web."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "register",
+      "title": "Register the Phone",
+      "cues": [
+        {
+          "text": "Tap Register on your phone."
+        }
+      ],
+      "post": 1.4
+    },
+    {
+      "id": "verify",
+      "title": "Confirm Registration",
+      "cues": [
+        {
+          "text": "When Welcome appears, check Last Report for the device on the web."
+        }
+      ],
+      "post": 0.65
+    },
+    {
+      "id": "recap",
+      "title": "From Install to Registered",
+      "cues": [
+        {
+          "text": "Install the app, create the device, find its Invite Code, and register on your phone."
+        }
+      ],
+      "post": 3
+    }
+  ]
+}

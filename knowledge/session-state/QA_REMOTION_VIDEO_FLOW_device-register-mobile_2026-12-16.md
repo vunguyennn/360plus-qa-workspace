@@ -70,3 +70,7 @@ npx remotion render src/index.ts flow-device-register-mobile out/flow-device-reg
 - Vu approved v8 as final and selected it as the default style for later flow guides.
 - Updated the flow spec to mark final acceptance. The two playbooks capture the visual standard, prototype mapping, limits on reference data, rendering issues and verification checklist.
 - The accepted MP4, SRT and thumbnail remain under the Full_v8 filenames. No render was requested for this documentation update.
+
+**2026-12-17 · v9**. Vu requested the Device Move format for the existing registration flow. The v8 original remains available. The v9 composition register-v9 uses the new PlusLogo and 44 px Add button. The store image is replaced by two React cards. Details and Access have separate scenes. The demo code is DEMO123. The Register control and phone show the same registration state.
+- Delivered Reports/360Plus_QA_Device_Register_Mobile_Ava_Full_v9.mp4, .en.srt and .jpg. 12 scenes, 13 Ava cues, 19 caption chunks, 1722 frames at 30 fps (57.4 seconds). No timing fallback, voiced −19.5 to −19.3 dB.
+- Reviewed 51 stills, 8 follow-up stills and 11 encoded samples. Corrected the Smartphone menu target, the Register pointer and Last Report caption break. Full decode clean. H.264, 1080p TV BT.709, AAC 48 kHz. −17.9 LUFS, 2.9 LU range, peak −2.8 dBFS. 13/13 onset checks passed, 0 ms peak correlation lag. Only the two existing bcevent/Beats diagnostics remain. No listening or continuous playback review.
