@@ -48,4 +48,4 @@ Workflows (`/name`): qa-testcase-writer (agent equivalent) · preflight · prefl
 - Every Spec Pack and test suite covers Create/Read/Update/Delete with real Save cases, not Cancel-only.
 - Commit and push after each finished batch (stage only that batch's files; never force-push; never commit credentials).
 - Video (Remotion, 360 Plus QA clips): full end-to-end procedure in `knowledge\Video_Production_Playbook.md`; project `Workspace\qa-shorts`. Read it once before any video task.
-- Video flow guide ("làm video flow guide" + bullets from Vu): procedure in `knowledge\Video_Flow_Guide_Playbook.md` (spec in `Workspace\qa-shorts\flows\`, stop for storyboard approval, render only on "ok render"). Rule `.claude\rules\video-flow-guide.md`.
+- Video flow guide ("làm video flow guide" + bullets from Vu): procedure in `knowledge\Video_Flow_Guide_Playbook.md` (spec in `Workspace\qa-shorts\flows\`, stop for storyboard approval, render only on "ok render"). Rule `.claude\rules\video-flow-guide.md`. Method bridge to copy Claude's build 100%: `knowledge\Video_Build_Method_Bridge.md`.

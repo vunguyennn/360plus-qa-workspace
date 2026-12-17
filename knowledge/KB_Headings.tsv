@@ -1620,6 +1620,23 @@ knowledge/session-state/QA_REMOTION_VIDEO_2026-12-08.md	28	2026-12-08 · Chỉnh
 knowledge/session-state/QA_REMOTION_VIDEO_2026-12-08.md	36	2026-12-09 · Shorts dọc theo style prompt (clip 1 test case xong bản nháp, clip 2 training làm sau)
 knowledge/session-state/QA_REMOTION_VIDEO_2026-12-16.md	1	Training wide preview — 2026-12-16
 knowledge/session-state/QA_REMOTION_VIDEO_BCEVENT_2026-12-16.md	1	Broadcast Event wide mockup — 2026-12-16
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	1	QA Remotion Video Flow — device-register-mobile — 2026-12-16
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	13	Full guide delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	25	Full guide v2 delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	31	Full guide v3 delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	38	Figma storyboard v4 delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	45	Product-reference guide v5 delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	51	Prototype navigation and motion guide v6 delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	57	Devices grid and navigation v7 delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	62	Android and iPhone installation v8 delivered
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	68	Final acceptance
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_DEVICE_MOVE_2026-12-16.md	1	Device Move video guide
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_DEVICE_MOVE_2026-12-16.md	11	Revision with music and effects
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_DEVICE_MOVE_2026-12-16.md	18	V4 with explicit post-move verification
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_DEVICE_MOVE_2026-12-16.md	26	V5 visual pass
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md	1	SOS Action Alert flow preview
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md	30	Final delivery
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_RULE_WIDE_V19_2026-12-17.md	1	Checkpoint — SOS rule video, Remotion wide v19 (2026-12-17)
 knowledge/session-state/QA_RUNNER_CATALOG_2026-12-12.md	1	Checkpoint — QA Runner workbook catalog — 2026-12-12 ICT
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-12_B.md	1	QA Runner checkpoint B (2026-12-12, after commit "Archive Device Log hints"; extension tests 95/95)
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-12_B.md	4	Loop (per finished run)
@@ -1738,8 +1755,11 @@ knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Y.md	25	Next
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Z.md	1	QA Runner checkpoint Z (2026-12-15)
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Z.md	5	Agent activity
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-15_Z.md	15	Next actions
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_9233.md	1	QA Runner checkpoint, 2026-12-16 resumed after QA sign-in
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_DASHBOARD_FIXTURES.md	1	QA Runner checkpoint - dashboard fixture probes, 2026-12-16
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_FRESH.md	1	QA Runner fresh dispatch, 2026-12-16
 knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_IDENTITY_FIX.md	1	QA Runner Codex CLI recovery, 2026-12-16
+knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_RESUME.md	1	QA Runner checkpoint, 2026-12-16 resumed dispatch
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	1	Handoff — QA Runner Guided Steps (Rules + Manage Devices) — 2026-12-12 15:20 ICT
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	5	State
 knowledge/session-state/QA_RUNNER_HANDOFF_2026-12-12.md	10	Verified live (Chrome, build 5.1.0.1294)
@@ -1842,14 +1862,31 @@ knowledge/UTC_Offset_Display_Locations.md	14	Places that show the offset + name 
 knowledge/UTC_Offset_Display_Locations.md	29	Seen without offset (plain date/time)
 knowledge/UTC_Offset_Display_Locations.md	32	Not determined (no data or not opened)
 knowledge/UTC_Offset_Display_Locations.md	35	Offset vs Chrome IANA data (candidate defect, not filed)
+knowledge/Video_Build_Method_Bridge.md	1	Cầu nối dựng video: cách Claude dựng v19/v20 và vì sao bản Codex v1–v18 kém hơn (Claude · Codex · agy)
+knowledge/Video_Build_Method_Bridge.md	9	A. Cách Claude dựng (làm đúng thứ tự)
+knowledge/Video_Build_Method_Bridge.md	11	A0. Chọn đúng "môi trường dựng": mọi hình là component React trong Remotion
+knowledge/Video_Build_Method_Bridge.md	16	A1. Viết kịch bản thành JSON: `script.en.json`
+knowledge/Video_Build_Method_Bridge.md	19	A2. Thu giọng **từng câu một lần**, chuẩn hóa từng câu, rồi mới ghép (`scripts/sos-rule-voice.py`)
+knowledge/Video_Build_Method_Bridge.md	26	A3. Gắn mọi hiệu ứng vào mốc **từ nói**, không vào số giây đoán
+knowledge/Video_Build_Method_Bridge.md	29	A4. Bố cục cố định cho mọi cảnh (1920×1080)
+knowledge/Video_Build_Method_Bridge.md	43	A5. Vòng dựng: sửa theo **khung thật**, không theo trí tưởng tượng
+knowledge/Video_Build_Method_Bridge.md	50	A6. Cấu trúc kể chuyện (biên tập, không chép nguyên kịch bản)
+knowledge/Video_Build_Method_Bridge.md	57	A7. Mã hóa, nghiệm thu, giao
+knowledge/Video_Build_Method_Bridge.md	62	B. Vì sao bản Codex (v1–v18) khác xa và tệ hơn (đo thật, 2026-12-17)
+knowledge/Video_Build_Method_Bridge.md	84	C. Cổng nghiệm thu (chưa qua đủ thì không báo "xong")
+knowledge/Video_Build_Method_Bridge.md	95	D. Đoạn dán cho Codex / agy
 knowledge/Video_Flow_Guide_Playbook.md	1	Video Flow Guide Playbook — video hướng dẫn từng component/flow của 360 Plus (cầu nối Claude · Codex · agy)
-knowledge/Video_Flow_Guide_Playbook.md	5	1. Ý tưởng
-knowledge/Video_Flow_Guide_Playbook.md	8	2. Vu đưa gì, agent làm gì
-knowledge/Video_Flow_Guide_Playbook.md	16	3. Sáu loại scene (dùng lại, không phát minh loại mới trừ khi cần)
-knowledge/Video_Flow_Guide_Playbook.md	28	4. Mẫu flow spec (`flows\<flow-id>.md`)
-knowledge/Video_Flow_Guide_Playbook.md	30	Flow: <tên>
-knowledge/Video_Flow_Guide_Playbook.md	38	5. Flow mẫu đầu tiên: `device-register-mobile` (Vu 2026-12-16)
-knowledge/Video_Flow_Guide_Playbook.md	41	6. Giới hạn
+knowledge/Video_Flow_Guide_Playbook.md	7	1. Ý tưởng
+knowledge/Video_Flow_Guide_Playbook.md	10	2. Vu đưa gì, agent làm gì
+knowledge/Video_Flow_Guide_Playbook.md	18	3. Sáu loại scene (dùng lại, không phát minh loại mới trừ khi cần)
+knowledge/Video_Flow_Guide_Playbook.md	34	4. Mẫu flow spec (`flows\<flow-id>.md`)
+knowledge/Video_Flow_Guide_Playbook.md	36	Flow: <tên>
+knowledge/Video_Flow_Guide_Playbook.md	44	5. Phong cách mặc định đã duyệt — Smartphone Registration v8
+knowledge/Video_Flow_Guide_Playbook.md	48	Hình ảnh và chuyển động
+knowledge/Video_Flow_Guide_Playbook.md	55	Bám prototype từ đầu vào đến bản dựng
+knowledge/Video_Flow_Guide_Playbook.md	63	6. Giới hạn
+knowledge/Video_Flow_Guide_Playbook.md	68	7. Bài học từ v1 đến v8
+knowledge/Video_Flow_Guide_Playbook.md	83	8. Bài học từ flow Set Up a Rule, Receive an Alert
 knowledge/Video_Production_Playbook.md	1	Video Production Playbook — dựng video 360 Plus QA bằng Remotion (cầu nối Claude · Codex · agy)
 knowledge/Video_Production_Playbook.md	29	1. Sáu bước tổng thể (vòng đời một video)
 knowledge/Video_Production_Playbook.md	35	2. Đầu vào phải chốt trước khi dựng
@@ -1882,11 +1919,15 @@ knowledge/Video_Production_Playbook.md	224	17.3 Cách Claude dựng mockup cấp
 knowledge/Video_Production_Playbook.md	231	17.4 Luật bố cục ngang (cấp B) — thay cho vùng an toàn dọc
 knowledge/Video_Production_Playbook.md	239	17.5 Quy trình dựng clip ngang thật (khi Vu duyệt mockup)
 knowledge/Video_Production_Playbook.md	247	17.6 Việc đang mở (2026-12-16)
-knowledge/Video_Production_Playbook.md	253	18. Hình ảnh sản phẩm 360 Plus trong video: giữ style tạo hình của testcase/training (Vu 2026-12-16)
-knowledge/Video_Production_Playbook.md	257	18.1 Style tạo hình bắt buộc (tham chiếu: `src/clips/testcase/Scenes.tsx`, `src/clips/training/Scenes.tsx`, `src/clips/smartphone/web.tsx`)
-knowledge/Video_Production_Playbook.md	264	18.2 Dữ liệu trong hình: theo kịch bản hoặc tên generic
-knowledge/Video_Production_Playbook.md	270	18.3 Di sản
-knowledge/Video_Production_Playbook.md	274	19. Lỗi đã gặp khi dựng wide (2026-12-16) — đừng lặp lại
+knowledge/Video_Production_Playbook.md	253	18. Hình ảnh sản phẩm 360 Plus trong video
+knowledge/Video_Production_Playbook.md	259	18.1 Style testcase/training và kỹ thuật dựng chung (tham chiếu: `src/clips/testcase/Scenes.tsx`, `src/clips/training/Scenes.tsx`, `src/clips/smartphone/web.tsx`)
+knowledge/Video_Production_Playbook.md	266	18.2 Dữ liệu trong hình: theo kịch bản hoặc tên generic
+knowledge/Video_Production_Playbook.md	272	18.3 Di sản
+knowledge/Video_Production_Playbook.md	276	19. Lỗi đã gặp khi dựng wide (2026-12-16) — đừng lặp lại
+knowledge/Video_Production_Playbook.md	292	20. Bài học từ preview v1 đến v11 — Set Up a Rule, Receive an Alert (2026-12-17)
+knowledge/Video_Production_Playbook.md	296	Các vòng sửa và nguyên nhân
+knowledge/Video_Production_Playbook.md	311	Điểm kiểm trước khi gửi preview
+knowledge/Video_Production_Playbook.md	319	21. Dựng lại bằng Remotion kit — Set Up a Rule, Receive an Alert v19 (2026-12-17)
 knowledge/Visual_Design_Policy.md	1	Visual comparison policy (Figma vs UI)
 knowledge/Visual_Design_Policy.md	5	Verdicts
 knowledge/Visual_Design_Policy.md	11	How to report
@@ -1909,6 +1950,17 @@ Reports/360Plus_AI_QA_Thu_Kich_Ban.md	41	01:09–01:23 · Hỏi AI Mentor về C
 Reports/360Plus_AI_QA_Thu_Kich_Ban.md	47	01:23–01:35 · Trả lời trước. Nhận góp ý sau.
 Reports/360Plus_AI_QA_Thu_Kich_Ban.md	53	01:35–01:47 · QA duyệt trước khi chạy test
 Reports/360Plus_AI_QA_Thu_Kich_Ban.md	59	01:47–02:02 · Thử trên một feature
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	1	Move a device to another Project or Subsite
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	5	00:00 Move a device
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	9	00:09 Open Move Device
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	13	00:18 Move without archiving
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	17	00:24 Choose the destination project
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	21	00:33 Verify the device in the new project
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	25	00:40 Move and archive
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	29	00:50 Confirm archiving
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	33	00:56 Choose the destination subsite
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	37	01:04 Check the source and destination
+Reports/360Plus_Device_Move_Ava_Wide_Script.en.md	41	01:12 Choose the right move option
 Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	1	Spec: storage layout for F:\360Plus_QA_Knowledge (ADO sync)
 Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	6	1. Current state (measured 2026-11-03, batch 134 done, batch 135 in progress)
 Reports/ADO_Sync_Restructure/ADO_Sync_Structure_Spec.md	18	2. Target layout
@@ -7349,7 +7401,25 @@ Workspace/qa-shorts/CODEX_PROMPT.md	20	Các bước
 Workspace/qa-shorts/CODEX_PROMPT.md	34	Quy tắc thiết kế (đã chốt, chi tiết ở STYLE_PROMPT.md)
 Workspace/qa-shorts/CODEX_PROMPT.md	41	Lưu ý kỹ thuật
 Workspace/qa-shorts/CODEX_PROMPT.md	47	Báo cáo cuối (tiếng Việt, ngắn, kết quả trước)
+Workspace/qa-shorts/flows/device-move-project-subsite.md	1	Flow: Chuyển thiết bị sang Project hoặc Subsite khác
+Workspace/qa-shorts/flows/device-move-project-subsite.md	23	Ghi chú dựng
+Workspace/qa-shorts/flows/device-move-script.en.md	1	Move a device to another Project or Subsite
+Workspace/qa-shorts/flows/device-move-script.en.md	19	Production notes
 Workspace/qa-shorts/flows/device-register-mobile.md	1	Flow: Register a smartphone with 360 Plus
+Workspace/qa-shorts/flows/device-register-mobile.md	8	Figma storyboard
+Workspace/qa-shorts/flows/device-register-mobile.md	14	Storyboard and English narration
+Workspace/qa-shorts/flows/device-register-mobile.md	31	Illustration notes
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.en.md	1	360° Plus | Set Up a Rule, Receive an Alert
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.en.md	9	Shot list and English narration
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	1	360° Plus | Từ Project/Subsite đến SOS Action Alert
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	5	Mở đầu và vào Rules
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	12	Cấu hình New Rule
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	14	Step 1 · Details
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	20	Step 2 · Trigger
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	40	Step 3 · Alert
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	46	Step 4 · Recipients
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	52	Lưu Rule và xử lý sự kiện SOS
+Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	60	Xác nhận Alert đã đến
 Workspace/qa-shorts/HANDOFF.md	1	Handoff · video Shorts 360 Plus QA (Remotion)
 Workspace/qa-shorts/HANDOFF.md	3	Bản testcase 3 phút · 2026-12-09
 Workspace/qa-shorts/HANDOFF.md	9	Bản testcase 2 phút · 2026-12-09
@@ -7370,6 +7440,7 @@ Workspace/qa-shorts/HANDOFF.md	152	Smartphone V6 · bản giao hiện tại và 
 Workspace/qa-shorts/HANDOFF.md	168	Clip `bcevent` — Xác minh build Broadcast Event + test case Make a Copy (2026-12-11)
 Workspace/qa-shorts/HANDOFF.md	175	bcflow — Broadcast Event: QA + Codex verify, then AI test-case (Edge TTS)
 Workspace/qa-shorts/HANDOFF.md	182	bcflow update 2026-12-14: layout fixes + giọng Tram ElevenLabs
+Workspace/qa-shorts/HANDOFF.md	189	Device Move — hướng dẫn ngang tiếng Anh, giọng Ava
 Workspace/qa-shorts/node_modules/@babel/code-frame/README.md	1	@babel/code-frame
 Workspace/qa-shorts/node_modules/@babel/code-frame/README.md	7	Install
 Workspace/qa-shorts/node_modules/@babel/compat-data/README.md	1	@babel/compat-data
@@ -11286,6 +11357,3 @@ Workspace/thu_voice_local/onnxruntime/Privacy.md	38	Disabling Telemetry
 .claude/skills/qa-testcase-run/SKILL.md	6	QA Test Case Run
 .claude/skills/qa-ui-layout-probe/SKILL.md	6	QA UI Layout Probe
 .claude/skills/qa-video-flow-guide/SKILL.md	6	QA video flow guide
-knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_RESUME.md	1	QA Runner checkpoint, 2026-12-16 resumed dispatch
-knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_9233.md	1	QA Runner checkpoint, 2026-12-16 resumed after QA sign-in
-knowledge/session-state/QA_RUNNER_CHECKPOINT_2026-12-16_DASHBOARD_FIXTURES.md	1	QA Runner checkpoint - dashboard fixture probes, 2026-12-16

@@ -1,5 +1,7 @@
 # Video Flow Guide Playbook — video hướng dẫn từng component/flow của 360 Plus (cầu nối Claude · Codex · agy)
 
+**Cầu nối cách dựng (Vu 2026-12-17): trước khi dựng, đọc `knowledge\Video_Build_Method_Bridge.md` — cách Claude dựng v19/v20 (Remotion + kit, giọng từng câu, hiệu ứng neo theo từ, cổng nghiệm thu) và vì sao bản Codex v1–v18 kém hơn. Làm giống 100%.**
+
 Vu 2026-12-16 (lead yêu cầu). Khi Vu nói **"làm video flow guide"** và đưa các bước dạng bullet, agent nào cũng làm theo file này, không hỏi lại cách làm. Kỹ thuật dựng (Remotion, giọng, nhạc, render, kiểm, commit) nằm ở `knowledge\Video_Production_Playbook.md`: đọc nó một lần, đặc biệt mục 17 (ngang 16:9), 18 (style hình), 19 (lỗi đã gặp). File này chỉ thêm phần riêng của flow guide.
 
 ## 1. Ý tưởng
