@@ -10,12 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview-v6"
+OUT = PROJECT / "out/sos-preview-v7"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
 ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v6.mp4"
+VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v7.mp4"
 END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
@@ -185,7 +185,7 @@ TITLES = [
     "Choose a Trigger", "Check-in", "Collect", "Note Submitted",
     "Geofence", "Proximity", "Route", "SOS", "Device Specific", "FEMA IPAWS",
     "Configure the SOS Trigger", "Choose the Alert Type", "Recipients", "Save and Activate",
-    "Send SOS on the Phone", "When the Event Matches", "Activity", "Outlook", "SMS",
+    "Send SOS on the Phone", "From SOS to Kelly’s Activity", "Kelly’s Activity", "Optional Email Example", "Optional SMS Example",
 ]
 TRIGGERS = TITLES[4:13]
 TRIGGER_DETAIL = [
@@ -258,6 +258,30 @@ def web_shell(section, view):
     return panel
 
 
+def trigger_demo(panel,index):
+    """Show the source and the event while leaving the prototype selector visible."""
+    d=ImageDraw.Draw(panel)
+    actions = {
+        4: ("Kelly’s Smartphone","Check-in sent","Check-in"),
+        5: ("Kelly’s Smartphone","Collect submitted","Collect"),
+        6: ("Project Notes","New Note submitted","Note Submitted"),
+        10: ("Kelly’s Smartphone","SOS sent","SOS"),
+        11: ("Kelly’s Smartphone","Configured device event","Device Specific"),
+        12: ("FEMA IPAWS","Incoming alert matches conditions","App registration optional"),
+    }
+    start, event, context = actions[index]
+    d.line((455,470,1170,470),fill="#91b4eb",width=4)
+    mark="phone" if index in (4,5,10,11) else ("note" if index==6 else "alert")
+    color=RED if index in (10,12) else BLUE
+    for x,name in ((380,mark),(1255,"alert" if index in (10,12) else "check")):
+        d.ellipse((x-58,412,x+58,528),fill="#eef4ff")
+        icon(d,name,x,470,70,color)
+    label(d,(380,560),start,24,INK,True,"mm")
+    label(d,(1255,560),event,24,INK,True,"mm")
+    if index==12:
+        label(d,(820,430),context,23,MUTED,False,"mm")
+
+
 def prototype_frame(image,index,stage):
     if index == 1 or index == 19 or (index==16 and stage=="active"):
         view = stage if index==1 else "rules"
@@ -289,6 +313,7 @@ def prototype_frame(image,index,stage):
             if index==19:
                 d.rectangle((1160,72,1594,647),fill="white",outline="#dbe2ee",width=2)
                 label(d,(1190,97),"Activity",32,INK,True)
+                label(d,(1450,105),"Kelly",20,MUTED,True)
                 d.ellipse((1187,164,1247,224),fill=RED)
                 label(d,(1217,194),"SOS",18,"white",True,"mm")
                 label(d,(1261,169),"SOS Action Alert",24,INK,True)
@@ -316,10 +341,9 @@ def prototype_frame(image,index,stage):
             cx=[131,262,379,613,750,886,996,1094,1272][index-4]-94
             d.ellipse((cx-10,241,cx+11,262),fill="white",outline=BLUE,width=2)
             d.ellipse((cx-5,246,cx+6,257),fill=BLUE)
-            label(d,(42,345),TRIGGERS[index-4],40,INK,True)
-            label(d,(43,408),TRIGGER_DETAIL[index-4][0],27,MUTED)
-            label(d,(43,454),TRIGGER_DETAIL[index-4][1],27,BLUE,True)
             if index in (7,8,9):
+                label(d,(54,384),TRIGGER_DETAIL[index-4][1],35,INK,True)
+                label(d,(54,449),"Kelly’s Smartphone",26,MUTED)
                 new_york_map(panel2,(920,313,740,243))
                 d=ImageDraw.Draw(panel2)
                 if index==7:
@@ -332,6 +356,8 @@ def prototype_frame(image,index,stage):
                     d.line(((1175,518),(1249,476),(1309,466),(1371,411),(1450,409)),fill=BLUE,width=7,joint="curve")
                 d.ellipse((1297,455,1322,480),fill=RED,outline="white",width=3)
                 label(d,(943,331),"New York City, NY",22,INK,True)
+            else:
+                trigger_demo(panel2,index)
         place_panel(image,panel2)
         return True
     if index==13:
@@ -363,12 +389,23 @@ def prototype_frame(image,index,stage):
         place_panel(image,panel)
         return True
     if index in (15,16):
-        panel=reference_panel("102324",(95,149,1819,758))
+        search = index==15 and stage=="search"
+        panel=reference_panel("102241",(95,149,1819,748)) if search else reference_panel("102324",(95,149,1819,758))
         d=ImageDraw.Draw(panel)
-        d.rectangle((32,314,799,376),fill="white")
-        for x,value in ((43,"Demo Operator"),(243,"demo@example.com"),(465,"Demo mobile")):
-            box(d,(x,326,x+184,359),"#e7edf8",16)
-            label(d,(x+92,342),value,18,INK,False,"mm")
+        if search:
+            d.rectangle((1146,181,1723,551),fill="white")
+            box(d,(1150,195,1696,255),"white",7,BLUE,2)
+            label(d,(1167,180),"User or AD Group",17,BLUE)
+            label(d,(1166,212),"Kelly",25,INK)
+            box(d,(1150,256,1696,338),"#edf2ff",8,"#d6dfef")
+            d.ellipse((1168,270,1218,320),fill=BLUE)
+            label(d,(1193,294),"K",23,"white",True,"mm")
+            label(d,(1235,281),"Kelly",24,INK,True)
+            label(d,(1558,288),"User",18,MUTED)
+        else:
+            d.rectangle((32,314,799,376),fill="white")
+            box(d,(43,326,173,359),"#e7edf8",16)
+            label(d,(108,342),"Kelly  ×",18,INK,False,"mm")
         place_panel(image,panel)
         return True
     return False
@@ -427,14 +464,30 @@ def draw_frame(index, stage, path):
         image.save(path)
         return
 
-    laptop(draw)
+    if index != 18:
+        laptop(draw)
     if index == 18:
-        if stage == "match":
-            control(draw, 332, 336, "Incoming event", "SOS • Kelly’s Smartphone", True, 813)
-            control(draw, 332, 519, "Active rule", "Device and condition match", True, 813)
-        else:
-            control(draw, 332, 336, "Alert Type selected in Step 3", "Action Alert", True, 813)
-            control(draw, 332, 519, "Send alert", "Activity, email and SMS", True, 813)
+        phone(image,draw,"initiated")
+        panel=web_shell("Rules","rules")
+        d=ImageDraw.Draw(panel)
+        label(d,(366,167),"Rules",38,INK,True)
+        label(d,(370,278),"SOS",31,INK,True)
+        label(d,(653,281),"Active",26,"#137448",True)
+        label(d,(370,367),"When These Devices",23,MUTED)
+        label(d,(370,410),"Kelly’s Smartphone",27,INK,True)
+        label(d,(370,497),"Meet These Conditions",23,MUTED)
+        label(d,(370,541),"SOS",27,INK,True)
+        if stage == "send":
+            d.rectangle((1004,74,1592,644),fill="white",outline="#d9e3ef",width=4)
+            label(d,(1035,110),"Activity",38,INK,True)
+            label(d,(1455,119),"Kelly",25,MUTED,True)
+            d.ellipse((1040,212,1124,296),fill=RED)
+            label(d,(1082,253),"SOS",25,"white",True,"mm")
+            label(d,(1155,224),"SOS Action Alert",32,INK,True)
+            label(d,(1155,277),"Kelly’s Smartphone",25,MUTED)
+        detail=panel.resize((850,345),Image.Resampling.LANCZOS)
+        image.paste(detail,(886,350))
+        draw.line((815,546,877,546),fill="#b0c4e5",width=4)
     elif index == 0:
         for n, (title, detail) in enumerate((
             ("Registered smartphone", "SOS event"),
@@ -518,7 +571,9 @@ def splice_narration(words):
     cues = [
         ("Device_Scope", "device-cue", "for this walkthrough select", "set alert type to"),
         ("Alert_Type", "alert_type", "set alert type to", "in recipients find"),
-        ("Matching_Event", "matching_event", "when an in-scope device", "on the web open"),
+        ("Kelly_15", "kelly-15", "in recipients find", "review the recipient list"),
+        ("Kelly_18", "kelly-18", "when an in-scope device", "on the web open"),
+        ("Kelly_19", "kelly-19", "on the web open", "in outlook look"),
     ]
     # Adjacent revised cues share an identical cut on the original track.
     chunks = []
@@ -554,7 +609,7 @@ def splice_narration(words):
 POINTER_TARGETS = {
     (1, 0): (635, 488), (1, 1): (336, 765), (1, 2): (1637, 379), (2, 0): (404, 465),
     (13, 0): (461, 722), (13, 1): (1064, 570), (14, 0): (321, 570), (14, 1): (415, 477),
-    (15, 0): (1288, 423), (15, 1): (556, 496),
+    (15, 0): (1314, 505), (15, 1): (290, 549),
     (16, 0): (1597, 695), (16, 1): (812, 494), (17, 0): (761, 737),
     (19, 0): (1435, 389), (20, 0): (740, 600), (21, 0): (402, 567),
 }
@@ -650,15 +705,15 @@ def main():
                 interactions.append(marker + 17)
             if index in (7,8,9):
                 motion.append((marker,target,(1245,666),(1352,679)))
+            elif 4 <= index <= 12:
+                motion.append((marker,target,(630,678),(1245,678)))
             elif index == 17 and not stage.startswith("countdown"):
                 motion.append((marker,target,(649,574),(649,574)))
             elif index == 18:
-                motion.append((marker,target,(744,430),(744,510)))
+                motion.append((marker,target,(809,546),(1080,548) if stage=="match" else (1461,486)))
                 if stage == "send":
-                    for y in (360,525,690):
-                        motion.append((marker,target,(1140,533),(1350,y)))
+                    interactions.append(marker+20)
             run("-loop", "1", "-framerate", FPS, "-i", still, "-frames:v", target-marker,
-                "-vf", "zoompan=z='1+0.011*min(on/14,1)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps=30",
                 "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", segment)
             segments.append(f"file '{segment.name}'")
             marker = target
