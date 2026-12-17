@@ -77,3 +77,7 @@ Vu duyệt **v8** làm bản chốt và mẫu cho các video flow guide tiếp t
 | Chrome headless đi kèm Remotion từng báo `spawn EPERM` hoặc hết giờ kết nối | Dùng Chrome đã cài với `--browser-executable` và `--chrome-mode=chrome-for-testing` theo môi trường cho phép. Xem quy trình render, kiểm media và lỗi TypeScript cũ ở [playbook sản xuất](Video_Production_Playbook.md). |
 
 **Checklist trước khi giao:** kiểm 1–2 khung 1080p ở mỗi cảnh khó, đặc biệt menu, toàn bộ form, lúc nhập mã và slide cuối. Giải mã cả MP4 từ đầu đến cuối, kiểm thông số và số frame theo thời lượng, đối chiếu SRT với lời đọc, đo các mốc tiếng trong video, kiểm tên phiên bản và các tệp giao có thật. Với v8 đã kiểm 1.950 frame, 16 khung mẫu, hai khung cỡ thật và 12 cue lời đọc.
+
+## 8. Bài học từ flow Set Up a Rule, Receive an Alert
+
+Vu chốt preview v11. Xem [lịch sử sửa v1–v11 và các điểm kiểm trước khi giao](Video_Production_Playbook.md#20-bài-học-từ-preview-v1-đến-v11--set-up-a-rule-receive-an-alert-2026-12-17) cho các flow có wizard, mobile và thông báo. Đây là mốc tham chiếu cho việc bám prototype, phụ đề Move Device v5 cỡ 33 px và chuyển động giữ khung UI ổn định.
