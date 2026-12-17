@@ -3,18 +3,20 @@ import json
 import re
 import subprocess
 import textwrap
+import wave
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview"
+OUT = PROJECT / "out/sos-preview-v3"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
-AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v1.mp4"
+ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
+VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v3.mp4"
+END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
 RED = "#e23c47"
@@ -135,6 +137,18 @@ def draw_frame(index, stage, path):
         draw.line((0, y, W, y), fill=(int(231 + 15*f), int(243 - 5*f), 253))
     draw.ellipse((1510, -250, 2100, 340), fill="#dbe6ff")
     draw.ellipse((-200, 770, 345, 1320), fill="#dbf1ee")
+    if stage in ("hook", "end"):
+        box(draw, (156, 172, 1764, 914), INK, 45)
+        label(draw, (960, 322), "360° PLUS", 36, "#a2c7ff", True, "mm")
+        label(draw, (960, 490), "SOS Action Alert", 104, "white", True, "mm")
+        if stage == "end":
+            for x, name in ((480, "Activate Rule"), (960, "Send SOS"), (1440, "Confirm Alert")):
+                box(draw, (x-196, 620, x+196, 713), "#244574", 26)
+                label(draw, (x, 666), name, 33, "white", True, "mm")
+        else:
+            label(draw, (960, 666), "Project or Subsite → SOS → Action Alert", 42, "white", False, "mm")
+        image.save(path)
+        return
     label(draw, (158, 64), "360° PLUS", 25, BLUE, True)
     label(draw, (158, 103), TITLES[index], 59, INK, True)
     draw.line((158, 947, 1762, 947), fill="#cbd9ee", width=4)
@@ -187,25 +201,55 @@ def draw_frame(index, stage, path):
         right = ["Name is required", "Description is optional", "Next"]
     elif 3 <= index <= 12:
         wizard(draw, 1)
+        label(draw, (277, 393), "Choose a trigger, then further define it with the options below.", 21, MUTED)
+        positions = (278, 365, 450, 588, 687, 788, 861, 922, 1060)
         for n, name in enumerate(TRIGGERS):
-            x, y = 276+(n%3)*306, 391+(n//3)*86
+            x, y = positions[n], 473
             on = index == n+4
-            box(draw, (x, y, x+278, y+64), "#e7edff" if on else "#f5f8fe", 11, BLUE if on else "#d5dfef", 2)
-            label(draw, (x+13, y+14), name, 24, BLUE if on else INK, on)
+            draw.ellipse((x, y+4, x+15, y+19), outline=BLUE if on else MUTED, width=2)
+            if on:
+                draw.ellipse((x+4, y+8, x+11, y+15), fill=BLUE)
+            label(draw, (x+21, y), name, 15, BLUE if on else INK, on)
         if index == 3:
             right = ["Nine trigger options", "Choose what the rule watches"]
         else:
             right = list(TRIGGER_DETAIL[index-4])
+            box(draw, (278, 550, 1185, 751), "#eef4ff", 22, "#cedcf6")
+            label(draw, (314, 578), TITLES[index], 43, BLUE, True)
+            label(draw, (314, 650), right[1], 31, INK)
+            if index == 7:
+                boundary = [(810,630),(879,582),(1010,591),(1101,648),(1042,720),(870,720),(810,630)]
+                draw.polygon(boundary, fill="#dceafb")
+                draw.line(boundary, fill=BLUE, width=5, joint="curve")
+                draw.ellipse((955, 650, 980, 675), fill=RED, outline="white", width=4)
+            elif index == 8:
+                draw.ellipse((873,580,1043,739), outline=BLUE, width=5)
+                draw.line((956,659,1087,631), fill=BLUE, width=4)
+                draw.ellipse((943,646,969,672), fill=BLUE, outline="white", width=4)
+                draw.ellipse((1075,619,1099,643), fill=RED, outline="white", width=4)
+            elif index == 9:
+                path_points = [(811,713),(880,666),(951,688),(1017,604),(1102,621)]
+                draw.line(path_points, fill=BLUE, width=9, joint="curve")
+                for x, y in (path_points[0], path_points[-1]):
+                    draw.ellipse((x-12,y-12,x+12,y+12), fill=BLUE, outline="white", width=4)
+                draw.ellipse((940,675,966,701), fill=RED, outline="white", width=4)
     elif index in (13, 14, 15, 16):
         wizard(draw, min(3,index-12))
         if index == 13:
-            control(draw, 276, 414, "When These Devices*", "All devices in Demo Project A", stage == "devices", 479)
+            control(draw, 276, 414, "When These Devices*", "Kelly’s Smartphone", stage == "devices", 479)
             control(draw, 775, 414, "Meet These Conditions", "SOS" if stage == "conditions" else "Choose conditions", stage == "conditions", 415)
             if stage == "conditions":
                 crop(image, "102153", (970, 553, 1770, 869), (775, 500, 415, 245))
             else:
-                label(draw, (294, 534), "Individual Devices", 28, MUTED, True)
-            right = ["SOS → Trigger Details", "Choose devices, then condition"]
+                box(draw, (276, 505, 755, 716), "white", 12, "#c7d4e7")
+                draw.rectangle((299,528,316,545), outline=MUTED, width=2)
+                label(draw, (329, 520), "All devices in Demo Project A", 23, MUTED)
+                label(draw, (297, 570), "Individual Devices", 25, INK, True)
+                box(draw, (284, 615, 747, 687), "#e9efff", 10)
+                box(draw, (298, 644, 318, 664), BLUE, 3)
+                draw.line(((302,654),(307,659),(315,649)), fill="white", width=2)
+                label(draw, (329, 635), "Kelly’s Smartphone", 27, BLUE, True)
+            right = ["Select the device for this rule", "All devices only for the entire project or subsite"] if stage == "devices" else ["Meet These Conditions", "Select SOS"]
         elif index == 14:
             crop(image, "102221", (117, 348, 1799, 678), (276, 392, 913, 302))
             right = ["Action Alert", "Collect and Map Live Link", "Review viewing permissions"]
@@ -268,11 +312,106 @@ def stamp(time):
     return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}"
 
 
+def mix_audio(ends, interactions, audio):
+    """Mix the playbook music bed and stock UI cues under the approved voice."""
+    public = PROJECT / "public"
+    duration = (ends[-1] + END_FRAMES) / FPS
+    chapters = {0, 1, 2, 3, 14, 15, 16, 17, 19}
+    events = {
+        "chime": [(frame / FPS, .40) for index, frame in enumerate(ends[:-1]) if index in chapters],
+        "swipe": [(frame / FPS, .28) for index, frame in enumerate(ends[:-1]) if index not in chapters],
+        "pop": [(frame / FPS + .22, .20) for frame in ends[4:13]],
+        "click": [(frame / FPS, .32) for frame in interactions],
+        "ding": [(ends[-1] / FPS, .35)],
+    }
+    graph = [
+        f"[0:a]aresample=48000,apad,atrim=duration={duration},asplit[voice][key]",
+        f"[1:a]aresample=48000,atrim=duration={duration},volume=0.7,"
+        f"afade=t=in:d=0.25,afade=t=out:st={duration-.8}:d=0.8[bed]",
+        "[bed][key]sidechaincompress=threshold=0.035:ratio=6:attack=25:release=200[ducked]",
+    ]
+    tracks = ["[voice]", "[ducked]"]
+    inputs = []
+    for number, (effect, timings) in enumerate(events.items(), 2):
+        inputs.extend(("-i", public / "sfx" / f"{effect}.mp3"))
+        labels = [f"s{number}_{index}" for index in range(len(timings))]
+        if len(labels) > 1:
+            graph.append(f"[{number}:a]asplit={len(labels)}" + "".join(f"[{label}]" for label in labels))
+        for label, (time, gain) in zip(labels, timings):
+            source = f"[{label}]" if len(labels) > 1 else f"[{number}:a]"
+            graph.append(f"{source}aresample=48000,volume={gain},adelay={round(time*1000)}:all=1[{label}out]")
+            tracks.append(f"[{label}out]")
+    graph.append("".join(tracks) + f"amix=inputs={len(tracks)}:duration=first:normalize=0,alimiter=limit=.92:level=0:latency=1[mix]")
+    path = OUT / "mix.wav"
+    run("-i", audio, "-stream_loop", "-1", "-i", public / "music.mp3", *inputs,
+        "-filter_complex", ";".join(graph), "-map", "[mix]", "-ac", 2, "-c:a", "pcm_s16le", path)
+    return path
+
+
+def splice_narration(words):
+    """Replace the device-scope cue, preserving every other approved sample."""
+    new_words = json.loads((PROJECT / "flows/project-subsite-sos-action-alert-device-cue-words.json").read_text())
+    original_tokens = [word.lower().strip(".,") for word, _, _ in words]
+    start_index = next(i for i in range(len(words)) if original_tokens[i:i+4] == ["for", "this", "walkthrough", "select"])
+    end_index = next(i for i in range(start_index, len(words)) if original_tokens[i:i+4] == ["set", "alert", "type", "to"])
+    rate = 24000
+    before = round((words[start_index][1] - .05)*rate)
+    after = round((words[end_index][1] - .05)*rate)
+
+    def decode(path):
+        return subprocess.check_output([str(FF), "-v", "error", "-i", str(path),
+                                        "-f", "s16le", "-ar", str(rate), "-ac", "1", "-"])
+
+    original = decode(ORIGINAL_AUDIO)
+    replacement = decode(REPORTS / "360Plus_SOS_Action_Alert_Ava_Device_Scope.mp3")
+    gap = bytes(round(.15*rate)*2)
+    delta = (len(replacement + gap)//2 - (after-before))/rate
+    revised = OUT / "narration.wav"
+    with wave.open(str(revised), "wb") as audio:
+        audio.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+        audio.writeframes(original[:before*2] + replacement + gap + original[after*2:])
+    merged = (words[:start_index] +
+              [[word, offset+before/rate, duration] for word, offset, duration in new_words] +
+              [[word, offset+delta, duration] for word, offset, duration in words[end_index:]])
+    return merged, revised, len(original)/2/rate + delta
+
+
+POINTER_TARGETS = {
+    (1, 0): (505, 366), (1, 1): (360, 344), (1, 2): (1157, 344), (2, 0): (444, 459),
+    (13, 0): (605, 653), (13, 1): (804, 578), (14, 0): (491, 426),
+    (15, 0): (1009, 469), (15, 1): (601, 588),
+    (16, 0): (1102, 660), (16, 1): (850, 490), (17, 0): (761, 737),
+    (19, 0): (917, 440), (20, 0): (740, 600), (21, 0): (402, 567),
+}
+
+
+def write_pointer_track(events):
+    def ass_time(value):
+        centis = round(value*100)
+        return f"{centis//360000}:{centis//6000%60:02}:{centis//100%60:02}.{centis%100:02}"
+
+    lines = [
+        "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080",
+        "[V4+ Styles]",
+        "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
+        "Style: Pointer,Segoe UI Symbol,40,&H00FFFFFF,&H00FFFFFF,&H00D95224,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,5,0,0,0,1",
+        "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
+    ]
+    for frame, (x, y) in events:
+        t = frame/FPS + .10
+        pointer = "{\\move(%d,%d,%d,%d,0,480)\\fad(60,220)}➤" % (x+115,y+85,x+16,y+12)
+        ring = "{\\pos(%d,%d)\\t(0,440,\\fscx188\\fscy188)\\fad(45,280)}◎" % (x,y)
+        lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(t+.98)},Pointer,,0,0,0,,{pointer}")
+        lines.append(f"Dialogue: 0,{ass_time(t+.47)},{ass_time(t+.94)},Pointer,,0,0,0,,{ring}")
+    (OUT/"pointer.ass").write_text("\n".join(lines)+"\n", encoding="utf-8")
+
+
 def main():
     script = (PROJECT / "flows/project-subsite-sos-action-alert-script.en.md").read_text(encoding="utf-8-sig")
     rows = [row.split("|")[-2].strip() for row in script.splitlines() if re.match(r"\| [0-3]:", row)]
     assert len(rows) == len(TITLES)
-    words = json.loads((PROJECT / "flows/project-subsite-sos-action-alert-ava-words.json").read_text())
+    original_words = json.loads((PROJECT / "flows/project-subsite-sos-action-alert-ava-words.json").read_text())
+    words, audio, narration_duration = splice_narration(original_words)
     normalize = lambda value: re.findall(r"[a-z0-9]+", value.lower())
     spoken = [row.replace("IPAWS","eye-paws").replace("360 Plus","three sixty plus").replace("FEMA","FEE-muh") for row in rows]
     tokens = [(token, offset, dur) for word, offset, dur in words for token in normalize(word)]
@@ -301,24 +440,35 @@ def main():
                 cues.append((first,last+duration,caption))
                 offset += count_chunk
             cursor += count
-    ends = [0] + [round(t*FPS) for t in cue_starts[1:]] + [round(179.28*FPS)]
+    ends = [0] + [round(t*FPS) for t in cue_starts[1:]] + [round(narration_duration*FPS)]
     assert all(a < b for a,b in zip(ends,ends[1:]))
     reference = REFS / "ScreenRecording_12-17-2026 10-24-44_1.mp4"
     run("-ss", "2.0", "-i", reference, "-frames:v", 1, OUT / "mobile-countdown.png")
     segments = []
+    interactions = []
+    pointer_events = []
     for index, (start, end) in enumerate(zip(ends,ends[1:])):
-        stages = STAGES.get(index, ("main",))
-        weights = STAGE_WEIGHTS.get(index, (1.0,))
+        stages = ("hook", "main") if index == 0 else STAGES.get(index, ("main",))
+        weights = (2 * FPS / (end-start), 1.0) if index == 0 else STAGE_WEIGHTS.get(index, (1.0,))
         marker = start
         for step, stage in enumerate(stages):
             target = end if step == len(stages)-1 else start+round((end-start)*sum(weights[:step+1]))
             still = OUT / f"{index:02}-{step}.png"
             segment = still.with_suffix(".mp4")
             draw_frame(index, stage, still)
+            if (index, step) in POINTER_TARGETS:
+                pointer_events.append((marker, POINTER_TARGETS[index, step]))
+                interactions.append(marker + 17)
             run("-loop", "1", "-framerate", FPS, "-i", still, "-frames:v", target-marker,
+                "-vf", "scale=2400:1350,zoompan=z='1+0.014*min(on/14,1)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps=30",
                 "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", segment)
             segments.append(f"file '{segment.name}'")
             marker = target
+    end_still = OUT / "end.png"
+    draw_frame(0, "end", end_still)
+    run("-loop", "1", "-framerate", FPS, "-i", end_still, "-frames:v", END_FRAMES,
+        "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", OUT / "end.mp4")
+    segments.append("file 'end.mp4'")
     (OUT/"concat.txt").write_text("\n".join(segments)+"\n")
     srt = OUT/"preview.srt"
     srt.write_text("\n".join(
@@ -326,12 +476,14 @@ def main():
         + "\n".join(textwrap.wrap(caption, width=54))+"\n"
         for n, (start, end, caption) in enumerate(cues) if caption and end > start
     ), encoding="utf-8")
-    subtitles = r"subtitles=preview.srt:force_style='FontName=Segoe UI,FontSize=15,Outline=1,Shadow=0,BorderStyle=3,BackColour=&H90213755,MarginV=23'"
+    write_pointer_track(pointer_events)
+    subtitles = r"ass=pointer.ass,subtitles=preview.srt:force_style='FontName=Segoe UI,FontSize=17,Bold=-1,PrimaryColour=&H004A2613,OutlineColour=&H00FFFFFF,Outline=5,Shadow=0,BorderStyle=3,MarginV=24'"
+    audio_mix = mix_audio(ends, interactions, audio)
     subprocess.run([str(FF), "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
-                    "-i", "concat.txt", "-i", str(AUDIO), "-vf", subtitles, "-map", "0:v", "-map", "1:a",
+                    "-i", "concat.txt", "-i", str(audio_mix), "-vf", subtitles, "-map", "0:v", "-map", "1:a",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac",
                     "-b:a", "128k", "-movflags", "+faststart", str(VIDEO)], cwd=OUT, check=True)
-    print(f"{len(rows)} cues, {len(segments)} shots, {ends[-1]} frames, {len(cues)} caption chunks")
+    print(f"{len(rows)} cues, {len(segments)} shots, {ends[-1] + END_FRAMES} frames, {len(cues)} caption chunks")
 
 
 if __name__ == "__main__":
