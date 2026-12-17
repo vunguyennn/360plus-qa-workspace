@@ -10,12 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview-v7"
+OUT = PROJECT / "out/sos-preview-v8"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
 ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Wide_Preview_v7.mp4"
+VIDEO = REPORTS / "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Preview_v8.mp4"
 END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
@@ -181,11 +181,11 @@ def icon(draw, name, x, y, size=64, color=BLUE):
 
 
 TITLES = [
-    "From Project to SOS Action Alert", "Open Project Rules", "Details",
+    "Set Up a Rule, Receive an Alert", "Open Project Rules", "Details",
     "Choose a Trigger", "Check-in", "Collect", "Note Submitted",
     "Geofence", "Proximity", "Route", "SOS", "Device Specific", "FEMA IPAWS",
     "Configure the SOS Trigger", "Choose the Alert Type", "Recipients", "Save and Activate",
-    "Send SOS on the Phone", "From SOS to Kelly’s Activity", "Kelly’s Activity", "Optional Email Example", "Optional SMS Example",
+    "Send SOS on the Phone", "From SOS to Kelly’s Activity", "Kelly’s Activity", "Kelly’s Email", "Kelly’s SMS",
 ]
 TRIGGERS = TITLES[4:13]
 TRIGGER_DETAIL = [
@@ -203,19 +203,21 @@ STAGES = {
     1: ("manage", "overview", "rules"),
     13: ("devices", "conditions"),
     14: ("types", "alert-settings"),
-    15: ("search", "channels"),
+    15: ("search", "email", "mobile", "channels"),
     16: ("save", "active"),
     17: ("map", "countdown-3", "countdown-2", "countdown-1", "checking", "initiated"),
     18: ("match", "send"),
+    19: ("bell", "activity"),
 }
 STAGE_WEIGHTS = {
     1: (0.34, 0.35, 0.31),
     13: (0.56, 0.44),
     14: (0.58, 0.42),
-    15: (0.50, 0.50),
+    15: (0.30, 0.23, 0.23, 0.24),
     16: (0.50, 0.50),
     17: (0.32, 0.10, 0.10, 0.10, 0.15, 0.23),
     18: (0.48, 0.52),
+    19: (0.27, 0.73),
 }
 
 
@@ -311,13 +313,23 @@ def prototype_frame(image,index,stage):
                 label(d,(status_x+55,y+16),value,17,"white",True,"mm")
                 if view=="rules": label(d,(1197,y+4),name,18,MUTED)
             if index==19:
+                d.ellipse((1313,13,1343,43),outline=BLUE,width=3)
+                d.ellipse((1335,10,1348,23),fill=RED)
+                if stage=="bell":
+                    place_panel(image,panel)
+                    return True
                 d.rectangle((1160,72,1594,647),fill="white",outline="#dbe2ee",width=2)
                 label(d,(1190,97),"Activity",32,INK,True)
                 label(d,(1450,105),"Kelly",20,MUTED,True)
+                d.rectangle((1170,151,1579,259),fill="#edf3ff")
                 d.ellipse((1187,164,1247,224),fill=RED)
                 label(d,(1217,194),"SOS",18,"white",True,"mm")
                 label(d,(1261,169),"SOS Action Alert",24,INK,True)
                 label(d,(1261,208),"Kelly’s Smartphone",20,MUTED)
+                label(d,(1500,229),"Just now",15,MUTED)
+                for y,text in ((301,"Project updated"),(394,"Download available"),(487,"Device assigned")):
+                    d.line((1184,y-14,1583,y-14),fill="#dce5f5",width=2)
+                    label(d,(1200,y),text,20,MUTED)
         place_panel(image,panel)
         return True
     if index == 2:
@@ -404,8 +416,17 @@ def prototype_frame(image,index,stage):
             label(d,(1558,288),"User",18,MUTED)
         else:
             d.rectangle((32,314,799,376),fill="white")
-            box(d,(43,326,173,359),"#e7edf8",16)
-            label(d,(108,342),"Kelly  ×",18,INK,False,"mm")
+            entries = [(43,173,"Kelly  ×"),(185,429,"kelly@example.com  ×"),(441,685,"+1 (212) 555-0142  ×")]
+            count = {"email":1,"mobile":2}.get(stage,3)
+            for x,right,name in entries[:count]:
+                box(d,(x,326,right,359),"#e7edf8",16)
+                label(d,((x+right)//2,342),name,18,INK,False,"mm")
+            if stage == "email":
+                box(d,(589,188,1134,250),"white",7,BLUE,2)
+                label(d,(605,209),"kelly@example.com",23,INK)
+            elif stage == "mobile":
+                box(d,(25,187,567,250),"white",7,BLUE,2)
+                label(d,(43,210),"+1 (212) 555-0142",23,INK)
         place_panel(image,panel)
         return True
     return False
@@ -419,20 +440,42 @@ def draw_frame(index, stage, path):
         draw.line((0, y, W, y), fill=(int(231 + 15*f), int(243 - 5*f), 253))
     draw.ellipse((1510, -250, 2100, 340), fill="#dbe6ff")
     draw.ellipse((-200, 770, 345, 1320), fill="#dbf1ee")
-    if stage in ("hook", "end"):
-        label(draw, (960, 230), "360° PLUS", 36, BLUE, True, "mm")
-        label(draw, (960, 389), "SOS Action Alert", 115, INK, True, "mm")
+    if stage in ("hook", "end") or index==0:
+        for y in range(H):
+            f=y/H
+            draw.line((0,y,W,y),fill=(round(20+47*f),round(36+22*f),round(70+106*f)))
+        draw.ellipse((1340,-180,2120,600),outline="#6c80ba",width=3)
+        draw.ellipse((1390,-130,2070,550),outline="#627bbd",width=2)
+        label(draw,(145,119),"360° Plus · Rules",31,"#b7d5ff",True)
+        label(draw,(145,252),"Set up a rule.",76,"white",True)
+        label(draw,(145,346),"Receive an alert.",76,"#bad6ff",True)
+        panel=web_shell("Rules","rules")
+        d=ImageDraw.Draw(panel)
+        label(d,(365,164),"Rules",41,INK,True)
+        label(d,(368,278),"SOS",37,INK,True)
+        label(d,(561,284),"Active",24,"#137448",True)
+        for y,name in ((384,"Check-in"),(473,"Geofence"),(565,"Note Submitted")):
+            d.line((350,y-23,1150,y-23),fill="#dce5f1",width=2)
+            label(d,(371,y),name,26,MUTED)
+        if stage != "hook":
+            d.rectangle((990,72,1593,645),fill="white",outline="#a2bbeb",width=5)
+            label(d,(1025,103),"Activity",39,INK,True)
+            label(d,(1448,116),"Kelly",27,BLUE,True)
+            d.rectangle((1015,186,1574,326),fill="#edf3ff")
+            d.ellipse((1034,221,1112,299),fill=RED)
+            label(d,(1073,258),"SOS",28,"white",True,"mm")
+            label(d,(1140,237),"SOS Action Alert",32,INK,True)
+            label(d,(1140,280),"Kelly’s Smartphone",26,MUTED)
+        image.paste(panel.resize((930,378),Image.Resampling.LANCZOS),(871,320))
         if stage == "end":
-            draw.line((565,620,1355,620),fill="#8eb0ef",width=4)
-            for x, name, mark in ((480, "Activate Rule","check"), (960, "Send SOS","alert"), (1440, "Confirm Alert","mail")):
-                draw.ellipse((x-76,544,x+76,696),fill="#edf3fc")
-                icon(draw,mark,x,620,93,RED if mark=="alert" else BLUE)
-                label(draw, (x, 766), name, 34, INK, True, "mm")
+            for x,name in ((318,"Activity"),(570,"Email"),(800,"SMS")):
+                label(draw,(x,764),name,36,"white",True,"mm")
+            draw.line((318,822,800,822),fill="#a4c8ff",width=4)
+            for x in (318,570,800):
+                draw.ellipse((x-9,813,x+9,831),fill="#c2d9ff")
         else:
-            for x,mark in ((650,"phone"),(960,"alert"),(1270,"mail")):
-                icon(draw,mark,x,630,115,RED if mark=="alert" else BLUE)
-            draw.line((737,630,873,630),fill="#8eb0ef",width=4)
-            draw.line((1047,630,1183,630),fill="#8eb0ef",width=4)
+            label(draw,(147,526),"Project or Subsite",33,"#c5dcff")
+            label(draw,(147,641),"Trigger  →  Alert  →  Recipients",29,"white",True)
         image.save(path)
         return
     label(draw, (158, 64), "360° PLUS", 25, BLUE, True)
@@ -499,10 +542,12 @@ def draw_frame(index, stage, path):
         label(draw, (278, 262), "Outlook", 34, BLUE, True)
         label(draw, (730, 394), "SOS Action Alert", 49, INK, True, "mm")
         label(draw, (730, 477), "Triggered from Kelly’s Smartphone", 29, MUTED, False, "mm")
+        label(draw, (730, 523), "To: Kelly · kelly@example.com", 21, MUTED, False, "mm")
         box(draw, (557, 561, 905, 627), RED, 14)
         label(draw, (731, 593), "Open 360° Plus 2", 29, "white", True, "mm")
     else:
         label(draw, (278, 253), "Text", 34, BLUE, True)
+        label(draw, (1153, 266), "Kelly · +1 (212) 555-0142", 23, MUTED, False, "ra")
         for n, item in enumerate(("SOS Action Alert • Kelly’s Smartphone", "Live Link",
                                   "Location • New York City, NY", "Additional Info")):
             box(draw, (296, 325+n*111, 1170, 403+n*111), "#ebf0f8", 19)
@@ -569,11 +614,12 @@ def splice_narration(words):
     original = decode(ORIGINAL_AUDIO)
     gap = bytes(round(.15*rate)*2)
     cues = [
+        ("Channels_0", "channels-0", "see how to create", "open manage and"),
         ("Device_Scope", "device-cue", "for this walkthrough select", "set alert type to"),
         ("Alert_Type", "alert_type", "set alert type to", "in recipients find"),
-        ("Kelly_15", "kelly-15", "in recipients find", "review the recipient list"),
+        ("Channels_15", "channels-15", "in recipients find", "review the recipient list"),
         ("Kelly_18", "kelly-18", "when an in-scope device", "on the web open"),
-        ("Kelly_19", "kelly-19", "on the web open", "in outlook look"),
+        ("Channels_19", "channels-19", "on the web open", "in outlook look"),
     ]
     # Adjacent revised cues share an identical cut on the original track.
     chunks = []
@@ -609,17 +655,18 @@ def splice_narration(words):
 POINTER_TARGETS = {
     (1, 0): (635, 488), (1, 1): (336, 765), (1, 2): (1637, 379), (2, 0): (404, 465),
     (13, 0): (461, 722), (13, 1): (1064, 570), (14, 0): (321, 570), (14, 1): (415, 477),
-    (15, 0): (1314, 505), (15, 1): (290, 549),
+    (15, 0): (1314, 505), (15, 1): (933, 446), (15, 2): (379, 450),
     (16, 0): (1597, 695), (16, 1): (812, 494), (17, 0): (761, 737),
-    (19, 0): (1435, 389), (20, 0): (740, 600), (21, 0): (402, 567),
+    (19, 0): (1459, 248), (19, 1): (1478, 405), (20, 0): (740, 600), (21, 0): (402, 567),
 }
 
 
-def write_pointer_track(events, motion):
-    def ass_time(value):
-        centis = round(value*100)
-        return f"{centis//360000}:{centis//6000%60:02}:{centis//100%60:02}.{centis%100:02}"
+def ass_time(value):
+    centis = round(value*100)
+    return f"{centis//360000}:{centis//6000%60:02}:{centis//100%60:02}.{centis%100:02}"
 
+
+def write_pointer_track(events, motion):
     lines = [
         "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080",
         "[V4+ Styles]",
@@ -649,6 +696,30 @@ def write_pointer_track(events, motion):
             lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(t+.67)},Pulse,,0,0,0,,{dot}")
             lines.append(f"Dialogue: 0,{ass_time(t+.59)},{ass_time(t+.99)},Pulse,,0,0,0,,{pulse}")
     (OUT/"pointer.ass").write_text("\n".join(lines)+"\n", encoding="utf-8")
+
+
+def write_caption_track(cues):
+    """Match the approved Move Device v5 caption geometry and palette."""
+    lines = [
+        "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080",
+        "[V4+ Styles]",
+        "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
+        "Style: Caption,Segoe UI,33,&H00462717,&H00462717,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,195,195,82,1",
+        "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
+    ]
+    for start,end,caption in cues:
+        words = caption.split()
+        if not words or end <= start:
+            continue
+        first,last = ass_time(start),ass_time(end)
+        panel = ("{\\an7\\pos(195,946)\\1c&HFFFFFF&\\1a&H12&\\p1}"
+                 "m 0 22 b 0 10 10 0 22 0 l 1508 0 b 1520 0 1530 10 1530 22 "
+                 "l 1530 44 b 1530 56 1520 66 1508 66 l 22 66 b 10 66 0 56 0 44 l 0 22{\\p0}")
+        accent = "{\\c&H" + ("D75224" if start<110 else "B43A69") + "&}"
+        text = " ".join(words[:-2]+[accent+" ".join(words[-2:])])
+        lines.append(f"Dialogue: 0,{first},{last},Caption,,0,0,0,,{panel}")
+        lines.append(f"Dialogue: 1,{first},{last},Caption,,0,0,0,,{text}")
+    (OUT/"captions.ass").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
 def main():
@@ -713,6 +784,10 @@ def main():
                 motion.append((marker,target,(809,546),(1080,548) if stage=="match" else (1461,486)))
                 if stage == "send":
                     interactions.append(marker+20)
+            elif index == 0:
+                motion.append((marker,target,(1070,507),(1510,469)))
+            elif index == 19 and stage=="activity":
+                motion.append((marker,target,(1464,245),(1464,426)))
             run("-loop", "1", "-framerate", FPS, "-i", still, "-frames:v", target-marker,
                 "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", segment)
             segments.append(f"file '{segment.name}'")
@@ -722,6 +797,7 @@ def main():
     run("-loop", "1", "-framerate", FPS, "-i", end_still, "-frames:v", END_FRAMES,
         "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", OUT / "end.mp4")
     segments.append("file 'end.mp4'")
+    motion.append((ends[-1],ends[-1]+END_FRAMES,(318,822),(800,822)))
     (OUT/"concat.txt").write_text("\n".join(segments)+"\n")
     srt = OUT/"preview.srt"
     srt.write_text("\n".join(
@@ -730,7 +806,10 @@ def main():
         for n, (start, end, caption) in enumerate(cues) if caption and end > start
     ), encoding="utf-8")
     write_pointer_track(pointer_events, motion)
-    subtitles = r"ass=pointer.ass,subtitles=preview.srt:force_style='FontName=Segoe UI,FontSize=16,Bold=-1,PrimaryColour=&H00FFFFFF,OutlineColour=&H241F1728,Outline=4,Shadow=0,BorderStyle=3,MarginV=11'"
+    safe_cues=[(start,min(end,cues[n+1][0]) if n+1<len(cues) else end,caption)
+               for n,(start,end,caption) in enumerate(cues)]
+    write_caption_track(safe_cues)
+    subtitles = "ass=pointer.ass,ass=captions.ass"
     audio_mix = mix_audio(ends, interactions, audio)
     subprocess.run([str(FF), "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
                     "-i", "concat.txt", "-i", str(audio_mix), "-vf", subtitles, "-map", "0:v", "-map", "1:a",
