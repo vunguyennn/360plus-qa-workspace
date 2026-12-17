@@ -4,18 +4,19 @@ import re
 import subprocess
 import textwrap
 import wave
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview-v10"
+OUT = PROJECT / "out/sos-preview-v11"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
 ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Preview_v10.mp4"
+VIDEO = REPORTS / "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Preview_v11.mp4"
 END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
@@ -234,6 +235,23 @@ def reference_panel(source, bounds):
     return Image.open(REFS / f"Screenshot 2026-12-17 {source}.png").convert("RGB").crop(bounds)
 
 
+@lru_cache(maxsize=None)
+def prototype_icon(source,x,y,span,size,color):
+    """Extract just a small prototype glyph and recolor it for the demo state."""
+    half=span//2
+    glyph=reference_panel(source,(x-half,y-half,x+half,y+half)).convert("L")
+    mask=glyph.point(lambda value: min(255,max(0,round((218-value)*1.45))))
+    mask=mask.resize((size,size),Image.Resampling.LANCZOS)
+    result=Image.new("RGBA",(size,size),color)
+    result.putalpha(mask)
+    return result
+
+
+def chrome_icon(panel,source,x,y,at,span=24,size=20,color=INK):
+    glyph=prototype_icon(source,x,y,span,size,color)
+    panel.paste(glyph,(at[0]-size//2,at[1]-size//2),glyph)
+
+
 def web_shell(section, view):
     """Preserve the two rails, search bar and breadcrumb using demo records."""
     panel=Image.new("RGB",(1600,650),"#f4f6fa")
@@ -245,25 +263,33 @@ def web_shell(section, view):
     label(d,(299,14),"Search or run a command…",19,MUTED)
     label(d,(1005,18),"Ctrl K",13,MUTED)
     label(d,(1175,18),"10:24 AM  EST",16,INK,True)
-    for x,mark in ((1352,"list"),(1394,"note"),(1435,"alert"),(1484,"text"),(1520,"phone")):
-        icon(d,mark,x,27,20,INK)
+    for x,original,cy in ((1352,1645,32),(1394,1689,32),(1435,1733,35),(1484,1778,35),(1520,1824,32)):
+        chrome_icon(panel,"101444",original,cy,(x,27),22,20)
     d.ellipse((1548,8,1588,48),fill="#344d79",outline="white",width=2)
     label(d,(1568,27),"K",20,"white",True,"mm")
-    for x,name in ((22,"Action Alerts"),(234,"Broadcast Events"),(455,"Customize"),(646,"Devices"),(824,"Event History"),(1030,"File Templates"),(1262,"Map")):
-        label(d,(x,57),name,17,INK,True)
+    shortcuts = (
+        (30,38,"Broadcast A"),(174,184,"Broadcast B"),(322,405,"Action Alerts"),
+        (464,555,"Broadcast Events"),(616,733,"Customize"),(724,867,"Devices"),
+        (815,978,"Emergency Alert Queue"),(989,1200,"Event History"),(1121,1350,"Event History"),
+        (1252,1501,"File Templates"),(1384,1660,"Map"),
+    )
+    for x,original,name in shortcuts:
+        chrome_icon(panel,"101444",original,80,(x,67),22,17)
+        label(d,(x+14,57),name,13,INK,True)
+    label(d,(1518,57),"3 more",13,INK,True)
     d.line((0,86,1599,86),fill="#d6deeb",width=2)
     d.rectangle((0,87,73,650),fill="#eef1f6")
     d.rectangle((74,87,306,650),fill="#f6f7fa")
-    rail=(("note","Home"),("list","Project"),("alert","Alert Center"),("note","Collects"),
-          ("list","Dashboards"),("pin","Map"),("note","Reports"),("list","Manage"),("check","Settings"))
+    rail=((130,"Home"),(202,"Project"),(273,"Alert Center"),(345,"Collects"),
+          (418,"Dashboards"),(490,"Map"),(562,"Reports"),(633,"Manage"),(859,"Settings"))
     selected="Manage" if view=="manage" else "Project"
-    for n,(mark,name) in enumerate(rail):
+    for n,(original,name) in enumerate(rail):
         y=106+n*59
         active=name==selected
         if active:
             d.rectangle((0,y-13,73,y+40),fill="#dce5fc")
             d.rectangle((0,y-13,2,y+40),fill=BLUE)
-        icon(d,mark,37,y,24,BLUE if active else INK)
+        chrome_icon(panel,"101432",42,original,(37,y),29,25,BLUE if active else INK)
         label(d,(37,y+23),name,11,BLUE if active else INK,False,"mm")
     label(d,(88,99),"Manage" if view=="manage" else "Demo Project A",23,INK,True)
     label(d,(271,102),"‹",22,MUTED)
@@ -276,6 +302,10 @@ def web_shell(section, view):
          ("ANALYTICS",("Dashboards","Reports")),("SETTINGS",("Details","Rules")))
     )
     y=137
+    manage_icons={"Devices":235,"KML Network Links":329,"Live Links":373,"Map Elements":419,
+                  "FEMA IPAWS":510,"Users":603,"Sites":695,"Subsites":739,"Teams":786,"Projects":830}
+    project_icons={"Overview":231,"Controller":278,"Devices":323,"Map Elements":367,"Alerts":412,
+                   "Collects":504,"Files":550,"Notes":594,"Warrants":641,"Targets":686,"Dashboards":771,"Reports":815}
     for group,items in groups:
         label(d,(89,y),group,12,MUTED,True)
         y+=24
@@ -283,7 +313,13 @@ def web_shell(section, view):
             if name==section:
                 d.rectangle((74,y-3,306,y+26),fill="#e0e8ff")
                 d.rectangle((74,y-3,76,y+26),fill=BLUE)
-            icon(d,"pin" if name=="Map Elements" else "list",94,y+10,16,BLUE if name==section else MUTED)
+            if view=="manage":
+                source,original="101432",manage_icons[name]
+            elif name in ("Details","Rules"):
+                source,original="101508",752 if name=="Details" else 797
+            else:
+                source,original="101444",project_icons[name]
+            chrome_icon(panel,source,114,original,(94,y+10),24,17,BLUE if name==section else INK)
             label(d,(114,y),name,16,BLUE if name==section else INK)
             y+=29
         y+=5
@@ -598,7 +634,7 @@ def draw_frame(index, stage, path):
         label(draw, (730, 477), "Triggered from Kelly’s Smartphone", 29, MUTED, False, "mm")
         label(draw, (730, 523), "To: Kelly · kelly@example.com", 21, MUTED, False, "mm")
         box(draw, (557, 561, 905, 627), RED, 14)
-        label(draw, (731, 593), "Open 360° Plus 2", 29, "white", True, "mm")
+        label(draw, (731, 593), "Open 360° Plus", 29, "white", True, "mm")
     else:
         label(draw, (278, 253), "Text", 34, BLUE, True)
         label(draw, (1153, 266), "Kelly · +1 (212) 555-0142", 23, MUTED, False, "ra")
@@ -674,6 +710,7 @@ def splice_narration(words):
         ("Channels_15", "channels-15", "in recipients find", "review the recipient list"),
         ("Kelly_18", "kelly-18", "when an in-scope device", "on the web open"),
         ("Channels_19", "channels-19", "on the web open", "in outlook look"),
+        ("Email_Button", "email-button", "in outlook look", "in the text"),
     ]
     # Adjacent revised cues share an identical cut on the original track.
     chunks = []
@@ -758,7 +795,7 @@ def write_caption_track(cues):
         "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080",
         "[V4+ Styles]",
         "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-        "Style: Caption,Segoe UI,36,&H00462717,&H00462717,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,195,195,81,1",
+        "Style: Caption,Segoe UI,33,&H00462717,&H00462717,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,195,195,81,1",
         "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
     ]
     for start,end,caption in cues:
@@ -766,13 +803,34 @@ def write_caption_track(cues):
         if not words or end <= start:
             continue
         first,last = ass_time(start),ass_time(end)
-        panel = ("{\\an7\\pos(195,946)\\1c&HFFFFFF&\\1a&H12&\\p1}"
+        measure=font(33,True)
+        space=8.6
+        rows=[[]]
+        for word in words:
+            width=measure.getlength(word)+space
+            if rows[-1] and sum(item[1] for item in rows[-1])+width>1482:
+                rows.append([])
+            rows[-1].append((word,width))
+        top=946-(len(rows)-1)*38
+        height=1012-top
+        panel = ("{\\an7\\pos(195,%d)\\1c&HFFFFFF&\\1a&H12&\\p1}"
                  "m 0 22 b 0 10 10 0 22 0 l 1508 0 b 1520 0 1530 10 1530 22 "
-                 "l 1530 44 b 1530 56 1520 66 1508 66 l 22 66 b 10 66 0 56 0 44 l 0 22{\\p0}")
-        accent = "{\\c&H" + ("D75224" if start<110 else "B43A69") + "&}"
-        text = " ".join(words[:-2]+[accent+" ".join(words[-2:])])
+                 "l 1530 %d b 1530 %d 1520 %d 1508 %d l 22 %d b 10 %d 0 %d 0 %d l 0 22{\\p0}") % (
+                     top,height-22,height-10,height,height,height,height,height-10,height-22)
         lines.append(f"Dialogue: 0,{first},{last},Caption,,0,0,0,,{panel}")
-        lines.append(f"Dialogue: 1,{first},{last},Caption,,0,0,0,,{text}")
+        index=0
+        for row_number,row in enumerate(rows):
+            x=960-sum(width for _,width in row)/2
+            y=top+14+row_number*38
+            for word,width in row:
+                word_start=min(start+index*2/FPS,end-.06)
+                if word_start>=start:
+                    color=("D75224" if start<110 else "B43A69") if index>=len(words)-2 else "462717"
+                    animation="{\\an7\\move(%d,%d,%d,%d,0,300)\\fad(220,0)\\c&H%s&}" % (
+                                  round(x),y+8,round(x),y,color)
+                    lines.append(f"Dialogue: 1,{ass_time(word_start)},{last},Caption,,0,0,0,,{animation}{word}")
+                x+=width
+                index+=1
     (OUT/"captions.ass").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
