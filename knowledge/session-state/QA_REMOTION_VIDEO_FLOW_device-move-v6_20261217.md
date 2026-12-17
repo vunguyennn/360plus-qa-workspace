@@ -10,3 +10,5 @@ Vu approved the storyboard and full render. The v5 MP4 and its source remain unc
 - Full decode succeeded. H.264 1920×1080 30 fps, yuv420p TV BT.709, 151.833 s, AAC 48 kHz. Reviewed 11 final MP4 samples and four full-size field crops.
 - All 38 cues measured −19.5 to −19.3 dB voiced RMS. No fallback word timings. All 61 captions match. Mix −17.3 LUFS, LRA 2.8 LU, peak −2.2 dBFS. All 38 onsets exceeded their preceding windows. Cross-correlation against the first second of each normalized cue at 12 kHz peaked at 0 ms lag.
 - TypeScript diagnostics limited to two existing bcevent/Beats.tsx errors. No listening or continuous playback review.
+
+**Device Move v7** uses the supplied brand/360-plus.png in web headers and the end card. The Devices Add button is 44 px square. The icon centre is exact in the still and within 0.5 px in the encoded frame. Reviewed 91 stills and 11 MP4 frames. The 4555 frames decoded cleanly. All 38 cues matched, −17.3 LUFS, 2.8 LU LRA, peak −2.2 dBFS. No listening or continuous playback review. Delivered Reports/360Plus_Device_Move_Ava_Wide_Final_v7.mp4 with matching English SRT and JPG.

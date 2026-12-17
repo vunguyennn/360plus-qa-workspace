@@ -1,5 +1,7 @@
 # Cầu nối dựng video: cách Claude dựng v19/v20 và vì sao bản Codex v1–v18 kém hơn (Claude · Codex · agy)
 
+> **Mặc định cho video 360 Plus ở cả chat mới và chat đang làm (Vu, 2026-12-17).** Vu rất thích format Device Move v6. Dùng bản này làm mẫu hình và nhịp kể, với logo và nút cộng đã sửa ở v7. Giữ nền kem, thanh 9 bước, UI React/SVG bên trái, thẻ giải thích bên phải, phụ đề một dòng 48 px tô từng từ, giọng Ava từng câu và hiệu ứng theo WordBoundary. Chỉ đổi format khi Vu yêu cầu. Xem `Workspace/qa-shorts/src/clips/device-move-v6/` và `Reports/360Plus_Device_Move_Ava_Wide_Final_v7.mp4`. Các chỉ dẫn logo dưới đây áp dụng cả khi copy khung SOS v20.
+
 Vu 2026-12-17: Vu rất thích cách Claude dựng "Set Up a Rule, Receive an Alert" (v19/v20) và muốn Codex, agy làm **giống 100%**. File này là bản đối chiếu: (A) cách dựng từng bước, (B) vì sao bản Codex (v1–v18) khác xa và tệ hơn, (C) cổng nghiệm thu, (D) đoạn dán cho Codex/agy. Đọc cùng `Video_Flow_Guide_Playbook.md` (quy trình duyệt) và `Video_Production_Playbook.md` (kỹ thuật, mục 17–21).
 
 **Bản mẫu chuẩn để sao chép:** `Workspace\qa-shorts\src\clips\sos-rule\` (`script.en.json`, `ui.tsx`, `index.tsx`, `refs.tsx`, `timing.json`) + `Workspace\qa-shorts\scripts\sos-rule-voice.py` + `scripts\stills.mjs`. Video giao: `Reports\360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Final_v20.mp4` (4:01) so với bản Codex `..._Final_v18.mp4` (3:31). Muốn "giống 100%": copy thư mục clip này làm khung, thay nội dung; không viết pipeline mới.
@@ -9,6 +11,8 @@ Vu 2026-12-17: Vu rất thích cách Claude dựng "Set Up a Rule, Receive an Al
 ## A. Cách Claude dựng (làm đúng thứ tự)
 
 ### A0. Chọn đúng "môi trường dựng": mọi hình là component React trong Remotion
+- **Logo chuẩn do Vu cung cấp** nằm tại `Workspace/qa-shorts/public/brand/360-plus.png` (145 × 46). Dùng component `PlusLogo` từ `src/kit/PlusLogo.tsx` cho mọi vị trí logo, gồm header web (`s={24}`) và thẻ kết (`s={64}`). Giữ tỷ lệ gốc, thay logo vẽ tay trong khung cũ, không dùng đường dẫn clipboard. Chữ trong lời thoại và phụ đề vẫn là 360° Plus.
+- **Nút +** ở thanh tìm kiếm Devices dùng khung tròn 44 × 44 px, SVG 24 × 24 px, `display: grid`, `placeItems: center`, không thêm padding làm lệch tâm. Xem ở 100% trên still và MP4 cả dấu cộng, logo header và logo kết.
 - Toàn bộ giao diện sản phẩm (cửa sổ web, wizard, điện thoại, email, SMS, bản đồ) được **vẽ lại bằng React/SVG với dữ liệu demo** (`ui.tsx`), không dán ảnh chụp. Nhờ đó chữ sắc ở 1080p, mọi thứ chuyển động được (gõ chữ, menu mở, hàng mới trượt vào, con trỏ bấm), sửa một nhãn là sửa một dòng.
 - Khung dựng dùng **kit có sẵn** của testcase/training (Vu thích look này): `kit/Fx` (`Backdrop` nền kem, `Sparkles`, `Confetti`), `kit/ui` (`Card`, `Chip`, `IconBox`, `Txt`), `kit/Pointer` (con trỏ + vòng click), `kit/VoiceTrack` (giọng + nhạc + SFX), `anim.ts` (`snap`, `pop`), `theme.ts` (`theme`, `hookGrad`). Không tự chế kit mới.
 - Dữ liệu trong hình chỉ dùng demo: Kelly, kelly@example.com, +1 (212) 555-0142, Demo Project A, Kelly’s Smartphone, New York City. Ảnh tham chiếu thật (có tên, email, project thật) chỉ để nhìn bố cục, tuyệt đối không commit, không đưa vào video. Bản đồ **tự vẽ SVG** (`CityMap`), không dùng Google Maps/vệ tinh/logo MTA (bản quyền).

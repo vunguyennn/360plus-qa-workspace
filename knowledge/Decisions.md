@@ -1,6 +1,7 @@
 # Decisions confirmed by the user (do not re-ask; re-ask only if the situation differs)
 | Date | Situation | Decision | Source |
 |---|---|---|---|
+| 2026-12-17 | Future 360 Plus videos in existing and new chats | Vu prefers Device Move v6 with the v7 logo and centered Add button. Follow Video_Build_Method_Bridge.md A and C, reuse src/kit/PlusLogo.tsx with public/brand/360-plus.png. Preserve the format unless Vu requests a change. | Device Move feedback |
 | 2026-10-21 | ADO ticket content | No "Credentials" line, no `AI_QA` tag; tag `Vu Nguyen`; State New; assigned Vu Nguyen (vunguyen@appvity.com); iteration like sibling bugs | azure-devops-bugs rules 3, 3b, 6 |
 | 2026-10-26 | Build changed 942 to 951 before filing | File with Found In 5.0.0.942 and state in Environment that 951 was not re-checked | CS-012 |
 | 2026-10-26 | Retest of 163229 needs a real send | A single email to vunguyen@appvity.com is allowed when the request is a retest/test that needs it; read Review counts first | session 2026-10-26 |

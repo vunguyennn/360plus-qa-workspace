@@ -1,5 +1,7 @@
 # Video Production Playbook — dựng video 360 Plus QA bằng Remotion (cầu nối Claude · Codex · agy)
 
+> **Mẫu Vu chọn cho video 360 Plus** là Device Move v6 dựng theo v20, dùng logo và nút cộng đã chỉnh ở v7. Đọc Video_Build_Method_Bridge.md phần A0 trước khi copy khung, kể cả trong chat mới.
+
 > **Đọc trước (Vu 2026-12-17):** với video ngang 16:9 / flow guide, khuôn chuẩn là **khuôn wide v20** (clip `sos-rule`, mục 21) và bản đối chiếu `knowledge\Video_Build_Method_Bridge.md` (cách dựng từng bước, cổng nghiệm thu, vì sao bản Codex dựng bằng Pillow/ffmpeg v1–v18 kém hơn). Khi file này mâu thuẫn với mục 21 hoặc cầu nối, **mục 21 và cầu nối thắng**. Không dùng Pillow/ffmpeg ghép ảnh hay vá audio để dựng video.
 
 Viết 2026-12-16 theo đúng cách Claude đã dựng các clip `smartphone`, `bcevent`, `bcflow`, `testcase`, `training`. Cả 3 agent đọc file này rồi làm theo từng bước; không cần hỏi lại Claude. Đọc kèm (chỉ khi cần chi tiết): `Workspace\qa-shorts\HANDOFF.md` (nhật ký + sai sót từng clip), `Workspace\qa-shorts\STYLE_PROMPT.md` (luật thiết kế).

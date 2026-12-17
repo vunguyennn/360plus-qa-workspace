@@ -1,3 +1,4 @@
+import { PlusLogo as Logo } from '../../kit/PlusLogo';
 import React from 'react';
 import { loadFont } from '@remotion/google-fonts/Roboto';
 
@@ -84,14 +85,7 @@ export const sideItemY = (mode: 'project' | 'manage', name: string) => {
   return 0;
 };
 
-export const Logo: React.FC<{ s?: number }> = ({ s = 26 }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: roboto }}>
-    <div style={{ width: s * 1.3, height: s * 0.9, borderRadius: s, background: '#1f3fb8', position: 'relative' }}>
-      <div style={{ position: 'absolute', left: s * 0.28, top: s * 0.22, width: s * 0.74, height: s * 0.46, borderRadius: s, border: '3px solid #fff', borderRightColor: 'transparent' }} />
-    </div>
-    <div style={{ fontSize: s, color: C.ink, letterSpacing: '-0.02em' }}><b style={{ fontWeight: 500 }}>360°</b> Plus</div>
-  </div>
-);
+export { Logo };
 
 export const Avatar: React.FC<{ s?: number; letter?: string }> = ({ s = 34, letter = 'K' }) => (
   <div style={{ width: s, height: s, borderRadius: '50%', background: '#2452d7', color: '#fff', fontWeight: 500, fontSize: s * 0.5, display: 'grid', placeItems: 'center', flexShrink: 0 }}>{letter}</div>
@@ -222,7 +216,7 @@ export const Devices:React.FC<{place:string;name:string;source:boolean;query:str
       </div>
       <div style={{display:'flex',alignItems:'center',marginTop:22,gap:12,height:48,paddingLeft:14,borderRadius:8,border:'1px solid '+C.line,color:query?C.ink:C.gray,fontSize:20}}>
         <Ico n="search" s={23}/>{query||'Search by device name or invite code'}
-        <div style={{marginLeft:'auto',borderRadius:24,background:C.blue,padding:10,height:24}}><Ico n="plus" c="white" s={24}/></div>
+        <div style={{marginLeft:'auto',display:'grid',placeItems:'center',flex:'0 0 44px',width:44,height:44,borderRadius:'50%',background:C.blue}}><Ico n="plus" c="white" s={24}/></div>
       </div>
       <Box x={0} y={190} w={820}>
         {['Device Name',name,...(query?[]:['Demo Camera','Demo Tracker'])].map((v,i)=>{
