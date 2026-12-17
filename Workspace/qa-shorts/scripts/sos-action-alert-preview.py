@@ -482,7 +482,7 @@ def main():
     subprocess.run([str(FF), "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
                     "-i", "concat.txt", "-i", str(audio_mix), "-vf", subtitles, "-map", "0:v", "-map", "1:a",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac",
-                    "-b:a", "128k", "-movflags", "+faststart", str(VIDEO)], cwd=OUT, check=True)
+                    "-af", "volume=2.5dB", "-b:a", "128k", "-movflags", "+faststart", str(VIDEO)], cwd=OUT, check=True)
     print(f"{len(rows)} cues, {len(segments)} shots, {ends[-1] + END_FRAMES} frames, {len(cues)} caption chunks")
 
 
