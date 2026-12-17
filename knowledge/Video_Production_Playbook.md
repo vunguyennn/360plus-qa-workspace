@@ -1,5 +1,7 @@
 # Video Production Playbook — dựng video 360 Plus QA bằng Remotion (cầu nối Claude · Codex · agy)
 
+> **Đọc trước (Vu 2026-12-17):** với video ngang 16:9 / flow guide, khuôn chuẩn là **khuôn wide v20** (clip `sos-rule`, mục 21) và bản đối chiếu `knowledge\Video_Build_Method_Bridge.md` (cách dựng từng bước, cổng nghiệm thu, vì sao bản Codex dựng bằng Pillow/ffmpeg v1–v18 kém hơn). Khi file này mâu thuẫn với mục 21 hoặc cầu nối, **mục 21 và cầu nối thắng**. Không dùng Pillow/ffmpeg ghép ảnh hay vá audio để dựng video.
+
 Viết 2026-12-16 theo đúng cách Claude đã dựng các clip `smartphone`, `bcevent`, `bcflow`, `testcase`, `training`. Cả 3 agent đọc file này rồi làm theo từng bước; không cần hỏi lại Claude. Đọc kèm (chỉ khi cần chi tiết): `Workspace\qa-shorts\HANDOFF.md` (nhật ký + sai sót từng clip), `Workspace\qa-shorts\STYLE_PROMPT.md` (luật thiết kế).
 
 > Vu (chủ) chỉ định: khi hết usage Claude, Vu mở Codex hoặc agy làm **agent chính** cho việc video và giao làm 100% như Claude. Khi đó họ làm thẳng trong `F:\Claude\Workspace\qa-shorts` (không phải scratch của chế độ helper). Giới hạn của chế độ "helper do Claude giao" (rule `codex-helpers`, `agy-helpers`) giữ nguyên; ngoại lệ này chỉ áp cho việc dựng video trong thư mục này. Quy tắc commit: xem mục 12.
@@ -21,6 +23,8 @@ Viết 2026-12-16 theo đúng cách Claude đã dựng các clip `smartphone`, `
 | Checkpoint | `F:\Claude\knowledge\session-state\QA_REMOTION_VIDEO_*.md` |
 
 Thông số cố định: 1080×1920, 30 fps, H.264 `--crf=18`, nền sáng, giọng Việt, phụ đề ngắn trên đầu.
+
+Áp dụng cho khuôn dọc (short, V6). **Khuôn wide v20** (mục 21): 1920×1080, 30 fps, `--crf=16 --pixel-format=yuv420p --color-space=bt709`, giọng Ava en-US, phụ đề một dòng ở đáy, UI vẽ lại bằng React với dữ liệu demo.
 
 Hai khuôn dựng:
 - **Khuôn dài V6** (smartphone/bcevent/bcflow, 10–17 phút, nhiều cảnh, mỗi cảnh chia "beat" theo câu): dùng cho mọi video mới từ 12/11. **Mặc định dùng khuôn này.**
@@ -291,6 +295,8 @@ Một component cảnh 150 khung (5 s), tự chứa, đăng ký `wide-mock` 1920
 
 ## 20. Bài học từ preview v1 đến v11 — Set Up a Rule, Receive an Alert (2026-12-17)
 
+> **Lịch sử, một phần đã bị thay thế.** Mục này ghi các vòng sửa của bản dựng Codex (Pillow + ảnh prototype + vá audio). Các điểm **nội dung** vẫn đúng (thứ tự trigger, Kelly + email + SMS, nhãn UI, dữ liệu demo, kiểm bố cục theo prototype). Các điểm **cách dựng** (dùng ảnh prototype đã che dữ liệu, vá từng câu giọng, bản dựng ảnh tĩnh) **không còn là cách làm**: dùng mục 21 và `Video_Build_Method_Bridge.md`.
+
 Vu chốt **preview v11** rồi duyệt bản final đóng gói từ chính hai luồng hình và tiếng đã duyệt. Đây là mẫu tham chiếu cho các flow có wizard, thao tác trên mobile và xác nhận thông báo. [Video final](../Reports/360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Final.mp4) · [Phụ đề](../Reports/360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Final.en.srt) · [Kịch bản](../Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.en.md) · [Prototype Figma](https://www.figma.com/design/untXC3f3vDuq33BRiCfYhc/360-Plus-Flow?node-id=10-2)
 
 ### Các vòng sửa và nguyên nhân
@@ -316,7 +322,9 @@ Vu chốt **preview v11** rồi duyệt bản final đóng gói từ chính hai 
 - Dùng [mã mẫu Move Device](../Workspace/qa-shorts/src/device-move-wide.tsx) để đối chiếu cỡ chữ, màu, nền, lề và nhịp phụ đề. Kiểm khung có phụ đề dài ở 1080p. Dùng nền đã chốt xuyên suốt, kể cả đầu và cuối. Tránh zoom lại ở mỗi cut hoặc làm rung khung UI. Đọc được thao tác trước khi chuyển cảnh.
 - Kiểm nhạc và âm hiệu ngay ở bản preview đầu. Khi Vu duyệt hình và tiếng, xuất final từ bản đã duyệt và đối chiếu hash hai luồng nếu chỉ đóng gói. Bản final này có tám chapter và 6.264 khung, với hash hình, tiếng và SRT khớp preview v11. Các mục cần nghe lại phải ghi rõ theo mục 10.
 
-## 21. Dựng lại bằng Remotion kit — Set Up a Rule, Receive an Alert v19 (2026-12-17)
+## 21. Khuôn wide chuẩn: dựng bằng Remotion kit — Set Up a Rule, Receive an Alert v19/v20 (2026-12-17)
+
+Cách làm đầy đủ từng bước, bố cục, cổng nghiệm thu: `knowledge\Video_Build_Method_Bridge.md`. Mục này giữ các bài học kỹ thuật ngắn.
 
 Vu chê v18 (Python/Pillow+ffmpeg): giọng đoạn điện thoại "loạn", bố cục nhàm, chưa cho người khác xem. v19 dựng lại hoàn toàn trong Remotion theo look testcase/training. Code: `Workspace/qa-shorts/src/clips/sos-rule/` (`ui.tsx` giao diện sản phẩm bằng vector + dữ liệu demo, `index.tsx` 13 cảnh, `script.en.json`, `timing.json`), giọng: `scripts/sos-rule-voice.py`, ảnh mẫu khung: `scripts/stills.mjs`.
 - **Giọng thu từng câu riêng (1 lần gọi Edge TTS mỗi cue), chuẩn hóa từng cue về cùng mức −20 dB (RMS đoạn có tiếng) rồi mới ghép.** Cách vá từng câu lên bản mix cũ (v15–v18) làm độ to/độ cao khác nhau giữa các câu. WordBoundary cho mốc từng chữ -> `timing.json` (khung) -> mọi beat hình neo theo `tw(scene, cue, từ)`.
