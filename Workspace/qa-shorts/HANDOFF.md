@@ -200,3 +200,5 @@ Quy trình chuẩn cho video mới / sửa video (clip dựng theo cùng khuôn 
 **Set Up a Rule, Receive an Alert v14** giữ sáng màn hình khi nhấn, dựng lại Rules và ngăn Activity theo prototype, bỏ nhãn thành phố bổ sung trên map và dùng icon cartoon phẳng. Bản giao có hậu tố `Final_v14`. Xem [checkpoint](../../knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md).
 
 **Set Up a Rule, Receive an Alert v15** thu lại 11 câu của Ava có tổng cộng 12 lần đọc SOS. Luồng hình, chapter và phụ đề giữ theo v14. Bản giao có hậu tố `Final_v15`. Xem [checkpoint](../../knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md).
+
+**Set Up a Rule, Receive an Alert v16** thu liền ba câu ở đoạn Send SOS on the Phone, căn lại các mốc bấm SOS, countdown và xác nhận, rồi rút ngắn bảy khoảng ngắt khác. Luồng hình và phụ đề khớp v15 theo hash. Bản giao có hậu tố `Final_v16`. Xem [checkpoint](../../knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md).

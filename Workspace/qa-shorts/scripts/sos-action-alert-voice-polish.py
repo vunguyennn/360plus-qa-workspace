@@ -36,14 +36,14 @@ def load_cues(path):
     return cues
 
 
-async def record_sentence(text, gate):
-    key = hashlib.sha256(f"{VOICE}|{RATE}|{text}".encode()).hexdigest()[:16]
+async def record_sentence(text, gate, rate=RATE):
+    key = hashlib.sha256(f"{VOICE}|{rate}|{text}".encode()).hexdigest()[:16]
     media = OUT / f"ava-sos-{key}.mp3"
     metadata = media.with_suffix(".json")
     if media.exists() and metadata.exists():
         return media, json.loads(metadata.read_text(encoding="utf-8"))
     async with gate:
-        stream = edge_tts.Communicate(text, VOICE, rate=RATE, boundary="WordBoundary", receive_timeout=25)
+        stream = edge_tts.Communicate(text, VOICE, rate=rate, boundary="WordBoundary", receive_timeout=25)
         words, audio = [], bytearray()
         async for item in stream.stream():
             if item["type"] == "WordBoundary":
@@ -124,6 +124,23 @@ def replace_sentence(original, output, sample_rate, cues, first, last, media, wo
     }
 
 
+def mix_rules_voice(narration, output_dir):
+    shots = refined.source_shots()
+    playlist, _ = refined.repack(shots, refined.mapping(shots))
+    playlist = refined.synchronize_shots(playlist)
+    total = playlist[-1][-1] + refined.FINAL_HOLD
+    beats = [0] + [start for stem, _, start, _ in playlist if stem in (
+        "01-0-toolbar", "13-0", "14-0", "15-0", "16-0", "17-0", "18-0-toolbar",
+        "19-1-toolbar", "20-0", "21-0", "end-activity-toolbar", "04-0")]
+    events = (APPROVED / "pointer.ass").read_text(encoding="utf-8")
+    clicks = [round(refined.timecode(line.split(",")[1]) * base.FPS) for line in events.splitlines()
+              if line.startswith("Dialogue: 2,") and r"\fscx230" in line]
+    if len(clicks) != 11:
+        raise ValueError("Expected ten pointer presses and one mobile tap")
+    base.OUT = output_dir
+    return base.mix_audio(beats + [total - base.END_FRAMES], clicks, narration)
+
+
 async def build():
     OUT.mkdir(exist_ok=True, parents=True)
     source_video = base.REPORTS / f"{TITLE}_v14.mp4"
@@ -146,20 +163,7 @@ async def build():
         wav.writeframes(output.tobytes())
     (OUT/"sos-timing.json").write_text(json.dumps(log,indent=2),encoding="utf-8")
 
-    shots = refined.source_shots()
-    playlist, _ = refined.repack(shots,refined.mapping(shots))
-    playlist = refined.synchronize_shots(playlist)
-    total = playlist[-1][-1] + refined.FINAL_HOLD
-    beats = [0]+[start for stem,_,start,_ in playlist if stem in (
-        "01-0-toolbar","13-0","14-0","15-0","16-0","17-0","18-0-toolbar",
-        "19-1-toolbar","20-0","21-0","end-activity-toolbar","04-0")]
-    events = (APPROVED/"pointer.ass").read_text(encoding="utf-8")
-    clicks = [round(refined.timecode(line.split(",")[1])*base.FPS) for line in events.splitlines()
-              if line.startswith("Dialogue: 2,") and r"\fscx230" in line]
-    if len(clicks) != 11:
-        raise ValueError("Expected ten pointer presses and one mobile tap")
-    base.OUT = OUT
-    mix = base.mix_audio(beats+[total-base.END_FRAMES],clicks,voice)
+    mix = mix_rules_voice(voice, OUT)
     target = OUT / f"{TITLE}_v15.mp4"
     base.run("-i",source_video,"-i",mix,"-map","0:v","-map","1:a","-map_chapters","0","-map_metadata","0",
              "-c:v","copy","-c:a","aac","-b:a","160k","-af","volume=2.5dB","-movflags","+faststart",target)
