@@ -1,0 +1,5141 @@
+{
+ "fps": 30,
+ "total": 4555,
+ "scenes": [
+  {
+   "id": "intro",
+   "title": "Move a Device",
+   "start": 0,
+   "end": 275,
+   "cues": [
+    {
+     "start": 15,
+     "dur": 128,
+     "file": "c00-00.mp3",
+     "text": "How do you move a device to another project or subsite in 360° Plus?",
+     "words": [
+      {
+       "w": "How",
+       "s": 18,
+       "e": 21,
+       "sent": 0
+      },
+      {
+       "w": "do",
+       "s": 21,
+       "e": 23,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 23,
+       "e": 26,
+       "sent": 0
+      },
+      {
+       "w": "move",
+       "s": 26,
+       "e": 30,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 31,
+       "e": 32,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 32,
+       "e": 44,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 44,
+       "e": 47,
+       "sent": 0
+      },
+      {
+       "w": "another",
+       "s": 47,
+       "e": 55,
+       "sent": 0
+      },
+      {
+       "w": "project",
+       "s": 55,
+       "e": 70,
+       "sent": 0
+      },
+      {
+       "w": "or",
+       "s": 72,
+       "e": 78,
+       "sent": 0
+      },
+      {
+       "w": "subsite",
+       "s": 78,
+       "e": 94,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 95,
+       "e": 102,
+       "sent": 0
+      },
+      {
+       "w": "360° Plus?",
+       "s": 102,
+       "e": 132,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 152,
+     "dur": 109,
+     "file": "c00-01.mp3",
+     "text": "You can move the same record or leave an archived copy behind.",
+     "words": [
+      {
+       "w": "You",
+       "s": 154,
+       "e": 157,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 157,
+       "e": 160,
+       "sent": 0
+      },
+      {
+       "w": "move",
+       "s": 161,
+       "e": 167,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 167,
+       "e": 170,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 170,
+       "e": 178,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 178,
+       "e": 190,
+       "sent": 0
+      },
+      {
+       "w": "or",
+       "s": 199,
+       "e": 204,
+       "sent": 0
+      },
+      {
+       "w": "leave",
+       "s": 204,
+       "e": 211,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 211,
+       "e": 214,
+       "sent": 0
+      },
+      {
+       "w": "archived",
+       "s": 214,
+       "e": 227,
+       "sent": 0
+      },
+      {
+       "w": "copy",
+       "s": 227,
+       "e": 235,
+       "sent": 0
+      },
+      {
+       "w": "behind.",
+       "s": 235,
+       "e": 250,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find",
+   "title": "Find the Device",
+   "start": 275,
+   "end": 580,
+   "cues": [
+    {
+     "start": 275,
+     "dur": 70,
+     "file": "c01-00.mp3",
+     "text": "Open Manage and select Devices.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 278,
+       "e": 285,
+       "sent": 0
+      },
+      {
+       "w": "Manage",
+       "s": 286,
+       "e": 299,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 301,
+       "e": 307,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 307,
+       "e": 316,
+       "sent": 0
+      },
+      {
+       "w": "Devices.",
+       "s": 316,
+       "e": 334,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 355,
+     "dur": 90,
+     "file": "c01-01.mp3",
+     "text": "Find Kelly’s Smartphone in Demo Project A.",
+     "words": [
+      {
+       "w": "Find",
+       "s": 360,
+       "e": 367,
+       "sent": 0
+      },
+      {
+       "w": "Kelly’s",
+       "s": 368,
+       "e": 379,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone",
+       "s": 379,
+       "e": 399,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 399,
+       "e": 404,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 404,
+       "e": 414,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 414,
+       "e": 427,
+       "sent": 0
+      },
+      {
+       "w": "A.",
+       "s": 428,
+       "e": 434,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 455,
+     "dur": 111,
+     "file": "c01-02.mp3",
+     "text": "Open the three-dot menu on that row and select Move Device.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 457,
+       "e": 464,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 464,
+       "e": 466,
+       "sent": 0
+      },
+      {
+       "w": "three-dot",
+       "s": 467,
+       "e": 478,
+       "sent": 0
+      },
+      {
+       "w": "menu",
+       "s": 478,
+       "e": 487,
+       "sent": 0
+      },
+      {
+       "w": "on",
+       "s": 488,
+       "e": 491,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 491,
+       "e": 497,
+       "sent": 0
+      },
+      {
+       "w": "row",
+       "s": 498,
+       "e": 507,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 518,
+       "e": 523,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 524,
+       "e": 534,
+       "sent": 0
+      },
+      {
+       "w": "Move",
+       "s": 534,
+       "e": 540,
+       "sent": 0
+      },
+      {
+       "w": "Device.",
+       "s": 540,
+       "e": 555,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Compare the Options",
+   "start": 580,
+   "end": 919,
+   "cues": [
+    {
+     "start": 580,
+     "dur": 90,
+     "file": "c02-00.mp3",
+     "text": "Moving without archiving keeps the same device record.",
+     "words": [
+      {
+       "w": "Moving",
+       "s": 582,
+       "e": 591,
+       "sent": 0
+      },
+      {
+       "w": "without",
+       "s": 591,
+       "e": 600,
+       "sent": 0
+      },
+      {
+       "w": "archiving",
+       "s": 600,
+       "e": 617,
+       "sent": 0
+      },
+      {
+       "w": "keeps",
+       "s": 617,
+       "e": 625,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 626,
+       "e": 628,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 629,
+       "e": 638,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 638,
+       "e": 648,
+       "sent": 0
+      },
+      {
+       "w": "record.",
+       "s": 649,
+       "e": 660,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 680,
+     "dur": 116,
+     "file": "c02-01.mp3",
+     "text": "The archive option leaves an archived record in the original project.",
+     "words": [
+      {
+       "w": "The",
+       "s": 682,
+       "e": 685,
+       "sent": 0
+      },
+      {
+       "w": "archive",
+       "s": 685,
+       "e": 697,
+       "sent": 0
+      },
+      {
+       "w": "option",
+       "s": 699,
+       "e": 712,
+       "sent": 0
+      },
+      {
+       "w": "leaves",
+       "s": 712,
+       "e": 719,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 719,
+       "e": 724,
+       "sent": 0
+      },
+      {
+       "w": "archived",
+       "s": 724,
+       "e": 736,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 737,
+       "e": 748,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 750,
+       "e": 753,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 754,
+       "e": 756,
+       "sent": 0
+      },
+      {
+       "w": "original",
+       "s": 756,
+       "e": 769,
+       "sent": 0
+      },
+      {
+       "w": "project.",
+       "s": 769,
+       "e": 785,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 805,
+     "dur": 100,
+     "file": "c02-02.mp3",
+     "text": "It also creates a new active record at the destination.",
+     "words": [
+      {
+       "w": "It",
+       "s": 808,
+       "e": 810,
+       "sent": 0
+      },
+      {
+       "w": "also",
+       "s": 810,
+       "e": 819,
+       "sent": 0
+      },
+      {
+       "w": "creates",
+       "s": 819,
+       "e": 832,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 834,
+       "e": 836,
+       "sent": 0
+      },
+      {
+       "w": "new",
+       "s": 836,
+       "e": 845,
+       "sent": 0
+      },
+      {
+       "w": "active",
+       "s": 845,
+       "e": 856,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 856,
+       "e": 867,
+       "sent": 0
+      },
+      {
+       "w": "at",
+       "s": 867,
+       "e": 870,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 870,
+       "e": 872,
+       "sent": 0
+      },
+      {
+       "w": "destination.",
+       "s": 873,
+       "e": 894,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kelly",
+   "title": "Move Without Archiving",
+   "start": 919,
+   "end": 1124,
+   "cues": [
+    {
+     "start": 919,
+     "dur": 74,
+     "file": "c03-00.mp3",
+     "text": "For Kelly, we’ll keep the same record.",
+     "words": [
+      {
+       "w": "For",
+       "s": 923,
+       "e": 925,
+       "sent": 0
+      },
+      {
+       "w": "Kelly,",
+       "s": 926,
+       "e": 937,
+       "sent": 0
+      },
+      {
+       "w": "we’ll",
+       "s": 949,
+       "e": 952,
+       "sent": 0
+      },
+      {
+       "w": "keep",
+       "s": 953,
+       "e": 958,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 959,
+       "e": 961,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 961,
+       "e": 971,
+       "sent": 0
+      },
+      {
+       "w": "record.",
+       "s": 971,
+       "e": 982,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1002,
+     "dur": 108,
+     "file": "c03-01.mp3",
+     "text": "Select Move the device without archiving, then click Next.",
+     "words": [
+      {
+       "w": "Select",
+       "s": 1005,
+       "e": 1015,
+       "sent": 0
+      },
+      {
+       "w": "Move",
+       "s": 1016,
+       "e": 1024,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1024,
+       "e": 1026,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 1026,
+       "e": 1038,
+       "sent": 0
+      },
+      {
+       "w": "without",
+       "s": 1039,
+       "e": 1047,
+       "sent": 0
+      },
+      {
+       "w": "archiving,",
+       "s": 1047,
+       "e": 1062,
+       "sent": 0
+      },
+      {
+       "w": "then",
+       "s": 1072,
+       "e": 1078,
+       "sent": 0
+      },
+      {
+       "w": "click",
+       "s": 1078,
+       "e": 1085,
+       "sent": 0
+      },
+      {
+       "w": "Next.",
+       "s": 1085,
+       "e": 1100,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "title": "Choose the Project",
+   "start": 1124,
+   "end": 1467,
+   "cues": [
+    {
+     "start": 1124,
+     "dur": 79,
+     "file": "c04-00.mp3",
+     "text": "In Access, keep the current workspace.",
+     "words": [
+      {
+       "w": "In",
+       "s": 1127,
+       "e": 1130,
+       "sent": 0
+      },
+      {
+       "w": "Access,",
+       "s": 1131,
+       "e": 1148,
+       "sent": 0
+      },
+      {
+       "w": "keep",
+       "s": 1154,
+       "e": 1161,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1161,
+       "e": 1163,
+       "sent": 0
+      },
+      {
+       "w": "current",
+       "s": 1163,
+       "e": 1173,
+       "sent": 0
+      },
+      {
+       "w": "workspace.",
+       "s": 1173,
+       "e": 1193,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1213,
+     "dur": 111,
+     "file": "c04-01.mp3",
+     "text": "Under Subsite and Project, choose Demo Project B.",
+     "words": [
+      {
+       "w": "Under",
+       "s": 1216,
+       "e": 1222,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 1223,
+       "e": 1239,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 1240,
+       "e": 1244,
+       "sent": 0
+      },
+      {
+       "w": "Project,",
+       "s": 1244,
+       "e": 1261,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 1269,
+       "e": 1282,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 1283,
+       "e": 1292,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 1292,
+       "e": 1306,
+       "sent": 0
+      },
+      {
+       "w": "B.",
+       "s": 1306,
+       "e": 1314,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1334,
+     "dur": 119,
+     "file": "c04-02.mp3",
+     "text": "Check that Device Name says Kelly’s Smartphone, then select Save.",
+     "words": [
+      {
+       "w": "Check",
+       "s": 1337,
+       "e": 1345,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 1345,
+       "e": 1348,
+       "sent": 0
+      },
+      {
+       "w": "Device",
+       "s": 1348,
+       "e": 1359,
+       "sent": 0
+      },
+      {
+       "w": "Name",
+       "s": 1359,
+       "e": 1366,
+       "sent": 0
+      },
+      {
+       "w": "says",
+       "s": 1367,
+       "e": 1375,
+       "sent": 0
+      },
+      {
+       "w": "Kelly’s",
+       "s": 1376,
+       "e": 1385,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone,",
+       "s": 1385,
+       "e": 1402,
+       "sent": 0
+      },
+      {
+       "w": "then",
+       "s": 1412,
+       "e": 1419,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 1419,
+       "e": 1429,
+       "sent": 0
+      },
+      {
+       "w": "Save.",
+       "s": 1429,
+       "e": 1442,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assignment",
+   "title": "Check the Destination",
+   "start": 1467,
+   "end": 1766,
+   "cues": [
+    {
+     "start": 1467,
+     "dur": 134,
+     "file": "c05-00.mp3",
+     "text": "Return to Manage, open Devices, and search for Kelly’s Smartphone.",
+     "words": [
+      {
+       "w": "Return",
+       "s": 1469,
+       "e": 1477,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 1477,
+       "e": 1479,
+       "sent": 0
+      },
+      {
+       "w": "Manage,",
+       "s": 1479,
+       "e": 1495,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 1507,
+       "e": 1512,
+       "sent": 0
+      },
+      {
+       "w": "Devices,",
+       "s": 1513,
+       "e": 1530,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 1535,
+       "e": 1542,
+       "sent": 0
+      },
+      {
+       "w": "search",
+       "s": 1543,
+       "e": 1555,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 1556,
+       "e": 1560,
+       "sent": 0
+      },
+      {
+       "w": "Kelly’s",
+       "s": 1560,
+       "e": 1571,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone.",
+       "s": 1571,
+       "e": 1590,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1611,
+     "dur": 141,
+     "file": "c05-01.mp3",
+     "text": "On Kelly’s row, look for Demo Project B in the Subsite or Project column.",
+     "words": [
+      {
+       "w": "On",
+       "s": 1614,
+       "e": 1619,
+       "sent": 0
+      },
+      {
+       "w": "Kelly’s",
+       "s": 1619,
+       "e": 1630,
+       "sent": 0
+      },
+      {
+       "w": "row,",
+       "s": 1630,
+       "e": 1639,
+       "sent": 0
+      },
+      {
+       "w": "look",
+       "s": 1652,
+       "e": 1656,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 1656,
+       "e": 1660,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 1661,
+       "e": 1669,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 1670,
+       "e": 1684,
+       "sent": 0
+      },
+      {
+       "w": "B",
+       "s": 1685,
+       "e": 1689,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 1689,
+       "e": 1691,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1691,
+       "e": 1693,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 1693,
+       "e": 1711,
+       "sent": 0
+      },
+      {
+       "w": "or",
+       "s": 1711,
+       "e": 1717,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 1717,
+       "e": 1728,
+       "sent": 0
+      },
+      {
+       "w": "column.",
+       "s": 1729,
+       "e": 1742,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "active",
+   "title": "Confirm Kelly’s Status",
+   "start": 1766,
+   "end": 1999,
+   "cues": [
+    {
+     "start": 1766,
+     "dur": 95,
+     "file": "c06-00.mp3",
+     "text": "Open Demo Project B and select Devices.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 1769,
+       "e": 1776,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 1776,
+       "e": 1784,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 1784,
+       "e": 1798,
+       "sent": 0
+      },
+      {
+       "w": "B",
+       "s": 1798,
+       "e": 1807,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 1813,
+       "e": 1821,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 1822,
+       "e": 1831,
+       "sent": 0
+      },
+      {
+       "w": "Devices.",
+       "s": 1831,
+       "e": 1850,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1870,
+     "dur": 115,
+     "file": "c06-01.mp3",
+     "text": "Kelly’s Smartphone should be Active, with the same device record.",
+     "words": [
+      {
+       "w": "Kelly’s",
+       "s": 1873,
+       "e": 1883,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone",
+       "s": 1883,
+       "e": 1902,
+       "sent": 0
+      },
+      {
+       "w": "should",
+       "s": 1902,
+       "e": 1907,
+       "sent": 0
+      },
+      {
+       "w": "be",
+       "s": 1907,
+       "e": 1910,
+       "sent": 0
+      },
+      {
+       "w": "Active,",
+       "s": 1911,
+       "e": 1924,
+       "sent": 0
+      },
+      {
+       "w": "with",
+       "s": 1935,
+       "e": 1939,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1939,
+       "e": 1942,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 1942,
+       "e": 1952,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 1953,
+       "e": 1963,
+       "sent": 0
+      },
+      {
+       "w": "record.",
+       "s": 1963,
+       "e": 1974,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bob",
+   "title": "Move and Archive",
+   "start": 1999,
+   "end": 2603,
+   "cues": [
+    {
+     "start": 1999,
+     "dur": 153,
+     "file": "c07-00.mp3",
+     "text": "Back in Manage, open Devices and find Bob’s Smartphone in Demo Project A.",
+     "words": [
+      {
+       "w": "Back",
+       "s": 2001,
+       "e": 2008,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 2008,
+       "e": 2010,
+       "sent": 0
+      },
+      {
+       "w": "Manage,",
+       "s": 2011,
+       "e": 2024,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 2039,
+       "e": 2044,
+       "sent": 0
+      },
+      {
+       "w": "Devices",
+       "s": 2045,
+       "e": 2062,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2063,
+       "e": 2069,
+       "sent": 0
+      },
+      {
+       "w": "find",
+       "s": 2069,
+       "e": 2080,
+       "sent": 0
+      },
+      {
+       "w": "Bob’s",
+       "s": 2080,
+       "e": 2088,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone",
+       "s": 2088,
+       "e": 2107,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 2107,
+       "e": 2112,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 2112,
+       "e": 2122,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 2122,
+       "e": 2135,
+       "sent": 0
+      },
+      {
+       "w": "A.",
+       "s": 2135,
+       "e": 2141,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2162,
+     "dur": 86,
+     "file": "c07-01.mp3",
+     "text": "Open the three-dot menu and select Move Device.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 2164,
+       "e": 2170,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2171,
+       "e": 2173,
+       "sent": 0
+      },
+      {
+       "w": "three-dot",
+       "s": 2173,
+       "e": 2184,
+       "sent": 0
+      },
+      {
+       "w": "menu",
+       "s": 2184,
+       "e": 2197,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2198,
+       "e": 2203,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 2204,
+       "e": 2214,
+       "sent": 0
+      },
+      {
+       "w": "Move",
+       "s": 2214,
+       "e": 2220,
+       "sent": 0
+      },
+      {
+       "w": "Device.",
+       "s": 2220,
+       "e": 2237,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2257,
+     "dur": 118,
+     "file": "c07-02.mp3",
+     "text": "This time, choose Archive the device as part of the move process.",
+     "words": [
+      {
+       "w": "This",
+       "s": 2258,
+       "e": 2265,
+       "sent": 0
+      },
+      {
+       "w": "time,",
+       "s": 2265,
+       "e": 2277,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 2285,
+       "e": 2293,
+       "sent": 0
+      },
+      {
+       "w": "Archive",
+       "s": 2293,
+       "e": 2303,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2303,
+       "e": 2305,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 2305,
+       "e": 2318,
+       "sent": 0
+      },
+      {
+       "w": "as",
+       "s": 2322,
+       "e": 2330,
+       "sent": 0
+      },
+      {
+       "w": "part",
+       "s": 2330,
+       "e": 2336,
+       "sent": 0
+      },
+      {
+       "w": "of",
+       "s": 2336,
+       "e": 2338,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2338,
+       "e": 2339,
+       "sent": 0
+      },
+      {
+       "w": "move",
+       "s": 2339,
+       "e": 2345,
+       "sent": 0
+      },
+      {
+       "w": "process.",
+       "s": 2346,
+       "e": 2364,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2385,
+     "dur": 92,
+     "file": "c07-03.mp3",
+     "text": "Make sure all records have been uploaded from the device.",
+     "words": [
+      {
+       "w": "Make",
+       "s": 2387,
+       "e": 2391,
+       "sent": 0
+      },
+      {
+       "w": "sure",
+       "s": 2392,
+       "e": 2402,
+       "sent": 0
+      },
+      {
+       "w": "all",
+       "s": 2402,
+       "e": 2409,
+       "sent": 0
+      },
+      {
+       "w": "records",
+       "s": 2409,
+       "e": 2421,
+       "sent": 0
+      },
+      {
+       "w": "have",
+       "s": 2421,
+       "e": 2425,
+       "sent": 0
+      },
+      {
+       "w": "been",
+       "s": 2425,
+       "e": 2430,
+       "sent": 0
+      },
+      {
+       "w": "uploaded",
+       "s": 2431,
+       "e": 2443,
+       "sent": 0
+      },
+      {
+       "w": "from",
+       "s": 2443,
+       "e": 2448,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2448,
+       "e": 2450,
+       "sent": 0
+      },
+      {
+       "w": "device.",
+       "s": 2450,
+       "e": 2466,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2486,
+     "dur": 103,
+     "file": "c07-04.mp3",
+     "text": "Review the archive name so you can find this record later.",
+     "words": [
+      {
+       "w": "Review",
+       "s": 2488,
+       "e": 2498,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2498,
+       "e": 2501,
+       "sent": 0
+      },
+      {
+       "w": "archive",
+       "s": 2501,
+       "e": 2513,
+       "sent": 0
+      },
+      {
+       "w": "name",
+       "s": 2514,
+       "e": 2524,
+       "sent": 0
+      },
+      {
+       "w": "so",
+       "s": 2534,
+       "e": 2538,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 2538,
+       "e": 2541,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 2541,
+       "e": 2545,
+       "sent": 0
+      },
+      {
+       "w": "find",
+       "s": 2545,
+       "e": 2553,
+       "sent": 0
+      },
+      {
+       "w": "this",
+       "s": 2553,
+       "e": 2558,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 2558,
+       "e": 2566,
+       "sent": 0
+      },
+      {
+       "w": "later.",
+       "s": 2567,
+       "e": 2577,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "title": "Confirm the Archive",
+   "start": 2603,
+   "end": 2777,
+   "cues": [
+    {
+     "start": 2603,
+     "dur": 62,
+     "file": "c08-00.mp3",
+     "text": "Type Archive with a capital A.",
+     "words": [
+      {
+       "w": "Type",
+       "s": 2605,
+       "e": 2612,
+       "sent": 0
+      },
+      {
+       "w": "Archive",
+       "s": 2613,
+       "e": 2628,
+       "sent": 0
+      },
+      {
+       "w": "with",
+       "s": 2628,
+       "e": 2632,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 2632,
+       "e": 2633,
+       "sent": 0
+      },
+      {
+       "w": "capital",
+       "s": 2633,
+       "e": 2646,
+       "sent": 0
+      },
+      {
+       "w": "A.",
+       "s": 2646,
+       "e": 2653,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2674,
+     "dur": 89,
+     "file": "c08-01.mp3",
+     "text": "Once the button is enabled, select Next.",
+     "words": [
+      {
+       "w": "Once",
+       "s": 2677,
+       "e": 2684,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2685,
+       "e": 2688,
+       "sent": 0
+      },
+      {
+       "w": "button",
+       "s": 2688,
+       "e": 2698,
+       "sent": 0
+      },
+      {
+       "w": "is",
+       "s": 2698,
+       "e": 2702,
+       "sent": 0
+      },
+      {
+       "w": "enabled,",
+       "s": 2702,
+       "e": 2716,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 2727,
+       "e": 2738,
+       "sent": 0
+      },
+      {
+       "w": "Next.",
+       "s": 2739,
+       "e": 2753,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subsite",
+   "title": "Choose the Subsite",
+   "start": 2777,
+   "end": 3141,
+   "cues": [
+    {
+     "start": 2777,
+     "dur": 125,
+     "file": "c09-00.mp3",
+     "text": "In Access, choose Demo Subsite B under Subsite and Project.",
+     "words": [
+      {
+       "w": "In",
+       "s": 2779,
+       "e": 2782,
+       "sent": 0
+      },
+      {
+       "w": "Access,",
+       "s": 2783,
+       "e": 2799,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 2806,
+       "e": 2817,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 2817,
+       "e": 2826,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 2826,
+       "e": 2841,
+       "sent": 0
+      },
+      {
+       "w": "B",
+       "s": 2841,
+       "e": 2845,
+       "sent": 0
+      },
+      {
+       "w": "under",
+       "s": 2845,
+       "e": 2851,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 2851,
+       "e": 2868,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2870,
+       "e": 2874,
+       "sent": 0
+      },
+      {
+       "w": "Project.",
+       "s": 2875,
+       "e": 2892,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2911,
+     "dur": 105,
+     "file": "c09-01.mp3",
+     "text": "Check the name for the new active record, then select Save.",
+     "words": [
+      {
+       "w": "Check",
+       "s": 2914,
+       "e": 2921,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2921,
+       "e": 2923,
+       "sent": 0
+      },
+      {
+       "w": "name",
+       "s": 2923,
+       "e": 2932,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 2932,
+       "e": 2935,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2935,
+       "e": 2937,
+       "sent": 0
+      },
+      {
+       "w": "new",
+       "s": 2937,
+       "e": 2945,
+       "sent": 0
+      },
+      {
+       "w": "active",
+       "s": 2945,
+       "e": 2955,
+       "sent": 0
+      },
+      {
+       "w": "record,",
+       "s": 2955,
+       "e": 2965,
+       "sent": 0
+      },
+      {
+       "w": "then",
+       "s": 2976,
+       "e": 2982,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 2982,
+       "e": 2993,
+       "sent": 0
+      },
+      {
+       "w": "Save.",
+       "s": 2993,
+       "e": 3006,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3026,
+     "dur": 100,
+     "file": "c09-02.mp3",
+     "text": "Wait for archiving to finish before checking the results.",
+     "words": [
+      {
+       "w": "Wait",
+       "s": 3029,
+       "e": 3037,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 3038,
+       "e": 3044,
+       "sent": 0
+      },
+      {
+       "w": "archiving",
+       "s": 3044,
+       "e": 3059,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 3059,
+       "e": 3062,
+       "sent": 0
+      },
+      {
+       "w": "finish",
+       "s": 3062,
+       "e": 3076,
+       "sent": 0
+      },
+      {
+       "w": "before",
+       "s": 3080,
+       "e": 3088,
+       "sent": 0
+      },
+      {
+       "w": "checking",
+       "s": 3088,
+       "e": 3097,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3097,
+       "e": 3099,
+       "sent": 0
+      },
+      {
+       "w": "results.",
+       "s": 3099,
+       "e": 3115,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "Check Bob’s Assignment",
+   "start": 3141,
+   "end": 3436,
+   "cues": [
+    {
+     "start": 3141,
+     "dur": 74,
+     "file": "c10-00.mp3",
+     "text": "Return to Manage and open Devices.",
+     "words": [
+      {
+       "w": "Return",
+       "s": 3142,
+       "e": 3151,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 3152,
+       "e": 3154,
+       "sent": 0
+      },
+      {
+       "w": "Manage",
+       "s": 3154,
+       "e": 3169,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 3171,
+       "e": 3177,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 3178,
+       "e": 3184,
+       "sent": 0
+      },
+      {
+       "w": "Devices.",
+       "s": 3184,
+       "e": 3204,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3224,
+     "dur": 74,
+     "file": "c10-01.mp3",
+     "text": "Find the active record for Bob’s Smartphone.",
+     "words": [
+      {
+       "w": "Find",
+       "s": 3228,
+       "e": 3234,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3234,
+       "e": 3236,
+       "sent": 0
+      },
+      {
+       "w": "active",
+       "s": 3236,
+       "e": 3245,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 3245,
+       "e": 3255,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 3256,
+       "e": 3259,
+       "sent": 0
+      },
+      {
+       "w": "Bob’s",
+       "s": 3259,
+       "e": 3268,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone.",
+       "s": 3268,
+       "e": 3287,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3307,
+     "dur": 115,
+     "file": "c10-02.mp3",
+     "text": "The Subsite or Project column should show Demo Subsite B.",
+     "words": [
+      {
+       "w": "The",
+       "s": 3310,
+       "e": 3312,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 3312,
+       "e": 3329,
+       "sent": 0
+      },
+      {
+       "w": "or",
+       "s": 3329,
+       "e": 3334,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 3334,
+       "e": 3346,
+       "sent": 0
+      },
+      {
+       "w": "column",
+       "s": 3346,
+       "e": 3358,
+       "sent": 0
+      },
+      {
+       "w": "should",
+       "s": 3361,
+       "e": 3368,
+       "sent": 0
+      },
+      {
+       "w": "show",
+       "s": 3368,
+       "e": 3379,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 3380,
+       "e": 3390,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 3390,
+       "e": 3403,
+       "sent": 0
+      },
+      {
+       "w": "B.",
+       "s": 3403,
+       "e": 3411,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "new",
+   "title": "Verify the New Record",
+   "start": 3436,
+   "end": 3659,
+   "cues": [
+    {
+     "start": 3436,
+     "dur": 99,
+     "file": "c11-00.mp3",
+     "text": "Open Demo Subsite B and select the Devices tab.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 3439,
+       "e": 3446,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 3446,
+       "e": 3454,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 3455,
+       "e": 3468,
+       "sent": 0
+      },
+      {
+       "w": "B",
+       "s": 3469,
+       "e": 3477,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 3482,
+       "e": 3489,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 3489,
+       "e": 3500,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3500,
+       "e": 3502,
+       "sent": 0
+      },
+      {
+       "w": "Devices",
+       "s": 3502,
+       "e": 3514,
+       "sent": 0
+      },
+      {
+       "w": "tab.",
+       "s": 3514,
+       "e": 3524,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3544,
+     "dur": 100,
+     "file": "c11-01.mp3",
+     "text": "Confirm that the new record for Bob’s Smartphone is Active.",
+     "words": [
+      {
+       "w": "Confirm",
+       "s": 3546,
+       "e": 3560,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 3560,
+       "e": 3564,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3564,
+       "e": 3566,
+       "sent": 0
+      },
+      {
+       "w": "new",
+       "s": 3566,
+       "e": 3574,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 3574,
+       "e": 3584,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 3584,
+       "e": 3588,
+       "sent": 0
+      },
+      {
+       "w": "Bob’s",
+       "s": 3589,
+       "e": 3597,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone",
+       "s": 3597,
+       "e": 3615,
+       "sent": 0
+      },
+      {
+       "w": "is",
+       "s": 3616,
+       "e": 3619,
+       "sent": 0
+      },
+      {
+       "w": "Active.",
+       "s": 3619,
+       "e": 3634,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "source",
+   "title": "Find the Archived Record",
+   "start": 3659,
+   "end": 4034,
+   "cues": [
+    {
+     "start": 3659,
+     "dur": 114,
+     "file": "c12-00.mp3",
+     "text": "Now open Devices in the original project, Demo Project A.",
+     "words": [
+      {
+       "w": "Now",
+       "s": 3661,
+       "e": 3669,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 3670,
+       "e": 3676,
+       "sent": 0
+      },
+      {
+       "w": "Devices",
+       "s": 3677,
+       "e": 3692,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 3692,
+       "e": 3695,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3695,
+       "e": 3697,
+       "sent": 0
+      },
+      {
+       "w": "original",
+       "s": 3698,
+       "e": 3708,
+       "sent": 0
+      },
+      {
+       "w": "project,",
+       "s": 3708,
+       "e": 3725,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 3732,
+       "e": 3741,
+       "sent": 0
+      },
+      {
+       "w": "Project",
+       "s": 3741,
+       "e": 3754,
+       "sent": 0
+      },
+      {
+       "w": "A.",
+       "s": 3754,
+       "e": 3762,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3782,
+     "dur": 83,
+     "file": "c12-01.mp3",
+     "text": "Search for the archive name you reviewed earlier.",
+     "words": [
+      {
+       "w": "Search",
+       "s": 3785,
+       "e": 3795,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 3795,
+       "e": 3798,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3798,
+       "e": 3801,
+       "sent": 0
+      },
+      {
+       "w": "archive",
+       "s": 3802,
+       "e": 3818,
+       "sent": 0
+      },
+      {
+       "w": "name",
+       "s": 3818,
+       "e": 3825,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 3825,
+       "e": 3828,
+       "sent": 0
+      },
+      {
+       "w": "reviewed",
+       "s": 3828,
+       "e": 3840,
+       "sent": 0
+      },
+      {
+       "w": "earlier.",
+       "s": 3841,
+       "e": 3854,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3875,
+     "dur": 145,
+     "file": "c12-02.mp3",
+     "text": "This record should be Archived, while the new one stays Active in Demo Subsite B.",
+     "words": [
+      {
+       "w": "This",
+       "s": 3877,
+       "e": 3884,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 3884,
+       "e": 3895,
+       "sent": 0
+      },
+      {
+       "w": "should",
+       "s": 3895,
+       "e": 3900,
+       "sent": 0
+      },
+      {
+       "w": "be",
+       "s": 3900,
+       "e": 3904,
+       "sent": 0
+      },
+      {
+       "w": "Archived,",
+       "s": 3904,
+       "e": 3920,
+       "sent": 0
+      },
+      {
+       "w": "while",
+       "s": 3931,
+       "e": 3935,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3935,
+       "e": 3937,
+       "sent": 0
+      },
+      {
+       "w": "new",
+       "s": 3937,
+       "e": 3945,
+       "sent": 0
+      },
+      {
+       "w": "one",
+       "s": 3945,
+       "e": 3951,
+       "sent": 0
+      },
+      {
+       "w": "stays",
+       "s": 3951,
+       "e": 3959,
+       "sent": 0
+      },
+      {
+       "w": "Active",
+       "s": 3959,
+       "e": 3970,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 3972,
+       "e": 3976,
+       "sent": 0
+      },
+      {
+       "w": "Demo",
+       "s": 3976,
+       "e": 3987,
+       "sent": 0
+      },
+      {
+       "w": "Subsite",
+       "s": 3987,
+       "e": 4001,
+       "sent": 0
+      },
+      {
+       "w": "B.",
+       "s": 4001,
+       "e": 4009,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Verify Every Move",
+   "start": 4034,
+   "end": 4555,
+   "cues": [
+    {
+     "start": 4034,
+     "dur": 137,
+     "file": "c13-00.mp3",
+     "text": "After every move, check the device and its destination in Manage Devices.",
+     "words": [
+      {
+       "w": "After",
+       "s": 4037,
+       "e": 4048,
+       "sent": 0
+      },
+      {
+       "w": "every",
+       "s": 4050,
+       "e": 4057,
+       "sent": 0
+      },
+      {
+       "w": "move,",
+       "s": 4057,
+       "e": 4068,
+       "sent": 0
+      },
+      {
+       "w": "check",
+       "s": 4074,
+       "e": 4081,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4081,
+       "e": 4083,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 4083,
+       "e": 4097,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4097,
+       "e": 4104,
+       "sent": 0
+      },
+      {
+       "w": "its",
+       "s": 4104,
+       "e": 4107,
+       "sent": 0
+      },
+      {
+       "w": "destination",
+       "s": 4108,
+       "e": 4127,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 4128,
+       "e": 4131,
+       "sent": 0
+      },
+      {
+       "w": "Manage",
+       "s": 4131,
+       "e": 4141,
+       "sent": 0
+      },
+      {
+       "w": "Devices.",
+       "s": 4141,
+       "e": 4160,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 4180,
+     "dur": 123,
+     "file": "c13-01.mp3",
+     "text": "Open the destination and confirm the device name and Active status.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 4183,
+       "e": 4189,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4190,
+       "e": 4192,
+       "sent": 0
+      },
+      {
+       "w": "destination",
+       "s": 4192,
+       "e": 4214,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4214,
+       "e": 4221,
+       "sent": 0
+      },
+      {
+       "w": "confirm",
+       "s": 4221,
+       "e": 4232,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4232,
+       "e": 4234,
+       "sent": 0
+      },
+      {
+       "w": "device",
+       "s": 4234,
+       "e": 4246,
+       "sent": 0
+      },
+      {
+       "w": "name",
+       "s": 4247,
+       "e": 4258,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4261,
+       "e": 4267,
+       "sent": 0
+      },
+      {
+       "w": "Active",
+       "s": 4267,
+       "e": 4276,
+       "sent": 0
+      },
+      {
+       "w": "status.",
+       "s": 4276,
+       "e": 4294,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 4313,
+     "dur": 152,
+     "file": "c13-02.mp3",
+     "text": "If you chose to archive, also verify the Archived record in the original project.",
+     "words": [
+      {
+       "w": "If",
+       "s": 4315,
+       "e": 4318,
+       "sent": 0
+      },
+      {
+       "w": "you",
+       "s": 4318,
+       "e": 4320,
+       "sent": 0
+      },
+      {
+       "w": "chose",
+       "s": 4321,
+       "e": 4330,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 4330,
+       "e": 4333,
+       "sent": 0
+      },
+      {
+       "w": "archive,",
+       "s": 4333,
+       "e": 4351,
+       "sent": 0
+      },
+      {
+       "w": "also",
+       "s": 4357,
+       "e": 4373,
+       "sent": 0
+      },
+      {
+       "w": "verify",
+       "s": 4377,
+       "e": 4394,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4394,
+       "e": 4397,
+       "sent": 0
+      },
+      {
+       "w": "Archived",
+       "s": 4398,
+       "e": 4411,
+       "sent": 0
+      },
+      {
+       "w": "record",
+       "s": 4411,
+       "e": 4422,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 4422,
+       "e": 4425,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 4425,
+       "e": 4428,
+       "sent": 0
+      },
+      {
+       "w": "original",
+       "s": 4428,
+       "e": 4438,
+       "sent": 0
+      },
+      {
+       "w": "project.",
+       "s": 4438,
+       "e": 4455,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "start": 15,
+   "dur": 128,
+   "file": "c00-00.mp3"
+  },
+  {
+   "start": 152,
+   "dur": 109,
+   "file": "c00-01.mp3"
+  },
+  {
+   "start": 275,
+   "dur": 70,
+   "file": "c01-00.mp3"
+  },
+  {
+   "start": 355,
+   "dur": 90,
+   "file": "c01-01.mp3"
+  },
+  {
+   "start": 455,
+   "dur": 111,
+   "file": "c01-02.mp3"
+  },
+  {
+   "start": 580,
+   "dur": 90,
+   "file": "c02-00.mp3"
+  },
+  {
+   "start": 680,
+   "dur": 116,
+   "file": "c02-01.mp3"
+  },
+  {
+   "start": 805,
+   "dur": 100,
+   "file": "c02-02.mp3"
+  },
+  {
+   "start": 919,
+   "dur": 74,
+   "file": "c03-00.mp3"
+  },
+  {
+   "start": 1002,
+   "dur": 108,
+   "file": "c03-01.mp3"
+  },
+  {
+   "start": 1124,
+   "dur": 79,
+   "file": "c04-00.mp3"
+  },
+  {
+   "start": 1213,
+   "dur": 111,
+   "file": "c04-01.mp3"
+  },
+  {
+   "start": 1334,
+   "dur": 119,
+   "file": "c04-02.mp3"
+  },
+  {
+   "start": 1467,
+   "dur": 134,
+   "file": "c05-00.mp3"
+  },
+  {
+   "start": 1611,
+   "dur": 141,
+   "file": "c05-01.mp3"
+  },
+  {
+   "start": 1766,
+   "dur": 95,
+   "file": "c06-00.mp3"
+  },
+  {
+   "start": 1870,
+   "dur": 115,
+   "file": "c06-01.mp3"
+  },
+  {
+   "start": 1999,
+   "dur": 153,
+   "file": "c07-00.mp3"
+  },
+  {
+   "start": 2162,
+   "dur": 86,
+   "file": "c07-01.mp3"
+  },
+  {
+   "start": 2257,
+   "dur": 118,
+   "file": "c07-02.mp3"
+  },
+  {
+   "start": 2385,
+   "dur": 92,
+   "file": "c07-03.mp3"
+  },
+  {
+   "start": 2486,
+   "dur": 103,
+   "file": "c07-04.mp3"
+  },
+  {
+   "start": 2603,
+   "dur": 62,
+   "file": "c08-00.mp3"
+  },
+  {
+   "start": 2674,
+   "dur": 89,
+   "file": "c08-01.mp3"
+  },
+  {
+   "start": 2777,
+   "dur": 125,
+   "file": "c09-00.mp3"
+  },
+  {
+   "start": 2911,
+   "dur": 105,
+   "file": "c09-01.mp3"
+  },
+  {
+   "start": 3026,
+   "dur": 100,
+   "file": "c09-02.mp3"
+  },
+  {
+   "start": 3141,
+   "dur": 74,
+   "file": "c10-00.mp3"
+  },
+  {
+   "start": 3224,
+   "dur": 74,
+   "file": "c10-01.mp3"
+  },
+  {
+   "start": 3307,
+   "dur": 115,
+   "file": "c10-02.mp3"
+  },
+  {
+   "start": 3436,
+   "dur": 99,
+   "file": "c11-00.mp3"
+  },
+  {
+   "start": 3544,
+   "dur": 100,
+   "file": "c11-01.mp3"
+  },
+  {
+   "start": 3659,
+   "dur": 114,
+   "file": "c12-00.mp3"
+  },
+  {
+   "start": 3782,
+   "dur": 83,
+   "file": "c12-01.mp3"
+  },
+  {
+   "start": 3875,
+   "dur": 145,
+   "file": "c12-02.mp3"
+  },
+  {
+   "start": 4034,
+   "dur": 137,
+   "file": "c13-00.mp3"
+  },
+  {
+   "start": 4180,
+   "dur": 123,
+   "file": "c13-01.mp3"
+  },
+  {
+   "start": 4313,
+   "dur": 152,
+   "file": "c13-02.mp3"
+  }
+ ],
+ "captions": [
+  {
+   "s": 18,
+   "e": 47,
+   "words": [
+    {
+     "w": "How",
+     "s": 18,
+     "e": 21
+    },
+    {
+     "w": "do",
+     "s": 21,
+     "e": 23
+    },
+    {
+     "w": "you",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "move",
+     "s": 26,
+     "e": 30
+    },
+    {
+     "w": "a",
+     "s": 31,
+     "e": 32
+    },
+    {
+     "w": "device",
+     "s": 32,
+     "e": 44
+    },
+    {
+     "w": "to",
+     "s": 44,
+     "e": 47
+    }
+   ],
+   "from": 18,
+   "to": 46
+  },
+  {
+   "s": 47,
+   "e": 132,
+   "words": [
+    {
+     "w": "another",
+     "s": 47,
+     "e": 55
+    },
+    {
+     "w": "project",
+     "s": 55,
+     "e": 70
+    },
+    {
+     "w": "or",
+     "s": 72,
+     "e": 78
+    },
+    {
+     "w": "subsite",
+     "s": 78,
+     "e": 94
+    },
+    {
+     "w": "in",
+     "s": 95,
+     "e": 102
+    },
+    {
+     "w": "360° Plus?",
+     "s": 102,
+     "e": 132
+    }
+   ],
+   "from": 47,
+   "to": 140
+  },
+  {
+   "s": 154,
+   "e": 204,
+   "words": [
+    {
+     "w": "You",
+     "s": 154,
+     "e": 157
+    },
+    {
+     "w": "can",
+     "s": 157,
+     "e": 160
+    },
+    {
+     "w": "move",
+     "s": 161,
+     "e": 167
+    },
+    {
+     "w": "the",
+     "s": 167,
+     "e": 170
+    },
+    {
+     "w": "same",
+     "s": 170,
+     "e": 178
+    },
+    {
+     "w": "record",
+     "s": 178,
+     "e": 190
+    },
+    {
+     "w": "or",
+     "s": 199,
+     "e": 204
+    }
+   ],
+   "from": 154,
+   "to": 203
+  },
+  {
+   "s": 204,
+   "e": 250,
+   "words": [
+    {
+     "w": "leave",
+     "s": 204,
+     "e": 211
+    },
+    {
+     "w": "an",
+     "s": 211,
+     "e": 214
+    },
+    {
+     "w": "archived",
+     "s": 214,
+     "e": 227
+    },
+    {
+     "w": "copy",
+     "s": 227,
+     "e": 235
+    },
+    {
+     "w": "behind.",
+     "s": 235,
+     "e": 250
+    }
+   ],
+   "from": 204,
+   "to": 258
+  },
+  {
+   "s": 278,
+   "e": 334,
+   "words": [
+    {
+     "w": "Open",
+     "s": 278,
+     "e": 285
+    },
+    {
+     "w": "Manage",
+     "s": 286,
+     "e": 299
+    },
+    {
+     "w": "and",
+     "s": 301,
+     "e": 307
+    },
+    {
+     "w": "select",
+     "s": 307,
+     "e": 316
+    },
+    {
+     "w": "Devices.",
+     "s": 316,
+     "e": 334
+    }
+   ],
+   "from": 278,
+   "to": 342
+  },
+  {
+   "s": 360,
+   "e": 434,
+   "words": [
+    {
+     "w": "Find",
+     "s": 360,
+     "e": 367
+    },
+    {
+     "w": "Kelly’s",
+     "s": 368,
+     "e": 379
+    },
+    {
+     "w": "Smartphone",
+     "s": 379,
+     "e": 399
+    },
+    {
+     "w": "in",
+     "s": 399,
+     "e": 404
+    },
+    {
+     "w": "Demo",
+     "s": 404,
+     "e": 414
+    },
+    {
+     "w": "Project",
+     "s": 414,
+     "e": 427
+    },
+    {
+     "w": "A.",
+     "s": 428,
+     "e": 434
+    }
+   ],
+   "from": 360,
+   "to": 442
+  },
+  {
+   "s": 457,
+   "e": 507,
+   "words": [
+    {
+     "w": "Open",
+     "s": 457,
+     "e": 464
+    },
+    {
+     "w": "the",
+     "s": 464,
+     "e": 466
+    },
+    {
+     "w": "three-dot",
+     "s": 467,
+     "e": 478
+    },
+    {
+     "w": "menu",
+     "s": 478,
+     "e": 487
+    },
+    {
+     "w": "on",
+     "s": 488,
+     "e": 491
+    },
+    {
+     "w": "that",
+     "s": 491,
+     "e": 497
+    },
+    {
+     "w": "row",
+     "s": 498,
+     "e": 507
+    }
+   ],
+   "from": 457,
+   "to": 515
+  },
+  {
+   "s": 518,
+   "e": 555,
+   "words": [
+    {
+     "w": "and",
+     "s": 518,
+     "e": 523
+    },
+    {
+     "w": "select",
+     "s": 524,
+     "e": 534
+    },
+    {
+     "w": "Move",
+     "s": 534,
+     "e": 540
+    },
+    {
+     "w": "Device.",
+     "s": 540,
+     "e": 555
+    }
+   ],
+   "from": 518,
+   "to": 563
+  },
+  {
+   "s": 582,
+   "e": 660,
+   "words": [
+    {
+     "w": "Moving",
+     "s": 582,
+     "e": 591
+    },
+    {
+     "w": "without",
+     "s": 591,
+     "e": 600
+    },
+    {
+     "w": "archiving",
+     "s": 600,
+     "e": 617
+    },
+    {
+     "w": "keeps",
+     "s": 617,
+     "e": 625
+    },
+    {
+     "w": "the",
+     "s": 626,
+     "e": 628
+    },
+    {
+     "w": "same",
+     "s": 629,
+     "e": 638
+    },
+    {
+     "w": "device",
+     "s": 638,
+     "e": 648
+    },
+    {
+     "w": "record.",
+     "s": 649,
+     "e": 660
+    }
+   ],
+   "from": 582,
+   "to": 668
+  },
+  {
+   "s": 682,
+   "e": 736,
+   "words": [
+    {
+     "w": "The",
+     "s": 682,
+     "e": 685
+    },
+    {
+     "w": "archive",
+     "s": 685,
+     "e": 697
+    },
+    {
+     "w": "option",
+     "s": 699,
+     "e": 712
+    },
+    {
+     "w": "leaves",
+     "s": 712,
+     "e": 719
+    },
+    {
+     "w": "an",
+     "s": 719,
+     "e": 724
+    },
+    {
+     "w": "archived",
+     "s": 724,
+     "e": 736
+    }
+   ],
+   "from": 682,
+   "to": 736
+  },
+  {
+   "s": 737,
+   "e": 785,
+   "words": [
+    {
+     "w": "record",
+     "s": 737,
+     "e": 748
+    },
+    {
+     "w": "in",
+     "s": 750,
+     "e": 753
+    },
+    {
+     "w": "the",
+     "s": 754,
+     "e": 756
+    },
+    {
+     "w": "original",
+     "s": 756,
+     "e": 769
+    },
+    {
+     "w": "project.",
+     "s": 769,
+     "e": 785
+    }
+   ],
+   "from": 737,
+   "to": 793
+  },
+  {
+   "s": 808,
+   "e": 894,
+   "words": [
+    {
+     "w": "It",
+     "s": 808,
+     "e": 810
+    },
+    {
+     "w": "also",
+     "s": 810,
+     "e": 819
+    },
+    {
+     "w": "creates",
+     "s": 819,
+     "e": 832
+    },
+    {
+     "w": "a",
+     "s": 834,
+     "e": 836
+    },
+    {
+     "w": "new",
+     "s": 836,
+     "e": 845
+    },
+    {
+     "w": "active",
+     "s": 845,
+     "e": 856
+    },
+    {
+     "w": "record",
+     "s": 856,
+     "e": 867
+    },
+    {
+     "w": "at",
+     "s": 867,
+     "e": 870
+    },
+    {
+     "w": "the",
+     "s": 870,
+     "e": 872
+    },
+    {
+     "w": "destination.",
+     "s": 873,
+     "e": 894
+    }
+   ],
+   "from": 808,
+   "to": 902
+  },
+  {
+   "s": 923,
+   "e": 982,
+   "words": [
+    {
+     "w": "For",
+     "s": 923,
+     "e": 925
+    },
+    {
+     "w": "Kelly,",
+     "s": 926,
+     "e": 937
+    },
+    {
+     "w": "we’ll",
+     "s": 949,
+     "e": 952
+    },
+    {
+     "w": "keep",
+     "s": 953,
+     "e": 958
+    },
+    {
+     "w": "the",
+     "s": 959,
+     "e": 961
+    },
+    {
+     "w": "same",
+     "s": 961,
+     "e": 971
+    },
+    {
+     "w": "record.",
+     "s": 971,
+     "e": 982
+    }
+   ],
+   "from": 923,
+   "to": 990
+  },
+  {
+   "s": 1005,
+   "e": 1062,
+   "words": [
+    {
+     "w": "Select",
+     "s": 1005,
+     "e": 1015
+    },
+    {
+     "w": "Move",
+     "s": 1016,
+     "e": 1024
+    },
+    {
+     "w": "the",
+     "s": 1024,
+     "e": 1026
+    },
+    {
+     "w": "device",
+     "s": 1026,
+     "e": 1038
+    },
+    {
+     "w": "without",
+     "s": 1039,
+     "e": 1047
+    },
+    {
+     "w": "archiving,",
+     "s": 1047,
+     "e": 1062
+    }
+   ],
+   "from": 1005,
+   "to": 1070
+  },
+  {
+   "s": 1072,
+   "e": 1100,
+   "words": [
+    {
+     "w": "then",
+     "s": 1072,
+     "e": 1078
+    },
+    {
+     "w": "click",
+     "s": 1078,
+     "e": 1085
+    },
+    {
+     "w": "Next.",
+     "s": 1085,
+     "e": 1100
+    }
+   ],
+   "from": 1072,
+   "to": 1108
+  },
+  {
+   "s": 1127,
+   "e": 1193,
+   "words": [
+    {
+     "w": "In",
+     "s": 1127,
+     "e": 1130
+    },
+    {
+     "w": "Access,",
+     "s": 1131,
+     "e": 1148
+    },
+    {
+     "w": "keep",
+     "s": 1154,
+     "e": 1161
+    },
+    {
+     "w": "the",
+     "s": 1161,
+     "e": 1163
+    },
+    {
+     "w": "current",
+     "s": 1163,
+     "e": 1173
+    },
+    {
+     "w": "workspace.",
+     "s": 1173,
+     "e": 1193
+    }
+   ],
+   "from": 1127,
+   "to": 1201
+  },
+  {
+   "s": 1216,
+   "e": 1314,
+   "words": [
+    {
+     "w": "Under",
+     "s": 1216,
+     "e": 1222
+    },
+    {
+     "w": "Subsite",
+     "s": 1223,
+     "e": 1239
+    },
+    {
+     "w": "and",
+     "s": 1240,
+     "e": 1244
+    },
+    {
+     "w": "Project,",
+     "s": 1244,
+     "e": 1261
+    },
+    {
+     "w": "choose",
+     "s": 1269,
+     "e": 1282
+    },
+    {
+     "w": "Demo",
+     "s": 1283,
+     "e": 1292
+    },
+    {
+     "w": "Project",
+     "s": 1292,
+     "e": 1306
+    },
+    {
+     "w": "B.",
+     "s": 1306,
+     "e": 1314
+    }
+   ],
+   "from": 1216,
+   "to": 1322
+  },
+  {
+   "s": 1337,
+   "e": 1402,
+   "words": [
+    {
+     "w": "Check",
+     "s": 1337,
+     "e": 1345
+    },
+    {
+     "w": "that",
+     "s": 1345,
+     "e": 1348
+    },
+    {
+     "w": "Device",
+     "s": 1348,
+     "e": 1359
+    },
+    {
+     "w": "Name",
+     "s": 1359,
+     "e": 1366
+    },
+    {
+     "w": "says",
+     "s": 1367,
+     "e": 1375
+    },
+    {
+     "w": "Kelly’s",
+     "s": 1376,
+     "e": 1385
+    },
+    {
+     "w": "Smartphone,",
+     "s": 1385,
+     "e": 1402
+    }
+   ],
+   "from": 1337,
+   "to": 1410
+  },
+  {
+   "s": 1412,
+   "e": 1442,
+   "words": [
+    {
+     "w": "then",
+     "s": 1412,
+     "e": 1419
+    },
+    {
+     "w": "select",
+     "s": 1419,
+     "e": 1429
+    },
+    {
+     "w": "Save.",
+     "s": 1429,
+     "e": 1442
+    }
+   ],
+   "from": 1412,
+   "to": 1450
+  },
+  {
+   "s": 1469,
+   "e": 1530,
+   "words": [
+    {
+     "w": "Return",
+     "s": 1469,
+     "e": 1477
+    },
+    {
+     "w": "to",
+     "s": 1477,
+     "e": 1479
+    },
+    {
+     "w": "Manage,",
+     "s": 1479,
+     "e": 1495
+    },
+    {
+     "w": "open",
+     "s": 1507,
+     "e": 1512
+    },
+    {
+     "w": "Devices,",
+     "s": 1513,
+     "e": 1530
+    }
+   ],
+   "from": 1469,
+   "to": 1534
+  },
+  {
+   "s": 1535,
+   "e": 1590,
+   "words": [
+    {
+     "w": "and",
+     "s": 1535,
+     "e": 1542
+    },
+    {
+     "w": "search",
+     "s": 1543,
+     "e": 1555
+    },
+    {
+     "w": "for",
+     "s": 1556,
+     "e": 1560
+    },
+    {
+     "w": "Kelly’s",
+     "s": 1560,
+     "e": 1571
+    },
+    {
+     "w": "Smartphone.",
+     "s": 1571,
+     "e": 1590
+    }
+   ],
+   "from": 1535,
+   "to": 1598
+  },
+  {
+   "s": 1614,
+   "e": 1689,
+   "words": [
+    {
+     "w": "On",
+     "s": 1614,
+     "e": 1619
+    },
+    {
+     "w": "Kelly’s",
+     "s": 1619,
+     "e": 1630
+    },
+    {
+     "w": "row,",
+     "s": 1630,
+     "e": 1639
+    },
+    {
+     "w": "look",
+     "s": 1652,
+     "e": 1656
+    },
+    {
+     "w": "for",
+     "s": 1656,
+     "e": 1660
+    },
+    {
+     "w": "Demo",
+     "s": 1661,
+     "e": 1669
+    },
+    {
+     "w": "Project",
+     "s": 1670,
+     "e": 1684
+    },
+    {
+     "w": "B",
+     "s": 1685,
+     "e": 1689
+    }
+   ],
+   "from": 1614,
+   "to": 1688
+  },
+  {
+   "s": 1689,
+   "e": 1742,
+   "words": [
+    {
+     "w": "in",
+     "s": 1689,
+     "e": 1691
+    },
+    {
+     "w": "the",
+     "s": 1691,
+     "e": 1693
+    },
+    {
+     "w": "Subsite",
+     "s": 1693,
+     "e": 1711
+    },
+    {
+     "w": "or",
+     "s": 1711,
+     "e": 1717
+    },
+    {
+     "w": "Project",
+     "s": 1717,
+     "e": 1728
+    },
+    {
+     "w": "column.",
+     "s": 1729,
+     "e": 1742
+    }
+   ],
+   "from": 1689,
+   "to": 1750
+  },
+  {
+   "s": 1769,
+   "e": 1850,
+   "words": [
+    {
+     "w": "Open",
+     "s": 1769,
+     "e": 1776
+    },
+    {
+     "w": "Demo",
+     "s": 1776,
+     "e": 1784
+    },
+    {
+     "w": "Project",
+     "s": 1784,
+     "e": 1798
+    },
+    {
+     "w": "B",
+     "s": 1798,
+     "e": 1807
+    },
+    {
+     "w": "and",
+     "s": 1813,
+     "e": 1821
+    },
+    {
+     "w": "select",
+     "s": 1822,
+     "e": 1831
+    },
+    {
+     "w": "Devices.",
+     "s": 1831,
+     "e": 1850
+    }
+   ],
+   "from": 1769,
+   "to": 1858
+  },
+  {
+   "s": 1873,
+   "e": 1924,
+   "words": [
+    {
+     "w": "Kelly’s",
+     "s": 1873,
+     "e": 1883
+    },
+    {
+     "w": "Smartphone",
+     "s": 1883,
+     "e": 1902
+    },
+    {
+     "w": "should",
+     "s": 1902,
+     "e": 1907
+    },
+    {
+     "w": "be",
+     "s": 1907,
+     "e": 1910
+    },
+    {
+     "w": "Active,",
+     "s": 1911,
+     "e": 1924
+    }
+   ],
+   "from": 1873,
+   "to": 1932
+  },
+  {
+   "s": 1935,
+   "e": 1974,
+   "words": [
+    {
+     "w": "with",
+     "s": 1935,
+     "e": 1939
+    },
+    {
+     "w": "the",
+     "s": 1939,
+     "e": 1942
+    },
+    {
+     "w": "same",
+     "s": 1942,
+     "e": 1952
+    },
+    {
+     "w": "device",
+     "s": 1953,
+     "e": 1963
+    },
+    {
+     "w": "record.",
+     "s": 1963,
+     "e": 1974
+    }
+   ],
+   "from": 1935,
+   "to": 1982
+  },
+  {
+   "s": 2001,
+   "e": 2080,
+   "words": [
+    {
+     "w": "Back",
+     "s": 2001,
+     "e": 2008
+    },
+    {
+     "w": "in",
+     "s": 2008,
+     "e": 2010
+    },
+    {
+     "w": "Manage,",
+     "s": 2011,
+     "e": 2024
+    },
+    {
+     "w": "open",
+     "s": 2039,
+     "e": 2044
+    },
+    {
+     "w": "Devices",
+     "s": 2045,
+     "e": 2062
+    },
+    {
+     "w": "and",
+     "s": 2063,
+     "e": 2069
+    },
+    {
+     "w": "find",
+     "s": 2069,
+     "e": 2080
+    }
+   ],
+   "from": 2001,
+   "to": 2079
+  },
+  {
+   "s": 2080,
+   "e": 2141,
+   "words": [
+    {
+     "w": "Bob’s",
+     "s": 2080,
+     "e": 2088
+    },
+    {
+     "w": "Smartphone",
+     "s": 2088,
+     "e": 2107
+    },
+    {
+     "w": "in",
+     "s": 2107,
+     "e": 2112
+    },
+    {
+     "w": "Demo",
+     "s": 2112,
+     "e": 2122
+    },
+    {
+     "w": "Project",
+     "s": 2122,
+     "e": 2135
+    },
+    {
+     "w": "A.",
+     "s": 2135,
+     "e": 2141
+    }
+   ],
+   "from": 2080,
+   "to": 2149
+  },
+  {
+   "s": 2164,
+   "e": 2237,
+   "words": [
+    {
+     "w": "Open",
+     "s": 2164,
+     "e": 2170
+    },
+    {
+     "w": "the",
+     "s": 2171,
+     "e": 2173
+    },
+    {
+     "w": "three-dot",
+     "s": 2173,
+     "e": 2184
+    },
+    {
+     "w": "menu",
+     "s": 2184,
+     "e": 2197
+    },
+    {
+     "w": "and",
+     "s": 2198,
+     "e": 2203
+    },
+    {
+     "w": "select",
+     "s": 2204,
+     "e": 2214
+    },
+    {
+     "w": "Move",
+     "s": 2214,
+     "e": 2220
+    },
+    {
+     "w": "Device.",
+     "s": 2220,
+     "e": 2237
+    }
+   ],
+   "from": 2164,
+   "to": 2245
+  },
+  {
+   "s": 2258,
+   "e": 2318,
+   "words": [
+    {
+     "w": "This",
+     "s": 2258,
+     "e": 2265
+    },
+    {
+     "w": "time,",
+     "s": 2265,
+     "e": 2277
+    },
+    {
+     "w": "choose",
+     "s": 2285,
+     "e": 2293
+    },
+    {
+     "w": "Archive",
+     "s": 2293,
+     "e": 2303
+    },
+    {
+     "w": "the",
+     "s": 2303,
+     "e": 2305
+    },
+    {
+     "w": "device",
+     "s": 2305,
+     "e": 2318
+    }
+   ],
+   "from": 2258,
+   "to": 2321
+  },
+  {
+   "s": 2322,
+   "e": 2364,
+   "words": [
+    {
+     "w": "as",
+     "s": 2322,
+     "e": 2330
+    },
+    {
+     "w": "part",
+     "s": 2330,
+     "e": 2336
+    },
+    {
+     "w": "of",
+     "s": 2336,
+     "e": 2338
+    },
+    {
+     "w": "the",
+     "s": 2338,
+     "e": 2339
+    },
+    {
+     "w": "move",
+     "s": 2339,
+     "e": 2345
+    },
+    {
+     "w": "process.",
+     "s": 2346,
+     "e": 2364
+    }
+   ],
+   "from": 2322,
+   "to": 2372
+  },
+  {
+   "s": 2387,
+   "e": 2425,
+   "words": [
+    {
+     "w": "Make",
+     "s": 2387,
+     "e": 2391
+    },
+    {
+     "w": "sure",
+     "s": 2392,
+     "e": 2402
+    },
+    {
+     "w": "all",
+     "s": 2402,
+     "e": 2409
+    },
+    {
+     "w": "records",
+     "s": 2409,
+     "e": 2421
+    },
+    {
+     "w": "have",
+     "s": 2421,
+     "e": 2425
+    }
+   ],
+   "from": 2387,
+   "to": 2424
+  },
+  {
+   "s": 2425,
+   "e": 2466,
+   "words": [
+    {
+     "w": "been",
+     "s": 2425,
+     "e": 2430
+    },
+    {
+     "w": "uploaded",
+     "s": 2431,
+     "e": 2443
+    },
+    {
+     "w": "from",
+     "s": 2443,
+     "e": 2448
+    },
+    {
+     "w": "the",
+     "s": 2448,
+     "e": 2450
+    },
+    {
+     "w": "device.",
+     "s": 2450,
+     "e": 2466
+    }
+   ],
+   "from": 2425,
+   "to": 2474
+  },
+  {
+   "s": 2488,
+   "e": 2524,
+   "words": [
+    {
+     "w": "Review",
+     "s": 2488,
+     "e": 2498
+    },
+    {
+     "w": "the",
+     "s": 2498,
+     "e": 2501
+    },
+    {
+     "w": "archive",
+     "s": 2501,
+     "e": 2513
+    },
+    {
+     "w": "name",
+     "s": 2514,
+     "e": 2524
+    }
+   ],
+   "from": 2488,
+   "to": 2532
+  },
+  {
+   "s": 2534,
+   "e": 2577,
+   "words": [
+    {
+     "w": "so",
+     "s": 2534,
+     "e": 2538
+    },
+    {
+     "w": "you",
+     "s": 2538,
+     "e": 2541
+    },
+    {
+     "w": "can",
+     "s": 2541,
+     "e": 2545
+    },
+    {
+     "w": "find",
+     "s": 2545,
+     "e": 2553
+    },
+    {
+     "w": "this",
+     "s": 2553,
+     "e": 2558
+    },
+    {
+     "w": "record",
+     "s": 2558,
+     "e": 2566
+    },
+    {
+     "w": "later.",
+     "s": 2567,
+     "e": 2577
+    }
+   ],
+   "from": 2534,
+   "to": 2585
+  },
+  {
+   "s": 2605,
+   "e": 2653,
+   "words": [
+    {
+     "w": "Type",
+     "s": 2605,
+     "e": 2612
+    },
+    {
+     "w": "Archive",
+     "s": 2613,
+     "e": 2628
+    },
+    {
+     "w": "with",
+     "s": 2628,
+     "e": 2632
+    },
+    {
+     "w": "a",
+     "s": 2632,
+     "e": 2633
+    },
+    {
+     "w": "capital",
+     "s": 2633,
+     "e": 2646
+    },
+    {
+     "w": "A.",
+     "s": 2646,
+     "e": 2653
+    }
+   ],
+   "from": 2605,
+   "to": 2661
+  },
+  {
+   "s": 2677,
+   "e": 2753,
+   "words": [
+    {
+     "w": "Once",
+     "s": 2677,
+     "e": 2684
+    },
+    {
+     "w": "the",
+     "s": 2685,
+     "e": 2688
+    },
+    {
+     "w": "button",
+     "s": 2688,
+     "e": 2698
+    },
+    {
+     "w": "is",
+     "s": 2698,
+     "e": 2702
+    },
+    {
+     "w": "enabled,",
+     "s": 2702,
+     "e": 2716
+    },
+    {
+     "w": "select",
+     "s": 2727,
+     "e": 2738
+    },
+    {
+     "w": "Next.",
+     "s": 2739,
+     "e": 2753
+    }
+   ],
+   "from": 2677,
+   "to": 2761
+  },
+  {
+   "s": 2779,
+   "e": 2845,
+   "words": [
+    {
+     "w": "In",
+     "s": 2779,
+     "e": 2782
+    },
+    {
+     "w": "Access,",
+     "s": 2783,
+     "e": 2799
+    },
+    {
+     "w": "choose",
+     "s": 2806,
+     "e": 2817
+    },
+    {
+     "w": "Demo",
+     "s": 2817,
+     "e": 2826
+    },
+    {
+     "w": "Subsite",
+     "s": 2826,
+     "e": 2841
+    },
+    {
+     "w": "B",
+     "s": 2841,
+     "e": 2845
+    }
+   ],
+   "from": 2779,
+   "to": 2844
+  },
+  {
+   "s": 2845,
+   "e": 2892,
+   "words": [
+    {
+     "w": "under",
+     "s": 2845,
+     "e": 2851
+    },
+    {
+     "w": "Subsite",
+     "s": 2851,
+     "e": 2868
+    },
+    {
+     "w": "and",
+     "s": 2870,
+     "e": 2874
+    },
+    {
+     "w": "Project.",
+     "s": 2875,
+     "e": 2892
+    }
+   ],
+   "from": 2845,
+   "to": 2900
+  },
+  {
+   "s": 2914,
+   "e": 2965,
+   "words": [
+    {
+     "w": "Check",
+     "s": 2914,
+     "e": 2921
+    },
+    {
+     "w": "the",
+     "s": 2921,
+     "e": 2923
+    },
+    {
+     "w": "name",
+     "s": 2923,
+     "e": 2932
+    },
+    {
+     "w": "for",
+     "s": 2932,
+     "e": 2935
+    },
+    {
+     "w": "the",
+     "s": 2935,
+     "e": 2937
+    },
+    {
+     "w": "new",
+     "s": 2937,
+     "e": 2945
+    },
+    {
+     "w": "active",
+     "s": 2945,
+     "e": 2955
+    },
+    {
+     "w": "record,",
+     "s": 2955,
+     "e": 2965
+    }
+   ],
+   "from": 2914,
+   "to": 2973
+  },
+  {
+   "s": 2976,
+   "e": 3006,
+   "words": [
+    {
+     "w": "then",
+     "s": 2976,
+     "e": 2982
+    },
+    {
+     "w": "select",
+     "s": 2982,
+     "e": 2993
+    },
+    {
+     "w": "Save.",
+     "s": 2993,
+     "e": 3006
+    }
+   ],
+   "from": 2976,
+   "to": 3014
+  },
+  {
+   "s": 3029,
+   "e": 3076,
+   "words": [
+    {
+     "w": "Wait",
+     "s": 3029,
+     "e": 3037
+    },
+    {
+     "w": "for",
+     "s": 3038,
+     "e": 3044
+    },
+    {
+     "w": "archiving",
+     "s": 3044,
+     "e": 3059
+    },
+    {
+     "w": "to",
+     "s": 3059,
+     "e": 3062
+    },
+    {
+     "w": "finish",
+     "s": 3062,
+     "e": 3076
+    }
+   ],
+   "from": 3029,
+   "to": 3079
+  },
+  {
+   "s": 3080,
+   "e": 3115,
+   "words": [
+    {
+     "w": "before",
+     "s": 3080,
+     "e": 3088
+    },
+    {
+     "w": "checking",
+     "s": 3088,
+     "e": 3097
+    },
+    {
+     "w": "the",
+     "s": 3097,
+     "e": 3099
+    },
+    {
+     "w": "results.",
+     "s": 3099,
+     "e": 3115
+    }
+   ],
+   "from": 3080,
+   "to": 3123
+  },
+  {
+   "s": 3142,
+   "e": 3204,
+   "words": [
+    {
+     "w": "Return",
+     "s": 3142,
+     "e": 3151
+    },
+    {
+     "w": "to",
+     "s": 3152,
+     "e": 3154
+    },
+    {
+     "w": "Manage",
+     "s": 3154,
+     "e": 3169
+    },
+    {
+     "w": "and",
+     "s": 3171,
+     "e": 3177
+    },
+    {
+     "w": "open",
+     "s": 3178,
+     "e": 3184
+    },
+    {
+     "w": "Devices.",
+     "s": 3184,
+     "e": 3204
+    }
+   ],
+   "from": 3142,
+   "to": 3212
+  },
+  {
+   "s": 3228,
+   "e": 3287,
+   "words": [
+    {
+     "w": "Find",
+     "s": 3228,
+     "e": 3234
+    },
+    {
+     "w": "the",
+     "s": 3234,
+     "e": 3236
+    },
+    {
+     "w": "active",
+     "s": 3236,
+     "e": 3245
+    },
+    {
+     "w": "record",
+     "s": 3245,
+     "e": 3255
+    },
+    {
+     "w": "for",
+     "s": 3256,
+     "e": 3259
+    },
+    {
+     "w": "Bob’s",
+     "s": 3259,
+     "e": 3268
+    },
+    {
+     "w": "Smartphone.",
+     "s": 3268,
+     "e": 3287
+    }
+   ],
+   "from": 3228,
+   "to": 3295
+  },
+  {
+   "s": 3310,
+   "e": 3358,
+   "words": [
+    {
+     "w": "The",
+     "s": 3310,
+     "e": 3312
+    },
+    {
+     "w": "Subsite",
+     "s": 3312,
+     "e": 3329
+    },
+    {
+     "w": "or",
+     "s": 3329,
+     "e": 3334
+    },
+    {
+     "w": "Project",
+     "s": 3334,
+     "e": 3346
+    },
+    {
+     "w": "column",
+     "s": 3346,
+     "e": 3358
+    }
+   ],
+   "from": 3310,
+   "to": 3360
+  },
+  {
+   "s": 3361,
+   "e": 3411,
+   "words": [
+    {
+     "w": "should",
+     "s": 3361,
+     "e": 3368
+    },
+    {
+     "w": "show",
+     "s": 3368,
+     "e": 3379
+    },
+    {
+     "w": "Demo",
+     "s": 3380,
+     "e": 3390
+    },
+    {
+     "w": "Subsite",
+     "s": 3390,
+     "e": 3403
+    },
+    {
+     "w": "B.",
+     "s": 3403,
+     "e": 3411
+    }
+   ],
+   "from": 3361,
+   "to": 3419
+  },
+  {
+   "s": 3439,
+   "e": 3524,
+   "words": [
+    {
+     "w": "Open",
+     "s": 3439,
+     "e": 3446
+    },
+    {
+     "w": "Demo",
+     "s": 3446,
+     "e": 3454
+    },
+    {
+     "w": "Subsite",
+     "s": 3455,
+     "e": 3468
+    },
+    {
+     "w": "B",
+     "s": 3469,
+     "e": 3477
+    },
+    {
+     "w": "and",
+     "s": 3482,
+     "e": 3489
+    },
+    {
+     "w": "select",
+     "s": 3489,
+     "e": 3500
+    },
+    {
+     "w": "the",
+     "s": 3500,
+     "e": 3502
+    },
+    {
+     "w": "Devices",
+     "s": 3502,
+     "e": 3514
+    },
+    {
+     "w": "tab.",
+     "s": 3514,
+     "e": 3524
+    }
+   ],
+   "from": 3439,
+   "to": 3532
+  },
+  {
+   "s": 3546,
+   "e": 3584,
+   "words": [
+    {
+     "w": "Confirm",
+     "s": 3546,
+     "e": 3560
+    },
+    {
+     "w": "that",
+     "s": 3560,
+     "e": 3564
+    },
+    {
+     "w": "the",
+     "s": 3564,
+     "e": 3566
+    },
+    {
+     "w": "new",
+     "s": 3566,
+     "e": 3574
+    },
+    {
+     "w": "record",
+     "s": 3574,
+     "e": 3584
+    }
+   ],
+   "from": 3546,
+   "to": 3583
+  },
+  {
+   "s": 3584,
+   "e": 3634,
+   "words": [
+    {
+     "w": "for",
+     "s": 3584,
+     "e": 3588
+    },
+    {
+     "w": "Bob’s",
+     "s": 3589,
+     "e": 3597
+    },
+    {
+     "w": "Smartphone",
+     "s": 3597,
+     "e": 3615
+    },
+    {
+     "w": "is",
+     "s": 3616,
+     "e": 3619
+    },
+    {
+     "w": "Active.",
+     "s": 3619,
+     "e": 3634
+    }
+   ],
+   "from": 3584,
+   "to": 3642
+  },
+  {
+   "s": 3661,
+   "e": 3692,
+   "words": [
+    {
+     "w": "Now",
+     "s": 3661,
+     "e": 3669
+    },
+    {
+     "w": "open",
+     "s": 3670,
+     "e": 3676
+    },
+    {
+     "w": "Devices",
+     "s": 3677,
+     "e": 3692
+    }
+   ],
+   "from": 3661,
+   "to": 3691
+  },
+  {
+   "s": 3692,
+   "e": 3762,
+   "words": [
+    {
+     "w": "in",
+     "s": 3692,
+     "e": 3695
+    },
+    {
+     "w": "the",
+     "s": 3695,
+     "e": 3697
+    },
+    {
+     "w": "original",
+     "s": 3698,
+     "e": 3708
+    },
+    {
+     "w": "project,",
+     "s": 3708,
+     "e": 3725
+    },
+    {
+     "w": "Demo",
+     "s": 3732,
+     "e": 3741
+    },
+    {
+     "w": "Project",
+     "s": 3741,
+     "e": 3754
+    },
+    {
+     "w": "A.",
+     "s": 3754,
+     "e": 3762
+    }
+   ],
+   "from": 3692,
+   "to": 3770
+  },
+  {
+   "s": 3785,
+   "e": 3854,
+   "words": [
+    {
+     "w": "Search",
+     "s": 3785,
+     "e": 3795
+    },
+    {
+     "w": "for",
+     "s": 3795,
+     "e": 3798
+    },
+    {
+     "w": "the",
+     "s": 3798,
+     "e": 3801
+    },
+    {
+     "w": "archive",
+     "s": 3802,
+     "e": 3818
+    },
+    {
+     "w": "name",
+     "s": 3818,
+     "e": 3825
+    },
+    {
+     "w": "you",
+     "s": 3825,
+     "e": 3828
+    },
+    {
+     "w": "reviewed",
+     "s": 3828,
+     "e": 3840
+    },
+    {
+     "w": "earlier.",
+     "s": 3841,
+     "e": 3854
+    }
+   ],
+   "from": 3785,
+   "to": 3862
+  },
+  {
+   "s": 3877,
+   "e": 3920,
+   "words": [
+    {
+     "w": "This",
+     "s": 3877,
+     "e": 3884
+    },
+    {
+     "w": "record",
+     "s": 3884,
+     "e": 3895
+    },
+    {
+     "w": "should",
+     "s": 3895,
+     "e": 3900
+    },
+    {
+     "w": "be",
+     "s": 3900,
+     "e": 3904
+    },
+    {
+     "w": "Archived,",
+     "s": 3904,
+     "e": 3920
+    }
+   ],
+   "from": 3877,
+   "to": 3928
+  },
+  {
+   "s": 3931,
+   "e": 4009,
+   "words": [
+    {
+     "w": "while",
+     "s": 3931,
+     "e": 3935
+    },
+    {
+     "w": "the",
+     "s": 3935,
+     "e": 3937
+    },
+    {
+     "w": "new",
+     "s": 3937,
+     "e": 3945
+    },
+    {
+     "w": "one",
+     "s": 3945,
+     "e": 3951
+    },
+    {
+     "w": "stays",
+     "s": 3951,
+     "e": 3959
+    },
+    {
+     "w": "Active",
+     "s": 3959,
+     "e": 3970
+    },
+    {
+     "w": "in",
+     "s": 3972,
+     "e": 3976
+    },
+    {
+     "w": "Demo",
+     "s": 3976,
+     "e": 3987
+    },
+    {
+     "w": "Subsite",
+     "s": 3987,
+     "e": 4001
+    },
+    {
+     "w": "B.",
+     "s": 4001,
+     "e": 4009
+    }
+   ],
+   "from": 3931,
+   "to": 4017
+  },
+  {
+   "s": 4037,
+   "e": 4097,
+   "words": [
+    {
+     "w": "After",
+     "s": 4037,
+     "e": 4048
+    },
+    {
+     "w": "every",
+     "s": 4050,
+     "e": 4057
+    },
+    {
+     "w": "move,",
+     "s": 4057,
+     "e": 4068
+    },
+    {
+     "w": "check",
+     "s": 4074,
+     "e": 4081
+    },
+    {
+     "w": "the",
+     "s": 4081,
+     "e": 4083
+    },
+    {
+     "w": "device",
+     "s": 4083,
+     "e": 4097
+    }
+   ],
+   "from": 4037,
+   "to": 4096
+  },
+  {
+   "s": 4097,
+   "e": 4160,
+   "words": [
+    {
+     "w": "and",
+     "s": 4097,
+     "e": 4104
+    },
+    {
+     "w": "its",
+     "s": 4104,
+     "e": 4107
+    },
+    {
+     "w": "destination",
+     "s": 4108,
+     "e": 4127
+    },
+    {
+     "w": "in",
+     "s": 4128,
+     "e": 4131
+    },
+    {
+     "w": "Manage",
+     "s": 4131,
+     "e": 4141
+    },
+    {
+     "w": "Devices.",
+     "s": 4141,
+     "e": 4160
+    }
+   ],
+   "from": 4097,
+   "to": 4168
+  },
+  {
+   "s": 4183,
+   "e": 4232,
+   "words": [
+    {
+     "w": "Open",
+     "s": 4183,
+     "e": 4189
+    },
+    {
+     "w": "the",
+     "s": 4190,
+     "e": 4192
+    },
+    {
+     "w": "destination",
+     "s": 4192,
+     "e": 4214
+    },
+    {
+     "w": "and",
+     "s": 4214,
+     "e": 4221
+    },
+    {
+     "w": "confirm",
+     "s": 4221,
+     "e": 4232
+    }
+   ],
+   "from": 4183,
+   "to": 4231
+  },
+  {
+   "s": 4232,
+   "e": 4294,
+   "words": [
+    {
+     "w": "the",
+     "s": 4232,
+     "e": 4234
+    },
+    {
+     "w": "device",
+     "s": 4234,
+     "e": 4246
+    },
+    {
+     "w": "name",
+     "s": 4247,
+     "e": 4258
+    },
+    {
+     "w": "and",
+     "s": 4261,
+     "e": 4267
+    },
+    {
+     "w": "Active",
+     "s": 4267,
+     "e": 4276
+    },
+    {
+     "w": "status.",
+     "s": 4276,
+     "e": 4294
+    }
+   ],
+   "from": 4232,
+   "to": 4302
+  },
+  {
+   "s": 4315,
+   "e": 4394,
+   "words": [
+    {
+     "w": "If",
+     "s": 4315,
+     "e": 4318
+    },
+    {
+     "w": "you",
+     "s": 4318,
+     "e": 4320
+    },
+    {
+     "w": "chose",
+     "s": 4321,
+     "e": 4330
+    },
+    {
+     "w": "to",
+     "s": 4330,
+     "e": 4333
+    },
+    {
+     "w": "archive,",
+     "s": 4333,
+     "e": 4351
+    },
+    {
+     "w": "also",
+     "s": 4357,
+     "e": 4373
+    },
+    {
+     "w": "verify",
+     "s": 4377,
+     "e": 4394
+    }
+   ],
+   "from": 4315,
+   "to": 4393
+  },
+  {
+   "s": 4394,
+   "e": 4455,
+   "words": [
+    {
+     "w": "the",
+     "s": 4394,
+     "e": 4397
+    },
+    {
+     "w": "Archived",
+     "s": 4398,
+     "e": 4411
+    },
+    {
+     "w": "record",
+     "s": 4411,
+     "e": 4422
+    },
+    {
+     "w": "in",
+     "s": 4422,
+     "e": 4425
+    },
+    {
+     "w": "the",
+     "s": 4425,
+     "e": 4428
+    },
+    {
+     "w": "original",
+     "s": 4428,
+     "e": 4438
+    },
+    {
+     "w": "project.",
+     "s": 4438,
+     "e": 4455
+    }
+   ],
+   "from": 4394,
+   "to": 4463
+  }
+ ]
+}

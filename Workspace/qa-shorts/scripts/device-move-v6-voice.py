@@ -170,8 +170,8 @@ async def main():
             chunks.extend(cur)
     for i, ch in enumerate(chunks):
         nxt = chunks[i + 1]["s"] if i + 1 < len(chunks) else total
-        ch["from"] = max(0, ch["s"] - 3)
-        ch["to"] = min(nxt - 1, ch["e"] + 8) if nxt - ch["e"] > 14 else nxt - 1
+        ch["from"] = ch["s"]
+        ch["to"] = min(nxt - 1, ch["e"] + 8)
     (SRC / "timing.json").write_text(json.dumps({"fps": FPS, "total": total, "scenes": scenes, "items": items, "captions": chunks}, indent=1, ensure_ascii=False), encoding="utf-8")
 
     def stamp(fr):
@@ -193,6 +193,11 @@ def split_sentence(ws, limit=50):
     for i in range(2, len(ws) - 1):
         a, b = ws[:i], ws[i:]
         sc = abs(text_len(a) - text_len(b)) - (14 if ws[i - 1]["w"].endswith(",") else 0)
+        # Keep device names, locations and short UI phrases together.
+        if b[0]["w"].strip(".,") in ("A", "B", "Smartphone", "archiving", "row", "device", "active") or a[-1]["w"] in ("the", "an", "a", "original", "that", "another", "you"):
+            sc += 60
+        if b[0]["w"] in ("and", "then", "while", "before", "under", "in", "so", "when"):
+            sc -= 12
         if sc < score:
             best, score = i, sc
     a, b = ws[:best], ws[best:]

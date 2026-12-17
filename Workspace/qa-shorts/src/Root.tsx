@@ -6,6 +6,7 @@ import { WideMockComp } from './WideMock';
 import { DeviceRegisterMobileFullComp } from './clips/device-register-mobile/Full';
 import { DeviceRegisterMobilePreviewComp } from './clips/device-register-mobile';
 import { TrainingWidePreviewComp } from './clips/training/wide';
+import { DeviceMoveV6Comp } from './clips/device-move-v6';
 import { SosRuleComp } from './clips/sos-rule';
 import { BroadcastWidePreviewComp } from './clips/bcevent/wide';
 import { TestcaseClip, TESTCASE_FRAMES, TESTCASE_SHEET } from './clips/testcase';
@@ -60,6 +61,7 @@ export const Root: React.FC = () => (
   <>
     <WideMockComp />
     <SosRuleComp />
+    <DeviceMoveV6Comp />
     <TrainingWidePreviewComp />
     <DeviceRegisterMobilePreviewComp />
     <DeviceRegisterMobileFullComp />
