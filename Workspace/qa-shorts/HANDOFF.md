@@ -212,3 +212,5 @@ Quy trình chuẩn cho video mới / sửa video (clip dựng theo cùng khuôn 
 **Register a Smartphone v9** uses composition register-v9, src/clips/register-v9, public/register-v9 and scripts/register-v9-voice.py. Reuse the existing normalized recordings for unchanged narration. Render with the Device Move v7 settings for 1920 × 1080 BT.709. See the device-register-mobile checkpoint for validation.
 
 **SOS rule v21** retains the v20 timing and narration. Use composition sos-rule with the shared PlusLogo. The logo PNG is 145 × 46 and is enlarged on the closing card. See the SOS_RULE_WIDE_V19 checkpoint for validation.
+
+**Transparent 360 Plus logo**. The shared public/brand/360-plus.png is now Vu’s original 360 × 72 transparent logo_360_aware_light.png. Use PlusLogo with the existing sizing props. The layout box stays unchanged and the image is limited to native resolution. Current deliveries are Device Move v8, Smartphone Registration v10 and SOS Rule v22.
