@@ -1,0 +1,219 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "Move a Device",
+      "pre": 0.5,
+      "cues": [
+        {
+          "text": "How do you move a device to another project or subsite in 360° Plus?"
+        },
+        {
+          "text": "You can move the same record or leave an archived copy behind."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "find",
+      "title": "Find the Device",
+      "cues": [
+        {
+          "text": "Open Manage and select Devices."
+        },
+        {
+          "text": "Find Kelly’s Smartphone in Demo Project A."
+        },
+        {
+          "text": "Open the three-dot menu on that row and select Move Device."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "choice",
+      "title": "Compare the Options",
+      "cues": [
+        {
+          "text": "Moving without archiving keeps the same device record."
+        },
+        {
+          "text": "The archive option leaves an archived record in the original project."
+        },
+        {
+          "text": "It also creates a new active record at the destination."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "kelly",
+      "title": "Move Without Archiving",
+      "cues": [
+        {
+          "text": "For Kelly, we’ll keep the same record."
+        },
+        {
+          "text": "Select Move the device without archiving, then click Next."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "project",
+      "title": "Choose the Project",
+      "cues": [
+        {
+          "text": "In Access, keep the current workspace."
+        },
+        {
+          "text": "Under Subsite and Project, choose Demo Project B."
+        },
+        {
+          "text": "Check that Device Name says Kelly’s Smartphone, then select Save."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "assignment",
+      "title": "Check the Destination",
+      "cues": [
+        {
+          "text": "Return to Manage, open Devices, and search for Kelly’s Smartphone."
+        },
+        {
+          "text": "On Kelly’s row, look for Demo Project B in the Subsite or Project column."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "active",
+      "title": "Confirm Kelly’s Status",
+      "cues": [
+        {
+          "text": "Open Demo Project B and select Devices."
+        },
+        {
+          "text": "Kelly’s Smartphone should be Active, with the same device record."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "bob",
+      "title": "Move and Archive",
+      "cues": [
+        {
+          "text": "Back in Manage, open Devices and find Bob’s Smartphone in Demo Project A."
+        },
+        {
+          "text": "Open the three-dot menu and select Move Device."
+        },
+        {
+          "text": "This time, choose Archive the device as part of the move process."
+        },
+        {
+          "text": "Make sure all records have been uploaded from the device."
+        },
+        {
+          "text": "Review the archive name so you can find this record later."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "confirm",
+      "title": "Confirm the Archive",
+      "cues": [
+        {
+          "text": "Type Archive with a capital A."
+        },
+        {
+          "text": "Once the button is enabled, select Next."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "subsite",
+      "title": "Choose the Subsite",
+      "cues": [
+        {
+          "text": "In Access, choose Demo Subsite B under Subsite and Project."
+        },
+        {
+          "text": "Check the name for the new active record, then select Save."
+        },
+        {
+          "text": "Wait for archiving to finish before checking the results."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "check",
+      "title": "Check Bob’s Assignment",
+      "cues": [
+        {
+          "text": "Return to Manage and open Devices."
+        },
+        {
+          "text": "Find the active record for Bob’s Smartphone."
+        },
+        {
+          "text": "The Subsite or Project column should show Demo Subsite B."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "new",
+      "title": "Verify the New Record",
+      "cues": [
+        {
+          "text": "Open Demo Subsite B and select the Devices tab."
+        },
+        {
+          "text": "Confirm that the new record for Bob’s Smartphone is Active."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "source",
+      "title": "Find the Archived Record",
+      "cues": [
+        {
+          "text": "Now open Devices in the original project, Demo Project A."
+        },
+        {
+          "text": "Search for the archive name you reviewed earlier."
+        },
+        {
+          "text": "This record should be Archived, while the new one stays Active in Demo Subsite B."
+        }
+      ],
+      "post": 0.5
+    },
+    {
+      "id": "recap",
+      "title": "Verify Every Move",
+      "cues": [
+        {
+          "text": "After every move, check the device and its destination in Manage Devices."
+        },
+        {
+          "text": "Open the destination and confirm the device name and Active status."
+        },
+        {
+          "text": "If you chose to archive, also verify the Archived record in the original project."
+        }
+      ],
+      "post": 3
+    }
+  ]
+}
