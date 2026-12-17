@@ -10,12 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview-v9"
+OUT = PROJECT / "out/sos-preview-v10"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
 ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Preview_v9.mp4"
+VIDEO = REPORTS / "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Preview_v10.mp4"
 END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
@@ -221,19 +221,13 @@ STAGE_WEIGHTS = {
 }
 
 
-def place_panel(image, panel, chrome=False):
+def place_panel(image, panel):
     """Place a prototype panel at a fixed width, preserving its aspect ratio."""
     panel = panel.resize((1512, round(panel.height*1512/panel.width)), Image.Resampling.LANCZOS)
-    x, y = 204, 204 + max(0, (639-panel.height)//2)
+    x, y = 204, 228
     draw = ImageDraw.Draw(image)
     box(draw, (x-15,y-15,x+1527,y+panel.height+15), "#202c44", 22)
     image.paste(panel,(x,y))
-    if chrome:
-        masthead=web_shell("Rules","rules").crop((0,0,1600,48))
-        masthead=masthead.resize((1512,45),Image.Resampling.LANCZOS)
-        box(draw,(x-15,y-60,x+1527,y+10),"#202c44",17)
-        image.paste(masthead,(x,y-48))
-        image.paste(panel.crop((0,0,1512,12)),(x,y))
 
 
 def reference_panel(source, bounds):
@@ -398,7 +392,7 @@ def prototype_frame(image,index,stage):
         label(d,(46,242),"SOS",19,INK,True)
         box(d,(1629,543,1701,583),BLUE,7)
         label(d,(1665,563),"Next",17,"white",True,"mm")
-        place_panel(image,panel,chrome=True)
+        place_panel(image,panel)
         return True
     if 3 <= index <= 12:
         panel=reference_panel("101945",(94,259,1818,646))
@@ -427,7 +421,7 @@ def prototype_frame(image,index,stage):
                 label(d,(943,331),"New York City, NY",22,INK,True)
             else:
                 trigger_demo(panel2,index)
-        place_panel(image,panel2,chrome=True)
+        place_panel(image,panel2)
         return True
     if index==13:
         panel=reference_panel("102007",(94,110,1823,791))
@@ -445,7 +439,7 @@ def prototype_frame(image,index,stage):
         else:
             d.rectangle((886,385,1643,423),fill="white")
             label(d,(905,391),"SOS",24,INK,True)
-        place_panel(image,panel,chrome=True)
+        place_panel(image,panel)
         return True
     if index==14:
         panel=reference_panel("102221",(95,127,1818,770))
@@ -455,7 +449,7 @@ def prototype_frame(image,index,stage):
             label(d,(46,310),"Info Alert",24,INK)
             d.rectangle((24,351,568,419),fill="#edf1ff")
             label(d,(46,365),"Action Alert",24,BLUE,True)
-        place_panel(image,panel,chrome=True)
+        place_panel(image,panel)
         return True
     if index in (15,16):
         search = index==15 and stage=="search"
@@ -484,7 +478,7 @@ def prototype_frame(image,index,stage):
             elif stage == "mobile":
                 box(d,(25,187,567,250),"white",7,BLUE,2)
                 label(d,(43,210),"+1 (212) 555-0142",23,INK)
-        place_panel(image,panel,chrome=True)
+        place_panel(image,panel)
         return True
     return False
 
@@ -497,21 +491,26 @@ def draw_frame(index, stage, path):
         draw.line((0, y, W, y), fill=(int(237 + 18*f), int(250 - 7*f), int(255 - 26*f)))
     draw.ellipse((1510, -250, 2100, 340), fill="#e6eaff")
     draw.ellipse((-200, 770, 345, 1320), fill="#dbf1ee")
-    if stage in ("hook", "end") or index==0:
+    if stage.startswith("end") or index==0:
+        ending=stage.startswith("end")
+        delivered=stage in ("arrive","end-activity","end-email","end-sms")
         draw.ellipse((1340,-180,2120,600),outline="#becdf2",width=3)
         draw.ellipse((1390,-130,2070,550),outline="#ced9f5",width=2)
         label(draw,(145,119),"360° Plus · Rules",31,BLUE,True)
-        label(draw,(145,252),"Set up a rule.",76,INK,True)
-        label(draw,(145,346),"Receive an alert.",76,BLUE,True)
+        label(draw,(145,248),"Rule active." if ending else "Set up a rule.",76,INK,True)
+        label(draw,(145,343),"Alert received." if ending else "Receive an alert.",76,BLUE,True)
         panel=web_shell("Rules","rules")
         d=ImageDraw.Draw(panel)
         label(d,(365,164),"Rules",41,INK,True)
-        label(d,(368,278),"SOS",37,INK,True)
-        label(d,(561,284),"Active",24,"#137448",True)
+        if stage!="hook":
+            d.rounded_rectangle((350,252,962,331),radius=10,fill="#e8efff")
+        label(d,(372,268),"SOS",34,INK,True)
+        box(d,(540,270,662,314),"#d8f2e6" if stage!="hook" else "#e8ebf0",13)
+        label(d,(601,292),"Active" if stage!="hook" else "Inactive",22,"#137448" if stage!="hook" else MUTED,True,"mm")
         for y,name in ((384,"Check-in"),(473,"Geofence"),(565,"Note Submitted")):
             d.line((350,y-23,1150,y-23),fill="#dce5f1",width=2)
             label(d,(371,y),name,26,MUTED)
-        if stage != "hook":
+        if delivered:
             d.rectangle((990,88,1593,645),fill="white",outline="#a2bbeb",width=5)
             label(d,(1025,103),"Activity",39,INK,True)
             label(d,(1448,116),"Kelly",27,BLUE,True)
@@ -520,22 +519,29 @@ def draw_frame(index, stage, path):
             label(d,(1073,258),"SOS",28,"white",True,"mm")
             label(d,(1140,237),"SOS Action Alert",32,INK,True)
             label(d,(1140,280),"Kelly’s Smartphone",26,MUTED)
-        image.paste(panel.resize((930,378),Image.Resampling.LANCZOS),(871,320))
-        if stage == "end":
-            for x,name in ((318,"Activity"),(570,"Email"),(800,"SMS")):
-                label(draw,(x,764),name,36,INK,True,"mm")
-            draw.line((318,822,800,822),fill="#a4c8ff",width=4)
-            for x in (318,570,800):
-                draw.ellipse((x-9,813,x+9,831),fill="#c2d9ff")
+        box(draw,(850,283,1810,686),"#22304b",20)
+        image.paste(panel.resize((934,379),Image.Resampling.LANCZOS),(863,295))
+        if ending:
+            label(draw,(146,500),"Delivered to Kelly",36,INK,True)
+            points=((240,"Activity","list"),(470,"Email","mail"),(700,"SMS","text"))
+            up_to=("end-activity","end-email","end-sms").index(stage)
         else:
-            label(draw,(147,526),"Project or Subsite",33,MUTED)
-            label(draw,(147,641),"Trigger  →  Alert  →  Recipients",29,INK,True)
+            label(draw,(146,500),"Project or Subsite",33,MUTED)
+            points=((240,"Set the rule","list"),(470,"Match the event","alert"),(700,"Notify Kelly","check"))
+            up_to=("hook","match","arrive").index(stage)
+        draw.line((240,630,700,630),fill="#b8c9e8",width=4)
+        for n,(x,name,mark) in enumerate(points):
+            active=n<=up_to
+            dcolor=BLUE if active else MUTED
+            draw.ellipse((x-38,592,x+38,668),fill="#e2ebff" if active else "#eef2f8",outline="#b1c7f4" if active else "#d0d9e8",width=2)
+            icon(draw,mark,x,630,44,dcolor)
+            label(draw,(x,709),name,23,dcolor,True,"mm")
         image.save(path)
         return
     label(draw, (158, 64), "360° PLUS", 25, BLUE, True)
     label(draw, (158, 103), TITLES[index], 59, INK, True)
-    draw.line((158, 947, 1762, 947), fill="#cbd9ee", width=4)
-    draw.line((158, 947, 158 + round(1604*(index+1)/len(TITLES)), 947), fill=BLUE, width=4)
+    draw.line((195, 912, 1725, 912), fill="#cbd9ee", width=3)
+    draw.line((195, 912, 195 + round(1530*(index+1)/len(TITLES)), 912), fill=BLUE, width=3)
 
     if prototype_frame(image,index,stage):
         image.save(path)
@@ -557,7 +563,8 @@ def draw_frame(index, stage, path):
         draw.line(((823,(region[1]+region[3])//2),(x-34,y+inset.height//2)),fill="#a8b9d6",width=2)
         box(draw,(x-12,y-12,x+inset.width+12,y+inset.height+12),"white",15,"#b9c9e1",2)
         image.paste(inset,(x,y))
-        label(draw,(1250,y-43),name,28,INK,True,"mm")
+        if key in ("map","countdown"):
+            label(draw,(1250,y-55),name,28,INK,True,"mm")
         image.save(path)
         return
 
@@ -585,13 +592,6 @@ def draw_frame(index, stage, path):
         detail=panel.resize((850,345),Image.Resampling.LANCZOS)
         image.paste(detail,(886,350))
         draw.line((815,546,877,546),fill="#b0c4e5",width=4)
-    elif index == 0:
-        for n, (title, detail) in enumerate((
-            ("Registered smartphone", "SOS event"),
-            ("Active rule", "Device and condition match"),
-            ("SOS Action Alert", "Notify configured recipients"),
-        )):
-            control(draw, 332, 315 + n*151, title, detail, n == 2, 813)
     elif index == 20:
         label(draw, (278, 262), "Outlook", 34, BLUE, True)
         label(draw, (730, 394), "SOS Action Alert", 49, INK, True, "mm")
@@ -817,8 +817,8 @@ def main():
     pointer_events = []
     motion = []
     for index, (start, end) in enumerate(zip(ends,ends[1:])):
-        stages = ("hook", "main") if index == 0 else STAGES.get(index, ("main",))
-        weights = (2 * FPS / (end-start), 1.0) if index == 0 else STAGE_WEIGHTS.get(index, (1.0,))
+        stages = ("hook", "match", "arrive") if index == 0 else STAGES.get(index, ("main",))
+        weights = (.27,.32,.41) if index == 0 else STAGE_WEIGHTS.get(index, (1.0,))
         marker = start
         for step, stage in enumerate(stages):
             target = end if step == len(stages)-1 else start+round((end-start)*sum(weights[:step+1]))
@@ -839,7 +839,9 @@ def main():
                 if stage == "send":
                     interactions.append(marker+20)
             elif index == 0:
-                motion.append((marker,target,(1070,507),(1510,469)))
+                origin,destination = {"hook":((240,630),(470,630)),"match":((470,630),(700,630)),
+                                      "arrive":((1110,463),(1509,448))}[stage]
+                motion.append((marker,target,origin,destination))
             elif index == 1 and stage=="manage":
                 motion.append((marker+15,target,(281,729),(545,490)))
             elif index == 19 and stage=="activity":
@@ -848,12 +850,15 @@ def main():
                 "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", segment)
             segments.append(f"file '{segment.name}'")
             marker = target
-    end_still = OUT / "end.png"
-    draw_frame(0, "end", end_still)
-    run("-loop", "1", "-framerate", FPS, "-i", end_still, "-frames:v", END_FRAMES,
-        "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", OUT / "end.mp4")
-    segments.append("file 'end.mp4'")
-    motion.append((ends[-1],ends[-1]+END_FRAMES,(318,822),(800,822)))
+    offset = ends[-1]
+    for stage,count,left,right in (("end-activity",30,240,240),("end-email",30,240,470),("end-sms",40,470,700)):
+        still = OUT / f"{stage}.png"
+        draw_frame(0, stage, still)
+        run("-loop", "1", "-framerate", FPS, "-i", still, "-frames:v", count,
+            "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", still.with_suffix(".mp4"))
+        segments.append(f"file '{stage}.mp4'")
+        motion.append((offset,offset+count,(left,630),(right,630)))
+        offset+=count
     (OUT/"concat.txt").write_text("\n".join(segments)+"\n")
     srt = OUT/"preview.srt"
     srt.write_text("\n".join(
