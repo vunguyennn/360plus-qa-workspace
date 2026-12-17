@@ -46,3 +46,7 @@ Vu approved the English script and Ava voice and requested a 16:9 preview coveri
 
 - Rebuild with `scripts/sos-action-alert-refined.py` from the same local inputs as V13. The script loads Vu’s supplied map from `out/sos-refined-v13/prototype-live-map-2d.png` and writes the new release to `out/sos-refined-v14`.
 - The delivered MP4, SRT and thumbnail are in Reports with the `Final_v14` suffix. Verified by full decode of 6,336 frames across 3:31.200, 26 sampled frames, ten cursor landings and one mobile tap. Three before/during comparisons found no measurable dimming outside the focus regions. The AAC stream and the 80-cue English SRT match V13 by hash. Direct listening and continuous visual playback remain unchecked.
+
+**Voice polish V15.** Vu approved the overall cut and requested smoother SOS pronunciation. `scripts/sos-action-alert-voice-polish.py` re-records 11 complete sentences in Ava English +10%, sending SOS as one speech-engine token in context. It reuses the V14 picture stream, chapters, English SRT and thumbnail. The MP4, SRT and thumbnail are in Reports with the `Final_v15` suffix.
+
+- Verified 12 SOS tokens against an explicit letter pronunciation and a single-syllable control. All 12 were closer to the letter reference, with no internal low-energy gap at the 10 ms analysis resolution. The largest modeled caption boundary change was 169 ms. Decoded all 6,336 frames in the delivered 3:31.200 MP4 and verified the video stream and SRT hashes against V14. Mean audio level was −18.9 dB and peak was −2.2 dB. Direct listening remains unchecked.

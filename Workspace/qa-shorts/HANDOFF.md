@@ -198,3 +198,5 @@ Quy trình chuẩn cho video mới / sửa video (clip dựng theo cùng khuôn 
 **Set Up a Rule, Receive an Alert v13** dùng lại prototype đã duyệt, căn từng điểm nhấn theo control và lời Ava, làm liền nhịp đọc SOS và dựng Overview theo mẫu có dữ liệu. Web và phần tham khảo dùng ảnh vệ tinh 2D Lower Manhattan. Phone dùng kiểu bản đồ đường phố trong mẫu mobile với vị trí demo City Hall, New York, Mỹ. Bản giao có hậu tố `Final_v13`. Xem [checkpoint](../../knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md).
 
 **Set Up a Rule, Receive an Alert v14** giữ sáng màn hình khi nhấn, dựng lại Rules và ngăn Activity theo prototype, bỏ nhãn thành phố bổ sung trên map và dùng icon cartoon phẳng. Bản giao có hậu tố `Final_v14`. Xem [checkpoint](../../knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md).
+
+**Set Up a Rule, Receive an Alert v15** thu lại 11 câu của Ava có tổng cộng 12 lần đọc SOS. Luồng hình, chapter và phụ đề giữ theo v14. Bản giao có hậu tố `Final_v15`. Xem [checkpoint](../../knowledge/session-state/QA_REMOTION_VIDEO_FLOW_SOS_ACTION_ALERT_2026-12-17.md).
