@@ -10,12 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "Workspace/qa-shorts"
-OUT = PROJECT / "out/sos-preview-v8"
+OUT = PROJECT / "out/sos-preview-v9"
 REPORTS = ROOT / "Reports"
 FF = ROOT / "Workspace/thu_video_deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe"
 REFS = Path.home() / "Downloads/360Plus_References"
 ORIGINAL_AUDIO = REPORTS / "360Plus_SOS_Action_Alert_Ava_Voice_Draft.mp3"
-VIDEO = REPORTS / "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Preview_v8.mp4"
+VIDEO = REPORTS / "360Plus_Set_Up_Rule_Receive_Alert_Ava_Wide_Preview_v9.mp4"
 END_FRAMES = 100
 INK = "#13264a"
 BLUE = "#2452d9"
@@ -221,13 +221,19 @@ STAGE_WEIGHTS = {
 }
 
 
-def place_panel(image, panel):
+def place_panel(image, panel, chrome=False):
     """Place a prototype panel at a fixed width, preserving its aspect ratio."""
     panel = panel.resize((1512, round(panel.height*1512/panel.width)), Image.Resampling.LANCZOS)
     x, y = 204, 204 + max(0, (639-panel.height)//2)
     draw = ImageDraw.Draw(image)
     box(draw, (x-15,y-15,x+1527,y+panel.height+15), "#202c44", 22)
     image.paste(panel,(x,y))
+    if chrome:
+        masthead=web_shell("Rules","rules").crop((0,0,1600,48))
+        masthead=masthead.resize((1512,45),Image.Resampling.LANCZOS)
+        box(draw,(x-15,y-60,x+1527,y+10),"#202c44",17)
+        image.paste(masthead,(x,y-48))
+        image.paste(panel.crop((0,0,1512,12)),(x,y))
 
 
 def reference_panel(source, bounds):
@@ -238,25 +244,58 @@ def web_shell(section, view):
     """Preserve the two rails, search bar and breadcrumb using demo records."""
     panel=Image.new("RGB",(1600,650),"#f4f6fa")
     d=ImageDraw.Draw(panel)
-    d.rectangle((0,0,1600,70),fill="#f1f4f9")
-    label(d,(22,15),"360° Plus",30,INK,True)
-    box(d,(269,12,1041,54),"white",9,"#d6dfec")
-    label(d,(291,19),"Search or run a command…",21,MUTED)
-    label(d,(1230,20),"Activity     Help",20,INK)
-    d.rectangle((0,70,77,650),fill="#edf1f7")
-    d.rectangle((78,70,308,650),fill="#f8f9fc")
-    for n,(mark,text) in enumerate((("note","Home"),("list","Project"),("alert","Alerts"),("pin","Map"),("list","Manage"))):
-        y=112+n*103
-        icon(d,mark,38,y,25,BLUE if text in ("Project","Manage") else MUTED)
-        label(d,(39,y+31),text,12,INK,False,"mm")
-    label(d,(97,91),"Manage" if view=="manage" else "Demo Project A",23,INK,True)
-    for n,name in enumerate(("GENERAL","Overview","Controller","Devices","Map Elements","Alerts","EVIDENCE","Notes","SETTINGS","Details","Rules") if view!="manage" else ("DEVICES & RESOURCES","Devices","MAP & SHARING","Map Elements","INTEGRATIONS","FEMA IPAWS","USERS & ACCESS","Users","SPACES","Subsites","Projects")):
-        y=145+n*44
-        if name==section:
-            d.rectangle((78,y-7,308,y+30),fill="#e0e8ff")
-        label(d,(97,y),name,17 if name.isupper() else 20,BLUE if name==section else INK,name.isupper())
-    label(d,(331,96),"Manage  /  Demo Project A" + ("  /  Rules" if section=="Rules" else ""),20,MUTED)
-    d.rectangle((326,136,1574,638),fill="white")
+    d.rectangle((0,0,1600,86),fill="#f3f5f9")
+    box(d,(20,17,46,36),BLUE,9)
+    label(d,(54,10),"360° Plus",26,INK,True)
+    box(d,(274,7,1061,46),"white",8,"#d6dfec")
+    label(d,(299,14),"Search or run a command…",19,MUTED)
+    label(d,(1005,18),"Ctrl K",13,MUTED)
+    label(d,(1175,18),"10:24 AM  EST",16,INK,True)
+    for x,mark in ((1352,"list"),(1394,"note"),(1435,"alert"),(1484,"text"),(1520,"phone")):
+        icon(d,mark,x,27,20,INK)
+    d.ellipse((1548,8,1588,48),fill="#344d79",outline="white",width=2)
+    label(d,(1568,27),"K",20,"white",True,"mm")
+    for x,name in ((22,"Action Alerts"),(234,"Broadcast Events"),(455,"Customize"),(646,"Devices"),(824,"Event History"),(1030,"File Templates"),(1262,"Map")):
+        label(d,(x,57),name,17,INK,True)
+    d.line((0,86,1599,86),fill="#d6deeb",width=2)
+    d.rectangle((0,87,73,650),fill="#eef1f6")
+    d.rectangle((74,87,306,650),fill="#f6f7fa")
+    rail=(("note","Home"),("list","Project"),("alert","Alert Center"),("note","Collects"),
+          ("list","Dashboards"),("pin","Map"),("note","Reports"),("list","Manage"),("check","Settings"))
+    selected="Manage" if view=="manage" else "Project"
+    for n,(mark,name) in enumerate(rail):
+        y=106+n*59
+        active=name==selected
+        if active:
+            d.rectangle((0,y-13,73,y+40),fill="#dce5fc")
+            d.rectangle((0,y-13,2,y+40),fill=BLUE)
+        icon(d,mark,37,y,24,BLUE if active else INK)
+        label(d,(37,y+23),name,11,BLUE if active else INK,False,"mm")
+    label(d,(88,99),"Manage" if view=="manage" else "Demo Project A",23,INK,True)
+    label(d,(271,102),"‹",22,MUTED)
+    groups = (
+        (("DEVICES & RESOURCES",("Devices",)),("MAP & SHARING",("KML Network Links","Live Links","Map Elements")),
+         ("INTEGRATIONS",("FEMA IPAWS",)),("USERS & ACCESS",("Users",)),("SPACES",("Sites","Subsites","Teams","Projects")))
+        if view=="manage" else
+        (("GENERAL",("Overview","Controller","Devices","Map Elements","Alerts")),
+         ("EVIDENCE",("Collects","Files","Notes","Warrants","Targets")),
+         ("ANALYTICS",("Dashboards","Reports")),("SETTINGS",("Details","Rules")))
+    )
+    y=137
+    for group,items in groups:
+        label(d,(89,y),group,12,MUTED,True)
+        y+=24
+        for name in items:
+            if name==section:
+                d.rectangle((74,y-3,306,y+26),fill="#e0e8ff")
+                d.rectangle((74,y-3,76,y+26),fill=BLUE)
+            icon(d,"pin" if name=="Map Elements" else "list",94,y+10,16,BLUE if name==section else MUTED)
+            label(d,(114,y),name,16,BLUE if name==section else INK)
+            y+=29
+        y+=5
+    crumb="Manage  ›  Projects" if view=="manage" else "Manage  ›  Projects  ›  Demo Project A"
+    label(d,(331,99),crumb + ("  ›  Rules" if section=="Rules" else ""),19,MUTED)
+    d.rounded_rectangle((326,136,1574,638),radius=12,fill="white")
     return panel
 
 
@@ -300,36 +339,54 @@ def prototype_frame(image,index,stage):
             label(d,(375,153),"Search by project name" if view=="manage" else "Search by rule name",20,MUTED)
             box(d,(1490,143,1542,195),BLUE,26)
             label(d,(1516,166),"+",29,"white",True,"mm")
-            headers = ("Project Name","Start Date","Status","Team Name") if view=="manage" else ("Rule Name","Status","Alert Forward","Created","Trigger","Device Type")
-            xs=(372,739,981,1170) if view=="manage" else (372,592,805,1014,1197,1365)
+            headers = ("Photo","Project Name","Start Date","Status","Team Name","End Date","Created") if view=="manage" else ("Rule Name","Status","Alert Forward","Created","Trigger","Device Type")
+            xs=(393,482,731,880,1040,1246,1380) if view=="manage" else (372,592,805,1014,1197,1365)
             for x,name in zip(xs,headers): label(d,(x,222),name,20,INK,True)
             for n,name in enumerate(("Demo Project A","Demo Project B","Demo Project C") if view=="manage" else ("SOS","Check-in","Geofence","Route","Note Submitted")):
                 y=275+n*65
                 d.line((348,y-9,1539,y-9),fill="#e2e6ed",width=2)
-                label(d,(372,y+3),name,21,BLUE if n==0 else INK,n==0)
+                label(d,((482 if view=="manage" else 372),y+3),name,21,BLUE if n==0 else INK,n==0)
                 value="Active" if n==0 else "Inactive"
-                status_x=981 if view=="manage" else 592
+                status_x=880 if view=="manage" else 592
                 box(d,(status_x,y,status_x+110,y+34),"#16934f" if n==0 else "#a96600",7)
                 label(d,(status_x+55,y+16),value,17,"white",True,"mm")
                 if view=="rules": label(d,(1197,y+4),name,18,MUTED)
+                else:
+                    d.rectangle((350,y+6,366,y+22),outline=MUTED,width=2)
+                    d.ellipse((397,y-3,433,y+33),fill=("#2452d9","#6b46bb","#087c74")[n])
+                    label(d,(415,y+14),name[-1],17,"white",True,"mm")
+                    label(d,(731,y+6),f"2026-12-{10+n}",16,MUTED)
+                    label(d,(1040,y+6),"Demo Operations",16,MUTED)
+                    label(d,(1380,y+6),f"2026-12-{8+n:02}",16,MUTED)
+                    label(d,(1510,y+3),"···",22,INK,True)
             if index==19:
-                d.ellipse((1313,13,1343,43),outline=BLUE,width=3)
-                d.ellipse((1335,10,1348,23),fill=RED)
+                d.ellipse((1439,9,1451,21),fill=RED)
                 if stage=="bell":
                     place_panel(image,panel)
                     return True
-                d.rectangle((1160,72,1594,647),fill="white",outline="#dbe2ee",width=2)
+                d.rectangle((1160,88,1594,647),fill="white",outline="#dbe2ee",width=2)
                 label(d,(1190,97),"Activity",32,INK,True)
                 label(d,(1450,105),"Kelly",20,MUTED,True)
                 d.rectangle((1170,151,1579,259),fill="#edf3ff")
+                d.ellipse((1174,188,1181,195),fill=BLUE)
                 d.ellipse((1187,164,1247,224),fill=RED)
                 label(d,(1217,194),"SOS",18,"white",True,"mm")
                 label(d,(1261,169),"SOS Action Alert",24,INK,True)
                 label(d,(1261,208),"Kelly’s Smartphone",20,MUTED)
                 label(d,(1500,229),"Just now",15,MUTED)
-                for y,text in ((301,"Project updated"),(394,"Download available"),(487,"Device assigned")):
-                    d.line((1184,y-14,1583,y-14),fill="#dce5f5",width=2)
-                    label(d,(1200,y),text,20,MUTED)
+                activity_rows=(
+                    ("Download available","Demo project export is ready","9:40 AM","↓",BLUE),
+                    ("Canceled Broadcast","Downtown safety drill","Yesterday","!", "#a76800"),
+                    ("Respond to Broadcast","Midtown status check","Yesterday","!", "#a76800"),
+                    ("Updated Broadcast","Project weather advisory","Monday","!", "#a76800"),
+                )
+                for n,(title,detail,when,mark,color) in enumerate(activity_rows):
+                    y=277+n*85
+                    d.ellipse((1188,y,1237,y+49),fill=color)
+                    label(d,(1212,y+23),mark,23,"white",True,"mm")
+                    label(d,(1252,y),title,21,INK,True)
+                    label(d,(1252,y+29),detail,16,MUTED)
+                    label(d,(1576,y+12),when,13,MUTED,False,"ra")
         place_panel(image,panel)
         return True
     if index == 2:
@@ -341,7 +398,7 @@ def prototype_frame(image,index,stage):
         label(d,(46,242),"SOS",19,INK,True)
         box(d,(1629,543,1701,583),BLUE,7)
         label(d,(1665,563),"Next",17,"white",True,"mm")
-        place_panel(image,panel)
+        place_panel(image,panel,chrome=True)
         return True
     if 3 <= index <= 12:
         panel=reference_panel("101945",(94,259,1818,646))
@@ -370,7 +427,7 @@ def prototype_frame(image,index,stage):
                 label(d,(943,331),"New York City, NY",22,INK,True)
             else:
                 trigger_demo(panel2,index)
-        place_panel(image,panel2)
+        place_panel(image,panel2,chrome=True)
         return True
     if index==13:
         panel=reference_panel("102007",(94,110,1823,791))
@@ -388,7 +445,7 @@ def prototype_frame(image,index,stage):
         else:
             d.rectangle((886,385,1643,423),fill="white")
             label(d,(905,391),"SOS",24,INK,True)
-        place_panel(image,panel)
+        place_panel(image,panel,chrome=True)
         return True
     if index==14:
         panel=reference_panel("102221",(95,127,1818,770))
@@ -398,7 +455,7 @@ def prototype_frame(image,index,stage):
             label(d,(46,310),"Info Alert",24,INK)
             d.rectangle((24,351,568,419),fill="#edf1ff")
             label(d,(46,365),"Action Alert",24,BLUE,True)
-        place_panel(image,panel)
+        place_panel(image,panel,chrome=True)
         return True
     if index in (15,16):
         search = index==15 and stage=="search"
@@ -427,7 +484,7 @@ def prototype_frame(image,index,stage):
             elif stage == "mobile":
                 box(d,(25,187,567,250),"white",7,BLUE,2)
                 label(d,(43,210),"+1 (212) 555-0142",23,INK)
-        place_panel(image,panel)
+        place_panel(image,panel,chrome=True)
         return True
     return False
 
@@ -437,18 +494,15 @@ def draw_frame(index, stage, path):
     draw = ImageDraw.Draw(image)
     for y in range(H):
         f = y / H
-        draw.line((0, y, W, y), fill=(int(231 + 15*f), int(243 - 5*f), 253))
-    draw.ellipse((1510, -250, 2100, 340), fill="#dbe6ff")
+        draw.line((0, y, W, y), fill=(int(237 + 18*f), int(250 - 7*f), int(255 - 26*f)))
+    draw.ellipse((1510, -250, 2100, 340), fill="#e6eaff")
     draw.ellipse((-200, 770, 345, 1320), fill="#dbf1ee")
     if stage in ("hook", "end") or index==0:
-        for y in range(H):
-            f=y/H
-            draw.line((0,y,W,y),fill=(round(20+47*f),round(36+22*f),round(70+106*f)))
-        draw.ellipse((1340,-180,2120,600),outline="#6c80ba",width=3)
-        draw.ellipse((1390,-130,2070,550),outline="#627bbd",width=2)
-        label(draw,(145,119),"360° Plus · Rules",31,"#b7d5ff",True)
-        label(draw,(145,252),"Set up a rule.",76,"white",True)
-        label(draw,(145,346),"Receive an alert.",76,"#bad6ff",True)
+        draw.ellipse((1340,-180,2120,600),outline="#becdf2",width=3)
+        draw.ellipse((1390,-130,2070,550),outline="#ced9f5",width=2)
+        label(draw,(145,119),"360° Plus · Rules",31,BLUE,True)
+        label(draw,(145,252),"Set up a rule.",76,INK,True)
+        label(draw,(145,346),"Receive an alert.",76,BLUE,True)
         panel=web_shell("Rules","rules")
         d=ImageDraw.Draw(panel)
         label(d,(365,164),"Rules",41,INK,True)
@@ -458,7 +512,7 @@ def draw_frame(index, stage, path):
             d.line((350,y-23,1150,y-23),fill="#dce5f1",width=2)
             label(d,(371,y),name,26,MUTED)
         if stage != "hook":
-            d.rectangle((990,72,1593,645),fill="white",outline="#a2bbeb",width=5)
+            d.rectangle((990,88,1593,645),fill="white",outline="#a2bbeb",width=5)
             label(d,(1025,103),"Activity",39,INK,True)
             label(d,(1448,116),"Kelly",27,BLUE,True)
             d.rectangle((1015,186,1574,326),fill="#edf3ff")
@@ -469,13 +523,13 @@ def draw_frame(index, stage, path):
         image.paste(panel.resize((930,378),Image.Resampling.LANCZOS),(871,320))
         if stage == "end":
             for x,name in ((318,"Activity"),(570,"Email"),(800,"SMS")):
-                label(draw,(x,764),name,36,"white",True,"mm")
+                label(draw,(x,764),name,36,INK,True,"mm")
             draw.line((318,822,800,822),fill="#a4c8ff",width=4)
             for x in (318,570,800):
                 draw.ellipse((x-9,813,x+9,831),fill="#c2d9ff")
         else:
-            label(draw,(147,526),"Project or Subsite",33,"#c5dcff")
-            label(draw,(147,641),"Trigger  →  Alert  →  Recipients",29,"white",True)
+            label(draw,(147,526),"Project or Subsite",33,MUTED)
+            label(draw,(147,641),"Trigger  →  Alert  →  Recipients",29,INK,True)
         image.save(path)
         return
     label(draw, (158, 64), "360° PLUS", 25, BLUE, True)
@@ -653,11 +707,11 @@ def splice_narration(words):
 
 
 POINTER_TARGETS = {
-    (1, 0): (635, 488), (1, 1): (336, 765), (1, 2): (1637, 379), (2, 0): (404, 465),
+    (1, 0): (628, 489), (1, 1): (332, 784), (1, 2): (1637, 379), (2, 0): (404, 465),
     (13, 0): (461, 722), (13, 1): (1064, 570), (14, 0): (321, 570), (14, 1): (415, 477),
     (15, 0): (1314, 505), (15, 1): (933, 446), (15, 2): (379, 450),
     (16, 0): (1597, 695), (16, 1): (812, 494), (17, 0): (761, 737),
-    (19, 0): (1459, 248), (19, 1): (1478, 405), (20, 0): (740, 600), (21, 0): (402, 567),
+    (19, 0): (1560, 248), (19, 1): (1478, 405), (20, 0): (740, 600), (21, 0): (402, 567),
 }
 
 
@@ -704,7 +758,7 @@ def write_caption_track(cues):
         "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080",
         "[V4+ Styles]",
         "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-        "Style: Caption,Segoe UI,33,&H00462717,&H00462717,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,195,195,82,1",
+        "Style: Caption,Segoe UI,36,&H00462717,&H00462717,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,195,195,81,1",
         "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
     ]
     for start,end,caption in cues:
@@ -786,8 +840,10 @@ def main():
                     interactions.append(marker+20)
             elif index == 0:
                 motion.append((marker,target,(1070,507),(1510,469)))
+            elif index == 1 and stage=="manage":
+                motion.append((marker+15,target,(281,729),(545,490)))
             elif index == 19 and stage=="activity":
-                motion.append((marker,target,(1464,245),(1464,426)))
+                motion.append((marker,target,(1560,245),(1464,426)))
             run("-loop", "1", "-framerate", FPS, "-i", still, "-frames:v", target-marker,
                 "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", segment)
             segments.append(f"file '{segment.name}'")
