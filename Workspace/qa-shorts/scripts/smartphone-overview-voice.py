@@ -16,7 +16,7 @@ FPS = 30
 FFMPEG = str(DEPS / "imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe")
 TARGET_DB = -20.0  # voiced RMS target per cue
 
-SPOKEN = [(re.compile(r"360° Plus"), "three sixty plus"), (re.compile(r"\bSOS\b"), "S O S"), (re.compile(r"\bIPAWS\b"), "eye paws"),
+SPOKEN = [(re.compile(r"\bPNG\b"), "P N G"), (re.compile(r"\bJPEG\b"), "jay peg"),(re.compile(r"360° Plus"), "three sixty plus"), (re.compile(r"\bSOS\b"), "S O S"), (re.compile(r"\bIPAWS\b"), "eye paws"),
           (re.compile(r"\bPOI\b"), "P O I")]
 
 
@@ -91,14 +91,18 @@ async def main():
     cache_path = AUDIO / "raw" / "cache.json"
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
 
+    # Preserve unchanged takes even when new lines shift the cue numbers.
+    takes = {v["key"]:(v["events"],(AUDIO/"raw"/(n+".mp3")).read_bytes()) for n,v in cache.items() if (AUDIO/"raw"/(n+".mp3")).exists()}
     async def one(si, ci, cue):
         toks = tokens(cue["text"])
         st = spoken_text(toks)
         name = f"c{si:02d}-{ci:02d}"
         raw = AUDIO / "raw" / f"{name}.mp3"
         key = f'{script["voice"]}|{script["rate"]}|{st}'
-        if cache.get(name, {}).get("key") == key and raw.exists():
-            events = [tuple(e) for e in cache[name]["events"]]
+        if key in takes:
+            events, content = takes[key]
+            raw.write_bytes(content)
+            cache[name] = {"key": key, "events": events}
         else:
             async with sem:
                 events = await tts(st, script["voice"], script["rate"], raw)

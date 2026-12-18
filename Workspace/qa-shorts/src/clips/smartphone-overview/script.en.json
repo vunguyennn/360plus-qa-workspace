@@ -44,7 +44,16 @@
           "text": "Here it’s twenty-six feet, while altitude is fifty-nine feet."
         },
         {
-          "text": "Check the units on your screen, since they can vary."
+          "text": "Your workspace administrator chooses the speed units for the workspace."
+        },
+        {
+          "text": "Metric shows kilometers per hour, Imperial shows miles per hour, and Knots shows nautical miles per hour."
+        },
+        {
+          "text": "Distance units are set separately to Metric or Imperial."
+        },
+        {
+          "text": "For example, changing distance to Metric shows meters here while speed stays in knots."
         },
         {
           "text": "Below those readings, compare the address with the latitude, longitude, and grid reference."
@@ -73,13 +82,13 @@
           "text": "Turning on Live Tracking won’t refresh an old position until another report arrives."
         },
         {
-          "text": "A recent position can stay green even after tracking stops."
+          "text": "When you turn off Live Tracking, the time badge turns gray."
         },
         {
-          "text": "Check the Start or Stop control to identify the tracking mode."
+          "text": "Even a location reported two seconds ago can have a gray badge when tracking is off."
         },
         {
-          "text": "A phone can be stopped and still report a fresh location."
+          "text": "Read Stopped separately to check the motion status."
         }
       ]
     },
@@ -271,7 +280,13 @@
           "text": "This card shows what the app reports."
         },
         {
-          "text": "Change permissions on the phone."
+          "text": "To turn off camera access, Kelly opens Settings on her phone and selects the app."
+        },
+        {
+          "text": "She switches Camera off."
+        },
+        {
+          "text": "When the phone reports the change, Camera also reads Off in Overview."
         }
       ]
     },
@@ -320,16 +335,49 @@
           "text": "On the left, Layers changes the map layer."
         },
         {
-          "text": "The link icon opens Share Live Link, and Playback lets you review a route."
+          "text": "Use the link icon for Share Live Link."
+        },
+        {
+          "text": "Select Playback to review the location history of this device."
+        },
+        {
+          "text": "Follow the route from earlier positions to the last reported location."
         },
         {
           "text": "Street View shows the surroundings where imagery is available."
         },
         {
-          "text": "Go Invisible controls the device’s visibility on the map."
+          "text": "Watch the blue marker as we turn on Go Invisible."
         },
         {
-          "text": "Leave it off for this example."
+          "text": "The device marker disappears from the map."
+        },
+        {
+          "text": "Turn Go Invisible off to show the marker again."
+        },
+        {
+          "text": "Open Display Attributes beside Go Invisible."
+        },
+        {
+          "text": "With Breadcrumbs and Tails on, Attributes Duration shows Current Location in this example."
+        },
+        {
+          "text": "Open the list and choose ten minutes."
+        },
+        {
+          "text": "The map now shows earlier positions and the path between them."
+        },
+        {
+          "text": "Close the panel to see more of the map, then open it again."
+        },
+        {
+          "text": "Turn off Breadcrumbs to hide the arrows and keep the blue line."
+        },
+        {
+          "text": "Turn Breadcrumbs back on, then switch off Tails."
+        },
+        {
+          "text": "Now the arrows remain and the connecting line disappears."
         }
       ]
     },
@@ -398,19 +446,34 @@
           "text": "Open Latest Collects at the top of the right column."
         },
         {
-          "text": "Each tile represents a separate record."
+          "text": "Only one collect can be live at a time."
         },
         {
-          "text": "Compare the timestamps at the top to find the more recent one."
+          "text": "Here the Live badge marks an audio stream."
+        },
+        {
+          "text": "In a separate example, the Live badge marks a video stream."
+        },
+        {
+          "text": "These PNG and JPEG images are ordinary photos without an SOS badge."
+        },
+        {
+          "text": "The saved video has a play button and no Live badge."
+        },
+        {
+          "text": "Compare the timestamps on these two audio recordings."
         },
         {
           "text": "On the same evening, ten thirty-three comes two minutes after ten thirty-one."
         },
         {
-          "text": "The waveform and central play button identify audio."
+          "text": "Both recordings have a waveform and a play button."
         },
         {
-          "text": "The SOS tag belongs to that recording."
+          "text": "Only the recording on the left has an SOS badge."
+        },
+        {
+          "text": "The recording on the right is ordinary audio without an SOS badge."
         },
         {
           "text": "To check for a current SOS, look at the map."

@@ -41,13 +41,13 @@ function Car({f}:{f:number}){
 }
 function Kelly({pose:p,f}:{pose:number,f:number}){
  const bike=p===4,run=p===2,walk=p===1;
- const [x,y]=bike?[153,52]:run?[155,47]:walk?[133,45]:[135,45];
+ const [x,y]=bike?[126,42]:run?[134,43]:walk?[133,45]:[135,45];
  const hip=bike?[103,120]:run?[119,119]:[124,122];
  const legs=bike?['M103 120L144 128L115 179','M103 120L158 103L145 148']:
  run?['M119 119L87 150L38 126','M119 119L169 134L196 178']:
  walk?['M124 122L106 158L76 194','M124 122L151 158L180 195']:
  ['M124 122L113 159L109 195','M124 122L136 159L145 195'];
- const arms=bike?['M143 83L162 108L180 105','M137 81L149 109L181 106']:
+ const arms=bike?['M119 78L141 96L165 88','M113 79L133 103L163 89']:
  run?['M138 80L99 96L77 75','M136 82L166 103L192 72']:
  walk?['M126 81L106 106L82 118','M126 81L149 106L174 113']:
  ['M125 80L105 108L106 135','M129 80L147 108L146 136'];
@@ -65,7 +65,7 @@ function Kelly({pose:p,f}:{pose:number,f:number}){
    legs[n]='M'+hip.join(' ')+'L'+knee.join(' ')+'L'+u+' '+v;
    feet[n]=[u,v,bike?4:lift*40-z*13];
    if(!bike){
-     const sx=run?140:126,ex=sx-(run?31:21)*z,ey=81+Math.sqrt(1089-(ex-sx)**2);
+     const sx=run?124:126,ex=sx-(run?31:21)*z,ey=81+Math.sqrt(1089-(ex-sx)**2);
      arms[n]='M'+sx+' 81L'+ex+' '+ey+'L'+(ex+(run?22:9)-z*13)+' '+(ey+(run?-8:17)+z*13);
    }
  }
@@ -74,7 +74,7 @@ function Kelly({pose:p,f}:{pose:number,f:number}){
  return <>
  {bike&&<><Wheel x={59} y={160} r={41} a={f*9}/><Wheel x={204} y={160} r={41} a={f*9}/></>}
  {leg(run||walk?1:0)}
- {bike&&<>{stroke('M59 160L103 120L130 164L59 160L103 120L177 120L130 164M177 120L204 160M177 120L172 106L185 106','#e65733',6)}{stroke('M87 120H113M166 105H186',ink,5)}{stroke('M'+feet[0][0]+' '+(feet[0][1]+7)+'L'+feet[1][0]+' '+(feet[1][1]+7),ink,5)}{dot(130,164,9,ink)}</>}
+ {bike&&<>{stroke('M59 160L103 120L130 164L59 160L103 120L177 120L130 164M177 120L204 160M177 120L173 89L157 89','#e65733',6)}{stroke('M87 120H113M157 89H178',ink,5)}{stroke('M'+feet[0][0]+' '+(feet[0][1]+7)+'L'+feet[1][0]+' '+(feet[1][1]+7),ink,5)}{dot(130,164,9,ink)}</>}
  {leg(run||walk?0:1)}
  {stroke(arms[0],'#dd8961',11)}
  {stroke(`M${x-6} ${y+10}L${x-10} ${y+36}`,skin,16)}
