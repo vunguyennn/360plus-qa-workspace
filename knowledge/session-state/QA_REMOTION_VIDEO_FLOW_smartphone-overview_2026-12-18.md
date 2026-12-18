@@ -17,3 +17,6 @@ Render from Workspace/qa-shorts with node node_modules/@remotion/cli/remotion-cl
 Copy brand, sfx, music.mp3 and normalized smartphone-overview/*.mp3 from public to the same paths in out/so-public before rebuilding.
 130 cues at -19.5 to -19.2 dB voiced RMS. No boundary mismatches. 15,545 frames. Only two existing Beats.tsx TS2783 errors.
 Reviewed 261 sampled stills across all scenes. Decoded 450-frame activity preview, adjusted foot contact, reviewed updated poses. Full render log out/so-v1.log.
+Delivered Reports/360Plus_Smartphone_Overview_Ava_Wide_Final_v1.{mp4,en.srt,jpg}. All three SHA-256 comparisons passed. MP4 stays local.
+Full decode 15,545 frames at 30 fps, 1920x1080 H.264 yuv420p(tv, bt709), 518.19 seconds. AAC stereo 48 kHz, -17.3 LUFS, LRA 2.6 LU, peak -1.2 dBFS.
+130/130 cue correlations matched at 0 ms measured offset. 201 non-overlapping subtitles matched script. Reviewed 12 MP4 frames plus full-scale logo and character crops. No subjective audio review or continuous viewing. Await viewer feedback.

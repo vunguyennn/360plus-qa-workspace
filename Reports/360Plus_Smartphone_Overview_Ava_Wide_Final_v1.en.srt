@@ -1,0 +1,803 @@
+1
+00:00:00,467 --> 00:00:02,133
+Where did this phone last report,
+
+2
+00:00:02,133 --> 00:00:04,333
+and how much battery does it have?
+
+3
+00:00:04,700 --> 00:00:07,000
+In 360° Plus, open Manage,
+
+4
+00:00:07,000 --> 00:00:09,433
+then Devices, and choose Smartphones.
+
+5
+00:00:09,800 --> 00:00:12,867
+Select Kelly’s Smartphone and open Overview.
+
+6
+00:00:13,233 --> 00:00:15,633
+The top row has four cards for location,
+
+7
+00:00:15,633 --> 00:00:17,833
+health, permissions, and access.
+
+8
+00:00:18,200 --> 00:00:20,600
+Below them, you’ll find a map on the left
+
+9
+00:00:20,600 --> 00:00:22,800
+and four expandable panels on the right.
+
+10
+00:00:23,567 --> 00:00:25,900
+Start with the Location card on the left.
+
+11
+00:00:26,267 --> 00:00:28,733
+Speed is zero knots, and the heading reads
+
+12
+00:00:28,733 --> 00:00:31,100
+one hundred eighty degrees, or south.
+
+13
+00:00:31,433 --> 00:00:34,933
+Accuracy tells you how precise the reported position is.
+
+14
+00:00:35,367 --> 00:00:36,900
+Here it’s twenty-six feet,
+
+15
+00:00:36,900 --> 00:00:39,233
+while altitude is fifty-nine feet.
+
+16
+00:00:39,600 --> 00:00:42,500
+Check the units on your screen, since they can vary.
+
+17
+00:00:42,867 --> 00:00:45,167
+Below those readings, compare the address with
+
+18
+00:00:45,167 --> 00:00:48,167
+the latitude, longitude, and grid reference.
+
+19
+00:00:48,533 --> 00:00:50,700
+Our example shows Demo Park.
+
+20
+00:00:51,467 --> 00:00:54,500
+Before relying on that address, check the time badge.
+
+21
+00:00:54,867 --> 00:00:57,300
+Zero minutes and nine seconds means the
+
+22
+00:00:57,300 --> 00:01:00,033
+phone reported its location nine seconds ago.
+
+23
+00:01:00,400 --> 00:01:02,100
+After five minutes without a new
+
+24
+00:01:02,100 --> 00:01:04,533
+position, the badge turns gray.
+
+25
+00:01:04,900 --> 00:01:06,967
+Turning on Live Tracking won’t refresh an
+
+26
+00:01:06,967 --> 00:01:09,367
+old position until another report arrives.
+
+27
+00:01:09,767 --> 00:01:11,300
+A recent position can stay
+
+28
+00:01:11,300 --> 00:01:13,533
+green even after tracking stops.
+
+29
+00:01:13,900 --> 00:01:15,667
+Check the Start or Stop control
+
+30
+00:01:15,667 --> 00:01:17,600
+to identify the tracking mode.
+
+31
+00:01:17,967 --> 00:01:19,467
+A phone can be stopped and
+
+32
+00:01:19,467 --> 00:01:21,433
+still report a fresh location.
+
+33
+00:01:22,200 --> 00:01:25,067
+Move one card to the right, to Device Health.
+
+34
+00:01:25,433 --> 00:01:27,867
+The top row shows battery and storage.
+
+35
+00:01:28,200 --> 00:01:31,133
+Below it, Device Model identifies an iPhone
+
+36
+00:01:31,133 --> 00:01:34,133
+sixteen Pro, and Manufacturer shows Apple.
+
+37
+00:01:34,500 --> 00:01:35,900
+OS Version tells you which
+
+38
+00:01:35,900 --> 00:01:37,700
+operating system the phone runs.
+
+39
+00:01:38,100 --> 00:01:40,667
+App Version identifies the installed app,
+
+40
+00:01:40,667 --> 00:01:44,133
+here version five point zero point ninety-nine for iOS.
+
+41
+00:01:44,500 --> 00:01:45,967
+At the bottom, look for the
+
+42
+00:01:45,967 --> 00:01:48,133
+connection and activity badges.
+
+43
+00:01:48,867 --> 00:01:51,533
+Activity State describes what the phone detects.
+
+44
+00:01:51,867 --> 00:01:54,600
+Vehicle appears as Kelly travels by car.
+
+45
+00:01:54,967 --> 00:01:57,633
+Walking appears as she walks through the park.
+
+46
+00:01:57,967 --> 00:02:00,700
+Running replaces Walking as she starts to jog.
+
+47
+00:02:01,067 --> 00:02:03,700
+Static means Kelly and her phone are still.
+
+48
+00:02:04,067 --> 00:02:06,533
+Bicycling appears as she pedals away.
+
+49
+00:02:06,867 --> 00:02:08,800
+You can see Static here and Stopped
+
+50
+00:02:08,800 --> 00:02:10,833
+under Location at the same time.
+
+51
+00:02:11,200 --> 00:02:13,933
+In Config, Activity Based sets the interval
+
+52
+00:02:13,933 --> 00:02:16,300
+between location readings for each activity.
+
+53
+00:02:16,667 --> 00:02:18,467
+These intervals tell you when to take another
+
+54
+00:02:18,467 --> 00:02:21,400
+reading, with no speed threshold implied.
+
+55
+00:02:21,767 --> 00:02:23,700
+If the badge is missing, check the app
+
+56
+00:02:23,700 --> 00:02:25,800
+version and Activity Based settings.
+
+57
+00:02:26,133 --> 00:02:29,100
+Versions before four point zero may hide it.
+
+58
+00:02:29,867 --> 00:02:31,933
+This phone reports a full battery.
+
+59
+00:02:32,300 --> 00:02:34,233
+To check whether it’s charging, look for
+
+60
+00:02:34,233 --> 00:02:36,667
+a lightning bolt inside the battery icon.
+
+61
+00:02:37,067 --> 00:02:39,400
+Hover over the icon to see Charging.
+
+62
+00:02:39,767 --> 00:02:42,100
+A plain icon can mean the phone is unplugged
+
+63
+00:02:42,100 --> 00:02:44,933
+or that charging information is unavailable.
+
+64
+00:02:45,300 --> 00:02:48,700
+A blank reading means the battery level is unknown.
+
+65
+00:02:49,067 --> 00:02:51,633
+Zero percent is an actual reading.
+
+66
+00:02:52,000 --> 00:02:53,600
+Use the number and the bolt to
+
+67
+00:02:53,600 --> 00:02:55,600
+interpret this smartphone’s battery.
+
+68
+00:02:56,333 --> 00:02:58,900
+Which number tells you how much space is left?
+
+69
+00:02:59,233 --> 00:03:01,500
+The Used line shows eighty gigabytes out of
+
+70
+00:03:01,500 --> 00:03:04,067
+a total of one hundred sixteen point nine.
+
+71
+00:03:04,433 --> 00:03:06,333
+Subtract the used space and you get
+
+72
+00:03:06,333 --> 00:03:08,633
+thirty-six point nine gigabytes free.
+
+73
+00:03:09,000 --> 00:03:11,833
+That’s the thirty-one point six percent shown above.
+
+74
+00:03:12,200 --> 00:03:15,433
+The storage icon is green above twenty percent free.
+
+75
+00:03:15,833 --> 00:03:18,267
+From eleven through twenty percent it’s yellow.
+
+76
+00:03:18,600 --> 00:03:20,633
+Ten percent or less is red,
+
+77
+00:03:20,633 --> 00:03:22,700
+including exactly ten percent.
+
+78
+00:03:23,433 --> 00:03:25,333
+Read the connection type first.
+
+79
+00:03:25,700 --> 00:03:28,800
+Wi-Fi means the phone is using a Wi-Fi network.
+
+80
+00:03:29,167 --> 00:03:30,800
+Cell means mobile data,
+
+81
+00:03:30,800 --> 00:03:33,567
+which could be either four G or five G.
+
+82
+00:03:33,900 --> 00:03:36,067
+The label alone doesn’t tell you which.
+
+83
+00:03:36,433 --> 00:03:38,467
+When signal strength is available,
+
+84
+00:03:38,467 --> 00:03:40,800
+both networks use the same scale.
+
+85
+00:03:41,133 --> 00:03:43,300
+Levels four and three are green,
+
+86
+00:03:43,300 --> 00:03:46,067
+two is yellow, and one and zero are red.
+
+87
+00:03:46,433 --> 00:03:49,800
+A gray Wi-Fi label can mean signal strength is missing.
+
+88
+00:03:50,167 --> 00:03:51,533
+You need more information to
+
+89
+00:03:51,533 --> 00:03:53,233
+conclude the phone is offline.
+
+90
+00:03:54,000 --> 00:03:55,667
+In Permissions, read each row
+
+91
+00:03:55,667 --> 00:03:57,967
+across to its On or Off badge.
+
+92
+00:03:58,367 --> 00:04:01,067
+Activity lets the app recognize activity,
+
+93
+00:04:01,067 --> 00:04:03,633
+while Static describes the activity detected.
+
+94
+00:04:04,000 --> 00:04:05,933
+Camera controls camera access,
+
+95
+00:04:05,933 --> 00:04:08,067
+and Location covers position data.
+
+96
+00:04:08,433 --> 00:04:11,833
+Mic covers audio, and Notifications covers alerts.
+
+97
+00:04:12,167 --> 00:04:14,333
+The first five permissions are on.
+
+98
+00:04:14,800 --> 00:04:16,900
+Photo Library is off, so the app can use
+
+99
+00:04:16,900 --> 00:04:19,800
+the camera but cannot access saved photos.
+
+100
+00:04:20,167 --> 00:04:22,300
+On Android, you may also see
+
+101
+00:04:22,300 --> 00:04:25,167
+Accessibility and Display over other apps.
+
+102
+00:04:25,500 --> 00:04:27,833
+This card shows what the app reports.
+
+103
+00:04:28,233 --> 00:04:30,067
+Change permissions on the phone.
+
+104
+00:04:30,833 --> 00:04:33,633
+The Access card shows where the device is managed.
+
+105
+00:04:34,000 --> 00:04:35,267
+Look for the house beside the
+
+106
+00:04:35,267 --> 00:04:37,267
+primary project or subsite.
+
+107
+00:04:37,667 --> 00:04:39,767
+Here, that’s Demo Project A.
+
+108
+00:04:40,100 --> 00:04:42,500
+If another project has shared access,
+
+109
+00:04:42,500 --> 00:04:44,200
+it can appear with a share icon.
+
+110
+00:04:44,567 --> 00:04:46,533
+Use the three dots on the relevant row to
+
+111
+00:04:46,533 --> 00:04:48,667
+see which actions your permissions allow.
+
+112
+00:04:49,033 --> 00:04:51,133
+Leave Move alone during a review because
+
+113
+00:04:51,133 --> 00:04:53,167
+it can change where the phone is managed.
+
+114
+00:04:53,933 --> 00:04:55,800
+Expand Device Map with the arrow
+
+115
+00:04:55,800 --> 00:04:57,200
+at the right of its heading.
+
+116
+00:04:57,633 --> 00:04:59,300
+Find the blue phone and compare its
+
+117
+00:04:59,300 --> 00:05:01,467
+position with Demo Park in Location.
+
+118
+00:05:01,800 --> 00:05:03,867
+Use plus and minus to zoom,
+
+119
+00:05:03,867 --> 00:05:05,533
+or open the full-screen view.
+
+120
+00:05:05,833 --> 00:05:08,833
+On the left, Layers changes the map layer.
+
+121
+00:05:09,233 --> 00:05:11,433
+The link icon opens Share Live Link,
+
+122
+00:05:11,433 --> 00:05:13,467
+and Playback lets you review a route.
+
+123
+00:05:13,833 --> 00:05:15,500
+Street View shows the surroundings
+
+124
+00:05:15,500 --> 00:05:17,233
+where imagery is available.
+
+125
+00:05:17,633 --> 00:05:18,933
+Go Invisible controls the
+
+126
+00:05:18,933 --> 00:05:20,800
+device’s visibility on the map.
+
+127
+00:05:21,167 --> 00:05:22,833
+Leave it off for this example.
+
+128
+00:05:23,800 --> 00:05:26,533
+Look at the small dot on the upper left of the marker.
+
+129
+00:05:26,867 --> 00:05:29,333
+The blue background belongs to this device.
+
+130
+00:05:29,633 --> 00:05:33,267
+A green dot means Moving, and a red dot means Stopped.
+
+131
+00:05:33,700 --> 00:05:35,667
+For a device that supports motion,
+
+132
+00:05:35,667 --> 00:05:38,233
+a gray dot means Unresponsive.
+
+133
+00:05:38,567 --> 00:05:40,233
+That can happen about five to six
+
+134
+00:05:40,233 --> 00:05:42,367
+minutes after the last device update.
+
+135
+00:05:42,733 --> 00:05:44,900
+If motion data is missing, both the
+
+136
+00:05:44,900 --> 00:05:47,167
+dot and the motion label disappear.
+
+137
+00:05:47,500 --> 00:05:49,300
+You can still see Static under Device
+
+138
+00:05:49,300 --> 00:05:51,433
+Health while the map shows Stopped.
+
+139
+00:05:52,167 --> 00:05:55,033
+Does a red dot mean there’s an SOS?
+
+140
+00:05:55,367 --> 00:05:57,567
+Watch the edge of the blue marker.
+
+141
+00:05:57,933 --> 00:05:59,233
+A red ring pulses around the
+
+142
+00:05:59,233 --> 00:06:02,067
+phone when an SOS is active.
+
+143
+00:06:02,433 --> 00:06:04,800
+The small red dot stays in place throughout.
+
+144
+00:06:05,200 --> 00:06:06,800
+In this example, the phone is
+
+145
+00:06:06,800 --> 00:06:09,733
+stopped and an SOS is active.
+
+146
+00:06:10,100 --> 00:06:11,300
+Look for the pulsing ring
+
+147
+00:06:11,300 --> 00:06:13,033
+before you draw that conclusion.
+
+148
+00:06:13,800 --> 00:06:16,500
+Open Latest Collects at the top of the right column.
+
+149
+00:06:16,867 --> 00:06:19,333
+Each tile represents a separate record.
+
+150
+00:06:19,667 --> 00:06:21,133
+Compare the timestamps at the
+
+151
+00:06:21,133 --> 00:06:23,067
+top to find the more recent one.
+
+152
+00:06:23,400 --> 00:06:25,633
+On the same evening, ten thirty-three
+
+153
+00:06:25,633 --> 00:06:27,967
+comes two minutes after ten thirty-one.
+
+154
+00:06:28,333 --> 00:06:31,633
+The waveform and central play button identify audio.
+
+155
+00:06:32,000 --> 00:06:34,767
+The SOS tag belongs to that recording.
+
+156
+00:06:35,133 --> 00:06:38,333
+To check for a current SOS, look at the map.
+
+157
+00:06:38,667 --> 00:06:41,533
+Use Play only for a recording you’re authorized to hear.
+
+158
+00:06:41,900 --> 00:06:45,367
+If there are no records, you may see an empty message.
+
+159
+00:06:45,700 --> 00:06:48,433
+Collapse the panel to bring Device Details up.
+
+160
+00:06:49,200 --> 00:06:51,667
+In Device Details, match Device Name to
+
+161
+00:06:51,667 --> 00:06:54,000
+the Fixed Asset ID in your inventory.
+
+162
+00:06:54,367 --> 00:06:56,567
+Marker Icon and Marker Color help
+
+163
+00:06:56,567 --> 00:06:58,400
+you recognize this phone on the map.
+
+164
+00:06:58,733 --> 00:07:01,667
+What if Save is disabled after you change another field?
+
+165
+00:07:02,033 --> 00:07:04,967
+If your workspace requires a fixed asset ID,
+
+166
+00:07:04,967 --> 00:07:06,600
+leaving it blank blocks saving.
+
+167
+00:07:06,933 --> 00:07:08,067
+Look for the message that the
+
+168
+00:07:08,067 --> 00:07:10,300
+fixed asset ID is required.
+
+169
+00:07:10,700 --> 00:07:13,333
+Check the other required fields before saving.
+
+170
+00:07:13,700 --> 00:07:15,633
+Save applies valid changes,
+
+171
+00:07:15,633 --> 00:07:17,733
+while Cancel discards your edits.
+
+172
+00:07:18,133 --> 00:07:21,000
+For this review, simply collapse the panel.
+
+173
+00:07:21,767 --> 00:07:24,800
+Open Person Details to see who’s linked to the phone.
+
+174
+00:07:25,167 --> 00:07:28,233
+The portrait and Full Name identify Kelly.
+
+175
+00:07:28,600 --> 00:07:31,733
+Compare that with the device name, Kelly’s Smartphone.
+
+176
+00:07:32,100 --> 00:07:34,233
+Choose Image selects a profile picture,
+
+177
+00:07:34,233 --> 00:07:36,067
+and Clear removes it from the form.
+
+178
+00:07:36,433 --> 00:07:38,500
+If you have edit access, Save applies
+
+179
+00:07:38,500 --> 00:07:40,933
+the change and Cancel discards it.
+
+180
+00:07:41,333 --> 00:07:43,500
+If Full Name is missing, check your security
+
+181
+00:07:43,500 --> 00:07:45,800
+role before assuming the profile is empty.
+
+182
+00:07:46,567 --> 00:07:49,033
+Expand SMS Commands to see which
+
+183
+00:07:49,033 --> 00:07:50,867
+commands this device supports.
+
+184
+00:07:51,233 --> 00:07:53,433
+When details are available, verify the
+
+185
+00:07:53,433 --> 00:07:55,700
+device and destination number first.
+
+186
+00:07:56,033 --> 00:07:57,500
+Look for Live Link when you need a
+
+187
+00:07:57,500 --> 00:08:00,067
+direct link, or Help for instructions.
+
+188
+00:08:00,467 --> 00:08:02,467
+Get Position requests the location,
+
+189
+00:08:02,467 --> 00:08:04,800
+and Get Battery requests the battery level.
+
+190
+00:08:05,167 --> 00:08:07,100
+The list can vary by product.
+
+191
+00:08:07,433 --> 00:08:09,200
+We’re only looking up command names,
+
+192
+00:08:09,200 --> 00:08:11,967
+so leave the codes untouched and send nothing.
+
+193
+00:08:12,333 --> 00:08:15,200
+Collapse the panel to return to the four headings.
+
+194
+00:08:15,967 --> 00:08:17,867
+Back on Overview, the time badge
+
+195
+00:08:17,867 --> 00:08:19,867
+is green and the motion dot is red.
+
+196
+00:08:20,200 --> 00:08:22,333
+What can you tell from those two signals?
+
+197
+00:08:24,367 --> 00:08:26,033
+The phone reported from Demo Park
+
+198
+00:08:26,033 --> 00:08:28,533
+nine seconds ago, and it was stopped.
+
+199
+00:08:28,900 --> 00:08:30,333
+The battery was full.
+
+200
+00:08:31,133 --> 00:08:33,467
+To check for an active SOS,
+
+201
+00:08:33,467 --> 00:08:35,133
+look for the pulsing red ring.
