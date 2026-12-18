@@ -4,3 +4,8 @@ Workspace/qa-shorts/flows/smartphone-overview.md and .board.tsx, src/clips/smart
 Reviewed Reports/Smartphone_Overview_Storyboard_v1.png locally. Ten scenes. Alex and Kelly are fictional.
 No live capture. Last three expanded panels use guide references only. No audio, timing, composition or video yet.
 After storyboard approval use Device Move v6 and SOS per-cue pipeline per Video_Build_Method_Bridge. Preview first. Full render only on ok render.
+
+V2 supersedes v1. Vu requested detailed training with 360° Plus as the focus and the Broadcast Events v4 character on the right.
+18 scenes, 127 cues verified against HTML and Markdown. Estimated 08:53 from Broadcast Events v4. Not timed audio.
+Run node flows/smartphone-training.cjs from Workspace/qa-shorts with sharp in NODE_PATH. Edit flows/smartphone-training.txt and .tsx first.
+Reports/Smartphone_Overview_Training_v2.html and three PNG sheets reviewed via SVG output. No video rendered. Awaiting storyboard approval.

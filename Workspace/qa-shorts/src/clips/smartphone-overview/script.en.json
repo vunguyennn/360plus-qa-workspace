@@ -3,229 +3,528 @@
   "rate": "+10%",
   "scenes": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "training01",
+      "title": "Read Smartphone Overview",
       "pre": 0.5,
-      "post": 0.4,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Where did Kelly’s phone last report, and how much battery does it have?"
+          "text": "Where did this phone last report, and how much battery does it have?"
         },
         {
-          "text": "In 360° Plus, open Manage, then Devices."
+          "text": "In 360° Plus, open Manage, then Devices, and choose Smartphones."
         },
         {
-          "text": "Under Smartphones, select Kelly’s phone and open Overview."
+          "text": "Select Kelly’s Smartphone and open Overview."
+        },
+        {
+          "text": "The top row has four cards for location, health, permissions, and access."
+        },
+        {
+          "text": "Below them, you’ll find a map on the left and four expandable panels on the right."
         }
       ]
     },
     {
-      "id": "location",
-      "title": "Location",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training02",
+      "title": "Read the last location",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Start with Location, the first card on the left."
+          "text": "Start with the Location card on the left."
         },
         {
-          "text": "Read speed, heading, accuracy, and altitude across the top."
+          "text": "Speed is zero knots, and the heading reads one hundred eighty degrees, or south."
         },
         {
-          "text": "The phone reported from Demo Park just nine seconds ago."
+          "text": "Accuracy tells you how precise the reported position is."
         },
         {
-          "text": "After five minutes without a new location, the time badge turns gray."
+          "text": "Here it’s twenty-six feet, while altitude is fifty-nine feet."
         },
         {
-          "text": "Check Start or Stop for the live tracking mode."
+          "text": "Check the units on your screen, since they can vary."
+        },
+        {
+          "text": "Below those readings, compare the address with the latitude, longitude, and grid reference."
+        },
+        {
+          "text": "Our example shows Demo Park."
         }
       ]
     },
     {
-      "id": "device-health",
-      "title": "Device Health",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training03",
+      "title": "How recent is the location?",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Device Health shows a full battery."
+          "text": "Before relying on that address, check the time badge."
         },
         {
-          "text": "A lightning bolt means the phone is charging."
+          "text": "Zero minutes and nine seconds means the phone reported its location nine seconds ago."
         },
         {
-          "text": "Kelly’s phone has used eighty gigabytes."
+          "text": "After five minutes without a new position, the badge turns gray."
         },
         {
-          "text": "That leaves thirty-one point six percent free."
+          "text": "Turning on Live Tracking won’t refresh an old position until another report arrives."
         },
         {
-          "text": "Check the model and app version below."
+          "text": "A recent position can stay green even after tracking stops."
         },
         {
-          "text": "Wi-Fi and Cell tell you which network the phone uses."
+          "text": "Check the Start or Stop control to identify the tracking mode."
         },
         {
-          "text": "A gray Wi-Fi label alone can’t tell you whether the phone is offline."
+          "text": "A phone can be stopped and still report a fresh location."
+        }
+      ]
+    },
+    {
+      "id": "training04",
+      "title": "Identify the phone",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Move one card to the right, to Device Health."
+        },
+        {
+          "text": "The top row shows battery and storage."
+        },
+        {
+          "text": "Below it, Device Model identifies an iPhone sixteen Pro, and Manufacturer shows Apple."
+        },
+        {
+          "text": "OS Version tells you which operating system the phone runs."
+        },
+        {
+          "text": "App Version identifies the installed app, here version five point zero point ninety-nine for iOS."
+        },
+        {
+          "text": "At the bottom, look for the connection and activity badges."
+        }
+      ]
+    },
+    {
+      "id": "training05",
+      "title": "Read Activity State",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Activity State describes what the phone detects."
+        },
+        {
+          "text": "The icon changes with the label as the phone reports Vehicle, Walking, Running, Static, or Bicycling."
         },
         {
           "text": "Static means the phone is still."
+        },
+        {
+          "text": "You can see Static here and Stopped under Location at the same time."
+        },
+        {
+          "text": "In Config, Activity Based sets the interval between location readings for each activity."
+        },
+        {
+          "text": "These intervals tell you when to take another reading, with no speed threshold implied."
+        },
+        {
+          "text": "If the badge is missing, check the app version and Activity Based settings."
+        },
+        {
+          "text": "Versions before four point zero may hide it."
         }
       ]
     },
     {
-      "id": "permissions",
-      "title": "Permissions",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training06",
+      "title": "Battery and charging",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Can the app use the camera when Photo Library is off?"
+          "text": "This phone reports a full battery."
         },
         {
-          "text": "Look at the right side of Permissions."
+          "text": "To check whether it’s charging, look for a lightning bolt inside the battery icon."
         },
         {
-          "text": "Camera is on, so the app can use the camera."
+          "text": "Hover over the icon to see Charging."
         },
         {
-          "text": "Access to saved photos is off."
+          "text": "A plain icon can mean the phone is unplugged or that charging information is unavailable."
         },
         {
-          "text": "Kelly manages these permissions on her phone."
+          "text": "A blank reading means the battery level is unknown."
+        },
+        {
+          "text": "Zero percent is an actual reading."
+        },
+        {
+          "text": "Use the number and the bolt to interpret this smartphone’s battery."
         }
       ]
     },
     {
-      "id": "access",
-      "title": "Access",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training07",
+      "title": "Calculate free storage",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Which project manages Kelly’s phone?"
+          "text": "Which number tells you how much space is left?"
         },
         {
-          "text": "In Access, follow the house icon to Demo Project A."
+          "text": "The Used line shows eighty gigabytes out of a total of one hundred sixteen point nine."
         },
         {
-          "text": "A share icon marks another project with access."
+          "text": "Subtract the used space and you get thirty-six point nine gigabytes free."
         },
         {
-          "text": "The three dots show actions available to you for that row."
+          "text": "That’s the thirty-one point six percent shown above."
+        },
+        {
+          "text": "The storage icon is green above twenty percent free."
+        },
+        {
+          "text": "From eleven through twenty percent it’s yellow."
+        },
+        {
+          "text": "Ten percent or less is red, including exactly ten percent."
         }
       ]
     },
     {
-      "id": "device-map",
-      "title": "Device Map",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training08",
+      "title": "Connection and signal",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Expand Device Map and zoom in on the blue phone."
+          "text": "Read the connection type first."
         },
         {
-          "text": "Layers changes the map view."
+          "text": "Wi-Fi means the phone is using a Wi-Fi network."
         },
         {
-          "text": "Leave Go Invisible off for this example."
+          "text": "Cell means mobile data, which could be either four G or five G."
         },
         {
-          "text": "Watch the small dot in the upper left."
+          "text": "The label alone doesn’t tell you which."
         },
         {
-          "text": "Green means moving, and gray means unresponsive."
+          "text": "When signal strength is available, both networks use the same scale."
         },
         {
-          "text": "Here, the red dot means stopped."
+          "text": "Levels four and three are green, two is yellow, and one and zero are red."
         },
         {
-          "text": "What would an SOS look like?"
+          "text": "A gray Wi-Fi label can mean signal strength is missing."
         },
         {
-          "text": "Watch the red ring pulse around the phone while the dot stays still."
+          "text": "You need more information to conclude the phone is offline."
         }
       ]
     },
     {
-      "id": "latest-collects",
-      "title": "Latest Collects",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training09",
+      "title": "Check app permissions",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Collapse the map and open Latest Collects."
+          "text": "In Permissions, read each row across to its On or Off badge."
         },
         {
-          "text": "Compare the timestamps to find the recording you need."
+          "text": "Activity lets the app recognize activity, while Static describes the activity detected."
         },
         {
-          "text": "The waveform and play button identify an audio recording."
+          "text": "Camera controls camera access, and Location covers position data."
         },
         {
-          "text": "An SOS label here describes that recording."
+          "text": "Mic covers audio, and Notifications covers alerts."
         },
         {
-          "text": "For the current alert, check the map."
+          "text": "The first five permissions are on."
+        },
+        {
+          "text": "Photo Library is off, so the app can use the camera but cannot access saved photos."
+        },
+        {
+          "text": "On Android, you may also see Accessibility and Display over other apps."
+        },
+        {
+          "text": "This card shows what the app reports."
+        },
+        {
+          "text": "Change permissions on the phone."
         }
       ]
     },
     {
-      "id": "device-details",
-      "title": "Device Details",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training10",
+      "title": "Find the managing project",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Open Device Details to check which phone you’re viewing."
+          "text": "The Access card shows where the device is managed."
         },
         {
-          "text": "Match the device name to its fixed asset ID."
+          "text": "Look for the house beside the primary project or subsite."
         },
         {
-          "text": "The marker icon and color match the blue phone on the map."
+          "text": "Here, that’s Demo Project A."
         },
         {
-          "text": "If your workspace requires an asset ID, leaving it blank prevents saving."
+          "text": "If another project has shared access, it can appear with a share icon."
+        },
+        {
+          "text": "Use the three dots on the relevant row to see which actions your permissions allow."
+        },
+        {
+          "text": "Leave Move alone during a review because it can change where the phone is managed."
         }
       ]
     },
     {
-      "id": "person-details",
-      "title": "Person Details",
-      "pre": 0.2,
-      "post": 0.4,
+      "id": "training11",
+      "title": "Explore Device Map",
+      "pre": 0.25,
+      "post": 0.5,
       "cues": [
         {
-          "text": "Now open Person Details."
+          "text": "Expand Device Map with the arrow at the right of its heading."
         },
         {
-          "text": "The portrait and full name identify Kelly, the person linked to this phone."
+          "text": "Find the blue phone and compare its position with Demo Park in Location."
         },
         {
-          "text": "The device has its own name."
+          "text": "Use plus and minus to zoom, or open the full-screen view."
         },
         {
-          "text": "If Full Name is missing, check your security role."
+          "text": "On the left, Layers changes the map layer."
+        },
+        {
+          "text": "The link icon opens Share Live Link, and Playback lets you review a route."
+        },
+        {
+          "text": "Street View shows the surroundings where imagery is available."
+        },
+        {
+          "text": "Go Invisible controls the device’s visibility on the map."
+        },
+        {
+          "text": "Leave it off for this example."
         }
       ]
     },
     {
-      "id": "sms-commands",
-      "title": "SMS Commands",
-      "pre": 0.2,
+      "id": "training12",
+      "title": "Read the motion dot",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Look at the small dot on the upper left of the marker."
+        },
+        {
+          "text": "The blue background belongs to this device."
+        },
+        {
+          "text": "A green dot means Moving, and a red dot means Stopped."
+        },
+        {
+          "text": "For a device that supports motion, a gray dot means Unresponsive."
+        },
+        {
+          "text": "That can happen about five to six minutes after the last device update."
+        },
+        {
+          "text": "If motion data is missing, both the dot and the motion label disappear."
+        },
+        {
+          "text": "You can still see Static under Device Health while the map shows Stopped."
+        }
+      ]
+    },
+    {
+      "id": "training13",
+      "title": "Recognize an active SOS",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Does a red dot mean there’s an SOS?"
+        },
+        {
+          "text": "Watch the edge of the blue marker."
+        },
+        {
+          "text": "A red ring pulses around the phone when an SOS is active."
+        },
+        {
+          "text": "The small red dot stays in place throughout."
+        },
+        {
+          "text": "In this example, the phone is stopped and an SOS is active."
+        },
+        {
+          "text": "Look for the pulsing ring before you draw that conclusion."
+        }
+      ]
+    },
+    {
+      "id": "training14",
+      "title": "Review Latest Collects",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open Latest Collects at the top of the right column."
+        },
+        {
+          "text": "Each tile represents a separate record."
+        },
+        {
+          "text": "Compare the timestamps at the top to find the more recent one."
+        },
+        {
+          "text": "On the same evening, ten thirty-three comes two minutes after ten thirty-one."
+        },
+        {
+          "text": "The waveform and central play button identify audio."
+        },
+        {
+          "text": "The SOS tag belongs to that recording."
+        },
+        {
+          "text": "To check for a current SOS, look at the map."
+        },
+        {
+          "text": "Use Play only for a recording you’re authorized to hear."
+        },
+        {
+          "text": "If there are no records, you may see an empty message."
+        },
+        {
+          "text": "Collapse the panel to bring Device Details up."
+        }
+      ]
+    },
+    {
+      "id": "training15",
+      "title": "Verify Device Details",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "In Device Details, match Device Name to the Fixed Asset ID in your inventory."
+        },
+        {
+          "text": "Marker Icon and Marker Color help you recognize this phone on the map."
+        },
+        {
+          "text": "What if Save is disabled after you change another field?"
+        },
+        {
+          "text": "If your workspace requires a fixed asset ID, leaving it blank blocks saving."
+        },
+        {
+          "text": "Look for the message that the fixed asset ID is required."
+        },
+        {
+          "text": "Check the other required fields before saving."
+        },
+        {
+          "text": "Save applies valid changes, while Cancel discards your edits."
+        },
+        {
+          "text": "For this review, simply collapse the panel."
+        }
+      ]
+    },
+    {
+      "id": "training16",
+      "title": "Identify the linked person",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open Person Details to see who’s linked to the phone."
+        },
+        {
+          "text": "The portrait and Full Name identify Kelly."
+        },
+        {
+          "text": "Compare that with the device name, Kelly’s Smartphone."
+        },
+        {
+          "text": "Choose Image selects a profile picture, and Clear removes it from the form."
+        },
+        {
+          "text": "If you have edit access, Save applies the change and Cancel discards it."
+        },
+        {
+          "text": "If Full Name is missing, check your security role before assuming the profile is empty."
+        }
+      ]
+    },
+    {
+      "id": "training17",
+      "title": "Look up SMS Commands",
+      "pre": 0.25,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Expand SMS Commands to see which commands this device supports."
+        },
+        {
+          "text": "When details are available, verify the device and destination number first."
+        },
+        {
+          "text": "Look for Live Link when you need a direct link, or Help for instructions."
+        },
+        {
+          "text": "Get Position requests the location, and Get Battery requests the battery level."
+        },
+        {
+          "text": "The list can vary by product."
+        },
+        {
+          "text": "We’re only looking up command names, so leave the codes untouched and send nothing."
+        },
+        {
+          "text": "Collapse the panel to return to the four headings."
+        }
+      ]
+    },
+    {
+      "id": "training18",
+      "title": "Check your understanding",
+      "pre": 0.25,
       "post": 3,
       "cues": [
         {
-          "text": "Open SMS Commands to look up Get Position and Get Battery."
+          "text": "Back on Overview, the time badge is green and the motion dot is red."
         },
         {
-          "text": "There’s no need to send a message."
+          "text": "What can you tell from those two signals?"
         },
         {
-          "text": "Kelly’s last report showed Demo Park and a full battery."
+          "text": "The phone reported from Demo Park nine seconds ago, and it was stopped.",
+          "pre": 2
+        },
+        {
+          "text": "The battery was full."
+        },
+        {
+          "text": "To check for an active SOS, look for the pulsing red ring."
         }
       ]
     }

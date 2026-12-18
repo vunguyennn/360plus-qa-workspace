@@ -1,0 +1,180 @@
+Read Smartphone Overview|0|1, 11|Alex|Four cards|Five panels|Where do I start?
+Follow the breadcrumb, select Kelly’s record and open Overview. Sweep across the four cards, then outline the map and the four panel headings.
+Where did this phone last report, and how much battery does it have?
+In 360° Plus, open Manage, then Devices, and choose Smartphones.
+Select Kelly’s Smartphone and open Overview.
+The top row has four cards for location, health, permissions, and access.
+Below them, you’ll find a map on the left and four expandable panels on the right.
+
+Read the last location|1|2|Alex|Check the units|Read the address|Which direction?
+Highlight 0 kn, 180° S, 26 ft and 59 ft in order. Move the focus to Demo Park, then outline the coordinate and grid fields without real values.
+Start with the Location card on the left.
+Speed is zero knots, and the heading reads one hundred eighty degrees, or south.
+Accuracy tells you how precise the reported position is.
+Here it’s twenty-six feet, while altitude is fifty-nine feet.
+Check the units on your screen, since they can vary.
+Below those readings, compare the address with the latitude, longitude, and grid reference.
+Our example shows Demo Park.
+
+How recent is the location?|1|17|Alex|Age of the report|Tracking mode|Still up to date?
+Enlarge 0m 9s. Cut to a separate 5m 12s example. Restore 0m 2s with Stopped, then point to Start or Stop without changing tracking.
+Before relying on that address, check the time badge.
+Zero minutes and nine seconds means the phone reported its location nine seconds ago.
+After five minutes without a new position, the badge turns gray.
+Turning on Live Tracking won’t refresh an old position until another report arrives.
+A recent position can stay green even after tracking stops.
+Check the Start or Stop control to identify the tracking mode.
+A phone can be stopped and still report a fresh location.
+
+Identify the phone|2|3|Alex|Model and OS|App version|Which version?
+Reveal both top readings. Highlight Device Model, OS Version, Manufacturer and App Version separately. End on Wi-Fi and Static.
+Move one card to the right, to Device Health.
+The top row shows battery and storage.
+Below it, Device Model identifies an iPhone sixteen Pro, and Manufacturer shows Apple.
+OS Version tells you which operating system the phone runs.
+App Version identifies the installed app, here version five point zero point ninety-nine for iOS.
+At the bottom, look for the connection and activity badges.
+
+Read Activity State|2|13|Kelly|Five activities|Update intervals|Why Static?
+Highlight the badge beside Wi-Fi. Cycle the five icon and label pairs in a training comparison. Contrast Static with Stopped and show a missing-badge example.
+Activity State describes what the phone detects.
+The icon changes with the label as the phone reports Vehicle, Walking, Running, Static, or Bicycling.
+Static means the phone is still.
+You can see Static here and Stopped under Location at the same time.
+In Config, Activity Based sets the interval between location readings for each activity.
+These intervals tell you when to take another reading, with no speed threshold implied.
+If the badge is missing, check the app version and Activity Based settings.
+Versions before four point zero may hide it.
+
+Battery and charging|2|14|Kelly|Battery level|Charging icon|Is it charging?
+Ring the battery icon and 100%. Switch to a separate bolt example and hover for Charging. Contrast an empty reading with a numeric zero.
+This phone reports a full battery.
+To check whether it’s charging, look for a lightning bolt inside the battery icon.
+Hover over the icon to see Charging.
+A plain icon can mean the phone is unplugged or that charging information is unavailable.
+A blank reading means the battery level is unknown.
+Zero percent is an actual reading.
+Use the number and the bolt to interpret this smartphone’s battery.
+
+Calculate free storage|2|15|Alex|80 GB used|31.6% free|What is left?
+Underline Used. Build 116.9 − 80 = 36.9 GB. Fill the free portion, then compare 31.6%, 20% and 10% using the documented storage colors.
+Which number tells you how much space is left?
+The Used line shows eighty gigabytes out of a total of one hundred sixteen point nine.
+Subtract the used space and you get thirty-six point nine gigabytes free.
+That’s the thirty-one point six percent shown above.
+The storage icon is green above twenty percent free.
+From eleven through twenty percent it’s yellow.
+Ten percent or less is red, including exactly ten percent.
+
+Connection and signal|2|16|Kelly|Wi-Fi or Cell|Signal strength|Is gray offline?
+Compare Wi-Fi and Cell icons at levels 4 through 0. End on the gray text-only iPhone example.
+Read the connection type first.
+Wi-Fi means the phone is using a Wi-Fi network.
+Cell means mobile data, which could be either four G or five G.
+The label alone doesn’t tell you which.
+When signal strength is available, both networks use the same scale.
+Levels four and three are green, two is yellow, and one and zero are red.
+A gray Wi-Fi label can mean signal strength is missing.
+You need more information to conclude the phone is offline.
+
+Check app permissions|3|4|Kelly|Camera is on|Photo Library is off|Where do I edit?
+Scan all six iPhone rows, matching each to its right-hand badge. Show Android examples in a separate inset. Keep the iPhone list intact.
+In Permissions, read each row across to its On or Off badge.
+Activity lets the app recognize activity, while Static describes the activity detected.
+Camera controls camera access, and Location covers position data.
+Mic covers audio, and Notifications covers alerts.
+The first five permissions are on.
+Photo Library is off, so the app can use the camera but cannot access saved photos.
+On Android, you may also see Accessibility and Display over other apps.
+This card shows what the app reports.
+Change permissions on the phone.
+
+Find the managing project|4|5|Alex|Home project|Shared access|Which row?
+Start with the single house row. Introduce a second, explicitly shared example. Point at its ellipsis, then return to the home row. No Move.
+The Access card shows where the device is managed.
+Look for the house beside the primary project or subsite.
+Here, that’s Demo Project A.
+If another project has shared access, it can appear with a share icon.
+Use the three dots on the relevant row to see which actions your permissions allow.
+Leave Move alone during a review because it can change where the phone is managed.
+
+Explore Device Map|5|6|Alex|Match the location|Map tools|Where is the pin?
+Expand via the header arrow. Zoom in, match Demo Park, trace the left toolbar, then hover over the off switch. Keep this same map through the next two scenes.
+Expand Device Map with the arrow at the right of its heading.
+Find the blue phone and compare its position with Demo Park in Location.
+Use plus and minus to zoom, or open the full-screen view.
+On the left, Layers changes the map layer.
+The link icon opens Share Live Link, and Playback lets you review a route.
+Street View shows the surroundings where imagery is available.
+Go Invisible controls the device’s visibility on the map.
+Leave it off for this example.
+
+Read the motion dot|5|18|Alex|Blue phone icon|Motion dot|Why is it red?
+Fix the blue marker. In separate examples change only the upper-left dot from green to red to gray to absent. Restore the red dot for the next scene.
+Look at the small dot on the upper left of the marker.
+The blue background belongs to this device.
+A green dot means Moving, and a red dot means Stopped.
+For a device that supports motion, a gray dot means Unresponsive.
+That can happen about five to six minutes after the last device update.
+If motion data is missing, both the dot and the motion label disappear.
+You can still see Static under Device Health while the map shows Stopped.
+
+Recognize an active SOS|5|19|Kelly|Dot means stopped|Ring means SOS|Is help needed?
+Hold the marker still. Introduce two soft outer pulses over roughly four seconds while the dot stays red. Remove only the halo, then collapse the map.
+Does a red dot mean there’s an SOS?
+Watch the edge of the blue marker.
+A red ring pulses around the phone when an SOS is active.
+The small red dot stays in place throughout.
+In this example, the phone is stopped and an SOS is active.
+Look for the pulsing ring before you draw that conclusion.
+
+Review Latest Collects|6|7|Alex|Compare times|Check the record|Which is newer?
+Expand the first panel on the right. Compare 10:33 PM with 10:31 PM on the same demo date. Highlight Play without playing audio. Show empty state separately. Collapse.
+Open Latest Collects at the top of the right column.
+Each tile represents a separate record.
+Compare the timestamps at the top to find the more recent one.
+On the same evening, ten thirty-three comes two minutes after ten thirty-one.
+The waveform and central play button identify audio.
+The SOS tag belongs to that recording.
+To check for a current SOS, look at the map.
+Use Play only for a recording you’re authorized to hear.
+If there are no records, you may see an empty message.
+Collapse the panel to bring Device Details up.
+
+Verify Device Details|7|8, 12|Alex|Device Name|Fixed Asset ID|Why can’t I save?
+Expand the documented fields. Match the blue icon to the map. Cut to a separate required-ID example with “Fixed Asset ID is required.” and disabled Save. Resume the unchanged record and collapse.
+In Device Details, match Device Name to the Fixed Asset ID in your inventory.
+Marker Icon and Marker Color help you recognize this phone on the map.
+What if Save is disabled after you change another field?
+If your workspace requires a fixed asset ID, leaving it blank blocks saving.
+Look for the message that the fixed asset ID is required.
+Check the other required fields before saving.
+Save applies valid changes, while Cancel discards your edits.
+For this review, simply collapse the panel.
+
+Identify the linked person|8|9, 12|Kelly|Full Name|Role permissions|Whose phone?
+Expand Person Details. Compare Full Name with Device Name. Point at Choose Image and Clear. Briefly mask the name field in a role example, then collapse.
+Open Person Details to see who’s linked to the phone.
+The portrait and Full Name identify Kelly.
+Compare that with the device name, Kelly’s Smartphone.
+Choose Image selects a profile picture, and Clear removes it from the form.
+If you have edit access, Save applies the change and Cancel discards it.
+If Full Name is missing, check your security role before assuming the profile is empty.
+
+Look up SMS Commands|9|10, 12|Alex|Check the target|Read only|Which command?
+Expand the last heading. Highlight the command names without codes or destinations. Collapse to the four original headings. Do not initiate a message.
+Expand SMS Commands to see which commands this device supports.
+When details are available, verify the device and destination number first.
+Look for Live Link when you need a direct link, or Help for instructions.
+Get Position requests the location, and Get Battery requests the battery level.
+The list can vary by product.
+We’re only looking up command names, so leave the codes untouched and send nothing.
+Collapse the panel to return to the four headings.
+
+Check your understanding|9|2, 3, 17–19|Alex|Read the time|Look for the ring|What can we tell?
+Return to the opening snapshot with a red dot and no halo. Hold for two seconds before highlighting answers. End on the four cards and a three-second PlusLogo hold.
+Back on Overview, the time badge is green and the motion dot is red.
+What can you tell from those two signals?
+The phone reported from Demo Park nine seconds ago, and it was stopped.
+The battery was full.
+To check for an active SOS, look for the pulsing red ring.
