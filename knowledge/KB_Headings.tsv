@@ -1620,6 +1620,7 @@ knowledge/session-state/QA_REMOTION_VIDEO_2026-12-08.md	28	2026-12-08 · Chỉnh
 knowledge/session-state/QA_REMOTION_VIDEO_2026-12-08.md	36	2026-12-09 · Shorts dọc theo style prompt (clip 1 test case xong bản nháp, clip 2 training làm sau)
 knowledge/session-state/QA_REMOTION_VIDEO_2026-12-16.md	1	Training wide preview — 2026-12-16
 knowledge/session-state/QA_REMOTION_VIDEO_BCEVENT_2026-12-16.md	1	Broadcast Event wide mockup — 2026-12-16
+knowledge/session-state/QA_REMOTION_VIDEO_FLOW_broadcast-events_2026-12-18.md	1	Broadcast Events guide · 2026-12-18
 knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	1	QA Remotion Video Flow — device-register-mobile — 2026-12-16
 knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	13	Full guide delivered
 knowledge/session-state/QA_REMOTION_VIDEO_FLOW_device-register-mobile_2026-12-16.md	25	Full guide v2 delivered
@@ -7401,6 +7402,34 @@ Workspace/qa-shorts/CODEX_PROMPT.md	20	Các bước
 Workspace/qa-shorts/CODEX_PROMPT.md	34	Quy tắc thiết kế (đã chốt, chi tiết ở STYLE_PROMPT.md)
 Workspace/qa-shorts/CODEX_PROMPT.md	41	Lưu ý kỹ thuật
 Workspace/qa-shorts/CODEX_PROMPT.md	47	Báo cáo cuối (tiếng Việt, ngắn, kết quả trước)
+Workspace/qa-shorts/flows/broadcast-events.md	1	Broadcast Events in 360° Plus
+Workspace/qa-shorts/flows/broadcast-events.md	12	Running order
+Workspace/qa-shorts/flows/broadcast-events.md	40	Direction
+Workspace/qa-shorts/flows/broadcast-events.md	49	Storyboard and voiceover
+Workspace/qa-shorts/flows/broadcast-events.md	51	1. Broadcast Events in 360° Plus
+Workspace/qa-shorts/flows/broadcast-events.md	60	2. Find a Broadcast
+Workspace/qa-shorts/flows/broadcast-events.md	71	3. Narrow the List
+Workspace/qa-shorts/flows/broadcast-events.md	82	4. Prepare a Template
+Workspace/qa-shorts/flows/broadcast-events.md	95	5. Write the Message
+Workspace/qa-shorts/flows/broadcast-events.md	107	6. Choose a Response Mode
+Workspace/qa-shorts/flows/broadcast-events.md	118	7. Build the Questionnaire
+Workspace/qa-shorts/flows/broadcast-events.md	130	8. Show a Question Only When Needed
+Workspace/qa-shorts/flows/broadcast-events.md	142	9. Save a Recipient List
+Workspace/qa-shorts/flows/broadcast-events.md	152	10. Check the Audience
+Workspace/qa-shorts/flows/broadcast-events.md	164	11. Review Before Sending
+Workspace/qa-shorts/flows/broadcast-events.md	176	12. Send Now or Schedule
+Workspace/qa-shorts/flows/broadcast-events.md	188	13. Open the Notification
+Workspace/qa-shorts/flows/broadcast-events.md	199	14. Read an Announcement
+Workspace/qa-shorts/flows/broadcast-events.md	208	15. Request Help
+Workspace/qa-shorts/flows/broadcast-events.md	219	16. Answer the Questionnaire
+Workspace/qa-shorts/flows/broadcast-events.md	231	17. Find Requests for Help
+Workspace/qa-shorts/flows/broadcast-events.md	243	18. Send an Update
+Workspace/qa-shorts/flows/broadcast-events.md	254	19. Track the Follow-Up
+Workspace/qa-shorts/flows/broadcast-events.md	264	20. Complete the Drill
+Workspace/qa-shorts/flows/broadcast-events.md	276	21. Cancel a Separate Event
+Workspace/qa-shorts/flows/broadcast-events.md	288	22. Manage Existing Events
+Workspace/qa-shorts/flows/broadcast-events.md	301	23. From Alert to Follow-Up
+Workspace/qa-shorts/flows/broadcast-events.md	310	Action guide for scene 22
 Workspace/qa-shorts/flows/device-move-project-subsite.md	1	Flow: Chuyển thiết bị sang Project hoặc Subsite khác
 Workspace/qa-shorts/flows/device-move-project-subsite.md	23	Ghi chú dựng
 Workspace/qa-shorts/flows/device-move-script.en.md	1	Move a device to another Project or Subsite
@@ -7421,26 +7450,27 @@ Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	46	Step 
 Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	52	Lưu Rule và xử lý sự kiện SOS
 Workspace/qa-shorts/flows/project-subsite-sos-action-alert-script.vi.md	60	Xác nhận Alert đã đến
 Workspace/qa-shorts/HANDOFF.md	1	Handoff · video Shorts 360 Plus QA (Remotion)
-Workspace/qa-shorts/HANDOFF.md	3	Bản testcase 3 phút · 2026-12-09
-Workspace/qa-shorts/HANDOFF.md	9	Bản testcase 2 phút · 2026-12-09
-Workspace/qa-shorts/HANDOFF.md	18	1. Người dùng muốn gì
-Workspace/qa-shorts/HANDOFF.md	25	2. Trạng thái
-Workspace/qa-shorts/HANDOFF.md	32	3. Việc cần làm ngay: thay giọng mới vào clip 1 (rồi dùng cho clip 2)
-Workspace/qa-shorts/HANDOFF.md	42	4. Cấu trúc và lệnh
-Workspace/qa-shorts/HANDOFF.md	57	5. Phiên âm giọng Edge (từ điển `src/lexicon.json`)
-Workspace/qa-shorts/HANDOFF.md	60	6. Clip 1: lời và phụ đề (từ `script.json`)
-Workspace/qa-shorts/HANDOFF.md	80	7. Clip 2: lời nháp và kế hoạch cảnh
-Workspace/qa-shorts/HANDOFF.md	111	8. Quy tắc thiết kế đã chốt (chi tiết ở `STYLE_PROMPT.md`)
-Workspace/qa-shorts/HANDOFF.md	117	9. Chưa kiểm chứng / còn mở
-Workspace/qa-shorts/HANDOFF.md	126	Bản Smartphone V6 · 2026-12-11
-Workspace/qa-shorts/HANDOFF.md	133	Smartphone V6 · bản minh họa (2026-12-11)
-Workspace/qa-shorts/HANDOFF.md	138	Smartphone V6 · bản web/laptop, 155 hình (2026-12-11)
-Workspace/qa-shorts/HANDOFF.md	145	Video Test Case và Broadcast Event liền mạch
-Workspace/qa-shorts/HANDOFF.md	152	Smartphone V6 · bản giao hiện tại và SAI SÓT CẦN TRÁNH (2026-12-11)
-Workspace/qa-shorts/HANDOFF.md	168	Clip `bcevent` — Xác minh build Broadcast Event + test case Make a Copy (2026-12-11)
-Workspace/qa-shorts/HANDOFF.md	175	bcflow — Broadcast Event: QA + Codex verify, then AI test-case (Edge TTS)
-Workspace/qa-shorts/HANDOFF.md	182	bcflow update 2026-12-14: layout fixes + giọng Tram ElevenLabs
-Workspace/qa-shorts/HANDOFF.md	189	Device Move — hướng dẫn ngang tiếng Anh, giọng Ava
+Workspace/qa-shorts/HANDOFF.md	3	Broadcast Events · 2026-12-18
+Workspace/qa-shorts/HANDOFF.md	7	Bản testcase 3 phút · 2026-12-09
+Workspace/qa-shorts/HANDOFF.md	13	Bản testcase 2 phút · 2026-12-09
+Workspace/qa-shorts/HANDOFF.md	22	1. Người dùng muốn gì
+Workspace/qa-shorts/HANDOFF.md	29	2. Trạng thái
+Workspace/qa-shorts/HANDOFF.md	36	3. Việc cần làm ngay: thay giọng mới vào clip 1 (rồi dùng cho clip 2)
+Workspace/qa-shorts/HANDOFF.md	46	4. Cấu trúc và lệnh
+Workspace/qa-shorts/HANDOFF.md	61	5. Phiên âm giọng Edge (từ điển `src/lexicon.json`)
+Workspace/qa-shorts/HANDOFF.md	64	6. Clip 1: lời và phụ đề (từ `script.json`)
+Workspace/qa-shorts/HANDOFF.md	84	7. Clip 2: lời nháp và kế hoạch cảnh
+Workspace/qa-shorts/HANDOFF.md	115	8. Quy tắc thiết kế đã chốt (chi tiết ở `STYLE_PROMPT.md`)
+Workspace/qa-shorts/HANDOFF.md	121	9. Chưa kiểm chứng / còn mở
+Workspace/qa-shorts/HANDOFF.md	130	Bản Smartphone V6 · 2026-12-11
+Workspace/qa-shorts/HANDOFF.md	137	Smartphone V6 · bản minh họa (2026-12-11)
+Workspace/qa-shorts/HANDOFF.md	142	Smartphone V6 · bản web/laptop, 155 hình (2026-12-11)
+Workspace/qa-shorts/HANDOFF.md	149	Video Test Case và Broadcast Event liền mạch
+Workspace/qa-shorts/HANDOFF.md	156	Smartphone V6 · bản giao hiện tại và SAI SÓT CẦN TRÁNH (2026-12-11)
+Workspace/qa-shorts/HANDOFF.md	172	Clip `bcevent` — Xác minh build Broadcast Event + test case Make a Copy (2026-12-11)
+Workspace/qa-shorts/HANDOFF.md	179	bcflow — Broadcast Event: QA + Codex verify, then AI test-case (Edge TTS)
+Workspace/qa-shorts/HANDOFF.md	186	bcflow update 2026-12-14: layout fixes + giọng Tram ElevenLabs
+Workspace/qa-shorts/HANDOFF.md	193	Device Move — hướng dẫn ngang tiếng Anh, giọng Ava
 Workspace/qa-shorts/node_modules/@babel/code-frame/README.md	1	@babel/code-frame
 Workspace/qa-shorts/node_modules/@babel/code-frame/README.md	7	Install
 Workspace/qa-shorts/node_modules/@babel/compat-data/README.md	1	@babel/compat-data

@@ -1,5 +1,9 @@
 # Handoff · video Shorts 360 Plus QA (Remotion)
 
+## Broadcast Events · 2026-12-18
+
+[Storyboard](flows/broadcast-events.md) and [Ava script](src/clips/broadcast-events/script.en.json) await storyboard approval. Next, build the Remotion preview using Device Move v6 and the method bridge. Full render only on “ok render”.
+
 ## Bản testcase 3 phút · 2026-12-09
 
 - Bản hiện tại dùng 17 đoạn lời đã duyệt trong `src/clips/testcase/script.json`, giọng Edge `vi-VN-HoaiMyNeural` ở tốc độ `+10%`. Tổng cộng 5.272 khung ở 30 fps. Giữ lại 12 bản thu Edge cũ và tạo thêm giọng cho đoạn 6, 9, 12, 14, 16.

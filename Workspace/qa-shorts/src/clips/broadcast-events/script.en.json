@@ -1,0 +1,440 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "Broadcast Events in 360° Plus",
+      "pre": 0.5,
+      "cues": [
+        {
+          "text": "How do you find out who needs help during a drill?"
+        },
+        {
+          "text": "Follow one broadcast from the sender to Kelly and back to the response list."
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "title": "Find a Broadcast",
+      "cues": [
+        {
+          "text": "Open Alert Center and select Broadcast Events."
+        },
+        {
+          "text": "The cards show drafts, scheduled events, active broadcasts, and events you completed or canceled."
+        },
+        {
+          "text": "If Today looks empty, try a wider date range."
+        },
+        {
+          "text": "Search by title to find the North Wing drill."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Narrow the List",
+      "cues": [
+        {
+          "text": "Choose a preset or set a custom date range."
+        },
+        {
+          "text": "Use Filter to narrow the list by category and priority."
+        },
+        {
+          "text": "Sort by title and show or hide the columns you need."
+        },
+        {
+          "text": "You can export the list as CSV, Excel, or JSON."
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "Prepare a Template",
+      "cues": [
+        {
+          "text": "For recurring drills, open Settings, then Templates, then Broadcasts."
+        },
+        {
+          "text": "Create a template and enter a name and description."
+        },
+        {
+          "text": "Fill in the broadcast details and choose a response mode."
+        },
+        {
+          "text": "If you choose Questionnaire, include the questions here."
+        },
+        {
+          "text": "Check the recipients and delivery channels, then review and save the template."
+        },
+        {
+          "text": "You can set it as the default for new broadcasts."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "title": "Write the Message",
+      "cues": [
+        {
+          "text": "Back in Broadcast Events, select the plus button."
+        },
+        {
+          "text": "Apply your template or start without one."
+        },
+        {
+          "text": "Give the drill a title and subtitle, then tell recipients what to do."
+        },
+        {
+          "text": "Use Upload PDF to attach the drill instructions."
+        },
+        {
+          "text": "Choose a category and priority for this message."
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "title": "Choose a Response Mode",
+      "cues": [
+        {
+          "text": "Turn on at least one delivery channel before selecting Next."
+        },
+        {
+          "text": "Choose None for an announcement, or Standard Response for a quick check-in."
+        },
+        {
+          "text": "Both take you straight to Recipients."
+        },
+        {
+          "text": "Choose Questionnaire to add a step for custom questions."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Build the Questionnaire",
+      "cues": [
+        {
+          "text": "For a questionnaire, start with a single selection question."
+        },
+        {
+          "text": "Ask if the recipient needs help and offer Yes and No."
+        },
+        {
+          "text": "Make this question required and always visible."
+        },
+        {
+          "text": "Add a short text question for their location."
+        },
+        {
+          "text": "Use multi selection when more than one answer can apply."
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Show a Question Only When Needed",
+      "cues": [
+        {
+          "text": "Show the location question only to people who need help."
+        },
+        {
+          "text": "Set its display rule to Conditionally Visible and select the earlier single selection question."
+        },
+        {
+          "text": "Choose is equal to and select Yes."
+        },
+        {
+          "text": "Drag questions to reorder them, or remove any you no longer need."
+        },
+        {
+          "text": "Check that each rule still points to an earlier question before selecting Next."
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Save a Recipient List",
+      "cues": [
+        {
+          "text": "For a team you contact often, open Recipient Lists under Settings and Customize."
+        },
+        {
+          "text": "Create a list, name it, add the team members, and save it."
+        },
+        {
+          "text": "You can edit the list, deactivate it, or activate it again."
+        }
+      ]
+    },
+    {
+      "id": "recipients",
+      "title": "Check the Audience",
+      "cues": [
+        {
+          "text": "Add users, groups, security roles, or smartphones."
+        },
+        {
+          "text": "You can also enter email addresses and mobile numbers directly."
+        },
+        {
+          "text": "Separate checkboxes let you include all workspace users or all workspace smartphones."
+        },
+        {
+          "text": "For this drill, select just the North Wing team from Recipient List."
+        },
+        {
+          "text": "Check for extra recipients before you continue."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Review Before Sending",
+      "cues": [
+        {
+          "text": "Check the message, attachment, category, priority, and response mode on the Review screen."
+        },
+        {
+          "text": "If you added questions, review those too."
+        },
+        {
+          "text": "Compare Total Selected with your intended audience and check the push, email, and SMS counts."
+        },
+        {
+          "text": "If someone extra appears, go back and correct the selection."
+        },
+        {
+          "text": "Once the seven intended recipients are listed, select Next."
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "title": "Send Now or Schedule",
+      "cues": [
+        {
+          "text": "Save as Draft if you want to finish later."
+        },
+        {
+          "text": "To schedule delivery, choose Schedule for Later and enter a future date and time."
+        },
+        {
+          "text": "Check your time zone before confirming the schedule."
+        },
+        {
+          "text": "The event stays Scheduled until that time, then becomes Active automatically."
+        },
+        {
+          "text": "For this drill, select Send Now and click Send Broadcast Now."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Open the Notification",
+      "cues": [
+        {
+          "text": "The broadcast goes out through the channels you enabled."
+        },
+        {
+          "text": "Kelly can open the alert in Activity or from a mobile push notification."
+        },
+        {
+          "text": "Email delivers the message to her inbox, and a text message brings a link to her phone."
+        },
+        {
+          "text": "She reads the instructions and opens the attached PDF."
+        }
+      ]
+    },
+    {
+      "id": "none",
+      "title": "Read an Announcement",
+      "cues": [
+        {
+          "text": "With Response Mode set to None, Kelly just reads the announcement."
+        },
+        {
+          "text": "She can open the attachment without submitting a response."
+        }
+      ]
+    },
+    {
+      "id": "standard",
+      "title": "Request Help",
+      "cues": [
+        {
+          "text": "For the drill, Kelly selects Respond to Broadcast."
+        },
+        {
+          "text": "She can acknowledge the message or choose Need Help."
+        },
+        {
+          "text": "She selects Need Help and adds her location in the comments."
+        },
+        {
+          "text": "She clicks Submit Response and sees the confirmation."
+        }
+      ]
+    },
+    {
+      "id": "answers",
+      "title": "Answer the Questionnaire",
+      "cues": [
+        {
+          "text": "With a questionnaire, Kelly answers the questions she can see."
+        },
+        {
+          "text": "Choosing No hides the location question, while Yes reveals it."
+        },
+        {
+          "text": "She fills in her location and selects both contact methods."
+        },
+        {
+          "text": "Submit becomes available once she answers every visible required question."
+        },
+        {
+          "text": "She can add a comment before submitting her answers."
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "title": "Find Requests for Help",
+      "cues": [
+        {
+          "text": "Open the active drill and choose View Details."
+        },
+        {
+          "text": "Two of seven recipients need help, and five have yet to respond."
+        },
+        {
+          "text": "Check the response time and comments to see where Kelly is waiting."
+        },
+        {
+          "text": "The separate survey shows one response out of seven."
+        },
+        {
+          "text": "Review the answers and event history before deciding what to do next."
+        }
+      ]
+    },
+    {
+      "id": "follow",
+      "title": "Send an Update",
+      "cues": [
+        {
+          "text": "You can keep monitoring or send a follow-up."
+        },
+        {
+          "text": "Enter the reason and choose who needs the update."
+        },
+        {
+          "text": "Reach everyone, or just those who requested help when that option is available."
+        },
+        {
+          "text": "Review the channels and response mode, update the message, and select Send Now."
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "title": "Track the Follow-Up",
+      "cues": [
+        {
+          "text": "Kelly opens the updated notification in Activity and confirms she received the new instructions."
+        },
+        {
+          "text": "Back in the event, check the latest responses and the follow-up in History."
+        },
+        {
+          "text": "Keep monitoring until the drill ends."
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "title": "Complete the Drill",
+      "cues": [
+        {
+          "text": "When the drill ends, choose Complete Broadcast and enter the reason."
+        },
+        {
+          "text": "Choose No Follow-up to finish without another notification."
+        },
+        {
+          "text": "To notify the team, choose Send Follow-up and check the recipients and channels."
+        },
+        {
+          "text": "Write the closing message and confirm completion."
+        },
+        {
+          "text": "You can still view details, check history, and send a follow-up after completion."
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "title": "Cancel a Separate Event",
+      "cues": [
+        {
+          "text": "To withdraw a separate reminder, select Cancel Broadcast and enter the reason."
+        },
+        {
+          "text": "Where available, choose whether to send a follow-up."
+        },
+        {
+          "text": "For a cancellation notice, check the audience and channels and explain what changed."
+        },
+        {
+          "text": "Choose No Follow-up to cancel silently instead."
+        },
+        {
+          "text": "Confirm cancellation and check the Canceled status in Event History."
+        }
+      ]
+    },
+    {
+      "id": "manage",
+      "title": "Manage Existing Events",
+      "cues": [
+        {
+          "text": "Every status lets you make a copy and view history."
+        },
+        {
+          "text": "Edit a draft to save it again, send it, or schedule it."
+        },
+        {
+          "text": "For a scheduled event, you can edit the details, change the schedule, or cancel."
+        },
+        {
+          "text": "You can delete drafts and scheduled events."
+        },
+        {
+          "text": "Open active events to monitor replies, send updates, complete, or cancel."
+        },
+        {
+          "text": "Completed and canceled events retain their details, and completed events still allow follow-ups."
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "From Alert to Follow-Up",
+      "cues": [
+        {
+          "text": "Choose the response you need and check who will receive the broadcast."
+        },
+        {
+          "text": "Follow the replies, act on requests for help, and check the final status in History."
+        }
+      ],
+      "post": 3
+    }
+  ]
+}
