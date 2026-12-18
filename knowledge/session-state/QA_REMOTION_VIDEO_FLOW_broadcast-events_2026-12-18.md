@@ -9,4 +9,7 @@
 - Measured 12,117 frames at 30 fps. 98 voiced cues from −19.6 to −19.2 dB. 151 subtitle intervals.
 - Reviewed 121 sampled stills, corrected pointer and footer positions, decoded the 150-frame preview. Only the two known bcevent/Beats TS2783 errors.
 - Revision after approval uses five additional wizard references, New Question, answer variants, an animated sender and Kelly, notification motion and the conditional field reveal. Reviewed 20 wizard samples and 26 character samples. Removed a stray glyph spotted at full scale.
-- Full render started for flow-broadcast-events. See out/be-v4.log. Next run scripts/broadcast-events-check.py on the MP4, inspect encoded frames and deliver.
+- Delivered Reports/360Plus_Broadcast_Events_Ava_Wide_Final_v4.{mp4,en.srt,jpg}. All three SHA-256 values matched source copies.
+- H.264 1920×1080 30 fps yuv420p(tv, bt709), 403.9 seconds, 12,117 frames decoded, AAC 48 kHz stereo. Integrated loudness −17.3 LUFS, LRA 2.6 LU, true peak −2.0 dBFS.
+- Verified 98/98 cue correlations at 0 ms measured lag. Checked 151 non-overlapping caption intervals and 12 encoded frames including full-scale logo, character and button crops.
+- No continuous playback or subjective audio review. Await viewer feedback.
