@@ -10,3 +10,10 @@ V2 supersedes v1. Vu requested detailed training with 360° Plus as the focus an
 Run node flows/smartphone-training.cjs from Workspace/qa-shorts with sharp in NODE_PATH. Edit flows/smartphone-training.txt and .tsx first.
 Reports/Smartphone_Overview_Training_v2.html and three PNG sheets reviewed via SVG output. No video rendered. Awaiting storyboard approval.
 V3 replaces scene 5 with five illustrated actions, one per matching Activity State icon and spoken cue. Reviewed Reports/Smartphone_Overview_Training_v3_Activity.png and verified 18 scenes, 130 cues in v3 HTML. Estimated 08:59. Storyboard approval pending. No animation or audio rendered.
+
+Production v1 requested 2026-12-18. Entry src/clips/smartphone-overview/entry.ts, registered as flow-smartphone-overview.
+Use scripts/smartphone-overview-voice.py (Demo Park is one boundary), scripts/smartphone-stills.mjs, scripts/smartphone-overview-check.py out/so-v1.mp4.
+Render from Workspace/qa-shorts with node node_modules/@remotion/cli/remotion-cli.js render src/clips/smartphone-overview/entry.ts flow-smartphone-overview out/so-v1.mp4 --public-dir=out/so-public --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe" --chrome-mode=chrome-for-testing --timeout=120000 --concurrency=4 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709
+Copy brand, sfx, music.mp3 and normalized smartphone-overview/*.mp3 from public to the same paths in out/so-public before rebuilding.
+130 cues at -19.5 to -19.2 dB voiced RMS. No boundary mismatches. 15,545 frames. Only two existing Beats.tsx TS2783 errors.
+Reviewed 261 sampled stills across all scenes. Decoded 450-frame activity preview, adjusted foot contact, reviewed updated poses. Full render log out/so-v1.log.

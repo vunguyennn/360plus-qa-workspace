@@ -1,3 +1,4 @@
+import {SmartphoneOverviewComp} from './clips/smartphone-overview';
 import { RegisterV9Comp } from './clips/register-v9';
 import React from 'react';
 import { Composition, Sequence, AbsoluteFill } from 'remotion';
@@ -65,6 +66,7 @@ export const Root: React.FC = () => (
     <SosRuleComp />
     <DeviceMoveV6Comp />
     <BroadcastEventsComp />
+    <SmartphoneOverviewComp />
     <RegisterV9Comp />
     <TrainingWidePreviewComp />
     <DeviceRegisterMobilePreviewComp />
