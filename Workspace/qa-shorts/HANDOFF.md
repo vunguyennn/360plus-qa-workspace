@@ -2,7 +2,7 @@
 
 ## Broadcast Events · 2026-12-18
 
-[Storyboard](flows/broadcast-events.md) and [Ava script](src/clips/broadcast-events/script.en.json) await storyboard approval. Next, build the Remotion preview using Device Move v6 and the method bridge. Full render only on “ok render”.
+Vu approved the [storyboard](flows/broadcast-events.md) and requested the full video. The [Ava script](src/clips/broadcast-events/script.en.json) has 98 cues across 23 scenes. Use the project Python runtime to run `scripts/sos-rule-voice.py broadcast-events`, then render `flow-broadcast-events` with the bridge A5 flags. Run `scripts/broadcast-events-check.py out/be-v1.mp4` to check the encoded file against its sources and produce matching subtitles. Keep the local normalized audio and raw cache for repeatable timing.
 
 ## Bản testcase 3 phút · 2026-12-09
 

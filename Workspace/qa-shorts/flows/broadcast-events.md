@@ -1,7 +1,7 @@
 # Broadcast Events in 360° Plus
 
-**Storyboard v1 · Awaiting review**
-One English guide for broadcast senders and recipients · Ava +10% · 1920 × 1080 · 30 fps · estimated 06:38
+**Storyboard v1 · Approved**
+One English guide for broadcast senders and recipients · Ava +10% · 1920 × 1080 · 30 fps · measured 06:43.9
 
 Learn how to send a drill notice, find a request for help, and follow up with the right people.
 
@@ -44,7 +44,7 @@ Learn how to send a drill notice, find a request for help, and follow up with th
 - Use Device Move v6 with the centered 44 px add button and PlusLogo at 24/64 px. Cream Backdrop, UI left, up to two new fixed-height notes on the right. Highlight one word at a time in a single 48 px caption line. Keep the same screen position through related shots.
 - Use diagrams for outline-only steps. Exact unpictured controls marked **?** include the schedule confirmation button, assistance audience option, questionnaire editor and Settings forms. Do not invent their layout or button text. Use the supplied action descriptions as narration.
 - Each cue advances the action or moves focus to its named field, choice or result. Keep a single pointer. Anchor animations to the spoken words after synthesis. Use one VoiceTrack with ducked music, clicks and success accents.
-- Cue times are planning estimates at 174 spoken words per minute plus pauses. Replace with measured WordBoundary timing after approval. [Ava script](../src/clips/broadcast-events/script.en.json)
+- Cue times below are the original planning estimates. Use [measured timing](../src/clips/broadcast-events/timing.json) for editing and the [Ava script](../src/clips/broadcast-events/script.en.json) for narration.
 
 ## Storyboard and voiceover
 
