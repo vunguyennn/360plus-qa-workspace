@@ -20,10 +20,13 @@ SPOKEN = [(re.compile(r"\bPNG\b"), "P N G"), (re.compile(r"\bJPEG\b"), "jay peg"
           (re.compile(r"\bPOI\b"), "P O I")]
 
 
+GROUPS = ("Demo Park", "south along Fifth Avenue", "Central Park", "At East Sixtieth Street")
+
 def tokens(text):
     """Display words with the spoken substitute of each ("360° Plus" stays one display word)."""
     prot = text.replace("360\u00b0 Plus", "360\u00b0@@Plus")
-    prot = prot.replace("Demo Park","Demo@@Park")
+    for group in GROUPS:
+        prot = prot.replace(group, group.replace(" ", "@@"))
     out = []
     for w in prot.split():
         disp = w.replace("@@", " ")
@@ -128,12 +131,12 @@ async def main():
             dur = len(pcm) / 24000
             if ci > 0:
                 t += cue.get("pre", 0.35)
-            exp = sum(1 if sp.startswith("Demo Park") else len(sp.split()) for _, sp in toks)
+            exp = sum(1 if sp.startswith(GROUPS) else len(sp.split()) for _, sp in toks)
             words = []
             if len(events) == exp:
                 k = 0
                 for disp, sp in toks:
-                    m = 1 if sp.startswith("Demo Park") else len(sp.split())
+                    m = 1 if sp.startswith(GROUPS) else len(sp.split())
                     a, b = events[k], events[k + m - 1]
                     words.append({"w": disp, "s": t + a[0], "e": t + b[0] + b[1]})
                     k += m

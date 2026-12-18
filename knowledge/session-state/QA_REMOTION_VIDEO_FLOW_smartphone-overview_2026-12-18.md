@@ -27,3 +27,6 @@ Display Attributes based on the supplied GIF. Current Location to 10 Minutes, cl
 One live collect at a time. Separate Live audio and video, normal PNG/JPEG and saved video, SOS audio versus ordinary audio. All landscapes drawn in SVG.
 Use current src/clips/smartphone-overview/script.en.json as master. Historical v3 storyboard generator predates these edits. Current voice 151 cues, no timing fallbacks, -19.5 to -19.2 dB voiced. 18,208 frames, 233 caption chunks.
 Decoded 266-frame movement sample. Render command as v1 with out/so-complete-v2.mp4 after refreshing out/so-public. Full render log out/so-complete-v2.log. Next verify MP4 and generate updated guide from its actual frames.
+
+Final v2 includes the New York demonstration from frames 2969 to 4060 on a schematic Fifth Avenue by Central Park. Variable imperial speed, nearest cross street and synthetic coordinates follow the marker. At frame 3852 speed reaches zero while reports continue. Render output out/so-ny-v2.mp4. Check with scripts/smartphone-overview-check.py and scripts/smartphone-trace-check.cjs.
+159 spoken cues and 249 captions across 19,298 frames. No boundary fallback. Expanded 29-page Vietnamese guide to be generated with scripts/smartphone-guide.py --video out/so-ny-v2.mp4 after encoding. Original PDF and v1 video preserved.

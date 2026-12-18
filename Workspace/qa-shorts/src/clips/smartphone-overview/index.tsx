@@ -1,3 +1,4 @@
+import {Avenue} from './Avenue';
 import React from 'react';
 import { AbsoluteFill, Composition, Sequence, interpolate, useCurrentFrame } from 'remotion';
 import { snap, pop, inOut } from '../../anim';
@@ -49,7 +50,7 @@ const SceneWrap: React.FC<{ i: number }> = ({ i }) => {
   const Comp = SCENES[i].C;
   return (
     <AbsoluteFill style={{ opacity: op }}>
-      {<Pill title={sc.title} f={f} />}
+      {<Pill title={i===2&&f>=sc.cues[7].words[0].s-sc.start?"Follow a phone in New York":sc.title} f={f} />}
       {<StepChips cur={STEP_OF[i]} f={f} />}
       <Comp f={f} />
     </AbsoluteFill>
@@ -132,7 +133,7 @@ for(let j=0;j<6;j++)targets['p'+j]=[0,33+j*34,540,30];
 const beats=[
  'park/battery/power - - cards panels',
  'metrics speed/heading/heading accuracy accuracy/altitude/altitude speedUnits speedUnits distanceUnits distanceUnits address address',
- 'ageBadge ageBadge ageBadge ageBadge tracking ageBadge motionBadge',
+ 'ageBadge ageBadge ageBadge ageBadge tracking ageBadge motionBadge - - - - - - - -',
  '- - model/manufacturer/maker os app state',
  'activity activity activity activity activity activity both config config both both',
  'full charge charge full blank blank full/bolt/charge',
@@ -172,7 +173,7 @@ const prompts=[
 const hints=[
  'Last location · Battery|Manage › Devices|Kelly’s Smartphone|Read across the top|Map and four panels',
  'First card on the left|0 kn · 180° south|Position precision|26 ft versus 59 ft|Workspace Administrator|Metric · Imperial · Knots|Metric or Imperial|Knots and meters|Compare coordinates|Demo Park',
- 'Read elapsed time|Nine seconds ago|Five minutes or more|Await a new position|Tracking off · Gray|Last report 2s ago|Motion status',
+ 'Read elapsed time|Nine seconds ago|Five minutes or more|Await a new position|Tracking off · Gray|Last report 2s ago|Motion status|New York City|Fifth Avenue|Updated coordinates|Nearest cross street|Speed and heading|Time since update|East 60th Street|Still reporting',
  'Second card|Battery and storage|Apple · iPhone 16 Pro|Operating system|5.0.99 for iOS|Connection · Activity',
  'Phone activity|Vehicle|Walking|Running|Static|Bicycling|Static and Stopped|Config › Activity Based|Time between readings|Check app support|Before version 4.0',
  '100% battery|Look for the bolt|Hover for Charging|Status may be unknown|No data received|0% is a reading|Number and bolt',
@@ -221,18 +222,19 @@ function Walk({i,f}:{i:number,f:number}){
  }
  const tx=i===10?698:1170,ty=i===10?527:559+(i-13)*68;
  const pose=q>=1&&q<=5?q-1:3;
+ const avenue=i===2&&q>=7;
  const active=i===4&&q>=1&&q<=5;
  const k=[4,5,7,8,12,15].includes(i);
- const [prompt,a,b]=i===10&&q>=11?['What stays visible?','Breadcrumbs','Tails']:prompts[i];
+ const [prompt,a,b]=avenue?["What changed?","Live Tracking on","Location + map"]:i===10&&q>=11?['What stays visible?','Breadcrumbs','Tails']:prompts[i];
  const end=i===17&&g>sc.end-93;
  const open=i===0&&q<3;
- const promptText=i===10&&q===6?'Past locations':i===2&&q>=4?'Tracking off':i===8&&q>=9?'Camera off':i===15&&q===4?'Save or Cancel':prompt;
+ const promptText=avenue?prompt:i===10&&q===6?'Past locations':i===2&&q>=4?'Tracking off':i===8&&q>=9?'Camera off':i===15&&q===4?'Save or Cancel':prompt;
  return <>
  <Card style={{position:'absolute',left:96,top:232,width:1180,height:640,boxSizing:'border-box',overflow:'hidden',borderRadius:26}}>
  <div style={{display:'flex',gap:32,alignItems:'center',height:84,paddingLeft:32,borderBottom:'2px solid #e6eaf3',fontSize:27,fontWeight:700,color:'#526681'}}>
  <PlusLogo s={24}/>{['Manage','Devices','Smartphones','Overview'].map((v,j)=><span key={v} style={{color:open&&q>0&&j<2*q?'#2452d7':'#526681'}}>{j?'›  ':''}{v}</span>)}</div>
  <svg width="1100" height="514" viewBox="-5 -4 550 257" style={{position:'absolute',left:40,top:103,fontFamily:'Arial'}}>
- <Screen i={shown?0:i} pose={pose} q={q} secondary={i===10&&q===15?g-tw(q,"again"):i===10&&q===17?g-tw(q,"tails"):i===10&&q===13?g-tw(q,"list"):0} f={i===12?g-tw(2):i===13&&q<6?g-tw(q):g-event}/>
+ {avenue?<Avenue elapsed={g-tw(7)} duration={tw(13,'stops')-tw(7)} q={q}/>:<Screen i={shown?0:i} pose={pose} q={q} secondary={i===10&&q===15?g-tw(q,"again"):i===10&&q===17?g-tw(q,"tails"):i===10&&q===13?g-tw(q,"list"):0} f={i===12?g-tw(2):i===13&&q<6?g-tw(q):g-event}/>}
  {box&&!shown&&<rect x={box[0]-3} y={box[1]-3} width={box[2]+6} height={box[3]+6} rx={10} fill="#5682ff" fillOpacity={.05} stroke="#3264da" strokeWidth={2.3+1.7*(1-snap(g>=switchAt?g-switchAt:age,18))} opacity={.76+.24*Math.cos(f/12)}/>}
  </svg>
  </Card>

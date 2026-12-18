@@ -89,6 +89,30 @@
         },
         {
           "text": "Read Stopped separately to check the motion status."
+        },
+        {
+          "text": "Now watch Location and Device Map together in New York City."
+        },
+        {
+          "text": "In this example, the phone travels south along Fifth Avenue beside Central Park."
+        },
+        {
+          "text": "As each new position arrives, the blue phone moves and the coordinates change together."
+        },
+        {
+          "text": "Watch the nearest cross street change as the phone passes each block."
+        },
+        {
+          "text": "The speed changes with traffic, while the heading stays south."
+        },
+        {
+          "text": "Each new report resets the time badge, even when the phone slows down."
+        },
+        {
+          "text": "At East Sixtieth Street, the phone stops and the dot turns red."
+        },
+        {
+          "text": "The last position stays on the map while the phone continues reporting."
         }
       ]
     },
