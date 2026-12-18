@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "footer": "360 Plus · AI cho QA Test Case",
+    "source": "Presentation_TestCase_Skills.docx"
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "eyebrow": "QA × AI · 360 Plus",
+      "title": [["AI hỗ trợ QA ", false], ["Test Case", true]],
+      "title2": "Từ yêu cầu đến Playwright",
+      "subtitle": "Quy trình chuẩn hóa, hai skill qa-testcase-author và qa-testcase-review, và lộ trình tự động hóa",
+      "tags": ["qa-testcase-author", "qa-testcase-review", "Chrome QA", "Playwright"],
+      "notes": "Mở đầu: bài trình bày gồm 4 vấn đề của quy trình test hiện tại, 4 cách AI hỗ trợ, 2 nhánh làm việc (yêu cầu mới và tính năng đã phát hành) và chi tiết hai skill."
+    },
+    {
+      "layout": "cards",
+      "eyebrow": "Hiện trạng",
+      "title": "4 vấn đề của quy trình test hiện tại",
+      "cols": 2,
+      "cards": [
+        {
+          "title": "Công việc thủ công tốn thời gian",
+          "body": "Đọc yêu cầu và AC, soạn test case, thao tác UI, ghi kết quả và bằng chứng. Lặp lại qua nhiều story làm chậm bàn giao."
+        },
+        {
+          "title": "Dễ bỏ sót kịch bản kiểm thử",
+          "body": "Ca negative, boundary, permission và regression dễ thiếu. Ví dụ: tiêu đề trống hoặc quá dài, lịch gửi ở mốc đổi giờ DST, hành vi dưới Custom Role."
+        },
+        {
+          "title": "Test case và bằng chứng thiếu đồng nhất",
+          "body": "Cấu trúc và mức chi tiết của Steps, Expected Result, Evidence khác nhau giữa các QA. Cần một mẫu chung: V3.5, 10 cột, một sheet."
+        },
+        {
+          "title": "Phạm vi regression ngày càng rộng",
+          "body": "Mỗi release có thể ảnh hưởng tính năng đã có. Chạy lại bằng tay cùng một luồng qua nhiều build tiêu tốn nguồn lực."
+        }
+      ],
+      "notes": "Nguồn: QA Core, Boundary_Negative_Data.md, CS-017, GPT_Rules_V3_5.md, Risk_Based_Regression_Broadcast.md. Quy trình 360 Plus còn yêu cầu đối chiếu kết quả với đặc tả trước khi đánh dấu PASS."
+    },
+    {
+      "layout": "stat",
+      "eyebrow": "Vì sao coverage dễ thiếu",
+      "title": "Case study Note Submitted: lỗi nằm ngoài màn hình cấu hình",
+      "stats": [
+        { "value": "46", "label": "bug ghi nhận" },
+        { "value": "11", "label": "nhóm bề mặt bị ảnh hưởng" },
+        { "value": "12", "label": "bug ở màn hình cấu hình trong task" }
+      ],
+      "bar": {
+        "a": 12,
+        "b": 34,
+        "aLabel": "12 bug: màn hình cấu hình (phần task nêu)",
+        "bLabel": "34 bug còn lại: Alert Center, thông báo, Activity, Security Roles và các nơi khác"
+      },
+      "note": "Bộ test chỉ viết từ màn hình cấu hình sẽ bỏ lỡ phần lớn lỗi. Vì vậy mỗi chức năng cần được rà theo bản đồ khu vực ảnh hưởng.",
+      "source": "CS-017 · 360Plus_Impacted_Areas_Map.md",
+      "notes": "Case study CS-017: story 161200 (Note Submitted rule) cấu hình ở Project > Rules nhưng sinh 46 bug thuộc 11 nhóm. 12 bug ở màn hình cấu hình, phần còn lại xuất hiện ở Alert Center, thông báo, Activity và Security Roles."
+    },
+    {
+      "layout": "cards",
+      "eyebrow": "AI có thể giúp gì",
+      "title": "4 cách AI hỗ trợ QA",
+      "cols": 2,
+      "cards": [
+        {
+          "title": "Phân tích nhanh hơn",
+          "body": "Tóm tắt yêu cầu và acceptance criteria, tra knowledge liên quan, chỉ ra điểm còn thiếu hoặc mâu thuẫn để QA rà soát."
+        },
+        {
+          "title": "Đề xuất coverage rộng hơn",
+          "body": "Gợi ý ca negative, boundary, permission, regression. Dùng bản đồ ảnh hưởng để rà cả danh sách, bộ lọc, trang chi tiết, Activity và thông báo."
+        },
+        {
+          "title": "Chạy test trên trình duyệt",
+          "body": "Khi được yêu cầu, AI thao tác trên Chrome QA, đối chiếu kết quả và ghi bằng chứng. PASS chỉ dùng cho ca đã thực thi và xác minh."
+        },
+        {
+          "title": "Chuyển thành regression Playwright",
+          "body": "Test case đã xác minh trở thành bài Playwright chạy lại được. Một số ca, như map canvas, cần người kiểm tra lần chạy đầu."
+        }
+      ],
+      "notes": "Minh họa Playwright: Route_Enhancements_Playwright_TC.md (đánh dấu mức tự động hóa từng ca). Browser: rule browser-execution và qa-core."
+    },
+    {
+      "layout": "columns",
+      "eyebrow": "Hướng triển khai",
+      "title": "3 trụ cột để đưa AI vào quy trình QA",
+      "columns": [
+        {
+          "n": "1",
+          "title": "Chuẩn hóa quy trình QA",
+          "items": [
+            "Phân tích yêu cầu: đọc story, task, AC; xác định nơi tính năng được cấu hình, hiển thị, sử dụng",
+            "Thiết kế và review test case theo mẫu V3.5, có CRUD với Save thực tế",
+            "Thực thi và thu bằng chứng: build từ Avatar > About, kết quả thực tế, trạng thái"
+          ]
+        },
+        {
+          "n": "2",
+          "title": "Mở rộng tự động hóa",
+          "items": [
+            "Tính năng mới: ca đã xác minh thành test Playwright (data-testid, dữ liệu QA riêng)",
+            "Tính năng hiện có: bổ sung coverage từ luồng nghiệp vụ, khu vực ảnh hưởng, lỗi từng gặp",
+            "Tái sử dụng qua release: smoke sau mỗi build, kiểm thử sâu theo rủi ro"
+          ]
+        },
+        {
+          "n": "3",
+          "title": "Kiểm soát chất lượng",
+          "items": [
+            "QA review đầu ra của AI: diễn giải yêu cầu, coverage, Steps, Expected, kết luận",
+            "Expected có căn cứ; chưa đủ căn cứ thì ghi NEEDS CLARIFICATION",
+            "Kết quả đi kèm build và bằng chứng; PASS chỉ khi đã chạy và xác minh"
+          ]
+        }
+      ],
+      "notes": "Ba trụ cột này gắn với hai nhánh làm việc ở các slide tiếp theo."
+    },
+    {
+      "layout": "steps",
+      "eyebrow": "Nhánh 1",
+      "title": "Từ yêu cầu mới đến Playwright",
+      "steps": [
+        { "n": "01", "title": "New Requirement", "body": "Đọc story, task, AC. Xác định khu vực ảnh hưởng và điểm cần làm rõ." },
+        { "n": "02", "title": "AI Generates Test Cases", "body": "Skill qa-testcase-author soạn test case từ Spec Pack theo V3.5, kèm câu hỏi còn mở.", "skill": true },
+        { "n": "03", "title": "AI Reviews Test Cases", "body": "Skill qa-testcase-review rà coverage, CRUD có Save thật, Expected có căn cứ, ca trùng hoặc thiếu.", "skill": true },
+        { "n": "04", "title": "AI Browser Control", "body": "Khi được yêu cầu, chạy test trên Chrome QA, ghi build, kết quả và bằng chứng từng ca." },
+        { "n": "05", "title": "Playwright", "body": "Ca đã xác minh và phù hợp tự động hóa chuyển thành bài test, vào bộ regression tập trung." }
+      ],
+      "notes": "Nhánh 1 áp dụng cho tính năng mới. Hai bước có nhãn skill dùng đúng skill qa-testcase-author và qa-testcase-review."
+    },
+    {
+      "layout": "steps",
+      "eyebrow": "Nhánh 2",
+      "title": "Từ tính năng đã phát hành đến mở rộng Playwright",
+      "steps": [
+        { "n": "01", "title": "Released Feature", "body": "Chọn tính năng. Tra yêu cầu, Spec Pack, bộ test case hiện có và lịch sử lỗi." },
+        { "n": "02", "title": "AI Reviews Existing Test Cases", "body": "qa-testcase-review đối chiếu ca hiện có: ca trùng, Expected thiếu căn cứ, luồng thiếu coverage.", "skill": true },
+        { "n": "03", "title": "Standardize Coverage", "body": "Chuẩn hóa Steps, Expected, cách nhóm. Cần bổ sung thì qa-testcase-author cập nhật theo V3.5.", "skill": true },
+        { "n": "04", "title": "Verify the Workflow", "body": "Xác minh luồng đã rà trên Chrome QA. Ghi build, kết quả, trạng thái, bằng chứng." },
+        { "n": "05", "title": "Playwright", "body": "Ca đã xác minh chuyển thành bài test để mở rộng coverage cho tính năng đã phát hành." }
+      ],
+      "notes": "Nhánh 2 bắt đầu từ review (không phải từ viết mới): rà bộ ca đang có trước, rồi mới bổ sung."
+    },
+    {
+      "layout": "phases",
+      "eyebrow": "Skill qa-testcase-author",
+      "title": "Viết test case: 6 phase",
+      "cards": [
+        { "tag": "Phase 0", "title": "Intake", "body": "Đọc một lần: tìm Spec Pack và probe cũ, dump và validate workbook, đọc build ở Avatar > About." },
+        { "tag": "Phase 1", "title": "Author", "body": "Viết file nguồn gọn, build workbook V3.5, mỗi assertion trích một anchor trong pack, validate đến khi đạt." },
+        { "tag": "Phase 2", "title": "Open Questions", "body": "Liệt kê Q-###, trả lời từ pack trước. Trạng thái: ANSWERED-OBS, ANSWERED-CLAR, KEPT-REQ, OPEN." },
+        { "tag": "Phase 3", "title": "Probe UI", "body": "Chỉ khi user nói \"chạy\" hoặc \"lấy answer\". Probe rẻ và an toàn nhất trước, restore mọi thay đổi." },
+        { "tag": "Phase 4", "title": "Revise và re-validate", "body": "Ghi observation vào pack, biến Q đã trả lời thành Expected cụ thể, giữ ID, validate và đếm lại." },
+        { "tag": "Phase 5", "title": "Close", "body": "Ghi Knowledge delta, commit và push, publish workbook R5.0, báo cáo tiếng Việt, kết quả trước." }
+      ],
+      "notes": "Phase 0: Reports\\SpecPacks\\<Feature>_SpecPack.md, dump_tc_xlsx.ps1, check_tc_xlsx.ps1. Phase 1: định dạng nguồn dùng @@ cho nhóm, ## Priority | Type | Title cho case, R/C/I/U cho Test Data, S cho step (macro), E cho expected; build_tc_xlsx.ps1; luật V3.5 R3-R4; validate đến 39/39 PASS. Phase 4: workbook có sẵn dùng revise_tc_xlsx.ps1 -In RoundN -Out RoundN+1. Phase 5: publish_tc_r50.ps1 -Check, dừng nếu user đã sửa file đích."
+    },
+    {
+      "layout": "ladder",
+      "eyebrow": "qa-testcase-author · Phase 3",
+      "title": "Probe UI: rẻ và an toàn trước",
+      "ladderTitle": "Thứ tự chọn probe",
+      "steps": [
+        { "n": "1", "title": "Read-only", "body": "Chỉ đọc DOM, nhãn, số liệu" },
+        { "n": "2", "title": "Wizard có Cancel", "body": "Mở dialog rồi Cancel" },
+        { "n": "3", "title": "Sửa rồi restore", "body": "Sửa hoặc archive một record, khôi phục trong cùng session" }
+      ],
+      "rulesTitle": "Giới hạn an toàn",
+      "rules": [
+        "Chỉ chạy khi user nói \"chạy\", \"test thật\" hoặc \"lấy answer\"; yêu cầu viết test case thì không vào phase này",
+        "Không gõ mật khẩu; không Send/notify nếu chưa được duyệt người nhận và kiểm tra count ở bước Review",
+        "Dữ liệu tạo mới dùng prefix AI_QA_TEST_ và ghi vào Test_Data_Ledger.md",
+        "Mục không probe được (mobile viewport, native app, ngôn ngữ) ghi NOT TESTED kèm lý do"
+      ],
+      "notes": "Dừng sau 2 lần lỗi giống nhau. Restore mọi side effect (filter, toggle, Time Format), xóa file đã tải."
+    },
+    {
+      "layout": "phases",
+      "eyebrow": "Skill qa-testcase-review",
+      "title": "Review test case: 6 phase",
+      "cards": [
+        { "tag": "Phase 0", "title": "Intake", "body": "Tìm Spec Pack, impacted-areas map và danh sách bug của story. Mọi gợi ý của scan phải đọc lại case để xác nhận." },
+        { "tag": "Phase 1", "title": "Impacted areas", "body": "Mỗi surface một verdict: COVERED, PARTIAL, MISSING hoặc OUT. Thiếu surface mà story có bug lịch sử là BLOCKER." },
+        { "tag": "Phase 2", "title": "CRUD thật", "body": "Create, Read, Update, Delete, Failure đều có bước commit thật, kiểm tra persistence, downstream, Audit và Cleanup." },
+        { "tag": "Phase 3", "title": "Expected rõ ràng", "body": "Nêu thứ quan sát được và giá trị chính xác, truy được về pack anchor. Điều chưa biết ghi NEEDS CLARIFICATION." },
+        { "tag": "Phase 4", "title": "Kiểm tra bổ sung", "body": "Tổ hợp option, list page, boundary, role được phép và bị cấm, regression cho bug cũ, ca trùng và mồ côi." },
+        { "tag": "Phase 5", "title": "Report", "body": "Verdict READY, READY WITH FIXES hoặc NOT READY, kèm bảng đếm, ma trận CRUD, findings RV-### và danh sách ca thiếu." }
+      ],
+      "notes": "Report ghi vào <PREFIX>_TC_Review_<yyyymmdd>.md rồi commit và push. Review không sửa workbook, chỉ viết report."
+    },
+    {
+      "layout": "severity",
+      "eyebrow": "qa-testcase-review · Findings",
+      "title": "Lỗi hay gặp và mức độ",
+      "rows": [
+        { "sev": "BLOCKER", "code": "Thiếu surface có bug lịch sử", "text": "Khu vực bị ảnh hưởng không có ca nào, trong khi story từng có bug ở đó." },
+        { "sev": "MAJOR", "code": "CRUD-CANCEL-ONLY", "text": "Ca Create/Update/Delete chỉ mở rồi Cancel, không bấm Save, Create hoặc Delete thật." },
+        { "sev": "MAJOR", "code": "COMMIT-NO-PERSIST-CHECK", "text": "Có bước commit nhưng không reload hoặc reopen từ root URL để xác nhận đã lưu." },
+        { "sev": "MAJOR", "code": "Cleanup None trên ca commit", "text": "Ca tạo hoặc sửa dữ liệu thật nhưng không có bước dọn dẹp." },
+        { "sev": "MAJOR", "code": "Giá trị bịa", "text": "Expected nêu giá trị không truy được về pack anchor hay requirement (ví dụ R2.3)." },
+        { "sev": "MAJOR / MINOR", "code": "Từ mơ hồ", "text": "\"works\", \"correctly\", \"as expected\", \"đúng\", \"bình thường\". MAJOR với ca Critical/High, MINOR với ca còn lại." }
+      ],
+      "notes": "Từ mơ hồ gồm: works, correctly, properly, as expected, successfully, đúng, bình thường. Default phải đọc từ item mới, không lấy từ view đã dùng."
+    },
+    {
+      "layout": "compare",
+      "eyebrow": "So sánh hai skill",
+      "title": "Author và Review khác nhau ở đâu",
+      "headers": ["", "qa-testcase-author", "qa-testcase-review"],
+      "rows": [
+        ["Mục đích", "Viết, hỏi, probe, revise", "Chấm workbook có sẵn"],
+        ["Browser", "Có, chỉ ở Phase 3 và chỉ khi user yêu cầu", "Không"],
+        ["Sửa workbook", "Có (build hoặc revise)", "Không, chỉ viết report"],
+        ["Đầu ra", "Workbook, Open Questions, Spec Pack cập nhật", "<PREFIX>_TC_Review_<ngày>.md với verdict READY / NOT READY"],
+        ["Phase", "0 đến 5 (không có phase report)", "0 đến 5 (Phase 5 là report)"]
+      ],
+      "notes": "Cùng 6 phase đánh số 0-5 nhưng nội dung khác nhau."
+    },
+    {
+      "layout": "principles",
+      "eyebrow": "Kiểm soát chất lượng",
+      "title": "Người kiểm soát, AI hỗ trợ",
+      "cards": [
+        { "title": "QA review đầu ra của AI", "body": "Kiểm tra cách AI diễn giải yêu cầu, phạm vi coverage, Steps, Expected Result và kết luận sau khi chạy." },
+        { "title": "Expected phải có căn cứ", "body": "Chưa đủ căn cứ để chốt kết quả mong đợi thì ghi NEEDS CLARIFICATION, không đoán." },
+        { "title": "Kết quả đi kèm bằng chứng", "body": "Ghi build, kết quả thực tế, bằng chứng. Lỗi layout cần số đo pixel. PASS chỉ khi đã thực thi và xác minh." }
+      ],
+      "chainLabel": "Thứ tự căn cứ cho Expected Result",
+      "chain": ["Yêu cầu / AC đã viết", "Bình luận ADO", "Hành vi quan sát trên build", "NEEDS CLARIFICATION"],
+      "notes": "Nguồn: qa-core. Thứ tự ưu tiên: written requirements/task/AC > ADO comments > build behavior. Không có quy định thì hỏi BA, không tự đặt expected."
+    },
+    {
+      "layout": "closing",
+      "eyebrow": "Tóm tắt",
+      "title": "Ba điều cần nhớ",
+      "points": [
+        { "title": "Chuẩn hóa", "body": "Một mẫu V3.5 và một bản đồ khu vực ảnh hưởng cho mọi tính năng." },
+        { "title": "Hai skill rõ vai trò", "body": "Author viết và hỏi, Review chấm và báo cáo. Browser chỉ khi được yêu cầu." },
+        { "title": "Có căn cứ mới PASS", "body": "Ca đã chạy, đã xác minh, có bằng chứng thì mới đi tiếp tới Playwright." }
+      ],
+      "notes": "Kết thúc: mời câu hỏi, đề xuất chạy thử một nhánh trên một tính năng cụ thể."
+    }
+  ]
+}

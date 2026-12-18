@@ -1,0 +1,7 @@
+{
+  "name": "qa-ppt",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build-pptx.mjs" },
+  "dependencies": { "pptxgenjs": "^4.0.1" }
+}
