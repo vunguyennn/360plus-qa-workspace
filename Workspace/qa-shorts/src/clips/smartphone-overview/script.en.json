@@ -1,0 +1,233 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "pre": 0.5,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Where did Kelly’s phone last report, and how much battery does it have?"
+        },
+        {
+          "text": "In 360° Plus, open Manage, then Devices."
+        },
+        {
+          "text": "Under Smartphones, select Kelly’s phone and open Overview."
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "title": "Location",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Start with Location, the first card on the left."
+        },
+        {
+          "text": "Read speed, heading, accuracy, and altitude across the top."
+        },
+        {
+          "text": "The phone reported from Demo Park just nine seconds ago."
+        },
+        {
+          "text": "After five minutes without a new location, the time badge turns gray."
+        },
+        {
+          "text": "Check Start or Stop for the live tracking mode."
+        }
+      ]
+    },
+    {
+      "id": "device-health",
+      "title": "Device Health",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Device Health shows a full battery."
+        },
+        {
+          "text": "A lightning bolt means the phone is charging."
+        },
+        {
+          "text": "Kelly’s phone has used eighty gigabytes."
+        },
+        {
+          "text": "That leaves thirty-one point six percent free."
+        },
+        {
+          "text": "Check the model and app version below."
+        },
+        {
+          "text": "Wi-Fi and Cell tell you which network the phone uses."
+        },
+        {
+          "text": "A gray Wi-Fi label alone can’t tell you whether the phone is offline."
+        },
+        {
+          "text": "Static means the phone is still."
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "title": "Permissions",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Can the app use the camera when Photo Library is off?"
+        },
+        {
+          "text": "Look at the right side of Permissions."
+        },
+        {
+          "text": "Camera is on, so the app can use the camera."
+        },
+        {
+          "text": "Access to saved photos is off."
+        },
+        {
+          "text": "Kelly manages these permissions on her phone."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "title": "Access",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Which project manages Kelly’s phone?"
+        },
+        {
+          "text": "In Access, follow the house icon to Demo Project A."
+        },
+        {
+          "text": "A share icon marks another project with access."
+        },
+        {
+          "text": "The three dots show actions available to you for that row."
+        }
+      ]
+    },
+    {
+      "id": "device-map",
+      "title": "Device Map",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Expand Device Map and zoom in on the blue phone."
+        },
+        {
+          "text": "Layers changes the map view."
+        },
+        {
+          "text": "Leave Go Invisible off for this example."
+        },
+        {
+          "text": "Watch the small dot in the upper left."
+        },
+        {
+          "text": "Green means moving, and gray means unresponsive."
+        },
+        {
+          "text": "Here, the red dot means stopped."
+        },
+        {
+          "text": "What would an SOS look like?"
+        },
+        {
+          "text": "Watch the red ring pulse around the phone while the dot stays still."
+        }
+      ]
+    },
+    {
+      "id": "latest-collects",
+      "title": "Latest Collects",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Collapse the map and open Latest Collects."
+        },
+        {
+          "text": "Compare the timestamps to find the recording you need."
+        },
+        {
+          "text": "The waveform and play button identify an audio recording."
+        },
+        {
+          "text": "An SOS label here describes that recording."
+        },
+        {
+          "text": "For the current alert, check the map."
+        }
+      ]
+    },
+    {
+      "id": "device-details",
+      "title": "Device Details",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Open Device Details to check which phone you’re viewing."
+        },
+        {
+          "text": "Match the device name to its fixed asset ID."
+        },
+        {
+          "text": "The marker icon and color match the blue phone on the map."
+        },
+        {
+          "text": "If your workspace requires an asset ID, leaving it blank prevents saving."
+        }
+      ]
+    },
+    {
+      "id": "person-details",
+      "title": "Person Details",
+      "pre": 0.2,
+      "post": 0.4,
+      "cues": [
+        {
+          "text": "Now open Person Details."
+        },
+        {
+          "text": "The portrait and full name identify Kelly, the person linked to this phone."
+        },
+        {
+          "text": "The device has its own name."
+        },
+        {
+          "text": "If Full Name is missing, check your security role."
+        }
+      ]
+    },
+    {
+      "id": "sms-commands",
+      "title": "SMS Commands",
+      "pre": 0.2,
+      "post": 3,
+      "cues": [
+        {
+          "text": "Open SMS Commands to look up Get Position and Get Battery."
+        },
+        {
+          "text": "There’s no need to send a message."
+        },
+        {
+          "text": "Kelly’s last report showed Demo Park and a full battery."
+        }
+      ]
+    }
+  ]
+}
