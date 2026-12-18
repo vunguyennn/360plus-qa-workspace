@@ -30,3 +30,7 @@ Decoded 266-frame movement sample. Render command as v1 with out/so-complete-v2.
 
 Final v2 includes the New York demonstration from frames 2969 to 4060 on a schematic Fifth Avenue by Central Park. Variable imperial speed, nearest cross street and synthetic coordinates follow the marker. At frame 3852 speed reaches zero while reports continue. Render output out/so-ny-v2.mp4. Check with scripts/smartphone-overview-check.py and scripts/smartphone-trace-check.cjs.
 159 spoken cues and 249 captions across 19,298 frames. No boundary fallback. Expanded 29-page Vietnamese guide to be generated with scripts/smartphone-guide.py --video out/so-ny-v2.mp4 after encoding. Original PDF and v1 video preserved.
+
+Delivered Reports/360Plus_Smartphone_Overview_Ava_Wide_Final_v2.{mp4,en.srt,jpg} and Guides/Smartphone_Overview_v2.pdf with verified SHA-256 copies. Local MP4 only. Original files preserved.
+Full decode 19,298 frames, 643.29s, 1080p30 H.264 yuv420p(tv, bt709), AAC stereo 48kHz. -17.3 LUFS, LRA 2.6 LU, peak -1.2 dBFS. 159/159 cues matched at measured 0 ms lag and 249 subtitle intervals matched, no overlap. Visual sample grids and encoded frames reviewed. No subjective listening or uninterrupted playback.
+Guide 29 pages, all 27 section times checked, original 34 distinct source URLs retained. Rebuild using scripts/smartphone-guide.py --video out/so-ny-v2.mp4.

@@ -1,0 +1,161 @@
+0.0|0.4|Smartphone Overview|Tìm đúng điện thoại và đọc màn hình theo hai hàng.|1
+Mở đúng thiết bị|Vào Manage › Devices › Smartphones. Chọn Kelly’s Smartphone rồi mở Overview.
+Bốn thẻ phía trên|Đọc lần lượt Location, Device Health, Permissions và Access để biết vị trí, tình trạng máy, quyền ứng dụng và nơi quản lý.
+Năm khu vực phía dưới|Device Map ở bên trái. Bên phải là Latest Collects, Device Details, Person Details và SMS Commands. Dùng mũi tên để mở hoặc thu gọn từng phần.
+Hãy tìm hai thông tin trước khi xem tiếp. Điện thoại cập nhật vị trí lần cuối ở đâu và còn bao nhiêu pin?
+
+1.0|1.3|Location|Đọc bốn chỉ số rồi đối chiếu với địa chỉ.|2
+Speed và Heading|Speed cho biết tốc độ. Trong ví dụ, 0 kn nghĩa là tốc độ bằng 0. Heading cho biết hướng, ở đây 180° S là hướng nam.
+Accuracy và Altitude|Accuracy cho biết độ chính xác của vị trí, ở đây là 26 ft. Altitude cho biết độ cao, ở đây là 59 ft.
+Địa chỉ và tọa độ|Đối chiếu địa chỉ với vĩ độ, kinh độ và mã lưới. Demo Park là địa điểm minh họa. Kiểm tra thời gian cập nhật trước khi dùng vị trí này.
+Hướng 180° S vẫn có thể xuất hiện khi tốc độ là 0. Hãy đọc riêng tốc độ, hướng và trạng thái chuyển động.
+
+1.4|1.7|Đơn vị tốc độ và khoảng cách|Workspace Administrator chọn hai nhóm đơn vị độc lập cho workspace.|2
+Speed|Metric hiển thị km/h. Imperial hiển thị mph. Knots hiển thị kn, tức số hải lý mỗi giờ.
+Distance|Chọn Metric để hiển thị mét hoặc kilômét. Chọn Imperial để hiển thị feet hoặc dặm. Không có lựa chọn Knots trong nhóm khoảng cách.
+Ví dụ đổi khoảng cách|Giữ Speed ở Knots và đổi Distance từ Imperial sang Metric. Accuracy đổi từ 26 ft sang khoảng 8 m, Altitude từ 59 ft sang khoảng 18 m. Speed vẫn là 0 kn.
+Nếu hai workspace hiển thị đơn vị khác nhau, hãy kiểm tra cả Speed và Distance trong cấu hình của từng workspace.
+
+2.0|2.5|Live Tracking và thời gian cập nhật|Đọc thời gian, màu của nhãn và trạng thái theo dõi cùng nhau.|17
+Khi đang theo dõi|Nhãn 0m 9s cho biết vị trí gần nhất được báo cách đây 9 giây. Khi đang theo dõi và có vị trí mới, nhãn có thể màu xanh.
+Khi tắt Live Tracking|Chọn Stop. Nhãn thời gian chuyển xám ngay cả khi vị trí vừa cập nhật cách đây 2 giây. Nút Start cho phép bật lại theo dõi.
+Khi không có vị trí mới|Sau 5 phút không nhận vị trí mới, nhãn cũng chuyển xám. Bật lại Live Tracking chưa làm mới vị trí cho đến khi có báo cáo tiếp theo.
+Ví dụ trên có nhãn xám 0m 2s vì Live Tracking đã tắt. Chữ Stopped màu đỏ bên cạnh mô tả chuyển động của máy.
+
+2.7|2.7,2.14|Location và Device Map cùng cập nhật|Theo dõi điện thoại đi dọc Fifth Avenue bên cạnh Central Park, New York, Hoa Kỳ.|2
+Một hành trình, hai cách đọc|Bên trái là Location, bên phải là Device Map. Biểu tượng di chuyển từ E 63rd St đến E 60th St. Đọc tên đường cắt ngang gần nhất và tọa độ cùng lúc với vị trí trên bản đồ.
+Khi điện thoại di chuyển|Tốc độ thay đổi theo hành trình. Hướng di chuyển là 209° về phía nam tây nam. Khi có báo cáo mới, thời gian từ lần cập nhật gần nhất trở về 0 giây.
+Khi đến E 60th St|Tốc độ về 0 mph. Chấm chuyển đỏ và trạng thái thành Stopped. Live Tracking vẫn bật nên máy tiếp tục báo vị trí dù biểu tượng đứng yên.
+Địa danh ở New York, còn tọa độ, tốc độ, lộ trình và nhịp cập nhật là dữ liệu mô phỏng. Ví dụ dùng đơn vị Imperial cho tốc độ.
+
+3.0|3.4|Device Health|Kiểm tra đúng thiết bị trước khi đọc các chỉ báo.|3
+Pin và bộ nhớ|Hàng trên cho biết phần trăm pin và dung lượng lưu trữ. Phân biệt lượng đã dùng với tỷ lệ còn trống.
+Nhận diện điện thoại|Device Model là iPhone 16 Pro. Manufacturer là Apple. OS Version ghi phiên bản hệ điều hành đang chạy trên máy.
+Phiên bản ứng dụng|App Version là 5.0.99 trên iOS trong ví dụ. Bên dưới, Wi-Fi cho biết kết nối và Static cho biết trạng thái hoạt động.
+Khi hỗ trợ người dùng, hãy ghi riêng Device Model, OS Version và App Version để tránh nhầm phiên bản ứng dụng với hệ điều hành.
+
+4.0|4.1,4.2,4.3,4.4,4.5|Activity State|Ghép từng biểu tượng với hoạt động tương ứng của Kelly.|13
+Năm trạng thái|Vehicle là đi xe cơ giới. Walking là đi bộ. Running là chạy. Static là đứng yên. Bicycling là đạp xe.
+Khoảng lấy vị trí|Trong Config, Activity Based điều chỉnh thời gian giữa hai lần lấy vị trí theo hoạt động. Giá trị giây hoặc phút cho biết chu kỳ lấy vị trí.
+Nếu thiếu nhãn|Kiểm tra hỗ trợ của ứng dụng và cấu hình Activity Based. Bản trước 4.0 có thể ẩn Activity State. Thiếu nhãn chưa đủ để kết luận máy đang đứng yên.
+Static nằm trong Device Health. Stopped nằm trong Location. Hai trạng thái có thể xuất hiện cùng lúc và không có bảng quy đổi tốc độ cho năm hoạt động.
+
+5.0|5.2|Mức pin và trạng thái sạc|Đọc phần trăm pin và kiểm tra biểu tượng tia sét.|14
+Mức pin hiện tại|Trong ví dụ, pin còn 100%. Đọc số phần trăm trên điện thoại thay vì suy đoán từ màu của biểu tượng.
+Máy đang sạc|Tia sét xuất hiện trong biểu tượng pin khi máy báo đang sạc. Di chuột lên biểu tượng để xem Charging.
+Khi thiếu dữ liệu|Biểu tượng thường có thể xuất hiện khi máy không sạc hoặc không báo trạng thái sạc. Nếu mức pin để trống, ứng dụng chưa nhận được giá trị.
+Mức pin 0% là một số đo. Ô trống là thiếu dữ liệu. Không áp dụng các mốc màu của Tracking Device cho Smartphone.
+
+6.0|6.3|Dung lượng còn trống|Tính phần còn trống từ dòng Used và kiểm tra màu biểu tượng.|15
+Đọc dòng Used|Điện thoại đã dùng 80 GB trên tổng 116,9 GB. Lấy 116,9 trừ 80 được 36,9 GB còn trống.
+Hiểu tỷ lệ phần trăm|36,9 GB chia cho 116,9 GB, làm tròn một chữ số thập phân, được 31,6%. Đây là phần còn trống.
+Mốc màu theo phần còn trống|Trên 20% là xanh lá. Từ 11% đến 20% là vàng. Từ 10% trở xuống là đỏ, bao gồm đúng 10%.
+Ví dụ 31,6% có biểu tượng xanh. Tài liệu chưa xác định quy tắc làm tròn cho khoảng lớn hơn 10% và nhỏ hơn 11%.
+
+7.0|7.5|Wi-Fi và Cell|Đọc loại mạng trước, sau đó mới đọc cường độ tín hiệu.|16
+Kết nối|Wi-Fi là kết nối Wi-Fi. Cell là mạng di động. Cả 4G và 5G đều có thể hiển thị Cell.
+Thang tín hiệu|Cả hai loại mạng dùng chung thang màu. Mức 4 và 3 là xanh lá, mức 2 là vàng, mức 1 và 0 là đỏ.
+Nhãn xám|Khi thiếu dữ liệu về cường độ, giao diện có thể chỉ hiện chữ Wi-Fi màu xám. Hãy kiểm tra thêm kết nối thực tế của điện thoại.
+Không thể phân biệt 4G với 5G chỉ từ nhãn Cell. Nhãn Wi-Fi xám cũng chưa đủ để kết luận máy mất mạng.
+
+8.0|8.5|Permissions|Đọc sáu quyền của ứng dụng trên iPhone từ trái sang phải.|4
+Activity, Camera và Location|Activity cho phép nhận biết hoạt động. Camera cấp quyền dùng camera. Location cấp quyền truy cập vị trí.
+Mic, Notifications và Photo Library|Mic cho phép dùng micrô. Notifications dành cho thông báo. Photo Library cho phép truy cập thư viện ảnh.
+Đọc On và Off|Năm quyền đầu đang bật. Photo Library đang tắt. Trên Android có thể có thêm Accessibility và Display over other apps.
+Ứng dụng có thể được phép dùng camera trong khi quyền đọc ảnh trong thư viện đang tắt. Hai quyền được quản lý riêng.
+
+8.8|8.10|Tắt quyền trên điện thoại|Theo dõi một thay đổi từ Settings đến Overview.|4
+1. Mở Settings|Trên điện thoại của Kelly, mở Settings và tìm ứng dụng 360° Plus trong phần cài đặt ứng dụng. Tên mục có thể khác theo hệ điều hành.
+2. Tắt Camera|Chuyển Camera từ On sang Off. Trong ví dụ này, Mic và Location giữ nguyên. Không cần thay đổi Photo Library.
+3. Đọc lại Permissions|Khi thiết bị báo trạng thái mới, dòng Camera trên Overview hiển thị Off. Kiểm tra đúng thiết bị nếu trạng thái chưa cập nhật.
+Người dùng cấp hoặc thu hồi quyền trên điện thoại. Thẻ Permissions trong Overview hiển thị trạng thái ứng dụng báo về.
+
+9.0|9.3|Access|Xác định nơi quản lý chính và nơi được chia sẻ.|5
+Biểu tượng ngôi nhà|Dòng có hình ngôi nhà là Project hoặc Subsite quản lý chính. Trong ví dụ, đó là Demo Project A.
+Biểu tượng chia sẻ|Demo Project B là nơi được chia sẻ quyền truy cập. Nếu chưa chia sẻ, thẻ có thể chỉ có dòng quản lý chính.
+Menu theo dòng|Dấu ba chấm ở cuối mỗi dòng mở các thao tác mà tài khoản được phép thực hiện. Chọn đúng dòng trước khi xem menu.
+Khi chỉ xem Overview, hãy dừng ở menu. Move có thể thay đổi nơi quản lý thiết bị.
+
+10.0|10.1|Device Map|Đối chiếu điểm trên bản đồ với thẻ Location.|6
+Mở bản đồ|Chọn mũi tên trên tiêu đề Device Map. Tìm biểu tượng điện thoại màu xanh dương ở Demo Park và so sánh với vị trí vừa đọc.
+Điều chỉnh góc nhìn|Dùng dấu cộng và trừ để phóng to hoặc thu nhỏ. Dùng toàn màn hình khi cần xem khu vực lớn hơn. Layers đổi lớp bản đồ.
+Thanh công cụ|Biểu tượng liên kết dành cho Share Live Link. Playback mở lịch sử vị trí. Street View hiển thị cảnh đường phố nếu khu vực đó có dữ liệu.
+Màu nền xanh dương thuộc biểu tượng thiết bị. Chấm nhỏ ở góc và quầng quanh biểu tượng truyền đạt hai thông tin khác nhau.
+
+10.5|10.6|Playback|Xem lại lịch sử vị trí của đúng điện thoại đang chọn.|6
+Mở Playback|Trong thanh công cụ của Device Map, chọn Playback để xem lại những vị trí thiết bị đã báo trước đó.
+Theo dõi theo thời gian|Trong ví dụ, đường đi nối các điểm lúc 9:00, 9:05, 9:10 và 9:15. Theo dõi thứ tự các điểm để biết thiết bị đã đi qua đâu.
+Kiểm tra vị trí gần nhất|Quay lại Location và đọc thời gian cập nhật nếu cần biết vị trí gần nhất. Một điểm cũ trong Playback chỉ cho biết vị trí tại thời điểm đó.
+Bốn mốc giờ trong hình là dữ liệu mẫu. Chu kỳ cập nhật của thiết bị còn phụ thuộc vào cấu hình.
+
+10.8|10.9,10.10|Go Invisible|Quan sát cùng một vùng trên bản đồ trước và sau khi đổi công tắc.|6
+Bật Go Invisible|Công tắc chuyển sang màu cam. Biểu tượng của điện thoại biến mất khỏi bản đồ, nhưng nền bản đồ và địa danh vẫn còn.
+Tắt Go Invisible|Biểu tượng điện thoại xuất hiện trở lại. Đối chiếu cùng khu vực Demo Park trong hai khung để thấy rõ sự thay đổi.
+Phân biệt với Live Tracking|Go Invisible điều khiển việc hiển thị biểu tượng. Để kiểm tra theo dõi vị trí, xem trạng thái Live Tracking và nhãn thời gian.
+Khi không thấy biểu tượng thiết bị, hãy kiểm tra Go Invisible trước khi kết luận điện thoại không còn gửi vị trí.
+
+10.11|10.13,10.14|Display Attributes|Chọn khoảng thời gian để xem các vị trí đã ghi trên bản đồ.|6
+Mở bảng tùy chọn|Chọn biểu tượng thanh trượt cạnh Go Invisible. Trong ví dụ, Breadcrumbs và Tails đều bật. Attributes Duration đang là Current Location.
+Chọn 10 Minutes|Mở Attributes Duration rồi chọn 10 Minutes. Khi đã có dữ liệu trong khoảng này, bản đồ hiển thị các vị trí trước đó và đường nối.
+Đóng rồi mở lại|Chọn lại biểu tượng thanh trượt để mở rộng vùng bản đồ. Mở bảng lần nữa để đối chiếu các tùy chọn đang dùng.
+10 Minutes là khoảng thời gian hiển thị được chọn trong ví dụ. Đây không phải chu kỳ lấy vị trí trong Activity Based.
+
+10.16|10.16,10.18|Breadcrumbs và Tails|Tắt từng tùy chọn để phân biệt mũi tên với đường nối.|6
+Breadcrumbs|Mũi tên đánh dấu các vị trí theo hướng di chuyển. Khi tắt Breadcrumbs và giữ Tails bật, các mũi tên biến mất, đường xanh vẫn còn.
+Tails|Bật lại Breadcrumbs rồi tắt Tails. Đường nối biến mất, còn các mũi tên và biểu tượng điện thoại vẫn hiện.
+Đọc cả hai cùng lúc|Bật cả hai để thấy mũi tên và đường nối trong cùng khoảng thời gian. Ví dụ sử dụng 10 Minutes và có nhiều vị trí đã báo.
+Display Attributes thay đổi lớp thông tin trên bản đồ. Dùng Playback khi cần xem lại lịch sử vị trí theo thời gian.
+
+11.0|11.5|Motion Status|Nhìn chấm ở góc trên bên trái biểu tượng điện thoại.|18
+Moving và Stopped|Chấm xanh lá cho biết thiết bị đang di chuyển. Chấm đỏ cho biết thiết bị đang dừng. Màu nền của điện thoại là màu nhận diện.
+Unresponsive|Với thiết bị hỗ trợ motion, chấm xám có thể xuất hiện sau khoảng 5–6 phút kể từ lần cập nhật thiết bị cuối cùng.
+Thiếu dữ liệu motion|Khi không có giá trị motion, cả chấm và nhãn chuyển động đều bị ẩn. Biểu tượng điện thoại vẫn có thể hiện trên bản đồ.
+Chấm xám mô tả tình trạng cập nhật của thiết bị. Nhãn thời gian xám trong Location có quy tắc riêng.
+
+12.0|12.1,12.2|Nhận biết SOS|Giữ nguyên vị trí và quan sát viền ngoài của biểu tượng.|19
+Khi thiết bị dừng|Ở khung đầu, chấm đỏ nằm ở góc trên bên trái. Chấm này cho biết Stopped.
+Khi SOS đang hoạt động|Quầng đỏ sáng rồi mờ quanh biểu tượng điện thoại. Chấm đỏ nhỏ có thể giữ nguyên trong lúc quầng nhấp nháy.
+Đọc độc lập|Trong ví dụ, thiết bị vừa dừng vừa có SOS. Kiểm tra quầng trên bản đồ để phân biệt với nhãn SOS của một bản ghi cũ.
+Hãy xem chuyển động trong video để nhận ra nhịp sáng và mờ. Không kết luận có SOS chỉ từ màu đỏ của chấm.
+
+13.0|13.2,13.3|Latest Collects · Live|Chỉ một ô có nhãn Live tại mỗi thời điểm.|7
+Mở Latest Collects|Mở dòng đầu ở cột bên phải. Mỗi ô đại diện cho một nội dung. Tìm nhãn Live màu đỏ ở góc trên bên trái.
+Ví dụ 1 · Live Audio|Ô audio có sóng âm và nhãn Live. Video bên cạnh là bản đã lưu, có nút phát. Hai ô còn lại là ảnh.
+Ví dụ 2 · Live Video|Ở thời điểm khác, nhãn Live nằm trên ô video có hình chuyển động. Audio bên cạnh đã lưu và không có nhãn Live.
+Hai khung là hai thời điểm khác nhau. Mỗi lần chỉ có một collect Live, dù đó là audio hay video.
+
+13.4|13.5|Ảnh và video thông thường|Dùng hình thu nhỏ, nút phát và thời gian để nhận diện nội dung.|7
+Ảnh PNG và JPEG|Hai ảnh phong cảnh ở hàng dưới là ảnh thông thường. Cả hai đều không có nhãn SOS và không cần nút phát.
+Video đã lưu|Ô có hình con thuyền và nút Play là video đã lưu. Ô này có thời gian ghi, không có nhãn Live hoặc SOS.
+Audio đã lưu|Ô có sóng âm và nút Play là bản ghi âm. So sánh thời gian trong từng ô để tìm nội dung cần xem.
+Các hình phong cảnh được vẽ riêng cho bài học. Chữ PNG và JPEG trong hình minh họa giúp phân biệt định dạng tệp.
+
+13.6|13.9|Bản ghi SOS và audio thường|So sánh hai bản ghi có cùng loại nội dung nhưng khác nhãn.|7
+Chọn đúng thời gian|Hai bản ghi cùng buổi tối. Bản lúc 10:33 PM mới hơn bản lúc 10:31 PM hai phút. Cả hai đều có sóng âm và nút phát.
+Chỉ ô bên trái có SOS|Nhãn SOS thuộc bản ghi lúc 10:33 PM. Bản ghi âm thông thường ở bên phải không có nhãn SOS. Kiểm tra quầng trên bản đồ nếu cần biết SOS hiện tại.
+Mở hoặc thu gọn|Chỉ phát nội dung được phép nghe. Nếu chưa có bản ghi, panel có thể hiện thông báo trống. Thu gọn để chuyển đến Device Details.
+Live cho biết nội dung đang truyền trực tiếp. SOS gắn với bản ghi tương ứng. Một bản ghi cũ có nhãn SOS không xác nhận đang có SOS.
+
+14.0|14.4|Device Details|Đối chiếu thiết bị và kiểm tra các trường bắt buộc trước khi lưu.|8
+Nhận diện thiết bị|Đối chiếu Device Name với Fixed Asset ID trong danh sách tài sản. Ví dụ dùng Kelly’s Smartphone và DEMO-014. Marker Icon và Marker Color giúp nhận ra máy trên bản đồ.
+Khi Save bị khóa|Nếu workspace yêu cầu Fixed Asset ID, để trống trường này sẽ hiện “Fixed Asset ID is required.” và khóa Save. Kiểm tra cả những trường bắt buộc khác.
+Kết thúc thao tác|Save ghi thay đổi hợp lệ. Cancel bỏ phần đã sửa. Nếu chỉ xem thông tin, thu gọn panel mà không chỉnh dữ liệu.
+Một trường bắt buộc bị bỏ trống có thể chặn lưu ngay cả khi bạn chỉ muốn sửa một trường khác.
+
+15.0|15.1|Person Details|Phân biệt người gắn với điện thoại và tên thiết bị.|9
+Full Name|Ảnh đại diện và Full Name cho biết người gắn với thiết bị là Kelly. Tên thiết bị trong Device Details là Kelly’s Smartphone.
+Ảnh đại diện|Choose Image chọn ảnh. Clear loại ảnh khỏi biểu mẫu. Nếu có quyền sửa, dùng Save để lưu hoặc Cancel để bỏ thay đổi.
+Quyền truy cập|Security Roles có thể giới hạn khả năng xem và sửa Full Name. Nếu không thấy trường này, kiểm tra quyền tài khoản.
+Khi tra cứu hồ sơ, hãy xác định xem bạn cần tên thiết bị hay tên người sử dụng.
+
+16.0|16.3|SMS Commands|Tra cứu các lệnh hỗ trợ cho thiết bị đang mở.|10
+Xác nhận thiết bị|Mở SMS Commands. Nếu có thông tin đích, đối chiếu thiết bị và số nhận trước khi đọc danh sách. Số và mã lệnh không xuất hiện trong ví dụ.
+Đọc theo mục đích|Live Link liên quan đến liên kết trực tiếp. Help cung cấp trợ giúp. Get Position yêu cầu vị trí. Get Battery yêu cầu mức pin.
+Kết thúc|Danh sách có thể khác theo sản phẩm. Bài học chỉ tra cứu, không nhập mã hoặc gửi SMS. Thu gọn để trở về bốn dòng tiêu đề bên phải.
+Xem đúng danh sách lệnh của thiết bị hiện tại. Không dùng danh sách của một sản phẩm khác để suy ra lệnh hỗ trợ.
+
+17.0|17.2|Ôn tập|Điện thoại ở đâu, còn bao nhiêu pin và có SOS hay không?|11
+Đọc lại vị trí|Trong ví dụ mở đầu, vị trí gần nhất là Demo Park, báo về cách đây 9 giây. Nhãn xanh cho biết báo cáo còn mới trong tình huống này.
+Kiểm tra pin và chuyển động|Device Health cho thấy pin còn 100%. Chấm đỏ trên bản đồ cho biết điện thoại đang dừng.
+Kiểm tra SOS|Quan sát quầng đỏ nhấp nháy trên bản đồ. Chấm đỏ hoặc nhãn SOS trên một bản ghi trước đây chưa đủ để kết luận đang có SOS.
+Tự kiểm tra thêm. Khi tắt Live Tracking, nhãn thời gian chuyển xám. Khi bật Go Invisible, biểu tượng điện thoại bị ẩn trên bản đồ.
