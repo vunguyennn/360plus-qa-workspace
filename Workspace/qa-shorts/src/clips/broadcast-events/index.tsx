@@ -9,6 +9,7 @@ import { VoiceTrack, type Sfx } from '../../kit/VoiceTrack';
 import { FPS, hookGrad, theme } from '../../theme';
 import timing from './timing.json';
 import {Walk,taps} from './ui';
+import {Person} from './Guide';
 import {Ico,Logo,type IconName} from '../device-move-v6/ui';
 const LW = 1920, LH = 1080, PRE = 8;
 const SC = timing.scenes;
@@ -68,7 +69,7 @@ const Intro: React.FC<{ f: number }> = ({ f }) => {
           <div key={n.label} style={{ position: 'absolute', left: n.x - 220, top: 380 + (1 - e) * 40 + Math.sin(f / 36 + i) * 6, width: 440, opacity: e, transform: `scale(${0.94 + 0.06 * e})` }}>
             <Card style={{ padding: '30px 24px 28px', textAlign: 'center' }}>
               <div style={{ display: 'flex', justifyContent: 'center', height: 182, alignItems: 'center' }}>
-               <IconBox size={144} tone={i===2?'ok':'grad'}><Ico n={['bell','device','tri'][i]} s={82} c={i===2?theme.ok:'white'}/></IconBox>
+               {i<2?<Person kelly={i===1} f={f} beat={f-n.at}/>:<div style={{transform:`scale(${1+0.06*Math.sin(f/6)})`}}><IconBox size={144} tone="warn"><Ico n="tri" s={82} c="#d64b31"/></IconBox></div>}
               </div>
               <Txt size={37} weight={800} style={{ marginTop: 16 }}>{n.label}</Txt>
               <Txt size={26} weight={500} color={theme.sub} style={{ marginTop: 4 }}>{n.sub}</Txt>

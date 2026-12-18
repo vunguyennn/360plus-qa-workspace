@@ -42,7 +42,7 @@ Learn how to send a drill notice, find a request for help, and follow up with th
 - Flow ID `broadcast-events` · planned composition `flow-broadcast-events`. The nine rail labels are chapter markers, separate from the product wizard.
 - Source numbers refer to the 18 December 2026 attachment order. #1 supplies the branch map. #6 is unrelated and excluded. Recreate #2–5 and #7–34 with React/SVG and fictional data. No screenshot pixels, contact details, private links, or inbox chrome.
 - Use Device Move v6 with the centered 44 px add button and PlusLogo at 24/64 px. Cream Backdrop, UI left, up to two new fixed-height notes on the right. Highlight one word at a time in a single 48 px caption line. Keep the same screen position through related shots.
-- Use diagrams for outline-only steps. Exact unpictured controls marked **?** include the schedule confirmation button, assistance audience option, questionnaire editor and Settings forms. Do not invent their layout or button text. Use the supplied action descriptions as narration.
+- Five additional references supplied after approval show the five-step wizard, empty question list and three New Question variants. Use diagrams for unpictured controls such as the exact condition picker, schedule confirmation, assistance audience option and Settings forms.
 - Each cue advances the action or moves focus to its named field, choice or result. Keep a single pointer. Anchor animations to the spoken words after synthesis. Use one VoiceTrack with ducked music, clicks and success accents.
 - Cue times below are the original planning estimates. Use [measured timing](../src/clips/broadcast-events/timing.json) for editing and the [Ava script](../src/clips/broadcast-events/script.en.json) for narration.
 
@@ -119,7 +119,7 @@ Scan Activity & Push Notification, Email and SMS. Dim Next with all off, restore
 
 **step · Sender · Outline + 23–25**
 
-Branch diagram only. Add Question → Single Selection → “Do you need help?” → Yes / No. Switch Required on and show Always Visible. Add Short Text “Where are you?” and optional Multi Selection “How can we reach you?” with Email and SMS.
+Show Questionnaire as step 2 of 5. Start at Search by Question and No questions. Select Add question to open New Question. Show Question, Helper Text and Answer Type. Use Single Selection for “Do you need help?” and Add option for Yes and No. Switch Required on. Keep Display Rule disabled for the first question. Show Short Text for “Where are you?” without Answer Options. Show Multi-Select for “How can we reach you?” with Email and SMS. Return to the list.
 
 - 01:36  For a questionnaire, start with a single selection question.
 - 01:39  Ask if the recipient needs help and offer Yes and No.

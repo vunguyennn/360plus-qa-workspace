@@ -4,6 +4,7 @@ import {C,Ico,Logo,roboto} from '../device-move-v6/ui';
 import {snap} from '../../anim';
 import {Pointer} from '../../kit/Pointer';
 import {Note} from './index';
+import {Guide} from './Guide';
 
 const SC=timing.scenes;
 const notes=[
@@ -13,7 +14,7 @@ const notes=[
 'gear|Settings|Templates › Broadcasts;note|Drill check-in|Reusable details;check|Set as default|Optional',
 'plus|New event|Start with +;pencil|North Wing drill|Ask for a check-in;file|Drill.pdf|Attach instructions',
 'bell|Delivery|At least one channel;chat|Quick check-in|Standard Response;note|Custom questions|One extra step',
-'help|Single selection|Yes or No;pin|Short text|Ask for a location;grid|Multi selection|One or more answers',
+'plus|Add question|Questionnaire · Step 2;help|Single Selection|Yes or No;pin|Short Text|Ask for a location;grid|Multi-Select|One or more answers',
 'rules|Display rule|Use an earlier answer;check|Show location|Only when Yes;note|Check order|Keep Q1 first',
 'gear|Settings|Customize;members|North Wing team|Seven recipients;check|Active list|Ready to reuse',
 'members|Add recipients|People and devices;globe|Workspace scope|Check both options;check|Recipient List|North Wing team',
@@ -35,7 +36,9 @@ type Tap=[number,number,number,number];
 const clicks:Record<number,Tap[]>={
 1:[[0,1,55,245],[0,5,210,143],[2,6,908,99]],2:[[1,1,1090,98],[2,2,400,345],[3,2,987,99]],
 4:[[0,5,1110,253],[1,2,605,186],[3,1,132,487],[4,3,245,558]],
-5:[[1,7,891,387],[2,5,1090,586],[3,1,905,452]],
+5:[[1,7,891,387],[3,1,905,450],[3,8,1090,586]],
+6:[[0,3,590,447],[0,8,886,281],[1,7,370,483],[2,3,286,344],[2,6,857,570],[3,0,1103,170],[4,3,370,483],[4,9,854,572]],
+7:[[1,2,287,450],[4,12,1090,585]],
 9:[[3,7,340,430],[4,5,1088,585]],10:[[3,3,974,586],[4,7,1090,586]],
 11:[[0,2,636,584],[1,4,76,310],[4,5,76,197],[4,9,1030,584]],
 12:[[1,6,422,183]],13:[[1,4,555,463]],14:[[0,4,725,505],[2,2,233,389],[3,2,860,558]],
@@ -111,7 +114,7 @@ const options=[['Date range','Today','Week','Month','All','Custom Date Range'],[
 box(786,129,363,options.length*60+24,options.map((o,k)=><div key={o} style={{padding:'12px 18px',fontWeight:k?500:700,color:k?ink:blue,background:k&&k===1+Math.floor(Math.max(age,0)/22)%(options.length-1)?C.sel:white,borderRadius:10}}>{o}</div>),{...panel,display:'block',padding:10,boxShadow:'0 16px 44px #1234'});
 }
 }else if(i===4||i===5){
-const custom=i===5&&q===3;
+const custom=i===5&&q===3&&after(3,1);
 wizard(0,custom);delivery(custom?'Questionnaire':'Standard Response',i!==5||q>0||age>35);
 const ready=i===5;
 field(36,145,702,'Broadcast Template',ready||after(1,2)?'Drill check-in':'No Template Selected',i===4&&q===1,true);
@@ -123,10 +126,67 @@ txt(255,483,240,ready||after(4,2)?'Test / Drill  ▾':'Category *',22,ink,true);
 txt(510,483,202,ready||after(4,4)?'Normal  ▾':'Priority *',22,ink,true);
 if(i===4&&q===4&&age<55)box(470,253,251,224,['Critical','High','Normal','Low'].map(v=><div key={v} style={{padding:11,background:v==='Normal'?C.sel:white}}>{v}</div>),{...panel,padding:10,display:'block',boxShadow:'0 10px 30px #1233'});
 if(i===5&&q===1)box(796,298,332,184,['None','Standard Response','Questionnaire'].map((v,j)=><div key={j} style={{padding:12,background:j===1?C.sel:white}}>{v}</div>),{...panel,padding:8,display:'block',boxShadow:'0 10px 30px #1233'});
-}else if([3,6,7,8].includes(i)){
+}else if(i===6||(i===7&&(q<2||q===4))){
+const rule=i===7;
+const short=rule||q===3;
+const multi=!rule&&q===4;
+const empty=!rule&&f<t(2,6);
+const showEditor=rule?q<2:(f>t(0,3)&&f<t(2,6))||(f>t(3)&&f<t(4,9));
+wizard(1,true);
+box(34,132,1112,392,null,panel);
+box(36,133,1107,75,<>{icon('search',muted)} Search by Question</>,{borderBottom:line,paddingLeft:23,color:muted,fontSize:22});
+box(1081,148,44,44,icon('plus',white,24),{display:'grid',placeItems:'center',borderRadius:24,background:blue});
+if(empty){
+  box(390,254,400,63,icon('note',muted,54),{justifyContent:'center'});
+  box(340,319,500,45,'No questions',{justifyContent:'center',fontWeight:700});
+  box(258,369,664,40,'Get started by adding the first question.',{justifyContent:'center',color:muted,fontSize:21});
+  box(473,424,234,48,<>{icon('plus')} Add question</>,{...panel,color:blue,justifyContent:'center',fontSize:22},!showEditor);
+  btn(1032,560,116,'Next',false);
+}else{
+  const count=rule||f>=t(4,9)?3:multi?2:1;
+  [question,'Where are you?','How can we reach you?'].slice(0,count).forEach((s,k)=>{
+    box(57,221+87*k,1057,80,<>{icon('more',muted)} <b>{k+1}</b> {s}<div style={{flex:1}}/>{badge(['Single Selection','Short Text','Multi-Select'][k],muted)}</>,{borderBottom:line});
+  });
+}
+if(showEditor){
+  const required=!rule&&q===2&&after(2,3);
+  const enabled=rule&&q===1&&after(1,2);
+  const y=short&&!enabled?66:0;
+  const value=rule?'Where are you?':short?type('Where are you?',3,1,25):multi?type('How can we reach you?',4,0,29):type(question,1,0,34);
+  const choices=multi?['Email','SMS']:['Yes','No'];
+  const a=multi?after(4,4):!short&&after(1,8);
+  const b=multi?after(4,7):!short&&after(1,10);
+  box(0,0,1180,640,null,{background:'#10182663'});
+  box(216,13+y,748,612-y*2,null,{background:white,borderRadius:18,boxShadow:'0 18px 54px #0d19333b'});
+  txt(248,25+y,640,'New Question',27,ink,true);
+  field(249,85+y,682,'Question *',value,!rule&&q===1&&age<42,false,56);
+  field(249,164+y,682,'Helper Text','',false,false,51);
+  txt(255,212+y,664,'Additional guidance to help answer the question.',17,muted);
+  field(249,259+y,682,'Answer Type *',short?'Short Text':multi?'Multi-Select':after(0,6)?'Single Selection':'Short Text',!rule&&q!==1&&q!==2,true,55);
+  ['Required','Display Rule'].forEach((v,k)=>{
+    const on=k?enabled:required;
+    const inactive=k&&empty;
+    box(256,326+y+43*k,330,38,<><div style={{width:48,height:20,borderRadius:20,background:on?'#99b4ff':'#dadde4'}}>
+      <div style={{width:26,height:26,borderRadius:20,background:on?blue:muted,transform:'translate('+(on?23:0)+'px,-3px)',color:white,textAlign:'center',fontSize:19}}>{on?'✓':'−'}</div>
+    </div>{v}</>,{fontSize:21,opacity:inactive?.43:1,color:on?blue:ink,fontWeight:on?700:400});
+  });
+  if(!short&&after(0,6)){
+    box(248,416,684,115,null,panel);
+    txt(265,419,600,'Answer Options',21,ink,true);
+    box(265,466,178,46,<>{icon('plus',blue,23)}Add option</>,{...panel,justifyContent:'center',fontSize:20,color:blue});
+    if(a)box(462,465,194,47,choices[0],{...panel,justifyContent:'center',background:soft});
+    if(b)box(674,465,224,47,choices[1],{...panel,justifyContent:'center',background:soft});
+  }
+  if(enabled){
+    txt(256,424,660,'Conditionally Visible',23,blue,true);
+    if(after(1,8))box(255,475,669,54,<>{icon('rules')} Q1   ·   {question}</>,{...panel,paddingLeft:18,background:soft});
+  }
+  txt(612,553-y,104,'Cancel',21);
+  btn(730,548-y,201,'Add Question',!!value&&(short||b));
+}
+}else if([3,7,8].includes(i)){
 const steps:Record<number,string[][]>={
 3:[['gear','Settings','Templates   ›   Broadcasts'],['pencil','Drill check-in','North Wing team'],['note','Broadcast details','Title, message and response mode'],['help','Questionnaire','Include questions if needed'],['members','Recipients and delivery','North Wing team   ·   Push, email, SMS'],['check','Set as default','Saved template   ·   Optional']],
-6:[['plus','Add Question','Single Selection'],['help',question,'○  Yes          ○  No'],['check','Required','Always Visible'],['pin','Where are you?','Short Text'],['grid','How can we reach you?','Multi Selection     □ Email     □ SMS']],
 7:[['pin','Where are you?','Short Text   ·   Display Rule'],['rules','Conditionally Visible','Q1   ·   Single Selection'],['check','Q1   is equal to   Yes',age>39?'Yes    →    Show location':'No    →    Hide location'],['grid','Drag to reorder','Move contact options   ·   Remove extras'],['note','Check dependencies','Q1 comes before the location question']],
 8:[['gear','Settings','Customize   ›   Recipient Lists'],['members',team,'Kelly and six teammates   ·   Save'],['check','Manage list',age<32?'Edit members':age<70?'Deactivate list':'Activate list   →   Ready to use']]
 };
@@ -201,9 +261,15 @@ if(isQ){
 const yes=q>1||q===1&&after(1,6);
 txt(164,153,808,<>{question} {badge(q?'✓ Required':'Required',q?green:red)}</>,23,ink,true);
 box(174,202,800,50,<>{radio(yes)} Yes <span style={{width:113}}/>{radio(q===1&&!yes)} No</>);
-if(yes)field(165,276,849,'Where are you?',type(place,2),q===2);
-txt(168,359,800,'How can we reach you?',22,muted);
-txt(168,397,800,after(2,6)?'☑  Email            ☑  SMS':'□  Email            □  SMS',23,blue,true);
+const reveal=snap(f-t(1,6),16);
+if(yes){
+  const start=stage.length;
+  field(165,276,849,'Where are you?',type(place,2),q===2);
+  const fieldNode=stage.splice(start);
+  stage.push(<div key={start} style={{position:'absolute',inset:0,opacity:reveal,transform:`translateY(${(reveal-1)*18}px)`}}>{fieldNode}</div>);
+}
+txt(168,268+91*reveal,800,'How can we reach you?',22,muted);
+txt(168,306+91*reveal,800,after(2,6)?'☑  Email            ☑  SMS':'□  Email            □  SMS',23,blue,true);
 field(166,454,846,'Additional Comments (Optional)',type('I’m near the doors.',4),q===4,false,58);
 }else{
 txt(161,165,866,loop?'Meet the coordinator at the east entrance.':none?'Please read the drill instructions before the exercise.':'Please confirm you received this drill notice.',25);
@@ -272,11 +338,13 @@ const ns=notes[i].split(';');
 return <>
 <div style={{position:'absolute',left:96,top:232,width:1180,height:640,fontFamily:roboto,color:ink,background:white,borderRadius:24,overflow:'hidden',boxShadow:'0 18px 50px #27385a26',border:'1px solid #dde3ed'}}>{stage}</div>
 {ns.map((n,k)=>{
-const [ic,title,sub]=n.split('|'),c=Math.round(k*(sc.cues.length-1)/ns.length),at=t(c);
-return <Note key={k} icon={ic} title={title} sub={sub} y={285+k*160} at={at} f={f} tone={ic==='check'?'ok':ic==='tri'?'warn':'grad'} hot={q===c?progress*(1-snap(age-22,12)):0}/>;
+const [ic,title,sub]=n.split('|'),c=i===6?[0,1,3,4][k]:Math.round(k*(sc.cues.length-1)/ns.length),at=t(c);
+return <Note key={k} compact={i===6} icon={ic} title={title} sub={sub} y={i===6?228+k*112:242+k*148} at={at} f={f} tone={ic==='check'?'ok':ic==='tri'?'warn':'grad'} hot={q===c?progress*(1-snap(age-22,12)):0}/>;
 })}
+<Guide i={i} f={f} q={q} age={age}/>
 {(clicks[i]||[]).map(([c,w,x,y],k)=>{
 const at=t(c,w)+8;
+if(i===6&&k>0&&f<t(clicks[i][k-1][0],clicks[i][k-1][1])+21)return null;
 return <Pointer key={k} wps={[{at:at-22,x:x+25,y:y+65},{at,x:x+96,y:y+232,click:true},{at:at+21,x:x+111,y:y+243}]}/>;
 })}
 </>;

@@ -35,7 +35,8 @@ def subtitles():
         texts.append(text)
     script = json.loads((source / 'script.en.json').read_text(encoding='utf-8'))
     assert ' '.join(texts) == ' '.join(c['text'] for s in script['scenes'] for c in s['cues'])
-    (out / 'be-v1.en.srt').write_text('\n\n'.join(entries) + '\n', encoding='utf-8')
+    base = Path(sys.argv[1]).stem if len(sys.argv) > 1 else 'be-v4'
+    (out / f'{base}.en.srt').write_text('\n\n'.join(entries) + '\n', encoding='utf-8')
     print(len(entries), 'subtitle intervals, no overlap, full script matched')
 
 
@@ -55,7 +56,7 @@ def verify(video):
     assert int(re.search(r'frame=\s*(\d+)', log)[1]) == timing['total']
     assert '1920x1080' in log and 'yuv420p(tv, bt709' in log and '30 fps' in log
     mix = audio(video)
-    print('Audio duration', len(mix)/8000, 'sample peak', 20*np.log10(abs(mix).max()))
+    print('Audio duration', len(mix)/8000)
     assert abs(len(mix)/8000 - timing['total']/fps) < 0.1
     offsets = []
     for item in timing['items']:
