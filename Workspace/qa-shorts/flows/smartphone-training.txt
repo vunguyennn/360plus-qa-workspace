@@ -35,11 +35,14 @@ OS Version tells you which operating system the phone runs.
 App Version identifies the installed app, here version five point zero point ninety-nine for iOS.
 At the bottom, look for the connection and activity badges.
 
-Read Activity State|2|13|Kelly|Five activities|Update intervals|Why Static?
-Highlight the badge beside Wi-Fi. Cycle the five icon and label pairs in a training comparison. Contrast Static with Stopped and show a missing-badge example.
+Read Activity State|2|13|Kelly|Five activities|Update intervals|What is Kelly doing?
+Keep Device Health on the left. Highlight the matching icon and label beside Wi-Fi as Ava names each activity. Replace the small guide with a full-body action on the right. After Bicycling, return to Static, compare it with Stopped under Location, then illustrate the missing badge.
 Activity State describes what the phone detects.
-The icon changes with the label as the phone reports Vehicle, Walking, Running, Static, or Bicycling.
-Static means the phone is still.
+Vehicle appears as Kelly travels by car.
+Walking appears as she walks through the park.
+Running replaces Walking as she starts to jog.
+Static means Kelly and her phone are still.
+Bicycling appears as she pedals away.
 You can see Static here and Stopped under Location at the same time.
 In Config, Activity Based sets the interval between location readings for each activity.
 These intervals tell you when to take another reading, with no speed threshold implied.

@@ -1,3 +1,4 @@
+import {ActivityArt,Glyph,activities,directions} from './smartphone-activity';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import fs from 'node:fs';
@@ -38,7 +39,20 @@ function MapView({halo=false,mini=false}){
  {!mini&&<>{R(12,169,78,32)}{T(21,191,'Layers',17)}{R(356,8,174,34)}{T(368,31,'Go Invisible',16)}{R(476,16,43,18,'#bac4d3',10)}{C(486,25,7,'white')}</>}
  </g>
 }
-function Screen({i}:{i:number}){
+function Screen({i,pose}:{i:number,pose:number}){
+ if(i===4)return <>
+ {T(0,19,'Device Health',22,primary)}
+ {R(0,34,540,119,'#f3f6fb')}
+ {T(16,63,'Device Model',15,gray)}{T(16,90,'iPhone 16 Pro',20)}
+ {T(295,63,'App Version',15,gray)}{T(295,90,'5.0.99 (iOS)',20)}
+ {T(16,130,'Manufacturer',15,gray)}{T(136,130,'Apple',17)}{T(295,130,'OS Version',15,gray)}{T(401,130,'27.2.1',17)}
+ {R(0,166,540,76,'#e2edff',14)}
+ {badge(25,188,92,'Wi-Fi',gray)}
+ {T(142,211,'Activity State',19,primary)}
+ {R(291,177,232,54,'#667a94',27)}
+ <g transform="translate(316 187) scale(1.35)"><Glyph pose={pose}/></g>
+ {T(364,212,activities[pose],25,'white')}
+ </>;
  const panel=['Overview','Location','Location','Device Health','Activity State','Battery','Storage','Wi-Fi and Cell','Permissions','Access','Device Map','Motion Status','Device Map','Latest Collects','Device Details','Person Details','SMS Commands','Overview'][i];
  const rows=(data:string[][],cols=2)=>data.map(([l,v,c],j)=><g key={l}>{field((j%cols)*275,Math.floor(j/cols)*87,265,l,v,c)}</g>);
  if(i===0||i===17)return <>
@@ -49,7 +63,6 @@ function Screen({i}:{i:number}){
  {i===1&&<>{['Speed','Heading','Accuracy','Altitude'].map((l,j)=><g key={l}>{field(136*j,0,130,l,['0 kn','180° S','26 ft','59 ft'][j],blue)}</g>)}{T(5,108,'Demo Park',23)}{T(5,136,'Latitude     /     Longitude     /     Grid reference',17,gray)}{badge(0,158,114,'0m 9s',green)}{badge(126,158,117,'Stopped',red)}</>}
  {i===2&&['Recent location','No new position for five minutes','Recent and stopped'].map((v,j)=><g key={v}>{R(0,63*j,540,56,'#f3f6fb')}{T(12,35+j*63,v,17)}{badge(310,12+j*63,103,['0m 9s','5m 12s','0m 2s'][j],j===1?gray:green)}{j===2&&badge(420,138,110,'Stopped',red)}</g>)}
  {i===3&&<>{rows([['Device Model','iPhone 16 Pro'],['OS Version','27.2.1'],['Manufacturer','Apple'],['App Version','5.0.99 (iOS)']])}{badge(0,168,100,'Wi-Fi',gray)}{badge(110,168,100,'Static',gray)}</>}
- {i===4&&<>{['Vehicle','Walking','Running','Static','Bicycling'].map((v,j)=><g key={v}>{badge(0,j*40,165,v,j===3?blue:gray)}</g>)}{field(190,0,350,'Device Health','Static',blue)}{field(190,85,350,'Location','Stopped',red)}{T(194,188,'Activity Based  /  Update interval',18)}</>}
  {i===5&&<>{[green,gold,gray].map((c,j)=><g key={c}>{R(180*j,0,170,183,'#f2f6fc')}{R(180*j+60,34,50,78,c,6)}{R(180*j+75,26,20,10,c,2)}{j===1&&<path d="M270 42L247 79H263L257 103L283 65H267Z" fill="white"/>}{j===2&&R(380,15,130,106,'#f2f6fc',4)}{T(85+180*j,148,['100%','Charging','No reading'][j],21,c,700,true)}</g>)}</>}
  {i===6&&<>{T(0,29,'80 GB of 116.9 GB used',24)}{T(392,29,'31.6% free',24,green)}
  {R(0,48,540,29,green)}{R(0,48,369,29,primary)}{T(0,109,'80 GB used',18,primary)}{T(370,109,'36.9 GB free',18,green)}
@@ -66,10 +79,11 @@ function Screen({i}:{i:number}){
  </g></>;
 }
 
-const sample=['Select Kelly’s Smartphone and open Overview.','Start with the Location card on the left.','Before relying on that address, check the time badge.','Move one card to the right, to Device Health.','Static means the phone is still.','This phone reports a full battery.','Which number tells you how much space is left?','Read the connection type first.','The first five permissions are on.','Here, that’s Demo Project A.','Leave it off for this example.','The blue background belongs to this device.','Watch the edge of the blue marker.','Each tile represents a separate record.','Check the other required fields before saving.','The portrait and Full Name identify Kelly.','The list can vary by product.','What can you tell from those two signals?'];
-function Frame({i}:{i:number}){
+const sample=['Select Kelly’s Smartphone and open Overview.','Start with the Location card on the left.','Before relying on that address, check the time badge.','Move one card to the right, to Device Health.','Static means Kelly and her phone are still.','This phone reports a full battery.','Which number tells you how much space is left?','Read the connection type first.','The first five permissions are on.','Here, that’s Demo Project A.','Leave it off for this example.','The blue background belongs to this device.','Watch the edge of the blue marker.','Each tile represents a separate record.','Check the other required fields before saving.','The portrait and Full Name identify Kelly.','The list can vary by product.','What can you tell from those two signals?'];
+function Frame({i,pose=3}:{i:number,pose?:number}){
  const s=shots[i],k=s.name==='Kelly';
- const focus=sample[i].split(' ').pop()!;
+ const caption=i===4?s.speech[pose+1]:sample[i];
+ const focus=i===4?activities[pose]:caption.split(' ').pop()!;
  return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fontFamily="Arial">
  {R(0,0,960,540,'#faf8f4',0)}{C(868,78,74,'#f5efdd')}{C(91,433,70,'#e7f3ed')}
  {R(185,16,590,51)}{T(480,51,s.title,29,primary,700,true)}
@@ -77,31 +91,38 @@ function Frame({i}:{i:number}){
  {R(48,119,590,320,'#dbe2ec',12)}{R(48,116,590,320,'white',12)}
  <image x={65} y={131} width={75} height={15} href={logo}/>
  {T(158,144,'Manage   /   Devices   /   Smartphones   /   Overview',14,gray)}
- {R(64,157,552,2,line)}<g transform="translate(73 172)"><Screen i={i}/></g>
- {[s.a,s.b].map((v,j)=><g key={v}>{R(655,134+j*76,260,59,'#e3e3de')}{R(655,131+j*76,260,59)}{C(683,160+j*76,16,j?green:primary)}{T(683,166+j*76,String(j+1),16,'white',700,true)}{T(709,166+j*76,v,17)}</g>)}
+ {R(64,157,552,2,line)}<g transform="translate(73 172)"><Screen i={i} pose={pose}/></g>
+ {i===4?<g transform="translate(655 116)">
+ {R(0,0,260,320,'white',15)}{T(16,29,'KELLY',14,green)}{T(204,29,(pose+1)+' / 5',14,gray)}
+ <g transform="translate(0 41)"><ActivityArt pose={pose}/></g>
+ {T(130,298,activities[pose],25,primary,700,true)}
+ </g>:<>{[s.a,s.b].map((v,j)=><g key={v}>{R(655,134+j*76,260,59,'#e3e3de')}{R(655,131+j*76,260,59)}{C(683,160+j*76,16,j?green:primary)}{T(683,166+j*76,String(j+1),16,'white',700,true)}{T(709,166+j*76,v,17)}</g>)}
  <g transform="translate(657 338) scale(.5)"><Person kelly={k} f={73+i*4} beat={12} alert={i===12}/></g>
- {R(758,361,153,60)}{T(769,384,s.name,13,k?green:primary)}{T(769,407,s.prompt,14)}
- {R(83,464,794,48)}<text x="480" y="496" fontSize="24" textAnchor="middle" fill={navy} fontWeight="bold">{sample[i].slice(0,-focus.length)}<tspan fill={primary}>{focus}</tspan></text>
+ {R(758,361,153,60)}{T(769,384,s.name,13,k?green:primary)}{T(769,407,s.prompt,14)}</>}
+ {R(83,464,794,48)}<text x="480" y="496" fontSize="24" textAnchor="middle" fill={navy} fontWeight="bold">{caption.slice(0,caption.lastIndexOf(focus))}<tspan fill={primary}>{focus}</tspan>{caption.slice(caption.lastIndexOf(focus)+focus.length)}</text>
  </svg>;
 }
 const frames=shots.map((s,i)=>{
  if(!s.speech.includes(sample[i]))throw Error('Check caption '+i);
  return renderToStaticMarkup(<Frame i={i}/>);
 });
-const base='../../Reports/Smartphone_Overview_Training_v2';
+const poses=activities.map((name,j)=>{
+ if(!shots[4].speech[j+1].startsWith(name))throw Error(name);
+ return renderToStaticMarkup(<Frame i={4} pose={j}/>);
+});
+const sequence=poses.map((svg,j)=>'<section><h3>05.'+(j+1)+' · '+activities[j]+'</h3>'+svg+'<p>'+directions[j]+'</p></section>').join('');
+const base='../../Reports/Smartphone_Overview_Training_v3';
 const intro='18 scenes · '+time(seconds)+' estimated · English narration and captions · Ava +10%';
 const guide='Source: Guides/Smartphone_Overview.pdf, pages 1–19. These are illustrated training frames, with demo data and enlarged details. The last three expanded panels follow design examples. Their layout on the pictured iPhone is unconfirmed. No live operations or messages.';
-const method='Keep the Device Move rail and Broadcast Events v4 guide at lower right. Use the original 360° Plus artwork via PlusLogo in production. At 1920 × 1080 the web stage is 1180 × 640 at (96,232). Notes sit above the 204 × 190 character at (1314,676). Use the SOS voice script, WordBoundary timing and one VoiceTrack. Each sentence directs one highlight, reveal, pointer action or held comparison. Keep the map fixed during the SOS pulses. Estimated times use the Broadcast Events v4 speech rate. Confirm after synthesis.';
+const method='During scene 5 expand Kelly into the right column and replace the note cards with the action. Keep the Device Move rail and Broadcast Events v4 guide at lower right. Use the original 360° Plus artwork via PlusLogo in production. At 1920 × 1080 the web stage is 1180 × 640 at (96,232). Notes sit above the 204 × 190 character at (1314,676). Use the SOS voice script, WordBoundary timing and one VoiceTrack. Each sentence directs one highlight, reveal, pointer action or held comparison. Keep the map fixed during the SOS pulses. Estimated times use the Broadcast Events v4 speech rate. Confirm after synthesis.';
 const caveats='Do not infer activity from speed, apply tracking-device battery colors to smartphones, or interpolate storage colors between 10% and 11%. Map dot colors here apply to Overview. The SOS pulse timing is illustrative. Keep codes, real identifiers and third-party imagery out of every frame.';
-fs.writeFileSync('flows/smartphone-overview.md',['# Smartphone Overview | Training storyboard v2',intro,guide,method,caveats,...shots.map((s,i)=>'## '+(i+1)+'. '+s.title+' | '+s.start+'–'+s.end+' | PDF '+s.pages+'\n\n'+s.action+'\n\nRight guide — '+s.name+' · '+s.prompt+'\n\n'+s.speech.map((line,j)=>(j+1)+'. '+line).join('\n'))].join('\n\n')+'\n');
+fs.writeFileSync('flows/smartphone-overview.md',['# Smartphone Overview | Training storyboard v3',intro,guide,method,caveats,...shots.map((s,i)=>'## '+(i+1)+'. '+s.title+' | '+s.start+'–'+s.end+' | PDF '+s.pages+'\n\n'+s.action+(i===4?'\n\n'+directions.map((d,j)=>'- '+activities[j]+' — '+d).join('\n'):'')+'\n\nRight guide — '+s.name+' · '+s.prompt+'\n\n'+s.speech.map((line,j)=>(j+1)+'. '+line).join('\n'))].join('\n\n')+'\n');
 fs.writeFileSync(base+'.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smartphone Overview · Training storyboard</title>
-<style>body{margin:0;background:#eef2f8;color:#192c4c;font:17px/1.55 Arial}main{max-width:1120px;margin:auto;padding:2vw}article,header{background:white;margin:24px auto;padding:3%;border-radius:20px}svg{width:100%;height:auto;display:block}svg svg{width:204px;height:190px}h1,h2{line-height:1.15;margin:12px 0 20px}b,summary,a{color:#3e5192}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px}a{text-decoration:none}a:hover{text-decoration:underline}p{max-width:85ch}small{color:#087456;font-weight:bold}summary{cursor:pointer}aside{padding:12px 18px;background:#f1f6fc;border-left:4px solid #3e5192;margin:16px 0}li{margin-bottom:4px}@media print{article{break-before:page;margin:0}body{font-size:11pt}svg{max-height:45vh}a{display:none}}</style><main id="top"><header><small>360° PLUS &nbsp; / &nbsp; TRAINING STORYBOARD &nbsp; / &nbsp; V2</small><h1>Smartphone Overview</h1><b>${intro}</b><p>${guide}</p><nav>${shots.map((s,i)=>'<a href="#s'+i+'">'+s.start+' · '+s.title+'</a>').join('')}</nav></header>${shots.map((s,i)=>'<article id="s'+i+'"><small>SCENE '+(i+1)+' / 18 &nbsp; · &nbsp; '+s.start+' – '+s.end+' &nbsp; · &nbsp; PDF '+s.pages+'</small><h2>'+s.title+'</h2>'+frames[i]+'<aside><b>On screen</b> &nbsp; '+s.action+'</aside><details open><summary><b>Ava · English narration</b></summary><ol>'+s.speech.map(l=>'<li>'+l+'</li>').join('')+'</ol></details><a href="#top">↑ All scenes</a></article>').join('')}<footer>${caveats}</footer></main></html>`);
+<style>body{margin:0;background:#eef2f8;color:#192c4c;font:17px/1.55 Arial}main{max-width:1120px;margin:auto;padding:2vw}article,header{background:white;margin:24px auto;padding:3%;border-radius:20px}svg{width:100%;height:auto;display:block}svg svg{width:204px;height:190px}h1,h2{line-height:1.15;margin:12px 0 20px}b,summary,a{color:#3e5192}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px}a{text-decoration:none}a:hover{text-decoration:underline}p{max-width:85ch}small{color:#087456;font-weight:bold}summary{cursor:pointer}aside{padding:12px 18px;background:#f1f6fc;border-left:4px solid #3e5192;margin:16px 0}li{margin-bottom:4px}@media print{article{break-before:page;margin:0}body{font-size:11pt}svg{max-height:45vh}a{display:none}}</style><main id="top"><header><small>360° PLUS &nbsp; / &nbsp; TRAINING STORYBOARD &nbsp; / &nbsp; V3</small><h1>Smartphone Overview</h1><b>${intro}</b><p>${guide}</p><nav>${shots.map((s,i)=>'<a href="#s'+i+'">'+s.start+' · '+s.title+'</a>').join('')}</nav></header>${shots.map((s,i)=>'<article id="s'+i+'"><small>SCENE '+(i+1)+' / 18 &nbsp; · &nbsp; '+s.start+' – '+s.end+' &nbsp; · &nbsp; PDF '+s.pages+'</small><h2>'+s.title+'</h2>'+(i===4?sequence:frames[i])+'<aside><b>On screen</b> &nbsp; '+s.action+'</aside><details open><summary><b>Ava · English narration</b></summary><ol>'+s.speech.map(l=>'<li>'+l+'</li>').join('')+'</ol></details><a href="#top">↑ All scenes</a></article>').join('')}<footer>${caveats}</footer></main></html>`);
 const sharp=require('sharp');
 async function output(){
- for(let n=0;n<3;n++){
- const cards=frames.slice(n*6,n*6+6).map((f,j)=>'<g transform="translate('+(20+980*(j%2))+' '+(20+560*Math.floor(j/2))+')">'+f+'</g>').join('');
- await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="1700"><rect width="1980" height="1700" fill="#dce3ed"/>'+cards+'</svg>')).png().toFile(base+'_'+(n+1)+'.png');
- }
+ const cards=poses.map((f,j)=>'<g transform="translate(20 '+(20+560*j)+')">'+f+'</g>').join('');
+ await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2820"><rect width="1000" height="2820" fill="#dce3ed"/>'+cards+'</svg>')).png().toFile(base+'_Activity.png');
  console.log(intro);
 }
 output();

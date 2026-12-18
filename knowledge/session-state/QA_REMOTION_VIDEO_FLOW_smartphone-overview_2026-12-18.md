@@ -9,3 +9,4 @@ V2 supersedes v1. Vu requested detailed training with 360° Plus as the focus an
 18 scenes, 127 cues verified against HTML and Markdown. Estimated 08:53 from Broadcast Events v4. Not timed audio.
 Run node flows/smartphone-training.cjs from Workspace/qa-shorts with sharp in NODE_PATH. Edit flows/smartphone-training.txt and .tsx first.
 Reports/Smartphone_Overview_Training_v2.html and three PNG sheets reviewed via SVG output. No video rendered. Awaiting storyboard approval.
+V3 replaces scene 5 with five illustrated actions, one per matching Activity State icon and spoken cue. Reviewed Reports/Smartphone_Overview_Training_v3_Activity.png and verified 18 scenes, 130 cues in v3 HTML. Estimated 08:59. Storyboard approval pending. No animation or audio rendered.

@@ -119,10 +119,19 @@
           "text": "Activity State describes what the phone detects."
         },
         {
-          "text": "The icon changes with the label as the phone reports Vehicle, Walking, Running, Static, or Bicycling."
+          "text": "Vehicle appears as Kelly travels by car."
         },
         {
-          "text": "Static means the phone is still."
+          "text": "Walking appears as she walks through the park."
+        },
+        {
+          "text": "Running replaces Walking as she starts to jog."
+        },
+        {
+          "text": "Static means Kelly and her phone are still."
+        },
+        {
+          "text": "Bicycling appears as she pedals away."
         },
         {
           "text": "You can see Static here and Stopped under Location at the same time."

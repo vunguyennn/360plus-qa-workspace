@@ -1,10 +1,10 @@
-# Smartphone Overview | Training storyboard v2
+# Smartphone Overview | Training storyboard v3
 
-18 scenes · 8:53 estimated · English narration and captions · Ava +10%
+18 scenes · 8:59 estimated · English narration and captions · Ava +10%
 
 Source: Guides/Smartphone_Overview.pdf, pages 1–19. These are illustrated training frames, with demo data and enlarged details. The last three expanded panels follow design examples. Their layout on the pictured iPhone is unconfirmed. No live operations or messages.
 
-Keep the Device Move rail and Broadcast Events v4 guide at lower right. Use the original 360° Plus artwork via PlusLogo in production. At 1920 × 1080 the web stage is 1180 × 640 at (96,232). Notes sit above the 204 × 190 character at (1314,676). Use the SOS voice script, WordBoundary timing and one VoiceTrack. Each sentence directs one highlight, reveal, pointer action or held comparison. Keep the map fixed during the SOS pulses. Estimated times use the Broadcast Events v4 speech rate. Confirm after synthesis.
+During scene 5 expand Kelly into the right column and replace the note cards with the action. Keep the Device Move rail and Broadcast Events v4 guide at lower right. Use the original 360° Plus artwork via PlusLogo in production. At 1920 × 1080 the web stage is 1180 × 640 at (96,232). Notes sit above the 204 × 190 character at (1314,676). Use the SOS voice script, WordBoundary timing and one VoiceTrack. Each sentence directs one highlight, reveal, pointer action or held comparison. Keep the map fixed during the SOS pulses. Estimated times use the Broadcast Events v4 speech rate. Confirm after synthesis.
 
 Do not infer activity from speed, apply tracking-device battery colors to smartphones, or interpolate storage colors between 10% and 11%. Map dot colors here apply to Overview. The SOS pulse timing is illustrative. Keep codes, real identifiers and third-party imagery out of every frame.
 
@@ -61,22 +61,31 @@ Right guide — Alex · Which version?
 5. App Version identifies the installed app, here version five point zero point ninety-nine for iOS.
 6. At the bottom, look for the connection and activity badges.
 
-## 5. Read Activity State | 1:48–2:24 | PDF 13
+## 5. Read Activity State | 1:48–2:30 | PDF 13
 
-Highlight the badge beside Wi-Fi. Cycle the five icon and label pairs in a training comparison. Contrast Static with Stopped and show a missing-badge example.
+Keep Device Health on the left. Highlight the matching icon and label beside Wi-Fi as Ava names each activity. Replace the small guide with a full-body action on the right. After Bicycling, return to Static, compare it with Stopped under Location, then illustrate the missing badge.
 
-Right guide — Kelly · Why Static?
+- Vehicle — Kelly rides in a car. Rotate the wheels and slide the trees past the window.
+- Walking — Alternate Kelly’s steps and swing the opposite arm forward. Keep one foot on the path.
+- Running — Lean Kelly forward and lengthen her stride. Show a brief flight phase between footfalls.
+- Static — Settle both shoes on the ground. Let Kelly blink while the scenery holds still.
+- Bicycling — Keep both hands on the handlebar. Rotate the crank, pedals and wheels together.
+
+Right guide — Kelly · What is Kelly doing?
 
 1. Activity State describes what the phone detects.
-2. The icon changes with the label as the phone reports Vehicle, Walking, Running, Static, or Bicycling.
-3. Static means the phone is still.
-4. You can see Static here and Stopped under Location at the same time.
-5. In Config, Activity Based sets the interval between location readings for each activity.
-6. These intervals tell you when to take another reading, with no speed threshold implied.
-7. If the badge is missing, check the app version and Activity Based settings.
-8. Versions before four point zero may hide it.
+2. Vehicle appears as Kelly travels by car.
+3. Walking appears as she walks through the park.
+4. Running replaces Walking as she starts to jog.
+5. Static means Kelly and her phone are still.
+6. Bicycling appears as she pedals away.
+7. You can see Static here and Stopped under Location at the same time.
+8. In Config, Activity Based sets the interval between location readings for each activity.
+9. These intervals tell you when to take another reading, with no speed threshold implied.
+10. If the badge is missing, check the app version and Activity Based settings.
+11. Versions before four point zero may hide it.
 
-## 6. Battery and charging | 2:24–2:51 | PDF 14
+## 6. Battery and charging | 2:30–2:57 | PDF 14
 
 Ring the battery icon and 100%. Switch to a separate bolt example and hover for Charging. Contrast an empty reading with a numeric zero.
 
@@ -90,7 +99,7 @@ Right guide — Kelly · Is it charging?
 6. Zero percent is an actual reading.
 7. Use the number and the bolt to interpret this smartphone’s battery.
 
-## 7. Calculate free storage | 2:51–3:19 | PDF 15
+## 7. Calculate free storage | 2:57–3:25 | PDF 15
 
 Underline Used. Build 116.9 − 80 = 36.9 GB. Fill the free portion, then compare 31.6%, 20% and 10% using the documented storage colors.
 
@@ -104,7 +113,7 @@ Right guide — Alex · What is left?
 6. From eleven through twenty percent it’s yellow.
 7. Ten percent or less is red, including exactly ten percent.
 
-## 8. Connection and signal | 3:19–3:51 | PDF 16
+## 8. Connection and signal | 3:25–3:57 | PDF 16
 
 Compare Wi-Fi and Cell icons at levels 4 through 0. End on the gray text-only iPhone example.
 
@@ -119,7 +128,7 @@ Right guide — Kelly · Is gray offline?
 7. A gray Wi-Fi label can mean signal strength is missing.
 8. You need more information to conclude the phone is offline.
 
-## 9. Check app permissions | 3:51–4:25 | PDF 4
+## 9. Check app permissions | 3:57–4:31 | PDF 4
 
 Scan all six iPhone rows, matching each to its right-hand badge. Show Android examples in a separate inset. Keep the iPhone list intact.
 
@@ -135,7 +144,7 @@ Right guide — Kelly · Where do I edit?
 8. This card shows what the app reports.
 9. Change permissions on the phone.
 
-## 10. Find the managing project | 4:25–4:52 | PDF 5
+## 10. Find the managing project | 4:31–4:58 | PDF 5
 
 Start with the single house row. Introduce a second, explicitly shared example. Point at its ellipsis, then return to the home row. No Move.
 
@@ -148,7 +157,7 @@ Right guide — Alex · Which row?
 5. Use the three dots on the relevant row to see which actions your permissions allow.
 6. Leave Move alone during a review because it can change where the phone is managed.
 
-## 11. Explore Device Map | 4:52–5:25 | PDF 6
+## 11. Explore Device Map | 4:58–5:31 | PDF 6
 
 Expand via the header arrow. Zoom in, match Demo Park, trace the left toolbar, then hover over the off switch. Keep this same map through the next two scenes.
 
@@ -163,7 +172,7 @@ Right guide — Alex · Where is the pin?
 7. Go Invisible controls the device’s visibility on the map.
 8. Leave it off for this example.
 
-## 12. Read the motion dot | 5:25–5:57 | PDF 18
+## 12. Read the motion dot | 5:31–6:03 | PDF 18
 
 Fix the blue marker. In separate examples change only the upper-left dot from green to red to gray to absent. Restore the red dot for the next scene.
 
@@ -177,7 +186,7 @@ Right guide — Alex · Why is it red?
 6. If motion data is missing, both the dot and the motion label disappear.
 7. You can still see Static under Device Health while the map shows Stopped.
 
-## 13. Recognize an active SOS | 5:57–6:20 | PDF 19
+## 13. Recognize an active SOS | 6:03–6:26 | PDF 19
 
 Hold the marker still. Introduce two soft outer pulses over roughly four seconds while the dot stays red. Remove only the halo, then collapse the map.
 
@@ -190,7 +199,7 @@ Right guide — Kelly · Is help needed?
 5. In this example, the phone is stopped and an SOS is active.
 6. Look for the pulsing ring before you draw that conclusion.
 
-## 14. Review Latest Collects | 6:20–6:58 | PDF 7
+## 14. Review Latest Collects | 6:26–7:04 | PDF 7
 
 Expand the first panel on the right. Compare 10:33 PM with 10:31 PM on the same demo date. Highlight Play without playing audio. Show empty state separately. Collapse.
 
@@ -207,7 +216,7 @@ Right guide — Alex · Which is newer?
 9. If there are no records, you may see an empty message.
 10. Collapse the panel to bring Device Details up.
 
-## 15. Verify Device Details | 6:58–7:32 | PDF 8, 12
+## 15. Verify Device Details | 7:04–7:38 | PDF 8, 12
 
 Expand the documented fields. Match the blue icon to the map. Cut to a separate required-ID example with “Fixed Asset ID is required.” and disabled Save. Resume the unchanged record and collapse.
 
@@ -222,7 +231,7 @@ Right guide — Alex · Why can’t I save?
 7. Save applies valid changes, while Cancel discards your edits.
 8. For this review, simply collapse the panel.
 
-## 16. Identify the linked person | 7:32–7:58 | PDF 9, 12
+## 16. Identify the linked person | 7:38–8:04 | PDF 9, 12
 
 Expand Person Details. Compare Full Name with Device Name. Point at Choose Image and Clear. Briefly mask the name field in a role example, then collapse.
 
@@ -235,7 +244,7 @@ Right guide — Kelly · Whose phone?
 5. If you have edit access, Save applies the change and Cancel discards it.
 6. If Full Name is missing, check your security role before assuming the profile is empty.
 
-## 17. Look up SMS Commands | 7:58–8:28 | PDF 10, 12
+## 17. Look up SMS Commands | 8:04–8:34 | PDF 10, 12
 
 Expand the last heading. Highlight the command names without codes or destinations. Collapse to the four original headings. Do not initiate a message.
 
@@ -249,7 +258,7 @@ Right guide — Alex · Which command?
 6. We’re only looking up command names, so leave the codes untouched and send nothing.
 7. Collapse the panel to return to the four headings.
 
-## 18. Check your understanding | 8:28–8:53 | PDF 2, 3, 17–19
+## 18. Check your understanding | 8:34–8:59 | PDF 2, 3, 17–19
 
 Return to the opening snapshot with a red dot and no halo. Hold for two seconds before highlighting answers. End on the four cards and a three-second PlusLogo hold.
 
