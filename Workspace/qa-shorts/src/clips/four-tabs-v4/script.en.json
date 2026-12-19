@@ -1,0 +1,1792 @@
+{
+ "voice": "en-US-AvaMultilingualNeural",
+ "rate": "+10%",
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "A loose sign at Gate 3",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Kelly spots a loose sign at Gate Three."
+    },
+    {
+     "text": "Sam wants to see it live and check the records afterward."
+    },
+    {
+     "text": "In 360° Plus, each of four tabs answers a different question."
+    }
+   ],
+   "meta": {
+    "n": 1,
+    "id": 0,
+    "title": "A loose sign at Gate 3",
+    "pg": "1, 22–23",
+    "art": "gate",
+    "q": "Can Sam see the sign?",
+    "answer": "One phone, four tabs",
+    "steps": [
+     "Command → Log",
+     "Collects → Files",
+     "Kelly’s Smartphone"
+    ],
+    "note": "Mở bằng tấm biển đung đưa. Kelly nâng điện thoại, ba chấm tín hiệu chạy sang laptop của Sam. Lần lượt sáng bốn tab.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Choose the right phone",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Under Manage, open Devices and select Kelly’s Smartphone."
+    },
+    {
+     "text": "Expand Command at the top and Command Queue below it."
+    },
+    {
+     "text": "Open Step 1: Choose Command Type and check any preset values."
+    },
+    {
+     "text": "If a parameter is missing, select it before sending."
+    },
+    {
+     "text": "Hover over the question mark for help when available."
+    }
+   ],
+   "meta": {
+    "n": 2,
+    "id": 0,
+    "title": "Choose the right phone",
+    "pg": "2, 17, 23",
+    "art": "table",
+    "q": "Which phone is this?",
+    "answer": "Check the name first",
+    "steps": [
+     "Manage › Devices",
+     "Kelly’s Smartphone",
+     "Command • Command Queue"
+    ],
+    "note": "Phóng tên thiết bị trước khi mở Step 1. Chỉ hai vùng có thể thu gọn, dấu hỏi và các tham số. Danh sách 21 lệnh thuộc máy mẫu trong PDF, có thể khác theo thiết bị, quyền và workspace.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Read the seven shortcuts",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "The first shortcut is Take Photo."
+    },
+    {
+     "text": "Start Audio offers three modes for sound."
+    },
+    {
+     "text": "Start Video offers the same three modes for video."
+    },
+    {
+     "text": "Use the fourth icon to start or stop Live Tracking."
+    },
+    {
+     "text": "The fifth sends Vibrate to the phone."
+    },
+    {
+     "text": "Toggle Camera switches between the front and rear cameras."
+    },
+    {
+     "text": "The last icon opens Quick Actions."
+    }
+   ],
+   "meta": {
+    "n": 3,
+    "id": 0,
+    "title": "Read the seven shortcuts",
+    "pg": "23, 29–32, 40",
+    "art": "toolbar",
+    "q": "Which shortcut do I need?",
+    "answer": "Seven shortcuts",
+    "steps": [
+     "Take Photo",
+     "Start Audio",
+     "Start Video",
+     "Start / Stop Live Tracking",
+     "Vibrate",
+     "Toggle Camera",
+     "Quick Actions"
+    ],
+    "note": "Tô từng biểu tượng theo lời đọc. Mở menu Audio và Video theo đúng thứ tự của prototype.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s4",
+   "title": "A command is still waiting",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "If the iPhone app is in the background, the request stays queued."
+    },
+    {
+     "text": "Kelly opens the app so it can receive the command."
+    },
+    {
+     "text": "Android can process a request in the background, though timing varies."
+    },
+    {
+     "text": "Return to the web and check the same request ID."
+    }
+   ],
+   "meta": {
+    "n": 4,
+    "id": 0,
+    "title": "A command is still waiting",
+    "pg": "24",
+    "art": "phones",
+    "q": "Why is it queued?",
+    "answer": "Check the app",
+    "steps": [
+     "iOS • Open the app",
+     "Android • Background possible",
+     "Match the same ID"
+    ],
+    "note": "Hai điện thoại minh họa đặt cạnh nhau. Giữ nhãn vàng phía iOS tới lúc Kelly mở ứng dụng. Không suy diễn trường hợp Android bị buộc dừng.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s5",
+   "title": "Read Command Queue",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Search Command Queue by command name or queue ID."
+    },
+    {
+     "text": "Yellow means queued, and green means processed."
+    },
+    {
+     "text": "The queue updates automatically, so follow the same ID as it changes."
+    },
+    {
+     "text": "Processed alone cannot confirm what happened on the phone."
+    }
+   ],
+   "meta": {
+    "n": 5,
+    "id": 0,
+    "title": "Read Command Queue",
+    "pg": "4, 18, 38",
+    "art": "queue",
+    "q": "Which request changed?",
+    "answer": "Follow one ID",
+    "steps": [
+     "Search by ID",
+     "700 • Queued",
+     "700 • Processed"
+    ],
+    "note": "Theo dõi một ID duy nhất từ Queued sang Processed.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s6",
+   "title": "Export command history",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Use the download arrow to export the queue as CSV or Excel."
+    },
+    {
+     "text": "Time follows Date and uses a twelve-hour clock."
+    },
+    {
+     "text": "Archived, inactive or deleted phones still allow history review and export."
+    },
+    {
+     "text": "They block new commands."
+    }
+   ],
+   "meta": {
+    "n": 6,
+    "id": 0,
+    "title": "Export command history",
+    "pg": "4",
+    "art": "table",
+    "q": "Can I keep the history?",
+    "answer": "CSV or Excel",
+    "steps": [
+     "Search by command or ID",
+     "Export CSV • Excel",
+     "Date → Time • 12-hour"
+    ],
+    "note": "Mở menu xuất và soi hai cột Date, Time. Đặt biểu tượng khóa bên cạnh lệnh gửi mới cho ba trạng thái máy.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s7",
+   "title": "Where uploads go after Stop",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Before choosing an audio or video command, decide what you need after stopping."
+    },
+    {
+     "text": "With Record Only, the app uploads a file to Files."
+    },
+    {
+     "text": "With Stream Only, it uploads a collect to Collects."
+    },
+    {
+     "text": "Stream and Record produces both uploads when the session ends."
+    }
+   ],
+   "meta": {
+    "n": 49,
+    "id": 0,
+    "title": "Where uploads go after Stop",
+    "pg": "Vu",
+    "art": "route",
+    "q": "Which tab gets the upload?",
+    "answer": "Check the mode",
+    "steps": [
+     "Record Only → Files",
+     "Stream Only → Collects",
+     "Both → Files + Collects"
+    ],
+    "note": "Minh họa quy tắc do Vu xác nhận cho cả audio và video sau khi dừng.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s8",
+   "title": "Audio Start (Record Only)",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "For later listening, choose Audio Start, Record Only."
+    },
+    {
+     "text": "There is no live feed in this mode."
+    },
+    {
+     "text": "After Audio Stop, the app uploads the recording to Files only."
+    }
+   ],
+   "meta": {
+    "n": 7,
+    "id": 1,
+    "title": "Audio Start (Record Only)",
+    "pg": "3, 25, 41",
+    "art": "audio",
+    "q": "Listen again later?",
+    "answer": "Record Only",
+    "steps": [
+     "Record on the phone",
+     "Audio Stop",
+     "File → Files only"
+    ],
+    "note": "Tô chế độ, thời điểm dừng và đích tải lên theo lời đọc.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s9",
+   "title": "Audio Start (Stream Only)",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Audio Start, Stream Only lets Sam listen live."
+    },
+    {
+     "text": "A spinning ring on the microphone means the request is pending."
+    },
+    {
+     "text": "After Audio Stop, the app uploads a collect to Collects only."
+    }
+   ],
+   "meta": {
+    "n": 8,
+    "id": 2,
+    "title": "Audio Start (Stream Only)",
+    "pg": "4, 6, 25, 38, 41",
+    "art": "audio",
+    "q": "Listen right now?",
+    "answer": "Stream Only",
+    "steps": [
+     "Live audio",
+     "Audio Stop",
+     "Collect → Collects only"
+    ],
+    "note": "Tô chế độ, thời điểm dừng và đích tải lên theo lời đọc.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s10",
+   "title": "Audio Start (Stream and Record)",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Choose Audio Start, Stream and Record for both outputs."
+    },
+    {
+     "text": "Sam can listen while the phone records."
+    },
+    {
+     "text": "After stopping, check Files for the file and Collects for the collect."
+    }
+   ],
+   "meta": {
+    "n": 9,
+    "id": 3,
+    "title": "Audio Start (Stream and Record)",
+    "pg": "3, 25, 41",
+    "art": "audio",
+    "q": "Need both outcomes?",
+    "answer": "Stream and Record",
+    "steps": [
+     "Live audio and recording",
+     "Audio Stop",
+     "Files + Collects"
+    ],
+    "note": "Tô chế độ, thời điểm dừng và đích tải lên theo lời đọc.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s11",
+   "title": "Audio Stop",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Audio Stop ends an active audio session."
+    },
+    {
+     "text": "It can be unavailable when there is no audio session to stop."
+    },
+    {
+     "text": "A muted player only tells you about playback sound."
+    }
+   ],
+   "meta": {
+    "n": 10,
+    "id": 4,
+    "title": "Audio Stop",
+    "pg": "3, 25, 38, 41",
+    "art": "audio",
+    "q": "End the audio session?",
+    "answer": "Audio Stop",
+    "steps": [
+     "Active audio session",
+     "Audio Stop",
+     "Check that audio ends"
+    ],
+    "note": "Chuyển sóng âm về đường ngang. Hiện dòng Audio Stop mờ trong ví dụ đang phát video. Không dùng ô vuông đỏ của video để đại diện cho âm thanh.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s12",
+   "title": "Boss Mode (Black) - Enable",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Boss Mode Black enables the black-screen version of Boss Mode."
+    },
+    {
+     "text": "The menu confirms the command name."
+    },
+    {
+     "text": "The exact appearance and exit steps on this iPhone remain unverified."
+    }
+   ],
+   "meta": {
+    "n": 11,
+    "id": 5,
+    "title": "Boss Mode (Black) - Enable",
+    "pg": "25, 41",
+    "art": "phone",
+    "q": "Which display mode?",
+    "answer": "Black screen",
+    "steps": [
+     "Boss Mode (Black)",
+     "Enable",
+     "Display example only"
+    ],
+    "note": "Đưa điện thoại về hình minh họa màn hình tối. Giữ nhãn lệnh và ghi chú chưa xác minh, không dựng trình tự thoát.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s13",
+   "title": "Boss Mode - Enable",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Boss Mode covers the app interface on the phone."
+    },
+    {
+     "text": "Older instructions describe a PIN to return."
+    },
+    {
+     "text": "Check the instructions for this device before using it."
+    }
+   ],
+   "meta": {
+    "n": 12,
+    "id": 6,
+    "title": "Boss Mode - Enable",
+    "pg": "25, 41",
+    "art": "phone",
+    "q": "Hide the app screen?",
+    "answer": "Boss Mode",
+    "steps": [
+     "Standard variant",
+     "App interface covered",
+     "Check the device guide"
+    ],
+    "note": "Đặt hai tên Boss Mode cạnh nhau, nhấn mạnh biến thể thường. Không minh họa mã PIN hay khẳng định cách thoát của máy mẫu.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s14",
+   "title": "Camera - Toggle",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Camera Toggle switches between the front and rear cameras."
+    },
+    {
+     "text": "It stays available during the example video stream."
+    },
+    {
+     "text": "Check the new view or look for the event in Log."
+    }
+   ],
+   "meta": {
+    "n": 13,
+    "id": 7,
+    "title": "Camera - Toggle",
+    "pg": "26, 32, 42",
+    "art": "gate",
+    "q": "Wrong camera facing us?",
+    "answer": "Switch cameras",
+    "steps": [
+     "Front camera",
+     "Rear camera",
+     "Check the picture or Log"
+    ],
+    "note": "Minh họa đổi góc từ Kelly sang biển báo bằng hai khung độc lập. Chọn tên lệnh trong danh mục, không gán nó cho nút số 6.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s15",
+   "title": "Cancel SOS",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Cancel SOS requests an end to the identified emergency event."
+    },
+    {
+     "text": "Confirm the device and event before considering it."
+    },
+    {
+     "text": "Check your permissions if this command is missing."
+    },
+    {
+     "text": "SOS Cancellation Only allows cancellation on resolution without granting full device control."
+    }
+   ],
+   "meta": {
+    "n": 14,
+    "id": 8,
+    "title": "Cancel SOS",
+    "pg": "5, 26, 42",
+    "art": "alert",
+    "q": "Which SOS event?",
+    "answer": "Confirm the event",
+    "steps": [
+     "Cancel SOS",
+     "Check permissions",
+     "SOS Cancellation Only"
+    ],
+    "note": "Đặt tên thiết bị và mã tình huống mẫu cạnh nhau. Chỉ minh họa quyền và phạm vi, không bấm hủy hay dựng thông báo thành công.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s16",
+   "title": "Delete Files from Device",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Delete Files from Device asks the phone for its file list."
+    },
+    {
+     "text": "If the device is unreachable, wait for it to reconnect."
+    },
+    {
+     "text": "Review the selected names before any confirmation."
+    },
+    {
+     "text": "Sam chooses Cancel to keep every file."
+    }
+   ],
+   "meta": {
+    "n": 15,
+    "id": 9,
+    "title": "Delete Files from Device",
+    "pg": "5, 15, 26, 42",
+    "art": "files",
+    "q": "Where is the file?",
+    "answer": "On the phone",
+    "steps": [
+     "Device file list",
+     "Review selected names",
+     "Cancel • Keep all files"
+    ],
+    "note": "Hiện danh sách có ô chọn nhiều tệp, không đánh dấu tệp nào. Dừng ở Cancel. So sánh với Delete trên Files của web.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s17",
+   "title": "Get Last Known Position",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Get Last Known Position requests the most recent location the phone knows."
+    },
+    {
+     "text": "Read the timestamp beside the pin."
+    },
+    {
+     "text": "An older location may no longer match Kelly’s position."
+    }
+   ],
+   "meta": {
+    "n": 21,
+    "id": 10,
+    "title": "Get Last Known Position",
+    "pg": "26, 42",
+    "art": "map",
+    "q": "How recent is this pin?",
+    "answer": "Last known position",
+    "steps": [
+     "One location",
+     "Read the timestamp",
+     "May be out of date"
+    ],
+    "note": "Đánh dấu một ghim cùng thời gian ghi nhận. Đặt đồng hồ hiện tại kế bên để thấy độ trễ.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s18",
+   "title": "Live Tracking - Start",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Live Tracking Start requests repeated location updates."
+    },
+    {
+     "text": "Choose a duration in Command or use the tracking shortcut."
+    },
+    {
+     "text": "A timed session sends a stop request when the duration ends."
+    },
+    {
+     "text": "Until Stopped keeps tracking active until you stop it."
+    }
+   ],
+   "meta": {
+    "n": 22,
+    "id": 11,
+    "title": "Live Tracking - Start",
+    "pg": "26, 29, 42",
+    "art": "map",
+    "q": "Follow movement over time?",
+    "answer": "Choose a duration",
+    "steps": [
+     "Until Stopped",
+     "5, 15, 30 or 45 minutes",
+     "1, 2, 3 or 4 hours"
+    ],
+    "note": "Nối các ghim thành lộ trình. Hiện đủ chín lựa chọn thời lượng, dừng ở 15 Minutes làm ví dụ. Phân biệt theo dõi vị trí với phát hình.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s19",
+   "title": "Live Tracking - Stop",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Live Tracking Stop ends location tracking."
+    },
+    {
+     "text": "Read the crosshair tooltip before clicking."
+    },
+    {
+     "text": "Only Live Tracking limits control to this feature."
+    },
+    {
+     "text": "One missing location report cannot prove the session ended."
+    }
+   ],
+   "meta": {
+    "n": 23,
+    "id": 12,
+    "title": "Live Tracking - Stop",
+    "pg": "26, 29, 43",
+    "art": "map",
+    "q": "Stop location updates?",
+    "answer": "Use the crosshair",
+    "steps": [
+     "Stop Live Tracking",
+     "Only Live Tracking",
+     "Check the session"
+    ],
+    "note": "Soi vị trí thứ 4 có tooltip Stop Live Tracking. Đặt cạnh ô đỏ ở vị trí 3 và chỉ rõ hai phiên khác nhau.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s20",
+   "title": "Log File Upload",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Log File Upload asks the app to upload a diagnostic file."
+    },
+    {
+     "text": "Export in Log saves event rows instead."
+    },
+    {
+     "text": "Check the filename and upload time before linking a file to a request."
+    }
+   ],
+   "meta": {
+    "n": 16,
+    "id": 13,
+    "title": "Log File Upload",
+    "pg": "15, 27, 35, 43",
+    "art": "files",
+    "q": "Need a diagnostic file?",
+    "answer": "Request an upload",
+    "steps": [
+     "Phone log file",
+     "Log File Upload",
+     "Check name and time"
+    ],
+    "note": "Cho hai luồng song song từ điện thoại và bảng Log. Hai tệp cũ trong Files không phải bằng chứng lệnh này tạo ra chúng.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s21",
+   "title": "Photo - Collect",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Photo Collect requests one still image."
+    },
+    {
+     "text": "Find it in Collects by its capture time."
+    },
+    {
+     "text": "During the example video stream, both photo controls are disabled."
+    }
+   ],
+   "meta": {
+    "n": 17,
+    "id": 14,
+    "title": "Photo - Collect",
+    "pg": "3, 27, 32, 43",
+    "art": "gate",
+    "q": "Just one image?",
+    "answer": "Photo - Collect",
+    "steps": [
+     "Take one photo",
+     "Collects • Capture time",
+     "Disabled during video"
+    ],
+    "note": "Dừng chuyển động biển báo ở một ảnh. Đối chiếu giờ chụp rồi làm mờ lệnh và biểu tượng máy ảnh khi video đang chạy.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s22",
+   "title": "Remote Wipe",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Remote Wipe permanently removes collected data from the phone."
+    },
+    {
+     "text": "It also unregisters the app."
+    },
+    {
+     "text": "The confirmation requires the device name."
+    },
+    {
+     "text": "This is different from a factory reset."
+    }
+   ],
+   "meta": {
+    "n": 18,
+    "id": 15,
+    "title": "Remote Wipe",
+    "pg": "5, 27, 43",
+    "art": "alert",
+    "q": "What would be erased?",
+    "answer": "Permanent action",
+    "steps": [
+     "Collected data removed",
+     "App unregistered",
+     "Device name required"
+    ],
+    "note": "Khung cảnh báo đỏ. Để trống ô tên máy và dừng trước xác nhận. Không mô phỏng kết quả xóa.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s23",
+   "title": "Unregister",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Unregister disconnects the app’s registration from the system."
+    },
+    {
+     "text": "The command name alone says nothing about deleting data."
+    },
+    {
+     "text": "To use the app again, register it again."
+    }
+   ],
+   "meta": {
+    "n": 19,
+    "id": 16,
+    "title": "Unregister",
+    "pg": "27, 43",
+    "art": "phone",
+    "q": "End the registration?",
+    "answer": "Unregister",
+    "steps": [
+     "Remove registration",
+     "Data deletion unconfirmed",
+     "Register again to resume"
+    ],
+    "note": "Minh họa tháo đường nối đăng ký bằng sơ đồ. Đối chiếu Remote Wipe mà không đưa ra kết luận về dữ liệu sau Unregister.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s24",
+   "title": "Vibrate",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Vibrate asks the phone to vibrate."
+    },
+    {
+     "text": "A green queue entry confirms processing."
+    },
+    {
+     "text": "Ask Kelly whether she actually felt the vibration."
+    }
+   ],
+   "meta": {
+    "n": 20,
+    "id": 17,
+    "title": "Vibrate",
+    "pg": "27, 44",
+    "art": "phone",
+    "q": "Did the phone vibrate?",
+    "answer": "Ask Kelly to check",
+    "steps": [
+     "Vibrate",
+     "Queue • Processed",
+     "Physical confirmation"
+    ],
+    "note": "Cho điện thoại rung bằng nét chuyển động minh họa. Đặt dấu hỏi bên Kelly đến khi có phản hồi, không suy diễn từ Processed.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s25",
+   "title": "Video Start (Record Only)",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "For video without a live feed, choose Video Start, Record Only."
+    },
+    {
+     "text": "After Video Stop, the app uploads a video file to Files."
+    },
+    {
+     "text": "This mode creates no collect."
+    }
+   ],
+   "meta": {
+    "n": 24,
+    "id": 18,
+    "title": "Video Start (Record Only)",
+    "pg": "3, 28, 44",
+    "art": "gate",
+    "q": "Watch it later?",
+    "answer": "Record Only",
+    "steps": [
+     "Record on the phone",
+     "Video Stop",
+     "File → Files only"
+    ],
+    "note": "Tô chế độ, thời điểm dừng và đích tải lên theo lời đọc.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s26",
+   "title": "Video Start (Stream and Record)",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Video Start, Stream and Record combines live viewing and recording."
+    },
+    {
+     "text": "When the session stops, the app uploads both a file and a collect."
+    },
+    {
+     "text": "Check each destination separately."
+    }
+   ],
+   "meta": {
+    "n": 25,
+    "id": 20,
+    "title": "Video Start (Stream and Record)",
+    "pg": "3, 28, 37, 44",
+    "art": "gate",
+    "q": "Watch now and later?",
+    "answer": "Stream and Record",
+    "steps": [
+     "Live video and recording",
+     "Video Stop",
+     "Files + Collects"
+    ],
+    "note": "Tô chế độ, thời điểm dừng và đích tải lên theo lời đọc.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s27",
+   "title": "Video Start (Stream Only)",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Sam needs a live view of the sign."
+    },
+    {
+     "text": "Select Video Start, Stream Only and click Send once."
+    },
+    {
+     "text": "Follow request seven hundred and one from Queued to Processed."
+    },
+    {
+     "text": "Wait for the red square to replace the spinning ring."
+    },
+    {
+     "text": "When this stream stops, the app will upload a collect only."
+    }
+   ],
+   "meta": {
+    "n": 26,
+    "id": 19,
+    "title": "Video Start (Stream Only)",
+    "pg": "23, 28, 31–32, 44",
+    "art": "video",
+    "q": "What does Sam need now?",
+    "answer": "Stream Only",
+    "steps": [
+     "Video Start • Stream Only",
+     "Send once",
+     "After Stop → Collects only"
+    ],
+    "note": "Tô chế độ, thời điểm dừng và đích tải lên theo lời đọc.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s28",
+   "title": "Controls during live video",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Reopen the command menu while video is active."
+    },
+    {
+     "text": "Audio commands, Photo Collect and all three video starts are gray."
+    },
+    {
+     "text": "Video Stop remains available, along with Camera Toggle and Log File Upload."
+    },
+    {
+     "text": "Sam now checks which control will end the video."
+    }
+   ],
+   "meta": {
+    "n": 27,
+    "id": 0,
+    "title": "Controls during live video",
+    "pg": "30–32",
+    "art": "toolbar",
+    "q": "Why are some items gray?",
+    "answer": "One session at a time",
+    "steps": [
+     "Audio and photo disabled",
+     "Video Start disabled",
+     "Video Stop available"
+    ],
+    "note": "So sánh menu trước và trong khi phát. Dừng ở ô đỏ trước khi kết thúc phiên.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s29",
+   "title": "Video Stop",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "To end the session, choose Video Stop or use the toolbar shortcut."
+    },
+    {
+     "text": "Sam hovers over the red square one place left of tracking."
+    },
+    {
+     "text": "When the tooltip says Stop Video, click once."
+    },
+    {
+     "text": "Wait for the camera icon to return."
+    }
+   ],
+   "meta": {
+    "n": 46,
+    "id": 21,
+    "title": "Video Stop",
+    "pg": "28–29, 36–37, 44",
+    "art": "toolbar",
+    "q": "Which session should end?",
+    "answer": "Stop Video",
+    "steps": [
+     "Third icon • Stop Video",
+     "Click once and wait",
+     "Camera icon returns"
+    ],
+    "note": "Dừng ngay trong phần Command. Giữ tooltip trước cú nhấn và chờ biểu tượng máy quay trở lại.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s30",
+   "title": "Verify Start and Stop",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Check both processed entries in Command Queue."
+    },
+    {
+     "text": "Start has ID seven hundred and one."
+    },
+    {
+     "text": "Stop has its own ID, seven hundred and two."
+    },
+    {
+     "text": "Sam used Stream Only, so the app uploads a collect after this stop."
+    }
+   ],
+   "meta": {
+    "n": 47,
+    "id": 0,
+    "title": "Verify Start and Stop",
+    "pg": "37, 40",
+    "art": "queue",
+    "q": "Did both commands finish?",
+    "answer": "Two requests, two IDs",
+    "steps": [
+     "702 • Video Stop",
+     "701 • Video Start",
+     "Both Processed"
+    ],
+    "note": "Kết thúc Command với hai ID.",
+    "ch": 0
+   }
+  },
+  {
+   "id": "s31",
+   "title": "The phone’s activity history",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "The Log tab keeps a history of activity for this device."
+    },
+    {
+     "text": "When Kelly’s phone reports a new location, Log records the update."
+    },
+    {
+     "text": "When Sam sends a command, the request also appears here."
+    },
+    {
+     "text": "Log also records changes to the phone’s configuration."
+    },
+    {
+     "text": "Read the timestamps to see what happened first."
+    },
+    {
+     "text": "Use Command Queue to check the status of a particular request."
+    }
+   ],
+   "meta": {
+    "n": 28,
+    "id": 0,
+    "title": "The phone’s activity history",
+    "pg": "6, 19, 33 + Vu",
+    "art": "history",
+    "q": "What changed on the phone?",
+    "answer": "Device history",
+    "steps": [
+     "New location reported",
+     "Command sent",
+     "Configuration updated"
+    ],
+    "note": "Log là lịch sử hoạt động của từng thiết bị. Minh họa một buổi sáng khác của Kelly. Lúc 8:10 máy báo vị trí mới, 8:12 Sam gửi lệnh, 8:15 cấu hình được cập nhật. Cho ghim, mũi tên và thanh chỉnh lần lượt sáng theo lời đọc. Đây là mô tả sự kiện minh họa theo Vu, không phải nhãn Type hay nội dung Description nguyên văn. Quay lại phiên chính sau ví dụ.",
+    "ch": 1
+   }
+  },
+  {
+   "id": "s32",
+   "title": "Read a Log entry",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "To investigate an event, start with the messages to and from this phone."
+    },
+    {
+     "text": "Direction shows which way a message traveled, and Type identifies the event."
+    },
+    {
+     "text": "Read Created for the time and Description for the request ID."
+    },
+    {
+     "text": "Some request rows leave Direction and Type blank."
+    },
+    {
+     "text": "Use Pause to hold the view, then Resume to follow new events."
+    }
+   ],
+   "meta": {
+    "n": 29,
+    "id": 0,
+    "title": "Read a Log entry",
+    "pg": "6, 19, 38",
+    "art": "log",
+    "q": "What did the phone receive?",
+    "answer": "Read the columns",
+    "steps": [
+     "Direction • Type",
+     "Created • Description",
+     "Search • Pause • Resume"
+    ],
+    "note": "Dừng cập nhật để đọc ví dụ Audio 700 lúc 6:28:11. Tô StartOnlyAudio 0 trong Description, rồi bật Resume. Dòng IP kế tiếp là thông tin riêng.",
+    "ch": 1
+   }
+  },
+  {
+   "id": "s33",
+   "title": "Trace the video request",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Search for the video request ID from Command Queue."
+    },
+    {
+     "text": "Start at the bottom with the request at six forty-two and eight seconds."
+    },
+    {
+     "text": "The phone picked up the push message one second later."
+    },
+    {
+     "text": "At fifteen seconds, match the same ID on the server entry."
+    },
+    {
+     "text": "These entries tell Sam when the server handled his request."
+    }
+   ],
+   "meta": {
+    "n": 30,
+    "id": 0,
+    "title": "Trace the video request",
+    "pg": "33",
+    "art": "log",
+    "q": "Which entries match 701?",
+    "answer": "Read upward",
+    "steps": [
+     "6:42:15 • Server • 701",
+     "6:42:09 • Push received",
+     "6:42:08 • Requested • 701"
+    ],
+    "note": "Đọc từ dưới lên. Nối Requested — StartOnlyVideo 0 và Server - Start Video (Stream Only) bằng ID 701. Không đọc số 0 như thời lượng. Bỏ qua Ping và vị trí xen kẽ.",
+    "ch": 1
+   }
+  },
+  {
+   "id": "s34",
+   "title": "Find one incoming SMS",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "For an incoming text, open Filter and choose SMS."
+    },
+    {
+     "text": "Set Direction to Incoming and select the start and end dates."
+    },
+    {
+     "text": "Type can include more than one event type."
+    },
+    {
+     "text": "Check the filter count and look for the matching message."
+    }
+   ],
+   "meta": {
+    "n": 31,
+    "id": 0,
+    "title": "Find one incoming SMS",
+    "pg": "7",
+    "art": "table",
+    "q": "Where did the message go?",
+    "answer": "Narrow the search",
+    "steps": [
+     "Type • SMS",
+     "Direction • Incoming",
+     "Date Range • Dec 18"
+    ],
+    "note": "Mở nhánh ví dụ riêng. Tô SMS, Incoming và hai đầu ngày 18/12. Hiện kết quả SMS received from device lúc 10:08:41 AM.",
+    "ch": 1
+   }
+  },
+  {
+   "id": "s35",
+   "title": "Recover missing results",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "With archive access, Status initially shows Active."
+    },
+    {
+     "text": "Choose Archived to isolate archived entries, or clear Status to show both."
+    },
+    {
+     "text": "Clear All removes the filter conditions."
+    },
+    {
+     "text": "On an empty result, try Clear Filters."
+    },
+    {
+     "text": "An empty table hides pagination and disables Export."
+    }
+   ],
+   "meta": {
+    "n": 32,
+    "id": 0,
+    "title": "Recover missing results",
+    "pg": "7–8",
+    "art": "table",
+    "q": "Still no matching rows?",
+    "answer": "Check Status",
+    "steps": [
+     "Active • Archived",
+     "Clear • Both statuses",
+     "Clear All • Clear Filters"
+    ],
+    "note": "Đổi Active sang Archived rồi Clear trong nhóm Status. Thu gọn bảng về No results found và phân biệt Clear All với Clear Filters.",
+    "ch": 1
+   }
+  },
+  {
+   "id": "s36",
+   "title": "Archive and restore logs",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Archive keeps the original log content."
+    },
+    {
+     "text": "Use a row menu for one entry or select several for a bulk action."
+    },
+    {
+     "text": "If one of two selected rows is already archived, only one changes."
+    },
+    {
+     "text": "Check the counts, then use Undo while it is visible."
+    },
+    {
+     "text": "Later, filter for archived rows and choose Restore."
+    }
+   ],
+   "meta": {
+    "n": 33,
+    "id": 0,
+    "title": "Archive and restore logs",
+    "pg": "8",
+    "art": "table",
+    "q": "Can I reverse an archive?",
+    "answer": "Keep the original",
+    "steps": [
+     "2 selected • 1 changes",
+     "Undo or Restore",
+     "Archive Records required"
+    ],
+    "note": "Dùng hai dòng SMS, một dòng xám nghiêng. Hiện số thay đổi và bỏ qua trước khi xác nhận. Người thiếu quyền Archive Records không xem được dòng lưu trữ. Audit Trails ghi thay đổi cuối.",
+    "ch": 1
+   }
+  },
+  {
+   "id": "s37",
+   "title": "Export the right log rows",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Use the download arrow to export the current log."
+    },
+    {
+     "text": "Internal exports may include archived rows when permissions and filters allow."
+    },
+    {
+     "text": "Sanitized exports always exclude those rows."
+    },
+    {
+     "text": "Check whether the exported file includes Status."
+    }
+   ],
+   "meta": {
+    "n": 34,
+    "id": 0,
+    "title": "Export the right log rows",
+    "pg": "6, 8, 27",
+    "art": "log",
+    "q": "Why do exports differ?",
+    "answer": "Check the scope",
+    "steps": [
+     "Internal • Check filters",
+     "Sanitized • No archived rows",
+     "Export ≠ Log File Upload"
+    ],
+    "note": "Cho hai tệp xuất với số hàng minh họa khác nhau. Nối về bộ lọc và quyền, sau đó khép phần Log.",
+    "ch": 1
+   }
+  },
+  {
+   "id": "s38",
+   "title": "Wait for the live picture",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "In Collects, let’s review what Sam saw during the stream."
+    },
+    {
+     "text": "First, the Live badge appeared above the dated groups."
+    },
+    {
+     "text": "The player stayed black briefly, then the sign came into view."
+    },
+    {
+     "text": "After Sam stopped the stream, the app uploaded a collect."
+    },
+    {
+     "text": "Match its time to the session and verify playback separately."
+    }
+   ],
+   "meta": {
+    "n": 35,
+    "id": 0,
+    "title": "Wait for the live picture",
+    "pg": "9, 34",
+    "art": "video",
+    "q": "Can Sam see the gate?",
+    "answer": "Wait for the picture",
+    "steps": [
+     "Live badge during stream",
+     "Wait for the picture",
+     "After Stop • Collect"
+    ],
+    "note": "Hồi tưởng trong Collects. Live → khung đen → biển báo → kết thúc → mục Collect.",
+    "ch": 2
+   }
+  },
+  {
+   "id": "s39",
+   "title": "Recognize media types",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "In Grid, group the captures by date and read each time."
+    },
+    {
+     "text": "Two items can share the same minute."
+    },
+    {
+     "text": "A still image and a video thumbnail with Play represent different media."
+    },
+    {
+     "text": "A waveform with Play identifies audio."
+    },
+    {
+     "text": "Live marks a stream, while SOS identifies an emergency context."
+    }
+   ],
+   "meta": {
+    "n": 36,
+    "id": 0,
+    "title": "Recognize media types",
+    "pg": "9, 20, 34",
+    "art": "media",
+    "q": "Two items at 3:57 AM?",
+    "answer": "Read the thumbnail",
+    "steps": [
+     "Photo • Still image",
+     "Video • Play on picture",
+     "Audio • Waveform"
+    ],
+    "note": "Dùng nhóm cũ 18/12 và 16/12, tách khỏi phiên Live. So sánh ảnh và video cùng 3:57 AM. Không gắn SOS cho phiên mẫu.",
+    "ch": 2
+   }
+  },
+  {
+   "id": "s40",
+   "title": "Find a saved capture",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Use Grid when you remember the picture."
+    },
+    {
+     "text": "Switch to List to compare creation time, device, type and address."
+    },
+    {
+     "text": "Search by keyword and narrow the date range when available."
+    },
+    {
+     "text": "The first close action clears your keyword, and the next closes the empty bar."
+    },
+    {
+     "text": "List remembers your page size."
+    }
+   ],
+   "meta": {
+    "n": 37,
+    "id": 0,
+    "title": "Find a saved capture",
+    "pg": "10",
+    "art": "table",
+    "q": "Which entry is the video?",
+    "answer": "Switch Grid to List",
+    "steps": [
+     "Search • Date Range",
+     "Created • Type • Address",
+     "5 / 10 / 25 / 50 per page"
+    ],
+    "note": "Phóng kính lúp, nút List và Clear Date. Chọn dòng Video 3:57 AM tại West Gate. Không thêm tab Map riêng cho Smartphone vì PDF chưa xác nhận.",
+    "ch": 2
+   }
+  },
+  {
+   "id": "s41",
+   "title": "Inspect a saved video",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Open the earlier video and press Play."
+    },
+    {
+     "text": "In Info, check the phone, creation time and capture address."
+    },
+    {
+     "text": "The phone’s current marker can move away from the recording location."
+    },
+    {
+     "text": "Use Remarks for comments about this capture."
+    },
+    {
+     "text": "Some deployments still show Add Note."
+    }
+   ],
+   "meta": {
+    "n": 38,
+    "id": 0,
+    "title": "Inspect a saved video",
+    "pg": "11",
+    "art": "gate",
+    "q": "Where was this recorded?",
+    "answer": "Check Info",
+    "steps": [
+     "Video • 3:57 AM",
+     "West Gate • Capture address",
+     "Remarks • Saved comments"
+    ],
+    "note": "Tách khung video cũ khỏi Live. Đặt ghim bản ghi và ghim hiện tại khác nhau khi có vị trí. Remarks giữ nhận xét cũ, mục Notes chung vẫn giữ tên.",
+    "ch": 2
+   }
+  },
+  {
+   "id": "s42",
+   "title": "Locate a missing recording",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "If a collect is missing, check which mode started the session."
+    },
+    {
+     "text": "Record Only produces a file and no collect."
+    },
+    {
+     "text": "For either streaming mode, inspect Collects Location under Files and Transfer in Config."
+    },
+    {
+     "text": "The phone receives this destination at sign in."
+    },
+    {
+     "text": "Without sign in, the original project or subsite receives the media."
+    },
+    {
+     "text": "The original destination also applies if access is lost or the target becomes inactive."
+    }
+   ],
+   "meta": {
+    "n": 39,
+    "id": 0,
+    "title": "Locate a missing recording",
+    "pg": "12",
+    "art": "map",
+    "q": "Where did it go?",
+    "answer": "Check the destination",
+    "steps": [
+     "Stream Only or both",
+     "Config › Files & Transfer",
+     "Collects Location"
+    ],
+    "note": "Minh họa nơi nhận trong phần Collects.",
+    "ch": 2
+   }
+  },
+  {
+   "id": "s43",
+   "title": "Download selected captures",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Select one or more captures and review the download options."
+    },
+    {
+     "text": "Your workspace may enable hashing and encryption by default."
+    },
+    {
+     "text": "If encryption stays on, set a password for the ZIP archive."
+    }
+   ],
+   "meta": {
+    "n": 40,
+    "id": 0,
+    "title": "Download selected captures",
+    "pg": "12, 34",
+    "art": "files",
+    "q": "Need a protected copy?",
+    "answer": "Review download options",
+    "steps": [
+     "One or more captures",
+     "SHA-256 Hashing • Encryption",
+     "Zip Password if encrypted"
+    ],
+    "note": "Minh họa hộp thoại, không hiện mật khẩu. Share Live Link, Download và Delete có thể xuất hiện tùy lựa chọn. Không dựng kết quả chia sẻ hoặc xóa.",
+    "ch": 2
+   }
+  },
+  {
+   "id": "s44",
+   "title": "Read the Files tab",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Open Files to review uploads from this phone."
+    },
+    {
+     "text": "Record Only and Stream and Record both upload a file after stopping."
+    },
+    {
+     "text": "Sam used Stream Only, so this session added no file here."
+    },
+    {
+     "text": "The two cards and the two rows describe the same two earlier uploads."
+    },
+    {
+     "text": "Check Date Added and the full names in the table."
+    },
+    {
+     "text": "A faded ZIP row with a blue ring means the upload is still running."
+    }
+   ],
+   "meta": {
+    "n": 41,
+    "id": 0,
+    "title": "Read the Files tab",
+    "pg": "13, 21, 35",
+    "art": "files",
+    "q": "Did this stream create them?",
+    "answer": "Two files, two views",
+    "steps": [
+     "Record Only or both",
+     "Gate.txt • Gate.zip",
+     "3:57 AM precedes 6:42 AM"
+    ],
+    "note": "So sánh hai tệp cũ với giờ của phiên Stream Only.",
+    "ch": 3
+   }
+  },
+  {
+   "id": "s45",
+   "title": "Find files by name or tag",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Use the search box inside Files to search this phone."
+    },
+    {
+     "text": "The plus sign in Tags adds a tag."
+    },
+    {
+     "text": "Select multiple rows to tag them together, or remove a tag from one file."
+    },
+    {
+     "text": "Search for Field to find the tagged file again."
+    },
+    {
+     "text": "Filter by Audio, Documents, Images or Videos."
+    }
+   ],
+   "meta": {
+    "n": 42,
+    "id": 0,
+    "title": "Find files by name or tag",
+    "pg": "14",
+    "art": "table",
+    "q": "Which search should I use?",
+    "answer": "Search within Files",
+    "steps": [
+     "Search by files name or tag",
+     "Tags • + Field",
+     "Filter • Documents"
+    ],
+    "note": "Làm mờ tìm kiếm toàn cục. Thêm thẻ Field vào TXT minh họa, rồi tìm lại. Dấu cộng thuộc Tags, không phải thêm tệp.",
+    "ch": 3
+   }
+  },
+  {
+   "id": "s46",
+   "title": "Check file retention",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Type identifies the format, and Size shows how much space the file uses."
+    },
+    {
+     "text": "Date Added tells you when the file arrived."
+    },
+    {
+     "text": "For an active phone, Purge Date is blank."
+    },
+    {
+     "text": "For archived or inactive phones with retention, add the retention period to Date Added."
+    }
+   ],
+   "meta": {
+    "n": 43,
+    "id": 0,
+    "title": "Check file retention",
+    "pg": "14",
+    "art": "table",
+    "q": "When is a purge due?",
+    "answer": "Read both dates",
+    "steps": [
+     "Type • Size",
+     "Date Added",
+     "Purge Date • Retention"
+    ],
+    "note": "Đặt hai dòng minh họa cạnh nhau. Giữ ô Purge Date trống ở máy Active. Không tự đặt thời hạn lưu cho workspace.",
+    "ch": 3
+   }
+  },
+  {
+   "id": "s47",
+   "title": "Open and edit file details",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Expand a file row to see its details."
+    },
+    {
+     "text": "When permitted, use Edit Details to update the name, description or location."
+    },
+    {
+     "text": "Choose No Location, Current Location or Custom Location."
+    },
+    {
+     "text": "For a custom location, enter an address or coordinates."
+    },
+    {
+     "text": "Evidence files from the app cannot be edited."
+    }
+   ],
+   "meta": {
+    "n": 44,
+    "id": 0,
+    "title": "Open and edit file details",
+    "pg": "15",
+    "art": "files",
+    "q": "Can I edit this file?",
+    "answer": "Check file permissions",
+    "steps": [
+     "Edit Details",
+     "Name • Description • Location",
+     "Evidence • No editing"
+    ],
+    "note": "Cho dòng TXT mở rộng với No Location và No Description. Khi có quyền, Add Location mở Edit Details. Chỉ hiện ghim nếu có tọa độ.",
+    "ch": 3
+   }
+  },
+  {
+   "id": "s48",
+   "title": "Which copy will change?",
+   "pre": 0.35,
+   "post": 0.5,
+   "cues": [
+    {
+     "text": "Download gives Sam a copy of the file."
+    },
+    {
+     "text": "Delete here affects the web file."
+    },
+    {
+     "text": "To work with files on the phone, use the separate Delete Files from Device command."
+    },
+    {
+     "text": "For this walkthrough, leave both copies in place."
+    }
+   ],
+   "meta": {
+    "n": 45,
+    "id": 0,
+    "title": "Which copy will change?",
+    "pg": "5, 15, 27",
+    "art": "files",
+    "q": "Web or phone?",
+    "answer": "Choose the right copy",
+    "steps": [
+     "Download • Copy",
+     "Delete • Web list",
+     "Delete Files from Device"
+    ],
+    "note": "Dùng hai biểu tượng tệp, một ở web và một ở điện thoại. Dừng trước thao tác xóa.",
+    "ch": 3
+   }
+  },
+  {
+   "id": "s49",
+   "title": "Four tabs, four questions",
+   "pre": 0.35,
+   "post": 3.6,
+   "cues": [
+    {
+     "text": "Kelly and Sam have finished their check at Gate Three."
+    },
+    {
+     "text": "Remember the three destinations after stopping."
+    },
+    {
+     "text": "Record Only sends a file to Files."
+    },
+    {
+     "text": "Stream Only sends a collect to Collects."
+    },
+    {
+     "text": "Stream and Record sends both."
+    }
+   ],
+   "meta": {
+    "n": 48,
+    "id": 0,
+    "title": "Four tabs, four questions",
+    "pg": "1, 22, 35–39",
+    "art": "gate",
+    "q": "Where should I look?",
+    "answer": "Follow the evidence",
+    "steps": [
+     "Record Only → Files",
+     "Stream Only → Collects",
+     "Both → Files + Collects"
+    ],
+    "note": "Chốt lại bảng đích, không đổi tab.",
+    "ch": 3
+   }
+  }
+ ]
+}

@@ -10,6 +10,7 @@ import { DeviceRegisterMobilePreviewComp } from './clips/device-register-mobile'
 import { TrainingWidePreviewComp } from './clips/training/wide';
 import { FourTabs } from './clips/smartphone-four-tabs';
 import { FourTabsFinal } from './clips/four-tabs-v3';
+import { FourTabsFinalV4 } from './clips/four-tabs-v4';
 import { DeviceMoveV6Comp } from './clips/device-move-v6';
 import { BroadcastEventsComp } from './clips/broadcast-events';
 import { SosRuleComp } from './clips/sos-rule';
@@ -69,6 +70,7 @@ export const Root: React.FC = () => (
     <DeviceMoveV6Comp />
     <FourTabs />
     <FourTabsFinal />
+    <FourTabsFinalV4 />
     <BroadcastEventsComp />
     <SmartphoneOverviewComp />
     <RegisterV9Comp />
