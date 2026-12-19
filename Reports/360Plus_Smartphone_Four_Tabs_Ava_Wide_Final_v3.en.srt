@@ -1,0 +1,1147 @@
+1
+00:00:00,333 --> 00:00:03,100
+Kelly spots a loose sign at Gate Three.
+
+2
+00:00:03,467 --> 00:00:05,167
+Sam wants to see it live and
+
+3
+00:00:05,167 --> 00:00:06,567
+check the records afterward.
+
+4
+00:00:06,900 --> 00:00:09,600
+In 360° Plus, each of four tabs
+
+5
+00:00:09,600 --> 00:00:11,200
+answers a different question.
+
+6
+00:00:12,067 --> 00:00:14,167
+Under Manage, open Devices
+
+7
+00:00:14,167 --> 00:00:16,000
+and select Kelly’s Smartphone.
+
+8
+00:00:16,333 --> 00:00:19,367
+Expand Command at the top and Command Queue below it.
+
+9
+00:00:19,767 --> 00:00:22,367
+Open Step 1: Choose Command Type
+
+10
+00:00:22,367 --> 00:00:24,267
+and check any preset values.
+
+11
+00:00:24,633 --> 00:00:27,800
+If a parameter is missing, select it before sending.
+
+12
+00:00:28,167 --> 00:00:31,000
+Hover over the question mark for help when available.
+
+13
+00:00:31,833 --> 00:00:34,533
+You can also use the shortcuts above the tabs.
+
+14
+00:00:34,900 --> 00:00:37,267
+Read from left to right: photo,
+
+15
+00:00:37,267 --> 00:00:40,567
+audio, video, tracking and vibrate.
+
+16
+00:00:40,967 --> 00:00:42,433
+The last two symbols are a pair
+
+17
+00:00:42,433 --> 00:00:44,700
+of arrows and a three-dot menu.
+
+18
+00:00:45,067 --> 00:00:46,833
+Check the tooltip before clicking,
+
+19
+00:00:46,833 --> 00:00:49,133
+especially when Filter moves the group.
+
+20
+00:00:50,000 --> 00:00:52,033
+If the iPhone app is in the background,
+
+21
+00:00:52,033 --> 00:00:53,467
+the request stays queued.
+
+22
+00:00:53,833 --> 00:00:57,033
+Kelly opens the app so it can receive the command.
+
+23
+00:00:57,400 --> 00:00:59,233
+Android can process a request in the
+
+24
+00:00:59,233 --> 00:01:01,667
+background, though timing varies.
+
+25
+00:01:01,967 --> 00:01:04,900
+Return to the web and check the same request ID.
+
+26
+00:01:05,767 --> 00:01:09,033
+Search Command Queue by command name or queue ID.
+
+27
+00:01:09,400 --> 00:01:11,267
+Yellow means queued, green means
+
+28
+00:01:11,267 --> 00:01:13,533
+processed, and red means expired.
+
+29
+00:01:13,900 --> 00:01:15,600
+The queue updates automatically,
+
+30
+00:01:15,600 --> 00:01:18,033
+so follow the same ID as it changes.
+
+31
+00:01:18,433 --> 00:01:20,133
+Processed alone cannot confirm
+
+32
+00:01:20,133 --> 00:01:21,433
+what happened on the phone.
+
+33
+00:01:22,300 --> 00:01:24,000
+Use the download arrow to export
+
+34
+00:01:24,000 --> 00:01:26,267
+the queue as CSV or Excel.
+
+35
+00:01:26,633 --> 00:01:29,600
+Time follows Date and uses a twelve-hour clock.
+
+36
+00:01:29,967 --> 00:01:32,467
+Archived, inactive or deleted phones
+
+37
+00:01:32,467 --> 00:01:35,200
+still allow history review and export.
+
+38
+00:01:35,567 --> 00:01:37,233
+They block new commands.
+
+39
+00:01:38,267 --> 00:01:40,700
+Before choosing an audio or video command,
+
+40
+00:01:40,700 --> 00:01:42,567
+decide what you need after stopping.
+
+41
+00:01:42,933 --> 00:01:46,433
+With Record Only, the app uploads a file to Files.
+
+42
+00:01:46,800 --> 00:01:49,933
+With Stream Only, it uploads a collect to Collects.
+
+43
+00:01:50,300 --> 00:01:52,233
+Stream and Record produces both
+
+44
+00:01:52,233 --> 00:01:54,133
+uploads when the session ends.
+
+45
+00:01:55,000 --> 00:01:58,933
+For later listening, choose Audio Start, Record Only.
+
+46
+00:01:59,267 --> 00:02:01,333
+There is no live feed in this mode.
+
+47
+00:02:01,733 --> 00:02:04,033
+After Audio Stop, the app uploads
+
+48
+00:02:04,033 --> 00:02:05,800
+the recording to Files only.
+
+49
+00:02:06,667 --> 00:02:09,867
+Audio Start, Stream Only lets Sam listen live.
+
+50
+00:02:10,233 --> 00:02:12,000
+A spinning ring on the microphone
+
+51
+00:02:12,000 --> 00:02:13,667
+means the request is pending.
+
+52
+00:02:14,033 --> 00:02:16,167
+After Audio Stop, the app uploads
+
+53
+00:02:16,167 --> 00:02:17,933
+a collect to Collects only.
+
+54
+00:02:18,767 --> 00:02:22,267
+Choose Audio Start, Stream and Record for both outputs.
+
+55
+00:02:22,633 --> 00:02:24,933
+Sam can listen while the phone records.
+
+56
+00:02:25,300 --> 00:02:27,133
+After stopping, check Files for the
+
+57
+00:02:27,133 --> 00:02:29,233
+file and Collects for the collect.
+
+58
+00:02:30,100 --> 00:02:32,633
+Audio Stop ends an active audio session.
+
+59
+00:02:33,000 --> 00:02:34,467
+It can be unavailable when there
+
+60
+00:02:34,467 --> 00:02:36,500
+is no audio session to stop.
+
+61
+00:02:36,833 --> 00:02:39,667
+A muted player only tells you about playback sound.
+
+62
+00:02:40,567 --> 00:02:42,067
+Boss Mode Black enables the
+
+63
+00:02:42,067 --> 00:02:44,100
+black-screen version of Boss Mode.
+
+64
+00:02:44,467 --> 00:02:46,467
+The menu confirms the command name.
+
+65
+00:02:46,833 --> 00:02:48,767
+The exact appearance and exit steps
+
+66
+00:02:48,767 --> 00:02:51,100
+on this iPhone remain unverified.
+
+67
+00:02:51,967 --> 00:02:54,467
+Boss Mode covers the app interface on the phone.
+
+68
+00:02:54,833 --> 00:02:57,533
+Older instructions describe a PIN to return.
+
+69
+00:02:57,900 --> 00:03:00,533
+Check the instructions for this device before using it.
+
+70
+00:03:01,400 --> 00:03:02,867
+Camera Toggle switches between
+
+71
+00:03:02,867 --> 00:03:04,733
+the front and rear cameras.
+
+72
+00:03:05,100 --> 00:03:07,800
+It stays available during the example video stream.
+
+73
+00:03:08,167 --> 00:03:10,933
+Check the new view or look for the event in Log.
+
+74
+00:03:11,800 --> 00:03:14,400
+Cancel SOS requests an end to
+
+75
+00:03:14,400 --> 00:03:16,467
+the identified emergency event.
+
+76
+00:03:16,833 --> 00:03:19,733
+Confirm the device and event before considering it.
+
+77
+00:03:20,100 --> 00:03:22,633
+Check your permissions if this command is missing.
+
+78
+00:03:22,967 --> 00:03:26,233
+SOS Cancellation Only allows cancellation on
+
+79
+00:03:26,233 --> 00:03:28,933
+resolution without granting full device control.
+
+80
+00:03:29,800 --> 00:03:31,567
+Delete Files from Device asks
+
+81
+00:03:31,567 --> 00:03:33,167
+the phone for its file list.
+
+82
+00:03:33,533 --> 00:03:37,033
+If the device is unreachable, wait for it to reconnect.
+
+83
+00:03:37,433 --> 00:03:40,467
+Review the selected names before any confirmation.
+
+84
+00:03:40,833 --> 00:03:43,533
+Sam chooses Cancel to keep every file.
+
+85
+00:03:44,400 --> 00:03:46,500
+Get Last Known Position requests the
+
+86
+00:03:46,500 --> 00:03:49,100
+most recent location the phone knows.
+
+87
+00:03:49,467 --> 00:03:51,600
+Read the timestamp beside the pin.
+
+88
+00:03:51,933 --> 00:03:55,200
+An older location may no longer match Kelly’s position.
+
+89
+00:03:56,067 --> 00:03:59,433
+Live Tracking Start requests repeated location updates.
+
+90
+00:03:59,800 --> 00:04:01,500
+Choose a duration in Command
+
+91
+00:04:01,500 --> 00:04:03,367
+or use the tracking shortcut.
+
+92
+00:04:03,733 --> 00:04:05,600
+A timed session sends a stop
+
+93
+00:04:05,600 --> 00:04:07,667
+request when the duration ends.
+
+94
+00:04:08,033 --> 00:04:10,933
+Until Stopped keeps tracking active until you stop it.
+
+95
+00:04:11,800 --> 00:04:14,400
+Live Tracking Stop ends location tracking.
+
+96
+00:04:14,767 --> 00:04:17,167
+Read the crosshair tooltip before clicking.
+
+97
+00:04:17,533 --> 00:04:20,400
+Only Live Tracking limits control to this feature.
+
+98
+00:04:20,767 --> 00:04:22,200
+One missing location report
+
+99
+00:04:22,200 --> 00:04:24,033
+cannot prove the session ended.
+
+100
+00:04:24,900 --> 00:04:26,967
+Log File Upload asks the app
+
+101
+00:04:26,967 --> 00:04:28,900
+to upload a diagnostic file.
+
+102
+00:04:29,267 --> 00:04:32,067
+Export in Log saves event rows instead.
+
+103
+00:04:32,433 --> 00:04:34,733
+Check the filename and upload time
+
+104
+00:04:34,733 --> 00:04:36,867
+before linking a file to a request.
+
+105
+00:04:37,800 --> 00:04:40,867
+Photo Collect requests one still image.
+
+106
+00:04:41,300 --> 00:04:43,767
+Find it in Collects by its capture time.
+
+107
+00:04:44,133 --> 00:04:45,967
+During the example video stream,
+
+108
+00:04:45,967 --> 00:04:48,100
+both photo controls are disabled.
+
+109
+00:04:48,933 --> 00:04:50,733
+Remote Wipe permanently removes
+
+110
+00:04:50,733 --> 00:04:52,367
+collected data from the phone.
+
+111
+00:04:52,733 --> 00:04:54,700
+It also unregisters the app.
+
+112
+00:04:55,067 --> 00:04:57,667
+The confirmation requires the device name.
+
+113
+00:04:57,967 --> 00:05:00,200
+This is different from a factory reset.
+
+114
+00:05:01,067 --> 00:05:02,867
+Unregister disconnects the app’s
+
+115
+00:05:02,867 --> 00:05:04,533
+registration from the system.
+
+116
+00:05:04,900 --> 00:05:08,233
+The command name alone says nothing about deleting data.
+
+117
+00:05:08,600 --> 00:05:11,233
+To use the app again, register it again.
+
+118
+00:05:12,100 --> 00:05:14,300
+Vibrate asks the phone to vibrate.
+
+119
+00:05:14,667 --> 00:05:17,300
+A green queue entry confirms processing.
+
+120
+00:05:17,700 --> 00:05:20,700
+Ask Kelly whether she actually felt the vibration.
+
+121
+00:05:21,600 --> 00:05:23,600
+For video without a live feed,
+
+122
+00:05:23,600 --> 00:05:26,100
+choose Video Start, Record Only.
+
+123
+00:05:26,467 --> 00:05:30,200
+After Video Stop, the app uploads a video file to Files.
+
+124
+00:05:30,533 --> 00:05:32,733
+This mode creates no collect.
+
+125
+00:05:33,600 --> 00:05:35,667
+Video Start, Stream and Record
+
+126
+00:05:35,667 --> 00:05:37,900
+combines live viewing and recording.
+
+127
+00:05:38,267 --> 00:05:40,067
+When the session stops, the app
+
+128
+00:05:40,067 --> 00:05:42,467
+uploads both a file and a collect.
+
+129
+00:05:42,833 --> 00:05:45,100
+Check each destination separately.
+
+130
+00:05:45,967 --> 00:05:48,600
+Sam needs a live view of the sign.
+
+131
+00:05:48,933 --> 00:05:53,067
+Select Video Start, Stream Only and click Send once.
+
+132
+00:05:53,467 --> 00:05:55,000
+Follow request seven hundred and
+
+133
+00:05:55,000 --> 00:05:56,833
+one from Queued to Processed.
+
+134
+00:05:57,200 --> 00:05:59,933
+Wait for the red square to replace the spinning ring.
+
+135
+00:06:00,300 --> 00:06:01,700
+When this stream stops,
+
+136
+00:06:01,700 --> 00:06:03,967
+the app will upload a collect only.
+
+137
+00:06:04,833 --> 00:06:07,600
+Reopen the command menu while video is active.
+
+138
+00:06:07,967 --> 00:06:10,267
+Audio commands, Photo Collect and
+
+139
+00:06:10,267 --> 00:06:12,067
+all three video starts are gray.
+
+140
+00:06:12,433 --> 00:06:14,267
+Video Stop remains available,
+
+141
+00:06:14,267 --> 00:06:17,233
+along with Camera Toggle and Log File Upload.
+
+142
+00:06:17,567 --> 00:06:20,467
+Sam now checks which control will end the video.
+
+143
+00:06:21,333 --> 00:06:23,067
+To end the session, choose Video
+
+144
+00:06:23,067 --> 00:06:25,300
+Stop or use the toolbar shortcut.
+
+145
+00:06:25,667 --> 00:06:27,500
+Sam hovers over the red square
+
+146
+00:06:27,500 --> 00:06:29,200
+one place left of tracking.
+
+147
+00:06:29,533 --> 00:06:32,433
+When the tooltip says Stop Video, click once.
+
+148
+00:06:32,800 --> 00:06:35,000
+Wait for the camera icon to return.
+
+149
+00:06:35,867 --> 00:06:38,767
+Check both processed entries in Command Queue.
+
+150
+00:06:39,100 --> 00:06:41,633
+Start has ID seven hundred and one.
+
+151
+00:06:42,000 --> 00:06:45,100
+Stop has its own ID, seven hundred and two.
+
+152
+00:06:45,467 --> 00:06:47,467
+Sam used Stream Only, so the app
+
+153
+00:06:47,467 --> 00:06:49,433
+uploads a collect after this stop.
+
+154
+00:06:50,300 --> 00:06:53,533
+The Log tab keeps a history of activity for this device.
+
+155
+00:06:53,900 --> 00:06:55,533
+When Kelly’s phone reports a new
+
+156
+00:06:55,533 --> 00:06:58,000
+location, Log records the update.
+
+157
+00:06:58,367 --> 00:07:02,233
+When Sam sends a command, the request also appears here.
+
+158
+00:07:02,567 --> 00:07:05,767
+Log also records changes to the phone’s configuration.
+
+159
+00:07:06,067 --> 00:07:08,900
+Read the timestamps to see what happened first.
+
+160
+00:07:09,267 --> 00:07:10,867
+Use Command Queue to check the
+
+161
+00:07:10,867 --> 00:07:12,867
+status of a particular request.
+
+162
+00:07:13,767 --> 00:07:15,633
+To investigate an event, start with
+
+163
+00:07:15,633 --> 00:07:17,833
+the messages to and from this phone.
+
+164
+00:07:18,233 --> 00:07:20,667
+Direction shows which way a message traveled,
+
+165
+00:07:20,667 --> 00:07:22,733
+and Type identifies the event.
+
+166
+00:07:23,100 --> 00:07:24,700
+Read Created for the time and
+
+167
+00:07:24,700 --> 00:07:26,533
+Description for the request ID.
+
+168
+00:07:26,900 --> 00:07:29,933
+Some request rows leave Direction and Type blank.
+
+169
+00:07:30,300 --> 00:07:32,033
+Use Pause to hold the view,
+
+170
+00:07:32,033 --> 00:07:34,033
+then Resume to follow new events.
+
+171
+00:07:34,900 --> 00:07:37,867
+Search for the video request ID from Command Queue.
+
+172
+00:07:38,233 --> 00:07:39,867
+Start at the bottom with the request
+
+173
+00:07:39,867 --> 00:07:42,400
+at six forty-two and eight seconds.
+
+174
+00:07:42,767 --> 00:07:45,433
+The phone picked up the push message one second later.
+
+175
+00:07:45,833 --> 00:07:47,867
+At fifteen seconds, match the
+
+176
+00:07:47,867 --> 00:07:50,000
+same ID on the server entry.
+
+177
+00:07:50,333 --> 00:07:51,900
+These entries tell Sam when
+
+178
+00:07:51,900 --> 00:07:53,600
+the server handled his request.
+
+179
+00:07:54,500 --> 00:07:58,167
+For an incoming text, open Filter and choose SMS.
+
+180
+00:07:58,533 --> 00:08:00,067
+Set Direction to Incoming and
+
+181
+00:08:00,067 --> 00:08:02,167
+select the start and end dates.
+
+182
+00:08:02,533 --> 00:08:04,867
+Type can include more than one event type.
+
+183
+00:08:05,267 --> 00:08:06,867
+Check the filter count and
+
+184
+00:08:06,867 --> 00:08:08,467
+look for the matching message.
+
+185
+00:08:09,300 --> 00:08:13,067
+With archive access, Status initially shows Active.
+
+186
+00:08:13,433 --> 00:08:16,300
+Choose Archived to isolate archived entries,
+
+187
+00:08:16,300 --> 00:08:18,200
+or clear Status to show both.
+
+188
+00:08:18,533 --> 00:08:21,167
+Clear All removes the filter conditions.
+
+189
+00:08:21,567 --> 00:08:24,233
+On an empty result, try Clear Filters.
+
+190
+00:08:24,600 --> 00:08:28,300
+An empty table hides pagination and disables Export.
+
+191
+00:08:29,167 --> 00:08:31,700
+Archive keeps the original log content.
+
+192
+00:08:32,067 --> 00:08:34,233
+Use a row menu for one entry or
+
+193
+00:08:34,233 --> 00:08:36,133
+select several for a bulk action.
+
+194
+00:08:36,533 --> 00:08:38,067
+If one of two selected rows is
+
+195
+00:08:38,067 --> 00:08:40,767
+already archived, only one changes.
+
+196
+00:08:41,133 --> 00:08:44,433
+Check the counts, then use Undo while it is visible.
+
+197
+00:08:44,800 --> 00:08:48,367
+Later, filter for archived rows and choose Restore.
+
+198
+00:08:49,233 --> 00:08:51,933
+Use the download arrow to export the current log.
+
+199
+00:08:52,300 --> 00:08:54,333
+Internal exports may include archived
+
+200
+00:08:54,333 --> 00:08:56,833
+rows when permissions and filters allow.
+
+201
+00:08:57,200 --> 00:09:00,233
+Sanitized exports always exclude those rows.
+
+202
+00:09:00,600 --> 00:09:03,533
+Check whether the exported file includes Status.
+
+203
+00:09:04,400 --> 00:09:06,367
+In Collects, let’s review what
+
+204
+00:09:06,367 --> 00:09:08,033
+Sam saw during the stream.
+
+205
+00:09:08,500 --> 00:09:11,967
+First, the Live badge appeared above the dated groups.
+
+206
+00:09:12,367 --> 00:09:14,367
+The player stayed black briefly,
+
+207
+00:09:14,367 --> 00:09:15,967
+then the sign came into view.
+
+208
+00:09:16,333 --> 00:09:18,267
+After Sam stopped the stream,
+
+209
+00:09:18,267 --> 00:09:19,833
+the app uploaded a collect.
+
+210
+00:09:20,200 --> 00:09:22,000
+Match its time to the session
+
+211
+00:09:22,000 --> 00:09:24,000
+and verify playback separately.
+
+212
+00:09:24,900 --> 00:09:28,600
+In Grid, group the captures by date and read each time.
+
+213
+00:09:29,000 --> 00:09:31,267
+Two items can share the same minute.
+
+214
+00:09:31,633 --> 00:09:33,967
+A still image and a video thumbnail
+
+215
+00:09:33,967 --> 00:09:35,867
+with Play represent different media.
+
+216
+00:09:36,233 --> 00:09:38,900
+A waveform with Play identifies audio.
+
+217
+00:09:39,267 --> 00:09:42,033
+Live marks a stream, while SOS
+
+218
+00:09:42,033 --> 00:09:44,267
+identifies an emergency context.
+
+219
+00:09:45,133 --> 00:09:47,433
+Use Grid when you remember the picture.
+
+220
+00:09:47,833 --> 00:09:50,167
+Switch to List to compare creation time,
+
+221
+00:09:50,167 --> 00:09:52,300
+device, type and address.
+
+222
+00:09:52,667 --> 00:09:54,433
+Search by keyword and narrow
+
+223
+00:09:54,433 --> 00:09:56,167
+the date range when available.
+
+224
+00:09:56,533 --> 00:09:58,833
+The first close action clears your keyword,
+
+225
+00:09:58,833 --> 00:10:00,933
+and the next closes the empty bar.
+
+226
+00:10:01,300 --> 00:10:03,233
+List remembers your page size.
+
+227
+00:10:04,100 --> 00:10:06,433
+Open the earlier video and press Play.
+
+228
+00:10:06,800 --> 00:10:08,533
+In Info, check the phone,
+
+229
+00:10:08,533 --> 00:10:11,033
+creation time and capture address.
+
+230
+00:10:11,400 --> 00:10:13,033
+The phone’s current marker can move
+
+231
+00:10:13,033 --> 00:10:14,900
+away from the recording location.
+
+232
+00:10:15,233 --> 00:10:17,633
+Use Remarks for comments about this capture.
+
+233
+00:10:18,000 --> 00:10:20,300
+Some deployments still show Add Note.
+
+234
+00:10:21,167 --> 00:10:22,700
+If a collect is missing,
+
+235
+00:10:22,700 --> 00:10:24,633
+check which mode started the session.
+
+236
+00:10:24,967 --> 00:10:27,900
+Record Only produces a file and no collect.
+
+237
+00:10:28,233 --> 00:10:30,667
+For either streaming mode, inspect Collects
+
+238
+00:10:30,667 --> 00:10:33,800
+Location under Files and Transfer in Config.
+
+239
+00:10:34,167 --> 00:10:36,900
+The phone receives this destination at sign in.
+
+240
+00:10:37,267 --> 00:10:39,767
+Without sign in, the original project
+
+241
+00:10:39,767 --> 00:10:41,833
+or subsite receives the media.
+
+242
+00:10:42,200 --> 00:10:44,333
+The original destination also applies if
+
+243
+00:10:44,333 --> 00:10:47,367
+access is lost or the target becomes inactive.
+
+244
+00:10:48,233 --> 00:10:50,533
+Select one or more captures and
+
+245
+00:10:50,533 --> 00:10:52,167
+review the download options.
+
+246
+00:10:52,567 --> 00:10:54,433
+Your workspace may enable hashing
+
+247
+00:10:54,433 --> 00:10:56,000
+and encryption by default.
+
+248
+00:10:56,367 --> 00:10:57,967
+If encryption stays on,
+
+249
+00:10:57,967 --> 00:11:00,167
+set a password for the ZIP archive.
+
+250
+00:11:01,067 --> 00:11:03,667
+Open Files to review uploads from this phone.
+
+251
+00:11:04,000 --> 00:11:06,067
+Record Only and Stream and Record
+
+252
+00:11:06,067 --> 00:11:08,067
+both upload a file after stopping.
+
+253
+00:11:08,467 --> 00:11:10,133
+Sam used Stream Only,
+
+254
+00:11:10,133 --> 00:11:12,333
+so this session added no file here.
+
+255
+00:11:12,700 --> 00:11:14,667
+The two cards and the two rows
+
+256
+00:11:14,667 --> 00:11:17,000
+describe the same two earlier uploads.
+
+257
+00:11:17,367 --> 00:11:20,233
+Check Date Added and the full names in the table.
+
+258
+00:11:20,633 --> 00:11:22,567
+A faded ZIP row with a blue ring
+
+259
+00:11:22,567 --> 00:11:24,467
+means the upload is still running.
+
+260
+00:11:25,300 --> 00:11:28,433
+Use the search box inside Files to search this phone.
+
+261
+00:11:28,767 --> 00:11:31,200
+The plus sign in Tags adds a tag.
+
+262
+00:11:31,533 --> 00:11:34,133
+Select multiple rows to tag them together,
+
+263
+00:11:34,133 --> 00:11:36,100
+or remove a tag from one file.
+
+264
+00:11:36,500 --> 00:11:39,267
+Search for Field to find the tagged file again.
+
+265
+00:11:39,700 --> 00:11:43,400
+Filter by Audio, Documents, Images or Videos.
+
+266
+00:11:44,300 --> 00:11:46,633
+Type identifies the format, and Size
+
+267
+00:11:46,633 --> 00:11:48,900
+shows how much space the file uses.
+
+268
+00:11:49,267 --> 00:11:51,767
+Date Added tells you when the file arrived.
+
+269
+00:11:52,133 --> 00:11:54,933
+For an active phone, Purge Date is blank.
+
+270
+00:11:55,367 --> 00:11:58,367
+For archived or inactive phones with retention,
+
+271
+00:11:58,367 --> 00:12:00,533
+add the retention period to Date Added.
+
+272
+00:12:01,367 --> 00:12:04,000
+Expand a file row to see its details.
+
+273
+00:12:04,333 --> 00:12:06,567
+When permitted, use Edit Details to
+
+274
+00:12:06,567 --> 00:12:09,233
+update the name, description or location.
+
+275
+00:12:09,633 --> 00:12:13,400
+Choose No Location, Current Location or Custom Location.
+
+276
+00:12:13,767 --> 00:12:17,600
+For a custom location, enter an address or coordinates.
+
+277
+00:12:18,000 --> 00:12:20,567
+Evidence files from the app cannot be edited.
+
+278
+00:12:21,433 --> 00:12:23,733
+Download gives Sam a copy of the file.
+
+279
+00:12:24,100 --> 00:12:26,167
+Delete here affects the web file.
+
+280
+00:12:26,567 --> 00:12:28,700
+To work with files on the phone, use the
+
+281
+00:12:28,700 --> 00:12:31,000
+separate Delete Files from Device command.
+
+282
+00:12:31,400 --> 00:12:34,400
+For this walkthrough, leave both copies in place.
+
+283
+00:12:35,267 --> 00:12:38,167
+Kelly and Sam have finished their check at Gate Three.
+
+284
+00:12:38,500 --> 00:12:41,067
+Remember the three destinations after stopping.
+
+285
+00:12:41,400 --> 00:12:43,900
+Record Only sends a file to Files.
+
+286
+00:12:44,267 --> 00:12:47,100
+Stream Only sends a collect to Collects.
+
+287
+00:12:47,467 --> 00:12:49,900
+Stream and Record sends both.

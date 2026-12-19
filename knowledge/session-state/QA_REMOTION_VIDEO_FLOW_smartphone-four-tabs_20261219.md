@@ -21,3 +21,7 @@ Vu explicitly requested the full export after edits. Four contiguous tab section
 - 49 scenes, 199 Ava cues, 287 captions, 23206 frames. No boundary mismatch. Per-cue voiced RMS -19.6 to -19.2. Sample decoded. TypeScript only two pre-existing bcevent/Beats errors. Render in progress, log out/ft3-render.log.
 - Render command: node node_modules/@remotion/cli/remotion-cli.js render src/clips/four-tabs-v3/entry.ts four-tabs-v3 out/ft3.mp4 --public-dir=out/v3-public --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe" --chrome-mode=chrome-for-testing --timeout=120000 --concurrency=4 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709
 - Next run runtime Python scripts/four-tabs-v3-verify.py, review out/ft3-check.png, copy versioned MP4, thumbnail and disjoint SRT to Reports and verify.
+
+## V3 delivered
+- Reports/360Plus_Smartphone_Four_Tabs_Ava_Wide_Final_v3.mp4 (173282141 bytes, hash matches export), .en.srt and .jpg. Command at 00:12, Log at 06:50, Collects at 09:04, Files at 11:01, recap at 12:35.
+- Full decode passed 23206 frames, 773.55 s, 1080p30 H.264 yuv420p TV BT.709, AAC 48 kHz stereo. -17.4 LUFS, LRA 2.6 LU, true peak -2.0 dBFS. Inspected 12 exported frames. 196 of 199 onsets above the prior gap. Verified the three quiet starts by waveform correlation (0.989 or greater, 0 ms lag), plus distributed samples including the revised Cancel SOS cue. No continuous listening or viewing. All 287 SRT captions checked against source. No further render pending.
